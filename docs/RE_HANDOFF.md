@@ -10,7 +10,8 @@ text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md), and rendering in
 [RENDER_DEVICE.md](RENDER_DEVICE.md), with animation math in
 [ANIMATION_MATH.md](ANIMATION_MATH.md), and sound dispatch in
 [SOUND_DISPATCH.md](SOUND_DISPATCH.md), and Pbg sessions/files in
-[PBG_SUPPORT.md](PBG_SUPPORT.md).
+[PBG_SUPPORT.md](PBG_SUPPORT.md), with script helpers in
+[SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -111,13 +112,22 @@ Session open/load helpers remain uncredited graph support. Existing decompressor
 and scatter/gather probes produce 473 versus 472 bytes and 293 versus 284 bytes
 respectively; diagnostic differences are retained under `.analysis/pbg-support/`.
 
+Thread lookup/stop, subroutine binary search and stack frame entry/exit are
+accepted through a small independent dynamic producer; see
+[SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md). Lookup includes the manager's root VM,
+while stop skips it. Preserve the stack's separate frame-entry/raw-push capacity
+tests. The partial physical views do not import unreviewed virtual implementations
+or establish the full VM/manager/program allocation layout. The wider script
+interpreter and typed value operations remain open.
+
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
 `.analysis/text-clock/`, `.analysis/render-device/`, `.analysis/animation-math/` and
-`.analysis/sound-dispatch/` and `.analysis/pbg-support/`; canonical objects/receipts are in
+`.analysis/sound-dispatch/`, `.analysis/pbg-support/` and `.analysis/script-support/`;
+canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

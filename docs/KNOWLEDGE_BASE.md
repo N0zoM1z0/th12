@@ -223,3 +223,20 @@ a mode, including after DeleteFileA. Removing that read changes register
 liveness, the stack frame and the complete owner. Preserve the native behavior
 instead of compensating with artificial ABI parameters. Decompressor and byte
 cipher probes remain nonexact and uncredited.
+
+## Script list roots and stack frame limits
+
+Thread lookup at `004691B0` starts at manager +1030 and includes that root's VM;
+stop at `004691E0` starts at root.next and clears only attached VM instruction
+pointers. The ID is VM +1010 and the instruction pointer is +4. Preserve this
+different starting point when integrating the interpreter. The complete lookup
+owner includes seven alignment bytes outside the initial analyzer body ranges.
+
+The 4096-byte stack uses top +1000 and frame +1004. Frame entry accepts a new
+top <4096, while its raw frame push separately requires top +4 <4096; it can
+update frame without pushing the old frame near capacity. Frame exit always
+sets top to the saved current frame, even when it cannot pop an old frame.
+Natural TH11-derived source for both operations, thread lookup/stop and binary
+subroutine lookup passes full canonical comparison; see
+[SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md). The wider interpreter and nominal class
+layout remain open.

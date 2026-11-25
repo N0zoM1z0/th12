@@ -121,3 +121,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00466B10,OpenMusicDecoderFile,164,exact,100.00,open-music-decoder-file,Cold VC9 /GL full 164-byte PE/MAP/PDB-bound primary contribution; all 5 fields and full replay zero-difference; docs/MUSIC_AUDIO.md.
 0x00466BC0,ConfigureMusicDecoder,130,exact,100.00,configure-music-decoder,Cold VC9 /GL full 130-byte PE/MAP/PDB-bound primary contribution; all 4 fields and full replay zero-difference; docs/MUSIC_AUDIO.md.
 0x00466C90,ResetMusicDecoder,223,exact,100.00,reset-music-decoder,Cold VC9 /GL full 223-byte PE/MAP/PDB-bound primary contribution; all 6 fields and full replay zero-difference; docs/MUSIC_AUDIO.md.
+0x004691B0,FindSecondaryThread,36,exact,100.00,find-secondary-thread,Cold VC9 /GL full 36-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.
+0x004691E0,StopSecondaryThreads,31,exact,100.00,stop-secondary-threads,Cold VC9 /GL full 31-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.
+0x004694F0,FindSecondarySubroutine,126,exact,100.00,find-secondary-subroutine,Cold VC9 /GL full 126-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.
+0x004696C0,BeginSecondaryStackFrame,64,exact,100.00,begin-secondary-stack-frame,Cold VC9 /GL full 64-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.
+0x00469700,EndSecondaryStackFrame,41,exact,100.00,end-secondary-stack-frame,Cold VC9 /GL full 41-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.

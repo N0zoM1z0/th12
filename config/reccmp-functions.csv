@@ -129,3 +129,8 @@ ResetMusicBufferPositions,0x004665C0,function
 OpenMusicDecoderFile,0x00466B10,function
 ConfigureMusicDecoder,0x00466BC0,function
 ResetMusicDecoder,0x00466C90,function
+FindSecondaryThread,0x004691B0,function
+StopSecondaryThreads,0x004691E0,function
+FindSecondarySubroutine,0x004694F0,function
+BeginSecondaryStackFrame,0x004696C0,function
+EndSecondaryStackFrame,0x00469700,function

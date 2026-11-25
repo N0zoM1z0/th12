@@ -16,7 +16,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [stage tweens](docs/STAGE_TWEENS.md), [music/audio](docs/MUSIC_AUDIO.md),
 [text/clock](docs/TEXT_CLOCK.md), [rendering/device](docs/RENDER_DEVICE.md),
 [animation math](docs/ANIMATION_MATH.md), [sound dispatch](docs/SOUND_DISPATCH.md),
-[Pbg sessions/files](docs/PBG_SUPPORT.md)
+[Pbg sessions/files](docs/PBG_SUPPORT.md), [script helpers](docs/SCRIPT_SUPPORT.md)
 and generated [progress](docs/PROGRESS.md).
 Most of the initial inventory and the full reconstructed game build remain open.
 

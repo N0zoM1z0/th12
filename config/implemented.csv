@@ -128,3 +128,8 @@ ResetMusicBufferPositions
 OpenMusicDecoderFile
 ConfigureMusicDecoder
 ResetMusicDecoder
+FindSecondaryThread
+StopSecondaryThreads
+FindSecondarySubroutine
+BeginSecondaryStackFrame
+EndSecondaryStackFrame

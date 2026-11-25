@@ -2794,3 +2794,73 @@ linkages = [
   { offset = 205, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004980A0 },
   { offset = 225, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]
+
+[units.find-secondary-thread]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptSupport.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["probes/secondary-script-support-context.cpp"]
+output_dir = "build/match-linked/SecondaryScriptSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptSupportProbe@24"
+functions = ["FindSecondaryThread"]
+symbol = "?FindSecondaryThread@@YGPAUSecondaryThread@@PAUSecondaryManager@@H@Z"
+target_address = 0x004691B0
+size = 36
+linkages = []
+
+[units.stop-secondary-threads]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptSupport.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["probes/secondary-script-support-context.cpp"]
+output_dir = "build/match-linked/SecondaryScriptSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptSupportProbe@24"
+functions = ["StopSecondaryThreads"]
+symbol = "?StopSecondaryThreads@@YGXPAUSecondaryManager@@@Z"
+target_address = 0x004691E0
+size = 31
+linkages = []
+
+[units.find-secondary-subroutine]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptSupport.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["probes/secondary-script-support-context.cpp"]
+output_dir = "build/match-linked/SecondaryScriptSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptSupportProbe@24"
+functions = ["FindSecondarySubroutine"]
+symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z"
+target_address = 0x004694F0
+size = 126
+linkages = []
+
+[units.begin-secondary-stack-frame]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptSupport.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["probes/secondary-script-support-context.cpp"]
+output_dir = "build/match-linked/SecondaryScriptSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptSupportProbe@24"
+functions = ["BeginSecondaryStackFrame"]
+symbol = "?BeginSecondaryStackFrame@@YGHPAUSecondaryStack@@H@Z"
+target_address = 0x004696C0
+size = 64
+linkages = []
+
+[units.end-secondary-stack-frame]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptSupport.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["probes/secondary-script-support-context.cpp"]
+output_dir = "build/match-linked/SecondaryScriptSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptSupportProbe@24"
+functions = ["EndSecondaryStackFrame"]
+symbol = "?EndSecondaryStackFrame@@YGHPAUSecondaryStack@@@Z"
+target_address = 0x00469700
+size = 41
+linkages = []
