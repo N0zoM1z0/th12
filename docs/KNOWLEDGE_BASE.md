@@ -273,3 +273,28 @@ angle +2C, parent XY translation and parent scales before anchoring/rotation,
 and finishes with the child's summed Z. Precise/fast and explicit-double compiler
 probes do not reproduce native FSINCOS; the canonical graph retains native
 float-rounding points instead of accepting fast mode's shorter candidate.
+
+## Music gap owners and locale reference artifacts
+
+Eleven complete music helpers occupy gaps missed by the initial function
+inventory. Independent read-only span reviews, CFG traversal, adjacent bytes and
+field/IAT/virtual-role evidence establish them without changing the analyzer
+database. They include query/play-state, four fades, decoder memory binding,
+file close, controller forwarding, saved-position storage and device setup.
+The controller vtable at `004A3B24` independently selects the now accepted
+36-byte deleting entry at `00466680`.
+
+One apparent interior reference in device setup is data: `0049F1FC` contains
+ASCII `SVF\0` following the name pointer for `swedish-finland` in the CRT locale
+table. Its integer value happens to be `00465653`, the final immediate byte of
+the zero store at `0046564E`. It is not a second entry. Retain and explain that
+reference instead of treating every analyzer pointer hypothesis as code or
+discarding the whole 66-byte owner. [MUSIC_PLAYBACK.md](MUSIC_PLAYBACK.md) records
+the independent proof and full canonical comparison.
+
+Memory binding returns E_NOTIMPL after updating decoder state. File read reduces
+remaining bytes before calling ReadFile and ignores its BOOL result. The body
+and its two actual callers are now reviewed source, but its 160-byte candidate
+still differs from the 192-byte native owner. Source presence does not close
+that ABI/spill frontier. Equal-size controller construction and first-buffer
+lookup also remain nonexact; their moved field/branch arrangement is retained.

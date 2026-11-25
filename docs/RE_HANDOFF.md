@@ -77,9 +77,10 @@ The dispatcher boundary is repaired to 1292 bytes, including its eight-entry
 inline table at `0045448C..004544AB`; the natural producer is still 1408 bytes.
 The 200-byte effect helper uses the actual 24-byte records but schedules the
 volume test before the pan store and remains nonexact. Full native manifests,
-reviewed source and current compiler context are retained. Prepared load/start,
-stream refill/read/update, constructors and device factories remain uncredited
-graph bodies.
+reviewed source and current compiler context are retained. Prepared load/start
+and device factories remain uncredited graph bodies. Stream refill/read/update
+and constructors now have independent owner/source review; see
+[MUSIC_PLAYBACK.md](MUSIC_PLAYBACK.md).
 
 The text workspace and frame clock are covered in [TEXT_CLOCK.md](TEXT_CLOCK.md).
 The 396-byte text creator includes three internal alignment bytes. Preserve its
@@ -137,6 +138,18 @@ Fast diagnostics remove native float rounds and are not retained canonically.
 Pinned VC9 reports C4163 for `_frnd` as an intrinsic; native FRNDINT lowering
 also remains open.
 
+Playback/decoder review now closes eleven initial inventory gaps with explicit
+read-only spans. Query/play-state, four fade steps, memory binding, file close,
+controller forwarding, position saving, device initialization and the controller
+deleting entry are exact; see [MUSIC_PLAYBACK.md](MUSIC_PLAYBACK.md). Native read
+has only refill/update callers; the playback producer preserves that graph.
+The bigger stream paths and constructors retain specific complete-owner
+frontiers. Controller construction moves its vtable field from native +35 to
+candidate +38; first-buffer lookup has thirteen differences despite equal size.
+The device initializer's apparent interior reference is CRT locale text SVF,
+not an entry; its data proof is retained. Do not promote ambiguous tiny getters
+or overwrite these manual gap owners with an unreviewed inventory refresh.
+
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
@@ -144,7 +157,8 @@ reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
 `.analysis/text-clock/`, `.analysis/render-device/`, `.analysis/animation-math/` and
 `.analysis/sound-dispatch/`, `.analysis/pbg-support/`, `.analysis/script-support/`
-and `.analysis/animation-draw/`, with mode/rotation work in `.analysis/animation-mode/`;
+and `.analysis/animation-draw/`, with mode/rotation work in `.analysis/animation-mode/`
+and playback reviews in `.analysis/music-decoder/`;
 canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 

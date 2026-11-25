@@ -3,8 +3,9 @@
 This group uses TH11's natural VC9 music-source and producer graphs, with TH12
 addresses and an independently recovered manager layout. Boundary, origin,
 source presence and exact status remain separate in the tracking ledgers.
-Only the owners listed below receive mappings; other borrowed graph bodies do
-not receive reconstruction credit.
+This original group covers the owners listed below. Later playback, decoder
+and lifecycle reviews are recorded in [MUSIC_PLAYBACK.md](MUSIC_PLAYBACK.md).
+Other borrowed graph bodies do not receive credit from their mere presence.
 
 | TH12 entry | Extent | Source owner |
 | --- | ---: | --- |
@@ -112,9 +113,11 @@ linked field. Replay binds actual TH12 imports, security cookie/check helper,
 allocation functions, data members, GUID, virtual table and callees. There are
 no assembly owners, fake ABI parameters or target instruction arrays.
 
-`MusicStream.cpp` also retains uncredited TH11 producer-graph bodies, including
-constructors, refill/read/update paths and device factories. Do not promote them
-without separate boundary/binding/source review. The TH12 dispatcher/effect
+The constructors and refill/read/update paths now have independent reviewed
+source mappings and explicit codegen frontiers; the controller deleting entry,
+fades and several decoder/device interfaces pass full comparison. See
+[MUSIC_PLAYBACK.md](MUSIC_PLAYBACK.md). Device factories and ambiguous small
+lookalikes remain uncredited producer bodies. The TH12 dispatcher/effect
 record adaptation, shared controller/event storage, worker and prepared music
 entry paths are covered in [SOUND_DISPATCH.md](SOUND_DISPATCH.md). Ledger status
 determines each new owner's exact credit. The scalar deleting entry's MAP

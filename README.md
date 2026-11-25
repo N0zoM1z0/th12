@@ -14,6 +14,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [linked recovery notes](docs/LINKED_SHARED_CORE.md),
 [animation resources](docs/ANIMATION_RESOURCES.md),
 [stage tweens](docs/STAGE_TWEENS.md), [music/audio](docs/MUSIC_AUDIO.md),
+[playback/decoder](docs/MUSIC_PLAYBACK.md),
 [text/clock](docs/TEXT_CLOCK.md), [rendering/device](docs/RENDER_DEVICE.md),
 [animation math](docs/ANIMATION_MATH.md), [sound dispatch](docs/SOUND_DISPATCH.md),
 [Pbg sessions/files](docs/PBG_SUPPORT.md), [script helpers](docs/SCRIPT_SUPPORT.md),
