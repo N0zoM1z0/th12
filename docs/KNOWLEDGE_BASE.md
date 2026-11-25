@@ -117,3 +117,22 @@ near-unit increment path. The 737-byte fog step currently becomes 794 bytes
 because of addition inlining and aggregate temporary allocation. Both remain
 source-present frontiers. Do not import the TH11 naked timer or force private
 registers with dummy arguments to erase these differences.
+
+## Music buffers and TH12 command layout
+
+The music-stream lifecycle and decoder positioning source transfers through
+small natural VC9 graphs; see [MUSIC_AUDIO.md](MUSIC_AUDIO.md). TH12's sound
+manager at `004CF4E8` places enabled at +10, effects at +20, track records at
++1984, commands at +1FEC and filename slots at +416C. Both the native queue
+entry and manager dispatcher independently support these offsets. The TH11
+manager offsets are unsuitable even though many stream methods transfer exactly.
+
+The manager dispatcher remains open. Its effect path uses 24-byte records
+rooted at `004D0E70` and calls playback helper `004544B0`, rather than directly
+indexing the borrowed pointer array. Its initial body also omits an eight-entry
+inline table at `0045448C..004544AB`; review complete ownership before acceptance.
+The music base virtual table at `004A3B1C` selects deleting entry `00465DC0`,
+which calls the physical destructor `00465F50`, providing an independent
+lifecycle identification. The trace helper at `00466E90` is a one-RET body;
+stream playback, runtime audio comparison and uncredited producer bodies remain
+separate work.

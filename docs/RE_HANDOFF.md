@@ -5,7 +5,7 @@ accepted VC9 normal-COFF and linked `/GL` owners. Read generated [PROGRESS.md](P
 counts and [BORROWED_CORE.md](BORROWED_CORE.md) for scope, target bindings,
 boundary evidence and source-reference provenance. The linked group is covered
 in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md), with stage owners in
-[STAGE_TWEENS.md](STAGE_TWEENS.md).
+[STAGE_TWEENS.md](STAGE_TWEENS.md) and [MUSIC_AUDIO.md](MUSIC_AUDIO.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -58,15 +58,24 @@ Their natural C++ source, complete manifests and diagnostic context are retained
 The native fog call at `004052BB` returns its stack aggregate buffer through EAX;
 recover that real caller/inlining context. TH11 `StageTimerExact.cpp` uses naked
 assembly and must not be copied here. Further audio/rendering leads remain.
-Document load/destruction, the transparent-pixel fixer, byte
-cipher/decompressor and other probe-only bodies still need independent owners
-before receiving source/exact credit.
+The music buffer lifecycle, decoder positioning and queue entry are covered in
+[MUSIC_AUDIO.md](MUSIC_AUDIO.md). TH12 manager fields differ from TH11: enabled
++10, effects +20, records +1984, commands +1FEC, filenames +416C. The open manager
+dispatcher `00453FA0` has an eight-entry inline table at `0045448C..004544AB` and
+uses 24-byte effect records with playback helper `004544B0`; the borrowed
+producer body must be adapted before claiming it. Stream refill/read/update,
+constructors and device factories also remain uncredited graph bodies.
+
+Document load/destruction, the transparent-pixel fixer, byte cipher/decompressor
+and other probe-only bodies still need independent owners before receiving
+source/exact credit.
 
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
-`.analysis/animation/` and `.analysis/stage-tween/`; canonical objects/receipts are in
+`.analysis/animation/`, `.analysis/stage-tween/` and `.analysis/music/`; canonical
+objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

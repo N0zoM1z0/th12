@@ -12,6 +12,7 @@ SetStageTimer,0x004067E0,function
 UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
 SetSecondaryHostFlag03C,0x004124E0,function
+QueueMusicWaveRequest,0x004300D0,function
 InsertPauseContinueScore,0x00431B90,function
 IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
@@ -47,6 +48,7 @@ LaunchPbgChildProcess,0x0044CE90,function
 DeletePbgWinResourceMemoryFile,0x0044CF90,function
 DestroyPbgWinResourceMemoryFile,0x0044CFE0,function
 MainWindowProc,0x0044FE00,function
+EnqueueSoundCommand,0x00454960,function
 CreateAnimationFileTexture,0x0045F880,function
 CreateAnimationEmbeddedTexture,0x0045FA80,function
 CreateAnimationEmptyTexture,0x0045FBA0,function
@@ -77,3 +79,17 @@ NormalizeAngle,0x004646E0,function
 AdvanceStageTimer,0x00464A80,function
 EvaluateStageEasing,0x00464F80,function
 UpdateInputRepeatState,0x00465440,function
+ConfigurePrimarySoundFormat,0x00465690,function
+MusicSoundBaseScalarDeletingDestructor,0x00465DC0,function
+RecreateMusicBuffers,0x00465DE0,function
+MusicSoundBaseDestructor,0x00465F50,function
+RestoreMusicBuffer,0x00466220,function
+SelectAvailableMusicBuffer,0x00466280,function
+SetMusicBufferVolume,0x004663E0,function
+StopMusicStream,0x00466460,function
+PauseMusicStream,0x004664F0,function
+ResumeMusicStream,0x00466570,function
+ResetMusicBufferPositions,0x004665C0,function
+OpenMusicDecoderFile,0x00466B10,function
+ConfigureMusicDecoder,0x00466BC0,function
+ResetMusicDecoder,0x00466C90,function

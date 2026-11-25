@@ -13,7 +13,8 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [the COFF recovery notes](docs/BORROWED_CORE.md),
 [linked recovery notes](docs/LINKED_SHARED_CORE.md),
 [animation resources](docs/ANIMATION_RESOURCES.md),
-[stage tweens](docs/STAGE_TWEENS.md) and generated [progress](docs/PROGRESS.md).
+[stage tweens](docs/STAGE_TWEENS.md), [music/audio](docs/MUSIC_AUDIO.md)
+and generated [progress](docs/PROGRESS.md).
 Most of the initial inventory and the full reconstructed game build remain open.
 
 ## Target

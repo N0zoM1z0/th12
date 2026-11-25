@@ -11,6 +11,7 @@ SetStageTimer
 UpdateReplayInputRepeatState
 SelectMenuItem
 SetSecondaryHostFlag03C
+QueueMusicWaveRequest
 InsertPauseContinueScore
 IsSecondaryDialogueStateFlag2Set
 SumReplayPayloadBytes
@@ -46,6 +47,7 @@ LaunchPbgChildProcess
 DeletePbgWinResourceMemoryFile
 DestroyPbgWinResourceMemoryFile
 MainWindowProc
+EnqueueSoundCommand
 CreateAnimationFileTexture
 CreateAnimationEmbeddedTexture
 CreateAnimationEmptyTexture
@@ -76,3 +78,17 @@ NormalizeAngle
 AdvanceStageTimer
 EvaluateStageEasing
 UpdateInputRepeatState
+ConfigurePrimarySoundFormat
+MusicSoundBaseScalarDeletingDestructor
+RecreateMusicBuffers
+MusicSoundBaseDestructor
+RestoreMusicBuffer
+SelectAvailableMusicBuffer
+SetMusicBufferVolume
+StopMusicStream
+PauseMusicStream
+ResumeMusicStream
+ResetMusicBufferPositions
+OpenMusicDecoderFile
+ConfigureMusicDecoder
+ResetMusicDecoder
