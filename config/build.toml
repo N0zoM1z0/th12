@@ -1,0 +1,26 @@
+schema_version = 1
+target_sha256 = "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628"
+
+[product]
+format = "pe32-i386-windows-gui"
+output = "build/windows-i386/th12.exe"
+status = "skeleton"
+
+[toolchain]
+provider = "msvc90-rtm"
+compiler_version = "15.00.21022.08"
+compiler_identity_state = "observed-candidate"
+compile_profile_state = "unknown"
+link_profile_state = "unknown"
+normal_coff_and_ltcg_inputs_observed = true
+
+[graph]
+translation_unit_partition_state = "unknown"
+link_order_state = "unknown"
+sources = []
+libraries = []
+resources = []
+
+[acceptance]
+whole_build_closed = false
+windows_i386_runtime_validated = false

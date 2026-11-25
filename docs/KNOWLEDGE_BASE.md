@@ -1,0 +1,42 @@
+# TH12 knowledge base
+
+## Original 1.00b identity
+
+The supplied Japanese `th12.exe` is 737,280 bytes, SHA-256
+`d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628`.
+The fixed thcrap database classifies this exact digest as original v1.00b. The
+bundled Chinese `th12c.exe` has SHA-256
+`15aeca37d7d4ec8089c5227b0871caba0b0d908b1c1d23365e6713ea7f0bd403`.
+Both have the same size, so filename/size alone is insufficient.
+
+## Historical compiler candidate
+
+Direct PE parsing gives linker 9.0. Rich build 21022 dominates, with product IDs
+131/132 and 138 present alongside linker/resource/library records. This supports
+VC9 RTM, including normal C/C++ and LTCG compiler inputs, independently of TH10.
+The existing pinned compiler candidate reports 15.00.21022.08. Original flags,
+TU grouping, `/GL` ownership and link order remain unknown.
+
+## Mapping and runtime dependencies
+
+PE32 i386 image base is `0x00400000`; entry is `0x0046E81D`. The four sections
+are `.text`, `.rdata`, `.data`, `.rsrc`, and relocations are stripped. `.text`
+has 617,173 virtual bytes ending at inclusive `0x00497AD4`; use that size for
+mapped-memory attestation rather than the 617,472-byte padded raw section.
+
+Observed imports include DINPUT8, DSOUND, d3d9, **d3dx9_40**, WINMM, KERNEL32,
+USER32, GDI32 and ole32. A runtime baseline needs the original DAT/BGM and the
+appropriate D3DX9 implementation as well as the EXE. Existing Wine supplies the
+runtime candidate; no system DirectX installation is required by this bootstrap.
+
+## Infrastructure transfer
+
+Workflow and acceptance rules follow TH10. The VC9-capable frontends and
+comparators come from the local TH11 implementation, with TH12 names, target
+binding and isolated runtime state. No game function source, address mapping or
+accepted match is transferred. A copied linked-Oracle graph test depended on a
+TH11 source file; the TH12 test uses a temporary synthetic source instead.
+
+The local query operation `list_functions` takes `OFFSET LIMIT FILTER`; pass an
+explicit empty string to list without filtering. The frontend requires a
+completion marker and rejects script exceptions even when Ghidra exits zero.

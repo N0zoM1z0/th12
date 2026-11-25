@@ -1,0 +1,26 @@
+# Operator-supplied original Japanese 1.00b runtime inputs.
+schema_version = 1
+
+[[files]]
+path = "game/th12.exe"
+source = "th12.exe"
+size = 737280
+sha256 = "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628"
+
+[[files]]
+path = "game/th12.dat"
+source = "th12.dat"
+size = 31320247
+sha256 = "dca82df072ba51c4b74c3d41ea1cbdcb91f709ce7cfea23599ee52caa34f2d72"
+
+[[files]]
+path = "game/thbgm.dat"
+source = "thbgm.dat"
+size = 408829544
+sha256 = "052a6f448a99ac829e23e4e724400129bd04a7201667a7447237ed7cd5ad5793"
+
+[[files]]
+path = "game/custom.exe"
+source = "custom.exe"
+size = 90112
+sha256 = "80d404fa2f616e8043744ade0dd9441dda09f4c6be0bd60bb053ac37d4530da5"

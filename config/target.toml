@@ -1,0 +1,151 @@
+[target]
+title = "東方星蓮船 ～ Undefined Fantastic Object"
+version = "1.00b"
+region = "original-japanese"
+filename = "th12.exe"
+size = 737280
+sha256 = "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628"
+sha1 = "7b58affbfc3690ffbcdd2932ec48c52808fbfbd4"
+md5 = "212f187591f4f1fa99eb2845d1b3cf20"
+
+[provenance]
+classification = "original"
+version_database_url = "https://github.com/thpatch/thcrap-tsa/blob/f08b582ce57bce800955dd371fc9a68dbad5b324/base_tsa/versions.js"
+version_database_commit = "f08b582ce57bce800955dd371fc9a68dbad5b324"
+version_database_file_sha256 = "9ac6c0247b9c53129429f9522f66e035a7880d15082f8d519990ac7ed82c14e1"
+evidence = "Pinned thcrap database identifies the exact SHA-256 as th12 v1.00b (original). Copied from the operator-supplied installation; th12c.exe is a separate patched executable."
+
+[pe]
+machine = "i386"
+machine_id = 332
+section_count = 4
+timestamp_unix = 1251344348
+linker_version = "9.0"
+entry_rva = "0x0006E81D"
+entry_point = "0x0046E81D"
+image_base = "0x00400000"
+size_of_image = 888832
+headers_raw_size = 1024
+relocations_stripped = true
+timestamp_utc = "2009-08-27T03:39:08Z"
+text_start = "0x00401000"
+text_end = "0x00497AD4"
+text_virtual_size = 617173
+text_raw_offset = "0x00000400"
+text_raw_size = 617472
+text_sha256 = "6b93b72f7035ba2fe87c4a17edce51e0e3a8b3dca56f3fb7a4cf8fe1a9b58a3c"
+
+[[pe.sections]]
+name = ".text"
+rva = "0x00001000"
+virtual_size = 617173
+raw_offset = "0x00000400"
+raw_size = 617472
+
+[[pe.sections]]
+name = ".rdata"
+rva = "0x00098000"
+virtual_size = 85922
+raw_offset = "0x00097000"
+raw_size = 86016
+
+[[pe.sections]]
+name = ".data"
+rva = "0x000AD000"
+virtual_size = 169056
+raw_offset = "0x000AC000"
+raw_size = 27136
+
+[[pe.sections]]
+name = ".rsrc"
+rva = "0x000D7000"
+virtual_size = 5440
+raw_offset = "0x000B2A00"
+raw_size = 5632
+
+[rich_header]
+checksum = "0xD8D18E67"
+clear_data_size = 128
+dominant_build = 21022
+evidence = "Directly decoded Rich stream; production profiles and translation-unit partition remain unknown."
+
+[[rich_header.records]]
+product_id = 150
+build = 20413
+count = 1
+
+[[rich_header.records]]
+product_id = 132
+build = 21022
+count = 50
+
+[[rich_header.records]]
+product_id = 149
+build = 21022
+count = 45
+
+[[rich_header.records]]
+product_id = 131
+build = 21022
+count = 137
+
+[[rich_header.records]]
+product_id = 109
+build = 50727
+count = 4
+
+[[rich_header.records]]
+product_id = 110
+build = 50727
+count = 1
+
+[[rich_header.records]]
+product_id = 147
+build = 21022
+count = 2
+
+[[rich_header.records]]
+product_id = 123
+build = 50727
+count = 12
+
+[[rich_header.records]]
+product_id = 1
+build = 0
+count = 184
+
+[[rich_header.records]]
+product_id = 93
+build = 4035
+count = 5
+
+[[rich_header.records]]
+product_id = 95
+build = 4035
+count = 2
+
+[[rich_header.records]]
+product_id = 138
+build = 21022
+count = 62
+
+[[rich_header.records]]
+product_id = 148
+build = 21022
+count = 1
+
+[[rich_header.records]]
+product_id = 145
+build = 21022
+count = 1
+
+[toolchain]
+family = "Microsoft Visual C++ 2008 RTM (VC9)"
+compiler_version_candidate = "15.00.21022.08"
+compiler_version_state = "observed-rich-build-and-local-banner"
+linker_version = "9.0"
+rich_build = 21022
+profile_state = "unknown"
+translation_unit_partition_state = "unknown"
+link_order_state = "unknown"
+evidence = "TH12 PE linker 9.0 and dominant Rich build 21022 select the VC9 RTM candidate independently of TH10."

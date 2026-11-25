@@ -1,0 +1,78 @@
+# TH12 reconstruction agent rules
+
+## Current scope
+
+Reconstruct the original Japanese TH12 1.00b executable. Read the current
+[handoff](docs/RE_HANDOFF.md), inspect `git status --short --branch` and preserve
+existing work. Use English for maintained documentation and commit messages.
+
+Prioritize exact reconstruction and useful knowledge. Inspect the relevant
+owner, write natural C/C++, compile early, compare the complete affected extent,
+and retain the finding. Keep changes small and use existing scripts. Ordinary
+notes need diff review, not compiler runs or full CI. Do not delegate to other
+agents unless the user requests it.
+
+## Identity and tools
+
+The canonical private target is ignored, read-only `resources/th12.exe`, SHA-256
+`d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628`.
+Before target-dependent work run `scripts/repo-python scripts/verify-target.py`.
+A patched, translated, Steam or different-version EXE is a different target.
+
+Use `scripts/repo-python` for Python commands; it selects locked Capstone 5.0.6.
+The compiler candidate is VC9 RTM 15.00.21022.08, selected from TH12 PE/Rich
+evidence. Per-unit flags, TU partition and original link order remain unknown.
+Do not transplant TH10's VC7.1 profiles. Check tool declarations/identity with
+`verify-toolchain.py --check`; run `--execute` on setup or compiler/Wine changes.
+
+Use the local `scripts/ghidra.py` frontend for target-attested analysis. No MCP
+server, Factory routing ceremony or receipt refresh is required for ordinary
+notes. Ghidra names, types and function extents are hypotheses. Query and
+post-scripts must preserve the mapped target. Keep custom reviews read-only.
+
+Share immutable tools only. Preserve TH12's own analyzer project, Java state,
+compiler prefix `.tools/wineprefix-msvc900` and game prefix
+`.tools/wineprefix-runtime`. Never inherit another game's prefix. Compiler and
+Ghidra work is serialized at nice 10, one CPU, bounded Java heap. See
+[shared tools](docs/SHARED_TOOLS.md) for recovery.
+
+## Acceptance
+
+Keep boundary review, origin attribution, source presence, exact codegen,
+whole-product closure, runtime semantics and portability separate.
+
+Only a complete, target-bound, cold zero-difference comparison may enter
+`config/matches.csv`. Normal COFF requires every relocation; linked PE requires
+PE/MAP/PDB-bound full ownership and exhaustive decoded linked fields. Keep
+fixed local destinations, calling conventions and required callee bindings.
+Masked diagnostics and matching sizes grant no exact credit. Never copy target
+bytes into source, manufacture returns, add inert padding, force registers with
+fake ABI declarations, or patch target code to obtain a match.
+
+Review both boundaries and origin before accepting an exact unit. Inventory
+refresh may seed unreviewed candidates but must never overwrite maintained
+sources, exact units or reviewed classifications. Use explicit `--unit`
+selectors for affected cold replay; do not replay an entire historical cohort
+merely because functions share a header.
+
+Reconstruct faithful Windows i386 owners first, close the native product next,
+then compare original and reconstructed runtime behavior before portability.
+The LTCG diagnostic anchor harness is not a runnable game.
+
+## Verification and handoff
+
+Source changes need complete affected native comparisons. Comparator changes
+need relevant positive/negative controls and a bounded real smoke. Avoid broad
+simulation, mutation or sanitizer campaigns unless a concrete mismatch needs
+one. For ordinary changes run lightweight `scripts/repo-python scripts/ci.py`
+and `git diff --check`; use `--full` for Oracle infrastructure changes.
+
+Keep useful findings in `docs/KNOWLEDGE_BASE.md`, current priorities and commands
+in `docs/RE_HANDOFF.md`. Generate progress from the ledgers with `progress.py`.
+Do not duplicate counts manually or bind prose hashes to executable acceptance.
+
+Keep scratch under `.analysis/`, outputs under `build/`, tools under `.tools/`,
+and the private project under `ghidra-project/`. Preserve current comparison
+inputs; discard superseded experiments after recording their useful findings.
+Never commit game binaries/data, toolchains, private manuals, databases,
+decompiler output, credentials or private endpoints. Never push unless asked.

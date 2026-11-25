@@ -1,0 +1,5 @@
+schema_version = 1
+target_sha256 = "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628"
+
+# Independently reviewed TH12 units require explicit compiler/link profiles.
+[units]
