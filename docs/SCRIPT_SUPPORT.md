@@ -46,7 +46,8 @@ skipped. Both frame operations are called from `00467170`.
 `SecondaryScriptCore.hpp` checks the reviewed physical offsets at compile time.
 Subsequent [thread and typed-value review](SCRIPT_THREAD_LIFETIME.md) establishes
 the VM/manager allocation extents and the VM's embedded stack, and refines those
-physical views. The program prefix remains partial. No TH11 interpreter virtual
+physical views. Later [SCPT program review](SCRIPT_PROGRAM.md) establishes the
+program's base allocation, file table and virtual lifecycle. No TH11 interpreter virtual
 method placeholders are imported. These stack operations continue to accept
 their own independent stack pointer.
 

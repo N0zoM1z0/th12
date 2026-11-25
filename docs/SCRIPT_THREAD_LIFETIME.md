@@ -40,6 +40,10 @@ Compile-time layout checks accompany the physical views. A plain vtable pointer
 models storage only; this group does not import unreviewed virtual-method bodies,
 constructors or the program's full allocation layout.
 
+The later [SCPT program group](SCRIPT_PROGRAM.md) independently establishes the
+1098h base program allocation and supplies its reviewed constructor, destructor
+and installation source. This does not add a manager constructor or interpreter.
+
 ## Stack value representation
 
 The stack has 4096 payload bytes, signed top at +1000 and frame at +1004.

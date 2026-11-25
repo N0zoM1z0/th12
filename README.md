@@ -23,6 +23,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [Pbg sessions/files](docs/PBG_SUPPORT.md), [script helpers](docs/SCRIPT_SUPPORT.md),
 [thread lifetime and typed stack values](docs/SCRIPT_THREAD_LIFETIME.md),
 [script arguments and references](docs/SCRIPT_VALUES.md),
+[SCPT program installation](docs/SCRIPT_PROGRAM.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

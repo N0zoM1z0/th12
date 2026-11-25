@@ -1,7 +1,7 @@
 #pragma once
 #include <stddef.h>
 
-// Reviewed physical VM/manager extents and a partial program view. Storage
+// Reviewed physical VM/manager/program extents. Storage
 // fields do not establish original nominal classes or virtual implementations.
 struct SecondaryInstruction;
 struct SecondaryManager;
@@ -36,6 +36,8 @@ struct SecondaryThread
 };
 struct SecondaryManager
 {
+    int Initialize(SecondaryProgramView *source, const char *name);
+    int Select(SecondaryProgramView *source, const char *name);
     const void *vtable;
     SecondaryVm *current;
     SecondaryVm main;
@@ -49,10 +51,15 @@ struct SecondarySubroutine
 };
 struct SecondaryProgramView
 {
-    unsigned char unknown000[8];
-    int subroutineCount;
-    unsigned char unknown00c[0x80];
+    SecondaryProgramView();
+    ~SecondaryProgramView();
+    virtual int Install(void *data);
+    virtual int ProcessExtension(void *data);
+    int fileCount, subroutineCount;
+    void *files[32];
     SecondarySubroutine *subroutines;
+    unsigned char unknown090[0x1000];
+    unsigned int unknown1090, unknown1094;
 };
 
 typedef char SecondaryStackTopOffset[(offsetof(SecondaryStack, top) == 0x1000) ? 1 : -1];
@@ -67,6 +74,8 @@ typedef char SecondaryThreadSize[(sizeof(SecondaryThread) == 12) ? 1 : -1];
 typedef char SecondaryManagerThreadOffset[(offsetof(SecondaryManager, threads) == 0x1030) ? 1 : -1];
 typedef char SecondarySubroutineSize[(sizeof(SecondarySubroutine) == 8) ? 1 : -1];
 typedef char SecondaryProgramTableOffset[(offsetof(SecondaryProgramView, subroutines) == 0x8c) ? 1 : -1];
+typedef char SecondaryProgramFilesOffset[(offsetof(SecondaryProgramView, files) == 0x0c) ? 1 : -1];
+typedef char SecondaryProgramSize[(sizeof(SecondaryProgramView) == 0x1098) ? 1 : -1];
 
 SecondaryThread *__stdcall FindSecondaryThread(SecondaryManager *self, int id);
 void __stdcall StopSecondaryThreads(SecondaryManager *self);

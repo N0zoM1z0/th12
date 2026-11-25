@@ -431,3 +431,24 @@ thiscall dispatch; do not import returning-zero virtual bodies from a wider
 borrowed interpreter. The natural stack address member and direct parameter-cell
 access recover native lifetimes. See [SCRIPT_VALUES.md](SCRIPT_VALUES.md) for
 the exact owners, remaining complete-owner frontiers and bounded source examples.
+
+## SCPT ownership and base construction
+
+The full base program at TH12 00411F30 occupies 1098h bytes. Its constructor
+writes the base vptr and tail zeros before memset clears the entire object,
+including that vptr. A derived constructor can restore its own dispatch table;
+do not silently move the native store after the clear. The destructor at
+00411F60 reinstalls the base table and frees only subroutines, not input blobs.
+
+SCPT installation publishes the current file cell before validation and clears
+only that cell on magic/version failure. First-file names keep their supplied
+order. Later names merge using case-sensitive comparison, with new duplicates
+before old equal entries. The shift spans the entire new allocation. File count
+advances before extension dispatch, and the extension return is ignored.
+
+Initialize stores the program and always returns zero; Select retains the old
+manager program and returns the missing-instruction predicate. The derived
+LoadFile owner at 00412450 is virtual slot +8, bound at 0049FC74. A nonvirtual
+declaration produces a different private filename ABI; the correct virtual
+declaration and dynamic resource context recover its complete native body.
+See [SCRIPT_PROGRAM.md](SCRIPT_PROGRAM.md) for proofs, open owners and examples.

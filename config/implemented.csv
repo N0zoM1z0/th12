@@ -14,6 +14,10 @@ SelectMenuItem
 AnimationRandomSignedRange
 ReleaseSecondaryAuxiliaryThreads
 ResetSecondaryMainThread
+DefaultSecondaryProgramExtension
+ConstructSecondaryProgram
+DestroySecondaryProgram
+LoadSecondaryProgramFile
 SetSecondaryHostFlag03C
 QueueMusicWaveRequest
 DisableRuntimeFog
@@ -194,7 +198,10 @@ SecondaryIntDestination
 SecondaryFloatDestination
 FindSecondaryThread
 StopSecondaryThreads
+InstallSecondaryProgram
 FindSecondarySubroutine
+InitializeSecondaryContext
+SelectSecondaryScript
 PushSecondaryValue
 PopSecondaryValue
 BeginSecondaryStackFrame

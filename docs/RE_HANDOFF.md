@@ -151,8 +151,8 @@ Thread lookup/stop, subroutine binary search and stack frame entry/exit are
 accepted through a small independent dynamic producer; see
 [SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md). Lookup includes the manager's root VM,
 while stop skips it. Preserve the stack's separate frame-entry/raw-push capacity
-tests. The partial physical views do not import unreviewed virtual implementations
-or establish the full VM/manager/program allocation layout. The wider script
+tests. Subsequent thread and program groups refine the initial physical views;
+the helpers import no unreviewed virtual implementations. The wider script
 interpreter and full program loading graph remain open.
 
 Auxiliary-thread release, embedded-main reset and typed stack pop now have
@@ -180,6 +180,20 @@ argument remains 146/146 with four pop-cursor operand differences, float argumen
 complete guards. All affected existing script owners passed cold replay; actual
 source/CRT examples cover dispatch, conversions, pointer roles and underflow seeds.
 Private evidence is under `.analysis/script-values/`.
+
+The SCPT installer, base lifecycle, initialization/selection and virtual file-load
+entry now have complete reviewed source; see [SCRIPT_PROGRAM.md](SCRIPT_PROGRAM.md).
+Destruction, default extension, initialization, selection and file loading are
+exact. Base construction clears all 1098h bytes, including its just-written vptr;
+do not repair that native behavior. Destruction frees only the subroutine table.
+Installation retains duplicate names, full-allocation shifts and ignored extension
+results. LoadFile is the derived table's third virtual method, not a private
+nonvirtual entry. Its real resource producer keeps dynamic modes independently.
+The full 513-byte installer and 38-byte constructor retain exhaustive moved-field
+rejections. Four initial inventory gaps are reviewed; adjacent tiny getters remain
+uncredited. Existing affected script owners passed cold replay, with synthetic
+SCPT/CRT examples passing. The derived extension at 00412DD0 and the remaining
+actor/resource lifecycle stay open. Private reports are in `.analysis/script-program/`.
 
 Complete rounded/unrounded geometry, submission, state/cache transitions and
 buffer reset have reviewed TH12 source; see [ANIMATION_DRAWING.md](ANIMATION_DRAWING.md).

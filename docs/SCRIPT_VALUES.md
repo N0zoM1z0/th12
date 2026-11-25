@@ -21,7 +21,7 @@ indeterminate.
 An instruction header occupies sixteen bytes. The reviewed accessors read its
 16-bit reference mask at +8 and four-byte argument cells at +10h + index*4.
 VM +4 selects the current instruction; its embedded stack begins at +8, frame
-is at VM +100C and owner is at VM +1014. Existing partial program/manager views
+is at VM +100C and owner is at VM +1014. Existing program/manager views
 are not replaced with an unreviewed interpreter or production object graph.
 
 An unmarked argument is returned directly. A marked integer argument supplies
