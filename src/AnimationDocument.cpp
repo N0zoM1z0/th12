@@ -1,4 +1,3 @@
-// Borrowed compiler context; no independent TH12 owner claim.
 #include "AnimationDocument.hpp"
 #include "ResourceFile.hpp"
 #include "ErrorLog.hpp"

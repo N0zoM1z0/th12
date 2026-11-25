@@ -61,11 +61,12 @@ struct AnimationDocumentView
     int busy;
     int pendingDestroy;
     unsigned int textureBytes, unknown130;
+    void *extraStorage;
 };
 
 struct AnimationDocumentSlotsView
 {
-    unsigned char unknown000[0x4350c0];
+    unsigned char unknown000[0x4b50c0];
     AnimationDocumentView *files[32];
 };
 
@@ -74,7 +75,7 @@ typedef char AnimationChunkSize[(sizeof(AnimationChunkHeaderView) == 0x40) ? 1 :
 typedef char AnimationDocumentTextureSize[(sizeof(AnimationDocumentTextureView) == 20) ? 1 : -1];
 typedef char AnimationSpriteSize[(sizeof(AnimationSpriteView) == 72) ? 1 : -1];
 typedef char AnimationSpriteScaleOffset[(offsetof(AnimationSpriteView, scaleX) == 0x3c) ? 1 : -1];
-typedef char AnimationDocumentSize[(sizeof(AnimationDocumentView) == 0x134) ? 1 : -1];
+typedef char AnimationDocumentSize[(sizeof(AnimationDocumentView) == 0x138) ? 1 : -1];
 typedef char AnimationDocumentDataOffset[(offsetof(AnimationDocumentView, data) == 0x108) ? 1 : -1];
 typedef char AnimationDocumentBusyOffset[(offsetof(AnimationDocumentView, busy) == 0x124) ? 1 : -1];
 
@@ -108,3 +109,6 @@ AnimationDocumentView *__stdcall AcquireAnimationDocument(int index, const char 
 void __stdcall DestroyAnimationDocument(AnimationDocumentView *file);
 struct AnimationFileView;
 void __stdcall MarkMenuFileAnimations(RenderBatchView *, AnimationFileView *);
+
+void __stdcall FreeAnimationDocumentSlot(RenderBatchView *, unsigned int);
+int __cdecl UpdateAnimationDocumentSlots();

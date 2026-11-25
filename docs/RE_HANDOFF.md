@@ -102,9 +102,15 @@ instruction diffs remain available. The four factor roles are distinguished by
 their real step callers; a byte-similar stage/secondary helper is a different
 physical owner.
 
-Document load/destruction, the transparent-pixel fixer, byte cipher/decompressor
-and other probe-only bodies still need independent owners before receiving
-source/exact credit.
+Document load/destruction, slot free/update and VM invalidation now have
+independent owner/source review; see [ANIMATION_LIFECYCLE.md](ANIMATION_LIFECYCLE.md).
+Destroy/slot-free/slot-update/VM-mark pass complete canonical comparison. Load
+is 450 versus 454 bytes; acquisition is 128 versus 124 after exposing its actual
+RET-only variadic trace callee. Recover real caller/register/loop context rather
+than forcing a private ABI. TH12 allocates 138h-byte documents, frees extra storage
+at +134 and uses renderer slots +4B50C0. Invalidation follows lists +8856B8/+8856C0 and sets VM flag
+10000000h, rather than TH11's 04000000h. The transparent-pixel fixer, byte
+cipher/decompressor and other probe-only bodies still need independent owners.
 
 Pbg session construction/destruction/release, archive size lookup, disk path
 resolution and low-level Open are accepted; see [PBG_SUPPORT.md](PBG_SUPPORT.md).
@@ -158,7 +164,8 @@ reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/text-clock/`, `.analysis/render-device/`, `.analysis/animation-math/` and
 `.analysis/sound-dispatch/`, `.analysis/pbg-support/`, `.analysis/script-support/`
 and `.analysis/animation-draw/`, with mode/rotation work in `.analysis/animation-mode/`
-and playback reviews in `.analysis/music-decoder/`;
+and playback reviews in `.analysis/music-decoder/`, with animation document
+lifecycle evidence in `.analysis/animation-lifecycle/`;
 canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 

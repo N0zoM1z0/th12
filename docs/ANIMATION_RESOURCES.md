@@ -61,10 +61,10 @@ is used to enforce those registers.
 - A texture record is 20 bytes: COM texture, owned source bytes, source length,
   bytes per pixel and flags. A sprite record is 72 bytes and stores texture,
   rectangle, UV, logical dimensions and per-axis scale.
-- The document view is 134h bytes, with chunk data +108, sprite/script/texture
+- The document fields include chunk data +108, sprite/script/texture
   arrays +118/+11C/+120, busy state +124 and accumulated texture bytes +12C.
-  Slot-container and teardown layouts used only in producer probes are not
-  additional recovered game owners.
+  The later [lifecycle review](ANIMATION_LIFECYCLE.md) establishes the 138h
+  allocation, extra owned pointer +134 and TH12 renderer slot table +4B50C0.
 - Names beginning `@R` choose render-target creation; other `@` names choose an
   empty texture. External names use the file path, while `hasData` chooses the
   embedded texture path. The sprite loop queries D3D level-zero dimensions and

@@ -1,5 +1,3 @@
-// Borrowed compiler context; no independent TH12 owner claim.
-#include "AnimationDocument.hpp"
 #include "AnimationDocument.hpp"
 #include <stdlib.h>
 #include <stddef.h>
@@ -13,11 +11,9 @@ typedef char DocumentDestroyScriptOffset[
 typedef char DocumentDestroyTextureOffset[
     (offsetof(AnimationDocumentView, textures) == 0x120) ? 1 : -1];
 typedef char DocumentDestroyTailOffset[
-    (offsetof(AnimationDocumentView, unknown130) == 0x130) ? 1 : -1];
+    (offsetof(AnimationDocumentView, extraStorage) == 0x134) ? 1 : -1];
 
-// Complete original TH11 004549E0..00454AD2 / 243-byte document-owner
-// cleanup. The original register convention is link-time private; keep a
-// natural callable C++ function and the existing physical file layout.
+// Complete TH12 document cleanup; native EDI receiver is selected by LTCG.
 void __stdcall DestroyAnimationDocument(AnimationDocumentView *file)
 {
     if (!file->data)
@@ -57,14 +53,10 @@ void __stdcall DestroyAnimationDocument(AnimationDocumentView *file)
         file->scripts = 0;
     }
 
-    // The current shared view has a DWORD here, but native cleanup
-    // dereferences and frees it as an owned pointer at physical +0x130.
-    void **extraStorage = reinterpret_cast<void **>(
-        reinterpret_cast<unsigned char *>(file) + 0x130);
-    if (*extraStorage)
+    if (file->extraStorage)
     {
-        free(*extraStorage);
-        *extraStorage = 0;
+        free(file->extraStorage);
+        file->extraStorage = 0;
     }
     if (file->data)
     {

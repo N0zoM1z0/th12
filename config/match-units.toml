@@ -1261,7 +1261,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationChunk.cpp"
 inputs = []
-support_sources = ["probes/animation-document-load-support.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "probes/animation-document-load-context.cpp"]
+support_sources = ["src/AnimationDocument.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "probes/animation-document-load-context.cpp"]
 output_dir = "build/match-linked/AnimationChunkSourceRealProducer"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnimationDocumentLoadProbe@12"
@@ -1288,7 +1288,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationChunk.cpp"
 inputs = []
-support_sources = ["probes/animation-document-slots-support.cpp", "probes/animation-document-destructor-support.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+support_sources = ["src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
 output_dir = "build/match-linked/AdvanceAnimationDocument"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AnimationDocumentSlotsProbe@8"
@@ -3547,5 +3547,139 @@ symbol = "?FirstMusicBuffer@@YGPAUSoundBufferView@@PAUMusicControllerView@@@Z"
 target_address = 0x004662F0
 size = 19
 frontier = true
+linkages = [
+]
+
+[units.animation-document-load]
+artifact_kind = "linked-pe"
+symbol = "?BeginLoadAnimationDocument@@YGPAUAnimationDocumentView@@PAURenderBatchView@@PBDH@Z"
+functions = ["BeginLoadAnimationDocument"]
+source = "src/AnimationDocument.cpp"
+inputs = ["src/AnimationDocument.hpp"]
+support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp"]
+target_address = 0x0045FC90
+size = 454
+output_dir = "build/match-linked/AnimationDocumentLoad"
+entry = "AnimationDocumentAcquireProbe@8"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+frontier = true
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 40, type = "DIR32", symbol = "?g_AnimationLoadTraceFormat@@3QBDB", target = 0x004A32B0 },
+  { offset = 49, type = "REL32", symbol = "?TraceAnimationLoad@@YAXZZ", target = 0x004622E0 },
+  { offset = 62, type = "DIR32", symbol = "?g_AnimationSlotError@@3QBDB", target = 0x004A32C4 },
+  { offset = 67, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 72, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x00464300 },
+  { offset = 94, type = "DIR32", symbol = "?g_AnimationPathFormat@@3QBDB", target = 0x004A0F40 },
+  { offset = 100, type = "REL32", symbol = "_sprintf", target = 0x0046CBBB },
+  { offset = 116, type = "REL32", symbol = "?LoadResourceFile@@YAPAEPBDPAIH@Z", target = 0x00463C10 },
+  { offset = 136, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 158, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 285, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 300, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 315, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 338, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 380, type = "REL32", symbol = "?LoadAnimationChunkSource@@YGHPAUAnimationDocumentView@@HPAUAnimationChunkHeaderView@@@Z", target = 0x0045FEE0 },
+  { offset = 404, type = "DIR32", symbol = "?g_AnimationChunkError@@3QBDB", target = 0x004A33B8 },
+  { offset = 409, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 414, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x00464300 },
+  { offset = 441, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]
+
+[units.animation-document-acquire]
+artifact_kind = "linked-pe"
+symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z"
+functions = ["AcquireAnimationDocument"]
+source = "src/AnimationDocument.cpp"
+inputs = ["src/AnimationDocument.hpp"]
+support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp"]
+target_address = 0x0045FE60
+size = 124
+output_dir = "build/match-linked/AnimationDocumentLoad"
+entry = "AnimationDocumentAcquireProbe@8"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+frontier = true
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 17, type = "DIR32", symbol = "?g_AnimationCachedTraceFormat@@3QBDB", target = 0x004A3384 },
+  { offset = 22, type = "REL32", symbol = "?TraceAnimationLoad@@YAXZZ", target = 0x004622E0 },
+  { offset = 43, type = "REL32", symbol = "?BeginLoadAnimationDocument@@YGPAUAnimationDocumentView@@PAURenderBatchView@@PBDH@Z", target = 0x0045FC90 },
+  { offset = 58, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x00498084 },
+  { offset = 82, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 107, type = "DIR32", symbol = "?g_AnimationReadyTraceFormat@@3QBDB", target = 0x004A33A0 },
+  { offset = 112, type = "REL32", symbol = "?TraceAnimationLoad@@YAXZZ", target = 0x004622E0 },
+]
+
+[units.animation-document-destroy]
+artifact_kind = "linked-pe"
+functions = ["DestroyAnimationDocument"]
+symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z"
+source = "src/AnimationDocumentDestructor.cpp"
+inputs = ["src/AnimationDocument.hpp"]
+support_sources = ["src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp"]
+target_address = 0x004604E0
+size = 243
+output_dir = "build/match-linked/AnimationDocumentDestroy"
+entry = "AnimationDocumentDestructorProbe@4"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 26, type = "REL32", symbol = "?MarkMenuFileAnimations@@YGXPAURenderBatchView@@PAUAnimationFileView@@@Z", target = 0x00461BE0 },
+  { offset = 86, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 128, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 153, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 178, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 203, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 228, type = "REL32", symbol = "_free", target = 0x0046C941 },
+]
+
+[units.animation-document-slot-free]
+artifact_kind = "linked-pe"
+functions = ["FreeAnimationDocumentSlot"]
+symbol = "?FreeAnimationDocumentSlot@@YGXPAURenderBatchView@@I@Z"
+source = "src/AnimationDocumentSlots.cpp"
+inputs = ["src/AnimationDocument.hpp"]
+support_sources = ["src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "src/AnimationDocumentMark.cpp"]
+target_address = 0x004604A0
+size = 51
+output_dir = "build/match-linked/AnimationDocumentSlots"
+entry = "AnimationDocumentSlotsProbe@8"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+linkages = [
+  { offset = 18, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004604E0 },
+  { offset = 31, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.animation-document-slot-update]
+artifact_kind = "linked-pe"
+functions = ["UpdateAnimationDocumentSlots"]
+symbol = "?UpdateAnimationDocumentSlots@@YAHXZ"
+source = "src/AnimationDocumentSlots.cpp"
+inputs = ["src/AnimationDocument.hpp"]
+support_sources = ["src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "src/AnimationDocumentMark.cpp"]
+target_address = 0x004603D0
+size = 135
+output_dir = "build/match-linked/AnimationDocumentSlots"
+entry = "AnimationDocumentSlotsProbe@8"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 47, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004604E0 },
+  { offset = 55, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 119, type = "REL32", symbol = "?AdvanceAnimationDocument@@YGPAUAnimationDocumentView@@PAU1@@Z", target = 0x0045FFC0 },
+]
+
+[units.mark-animation-document-vms]
+artifact_kind = "linked-pe"
+functions = ["MarkMenuFileAnimations"]
+symbol = "?MarkMenuFileAnimations@@YGXPAURenderBatchView@@PAUAnimationFileView@@@Z"
+source = "src/AnimationDocumentMark.cpp"
+inputs = ["src/AnimationDocument.hpp"]
+support_sources = ["probes/animation-document-mark-context.cpp"]
+target_address = 0x00461BE0
+size = 78
+output_dir = "build/match-linked/AnimationDocumentMark"
+entry = "AnimationDocumentMarkProbe@8"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 linkages = [
 ]

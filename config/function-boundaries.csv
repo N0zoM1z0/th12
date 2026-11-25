@@ -869,14 +869,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045FA80,0x0045FB9E,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."
 0x0045FBA0,0x0045FBE2,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."
 0x0045FBF0,0x0045FC34,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."
-0x0045FC90,0x0045FE55,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045FE60,0x0045FEDB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0045FC90,0x0045FE55,reviewed,high,th12-animation-lifecycle-boundary-2026-11-25,"Complete owner, adjacent padding, native callers/callees and CFG reviewed. Internal alignment included; no external interior entry. docs/ANIMATION_LIFECYCLE.md."
+0x0045FE60,0x0045FEDB,reviewed,high,th12-animation-lifecycle-boundary-2026-11-25,"Complete owner, adjacent padding, native callers/callees and CFG reviewed. Internal alignment included; no external interior entry. docs/ANIMATION_LIFECYCLE.md."
 0x0045FEE0,0x0045FFBC,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."
 0x0045FFC0,0x00460093,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."
 0x004600A0,0x004603CA,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."
-0x004603D0,0x00460456,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004604A0,0x004604D2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004604E0,0x004605D2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x004603D0,0x00460456,reviewed,high,th12-animation-lifecycle-boundary-2026-11-25,"Complete owner, adjacent padding, native callers/callees and CFG reviewed. Internal alignment included; no external interior entry. docs/ANIMATION_LIFECYCLE.md."
+0x004604A0,0x004604D2,reviewed,high,th12-animation-lifecycle-boundary-2026-11-25,"Complete owner, adjacent padding, native callers/callees and CFG reviewed. Internal alignment included; no external interior entry. docs/ANIMATION_LIFECYCLE.md."
+0x004604E0,0x004605D2,reviewed,high,th12-animation-lifecycle-boundary-2026-11-25,"Complete owner, adjacent padding, native callers/callees and CFG reviewed. Internal alignment included; no external interior entry. docs/ANIMATION_LIFECYCLE.md."
 0x00460610,0x004606A4,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."
 0x004606B0,0x0046075B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00460760,0x004607FC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -899,7 +899,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00461970,0x004619D5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004619E0,0x00461A60,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00461A70,0x00461AB1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00461BE0,0x00461C2D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00461BE0,0x00461C2D,reviewed,high,th12-animation-lifecycle-boundary-2026-11-25,"Complete owner, adjacent padding, native callers/callees and CFG reviewed. Internal alignment included; no external interior entry. docs/ANIMATION_LIFECYCLE.md."
 0x00461C50,0x00461C64,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00461D40,0x00461D7F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00461D80,0x00461DBF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

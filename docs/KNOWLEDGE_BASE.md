@@ -298,3 +298,21 @@ and its two actual callers are now reviewed source, but its 160-byte candidate
 still differs from the 192-byte native owner. Source presence does not close
 that ABI/spill frontier. Equal-size controller construction and first-buffer
 lookup also remain nonexact; their moved field/branch arrangement is retained.
+
+## TH12 animation document lifecycle differences
+
+The loader at `0045FC90` allocates and clears 138h bytes. The destructor at
+`004604E0` frees and clears an extra pointer at +134, leaving +130 unclassified.
+The 32-slot table is renderer +4B50C0, not the inherited TH11 +4350C0. Fields
+used by previously reviewed chunk/sprite/texture owners keep their offsets.
+
+Invalidation at `00461BE0` traverses lists +8856B8/+8856C0, compares VM file +3F8
+and ORs 10000000h into flags +47C. The TH11 source's 04000000h is not applicable.
+The historical MarkMenuFileAnimations reconstruction label does not limit the
+operation to menus. Native callers also include document and scene teardown.
+
+The slot updater at `004603D0` retains an unchecked slot reload after clearing a
+pending-destruction slot. Treat the matching compile graph as compiler evidence,
+not proof that this path is safe to execute or that the full game is linked.
+Full boundaries include loading's three alignment bytes and six each in cache
+acquisition and destruction. See [ANIMATION_LIFECYCLE.md](ANIMATION_LIFECYCLE.md).

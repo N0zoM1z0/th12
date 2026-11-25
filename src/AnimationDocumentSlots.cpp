@@ -1,5 +1,3 @@
-// Borrowed compiler context; no independent TH12 owner claim.
-#include "AnimationDocument.hpp"
 #include "AnimationDocument.hpp"
 #include <stddef.h>
 #include <new>
@@ -8,13 +6,13 @@
 // the renderer. The names are reconstruction labels, not claimed original
 // C++ identifiers.
 typedef char DocumentSlotsOffsetCheck[
-    (offsetof(AnimationDocumentSlotsView, files) == 0x4350c0) ? 1 : -1];
+    (offsetof(AnimationDocumentSlotsView, files) == 0x4b50c0) ? 1 : -1];
 typedef char DocumentPendingDestroyOffsetCheck[
     (offsetof(AnimationDocumentView, pendingDestroy) == 0x128) ? 1 : -1];
 typedef char DocumentBusyOffsetCheck[
     (offsetof(AnimationDocumentView, busy) == 0x124) ? 1 : -1];
 
-// TH11 004549A0..004549D2 (51 bytes): the caller supplies the renderer
+// TH12 004604A0..004604D2: the caller supplies the renderer
 // and a bounded slot. The original private /GL argument ABI uses EBX/ESI.
 void __stdcall FreeAnimationDocumentSlot(RenderBatchView *renderer,
                                          unsigned int index)
@@ -33,8 +31,8 @@ void __stdcall FreeAnimationDocumentSlot(RenderBatchView *renderer,
     }
 }
 
-// TH11 004548D0..00454956 (135 bytes): process pending animation load
-// completion/teardown. The original has one caller at 00429067.
+// TH12 004603D0..00460456: process pending load completion/teardown.
+// The native frame update calls this owner at 0042F037.
 int __cdecl UpdateAnimationDocumentSlots()
 {
     // Preserve the renderer base separately. Native VC9 saves this pointer
