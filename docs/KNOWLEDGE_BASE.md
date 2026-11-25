@@ -541,3 +541,19 @@ allocations only; scalar deletion conditionally owns the receiver itself.
 An inline header definition allows the actual factory TU to emit the native
 47-byte base and 71-byte scalar bodies with primary-source ownership. See
 [MANAGER_LIFETIME.md](MANAGER_LIFETIME.md) for full comparisons and runtime scope.
+
+## Animation binding lookup and position propagation
+
+The 79-byte lookup at 00461920 rejects zero ID before renderer access, then
+searches lists +8856B8/+8856C0 in order with first-match precedence. Clear and
+validate wrappers erase missing IDs; they do not allocate replacements.
+Release marking sets VM flag +47C bit 10000000h and, only when marker +18 is
+null, marks each direct related payload. It neither recurses nor frees a VM.
+
+TH12's two copy bodies at 00461AC0/00461B00 and converted position bodies at
+00461B40/00461B90 write only vector +430. TH11's related-node position copying
+is absent from these complete owners. The copies remain separate identities
+with no invented naming distinction. A pointer getter returns the actual +430
+cell or null, without lifetime ownership. See
+[ANIMATION_BINDINGS.md](ANIMATION_BINDINGS.md) for strict whole-owner comparison
+and fixture cases that would reject the obsolete propagation behavior.

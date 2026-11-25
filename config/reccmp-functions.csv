@@ -46,6 +46,7 @@ DeleteSecondaryMaster,0x00413170,function
 UpdateSecondaryMasterActors,0x00413190,function
 SecondaryMasterUpdateCallback,0x00413210,function
 SecondaryMasterDrawCallback,0x00413220,function
+ValidateSecondaryAnimationId,0x0041C890,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function
 ApplyCamera,0x00430910,function
@@ -156,7 +157,15 @@ UpdateAnimationDocumentSlots,0x004603D0,function
 FreeAnimationDocumentSlot,0x004604A0,function
 DestroyAnimationDocument,0x004604E0,function
 StoreAnimationSprite,0x00460610,function
+FindAnimationVmById,0x00461920,function
+ReleaseSecondaryAnimation,0x00461A70,function
+CopyAnimationVmOffsetA,0x00461AC0,function
+CopyAnimationVmOffsetB,0x00461B00,function
+PositionSecondaryAnimation,0x00461B40,function
+PositionSecondaryAnimationVm,0x00461B90,function
+GetAnimationVmOffset,0x00461BC0,function
 MarkMenuFileAnimations,0x00461BE0,function
+ClearMissingAnimationId,0x00461C50,function
 AddToUpdateChain,0x00462380,function
 AddToDrawChain,0x00462420,function
 UnregisterChainElement,0x00462890,function

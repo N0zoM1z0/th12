@@ -45,6 +45,7 @@ DeleteSecondaryMaster
 UpdateSecondaryMasterActors
 SecondaryMasterUpdateCallback
 SecondaryMasterDrawCallback
+ValidateSecondaryAnimationId
 QueueMusicWaveRequest
 DisableRuntimeFog
 ApplyCamera
@@ -155,7 +156,15 @@ UpdateAnimationDocumentSlots
 FreeAnimationDocumentSlot
 DestroyAnimationDocument
 StoreAnimationSprite
+FindAnimationVmById
+ReleaseSecondaryAnimation
+CopyAnimationVmOffsetA
+CopyAnimationVmOffsetB
+PositionSecondaryAnimation
+PositionSecondaryAnimationVm
+GetAnimationVmOffset
 MarkMenuFileAnimations
+ClearMissingAnimationId
 AddToUpdateChain
 AddToDrawChain
 UnregisterChainElement

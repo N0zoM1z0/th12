@@ -295,7 +295,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041C5E0,0x0041C5F6,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0041C6A0,0x0041C754,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0041C780,0x0041C7DC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0041C890,0x0041C8AD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0041C890,0x0041C8AD,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ANIMATION_BINDINGS.md."
 0x0041C9D0,0x0041C9ED,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0041CA10,0x0041CA65,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0041CA70,0x0041CACE,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -912,12 +912,17 @@ address,span_end,state,confidence,evidence_id,notes
 0x004615A0,0x00461710,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00461720,0x00461839,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00461840,0x00461917,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00461920,0x0046196E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00461920,0x0046196E,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ANIMATION_BINDINGS.md."
 0x00461970,0x004619D5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004619E0,0x00461A60,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00461A70,0x00461AB1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00461A70,0x00461AB1,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ANIMATION_BINDINGS.md."
+0x00461AC0,0x00461AF0,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. Initial inventory gap; read-only explicit span, physical VM offset access and complete owner behavior reviewed. docs/ANIMATION_BINDINGS.md."
+0x00461B00,0x00461B30,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. Initial inventory gap; read-only explicit span, physical VM offset access and complete owner behavior reviewed. docs/ANIMATION_BINDINGS.md."
+0x00461B40,0x00461B82,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. Initial inventory gap; read-only explicit span, physical VM offset access and complete owner behavior reviewed. docs/ANIMATION_BINDINGS.md."
+0x00461B90,0x00461BBC,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. Initial inventory gap; read-only explicit span, physical VM offset access and complete owner behavior reviewed. docs/ANIMATION_BINDINGS.md."
+0x00461BC0,0x00461BDA,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. Initial inventory gap; read-only explicit span, physical VM offset access and complete owner behavior reviewed. docs/ANIMATION_BINDINGS.md."
 0x00461BE0,0x00461C2D,reviewed,high,th12-animation-lifecycle-boundary-2026-11-25,"Complete owner, adjacent padding, native callers/callees and CFG reviewed. Internal alignment included; no external interior entry. docs/ANIMATION_LIFECYCLE.md."
-0x00461C50,0x00461C64,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00461C50,0x00461C64,reviewed,high,th12-animation-bindings-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ANIMATION_BINDINGS.md."
 0x00461D40,0x00461D7F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00461D80,0x00461DBF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00461DD0,0x00461DFC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

@@ -1,0 +1,105 @@
+# Animation VM lookup, release marking and offset access
+
+Nine complete TH12 owners now have natural source, borrowing TH11's lookup and
+binding patterns after independent native review. Names describe observed
+operations. Original nominal VM classes, the distinction between two copy entry
+names, authorship and production TU partition remain unknown.
+
+| TH12 entry | Complete bytes | Operation |
+| --- | ---: | --- |
+| `0041C890` | 30 | ValidateSecondaryAnimationId |
+| `00461920` | 79 | FindAnimationVmById |
+| `00461A70` | 66 | ReleaseSecondaryAnimation |
+| `00461AC0` | 49 | CopyAnimationVmOffsetA |
+| `00461B00` | 49 | CopyAnimationVmOffsetB |
+| `00461B40` | 67 | PositionSecondaryAnimation |
+| `00461B90` | 45 | PositionSecondaryAnimationVm |
+| `00461BC0` | 27 | GetAnimationVmOffset |
+| `00461C50` | 21 | ClearMissingAnimationId |
+
+Final cold comparison passes all nine complete owners, totaling 433 bytes,
+and the frozen-source runtime examples pass with the real CRT.
+
+Five offset-related entries were missing from the initial inventory. Read-only
+explicit spans decode every byte, review neighboring returns/padding and find
+no external interior entry or overlapping database owner. They have no recorded
+incoming references in the current database; their source describes the complete
+physical operations, not an inferred higher-level caller identity. The four
+existing owners also have complete CFG/reference/boundary review. Separate
+source-presence and indeterminate-origin records retain that distinction.
+
+## Lookup and partial views
+
+Find takes a renderer and a four-byte by-value AnimationVmId. Zero returns null
+before accessing renderer. Otherwise it walks renderer lists +8856B8 and
++8856C0 in that order, following node.vm at +0 and node.next at +4. It compares
+the VM ID at +0 and returns the first match. Nodes have nonnull payloads as in
+native; no null-payload or cycle policy is added. A miss returns null.
+
+This establishes the same renderer lists already reviewed for document
+invalidation. The independent VM prefix also binds related +14, marker +18,
+offset vector +430 and flags +47C. Offset +430 agrees with the separate drawing
+view's offset member. These partial views establish neither the full VM
+allocation nor ownership of the renderer, nodes or relationships.
+
+ClearMissingAnimationId returns the found pointer and clears its input cell
+only on a miss. ValidateSecondaryAnimationId has the same cell behavior and
+returns integer zero/one. Neither creates a replacement ID or VM.
+
+## Release marking and the TH12 position change
+
+Release looks up its ID and ORs **10000000h** into VM flags +47C, preserving all
+other bits. When marker +18 is null, it also marks each direct related-node
+payload. A nonnull marker suppresses that propagation, but not the root mark.
+It does not recursively visit grandchildren, unlink nodes or free a VM. TH11's
+04000000h flag is not copied.
+
+Both copy entries look up an ID and copy three scalar components to VM +430.
+They remain separate native identities; no alias or invented mode distinction
+merges them. The by-ID position operation instead evaluates x+32.0+192.0,
+y+16.0 and unchanged z, storing floats in that same vector. The direct-VM
+operation performs the same conversion without lookup or an added null guard.
+
+Unlike TH11's corresponding position helpers, **none of these TH12 position
+owners walks related nodes**. Parent-marker state does not add such behavior.
+Failed by-ID lookup returns before reading the supplied position pointer.
+GetAnimationVmOffset uses its supplied renderer, returns the actual mutable
++430 address on a hit, and returns null on a miss. It does not copy the vector
+or extend the VM lifetime.
+
+## Producer and complete comparisons
+
+The small dynamic producer takes independent renderer, ID cell, VM and position
+inputs and uses the actual lookup source. The compiler naturally exposes the
+native EDX renderer/stack-ID lookup convention, ESI ID-cell clear/validate
+conventions, ESI position/stack-ID wrappers and ECX VM/EAX position direct body.
+All declarations remain ordinary stdcall functions with their real inputs.
+
+Canonical acceptance requires the cold pinned VC9 /GL PE/MAP/PDB primary-source
+contribution for each complete owner, current source/header/tool/producer
+receipts and exhaustive linked fields. This includes the real renderer cell,
+lookup calls and every double constant. Same-size bodies, identical copies and
+masked diagnostics do not grant credit. No Oracle implementation changed and
+no prior maintained source/header was edited for this group.
+
+Native reviews, the five explicit gaps and complete candidate reports are
+private under `.analysis/animation-bindings/`. The diagnostic address-anchor
+images are never executed, and per-unit acceptance does not close the full
+renderer allocation, VM interpreter, native product or original TU partition.
+
+## Bounded source examples
+
+```bash
+scripts/repo-python scripts/test-animation-bindings.py
+```
+
+The actual lookup, binding and position sources link with VC9 i386 and the real
+CRT. Explicit list/VM storage fixtures cover zero ID without a renderer read,
+first-list precedence for duplicate IDs, second-list hits, high-bit IDs,
+miss clearing and integer validation results. Marking cases preserve other
+flag bits, distinguish marker suppression from root marking and verify no
+grandchild traversal. Position cases exercise both native copy entries, the
+converted/direct paths, mutable getter identity, unchanged related vectors and
+misses with an unread position pointer. No original game data or interpreter
+implementation is supplied. Full gameplay/runtime equivalence and portability
+remain open.

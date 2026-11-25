@@ -4792,3 +4792,157 @@ linkages = [
   { offset = 22, type = "DIR32", symbol = "??_7SecondaryManager@@6B@", target = 0x0049FC34 },
   { offset = 54, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x004694F0 },
 ]
+
+[units.find-animation-vm-by-id]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmLookup.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmBindingOps.cpp", "src/AnimationVmPosition.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["FindAnimationVmById"]
+symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z"
+target_address = 0x00461920
+size = 79
+linkages = [
+]
+
+[units.clear-missing-animation-id]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmBindingOps.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmBindingOps"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["ClearMissingAnimationId"]
+symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z"
+target_address = 0x00461C50
+size = 21
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]
+
+[units.validate-secondary-animation-id]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmBindingOps.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmBindingOps"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["ValidateSecondaryAnimationId"]
+symbol = "?ValidateSecondaryAnimationId@@YGHPAI@Z"
+target_address = 0x0041C890
+size = 30
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]
+
+[units.release-secondary-animation]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmBindingOps.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmBindingOps"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["ReleaseSecondaryAnimation"]
+symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z"
+target_address = 0x00461A70
+size = 66
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 12, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]
+
+[units.copy-animation-vm-offset-a]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPosition.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["CopyAnimationVmOffsetA"]
+symbol = "?CopyAnimationVmOffsetA@@YGXUAnimationVmId@@PBUCameraVector@@@Z"
+target_address = 0x00461AC0
+size = 49
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 12, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]
+
+[units.copy-animation-vm-offset-b]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPosition.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["CopyAnimationVmOffsetB"]
+symbol = "?CopyAnimationVmOffsetB@@YGXUAnimationVmId@@PBUCameraVector@@@Z"
+target_address = 0x00461B00
+size = 49
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 12, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]
+
+[units.position-secondary-animation]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPosition.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["PositionSecondaryAnimation"]
+symbol = "?PositionSecondaryAnimation@@YGXUAnimationVmId@@PBUCameraVector@@@Z"
+target_address = 0x00461B40
+size = 67
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 12, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+  { offset = 24, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 30, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 45, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+]
+
+[units.position-secondary-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPosition.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["PositionSecondaryAnimationVm"]
+symbol = "?PositionSecondaryAnimationVm@@YGXPAUAnimationVmView@@PBUCameraVector@@@Z"
+target_address = 0x00461B90
+size = 45
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 10, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 25, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+]
+
+[units.get-animation-vm-offset]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPosition.cpp"
+inputs = ["src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "probes/animation-vm-bindings-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmBindingsProbe@20"
+functions = ["GetAnimationVmOffset"]
+symbol = "?GetAnimationVmOffset@@YGPAUCameraVector@@PAURenderBatchView@@UAnimationVmId@@@Z"
+target_address = 0x00461BC0
+size = 27
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]

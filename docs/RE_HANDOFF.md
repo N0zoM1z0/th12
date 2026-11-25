@@ -305,6 +305,18 @@ unresolved runtime precondition. Do not add reset/zero-fill/allocation guards to
 make the native factory appear safe. The runtime examples exercise initialized
 lifetime and default virtual calls, and do not run that unresolved factory path.
 
+Animation VM lookup, missing-ID clear/validation, release marking, two separate
+copy entries, converted/direct position writes and the mutable offset getter
+now have independently reviewed source; see
+[ANIMATION_BINDINGS.md](ANIMATION_BINDINGS.md). Five explicit missing entries
+were reviewed without database mutation. Preserve renderer-list precedence,
+the zero-ID early return, flags +47C bit 10000000h and marker-controlled direct
+related-node marking. TH12's position owners write only VM +430; the borrowed
+TH11 related-position propagation is absent. Event notification at 00461970
+and notification-plus-update at 004619E0 remain open: TH12 invokes an optional
+callback at VM +494 before writing its event at +3C4, unlike the simple TH11
+signal helper. Do not import that obsolete body unchanged.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves
