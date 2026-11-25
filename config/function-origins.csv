@@ -208,7 +208,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00411F10,unknown,ScriptSupport,indeterminate,unknown,th12-script-program-origin-2026-11-25
 0x00411F30,unknown,ScriptSupport,indeterminate,unknown,th12-script-program-origin-2026-11-25
 0x00411F60,unknown,ScriptSupport,indeterminate,unknown,th12-script-program-origin-2026-11-25
-0x00412050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00411FD0,unknown,SecondaryCounter,indeterminate,unknown,th12-secondary-counter-origin-2026-11-25
+0x00411FE0,unknown,SecondaryCounter,indeterminate,unknown,th12-secondary-counter-origin-2026-11-25
+0x00412050,unknown,SecondaryCounter,indeterminate,unknown,th12-secondary-counter-origin-2026-11-25
+0x00412090,unknown,SecondaryCounter,indeterminate,unknown,th12-secondary-counter-origin-2026-11-25
+0x004120A0,unknown,SecondaryCounter,indeterminate,unknown,th12-secondary-counter-origin-2026-11-25
 0x00412100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004123A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

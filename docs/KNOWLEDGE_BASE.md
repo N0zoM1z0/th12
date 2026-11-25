@@ -508,3 +508,19 @@ at +26FB and the complete 102-byte owner. The whole-word-mask form produced
 the original nominal declaration. The update/draw callback addresses come from
 actual host registration, distinguishing the draw callback from a nearby
 identical six-byte function. See [MASTER_SCHEDULING.md](MASTER_SCHEDULING.md).
+
+## Integer counter arithmetic and partial reset
+
+The complete 61-byte counter subtraction at 00412050 is shared with TH11.
+Flag +14 bit zero selects wrapped decrement of scaled +C, followed by signed
+truncation of `(scaled - wrap32(7*baseline))/7` and wrapped baseline addition.
+With that bit clear it subtracts directly from value +0. Input-low-bit flag
+replacement is not boolean truthiness, and no clamping policy is present.
+
+The adjacent 004120A0 reset clears only flag bit one and values +0/+4/+8,
+preserving scaled +C and baseline +10. Source assignment order is observable
+in complete codegen: chained assignment reverses stores and fails despite the
+same extent, while three individual assignments match all fifteen bytes.
+The complete counter view remains a prefix, not an enclosing allocation claim.
+See [SECONDARY_COUNTER.md](SECONDARY_COUNTER.md) for exact producers and bounded
+signed-limit/negative-remainder examples.

@@ -19,6 +19,11 @@ ResetSecondaryMainThread,0x00411E40,function
 DefaultSecondaryProgramExtension,0x00411F10,function
 ConstructSecondaryProgram,0x00411F30,function
 DestroySecondaryProgram,0x00411F60,function
+SetSecondaryCounterScaled,0x00411FD0,function
+SetSecondaryCounterFlag,0x00411FE0,function
+SubtractSecondaryCounter,0x00412050,function
+IsSecondaryCounterPositive,0x00412090,function
+ResetSecondaryCounterValues,0x004120A0,function
 LoadSecondaryProgramFile,0x00412450,function
 StoreSecondaryHostSlot040,0x004124B0,function
 ReadSecondaryHost068,0x004124C0,function

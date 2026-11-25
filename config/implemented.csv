@@ -18,6 +18,11 @@ ResetSecondaryMainThread
 DefaultSecondaryProgramExtension
 ConstructSecondaryProgram
 DestroySecondaryProgram
+SetSecondaryCounterScaled
+SetSecondaryCounterFlag
+SubtractSecondaryCounter
+IsSecondaryCounterPositive
+ResetSecondaryCounterValues
 LoadSecondaryProgramFile
 StoreSecondaryHostSlot040
 ReadSecondaryHost068

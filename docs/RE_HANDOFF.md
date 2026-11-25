@@ -285,6 +285,16 @@ differs from public fastcall. Five reviewed missing entries were added without
 changing the private Ghidra database. Source examples cover callback mutation
 and actual timer advancement; full actor implementations remain open.
 
+The secondary integer counter arithmetic, scaling/flag setters and adjacent
+positive/reset prefix helpers now pass complete canonical comparison; see
+[SECONDARY_COUNTER.md](SECONDARY_COUNTER.md). Four missing small entries were
+reviewed without database mutation. Preserve modulo-2^32 intermediates,
+signed division by seven toward zero, input-low-bit replacement and reset's
+ordered +0/+4/+8 stores. Reset clears only flag bit one and preserves +C/+10;
+do not substitute full initialization. The source examples cover signed limits
+and negative remainders. Original enclosing classes and actor integration remain
+open; neighboring generic accessors have not been classified by proximity.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

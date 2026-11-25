@@ -4604,3 +4604,71 @@ linkages = [
   { offset = 37, type = "REL32", symbol = "?UpdateSecondaryActorState@@YGHPAUSecondaryActorStateView@@@Z", target = 0x00413840 },
   { offset = 89, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
 ]
+
+[units.subtract-secondary-counter]
+artifact_kind = "linked-pe"
+source = "src/SecondaryCounter.cpp"
+inputs = ["src/SecondaryCounter.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["SubtractSecondaryCounter"]
+symbol = "?Subtract@SecondaryCounterView@@QAEHH@Z"
+target_address = 0x00412050
+size = 61
+support_sources = ["probes/secondary-counter-context.cpp"]
+output_dir = "build/match-linked/SecondaryCounter"
+entry = "SecondaryCounterProbe@12"
+linkages = []
+
+[units.set-secondary-counter-scaled]
+artifact_kind = "linked-pe"
+source = "src/SecondaryCounter.cpp"
+inputs = ["src/SecondaryCounter.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["SetSecondaryCounterScaled"]
+symbol = "?SetScaled@SecondaryCounterView@@QAEXH@Z"
+target_address = 0x00411FD0
+size = 13
+support_sources = ["probes/secondary-counter-context.cpp"]
+output_dir = "build/match-linked/SecondaryCounter"
+entry = "SecondaryCounterProbe@12"
+linkages = []
+
+[units.set-secondary-counter-flag]
+artifact_kind = "linked-pe"
+source = "src/SecondaryCounter.cpp"
+inputs = ["src/SecondaryCounter.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["SetSecondaryCounterFlag"]
+symbol = "?SetFlag@SecondaryCounterView@@QAEXI@Z"
+target_address = 0x00411FE0
+size = 16
+support_sources = ["probes/secondary-counter-context.cpp"]
+output_dir = "build/match-linked/SecondaryCounter"
+entry = "SecondaryCounterProbe@12"
+linkages = []
+
+[units.is-secondary-counter-positive]
+artifact_kind = "coff"
+source = "src/SecondaryCounter.cpp"
+inputs = ["src/SecondaryCounter.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["IsSecondaryCounterPositive"]
+symbol = "?IsPositive@SecondaryCounterView@@QAEHXZ"
+target_address = 0x00412090
+size = 8
+object = "build/match/SecondaryCounter.obj"
+relocations = []
+
+[units.reset-secondary-counter-values]
+artifact_kind = "linked-pe"
+source = "src/SecondaryCounter.cpp"
+inputs = ["src/SecondaryCounter.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["ResetSecondaryCounterValues"]
+symbol = "?ResetValues@SecondaryCounterView@@QAEXXZ"
+target_address = 0x004120A0
+size = 15
+support_sources = ["probes/secondary-counter-context.cpp"]
+output_dir = "build/match-linked/SecondaryCounter"
+entry = "SecondaryCounterProbe@12"
+linkages = []
