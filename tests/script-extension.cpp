@@ -43,7 +43,7 @@ int __fastcall SecondaryMasterDrawCallback(void *) { assert(false); return 0; }
 
 struct MasterStorage
 {
-    unsigned int words[0x68 / 4];
+    unsigned int words[0x7c / 4];
     SecondaryMasterView *View() { return reinterpret_cast<SecondaryMasterView *>(words); }
     AnimationDocumentView *Document(int index)
     { return *reinterpret_cast<AnimationDocumentView **>(Bytes() + 0x44 + 4 * index); }

@@ -9,6 +9,7 @@ AddStageFog
 PackStageFog
 SetStageTimer
 AnimationRandomRange
+PrepareSecondaryMasterDestruction
 UpdateReplayInputRepeatState
 SelectMenuItem
 AnimationRandomSignedRange
@@ -23,6 +24,9 @@ InitializeSecondaryHost
 ConstructSecondaryDerivedProgram
 ProcessSecondaryProgramExtension
 PauseSecondaryMasterChains
+DestroySecondaryMaster
+CreateSecondaryMaster
+DeleteSecondaryMaster
 QueueMusicWaveRequest
 DisableRuntimeFog
 ApplyCamera

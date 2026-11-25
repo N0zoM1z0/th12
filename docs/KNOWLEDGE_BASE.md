@@ -473,3 +473,23 @@ The global master is the same 004B43DC cell already used by the flag accessor.
 No fixed document-array capacity or complete master allocation follows from
 these accesses. See [SCRIPT_EXTENSION.md](SCRIPT_EXTENSION.md) for exact owners,
 the remaining one-byte private-callee mismatch and bounded source examples.
+
+## Master lifetime: 7Ch construction and unconditional slot release
+
+TH12's factory allocates 7Ch, extending TH11's 78h extent by an unknown final
+word. Actual typed construction preserves timer-flag clearing before the full
+memset, state flags OR 2 and publication before initialization. A raw allocation
+rewrite has a different result/register lifetime; no dummy arguments or returns
+are needed when the real construction is modeled.
+
+Precleanup compares both VM lists against renderer slots 8..11, including null
+slots, and uses TH12's 10000000h VM bit. It saves each actor node's next before
+virtual deleting-destructor dispatch at +14h. The actor may unlink/free embedded
+node storage; the helper adds no independent node deletion or list reset.
+
+The parent frees all 32 program file cells and the program, then always destroys
+slots 8..11. TH11's stage-flag guard is absent. It reloads program per file cell
+and the live document slot after document destruction. Destroy clears the global
+but does not free its own receiver; singleton/factory wrappers deallocate their
+captured pointer afterward. See [MASTER_LIFETIME.md](MASTER_LIFETIME.md) for full
+extents, remaining compiler frontiers and bounded source examples.

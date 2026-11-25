@@ -60,13 +60,10 @@ int __stdcall InitializeSecondaryHost(SecondaryMasterView *self, const char *fil
 {
     self->actorFile = g_SecondaryActorFiles->file;
     SecondaryProgramWithExtensions *program = new SecondaryProgramWithExtensions;
-    *reinterpret_cast<SecondaryProgramWithExtensions **>(
-        reinterpret_cast<unsigned char *>(self) + 0x64) = program;
+    self->program = program;
     program->LoadFile(filename);
     self->updateChain = CreateMasterChainElement(self, SecondaryMasterUpdateCallback, 18, true);
     self->drawChain = CreateMasterChainElement(self, SecondaryMasterDrawCallback, 21, false);
-    StageTimerView *time = reinterpret_cast<StageTimerView *>(
-        reinterpret_cast<unsigned char *>(self) + 0x50);
-    SetHostTimerFrame(time, -1);
+    SetHostTimerFrame(&self->time, -1);
     return 0;
 }

@@ -10,6 +10,7 @@ AddStageFog,0x00406110,function
 PackStageFog,0x00406250,function
 SetStageTimer,0x004067E0,function
 AnimationRandomRange,0x0040D660,function
+PrepareSecondaryMasterDestruction,0x0040E940,function
 UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
 AnimationRandomSignedRange,0x00410920,function
@@ -24,6 +25,9 @@ InitializeSecondaryHost,0x00412C60,function
 ConstructSecondaryDerivedProgram,0x00412DA0,function
 ProcessSecondaryProgramExtension,0x00412DD0,function
 PauseSecondaryMasterChains,0x00412EE0,function
+DestroySecondaryMaster,0x00412F10,function
+CreateSecondaryMaster,0x004130E0,function
+DeleteSecondaryMaster,0x00413170,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function
 ApplyCamera,0x00430910,function

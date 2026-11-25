@@ -1,5 +1,6 @@
 #pragma once
 #include <stddef.h>
+#include <stdlib.h>
 #include <string.h>
 
 // Reviewed physical VM/manager/program extents. Storage
@@ -67,6 +68,15 @@ inline SecondaryProgramView::SecondaryProgramView() : unknown1090(0), unknown109
 {
     // Native clears the whole base prefix, including its just-installed vptr.
     memset(this, 0, sizeof(*this));
+}
+
+inline SecondaryProgramView::~SecondaryProgramView()
+{
+    if (subroutines)
+    {
+        free(subroutines);
+        subroutines = 0;
+    }
 }
 
 typedef char SecondaryStackTopOffset[(offsetof(SecondaryStack, top) == 0x1000) ? 1 : -1];

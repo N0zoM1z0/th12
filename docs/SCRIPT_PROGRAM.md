@@ -100,7 +100,8 @@ with a conventional three-stack-argument call. The original and reconstructed
 full owner replay all three filename-buffer fields and both callee fields.
 The subsequent [host/extension group](SCRIPT_EXTENSION.md) supplies reviewed
 extension/constructor source and establishes the derived 1098h allocation.
-Concrete master allocation and the remaining actor lifecycle stay open.
+[Lifetime review](MASTER_LIFETIME.md) now establishes the master allocation and
+teardown source; remaining actor implementations stay open.
 
 Initialize stores program at manager +102C, resolves the supplied subroutine,
 reloads current at +4, stores its instruction and clears its time. It returns
@@ -126,10 +127,11 @@ allocation arithmetic, redundant old-pointer free guard, local slots and registe
 schedule also differ. Exhaustive fields reject both owners; no matching-size
 credit, slices, padding or field-position waiver are used.
 
-Constructor definitions now live in the natural inline headers so the real host
-startup can inline their initialization. The public constructor comparison uses
+Constructor/destructor definitions now live in natural inline headers so real
+startup and teardown can inline their initialization/cleanup. Constructor comparison uses
 that actual host primary TU, as established by PE/MAP/PDB ownership; the base
-constructor's moved-field rejection remains enforced.
+constructor's moved-field rejection remains enforced. Base-destructor comparison
+uses the actual destruction primary TU and retains its complete 36-byte acceptance.
 
 ```bash
 scripts/repo-python scripts/test-script-program.py

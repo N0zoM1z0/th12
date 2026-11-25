@@ -62,13 +62,14 @@ TU; their recipes bind to that actual primary PDB owner rather than crediting a
 support-object contribution. The base constructor still retains its moved-field
 frontier; the complete derived constructor is exact.
 
-The master view models only a reviewed prefix: update/draw chain pointers +8/+C,
+This host review established the master prefix: update/draw chain pointers +8/+C,
 flags +3C and actor animation file +40. Native setup reads that file from the
 separate global at 004B43C8, field +4DEBDC. The master root at 004B43DC is the same
 storage already bound by SetSecondaryHostFlag03C; it is not a new singleton cell.
-Document publication at +44, timer access at +50 and program storage at +64
-remain explicit physical accesses. They do not establish a fixed document-array
-capacity or the master's full allocation/ownership layout.
+Document publication at +44 does not establish a fixed document-array capacity.
+Later [lifetime review](MASTER_LIFETIME.md) establishes the master's 7Ch allocation,
+timer/program members at +50/+64 and list/tail fields; their original names and
+remaining indexed/overlap interpretation stay unknown.
 
 Initialize copies the actor file, constructs and publishes the derived program
 at +64, then calls virtual LoadFile with the supplied filename. Its result is

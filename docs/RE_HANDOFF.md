@@ -211,6 +211,23 @@ Existing affected owners passed cold replay. Source examples run the maintained
 parser/setup/file/program/log/chain code with explicit service fixtures; they do
 not run original resources or diagnostic images. Reports are in `.analysis/script-extension/`.
 
+Master precleanup/destruction/creation/singleton release now have independently
+reviewed source; see [MASTER_LIFETIME.md](MASTER_LIFETIME.md). Allocation is 7Ch,
+not TH11's 78h. Typed construction reproduces creation's complete 97 bytes and
+singleton deletion's 29 bytes are exact. Precleanup remains 201/201 with fourteen
+tail scheduling differences; destruction is 362/362 with two slot-address SIB
+differences. No matching-size/effective-address waiver is used. Native precleanup
+marks both VM lists even for null document slots, captures next before virtual
+actor deletion at slot +14, clears +74/+1C and unpauses both chains. Destruction
+owns all 32 program blob cells, releases animation slots 8..11 unconditionally
+and clears the singleton without freeing its receiver. The factory/singleton
+wrapper own final deallocation. The observed master view now includes +64 program,
++68/+6C/+70 list fields and +74/+78 tails; indexed capacity and actor/node ownership
+details remain open. Base program destruction is inline and bound to its actual
+destruction primary TU. Owned-source fixtures cover actors mutating next, null
+VM files, COM Release, real critical sections and the complete setup/teardown
+pipeline. Historical affected owners pass cold replay. Reports are in `.analysis/master-lifetime/`.
+
 Complete rounded/unrounded geometry, submission, state/cache transitions and
 buffer reset have reviewed TH12 source; see [ANIMATION_DRAWING.md](ANIMATION_DRAWING.md).
 UV conversion, channel scaling, draw state and append are exact. The remaining drawing
