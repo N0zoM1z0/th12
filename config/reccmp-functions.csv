@@ -60,6 +60,12 @@ MainWindowProc,0x0044FE00,function
 GetFrameClockSeconds,0x004508B0,function
 PrimeDeviceBackBuffers,0x00451DC0,function
 ResetMainViewport,0x00451E60,function
+FindSoundTrack,0x00453670,function
+StartPreparedMusicFile,0x00453890,function
+ClosePreparedMusic,0x00453C30,function
+ProcessSoundQueue,0x00453FA0,function
+PlayQueuedSoundEffect,0x004544B0,function
+MusicStreamingThread,0x004548A0,function
 EnqueueSoundCommand,0x00454960,function
 StepAnimationIntVectorTween,0x004589E0,function
 StepAnimationIntScalarTween,0x00458CF0,function

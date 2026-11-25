@@ -8,10 +8,10 @@ accepted exact owners. Stage and animation tween frontiers remain explicit.
 
 Some translation units also retain borrowed producer-graph bodies that constrain
 LTCG. A body without a reviewed TH12 source mapping receives no reconstruction
-credit and may still contain TH11 behavior. For example, the sound dispatcher's
-effect-record path remains open even though its queue entry and several stream
-methods are exact. Read the per-group notes before using those supporting bodies
-to close the native product.
+credit and may still contain TH11 behavior. For example, the stream
+refill/read/update and device factory bodies still need independent owners even
+though several neighboring stream methods are exact. Read the per-group notes
+before using those supporting bodies to close the native product.
 
 Declarations without maintained bodies are open interfaces, not reconstructed
 owners. Source presence and exactness remain separate ledger states.

@@ -8,7 +8,8 @@ in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md), with stage owners in
 [STAGE_TWEENS.md](STAGE_TWEENS.md), music in [MUSIC_AUDIO.md](MUSIC_AUDIO.md),
 text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md), and rendering in
 [RENDER_DEVICE.md](RENDER_DEVICE.md), with animation math in
-[ANIMATION_MATH.md](ANIMATION_MATH.md).
+[ANIMATION_MATH.md](ANIMATION_MATH.md), and sound dispatch in
+[SOUND_DISPATCH.md](SOUND_DISPATCH.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -63,11 +64,19 @@ recover that real caller/inlining context. TH11 `StageTimerExact.cpp` uses naked
 assembly and must not be copied here. Further audio/rendering leads remain.
 The music buffer lifecycle, decoder positioning and queue entry are covered in
 [MUSIC_AUDIO.md](MUSIC_AUDIO.md). TH12 manager fields differ from TH11: enabled
-+10, effects +20, records +1984, commands +1FEC, filenames +416C. The open manager
-dispatcher `00453FA0` has an eight-entry inline table at `0045448C..004544AB` and
-uses 24-byte effect records with playback helper `004544B0`; the borrowed
-producer body must be adapted before claiming it. Stream refill/read/update,
-constructors and device factories also remain uncredited graph bodies.
++10, effects +20, records +1984, commands +1FEC, filenames +416C. Track lookup,
+prepared file start, prepared cleanup and the WINAPI worker are now accepted;
+see [SOUND_DISPATCH.md](SOUND_DISPATCH.md). Controller/event cells are manager
+members +526C/+5270, rather than independent C++ storage. All sixteen affected
+historical music/audio owners passed cold comparison after this change.
+
+The dispatcher boundary is repaired to 1292 bytes, including its eight-entry
+inline table at `0045448C..004544AB`; the natural producer is still 1408 bytes.
+The 200-byte effect helper uses the actual 24-byte records but schedules the
+volume test before the pan store and remains nonexact. Full native manifests,
+reviewed source and current compiler context are retained. Prepared load/start,
+stream refill/read/update, constructors and device factories remain uncredited
+graph bodies.
 
 The text workspace and frame clock are covered in [TEXT_CLOCK.md](TEXT_CLOCK.md).
 The 396-byte text creator includes three internal alignment bytes. Preserve its
@@ -98,8 +107,8 @@ with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
-`.analysis/text-clock/`, `.analysis/render-device/` and `.analysis/animation-math/`;
-canonical objects/receipts are in
+`.analysis/text-clock/`, `.analysis/render-device/`, `.analysis/animation-math/` and
+`.analysis/sound-dispatch/`; canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

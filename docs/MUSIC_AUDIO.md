@@ -112,13 +112,13 @@ linked field. Replay binds actual TH12 imports, security cookie/check helper,
 allocation functions, data members, GUID, virtual table and callees. There are
 no assembly owners, fake ABI parameters or target instruction arrays.
 
-`MusicStream.cpp` and `SoundQueue.cpp` also retain uncredited TH11 producer-graph
-bodies. In particular the TH12 dispatcher uses 24-byte effect records and a
-separate playback helper at `004544B0`; the borrowed graph's direct pointer-array
-implementation is not a recovered TH12 dispatcher. Do not promote it or the
-streaming thread, constructors, refill/read/update paths or device factories
-without separate boundary/binding/source review. The scalar deleting entry's
-MAP aliases share one complete physical owner and are counted once.
+`MusicStream.cpp` also retains uncredited TH11 producer-graph bodies, including
+constructors, refill/read/update paths and device factories. Do not promote them
+without separate boundary/binding/source review. The TH12 dispatcher/effect
+record adaptation, shared controller/event storage, worker and prepared music
+entry paths are covered in [SOUND_DISPATCH.md](SOUND_DISPATCH.md). Ledger status
+determines each new owner's exact credit. The scalar deleting entry's MAP
+aliases share one complete physical owner and are counted once.
 
 Private evidence lives in `.analysis/music/`: complete target reviews,
 manager-layout queries, literal/GUID checks, cold build logs and canonical

@@ -59,6 +59,12 @@ MainWindowProc
 GetFrameClockSeconds
 PrimeDeviceBackBuffers
 ResetMainViewport
+FindSoundTrack
+StartPreparedMusicFile
+ClosePreparedMusic
+ProcessSoundQueue
+PlayQueuedSoundEffect
+MusicStreamingThread
 EnqueueSoundCommand
 StepAnimationIntVectorTween
 StepAnimationIntScalarTween

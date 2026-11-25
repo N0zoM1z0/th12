@@ -184,3 +184,25 @@ switch probe plus the existing random generator. The wider TH11 interpreter
 graph is unnecessary here. Preserve unsigned-integer-to-float rounding before
 double 2^-32 scaling, or double 2^-31 scaling followed by subtraction of 1;
 these explicit intermediate rounds affect the possible endpoint values.
+
+## Sound storage aliases and dispatch table
+
+Receiver-relative cleanup at `00453C30` independently joins manager +526C/+5270
+to the controller/event cells `004D4754/58`. Model those as the same C++ storage.
+With the corrected alias model the WINAPI worker at `004548A0` has the complete
+native 177-byte body; independent globals had produced 167 bytes. Track lookup,
+file-backed prepared start and prepared cleanup also pass complete canonical
+comparison; see [SOUND_DISPATCH.md](SOUND_DISPATCH.md).
+
+The dispatcher at `00453FA0` owns the eight-entry table at `0045448C..004544AB`.
+Independent flow/reference review proves 1257 reachable code bytes plus three
+alignment bytes and 32 table bytes, repairing its boundary to 1292 bytes. The
+current candidate is 1408 bytes and remains nonexact. The 200-byte effect helper
+now follows the actual 24-byte record, signed definition volume/play flags, saved
+pan and playing state, but its volume-test/store scheduling still rejects strict
+replay. The source no longer uses the borrowed TH11 buffer-pointer array.
+
+The alias evidence is specific to controller/event storage. Absolute volume
+setters at `004426BE/DB` do not prove manager-relative volume membership, so those
+cells remain separate globals. Prepared load/start sources constrain the graph
+but still require their own full native comparisons before source/exact credit.

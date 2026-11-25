@@ -776,20 +776,20 @@ address,span_end,state,confidence,evidence_id,notes
 0x00453120,0x00453436,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00453500,0x00453612,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00453620,0x00453666,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00453670,0x00453746,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00453670,0x00453746,reviewed,high,th12-sound-dispatch-boundary-2026-11-25,"Complete native body, callers/callees, references and neighbors reviewed; no external interior references. docs/SOUND_DISPATCH.md."
 0x004537B0,0x00453885,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00453890,0x004538D4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00453890,0x004538D4,reviewed,high,th12-sound-dispatch-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees and neighbors reviewed; no external interior references. docs/SOUND_DISPATCH.md."
 0x004538E0,0x00453AD8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00453AE0,0x00453BF4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00453C30,0x00453CC9,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00453C30,0x00453CC9,reviewed,high,th12-sound-dispatch-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees and neighbors reviewed; no external interior references. docs/SOUND_DISPATCH.md."
 0x00453CD0,0x00453D8A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00453D90,0x00453E16,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00453E20,0x00453EC3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00453F10,0x00453F94,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00453FA0,0x0045448B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004544B0,0x00454577,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00453FA0,0x004544AB,reviewed,high,th12-sound-dispatch-boundary-2026-11-25,"1257 reachable code bytes, 3 internal alignment bytes and complete 8-entry/32-byte switch table. All code interior references are own table entries; table references only its own dispatch. Four CC bytes precede next owner 004544B0. No database mutation. docs/SOUND_DISPATCH.md."
+0x004544B0,0x00454577,reviewed,high,th12-sound-dispatch-boundary-2026-11-25,"Complete 200-byte native control flow, body ranges, sole caller, callee, references and neighbors reviewed. No external interior references. docs/SOUND_DISPATCH.md."
 0x00454580,0x0045489B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004548A0,0x00454950,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x004548A0,0x00454950,reviewed,high,th12-sound-dispatch-boundary-2026-11-25,"Complete native body, callers/callees, references and neighbors reviewed; no external interior references. docs/SOUND_DISPATCH.md."
 0x00454960,0x004549F6,reviewed,high,th12-music-audio-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/MUSIC_AUDIO.md."
 0x00454B00,0x00454B00,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00454B30,0x00454B7F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

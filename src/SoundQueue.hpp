@@ -13,6 +13,22 @@ struct SoundEffectQueue
 {
     int ids[12], counts[12], pans[12][128];
 };
+struct SoundEffectDefinitionView
+{
+    unsigned char unknown000[8];
+    short volume;
+    unsigned char unknown00a[2];
+    DWORD playFlags;
+};
+struct SoundEffectRuntimeView
+{
+    SoundBufferView *buffer;
+    unsigned int unknown004;
+    SoundEffectDefinitionView *definition;
+    unsigned int unknown00c;
+    int pan;
+    DWORD wasPlaying;
+};
 struct SoundTrackRecord
 {
     char name[16];
@@ -73,21 +89,27 @@ struct SoundManagerQueueView
     int enabled;
     DWORD threadId;
     HANDLE thread;
-    unsigned int unknown61c;
+    unsigned int unknown01c;
     SoundEffectQueue effects;
     unsigned char unknown1880[0x1984 - 0x1880];
     SoundTrackRecord *records;
     unsigned char unknown1988[0x1fec - 0x1988];
     SoundCommand commands[32];
     char filenames[16][256];
+    char archiveFilename[256];
+    MusicControllerView *musicController;
+    HANDLE musicEvent;
 };
-struct SoundVolumeRecord { short value; unsigned char unknown002[6]; };
-
+typedef char SoundEffectRuntimeSize[(sizeof(SoundEffectRuntimeView) == 24) ? 1 : -1];
+typedef char SoundEffectVolumeOffset[(offsetof(SoundEffectDefinitionView, volume) == 8) ? 1 : -1];
+typedef char SoundEffectFlagsOffset[(offsetof(SoundEffectDefinitionView, playFlags) == 12) ? 1 : -1];
 typedef char SoundCommandSize[(sizeof(SoundCommand) == 0x10c) ? 1 : -1];
 typedef char SoundQueueOffset[(offsetof(SoundManagerQueueView, effects) == 0x20) ? 1 : -1];
 typedef char SoundRecordsOffset[(offsetof(SoundManagerQueueView, records) == 0x1984) ? 1 : -1];
 typedef char SoundCommandOffset[(offsetof(SoundManagerQueueView, commands) == 0x1fec) ? 1 : -1];
 typedef char SoundFilenameOffset[(offsetof(SoundManagerQueueView, filenames) == 0x416c) ? 1 : -1];
+typedef char PreparedControllerOffset[(offsetof(SoundManagerQueueView, musicController) == 0x526c) ? 1 : -1];
+typedef char PreparedEventOffset[(offsetof(SoundManagerQueueView, musicEvent) == 0x5270) ? 1 : -1];
 typedef char SoundRecordSize[(sizeof(SoundTrackRecord) == 0x34) ? 1 : -1];
 typedef char MusicSoundBaseSize[(sizeof(MusicSoundBaseView) == 0x38) ? 1 : -1];
 typedef char MusicControllerSize[(sizeof(MusicControllerView) == 0x7c) ? 1 : -1];
@@ -102,11 +124,7 @@ typedef char MusicDecoderOffset[(offsetof(MusicControllerView, decoder) == 0xc) 
 typedef char MusicBusyOffset[(offsetof(MusicControllerView, busy) == 0x78) ? 1 : -1];
 
 extern SoundManagerQueueView g_SoundManagerQueue;
-extern MusicControllerView *g_MusicController;
-extern HANDLE g_MusicEvent;
 extern int g_MusicVolume, g_SoundEffectVolume;
-extern SoundBufferView *g_SoundEffectBuffers[];
-extern const SoundVolumeRecord g_SoundVolumeRecords[];
 extern const char g_SoundFadeTrace[];
 
 int __cdecl ProcessSoundQueue();
@@ -115,3 +133,4 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *self, int opcode,
     int value, const char *text);
 SoundBufferView *__stdcall FirstMusicBuffer(MusicControllerView *self);
 void __stdcall SetMusicBufferVolume(MusicControllerView *self, int baseVolume);
+void __stdcall PlayQueuedSoundEffect(SoundEffectRuntimeView *self, int pan);
