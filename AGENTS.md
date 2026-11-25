@@ -8,6 +8,11 @@ existing work. Use English for maintained documentation and commit messages.
 The operator requires the commit prefix `gpt-6.1-sol:` and no REA calls; use the
 repository-local analysis and comparison scripts directly.
 
+The operator's current instruction is **do not push**. Keep all commits local.
+Do not run `git push` or publish repository changes unless the operator explicitly
+requests that action in a later message. Reconstruction work and local commits
+do not imply permission to push.
+
 Prioritize exact reconstruction and useful knowledge. Inspect the relevant
 owner, write natural C/C++, compile early, compare the complete affected extent,
 and retain the finding. Keep changes small and use existing scripts. Ordinary
