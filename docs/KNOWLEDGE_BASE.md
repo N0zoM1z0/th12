@@ -79,3 +79,25 @@ The replay match-search and delete owners are adjacent at `0x0044CB00` without
 padding. The predecessor has six internal alignment bytes. Boundary review
 therefore follows complete control flow and neighboring owners, rather than
 requiring an arbitrary padding pattern.
+
+## Resource pipeline and next animation lead
+
+The reviewed resource pipeline connects `LoadResourceFile` (`00463C10`),
+`ReadArchivedFile` (`0044B7B0`) and case-insensitive directory lookup
+(`0044B920`). Archive entries are 16 bytes; packed length comes from the next
+entry's offset. The filename-byte sum selects one of eight 12-byte cipher rules
+at `004AE530`. `ScatterXorBlocks` (`004639D0`) and the decompressor (`0044C710`)
+remain separately open owners even when the caller is exact.
+
+The next animation context needs target-specific work. Attested decompilation and a bounded raw-instruction review of TH12
+`CreateAnimationFileTexture` at `0045F880` show a
+`D3DXLoadSurfaceFromSurface` failure branch that reports
+`D3DXLoadSurfaceFromSurface error\n` through `004622E0`; that branch is absent
+from the inspected TH11 natural source. It also shows a direct D3DX texture
+creation call in the resized-copy path. The full owner is 503 bytes. The call at `0045F9E9` goes through the D3DX thunk
+`0046C71C`; EAX is tested and the failure path pushes the selected format plus
+the literal before calling `004622E0` at `0045FA03`. Confirm the remaining
+arguments and cleanup before adapting the producer graph. The private observation is
+`.analysis/borrow-linked/animation-file-texture.txt`. Do not count the old file
+texture implementation as a TH12 recovery merely because neighboring chunk
+owners have matching code shapes.

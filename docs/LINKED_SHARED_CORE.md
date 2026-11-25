@@ -78,3 +78,30 @@ call graphs for the selected owners, but receive no game source mapping or
 exactness credit. The linker data-anchor harness is never executed. Production
 TU partition, complete resources/data, native game linkage and runtime closure
 remain later work.
+
+## Resource and archive pipeline
+
+The next coherent group covers `LoadResourceFile` at `0x00463C10`,
+`ReadArchivedFile` at `0x0044B7B0` and `FindArchiveEntry` at `0x0044B920`.
+Their reviewed complete extents are 466, 300 and 53 bytes respectively. Canonical
+ledger status, rather than this source-presence table, determines acceptance.
+
+The main loader preserves the archive-versus-disk split, optional size output,
+path-basename behavior and critical-section-2 cleanup. The archive reader uses
+16-byte directory entries, obtains packed size from the following entry's
+offset, retains the stream's Seek slot +18 and Read slot +8, selects one of eight
+cipher rules by the filename-byte sum and distinguishes packed/unpacked lengths.
+The lookup compares names case-insensitively with `_stricmp`.
+
+Ordinary C++ parameters and the resource/read call graphs let VC9 assign the
+lookup receiver to EAX, lookup name to EBX, and the archive-reader filename to
+ECX. These recovered linked conventions remain distinct from the public source
+signatures. The byte-cipher, archive-decompressor and runtime-critical source
+files under `probes/` are producer hypotheses only; they are not extra accepted
+owners or proof of the final decompression/data graph.
+
+The source graph and target layout were reviewed in
+`.analysis/borrow-linked/resource-review.txt`; target error/trace literals were
+checked against their C++ spelling along with the runtime aliases and IAT rows.
+The canonical comparison retains every declared resolved field and all owned
+bytes, including error cleanup and return paths.

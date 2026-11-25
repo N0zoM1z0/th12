@@ -6,6 +6,8 @@ SetSecondaryHostFlag03C,0x004124E0,function
 InsertPauseContinueScore,0x00431B90,function
 IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
+ReadArchivedFile,0x0044B7B0,function
+FindArchiveEntry,0x0044B920,function
 DestroyPbgResourceEntry,0x0044BC50,function
 DeletePbgLowLevelFile,0x0044BD20,function
 DestroyPbgLowLevelFile,0x0044BD70,function
@@ -41,6 +43,7 @@ AddToDrawChain,0x00462420,function
 UnregisterChainElement,0x00462890,function
 PollJoystickButtons,0x00462DB0,function
 PollKeyboardInput,0x00462EC0,function
+LoadResourceFile,0x00463C10,function
 FileExists,0x00463DF0,function
 WriteWholeFile,0x00463E80,function
 OpenSharedFileForWrite,0x00463FB0,function

@@ -5,6 +5,8 @@ SetSecondaryHostFlag03C
 InsertPauseContinueScore
 IsSecondaryDialogueStateFlag2Set
 SumReplayPayloadBytes
+ReadArchivedFile
+FindArchiveEntry
 DestroyPbgResourceEntry
 DeletePbgLowLevelFile
 DestroyPbgLowLevelFile
@@ -40,6 +42,7 @@ AddToDrawChain
 UnregisterChainElement
 PollJoystickButtons
 PollKeyboardInput
+LoadResourceFile
 FileExists
 WriteWholeFile
 OpenSharedFileForWrite

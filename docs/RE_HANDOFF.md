@@ -8,6 +8,8 @@ in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
+The linked lane adds runtime/random/log/window and chain helpers, compression
+tree operations, and the archive/resource loading path.
 Generic-support origins remain indeterminate. Whole-product build, dual-runtime
 validation and portability remain open.
 
@@ -39,6 +41,12 @@ before importing them. The existing graph metrics live in
 `.analysis/architecture/`. The linked survey found further substantial animation,
 stage-tween, archive/resource, audio and rendering candidates; the retained lead
 list is `.analysis/borrow-linked/leads.json`. A lead is not an accepted owner.
+
+Prioritize the animation document/chunk/texture group next. Preliminary TH12
+`0045F880` decompilation exposes an extra D3DX surface-copy error path relative
+to the inspected TH11 source; confirm its disassembly and adapt that producer
+before borrowing the whole texture context. See the knowledge base and private
+`.analysis/borrow-linked/animation-file-texture.txt`.
 
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
