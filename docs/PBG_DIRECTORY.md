@@ -55,8 +55,9 @@ operation replaced the session field.
 Unlike the initially inspected TH11 source, the maintained TH12 loader does not
 initialize all four header words before Read. Native code initializes only the
 decoded-buffer cell. A short nonzero Read must not silently acquire invented
-zero-header semantics. Cipher/decompressor bodies remain uncredited graph support;
-reviewing their call sites does not grant those owners an exact or source claim.
+zero-header semantics. Cipher/decompressor bodies later received independent whole-owner acceptance;
+see [ARCHIVE_CODECS.md](ARCHIVE_CODECS.md). That credit comes from their own
+complete comparisons, separately from these directory call sites.
 
 ## Entry ownership and exceptional construction
 

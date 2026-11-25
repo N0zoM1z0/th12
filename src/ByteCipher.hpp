@@ -1,8 +1,8 @@
 #pragma once
 
-// Conventional source views of the paired TH11 byte transforms. The target
-// passes key in AL and the other five arguments on the stack; recovering that
-// optimizer context is still open. These declarations do not claim exact ABI.
+// Ordinary source declarations for the reviewed TH12 byte transforms. The
+// pinned LTCG producer recovers native AL key input and five stack arguments;
+// no private register assignments are imposed by these declarations.
 unsigned char * __stdcall ScatterXorBlocks(unsigned char *data, int size,
     unsigned char key, unsigned char step, int blockSize, int limit);
 unsigned char * __stdcall GatherXorBlocks(unsigned char *data, int size,

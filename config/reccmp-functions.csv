@@ -48,6 +48,7 @@ ReadWholePbgLowLevelFile,0x0044BFB0,function
 ResolvePbgDiskPath,0x0044C050,function
 DeletePbgResFile,0x0044C0E0,function
 FindPbgResourceRecord,0x0044C130,function
+DecompressArchiveData,0x0044C710,function
 ResetReplayCompressionTree,0x0044C920,function
 FindReplayCompressionMatch,0x0044C960,function
 DeleteReplayCompressionNode,0x0044CB00,function
@@ -129,6 +130,8 @@ AddToDrawChain,0x00462420,function
 UnregisterChainElement,0x00462890,function
 PollJoystickButtons,0x00462DB0,function
 PollKeyboardInput,0x00462EC0,function
+ScatterXorBlocks,0x004639D0,function
+GatherXorBlocks,0x00463AF0,function
 LoadResourceFile,0x00463C10,function
 FileExists,0x00463DF0,function
 WriteWholeFile,0x00463E80,function

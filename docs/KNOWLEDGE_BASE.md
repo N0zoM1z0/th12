@@ -373,3 +373,24 @@ Array allocation in the parser must bind the actual new[] symbol even though
 its native allocator address aliases scalar new. The resource opener's moved
 vtable store and larger directory frontiers remain rejected. See
 [PBG_DIRECTORY.md](PBG_DIRECTORY.md) for extents, source scope and reports.
+
+## Complete block transforms and shared codec history
+
+Scatter/gather at 004639D0/00463AF0 each own 284 bytes; their signed short-tail
+and parity exclusions are additive. A nine-byte buffer with eight-byte blocks
+processes seven bytes. The TH10 cursor representation and remaining-size/limit
+updates before cursor publication restore complete VC9 byte equality. Every byte
+key increment wraps at eight bits.
+
+The full 472-byte decoder at 0044C710 uses a 13-bit shared ring and four-bit match
+length plus three, with bytewise overlapping copies and offset-zero termination.
+Output size is only an allocation hint. Native input refill fetches before the
+signed limit test. Eight bytes between analyzer ranges (dead bridge and identity
+LEA) belong to the full comparison, rather than a separate helper or crop.
+
+Decoder history and the replay encoder/search/reset window are the same physical
+004CC550..004CE54F storage. One g_ReplayCompressionWindow definition now serves
+both; a separate g_ArchiveHistory would give the final product incorrect state.
+The decoder resets only its cursor, whereas compression reset clears the bytes.
+See [ARCHIVE_CODECS.md](ARCHIVE_CODECS.md) for canonical acceptance and bounded
+owned-source runtime examples.

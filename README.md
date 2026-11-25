@@ -22,6 +22,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [animation math](docs/ANIMATION_MATH.md), [sound dispatch](docs/SOUND_DISPATCH.md),
 [Pbg sessions/files](docs/PBG_SUPPORT.md), [script helpers](docs/SCRIPT_SUPPORT.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
+[archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)
 and generated [progress](docs/PROGRESS.md).
 Most of the initial inventory and the full reconstructed game build remain open.

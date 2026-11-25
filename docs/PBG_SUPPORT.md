@@ -85,10 +85,9 @@ are under `.analysis/pbg-support/`.
 Session opening, directory loading/parsing, path copying and entry construction
 now have independent source review; see [PBG_DIRECTORY.md](PBG_DIRECTORY.md).
 File opening, path copy and entry construction are exact; the remaining larger
-owners retain explicit compiler frontiers. The existing
-probe-only decompressor at `0044C710` has a 472-byte native owner versus a
-473-byte current candidate, with differing register/spill code. Scatter/gather
-at `004639D0`/`00463AF0` have 284-byte native owners versus 293-byte candidates.
-Their differences remain recorded; none receives source/exact credit here.
+owners retain explicit compiler frontiers. The byte transforms and decoder now
+have independent complete-owner acceptance;
+see [ARCHIVE_CODECS.md](ARCHIVE_CODECS.md). Their shared compression-window
+identity is retained across archive decoding and replay compression.
 The harness images are compile/comparison artifacts. Whole-game linkage,
 runtime archive validation and portability remain open.

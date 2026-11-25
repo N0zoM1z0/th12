@@ -114,7 +114,8 @@ independent source/boundary review; see [ANIMATION_PIXELS.md](ANIMATION_PIXELS.m
 TH12 adds A8R3G3B2, and the repaired 1866-byte owner includes both switch tables.
 Four neighbor accumulators are exact. The equal-size main producer still moves
 local case targets and uses a 40h rather than 44h frame; do not relax that guard.
-Byte cipher/decompressor and other probe-only bodies still need independent owners.
+Other probe-only bodies still need independent owners. Byte transforms and
+decompression are now independently exact; see [ARCHIVE_CODECS.md](ARCHIVE_CODECS.md).
 
 File-loaded texture creation, whole-surface upload and region upload now have
 reviewed source; see [ANIMATION_TEXTURE_LOADING.md](ANIMATION_TEXTURE_LOADING.md).
@@ -136,9 +137,15 @@ see [PBG_DIRECTORY.md](PBG_DIRECTORY.md). File opening/path duplication/entry
 construction are exact. Reload stream +C across virtual calls; do not restore
 the borrowed cached-stream or zero-header behavior. Resource opening is 101/101
 but moves its vtable field from +48 to +27; loading is 343/336 and parsing
-350/363. Complete canonical guards reject those frontiers. Existing decompressor
-and scatter/gather probes produce 473 versus 472 bytes and 293 versus 284 bytes
-respectively; diagnostic differences are retained under `.analysis/pbg-support/`.
+350/363. Complete canonical guards reject those frontiers.
+
+The two 284-byte block transforms and full 472-byte decoder now pass canonical
+complete-owner comparison. Their source uses TH10's explicit cursor/bit-reader
+forms under the TH12 VC9 profile. Consumption updates precede the advanced cursor
+store. Decoding and replay compression share one window at 004CC550; do not
+reintroduce a separate history array or reset it at decoder entry. Source-semantic
+examples use a real CRT-linked VC9 i386 executable, never the address-anchor
+comparison images. Private reports are in `.analysis/archive-codecs/`.
 
 Thread lookup/stop, subroutine binary search and stack frame entry/exit are
 accepted through a small independent dynamic producer; see

@@ -43,6 +43,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044C050,ResolvePbgDiskPath,121,exact,100.00,pbg-resolve-disk-path,Cold VC9 /GL full 121-byte PE/MAP/PDB-bound primary contribution; all 3 fields and full replay zero-difference; docs/PBG_SUPPORT.md.
 0x0044C0E0,DeletePbgResFile,31,exact,100.00,pbg-resfile-deleting-destructor,Cold pinned VC9 complete 31-byte COFF extent; all 2 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
 0x0044C130,FindPbgResourceRecord,203,exact,100.00,pbg-resource-record-lookup,Cold pinned VC9 complete 203-byte COFF extent; all 7 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
+0x0044C710,DecompressArchiveData,472,exact,100.00,decompress-archive-data,Cold VC9 /GL full 472-byte PE/MAP/PDB-bound primary contribution; all 4 fields and full replay zero-difference; docs/ARCHIVE_CODECS.md.
 0x0044C920,ResetReplayCompressionTree,52,exact,100.00,replay-compression-tree-reset,Cold pinned VC9 complete 52-byte COFF extent; all 4 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
 0x0044C960,FindReplayCompressionMatch,416,exact,100.00,replay-compression-match-search,Cold VC9 /GL full 416-byte PE/MAP/PDB-bound primary contribution; all 19 fields and full replay zero-difference; docs/LINKED_SHARED_CORE.md.
 0x0044CB00,DeleteReplayCompressionNode,79,exact,100.00,replay-compression-delete-private,Cold VC9 /GL full 79-byte PE/MAP/PDB-bound primary contribution; all 7 fields and full replay zero-difference; docs/LINKED_SHARED_CORE.md.
@@ -105,6 +106,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00462890,UnregisterChainElement,114,exact,100.00,unregister-chain-element,Cold VC9 /GL full 114-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/LINKED_SHARED_CORE.md.
 0x00462DB0,PollJoystickButtons,267,exact,100.00,poll-joystick-buttons,Cold VC9 /GL full 267-byte PE/MAP/PDB-bound primary contribution; all 13 fields and full replay zero-difference; docs/LINKED_SHARED_CORE.md.
 0x00462EC0,PollKeyboardInput,888,exact,100.00,poll-keyboard-input,Cold pinned VC9 complete 888-byte COFF extent; all 13 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
+0x004639D0,ScatterXorBlocks,284,exact,100.00,scatter-xor-blocks,Cold VC9 /GL full 284-byte PE/MAP/PDB-bound primary contribution; all 3 fields and full replay zero-difference; docs/ARCHIVE_CODECS.md.
+0x00463AF0,GatherXorBlocks,284,exact,100.00,gather-xor-blocks,Cold VC9 /GL full 284-byte PE/MAP/PDB-bound primary contribution; all 3 fields and full replay zero-difference; docs/ARCHIVE_CODECS.md.
 0x00463C10,LoadResourceFile,466,exact,100.00,load-resource-file,Cold VC9 /GL full 466-byte PE/MAP/PDB-bound primary contribution; all 36 fields and full replay zero-difference; docs/LINKED_SHARED_CORE.md.
 0x00463DF0,FileExists,141,exact,100.00,file-exists,Cold pinned VC9 complete 141-byte COFF extent; all 14 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
 0x00463E80,WriteWholeFile,297,exact,100.00,write-whole-file,Cold VC9 /GL full 297-byte PE/MAP/PDB-bound primary contribution; all 29 fields and full replay zero-difference; docs/LINKED_SHARED_CORE.md.

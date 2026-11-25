@@ -47,6 +47,7 @@ ReadWholePbgLowLevelFile
 ResolvePbgDiskPath
 DeletePbgResFile
 FindPbgResourceRecord
+DecompressArchiveData
 ResetReplayCompressionTree
 FindReplayCompressionMatch
 DeleteReplayCompressionNode
@@ -128,6 +129,8 @@ AddToDrawChain
 UnregisterChainElement
 PollJoystickButtons
 PollKeyboardInput
+ScatterXorBlocks
+GatherXorBlocks
 LoadResourceFile
 FileExists
 WriteWholeFile
