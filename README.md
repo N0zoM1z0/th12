@@ -30,6 +30,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [secondary integer counters](docs/SECONDARY_COUNTER.md),
 [script manager lifetime and SptInf RTTI](docs/MANAGER_LIFETIME.md),
 [animation VM bindings and offsets](docs/ANIMATION_BINDINGS.md),
+[animation event callbacks](docs/ANIMATION_EVENTS.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

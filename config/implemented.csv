@@ -157,6 +157,8 @@ FreeAnimationDocumentSlot
 DestroyAnimationDocument
 StoreAnimationSprite
 FindAnimationVmById
+SignalSecondaryAnimationEvent
+SignalAndExecuteAnimationEvent
 ReleaseSecondaryAnimation
 CopyAnimationVmOffsetA
 CopyAnimationVmOffsetB

@@ -4946,3 +4946,40 @@ size = 27
 linkages = [
   { offset = 6, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
 ]
+
+[units.signal-secondary-animation-event]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmEvents.cpp"
+inputs = ["src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp"]
+output_dir = "build/match-linked/AnimationVmEvents"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmEventsProbe@16"
+functions = ["SignalSecondaryAnimationEvent"]
+symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z"
+target_address = 0x00461970
+size = 102
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 13, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]
+
+[units.signal-and-execute-animation-event]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmEvents.cpp"
+inputs = ["src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp"]
+output_dir = "build/match-linked/AnimationVmEvents"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmEventsProbe@16"
+functions = ["SignalAndExecuteAnimationEvent"]
+symbol = "?SignalAndExecuteAnimationEvent@@YGXUAnimationVmId@@F@Z"
+target_address = 0x004619E0
+size = 129
+frontier = true
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 19, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+  { offset = 55, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630 },
+  { offset = 110, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630 },
+]

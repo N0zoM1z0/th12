@@ -313,9 +313,13 @@ were reviewed without database mutation. Preserve renderer-list precedence,
 the zero-ID early return, flags +47C bit 10000000h and marker-controlled direct
 related-node marking. TH12's position owners write only VM +430; the borrowed
 TH11 related-position propagation is absent. Event notification at 00461970
-and notification-plus-update at 004619E0 remain open: TH12 invokes an optional
-callback at VM +494 before writing its event at +3C4, unlike the simple TH11
-signal helper. Do not import that obsolete body unchanged.
+now passes all 102 bytes; see [ANIMATION_EVENTS.md](ANIMATION_EVENTS.md).
+Notification-plus-execution at 004619E0 has faithful source and a 113/129-byte
+frontier. TH12 invokes optional callback +494 before event +3C4 storage. Keep
+live parent marker/head and node.next reads. The execution variant reloads the
+child payload after callback/store before passing it to the interpreter at
+00455630. That 12544-byte interpreter is declaration-only here; recover its
+real alignment/profile context without padding or invented source locals.
 
 ## Setup state
 

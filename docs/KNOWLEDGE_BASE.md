@@ -557,3 +557,17 @@ with no invented naming distinction. A pointer getter returns the actual +430
 cell or null, without lifetime ownership. See
 [ANIMATION_BINDINGS.md](ANIMATION_BINDINGS.md) for strict whole-owner comparison
 and fixture cases that would reject the obsolete propagation behavior.
+
+## Event callbacks can change relationship traversal
+
+TH12 notification at 00461970 calls VM callback +494 with VM/extended signed
+event in ECX/EDX before storing the event word at +3C4. The callback observes
+the old event. Parent marker/head and related node.next are read after callbacks,
+so saving those links first would change behavior. Propagation is one level.
+
+The 004619E0 execution variant additionally runs the VM before inspecting root
+marker/head. A related callback's event store uses the cached child pointer,
+but the interpreter call reloads node.vm: replacing the payload can select a
+different VM for execution. Fixed callback/interpreter trace fixtures distinguish
+these identities and signed-short extension. Its source is complete but retains
+a strict 113/129-byte compiler frontier; see [ANIMATION_EVENTS.md](ANIMATION_EVENTS.md).

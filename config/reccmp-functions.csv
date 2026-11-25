@@ -158,6 +158,8 @@ FreeAnimationDocumentSlot,0x004604A0,function
 DestroyAnimationDocument,0x004604E0,function
 StoreAnimationSprite,0x00460610,function
 FindAnimationVmById,0x00461920,function
+SignalSecondaryAnimationEvent,0x00461970,function
+SignalAndExecuteAnimationEvent,0x004619E0,function
 ReleaseSecondaryAnimation,0x00461A70,function
 CopyAnimationVmOffsetA,0x00461AC0,function
 CopyAnimationVmOffsetB,0x00461B00,function
