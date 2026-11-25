@@ -39,21 +39,21 @@ address,span_end,state,confidence,evidence_id,notes
 0x004056E0,0x004057DD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004057E0,0x00405880,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00405890,0x004058F6,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00405900,0x00405C72,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00405C90,0x00405F70,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00406020,0x00406046,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00406050,0x0040607C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00406090,0x004060CC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004060D0,0x0040610F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00406110,0x0040614C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00405900,0x00405C72,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
+0x00405C90,0x00405F70,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
+0x00406020,0x00406046,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
+0x00406050,0x0040607C,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
+0x00406090,0x004060CC,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
+0x004060D0,0x0040610F,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
+0x00406110,0x0040614C,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
 0x00406170,0x0040618E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004061B0,0x004061C3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004061E0,0x00406208,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00406250,0x004062FA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00406250,0x004062FA,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
 0x00406340,0x00406373,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00406550,0x0040658D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00406680,0x0040669E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004067E0,0x0040681A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x004067E0,0x0040681A,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
 0x00406880,0x0040692C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00406930,0x00406B11,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00406B20,0x00406B88,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -948,7 +948,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00464940,0x0046496F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464970,0x004649E8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464A20,0x00464A7F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464A80,0x00464AD2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00464A80,0x00464AD2,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
 0x00464BF0,0x00464C13,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464C20,0x00464C2F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464C40,0x00464CA4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -956,7 +956,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00464D50,0x00464DA3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464DB0,0x00464EA2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464EB0,0x00464F79,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464F80,0x00464F86,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00464F80,0x0046527B,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Entry dispatch plus all 16 guarded jump-table destinations: 698 reachable code bytes, 2 alignment bytes and complete 64-byte table; 21 RET4 sites. All interior incoming references are own table entries; table itself is private to entry. Four CC bytes precede next owner 00465280. No Ghidra DB mutation. docs/STAGE_TWEENS.md."
 0x00465280,0x004652E4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00465320,0x00465382,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00465390,0x004653AD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

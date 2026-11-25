@@ -4,7 +4,8 @@ The original Japanese TH12 **1.00b** now has independently
 accepted VC9 normal-COFF and linked `/GL` owners. Read generated [PROGRESS.md](PROGRESS.md) for
 counts and [BORROWED_CORE.md](BORROWED_CORE.md) for scope, target bindings,
 boundary evidence and source-reference provenance. The linked group is covered
-in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md).
+in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md), with stage owners in
+[STAGE_TWEENS.md](STAGE_TWEENS.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -48,18 +49,24 @@ D3DXCreateTexture in the resize branch and reports a failed surface copy before
 continuing cleanup. Natural producer graphs also recover the private document
 and sprite calling conventions.
 
-Next investigate stage vector/fog tweens (`00405900`, `00405C90`) and their timer
-context, then the remaining audio/rendering leads. Use natural StageTween source;
-the TH11 `StageTimerExact.cpp` uses naked assembly and must not be copied into
-this repository. Document load/destruction, the transparent-pixel fixer, byte
+The vector step, fog arithmetic/factors, timer setter and full easing owner are
+now accepted; see [STAGE_TWEENS.md](STAGE_TWEENS.md). The 764-byte easing boundary
+includes its 16-entry inline table, repairing the initial seven-byte inventory.
+`step-stage-fog-tween` remains a 794-byte candidate for a 737-byte target;
+`advance-stage-timer` has the correct 83-byte size but twelve byte differences.
+Their natural C++ source, complete manifests and diagnostic context are retained.
+The native fog call at `004052BB` returns its stack aggregate buffer through EAX;
+recover that real caller/inlining context. TH11 `StageTimerExact.cpp` uses naked
+assembly and must not be copied here. Further audio/rendering leads remain.
+Document load/destruction, the transparent-pixel fixer, byte
 cipher/decompressor and other probe-only bodies still need independent owners
 before receiving source/exact credit.
 
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
-reports are under `.analysis/borrow/`, `.analysis/borrow-linked/` and
-`.analysis/animation/`; canonical objects/receipts are in
+reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
+`.analysis/animation/` and `.analysis/stage-tween/`; canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

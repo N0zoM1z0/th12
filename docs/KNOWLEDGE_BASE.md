@@ -99,3 +99,21 @@ all owned bytes match after canonical replay. The surrounding chunk, document
 and sprite owners are covered in [ANIMATION_RESOURCES.md](ANIMATION_RESOURCES.md).
 The error-path instructions are retained in private
 `.analysis/borrow-linked/animation-file-texture-assembly.txt`.
+
+## Stage tweens and inline easing table
+
+The small natural stage producer recovers the complete vector tween, fog
+arithmetic, factor wrappers, timer setter and easing switch; see
+[STAGE_TWEENS.md](STAGE_TWEENS.md). The easing owner at `00464F80` is 764 bytes,
+including its sixteen-entry absolute table at `0046523C`. Auto-analysis had
+retained only the seven-byte entry. Independent target traversal and references
+justify the repaired boundary: 698 code bytes, two alignment bytes and 64 table
+bytes, with no external interior entry. Canonical linked replay includes every
+local table pointer as well as all floating constant references.
+
+The timer advance illustrates why equal contribution size is insufficient: its
+natural ESI-receiver source has 83 bytes but twelve byte differences in the
+near-unit increment path. The 737-byte fog step currently becomes 794 bytes
+because of addition inlining and aggregate temporary allocation. Both remain
+source-present frontiers. Do not import the TH11 naked timer or force private
+registers with dummy arguments to erase these differences.

@@ -1,4 +1,12 @@
 address,name,size,status,match_percent,unit,evidence
+0x00405900,StepStageVectorTween,883,exact,100.00,step-stage-vector-tween,Cold VC9 /GL full 883-byte PE/MAP/PDB-bound primary contribution; all 4 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00406020,StageVectorTweenFactor,39,exact,100.00,stage-vector-tween-factor,Cold VC9 /GL full 39-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00406050,StageFogTweenFactor,45,exact,100.00,stage-fog-tween-factor,Cold VC9 /GL full 45-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00406090,SubtractStageFog,61,exact,100.00,subtract-stage-fog,Cold VC9 /GL full 61-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x004060D0,ScaleStageFog,64,exact,100.00,scale-stage-fog,Cold VC9 /GL full 64-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00406110,AddStageFog,61,exact,100.00,add-stage-fog,Cold VC9 /GL full 61-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00406250,PackStageFog,171,exact,100.00,pack-stage-fog,Cold VC9 /GL full 171-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x004067E0,SetStageTimer,59,exact,100.00,set-stage-timer,Cold VC9 /GL full 59-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
 0x0040F690,UpdateReplayInputRepeatState,137,exact,100.00,replay-input-repeat-state,Cold pinned VC9 complete 137-byte COFF extent; all 0 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
 0x0040F790,SelectMenuItem,33,exact,100.00,select-menu-item,Cold pinned VC9 complete 33-byte COFF extent; all 0 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
 0x004124E0,SetSecondaryHostFlag03C,21,exact,100.00,set-secondary-host-flag-03c,Cold pinned VC9 complete 21-byte COFF extent; all 1 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
@@ -64,4 +72,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00464440,RandomNext32,153,exact,100.00,random-next32,Cold VC9 /GL full 153-byte PE/MAP/PDB-bound primary contribution; all 8 fields and full replay zero-difference; docs/LINKED_SHARED_CORE.md.
 0x00464640,AddAngles,157,exact,100.00,add-angles,Cold pinned VC9 complete 157-byte COFF extent; all 3 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
 0x004646E0,NormalizeAngle,145,exact,100.00,normalize-angle,Cold pinned VC9 complete 145-byte COFF extent; all 3 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
+0x00464F80,EvaluateStageEasing,764,exact,100.00,evaluate-stage-easing,Cold VC9 /GL full 764-byte PE/MAP/PDB-bound primary contribution; all 35 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
 0x00465440,UpdateInputRepeatState,105,exact,100.00,input-repeat-state,Cold pinned VC9 complete 105-byte COFF extent; all 0 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.

@@ -1,4 +1,13 @@
 SeekStageScriptMarker
+StepStageVectorTween
+StepStageFogTween
+StageVectorTweenFactor
+StageFogTweenFactor
+SubtractStageFog
+ScaleStageFog
+AddStageFog
+PackStageFog
+SetStageTimer
 UpdateReplayInputRepeatState
 SelectMenuItem
 SetSecondaryHostFlag03C
@@ -64,4 +73,6 @@ RandomNext16
 RandomNext32
 AddAngles
 NormalizeAngle
+AdvanceStageTimer
+EvaluateStageEasing
 UpdateInputRepeatState

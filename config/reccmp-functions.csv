@@ -1,5 +1,14 @@
 name,address,type
 SeekStageScriptMarker,0x004055D0,function
+StepStageVectorTween,0x00405900,function
+StepStageFogTween,0x00405C90,function
+StageVectorTweenFactor,0x00406020,function
+StageFogTweenFactor,0x00406050,function
+SubtractStageFog,0x00406090,function
+ScaleStageFog,0x004060D0,function
+AddStageFog,0x00406110,function
+PackStageFog,0x00406250,function
+SetStageTimer,0x004067E0,function
 UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
 SetSecondaryHostFlag03C,0x004124E0,function
@@ -65,4 +74,6 @@ RandomNext16,0x004643D0,function
 RandomNext32,0x00464440,function
 AddAngles,0x00464640,function
 NormalizeAngle,0x004646E0,function
+AdvanceStageTimer,0x00464A80,function
+EvaluateStageEasing,0x00464F80,function
 UpdateInputRepeatState,0x00465440,function
