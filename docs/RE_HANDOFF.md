@@ -273,6 +273,18 @@ canonical objects/receipts are in
 is covered by positive/negative Oracle controls; complete local destinations
 remain enforced.
 
+Master scheduling, both registered callbacks and three physical accessors now
+have independent complete-owner review; see
+[MASTER_SCHEDULING.md](MASTER_SCHEDULING.md). The scheduler and four small owners
+are exact. Its actor state updater at `00413840` remains declaration-only; the
+existing StageTween callee's separate frontier remains enforced. TH12 tests
+actor flag 01000000h and clears 00020000h, unlike TH11. Preserve saved-next and
+the post-update actor reload. The +40 indexed store remains ten candidate versus
+eleven native bytes because its actual private EAX/EDX payload/index convention
+differs from public fastcall. Five reviewed missing entries were added without
+changing the private Ghidra database. Source examples cover callback mutation
+and actual timer advancement; full actor implementations remain open.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

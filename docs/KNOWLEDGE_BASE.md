@@ -493,3 +493,18 @@ and the live document slot after document destruction. Destroy clears the global
 but does not free its own receiver; singleton/factory wrappers deallocate their
 captured pointer afterward. See [MASTER_LIFETIME.md](MASTER_LIFETIME.md) for full
 extents, remaining compiler frontiers and bounded source examples.
+
+## Master scheduling flags and live-node reloads
+
+The TH12 master tick at 00413190 tests actor bit 01000000h at +26F8, skips
+state update when set, and otherwise calls state+1040. A zero result reloads
+node.actor and clears only 00020000h; a nonzero result reloads/tests that pointer
+before virtual deletion. Both bits differ from TH11's 00200000h/00004000h.
+Saved-next traversal tolerates the current actor changing its node linkage.
+
+An ordinary C++ bitfield view of the tested bit produces the native byte test
+at +26FB and the complete 102-byte owner. The whole-word-mask form produced
+105 bytes. This supports a faithful VC9 representation without establishing
+the original nominal declaration. The update/draw callback addresses come from
+actual host registration, distinguishing the draw callback from a nearby
+identical six-byte function. See [MASTER_SCHEDULING.md](MASTER_SCHEDULING.md).

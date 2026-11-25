@@ -4517,3 +4517,90 @@ linkages = [
   { offset = 14, type = "REL32", symbol = "?DestroySecondaryMaster@@YGXPAUSecondaryMasterView@@@Z", target = 0x00412F10 },
   { offset = 20, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
 ]
+
+[units.read-secondary-host-068]
+artifact_kind = "coff"
+source = "src/SecondaryMasterSlots.cpp"
+inputs = ["src/SecondaryMasterScheduling.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp", "src/StageTween.hpp", "src/StageScript.hpp", "src/CameraVector.hpp", "src/Chain.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["ReadSecondaryHost068"]
+symbol = "?ReadSecondaryHost068@@YAPAUSecondaryMasterActorNodeView@@XZ"
+target_address = 0x004124C0
+size = 9
+object = "build/match/SecondaryMasterSlots.obj"
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+]
+
+[units.store-secondary-host-slot-01c]
+artifact_kind = "coff"
+source = "src/SecondaryMasterSlots.cpp"
+inputs = ["src/SecondaryMasterScheduling.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp", "src/StageTween.hpp", "src/StageScript.hpp", "src/CameraVector.hpp", "src/Chain.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["StoreSecondaryHostSlot01C"]
+symbol = "?StoreSecondaryHostSlot01C@@YIXPAUSecondaryActorDeleteView@@H@Z"
+target_address = 0x004124D0
+size = 10
+object = "build/match/SecondaryMasterSlots.obj"
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+]
+
+[units.store-secondary-host-slot-040]
+artifact_kind = "coff"
+source = "src/SecondaryMasterSlots.cpp"
+inputs = ["src/SecondaryMasterScheduling.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp", "src/StageTween.hpp", "src/StageScript.hpp", "src/CameraVector.hpp", "src/Chain.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["StoreSecondaryHostSlot040"]
+symbol = "?StoreSecondaryHostSlot040@@YIXPAUAnimationFileView@@H@Z"
+target_address = 0x004124B0
+size = 11
+frontier = true
+object = "build/match/SecondaryMasterSlots.obj"
+relocations = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+]
+
+[units.secondary-master-update-callback]
+artifact_kind = "coff"
+source = "src/SecondaryMasterCallbacks.cpp"
+inputs = ["src/SecondaryMasterScheduling.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp", "src/StageTween.hpp", "src/StageScript.hpp", "src/CameraVector.hpp", "src/Chain.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryMasterUpdateCallback"]
+symbol = "?SecondaryMasterUpdateCallback@@YIHPAX@Z"
+target_address = 0x00413210
+size = 7
+object = "build/match/SecondaryMasterCallbacks.obj"
+relocations = [
+  { offset = 2, type = "REL32", symbol = "?UpdateSecondaryMasterActors@@YGHPAUSecondaryMasterView@@@Z", target = 0x00413190 },
+]
+
+[units.secondary-master-draw-callback]
+artifact_kind = "coff"
+source = "src/SecondaryMasterCallbacks.cpp"
+inputs = ["src/SecondaryMasterScheduling.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp", "src/StageTween.hpp", "src/StageScript.hpp", "src/CameraVector.hpp", "src/Chain.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryMasterDrawCallback"]
+symbol = "?SecondaryMasterDrawCallback@@YIHPAX@Z"
+target_address = 0x00413220
+size = 6
+object = "build/match/SecondaryMasterCallbacks.obj"
+relocations = [
+]
+
+[units.update-secondary-master-actors]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMasterUpdate.cpp"
+inputs = ["src/SecondaryMasterScheduling.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp", "src/StageTween.hpp", "src/StageScript.hpp", "src/CameraVector.hpp", "src/Chain.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["UpdateSecondaryMasterActors"]
+symbol = "?UpdateSecondaryMasterActors@@YGHPAUSecondaryMasterView@@@Z"
+target_address = 0x00413190
+size = 102
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "probes/secondary-master-update-context.cpp"]
+output_dir = "build/match-linked/SecondaryMasterUpdate"
+entry = "SecondaryMasterUpdateProbe@4"
+linkages = [
+  { offset = 37, type = "REL32", symbol = "?UpdateSecondaryActorState@@YGHPAUSecondaryActorStateView@@@Z", target = 0x00413840 },
+  { offset = 89, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+]

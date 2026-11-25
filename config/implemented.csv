@@ -19,6 +19,9 @@ DefaultSecondaryProgramExtension
 ConstructSecondaryProgram
 DestroySecondaryProgram
 LoadSecondaryProgramFile
+StoreSecondaryHostSlot040
+ReadSecondaryHost068
+StoreSecondaryHostSlot01C
 SetSecondaryHostFlag03C
 InitializeSecondaryHost
 ConstructSecondaryDerivedProgram
@@ -27,6 +30,9 @@ PauseSecondaryMasterChains
 DestroySecondaryMaster
 CreateSecondaryMaster
 DeleteSecondaryMaster
+UpdateSecondaryMasterActors
+SecondaryMasterUpdateCallback
+SecondaryMasterDrawCallback
 QueueMusicWaveRequest
 DisableRuntimeFog
 ApplyCamera

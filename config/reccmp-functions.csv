@@ -20,6 +20,9 @@ DefaultSecondaryProgramExtension,0x00411F10,function
 ConstructSecondaryProgram,0x00411F30,function
 DestroySecondaryProgram,0x00411F60,function
 LoadSecondaryProgramFile,0x00412450,function
+StoreSecondaryHostSlot040,0x004124B0,function
+ReadSecondaryHost068,0x004124C0,function
+StoreSecondaryHostSlot01C,0x004124D0,function
 SetSecondaryHostFlag03C,0x004124E0,function
 InitializeSecondaryHost,0x00412C60,function
 ConstructSecondaryDerivedProgram,0x00412DA0,function
@@ -28,6 +31,9 @@ PauseSecondaryMasterChains,0x00412EE0,function
 DestroySecondaryMaster,0x00412F10,function
 CreateSecondaryMaster,0x004130E0,function
 DeleteSecondaryMaster,0x00413170,function
+UpdateSecondaryMasterActors,0x00413190,function
+SecondaryMasterUpdateCallback,0x00413210,function
+SecondaryMasterDrawCallback,0x00413220,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function
 ApplyCamera,0x00430910,function
