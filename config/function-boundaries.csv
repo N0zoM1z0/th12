@@ -652,13 +652,13 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044AC00,0x0044AC9D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044ACA0,0x0044AE9D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044AF00,0x0044B58D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044B5F0,0x0044B5FF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044B600,0x0044B609,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0044B5F0,0x0044B5FF,reviewed,high,th12-pbg-support-boundary-2026-11-25,"Complete body, incoming references, callers/callees and neighbors reviewed; no external interior entries. Native array/virtual callback role independently reviewed. docs/PBG_SUPPORT.md."
+0x0044B600,0x0044B609,reviewed,high,th12-pbg-support-boundary-2026-11-25,"Complete body, incoming references, callers/callees and neighbors reviewed; no external interior entries. Native array/virtual callback role independently reviewed. docs/PBG_SUPPORT.md."
 0x0044B610,0x0044B695,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044B6A0,0x0044B704,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044B710,0x0044B77C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0044B710,0x0044B77C,reviewed,high,th12-pbg-support-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/PBG_SUPPORT.md."
 0x0044B7B0,0x0044B8DB,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
-0x0044B8E0,0x0044B912,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0044B8E0,0x0044B912,reviewed,high,th12-pbg-support-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/PBG_SUPPORT.md."
 0x0044B920,0x0044B954,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x0044B960,0x0044BAAF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044BAB0,0x0044BC1A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -667,7 +667,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044BCD0,0x0044BCD0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044BD20,0x0044BD61,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044BD70,0x0044BD9D,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
-0x0044BDA0,0x0044BE8D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0044BDA0,0x0044BE8D,reviewed,high,th12-pbg-support-boundary-2026-11-25,"Complete body, incoming references, callers/callees and neighbors reviewed; no external interior entries. Native array/virtual callback role independently reviewed. docs/PBG_SUPPORT.md."
 0x0044BE90,0x0044BEB1,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044BEC0,0x0044BEF8,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044BF00,0x0044BF3E,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
@@ -675,7 +675,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044BF60,0x0044BF74,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044BF80,0x0044BFA4,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044BFB0,0x0044C040,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
-0x0044C050,0x0044C0C8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0044C050,0x0044C0C8,reviewed,high,th12-pbg-support-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/PBG_SUPPORT.md."
 0x0044C0E0,0x0044C0FE,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044C130,0x0044C1FA,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; three internal alignment bytes are owned and included; docs/BORROWED_CORE.md."
 0x0044C230,0x0044C309,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

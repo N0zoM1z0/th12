@@ -21,11 +21,16 @@ CameraTangent
 InsertPauseContinueScore
 IsSecondaryDialogueStateFlag2Set
 SumReplayPayloadBytes
+ConstructPbgResourceSession
+DestroyPbgResourceSession
+ReleasePbgResourceSession
 ReadArchivedFile
+GetPbgArchivedResourceSize
 FindArchiveEntry
 DestroyPbgResourceEntry
 DeletePbgLowLevelFile
 DestroyPbgLowLevelFile
+OpenPbgLowLevelFile
 ClosePbgLowLevelFile
 ReadPbgLowLevelFile
 WritePbgLowLevelFile
@@ -33,6 +38,7 @@ TellPbgLowLevelFile
 GetPbgLowLevelFileSize
 SeekPbgLowLevelFile
 ReadWholePbgLowLevelFile
+ResolvePbgDiskPath
 DeletePbgResFile
 FindPbgResourceRecord
 ResetReplayCompressionTree

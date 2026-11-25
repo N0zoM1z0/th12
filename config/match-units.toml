@@ -2687,3 +2687,110 @@ linkages = [
   { offset = 52, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 0x004980F4, addend = 0 },
   { offset = 100, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4, addend = 0 },
 ]
+
+[units.pbg-resource-session-release]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceSessionOps.cpp"
+inputs = ["src/PbgResourceSession.hpp", "src/PbgResourceEntry.hpp"]
+support_sources = ["probes/pbg-resource-session-context.cpp"]
+output_dir = "build/match-linked/PbgResourceSessionRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgResourceSessionProbe@12"
+functions = ["ReleasePbgResourceSession"]
+symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z"
+target_address = 0x0044B710
+size = 109
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_PbgSessionCleanupLog@@3QBDB", target = 0x004A21F0 },
+  { offset = 17, type = "REL32", symbol = "?TracePbgResourceEvent@@YAXPBDZZ", target = 0x0044BCD0 },
+  { offset = 33, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 60, type = "DIR32", symbol = "??1PbgResourceEntryView@@QAE@XZ", target = 0x0044BC50 },
+  { offset = 69, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E },
+  { offset = 75, type = "REL32", symbol = "??_V@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.pbg-archive-resource-size]
+artifact_kind = "linked-pe"
+source = "src/PbgArchivedResourceSize.cpp"
+inputs = ["src/Archive.hpp"]
+support_sources = ["probes/pbg-archive-size-context.cpp", "src/ArchiveLookup.cpp"]
+output_dir = "build/match-linked/PbgArchivedResourceSize"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgArchivedSizeProbe@12"
+functions = ["GetPbgArchivedResourceSize"]
+symbol = "?GetPbgArchivedResourceSize@@YGIPAUArchiveStateView@@PBD@Z"
+target_address = 0x0044B8E0
+size = 51
+linkages = [
+  { offset = 21, type = "REL32", symbol = "__stricmp", target = 0x0046E3F8 },
+]
+
+[units.pbg-resolve-disk-path]
+artifact_kind = "linked-pe"
+source = "src/PbgDiskPath.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+support_sources = ["probes/pbg-lowlevel-open-context.cpp", "src/PbgFileOpen.cpp"]
+output_dir = "build/match-linked/PbgResolveDiskPath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgLowLevelOpenProbe@20"
+functions = ["ResolvePbgDiskPath"]
+symbol = "?ResolvePbgDiskPath@@YIXPADPBD@Z"
+target_address = 0x0044C050
+size = 121
+linkages = [
+  { offset = 10, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 55, type = "DIR32", symbol = "__imp__GetModuleFileNameA@12", target = 0x004980B4 },
+  { offset = 63, type = "REL32", symbol = "_strrchr", target = 0x0046D260 },
+]
+
+[units.pbg-session-constructor]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceSessionOps.cpp"
+inputs = ["src/PbgResourceSession.hpp", "src/PbgResourceEntry.hpp"]
+support_sources = ["probes/pbg-resource-session-context.cpp"]
+output_dir = "build/match-linked/PbgResourceSessionRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgResourceSessionProbe@12"
+functions = ["ConstructPbgResourceSession"]
+symbol = "??0PbgResourceSessionView@@QAE@XZ"
+target_address = 0x0044B5F0
+size = 16
+linkages = [
+]
+
+[units.pbg-session-destructor]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceSessionOps.cpp"
+inputs = ["src/PbgResourceSession.hpp", "src/PbgResourceEntry.hpp"]
+support_sources = ["probes/pbg-resource-session-context.cpp"]
+output_dir = "build/match-linked/PbgResourceSessionRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgResourceSessionProbe@12"
+functions = ["DestroyPbgResourceSession"]
+symbol = "??1PbgResourceSessionView@@QAE@XZ"
+target_address = 0x0044B600
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x0044B710 },
+]
+
+[units.pbg-file-open]
+artifact_kind = "linked-pe"
+source = "src/PbgFileOpen.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+support_sources = ["probes/pbg-lowlevel-open-context.cpp", "src/PbgDiskPath.cpp"]
+output_dir = "build/match-linked/PbgFileOpen"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgLowLevelOpenProbe@20"
+functions = ["OpenPbgLowLevelFile"]
+symbol = "?Open@PbgLowLevelFileView@@QAEEPBD0@Z"
+target_address = 0x0044BDA0
+size = 238
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 103, type = "DIR32", symbol = "__imp__DeleteFileA@4", target = 0x00498098 },
+  { offset = 150, type = "REL32", symbol = "?ResolvePbgDiskPath@@YIXPADPBD@Z", target = 0x0044C050 },
+  { offset = 177, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x0049809C },
+  { offset = 205, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004980A0 },
+  { offset = 225, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]

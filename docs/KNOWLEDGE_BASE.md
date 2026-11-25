@@ -206,3 +206,20 @@ The alias evidence is specific to controller/event storage. Absolute volume
 setters at `004426BE/DB` do not prove manager-relative volume membership, so those
 cells remain separate globals. Prepared load/start sources constrain the graph
 but still require their own full native comparisons before source/exact credit.
+
+## Pbg lifecycle callbacks and mode scanning
+
+The session array constructor at `00497820` and registered teardown at
+`00497A20` independently identify 20 objects at `004CF2B0`, stride 16, using
+constructor `0044B5F0` and destructor `0044B600`. An ordinary dynamic C++ array
+producer preserves the corresponding callback entries. These are code-level
+vector lifecycle references, not exception metadata table entries. Session
+release, archive size lookup, disk opening and path resolution also pass complete
+canonical comparison; see [PBG_SUPPORT.md](PBG_SUPPORT.md).
+
+The file vtable at `004A22DC` independently selects the standard member-call
+Open entry at `0044BDA0`. Its loop rechecks the current mode byte after selecting
+a mode, including after DeleteFileA. Removing that read changes register
+liveness, the stack frame and the complete owner. Preserve the native behavior
+instead of compensating with artificial ABI parameters. Decompressor and byte
+cipher probes remain nonexact and uncredited.

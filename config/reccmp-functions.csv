@@ -22,11 +22,16 @@ CameraTangent,0x004317D0,function
 InsertPauseContinueScore,0x00431B90,function
 IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
+ConstructPbgResourceSession,0x0044B5F0,function
+DestroyPbgResourceSession,0x0044B600,function
+ReleasePbgResourceSession,0x0044B710,function
 ReadArchivedFile,0x0044B7B0,function
+GetPbgArchivedResourceSize,0x0044B8E0,function
 FindArchiveEntry,0x0044B920,function
 DestroyPbgResourceEntry,0x0044BC50,function
 DeletePbgLowLevelFile,0x0044BD20,function
 DestroyPbgLowLevelFile,0x0044BD70,function
+OpenPbgLowLevelFile,0x0044BDA0,function
 ClosePbgLowLevelFile,0x0044BE90,function
 ReadPbgLowLevelFile,0x0044BEC0,function
 WritePbgLowLevelFile,0x0044BF00,function
@@ -34,6 +39,7 @@ TellPbgLowLevelFile,0x0044BF40,function
 GetPbgLowLevelFileSize,0x0044BF60,function
 SeekPbgLowLevelFile,0x0044BF80,function
 ReadWholePbgLowLevelFile,0x0044BFB0,function
+ResolvePbgDiskPath,0x0044C050,function
 DeletePbgResFile,0x0044C0E0,function
 FindPbgResourceRecord,0x0044C130,function
 ResetReplayCompressionTree,0x0044C920,function

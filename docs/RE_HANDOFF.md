@@ -9,7 +9,8 @@ in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md), with stage owners in
 text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md), and rendering in
 [RENDER_DEVICE.md](RENDER_DEVICE.md), with animation math in
 [ANIMATION_MATH.md](ANIMATION_MATH.md), and sound dispatch in
-[SOUND_DISPATCH.md](SOUND_DISPATCH.md).
+[SOUND_DISPATCH.md](SOUND_DISPATCH.md), and Pbg sessions/files in
+[PBG_SUPPORT.md](PBG_SUPPORT.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -102,13 +103,21 @@ Document load/destruction, the transparent-pixel fixer, byte cipher/decompressor
 and other probe-only bodies still need independent owners before receiving
 source/exact credit.
 
+Pbg session construction/destruction/release, archive size lookup, disk path
+resolution and low-level Open are accepted; see [PBG_SUPPORT.md](PBG_SUPPORT.md).
+The 20-element session array uses real vector lifecycle callbacks. File Open
+retains its standard vtable-call ABI and the post-selection mode-byte recheck.
+Session open/load helpers remain uncredited graph support. Existing decompressor
+and scatter/gather probes produce 473 versus 472 bytes and 293 versus 284 bytes
+respectively; diagnostic differences are retained under `.analysis/pbg-support/`.
+
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
 `.analysis/text-clock/`, `.analysis/render-device/`, `.analysis/animation-math/` and
-`.analysis/sound-dispatch/`; canonical objects/receipts are in
+`.analysis/sound-dispatch/` and `.analysis/pbg-support/`; canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state
