@@ -136,3 +136,18 @@ which calls the physical destructor `00465F50`, providing an independent
 lifecycle identification. The trace helper at `00466E90` is a one-RET body;
 stream playback, runtime audio comparison and uncredited producer bodies remain
 separate work.
+
+## Text workspace and clock arithmetic
+
+The text-workspace layout at `004B0D48`, its six-format table at `004AEB20`,
+font names and independent random state are recorded in
+[TEXT_CLOCK.md](TEXT_CLOCK.md). Creation owns all 396 bytes, including three
+internal alignment bytes. It builds a -65-height top-down DIB but records a
+64-pixel logical height and pitch * 64 image length. These native values are
+retained. Text initialization uses runtime lock slot 10.
+
+The frame clock at `004508B0` uses runtime lock slot 5 and a frequency/counter
+base/origin at `004CF408`, `004CF410` and `004CF448`. Its timeGetTime fallback
+retains `(value - origin * 1000.0) / 1000.0`, including the preceding comparison
+and possible origin store. Do not substitute a redesigned fallback when
+reconstructing the complete native owner.

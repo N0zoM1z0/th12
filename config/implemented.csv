@@ -46,7 +46,11 @@ SizePbgMemoryFile
 LaunchPbgChildProcess
 DeletePbgWinResourceMemoryFile
 DestroyPbgWinResourceMemoryFile
+ReleaseTextSurface
+CreateTextSurface
+InitializeTextResources
 MainWindowProc
+GetFrameClockSeconds
 EnqueueSoundCommand
 CreateAnimationFileTexture
 CreateAnimationEmbeddedTexture

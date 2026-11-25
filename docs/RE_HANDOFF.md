@@ -5,7 +5,8 @@ accepted VC9 normal-COFF and linked `/GL` owners. Read generated [PROGRESS.md](P
 counts and [BORROWED_CORE.md](BORROWED_CORE.md) for scope, target bindings,
 boundary evidence and source-reference provenance. The linked group is covered
 in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md), with stage owners in
-[STAGE_TWEENS.md](STAGE_TWEENS.md) and [MUSIC_AUDIO.md](MUSIC_AUDIO.md).
+[STAGE_TWEENS.md](STAGE_TWEENS.md), music in [MUSIC_AUDIO.md](MUSIC_AUDIO.md),
+and text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -66,6 +67,13 @@ uses 24-byte effect records with playback helper `004544B0`; the borrowed
 producer body must be adapted before claiming it. Stream refill/read/update,
 constructors and device factories also remain uncredited graph bodies.
 
+The text workspace and frame clock are covered in [TEXT_CLOCK.md](TEXT_CLOCK.md).
+The 396-byte text creator includes three internal alignment bytes. Preserve its
+physical -65 DIB height/logical 64 height and the native clock fallback arithmetic.
+Remaining rendering leads include camera application, viewport reset, back-buffer
+priming, runtime surface release and ASCII overlay drawing. Avoid importing
+large producer graphs before examining their actual TH12 dependencies.
+
 Document load/destruction, the transparent-pixel fixer, byte cipher/decompressor
 and other probe-only bodies still need independent owners before receiving
 source/exact credit.
@@ -74,8 +82,8 @@ New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
-`.analysis/animation/`, `.analysis/stage-tween/` and `.analysis/music/`; canonical
-objects/receipts are in
+`.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
+`.analysis/text-clock/`; canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

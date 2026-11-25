@@ -47,7 +47,11 @@ SizePbgMemoryFile,0x0044CE00,function
 LaunchPbgChildProcess,0x0044CE90,function
 DeletePbgWinResourceMemoryFile,0x0044CF90,function
 DestroyPbgWinResourceMemoryFile,0x0044CFE0,function
+ReleaseTextSurface,0x0044D5B0,function
+CreateTextSurface,0x0044D640,function
+InitializeTextResources,0x0044E4D0,function
 MainWindowProc,0x0044FE00,function
+GetFrameClockSeconds,0x004508B0,function
 EnqueueSoundCommand,0x00454960,function
 CreateAnimationFileTexture,0x0045F880,function
 CreateAnimationEmbeddedTexture,0x0045FA80,function
