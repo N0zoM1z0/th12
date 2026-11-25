@@ -321,6 +321,16 @@ child payload after callback/store before passing it to the interpreter at
 00455630. That 12544-byte interpreter is declaration-only here; recover its
 real alignment/profile context without padding or invented source locals.
 
+The 126-byte actor-state constructor is exact and the complete actor constructor
+at 00413230 has a retained 825/819-byte frontier; see
+[ACTOR_CONSTRUCTION.md](ACTOR_CONSTRUCTION.md). RTTI identifies EnemyInf with
+SptInf as its base. Allocation is 27B8h, state begins +1040 and only its 1774h
+extent is cleared; +103C is explicitly zeroed and +27B4 remains untouched.
+Preserve state member construction before that clear, record-sentinel erasure,
+member timer reset semantics and sixteen final FFFFFFFFh animation IDs. Virtual
+EnemyInf override/destructor bodies remain declaration-only. The actual factory
+allocation/call is evidence, not a reconstructed factory owner.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

@@ -4983,3 +4983,47 @@ linkages = [
   { offset = 55, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630 },
   { offset = 110, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630 },
 ]
+
+[units.secondary-actor-state-construction]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorStateConstruction.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryCounter.hpp", "src/CameraVector.hpp", "src/StageScript.hpp", "src/Chain.hpp"]
+support_sources = ["src/SecondaryActorConstruction.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryManagerLifecycle.cpp", "probes/secondary-actor-construction-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorStateConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorConstructionProbe@12"
+functions = ["ConstructSecondaryActorState"]
+symbol = "??0SecondaryActorConstructionState@@QAE@XZ"
+target_address = 0x004123C0
+size = 126
+linkages = [
+  { offset = 80, type = "REL32", symbol = "_memset", target = 0x00477420 },
+]
+
+[units.secondary-actor-construction]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorConstruction.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryCounter.hpp", "src/CameraVector.hpp", "src/StageScript.hpp", "src/Chain.hpp"]
+support_sources = ["src/SecondaryActorStateConstruction.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryManagerLifecycle.cpp", "probes/secondary-actor-construction-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorConstructionProbe@12"
+functions = ["ConstructSecondaryActor"]
+symbol = "??0SecondaryActorConstructionView@@QAE@PBD@Z"
+target_address = 0x00413230
+size = 819
+frontier = true
+linkages = [
+  { offset = 25, type = "DIR32", symbol = "??_7SecondaryActorConstructionView@@6B@", target = 0x0049FC50 },
+  { offset = 30, type = "REL32", symbol = "??0SecondaryActorConstructionState@@QAE@XZ", target = 0x004123C0 },
+  { offset = 42, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 177, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 192, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 207, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 213, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00 },
+  { offset = 276, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 282, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78 },
+  { offset = 312, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 476, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 529, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x004694F0 },
+]

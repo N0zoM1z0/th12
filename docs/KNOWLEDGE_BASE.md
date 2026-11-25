@@ -571,3 +571,19 @@ but the interpreter call reloads node.vm: replacing the payload can select a
 different VM for execution. Fixed callback/interpreter trace fixtures distinguish
 these identities and signed-short extension. Its source is complete but retains
 a strict 113/129-byte compiler frontier; see [ANIMATION_EVENTS.md](ANIMATION_EVENTS.md).
+
+## EnemyInf construction does not clear the complete actor
+
+RTTI at the 0049FC50 vtable identifies EnemyInf with SptInf as its base. The
+factory allocates 27B8h, but the constructor clears only state+1040 for 1774h
+bytes, explicitly zeros the separate +103C word and leaves the +27B4 tail alone.
+Its state member constructors first clear eleven timer initialization bits and
+initialize eight 214h records with -1 sentinels. The later state clear erases
+those record sentinels, which therefore end as zero in a completed actor.
+
+TH12 has sixteen animation ID cells at state+1E0 and sets them all to FFFFFFFFh
+at the end, rather than retaining the initial clear. The effect expands to 58h,
+late timer and flag offsets move, and source role types preserve the unknown
+storage without assigning it ownership. See [ACTOR_CONSTRUCTION.md](ACTOR_CONSTRUCTION.md)
+for exact state construction, the actor's 825/819-byte frontier and byte-pattern
+runtime cases with explicitly synthetic virtual-service fixtures.

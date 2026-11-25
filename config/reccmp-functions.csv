@@ -31,6 +31,7 @@ SetSecondaryCounterFlag,0x00411FE0,function
 SubtractSecondaryCounter,0x00412050,function
 IsSecondaryCounterPositive,0x00412090,function
 ResetSecondaryCounterValues,0x004120A0,function
+ConstructSecondaryActorState,0x004123C0,function
 LoadSecondaryProgramFile,0x00412450,function
 StoreSecondaryHostSlot040,0x004124B0,function
 ReadSecondaryHost068,0x004124C0,function
@@ -46,6 +47,7 @@ DeleteSecondaryMaster,0x00413170,function
 UpdateSecondaryMasterActors,0x00413190,function
 SecondaryMasterUpdateCallback,0x00413210,function
 SecondaryMasterDrawCallback,0x00413220,function
+ConstructSecondaryActor,0x00413230,function
 ValidateSecondaryAnimationId,0x0041C890,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function

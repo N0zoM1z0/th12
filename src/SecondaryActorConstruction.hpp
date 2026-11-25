@@ -1,0 +1,135 @@
+#pragma once
+#include "SecondaryProgramExtension.hpp"
+#include "SecondaryCounter.hpp"
+#include "CameraVector.hpp"
+
+struct SecondaryActorConstructionView;
+
+// Actor member construction clears only the timer's initialization flag.
+// ResetFrame is the observed member reset, distinct from SetStageTimer.
+struct SecondaryConstructionTimer : StageTimerView
+{
+    SecondaryConstructionTimer() { flags &= ~1u; }
+    void ResetFrame(int frame)
+    {
+        if (!(flags & 1))
+        {
+            fraction = 0.0f;
+            current = 0;
+            previous = -999999;
+            scale = &g_AnimationTimeScale;
+            flags |= 1;
+        }
+        current = 0;
+        fraction = 0.0f;
+        previous = frame;
+    }
+};
+struct SecondaryConstructionMotion
+{
+    CameraVector position, velocity;
+    float speed, angle, radius, radialVelocity, tilt, ellipseRatio;
+    unsigned int flags;
+};
+struct SecondaryConstructionVectorTween
+{
+    CameraVector initial, target, control1, control2;
+    SecondaryConstructionTimer time;
+    int duration, mode;
+};
+struct SecondaryConstructionPairTween
+{
+    float initial[2], target[2], control1[2], control2[2];
+    SecondaryConstructionTimer time;
+    int duration, mode;
+};
+struct SecondaryConstructionRecord
+{
+    unsigned char unknown000[0x208];
+    int sentinel;
+    unsigned char unknown20c[8];
+    SecondaryConstructionRecord() { memset(this, 0, sizeof(*this)); sentinel = -1; }
+};
+struct SecondaryConstructionNode
+{
+    SecondaryActorConstructionView *actor;
+    SecondaryConstructionNode *next, *previous;
+};
+struct SecondaryConstructionEffect
+{
+    int id;
+    unsigned char unknown004[0x50 - 4];
+    float width, height;
+};
+struct SecondaryConstructionSlot
+{
+    int lifeThreshold, frameLimit;
+    const char *lifeScript, *frameScript;
+};
+
+// Observed state-clear extent. Field names are reconstruction roles; original
+// member declarations and behavior outside construction remain open.
+struct SecondaryActorConstructionState
+{
+    SecondaryActorConstructionState();
+    SecondaryConstructionMotion snapshot, world, local, offset;
+    float extentX, extentY, extentZ, unknown0dc;
+    unsigned char unknown0e0[0x100];
+    unsigned int animationIds[16];
+    unsigned char unknown220[0x22c - 0x220];
+    int scriptBase, direction, unknown234, enabled;
+    unsigned char unknown23c[0x26c - 0x23c];
+    SecondaryConstructionTimer frame;
+    SecondaryConstructionNode node;
+    SecondaryConstructionVectorTween localTween, offsetTween;
+    SecondaryConstructionPairTween pairTweens[6];
+    SecondaryConstructionRecord records[8];
+    unsigned char unknown152c[0x15ec - 0x152c];
+    float hitWidth, hitHeight, boundX, boundY, boundWidth, boundHeight;
+    unsigned int unknown1604;
+    SecondaryCounterView counter;
+    SecondaryConstructionEffect effect;
+    unsigned char unknown1678[12];
+    int flashFrames;
+    unsigned int unknown1688;
+    int unknown168c;
+    SecondaryConstructionTimer timer1690, timer16a4;
+    unsigned int flags;
+    int script16bc, script16c0, index, unknown16c8;
+    SecondaryConstructionSlot slots[8];
+    SecondaryActorConstructionView *owner;
+    void *mesh;
+    float meshLimit, meshProgress;
+    unsigned int meshColor;
+    float meshPhaseX, meshPhaseY;
+    void *hook1768, *hook176c, *hook1770;
+};
+
+struct SecondaryActorConstructionView : SecondaryManager
+{
+    SecondaryActorConstructionView(const char *name);
+    // Declaration-only actual virtual slots. No game override/destructor body
+    // is supplied by the constructor reconstruction.
+    virtual ~SecondaryActorConstructionView();
+    virtual int ExecuteInstruction();
+    virtual int ReadGlobalInt(int reference);
+    virtual int *GlobalIntPointer(int reference);
+    virtual float ReadGlobalFloat(int reference);
+    virtual float *GlobalFloatPointer(int reference);
+    unsigned int unknown103c;
+    SecondaryActorConstructionState state;
+    unsigned int unknown27b4;
+};
+
+typedef char ConstructionMotionSize[(sizeof(SecondaryConstructionMotion) == 0x34) ? 1 : -1];
+typedef char ConstructionRecordSize[(sizeof(SecondaryConstructionRecord) == 0x214) ? 1 : -1];
+typedef char ConstructionEffectSize[(sizeof(SecondaryConstructionEffect) == 0x58) ? 1 : -1];
+typedef char ConstructionStateSize[(sizeof(SecondaryActorConstructionState) == 0x1774) ? 1 : -1];
+typedef char ConstructionActorSize[(sizeof(SecondaryActorConstructionView) == 0x27b8) ? 1 : -1];
+typedef char ConstructionStateOffset[(offsetof(SecondaryActorConstructionView, state) == 0x1040) ? 1 : -1];
+typedef char ConstructionFrameOffset[(offsetof(SecondaryActorConstructionState, frame) == 0x26c) ? 1 : -1];
+typedef char ConstructionNodeOffset[(offsetof(SecondaryActorConstructionState, node) == 0x280) ? 1 : -1];
+typedef char ConstructionRecordsOffset[(offsetof(SecondaryActorConstructionState, records) == 0x48c) ? 1 : -1];
+typedef char ConstructionCounterOffset[(offsetof(SecondaryActorConstructionState, counter) == 0x1608) ? 1 : -1];
+typedef char ConstructionFlagsOffset[(offsetof(SecondaryActorConstructionState, flags) == 0x16b8) ? 1 : -1];
+typedef char ConstructionOwnerOffset[(offsetof(SecondaryActorConstructionState, owner) == 0x174c) ? 1 : -1];

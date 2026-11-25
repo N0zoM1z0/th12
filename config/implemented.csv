@@ -30,6 +30,7 @@ SetSecondaryCounterFlag
 SubtractSecondaryCounter
 IsSecondaryCounterPositive
 ResetSecondaryCounterValues
+ConstructSecondaryActorState
 LoadSecondaryProgramFile
 StoreSecondaryHostSlot040
 ReadSecondaryHost068
@@ -45,6 +46,7 @@ DeleteSecondaryMaster
 UpdateSecondaryMasterActors
 SecondaryMasterUpdateCallback
 SecondaryMasterDrawCallback
+ConstructSecondaryActor
 ValidateSecondaryAnimationId
 QueueMusicWaveRequest
 DisableRuntimeFog
