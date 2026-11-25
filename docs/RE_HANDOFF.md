@@ -42,16 +42,24 @@ before importing them. The existing graph metrics live in
 stage-tween, archive/resource, audio and rendering candidates; the retained lead
 list is `.analysis/borrow-linked/leads.json`. A lead is not an accepted owner.
 
-Prioritize the animation document/chunk/texture group next. Preliminary TH12
-`0045F880` decompilation exposes an extra D3DX surface-copy error path relative
-to the inspected TH11 source; confirm its disassembly and adapt that producer
-before borrowing the whole texture context. See the knowledge base and private
-`.analysis/borrow-linked/animation-file-texture.txt`.
+The animation chunk/document/texture group is now accepted; see
+[ANIMATION_RESOURCES.md](ANIMATION_RESOURCES.md). Its TH12 file-texture path uses
+D3DXCreateTexture in the resize branch and reports a failed surface copy before
+continuing cleanup. Natural producer graphs also recover the private document
+and sprite calling conventions.
+
+Next investigate stage vector/fog tweens (`00405900`, `00405C90`) and their timer
+context, then the remaining audio/rendering leads. Use natural StageTween source;
+the TH11 `StageTimerExact.cpp` uses naked assembly and must not be copied into
+this repository. Document load/destruction, the transparent-pixel fixer, byte
+cipher/decompressor and other probe-only bodies still need independent owners
+before receiving source/exact credit.
 
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
-reports are under `.analysis/borrow/`; canonical objects/receipts are in
+reports are under `.analysis/borrow/`, `.analysis/borrow-linked/` and
+`.analysis/animation/`; canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

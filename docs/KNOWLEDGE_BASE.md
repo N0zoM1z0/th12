@@ -89,15 +89,13 @@ entry's offset. The filename-byte sum selects one of eight 12-byte cipher rules
 at `004AE530`. `ScatterXorBlocks` (`004639D0`) and the decompressor (`0044C710`)
 remain separately open owners even when the caller is exact.
 
-The next animation context needs target-specific work. Attested decompilation and a bounded raw-instruction review of TH12
-`CreateAnimationFileTexture` at `0045F880` show a
-`D3DXLoadSurfaceFromSurface` failure branch that reports
-`D3DXLoadSurfaceFromSurface error\n` through `004622E0`; that branch is absent
-from the inspected TH11 natural source. It also shows a direct D3DX texture
-creation call in the resized-copy path. The full owner is 503 bytes. The call at `0045F9E9` goes through the D3DX thunk
-`0046C71C`; EAX is tested and the failure path pushes the selected format plus
-the literal before calling `004622E0` at `0045FA03`. Confirm the remaining
-arguments and cleanup before adapting the producer graph. The private observation is
-`.analysis/borrow-linked/animation-file-texture.txt`. Do not count the old file
-texture implementation as a TH12 recovery merely because neighboring chunk
-owners have matching code shapes.
+The animation texture producer needs TH12-specific behavior. At
+`CreateAnimationFileTexture` (`0045F880`), the resized path calls D3DXCreateTexture
+instead of the inspected TH11 source's device method. A nonzero surface-copy
+result reports `D3DXLoadSurfaceFromSurface error\n` through `004622E0`, with the
+selected D3DFORMAT as another argument, then continues cleanup. These changes
+produce the full 503-byte owner through natural C++; all 15 linked fields and
+all owned bytes match after canonical replay. The surrounding chunk, document
+and sprite owners are covered in [ANIMATION_RESOURCES.md](ANIMATION_RESOURCES.md).
+The error-path instructions are retained in private
+`.analysis/borrow-linked/animation-file-texture-assembly.txt`.

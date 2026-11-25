@@ -38,6 +38,14 @@ LaunchPbgChildProcess,0x0044CE90,function
 DeletePbgWinResourceMemoryFile,0x0044CF90,function
 DestroyPbgWinResourceMemoryFile,0x0044CFE0,function
 MainWindowProc,0x0044FE00,function
+CreateAnimationFileTexture,0x0045F880,function
+CreateAnimationEmbeddedTexture,0x0045FA80,function
+CreateAnimationEmptyTexture,0x0045FBA0,function
+CreateAnimationRenderTarget,0x0045FBF0,function
+LoadAnimationChunkSource,0x0045FEE0,function
+AdvanceAnimationDocument,0x0045FFC0,function
+DecodeAnimationChunk,0x004600A0,function
+StoreAnimationSprite,0x00460610,function
 AddToUpdateChain,0x00462380,function
 AddToDrawChain,0x00462420,function
 UnregisterChainElement,0x00462890,function

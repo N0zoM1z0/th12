@@ -37,6 +37,14 @@ LaunchPbgChildProcess
 DeletePbgWinResourceMemoryFile
 DestroyPbgWinResourceMemoryFile
 MainWindowProc
+CreateAnimationFileTexture
+CreateAnimationEmbeddedTexture
+CreateAnimationEmptyTexture
+CreateAnimationRenderTarget
+LoadAnimationChunkSource
+AdvanceAnimationDocument
+DecodeAnimationChunk
+StoreAnimationSprite
 AddToUpdateChain
 AddToDrawChain
 UnregisterChainElement

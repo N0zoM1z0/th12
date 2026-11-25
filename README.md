@@ -11,7 +11,8 @@ This checkout bootstraps target identity, historical compiler probes, normal
 COFF and linked-PE comparison Oracles, a private Ghidra project, and independent
 boundary/origin/source/exact ledgers. The first shared-core batch has complete exact owners; see
 [the COFF recovery notes](docs/BORROWED_CORE.md),
-[linked recovery notes](docs/LINKED_SHARED_CORE.md) and generated [progress](docs/PROGRESS.md).
+[linked recovery notes](docs/LINKED_SHARED_CORE.md),
+[animation resources](docs/ANIMATION_RESOURCES.md) and generated [progress](docs/PROGRESS.md).
 Most of the initial inventory and the full reconstructed game build remain open.
 
 ## Target
