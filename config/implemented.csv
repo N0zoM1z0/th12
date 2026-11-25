@@ -12,6 +12,8 @@ AnimationRandomRange
 UpdateReplayInputRepeatState
 SelectMenuItem
 AnimationRandomSignedRange
+ReleaseSecondaryAuxiliaryThreads
+ResetSecondaryMainThread
 SetSecondaryHostFlag03C
 QueueMusicWaveRequest
 DisableRuntimeFog
@@ -187,5 +189,7 @@ SaveMusicDecoderPosition
 FindSecondaryThread
 StopSecondaryThreads
 FindSecondarySubroutine
+PushSecondaryValue
+PopSecondaryValue
 BeginSecondaryStackFrame
 EndSecondaryStackFrame

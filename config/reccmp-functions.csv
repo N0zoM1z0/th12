@@ -13,6 +13,8 @@ AnimationRandomRange,0x0040D660,function
 UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
 AnimationRandomSignedRange,0x00410920,function
+ReleaseSecondaryAuxiliaryThreads,0x00411DF0,function
+ResetSecondaryMainThread,0x00411E40,function
 SetSecondaryHostFlag03C,0x004124E0,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function
@@ -188,5 +190,7 @@ SaveMusicDecoderPosition,0x00466E70,function
 FindSecondaryThread,0x004691B0,function
 StopSecondaryThreads,0x004691E0,function
 FindSecondarySubroutine,0x004694F0,function
+PushSecondaryValue,0x00469610,function
+PopSecondaryValue,0x00469660,function
 BeginSecondaryStackFrame,0x004696C0,function
 EndSecondaryStackFrame,0x00469700,function

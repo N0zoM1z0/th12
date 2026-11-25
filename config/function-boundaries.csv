@@ -201,8 +201,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00411DB0,0x00411DB4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00411DC0,0x00411DC4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00411DD0,0x00411DD4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00411DF0,0x00411E1C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00411E40,0x00411E7F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00411DF0,0x00411E1C,reviewed,high,th12-script-lifecycle-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/SCRIPT_THREAD_LIFETIME.md."
+0x00411E40,0x00411E7F,reviewed,high,th12-script-lifecycle-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/SCRIPT_THREAD_LIFETIME.md."
 0x00411E80,0x00411EAE,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00411EB0,0x00411EF6,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00411F10,0x00411F14,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -1023,7 +1023,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004692E0,0x004694E0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004694F0,0x0046956D,reviewed,high,th12-script-support-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/SCRIPT_SUPPORT.md."
 0x00469570,0x004695BC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00469610,0x00469656,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00469610,0x00469656,reviewed,high,th12-script-lifecycle-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/SCRIPT_THREAD_LIFETIME.md."
+0x00469660,0x004696B2,reviewed,high,th12-script-lifecycle-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. Initial inventory gap; read-only explicit span and stack type-conversion behavior reviewed. docs/SCRIPT_THREAD_LIFETIME.md."
 0x004696C0,0x004696FF,reviewed,high,th12-script-support-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/SCRIPT_SUPPORT.md."
 0x00469700,0x00469728,reviewed,high,th12-script-support-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/SCRIPT_SUPPORT.md."
 0x00469750,0x00469D36,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

@@ -394,3 +394,22 @@ both; a separate g_ArchiveHistory would give the final product incorrect state.
 The decoder resets only its cursor, whereas compression reset clears the bytes.
 See [ARCHIVE_CODECS.md](ARCHIVE_CODECS.md) for canonical acceptance and bounded
 owned-source runtime examples.
+
+## Thread release/reset and typed stack slots
+
+TH12 00411DF0 deletes each auxiliary VM then its node, retaining next before
+deletion. It does not clear the embedded root links. Both real actor-update
+sites call 00411E40 immediately afterward to restore main/current/root state.
+Reset clears flags bit zero, time, instruction and one VM word, but preserves
+stack contents/top/frame, difficulty and other flags. Combining the two into
+one helper would hide their distinct native contracts.
+
+Typed push checks only top+4 before optionally adding a four-byte tag slot and
+copying a four-byte value. Typed pop similarly checks only its value decrement,
+then optionally removes a tag slot. Type zero is raw; stored i/requested f and
+stored f/requested i convert, while unknown tags preserve bits. Do not insert
+an additional tag-capacity/underflow policy into the recovered native owners.
+The complete 83-byte pop at 00469660 was an initial inventory gap. It has no
+identified entry references, so do not invent an interpreter call binding for it.
+Its only external field is __ftol2_sse at 004931E0. See
+[SCRIPT_THREAD_LIFETIME.md](SCRIPT_THREAD_LIFETIME.md) for full evidence and tests.

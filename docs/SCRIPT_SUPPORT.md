@@ -43,11 +43,12 @@ from top -4 when that signed position is nonnegative, and always sets top to
 the saved current frame. It returns zero even when the conditional pop is
 skipped. Both frame operations are called from `00467170`.
 
-`SecondaryScriptCore.hpp` models only the fields accessed by this group and
-checks their physical offsets at compile time. Unknown prefixes remain explicit.
-It does not import the TH11 interpreter's virtual method placeholders or claim
-complete native allocation extents. The stack operations accept their own stack
-pointer; no unreviewed VM-to-stack ownership relation is required by this group.
+`SecondaryScriptCore.hpp` checks the reviewed physical offsets at compile time.
+Subsequent [thread and typed-value review](SCRIPT_THREAD_LIFETIME.md) establishes
+the VM/manager allocation extents and the VM's embedded stack, and refines those
+physical views. The program prefix remains partial. No TH11 interpreter virtual
+method placeholders are imported. These stack operations continue to accept
+their own independent stack pointer.
 
 ## Compiler and acceptance evidence
 
@@ -65,6 +66,7 @@ and neighbors were reviewed with no external interior entries. No Oracle code
 was changed. Private reviews, cold build logs and canonical reports are under
 `.analysis/script-support/`.
 
-The remaining interpreter, typed value conversions, manager lifecycle and full
-program loading graph remain open. These compile-only images are not a runnable
-game or runtime script validation.
+Thread release/reset and typed pop now have separate whole-owner acceptance;
+typed push remains a 70/71-byte frontier. The remaining interpreter, wider manager
+lifecycle and full program loading graph remain open. These compile-only images
+are not a runnable game or runtime script validation.

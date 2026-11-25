@@ -153,7 +153,20 @@ accepted through a small independent dynamic producer; see
 while stop skips it. Preserve the stack's separate frame-entry/raw-push capacity
 tests. The partial physical views do not import unreviewed virtual implementations
 or establish the full VM/manager/program allocation layout. The wider script
-interpreter and typed value operations remain open.
+interpreter and full program loading graph remain open.
+
+Auxiliary-thread release, embedded-main reset and typed stack pop now have
+independent complete-owner acceptance; see
+[SCRIPT_THREAD_LIFETIME.md](SCRIPT_THREAD_LIFETIME.md). The two real actor-update
+sites call release before reset. Release leaves root links dangling, whereas
+reset preserves stack contents/top/frame and difficulty. VM/manager allocation
+extents are independently 1024h/103Ch; the physical header imports no virtual
+implementations. Pop at 00469660 is an 83-byte initial inventory gap with no
+identified entry references. Its full type-conversion behavior establishes the
+role. Push remains 70/71 because the candidate folds the destination address
+addition into its store; keep the complete size rejection. Five affected script
+helpers passed cold regression, and bounded actual-source VC9/CRT examples pass.
+Private reports are under `.analysis/script-lifecycle/`.
 
 Complete rounded/unrounded geometry, submission, state/cache transitions and
 buffer reset have reviewed TH12 source; see [ANIMATION_DRAWING.md](ANIMATION_DRAWING.md).
