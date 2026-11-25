@@ -3,7 +3,9 @@
 Five complete TH12 helpers transfer from the natural TH11 SecondaryScript
 implementations through a small dynamic producer. Every complete owner passes
 cold VC9 `/GL` canonical comparison. The names describe recovered roles;
-original nominal classes, authorship and production TU partition remain unknown.
+original declarations, authorship and production TU partition remain unknown.
+Later [manager review](MANAGER_LIFETIME.md) binds that base class's native RTTI
+name to SptInf and supplies its independently reviewed virtual lifetime.
 
 | TH12 entry | Complete extent | Source owner |
 | --- | ---: | --- |

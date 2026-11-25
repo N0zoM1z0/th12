@@ -35,8 +35,10 @@ Global reads dispatch through the owner's native virtual slots: integer read
 +4, integer pointer +8, float read +C and float pointer +10. Their receiver uses
 ordinary thiscall, with one signed reference argument on the stack. The source
 interface is declaration-only; slot zero is reserved and never invoked by this
-group. There are no returning-zero virtual implementations, fabricated private
-register declarations, manager allocations or original global storage here.
+group. This group introduces no fabricated private register declarations,
+manager allocations or original global storage. Later
+[manager lifetime review](MANAGER_LIFETIME.md) reconstructs the actual zero-return
+base defaults independently; they do not supply concrete game-global overrides.
 Concrete game-global implementations remain open. The bounded tests supply
 an explicitly synthetic polymorphic receiver with the same ordinary VC9 slots.
 

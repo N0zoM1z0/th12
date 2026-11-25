@@ -524,3 +524,20 @@ same extent, while three individual assignments match all fifteen bytes.
 The complete counter view remains a prefix, not an enclosing allocation claim.
 See [SECONDARY_COUNTER.md](SECONDARY_COUNTER.md) for exact producers and bounded
 signed-limit/negative-remainder examples.
+
+## Manager RTTI and partial initialization
+
+The manager vtable at 0049FC34 has five actual zero-return defaults and a virtual
+deleting-destructor slot +14h. Its complete-object locator at 004AA430 names type
+descriptor 004B2F10, `.?AVSptInf@@`; the one-base hierarchy points back to the
+same descriptor. This supplies the native class name SptInf without establishing
+all original member declarations or production TU organization.
+
+The 103Ch factory at 00469570 installs this vptr and zeros only embedded VM stack
+top/frame at +1010/+1014. The current pointer at +4 is not initialized before
+its later dereference. Preserve that unresolved native precondition rather than
+adding a reset or failure policy. The base destructor owns auxiliary VM/node
+allocations only; scalar deletion conditionally owns the receiver itself.
+An inline header definition allows the actual factory TU to emit the native
+47-byte base and 71-byte scalar bodies with primary-source ownership. See
+[MANAGER_LIFETIME.md](MANAGER_LIFETIME.md) for full comparisons and runtime scope.

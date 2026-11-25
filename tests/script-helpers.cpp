@@ -57,8 +57,9 @@ static void StackExamples()
 static void ThreadExamples()
 {
     SecondaryManager manager;
+    const void *vtable = *reinterpret_cast<const void **>(&manager);
     memset(&manager, 0xA5, sizeof(manager));
-    manager.vtable = &manager;
+    *reinterpret_cast<const void **>(&manager) = vtable;
     manager.program = 0;
     manager.main.flags = 0x12345679;
     manager.main.stack.top = 32;
@@ -74,7 +75,7 @@ static void ThreadExamples()
     assert(manager.main.stack.top == 32 && manager.main.stack.frame == 16);
     assert(manager.main.difficulty == 7);
     assert(manager.main.stack.data[0] == 0xA5);
-    assert(manager.vtable == &manager && manager.program == 0);
+    assert(*reinterpret_cast<const void **>(&manager) == vtable && manager.program == 0);
 
     SecondaryThread *first = new SecondaryThread;
     SecondaryThread *second = new SecondaryThread;

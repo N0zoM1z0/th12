@@ -16,6 +16,7 @@ def main() -> None:
     directory = ROOT / 'build/tests/script-helpers'
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/SecondaryThreadLifetime.cpp', 'src/SecondaryStackValues.cpp',
+               'src/SecondaryManagerLifecycle.cpp',
                'src/SecondaryScriptSupport.cpp', 'tests/script-helpers.cpp']
     objects = []
     for source in sources:

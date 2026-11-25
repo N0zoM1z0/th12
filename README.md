@@ -28,6 +28,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [master lifetime and ownership](docs/MASTER_LIFETIME.md),
 [master scheduling and accessors](docs/MASTER_SCHEDULING.md),
 [secondary integer counters](docs/SECONDARY_COUNTER.md),
+[script manager lifetime and SptInf RTTI](docs/MANAGER_LIFETIME.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

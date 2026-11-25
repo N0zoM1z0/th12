@@ -4672,3 +4672,123 @@ support_sources = ["probes/secondary-counter-context.cpp"]
 output_dir = "build/match-linked/SecondaryCounter"
 entry = "SecondaryCounterProbe@12"
 linkages = []
+
+[units.secondary-manager-default-execute]
+artifact_kind = "coff"
+source = "src/SecondaryManagerLifecycle.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryManagerDefaultExecute"]
+symbol = "?ExecuteInstruction@SecondaryManager@@UAEHXZ"
+target_address = 0x00411CB0
+size = 3
+object = "build/match/SecondaryManagerLifecycle.obj"
+relocations = [
+]
+
+[units.secondary-manager-default-int]
+artifact_kind = "coff"
+source = "src/SecondaryManagerLifecycle.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryManagerDefaultInt"]
+symbol = "?ReadGlobalInt@SecondaryManager@@UAEHH@Z"
+target_address = 0x00411DA0
+size = 5
+object = "build/match/SecondaryManagerLifecycle.obj"
+relocations = [
+]
+
+[units.secondary-manager-default-int-pointer]
+artifact_kind = "coff"
+source = "src/SecondaryManagerLifecycle.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryManagerDefaultIntPointer"]
+symbol = "?GlobalIntPointer@SecondaryManager@@UAEPAHH@Z"
+target_address = 0x00411DB0
+size = 5
+object = "build/match/SecondaryManagerLifecycle.obj"
+relocations = [
+]
+
+[units.secondary-manager-default-float]
+artifact_kind = "coff"
+source = "src/SecondaryManagerLifecycle.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryManagerDefaultFloat"]
+symbol = "?ReadGlobalFloat@SecondaryManager@@UAEMH@Z"
+target_address = 0x00411DC0
+size = 5
+object = "build/match/SecondaryManagerLifecycle.obj"
+relocations = [
+]
+
+[units.secondary-manager-default-float-pointer]
+artifact_kind = "coff"
+source = "src/SecondaryManagerLifecycle.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryManagerDefaultFloatPointer"]
+symbol = "?GlobalFloatPointer@SecondaryManager@@UAEPAMH@Z"
+target_address = 0x00411DD0
+size = 5
+object = "build/match/SecondaryManagerLifecycle.obj"
+relocations = [
+]
+
+[units.secondary-manager-destructor]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerFactory.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["SecondaryManagerDestructor"]
+symbol = "??1SecondaryManager@@UAE@XZ"
+target_address = 0x00411E80
+size = 47
+support_sources = ["src/SecondaryManagerLifecycle.cpp", "src/SecondaryScriptSupport.cpp", "probes/secondary-manager-lifetime-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerFactory"
+entry = "SecondaryManagerLifetimeProbe@20"
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "??_7SecondaryManager@@6B@", target = 0x0049FC34 },
+  { offset = 25, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 31, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.secondary-manager-scalar-delete]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerFactory.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["SecondaryManagerScalarDelete"]
+symbol = "??_GSecondaryManager@@UAEPAXI@Z"
+target_address = 0x00411EB0
+size = 71
+support_sources = ["src/SecondaryManagerLifecycle.cpp", "src/SecondaryScriptSupport.cpp", "probes/secondary-manager-lifetime-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerFactory"
+entry = "SecondaryManagerLifetimeProbe@20"
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "??_7SecondaryManager@@6B@", target = 0x0049FC34 },
+  { offset = 28, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 34, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 57, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.create-secondary-manager]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerFactory.cpp"
+inputs = ["src/SecondaryManagerLifecycle.hpp", "src/SecondaryScriptCore.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["CreateSecondaryManager"]
+symbol = "?CreateSecondaryManager@@YGPAUSecondaryManager@@PAUSecondaryProgramView@@PBD@Z"
+target_address = 0x00469570
+size = 77
+support_sources = ["src/SecondaryManagerLifecycle.cpp", "src/SecondaryScriptSupport.cpp", "probes/secondary-manager-lifetime-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerFactory"
+entry = "SecondaryManagerLifetimeProbe@20"
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 22, type = "DIR32", symbol = "??_7SecondaryManager@@6B@", target = 0x0049FC34 },
+  { offset = 54, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x004694F0 },
+]

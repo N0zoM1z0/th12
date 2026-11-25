@@ -295,6 +295,16 @@ do not substitute full initialization. The source examples cover signed limits
 and negative remainders. Original enclosing classes and actor integration remain
 open; neighboring generic accessors have not been classified by proximity.
 
+The manager's real six-slot virtual layout, five default methods, base/scalar
+destruction and 103Ch factory now have independently reviewed source; see
+[MANAGER_LIFETIME.md](MANAGER_LIFETIME.md). Native RTTI binds this base class to
+SptInf. Keep the source role name separate from candidate RTTI/data exactness.
+The inline destructor is emitted by the actual factory primary TU. Construction
+sets the vptr and embedded stack counters only: factory.current remains an
+unresolved runtime precondition. Do not add reset/zero-fill/allocation guards to
+make the native factory appear safe. The runtime examples exercise initialized
+lifetime and default virtual calls, and do not run that unresolved factory path.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

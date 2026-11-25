@@ -6,21 +6,21 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Measure | Count |
 | --- | ---: |
 | Tracked 1.00b function candidates | 2,101 |
-| Boundary reviewed | 227 |
-| Boundary provisional | 1,874 |
+| Boundary reviewed | 235 |
+| Boundary provisional | 1,866 |
 | Boundary needs focused review | 0 |
-| Origin review pending | 1,874 |
+| Origin review pending | 1,866 |
 | Confirmed authored functions | 5 |
 | Confirmed authored code bytes | 1,436 |
 | Classified exclusions | 0 |
-| Reviewed, origin indeterminate | 222 |
-| Source-present mappings | 227 |
+| Reviewed, origin indeterminate | 230 |
+| Source-present mappings | 235 |
 | Source-present with authored origin | 5 |
 | Source-present origin review pending | 0 |
-| Source-present origin indeterminate | 222 |
+| Source-present origin indeterminate | 230 |
 | Authored source-present exact backlog | 0 |
-| Canonical exact functions | 184 |
-| Canonical exact codegen bytes | 23,531 |
+| Canonical exact functions | 192 |
+| Canonical exact codegen bytes | 23,749 |
 | Canonical exact functions with authored origin | 5 |
 | Canonical exact authored bytes | 1,436 |
 

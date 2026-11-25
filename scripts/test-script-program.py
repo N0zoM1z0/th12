@@ -16,6 +16,7 @@ def main() -> None:
     directory = ROOT / 'build/tests/script-program'
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/SecondaryProgram.cpp', 'src/SecondaryScriptSupport.cpp',
+               'src/SecondaryManagerLifecycle.cpp',
                'tests/script-program.cpp']
     objects = []
     for source in sources:

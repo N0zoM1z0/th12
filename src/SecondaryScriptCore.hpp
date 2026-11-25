@@ -30,6 +30,7 @@ struct SecondaryVm
     int unknown1018;
     unsigned char difficulty, unknown101d[3];
     unsigned int flags;
+    SecondaryVm() { stack.top = 0; stack.frame = 0; }
 };
 struct SecondaryThread
 {
@@ -38,14 +39,31 @@ struct SecondaryThread
 };
 struct SecondaryManager
 {
+    virtual int ExecuteInstruction();
+    virtual int ReadGlobalInt(int reference);
+    virtual int *GlobalIntPointer(int reference);
+    virtual float ReadGlobalFloat(int reference);
+    virtual float *GlobalFloatPointer(int reference);
+    virtual ~SecondaryManager();
     int Initialize(SecondaryProgramView *source, const char *name);
     int Select(SecondaryProgramView *source, const char *name);
-    const void *vtable;
     SecondaryVm *current;
     SecondaryVm main;
     SecondaryProgramView *program;
     SecondaryThread threads;
 };
+
+inline SecondaryManager::~SecondaryManager()
+{
+    SecondaryThread *node = threads.next;
+    while (node)
+    {
+        SecondaryThread *next = node->next;
+        delete node->vm;
+        delete node;
+        node = next;
+    }
+}
 struct SecondarySubroutine
 {
     const char *name;

@@ -36,13 +36,15 @@ The physical VM extent is 1024h; manager extent is 103Ch. Independent allocation
 at `00469113` and `00469571`, together with the field accesses, establish these
 sizes. VM stack begins at +8, ID at +1010, owner at +1014, difficulty at +101C and
 flags at +1020. Manager main begins at +8, program at +102C and root at +1030.
-Compile-time layout checks accompany the physical views. A plain vtable pointer
-models storage only; this group does not import unreviewed virtual-method bodies,
-constructors or the program's full allocation layout.
+Compile-time layout checks accompany the physical views. Later
+[manager lifetime review](MANAGER_LIFETIME.md) replaces the initial raw vtable
+field with the independently reviewed real virtual class. This thread group
+does not itself import unreviewed virtual-method bodies or constructors.
 
 The later [SCPT program group](SCRIPT_PROGRAM.md) independently establishes the
 1098h base program allocation and supplies its reviewed constructor, destructor
-and installation source. This does not add a manager constructor or interpreter.
+and installation source. Subsequent manager review adds the observed partial
+construction and destruction contract; the full interpreter remains open.
 
 ## Stack value representation
 
