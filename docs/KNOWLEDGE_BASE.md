@@ -331,3 +331,22 @@ An undecodable final table byte must not be sliced away. The linked Oracle now
 recognizes a strictly guarded/relocated byte-index switch tail and still compares
 all bytes. The equal-size fixer remains nonexact: moved local case destinations
 are rejected even after valid table recognition. See [ANIMATION_PIXELS.md](ANIMATION_PIXELS.md).
+
+## Texture upload owners and an omitted pixel-processing caller
+
+Read-only span review closes the 237-byte loader at 0045F550..0045F63C. Its direct
+call at 0045F610 makes four reviewed physical transparent-pixel callers, although
+the initial Ghidra graph showed only three. Empty incoming-reference lists do
+not close instruction gaps or prove runtime unreachability.
+
+Both whole-surface (0045F640) and region (0045F740) uploads clear texture flag bit
+zero before publishing sourceSize, unlike the inspected TH10 upload source. The
+region external-image bottom is the destination surface height; the embedded
+bottom is serialized height + top. Neither path publishes an owned source pointer.
+The neighboring file loader publishes one on success and frees its input on
+D3DX creation failure. All paths retain unchecked native COM/upload behavior.
+
+Retain the resource loader's real body plus a dynamic mode caller. A context with
+only the new file loader specializes mode to one and chooses a different private
+ABI. Correcting that graph recovers its full 237-byte extent but does not by itself
+prove exact bytes. See [ANIMATION_TEXTURE_LOADING.md](ANIMATION_TEXTURE_LOADING.md).

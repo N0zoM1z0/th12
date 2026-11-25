@@ -116,6 +116,17 @@ Four neighbor accumulators are exact. The equal-size main producer still moves
 local case targets and uses a 40h rather than 44h frame; do not relax that guard.
 Byte cipher/decompressor and other probe-only bodies still need independent owners.
 
+File-loaded texture creation, whole-surface upload and region upload now have
+reviewed source; see [ANIMATION_TEXTURE_LOADING.md](ANIMATION_TEXTURE_LOADING.md).
+The 237-byte file loader at 0045F550 was an initial inventory gap and contains a
+fourth transparent-pixel call at 0045F610. Preserve dynamic resource modes in the
+producer: a sole constant-mode caller specializes away a native loader argument.
+TH12 clears texture flag bit zero on both uploads; the TH10 source does not.
+Whole upload is complete 252-byte exact with all eight fields. File loading
+is 237/237 with six frame/cookie/argument offsets differing; region upload is
+319/319 with 33 stack-layout differences. The natural typed embedded-header
+accessor restores the whole uploader's LEA/indexed calculation.
+
 Pbg session construction/destruction/release, archive size lookup, disk path
 resolution and low-level Open are accepted; see [PBG_SUPPORT.md](PBG_SUPPORT.md).
 The 20-element session array uses real vector lifecycle callbacks. File Open
@@ -170,7 +181,8 @@ reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 and `.analysis/animation-draw/`, with mode/rotation work in `.analysis/animation-mode/`
 and playback reviews in `.analysis/music-decoder/`, with animation document
 lifecycle evidence in `.analysis/animation-lifecycle/` and transparent-pixel
-reviews in `.analysis/animation-pixels/`;
+reviews in `.analysis/animation-pixels/`, with file/upload evidence in
+`.analysis/texture-loading/`;
 canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. The bounded byte-map decoder extension
 is covered by positive/negative Oracle controls; complete local destinations

@@ -64,7 +64,9 @@ lets LTCG select the actual EAX texture argument. The new candidate also owns
 move: native offsets 1C8/38A/54A/6F5 become 1C0/37A/536/6F7. Canonical comparison
 rejects those moved local destinations. Equal length and a byte-rebinding
 diagnostic do not earn an exact claim. The remaining real native texture callers
-at 0045F640/0045F740 are still unreviewed and are not imported speculatively.
+at 0045F640/0045F740, plus the missed loader at 0045F550, now have independent
+review in [ANIMATION_TEXTURE_LOADING.md](ANIMATION_TEXTURE_LOADING.md). The
+additional direct call at 0045F610 was absent from the initial analyzer graph.
 
 All four helpers pass cold complete primary-TU PDB/PE/MAP comparison with their
 full byte extents and zero linked fields. Their natural declarations and

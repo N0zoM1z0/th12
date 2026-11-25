@@ -867,8 +867,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045EDA0,unknown,AnimationPixels,indeterminate,unknown,th12-animation-pixels-origin-2026-11-25
 0x0045EDD0,unknown,AnimationPixels,indeterminate,unknown,th12-animation-pixels-origin-2026-11-25
 0x0045EE00,unknown,AnimationPixels,indeterminate,unknown,th12-animation-pixels-origin-2026-11-25
-0x0045F640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045F740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045F550,unknown,AnimationTextureLoading,indeterminate,unknown,th12-texture-loading-origin-2026-11-25
+0x0045F640,unknown,AnimationTextureLoading,indeterminate,unknown,th12-texture-loading-origin-2026-11-25
+0x0045F740,unknown,AnimationTextureLoading,indeterminate,unknown,th12-texture-loading-origin-2026-11-25
 0x0045F880,unknown,AnimationResources,indeterminate,unknown,th12-animation-resource-origin-2026-11-25
 0x0045FA80,unknown,AnimationResources,indeterminate,unknown,th12-animation-resource-origin-2026-11-25
 0x0045FBA0,unknown,AnimationResources,indeterminate,unknown,th12-animation-resource-origin-2026-11-25

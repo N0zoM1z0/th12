@@ -15,6 +15,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [animation resources](docs/ANIMATION_RESOURCES.md),
 [animation document lifecycle](docs/ANIMATION_LIFECYCLE.md),
 [transparent pixels](docs/ANIMATION_PIXELS.md),
+[texture loading/uploads](docs/ANIMATION_TEXTURE_LOADING.md),
 [stage tweens](docs/STAGE_TWEENS.md), [music/audio](docs/MUSIC_AUDIO.md),
 [playback/decoder](docs/MUSIC_PLAYBACK.md),
 [text/clock](docs/TEXT_CLOCK.md), [rendering/device](docs/RENDER_DEVICE.md),
