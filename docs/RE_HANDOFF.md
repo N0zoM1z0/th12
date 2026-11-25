@@ -7,7 +7,8 @@ boundary evidence and source-reference provenance. The linked group is covered
 in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md), with stage owners in
 [STAGE_TWEENS.md](STAGE_TWEENS.md), music in [MUSIC_AUDIO.md](MUSIC_AUDIO.md),
 text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md), and rendering in
-[RENDER_DEVICE.md](RENDER_DEVICE.md).
+[RENDER_DEVICE.md](RENDER_DEVICE.md), with animation math in
+[ANIMATION_MATH.md](ANIMATION_MATH.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -76,8 +77,17 @@ release, fog disable and full batch flush are accepted; see
 [RENDER_DEVICE.md](RENDER_DEVICE.md). TH12's batch queue fields are +4B56A0 and
 +8356A4/+8356A8, with a new global stage-operation cache at +4B5647. The shared
 camera-vector header passed cold replay for all affected stage owners. Remaining
-rendering leads include ASCII overlay and animation draw/tween helpers. Avoid
-importing large producer graphs before examining actual TH12 dependencies.
+rendering leads include ASCII overlay and animation draw helpers. Avoid importing
+large producer graphs before examining actual TH12 dependencies.
+
+The scalar-float animation step, scalar timer reset, four type-specific factors
+and four random wrappers are accepted; see [ANIMATION_MATH.md](ANIMATION_MATH.md).
+The full integer-vector step at `004589E0` remains 768 bytes with 21 differences;
+integer scalar `00458CF0` is 324 candidate / 332 target bytes; float pair `00458E40`
+is 677 / 673. Their natural source, complete reviewed boundaries, manifests and
+instruction diffs remain available. The four factor roles are distinguished by
+their real step callers; a byte-similar stage/secondary helper is a different
+physical owner.
 
 Document load/destruction, the transparent-pixel fixer, byte cipher/decompressor
 and other probe-only bodies still need independent owners before receiving
@@ -88,7 +98,8 @@ with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
-`.analysis/text-clock/` and `.analysis/render-device/`; canonical objects/receipts are in
+`.analysis/text-clock/`, `.analysis/render-device/` and `.analysis/animation-math/`;
+canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

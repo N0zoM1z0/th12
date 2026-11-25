@@ -169,3 +169,18 @@ priming, fog disable and surface release compile through small natural caller
 graphs; unrelated VM/device/frame-loop producers are unnecessary for this group.
 The shared camera-vector header was checked by cold replaying all nine affected
 canonical stage owners.
+
+## Animation factor disambiguation and random conversion
+
+The animation factor owners at `00459300/330/360/390` are selected through their
+integer-vector, integer-scalar, float-pair and float-scalar step callers. Their
+byte shapes can coincide with stage or secondary factors, so caller field/value
+roles are required. [ANIMATION_MATH.md](ANIMATION_MATH.md) records the complete
+source and call sites. The scalar float step and timer reset transfer exactly;
+the other three natural step bodies retain specific code-generation frontiers.
+
+All four random unit/range wrappers compile exactly through a small ordinary
+switch probe plus the existing random generator. The wider TH11 interpreter
+graph is unnecessary here. Preserve unsigned-integer-to-float rounding before
+double 2^-32 scaling, or double 2^-31 scaling followed by subtraction of 1;
+these explicit intermediate rounds affect the possible endpoint values.

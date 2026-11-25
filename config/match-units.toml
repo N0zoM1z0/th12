@@ -2220,3 +2220,261 @@ size = 31
 linkages = [
   { offset = 13, type = "REL32", symbol = "__CItan", target = 0x004936B0 },
 ]
+
+[units.animation-random-signed-range]
+artifact_kind = "linked-pe"
+source = "src/AnimationRandom.cpp"
+inputs = []
+support_sources = ["src/Random.cpp", "probes/animation-random-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/AnimationRandomNatural"
+profile = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = {}
+entry = "AnimationRandomProbe@12"
+functions = ["AnimationRandomSignedRange"]
+symbol = "?AnimationRandomSignedRange@@YGMPAURandomStateView@@M@Z"
+target_address = 0x00410920
+size = 56
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00464440 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 24, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x004A3EA8 },
+  { offset = 30, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A3CE0 },
+]
+
+[units.animation-random-range]
+artifact_kind = "linked-pe"
+source = "src/AnimationRandom.cpp"
+inputs = []
+support_sources = ["src/Random.cpp", "probes/animation-random-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/AnimationRandomNatural"
+profile = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationRandomProbe@12"
+functions = ["AnimationRandomRange"]
+symbol = "?AnimationRandomRange@@YGMPAURandomStateView@@M@Z"
+target_address = 0x0040D660
+size = 50
+support_profiles = {}
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00464440 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 24, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A3EB0 },
+]
+
+[units.step-animation-float-scalar-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["StepAnimationFloatScalarTween"]
+symbol = "?StepAnimationFloatScalarTween@@YGMPAUAnimationFloatScalarTween@@@Z"
+target_address = 0x00459100
+size = 331
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80, addend = 0 },
+  { offset = 70, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 211, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A3FD8, addend = 0 },
+  { offset = 307, type = "REL32", symbol = "?AnimationFloatScalarTweenFactor@@YGMPAUAnimationFloatScalarTween@@@Z", target = 0x00459390, addend = 0 },
+]
+
+[units.reset-animation-scalar-tween-time]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["ResetAnimationScalarTweenTime"]
+symbol = "?ResetAnimationScalarTweenTime@@YGXPAUAnimationScalarTweenTimeView@@@Z"
+target_address = 0x004592B0
+size = 52
+linkages = [
+  { offset = 31, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+]
+
+[units.animation-int-vector-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["AnimationIntVectorTweenFactor"]
+symbol = "?AnimationIntVectorTweenFactor@@YGMPAUAnimationIntVectorTween@@@Z"
+target_address = 0x00459300
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x00464F80, addend = 0 },
+]
+
+[units.animation-int-scalar-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["AnimationIntScalarTweenFactor"]
+symbol = "?AnimationIntScalarTweenFactor@@YGMPAUAnimationIntScalarTween@@@Z"
+target_address = 0x00459330
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x00464F80, addend = 0 },
+]
+
+[units.animation-float-pair-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["AnimationFloatPairTweenFactor"]
+symbol = "?AnimationFloatPairTweenFactor@@YGMPAUAnimationFloatPairTween@@@Z"
+target_address = 0x00459360
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x00464F80, addend = 0 },
+]
+
+[units.animation-float-scalar-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["AnimationFloatScalarTweenFactor"]
+symbol = "?AnimationFloatScalarTweenFactor@@YGMPAUAnimationFloatScalarTween@@@Z"
+target_address = 0x00459390
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x00464F80, addend = 0 },
+]
+
+[units.animation-random-unit]
+artifact_kind = "linked-pe"
+source = "src/AnimationRandom.cpp"
+inputs = []
+support_sources = ["src/Random.cpp", "probes/animation-random-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/AnimationRandomNatural"
+profile = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = {}
+entry = "AnimationRandomProbe@12"
+functions = ["AnimationRandomUnit"]
+symbol = "?AnimationRandomUnit@@YGMPAURandomStateView@@@Z"
+target_address = 0x004645B0
+size = 36
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00464440 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 24, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A3EB0 },
+]
+
+[units.animation-random-signed-unit]
+artifact_kind = "linked-pe"
+source = "src/AnimationRandom.cpp"
+inputs = []
+support_sources = ["src/Random.cpp", "probes/animation-random-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/AnimationRandomNatural"
+profile = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = {}
+entry = "AnimationRandomProbe@12"
+functions = ["AnimationRandomSignedUnit"]
+symbol = "?AnimationRandomSignedUnit@@YGMPAURandomStateView@@@Z"
+target_address = 0x004645E0
+size = 42
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00464440 },
+  { offset = 18, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 24, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x004A3EA8 },
+  { offset = 30, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A3CE0 },
+]
+
+[units.step-animation-int-vector-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["StepAnimationIntVectorTween"]
+symbol = "?StepAnimationIntVectorTween@@YG?AUAnimationIntVector@@PAUAnimationIntVectorTween@@@Z"
+target_address = 0x004589E0
+size = 768
+frontier = true
+linkages = [
+  { offset = 29, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+  { offset = 76, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 356, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A3FD8 },
+  { offset = 402, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 414, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 424, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 446, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 460, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 472, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 494, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 508, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 520, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 541, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 555, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 567, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 645, type = "REL32", symbol = "?AnimationIntVectorTweenFactor@@YGMPAUAnimationIntVectorTween@@@Z", target = 0x00459300 },
+  { offset = 707, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 720, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 733, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+]
+
+[units.step-animation-int-scalar-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["StepAnimationIntScalarTween"]
+symbol = "?StepAnimationIntScalarTween@@YGHPAUAnimationIntScalarTween@@@Z"
+target_address = 0x00458CF0
+size = 332
+frontier = true
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+  { offset = 70, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 202, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A3FD8 },
+  { offset = 289, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 302, type = "REL32", symbol = "?AnimationIntScalarTweenFactor@@YGMPAUAnimationIntScalarTween@@@Z", target = 0x00459330 },
+  { offset = 328, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+]
+
+[units.step-animation-float-pair-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["StepAnimationFloatPairTween"]
+symbol = "?StepAnimationFloatPairTween@@YG?AUAnimationFloatPair@@PAUAnimationFloatPairTween@@@Z"
+target_address = 0x00458E40
+size = 673
+frontier = true
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+  { offset = 70, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 363, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A3FD8 },
+  { offset = 579, type = "REL32", symbol = "?AnimationFloatPairTweenFactor@@YGMPAUAnimationFloatPairTween@@@Z", target = 0x00459360 },
+]

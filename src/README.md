@@ -1,11 +1,17 @@
 # Reconstructed source
 
-The first shared-core batch adapts natural C++ from TH11 after independent TH12
-boundary, binding and code-generation review. [Recovery notes](../docs/BORROWED_CORE.md)
-and [linked recovery notes](../docs/LINKED_SHARED_CORE.md) explain the retained
-layouts, compiler contexts and origin decisions. The adapted TH12 animation
-resource path is documented in [ANIMATION_RESOURCES.md](../docs/ANIMATION_RESOURCES.md). `config/matches.csv` identifies
-accepted exact owners; `StageScriptSeek.cpp` remains a semantic frontier.
+These sources adapt natural C++ from TH11 after independent TH12 boundary,
+binding and code-generation review. The root [README](../README.md) links the
+current recovery groups, layouts and compiler contexts. `config/functions.csv`
+records reviewed source mappings and frontiers; `config/matches.csv` identifies
+accepted exact owners. Stage and animation tween frontiers remain explicit.
+
+Some translation units also retain borrowed producer-graph bodies that constrain
+LTCG. A body without a reviewed TH12 source mapping receives no reconstruction
+credit and may still contain TH11 behavior. For example, the sound dispatcher's
+effect-record path remains open even though its queue entry and several stream
+methods are exact. Read the per-group notes before using those supporting bodies
+to close the native product.
 
 Declarations without maintained bodies are open interfaces, not reconstructed
 owners. Source presence and exactness remain separate ledger states.

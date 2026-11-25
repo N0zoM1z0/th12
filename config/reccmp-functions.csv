@@ -9,8 +9,10 @@ ScaleStageFog,0x004060D0,function
 AddStageFog,0x00406110,function
 PackStageFog,0x00406250,function
 SetStageTimer,0x004067E0,function
+AnimationRandomRange,0x0040D660,function
 UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
+AnimationRandomSignedRange,0x00410920,function
 SetSecondaryHostFlag03C,0x004124E0,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function
@@ -59,6 +61,15 @@ GetFrameClockSeconds,0x004508B0,function
 PrimeDeviceBackBuffers,0x00451DC0,function
 ResetMainViewport,0x00451E60,function
 EnqueueSoundCommand,0x00454960,function
+StepAnimationIntVectorTween,0x004589E0,function
+StepAnimationIntScalarTween,0x00458CF0,function
+StepAnimationFloatPairTween,0x00458E40,function
+StepAnimationFloatScalarTween,0x00459100,function
+ResetAnimationScalarTweenTime,0x004592B0,function
+AnimationIntVectorTweenFactor,0x00459300,function
+AnimationIntScalarTweenFactor,0x00459330,function
+AnimationFloatPairTweenFactor,0x00459360,function
+AnimationFloatScalarTweenFactor,0x00459390,function
 FlushRenderBatch,0x0045A3C0,function
 CreateAnimationFileTexture,0x0045F880,function
 CreateAnimationEmbeddedTexture,0x0045FA80,function
@@ -85,6 +96,8 @@ AppendLog,0x00464220,function
 AppendErrorLog,0x00464300,function
 RandomNext16,0x004643D0,function
 RandomNext32,0x00464440,function
+AnimationRandomUnit,0x004645B0,function
+AnimationRandomSignedUnit,0x004645E0,function
 AddAngles,0x00464640,function
 NormalizeAngle,0x004646E0,function
 AdvanceStageTimer,0x00464A80,function

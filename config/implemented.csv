@@ -8,8 +8,10 @@ ScaleStageFog
 AddStageFog
 PackStageFog
 SetStageTimer
+AnimationRandomRange
 UpdateReplayInputRepeatState
 SelectMenuItem
+AnimationRandomSignedRange
 SetSecondaryHostFlag03C
 QueueMusicWaveRequest
 DisableRuntimeFog
@@ -58,6 +60,15 @@ GetFrameClockSeconds
 PrimeDeviceBackBuffers
 ResetMainViewport
 EnqueueSoundCommand
+StepAnimationIntVectorTween
+StepAnimationIntScalarTween
+StepAnimationFloatPairTween
+StepAnimationFloatScalarTween
+ResetAnimationScalarTweenTime
+AnimationIntVectorTweenFactor
+AnimationIntScalarTweenFactor
+AnimationFloatPairTweenFactor
+AnimationFloatScalarTweenFactor
 FlushRenderBatch
 CreateAnimationFileTexture
 CreateAnimationEmbeddedTexture
@@ -84,6 +95,8 @@ AppendLog
 AppendErrorLog
 RandomNext16
 RandomNext32
+AnimationRandomUnit
+AnimationRandomSignedUnit
 AddAngles
 NormalizeAngle
 AdvanceStageTimer
