@@ -1,6 +1,6 @@
 #pragma once
 #include "StageScript.hpp"
-struct CameraVector { float x, y, z; };
+#include "CameraVector.hpp"
 struct StageVectorTween
 {
     CameraVector initial, target, control1, control2;

@@ -2063,3 +2063,160 @@ linkages = [
   { offset = 243, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
   { offset = 249, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2357 },
 ]
+
+[units.disable-runtime-fog]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFog.cpp"
+inputs = []
+support_sources = ["src/RenderBatch.cpp", "probes/runtime-fog-context.cpp"]
+output_dir = "build/match-linked/RuntimeFog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeFogProbe@12"
+functions = ["DisableRuntimeFog"]
+symbol = "?DisableRuntimeFog@@YGJPAUMainRuntimeView@@@Z"
+target_address = 0x00430300
+size = 54
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+]
+
+[units.apply-camera]
+artifact_kind = "linked-pe"
+source = "src/Camera.cpp"
+inputs = []
+support_sources = ["src/RenderBatch.cpp", "probes/render-camera-context.cpp"]
+output_dir = "build/match-linked/Camera"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RenderCameraProbe@12"
+functions = ["ApplyCamera"]
+symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z"
+target_address = 0x00430910
+size = 344
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 16, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 38, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10, addend = 0 },
+  { offset = 60, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 84, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10, addend = 0 },
+  { offset = 135, type = "DIR32", symbol = "__real@3e20d97c", target = 0x004A3E24, addend = 0 },
+  { offset = 143, type = "REL32", symbol = "?CameraTangent@@YGMM@Z", target = 0x004317D0, addend = 0 },
+  { offset = 202, type = "DIR32", symbol = "__real@bf800000", target = 0x004A3DA8, addend = 0 },
+  { offset = 215, type = "REL32", symbol = "_D3DXMatrixLookAtLH@16", target = 0x0046C6DA, addend = 0 },
+  { offset = 221, type = "DIR32", symbol = "__real@461c4000", target = 0x004A3E20, addend = 0 },
+  { offset = 254, type = "DIR32", symbol = "__real@3ea0d97c", target = 0x004A3E1C, addend = 0 },
+  { offset = 263, type = "REL32", symbol = "_D3DXMatrixPerspectiveFovLH@20", target = 0x0046C6E0, addend = 0 },
+  { offset = 268, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 287, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 306, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+]
+
+[units.release-runtime-surfaces]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSurfaces.cpp"
+inputs = []
+support_sources = ["probes/runtime-surfaces-context.cpp"]
+output_dir = "build/match-linked/RuntimeSurfaces"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeSurfacesProbe@0"
+functions = ["ReleaseRuntimeSurfaces"]
+symbol = "?ReleaseRuntimeSurfaces@@YAXXZ"
+target_address = 0x00431700
+size = 80
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 428 },
+  { offset = 22, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 428 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 432 },
+  { offset = 45, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 432 },
+  { offset = 50, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 436 },
+  { offset = 68, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 436 },
+  { offset = 74, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 428 },
+]
+
+[units.prime-device-back-buffers]
+artifact_kind = "linked-pe"
+source = "src/DeviceBackBuffers.cpp"
+inputs = []
+support_sources = ["src/MainViewport.cpp", "src/RenderBatch.cpp", "probes/device-render-context.cpp"]
+output_dir = "build/match-linked/DeviceBackBuffers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "DeviceRenderProbe@4"
+functions = ["PrimeDeviceBackBuffers"]
+symbol = "?PrimeDeviceBackBuffers@@YAXXZ"
+target_address = 0x00451DC0
+size = 157
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 36, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 61, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 71, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 244 },
+  { offset = 79, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 114, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 139, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 149, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 244 },
+]
+
+[units.reset-main-viewport]
+artifact_kind = "linked-pe"
+source = "src/MainViewport.cpp"
+inputs = []
+support_sources = ["src/DeviceBackBuffers.cpp", "src/RenderBatch.cpp", "probes/device-render-context.cpp"]
+output_dir = "build/match-linked/MainViewport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "DeviceRenderProbe@4"
+functions = ["ResetMainViewport"]
+symbol = "?ResetMainViewport@@YAXXZ"
+target_address = 0x00451E60
+size = 99
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 12, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 19, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 25, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 236 },
+  { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 220 },
+  { offset = 43, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 224 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 240 },
+  { offset = 59, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 228 },
+  { offset = 69, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 232 },
+  { offset = 86, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 220 },
+  { offset = 95, type = "REL32", symbol = "?PrimeDeviceBackBuffers@@YAXXZ", target = 0x00451DC0, addend = 0 },
+]
+
+[units.flush-render-batch]
+artifact_kind = "linked-pe"
+source = "src/RenderBatch.cpp"
+inputs = []
+support_sources = ["src/Camera.cpp", "probes/render-camera-context.cpp"]
+output_dir = "build/match-linked/RenderBatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RenderCameraProbe@12"
+functions = ["FlushRenderBatch"]
+symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z"
+target_address = 0x0045A3C0
+size = 213
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 50, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 72, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 84, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 106, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 128, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 155, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+]
+
+[units.camera-tangent]
+artifact_kind = "linked-pe"
+source = "src/CameraMath.cpp"
+inputs = []
+support_sources = ["probes/camera-math-context.cpp"]
+output_dir = "build/match-linked/CameraMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraMathProbe@4"
+functions = ["CameraTangent"]
+symbol = "?CameraTangent@@YGMM@Z"
+target_address = 0x004317D0
+size = 31
+linkages = [
+  { offset = 13, type = "REL32", symbol = "__CItan", target = 0x004936B0 },
+]

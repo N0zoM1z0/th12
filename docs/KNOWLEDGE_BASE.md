@@ -151,3 +151,21 @@ base/origin at `004CF408`, `004CF410` and `004CF448`. Its timeGetTime fallback
 retains `(value - origin * 1000.0) / 1000.0`, including the preceding comparison
 and possible origin store. Do not substitute a redesigned fallback when
 reconstructing the complete native owner.
+
+## TH12 render batch cache and camera
+
+The native flush at `0045A3C0` is 213 bytes and adds a stage-operation cache
+branch absent from the inspected TH11 algorithm. It reads/writes byte +4B5647
+through the global batch pointer, while submitting/updating the explicit ESI
+receiver. Preserve that distinction. TH12 queue/vertex/next/start fields are
++4B56A0/+4B56A4/+8356A4/+8356A8; TH11's earlier offsets are unsuitable.
+[RENDER_DEVICE.md](RENDER_DEVICE.md) covers complete source, layout and bindings.
+
+The camera's tangent call uniquely identifies the 31-byte owner at `004317D0`,
+rather than assigning one of several identical unary-math leads by size alone.
+Its runtime callee reaches FPTAN in the native fallback. The two camera D3DX
+thunks join the actual d3dx9_40 IAT entries. Camera, viewport reset, back-buffer
+priming, fog disable and surface release compile through small natural caller
+graphs; unrelated VM/device/frame-loop producers are unnecessary for this group.
+The shared camera-vector header was checked by cold replaying all nine affected
+canonical stage owners.

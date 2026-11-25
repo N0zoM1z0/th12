@@ -12,6 +12,10 @@ UpdateReplayInputRepeatState
 SelectMenuItem
 SetSecondaryHostFlag03C
 QueueMusicWaveRequest
+DisableRuntimeFog
+ApplyCamera
+ReleaseRuntimeSurfaces
+CameraTangent
 InsertPauseContinueScore
 IsSecondaryDialogueStateFlag2Set
 SumReplayPayloadBytes
@@ -51,7 +55,10 @@ CreateTextSurface
 InitializeTextResources
 MainWindowProc
 GetFrameClockSeconds
+PrimeDeviceBackBuffers
+ResetMainViewport
 EnqueueSoundCommand
+FlushRenderBatch
 CreateAnimationFileTexture
 CreateAnimationEmbeddedTexture
 CreateAnimationEmptyTexture

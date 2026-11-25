@@ -6,7 +6,8 @@ counts and [BORROWED_CORE.md](BORROWED_CORE.md) for scope, target bindings,
 boundary evidence and source-reference provenance. The linked group is covered
 in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md), with stage owners in
 [STAGE_TWEENS.md](STAGE_TWEENS.md), music in [MUSIC_AUDIO.md](MUSIC_AUDIO.md),
-and text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md).
+text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md), and rendering in
+[RENDER_DEVICE.md](RENDER_DEVICE.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -70,9 +71,13 @@ constructors and device factories also remain uncredited graph bodies.
 The text workspace and frame clock are covered in [TEXT_CLOCK.md](TEXT_CLOCK.md).
 The 396-byte text creator includes three internal alignment bytes. Preserve its
 physical -65 DIB height/logical 64 height and the native clock fallback arithmetic.
-Remaining rendering leads include camera application, viewport reset, back-buffer
-priming, runtime surface release and ASCII overlay drawing. Avoid importing
-large producer graphs before examining their actual TH12 dependencies.
+Camera application, tangent, viewport reset, back-buffer priming, runtime surface
+release, fog disable and full batch flush are accepted; see
+[RENDER_DEVICE.md](RENDER_DEVICE.md). TH12's batch queue fields are +4B56A0 and
++8356A4/+8356A8, with a new global stage-operation cache at +4B5647. The shared
+camera-vector header passed cold replay for all affected stage owners. Remaining
+rendering leads include ASCII overlay and animation draw/tween helpers. Avoid
+importing large producer graphs before examining actual TH12 dependencies.
 
 Document load/destruction, the transparent-pixel fixer, byte cipher/decompressor
 and other probe-only bodies still need independent owners before receiving
@@ -83,7 +88,7 @@ with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
-`.analysis/text-clock/`; canonical objects/receipts are in
+`.analysis/text-clock/` and `.analysis/render-device/`; canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state

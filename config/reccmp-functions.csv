@@ -13,6 +13,10 @@ UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
 SetSecondaryHostFlag03C,0x004124E0,function
 QueueMusicWaveRequest,0x004300D0,function
+DisableRuntimeFog,0x00430300,function
+ApplyCamera,0x00430910,function
+ReleaseRuntimeSurfaces,0x00431700,function
+CameraTangent,0x004317D0,function
 InsertPauseContinueScore,0x00431B90,function
 IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
@@ -52,7 +56,10 @@ CreateTextSurface,0x0044D640,function
 InitializeTextResources,0x0044E4D0,function
 MainWindowProc,0x0044FE00,function
 GetFrameClockSeconds,0x004508B0,function
+PrimeDeviceBackBuffers,0x00451DC0,function
+ResetMainViewport,0x00451E60,function
 EnqueueSoundCommand,0x00454960,function
+FlushRenderBatch,0x0045A3C0,function
 CreateAnimationFileTexture,0x0045F880,function
 CreateAnimationEmbeddedTexture,0x0045FA80,function
 CreateAnimationEmptyTexture,0x0045FBA0,function
