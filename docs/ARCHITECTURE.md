@@ -13,7 +13,8 @@ not yet been reviewed.
 | Audio/time | Imports from DSOUND and WINMM |
 | Assets | Original `th12.dat` and `thbgm.dat` copied privately |
 | Compiler/runtime | VC9 Rich records plus mixed historical library records |
-| Function owners | Initial Ghidra candidates, boundary/origin review pending |
+| Recovered core | Keyboard/repeat, angles, score insertion, replay primitives and Pbg streams; see [recovery notes](BORROWED_CORE.md) |
+| Remaining function owners | Most initial Ghidra candidates still need boundary/origin review |
 
 Export provisional metrics with `scripts/repo-python scripts/ghidra.py
 architecture`; outputs under `.analysis/architecture/` include function metrics,

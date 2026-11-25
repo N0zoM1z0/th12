@@ -6,23 +6,23 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Measure | Count |
 | --- | ---: |
 | Tracked 1.00b function candidates | 2,070 |
-| Boundary reviewed | 0 |
-| Boundary provisional | 2,070 |
+| Boundary reviewed | 36 |
+| Boundary provisional | 2,034 |
 | Boundary needs focused review | 0 |
-| Origin review pending | 2,070 |
-| Confirmed authored functions | 0 |
-| Confirmed authored code bytes | 0 |
+| Origin review pending | 2,034 |
+| Confirmed authored functions | 5 |
+| Confirmed authored code bytes | 1,436 |
 | Classified exclusions | 0 |
-| Reviewed, origin indeterminate | 0 |
-| Source-present mappings | 0 |
-| Source-present with authored origin | 0 |
+| Reviewed, origin indeterminate | 31 |
+| Source-present mappings | 36 |
+| Source-present with authored origin | 5 |
 | Source-present origin review pending | 0 |
-| Source-present origin indeterminate | 0 |
+| Source-present origin indeterminate | 31 |
 | Authored source-present exact backlog | 0 |
-| Canonical exact functions | 0 |
-| Canonical exact codegen bytes | 0 |
-| Canonical exact functions with authored origin | 0 |
-| Canonical exact authored bytes | 0 |
+| Canonical exact functions | 35 |
+| Canonical exact codegen bytes | 3,540 |
+| Canonical exact functions with authored origin | 5 |
+| Canonical exact authored bytes | 1,436 |
 
 The tracked-candidate denominator remains provisional because unresolved `.text`
 gaps can contain code, data, thunks, tables, and padding. While origin review,

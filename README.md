@@ -9,8 +9,9 @@ Source reconstruction of the original Japanese **TH12 1.00b**, following the
 
 This checkout bootstraps target identity, historical compiler probes, normal
 COFF and linked-PE comparison Oracles, a private Ghidra project, and independent
-boundary/origin/source/exact ledgers. Game reconstruction starts from an
-unreviewed inventory; a full reconstructed game build is still open.
+boundary/origin/source/exact ledgers. The first shared-core batch has complete exact owners; see
+[the recovery notes](docs/BORROWED_CORE.md) and generated [progress](docs/PROGRESS.md).
+Most of the initial inventory and the full reconstructed game build remain open.
 
 ## Target
 
@@ -68,7 +69,7 @@ scripts/repo-python scripts/replay-exact-units.py --unit OWNER
 ```
 
 The example flags are a probe hypothesis, not recovered production settings.
-There are no accepted units at bootstrap. `scripts/build.py` reports the open
+Select an accepted unit from `config/matches.csv`. `scripts/build.py` reports the open
 whole-build graph rather than linking a placeholder executable.
 
 ## Project map

@@ -1,13 +1,14 @@
-# TH12 bootstrap handoff
+# TH12 shared-core handoff
 
-The repository targets the original Japanese TH12 **1.00b**. The bootstrap
-establishes target/runtime-input manifests, VC9 RTM selection, strict COFF and
-linked-PE tooling, private game/manual copies and isolated TH12 analyzer/runtime
-state. There are no maintained game owners or accepted exact units yet.
+The original Japanese TH12 **1.00b** now has a first batch of independently
+accepted VC9 normal-COFF owners. Read generated [PROGRESS.md](PROGRESS.md) for
+counts and [BORROWED_CORE.md](BORROWED_CORE.md) for scope, target bindings,
+boundary evidence and source-reference provenance.
 
-Read generated [PROGRESS.md](PROGRESS.md) for current counts and
-[KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for target/compiler findings. Whole-product
-build, dual-runtime validation and portability remain open.
+Keyboard polling and repeat state, angle helpers, disk readability, replay and
+menu primitives, score insertion and Pbg file/memory streams are maintained.
+Generic-support origins remain indeterminate. Whole-product build, dual-runtime
+validation and portability remain open.
 
 ## Resume
 
@@ -16,29 +17,39 @@ scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-toolchain.py --check
 scripts/repo-python scripts/ghidra.py check
 scripts/repo-python scripts/ghidra.py query .analysis/functions.txt list_functions 0 30 ""
-scripts/repo-python scripts/ghidra.py architecture
+# Example affected exact replay; select only the units being changed.
+scripts/repo-python scripts/replay-exact-units.py \
+  --unit poll-keyboard-input --unit input-repeat-state
 ```
 
-Choose a substantial candidate from the private metrics, inspect complete body
-ranges/references and establish boundary and origin. Maintain its first natural
-source and compare early with explicit VC9 hypotheses. Add only independently
-reviewed TH12 bindings to a unit recipe. No neighboring-game source is seeded.
+## Current frontier
 
-The original-game copy lives in `game/`; the original Windows installation and
-its saves are preserved. Compiler Wine state and original-game Wine state use
-separate prefixes. See [TOOLS.md](TOOLS.md) for the remaining commands and
+`seek-stage-script-marker`, `0x004055D0..0x00405640`, is complete semantic source
+and a reviewed boundary, but remains nonexact. Its native marker is in EDX;
+normal-COFF one-argument C++ produces 117 bytes instead of 113. Recover the
+original LTCG context without adding an artificial unused argument. The caller
+is the large secondary script dispatcher at `0x004154D0`, including the call at
+`0x00419597`.
+
+Other concrete reuse leads remain in private `.analysis/borrow/coff-leads.json`.
+Ambiguous callbacks, viewport tests and singleton deletes were not promoted
+merely because their byte shapes match. Inspect callers and physical owners
+before importing them. The existing graph metrics live in
+`.analysis/architecture/`; the TH11-linked lane has not yet been surveyed.
+
+New exact owners were compiled cold and strictly compared over complete extents
+with all TH12 relocations replayed. The private compiler logs and per-unit
+reports are under `.analysis/borrow/`; canonical objects/receipts are in
+`build/match/`. No Oracle implementation was changed for this batch.
+
+## Setup state
+
+Original inputs and manuals remain private; original Windows files and saves
+are untouched. Ghidra import, complete mapped-text attestation, inventory/graph
+export, queries and bounded decompilation have been exercised. Compiler and
+runtime Wine prefixes remain separate, and the original title-screen image is
+`resources/title-screen.png`. See [TOOLS.md](TOOLS.md) for commands and
 [RE_ARTIFACTS.md](RE_ARTIFACTS.md) for recovery.
 
-## Bootstrap validation (2026-11-25)
-
-Target and runtime-input identity checks pass; the translated EXE is rejected.
-VC9 execution smoke passes normal C/C++ COFF, `/GL`, RC, PE32 linkage and complete
-PE/MAP/PDB extent/decoder checks. All 35 synthetic Oracle controls pass. A real
-VC9 COFF probe is enumerated and correctly reports a mismatch against unrelated
-TH12 bytes with no acceptance authority. These diagnostics are private under
-`.analysis/` and `build/bootstrap-oracle/`.
-
-The original title screen runs under the independent runtime prefix; the
-captured image is `resources/title-screen.png`. Ghidra import, complete mapped
-text attestation, inventory/architecture export, function query and bounded
-decompilation have been exercised. Private logs use `.analysis/ghidra-*.log`.
+Use commit prefix `gpt-6.1-sol:` and the repository's local tools; the operator
+requested no REA calls.

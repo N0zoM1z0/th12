@@ -40,3 +40,23 @@ TH11 source file; the TH12 test uses a temporary synthetic source instead.
 The local query operation `list_functions` takes `OFFSET LIMIT FILTER`; pass an
 explicit empty string to list without filtering. The frontend requires a
 completion marker and rejects script exceptions even when Ghidra exits zero.
+
+## Shared core and register-assignment limit
+
+The first shared-core recovery is documented in [BORROWED_CORE.md](BORROWED_CORE.md).
+TH11's selected normal-COFF source transfers efficiently after independent TH12
+boundary, IAT/global/callee and complete byte review. Preserve its separate
+repeat-state layouts: UI counters +14 versus replay counters +94. For the
+Pbg streams, Seek returns AL-only; Read returns the actual byte count and Write
+checks whether the full requested length was written. ReadWhole retains the
+native unsuccessful-seek path without adding a compensating free.
+
+The two MemFile-like destructor pairs are distinct physical owners. Their
+bodies share MemFile-to-IFile vtable transitions; the live MemFile and
+Win32-resource vtables choose different scalar-deleting entries. Identical
+cleanup code alone is insufficient to assign the class owner.
+
+The stage-marker helper is a useful limit on source borrowing. Its native
+EDX parameter can be mimicked by an unused first fastcall formal, but that does
+not recover the original source ABI. The maintained one-argument semantic
+source stays nonexact until the original LTCG context is understood.

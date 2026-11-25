@@ -3,3 +3,573 @@ target_sha256 = "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad671782762
 
 # Independently reviewed TH12 units require explicit compiler/link profiles.
 [units]
+
+[units.poll-keyboard-input]
+artifact_kind = "coff"
+source = "src/KeyboardInput.cpp"
+inputs = ["src/InputBackend.hpp", "src/InputState.hpp"]
+object = "build/match/KeyboardInput.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["PollKeyboardInput"]
+symbol = "?PollKeyboardInput@@YAIXZ"
+target_address = 0x00462EC0
+size = 888
+relocations = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 25, type = "DIR32", symbol = "?g_KeyboardPollingEnabled@@3HA", target = 0x004CF3FC },
+  { offset = 37, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 58, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x00498244 },
+  { offset = 414, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 450, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 830, type = "REL32", symbol = "?MergeJoystickInput@@YIII@Z", target = 0x00462A80 },
+  { offset = 836, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8 },
+  { offset = 844, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8 },
+  { offset = 849, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8 },
+  { offset = 855, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8 },
+  { offset = 860, type = "REL32", symbol = "?UpdateInputRepeatState@@YIXPAUInputStateView@@@Z", target = 0x00465440 },
+  { offset = 877, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]
+
+[units.file-exists]
+artifact_kind = "coff"
+source = "src/FileSystem.cpp"
+inputs = ["src/FileSystem.hpp"]
+object = "build/match/FileSystem.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["FileExists"]
+symbol = "?FileExists@@YGHPBD@Z"
+target_address = 0x00463DF0
+size = 141
+relocations = [
+  { offset = 2, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 13, type = "DIR32", symbol = "?g_FileCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x004CF128 },
+  { offset = 19, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088 },
+  { offset = 25, type = "DIR32", symbol = "?g_FileCriticalDepth@@3EA", target = 0x004CF21A },
+  { offset = 54, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x0049809C },
+  { offset = 66, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4 },
+  { offset = 72, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 83, type = "DIR32", symbol = "?g_FileCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x004CF128 },
+  { offset = 89, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C },
+  { offset = 95, type = "DIR32", symbol = "?g_FileCriticalDepth@@3EA", target = 0x004CF21A },
+  { offset = 109, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 120, type = "DIR32", symbol = "?g_FileCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x004CF128 },
+  { offset = 126, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C },
+  { offset = 132, type = "DIR32", symbol = "?g_FileCriticalDepth@@3EA", target = 0x004CF21A },
+]
+
+[units.add-angles]
+artifact_kind = "coff"
+source = "src/AngleMath.cpp"
+inputs = ["src/AngleMath.hpp"]
+object = "build/match/AngleMath.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["AddAngles"]
+symbol = "?AddAngles@@YGMMM@Z"
+target_address = 0x00464640
+size = 157
+relocations = [
+  { offset = 20, type = "DIR32", symbol = "_kPi", target = 0x004A3CD8 },
+  { offset = 30, type = "DIR32", symbol = "_kTwoPi", target = 0x004A3CD0 },
+  { offset = 80, type = "DIR32", symbol = "__real@c00921fb60000000", target = 0x004A3D08 },
+]
+
+[units.normalize-angle]
+artifact_kind = "coff"
+source = "src/AngleMath.cpp"
+inputs = ["src/AngleMath.hpp"]
+object = "build/match/AngleMath.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["NormalizeAngle"]
+symbol = "?NormalizeAngle@@YGMM@Z"
+target_address = 0x004646E0
+size = 145
+relocations = [
+  { offset = 8, type = "DIR32", symbol = "_kPi", target = 0x004A3CD8 },
+  { offset = 18, type = "DIR32", symbol = "_kTwoPi", target = 0x004A3CD0 },
+  { offset = 68, type = "DIR32", symbol = "__real@c00921fb60000000", target = 0x004A3D08 },
+]
+
+[units.input-repeat-state]
+artifact_kind = "coff"
+source = "src/InputState.cpp"
+inputs = ["src/InputState.hpp"]
+object = "build/match/InputState.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["UpdateInputRepeatState"]
+symbol = "?UpdateInputRepeatState@@YIXPAUInputStateView@@@Z"
+target_address = 0x00465440
+size = 105
+relocations = [
+]
+
+[units.seek-stage-script-marker]
+artifact_kind = "coff"
+source = "src/StageScriptSeek.cpp"
+inputs = ["src/StageScript.hpp"]
+object = "build/match/StageScriptSeek.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["SeekStageScriptMarker"]
+symbol = "?SeekStageScriptMarker@@YAXH@Z"
+target_address = 0x004055D0
+size = 113
+frontier = true
+relocations = [
+  { offset = 3, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004B43C0 },
+  { offset = 89, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.replay-input-repeat-state]
+artifact_kind = "coff"
+source = "src/ReplayInputRepeat.cpp"
+inputs = ["src/ReplayInputRepeat.hpp"]
+object = "build/match/ReplayInputRepeat.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["UpdateReplayInputRepeatState"]
+symbol = "?UpdateReplayInputRepeatState@@YIXPAUReplayInputRepeatView@@@Z"
+target_address = 0x0040F690
+size = 137
+relocations = [
+]
+
+[units.select-menu-item]
+artifact_kind = "coff"
+source = "src/MenuPrimarySelection.cpp"
+inputs = ["src/MenuPrimary.hpp"]
+object = "build/match/MenuPrimarySelection.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SelectMenuItem"]
+symbol = "?SelectMenuItem@@YIHHPAUSecondaryDebugSelectionView@@@Z"
+target_address = 0x0040F790
+size = 33
+relocations = [
+]
+
+[units.set-secondary-host-flag-03c]
+artifact_kind = "coff"
+source = "src/SecondaryMasterAccessors.cpp"
+inputs = []
+object = "build/match/SecondaryMasterAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SetSecondaryHostFlag03C"]
+symbol = "?SetSecondaryHostFlag03C@@YGXI@Z"
+target_address = 0x004124E0
+size = 21
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+]
+
+[units.insert-pause-continue-score]
+artifact_kind = "coff"
+source = "src/PauseRecordInsertion.cpp"
+inputs = []
+object = "build/match/PauseRecordInsertion.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["InsertPauseContinueScore"]
+symbol = "?InsertPauseContinueScore@@YGHPAE@Z"
+target_address = 0x00431B90
+size = 365
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8 },
+  { offset = 24, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x004B0C44 },
+  { offset = 116, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8 },
+  { offset = 124, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x004B0C44 },
+  { offset = 149, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8 },
+  { offset = 162, type = "DIR32", symbol = "?g_PauseRecordShotType@@3EA", target = 0x004B0CC4 },
+  { offset = 180, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8 },
+  { offset = 187, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0 },
+  { offset = 211, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8 },
+  { offset = 236, type = "REL32", symbol = "__time64", target = 0x0046D5B7 },
+  { offset = 241, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8 },
+  { offset = 247, type = "DIR32", symbol = "??_C@_08GGFKNFHG@?5?5?5?5?5?5?5?5?$AA@", target = 0x004A0EE4 },
+  { offset = 276, type = "DIR32", symbol = "??_C@_08GGFKNFHG@?5?5?5?5?5?5?5?5?$AA@", target = 0x004A0EE4, addend = 4 },
+  { offset = 286, type = "DIR32", symbol = "??_C@_08GGFKNFHG@?5?5?5?5?5?5?5?5?$AA@", target = 0x004A0EE4, addend = 8 },
+  { offset = 294, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004B43E0 },
+  { offset = 309, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8 },
+  { offset = 340, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A3CE8 },
+]
+
+[units.secondary-dialogue-state-flag2]
+artifact_kind = "coff"
+source = "src/SecondaryDialogueStateQuery.cpp"
+inputs = []
+object = "build/match/SecondaryDialogueStateQuery.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["IsSecondaryDialogueStateFlag2Set"]
+symbol = "?IsSecondaryDialogueStateFlag2Set@@YAHXZ"
+target_address = 0x004358C0
+size = 27
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8 },
+]
+
+[units.replay-payload-checksum]
+artifact_kind = "coff"
+source = "src/ReplayPayloadChecksum.cpp"
+inputs = ["src/ReplayPayloadChecksum.hpp"]
+object = "build/match/ReplayPayloadChecksum.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SumReplayPayloadBytes"]
+symbol = "?SumPayloadBytes@ReplayPayloadChecksumView@@QAEIH@Z"
+target_address = 0x0043CDB0
+size = 79
+relocations = [
+]
+
+[units.pbg-resource-entry-destructor]
+artifact_kind = "coff"
+source = "src/PbgResourceEntry.cpp"
+inputs = ["src/PbgResourceEntry.hpp"]
+object = "build/match/PbgResourceEntry.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["DestroyPbgResourceEntry"]
+symbol = "??1PbgResourceEntryView@@QAE@XZ"
+target_address = 0x0044BC50
+size = 26
+relocations = [
+  { offset = 11, type = "REL32", symbol = "_free", target = 0x0046C941 },
+]
+
+[units.pbg-low-level-file-deleting-destructor]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFile.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/EHsc", "/Isrc"]
+functions = ["DeletePbgLowLevelFile"]
+symbol = "?DestroyAndMaybeDelete@PbgLowLevelFileView@@QAEPAU1@I@Z"
+target_address = 0x0044BD20
+size = 66
+relocations = [
+  { offset = 8, type = "DIR32", symbol = "?g_PbgFileVtable@@3QBIB", target = 0x004A22DC },
+  { offset = 20, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4 },
+  { offset = 45, type = "DIR32", symbol = "?g_PbgIFileVtable@@3QBIB", target = 0x004A2304 },
+  { offset = 53, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.pbg-low-level-file-destructor]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFile.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/EHsc", "/Isrc"]
+functions = ["DestroyPbgLowLevelFile"]
+symbol = "??1PbgLowLevelFileView@@QAE@XZ"
+target_address = 0x0044BD70
+size = 46
+relocations = [
+  { offset = 8, type = "DIR32", symbol = "?g_PbgFileVtable@@3QBIB", target = 0x004A22DC },
+  { offset = 20, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4 },
+  { offset = 40, type = "DIR32", symbol = "?g_PbgIFileVtable@@3QBIB", target = 0x004A2304 },
+]
+
+[units.pbg-file-close]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFileIO.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFileIO.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ClosePbgLowLevelFile"]
+symbol = "?Close@PbgLowLevelFileView@@QAEXXZ"
+target_address = 0x0044BE90
+size = 34
+relocations = [
+  { offset = 14, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4 },
+]
+
+[units.pbg-file-read]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFileIO.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFileIO.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ReadPbgLowLevelFile"]
+symbol = "?Read@PbgLowLevelFileView@@QAEIPAXI@Z"
+target_address = 0x0044BEC0
+size = 57
+relocations = [
+  { offset = 46, type = "DIR32", symbol = "__imp__ReadFile@20", target = 0x004980A8 },
+]
+
+[units.pbg-file-write]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFileIO.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFileIO.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["WritePbgLowLevelFile"]
+symbol = "?Write@PbgLowLevelFileView@@QAEEPBXI@Z"
+target_address = 0x0044BF00
+size = 63
+relocations = [
+  { offset = 47, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x004980AC },
+]
+
+[units.pbg-file-tell]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFileIO.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFileIO.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["TellPbgLowLevelFile"]
+symbol = "?Tell@PbgLowLevelFileView@@QAEIXZ"
+target_address = 0x0044BF40
+size = 25
+relocations = [
+  { offset = 20, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004980A0 },
+]
+
+[units.pbg-file-size]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFileIO.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFileIO.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["GetPbgLowLevelFileSize"]
+symbol = "?Size@PbgLowLevelFileView@@QAEIXZ"
+target_address = 0x0044BF60
+size = 21
+relocations = [
+  { offset = 16, type = "DIR32", symbol = "__imp__GetFileSize@8", target = 0x004980B0 },
+]
+
+[units.pbg-file-seek]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFileIO.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFileIO.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SeekPbgLowLevelFile"]
+symbol = "?Seek@PbgLowLevelFileView@@QAEEHI@Z"
+target_address = 0x0044BF80
+size = 37
+relocations = [
+  { offset = 28, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004980A0 },
+]
+
+[units.pbg-file-read-whole]
+artifact_kind = "coff"
+source = "src/PbgLowLevelFileIO.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+object = "build/match/PbgLowLevelFileIO.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ReadWholePbgLowLevelFile"]
+symbol = "?ReadWhole@PbgLowLevelFileView@@QAEPAXI@Z"
+target_address = 0x0044BFB0
+size = 145
+relocations = [
+  { offset = 44, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 108, type = "REL32", symbol = "_free", target = 0x0046C941 },
+]
+
+[units.pbg-resfile-deleting-destructor]
+artifact_kind = "coff"
+source = "src/PbgResFileDeleting.cpp"
+inputs = ["src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgResFileDeleting.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["DeletePbgResFile"]
+symbol = "?DestroyAndMaybeDelete@PbgResFileRuntimeView@@QAEPAU1@I@Z"
+target_address = 0x0044C0E0
+size = 31
+relocations = [
+  { offset = 10, type = "DIR32", symbol = "?g_PbgIFileVtable@@3QBIB", target = 0x004A2304 },
+  { offset = 18, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.pbg-resource-record-lookup]
+artifact_kind = "coff"
+source = "src/PbgResourceLookup.cpp"
+inputs = ["src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgResourceLookup.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["FindPbgResourceRecord"]
+symbol = "?FindPbgResourceRecord@@YIPAUPbgResResourceRecordView@@PBD@Z"
+target_address = 0x0044C130
+size = 203
+relocations = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 29, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 80, type = "DIR32", symbol = "?g_PbgArchiveResourceSuffix@@3QBDB", target = 0x004A2324 },
+  { offset = 86, type = "DIR32", symbol = "?g_PbgArchiveResourceSuffix@@3QBDB", target = 0x004A2324, addend = 4 },
+  { offset = 101, type = "DIR32", symbol = "?g_PbgResFileCount@@3HA", target = 0x004B4538 },
+  { offset = 108, type = "DIR32", symbol = "?g_PbgResFileEntries@@3PAUPbgResResourceRecordView@@A", target = 0x004CF2B0 },
+  { offset = 192, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]
+
+[units.replay-compression-tree-reset]
+artifact_kind = "coff"
+source = "src/ReplayCompressionTree.cpp"
+inputs = []
+object = "build/match/ReplayCompressionTree.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["ResetReplayCompressionTree"]
+symbol = "?ResetReplayCompressionTree@@YAXXZ"
+target_address = 0x0044C920
+size = 52
+relocations = [
+  { offset = 10, type = "DIR32", symbol = "?g_ReplayCompressionWindow@@3PAEA", target = 0x004CC550 },
+  { offset = 15, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 23, type = "DIR32", symbol = "?g_ReplayCompressionNodes@@3PAUReplayCompressionNode@@A", target = 0x004B4540 },
+  { offset = 44, type = "DIR32", symbol = "?g_ReplayCompressionWindow@@3PAEA", target = 0x004CC550 },
+]
+
+[units.pbg-memfile-deleting-destructor]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["DeletePbgMemoryFile"]
+symbol = "?DestroyAndMaybeDelete@PbgMemoryFileView@@QAEPAU1@I@Z"
+target_address = 0x0044CCA0
+size = 69
+relocations = [
+  { offset = 11, type = "DIR32", symbol = "?g_PbgMemFileVtable@@3QBIB", target = 0x004A23D4 },
+  { offset = 21, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 47, type = "DIR32", symbol = "?g_PbgIFileVtable@@3QBIB", target = 0x004A2304 },
+  { offset = 55, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.pbg-memfile-destructor]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["DestroyPbgMemoryFile"]
+symbol = "??1PbgMemoryFileView@@QAE@XZ"
+target_address = 0x0044CCF0
+size = 49
+relocations = [
+  { offset = 11, type = "DIR32", symbol = "?g_PbgMemFileVtable@@3QBIB", target = 0x004A23D4 },
+  { offset = 21, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 43, type = "DIR32", symbol = "?g_PbgIFileVtable@@3QBIB", target = 0x004A2304 },
+]
+
+[units.pbg-memfile-open]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["OpenPbgMemoryFile"]
+symbol = "?Open@PbgMemoryFileView@@QAEEPBD0@Z"
+target_address = 0x0044CD30
+size = 44
+relocations = [
+  { offset = 11, type = "REL32", symbol = "?ReadPbgResourceByName@@YIPAXPBD@Z", target = 0x0044C230 },
+  { offset = 21, type = "REL32", symbol = "?GetPbgResourceSizeByName@@YIIPBD@Z", target = 0x0044C310 },
+]
+
+[units.pbg-memfile-reset]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["ResetPbgMemoryFile"]
+symbol = "?Reset@PbgMemoryFileView@@QAEXXZ"
+target_address = 0x0044CD60
+size = 37
+relocations = [
+  { offset = 15, type = "REL32", symbol = "_free", target = 0x0046C941 },
+]
+
+[units.pbg-memfile-read]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["ReadPbgMemoryFile"]
+symbol = "?Read@PbgMemoryFileView@@QAEIPAXI@Z"
+target_address = 0x0044CD90
+size = 88
+relocations = [
+  { offset = 32, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+  { offset = 62, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+]
+
+[units.launch-child-process-optional-wait]
+artifact_kind = "coff"
+source = "src/PbgProcessLauncher.cpp"
+inputs = ["src/PbgProcessLauncher.hpp"]
+object = "build/match/PbgProcessLauncher.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["LaunchPbgChildProcess"]
+symbol = "?LaunchPbgChildProcess@@YGHPBDPADH@Z"
+target_address = 0x0044CE90
+size = 215
+relocations = [
+  { offset = 133, type = "DIR32", symbol = "__imp__CreateProcessA@40", target = 0x004980B8 },
+  { offset = 159, type = "DIR32", symbol = "__imp__GetExitCodeProcess@8", target = 0x004980BC },
+]
+
+[units.pbg-winres-memfile-deleting-destructor]
+artifact_kind = "coff"
+source = "src/PbgWinResourceMemoryFile.cpp"
+inputs = ["src/PbgWinResourceMemoryFile.hpp"]
+object = "build/match/PbgWinResourceMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["DeletePbgWinResourceMemoryFile"]
+symbol = "?DestroyAndMaybeDelete@PbgWinResourceMemoryFileView@@QAEPAU1@I@Z"
+target_address = 0x0044CF90
+size = 69
+relocations = [
+  { offset = 11, type = "DIR32", symbol = "?g_PbgMemFileVtable@@3QBIB", target = 0x004A23D4 },
+  { offset = 21, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 47, type = "DIR32", symbol = "?g_PbgIFileVtable@@3QBIB", target = 0x004A2304 },
+  { offset = 55, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.pbg-winres-memfile-destructor]
+artifact_kind = "coff"
+source = "src/PbgWinResourceMemoryFile.cpp"
+inputs = ["src/PbgWinResourceMemoryFile.hpp"]
+object = "build/match/PbgWinResourceMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["DestroyPbgWinResourceMemoryFile"]
+symbol = "??1PbgWinResourceMemoryFileView@@QAE@XZ"
+target_address = 0x0044CFE0
+size = 49
+relocations = [
+  { offset = 11, type = "DIR32", symbol = "?g_PbgMemFileVtable@@3QBIB", target = 0x004A23D4 },
+  { offset = 21, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 43, type = "DIR32", symbol = "?g_PbgIFileVtable@@3QBIB", target = 0x004A2304 },
+]
+
+[units.pbg-memfile-write-unsupported]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["WriteUnsupportedPbgMemoryFile"]
+symbol = "?Write@PbgMemoryFileView@@QAEEPBXI@Z"
+target_address = 0x0044CC70
+size = 5
+relocations = []
+
+[units.pbg-memfile-tell]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["TellPbgMemoryFile"]
+symbol = "?Tell@PbgMemoryFileView@@QBEIXZ"
+target_address = 0x0044CDF0
+size = 7
+relocations = []
+
+[units.pbg-memfile-size]
+artifact_kind = "coff"
+source = "src/PbgMemoryFile.cpp"
+inputs = ["src/PbgMemoryFile.hpp", "src/PbgResFileRuntime.hpp"]
+object = "build/match/PbgMemoryFile.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SizePbgMemoryFile"]
+symbol = "?Size@PbgMemoryFileView@@QBEIXZ"
+target_address = 0x0044CE00
+size = 4
+relocations = []

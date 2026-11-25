@@ -1,5 +1,9 @@
 # Reconstructed source
 
-Add natural TH12 C/C++ owners here after target-specific boundary and origin
-review. Bootstrap does not seed source from TH10 or another game. Source presence
-and exactness are tracked independently in `config/`.
+The first shared-core batch adapts natural C++ from TH11 after independent TH12
+boundary, binding and code-generation review. [Recovery notes](../docs/BORROWED_CORE.md)
+explain the retained layouts and origin decisions. `config/matches.csv` identifies
+accepted exact owners; `StageScriptSeek.cpp` remains a semantic frontier.
+
+Declarations without maintained bodies are open interfaces, not reconstructed
+owners. Source presence and exactness remain separate ledger states.

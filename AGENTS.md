@@ -5,6 +5,8 @@
 Reconstruct the original Japanese TH12 1.00b executable. Read the current
 [handoff](docs/RE_HANDOFF.md), inspect `git status --short --branch` and preserve
 existing work. Use English for maintained documentation and commit messages.
+The operator requires the commit prefix `gpt-6.1-sol:` and no REA calls; use the
+repository-local analysis and comparison scripts directly.
 
 Prioritize exact reconstruction and useful knowledge. Inspect the relevant
 owner, write natural C/C++, compile early, compare the complete affected extent,
