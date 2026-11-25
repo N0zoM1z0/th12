@@ -186,6 +186,12 @@ ReadMusicDecoder
 CloseMusicDecoder
 ConfigureControllerMusicDecoder
 SaveMusicDecoderPosition
+ReadSecondaryIntArgument
+ReadSecondaryFloatArgument
+ReadSecondaryIntReference
+ReadSecondaryFloatReference
+SecondaryIntDestination
+SecondaryFloatDestination
 FindSecondaryThread
 StopSecondaryThreads
 FindSecondarySubroutine

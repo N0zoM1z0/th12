@@ -14,6 +14,7 @@ union SecondaryValue
 };
 struct SecondaryStack
 {
+    void *RelativeAddress(int offset);
     unsigned char data[4096];
     int top, frame;
 };

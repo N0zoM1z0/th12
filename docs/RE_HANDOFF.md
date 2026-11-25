@@ -168,6 +168,19 @@ addition into its store; keep the complete size rejection. Five affected script
 helpers passed cold regression, and bounded actual-source VC9/CRT examples pass.
 Private reports are under `.analysis/script-lifecycle/`.
 
+Integer/float reference reads and the float destination now pass complete native
+comparison; see [SCRIPT_VALUES.md](SCRIPT_VALUES.md). A declaration-only virtual
+interface models the four reviewed global slots without implementing game globals.
+The stack RelativeAddress member preserves the receiver/address lifetimes;
+float parameter access stays attached to its actual instruction cell. Underflow
+preserves -1 for standalone reference reads, but the argument-index bit pattern
+for argument reads. Destination -1 dispatches a pointer and never pops. Integer
+argument remains 146/146 with four pop-cursor operand differences, float argument
+179/175, and integer destination 48/48 with two ADD-order differences. Keep those
+complete guards. All affected existing script owners passed cold replay; actual
+source/CRT examples cover dispatch, conversions, pointer roles and underflow seeds.
+Private evidence is under `.analysis/script-values/`.
+
 Complete rounded/unrounded geometry, submission, state/cache transitions and
 buffer reset have reviewed TH12 source; see [ANIMATION_DRAWING.md](ANIMATION_DRAWING.md).
 UV conversion, channel scaling, draw state and append are exact. The remaining drawing

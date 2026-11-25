@@ -70,3 +70,9 @@ Thread release/reset and typed pop now have separate whole-owner acceptance;
 typed push remains a 70/71-byte frontier. The remaining interpreter, wider manager
 lifecycle and full program loading graph remain open. These compile-only images
 are not a runnable game or runtime script validation.
+
+Subsequent [argument/reference review](SCRIPT_VALUES.md) adds the declaration-only
+global-access interface and instruction view, plus complete integer/float
+reference and float-destination acceptance. No game-global virtual body is
+imported. Separate bounded VC9/CRT examples exercise actual maintained accessors
+with a synthetic polymorphic receiver.

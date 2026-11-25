@@ -1,0 +1,120 @@
+# Script arguments, references and destinations
+
+Six complete TH12 accessors now have independently reviewed natural source,
+using TH11's typed-stack and argument-reading forms. Integer/float reference
+readers and the float destination pass complete native comparison. Three
+related owners retain specific whole-owner compiler frontiers. Names describe
+recovered roles; original classes, authorship and production TU partition remain
+indeterminate.
+
+| TH12 entry | Full extent | Source operation | Canonical status |
+| --- | ---: | --- | --- |
+| `00468E20` | 146 | ReadSecondaryIntArgument | 146 bytes, four differences |
+| `00468EC0` | 175 | ReadSecondaryFloatArgument | 179-byte candidate |
+| `00468F70` | 100 | ReadSecondaryIntReference | Exact |
+| `00468FE0` | 145 | ReadSecondaryFloatReference | Exact |
+| `00469080` | 48 | SecondaryIntDestination | 48 bytes, two differences |
+| `004690B0` | 89 | SecondaryFloatDestination | Exact |
+
+## Physical instruction and global interface
+
+An instruction header occupies sixteen bytes. The reviewed accessors read its
+16-bit reference mask at +8 and four-byte argument cells at +10h + index*4.
+VM +4 selects the current instruction; its embedded stack begins at +8, frame
+is at VM +100C and owner is at VM +1014. Existing partial program/manager views
+are not replaced with an unreviewed interpreter or production object graph.
+
+An unmarked argument is returned directly. A marked integer argument supplies
+a signed byte offset/reference; a marked float argument supplies its float
+representation. The native mask calculation uses a variable CL shift against
+the zero-extended 16-bit reference mask. The maintained expression is the
+borrowed `1u << index` under pinned Windows i386, without an invented argument
+bounds check. Defined portable behavior for invalid shift counts is not claimed.
+
+Global reads dispatch through the owner's native virtual slots: integer read
++4, integer pointer +8, float read +C and float pointer +10. Their receiver uses
+ordinary thiscall, with one signed reference argument on the stack. The source
+interface is declaration-only; slot zero is reserved and never invoked by this
+group. There are no returning-zero virtual implementations, fabricated private
+register declarations, manager allocations or original global storage here.
+Concrete game-global implementations remain open. The bounded tests supply
+an explicitly synthetic polymorphic receiver with the same ordinary VC9 slots.
+
+## Reference and destination semantics
+
+A nonnegative integer reference reads at stack payload + frame + reference.
+Float references use the same byte-addressed stack after the native signed
+float-to-integer conversion. Fractions truncate through `__ftol2_sse`; there is
+no word-index multiplication or new alignment check. Negative reference -1
+requests a typed pop; other negative values dispatch to the appropriate global
+reader, after conversion for floats. Comparisons preserve the native x87
+ordered/unordered branches; the floating -1 literal is bound to 004A3DA8.
+
+Typed pops use the reviewed four-byte value/four-byte tag representation.
+Stored float requested as integer converts; stored integer requested as float
+converts; other tags retain bits. Only the first top-4 check exists. A failed
+standalone reference pop preserves its incoming -1 value. A failed argument pop
+preserves the argument-index word: the integer reader returns that index, while
+the float reader returns the float interpretation of its bits. The source makes
+that seed explicit and does not substitute numeric floating zero or -1.
+
+An integer destination uses argument zero and requires reference-mask bit zero.
+A float destination uses its supplied index and matching mask bit. Unmarked
+arguments return null. Nonnegative references return stack addresses; every
+negative destination reference, including -1, calls the corresponding global
+pointer slot. Destination -1 does not pop. The real actor forwarding wrapper
+at 0041A960 tail-calls the float destination with VM in EDX and index in ECX.
+The reference readers have separate actor forwarding paths at 0041A970 and
+0041A9B0 as well as interpreter callers; these roles are not assigned from
+similar byte patterns alone.
+
+## Source form and compiler evidence
+
+The stack's natural RelativeAddress member retains its frame-relative byte
+address calculation. Using it for integer reference and float destination
+recovers their native address and receiver lifetimes across conversion calls.
+The float argument/destination source keeps a pointer to the actual parameter
+cell instead of eagerly fetching and spilling a float before testing its mask.
+The float -1 pop arm precedes global dispatch. This restores the 145-byte
+float reference's complete branch layout and exhaustive field positions.
+
+All six boundaries, complete CFGs, neighboring padding, callers and dynamic
+virtual operations were reviewed against the attested native image. No external
+interior entry or hidden table slice was found. The integer reference's final
+indirect JMP is its actual virtual tail call, not a local branch or new owner.
+Exact acceptance replays the integer reader's one conversion field, the float
+reader's two conversion fields and minus-one field, and the float destination's
+two conversion fields. Pinned cold VC9 `/GL`, PE/MAP/PDB primary-source ownership,
+current inputs/tool receipts, exhaustive fields and every native byte agree.
+No Oracle implementation changed.
+
+The integer argument's four residual differences are its second pop-cursor
+update: candidate LEA into ECX versus native ADD into ESI, with the corresponding
+tag load/store operands. Both full extents are 146 bytes. The float argument
+keeps an explicit index seed in a moved local and produces 179 versus 175 bytes;
+the candidate parameter-cell pointer also uses a different register. The integer
+destination's two differences exchange its final base/offset ADD order. Neither
+matching size nor semantic source earns exact credit for these three frontiers.
+A cached generic-pop cursor moves native memory/register operations and is not
+retained; the maintained inline operation reloads the stack top in
+its original order. No slices, padding or linkage waivers are used.
+
+Private attested reviews, caller slices, CFGs, compiler diagnostics and complete
+canonical reports are under `.analysis/script-values/`. All affected historical
+script owners are explicitly replayed cold after the shared header refinement.
+
+## Bounded owned-source examples
+
+```bash
+scripts/repo-python scripts/test-script-values.py
+```
+
+The test links the maintained sources with pinned VC9 i386 and the actual CRT,
+then runs in TH12's separate runtime prefix. It checks immediate versus marked
+arguments, frame-relative offsets, fractional float offsets, both typed-pop
+conversion directions, empty-pop seed preservation, all four global slots,
+negative-reference conversion, null destinations and -1 pointer dispatch without
+popping. Fixtures contain synthetic instructions, stacks and a polymorphic
+global receiver. No original game input or diagnostic address anchor is run.
+These source examples supplement codegen acceptance; original-game dual-runtime
+validation, malformed-stack safety and portability remain open.

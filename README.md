@@ -22,6 +22,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [animation math](docs/ANIMATION_MATH.md), [sound dispatch](docs/SOUND_DISPATCH.md),
 [Pbg sessions/files](docs/PBG_SUPPORT.md), [script helpers](docs/SCRIPT_SUPPORT.md),
 [thread lifetime and typed stack values](docs/SCRIPT_THREAD_LIFETIME.md),
+[script arguments and references](docs/SCRIPT_VALUES.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

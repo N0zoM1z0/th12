@@ -187,6 +187,12 @@ ReadMusicDecoder,0x00466D70,function
 CloseMusicDecoder,0x00466E30,function
 ConfigureControllerMusicDecoder,0x00466E60,function
 SaveMusicDecoderPosition,0x00466E70,function
+ReadSecondaryIntArgument,0x00468E20,function
+ReadSecondaryFloatArgument,0x00468EC0,function
+ReadSecondaryIntReference,0x00468F70,function
+ReadSecondaryFloatReference,0x00468FE0,function
+SecondaryIntDestination,0x00469080,function
+SecondaryFloatDestination,0x004690B0,function
 FindSecondaryThread,0x004691B0,function
 StopSecondaryThreads,0x004691E0,function
 FindSecondarySubroutine,0x004694F0,function

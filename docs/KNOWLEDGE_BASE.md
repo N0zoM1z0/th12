@@ -413,3 +413,21 @@ The complete 83-byte pop at 00469660 was an initial inventory gap. It has no
 identified entry references, so do not invent an interpreter call binding for it.
 Its only external field is __ftol2_sse at 004931E0. See
 [SCRIPT_THREAD_LIFETIME.md](SCRIPT_THREAD_LIFETIME.md) for full evidence and tests.
+
+## Script value reads and write targets
+
+TH12's sixteen-byte instruction header supplies a WORD reference mask at +8
+and DWORD argument cells at +10h. Marked nonnegative values address bytes in
+the VM's frame-relative stack, not element indexes. Float offsets and global
+references pass through native float-to-integer conversion. Negative -1 pops
+for reads; other negative values use global read slots +4/+C. Every negative
+write target, including -1, uses global pointer slots +8/+10 instead of popping.
+
+Empty-pop fallback differs by owner: standalone readers retain the incoming -1,
+integer argument reads retain the index, and float argument reads retain the
+float interpretation of the index's bits. Keep these seeds rather than adding
+zero initialization. A declaration-only interface suffices to model reviewed
+thiscall dispatch; do not import returning-zero virtual bodies from a wider
+borrowed interpreter. The natural stack address member and direct parameter-cell
+access recover native lifetimes. See [SCRIPT_VALUES.md](SCRIPT_VALUES.md) for
+the exact owners, remaining complete-owner frontiers and bounded source examples.
