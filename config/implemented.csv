@@ -92,6 +92,8 @@ BuildAnimationVmQuad
 DrawUnrotatedAnimationVm
 BuildUnroundedAnimationVmQuad
 DrawUnroundedAnimationVm
+BuildRotatedAnimationVmQuad
+BuildAnimationQuadForMode
 FloorAnimationCoordinate
 CreateAnimationFileTexture
 CreateAnimationEmbeddedTexture

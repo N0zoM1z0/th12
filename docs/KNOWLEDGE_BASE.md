@@ -264,5 +264,12 @@ Geometry, submission and reset retain explicit compiler frontiers.
 The native submission uses FRNDINT in the current x87 mode; ordinary `_frnd`
 calls remain different, and pinned VC9 rejects `_frnd` as a supported intrinsic
 with C4163. Do not replace this with assumed nearest rounding or custom assembly.
-The actual independent-corner mode caller at `0045CDF0`, its visible four-entry
-table and rotated builder `0045AF10` are concrete next graph/ownership leads.
+The independent-corner mode caller at `0045CDF0` now owns all 108 bytes, including
+its three alignment bytes and four-entry table. Its mode is flags bits 23..27:
+zero rounded, one rotated, two/three unrounded, other values leave output alone.
+Both that selector and rotated builder `0045AF10` have reviewed source; see
+[ANIMATION_GEOMETRY_MODE.md](ANIMATION_GEOMETRY_MODE.md). Rotation adds parent
+angle +2C, parent XY translation and parent scales before anchoring/rotation,
+and finishes with the child's summed Z. Precise/fast and explicit-double compiler
+probes do not reproduce native FSINCOS; the canonical graph retains native
+float-rounding points instead of accepting fast mode's shorter candidate.

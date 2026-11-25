@@ -151,11 +151,12 @@ initial normal-COFF probe and the retained linked context. None receives exact
 credit from extent equality.
 
 The real independent-corner caller at `0045CDF0` selects rounded, rotated or
-unrounded geometry using `(flags >> 23) & 31`. Its initial 89-byte inventory also
-omits a visible four-entry table. Recover its complete ownership and the rotated
-builder at `0045AF10` before expanding the producer graph. These are concrete
-next leads, not accepted source owners. The corresponding TH11 rotated source
-already has an FSINCOS lowering frontier and should not be imported as exact.
+unrounded geometry using `(flags >> 23) & 31`. Its complete 108-byte extent now
+includes the formerly omitted four-entry table. That selector and the complete
+672-byte rotated builder at `0045AF10` have reviewed natural source; see
+[ANIMATION_GEOMETRY_MODE.md](ANIMATION_GEOMETRY_MODE.md). The geometry producer
+now retains this actual two-stride caller graph. Native FSINCOS lowering,
+private argument placement and complete comparisons remain explicit frontiers.
 
 All compared exact owners require cold source/header/tool/producer receipts,
 complete primary-TU public PDB ownership, PE/MAP/PDB identity and exhaustive

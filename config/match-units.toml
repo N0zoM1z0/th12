@@ -2901,10 +2901,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationGeometry.cpp"
 inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
-support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+support_sources = ["src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-geometry-dispatch-context.cpp"]
 output_dir = "build/match-linked/AnimationGeometry"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AnimationDrawingProbe@40"
+entry = "AnimationGeometryDispatchProbe@28"
 functions = ["FloorAnimationCoordinate"]
 symbol = "?FloorAnimationCoordinate@@YGMM@Z"
 target_address = 0x0045D970
@@ -2918,10 +2918,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationGeometry.cpp"
 inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
-support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+support_sources = ["src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-geometry-dispatch-context.cpp"]
 output_dir = "build/match-linked/AnimationGeometry"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AnimationDrawingProbe@40"
+entry = "AnimationGeometryDispatchProbe@28"
 functions = ["BuildAnimationVmQuad"]
 symbol = "?BuildAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z"
 target_address = 0x0045A570
@@ -2937,10 +2937,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationGeometry.cpp"
 inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
-support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+support_sources = ["src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-geometry-dispatch-context.cpp"]
 output_dir = "build/match-linked/AnimationGeometry"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AnimationDrawingProbe@40"
+entry = "AnimationGeometryDispatchProbe@28"
 functions = ["BuildUnroundedAnimationVmQuad"]
 symbol = "?BuildUnroundedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z"
 target_address = 0x0045AA30
@@ -3156,4 +3156,45 @@ size = 56
 frontier = true
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+]
+
+[units.build-rotated-animation-vm-quad]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmRotation.cpp"
+inputs = ["src/AnimationGeometryMode.hpp"]
+support_sources = ["src/AnimationGeometry.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-geometry-dispatch-context.cpp"]
+output_dir = "build/match-linked/AnimationVmRotation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationGeometryDispatchProbe@28"
+functions = ["BuildRotatedAnimationVmQuad"]
+symbol = "?BuildRotatedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z"
+target_address = 0x0045AF10
+size = 672
+frontier = true
+linkages = [
+  { offset = 204, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]
+
+[units.build-animation-quad-for-mode]
+artifact_kind = "linked-pe"
+source = "src/AnimationGeometryMode.cpp"
+inputs = ["src/AnimationGeometryMode.hpp"]
+support_sources = ["src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-geometry-dispatch-context.cpp"]
+output_dir = "build/match-linked/AnimationGeometryMode"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationGeometryDispatchProbe@28"
+functions = ["BuildAnimationQuadForMode"]
+symbol = "?BuildAnimationQuadForMode@@YGXPAUAnimationVmView@@PAUCameraVector@@@Z"
+target_address = 0x0045CDF0
+size = 108
+frontier = true
+linkages = [
+  { offset = 23, type = "DIR32", local = true, target = 0x0045CE4C },
+  { offset = 41, type = "REL32", symbol = "?BuildAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x0045A570 },
+  { offset = 60, type = "REL32", symbol = "?BuildRotatedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x0045AF10 },
+  { offset = 81, type = "REL32", symbol = "?BuildUnroundedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x0045AA30 },
+  { offset = 92, type = "DIR32", local = true, target = 0x0045CE0B },
+  { offset = 96, type = "DIR32", local = true, target = 0x0045CE21 },
+  { offset = 100, type = "DIR32", local = true, target = 0x0045CE34 },
+  { offset = 104, type = "DIR32", local = true, target = 0x0045CE34 },
 ]

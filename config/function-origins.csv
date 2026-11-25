@@ -830,7 +830,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045A9F0,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
 0x0045AA30,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
 0x0045AE50,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
-0x0045AF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045AF10,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-mode-origin-2026-11-25
 0x0045B1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045B1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045B210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -845,7 +845,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045C3A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045C800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045C900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045CDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045CDF0,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-mode-origin-2026-11-25
 0x0045CE60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045D0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045D2E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

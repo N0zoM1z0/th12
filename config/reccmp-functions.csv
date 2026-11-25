@@ -93,6 +93,8 @@ BuildAnimationVmQuad,0x0045A570,function
 DrawUnrotatedAnimationVm,0x0045A9F0,function
 BuildUnroundedAnimationVmQuad,0x0045AA30,function
 DrawUnroundedAnimationVm,0x0045AE50,function
+BuildRotatedAnimationVmQuad,0x0045AF10,function
+BuildAnimationQuadForMode,0x0045CDF0,function
 FloorAnimationCoordinate,0x0045D970,function
 CreateAnimationFileTexture,0x0045F880,function
 CreateAnimationEmbeddedTexture,0x0045FA80,function

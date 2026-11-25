@@ -127,10 +127,15 @@ UV conversion, channel scaling, draw state and append are exact. The remaining d
 owners retain full manifests and specific compiler frontiers. TH12 adds parent
 scale/translation handling and caches drawn XYZ at VM +448 before culling.
 Draw state owns 344 bytes including its seven-entry table, repairing the initial
-315-byte span. The independent-corner caller at `0045CDF0` also has a visible
-table beyond its initial 89-byte inventory; review that complete owner and
-rotated builder `0045AF10` before importing a wider producer graph. Pinned VC9
-reports C4163 for `_frnd` as an intrinsic; native FRNDINT lowering remains open.
+315-byte span. The independent-corner selector at `0045CDF0` is now reviewed as
+108 bytes including its four-entry table; rotated builder `0045AF10` also has
+reviewed source, including TH12 parent-angle/scale/XY handling. See
+[ANIMATION_GEOMETRY_MODE.md](ANIMATION_GEOMETRY_MODE.md). The geometry recipes
+retain both actual output strides through these real calls and scratch wrappers.
+Native FSINCOS, private argument placement and geometry frames remain open.
+Fast diagnostics remove native float rounds and are not retained canonically.
+Pinned VC9 reports C4163 for `_frnd` as an intrinsic; native FRNDINT lowering
+also remains open.
 
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
@@ -139,7 +144,7 @@ reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
 `.analysis/text-clock/`, `.analysis/render-device/`, `.analysis/animation-math/` and
 `.analysis/sound-dispatch/`, `.analysis/pbg-support/`, `.analysis/script-support/`
-and `.analysis/animation-draw/`;
+and `.analysis/animation-draw/`, with mode/rotation work in `.analysis/animation-mode/`;
 canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
