@@ -23,11 +23,17 @@ IsSecondaryDialogueStateFlag2Set
 SumReplayPayloadBytes
 ConstructPbgResourceSession
 DestroyPbgResourceSession
+OpenPbgFileSession
+OpenPbgResFileSession
 ReleasePbgResourceSession
 ReadArchivedFile
 GetPbgArchivedResourceSize
 FindArchiveEntry
+LoadPbgSessionDirectory
+ParsePbgDirectoryEntries
+DuplicatePbgResourcePath
 DestroyPbgResourceEntry
+ConstructPbgResourceEntry
 DeletePbgLowLevelFile
 DestroyPbgLowLevelFile
 OpenPbgLowLevelFile

@@ -24,11 +24,17 @@ IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
 ConstructPbgResourceSession,0x0044B5F0,function
 DestroyPbgResourceSession,0x0044B600,function
+OpenPbgFileSession,0x0044B610,function
+OpenPbgResFileSession,0x0044B6A0,function
 ReleasePbgResourceSession,0x0044B710,function
 ReadArchivedFile,0x0044B7B0,function
 GetPbgArchivedResourceSize,0x0044B8E0,function
 FindArchiveEntry,0x0044B920,function
+LoadPbgSessionDirectory,0x0044B960,function
+ParsePbgDirectoryEntries,0x0044BAB0,function
+DuplicatePbgResourcePath,0x0044BC20,function
 DestroyPbgResourceEntry,0x0044BC50,function
+ConstructPbgResourceEntry,0x0044BCC0,function
 DeletePbgLowLevelFile,0x0044BD20,function
 DestroyPbgLowLevelFile,0x0044BD70,function
 OpenPbgLowLevelFile,0x0044BDA0,function

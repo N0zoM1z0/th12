@@ -131,7 +131,12 @@ Pbg session construction/destruction/release, archive size lookup, disk path
 resolution and low-level Open are accepted; see [PBG_SUPPORT.md](PBG_SUPPORT.md).
 The 20-element session array uses real vector lifecycle callbacks. File Open
 retains its standard vtable-call ABI and the post-selection mode-byte recheck.
-Session open/load helpers remain uncredited graph support. Existing decompressor
+Session opening and the full THA1 directory chain now have reviewed source;
+see [PBG_DIRECTORY.md](PBG_DIRECTORY.md). File opening/path duplication/entry
+construction are exact. Reload stream +C across virtual calls; do not restore
+the borrowed cached-stream or zero-header behavior. Resource opening is 101/101
+but moves its vtable field from +48 to +27; loading is 343/336 and parsing
+350/363. Complete canonical guards reject those frontiers. Existing decompressor
 and scatter/gather probes produce 473 versus 472 bytes and 293 versus 284 bytes
 respectively; diagnostic differences are retained under `.analysis/pbg-support/`.
 
@@ -182,7 +187,7 @@ and `.analysis/animation-draw/`, with mode/rotation work in `.analysis/animation
 and playback reviews in `.analysis/music-decoder/`, with animation document
 lifecycle evidence in `.analysis/animation-lifecycle/` and transparent-pixel
 reviews in `.analysis/animation-pixels/`, with file/upload evidence in
-`.analysis/texture-loading/`;
+`.analysis/texture-loading/` and Pbg directory work in `.analysis/pbg-directory/`;
 canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. The bounded byte-map decoder extension
 is covered by positive/negative Oracle controls; complete local destinations

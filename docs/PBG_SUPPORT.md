@@ -82,7 +82,10 @@ TH12 image; size equality alone grants no credit. No Oracle implementation was
 changed. Private reviews, lifetime/vtable checks, compiler logs and full reports
 are under `.analysis/pbg-support/`.
 
-Session open/load helpers remain uncredited producer support. The existing
+Session opening, directory loading/parsing, path copying and entry construction
+now have independent source review; see [PBG_DIRECTORY.md](PBG_DIRECTORY.md).
+File opening, path copy and entry construction are exact; the remaining larger
+owners retain explicit compiler frontiers. The existing
 probe-only decompressor at `0044C710` has a 472-byte native owner versus a
 473-byte current candidate, with differing register/spill code. Scatter/gather
 at `004639D0`/`00463AF0` have 284-byte native owners versus 293-byte candidates.

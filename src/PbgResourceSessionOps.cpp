@@ -94,7 +94,7 @@ PbgResourceSessionView::~PbgResourceSessionView()
     ReleasePbgResourceSession(this);
 }
 
-// Uncredited graph support: open after the session loader and string copy.
+// Reviewed complete TH12 file-session opening; see docs/PBG_DIRECTORY.md.
 unsigned char __fastcall OpenPbgFileSession(PbgResourceSessionView *self,
     const char *filename)
 {
@@ -110,7 +110,7 @@ unsigned char __fastcall OpenPbgFileSession(PbgResourceSessionView *self,
             self->temporary = reinterpret_cast<unsigned int>(copied);
             if (copied)
             {
-                OpenFileStream(stream, copied, g_PbgFileReadMode);
+                OpenFileStream(FileAt(self->stream), copied, g_PbgFileReadMode);
                 return 1;
             }
         }
@@ -120,7 +120,7 @@ unsigned char __fastcall OpenPbgFileSession(PbgResourceSessionView *self,
     return 0;
 }
 
-// Uncredited graph support: accept a copied path without a virtual open call.
+// Reviewed resource-session opening retains the path without a second Open.
 unsigned char __fastcall OpenPbgResFileSession(PbgResourceSessionView *self,
     const char *filename)
 {

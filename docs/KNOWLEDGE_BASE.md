@@ -350,3 +350,26 @@ Retain the resource loader's real body plus a dynamic mode caller. A context wit
 only the new file loader specializes mode to one and chooses a different private
 ABI. Correcting that graph recovers its full 237-byte extent but does not by itself
 prove exact bytes. See [ANIMATION_TEXTURE_LOADING.md](ANIMATION_TEXTURE_LOADING.md).
+
+## THA1 directory ownership and stream reloads
+
+TH12 0044B960 reads four uninitialized header DWORDs; only the decoded-buffer
+cell is initially zero. Keep that distinction from the initially borrowed TH11
+source. After earlier virtual operations, native code reloads session +C for
+subsequent operations, and file reopening does likewise after directory load.
+An old stream cache changes observable behavior if a virtual operation replaces
+that field. Restoring the reload makes the complete 134-byte file opener exact.
+
+The complete 363-byte parser constructs count+1 16-byte entries with a genuine
+vector cookie and constructor/destructor callbacks. Its nine-byte constructor
+at 0044BCC0 was an inventory gap and only clears name; the other words remain
+uninitialized until parsed. Name-allocation failure stores null and continues.
+The sentinel receives physical directory start at +4 and zero at +8, leaving
++C untouched. The bound EH handler checks the cookie and reaches the one-state
+FuncInfo at 004AB72C; unwind cleanup deletes the allocated array block.
+
+Standard strlen/strcpy generate the complete native 47-byte path duplicator.
+Array allocation in the parser must bind the actual new[] symbol even though
+its native allocator address aliases scalar new. The resource opener's moved
+vtable store and larger directory frontiers remain rejected. See
+[PBG_DIRECTORY.md](PBG_DIRECTORY.md) for extents, source scope and reports.
