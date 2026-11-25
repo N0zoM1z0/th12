@@ -31,3 +31,9 @@ exercise successful replay and rejection of cropped extents, changed tails,
 missing/wrong bindings and stale provenance. They require no copyrighted input.
 A successful title-screen launch exercises only the original runtime. Dual
 runtime validation awaits the reconstructed native product.
+
+VC9's bounded byte-index switch tails receive structural data classification
+only after the guard, register flow, complete tail extent, relocated address
+references/destinations and every index are validated. The entire byte map stays
+in the final comparison; fixed local code destinations remain mandatory. See
+[animation pixels](ANIMATION_PIXELS.md) for the real motivating owner and controls.

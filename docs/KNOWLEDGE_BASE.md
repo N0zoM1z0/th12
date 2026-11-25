@@ -316,3 +316,18 @@ pending-destruction slot. Treat the matching compile graph as compiler evidence,
 not proof that this path is safe to execute or that the full game is linked.
 Full boundaries include loading's three alignment bytes and six each in cache
 acquisition and destruction. See [ANIMATION_LIFECYCLE.md](ANIMATION_LIFECYCLE.md).
+
+## TH12 transparent pixels and byte-index tables
+
+The native owner at 0045EE00 handles A8R3G3B2 (format 29) in addition to the
+three inherited TH11 branches. Its fourth neighbor sum tests the high alpha
+byte, then extracts low-byte red/green/blue as 3/3/2 bits. Alpha is preserved.
+The complete extent is 1866 bytes, not the initial 1813: the final RET is followed
+by alignment, five DWORD case targets and a 30-byte format index map. Incoming
+case DATA references become internal to that reviewed owner. Four adjacent
+out-of-line accumulator gaps are reviewed independently of their inlined copies.
+
+An undecodable final table byte must not be sliced away. The linked Oracle now
+recognizes a strictly guarded/relocated byte-index switch tail and still compares
+all bytes. The equal-size fixer remains nonexact: moved local case destinations
+are rejected even after valid table recognition. See [ANIMATION_PIXELS.md](ANIMATION_PIXELS.md).

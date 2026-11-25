@@ -11,12 +11,113 @@ import tomllib
 import unittest
 from unittest.mock import patch
 import linked_receipt
-from linked_image import PEImage
+from linked_image import PEImage, linked_code_fields
 from linked_test_fixtures import Evidence, row, CODE
 
 spec = importlib.util.spec_from_file_location('linked_oracle', Path(__file__).with_name('compare-linked-function.py'))
 oracle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(oracle)
+
+
+class ByteMapControls(unittest.TestCase):
+    """A complete synthetic VC9 switch contribution, including its byte map."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.e = Evidence(self.root)
+        self.e.publics = [row('_unit', 0)]
+        self.destinations = [0x401013 + i for i in range(5)]
+        self.map = bytearray([4] * 30)
+        for value, slot in [(0, 0), (21, 0), (25, 1), (26, 2), (29, 3)]:
+            self.map[value] = slot
+        self.code = bytearray(b'\x83\xf8\x1d\x77\x12\x0f\xb6\x88'
+                              + struct.pack('<I', 0x401034)
+                              + b'\xff\x24\x8d' + struct.pack('<I', 0x401020)
+                              + b'\xc3' * 5 + b'\x90' * 8
+                              + struct.pack('<5I', *self.destinations) + self.map)
+        self.relocations = [8, 15, 32, 36, 40, 44, 48]
+        self.unit = dict(artifact_kind='linked-pe', symbol='_unit', size=len(self.code),
+                         target_address=0x401000, linkages=[
+                             dict(offset=at, type='DIR32', local=True,
+                                  target=struct.unpack_from('<I', self.code, at)[0])
+                             for at in self.relocations])
+        self.write()
+
+    def write(self):
+        self.e.contributions = [(0, len(self.code), CODE, 0)]
+        self.e.write()
+        data = bytearray(self.e.image.read_bytes())
+        data[0x200:0x200 + len(self.code)] = self.code
+        records = [0x3000 | at for at in self.relocations]
+        if len(records) % 2:
+            records.append(0)
+        size = 8 + 2 * len(records)
+        struct.pack_into('<II', data, 0x98 + 96 + 5 * 8, 0x1200, size)
+        struct.pack_into('<II', data, 0x400, 0x1000, size)
+        struct.pack_into('<' + 'H' * len(records), data, 0x408, *records)
+        self.e.image.write_bytes(data)
+        self.target = self.root / 'target.exe'
+        self.target.write_bytes(data)
+
+    def decode(self):
+        return linked_code_fields(PEImage(self.e.image), [], 0x401000, len(self.code))
+
+    def replay(self):
+        return oracle.replay(self.unit, PEImage(self.e.image), self.e.map, self.e.pdb,
+                             PEImage(self.target))
+
+    def test_complete_byte_map_and_every_linked_field(self):
+        decoded = self.decode()
+        self.assertLess(decoded['decoded_bytes'], len(self.code))
+        self.assertTrue(decoded['normalization_complete'])
+        self.assertEqual(decoded['indexed_byte_maps'], [dict(
+            table_offset=32, index_offset=52, index_count=30, destination_count=5)])
+        self.assertEqual(len(decoded['fields']), 7)
+        self.assertEqual(self.replay()['result'], 'exact')
+        self.unit['linkages'].pop()
+        with self.assertRaisesRegex(ValueError, 'fields differ'):
+            self.replay()
+
+    def test_last_index_byte_is_still_compared(self):
+        target = bytearray(self.target.read_bytes())
+        target[0x200 + len(self.code) - 1] = 2
+        self.target.write_bytes(target)
+        result = self.replay()
+        self.assertEqual(result['result'], 'mismatch')
+        self.assertEqual(result['first_differences'], [len(self.code) - 1])
+
+    def test_guard_register_bounds_and_destination_evidence_required(self):
+        baseline = bytes(self.code)
+        for at, value in [(3, 0x72), (2, 28), (7, 0x89), (14, 0x85),
+                          (32, 0x80), (32, 0x06), (81, 5)]:
+            self.code = bytearray(baseline)
+            self.code[at] = value
+            self.write()
+            with self.subTest(offset=at, value=value):
+                self.assertEqual(self.decode()['indexed_byte_maps'], [])
+                self.assertFalse(self.decode()['normalization_complete'])
+                with self.assertRaisesRegex(ValueError, 'decoder'):
+                    self.replay()
+
+    def test_every_address_reference_requires_relocation(self):
+        for missing in [8, 15, 40]:
+            self.relocations = [at for at in [8, 15, 32, 36, 40, 44, 48] if at != missing]
+            self.write()
+            with self.subTest(missing=missing):
+                self.assertEqual(self.decode()['indexed_byte_maps'], [])
+                self.assertFalse(self.decode()['normalization_complete'])
+
+    def test_pdb_tail_cannot_be_cropped_or_extended(self):
+        for size in [len(self.code) - 1, len(self.code) + 1]:
+            self.e.contributions = [(0, size, CODE, 0)]
+            # Preserve the code/PE; only replace the PDB's claimed ownership.
+            saved = self.e.image.read_bytes()
+            self.e.write()
+            self.e.image.write_bytes(saved)
+            with self.subTest(size=size), self.assertRaisesRegex(ValueError, 'complete PDB'):
+                self.replay()
 
 
 class LinkedControls(unittest.TestCase):

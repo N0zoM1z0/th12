@@ -862,7 +862,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045DFA0,0x0045EA13,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045EA40,0x0045EB24,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045EB30,0x0045ED16,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045EE00,0x0045F514,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0045ED50,0x0045ED6D,reviewed,high,th12-animation-pixels-boundary-2026-11-25,"Initial inventory gap reviewed with full explicit span, complete native CFG and adjacent INT3; no external interior references. docs/ANIMATION_PIXELS.md."
+0x0045ED70,0x0045ED9C,reviewed,high,th12-animation-pixels-boundary-2026-11-25,"Initial inventory gap reviewed with full explicit span, complete native CFG and adjacent INT3; no external interior references. docs/ANIMATION_PIXELS.md."
+0x0045EDA0,0x0045EDCC,reviewed,high,th12-animation-pixels-boundary-2026-11-25,"Initial inventory gap reviewed with full explicit span, complete native CFG and adjacent INT3; no external interior references. docs/ANIMATION_PIXELS.md."
+0x0045EDD0,0x0045EDF8,reviewed,high,th12-animation-pixels-boundary-2026-11-25,"Initial inventory gap reviewed with full explicit span, complete native CFG and adjacent INT3; no external interior references. docs/ANIMATION_PIXELS.md."
+0x0045EE00,0x0045F549,reviewed,high,th12-animation-pixels-boundary-2026-11-25,"Full 1866-byte owner includes 1813 code bytes, alignment, five-entry switch and 30-byte format map. Five DATA refs are internal to repaired owner. docs/ANIMATION_PIXELS.md."
 0x0045F640,0x0045F73B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045F740,0x0045F87E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045F880,0x0045FA76,reviewed,high,th12-animation-resource-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_RESOURCES.md."

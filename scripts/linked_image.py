@@ -642,6 +642,70 @@ def _static_function(image: PEImage, publics: list[dict[str, object]],
     }
 
 
+def _indexed_byte_maps(code: bytes, address: int, instructions: list,
+                       relocation_bytes: set[int]) -> list[dict[str, int]]:
+    """Recognize VC9's bounded byte-index/absolute-destination switch tail.
+
+    Only the contiguous table tail is classified as data. Its two references
+    and every destination must have PE relocation evidence; the unsigned guard,
+    register flow, index bounds and code destinations must independently agree.
+    These bytes are still compared in full by the caller.
+    """
+    from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
+
+    for k in range(3, len(instructions)):
+        compare, guard, lookup, jump = instructions[k - 3:k + 1]
+        if (compare.mnemonic != "cmp" or guard.mnemonic != "ja"
+                or lookup.mnemonic != "movzx" or jump.mnemonic != "jmp"):
+            continue
+        if any(left.address + left.size != right.address
+               for left, right in zip((compare, guard, lookup), (guard, lookup, jump))):
+            continue
+        if (len(compare.operands) != 2 or len(guard.operands) != 1
+                or len(lookup.operands) != 2 or len(jump.operands) != 1):
+            continue
+        source, bound = compare.operands
+        result, byte = lookup.operands
+        branch = jump.operands[0]
+        if (source.type != X86_OP_REG or source.size != 4
+                or bound.type != X86_OP_IMM or not 0 <= bound.imm <= 255
+                or guard.operands[0].type != X86_OP_IMM
+                or result.type != X86_OP_REG or result.size != 4
+                or byte.type != X86_OP_MEM or byte.size != 1
+                or byte.mem.segment or byte.mem.base != source.reg or byte.mem.index
+                or branch.type != X86_OP_MEM or branch.size != 4
+                or branch.mem.segment or branch.mem.base
+                or branch.mem.index != result.reg or branch.mem.scale != 4
+                or lookup.disp_size != 4 or jump.disp_size != 4):
+            continue
+        table = (branch.mem.disp & 0xFFFFFFFF) - address
+        index = (byte.mem.disp & 0xFFFFFFFF) - address
+        count = index - table
+        if (not jump.address + jump.size - address <= table < index < len(code)
+                or count % 4 or not 1 <= count // 4 <= 256
+                or index + bound.imm + 1 != len(code)):
+            continue
+        references = [lookup.address - address + lookup.disp_offset,
+                      jump.address - address + jump.disp_offset]
+        references.extend(range(table, index, 4))
+        if not all(set(range(at, at + 4)) <= relocation_bytes for at in references):
+            continue
+        if set(range(index, len(code))) & relocation_bytes:
+            continue
+        destinations = struct.unpack_from("<" + "I" * (count // 4), code, table)
+        prefix = [i for i in instructions if i.address < address + table]
+        if not prefix or prefix[-1].address + prefix[-1].size != address + table:
+            continue
+        starts = {i.address for i in prefix}
+        if (any(d not in starts for d in destinations)
+                or (guard.operands[0].imm & 0xFFFFFFFF) not in destinations
+                or any(value >= len(destinations) for value in code[index:])):
+            continue
+        return [{"table_offset": table, "index_offset": index,
+                 "index_count": bound.imm + 1, "destination_count": len(destinations)}]
+    return []
+
+
 def linked_code_fields(
     image: PEImage,
     publics: list[dict[str, object]],
@@ -685,11 +749,16 @@ def linked_code_fields(
 
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)
     decoder.detail = True
+    instructions = list(decoder.disasm(code, address))
+    byte_maps = _indexed_byte_maps(code, address, instructions, base_relocation_bytes)
+    table_bytes = {at for row in byte_maps for at in range(row["table_offset"], size)}
     decoded = 0
-    for instruction in decoder.disasm(code, address):
+    for instruction in instructions:
         if instruction.address != address + decoded:
             break
         decoded += instruction.size
+        if instruction.address - address in table_bytes:
+            continue
         is_control = instruction.group(CS_GRP_CALL) or instruction.group(CS_GRP_JUMP)
         if not is_control or not instruction.operands:
             continue
@@ -736,11 +805,13 @@ def linked_code_fields(
     # data. Capstone may stop in the middle of the final table entry because
     # those bytes are not an instruction stream. PE base relocations still
     # account for such bytes exactly, so regard the extent as normalized when
-    # every undecoded byte belongs to a complete authoritative DIR32 field.
-    normalized_bytes = set(range(decoded)) | base_relocation_bytes
+    # every undecoded byte belongs to a complete authoritative DIR32 field or
+    # the strictly bounded byte map selected by those relocated switch fields.
+    normalized_bytes = set(range(decoded)) | base_relocation_bytes | table_bytes
     return {
         "decoded_bytes": decoded,
         "normalization_complete": len(normalized_bytes) == len(code),
+        "indexed_byte_maps": byte_maps,
         "fields": fields,
     }
 

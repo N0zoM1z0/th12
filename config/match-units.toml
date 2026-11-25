@@ -1196,7 +1196,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationTexture.cpp"
 inputs = []
-support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
 output_dir = "build/match-linked/AnimationTexture"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnimationTextureProbe@20"
@@ -1221,7 +1221,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationTexture.cpp"
 inputs = []
-support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
 output_dir = "build/match-linked/AnimationTexture"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnimationTextureProbe@20"
@@ -1241,7 +1241,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationTexture.cpp"
 inputs = []
-support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
 output_dir = "build/match-linked/AnimationTexture"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnimationTextureProbe@20"
@@ -1261,7 +1261,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationChunk.cpp"
 inputs = []
-support_sources = ["src/AnimationDocument.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "probes/animation-document-load-context.cpp"]
+support_sources = ["src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "probes/animation-document-load-context.cpp"]
 output_dir = "build/match-linked/AnimationChunkSourceRealProducer"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnimationDocumentLoadProbe@12"
@@ -1288,7 +1288,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationChunk.cpp"
 inputs = []
-support_sources = ["src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+support_sources = ["src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
 output_dir = "build/match-linked/AdvanceAnimationDocument"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AnimationDocumentSlotsProbe@8"
@@ -1306,7 +1306,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationChunk.cpp"
 inputs = []
-support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
 output_dir = "build/match-linked/AnimationChunkDecode"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnimationTextureProbe@20"
@@ -1351,7 +1351,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationTexture.cpp"
 inputs = []
-support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
 output_dir = "build/match-linked/AnimationTexture"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnimationTextureProbe@20"
@@ -3556,7 +3556,7 @@ symbol = "?BeginLoadAnimationDocument@@YGPAUAnimationDocumentView@@PAURenderBatc
 functions = ["BeginLoadAnimationDocument"]
 source = "src/AnimationDocument.cpp"
 inputs = ["src/AnimationDocument.hpp"]
-support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp"]
 target_address = 0x0045FC90
 size = 454
 output_dir = "build/match-linked/AnimationDocumentLoad"
@@ -3592,7 +3592,7 @@ symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z"
 functions = ["AcquireAnimationDocument"]
 source = "src/AnimationDocument.cpp"
 inputs = ["src/AnimationDocument.hpp"]
-support_sources = ["probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp"]
 target_address = 0x0045FE60
 size = 124
 output_dir = "build/match-linked/AnimationDocumentLoad"
@@ -3639,7 +3639,7 @@ functions = ["FreeAnimationDocumentSlot"]
 symbol = "?FreeAnimationDocumentSlot@@YGXPAURenderBatchView@@I@Z"
 source = "src/AnimationDocumentSlots.cpp"
 inputs = ["src/AnimationDocument.hpp"]
-support_sources = ["src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "src/AnimationDocumentMark.cpp"]
+support_sources = ["src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "src/AnimationDocumentMark.cpp"]
 target_address = 0x004604A0
 size = 51
 output_dir = "build/match-linked/AnimationDocumentSlots"
@@ -3656,7 +3656,7 @@ functions = ["UpdateAnimationDocumentSlots"]
 symbol = "?UpdateAnimationDocumentSlots@@YAHXZ"
 source = "src/AnimationDocumentSlots.cpp"
 inputs = ["src/AnimationDocument.hpp"]
-support_sources = ["src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "probes/animation-transparent-pixels-context.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "src/AnimationDocumentMark.cpp"]
+support_sources = ["src/AnimationDocumentDestructor.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "src/AnimationDocumentMark.cpp"]
 target_address = 0x004603D0
 size = 135
 output_dir = "build/match-linked/AnimationDocumentSlots"
@@ -3681,5 +3681,88 @@ size = 78
 output_dir = "build/match-linked/AnimationDocumentMark"
 entry = "AnimationDocumentMarkProbe@8"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+linkages = [
+]
+
+[units.fix-animation-texture-transparent-pixels]
+artifact_kind = "linked-pe"
+source = "src/AnimationTransparentPixels.cpp"
+inputs = ["src/AnimationPixelHelpers.hpp", "src/AnimationTexture.hpp"]
+support_sources = ["src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationTexture.cpp"]
+output_dir = "build/match-linked/AnimationTransparentPixels"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["FixAnimationTextureTransparentPixels"]
+symbol = "?FixAnimationTextureTransparentPixels@@YGXPAUAnimationDocumentTextureView@@@Z"
+target_address = 0x0045EE00
+size = 1866
+frontier = true
+linkages = [
+  { offset = 81, type = "DIR32", local = true, target = 0x0045F52C },
+  { offset = 88, type = "DIR32", local = true, target = 0x0045F518 },
+  { offset = 1816, type = "DIR32", local = true, target = 0x0045EE5C },
+  { offset = 1820, type = "DIR32", local = true, target = 0x0045EFC8 },
+  { offset = 1824, type = "DIR32", local = true, target = 0x0045F18A },
+  { offset = 1828, type = "DIR32", local = true, target = 0x0045F34A },
+  { offset = 1832, type = "DIR32", local = true, target = 0x0045F4F5 },
+]
+
+[units.accumulate-animation-argb-pixel]
+artifact_kind = "linked-pe"
+source = "src/AnimationTransparentPixels.cpp"
+inputs = ["src/AnimationPixelHelpers.hpp", "src/AnimationTexture.hpp"]
+support_sources = ["src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationTexture.cpp"]
+output_dir = "build/match-linked/AnimationTransparentPixels"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["AccumulateAnimationArgbPixel"]
+symbol = "?AccumulateAnimationArgbPixel@@YGXPAUAnimationPixelSums@@PBUAnimationArgbPixel@@PAI@Z"
+target_address = 0x0045ED50
+size = 30
+linkages = [
+]
+
+[units.accumulate-animation-a1-pixel]
+artifact_kind = "linked-pe"
+source = "src/AnimationTransparentPixels.cpp"
+inputs = ["src/AnimationPixelHelpers.hpp", "src/AnimationTexture.hpp"]
+support_sources = ["src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationTexture.cpp"]
+output_dir = "build/match-linked/AnimationTransparentPixels"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["AccumulateAnimationA1Pixel"]
+symbol = "?AccumulateAnimationA1Pixel@@YGXPAUAnimationPixelSums@@PBGPAI@Z"
+target_address = 0x0045ED70
+size = 45
+linkages = [
+]
+
+[units.accumulate-animation-a4-pixel]
+artifact_kind = "linked-pe"
+source = "src/AnimationTransparentPixels.cpp"
+inputs = ["src/AnimationPixelHelpers.hpp", "src/AnimationTexture.hpp"]
+support_sources = ["src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationTexture.cpp"]
+output_dir = "build/match-linked/AnimationTransparentPixels"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["AccumulateAnimationA4Pixel"]
+symbol = "?AccumulateAnimationA4Pixel@@YGXPAUAnimationPixelSums@@PBGPAI@Z"
+target_address = 0x0045EDA0
+size = 45
+linkages = [
+]
+
+[units.accumulate-animation-a8-pixel]
+artifact_kind = "linked-pe"
+source = "src/AnimationTransparentPixels.cpp"
+inputs = ["src/AnimationPixelHelpers.hpp", "src/AnimationTexture.hpp"]
+support_sources = ["src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationTexture.cpp"]
+output_dir = "build/match-linked/AnimationTransparentPixels"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["AccumulateAnimationA8Pixel"]
+symbol = "?AccumulateAnimationA8Pixel@@YGXPAUAnimationPixelSums@@PBGPAI@Z"
+target_address = 0x0045EDD0
+size = 41
 linkages = [
 ]

@@ -109,8 +109,12 @@ is 450 versus 454 bytes; acquisition is 128 versus 124 after exposing its actual
 RET-only variadic trace callee. Recover real caller/register/loop context rather
 than forcing a private ABI. TH12 allocates 138h-byte documents, frees extra storage
 at +134 and uses renderer slots +4B50C0. Invalidation follows lists +8856B8/+8856C0 and sets VM flag
-10000000h, rather than TH11's 04000000h. The transparent-pixel fixer, byte
-cipher/decompressor and other probe-only bodies still need independent owners.
+10000000h, rather than TH11's 04000000h. Transparent-pixel processing now has
+independent source/boundary review; see [ANIMATION_PIXELS.md](ANIMATION_PIXELS.md).
+TH12 adds A8R3G3B2, and the repaired 1866-byte owner includes both switch tables.
+Four neighbor accumulators are exact. The equal-size main producer still moves
+local case targets and uses a 40h rather than 44h frame; do not relax that guard.
+Byte cipher/decompressor and other probe-only bodies still need independent owners.
 
 Pbg session construction/destruction/release, archive size lookup, disk path
 resolution and low-level Open are accepted; see [PBG_SUPPORT.md](PBG_SUPPORT.md).
@@ -165,9 +169,12 @@ reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/sound-dispatch/`, `.analysis/pbg-support/`, `.analysis/script-support/`
 and `.analysis/animation-draw/`, with mode/rotation work in `.analysis/animation-mode/`
 and playback reviews in `.analysis/music-decoder/`, with animation document
-lifecycle evidence in `.analysis/animation-lifecycle/`;
+lifecycle evidence in `.analysis/animation-lifecycle/` and transparent-pixel
+reviews in `.analysis/animation-pixels/`;
 canonical objects/receipts are in
-`build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
+`build/match/` and `build/match-linked/`. The bounded byte-map decoder extension
+is covered by positive/negative Oracle controls; complete local destinations
+remain enforced.
 
 ## Setup state
 

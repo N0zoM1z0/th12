@@ -12,8 +12,8 @@ struct AnimationArgbPixel
 };
 unsigned int __stdcall ResolveAnimationTextureFormat(unsigned int index);
 
-// Inline neighbor accumulators. Native keeps only dead out-of-line copies at
-// 453440/453460/453490 after the transparent-pixel fixer inlined every call.
+// Native transparent-pixel processing inlines these four neighbor sums.
+// Separate physical out-of-line copies are reviewed independently.
 inline void __stdcall AccumulateAnimationArgbPixel(AnimationPixelSums *sums,
     const AnimationArgbPixel *pixel, unsigned int *count)
 {
@@ -48,6 +48,19 @@ inline void __stdcall AccumulateAnimationA4Pixel(AnimationPixelSums *sums,
         sums->red += (value >> 8) & 15;
         sums->green += (value >> 4) & 15;
         sums->blue += value & 15;
+        ++*count;
+    }
+}
+
+inline void __stdcall AccumulateAnimationA8Pixel(AnimationPixelSums *sums,
+    const unsigned short *pixel, unsigned int *count)
+{
+    if (reinterpret_cast<const unsigned char *>(pixel)[1])
+    {
+        unsigned short value = *pixel;
+        sums->red += (value >> 5) & 7;
+        sums->green += (value >> 2) & 7;
+        sums->blue += value & 3;
         ++*count;
     }
 }

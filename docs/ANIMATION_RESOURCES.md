@@ -87,8 +87,8 @@ R8G8B8 selects slot 3.
 The literal at `0x004A325C` was compared to the source string including its LF
 and NUL. The D3DX call thunks `0x0046C710`, `0x0046C6E6` and `0x0046C71C` were
 joined through their FF25 IAT slots to the imported d3dx9_40 functions. The
-transparent-pixel helper is `0x0045EE00`; its probe implementation supplies a
-compiler graph, without granting that helper a separate exact claim.
+transparent-pixel helper is `0x0045EE00`; its later independent source review
+and compiler frontier are recorded in [ANIMATION_PIXELS.md](ANIMATION_PIXELS.md).
 
 TH10's external/embedded/empty texture source was inspected as additional
 context. Its API choices and return values differ, so neither its VC7.1 profile
