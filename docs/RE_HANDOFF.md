@@ -1,9 +1,10 @@
 # TH12 shared-core handoff
 
-The original Japanese TH12 **1.00b** now has a first batch of independently
-accepted VC9 normal-COFF owners. Read generated [PROGRESS.md](PROGRESS.md) for
+The original Japanese TH12 **1.00b** now has independently
+accepted VC9 normal-COFF and linked `/GL` owners. Read generated [PROGRESS.md](PROGRESS.md) for
 counts and [BORROWED_CORE.md](BORROWED_CORE.md) for scope, target bindings,
-boundary evidence and source-reference provenance.
+boundary evidence and source-reference provenance. The linked group is covered
+in [LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -35,12 +36,15 @@ Other concrete reuse leads remain in private `.analysis/borrow/coff-leads.json`.
 Ambiguous callbacks, viewport tests and singleton deletes were not promoted
 merely because their byte shapes match. Inspect callers and physical owners
 before importing them. The existing graph metrics live in
-`.analysis/architecture/`; the TH11-linked lane has not yet been surveyed.
+`.analysis/architecture/`. The linked survey found further substantial animation,
+stage-tween, archive/resource, audio and rendering candidates; the retained lead
+list is `.analysis/borrow-linked/leads.json`. A lead is not an accepted owner.
 
 New exact owners were compiled cold and strictly compared over complete extents
-with all TH12 relocations replayed. The private compiler logs and per-unit
+with every TH12 relocation or linked field replayed. Linked acceptance also
+checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`; canonical objects/receipts are in
-`build/match/`. No Oracle implementation was changed for this batch.
+`build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 
 ## Setup state
 

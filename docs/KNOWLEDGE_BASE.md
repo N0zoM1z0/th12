@@ -60,3 +60,22 @@ The stage-marker helper is a useful limit on source borrowing. Its native
 EDX parameter can be mimicked by an unused first fastcall formal, but that does
 not recover the original source ABI. The maintained one-argument semantic
 source stays nonexact until the original LTCG context is understood.
+
+## Linked shared-core findings
+
+[LINKED_SHARED_CORE.md](LINKED_SHARED_CORE.md) records the `/GL` source groups and
+TH12 bindings. The random functions' ESI receiver emerges from an ordinary
+source parameter and a real call graph; there is no need for an artificial
+fastcall argument. The 32-bit random result packs pre-rotation words while
+updating the stored seed after each step.
+
+`MainRuntimeView` at `0x004CE8E8` supplies a common physical explanation for the
+previous file globals: flags +590, critical sections +810 (24-byte stride) and
+depth bytes +930. Slot 2 agrees with the earlier file lock; chain/log/random use
+slots 0/3/10. Keep these as aliases of existing target storage when later closing
+the product data graph.
+
+The replay match-search and delete owners are adjacent at `0x0044CB00` without
+padding. The predecessor has six internal alignment bytes. Boundary review
+therefore follows complete control flow and neighboring owners, rather than
+requiring an arbitrary padding pattern.

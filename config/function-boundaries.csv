@@ -683,11 +683,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044C3F0,0x0044C70A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044C710,0x0044C8E7,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044C920,0x0044C953,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; three internal alignment bytes are owned and included; docs/BORROWED_CORE.md."
-0x0044C960,0x0044CAFF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044CB00,0x0044CB4E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044CB50,0x0044CB9F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044CBA0,0x0044CC25,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044CC30,0x0044CC60,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0044C960,0x0044CAFF,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x0044CB00,0x0044CB4E,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x0044CB50,0x0044CB9F,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x0044CBA0,0x0044CC25,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x0044CC30,0x0044CC60,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x0044CC70,0x0044CC74,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044CCA0,0x0044CCE4,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0044CCF0,0x0044CD20,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
@@ -739,7 +739,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044F400,0x0044F4A1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044F4B0,0x0044F4DF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0044F560,0x0044FDA4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0044FE00,0x0044FFA1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0044FE00,0x0044FFA1,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x0044FFB0,0x00450013,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00450080,0x004501D0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004501E0,0x004503EC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -912,15 +912,15 @@ address,span_end,state,confidence,evidence_id,notes
 0x004621C0,0x00462287,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004622E0,0x004622E0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00462330,0x0046233B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00462380,0x00462412,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00462420,0x004624B2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00462380,0x00462412,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00462420,0x004624B2,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x004624C0,0x004625FB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00462620,0x00462722,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00462740,0x004627A9,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00462890,0x00462901,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00462890,0x00462901,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x004629B0,0x00462A18,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00462A80,0x00462DAB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00462DB0,0x00462EBA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00462DB0,0x00462EBA,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x00462EC0,0x00463237,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x00463910,0x00463974,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00463980,0x004639CA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -928,16 +928,16 @@ address,span_end,state,confidence,evidence_id,notes
 0x00463AF0,0x00463C0B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00463C10,0x00463DE1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00463DF0,0x00463E7C,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
-0x00463E80,0x00463FA8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00463FB0,0x00464063,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464070,0x00464123,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464130,0x00464187,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464190,0x004641D4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004641E0,0x00464210,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464220,0x004642F2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464300,0x004643CE,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004643D0,0x00464438,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464440,0x004644D8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00463E80,0x00463FA8,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00463FB0,0x00464063,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00464070,0x00464123,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00464130,0x00464187,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00464190,0x004641D4,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x004641E0,0x00464210,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00464220,0x004642F2,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00464300,0x004643CE,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x004643D0,0x00464438,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00464440,0x004644D8,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x00464580,0x004645AC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004645B0,0x004645D3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004645E0,0x00464609,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

@@ -1,0 +1,80 @@
+# Shared VC9 linked owners
+
+TH12 also preserves substantial TH11 `/GL` code shapes. The maintained natural
+C++ and declared producer graphs recover private register conventions without
+naked assembly or artificial parameters. Canonical acceptance uses the full
+primary-source PDB contribution, PE/MAP/PDB identity, source/tool/producer receipts,
+exhaustive decoded link fields and complete zero-difference target replay.
+`config/matches.csv` and generated `PROGRESS.md` identify the accepted subset;
+source-present frontiers are kept separate.
+
+## Reviewed source groups
+
+| TH12 entry | Source | Recovered behavior |
+| --- | --- | --- |
+| `0x0044C960` | `ReplayCompressionSearch.cpp` | 8 KiB ring, up to 18 compared bytes, best-match output, replace full match or insert leaf |
+| `0x0044CB00` | `ReplayCompressionTreeOps.cpp` | Remove a tree node through child splice or predecessor replacement |
+| `0x0044CB50` | `ReplayCompressionTreeOps.cpp` | Reparent the replacement child and unlink the old node |
+| `0x0044CBA0` | `ReplayCompressionTreeOps.cpp` | Transfer parent/children and repair both child-parent links |
+| `0x0044CC30` | `ReplayCompressionTreeOps.cpp` | Rightmost node of the left subtree |
+| `0x0044FE00` | `MainWindow.cpp` | Close, activation, resizing, cursor visibility, menu suppression and default Win32 dispatch |
+| `0x00462380`, `0x00462420` | `ChainRegistration.cpp` | One-shot initialization callback, priority insertion into update/draw lists, critical section 0 |
+| `0x00462890` | `ChainRemove.cpp` | Find in either chain, unlink, clear callbacks and conditionally delete owned storage |
+| `0x00462DB0` | `JoystickButtons.cpp` | Clear/publicize 128 button bytes; WinMM mask or DirectInput Poll/Acquire/GetDeviceState |
+| `0x00463E80` | `WholeFile.cpp` | Whole-file write with explicit creation and partial-write failure paths |
+| `0x00463FB0`, `0x00464070`, `0x00464130` | `SharedFile.cpp` | Shared write/read open and write-count verification |
+| `0x00464190`, `0x004641E0` | `SharedFileReadHelpers.cpp` | Allocate/read from shared handle and close/unlock reader |
+| `0x00464220` | `LogBuffer.cpp` | Format through an 8 KiB stack buffer and append only when the stored log has room |
+| `0x00464300` | `ErrorLog.cpp` | 512-byte formatting scratch, shared log append and error flag at +2004 |
+| `0x004643D0`, `0x00464440` | `Random.cpp` | 16-bit recurrence and two-step 32-bit packing, call counters and critical section 10 |
+
+These are physical source views, not recovered original class/TU names. Their
+origins remain explicitly indeterminate while their byte exactness can be
+accepted independently. Unimplemented declarations do not create extra owners.
+
+## Native conventions and state
+
+The random functions keep their real receiver in ESI. An ordinary
+`RandomStateView *` parameter and the two-input `random-context.cpp` call graph
+let VC9 select this convention naturally. The 16-bit recurrence computes
+`x = (seed ^ 9630h) - 6553h` modulo 16 bits and stores a two-bit rotation of x.
+The 32-bit return packs the two pre-rotation words; it does not concatenate the
+two rotated stored seeds. The calls counter advances once or twice respectively.
+
+The runtime view is rooted at `0x004CE8E8`. Flags +590 alias the already reviewed
+`g_InputRuntimeFlags` at `0x004CEE78`. Critical sections start at +810 with a
+24-byte stride, and byte depths start at +930. Slot 2 exactly aliases the prior
+file critical section/depth; slots 0, 3 and 10 serve chain, log and random paths.
+This is one partial physical view, not a new independent data allocation.
+
+The shared file handle is `0x004AE590`; individual joystick buttons are published
+at `0x004D4EB0`. The compression node table/window remain `0x004B4540` and
+`0x004CC550`, with root index at `0x004CC548`. The window procedure uses runtime
++114 for windowed mode, +B14/+B18 for activation state and +B40 for resize flags.
+
+Target import-name/IAT rows were checked against every declared Win32 import.
+The shared symbol bindings agree across earlier COFF owners and these linked
+recipes. Bound error/open/write strings were read from the TH12 target and
+checked against the maintained C++ literal spelling. Link-field addends retain
+interior field offsets; the entire runtime object is not mapped to each member.
+
+## Boundaries and evidence
+
+The local read-only Ghidra queries attest the complete mapped text before
+reporting each span, body range, caller, callee, interior reference and neighbor.
+The selected spans have no external interior reference. A following instruction
+can be the immediately adjacent owner's start, as at the compression search/delete
+boundary; a boundary does not require CC padding. The predecessor helper's
+six-byte internal alignment gap is included in its complete 49-byte owner.
+
+The retained private reviews are `.analysis/borrow-linked/initial-review.txt`,
+`runtime-review.txt`, `chain-review.txt` and `bindings.json`. Real compiler/linker
+families live in `build/match-linked/`; canonical per-unit replay reports are
+`.analysis/borrow-linked/*.canonical.json`.
+
+The borrowed encoder, screenshot worker and chain dispatch sources under
+`probes/` are non-runnable producer-context hypotheses. They preserve useful
+call graphs for the selected owners, but receive no game source mapping or
+exactness credit. The linker data-anchor harness is never executed. Production
+TU partition, complete resources/data, native game linkage and runtime closure
+remain later work.
