@@ -16,12 +16,6 @@ typedef char SecondaryProgramHeaderSize[
     (sizeof(SecondaryProgramHeader) == 0x24) ? 1 : -1];
 }
 
-SecondaryProgramView::SecondaryProgramView() : unknown1090(0), unknown1094(0)
-{
-    // Native clears the whole base object, including the just-installed vptr.
-    memset(this, 0, sizeof(*this));
-}
-
 SecondaryProgramView::~SecondaryProgramView()
 {
     if (subroutines)

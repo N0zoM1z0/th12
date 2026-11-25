@@ -19,6 +19,10 @@ ConstructSecondaryProgram
 DestroySecondaryProgram
 LoadSecondaryProgramFile
 SetSecondaryHostFlag03C
+InitializeSecondaryHost
+ConstructSecondaryDerivedProgram
+ProcessSecondaryProgramExtension
+PauseSecondaryMasterChains
 QueueMusicWaveRequest
 DisableRuntimeFog
 ApplyCamera

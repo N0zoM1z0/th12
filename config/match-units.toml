@@ -4251,12 +4251,12 @@ linkages = [
 
 [units.secondary-program-constructor]
 artifact_kind = "linked-pe"
-source = "src/SecondaryProgram.cpp"
-inputs = ["src/SecondaryScriptCore.hpp"]
-support_sources = ["src/SecondaryScriptSupport.cpp", "probes/secondary-program-context.cpp"]
-output_dir = "build/match-linked/SecondaryProgram"
+source = "src/SecondaryHostInitialization.cpp"
+inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
+support_sources = ["src/SecondaryProgramExtension.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgram.cpp", "src/SecondaryScriptSupport.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/AnimationChunk.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/archive-read-context.cpp", "probes/animation-document-trace-context.cpp", "probes/secondary-program-extension-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryProgramProbe@16"
+entry = "SecondaryProgramExtensionProbe@36"
 functions = ["ConstructSecondaryProgram"]
 symbol = "??0SecondaryProgramView@@QAE@XZ"
 target_address = 0x00411F30
@@ -4334,4 +4334,82 @@ linkages = [
   { offset = 60, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38 },
   { offset = 67, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10 },
   { offset = 75, type = "REL32", symbol = "?Install@SecondaryProgramView@@UAEHPAX@Z", target = 0x004692E0 },
+]
+
+[units.process-secondary-program-extension]
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgramExtension.cpp"
+inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["ProcessSecondaryProgramExtension"]
+symbol = "?ProcessExtension@SecondaryProgramWithExtensions@@UAEHPAX@Z"
+target_address = 0x00412DD0
+size = 238
+frontier = true
+support_sources = ["src/SecondaryHostInitialization.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgram.cpp", "src/SecondaryScriptSupport.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/AnimationChunk.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/archive-read-context.cpp", "probes/animation-document-trace-context.cpp", "probes/secondary-program-extension-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgramExtension"
+entry = "SecondaryProgramExtensionProbe@36"
+linkages = [
+  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 58, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 156, type = "DIR32", symbol = "?g_SecondaryAnimationLoadError@@3QBDB", target = 0x0049F434 },
+  { offset = 161, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 166, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
+]
+
+[units.secondary-derived-program-constructor]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostInitialization.cpp"
+inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["ConstructSecondaryDerivedProgram"]
+symbol = "??0SecondaryProgramWithExtensions@@QAE@XZ"
+target_address = 0x00412DA0
+size = 38
+support_sources = ["src/SecondaryProgramExtension.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgram.cpp", "src/SecondaryScriptSupport.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/AnimationChunk.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/archive-read-context.cpp", "probes/animation-document-trace-context.cpp", "probes/secondary-program-extension-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostInitialization"
+entry = "SecondaryProgramExtensionProbe@36"
+linkages = [
+  { offset = 22, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 31, type = "DIR32", symbol = "??_7SecondaryProgramWithExtensions@@6B@", target = 0x0049FC6C },
+]
+
+[units.initialize-secondary-host]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostInitialization.cpp"
+inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["InitializeSecondaryHost"]
+symbol = "?InitializeSecondaryHost@@YGHPAUSecondaryMasterView@@PBD@Z"
+target_address = 0x00412C60
+size = 318
+support_sources = ["src/SecondaryProgramExtension.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgram.cpp", "src/SecondaryScriptSupport.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/AnimationChunk.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/archive-read-context.cpp", "probes/animation-document-trace-context.cpp", "probes/secondary-program-extension-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostInitialization"
+entry = "SecondaryProgramExtensionProbe@36"
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
+  { offset = 22, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 57, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 66, type = "DIR32", symbol = "??_7SecondaryProgramWithExtensions@@6B@", target = 0x0049FC6C },
+  { offset = 94, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 153, type = "DIR32", symbol = "?SecondaryMasterUpdateCallback@@YIHPAX@Z", target = 0x00413210 },
+  { offset = 170, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00462380 },
+  { offset = 180, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 238, type = "DIR32", symbol = "?SecondaryMasterDrawCallback@@YIHPAX@Z", target = 0x00413220 },
+  { offset = 255, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420 },
+  { offset = 291, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.pause-secondary-master-chains]
+artifact_kind = "coff"
+source = "src/SecondaryMasterPause.cpp"
+inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["PauseSecondaryMasterChains"]
+symbol = "?PauseSecondaryMasterChains@@YAXXZ"
+target_address = 0x00412EE0
+size = 35
+object = "build/match/SecondaryMasterPause.obj"
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
 ]

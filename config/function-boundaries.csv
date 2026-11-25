@@ -230,10 +230,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412960,0x00412981,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00412990,0x00412B87,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00412BE0,0x00412C31,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412C60,0x00412D9D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412DD0,0x00412DE8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412DE9,0x00412EBD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412EE0,0x00412F02,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00412C60,0x00412D9D,reviewed,high,th12-script-extension-boundary-2026-11-25,Complete native extent and CFG reviewed. No external interior entry; native virtual/chain bindings reviewed. docs/SCRIPT_EXTENSION.md.
+0x00412DA0,0x00412DC5,reviewed,high,th12-script-extension-boundary-2026-11-25,Complete native extent and CFG reviewed. Initial constructor inventory gap. No external interior entry; native virtual/chain bindings reviewed. docs/SCRIPT_EXTENSION.md.
+0x00412DD0,0x00412EBD,reviewed,high,th12-script-extension-boundary-2026-11-25,"Repaired false 25+213 split into the full 238-byte virtual owner, including dead bridge/identity alignment. No external interior entry; native virtual/chain bindings reviewed. docs/SCRIPT_EXTENSION.md."
+0x00412EE0,0x00412F02,reviewed,high,th12-script-extension-boundary-2026-11-25,Complete native extent and CFG reviewed. No external interior entry; native virtual/chain bindings reviewed. docs/SCRIPT_EXTENSION.md.
 0x00412F10,0x00413079,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004130E0,0x00413140,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00413170,0x0041318C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

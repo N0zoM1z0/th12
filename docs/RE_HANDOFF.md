@@ -192,8 +192,24 @@ nonvirtual entry. Its real resource producer keeps dynamic modes independently.
 The full 513-byte installer and 38-byte constructor retain exhaustive moved-field
 rejections. Four initial inventory gaps are reviewed; adjacent tiny getters remain
 uncredited. Existing affected script owners passed cold replay, with synthetic
-SCPT/CRT examples passing. The derived extension at 00412DD0 and the remaining
-actor/resource lifecycle stay open. Private reports are in `.analysis/script-program/`.
+SCPT/CRT examples passing. The remaining actor/resource lifecycle stays open.
+Private reports are in `.analysis/script-program/`.
+
+The derived extension, constructor, host startup and two-chain pause helper now
+have independent source; see [SCRIPT_EXTENSION.md](SCRIPT_EXTENSION.md). Startup,
+derived construction and pause are exact. The repaired 238-byte extension joins
+the false 25+213 analyzer split and retains its eight owned dead/alignment bytes.
+It is 238/238 with one difference: the current acquisition producer accepts its
+slot in EAX rather than native ECX. Keep ordinary declarations and the full
+rejection. Reload the master after acquisition; publish null before logging failure.
+ECLI loads use virtual slot +8 and ignore their results. Host startup uses draw
+priority 21, master program +64 and an anchor reset at +50, distinct from the
+current-frame setter. Inline base/derived constructors recover startup's full
+318 bytes; public constructor recipes bind to that real host primary TU. Native
+master allocation/document capacity and callback implementations remain open.
+Existing affected owners passed cold replay. Source examples run the maintained
+parser/setup/file/program/log/chain code with explicit service fixtures; they do
+not run original resources or diagnostic images. Reports are in `.analysis/script-extension/`.
 
 Complete rounded/unrounded geometry, submission, state/cache transitions and
 buffer reset have reviewed TH12 source; see [ANIMATION_DRAWING.md](ANIMATION_DRAWING.md).

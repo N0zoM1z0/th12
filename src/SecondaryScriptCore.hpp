@@ -1,5 +1,6 @@
 #pragma once
 #include <stddef.h>
+#include <string.h>
 
 // Reviewed physical VM/manager/program extents. Storage
 // fields do not establish original nominal classes or virtual implementations.
@@ -61,6 +62,12 @@ struct SecondaryProgramView
     unsigned char unknown090[0x1000];
     unsigned int unknown1090, unknown1094;
 };
+
+inline SecondaryProgramView::SecondaryProgramView() : unknown1090(0), unknown1094(0)
+{
+    // Native clears the whole base prefix, including its just-installed vptr.
+    memset(this, 0, sizeof(*this));
+}
 
 typedef char SecondaryStackTopOffset[(offsetof(SecondaryStack, top) == 0x1000) ? 1 : -1];
 typedef char SecondaryStackFrameOffset[(offsetof(SecondaryStack, frame) == 0x1004) ? 1 : -1];

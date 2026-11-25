@@ -74,8 +74,9 @@ After constructing entries, it increments fileCount and then calls virtual
 ProcessExtension at header+24h when extensionBytes is nonzero. The callback sees
 the updated file count. Its result is ignored; the installer returns the prior
 file index. A synthetic callback returning -7 verifies this distinction in the
-owned-source examples. The game-specific extension handler at 00412DD0 remains
-open and is not replaced with this fixture or the default base handler.
+owned-source examples. The game-specific extension handler at 00412DD0 now has
+separate reviewed [extension source](SCRIPT_EXTENSION.md), retaining one complete-
+owner difference; it is not replaced with this fixture or the default base handler.
 
 ## File loading and manager selection
 
@@ -97,8 +98,9 @@ The producer retains an independent dynamic resource-load arm. Without the real
 loader context, its native EAX filename and two stack arguments would be replaced
 with a conventional three-stack-argument call. The original and reconstructed
 full owner replay all three filename-buffer fields and both callee fields.
-The partial derived declaration supplies no original extension body, constructor
-or derived allocation-size claim.
+The subsequent [host/extension group](SCRIPT_EXTENSION.md) supplies reviewed
+extension/constructor source and establishes the derived 1098h allocation.
+Concrete master allocation and the remaining actor lifecycle stay open.
 
 Initialize stores program at manager +102C, resolves the supplied subroutine,
 reloads current at +4, stores its instruction and clears its time. It returns
@@ -123,6 +125,11 @@ but malloc/memcpy/free fields occur at 103/222/228 instead of 104/223/236. Its
 allocation arithmetic, redundant old-pointer free guard, local slots and register
 schedule also differ. Exhaustive fields reject both owners; no matching-size
 credit, slices, padding or field-position waiver are used.
+
+Constructor definitions now live in the natural inline headers so the real host
+startup can inline their initialization. The public constructor comparison uses
+that actual host primary TU, as established by PE/MAP/PDB ownership; the base
+constructor's moved-field rejection remains enforced.
 
 ```bash
 scripts/repo-python scripts/test-script-program.py

@@ -230,10 +230,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00412960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412C60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412DE9,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00412C60,unknown,ScriptExtension,indeterminate,unknown,th12-script-extension-origin-2026-11-25
+0x00412DA0,unknown,ScriptExtension,indeterminate,unknown,th12-script-extension-origin-2026-11-25
+0x00412DD0,unknown,ScriptExtension,indeterminate,unknown,th12-script-extension-origin-2026-11-25
+0x00412EE0,unknown,ScriptExtension,indeterminate,unknown,th12-script-extension-origin-2026-11-25
 0x00412F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004130E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

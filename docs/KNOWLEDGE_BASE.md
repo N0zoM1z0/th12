@@ -452,3 +452,24 @@ LoadFile owner at 00412450 is virtual slot +8, bound at 0049FC74. A nonvirtual
 declaration produces a different private filename ABI; the correct virtual
 declaration and dynamic resource context recover its complete native body.
 See [SCRIPT_PROGRAM.md](SCRIPT_PROGRAM.md) for proofs, open owners and examples.
+
+## Derived extensions and host timer anchors
+
+TH12 00412DD0 is one complete 238-byte virtual owner, not the analyzer's 25-byte
+entry and 213-byte apparent helper. The latter is an internal branch sharing the
+entry's stack state. Keep all eight dead bridge/alignment bytes. Merge that false
+ledger split only after reviewing the whole span and external references.
+
+ANIM acquisitions use slots index+8 and publish through the freshly reloaded
+master at +44+index*4. Null is stored before logging failure. The signed name-tail
+distance rounds to four before optional ECLI script loads. Their virtual results
+are ignored. Do not cache the master across acquisition or substitute the base
+default handler for this derived parser.
+
+Host startup copies its actor file from the separate 004B43C8-rooted view, stores
+the derived program at +64 and registers priorities 18/21. Its +50 timer reset
+finishes with previous=-1, current=0 and fraction=0; it differs from SetStageTimer.
+The global master is the same 004B43DC cell already used by the flag accessor.
+No fixed document-array capacity or complete master allocation follows from
+these accesses. See [SCRIPT_EXTENSION.md](SCRIPT_EXTENSION.md) for exact owners,
+the remaining one-byte private-callee mismatch and bounded source examples.
