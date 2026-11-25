@@ -73,6 +73,7 @@ ProcessSoundQueue,0x00453FA0,function
 PlayQueuedSoundEffect,0x004544B0,function
 MusicStreamingThread,0x004548A0,function
 EnqueueSoundCommand,0x00454960,function
+SetAnimationUv,0x004555F0,function
 StepAnimationIntVectorTween,0x004589E0,function
 StepAnimationIntScalarTween,0x00458CF0,function
 StepAnimationFloatPairTween,0x00458E40,function
@@ -82,7 +83,17 @@ AnimationIntVectorTweenFactor,0x00459300,function
 AnimationIntScalarTweenFactor,0x00459330,function
 AnimationFloatPairTweenFactor,0x00459360,function
 AnimationFloatScalarTweenFactor,0x00459390,function
+ScaleAnimationColorChannel,0x00459A40,function
+ApplyAnimationVmDrawState,0x00459CF0,function
+DrawAnimationVm,0x00459E50,function
+ResetRenderBatchBuffers,0x0045A380,function
 FlushRenderBatch,0x0045A3C0,function
+AppendRenderQuad,0x0045A4A0,function
+BuildAnimationVmQuad,0x0045A570,function
+DrawUnrotatedAnimationVm,0x0045A9F0,function
+BuildUnroundedAnimationVmQuad,0x0045AA30,function
+DrawUnroundedAnimationVm,0x0045AE50,function
+FloorAnimationCoordinate,0x0045D970,function
 CreateAnimationFileTexture,0x0045F880,function
 CreateAnimationEmbeddedTexture,0x0045FA80,function
 CreateAnimationEmptyTexture,0x0045FBA0,function

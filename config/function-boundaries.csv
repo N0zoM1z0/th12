@@ -802,7 +802,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004553F0,0x00455479,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004554D0,0x0045552E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00455580,0x004555BD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004555F0,0x00455623,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x004555F0,0x00455623,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
 0x00455630,0x0045872F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004589E0,0x00458CDF,reviewed,high,th12-animation-math-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_MATH.md."
 0x00458CF0,0x00458E3B,reviewed,high,th12-animation-math-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_MATH.md."
@@ -819,17 +819,17 @@ address,span_end,state,confidence,evidence_id,notes
 0x00459640,0x00459717,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00459830,0x00459907,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004599B0,0x00459A33,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00459A40,0x00459A58,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00459A40,0x00459A58,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
 0x00459A60,0x00459CC8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00459CF0,0x00459E2A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00459E50,0x0045A377,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045A380,0x0045A3B7,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00459CF0,0x00459E47,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Boundary repaired: 315 reachable code bytes, one NOP and seven local table pointers. Independent CFG/table reference review; all former interior references are owner-local. docs/ANIMATION_DRAWING.md."
+0x00459E50,0x0045A377,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
+0x0045A380,0x0045A3B7,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete 56-byte owner, all three callers, next owner and following padding reviewed; zero external interior references. docs/ANIMATION_DRAWING.md."
 0x0045A3C0,0x0045A494,reviewed,high,th12-render-device-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/RENDER_DEVICE.md."
-0x0045A4A0,0x0045A52D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045A570,0x0045A9E4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045A9F0,0x0045AA22,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045AA30,0x0045AE40,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045AE50,0x0045AE85,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0045A4A0,0x0045A52D,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
+0x0045A570,0x0045A9E4,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
+0x0045A9F0,0x0045AA22,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
+0x0045AA30,0x0045AE40,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
+0x0045AE50,0x0045AE85,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
 0x0045AF10,0x0045B1AF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045B1B0,0x0045B1DC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045B1E0,0x0045B20C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -855,7 +855,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045D710,0x0045D886,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045D890,0x0045D8AD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045D8C0,0x0045D932,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0045D970,0x0045D997,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0045D970,0x0045D997,reviewed,high,th12-animation-drawing-boundary-2026-11-25,"Complete span, control flow, incoming references and neighbors reviewed; no external interior entries. Internal alignment belongs to the owner. docs/ANIMATION_DRAWING.md."
 0x0045D9A0,0x0045DCC4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045DCD0,0x0045DF25,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0045DF50,0x0045DF6D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

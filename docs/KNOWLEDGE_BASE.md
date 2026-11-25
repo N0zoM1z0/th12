@@ -240,3 +240,29 @@ Natural TH11-derived source for both operations, thread lookup/stop and binary
 subroutine lookup passes full canonical comparison; see
 [SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md). The wider interpreter and nominal class
 layout remain open.
+
+## TH12 parent geometry and drawing tables
+
+TH12 quad geometry uses parent +3C, scale +40/+44, size +58/+5C, position +424,
+offset +430, extra offset +43C and flags +47C. Anchor selectors moved to bits
+19/21. Both builders multiply by parent scale, then add separately recomputed
+parent vector sums to each corner. Native parent-Z additions precede the final
+overwrite of every Z with the child's summed Z. Keep these stores and reloads
+when preserving output/VM aliases. [ANIMATION_DRAWING.md](ANIMATION_DRAWING.md)
+records complete source and the remaining private-ABI/frame differences.
+
+Submission caches the four XYZ corners at VM +448 before UV updates and culling.
+Blend/filter use flags +47C bits 5..7 and flags2 +480 bit one. The draw-state
+owner at `00459CF0` includes its seven-entry table at `00459E2C..00459E47`:
+315 reachable code bytes, one NOP and 28 table bytes, totaling 344. Its former
+interior references are local to that complete owner. Separate case bodies and
+native case-six-before-five ordering recover all 344 bytes, including the table,
+through ordinary C++ switch code and complete canonical replay.
+
+UV conversion, channel scaling, draw state and complete quad append pass canonical replay.
+Geometry, submission and reset retain explicit compiler frontiers.
+The native submission uses FRNDINT in the current x87 mode; ordinary `_frnd`
+calls remain different, and pinned VC9 rejects `_frnd` as a supported intrinsic
+with C4163. Do not replace this with assumed nearest rounding or custom assembly.
+The actual independent-corner mode caller at `0045CDF0`, its visible four-entry
+table and rotated builder `0045AF10` are concrete next graph/ownership leads.

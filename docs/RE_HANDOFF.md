@@ -11,7 +11,8 @@ text/timing in [TEXT_CLOCK.md](TEXT_CLOCK.md), and rendering in
 [ANIMATION_MATH.md](ANIMATION_MATH.md), and sound dispatch in
 [SOUND_DISPATCH.md](SOUND_DISPATCH.md), and Pbg sessions/files in
 [PBG_SUPPORT.md](PBG_SUPPORT.md), with script helpers in
-[SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md).
+[SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md), and animation drawing in
+[ANIMATION_DRAWING.md](ANIMATION_DRAWING.md).
 
 Keyboard polling and repeat state, angle helpers, disk readability, replay and
 menu primitives, score insertion and Pbg file/memory streams are maintained.
@@ -88,7 +89,7 @@ release, fog disable and full batch flush are accepted; see
 [RENDER_DEVICE.md](RENDER_DEVICE.md). TH12's batch queue fields are +4B56A0 and
 +8356A4/+8356A8, with a new global stage-operation cache at +4B5647. The shared
 camera-vector header passed cold replay for all affected stage owners. Remaining
-rendering leads include ASCII overlay and animation draw helpers. Avoid importing
+rendering leads include ASCII overlay and rotated animation drawing. Avoid importing
 large producer graphs before examining actual TH12 dependencies.
 
 The scalar-float animation step, scalar timer reset, four type-specific factors
@@ -120,13 +121,25 @@ tests. The partial physical views do not import unreviewed virtual implementatio
 or establish the full VM/manager/program allocation layout. The wider script
 interpreter and typed value operations remain open.
 
+Complete rounded/unrounded geometry, submission, state/cache transitions and
+buffer reset have reviewed TH12 source; see [ANIMATION_DRAWING.md](ANIMATION_DRAWING.md).
+UV conversion, channel scaling, draw state and append are exact. The remaining drawing
+owners retain full manifests and specific compiler frontiers. TH12 adds parent
+scale/translation handling and caches drawn XYZ at VM +448 before culling.
+Draw state owns 344 bytes including its seven-entry table, repairing the initial
+315-byte span. The independent-corner caller at `0045CDF0` also has a visible
+table beyond its initial 89-byte inventory; review that complete owner and
+rotated builder `0045AF10` before importing a wider producer graph. Pinned VC9
+reports C4163 for `_frnd` as an intrinsic; native FRNDINT lowering remains open.
+
 New exact owners were compiled cold and strictly compared over complete extents
 with every TH12 relocation or linked field replayed. Linked acceptance also
 checks complete PE/MAP/PDB-bound primary-TU ownership. The private compiler logs and per-unit
 reports are under `.analysis/borrow/`, `.analysis/borrow-linked/`,
 `.analysis/animation/`, `.analysis/stage-tween/`, `.analysis/music/` and
 `.analysis/text-clock/`, `.analysis/render-device/`, `.analysis/animation-math/` and
-`.analysis/sound-dispatch/`, `.analysis/pbg-support/` and `.analysis/script-support/`;
+`.analysis/sound-dispatch/`, `.analysis/pbg-support/`, `.analysis/script-support/`
+and `.analysis/animation-draw/`;
 canonical objects/receipts are in
 `build/match/` and `build/match-linked/`. No Oracle implementation was changed for this batch.
 

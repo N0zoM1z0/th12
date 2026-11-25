@@ -4,7 +4,8 @@ These sources adapt natural C++ from TH11 after independent TH12 boundary,
 binding and code-generation review. The root [README](../README.md) links the
 current recovery groups, layouts and compiler contexts. `config/functions.csv`
 records reviewed source mappings and frontiers; `config/matches.csv` identifies
-accepted exact owners. Stage and animation tween frontiers remain explicit.
+accepted exact owners. Stage/animation tween and animation drawing frontiers
+remain explicit.
 
 Some translation units also retain borrowed producer-graph bodies that constrain
 LTCG. A body without a reviewed TH12 source mapping receives no reconstruction

@@ -72,6 +72,7 @@ ProcessSoundQueue
 PlayQueuedSoundEffect
 MusicStreamingThread
 EnqueueSoundCommand
+SetAnimationUv
 StepAnimationIntVectorTween
 StepAnimationIntScalarTween
 StepAnimationFloatPairTween
@@ -81,7 +82,17 @@ AnimationIntVectorTweenFactor
 AnimationIntScalarTweenFactor
 AnimationFloatPairTweenFactor
 AnimationFloatScalarTweenFactor
+ScaleAnimationColorChannel
+ApplyAnimationVmDrawState
+DrawAnimationVm
+ResetRenderBatchBuffers
 FlushRenderBatch
+AppendRenderQuad
+BuildAnimationVmQuad
+DrawUnrotatedAnimationVm
+BuildUnroundedAnimationVmQuad
+DrawUnroundedAnimationVm
+FloorAnimationCoordinate
 CreateAnimationFileTexture
 CreateAnimationEmbeddedTexture
 CreateAnimationEmptyTexture

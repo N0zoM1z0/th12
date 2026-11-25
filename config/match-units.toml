@@ -2864,3 +2864,296 @@ symbol = "?EndSecondaryStackFrame@@YGHPAUSecondaryStack@@@Z"
 target_address = 0x00469700
 size = 41
 linkages = []
+
+[units.set-animation-uv]
+artifact_kind = "linked-pe"
+source = "src/AnimationDrawingMath.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationDrawingMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["SetAnimationUv"]
+symbol = "?SetAnimationUv@@YGXPAUAnimationFloatPair@@PBUCameraVector@@@Z"
+target_address = 0x004555F0
+size = 52
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@4084000000000000", target = 0x004A3D18 },
+  { offset = 15, type = "DIR32", symbol = "__real@407e000000000000", target = 0x004A3D10 },
+]
+
+[units.scale-animation-color-channel]
+artifact_kind = "linked-pe"
+source = "src/AnimationDrawingMath.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationDrawingMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["ScaleAnimationColorChannel"]
+symbol = "?ScaleAnimationColorChannel@@YGIEE@Z"
+target_address = 0x00459A40
+size = 25
+linkages = [
+]
+
+[units.floor-animation-coordinate]
+artifact_kind = "linked-pe"
+source = "src/AnimationGeometry.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["FloorAnimationCoordinate"]
+symbol = "?FloorAnimationCoordinate@@YGMM@Z"
+target_address = 0x0045D970
+size = 40
+frontier = true
+linkages = [
+  { offset = 19, type = "REL32", symbol = "_floor", target = 0x00493290 },
+]
+
+[units.build-animation-vm-quad]
+artifact_kind = "linked-pe"
+source = "src/AnimationGeometry.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["BuildAnimationVmQuad"]
+symbol = "?BuildAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z"
+target_address = 0x0045A570
+size = 1141
+frontier = true
+linkages = [
+  { offset = 77, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 314, type = "REL32", symbol = "_floor", target = 0x00493290 },
+  { offset = 574, type = "REL32", symbol = "_floor", target = 0x00493290 },
+]
+
+[units.build-unrounded-animation-vm-quad]
+artifact_kind = "linked-pe"
+source = "src/AnimationGeometry.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["BuildUnroundedAnimationVmQuad"]
+symbol = "?BuildUnroundedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z"
+target_address = 0x0045AA30
+size = 1041
+frontier = true
+linkages = [
+  { offset = 71, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]
+
+[units.apply-animation-vm-draw-state]
+artifact_kind = "linked-pe"
+source = "src/AnimationDrawState.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationDrawState"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["ApplyAnimationVmDrawState"]
+symbol = "?ApplyAnimationVmDrawState@@YGXPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x00459CF0
+size = 344
+linkages = [
+  { offset = 28, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0 },
+  { offset = 64, type = "DIR32", local = true, target = 0x00459E2C },
+  { offset = 69, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 93, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 121, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 171, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 191, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 228, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0 },
+  { offset = 249, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 288, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 316, type = "DIR32", local = true, target = 0x00459D34 },
+  { offset = 320, type = "DIR32", local = true, target = 0x00459D4C },
+  { offset = 324, type = "DIR32", local = true, target = 0x00459D4C },
+  { offset = 328, type = "DIR32", local = true, target = 0x00459D64 },
+  { offset = 332, type = "DIR32", local = true, target = 0x00459D68 },
+  { offset = 336, type = "DIR32", local = true, target = 0x00459D98 },
+  { offset = 340, type = "DIR32", local = true, target = 0x00459D80 },
+]
+
+[units.append-render-quad]
+artifact_kind = "linked-pe"
+source = "src/AnimationDrawState.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationDrawState"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["AppendRenderQuad"]
+symbol = "?AppendRenderQuad@@YGHPAURenderBatchView@@PBURenderVertex@@@Z"
+target_address = 0x0045A4A0
+size = 142
+linkages = [
+]
+
+[units.draw-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmDraw.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationVmDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["DrawAnimationVm"]
+symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z"
+target_address = 0x00459E50
+size = 1320
+frontier = true
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 29, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 41, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 4 },
+  { offset = 47, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 4 },
+  { offset = 53, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 65, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 77, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 32 },
+  { offset = 83, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 32 },
+  { offset = 89, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 56 },
+  { offset = 101, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 56 },
+  { offset = 113, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 60 },
+  { offset = 119, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 60 },
+  { offset = 125, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 84 },
+  { offset = 137, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 84 },
+  { offset = 149, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 88 },
+  { offset = 155, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 88 },
+  { offset = 166, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 174, type = "DIR32", symbol = "__real@3f000000", target = 0x004A3238 },
+  { offset = 180, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 188, type = "DIR32", symbol = "__real@3f000000", target = 0x004A3238 },
+  { offset = 194, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 4 },
+  { offset = 202, type = "DIR32", symbol = "__real@3f000000", target = 0x004A3238 },
+  { offset = 208, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 60 },
+  { offset = 216, type = "DIR32", symbol = "__real@3f000000", target = 0x004A3238 },
+  { offset = 222, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 60 },
+  { offset = 228, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 88 },
+  { offset = 234, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 4 },
+  { offset = 240, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 32 },
+  { offset = 246, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 252, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 84 },
+  { offset = 258, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 264, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 56 },
+  { offset = 269, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 287, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 4 },
+  { offset = 299, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 8 },
+  { offset = 310, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 322, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 32 },
+  { offset = 334, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 36 },
+  { offset = 345, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 56 },
+  { offset = 357, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 60 },
+  { offset = 369, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 64 },
+  { offset = 380, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 84 },
+  { offset = 392, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 88 },
+  { offset = 404, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 92 },
+  { offset = 416, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 20 },
+  { offset = 431, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 24 },
+  { offset = 457, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 48 },
+  { offset = 472, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 52 },
+  { offset = 487, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 76 },
+  { offset = 519, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 80 },
+  { offset = 551, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 104 },
+  { offset = 583, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 108 },
+  { offset = 589, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 595, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 620, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 56 },
+  { offset = 643, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 84 },
+  { offset = 666, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 4 },
+  { offset = 672, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 32 },
+  { offset = 701, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 60 },
+  { offset = 724, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 88 },
+  { offset = 747, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 753, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 768, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 776, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 893, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 923, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 966, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 1009, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 1052, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10 },
+  { offset = 1093, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0 },
+  { offset = 1106, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 1134, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0 },
+  { offset = 1200, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x00459A40 },
+  { offset = 1219, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x00459A40 },
+  { offset = 1238, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x00459A40 },
+  { offset = 1257, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x00459A40 },
+  { offset = 1270, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 16 },
+  { offset = 1275, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 44 },
+  { offset = 1280, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 72 },
+  { offset = 1285, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 100 },
+  { offset = 1292, type = "REL32", symbol = "?ApplyAnimationVmDrawState@@YGXPAURenderBatchView@@PAUAnimationVmView@@@Z", target = 0x00459CF0 },
+  { offset = 1297, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 1304, type = "REL32", symbol = "?AppendRenderQuad@@YGHPAURenderBatchView@@PBURenderVertex@@@Z", target = 0x0045A4A0 },
+]
+
+[units.draw-unrotated-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmDraw.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationVmDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["DrawUnrotatedAnimationVm"]
+symbol = "?DrawUnrotatedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045A9F0
+size = 51
+frontier = true
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 12, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 17, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 84 },
+  { offset = 22, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 56 },
+  { offset = 27, type = "REL32", symbol = "?BuildAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x0045A570 },
+  { offset = 40, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x00459E50 },
+]
+
+[units.draw-unrounded-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmDraw.cpp"
+inputs = ["src/AnimationDrawing.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp"]
+output_dir = "build/match-linked/AnimationVmDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDrawingProbe@40"
+functions = ["DrawUnroundedAnimationVm"]
+symbol = "?DrawUnroundedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045AE50
+size = 54
+frontier = true
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 84 },
+  { offset = 15, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 56 },
+  { offset = 20, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 28 },
+  { offset = 25, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004D47E8, addend = 0 },
+  { offset = 30, type = "REL32", symbol = "?BuildUnroundedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x0045AA30 },
+  { offset = 43, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x00459E50 },
+]
+
+[units.reset-render-batch-buffers]
+artifact_kind = "linked-pe"
+source = "src/RenderBatchReset.cpp"
+inputs = ["src/RenderBatch.hpp"]
+support_sources = ["probes/render-batch-reset-context.cpp"]
+output_dir = "build/match-linked/RenderBatchReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RenderBatchResetProbe@0"
+functions = ["ResetRenderBatchBuffers"]
+symbol = "?ResetRenderBatchBuffers@@YAXXZ"
+target_address = 0x0045A380
+size = 56
+frontier = true
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+]
