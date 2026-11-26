@@ -1,4 +1,5 @@
 #include "StageSceneMeshConstruction.hpp"
+#include "StageSceneAlternateMeshRow.hpp"
 #include <assert.h>
 #include <math.h>
 #include <stdlib.h>
@@ -13,13 +14,13 @@ namespace
 SceneAnimationVmView *pool;
 int used,executed;
 SceneAnimationFileView file;
-unsigned char command[8],*scripts[0x52];
+unsigned char command[8],*scripts[0x53];
 void Clear()
 {
     for(int i=0;i<used;++i)free(pool[i].generatedVertices);
     memset(pool,0,64*sizeof(*pool));memset(g_RenderBatch,0,sizeof(SceneVmRegistryView));
     memset(&file,0,sizeof(file));memset(scripts,0,sizeof(scripts));
-    used=executed=0;scripts[0x51]=command;file.scripts=scripts;file.index=2;
+    used=executed=0;scripts[0x51]=scripts[0x52]=command;file.scripts=scripts;file.index=2;
     StageMeshRuntime().animationFile=&file;StageMeshRuntime().enabled=1;
     g_MainRuntime.flags=0x8000;
 }
@@ -37,6 +38,24 @@ void Rows()
     assert(large.vertices && large.flags==0xe67fffffu && large.pointCount==3);
     for(int i=0;i<6;++i)assert(large.vertices[i].z==0 && large.vertices[i].rhw==1 && large.vertices[i].color==0xffffffff);
     assert(FindAnimationVmById(g_RenderBatch,id)==reinterpret_cast<AnimationVmView *>(pool+1));
+}
+void AlternateRows()
+{
+    Clear();
+    const int columns[]={1,2,3,7};
+    for(int r=0;r<4;++r)
+    {
+        AnimationVmId id=CreateAlternateStageMeshRow(columns[r]);
+        assert(id.value==static_cast<unsigned int>(r+1) && used==r+1 && executed==r+1);
+        StageMeshVmView &row=StageMeshVm(pool+r);
+        assert(row.vertices && row.pointCount==columns[r]);
+        assert(row.flags==(columns[r]>2?0xe67fffffu:0xe07fffffu));
+        assert(pool[r].scriptId==0x52 && pool[r].layer==0x1d);
+        assert(FindAnimationVmById(g_RenderBatch,id)==reinterpret_cast<AnimationVmView *>(pool+r));
+        if(columns[r]>2)for(int i=0;i<2*columns[r];++i)
+            assert(row.vertices[i].z==0 && row.vertices[i].rhw==1 && row.vertices[i].color==0xffffffff);
+    }
+    assert(file.unknown130==4 && !g_MainRuntime.criticalDepth[9]);
 }
 void ConstructionAndPublication()
 {
@@ -98,7 +117,8 @@ SceneAnimationVmView *__cdecl AllocateSceneAnimationVm()
 int __stdcall ExecuteAnimationVm(AnimationVmView *input)
 {
     SceneAnimationVmView *vm=reinterpret_cast<SceneAnimationVmView *>(input);
-    assert(vm->file==&file && vm->scriptId==0x51 && vm->layer==0x1c && vm->instruction==command);
+    assert(vm->file==&file && vm->instruction==command);
+    assert((vm->scriptId==0x51 && vm->layer==0x1c) || (vm->scriptId==0x52 && vm->layer==0x1d));
     assert(g_MainRuntime.criticalDepth[9]==1);vm->flags.value=0xefffffff;
     StageMeshVm(vm).pointCount=12345;++executed;return 0;
 }
@@ -107,6 +127,6 @@ int main()
     pool=static_cast<SceneAnimationVmView *>(calloc(64,sizeof(*pool)));assert(pool);
     g_RenderBatch=static_cast<RenderBatchView *>(calloc(1,sizeof(SceneVmRegistryView)));assert(g_RenderBatch);
     InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
-    Rows();ConstructionAndPublication();ScriptIntegration();Clear();
+    Rows();AlternateRows();ConstructionAndPublication();ScriptIntegration();Clear();
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);free(pool);free(g_RenderBatch);return 0;
 }

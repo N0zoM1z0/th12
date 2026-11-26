@@ -493,6 +493,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00430F10,0x004311D0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004311E0,0x0043145B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004314D0,0x0043157A,reviewed,high,th12-stage-mesh-construction-boundary-2026-11-26,"Complete native span, reachable CFG, owned skipped instructions, references and neighboring entries reviewed. Callback independently discovered through its constructor address use. docs/STAGE_MESH_CONSTRUCTION.md."
+0x00431580,0x0043162C,reviewed,high,th12-alternate-stage-mesh-row-boundary-2026-11-26,"All 58 instructions reachable, both RET paths, adjacent CC padding and neighboring entries reviewed. No external interior references. docs/STAGE_MESH_CONSTRUCTION.md."
 0x00431630,0x004316F1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00431700,0x0043174F,reviewed,high,th12-render-device-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/RENDER_DEVICE.md."
 0x00431780,0x004317CA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

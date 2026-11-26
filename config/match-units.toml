@@ -8292,3 +8292,24 @@ linkages = [
   { offset = 517, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 40 },
   { offset = 523, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 12 },
 ]
+
+[units.create-alternate-stage-mesh-row]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneAlternateMeshRow.cpp"
+inputs = ["src/StageSceneAlternateMeshRow.hpp", "src/StageSceneMeshConstruction.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "probes/stage-alternate-mesh-row-context.cpp"]
+output_dir = "build/match-linked/StageAlternateMeshRow"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageAlternateMeshRowProbe@36"
+functions = ["CreateAlternateStageMeshRow"]
+symbol = "?CreateAlternateStageMeshRow@@YG?AUAnimationVmId@@H@Z"
+target_address = 0x00431580
+size = 173
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
+  { offset = 20, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 28, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 34, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 63, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+]

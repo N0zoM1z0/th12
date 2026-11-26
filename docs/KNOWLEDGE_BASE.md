@@ -1008,6 +1008,18 @@ the current constructor swaps genuine row/column private placement, while
 lookup/factory calls specialize their inputs in the reduced caller graph.
 The interpreter with these actual callees is 3088/3120, update 1840/1742.
 
+The separately reviewed alternate row at 431580/173 uses script 52/layer 1D
+and writes point count even for columns at most two. All 58 instructions are
+reachable; the owner was missing from the original inventory. No entry reference,
+mapped-text E8/E9 caller candidate or file address constant was found; indirect
+reachability remains unknown. No production caller is invented. Source and
+bounded real-CRT examples now cover it. Independent dynamic factory/lookup calls
+retain genuine service inputs and improve the cold owner from 159/173 with four
+fields to 171/173 with all five fields. Factory layer/position register placement
+and hidden-output/file push order still differ. The remaining 149-byte tail
+agrees after field rebasing, a diagnostic that grants no exact credit. See the
+alternate-row section of [STAGE_MESH_CONSTRUCTION.md](STAGE_MESH_CONSTRUCTION.md).
+
 ## Scene VM dispatch, alpha gates and renderer cache identity
 
 See [SCENE_VM_DRAWING.md](SCENE_VM_DRAWING.md). The dispatcher at 45C900 owns

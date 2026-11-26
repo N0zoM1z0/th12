@@ -89,3 +89,49 @@ math, VM factory/reset/binding/list publication/lookup and binding destructor
 are maintained sources. Only production VM-pool allocation and ANM execution
 are explicit service fixtures. These checks do not establish allocation-failure
 safety, original-game runtime equivalence or complete renderer/VM ownership.
+
+## Alternate row creation at 431580
+
+`CreateAlternateStageMeshRow` now reconstructs the independently reviewed
+`431580..43162C` owner: 173 bytes, 58 reachable instructions, two returns and
+five linked fields. The preceding row ends at `43157A`; CC padding separates
+both entries and separates this owner from `431630`. Read-only span review
+found no external interior references. This entry was absent from the initial
+function inventory and is now tracked without changing the analyzer project.
+Origin remains indeterminate. The analyzer records no entry references; a
+complete mapped-text search found no E8/E9 rel32 caller/jump opcode candidate,
+and the original file contains no absolute constant naming this entry.
+Indirect reachability and production use remain unknown, so no Stage caller
+is connected to it speculatively.
+
+The native interface is EDI columns, EBX hidden ID output, EAX result and RET.
+It requests script `52`, layer `1D`, null position and zero flags. Allocation,
+lookup failure behavior and large-row Z/RHW/color initialization follow the
+existing row helper. Unlike `4314D0`, it stores point count for **all** columns.
+It first applies `(flags & F67FFFFF) | 06000000`; columns at most two then clear
+with `F07FFFFF` and skip vertex initialization. This leaves the same small-row
+flag result as the first helper while retaining the distinct point-count write.
+
+The first cold candidate was 159/173 bytes with four linked fields. A diagnostic
+entry that independently exercises the real factory and lookup with dynamic
+inputs preserves their genuine interfaces under LTCG. The current cold primary
+PDB owner is 171/173 with all five candidate fields decoded. Complete comparison
+still rejects the owner on size; it receives no exact credit. Both the actual
+factory and actual lookup are maintained sources in this context.
+
+The remaining frontier is the factory setup: native EAX holds layer and ECX
+holds position, whereas the candidate uses ECX for layer and EAX for position.
+Native pushes hidden ID output before file; the candidate reverses those two
+pushes. After the factory call, all remaining 149 bytes agree when every linked
+field is rebased to the corresponding native instruction location. That shifted
+tail is a diagnostic finding only, not a complete exact comparison. Preserve
+the real inputs while investigating the factory's original receiver, nominal
+signature and TU context; do not add unused ABI parameters.
+
+The existing source driver now also exercises alternate rows with 1, 2, 3 and
+7 columns, checking small-row point count, flags, script/layer, generated large
+vertices, actual ID publication/lookup, factory counter and critical-depth
+balance. It passes with real VC9 i386 CRT and the same explicit pool/ANM fixtures.
+Private span/CFG review, both candidate summaries, current cold build and full
+comparison are retained under `.analysis/stage-mesh-alternate/`; current linked
+artifacts and receipt are in `build/match-linked/StageAlternateMeshRow/`.

@@ -493,6 +493,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00430F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004311E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004314D0,unknown,StageMeshConstruction,indeterminate,unknown,th12-stage-mesh-construction-origin-2026-11-26
+0x00431580,unknown,StageMeshConstruction,indeterminate,unknown,th12-alternate-stage-mesh-row-origin-2026-11-26
 0x00431630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00431700,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00431780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

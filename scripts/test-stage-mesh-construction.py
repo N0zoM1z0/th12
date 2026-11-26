@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/stage-mesh-construction'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/StageSceneMeshConstruction.cpp', 'src/StageSceneMeshRow.cpp', 'src/StageSceneMeshPublication.cpp', 'src/StageSceneMesh.cpp', 'src/StageSceneScript.cpp', 'src/StageTween.cpp', 'src/StageEasing.cpp', 'src/AngleMath.cpp', 'src/AnimationVmLookup.cpp', 'src/SceneAnimationFactory.cpp', 'src/SceneAnimationVm.cpp', 'src/SceneAnimationScriptBinding.cpp', 'src/SceneAnimationPublishing.cpp', 'src/VmBindings.cpp', 'tests/stage-mesh-construction.cpp']
+    sources = ['src/StageSceneMeshConstruction.cpp', 'src/StageSceneMeshRow.cpp', 'src/StageSceneAlternateMeshRow.cpp', 'src/StageSceneMeshPublication.cpp', 'src/StageSceneMesh.cpp', 'src/StageSceneScript.cpp', 'src/StageTween.cpp', 'src/StageEasing.cpp', 'src/AngleMath.cpp', 'src/AnimationVmLookup.cpp', 'src/SceneAnimationFactory.cpp', 'src/SceneAnimationVm.cpp', 'src/SceneAnimationScriptBinding.cpp', 'src/SceneAnimationPublishing.cpp', 'src/VmBindings.cpp', 'tests/stage-mesh-construction.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

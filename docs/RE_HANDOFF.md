@@ -1,9 +1,8 @@
 # TH12 handoff — 2026-11-26
 
-The latest operator request is cleanup and handoff. The previous persistent
-reconstruction goal was cleared. Finish from this checkpoint when the operator
-chooses the next reconstruction task; old leads below are not an instruction
-to restart it automatically. Read [AGENTS.md](../AGENTS.md) first.
+The operator resumed reconstruction after the cleanup checkpoint. Continue the
+original Japanese 1.00b reconstruction from the current ledgers and retained
+evidence. Read [AGENTS.md](../AGENTS.md) first.
 
 ## Operator constraints
 
@@ -38,6 +37,14 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Alternate Stage mesh row](STAGE_MESH_CONSTRUCTION.md#alternate-row-creation-at-431580):
+  new complete source and independent boundary/origin review at 431580/173.
+  Script 52/layer 1D, with point count also written for small rows. Genuine
+  dynamic factory/lookup inputs improve the cold candidate to 171/173 with all
+  five fields; private factory ABI placement remains nonexact. The source
+  driver passes. No known caller was found, so no production path is invented.
+  Current reports are under `.analysis/stage-mesh-alternate/`; prior drawing
+  contexts below were not changed by this isolated source/header/recipe.
 - [Projected drawing](PROJECTED_VM_DRAWING.md): actual billboard geometry and
   projected transform preparation. The latter is only a world-matrix preparer,
   named `PrepareProjectedAnimationVmTransform`; it does not emit quad corners.
@@ -124,6 +131,10 @@ scripts/repo-python scripts/build-match-unit.py --unit draw-fogged-billboard-ani
 scripts/repo-python scripts/compare-linked-function.py --unit draw-fogged-billboard-animation-vm
 # Owned-source executable, with real CRT and explicit lower-service fixtures:
 scripts/repo-python scripts/test-fogged-vm-drawing.py
+# Alternate row: full comparison currently rejects 171/173 on complete size.
+scripts/repo-python scripts/build-match-unit.py --unit create-alternate-stage-mesh-row
+scripts/repo-python scripts/compare-linked-function.py --unit create-alternate-stage-mesh-row
+scripts/repo-python scripts/test-stage-mesh-construction.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -136,9 +147,10 @@ without recompiling their producers.
 
 1. Original caller/TU/profile context for current drawing near matches, using
    the focused documents rather than size tuning or fake register arguments.
-2. Alternate Stage mesh row creation at 431580 and the genuine Stage initializer
-   callback use. The constructor/row/private-input frontiers are documented in
-   [mesh construction](STAGE_MESH_CONSTRUCTION.md).
+2. Original mesh factory receiver/signature and TU context. The alternate row
+   at 431580 is now sourced; its remaining difference is factory parameter
+   placement. Its production reachability is unknown. Constructor/row and
+   callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 3. Renderer construction at 45DFA0/2676, including scene callback references at
    45E15D/45E1A2. Complete renderer/VM ownership and native product linkage are
    still required; a folded five-byte wrapper is not product closure.
