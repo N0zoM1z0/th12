@@ -23,8 +23,9 @@ Boundary review found 35 and 23 reachable instructions respectively, no external
 interior references, and terminal returns followed by CC padding. Origin is
 indeterminate: these behaviors and layouts do not establish original class
 names, authorship or production TU organization. The worker projection is not
-an allocation-size claim; adjacent constructors/destructors and startup owners
-remain separate, unsourced candidates.
+an allocation-size claim. Its constructor and virtual destructor owners now
+have exact C++ source in [scene ownership](RUNTIME_SCENE_OWNERS.md); startup
+owners remain separate, unsourced candidates.
 
 ## Worker stop protocol
 
@@ -78,7 +79,7 @@ Its reviewed sequence is:
 1. Drain `ProcessSoundQueue` until it returns zero, publish phase `2` at
    `004D4770`, stop the worker at runtime `+7F0`, then conditionally free and
    clear runtime `+9A4`.
-2. Call the still-unsourced five-owner cleanup at `0042F830`, then conditionally
+2. Call the five-owner cleanup at `0042F830`, then conditionally
    release the pause record and delete the captured allocation.
 3. Inline the renderer world-buffer Release/clear protocol, enqueue sound
    opcode `4`, value `0`, text `"dummy"`, and release the text surface.
@@ -119,8 +120,10 @@ This does not bypass the canonical guard or grant partial/exact credit. The
 original TU/caller/compiler context responsible for prologue scheduling remains
 open; the source is not given artificial register inputs or stack work.
 
-`ReleaseRuntimeSceneOwners` remains a declared zero-input boundary at 42F830,
-with a fixed native callee binding. Its five destructor bodies, worker startup
+`ReleaseRuntimeSceneOwners` now has complete nonexact 139/141 source at 42F830
+and a fixed native callee binding. The actual dispatcher and ending destructors
+are included in the outer producer; four owned cleanup bodies remain declared
+boundaries. See [scene ownership](RUNTIME_SCENE_OWNERS.md). Worker startup
 owners and native product linkage still need reconstruction. The standalone
 world-buffer helper's reachability remains unknown; the inline outer sequence
 does not establish a call to it. The outer owner has no `matches.csv` row.

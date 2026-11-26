@@ -30,6 +30,7 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Runtime ownership and scheduling
 
 - [Runtime worker stop, pause cleanup and outer shutdown](RUNTIME_SHUTDOWN.md)
+- [Runtime scene ownership, ending teardown and worker lifetime](RUNTIME_SCENE_OWNERS.md)
 - [Secondary master ownership and teardown](MASTER_LIFETIME.md)
 - [Secondary master scheduling and physical accessors](MASTER_SCHEDULING.md)
 - [Secondary script manager lifetime and default virtual methods](MANAGER_LIFETIME.md)

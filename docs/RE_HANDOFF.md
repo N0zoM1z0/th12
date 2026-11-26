@@ -37,6 +37,18 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Ending and runtime scene ownership](RUNTIME_SCENE_OWNERS.md): five complete
+  owners now match cold with 656 bytes and all 46 linked fields: ending parent
+  410EA0/405, animation child 410A50/178, worker constructor 464BD0/21, virtual
+  destructor 464C20/16 and scalar deleting destructor 464BF0/36. The constructor
+  fills an independently reviewed prior inventory gap; its reachability is
+  unknown. The worker is now a real C++ virtual lifetime with unchanged physical
+  offsets. Its existing Stop remains exact after the header change. The
+  five-owner dispatcher at 42F830 is complete source, but remains 139/141
+  (native additionally saves/restores ECX). Four owned cleanup bodies remain
+  unimplemented. All new/affected native owners have current cold reports, and
+  three actual source/CRT drivers pass. Current evidence is under
+  `.analysis/runtime-scene-owners/`.
 - [Complete outer runtime shutdown source](RUNTIME_SHUTDOWN.md#outer-cleanup-at-0042f650):
   42F650/431 is now sourced with all 35 native linked fields. The cold complete
   primary contribution is 431 bytes, but the canonical guard rejects its first
@@ -45,15 +57,17 @@ recipes and recent frozen reports take precedence over older experiments.
   finds differences only in the first 12 bytes; no exact credit is granted.
   The complete source/CRT driver passes ordered cleanup, live replacements and
   null-resource cases with actual worker, pause/chain and VM bodies. The
-  five-owner boundary at 42F830 remains declared and unimplemented. Current
-  evidence is under `.analysis/outer-runtime-shutdown/`.
+  five-owner dispatcher and ending bodies are now actual source in this producer,
+  with four lower cleanup bodies still declared. Its first-field rejection is
+  unchanged. Current outer diagnostics are under `.analysis/outer-runtime-shutdown/`
+  and the latest complete owner inventory is in the scene-ownership reports.
 - [Runtime shutdown dependencies](RUNTIME_SHUTDOWN.md): worker stop 464C40/101
   and pause record cleanup 41CA70/95 now match cold with all 14 linked fields
   and zero differences. The actual chain removal/source driver passes timeout,
   failed-wait, replacement, late-lock-flag and depth-wrap cases. Outer cleanup
   42F650/431 now has reviewed boundaries (148 reachable instructions) and its
   caller explicitly supplies EBX=MainRuntime. The outer source is now complete
-  as described above; its five-owner cleanup at 42F830 is still open. Current
+  as described above; four of its five-owner cleanup bodies are still open. Current
   lower-dependency evidence is under `.analysis/runtime-shutdown/`.
 - [Renderer world-buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md):
   complete initializer 45EB30/487 with 25 fields and independent helper
@@ -126,6 +140,7 @@ Selected current frontiers:
 | Billboard geometry | 926 / 976 | Native paired trigonometry and source/TU codegen remain open |
 | Stage layer | 724 / 728 | Actual dispatcher and drawing dependencies |
 | Main runtime shutdown | 431 / 431 | Register saves move past sound-drain loop; first field offset differs |
+| Runtime scene owners | 139 / 141 | Native additionally saves/restores ECX; no artificial stack work |
 
 Accepted world drawing 1123, transform preparation 338, fan 246 and fog enable
 54 have complete zero-difference comparisons in their documented contexts.
@@ -214,6 +229,15 @@ scripts/repo-python scripts/test-runtime-shutdown.py
 scripts/repo-python scripts/build-match-unit.py --unit shutdown-main-runtime
 scripts/repo-python scripts/compare-linked-function.py --unit shutdown-main-runtime
 scripts/repo-python scripts/test-main-runtime-shutdown.py
+# Five exact ending/worker lifetimes; dispatcher remains nonexact.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-ending-scene-animations --unit release-runtime-scene-owners --unit construct-runtime-worker
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-ending-scene
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-ending-scene-animations
+scripts/repo-python scripts/compare-linked-function.py --unit construct-runtime-worker
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-runtime-worker
+scripts/repo-python scripts/compare-linked-function.py --unit delete-runtime-worker
+scripts/repo-python scripts/compare-linked-function.py --unit release-runtime-scene-owners
+scripts/repo-python scripts/test-runtime-scene-owners.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -232,7 +256,10 @@ without recompiling their producers.
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 3. Main runtime shutdown at 42F650 now has complete nonexact 431/431 source;
    recover its original TU/caller context for the first 12 bytes and reconstruct
-   the five-owner cleanup at 42F830, plus the renderer destructor's original
+   the four still-unsourced cleanup bodies called by the now-sourced dispatcher
+   at 42F830. Its ECX save/restore also remains open. Ending parent/child and
+   worker constructor/destructors are now exact; worker startup and native
+   product ownership remain open, as does the renderer destructor's original
    receiver/TU context. Worker
    stop 464C40/101 and pause cleanup 41CA70/95 are now exact. The
    world-buffer initializer/release helper and 28 draw callbacks through 460FD4,

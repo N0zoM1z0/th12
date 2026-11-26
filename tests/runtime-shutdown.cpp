@@ -113,8 +113,9 @@ void __cdecl operator delete(void *memory)
 int main()
 {
     ResetWorker(); worker->thread=0;
-    RuntimeWorkerView untouched=*worker; worker->Stop();
-    assert(!strcmp(events,"") && !memcmp(worker,&untouched,sizeof(untouched)));
+    unsigned char untouched[sizeof(RuntimeWorkerView)];
+    memcpy(untouched,worker,sizeof(untouched)); worker->Stop();
+    assert(!strcmp(events,"") && !memcmp(worker,untouched,sizeof(untouched)));
 
     ResetWorker(); replaceClose=true; worker->Stop();
     assert(!strcmp(events,"WC") && !worker->thread && !worker->entry);

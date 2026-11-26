@@ -398,3 +398,9 @@ ReleaseSceneRendererWorldBuffer
 StopRuntimeWorker
 ReleasePauseRecordTiming
 ShutdownMainRuntime
+DestroyEndingSceneAnimations
+DestroyEndingScene
+ReleaseRuntimeSceneOwners
+ConstructRuntimeWorker
+DestroyRuntimeWorker
+DeleteRuntimeWorker

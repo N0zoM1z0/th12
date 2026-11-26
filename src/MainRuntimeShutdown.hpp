@@ -22,6 +22,6 @@ typedef char RuntimeShutdownOffsets[(offsetof(RuntimeShutdownStateView, firstVm)
 
 extern unsigned int g_RuntimeShutdownPhase;
 extern const char g_RuntimeShutdownSoundText[];
-// Native zero-input boundary at 0042F830; its five owned destructors remain open.
+// Native zero-input boundary at 0042F830; four owned destructor bodies remain open.
 void __cdecl ReleaseRuntimeSceneOwners();
 int __stdcall ShutdownMainRuntime(InputDeviceOwnerView *self);

@@ -2,10 +2,11 @@
 #include <Windows.h>
 #include <stddef.h>
 
-// Observed worker projection. Allocation size and original nominal class remain open.
+// Observed worker layout. Original nominal class remains open.
 struct RuntimeWorkerView
 {
-    void *vtable;
+    RuntimeWorkerView();
+    virtual ~RuntimeWorkerView() { Stop(); }
     HANDLE thread;
     unsigned int threadId;
     int stopRequested, active;

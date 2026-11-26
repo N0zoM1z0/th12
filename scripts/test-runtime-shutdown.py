@@ -17,7 +17,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/runtime-shutdown'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/RuntimeWorker.cpp', 'src/PauseRecordRelease.cpp', 'src/ChainRemove.cpp', 'tests/runtime-shutdown.cpp']
+    sources = ['src/RuntimeWorker.cpp', 'src/RuntimeWorkerLifetime.cpp', 'src/PauseRecordRelease.cpp', 'src/ChainRemove.cpp', 'tests/runtime-shutdown.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

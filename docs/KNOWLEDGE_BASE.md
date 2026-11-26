@@ -1316,5 +1316,40 @@ selection, vertex cleanup before delete, and null resources. Pause cleanup
 clears its global before the enclosing allocation is deleted, so replacement
 during that delete survives; VM globals are cleared after deletion. Four font
 handles remain published, and each is loaded when its DeleteObject call is
-reached. The five-owner boundary42F830 remains unimplemented; source presence
-and these bounded fixtures do not establish native product or game equivalence.
+reached. The five-owner dispatcher at 42F830 is now sourced as described below;
+four cleanup bodies remain open. Source presence and these bounded fixtures do
+not establish native product or game equivalence.
+
+## Ending teardown and real worker lifetime
+
+See [RUNTIME_SCENE_OWNERS.md](RUNTIME_SCENE_OWNERS.md). The five-owner dispatcher
+42F830/141 now has complete source and fixed bindings to all five cleanup
+owners. It reloads each global when reached, deletes the captured allocation
+and leaves global clearing to those cleanup bodies. Four bodies remain open;
+the ending parent/child at 410EA0/405 and 410A50/178 now match cold exactly.
+The ending role follows the initializer's e00.msg/e01.msg/... selection, not
+an assumption from its four renderer file slots.
+
+Ending cleanup captures each chain manager separately, then deletes its child
+and releases document slots 28..31 with a fresh renderer for each slot. Destroy
+uses the initially captured file; delete reloads the pointer from that captured
+slot afterward. Tail script/global clearing overwrites callback replacements.
+The child captures the renderer after its first worker stop, searches primary
+before secondary, marks five IDs and eligible related VMs without unlinking,
+then clears each ID. Automatic member destruction stops the worker again.
+
+The worker's single-slot native vtable, 21-byte constructor, 16-byte virtual
+destructor and 36-byte scalar deleting destructor support a real C++ virtual
+lifetime with unchanged physical offsets. All three now match cold. The
+constructor fills a reviewed prior inventory gap with no known entry reference;
+its source does not invent production reachability. The two compiler alias
+spellings of the deleting destructor share one entry and receive one owner
+credit. All five new exact owners cover 656 bytes and 46 linked fields.
+
+Affected Stop remains exact. The dispatcher remains 139/141 because native
+also saves/restores ECX, and actual dispatcher/ending bodies leave the outer
+shutdown's 431/431 first-12-byte scheduling frontier unchanged. No padding,
+unused ABI input or shifted-field acceptance is used. Three source/CRT drivers
+pass real chain, VM and document cleanup with explicit Win32/four-lower-owner
+fixtures, live replacements and null cases. Original-game equivalence and
+complete product ownership remain open.

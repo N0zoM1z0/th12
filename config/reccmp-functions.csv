@@ -399,3 +399,9 @@ EndSecondaryStackFrame,0x00469700,function
 StopRuntimeWorker,0x00464C40,function
 ReleasePauseRecordTiming,0x0041CA70,function
 ShutdownMainRuntime,0x0042F650,function
+DestroyEndingSceneAnimations,0x00410A50,function
+DestroyEndingScene,0x00410EA0,function
+ReleaseRuntimeSceneOwners,0x0042F830,function
+ConstructRuntimeWorker,0x00464BD0,function
+DestroyRuntimeWorker,0x00464C20,function
+DeleteRuntimeWorker,0x00464BF0,function
