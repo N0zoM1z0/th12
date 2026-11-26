@@ -95,8 +95,8 @@ numerics/FP-environment behavior.
 
 The complete actual primitive graph is present in the selected linked compiler
 contexts. Shared `AngleMath.cpp` remains a normal support TU with its native
-stack-float/RET8 binding. Prior producers and changed header/fixture inputs are
-preserved under `build/history/immediate-primitives-before/`. Analysis,
+stack-float/RET8 binding. Superseded compiled snapshots were pruned for handoff;
+source/recipe history is in Git. See [artifact retention](RE_ARTIFACTS.md). Analysis,
 comparisons and field inventories stay private under
 `.analysis/immediate-primitives/`. The address-anchor probe images are never run.
 

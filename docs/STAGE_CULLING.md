@@ -116,7 +116,6 @@ Only the maintained source/CRT test executable is run. Diagnostic
 address-anchor images are never executed. Original resources, full Stage
 script/VM ownership, mesh construction, whole-game linkage, dual-runtime
 validation and portability remain open. Private reviews, predicate/store
-checks, complete fields and reports are in `.analysis/stage-culling/`; prior
-canonical producers remain in `build/history/stage-culling-before/` and the
-first new producer/input set in `build/history/stage-culling-initial/`. Commits
-stay local; do not push.
+checks, complete fields and reports are in `.analysis/stage-culling/`.
+Superseded compiled snapshots were pruned during handoff cleanup; see
+[artifact retention](RE_ARTIFACTS.md). Commits stay local; do not push.

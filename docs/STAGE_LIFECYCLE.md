@@ -154,6 +154,6 @@ Stage integration test. Original STD/ANM resources and full game update/drawing
 are not executed. These are owned-source tests, not dual-runtime original-game
 or portability acceptance. Diagnostic address-anchor images are never run.
 Private reviews, CFG/operand audits, logs and complete comparisons are under
-`.analysis/stage-lifecycle/`; the previous committed producers remain under
-`build/history/stage-lifecycle-before/`. Commits stay local under the operator's
-no-push instruction.
+`.analysis/stage-lifecycle/`. Superseded compiled snapshots were pruned during
+handoff cleanup; see [artifact retention](RE_ARTIFACTS.md). Commits stay local
+under the operator's no-push instruction.

@@ -7,52 +7,17 @@ Source reconstruction of the original Japanese **TH12 1.00b**, following the
 
 <p align="center"><img src="resources/title-screen.png" width="640" alt="Original Japanese TH12 1.00b title screen"></p>
 
-This checkout bootstraps target identity, historical compiler probes, normal
-COFF and linked-PE comparison Oracles, a private Ghidra project, and independent
-boundary/origin/source/exact ledgers. The first shared-core batch has complete exact owners; see
-[the COFF recovery notes](docs/BORROWED_CORE.md),
-[linked recovery notes](docs/LINKED_SHARED_CORE.md),
-[animation resources](docs/ANIMATION_RESOURCES.md),
-[animation document lifecycle](docs/ANIMATION_LIFECYCLE.md),
-[transparent pixels](docs/ANIMATION_PIXELS.md),
-[texture loading/uploads](docs/ANIMATION_TEXTURE_LOADING.md),
-[stage tweens](docs/STAGE_TWEENS.md), [music/audio](docs/MUSIC_AUDIO.md),
-[playback/decoder](docs/MUSIC_PLAYBACK.md),
-[text/clock](docs/TEXT_CLOCK.md), [rendering/device](docs/RENDER_DEVICE.md),
-[animation math](docs/ANIMATION_MATH.md), [sound dispatch](docs/SOUND_DISPATCH.md),
-[Pbg sessions/files](docs/PBG_SUPPORT.md), [script helpers](docs/SCRIPT_SUPPORT.md),
-[thread lifetime and typed stack values](docs/SCRIPT_THREAD_LIFETIME.md),
-[script arguments and references](docs/SCRIPT_VALUES.md),
-[SCPT program installation](docs/SCRIPT_PROGRAM.md),
-[script extensions and host startup](docs/SCRIPT_EXTENSION.md),
-[master lifetime and ownership](docs/MASTER_LIFETIME.md),
-[master scheduling and accessors](docs/MASTER_SCHEDULING.md),
-[secondary integer counters](docs/SECONDARY_COUNTER.md),
-[script manager lifetime and SptInf RTTI](docs/MANAGER_LIFETIME.md),
-[animation VM bindings and offsets](docs/ANIMATION_BINDINGS.md),
-[animation event callbacks](docs/ANIMATION_EVENTS.md),
-[EnemyInf actor construction](docs/ACTOR_CONSTRUCTION.md),
-[EnemyInf lifetime and binding ownership](docs/ACTOR_LIFETIME.md),
-[shared actor/projectile motion](docs/ACTOR_MOTION.md),
-[actor world position and reference state](docs/ACTOR_POSITION.md),
-[script call frames and thread scheduling](docs/SCRIPT_CALLS.md),
-[complete generic script interpreter](docs/SCRIPT_INTERPRETER.md),
-[joystick gameplay input and defaults](docs/JOYSTICK_INPUT.md),
-[DirectInput setup and enumeration](docs/DIRECTINPUT_SETUP.md),
-[menu input and joystick configuration](docs/MENU_INPUT.md),
-[menu digits, highlighting and sprite binding](docs/MENU_ANIMATION.md),
-[shared sound requests and stopping](docs/SOUND_ENQUEUE.md),
-[scene VM creation, allocation and publication](docs/SCENE_ANIMATION_FACTORY.md),
-[VM lifetime, updates and Stage construction](docs/SCENE_ANIMATION_LIFECYCLE.md),
-[Stage loading and teardown](docs/STAGE_LIFECYCLE.md),
-[Stage drawing and cameras](docs/STAGE_DRAWING.md),
-[Stage update, objects and meshes](docs/STAGE_OBJECTS.md),
-[Stage culling](docs/STAGE_CULLING.md),
-[Pbg directories](docs/PBG_DIRECTORY.md),
-[archive/replay codecs](docs/ARCHIVE_CODECS.md),
-[animation drawing](docs/ANIMATION_DRAWING.md)
-and generated [progress](docs/PROGRESS.md).
-Most of the initial inventory and the full reconstructed game build remain open.
+This checkout contains maintained TH12 source, pinned VC9 compiler recipes,
+normal-COFF and linked-PE comparison Oracles, a private Ghidra project and
+independent boundary/origin/source/exact ledgers. The native game product is
+still open: `config/build.toml` is explicitly a skeleton, and diagnostic anchor
+executables are never runnable game replacements.
+
+Start with [AGENTS.md](AGENTS.md), the [handoff](docs/RE_HANDOFF.md) and generated
+[progress](docs/PROGRESS.md). The [documentation index](docs/README.md) groups
+subsystem evidence and current frontiers. Counts come from the ledgers; older
+batch notes describe their recorded compiler contexts, not a claim that the
+whole game or original-resource runtime has been reconstructed.
 
 ## Target
 

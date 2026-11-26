@@ -360,3 +360,5 @@ DrawScenePrimitive15
 DrawScenePolyline
 DrawScenePrimitive16
 ScenePrimitivePoint::SetPolar
+DrawFoggedBillboardAnimationVm
+DrawFoggedProjectedAnimationVm

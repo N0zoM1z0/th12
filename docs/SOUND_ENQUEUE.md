@@ -108,7 +108,9 @@ include the actual queue source. Their ten affected linked units are explicitly
 replayed, including the three previously accepted owners. Other sound-dispatch
 contexts and raw keyboard snapshot are unchanged. Private CFG/field reviews,
 current compiler receipts and comparisons are under `.analysis/sound-enqueue/`.
-Previous menu producer artifacts remain under `build/history/`.
+Superseded menu producer binaries were pruned during handoff cleanup; current
+recipes and retained analysis reports remain available. See
+[artifact retention](RE_ARTIFACTS.md).
 
 ```bash
 scripts/repo-python scripts/test-sound-effect-enqueue.py

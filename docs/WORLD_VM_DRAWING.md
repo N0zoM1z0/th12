@@ -132,6 +132,7 @@ The newer geometry/preparation replay is detailed in
 [projected VM drawing](PROJECTED_VM_DRAWING.md).
 Actual primitive ownership retains dispatcher eight-byte alignment, but its locals
 are `0x64` bytes versus native `0x24`. The prior dispatcher context was 1276
-bytes with an unaligned `0x54` frame. Those earlier producers are preserved
-under `build/history/world-vm-draw-before/`. No byte credit, cropped extent,
+bytes with an unaligned `0x54` frame. Superseded compiled snapshots were pruned
+for handoff; source/recipe history is in Git and current reports remain local.
+See [artifact retention](RE_ARTIFACTS.md). No byte credit, cropped extent,
 padding or artificial ABI input compensates for these differences.

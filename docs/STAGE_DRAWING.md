@@ -138,9 +138,11 @@ callback/draw link mutation, lock-flag reload, renderer replacement, transition
 thresholds, near-one/scaled timer arithmetic and overlay completion. They use
 synthetic state and service fixtures, not original resources or the original
 runtime. Stage update source now has independent review in STAGE_OBJECTS.md.
-VM interpretation/drawing, original-resource play,
-dual-runtime validation and portability remain open.
+Complete VM/product ownership, original-resource play, dual-runtime validation
+and portability remain open. Maintained VM drawing and Stage-script bodies are
+covered in [the index](README.md).
 
 Private target-bound reviews, complete fields, comparisons and logs remain in
-`.analysis/stage-drawing/`; preceding canonical producers are preserved in
-`build/history/stage-drawing-before/`. Commits stay local; do not push.
+`.analysis/stage-drawing/`. Superseded compiled snapshots were pruned during
+handoff cleanup; see [artifact retention](RE_ARTIFACTS.md). Commits stay local;
+do not push.

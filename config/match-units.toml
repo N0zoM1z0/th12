@@ -7345,7 +7345,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneLayer.cpp"
 inputs = ["src/StageSceneObjects.hpp"]
-support_sources = ["src/StageSceneUpdate.cpp", "src/StageSceneObjects.cpp", "src/StageSceneMesh.cpp", "src/StageSceneDrawing.cpp", "src/StagePerspectiveCamera.cpp", "src/StageTimerOffset.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneCallbacks.cpp", "src/RenderBatch.cpp", "src/RuntimeFog.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/stage-scene-drawing-context.cpp", "probes/stage-scene-objects-context.cpp", "src/StageSceneCulling.cpp", "src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/AnimationDrawState.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp"]
+support_sources = ["src/StageSceneUpdate.cpp", "src/StageSceneObjects.cpp", "src/StageSceneMesh.cpp", "src/StageSceneDrawing.cpp", "src/StagePerspectiveCamera.cpp", "src/StageTimerOffset.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneCallbacks.cpp", "src/RenderBatch.cpp", "src/RuntimeFog.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/stage-scene-drawing-context.cpp", "probes/stage-scene-objects-context.cpp", "src/StageSceneCulling.cpp", "src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/AnimationDrawState.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp"]
 normal_support_sources = ["src/AngleMath.cpp", "src/SecondaryScriptMath.cpp"]
 output_dir = "build/match-linked/StageSceneLayer"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -7648,7 +7648,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmDrawing.cpp"
 inputs = ["src/SceneAnimationVmDrawing.hpp"]
-support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp"]
 output_dir = "build/match-linked/SceneVmDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SceneVmDrawingProbe@28"
@@ -7676,7 +7676,7 @@ normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmDrawing.cpp"
 inputs = ["src/SceneAnimationVmDrawing.hpp"]
-support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp"]
 output_dir = "build/match-linked/SceneVmDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SceneVmDrawingProbe@28"
@@ -7704,7 +7704,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmDrawing.cpp"
 inputs = ["src/SceneAnimationVmDrawing.hpp"]
-support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp"]
 output_dir = "build/match-linked/SceneVmDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SceneVmDrawingProbe@28"
@@ -7779,7 +7779,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmDrawing.cpp"
 inputs = ["src/SceneAnimationVmDrawing.hpp"]
-support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp"]
 output_dir = "build/match-linked/SceneVmDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SceneVmDrawingProbe@28"
@@ -8218,4 +8218,77 @@ symbol = "?SetPolar@ScenePrimitivePoint@@QAEXMM@Z"
 target_address = 0x0045D890
 size = 30
 linkages = [
+]
+
+[units.draw-fogged-billboard-animation-vm]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationFoggedBillboard.cpp"
+inputs = ["src/FoggedAnimation.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedProjected.cpp", "probes/fogged-vm-drawing-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/FoggedBillboard"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "FoggedVmDrawingProbe@12"
+functions = ["DrawFoggedBillboardAnimationVm"]
+symbol = "?DrawFoggedBillboardAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045B610
+size = 791
+linkages = [
+  { offset = 7, type = "REL32", target = 0x0045B210, symbol = "?BuildBillboardAnimationVmQuad@@YGHPAUAnimationVmView@@@Z", addend = 0 },
+  { offset = 31, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 1356 },
+  { offset = 238, type = "REL32", target = 0x00408860, symbol = "?SecondaryScriptSquareRoot@@YGMM@Z", addend = 0 },
+  { offset = 405, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 768 },
+  { offset = 467, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 776 },
+  { offset = 472, type = "REL32", target = 0x004931E0, symbol = "__ftol2_sse", addend = 0 },
+  { offset = 526, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 16 },
+  { offset = 536, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 780 },
+  { offset = 541, type = "REL32", target = 0x004931E0, symbol = "__ftol2_sse", addend = 0 },
+  { offset = 599, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 17 },
+  { offset = 609, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 784 },
+  { offset = 614, type = "REL32", target = 0x004931E0, symbol = "__ftol2_sse", addend = 0 },
+  { offset = 672, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 18 },
+  { offset = 732, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 19 },
+  { offset = 737, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 16 },
+  { offset = 756, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 16 },
+  { offset = 761, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 44 },
+  { offset = 766, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 72 },
+  { offset = 771, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 100 },
+  { offset = 782, type = "REL32", target = 0x00459E50, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", addend = 0 },
+]
+
+[units.draw-fogged-projected-animation-vm]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationFoggedProjected.cpp"
+inputs = ["src/FoggedAnimation.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "probes/fogged-vm-drawing-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/FoggedProjected"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "FoggedVmDrawingProbe@12"
+functions = ["DrawFoggedProjectedAnimationVm"]
+symbol = "?DrawFoggedProjectedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045BAC0
+size = 534
+linkages = [
+  { offset = 17, type = "REL32", target = 0x0045B930, symbol = "?PrepareProjectedAnimationVmTransform@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z", addend = 0 },
+  { offset = 29, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 1356 },
+  { offset = 70, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 19 },
+  { offset = 97, type = "REL32", target = 0x0046C70A, symbol = "_D3DXVec3Transform@12", addend = 0 },
+  { offset = 105, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 516 },
+  { offset = 119, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 520 },
+  { offset = 132, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 524 },
+  { offset = 180, type = "REL32", target = 0x00408860, symbol = "?SecondaryScriptSquareRoot@@YGMM@Z", addend = 0 },
+  { offset = 190, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 768 },
+  { offset = 239, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 1356 },
+  { offset = 287, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 776 },
+  { offset = 343, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 780 },
+  { offset = 406, type = "DIR32", target = 0x004CE8E8, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 784 },
+  { offset = 473, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 131 },
+  { offset = 494, type = "REL32", target = 0x00459E50, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", addend = 0 },
+  { offset = 503, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 96 },
+  { offset = 510, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 68 },
+  { offset = 517, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 40 },
+  { offset = 523, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 12 },
 ]

@@ -164,3 +164,16 @@ decoded linked fields. Private full-span reviews, table traversal, constants,
 compiler diagnostics and canonical reports live under `.analysis/animation-draw/`.
 No Oracle implementation changed. The probe images are non-runnable; whole-game
 linkage and rendered-runtime comparisons remain open.
+
+## Handoff receipt refresh, 2026-11-26
+
+A read-only artifact audit found twelve recipes with stale shared-header
+provenance. All twelve selected producers were rebuilt cold and fully compared.
+SetAnimationUv 52, ScaleAnimationColorChannel 25, ApplyAnimationVmDrawState 344
+and AppendRenderQuad 142 retain complete zero-difference exact matches.
+The nonexact current extents are floor 29/40, basic quad 1094/1141, unrounded
+quad 1013/1041, VM submission 1335/1320, unrotated wrapper 49/51, unrounded
+wrapper 46/54, rotated quad 700/672 and mode dispatch 124/108. Complete candidate
+PDB ownership and exhaustive field inventories are retained under
+`.analysis/handoff/`. No new exact credit or whole-product claim follows from
+refreshing those receipts.

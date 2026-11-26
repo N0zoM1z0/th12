@@ -17,11 +17,12 @@
 | Compile a probe | `scripts/compile-probe.sh SOURCE OUTPUT.obj FLAG...` |
 | Inspect/diagnose normal COFF | `scripts/repo-python scripts/compare-coff-function.py --help` |
 | Cold-build a reviewed recipe | `scripts/repo-python scripts/build-match-unit.py --unit NAME` |
-| Strict COFF / linked comparison | `scripts/repo-python scripts/compare-coff-function.py --unit NAME --json` / `scripts/repo-python scripts/compare-linked-function.py --unit NAME --json` |
+| Strict COFF / linked comparison | `scripts/repo-python scripts/compare-coff-function.py --unit NAME --json` / `scripts/repo-python scripts/compare-linked-function.py --unit NAME` |
 | Cold replay selected exact owners | `scripts/repo-python scripts/replay-exact-units.py --unit NAME` |
 | Validate ledgers | `scripts/repo-python scripts/validate-tracking.py --require-target` |
 | Generate progress | `scripts/repo-python scripts/progress.py [--check]` |
 | Public checkout checks | `scripts/repo-python scripts/ci.py [--full]` |
+| Focused rendering source tests | `scripts/repo-python scripts/test-fogged-vm-drawing.py` / `scripts/repo-python scripts/test-scene-primitives.py` |
 | Capture original title screen | `scripts/capture-title-screen.sh [OUTPUT.png]` |
 
 Use `--help` for exact options. Probes require explicit flags; `/GL` goes through

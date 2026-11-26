@@ -1,5 +1,12 @@
 # TH12 knowledge base
 
+Read [the handoff](RE_HANDOFF.md) for current state and the
+[documentation index](README.md) for subsystem owners. Entries below retain
+batch findings and failed hypotheses; source/recipe contexts can differ.
+Current ledgers and recent complete reports govern exactness. Superseded
+compiled histories were pruned for handoff; see
+[artifact retention](RE_ARTIFACTS.md).
+
 ## Original 1.00b identity
 
 The supplied Japanese `th12.exe` is 737,280 bytes, SHA-256
@@ -1082,8 +1089,10 @@ in source, wrappers, test fixtures and bindings. Saved-matrix X/Y translation
 is augmented; Z is replaced by composed VM translation. No quad or projection
 write is added. Fixed receiver offset 4B5140 at 45BA48 must not be replayed as
 an image address. Source tests verify untouched vertex fields, matrix-only
-effects, depth edges/NaN, camera replacement and late dimension reads. Fog
-paths still require distinct truncating and current-mode FISTP reconstruction.
+effects, depth edges/NaN, camera replacement and late dimension reads. Full
+review of fog conversion control words corrects the earlier current-mode claim:
+the FISTP operations temporarily select chop, then restore the saved control
+word. See [FOGGED_VM_DRAWING.md](FOGGED_VM_DRAWING.md).
 
 Transform preparation now matches its complete 338-byte primary owner and six
 D3DX fields cold, including the fixed receiver offset. World 1123 and fan 246
@@ -1122,3 +1131,29 @@ Dispatcher becomes 1396/1264 and its aligned frame is 0x64 versus native 0x24.
 All 22 affected owners have current cold reports and complete field inventories.
 The bounded normal polar /fp:fast diagnostic is 32/30 with separate FCOS/FSIN;
 it does not recover the native single FSINCOS or change the canonical profile.
+
+## Fogged drawing and truncating color conversion
+
+See [FOGGED_VM_DRAWING.md](FOGGED_VM_DRAWING.md). Complete read-only review of
+45B610/791 and 45BAC0/534 corrects the earlier current-mode FISTP interpretation.
+Each product conversion saves the x87 control word, ORs 0C00 into a temporary
+word, loads it for chop conversion and restores the original word afterward.
+Natural unsigned-char casts emit that protocol; no `_frnd` approximation or
+inline assembly is required. The source driver verifies all four incoming
+RC modes and restoration with the real VC9 i386 CRT.
+
+Billboard first truncates each fog channel to int, then mixes RGB and fades
+alpha. It uses the active camera eye, applies renderer tint and rejects full
+fog before color writes/submission. Projected mixing retains fractional fog
+channels and alpha, ignores renderer tint, measures transformed local vertices
+from the first runtime camera eye and uses the current active camera's packed
+color on the full-fog branch. Its captured range/color survive transform
+callbacks that change the active camera, VM color or global eye. It writes
+colors rather than projected geometry, and restores RHWs after submission.
+
+Cold complete primary owners are 794/791 and 548/534, with 20 and 19 candidate
+fields. All seven selected owners have complete current reports/inventories;
+fan 246 remains exact, while dispatcher 1396/1264, strip 309/294, position
+91/115 and Stage layer 724/728 remain nonexact. Neither new owner receives
+exact credit. Incoming-mode tests do not establish unmasked exception,
+out-of-range conversion or original-game runtime equivalence.

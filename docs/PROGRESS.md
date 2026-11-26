@@ -6,18 +6,18 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Measure | Count |
 | --- | ---: |
 | Tracked 1.00b function candidates | 2,115 |
-| Boundary reviewed | 362 |
-| Boundary provisional | 1,753 |
+| Boundary reviewed | 364 |
+| Boundary provisional | 1,751 |
 | Boundary needs focused review | 0 |
-| Origin review pending | 1,753 |
+| Origin review pending | 1,751 |
 | Confirmed authored functions | 5 |
 | Confirmed authored code bytes | 1,436 |
 | Classified exclusions | 0 |
-| Reviewed, origin indeterminate | 357 |
-| Source-present mappings | 362 |
+| Reviewed, origin indeterminate | 359 |
+| Source-present mappings | 364 |
 | Source-present with authored origin | 5 |
 | Source-present origin review pending | 0 |
-| Source-present origin indeterminate | 357 |
+| Source-present origin indeterminate | 359 |
 | Authored source-present exact backlog | 0 |
 | Canonical exact functions | 240 |
 | Canonical exact codegen bytes | 30,137 |
@@ -27,8 +27,9 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 The tracked-candidate denominator remains provisional because unresolved `.text`
 gaps can contain code, data, thunks, tables, and padding. While origin review,
 indeterminate attribution, or inventory closure remain pending, the authored
-exact denominator for the complete game is unknown. The SVG bar shows exact
-bytes divided by the currently classified authored bytes, with that inventory
-explicitly marked provisional. A mapped name, maintained source, successful
-compilation, or Ghidra similarity
-does not contribute to the exact totals.
+exact denominator for the complete game is unknown. The SVG reports canonical
+exact functions over provisional tracked candidates, alongside completed
+origin/boundary review. Neither percentage is whole-game completion or byte
+coverage. Authorship classification remains a separate measure. A mapped name,
+maintained source, successful compilation or Ghidra similarity does not
+contribute to the exact totals.

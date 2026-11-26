@@ -1,0 +1,100 @@
+# Documentation index
+
+Read [agent rules](../AGENTS.md) and [the handoff](RE_HANDOFF.md) first.
+[Progress](PROGRESS.md) is generated from the ledgers. Topic documents retain
+batch evidence and failed hypotheses; their historical codegen results must
+be read with the named producer context. The handoff identifies the latest
+results and storage policy. A source test is separate from original-game
+runtime validation, and diagnostic anchor executables are never run.
+
+## Start and evidence
+
+- [TH12 shared-core handoff](RE_HANDOFF.md)
+- [TH12 reconstruction progress](PROGRESS.md)
+- [Reconstruction workflow](RE_WORKFLOW.md)
+- [Oracle policy](ORACLES.md)
+- [Tools](TOOLS.md)
+- [Shared tools and isolated state](SHARED_TOOLS.md)
+- [Private artifacts](RE_ARTIFACTS.md)
+- [Observed architecture](ARCHITECTURE.md)
+- [TH12 knowledge base](KNOWLEDGE_BASE.md)
+
+## Shared core and archives
+
+- [Shared core recovered from the TH11 reference](BORROWED_CORE.md)
+- [Shared VC9 linked owners](LINKED_SHARED_CORE.md)
+- [Shared archive and replay codecs](ARCHIVE_CODECS.md)
+- [Pbg session opening and directory construction](PBG_DIRECTORY.md)
+- [Pbg sessions and disk opening](PBG_SUPPORT.md)
+
+## Runtime ownership and scheduling
+
+- [Secondary master ownership and teardown](MASTER_LIFETIME.md)
+- [Secondary master scheduling and physical accessors](MASTER_SCHEDULING.md)
+- [Secondary script manager lifetime and default virtual methods](MANAGER_LIFETIME.md)
+- [Secondary integer counter operations](SECONDARY_COUNTER.md)
+- [Text workspace and frame clock](TEXT_CLOCK.md)
+
+## Script execution
+
+- [Script thread, lookup and stack helpers](SCRIPT_SUPPORT.md)
+- [Script thread lifetime and typed stack values](SCRIPT_THREAD_LIFETIME.md)
+- [Script arguments, references and destinations](SCRIPT_VALUES.md)
+- [SCPT program installation and lifecycle](SCRIPT_PROGRAM.md)
+- [Script extensions and host startup](SCRIPT_EXTENSION.md)
+- [Script call frames, thread creation and scheduling](SCRIPT_CALLS.md)
+- [Complete secondary script interpreter source](SCRIPT_INTERPRETER.md)
+
+## Actors and motion
+
+- [EnemyInf actor and state construction](ACTOR_CONSTRUCTION.md)
+- [EnemyInf unlinking, VM bindings and destruction ownership](ACTOR_LIFETIME.md)
+- [Shared actor and projectile motion](ACTOR_MOTION.md)
+- [Actor world position and shared reference state](ACTOR_POSITION.md)
+
+## Animation resources and VMs
+
+- [Animation resource and texture owners](ANIMATION_RESOURCES.md)
+- [Animation document lifecycle](ANIMATION_LIFECYCLE.md)
+- [Animation transparent-pixel processing](ANIMATION_PIXELS.md)
+- [File-loaded and uploaded animation textures](ANIMATION_TEXTURE_LOADING.md)
+- [Animation VM lookup, release marking and offset access](ANIMATION_BINDINGS.md)
+- [Animation event callbacks and live relationship traversal](ANIMATION_EVENTS.md)
+- [Animation tweens and random wrappers](ANIMATION_MATH.md)
+- [Scene animation allocation, binding and publication](SCENE_ANIMATION_FACTORY.md)
+- [Scene VM lifetime, update and Stage construction](SCENE_ANIMATION_LIFECYCLE.md)
+
+## Rendering and geometry
+
+- [Camera, device setup and batch submission](RENDER_DEVICE.md)
+- [Animation geometry and submission](ANIMATION_DRAWING.md)
+- [Animation geometry mode and parented rotation](ANIMATION_GEOMETRY_MODE.md)
+- [Scene VM drawing dispatch and immediate strips](SCENE_VM_DRAWING.md)
+- [World VM state, matrices and draw wrappers](WORLD_VM_DRAWING.md)
+- [Billboard geometry and projected transform preparation](PROJECTED_VM_DRAWING.md)
+- [TH12 immediate scene primitives](SCENE_PRIMITIVES.md)
+- [TH12 fogged animation drawing](FOGGED_VM_DRAWING.md)
+
+## Stage and cameras
+
+- [Stage resource loading, initialization and destruction](STAGE_LIFECYCLE.md)
+- [Stage drawing, cameras and layer traversal](STAGE_DRAWING.md)
+- [Stage update, object streams and mesh consumers](STAGE_OBJECTS.md)
+- [Stage object culling and layer integration](STAGE_CULLING.md)
+- [Stage script interpreter](STAGE_SCRIPT.md)
+- [Stage mesh construction and VM rows](STAGE_MESH_CONSTRUCTION.md)
+- [Stage vectors, fog and easing](STAGE_TWEENS.md)
+
+## Input and menus
+
+- [Joystick gameplay input and initialization](JOYSTICK_INPUT.md)
+- [DirectInput device setup](DIRECTINPUT_SETUP.md)
+- [Menu input, joystick configuration and selection storage](MENU_INPUT.md)
+- [Joystick menu animation and sprite binding](MENU_ANIMATION.md)
+
+## Audio
+
+- [Music streams and sound command entry](MUSIC_AUDIO.md)
+- [Music playback and decoder owner review](MUSIC_PLAYBACK.md)
+- [Sound dispatch and prepared music](SOUND_DISPATCH.md)
+- [Shared sound-effect request producers](SOUND_ENQUEUE.md)

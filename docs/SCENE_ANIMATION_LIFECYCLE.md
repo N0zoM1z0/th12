@@ -167,7 +167,6 @@ VM header change. Original animation resources, full Stage script interpretation
 full interpreter execution and dual-runtime original-game equivalence remain open.
 The diagnostic address-anchor images are never executed. Private reviews,
 operand/CFG audits, comparison reports and test logs live under
-`.analysis/scene-vm-lifecycle/`; previous producers remain under
-`build/history/scene-vm-lifecycle-before/`; the superseded combined-producer
-trial is under `build/history/scene-vm-lifecycle-initial/`. All commits remain
+`.analysis/scene-vm-lifecycle/`. Superseded compiled snapshots were pruned during
+handoff cleanup; see [artifact retention](RE_ARTIFACTS.md). All commits remain
 local.

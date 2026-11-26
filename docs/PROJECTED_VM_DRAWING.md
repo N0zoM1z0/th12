@@ -68,8 +68,8 @@ The selected drawing graph now contains the actual billboard and transform
 owners. The shared exact square-root source is built as a normal support TU,
 preserving its stack-float/RET4 interface. All existing contexts depending on
 the renamed header/wrapper are explicitly replayed, including the exact world
-and fan owners; prior source inputs and producers remain under
-`build/history/projected-vm-draw-before/`.
+and fan owners. Superseded compiled snapshots were pruned for handoff;
+source/recipe history is in Git. See [artifact retention](RE_ARTIFACTS.md).
 
 ## Verification and remaining drawing work
 
@@ -84,11 +84,14 @@ replaced Z, absent quad writes and wrapper failure/status/RHW behavior.
 The renamed world driver also passes. These checks do not establish original
 D3DX numerics, invalid-anchor behavior or original-game runtime equivalence.
 
-Fogged billboard/projected owners at `45B610` and `45BAC0` remain open. The
-billboard path truncates fog-channel inputs through `__ftol2_sse`; both paths
-also use direct current-mode x87 FISTP for color products. Ordinary integer
-casts must not replace those distinct rounding operations. Renderer local world vertices at `4B5650`
-and world matrix `4B5140` are additional concrete integration leads.
+Fogged billboard/projected owners at `45B610` and `45BAC0` now have maintained
+sources; see [fogged VM drawing](FOGGED_VM_DRAWING.md). The billboard path
+truncates fog-channel inputs through `__ftol2_sse`. Both paths bracket every
+FISTP color conversion with FNSTCW, temporary RC=chop (OR `0C00`), FLDCW and
+restoration. The earlier current-mode interpretation was incorrect because it
+omitted the surrounding control-word operations. Direct byte casts reproduce
+that truncating conversion protocol. Renderer local world vertices at `4B5650`
+and world matrix `4B5140` supply the projected path's actual transform inputs.
 
 ## Cold comparison results
 

@@ -192,7 +192,6 @@ These checks do not execute original resources, the original EXE or diagnostic
 comparison images. Full script/VM ownership, culling codegen, mesh construction,
 whole-game linkage, original-resource play and dual-runtime/portability
 validation remain open. Private reviews, complete fields, snapshots and logs
-are under `.analysis/stage-objects/`; previous canonical producers remain under
-`build/history/stage-objects-before/`, with the first new producer set and
-inputs in `build/history/stage-objects-initial/` and the superseded full mesh
-graph in `build/history/stage-objects-full-mesh/`. Commits stay local; do not push.
+are under `.analysis/stage-objects/`. Superseded compiled snapshots were pruned
+during handoff cleanup; source/recipe history is in Git. See
+[artifact retention](RE_ARTIFACTS.md). Commits stay local; do not push.
