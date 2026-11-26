@@ -1,3 +1,4 @@
+ReleaseVmBindingBlock
 SeekStageScriptMarker
 StepStageVectorTween
 StepStageFogTween
@@ -30,12 +31,14 @@ SetSecondaryCounterFlag
 SubtractSecondaryCounter
 IsSecondaryCounterPositive
 ResetSecondaryCounterValues
+DeleteSecondaryActorScalar
 ConstructSecondaryActorState
 LoadSecondaryProgramFile
 StoreSecondaryHostSlot040
 ReadSecondaryHost068
 StoreSecondaryHostSlot01C
 SetSecondaryHostFlag03C
+DetachSecondaryActor
 InitializeSecondaryHost
 ConstructSecondaryDerivedProgram
 ProcessSecondaryProgramExtension
@@ -47,6 +50,7 @@ UpdateSecondaryMasterActors
 SecondaryMasterUpdateCallback
 SecondaryMasterDrawCallback
 ConstructSecondaryActor
+DestroySecondaryActor
 ValidateSecondaryAnimationId
 QueueMusicWaveRequest
 DisableRuntimeFog

@@ -1,4 +1,5 @@
 name,address,type
+ReleaseVmBindingBlock,0x00402870,function
 SeekStageScriptMarker,0x004055D0,function
 StepStageVectorTween,0x00405900,function
 StepStageFogTween,0x00405C90,function
@@ -31,12 +32,14 @@ SetSecondaryCounterFlag,0x00411FE0,function
 SubtractSecondaryCounter,0x00412050,function
 IsSecondaryCounterPositive,0x00412090,function
 ResetSecondaryCounterValues,0x004120A0,function
+DeleteSecondaryActorScalar,0x004123A0,function
 ConstructSecondaryActorState,0x004123C0,function
 LoadSecondaryProgramFile,0x00412450,function
 StoreSecondaryHostSlot040,0x004124B0,function
 ReadSecondaryHost068,0x004124C0,function
 StoreSecondaryHostSlot01C,0x004124D0,function
 SetSecondaryHostFlag03C,0x004124E0,function
+DetachSecondaryActor,0x00412BE0,function
 InitializeSecondaryHost,0x00412C60,function
 ConstructSecondaryDerivedProgram,0x00412DA0,function
 ProcessSecondaryProgramExtension,0x00412DD0,function
@@ -48,6 +51,7 @@ UpdateSecondaryMasterActors,0x00413190,function
 SecondaryMasterUpdateCallback,0x00413210,function
 SecondaryMasterDrawCallback,0x00413220,function
 ConstructSecondaryActor,0x00413230,function
+DestroySecondaryActor,0x00413570,function
 ValidateSecondaryAnimationId,0x0041C890,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function

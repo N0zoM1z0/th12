@@ -581,9 +581,26 @@ Its state member constructors first clear eleven timer initialization bits and
 initialize eight 214h records with -1 sentinels. The later state clear erases
 those record sentinels, which therefore end as zero in a completed actor.
 
-TH12 has sixteen animation ID cells at state+1E0 and sets them all to FFFFFFFFh
-at the end, rather than retaining the initial clear. The effect expands to 58h,
+TH12 has sixteen VM ID cells at state+E0, identified by the destructor's full
+walk. They start zero. The constructor instead sets sixteen distinct cells at
+state+1E0 to FFFFFFFFh; their original role remains unknown. The effect expands to 58h,
 late timer and flag offsets move, and source role types preserve the unknown
 storage without assigning it ownership. See [ACTOR_CONSTRUCTION.md](ACTOR_CONSTRUCTION.md)
 for exact state construction, the actor's 825/819-byte frontier and byte-pattern
 runtime cases with explicitly synthetic virtual-service fixtures.
+
+## Actor cleanup identifies the actual VM ID array
+
+The full destructor reads sixteen IDs from actor +1120, state +E0, and clears
+each cell after lookup/marking. Constructor writes at actor +1220, state +1E0,
+belong to a separate unnamed array of FFFFFFFFh values. Both arrays have fixed
+offset checks and independent raw-storage runtime assertions now; constructor
+field naming alone was insufficient to identify their roles.
+
+The embedded-node unlink helper is exact over 82 bytes. Binding-block cleanup
+is exact over 231 bytes: free/null +10/+14, visit only indices below count-1,
+mark direct VM relationships with 10000000h, then free/null +8/+C while retaining
+receiver/count/opaque storage. The actor separately deallocates the attached
+block and ultimately its own deleting wrapper owns the actor allocation.
+External references use 256 records of stride 78h and conditional tracking clear.
+See [ACTOR_LIFETIME.md](ACTOR_LIFETIME.md) for compiler frontiers and EH scope.

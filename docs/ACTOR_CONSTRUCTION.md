@@ -28,15 +28,17 @@ at +27B4. The actor constructor clears +103C but leaves +27B4 untouched. It does
 not clear the entire 27B8h allocation. Source role names still produce different
 candidate RTTI text; no exact RTTI/data or whole-product credit follows.
 
-The state view retains four 34h motion records, opaque new storage at +E0..1DF,
-sixteen IDs at +1E0, frame timer +26C, actor node +280, two vector tweens and six
+The state view retains four 34h motion records, sixteen VM IDs at +E0, opaque
+storage at +120..1DF, sixteen separate values at +1E0, frame timer +26C,
+actor node +280, two vector tweens and six
 pair tweens, eight 214h records at +48C, counter +1608 and a 58h effect at +1620.
 Late timers are +1690/+16A4, flags +16B8, eight slots +16CC and owner +174C.
 Static checks bind extents and key offsets. Unknown bytes and tail hooks receive
 no invented ownership or behavior.
 
 TH11's state was 163Ch, IDs numbered ten and the effect prefix was 3Ch. Its
-layout and final ID behavior must not be copied unchanged into TH12.
+layout must not be copied unchanged into TH12. Lifetime review independently
+binds the VM ID walk to +E0; the original purpose of the +1E0 values remains open.
 
 ## State member construction
 
@@ -76,7 +78,8 @@ lookup supplies current.instruction and time is zeroed again. A lookup miss
 leaves a null instruction; no new error return or master/program guard is added.
 Counter bit one and its first three values are cleared. Each of eight slots
 gets life/frame thresholds -1 and a null life-script pointer. Finally, **all
-sixteen animation IDs become FFFFFFFFh**, replacing the earlier clear values.
+sixteen +1E0 values become FFFFFFFFh**, replacing the earlier clear values.
+The distinct VM ID cells at +E0 retain zero from the full clear.
 No master-list registration or original virtual override is fabricated here.
 
 ## Compiler and ownership evidence
@@ -90,10 +93,10 @@ store/register schedule differ; the strict full-extent guard rejects it. Native
 constructor/profile/subobject lifetime context remains open. No padding or fake
 register declarations relax that rejection.
 
-The EnemyInf virtual override/destructor declarations preserve the reviewed
-vtable contract but provide no original game bodies. The diagnostic producer
-uses the actual state constructor, lookup and maintained manager defaults; its
-address-anchor image is never executed. Private review, RTTI/allocation records,
+The game-global EnemyInf virtual overrides remain declaration-only. Subsequent
+[lifetime review](ACTOR_LIFETIME.md) supplies the actual actor destructor,
+detach and binding cleanup source, now included in the construction producer.
+Its address-anchor image is never executed. Private review, RTTI/allocation records,
 field manifests and cold reports are under `.analysis/actor-construction/`.
 
 ## Bounded source examples
@@ -106,10 +109,12 @@ The maintained construction, program, lookup and manager-default sources link
 with VC9 i386 and the real CRT. Explicit byte-pattern storage verifies the entire
 standalone state mutation set, the actor's preserved tail/main bytes, root/self
 links, borrowed program and both successful/missing subroutine results. It also
-checks record-sentinel erasure, timer reset semantics, slot thresholds and all
-sixteen final ID sentinels.
+checks record-sentinel erasure, timer reset semantics, slot thresholds, zero VM
+IDs and all sixteen separate +1E0 sentinels. Raw fixed-offset checks after real
+destruction retain that distinction independently of the source field names.
 
-Test-only virtual service bodies abort if construction calls them; the fixture
-destructor is explicitly synthetic and then uses the real base cleanup. No
-original EnemyInf override/destructor is claimed or run. Full actor lifecycle,
-original/reconstructed game runtime equivalence and portability remain open.
+Test-only virtual service bodies abort if construction calls them. Each fixture
+registers its completed node before invoking the real actor/base destructor
+chain, and verifies the master becomes empty afterward. Unreviewed game-global
+overrides are not supplied. Full gameplay, original/reconstructed game runtime
+equivalence and portability remain open.

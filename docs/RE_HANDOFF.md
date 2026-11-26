@@ -327,9 +327,22 @@ at 00413230 has a retained 825/819-byte frontier; see
 SptInf as its base. Allocation is 27B8h, state begins +1040 and only its 1774h
 extent is cleared; +103C is explicitly zeroed and +27B4 remains untouched.
 Preserve state member construction before that clear, record-sentinel erasure,
-member timer reset semantics and sixteen final FFFFFFFFh animation IDs. Virtual
-EnemyInf override/destructor bodies remain declaration-only. The actual factory
-allocation/call is evidence, not a reconstructed factory owner.
+member timer reset semantics and sixteen final FFFFFFFFh values at state +1E0.
+The actual sixteen VM IDs remain at state +E0 and start zero. Virtual
+EnemyInf game-global overrides remain declaration-only. Its subsequent destructor
+and ownership review is in [ACTOR_LIFETIME.md](ACTOR_LIFETIME.md). The actual
+factory allocation/call is evidence, not a reconstructed factory owner.
+
+Actor unlinking and attached binding cleanup now pass their complete 82/231-byte
+owners; see [ACTOR_LIFETIME.md](ACTOR_LIFETIME.md). The 384-byte actor destructor
+and 31-byte generated deletion wrapper retain 414/30-byte candidates. Preserve
+the native stack-receiver user-destructor boundary without inventing arguments.
+Constructor/lifetime review now distinguishes actual VM IDs at state +E0 from
+the sixteen unrelated FFFFFFFFh constructor cells at +1E0. The actor caches its
+renderer; binding cleanup reloads the second-list renderer and skips the last
+ID element. External reference cleanup uses +AAC/78h/256 and tracked +8980/+8984.
+Runtime examples use actual destruction, attached-buffer and auxiliary VM/node
+ownership, with game-global virtual service bodies still explicit fixtures.
 
 ## Setup state
 

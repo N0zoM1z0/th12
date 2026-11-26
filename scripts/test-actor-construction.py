@@ -16,6 +16,7 @@ def main() -> None:
     directory = ROOT / 'build/tests/actor-construction'
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/SecondaryActorStateConstruction.cpp', 'src/SecondaryActorConstruction.cpp',
+               'src/SecondaryActorDestruction.cpp', 'src/SecondaryActorDetach.cpp', 'src/VmBindings.cpp',
                'src/SecondaryScriptSupport.cpp', 'src/SecondaryManagerLifecycle.cpp',
                'src/SecondaryProgram.cpp', 'tests/actor-construction.cpp']
     objects = []

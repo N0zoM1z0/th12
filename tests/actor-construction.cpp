@@ -1,15 +1,14 @@
-#include "SecondaryActorConstruction.hpp"
+#include "SecondaryActorLifetime.hpp"
 #include <assert.h>
 #include <new>
 #include <stdlib.h>
 
 SecondaryMasterView *g_SecondaryMaster;
 float g_AnimationTimeScale = 1.0f;
-static int fixtureDestructions;
+RenderBatchView *g_RenderBatch;
+SecondaryActorReferencesView *g_SecondaryActorReferences;
 
-// Explicit link fixtures only. No original EnemyInf override/destructor is
-// reconstructed here, and construction must not call these virtual services.
-SecondaryActorConstructionView::~SecondaryActorConstructionView() { ++fixtureDestructions; }
+// Explicit game-global service fixtures; construction must not call them.
 int SecondaryActorConstructionView::ExecuteInstruction() { abort(); return 0; }
 int SecondaryActorConstructionView::ReadGlobalInt(int) { abort(); return 0; }
 int *SecondaryActorConstructionView::GlobalIntPointer(int) { abort(); return 0; }
@@ -64,9 +63,20 @@ static void ActorExample(const char *name, SecondaryInstruction *instruction)
         assert(s.slots[i].lifeThreshold == -1 && s.slots[i].frameLimit == -1);
         assert(s.slots[i].lifeScript == 0 && s.slots[i].frameScript == 0);
     }
-    for (int i = 0; i < 16; ++i) assert(s.animationIds[i] == 0xffffffff);
+    for (int i = 0; i < 16; ++i)
+        assert(s.animationIds[i] == 0 && s.values1e0[i] == 0xffffffff);
     assert(s.counter.value == 0 && s.counter.flags == 0 && s.flags == 0);
-    actor->~SecondaryActorConstructionView(); // Fixture destructor plus real base cleanup.
+    g_SecondaryMaster->first = reinterpret_cast<SecondaryMasterActorNodeView *>(&s.node);
+    g_SecondaryMaster->last = g_SecondaryMaster->first;
+    g_SecondaryMaster->count = 1;
+    actor->~SecondaryActorConstructionView();
+    assert(g_SecondaryMaster->count == 0 && g_SecondaryMaster->first == 0 && g_SecondaryMaster->last == 0);
+    for (int i = 0; i < 16; ++i)
+    {
+        unsigned int word;
+        memcpy(&word, storage.bytes + 0x1120 + i * 4, 4); assert(word == 0);
+        memcpy(&word, storage.bytes + 0x1220 + i * 4, 4); assert(word == 0xffffffff);
+    }
 }
 
 int main()
@@ -81,8 +91,13 @@ int main()
     program.subroutines[0].body = body;
     SecondaryMasterView master;
     master.program = &program;
+    AnimationBindingListsView *lists = static_cast<AnimationBindingListsView *>(
+        calloc(1, sizeof(AnimationBindingListsView)));
+    assert(lists != 0);
+    g_RenderBatch = reinterpret_cast<RenderBatchView *>(lists);
     ActorExample("Entry", reinterpret_cast<SecondaryInstruction *>(body + 16));
     ActorExample("Missing", 0);
-    assert(fixtureDestructions == 2 && master.program == &program);
+    assert(master.program == &program);
+    free(lists);
     return 0;
 }

@@ -4,6 +4,7 @@
 #include "CameraVector.hpp"
 
 struct SecondaryActorConstructionView;
+struct VmBindingBlockView;
 
 // Actor member construction clears only the timer's initialization flag.
 // ResetFrame is the observed member reset, distinct from SetStageTimer.
@@ -74,8 +75,9 @@ struct SecondaryActorConstructionState
     SecondaryActorConstructionState();
     SecondaryConstructionMotion snapshot, world, local, offset;
     float extentX, extentY, extentZ, unknown0dc;
-    unsigned char unknown0e0[0x100];
     unsigned int animationIds[16];
+    unsigned char unknown120[0x1e0 - 0x120];
+    unsigned int values1e0[16];
     unsigned char unknown220[0x22c - 0x220];
     int scriptBase, direction, unknown234, enabled;
     unsigned char unknown23c[0x26c - 0x23c];
@@ -98,7 +100,7 @@ struct SecondaryActorConstructionState
     int script16bc, script16c0, index, unknown16c8;
     SecondaryConstructionSlot slots[8];
     SecondaryActorConstructionView *owner;
-    void *mesh;
+    VmBindingBlockView *mesh;
     float meshLimit, meshProgress;
     unsigned int meshColor;
     float meshPhaseX, meshPhaseY;
@@ -108,8 +110,8 @@ struct SecondaryActorConstructionState
 struct SecondaryActorConstructionView : SecondaryManager
 {
     SecondaryActorConstructionView(const char *name);
-    // Declaration-only actual virtual slots. No game override/destructor body
-    // is supplied by the constructor reconstruction.
+    // The destructor is maintained in SecondaryActorDestruction.cpp; game-global
+    // overrides remain declaration-only.
     virtual ~SecondaryActorConstructionView();
     virtual int ExecuteInstruction();
     virtual int ReadGlobalInt(int reference);
@@ -128,6 +130,8 @@ typedef char ConstructionStateSize[(sizeof(SecondaryActorConstructionState) == 0
 typedef char ConstructionActorSize[(sizeof(SecondaryActorConstructionView) == 0x27b8) ? 1 : -1];
 typedef char ConstructionStateOffset[(offsetof(SecondaryActorConstructionView, state) == 0x1040) ? 1 : -1];
 typedef char ConstructionFrameOffset[(offsetof(SecondaryActorConstructionState, frame) == 0x26c) ? 1 : -1];
+typedef char ConstructionIdsOffset[(offsetof(SecondaryActorConstructionState, animationIds) == 0xe0) ? 1 : -1];
+typedef char ConstructionSentinelsOffset[(offsetof(SecondaryActorConstructionState, values1e0) == 0x1e0) ? 1 : -1];
 typedef char ConstructionNodeOffset[(offsetof(SecondaryActorConstructionState, node) == 0x280) ? 1 : -1];
 typedef char ConstructionRecordsOffset[(offsetof(SecondaryActorConstructionState, records) == 0x48c) ? 1 : -1];
 typedef char ConstructionCounterOffset[(offsetof(SecondaryActorConstructionState, counter) == 0x1608) ? 1 : -1];

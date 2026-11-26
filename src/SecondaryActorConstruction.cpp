@@ -51,5 +51,5 @@ SecondaryActorConstructionView::SecondaryActorConstructionView(const char *name)
         state.slots[i].frameLimit = -1;
         state.slots[i].lifeScript = 0;
     }
-    for (int i = 0; i < 16; ++i) state.animationIds[i] = static_cast<unsigned int>(-1);
+    for (int i = 0; i < 16; ++i) state.values1e0[i] = static_cast<unsigned int>(-1);
 }
