@@ -219,6 +219,7 @@ ScenePrimitivePoint::SetPolar,0x0045D890,function
 GetSceneAnimationPosition,0x0045D8C0,function
 FloorAnimationCoordinate,0x0045D970,function
 ConstructSceneRenderer,0x0045DFA0,function
+DestroySceneRenderer,0x0045EA40,function
 AccumulateAnimationArgbPixel,0x0045ED50,function
 AccumulateAnimationA1Pixel,0x0045ED70,function
 AccumulateAnimationA4Pixel,0x0045EDA0,function

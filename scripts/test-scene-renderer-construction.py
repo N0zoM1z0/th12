@@ -13,9 +13,9 @@ from linked_image import PEImage
 
 def main() -> None:
     linker, environment = tool_environment()
-    directory = ROOT / 'build/tests/stage-drawing'
+    directory = ROOT / 'build/tests/scene-renderer-construction'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SceneRendererConstruction.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'tests/scene-renderer-construction.cpp']
+    sources = ['src/SceneRendererConstruction.cpp', 'src/SceneRendererDestruction.cpp', 'src/SceneAnimationVm.cpp', 'src/SceneAnimationRemoval.cpp', 'src/SceneAnimationPublishing.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'tests/scene-renderer-construction.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
@@ -44,7 +44,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('scene renderer construction source examples passed (VC9 i386, real CRT)')
+    print('scene renderer lifetime source examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':

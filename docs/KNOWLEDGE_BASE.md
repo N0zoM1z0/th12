@@ -832,8 +832,7 @@ callback mutations, both update protocols, pool/heap removal and actual Stage
 member arrays. The interpreter remains an explicit fixture; Stage examples now
 execute the real lifecycle in their own driver. Full original resources and
 dual-runtime equivalence remain open. Renderer construction is now independently
-recovered as described below; its destruction and complete product ownership
-remain open.
+recovered as described below; complete product ownership remains open.
 
 ## Scene renderer allocation, member reset and registered chains
 
@@ -860,8 +859,19 @@ also closes the primary update callback's earlier five-byte-folding frontier:
 its separate cold primary-TU owner now matches all ten bytes and one callee
 field. Existing secondary acceptance is unchanged. The source driver covers
 construction/real chain services with explicit callback/device/allocation
-fixtures, not original-game execution. Renderer teardown, drawing callback
-owners and whole-product/runtime closure remain open.
+fixtures, not original-game execution. Renderer destruction at 45EA40 now has
+complete separately reviewed source: all 67 instructions are reachable, including
+two loop-alignment LEAs. It saves next before each real VM removal, drains primary
+before secondary, then automatically destroys layer heads, the standalone VM
+and the entire pool. Files, surfaces, registered chains, global clearing and
+enclosing deallocation are outside this owner; the latter two occur in its
+reviewed caller. The source driver covers listed heap/pool VMs, callback next
+mutation, unlisted buffers and caller-owned cleanup with real CRT services.
+The destructor remains nonexact at 227/229 bytes with all nine fields reviewed;
+VM load/register scheduling and second-loop alignment differ. The affected
+constructor and primary callback retain cold zero differences after header
+replay. Drawing callback owners, wider resource shutdown and whole-product/runtime
+closure remain open.
 
 
 ## Stage resource lifecycle

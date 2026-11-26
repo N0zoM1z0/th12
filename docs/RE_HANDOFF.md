@@ -37,13 +37,21 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Renderer destruction](SCENE_RENDERER_CONSTRUCTION.md#renderer-destructor-at-45ea40):
+  complete source and native review at 45EA40/229, all 67 instructions reachable
+  and nine linked fields. Actual primary/secondary VM draining precedes automatic
+  member destruction. The cold owner remains 227/229, rejected on full size;
+  VM load scheduling and second-loop alignment differ. The lifetime driver passes
+  with actual publication/removal, pool/heap/member cleanup and callback next
+  mutation. Affected constructor and primary callback were cold-rebuilt and
+  remain exact. Current evidence is under `.analysis/renderer-teardown/`.
 - [Scene renderer construction](SCENE_RENDERER_CONSTRUCTION.md): complete
   45DFA0/2676 owner now matches cold with all 126 linked fields and zero
   differences. Full 0x88ED54 allocation reconciles pool, standalone VM, layer
   heads, buffers and tint. Actual constructor address use also closes primary
   update callback 460C30/10 with one field and zero differences in a separate
   primary-TU recipe. The real-CRT construction/chain driver passes. Drawing
-  callbacks and native renderer teardown remain open. Current evidence is in
+  callbacks and wider resource/chain shutdown remain open. Current evidence is in
   `.analysis/renderer-constructor/`; existing shared headers were unchanged.
 - [Alternate Stage mesh row](STAGE_MESH_CONSTRUCTION.md#alternate-row-creation-at-431580):
   new complete source and independent boundary/origin review at 431580/173.
@@ -148,6 +156,9 @@ scripts/repo-python scripts/build-match-unit.py --unit construct-scene-renderer 
 scripts/repo-python scripts/compare-linked-function.py --unit construct-scene-renderer
 scripts/repo-python scripts/compare-linked-function.py --unit scene-animation-primary-update-callback
 scripts/repo-python scripts/test-scene-renderer-construction.py
+# Native destructor source is complete; full comparison rejects 227/229.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-scene-renderer
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-scene-renderer
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -164,9 +175,11 @@ without recompiling their producers.
    at 431580 is now sourced; its remaining difference is factory parameter
    placement. Its production reachability is unknown. Constructor/row and
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
-3. Renderer teardown and its distinct draw callbacks at 460C50 through 460FC9.
-   Construction at 45DFA0/2676 and primary callback 460C30/10 are now exact;
-   complete renderer/VM ownership and native product linkage are still required.
+3. Distinct renderer draw callbacks at 460C50 through 460FC9, wider resource/chain
+   shutdown and the destructor's original receiver/TU context. Construction at
+   45DFA0/2676 and primary callback 460C30/10 are exact; destructor source at
+   45EA40 is 227/229. Complete renderer/VM ownership and native product linkage
+   are still required.
 4. Culling private EAX camera context at 403F10/1503 and natural original
    receiver/caller relationships. See [Stage culling](STAGE_CULLING.md).
 

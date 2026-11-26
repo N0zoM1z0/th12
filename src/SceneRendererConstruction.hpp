@@ -3,7 +3,7 @@
 #include "RenderBatch.hpp"
 
 // Complete physical allocation. Unreviewed members retain opaque storage;
-// destruction and the original nominal renderer type remain open.
+// the original nominal renderer type and wider resource lifetime remain open.
 struct SceneRendererSurfaceView
 {
     int key;
@@ -37,7 +37,7 @@ struct SceneRendererView
     unsigned int nextId,tint;
     int tintEnabled;
     SceneRendererView();
-    ~SceneRendererView(); // Native renderer teardown has not been reconstructed.
+    ~SceneRendererView();
 };
 typedef char SceneRendererLayout[(sizeof(SceneRendererView)==0x88ed54 &&
     offsetof(SceneRendererView,pool)==0xbc &&

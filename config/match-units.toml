@@ -8453,3 +8453,28 @@ linkages = [
   { offset = 2630, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
   { offset = 2635, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
 ]
+
+[units.destroy-scene-renderer]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDestruction.cpp"
+inputs = ["src/SceneRendererConstruction.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "probes/scene-renderer-lifetime-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDestruction"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererLifetimeProbe@8"
+functions = ["DestroySceneRenderer"]
+symbol = "??1SceneRendererView@@QAE@XZ"
+target_address = 0x0045EA40
+size = 229
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??1SceneRendererView@@QAE@XZ", target = 0x00497217, addend = 0, eh_static = true },
+  { offset = 18, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 73, type = "REL32", symbol = "?RemoveSceneAnimationVm@@YGHPAUSceneVmRegistryView@@PAUSceneAnimationVmView@@@Z", target = 0x00461450, addend = 0 },
+  { offset = 105, type = "REL32", symbol = "?RemoveSceneAnimationVm@@YGHPAUSceneVmRegistryView@@PAUSceneAnimationVmView@@@Z", target = 0x00461450, addend = 0 },
+  { offset = 116, type = "DIR32", symbol = "??1SceneAnimationVmView@@QAE@XZ", target = 0x004026E0, addend = 0 },
+  { offset = 140, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
+  { offset = 156, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 164, type = "DIR32", symbol = "??1SceneAnimationVmView@@QAE@XZ", target = 0x004026E0, addend = 0 },
+  { offset = 204, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
+]

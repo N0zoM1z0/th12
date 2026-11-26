@@ -18,6 +18,8 @@ namespace
 {
 SceneRendererView *current;
 int shaderCalls,chainAllocations;
+void *heapVms[2];int heapAllocations,heapDeletes,releases;
+unsigned int releaseIds[4];bool mutateNext;
 void *methods[119];struct Device {void **methods;} device;
 int Count(ChainNode *head)
 {int n=0;for(ChainNode *p=head->next;p;p=p->next)++n;return n;}
@@ -81,6 +83,67 @@ void CheckChain(ChainElement &head,bool draw)
     }
     assert(n==(draw?28:2));
 }
+struct ReleaseCallback
+{
+    void Invoke()
+    {
+        SceneAnimationVmView *vm=reinterpret_cast<SceneAnimationVmView *>(this);
+        assert(releases<4 && vm->generatedVertices);
+        assert(current->standalone.generatedVertices && current->layers[0].generatedVertices);
+        assert(current->layers[31].generatedVertices && current->pool[4095].generatedVertices);
+        releaseIds[releases++]=vm->id;
+        if(vm==current->pool)assert(current->used[0]==1);
+        if(vm==current->pool+2)assert(current->used[2]==1);
+        if(vm==current->pool && mutateNext)vm->updateNode.next=0;
+    }
+};
+SceneVmReleaseCallback ReleaseEntry()
+{
+    union Entry {void(ReleaseCallback::*member)();SceneVmReleaseCallback callback;} entry;
+    typedef char EntrySize[(sizeof(entry)==4)?1:-1];
+    entry.member=&ReleaseCallback::Invoke;return entry.callback;
+}
+void *Buffer(){void *p=malloc(32);assert(p);return p;}
+void *StoredPointer(const void *storage,size_t offset)
+{
+    void *p;memcpy(&p,static_cast<const unsigned char *>(storage)+offset,sizeof(p));return p;
+}
+void DestructionExample(bool mutate)
+{
+    g_RenderBatch=reinterpret_cast<RenderBatchView *>(current);
+    heapAllocations=heapDeletes=releases=0;heapVms[0]=heapVms[1]=0;mutateNext=mutate;
+    SceneAnimationVmView *a=current->pool,*b=current->pool+2;
+    SceneAnimationVmView *heapA=new SceneAnimationVmView,*heapB=new SceneAnimationVmView;
+    heapA->Reset();heapB->Reset();current->used[0]=current->used[2]=1;
+    SceneAnimationVmView *listed[]={a,heapA,b,heapB};
+    for(int i=0;i<4;++i){listed[i]->releaseCallback=ReleaseEntry();listed[i]->generatedVertices=Buffer();}
+    assert(PublishSceneVmPrimaryBack(a).value==1 && PublishSceneVmPrimaryBack(heapA).value==2);
+    assert(PublishSceneVmSecondaryBack(b).value==3 && PublishSceneVmSecondaryBack(heapB).value==4);
+    SceneAnimationVmView *child=current->pool+3;
+    a->drawNode.InsertAfter(&child->drawNode);child->parent=a;
+    child->generatedVertices=Buffer();current->pool[4095].generatedVertices=Buffer();
+    current->standalone.generatedVertices=Buffer();
+    current->layers[0].generatedVertices=Buffer();current->layers[31].generatedVertices=Buffer();
+    AnimationDocumentView document;memset(&document,0,sizeof(document));
+    current->files[7]=&document;current->surfaces[0].key=777;
+    const int calls=shaderCalls;
+    current->~SceneRendererView();
+    assert(releases==4 && heapAllocations==2 && heapDeletes==2 && shaderCalls==calls);
+    for(int i=0;i<4;++i)assert(releaseIds[i]==static_cast<unsigned int>(i+1));
+    // The enclosing storage is still allocated. Inspect destructor writes as
+    // raw bytes, without treating the ended C++ object as a live renderer.
+    for(int i=0;i<4096;++i)
+        assert(!StoredPointer(current,offsetof(SceneRendererView,pool)+i*sizeof(SceneAnimationVmView)+offsetof(SceneAnimationVmView,generatedVertices)));
+    for(int i=0;i<32;++i)
+        assert(!StoredPointer(current,offsetof(SceneRendererView,layers)+i*sizeof(SceneAnimationVmView)+offsetof(SceneAnimationVmView,generatedVertices)));
+    assert(!StoredPointer(current,offsetof(SceneRendererView,standalone)+offsetof(SceneAnimationVmView,generatedVertices)));
+    unsigned int childFlags;memcpy(&childFlags,reinterpret_cast<unsigned char *>(child)+offsetof(SceneAnimationVmView,flags),sizeof(childFlags));
+    assert((childFlags&0x10000000) && !StoredPointer(child,offsetof(SceneAnimationVmView,parent)));
+    assert(StoredPointer(current,offsetof(SceneRendererView,files)+7*sizeof(void *))==&document);
+    int key;memcpy(&key,current,sizeof(key));assert(key==777);
+    assert(g_RenderBatch==reinterpret_cast<RenderBatchView *>(current));
+    assert(Count(&g_ChainManager->updateHead.link)==2 && Count(&g_ChainManager->drawHead.link)==28);
+}
 void Example(bool locking)
 {
     ChainManagerView manager;memset(&manager,0,sizeof(manager));
@@ -124,20 +187,29 @@ void Example(bool locking)
         assert(v.rhw==1 && v.u==static_cast<float>(i&1) && v.v==static_cast<float>(i>>1));
         assert(v.x==10.0f+i && v.y==20.0f+i && v.z==30.0f+i && v.color==0x12345678u+i);
     }
+    DestructionExample(locking);
     while(manager.updateHead.link.next)UnregisterChainElement(&manager,manager.updateHead.link.next->element);
     while(manager.drawHead.link.next)UnregisterChainElement(&manager,manager.drawHead.link.next->element);
-    // This fixture releases constructor-only storage. Native renderer teardown
-    // is deliberately not supplied or claimed; all generated member buffers are null.
+    // VM/member destruction is real. Chain ownership and enclosing deallocation
+    // remain caller responsibilities and are released explicitly by this fixture.
     free(expected);free(storage);current=0;
 }
 }
 // Seed raw chain allocations to exercise preservation of unknown flag bits.
 void *__cdecl operator new(size_t bytes)
 {
-    assert(bytes==sizeof(ChainElement));void *p=malloc(bytes);assert(p);
-    memset(p,0xa5,bytes);++chainAllocations;return p;
+    assert(bytes==sizeof(ChainElement) || bytes==sizeof(SceneAnimationVmView));
+    void *p=malloc(bytes);assert(p);memset(p,0xa5,bytes);
+    if(bytes==sizeof(ChainElement))++chainAllocations;
+    else {assert(heapAllocations<2);heapVms[heapAllocations++]=p;}
+    return p;
 }
-void __cdecl operator delete(void *p){free(p);}
+void __cdecl operator delete(void *p)
+{
+    if(p && (p==heapVms[0] || p==heapVms[1]))
+    {assert(!StoredPointer(p,offsetof(SceneAnimationVmView,generatedVertices)));++heapDeletes;}
+    free(p);
+}
 // Explicit callback fixtures: the test covers construction and real chain
 // insertion/removal, not update execution or layer drawing.
 int __fastcall SceneAnimationPrimaryUpdateCallback(void *p){assert(p==current);return 100;}

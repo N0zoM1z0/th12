@@ -1,4 +1,4 @@
-# Scene renderer construction
+# Scene renderer construction and destruction
 
 `ConstructSceneRenderer` reconstructs the complete `45DFA0..45EA13` constructor.
 The 2676-byte primary-TU PE/MAP/PDB owner passes cold VC9 comparison with all
@@ -46,8 +46,8 @@ No speculative Reset pass is added for them.
 Mode becomes one, texture/blend/geometry and the observed cache fields become
 zero, byte `4B5644` becomes FF, and the four surface keys become -1 in increasing
 surface order. Batch base/end pointers remain null here; the separate buffer
-resetter is responsible for setting them later. Native renderer destruction is
-still declaration-only; the member-array evidence does not supply its teardown.
+resetter is responsible for setting them later. The separately reviewed native
+destructor is described below.
 
 ## Global quad templates
 
@@ -109,14 +109,16 @@ nonexact and retain their existing recipes.
 ## Verification and open work
 
 `scripts/repo-python scripts/test-scene-renderer-construction.py` runs the
-maintained constructor, VM construction/Reset and actual chain insertion/removal
-with real VC9 i386 CRT and Win32 critical sections. Explicit fixtures supply the
-thirty callbacks, the device and seeded chain allocations. Two constructions,
+maintained constructor/destructor, VM construction/Reset/removal/publication and
+actual chain insertion/removal with real VC9 i386 CRT and Win32 critical sections.
+Explicit fixtures supply update/draw/release callbacks, the device and seeded
+allocations. Two constructions,
 with critical locking disabled/enabled, check the complete non-pool storage,
 all pool VMs, callback/context/priority mappings, preserved unknown flags,
 untouched quad fields, unchanged global renderer, and the final shader call
-returning E_FAIL. The fixture releases constructor-only storage and does not
-invent or test a native renderer destructor.
+returning E_FAIL. The driver uses its own output directory,
+`build/tests/scene-renderer-construction/`, rather than the earlier accidentally
+shared Stage-drawing directory. Destruction checks are described below.
 
 The diagnostic PE has explicit address anchors for unresolved draw callbacks
 and lower services and is never executed. Constructor exact codegen, callback
@@ -125,3 +127,59 @@ separate. The full game is still a skeleton. Private read-only review, caller
 allocation evidence, CFG/field audit, cold comparison, frozen owner inventory
 and source-driver logs are under `.analysis/renderer-constructor/`; the current
 constructor artifact family is `build/match-linked/SceneRendererConstruction/`.
+
+## Renderer destructor at 45EA40
+
+`DestroySceneRenderer` now has complete source for `45EA40..45EB24`, 229 bytes.
+Independent review covers all 67 reachable instructions, including the seven-
+and three-byte loop-alignment LEAs at `45EA79` and `45EA9D`. Unlike the
+constructor's skipped LEA, both are reached on the first nonempty-list pass.
+There are no external interior references. Both boundaries, EH state and all
+nine absolute/control fields were reviewed; original origin remains indeterminate.
+
+The body drains the primary list before the secondary list, saving each next
+node **before** invoking the actual `RemoveSceneAnimationVm` owner. Release
+callbacks therefore run with that owner's original head/tail, unlinking,
+occupancy and generated-buffer protocol. In particular, a callback changing the
+live next link does not change the destructor's saved iteration cursor.
+The destructor adds no critical-section guard of its own.
+
+Automatic member destruction then visits the 32 layer-head VMs in reverse order,
+the standalone VM and all 4096 pool VMs in reverse order. The two generated
+vector-destructor calls, VM destructor address uses and standalone inline
+free/clear at physical `4B55F8` are included in the complete owner. Unlisted
+pool VMs still receive member destruction. Listed inline VMs have already freed
+and cleared their optional generated buffers during removal, so the subsequent
+array pass observes null pointers. Heap VMs are destroyed/deallocated by removal.
+
+This owner does not release animation-file slots, surface resources or the
+thirty registered chain elements. It neither frees the enclosing renderer
+allocation nor clears `g_RenderBatch`. The reviewed outer caller at `44FBBA`
+invokes destruction, deallocates the saved renderer at `44FBC0`, then clears the
+global at `44FBCD`. Wider resource/chain shutdown remains separate work.
+
+The first cold primary-TU owner is 227/229 bytes with all nine candidate fields
+decoded and complete PE/MAP/PDB ownership verified. Complete comparison rejects
+it on size. The candidate loads each node's VM directly into ESI before saving
+next in EBX; native saves next first, loads the VM through EAX and then transfers
+it to ESI. The second loop's branch/alignment layout also differs. Original
+receiver/TU context remains the lead; no padding or unused ABI input is added.
+This owner receives no exact credit. Constructor 2676 and primary callback 10
+were separately cold-rebuilt after the shared header update and retain every
+field with zero differences.
+
+The lifetime driver publishes primary/secondary pool and heap VMs through the
+actual list owners, adds unlisted/child/standalone/layer-head buffers and runs
+the actual renderer destructor. Release callbacks check that member buffers
+and inline occupancy are still live. A changed next link still permits all
+four listed releases, in primary-then-secondary order, and both heap deletions.
+Raw bytes of the still-allocated enclosing storage confirm all pool, standalone
+and layer generated-buffer pointers were cleared, child marking occurred, and
+file/surface storage remained unchanged. Registered chains and the global
+renderer remain for explicit fixture cleanup. These checks use real CRT frees;
+they do not establish exception unwinding or original-game runtime equivalence.
+
+Current destructor artifacts/receipt are in
+`build/match-linked/SceneRendererDestruction/`. Full target/caller review,
+CFG/field audit, candidate ownership/fields, complete comparisons for all three
+affected units and lifetime-driver logs are under `.analysis/renderer-teardown/`.
