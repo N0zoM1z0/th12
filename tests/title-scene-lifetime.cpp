@@ -13,7 +13,7 @@ MainRuntimeView g_MainRuntime;
 RenderBatchView *g_RenderBatch;
 ChainManagerView *g_ChainManager;
 TitleSceneView *g_TitleScene;
-struct ReplaySessionView { int id; };
+ReplaySessionView *g_ReplaySession;
 
 namespace
 {
@@ -117,17 +117,6 @@ extern "C" void WINAPI LeaveCriticalSection(LPCRITICAL_SECTION section)
 {
     assert(trace && section==&g_MainRuntime.criticalSections[0] && g_MainRuntime.criticalDepth[0]==1); Event('L');
 }
-void __stdcall DestroyReplaySession(ReplaySessionView *self)
-{
-    assert(trace);
-    if (self==replayA)
-    {
-        Event('r'); assert(replayCalls++==0);
-        scene->replays[0]=replacementReplayA; scene->replays[1]=lateReplayB;
-    }
-    else if (self==lateReplayB) { Event('s'); assert(replayCalls++==1); scene->replays[99]=lastReplay; }
-    else { assert(self==lastReplay); Event('t'); assert(replayCalls++==2); }
-}
 int __stdcall ExecuteAnimationVm(AnimationVmView *)
 {
     abort();
@@ -144,7 +133,7 @@ extern "C" void __cdecl FixtureFree(void *memory)
 }
 void __cdecl operator delete(void *memory)
 {
-    if (trace)
+    if (trace && memory)
     {
         if (memory==updateElement)
         {
@@ -154,9 +143,16 @@ void __cdecl operator delete(void *memory)
         else if(memory==drawElement) { Event('D'); assert(!chainB.updateHead.link.next); g_MainRuntime.flags=0x8000; }
         else if(memory==replacementFile) Event('A');
         else if(memory==fileB) { Event('B'); g_RenderBatch=reinterpret_cast<RenderBatchView *>(second); }
-        else if(memory==replayA) Event('a');
-        else if(memory==lateReplayB) Event('b');
-        else if(memory==lastReplay) Event('d');
+        else if(memory==replayA)
+        {
+            Event('r'); assert(replayCalls++==0);
+            scene->replays[0]=replacementReplayA; scene->replays[1]=lateReplayB; Event('a');
+        }
+        else if(memory==lateReplayB)
+        {
+            Event('s'); assert(replayCalls++==1); scene->replays[99]=lastReplay; Event('b');
+        }
+        else if(memory==lastReplay) { Event('t'); assert(replayCalls++==2); Event('d'); }
         else if(memory==scene)
         {
             Event('O'); assert(!g_TitleScene && !scene->pendingStorage && !scene->worker.thread && !scene->worker.entry);

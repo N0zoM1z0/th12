@@ -13,5 +13,5 @@ void __cdecl ReleaseRuntimeSceneOwners()
     EndingSceneView *ending = g_EndingScene;
     if (ending) delete ending;
     ReplaySessionView *replay = g_ReplaySession;
-    if (replay) { DestroyReplaySession(replay); operator delete(replay); }
+    if (replay) delete replay;
 }

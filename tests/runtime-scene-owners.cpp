@@ -17,7 +17,6 @@ void *g_EndingAuxiliary;
 unsigned int g_RuntimeSceneLoading;
 struct SecondaryDialogueSessionView { int value; };
 struct GameplaySceneView { int value; };
-struct ReplaySessionView { int value; };
 SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 TitleSceneView *g_TitleScene;
 GameplaySceneView *g_GameplayScene;
@@ -153,7 +152,7 @@ void WrapperCleanup()
     g_EndingScene=oldEnding; g_ReplaySession=oldReplay; g_RuntimeSceneLoading=1;
     ReleaseRuntimeSceneOwners(); assert(!strcmp(events,"SstGgeRr") && !g_RuntimeSceneLoading);
     assert(g_SecondaryDialogueSession==replacementSession && !g_TitleScene);
-    assert(g_GameplayScene==lateGameplay && g_ReplaySession==lateReplay && !g_EndingScene);
+    assert(g_GameplayScene==lateGameplay && !g_ReplaySession && !g_EndingScene);
     ResetEvents(0); delete replacementSession; delete oldTitle; delete oldGameplay; delete oldReplay; delete oldEnding;
     g_SecondaryDialogueSession=0; g_TitleScene=0; g_GameplayScene=0; g_ReplaySession=0; g_EndingScene=0;
     g_RuntimeSceneLoading=9; ReleaseRuntimeSceneOwners(); assert(!g_RuntimeSceneLoading && !eventCount);
@@ -196,7 +195,7 @@ void __cdecl operator delete(void *memory)
         for (int i=0;i<5;++i) assert(!animations->ids[i]);
         assert(!animations->worker.thread && !animations->worker.entry);
     }
-    if (mode==2)
+    if (mode==2 && memory)
     {
         if (memory==updateElement)
         {
@@ -219,7 +218,7 @@ void __cdecl operator delete(void *memory)
         }
         else assert(false);
     }
-    if (mode==3)
+    if (mode==3 && memory)
     {
         if (memory==session) Event('s');
         else if (memory==lateTitle)
@@ -228,7 +227,7 @@ void __cdecl operator delete(void *memory)
         }
         else if (memory==lateGameplay) Event('g');
         else if (memory==lateEnding) { Event('e'); g_ReplaySession=lateReplay; }
-        else if (memory==lateReplay) Event('r');
+        else if (memory==lateReplay) { assert(!g_ReplaySession); Event('R'); Event('r'); }
         else assert(false);
     }
     free(memory);
@@ -240,8 +239,6 @@ void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *self)
 }
 void __stdcall DestroyGameplayScene(GameplaySceneView *self)
 { assert(mode==3 && self==lateGameplay); Event('G'); g_EndingScene=lateEnding; }
-void __stdcall DestroyReplaySession(ReplaySessionView *self)
-{ assert(mode==3 && self==lateReplay); Event('R'); }
 int __stdcall ExecuteAnimationVm(AnimationVmView *)
 {
     abort();

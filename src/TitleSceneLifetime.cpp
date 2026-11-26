@@ -76,8 +76,7 @@ TitleSceneView::~TitleSceneView()
         ReplaySessionView *replay = replays[i];
         if (replay)
         {
-            DestroyReplaySession(replay);
-            operator delete(replay);
+            delete replay;
         }
     }
     SignalSecondaryAnimationEvent(AnimationVmId(exitVmId), 1);

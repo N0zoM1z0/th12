@@ -1382,3 +1382,47 @@ The global release helper deletes its original captured scene despite global
 replacement. Three actual source/CRT drivers pass these paths; existing exact
 ending/worker owners remain exact in rebuilt affected contexts, both caller
 frontiers remain nonexact, and three lower owned cleanup bodies remain open.
+
+## Replay cleanup, POD heads and automatic cursor lifetime
+
+See [REPLAY_SESSION_LIFETIME.md](REPLAY_SESSION_LIFETIME.md). Replay allocation
+extent 2E0 and eight cursor members at A8/stride24 follow actual factories.
+Input chunks allocate 18B0 and end in a 12-byte link at 18A4. The channel helper
+saves next before deleting each value; empty-value nodes survive, and neither
+head nor chunk count is forcibly reset. Channel heads must stay POD: assigning
+them the owned-link destructor would add native-absent automatic unlinking.
+
+Session teardown deletes metadata without clearing it, then eight channels,
+payload and eight buffer pointers, clearing only payload/buffer members. It
+freshly removes update, auxiliary and draw chains, taking each manager before
+critical entry and independently retesting the leave flag. The global replay
+pointer is cleared only when still equal to self. Eight automatic cursor
+destructors then unlink in reverse order before the caller frees the owner.
+Actual title and dispatcher sources now call this C++ lifetime, leaving only
+the secondary-session and gameplay cleanup bodies declared. Bounded real-CRT
+examples cover traversal, late replacements and conditional singleton cleanup;
+whole-game runtime equivalence and production linkage remain open.
+
+The channel helper93 and cursor constructor51/destructor37 now have complete
+cold zero-difference primary PE/MAP/PDB comparisons with all linked fields.
+A natural `previous = next = 0` owned-link assignment recovers both standalone
+cursor and inlined chunk store order. The session candidate needs `/EHs` to
+retain native EH/stack-receiver code under the current whole-program graph;
+`/EHsc` proves the frame away even after separating helper source. This is a
+candidate compile context, not recovered production flags.
+
+Session destruction now compares over all 429 bytes and 38 linked fields with
+four remaining register operand differences: payload load/push uses candidate
+ECX and buffer load/push uses EDX, versus native EAX. It receives no exact
+credit. All eight affected earlier exact owners remain zero-difference; title
+destruction still differs by two operands, dispatcher remains 139/141 and the
+outer source-bound diagnostic remains confined to its first 12 bytes.
+
+Replay integration exposed a context-dependent ABI change: `/EHs` on replay
+support alone still permits an EAX receiver in the title graph, growing title
+to 441. Uniform `/EHs` restores replay stack passing but leaves an eight-byte
+EH-state store at title's final worker stop (448 bytes). Retaining `/EHsc` on
+actual worker/worker-lifetime support while using `/EHs` in the caller context
+restores 440 and its prior two operand differences. The three exact title
+owners remain exact. These are candidate compiler contexts, not original TU
+provenance or whole-product closure.

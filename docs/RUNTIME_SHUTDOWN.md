@@ -121,8 +121,8 @@ original TU/caller/compiler context responsible for prologue scheduling remains
 open; the source is not given artificial register inputs or stack work.
 
 `ReleaseRuntimeSceneOwners` now has complete nonexact 139/141 source at 42F830
-and a fixed native callee binding. The actual dispatcher, ending and title
-destructors are included in the outer producer; three owned cleanup bodies
+and a fixed native callee binding. The actual dispatcher, ending, title and replay
+destructors are included in the outer producer; two owned cleanup bodies
 remain declared boundaries. See [scene ownership](RUNTIME_SCENE_OWNERS.md) and
 [title lifetime](TITLE_SCENE_LIFETIME.md). Worker startup
 owners and native product linkage still need reconstruction. The standalone

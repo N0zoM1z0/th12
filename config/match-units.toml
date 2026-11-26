@@ -9075,9 +9075,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MainRuntimeShutdown.cpp"
 inputs = ["src/MainRuntimeShutdown.hpp"]
-support_sources = ["src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/RuntimeWorkerLifetime.cpp", "probes/ending-scene-lifetime-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/RuntimeWorker.cpp", "src/PauseRecordRelease.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/PbgResourceSessionOps.cpp", "probes/pbg-resource-session-context.cpp", "probes/main-runtime-shutdown-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/RuntimeWorkerLifetime.cpp", "probes/ending-scene-lifetime-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/RuntimeWorker.cpp", "src/PauseRecordRelease.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/PbgResourceSessionOps.cpp", "probes/pbg-resource-session-context.cpp", "probes/main-runtime-shutdown-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/MainRuntimeShutdown"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+support_profiles = { "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 entry = "MainRuntimeShutdownProbe@4"
 functions = ["ShutdownMainRuntime"]
 symbol = "?ShutdownMainRuntime@@YGHPAUInputDeviceOwnerView@@@Z"
@@ -9126,9 +9127,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/EndingSceneLifetime.cpp"
 inputs = []
-support_sources = ["src/RuntimeSceneOwners.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/EndingSceneLifetime"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 entry = "EndingSceneLifetimeProbe@16"
 functions = ["DestroyEndingSceneAnimations"]
 symbol = "??1EndingSceneAnimationsView@@QAE@XZ"
@@ -9145,9 +9147,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/EndingSceneLifetime.cpp"
 inputs = []
-support_sources = ["src/RuntimeSceneOwners.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/EndingSceneLifetime"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 entry = "EndingSceneLifetimeProbe@16"
 functions = ["DestroyEndingScene"]
 symbol = "??1EndingSceneView@@QAE@XZ"
@@ -9196,9 +9199,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/RuntimeSceneOwners.cpp"
 inputs = []
-support_sources = ["src/EndingSceneLifetime.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/EndingSceneLifetime.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/RuntimeSceneOwners"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+support_profiles = { "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 entry = "EndingSceneLifetimeProbe@16"
 functions = ["ReleaseRuntimeSceneOwners"]
 symbol = "?ReleaseRuntimeSceneOwners@@YAXXZ"
@@ -9220,7 +9224,7 @@ linkages = [
   { offset = 99, type = "REL32", symbol = "??1EndingSceneView@@QAE@XZ", target = 0x00410EA0, addend = 0 },
   { offset = 105, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
   { offset = 114, type = "DIR32", symbol = "?g_ReplaySession@@3PAUReplaySessionView@@A", target = 0x004B4518, addend = 0 },
-  { offset = 124, type = "REL32", symbol = "?DestroyReplaySession@@YGXPAUReplaySessionView@@@Z", target = 0x0043B450, addend = 0 },
+  { offset = 124, type = "REL32", symbol = "??1ReplaySessionView@@QAE@XZ", target = 0x0043B450, addend = 0 },
   { offset = 130, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
 ]
 
@@ -9228,9 +9232,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/RuntimeWorkerLifetime.cpp"
 inputs = []
-support_sources = ["src/EndingSceneLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/EndingSceneLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/RuntimeWorkerLifetime"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 entry = "EndingSceneLifetimeProbe@16"
 functions = ["ConstructRuntimeWorker"]
 symbol = "??0RuntimeWorkerView@@QAE@XZ"
@@ -9244,9 +9249,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/RuntimeWorkerLifetime.cpp"
 inputs = []
-support_sources = ["src/EndingSceneLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/EndingSceneLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/RuntimeWorkerLifetime"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 entry = "EndingSceneLifetimeProbe@16"
 functions = ["DestroyRuntimeWorker"]
 symbol = "??1RuntimeWorkerView@@UAE@XZ"
@@ -9261,9 +9267,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/RuntimeWorkerLifetime.cpp"
 inputs = []
-support_sources = ["src/EndingSceneLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/EndingSceneLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/RuntimeWorkerLifetime"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 entry = "EndingSceneLifetimeProbe@16"
 functions = ["DeleteRuntimeWorker"]
 symbol = "??_GRuntimeWorkerView@@UAEPAXI@Z"
@@ -9279,10 +9286,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/TitleSceneLifetime.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/TitleSceneLifetime"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-support_profiles = { "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+support_profiles = { "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 entry = "TitleSceneLifetimeProbe@12"
 functions = ["ConstructTitleScene"]
 symbol = "??0TitleSceneView@@QAE@XZ"
@@ -9299,10 +9306,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/TitleSceneLifetime.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/TitleSceneLifetime"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-support_profiles = { "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+support_profiles = { "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 entry = "TitleSceneLifetimeProbe@12"
 functions = ["DestroyTitleScene"]
 symbol = "??1TitleSceneView@@QAE@XZ"
@@ -9339,7 +9346,7 @@ linkages = [
   { offset = 275, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
   { offset = 296, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004604E0, addend = 0 },
   { offset = 304, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
-  { offset = 336, type = "REL32", symbol = "?DestroyReplaySession@@YGXPAUReplaySessionView@@@Z", target = 0x0043B450, addend = 0 },
+  { offset = 336, type = "REL32", symbol = "??1ReplaySessionView@@QAE@XZ", target = 0x0043B450, addend = 0 },
   { offset = 342, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
   { offset = 368, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
   { offset = 384, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
@@ -9352,10 +9359,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/TitleSceneLifetime.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/TitleSceneLifetime"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-support_profiles = { "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+support_profiles = { "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 entry = "TitleSceneLifetimeProbe@12"
 functions = ["TitleSceneAllocationSize"]
 symbol = "?AllocationSize@TitleSceneView@@UAEIXZ"
@@ -9368,10 +9375,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/TitleSceneLifetime.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
 output_dir = "build/match-linked/TitleSceneLifetime"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-support_profiles = { "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+support_profiles = { "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 entry = "TitleSceneLifetimeProbe@12"
 functions = ["ReleaseTitleScene"]
 symbol = "?ReleaseTitleScene@@YAXXZ"
@@ -9381,4 +9388,108 @@ linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_TitleScene@@3PAUTitleSceneView@@A", target = 0x004B4530, addend = 0 },
   { offset = 13, type = "REL32", symbol = "??1TitleSceneView@@QAE@XZ", target = 0x0043F4F0, addend = 0 },
   { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.destroy-replay-session]
+artifact_kind = "linked-pe"
+source = "src/ReplaySessionLifetime.cpp"
+inputs = ["src/ReplaySessionLifetime.hpp"]
+support_sources = ["src/ReplayInputLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/TitleSceneLifetime.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/replay-session-lifetime-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+output_dir = "build/match-linked/ReplaySessionLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+support_profiles = { "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+entry = "ReplaySessionLifetimeProbe@16"
+functions = ["DestroyReplaySession"]
+symbol = "??1ReplaySessionView@@QAE@XZ"
+target_address = 0x0043B450
+size = 429
+frontier = true
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??1ReplaySessionView@@QAE@XZ", target = 0x00497078, addend = 0, eh_static = true },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 51, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+  { offset = 69, type = "REL32", symbol = "?ClearInputChannel@ReplaySessionView@@QAEXH@Z", target = 0x0043CCD0, addend = 0 },
+  { offset = 84, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+  { offset = 106, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+  { offset = 130, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 138, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 148, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 155, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 163, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 172, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 178, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 189, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 195, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 201, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 217, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 227, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 234, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 242, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 251, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 257, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 268, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 274, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 280, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 293, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 303, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 310, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 318, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 327, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 333, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 344, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 350, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 356, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 362, type = "DIR32", symbol = "?g_ReplaySession@@3PAUReplaySessionView@@A", target = 0x004B4518, addend = 0 },
+  { offset = 370, type = "DIR32", symbol = "?g_ReplaySession@@3PAUReplaySessionView@@A", target = 0x004B4518, addend = 0 },
+  { offset = 379, type = "DIR32", symbol = "??1ReplayFrameCursorView@@QAE@XZ", target = 0x0043CD80, addend = 0 },
+  { offset = 403, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
+]
+
+[units.clear-replay-input-channel]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputLifetime.cpp"
+inputs = ["src/ReplaySessionLifetime.hpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/TitleSceneLifetime.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/replay-session-lifetime-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+output_dir = "build/match-linked/ReplayInputLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+entry = "ReplaySessionLifetimeProbe@16"
+functions = ["ClearReplayInputChannel"]
+symbol = "?ClearInputChannel@ReplaySessionView@@QAEXH@Z"
+target_address = 0x0043CCD0
+size = 93
+linkages = [
+  { offset = 77, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.construct-replay-frame-cursor]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputLifetime.cpp"
+inputs = ["src/ReplaySessionLifetime.hpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/TitleSceneLifetime.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/replay-session-lifetime-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+output_dir = "build/match-linked/ReplayInputLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+entry = "ReplaySessionLifetimeProbe@16"
+functions = ["ConstructReplayFrameCursor"]
+symbol = "??0ReplayFrameCursorView@@QAE@XZ"
+target_address = 0x0043CD40
+size = 51
+linkages = [
+]
+
+[units.destroy-replay-frame-cursor]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputLifetime.cpp"
+inputs = ["src/ReplaySessionLifetime.hpp"]
+support_sources = ["src/ReplaySessionLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/TitleSceneLifetime.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/replay-session-lifetime-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+output_dir = "build/match-linked/ReplayInputLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+entry = "ReplaySessionLifetimeProbe@16"
+functions = ["DestroyReplayFrameCursor"]
+symbol = "??1ReplayFrameCursorView@@QAE@XZ"
+target_address = 0x0043CD80
+size = 37
+linkages = [
 ]

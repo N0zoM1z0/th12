@@ -408,3 +408,7 @@ ConstructTitleScene
 DestroyTitleScene
 TitleSceneAllocationSize
 ReleaseTitleScene
+DestroyReplaySession
+ClearReplayInputChannel
+ConstructReplayFrameCursor
+DestroyReplayFrameCursor

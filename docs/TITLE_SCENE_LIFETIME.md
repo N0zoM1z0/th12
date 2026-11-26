@@ -94,13 +94,14 @@ The complete destructor performs these operations in order:
 replacement during destruction does not change the allocation it deletes.
 It skips a null global. The five-owner dispatcher now uses the same real C++
 destructor; the old free-function boundary and its test substitute are removed.
-Three other owned cleanup bodies remain unimplemented.
+Replay teardown is now actual C++ source; two other owned cleanup bodies remain
+unimplemented. See [replay lifetime](REPLAY_SESSION_LIFETIME.md).
 
 ## Verification and retained evidence
 
 `test-title-scene-lifetime.py` uses the actual title, worker, chain removal,
-VM/document cleanup, VM lookup and event source with the real VC9 i386 CRT.
-Replay cleanup and Win32/free boundaries are bounded fixtures. Unused VM
+VM/document cleanup, VM lookup, replay lifetime and event source with the real
+VC9 i386 CRT. Win32/free boundaries are bounded fixtures. Unused VM
 interpreter execution aborts instead of supplying game behavior.
 
 The driver checks guarded full construction, wiped defaults, qualified size
@@ -131,3 +132,10 @@ scripts/repo-python scripts/test-title-scene-lifetime.py
 scripts/repo-python scripts/test-runtime-scene-owners.py
 scripts/repo-python scripts/test-main-runtime-shutdown.py
 ```
+
+Replay integration additionally requires the current title `/EHs` candidate
+with actual worker support kept `/EHsc`; using one exception profile for both
+changes either replay's native stack ABI or title's final EH-state store. This
+retains the table's exact owners and 440-byte/two-difference destructor. See
+[replay compiler context](REPLAY_SESSION_LIFETIME.md#candidate-compiler-context)
+for the bounded 441/448-byte controls and the unresolved production profile.

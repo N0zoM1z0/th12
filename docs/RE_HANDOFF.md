@@ -37,6 +37,19 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Replay session and input lifetime](REPLAY_SESSION_LIFETIME.md): channel cleanup
+  43CCD0/93 and cursor construction 43CD40/51/destruction 43CD80/37 now match
+  cold with all linked fields. Cursor owners fill reviewed inventory gaps.
+  Complete replay destruction 43B450/429 now uses actual C++ ownership in both
+  title and dispatcher; all 38 fields agree but four operand bytes remain
+  different (payload/buffer load-push registers), so it receives no exact credit.
+  Eight affected existing exact owners retain zero differences. The `/EHs` replay/caller-context candidate,
+  with actual worker support kept `/EHsc`, retains native EH and stack receiver; original
+  flags and TU partition remain unknown. POD channel heads, surviving null-data
+  nodes, saved-next traversal, eight buffer clears, update/auxiliary/draw order,
+  conditional global clearing and automatic cursor-array unlinking are retained.
+  Three real-CRT source drivers pass. Current evidence is under
+  `.analysis/replay-session-lifetime/`.
 - [Title scene lifetime](TITLE_SCENE_LIFETIME.md): constructor 43F250/201,
   allocation-size virtual method 43EED0/6 and global release 43F720/28 now match
   cold with all seven linked fields. The title primary TU stays `/Ob1`; its
@@ -45,7 +58,7 @@ recipes and recent frozen reports take precedence over older experiments.
   differences (EAX versus EDX exit-ID load/push); no exact credit. Native RTTI
   identifies `TitleInf`/`TaskInf` and `ThreadInf`, without establishing complete
   original declarations or authorship. The five-owner/outer producers now use
-  actual title teardown; three other cleanup bodies remain declared. All five
+  actual title teardown; two other cleanup bodies remain declared. All five
   affected earlier exact owners retain zero differences; both caller frontiers
   are unchanged. Three source/CRT drivers pass, including actual VM notification
   and second-worker-stop timing. Current evidence is under
@@ -59,7 +72,7 @@ recipes and recent frozen reports take precedence over older experiments.
   offsets. Its existing Stop remains exact after the header change. The
   five-owner dispatcher at 42F830 is complete source, but remains 139/141
   (native additionally saves/restores ECX). The title body is now complete as
-  described above, leaving three owned cleanup bodies unimplemented. All
+  described above, leaving two owned cleanup bodies unimplemented. All
   new/affected native owners have current cold reports, and
   three actual source/CRT drivers pass. Current evidence is under
   `.analysis/runtime-scene-owners/`.
@@ -72,7 +85,7 @@ recipes and recent frozen reports take precedence over older experiments.
   The complete source/CRT driver passes ordered cleanup, live replacements and
   null-resource cases with actual worker, pause/chain and VM bodies. The
   five-owner dispatcher and ending bodies are now actual source in this producer,
-  with three lower cleanup bodies still declared. Its first-field rejection is
+  with two lower cleanup bodies still declared. Its first-field rejection is
   unchanged. Current outer diagnostics are under `.analysis/outer-runtime-shutdown/`
   and the latest complete owner inventory is in the scene-ownership reports.
 - [Runtime shutdown dependencies](RUNTIME_SHUTDOWN.md): worker stop 464C40/101
@@ -81,7 +94,7 @@ recipes and recent frozen reports take precedence over older experiments.
   failed-wait, replacement, late-lock-flag and depth-wrap cases. Outer cleanup
   42F650/431 now has reviewed boundaries (148 reachable instructions) and its
   caller explicitly supplies EBX=MainRuntime. The outer source is now complete
-  as described above; three of its five-owner cleanup bodies remain unsourced. Current
+  as described above; two of its five-owner cleanup bodies remain unsourced. Current
   lower-dependency evidence is under `.analysis/runtime-shutdown/`.
 - [Renderer world-buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md):
   complete initializer 45EB30/487 with 25 fields and independent helper
@@ -260,6 +273,13 @@ scripts/repo-python scripts/compare-linked-function.py --unit title-scene-alloca
 scripts/repo-python scripts/compare-linked-function.py --unit release-title-scene
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-title-scene
 scripts/repo-python scripts/test-title-scene-lifetime.py
+# Replay owner and input/cursor lifetime; complete comparison determines credit.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-replay-session --unit clear-replay-input-channel
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-replay-session
+scripts/repo-python scripts/compare-linked-function.py --unit clear-replay-input-channel
+scripts/repo-python scripts/compare-linked-function.py --unit construct-replay-frame-cursor
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-replay-frame-cursor
+scripts/repo-python scripts/test-replay-session-lifetime.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -278,8 +298,12 @@ without recompiling their producers.
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 3. Main runtime shutdown at 42F650 now has complete nonexact 431/431 source;
    recover its original TU/caller context for the first 12 bytes and reconstruct
-   the three still-unsourced cleanup bodies called by the now-sourced dispatcher
-   at 42F830. Its ECX save/restore also remains open. Ending parent/child and
+   the two still-unsourced cleanup bodies called by the now-sourced dispatcher
+   at 42F830. Its ECX save/restore also remains open. Replay destruction has
+   complete 429/429 source with four operand differences; retain its native
+   stack receiver and all 38 fields. A separately compiled normal-COFF cursor
+   destructor TU is an untested alternative to the current `/EHs` candidate
+   for investigating original EH/TU context. Ending parent/child and
    worker constructor/destructors are now exact. Title construction/size/release
    are exact, while its destructor retains two operand differences. Worker startup and native
    product ownership remain open, as does the renderer destructor's original

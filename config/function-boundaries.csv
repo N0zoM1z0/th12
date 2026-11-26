@@ -575,7 +575,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043ADB0,0x0043ADC3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043ADD0,0x0043AE3D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043AE80,0x0043B44E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043B450,0x0043B5FC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0043B450,0x0043B5FC,reviewed,high,th12-replay-session-lifetime-boundary-2026-11-26,Complete 429-byte native extent; all 114 instructions reachable; RET and CC neighbors; no external interior references. docs/REPLAY_SESSION_LIFETIME.md.
 0x0043B600,0x0043B6C6,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043B6F0,0x0043B7B5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043B7C0,0x0043B7D1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -588,7 +588,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043C730,0x0043C8BB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043C9B0,0x0043CA02,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043CBB0,0x0043CC45,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043CCD0,0x0043CD2C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0043CCD0,0x0043CD2C,reviewed,high,th12-replay-session-lifetime-boundary-2026-11-26,Complete 93-byte native extent; all 33 instructions reachable; RET and CC neighbors; no external interior references. docs/REPLAY_SESSION_LIFETIME.md.
+0x0043CD40,0x0043CD72,reviewed,high,th12-replay-session-lifetime-boundary-2026-11-26,Complete 51-byte native extent; all 19 instructions reachable; RET and CC neighbors; no external interior references. docs/REPLAY_SESSION_LIFETIME.md.
+0x0043CD80,0x0043CDA4,reviewed,high,th12-replay-session-lifetime-boundary-2026-11-26,Complete 37-byte native extent; all 16 instructions reachable; RET and CC neighbors; no external interior references. docs/REPLAY_SESSION_LIFETIME.md.
 0x0043CDB0,0x0043CDFE,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x0043CE00,0x0043CEA8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043CEB0,0x0043CF86,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

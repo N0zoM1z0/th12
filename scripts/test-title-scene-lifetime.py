@@ -2,7 +2,7 @@
 """Run bounded source-semantic examples with the pinned VC9 i386 compiler.
 
 This owned executable uses actual title construction/destruction, worker,
-chain, VM/document and event sources with the real VC9 i386 CRT. Replay cleanup,
+chain, replay, VM/document and event sources with the real VC9 i386 CRT.
 Win32 and free boundaries are fixtures; unused VM execution aborts. No anchor
 PE or original game code is executed. Whole-game equivalence remains open.
 """
@@ -16,7 +16,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/title-scene-lifetime'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/TitleSceneLifetime.cpp', 'src/RuntimeWorker.cpp', 'src/RuntimeWorkerLifetime.cpp', 'src/ChainRemove.cpp', 'src/SceneAnimationVm.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'src/AnimationVmEvents.cpp', 'src/AnimationVmLookup.cpp', 'tests/title-scene-lifetime.cpp']
+    sources = ['src/ReplayInputLifetime.cpp', 'src/ReplaySessionLifetime.cpp', 'src/TitleSceneLifetime.cpp', 'src/RuntimeWorker.cpp', 'src/RuntimeWorkerLifetime.cpp', 'src/ChainRemove.cpp', 'src/SceneAnimationVm.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'src/AnimationVmEvents.cpp', 'src/AnimationVmLookup.cpp', 'tests/title-scene-lifetime.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
