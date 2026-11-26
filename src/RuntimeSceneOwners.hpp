@@ -9,7 +9,6 @@ extern SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 extern GameplaySceneView *g_GameplayScene;
 extern unsigned int g_RuntimeSceneLoading;
 
-// Reviewed stack-argument/RET4 boundaries; these two bodies remain open.
+// Reviewed stack-argument/RET4 boundaries; this body remains open.
 void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *);
-void __stdcall DestroyGameplayScene(GameplaySceneView *);
 void __cdecl ReleaseRuntimeSceneOwners();

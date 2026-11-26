@@ -1,7 +1,7 @@
 address,span_end,state,confidence,evidence_id,notes
-0x00401000,0x00401072,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00401000,0x00401072,reviewed,high,th12-gameplay-ascii-lifetime-boundary-2026-11-26,Complete 115-byte extent; all 23 instructions reachable; return/section boundaries and neighboring bytes reviewed; no external interior references. docs/GAMEPLAY_SCENE_LIFETIME.md.
 0x00401090,0x00401216,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00401220,0x004013FA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00401220,0x004013FA,reviewed,high,th12-gameplay-ascii-lifetime-boundary-2026-11-26,Complete 475-byte extent; all 117 instructions reachable; return/section boundaries and neighboring bytes reviewed; no external interior references. docs/GAMEPLAY_SCENE_LIFETIME.md.
 0x004014B0,0x004014C5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004014F0,0x004015BE,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004015C0,0x0040160F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -13,7 +13,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004020A0,0x0040219D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004021A0,0x00402294,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004022A0,0x0040231B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00402320,0x00402325,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00402320,0x00402325,reviewed,high,th12-gameplay-ascii-lifetime-boundary-2026-11-26,Complete 6-byte extent; all 2 instructions reachable; return/section boundaries and neighboring bytes reviewed; no external interior references. docs/GAMEPLAY_SCENE_LIFETIME.md.
 0x00402390,0x004023E9,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00402410,0x0040244D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00402520,0x0040265A,reviewed,high,th12-scene-animation-factory-boundary-2026-11-26,Complete contiguous code/CFG/returns and following CC padding reviewed; every instruction reachable; no external interior entries or inline data. docs/SCENE_ANIMATION_FACTORY.md.
@@ -461,10 +461,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042E820,0x0042E87C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042E880,0x0042E89D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042E8F0,0x0042E948,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0042E950,0x0042E9AA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0042E950,0x0042E9AA,reviewed,high,th12-gameplay-ascii-lifetime-boundary-2026-11-26,Complete 91-byte extent; all 28 instructions reachable; return/section boundaries and neighboring bytes reviewed; no external interior references. docs/GAMEPLAY_SCENE_LIFETIME.md.
 0x0042EB10,0x0042EBFD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0042EC00,0x0042EDD0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0042EDE0,0x0042EE54,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0042EC00,0x0042EDD0,reviewed,high,th12-gameplay-ascii-lifetime-boundary-2026-11-26,Complete 465-byte extent; all 128 instructions reachable; return/section boundaries and neighboring bytes reviewed; no external interior references. docs/GAMEPLAY_SCENE_LIFETIME.md.
+0x0042EDE0,0x0042EE54,reviewed,high,th12-gameplay-ascii-lifetime-boundary-2026-11-26,Complete 117-byte extent; all 44 instructions reachable; return/section boundaries and neighboring bytes reviewed; no external interior references. docs/GAMEPLAY_SCENE_LIFETIME.md.
 0x0042EEA0,0x0042EEF2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042EF00,0x0042EF6C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042EF70,0x0042EF79,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

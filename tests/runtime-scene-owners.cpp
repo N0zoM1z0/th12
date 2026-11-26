@@ -1,4 +1,6 @@
 #include "RuntimeSceneOwners.hpp"
+#include "GameplaySceneLifetime.hpp"
+#include "AsciiSceneLifetime.hpp"
 #include "SceneAnimationVm.hpp"
 #include "AnimationDocument.hpp"
 #include "MainRuntime.hpp"
@@ -16,11 +18,12 @@ EndingSceneView *g_EndingScene;
 void *g_EndingAuxiliary;
 unsigned int g_RuntimeSceneLoading;
 struct SecondaryDialogueSessionView { int value; };
-struct GameplaySceneView { int value; };
 SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 TitleSceneView *g_TitleScene;
 GameplaySceneView *g_GameplayScene;
 ReplaySessionView *g_ReplaySession;
+AsciiSceneView *g_AsciiScene;
+ReplayRecordingWorkspacePrefixView *g_ReplayRecordingWorkspace;
 
 namespace
 {
@@ -152,7 +155,7 @@ void WrapperCleanup()
     g_EndingScene=oldEnding; g_ReplaySession=oldReplay; g_RuntimeSceneLoading=1;
     ReleaseRuntimeSceneOwners(); assert(!strcmp(events,"SstGgeRr") && !g_RuntimeSceneLoading);
     assert(g_SecondaryDialogueSession==replacementSession && !g_TitleScene);
-    assert(g_GameplayScene==lateGameplay && !g_ReplaySession && !g_EndingScene);
+    assert(!g_GameplayScene && !g_ReplaySession && !g_EndingScene);
     ResetEvents(0); delete replacementSession; delete oldTitle; delete oldGameplay; delete oldReplay; delete oldEnding;
     g_SecondaryDialogueSession=0; g_TitleScene=0; g_GameplayScene=0; g_ReplaySession=0; g_EndingScene=0;
     g_RuntimeSceneLoading=9; ReleaseRuntimeSceneOwners(); assert(!g_RuntimeSceneLoading && !eventCount);
@@ -237,8 +240,13 @@ void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *self)
     assert(mode==3 && self==session && !g_RuntimeSceneLoading); Event('S');
     g_SecondaryDialogueSession=replacementSession; g_TitleScene=lateTitle;
 }
-void __stdcall DestroyGameplayScene(GameplaySceneView *self)
-{ assert(mode==3 && self==lateGameplay); Event('G'); g_EndingScene=lateEnding; }
+int __cdecl SaveReplayRecording()
+{
+    if (mode==3) { assert(!g_GameplayScene); Event('G'); g_EndingScene=lateEnding; }
+    return -1; // Bounded recording boundary; no file I/O is performed.
+}
+int __stdcall InitializeGameplayScene(GameplaySceneView *)
+{ abort(); return -1; }
 int __stdcall ExecuteAnimationVm(AnimationVmView *)
 {
     abort();

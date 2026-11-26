@@ -94,8 +94,8 @@ The complete destructor performs these operations in order:
 replacement during destruction does not change the allocation it deletes.
 It skips a null global. The five-owner dispatcher now uses the same real C++
 destructor; the old free-function boundary and its test substitute are removed.
-Replay teardown is now actual C++ source; two other owned cleanup bodies remain
-unimplemented. See [replay lifetime](REPLAY_SESSION_LIFETIME.md).
+Replay teardown is now actual C++ source; only secondary-session cleanup remains unimplemented at that level; gameplay
+and ASCII cleanup are now exact source. See [replay lifetime](REPLAY_SESSION_LIFETIME.md).
 
 ## Verification and retained evidence
 

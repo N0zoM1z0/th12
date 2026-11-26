@@ -127,8 +127,8 @@ critical-section callbacks exercise manager snapshots, fresh later fields,
 independent lock-flag retests, conditional global clearing, all eight buffers,
 channels zero/seven, a surviving null-value node, preserved chunk count,
 placement-construction guards and automatic cursor-array unlinking. The title
-and dispatcher drivers also use actual replay destruction now. Only their two
-remaining unsourced owner boundaries and external APIs use fixtures.
+and dispatcher drivers also use actual replay destruction now. The dispatcher now also uses actual gameplay/ASCII lifetime. Secondary-session
+cleanup, startup/recording services and external APIs use explicit fixtures.
 
 Diagnostic address-anchor PEs are never executed. These source examples do
 not establish original/reconstructed game runtime equivalence. Full native

@@ -1,7 +1,7 @@
 address,origin,subsystem,disposition,confidence,evidence_id
-0x00401000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00401000,unknown,AsciiSceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
 0x00401090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00401220,unknown,AsciiSceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
 0x004014B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004014F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004015C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -13,7 +13,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004020A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004021A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004022A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00402320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00402320,unknown,AsciiSceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
 0x00402390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00402520,unknown,SceneAnimationFactory,indeterminate,unknown,th12-scene-animation-factory-origin-2026-11-26
@@ -461,10 +461,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042E820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0042E880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0042E8F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0042E950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0042E950,unknown,GameplaySceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
 0x0042EB10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0042EC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0042EDE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0042EC00,unknown,GameplaySceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
+0x0042EDE0,unknown,GameplaySceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
 0x0042EEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0042EF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0042EF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

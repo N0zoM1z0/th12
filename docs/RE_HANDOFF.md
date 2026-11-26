@@ -37,6 +37,20 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Gameplay task and ASCII lifetime](GAMEPLAY_SCENE_LIFETIME.md): six complete
+  owners now match cold with 1269 bytes and all 101 linked fields: ASCII
+  construction 401000/115, destruction 401220/475, size query 402320/6,
+  gameplay document release 42E950/91, destruction 42EC00/465 and factory
+  42EDE0/117. RTTI identifies AsciiInf : TaskInf. Separate embedded VMs at
+  ASCII14/4C8 and gameplay30 explain the final member frees; worker10 explains
+  gameplay's second Stop. Actual Stage array construction preserves the native
+  VM-constructor callback ABI under LTCG. Gameplay now has actual C++ deletion
+  in the five-owner dispatcher, leaving only secondary-session cleanup422290
+  unsourced at that level. Startup42EB10/238 and recording writer43D2E0/639
+  remain honest lower boundaries. Recording save status is ignored; cleanup
+  captures the workspace after save and clears its global after releasing that
+  captured allocation. Source/CRT drivers cover nested cleanup and replacement
+  timing. Current evidence is under `.analysis/gameplay-scene-lifetime/`.
 - [Replay session and input lifetime](REPLAY_SESSION_LIFETIME.md): channel cleanup
   43CCD0/93 and cursor construction 43CD40/51/destruction 43CD80/37 now match
   cold with all linked fields. Cursor owners fill reviewed inventory gaps.
@@ -58,7 +72,7 @@ recipes and recent frozen reports take precedence over older experiments.
   differences (EAX versus EDX exit-ID load/push); no exact credit. Native RTTI
   identifies `TitleInf`/`TaskInf` and `ThreadInf`, without establishing complete
   original declarations or authorship. The five-owner/outer producers now use
-  actual title teardown; two other cleanup bodies remain declared. All five
+  actual title teardown; one other cleanup body remains declared. All five
   affected earlier exact owners retain zero differences; both caller frontiers
   are unchanged. Three source/CRT drivers pass, including actual VM notification
   and second-worker-stop timing. Current evidence is under
@@ -72,7 +86,7 @@ recipes and recent frozen reports take precedence over older experiments.
   offsets. Its existing Stop remains exact after the header change. The
   five-owner dispatcher at 42F830 is complete source, but remains 139/141
   (native additionally saves/restores ECX). The title body is now complete as
-  described above, leaving two owned cleanup bodies unimplemented. All
+  described above, leaving one owned cleanup body unimplemented. All
   new/affected native owners have current cold reports, and
   three actual source/CRT drivers pass. Current evidence is under
   `.analysis/runtime-scene-owners/`.
@@ -85,7 +99,7 @@ recipes and recent frozen reports take precedence over older experiments.
   The complete source/CRT driver passes ordered cleanup, live replacements and
   null-resource cases with actual worker, pause/chain and VM bodies. The
   five-owner dispatcher and ending bodies are now actual source in this producer,
-  with two lower cleanup bodies still declared. Its first-field rejection is
+  with one top-level cleanup body still declared. Its first-field rejection is
   unchanged. Current outer diagnostics are under `.analysis/outer-runtime-shutdown/`
   and the latest complete owner inventory is in the scene-ownership reports.
 - [Runtime shutdown dependencies](RUNTIME_SHUTDOWN.md): worker stop 464C40/101
@@ -94,7 +108,7 @@ recipes and recent frozen reports take precedence over older experiments.
   failed-wait, replacement, late-lock-flag and depth-wrap cases. Outer cleanup
   42F650/431 now has reviewed boundaries (148 reachable instructions) and its
   caller explicitly supplies EBX=MainRuntime. The outer source is now complete
-  as described above; two of its five-owner cleanup bodies remain unsourced. Current
+  as described above; one of its five-owner cleanup bodies remains unsourced. Current
   lower-dependency evidence is under `.analysis/runtime-shutdown/`.
 - [Renderer world-buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md):
   complete initializer 45EB30/487 with 25 fields and independent helper
@@ -280,6 +294,15 @@ scripts/repo-python scripts/compare-linked-function.py --unit clear-replay-input
 scripts/repo-python scripts/compare-linked-function.py --unit construct-replay-frame-cursor
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-replay-frame-cursor
 scripts/repo-python scripts/test-replay-session-lifetime.py
+# Six exact gameplay/ASCII owners in two cold producer contexts.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-gameplay-scene --unit destroy-ascii-scene
+scripts/repo-python scripts/compare-linked-function.py --unit construct-ascii-scene
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-ascii-scene
+scripts/repo-python scripts/compare-linked-function.py --unit ascii-scene-allocation-size
+scripts/repo-python scripts/compare-linked-function.py --unit release-gameplay-documents
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-gameplay-scene
+scripts/repo-python scripts/compare-linked-function.py --unit create-gameplay-scene
+scripts/repo-python scripts/test-gameplay-scene-lifetime.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -298,8 +321,9 @@ without recompiling their producers.
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 3. Main runtime shutdown at 42F650 now has complete nonexact 431/431 source;
    recover its original TU/caller context for the first 12 bytes and reconstruct
-   the two still-unsourced cleanup bodies called by the now-sourced dispatcher
-   at 42F830. Its ECX save/restore also remains open. Replay destruction has
+   the remaining secondary-session cleanup body called by the now-sourced dispatcher
+   at 42F830. Gameplay startup238 and recording save639 remain lower boundaries;
+   preserve recording output and ignored failure status when reconstructing them. Its ECX save/restore also remains open. Replay destruction has
    complete 429/429 source with four operand differences; retain its native
    stack receiver and all 38 fields. A separately compiled normal-COFF cursor
    destructor TU is an untested alternative to the current `/EHs` candidate

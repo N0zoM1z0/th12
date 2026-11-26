@@ -33,7 +33,7 @@ clear those cells itself; cleanup functions can change later selections.
 | --- | --- | --- | --- |
 | `004B44E8` | Existing `g_SecondaryDialogueSession` | `00422290` | Declared boundary |
 | `004B4530` | `g_TitleScene` | `0043F4F0` | Complete nonexact source |
-| `004B44F8` | `g_GameplayScene` | `0042EC00` | Declared boundary |
+| `004B44F8` | `g_GameplayScene` | `0042EC00` | Complete exact source |
 | `004B43D8` | `g_EndingScene` | `00410EA0` | Complete source |
 | `004B4518` | `g_ReplaySession` | `0043B450` | Complete nonexact source |
 
@@ -41,11 +41,14 @@ The first cell keeps its earlier source identity; that query's name does not
 establish the full owner's nominal class. Title loading references `title.anm`
 and `title_v.anm`. The gameplay and replay labels describe provisional roles;
 none of these names claims recovered original identifiers or authorship. The
-two remaining declared cleanup boundaries consume one stack pointer and RET4.
-Their complete bodies remain open; ordinary `__stdcall` declarations reflect
-that observed contract. Replay teardown is now actual C++ source; see
+remaining declared secondary-session boundary consumes one stack pointer and
+RET4. Its complete body remains open; an ordinary `__stdcall` declaration
+reflects that observed contract. Gameplay and nested ASCII lifetime are now
+actual C++ source; see [gameplay lifetime](GAMEPLAY_SCENE_LIFETIME.md).
+Replay teardown is now actual C++ source; see
 [replay lifetime](REPLAY_SESSION_LIFETIME.md) for its conditional global clearing
-and cursor-array destruction. The ending destructor obtains its private EBX receiver
+and cursor-array destruction. The ending destructor obtains its private EBX
+receiver
 naturally from the actual source graph. The newly sourced nonvirtual title
 destructor also retains its native stack receiver/RET4 contract naturally; see
 [title lifetime](TITLE_SCENE_LIFETIME.md) for current codegen and RTTI evidence.
@@ -141,8 +144,9 @@ entry. The additional alias is not a second exact owner.
 
 `test-runtime-scene-owners.py` builds actual five-owner dispatch, both ending
 destructors, worker lifetime/Stop, chain removal, VM construction, document
-cleanup, replay lifetime and VM marking with the real VC9 i386 CRT. Two
-still-unsourced cleanup bodies and Win32/free boundaries are explicit fixtures. It exercises
+cleanup, replay lifetime and VM marking with the real VC9 i386 CRT. The
+remaining secondary-session cleanup, recording/startup and Win32/free boundaries
+are explicit fixtures. It exercises
 first-list precedence, missing/zero IDs, related marking without unlinking,
 renderer replacement while stopping, late chain/manager selection, lock flag
 changes, file replacement between Destroy and delete, renderer changes between

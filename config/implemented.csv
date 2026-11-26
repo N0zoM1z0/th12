@@ -412,3 +412,9 @@ DestroyReplaySession
 ClearReplayInputChannel
 ConstructReplayFrameCursor
 DestroyReplayFrameCursor
+ConstructAsciiScene
+DestroyAsciiScene
+AsciiSceneAllocationSize
+ReleaseGameplayDocuments
+DestroyGameplayScene
+CreateGameplayScene

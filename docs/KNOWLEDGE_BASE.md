@@ -1426,3 +1426,40 @@ actual worker/worker-lifetime support while using `/EHs` in the caller context
 restores 440 and its prior two operand differences. The three exact title
 owners remain exact. These are candidate compiler contexts, not original TU
 provenance or whole-product closure.
+
+## Gameplay cleanup reveals embedded VMs and AsciiInf
+
+See [GAMEPLAY_SCENE_LIFETIME.md](GAMEPLAY_SCENE_LIFETIME.md). Native RTTI names
+the 4B43B8 owner AsciiInf with a TaskInf base. Its 18FC4 extent contains separate
+VM members at14/4C8 and three chains at0C/10/18FC0. Final frees940/48C are VM
+member cleanup in reverse order. Construction clears the entire object after
+member construction, wiping vptr and VM defaults before publishing defaults.
+
+The provisional gameplay owner4B44F8 allocates4F8, with worker10 and VM30. Its
+4A8 free is automatic VM cleanup, followed by worker destruction and a second
+Stop. Body order is worker stop, update/draw removal, document slots5/6 then1,
+capture ASCII/clear gameplay/delete captured ASCII, fresh slot0, recording save,
+fresh recording-workspace capture and cleanup, then automatic members. Gameplay
+is cleared before nested cleanup and is not cleared again after later callbacks.
+ASCII is cleared before its automatic VM cleanup. Both timing points matter.
+
+Recording finalization43D2E0 actually compresses/packs and writes files; the
+caller ignores failure. Its639-byte body and startup42EB10/238 remain declared
+boundaries. The recording view only projects its two cleanup pointers, not the
+full allocation or format. Cleanup keeps its captured workspace even if freeing
+the first pointer changes the global, then clears that global unconditionally.
+
+All six complete ASCII/gameplay owners now match cold with exhaustive linked
+fields. Actual Stage array construction supplies the genuine VM-constructor
+callback use needed to preserve native ECX under LTCG; a direct-only context
+changed it to ESI, grew the gameplay factory to119 and changed same-size ASCII
+constructor code. No fake ABI is added. Actual source/CRT examples test nested
+cleanup, live replacements, ignored save errors and rearmed worker teardown.
+Whole-product/runtime closure and original per-TU profiles remain open.
+
+The dispatcher context also needs gameplay/ASCII support on `/EHs`; its `/EHsc`
+support variant changes replay's call to EAX and produces 140/141. The bounded
+`/EHs` variant restores native stack passing and 139/141, without fake ABI
+declarations. All eleven earlier affected exact owners stay zero-difference.
+Title/replay remain two/four operand differences; outer shutdown remains 431/431
+with its source-bound diagnostic confined to the first twelve bytes.

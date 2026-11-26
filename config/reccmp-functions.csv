@@ -413,3 +413,9 @@ DestroyReplaySession,0x0043B450,function
 ClearReplayInputChannel,0x0043CCD0,function
 ConstructReplayFrameCursor,0x0043CD40,function
 DestroyReplayFrameCursor,0x0043CD80,function
+ConstructAsciiScene,0x00401000,function
+DestroyAsciiScene,0x00401220,function
+AsciiSceneAllocationSize,0x00402320,function
+ReleaseGameplayDocuments,0x0042E950,function
+DestroyGameplayScene,0x0042EC00,function
+CreateGameplayScene,0x0042EDE0,function

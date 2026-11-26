@@ -1,4 +1,5 @@
 #include "RuntimeSceneOwners.hpp"
+#include "GameplaySceneLifetime.hpp"
 #include <new>
 
 void __cdecl ReleaseRuntimeSceneOwners()
@@ -9,7 +10,7 @@ void __cdecl ReleaseRuntimeSceneOwners()
     TitleSceneView *title = g_TitleScene;
     if (title) delete title;
     GameplaySceneView *gameplay = g_GameplayScene;
-    if (gameplay) { DestroyGameplayScene(gameplay); operator delete(gameplay); }
+    if (gameplay) delete gameplay;
     EndingSceneView *ending = g_EndingScene;
     if (ending) delete ending;
     ReplaySessionView *replay = g_ReplaySession;
