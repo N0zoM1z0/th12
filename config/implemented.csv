@@ -393,3 +393,5 @@ SceneRendererDrawLayer24Callback
 SceneRendererDrawLayer25Callback
 SceneRendererDrawLayer30Callback
 SceneRendererDrawLayer31Callback
+InitializeSceneRendererWorldBuffer
+ReleaseSceneRendererWorldBuffer

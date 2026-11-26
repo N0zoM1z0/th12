@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/world-vm-drawing'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SceneAnimationWorldState.cpp', 'src/SceneAnimationWorldDraw.cpp', 'src/SceneAnimationDrawWrappers.cpp', 'src/SceneAnimationVmDrawing.cpp', 'src/RuntimeFogEnable.cpp', 'src/RuntimeFog.cpp', 'src/AnimationDrawState.cpp', 'tests/world-vm-drawing.cpp']
+    sources = ['src/SceneAnimationWorldState.cpp', 'src/SceneAnimationWorldDraw.cpp', 'src/SceneRendererWorldBuffer.cpp', 'src/SceneAnimationDrawWrappers.cpp', 'src/SceneAnimationVmDrawing.cpp', 'src/RuntimeFogEnable.cpp', 'src/RuntimeFog.cpp', 'src/AnimationDrawState.cpp', 'tests/world-vm-drawing.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

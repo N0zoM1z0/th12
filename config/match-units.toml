@@ -8970,3 +8970,59 @@ linkages = [
   { offset = 96, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
   { offset = 123, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
 ]
+
+[units.initialize-scene-renderer-world-buffer]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererWorldBuffer.cpp"
+inputs = ["src/SceneRendererWorldBuffer.hpp"]
+support_sources = ["probes/scene-renderer-world-buffer-context.cpp"]
+output_dir = "build/match-linked/SceneRendererWorldBuffer"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererWorldBufferProbe@4"
+functions = ["InitializeSceneRendererWorldBuffer"]
+symbol = "?InitializeSceneRendererWorldBuffer@@YAXXZ"
+target_address = 0x0045EB30
+size = 487
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 8, type = "DIR32", symbol = "__real@c3000000", target = 0x004A3DBC, addend = 0 },
+  { offset = 28, type = "DIR32", symbol = "__real@43000000", target = 0x004A3DB8, addend = 0 },
+  { offset = 175, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 0 },
+  { offset = 184, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 4 },
+  { offset = 193, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 8 },
+  { offset = 205, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 24 },
+  { offset = 217, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 28 },
+  { offset = 229, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 32 },
+  { offset = 241, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 48 },
+  { offset = 253, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 52 },
+  { offset = 265, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 56 },
+  { offset = 277, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 72 },
+  { offset = 289, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 76 },
+  { offset = 301, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 307, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 80 },
+  { offset = 319, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 16 },
+  { offset = 332, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 20 },
+  { offset = 344, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 40 },
+  { offset = 356, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 44 },
+  { offset = 368, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 64 },
+  { offset = 380, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 68 },
+  { offset = 392, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 88 },
+  { offset = 404, type = "DIR32", symbol = "?g_WorldQuadTemplate@@3PAUSceneWorldQuadTemplateVertex@@A", target = 0x004D4858, addend = 92 },
+  { offset = 460, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+]
+
+[units.release-scene-renderer-world-buffer]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererWorldBuffer.cpp"
+inputs = ["src/SceneRendererWorldBuffer.hpp"]
+support_sources = ["probes/scene-renderer-world-buffer-context.cpp"]
+output_dir = "build/match-linked/SceneRendererWorldBuffer"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererWorldBufferProbe@4"
+functions = ["ReleaseSceneRendererWorldBuffer"]
+symbol = "?ReleaseSceneRendererWorldBuffer@@YAXXZ"
+target_address = 0x00431910
+size = 37
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+]

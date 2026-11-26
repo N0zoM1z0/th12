@@ -83,6 +83,15 @@ operation cache at `4B5647` belongs to the live global renderer; its final write
 reloads that global after D3D calls. Submission is a two-primitive triangle
 strip starting at vertex zero. Successful drawing returns zero.
 
+The buffer's actual initializer at 45EB30/487 and independent release helper
+at 431910/37 now have cold exact source; see
+[SCENE_RENDERER_WORLD_BUFFER.md](SCENE_RENDERER_WORLD_BUFFER.md). The initializer
+uploads an 80-byte, four-vertex XYZ/UV quad spanning -128 to 128, using the same
+20-byte stride and FVF 102. Its separate 24-byte global template is not the
+uploaded format. The world driver now exercises the actual initializer and
+release protocol, including drawing with the created buffer. Wider resource
+shutdown and original-game runtime equivalence remain open.
+
 ## Wrappers and verification
 
 Both adaptive wrappers always call the rotated quad builder and submit flags

@@ -904,6 +904,34 @@ renderer and device changes across layer-31 restoration. Original D3DX numerics,
 game runtime equivalence and product closure remain open.
 
 
+## Renderer world-quad upload and release
+
+See [SCENE_RENDERER_WORLD_BUFFER.md](SCENE_RENDERER_WORLD_BUFFER.md). Complete
+45EB30/487 source now matches cold with all 25 linked fields. It writes four
+20-byte XYZ/UV records at renderer 4B5650, spanning -128 to 128 with Z zero and
+ordinary strip UVs. CreateVertexBuffer requests 80 bytes, usage zero, FVF 102,
+MANAGED pool and no shared handle. The existing world geometry mode 2 consumes
+the resulting slot at 4B564C with stride 20. Global 4D4858 instead holds four
+24-byte position/opaque-word/UV records; its +C word is untouched.
+
+The renderer and initial device are captured before device calls, while the
+buffer field is reloaded for Lock, Unlock and stream binding. The final device
+is also reloaded. Global template publication precedes CreateVertexBuffer;
+the upload reads renderer data after Lock. Preserve those distinct times and
+the unchecked HRESULT behavior. An overwritten old buffer is not released here.
+
+The independently reviewed release helper at 431910/37 matches cold with one
+field. It releases a nonnull buffer and then clears the captured receiver's
+slot, even if a callback replaces the global renderer or original slot. Its
+entry has no known static references; indirect reachability remains unknown.
+The outer cleanup candidate at 42F650 contains an inlined equivalent protocol at
+42F6A9..42F6C7, outside the renderer destructor. That larger 431-byte candidate
+is still unsourced and its extent remains provisional. Real-CRT/device fixtures
+cover both resource owners and actual
+world drawing with the uploaded buffer, including valid-output E_FAIL calls,
+late mutations and null/replacement release cases. GPU behavior, failed-output
+safety, complete shutdown and original-game runtime equivalence remain open.
+
 ## Stage resource lifecycle
 
 See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md) for the independently reviewed

@@ -500,6 +500,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004317D0,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00431800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004318F0,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
+0x00431910,unknown,SceneRendererWorldBuffer,indeterminate,unknown,th12-renderer-world-buffer-release-origin-2026-11-26
 0x004319E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004319F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00431B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -880,7 +881,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045DF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045DFA0,unknown,SceneRendererConstruction,indeterminate,unknown,th12-scene-renderer-construction-origin-2026-11-26
 0x0045EA40,unknown,SceneRendererConstruction,indeterminate,unknown,th12-scene-renderer-destruction-origin-2026-11-26
-0x0045EB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045EB30,unknown,SceneRendererWorldBuffer,indeterminate,unknown,th12-renderer-world-buffer-origin-2026-11-26
 0x0045ED50,unknown,AnimationPixels,indeterminate,unknown,th12-animation-pixels-origin-2026-11-25
 0x0045ED70,unknown,AnimationPixels,indeterminate,unknown,th12-animation-pixels-origin-2026-11-25
 0x0045EDA0,unknown,AnimationPixels,indeterminate,unknown,th12-animation-pixels-origin-2026-11-25

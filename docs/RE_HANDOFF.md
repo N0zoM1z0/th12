@@ -37,6 +37,15 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Renderer world-buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md):
+  complete initializer 45EB30/487 with 25 fields and independent helper
+  431910/37 with one field now match cold with zero differences. Actual world
+  drawing consumes the uploaded 80-byte XYZ/UV quad. The extended world driver
+  passes buffer/device/global replacement, early-template/late-upload and
+  release cases. The standalone release helper has no known entry reference;
+  the outer cleanup candidate inlines its protocol at 42F6A9..42F6C7. That larger
+  candidate remains unsourced with provisional boundaries. Current reports are
+  under `.analysis/renderer-quad-buffer/`.
 - [Registered renderer draw callbacks](SCENE_RENDERER_CALLBACKS.md): all 28
   complete owners are now exact, covering 859 bytes and 72 linked fields.
   All layer forwards, camera/fog/depth boundaries and the full layer-31 tail
@@ -171,6 +180,11 @@ scripts/repo-python scripts/compare-linked-function.py --unit destroy-scene-rend
 scripts/repo-python scripts/build-match-unit.py --unit scene-renderer-draw-layer-0-callback
 scripts/repo-python scripts/compare-linked-function.py --unit scene-renderer-draw-layer-0-callback
 scripts/repo-python scripts/test-scene-renderer-callbacks.py
+# Both resource owners share one producer and are currently exact.
+scripts/repo-python scripts/build-match-unit.py --unit initialize-scene-renderer-world-buffer --unit release-scene-renderer-world-buffer
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-scene-renderer-world-buffer
+scripts/repo-python scripts/compare-linked-function.py --unit release-scene-renderer-world-buffer
+scripts/repo-python scripts/test-world-vm-drawing.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -187,8 +201,10 @@ without recompiling their producers.
    at 431580 is now sourced; its remaining difference is factory parameter
    placement. Its production reachability is unknown. Constructor/row and
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
-3. Wider renderer resource/chain shutdown and the destructor's original
-   receiver/TU context. The 28 registered draw callbacks through 460FD4,
+3. Wider resource/chain cleanup candidate at 42F650 (provisional 431 bytes),
+   which releases the world buffer at 42F6A9, plus the destructor's original
+   receiver/TU context. The
+   world-buffer initializer/release helper and 28 draw callbacks through 460FD4,
    construction at 45DFA0/2676 and primary callback 460C30/10 are exact;
    destructor source at 45EA40 is 227/229. Complete renderer/VM ownership and
    native product linkage are still required.

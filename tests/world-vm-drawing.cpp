@@ -1,4 +1,5 @@
 #include "SceneAnimationWorld.hpp"
+#include "SceneRendererWorldBuffer.hpp"
 #include <assert.h>
 #include <math.h>
 #include <stdlib.h>
@@ -8,11 +9,15 @@ struct WorldTestRuntime {MainRuntimeView runtime;unsigned char tail[sizeof(Stage
 WorldTestRuntime g_WorldTestRuntime;
 #pragma comment(linker,"/alternatename:?g_MainRuntime@@3UMainRuntimeView@@A=?g_WorldTestRuntime@@3UWorldTestRuntime@@A")
 RenderBatchView *g_RenderBatch;RenderVertex g_AnimationQuad[4];
+SceneWorldQuadTemplateVertex g_WorldQuadTemplate[4];
 namespace
 {
 RenderBatchView *a,*b;SceneAnimationVmView *vm;
 AnimationSpriteView sprite;AnimationDocumentTextureView texture;
-void *methods[119];struct Device {void **methods;} device;
+void *methods[119];struct Device {void **methods;} device,replacementDevice;
+void *bufferMethods[14];struct Buffer {void **methods;int id;} buffers[4];
+struct Upload {unsigned int prefix[2];SceneWorldQuadVertex quad[4];unsigned int suffix[2];} upload;
+bool bufferMutation,bufferFailure;int oldReleases;
 struct Event {char kind;const void *receiver;unsigned int key,value;};Event events[128];int count;
 D3DMATRIX submittedWorld,submittedTexture;int worldCalls,textureCalls,rotationCalls,multiplyCalls,buildCalls,submitCalls,billboardResult,projectedResult;
 int flushAction;bool mutateZ,flipGlobal,expectFog;unsigned char submitFlags;float lastRhw;
@@ -34,6 +39,7 @@ void Reset()
     World().textureFactor=vm->color;World().worldVertices=reinterpret_cast<IDirect3DVertexBuffer9 *>(0x5678);
     count=worldCalls=textureCalls=rotationCalls=multiplyCalls=buildCalls=submitCalls=flushAction=0;
     mutateZ=flipGlobal=expectFog=false;billboardResult=projectedResult=0;
+    bufferMutation=bufferFailure=false;oldReleases=0;
 }
 HRESULT WINAPI SetState(IDirect3DDevice9 *,D3DRENDERSTATETYPE key,DWORD value)
 {
@@ -51,8 +57,52 @@ HRESULT WINAPI Transform(IDirect3DDevice9 *,D3DTRANSFORMSTATETYPE kind,const D3D
 }
 HRESULT WINAPI Texture(IDirect3DDevice9 *,DWORD stage,IDirect3DBaseTexture9 *value)
 {assert(!stage && value==texture.texture);Log('T');return S_OK;}
-HRESULT WINAPI Stream(IDirect3DDevice9 *,UINT stream,IDirect3DVertexBuffer9 *buffer,UINT offset,UINT stride)
-{assert(!stream && !offset && stride==20 && buffer==World().worldVertices);Log('B');return S_OK;}
+HRESULT WINAPI Stream(IDirect3DDevice9 *self,UINT stream,IDirect3DVertexBuffer9 *buffer,UINT offset,UINT stride)
+{assert(!stream && !offset && stride==20 && buffer==World().worldVertices);Log('B',self);return bufferFailure?E_FAIL:S_OK;}
+SceneWorldQuadBufferView &QuadBuffer(){return *reinterpret_cast<SceneWorldQuadBufferView *>(a);}
+HRESULT WINAPI CreateBuffer(IDirect3DDevice9 *self,UINT bytes,DWORD usage,DWORD fvf,D3DPOOL pool,
+    IDirect3DVertexBuffer9 **output,HANDLE *shared)
+{
+    assert(self==reinterpret_cast<IDirect3DDevice9 *>(&device) && bytes==80 && !usage && fvf==0x102);
+    assert(pool==D3DPOOL_MANAGED && !shared && output==&QuadBuffer().worldVertices);
+    assert(*output==reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers));
+    Log('C',self);*output=reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+1);
+    if(bufferMutation)
+    {
+        g_RenderBatch=b;g_MainRuntime.d3dDevice=&replacementDevice;
+        QuadBuffer().quad[0].position.x=900;QuadBuffer().quad[2].u=0.25f;
+    }
+    return bufferFailure?E_FAIL:S_OK;
+}
+HRESULT WINAPI LockBuffer(IDirect3DVertexBuffer9 *self,UINT offset,UINT bytes,void **data,DWORD flags)
+{
+    assert(self==reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+1) && !offset && !bytes && !flags);
+    Log('K',self);*data=upload.quad;
+    if(bufferMutation)
+    {
+        QuadBuffer().worldVertices=reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+2);
+        QuadBuffer().quad[1].v=0.75f;
+    }
+    return bufferFailure?E_FAIL:S_OK;
+}
+HRESULT WINAPI UnlockBuffer(IDirect3DVertexBuffer9 *self)
+{
+    assert(self==reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+(bufferMutation?2:1)));
+    Log('Q',self);assert(memcmp(upload.quad,QuadBuffer().quad,sizeof(upload.quad))==0);
+    if(bufferMutation)QuadBuffer().worldVertices=reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+3);
+    return bufferFailure?E_FAIL:S_OK;
+}
+ULONG WINAPI ReleaseBuffer(IDirect3DVertexBuffer9 *self)
+{
+    assert(self==reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+(bufferMutation?3:1)));
+    Log('R',self);++oldReleases;
+    if(bufferMutation)
+    {
+        g_RenderBatch=b;QuadBuffer().worldVertices=reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+2);
+        reinterpret_cast<SceneWorldQuadBufferView *>(b)->worldVertices=reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+1);
+    }
+    return 42; // The release owner ignores the reference-count result.
+}
 HRESULT WINAPI Fvf(IDirect3DDevice9 *,DWORD value){assert(value==0x102);Log('V');return S_OK;}
 HRESULT WINAPI Stage(IDirect3DDevice9 *,DWORD stage,D3DTEXTURESTAGESTATETYPE key,DWORD value)
 {assert(!stage);Log('G',0,key,value);if(flipGlobal && key==D3DTSS_ALPHAOP)g_RenderBatch=a;return S_OK;}
@@ -123,6 +173,46 @@ void Wrappers()
     projectedResult=9;assert(DrawProjectedAnimationVm(a,reinterpret_cast<AnimationVmView *>(vm))==77 && submitCalls==4 && lastRhw==0.25f);
     for(int i=0;i<4;++i)assert(g_AnimationQuad[i].rhw==1 && g_AnimationQuad[i].color==static_cast<unsigned int>(10+i));
 }
+void WorldBufferExamples(bool mutate)
+{
+    Reset();g_RenderBatch=a;bufferMutation=bufferFailure=mutate;
+    World().worldVertices=reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers);
+    memset(&upload,0xa5,sizeof(upload));memset(g_WorldQuadTemplate,0xa5,sizeof(g_WorldQuadTemplate));
+    InitializeSceneRendererWorldBuffer();
+    assert(count==4 && events[0].kind=='C' && events[1].kind=='K' && events[2].kind=='Q' && events[3].kind=='B');
+    assert(!oldReleases && events[3].receiver==(mutate?&replacementDevice:&device));
+    assert(World().worldVertices==reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+(mutate?3:1)));
+    for(int i=0;i<4;++i)
+    {
+        float x=(i&1)?128.0f:-128.0f,y=(i&2)?128.0f:-128.0f;
+        const SceneWorldQuadTemplateVertex &t=g_WorldQuadTemplate[i];
+        assert(t.position.x==x && t.position.y==y && t.position.z==0 && t.u==static_cast<float>(i&1) && t.v==static_cast<float>(i>>1));
+        assert(t.unknown00c==0xa5a5a5a5u);
+    }
+    assert(upload.prefix[0]==0xa5a5a5a5u && upload.prefix[1]==0xa5a5a5a5u);
+    assert(upload.suffix[0]==0xa5a5a5a5u && upload.suffix[1]==0xa5a5a5a5u);
+    if(mutate)
+    {
+        assert(g_RenderBatch==b && upload.quad[0].position.x==900 && upload.quad[2].u==0.25f && upload.quad[1].v==0.75f);
+        assert(g_WorldQuadTemplate[0].position.x==-128 && g_WorldQuadTemplate[2].u==0 && g_WorldQuadTemplate[1].v==0);
+    }
+    else
+    {
+        // The maintained world-drawing owner consumes the newly uploaded buffer.
+        count=0;assert(DrawWorldAnimationVm(a,reinterpret_cast<AnimationVmView *>(vm))==0 && State().geometry==2);
+        int stream=-1,draw=-1;for(int i=0;i<count;++i){if(events[i].kind=='B')stream=i;if(events[i].kind=='D')draw=i;}
+        assert(stream>=0 && draw>stream);
+    }
+    g_RenderBatch=a;count=0;ReleaseSceneRendererWorldBuffer();
+    assert(count==1 && events[0].kind=='R' && oldReleases==1 && !World().worldVertices);
+    if(mutate)
+    {
+        assert(g_RenderBatch==b);
+        assert(reinterpret_cast<SceneWorldQuadBufferView *>(b)->worldVertices==reinterpret_cast<IDirect3DVertexBuffer9 *>(buffers+1));
+    }
+    else assert(g_RenderBatch==a);
+    g_RenderBatch=a;ReleaseSceneRendererWorldBuffer();assert(count==1 && oldReleases==1);
+}
 }
 // Explicit batch/D3D/D3DX and geometry/submission services. Matrix fixtures use
 // axis markers to verify the call protocol, not the original D3DX numerics.
@@ -157,7 +247,10 @@ int __stdcall DrawScenePrimitive16(RenderBatchView *,float,float,float,float,int
 int main()
 {
     a=static_cast<RenderBatchView *>(calloc(1,sizeof(AnimationDrawRendererView)));b=static_cast<RenderBatchView *>(calloc(1,sizeof(AnimationDrawRendererView)));vm=static_cast<SceneAnimationVmView *>(calloc(1,sizeof(*vm)));assert(a && b && vm);
-    device.methods=methods;methods[57]=reinterpret_cast<void *>(SetState);methods[69]=reinterpret_cast<void *>(Sampler);methods[44]=reinterpret_cast<void *>(Transform);methods[65]=reinterpret_cast<void *>(Texture);
+    device.methods=replacementDevice.methods=methods;methods[57]=reinterpret_cast<void *>(SetState);methods[69]=reinterpret_cast<void *>(Sampler);methods[44]=reinterpret_cast<void *>(Transform);methods[65]=reinterpret_cast<void *>(Texture);
     methods[100]=reinterpret_cast<void *>(Stream);methods[89]=reinterpret_cast<void *>(Fvf);methods[67]=reinterpret_cast<void *>(Stage);methods[81]=reinterpret_cast<void *>(Draw);
-    StateExamples();MatrixExamples();TextureExamples();Wrappers();free(vm);free(a);free(b);return 0;
+    methods[26]=reinterpret_cast<void *>(CreateBuffer);bufferMethods[2]=reinterpret_cast<void *>(ReleaseBuffer);
+    bufferMethods[11]=reinterpret_cast<void *>(LockBuffer);bufferMethods[12]=reinterpret_cast<void *>(UnlockBuffer);
+    for(int i=0;i<4;++i){buffers[i].methods=bufferMethods;buffers[i].id=i;}
+    StateExamples();MatrixExamples();TextureExamples();Wrappers();WorldBufferExamples(false);WorldBufferExamples(true);free(vm);free(a);free(b);return 0;
 }

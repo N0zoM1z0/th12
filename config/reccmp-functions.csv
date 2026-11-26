@@ -95,6 +95,7 @@ CreateAlternateStageMeshRow,0x00431580,function
 ReleaseRuntimeSurfaces,0x00431700,function
 CameraTangent,0x004317D0,function
 ReleaseDirectInput8,0x004318F0,function
+ReleaseSceneRendererWorldBuffer,0x00431910,function
 InsertPauseContinueScore,0x00431B90,function
 IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
@@ -220,6 +221,7 @@ GetSceneAnimationPosition,0x0045D8C0,function
 FloorAnimationCoordinate,0x0045D970,function
 ConstructSceneRenderer,0x0045DFA0,function
 DestroySceneRenderer,0x0045EA40,function
+InitializeSceneRendererWorldBuffer,0x0045EB30,function
 AccumulateAnimationArgbPixel,0x0045ED50,function
 AccumulateAnimationA1Pixel,0x0045ED70,function
 AccumulateAnimationA4Pixel,0x0045EDA0,function
