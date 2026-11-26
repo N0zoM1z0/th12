@@ -441,3 +441,11 @@ DestroySessionReferences
 ReleaseSessionReferences
 LoadSessionHostState
 TraceSessionHostState
+ConstructSessionActorFileRecord
+DestroySessionActorFileRecord
+InitializeSessionActorFiles
+ResetSessionActorFiles
+DestroySessionActorFiles
+CreateSessionActorFiles
+ReleaseSessionActorFiles
+ConstructSessionActorFiles

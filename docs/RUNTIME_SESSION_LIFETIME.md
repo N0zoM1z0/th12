@@ -9,6 +9,12 @@ name `SecondaryDialogueSessionView` is provisional: the reviewed factory at
 The earlier flag query through `self+8` follows the update chain, not a proven
 separate dialogue-state object. Nominal identity and origin remain unknown.
 
+The subsequent [actor-file checkpoint](SESSION_ACTOR_FILES.md) replaces4096D0
+with its actual owner and2001 automatic VM-bearing record lifetimes, plus
+startup/reset/factory/release sources. The session calls that real C++ destructor
+and frees its captured allocation. The remaining lower-boundary table is
+historical for this entry as well as the other later checkpoints.
+
 The later [child-lifetime reconstruction](SESSION_CHILD_LIFETIMES.md) implements
 distortion cleanup, the25-replay owner and retention preparation. Their earlier
 boundary table below is historical for those three entries; nine other service

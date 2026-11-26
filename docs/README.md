@@ -38,6 +38,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Session child owners, replay slots and retention](SESSION_CHILD_LIFETIMES.md)
 - [Session host and actor-references lifetime](SESSION_HOST_LIFETIMES.md)
 - [Session host state loading and cache consumption](SESSION_HOST_STATE.md)
+- [Session actor-file records and projectile asset lifetime](SESSION_ACTOR_FILES.md)
 - [Secondary master ownership and teardown](MASTER_LIFETIME.md)
 - [Secondary master scheduling and physical accessors](MASTER_SCHEDULING.md)
 - [Secondary script manager lifetime and default virtual methods](MANAGER_LIFETIME.md)

@@ -100,13 +100,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x00409310,0x0040934E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00409350,0x004093F1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00409400,0x00409420,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004094B0,0x004094EA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004094F0,0x00409511,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00409530,0x00409627,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00409630,0x0040966D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004096D0,0x004097EE,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004097F0,0x004098B6,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004098E0,0x004098FB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00409470,0x004094A5,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Explicit 54-byte constructor owner absent from initial inventory; all 15 instructions reachable; RET, CC neighbors and zero external interior entries independently reviewed read-only. docs/SESSION_ACTOR_FILES.md."
+0x004094B0,0x004094EA,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Complete 59-byte owner; 17 reachable instructions; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_ACTOR_FILES.md."
+0x004094F0,0x00409511,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Complete 34-byte owner; 11 reachable instructions; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_ACTOR_FILES.md."
+0x00409530,0x00409627,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Complete 248-byte owner; 81 reachable instructions; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_ACTOR_FILES.md."
+0x00409630,0x0040966D,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Complete 62-byte owner; 18 reachable instructions; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_ACTOR_FILES.md."
+0x004096D0,0x004097EE,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Complete 287-byte owner; 70 reachable instructions; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_ACTOR_FILES.md."
+0x004097F0,0x004098B6,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Complete 199-byte owner; 63 reachable instructions; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_ACTOR_FILES.md."
+0x004098E0,0x004098FB,reviewed,high,th12-session-actor-files-boundary-2026-11-26,"Complete 28-byte owner; 11 reachable instructions; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_ACTOR_FILES.md."
 0x00409900,0x00409966,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00409970,0x004099D6,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004099E0,0x0040A011,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

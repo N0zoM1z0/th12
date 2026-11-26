@@ -37,6 +37,32 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Session actor-file ownership](SESSION_ACTOR_FILES.md): actual cleanup4096D0
+  replaces another lower session boundary, with construction/startup/reset/
+  factory/global release and real2001-record member lifetimes. Factory proves
+  4DEBE0h, record stride9F8 and VM offset8; generated storage480 belongs to that
+  VM. Thirteen timer partitions put flag710 first, correcting an initial tween
+  layout that wrote728. Startup loads slot6 `bullet.anm`, sets final-record
+  word532 to5 and registers update21/draw31. Both constructor and reset perform
+  native raw clears; cleanup clears the global before reverse array destruction.
+  Parent constructor54 was missing from initial inventory and is now independently
+  reviewed with complete cold matching. It, record destructor34, reset62, parent
+  destructor287 and release28 match with465 bytes/all39 fields. Record ctor61/59,
+  startup253/248 and factory152/199 remain complete frontiers. The factory
+  outlines construction where native inlines it; original TU/inline context is
+  a concrete next lead. Both dedicated and actual-session CRT drivers pass,
+  including all2001 reverse frees, pointer/global publication and chain mutation.
+  Current evidence is `.analysis/session-actor-files/`. Original nominal types,
+  callback bodies, six lower cleanup services and native product closure remain
+  open; older independent exact contexts retain their controlled boundaries.
+  Affected integrated owners remain1139/1135,138/141 and439/431 after cold
+  rebuilds with the real actor-file destructor, with all116/16/35 candidate
+  fields source-bound. They receive no exact credit.
+  Independent continue26 and sound-stop77 stay exact after their affected cold
+  rebuild; overlay stays83/88. Both real-CRT drivers, lightweight CI, progress
+  and diff checks pass. Every configured receipt is current, with none missing
+  or stale. Current families and compact findings are retained; superseded
+  CRT outputs are pruned, with no obsolete support objects remaining.
 - [Host state loading](SESSION_HOST_STATE.md): complete loader41D3B0/334 now
   has source, including slot27 acquisition, cache4CE8A0 consumption, shared
   filename workspace and actual resource-loader binding. Both failure paths
@@ -432,6 +458,17 @@ scripts/repo-python scripts/build-match-unit.py --unit load-session-host-state -
 scripts/repo-python scripts/compare-linked-function.py --unit load-session-host-state
 scripts/repo-python scripts/compare-coff-function.py --unit trace-session-host-state
 scripts/repo-python scripts/test-session-host-state.py
+# Five exact actor-file owners; constructor/startup/factory frontiers stay open.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-session-actor-files
+scripts/repo-python scripts/compare-linked-function.py --unit construct-session-actor-files
+scripts/repo-python scripts/compare-linked-function.py --unit construct-session-actor-file-record
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-actor-file-record
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-actor-files
+scripts/repo-python scripts/compare-linked-function.py --unit reset-session-actor-files
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-actor-files
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-actor-files
+scripts/repo-python scripts/compare-linked-function.py --unit release-session-actor-files
+scripts/repo-python scripts/test-session-actor-files.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -453,13 +490,15 @@ without recompiling their producers.
    exact-owner contexts. Session currently1139/1135; distortion215 and eight-ID
    child101 retain full codegen frontiers. The replay owner216 is exact in its
    controlled context but becomes stack-passed in the larger session graph.
-   Reconstruct the remaining seven lower services, including actor
-   files4096D0/287, retained pool425A00/270 and the
+   Reconstruct the remaining six lower services, including retained pool425A00/270 and the
    remaining named cells in the focused session document. Host precleanup468,
    destructor742 and references415 now have complete source; resolve their
    register/slot/EH frontiers from genuine TU/caller evidence. Loader41D3B0/334
    now has complete source; its genuine compiler context and the original
-   references constructor/startup remain open. Callbacks40E040/40E050
+   references constructor/startup remain open. Actor-file ownership now has exact
+   constructor/reset/destructors/release; its factory outlines the constructor
+   where native inlines it. Recover genuine inline/TU context rather than tuning
+   size. Callbacks40E040/40E050
    and432700/432710 are genuine fastcall entries with unreconstructed bodies. All five top-level
    dispatcher owners now have source. Gameplay startup238 and recording save639 remain lower boundaries;
    preserve recording output and ignored failure status when reconstructing them. Its ECX save/restore also remains open. Replay destruction has

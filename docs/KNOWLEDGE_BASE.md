@@ -1583,3 +1583,31 @@ an independent field projection; it adds no invented constructor or resource
 cleanup. Original table/selection identities and whole native product linkage
 remain open. The real-CRT driver uses bounded acquisition/load/log fixtures and
 actual loader/trace; these examples are separate from original-game equivalence.
+
+## Actor-file records and projectile asset lifetime
+
+See [session actor files](SESSION_ACTOR_FILES.md). Factory4097F0 proves4DEBE0h;
+records64..4DEBDB are exactly2001 elements of9F8h. Each contains a real VM at8,
+so destructor4094F0's generated-storage pointer480 is the VM's own478 field.
+Construction clears timer flags at4F4/508, thirteen710+34*i fields and9E8.
+Those thirteen partitions have their timer first; using an existing tween type
+would incorrectly move the flag to728. Complete comparison caught that error.
+Parent construction builds the array, then raw-clears the full allocation and
+publishes4B43C8, overwriting VM sprite defaults and timer initialization state.
+
+Startup loads slot6 `bullet.anm`, points10 at the first record, sets the final
+record's word532 to5 and registers update21/draw31. Reset marks the file's VMs,
+raw-clears all2001 records without destructor calls and restores that pointer/word.
+Cleanup4096D0 captures a fresh manager for each chain, independently reloads lock
+flags, then reads renderer/file after chain removal. It clears the singleton
+before automatic reverse destruction. Late member-buffer and singleton
+publication follow actual C++ lifetime order; global release frees its captured
+owner and preserves a replacement. Slot6 document release is a separate owner.
+The asset identifies projectile use; original class names and usable capacity
+remain unproven. Source examples, independent exact codegen and whole product
+closure remain separate.
+
+The bounded retained-pool follow-up425A00/270 proves2664 records at14 of stride
+9D8: their666FC0-byte product equals the existing retention clear. Child cleanup
+425900/63 frees92C then478, consistent with VMs4B4/0; the parent clears4B44F0
+before reverse array destruction. These remain unsourced next-owner findings.

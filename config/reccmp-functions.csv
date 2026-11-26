@@ -442,3 +442,11 @@ DestroySessionReferences,0x00436270,function
 ReleaseSessionReferences,0x004364D0,function
 LoadSessionHostState,0x0041D3B0,function
 TraceSessionHostState,0x00421980,function
+ConstructSessionActorFileRecord,0x004094B0,function
+DestroySessionActorFileRecord,0x004094F0,function
+InitializeSessionActorFiles,0x00409530,function
+ResetSessionActorFiles,0x00409630,function
+DestroySessionActorFiles,0x004096D0,function
+CreateSessionActorFiles,0x004097F0,function
+ReleaseSessionActorFiles,0x004098E0,function
+ConstructSessionActorFiles,0x00409470,function

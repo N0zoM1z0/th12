@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run actual session cleanup/helpers with the VC9 i386 CRT.
 
-Actual host/references, distortion/replay owners and retention join the session, Stage, replay,
+Actual actor-file, host/references, distortion/replay owners and retention join the session, Stage, replay,
 master, VM, document and chain sources. The free boundary is a fixture.
 Unreconstructed child services, overlay allocation, recording I/O and audio
 queue submission use explicit bounded fixtures. No anchor PE is executed.
@@ -16,7 +16,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/runtime-session-lifetime'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SessionHostLifetime.cpp', 'src/SessionReferencesLifetime.cpp', 'src/SessionDistortionGateLifetime.cpp', 'src/SessionReplayOwnerLifetime.cpp', 'src/SessionRetention.cpp', 'src/ChainRegistration.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/RuntimeSessionLifetime.cpp', 'src/RuntimeSessionHelpers.cpp', 'src/ReplaySessionLifetime.cpp', 'src/ReplayInputLifetime.cpp', 'src/StageSceneStorage.cpp', 'src/StageSceneLifecycle.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/SecondaryMasterDestruction.cpp', 'src/SecondaryMasterPrecleanup.cpp', 'src/SecondaryProgram.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/runtime-session-lifetime.cpp']
+    sources = ['src/SessionActorFilesLifetime.cpp', 'src/SessionHostLifetime.cpp', 'src/SessionReferencesLifetime.cpp', 'src/SessionDistortionGateLifetime.cpp', 'src/SessionReplayOwnerLifetime.cpp', 'src/SessionRetention.cpp', 'src/ChainRegistration.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/RuntimeSessionLifetime.cpp', 'src/RuntimeSessionHelpers.cpp', 'src/ReplaySessionLifetime.cpp', 'src/ReplayInputLifetime.cpp', 'src/StageSceneStorage.cpp', 'src/StageSceneLifecycle.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/SecondaryMasterDestruction.cpp', 'src/SecondaryMasterPrecleanup.cpp', 'src/SecondaryProgram.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/runtime-session-lifetime.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
