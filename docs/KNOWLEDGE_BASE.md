@@ -1505,3 +1505,34 @@ outer439/431 remain unaccepted. Both CRT drivers pass, and the final receipt
 audit finds no missing or stale configured family. The integrated ending413
 experiment and its receipt remain as compact context-sensitivity evidence;
 current controlled ending405/child178 are cold zero-difference owners.
+
+## Session child ownership, registration and retention
+
+See [session child lifetimes](SESSION_CHILD_LIFETIMES.md). Actual distortion
+cleanup40D9C0, replay owner cleanup431ED0 and retention preparation41DBC0 now
+replace lower boundaries of session422290 in integrated caller recipes.
+Factories40DAA0/431FB0 allocate C0/2E0, publish globals after whole-object clears
+and preserve captured allocations across startup/failure cleanup. Both factories
+have real callers in startup421CD0. Distortion timer24 and replay timers10/24
+construct before memset; repeated D8h state partitions at38/110 explain paired
+pre-clear zero/one/999 stores without proving original nominal types.
+
+Distortion registration229 uses update23/draw10; replay registration264 uses
+update9/draw61. Actual dynamic priority inputs restore the former from an
+incorrect217-byte fixed-only compiler context. The inline distortion constructor
+recovers factory94. A controlled /EHs replay-owner context retains nested replay's
+native stack receiver and recovers cleanup216 from a217-byte EAX-call candidate;
+constructor104, initializer264 and factory70 remain exact. These are compile
+candidates, not recovered original TU/exception flags.
+
+Replay owner cleanup deletes exactly25 raw slots at204, reads later slots when
+reached, leaves their words untouched and clears its global unconditionally.
+Retention captures host43E4 without a guard, releases eight child IDs40..5C,
+deletes captured child6D30 and then rereads resource flags. Bits0/3 retain
+renderer slot27, host counter6CE4 and data6D34. Otherwise document callbacks can
+replace the captured slot allocation, renderer/global host and data; deletion
+uses the reloaded captured slot, while counter/data use the captured host and
+late data pointer. Seven complete cold owners total1106 exact bytes/57 fields;
+distortion cleanup215 and child-ID cleanup101 remain complete nonexact bodies.
+Independent exactness, source runtime examples and whole native product closure
+remain separate. Current private evidence: `.analysis/session-child-lifetimes/`.

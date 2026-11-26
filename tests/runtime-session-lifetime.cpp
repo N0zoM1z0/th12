@@ -8,9 +8,15 @@
 #include "VmBindings.hpp"
 #include "ChainRegistration.hpp"
 #include "ErrorLog.hpp"
+#include "SessionDistortionGateLifetime.hpp"
+#include "SessionReplayOwnerLifetime.hpp"
+#include "SessionRetention.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
+
+#undef free
+extern "C" void __cdecl free(void *);
 
 // This projection needs backing beyond the earlier 93Ch MainRuntime view.
 extern "C" { SessionMainRuntimePrefixView FixtureRuntimeStorage; }
@@ -45,10 +51,31 @@ SessionTaskChainsPrefixView retainedTask, retainedFiles;
 ChainElement retainedChains[7];
 struct FakeBuffer { void **vtable; } firstBuffer, lateBuffer;
 void *bufferMethods[21];
-int saved, overlays, enqueued, stopped, statusCalls, retentionCalls, cleanupCalls;
+int saved, overlays, enqueued, stopped, statusCalls, cleanupCalls;
 int selectedCase, opcode, enters, leaves;
 void *initialOwner, *replacementOwner;
 bool initialFreed, replaceOwner, replaceBuffer, changeMode, changeFlags;
+ReplaySessionView *releasedReplay, *lateOwnedReplay;
+SessionReplayOwnerView *observedReplayOwner;
+bool lateReplayFreed;
+SessionRetainedHostPrefixView retainedHost, lateHost;
+SessionRetentionAnimationsPrefixView *releasedAnimations;
+AnimationDocumentView *originalDocument, *replacementDocument, *lateDocument;
+RenderBatchView *originalRenderer, *replacementRenderer;
+void *watchedData, *afterFreeData;
+bool watchedFreed, replacementDocumentFreed;
+struct FakeTexture { void **vtable; } texture;
+void *textureMethods[3];
+ULONG __stdcall TextureRelease(IDirect3DTexture9 *self)
+{
+    assert(selectedCase==7 && self==reinterpret_cast<IDirect3DTexture9 *>(&texture));
+    assert(g_SessionOwner43e4==&lateHost && retainedHost.counter==9);
+    reinterpret_cast<AnimationDocumentSlotsView *>(originalRenderer)->files[27]=replacementDocument;
+    g_RenderBatch=replacementRenderer;
+    retainedHost.data=watchedData;
+    retainedHost.counter=27;
+    return 4;
+}
 SoundEffectRuntimeView *Records()
 { return reinterpret_cast<SoundEffectRuntimeView *>(g_SoundManagerQueue.unknown1988); }
 int __fastcall Callback(void *) { return 1; }
@@ -77,9 +104,12 @@ HRESULT __stdcall Stop(SoundBufferView *self)
 }
 void Reset(int which)
 {
-    selectedCase=which; saved=overlays=enqueued=stopped=statusCalls=retentionCalls=cleanupCalls=0;
+    selectedCase=which; saved=overlays=enqueued=stopped=statusCalls=cleanupCalls=0;
     enters=leaves=0; replaceOwner=replaceBuffer=changeMode=changeFlags=false;
     initialOwner=replacementOwner=0; initialFreed=false;
+    releasedReplay=lateOwnedReplay=0; observedReplayOwner=0; lateReplayFreed=false; releasedAnimations=0; watchedData=afterFreeData=0;
+    watchedFreed=replacementDocumentFreed=false;
+    originalDocument=replacementDocument=lateDocument=0;
     memset(&FixtureRuntimeStorage,0,sizeof(FixtureRuntimeStorage));
     assert(reinterpret_cast<void *>(&g_MainRuntime)==&FixtureRuntimeStorage);
     memset(&g_SoundManagerQueue,0,sizeof(g_SoundManagerQueue));
@@ -111,7 +141,30 @@ void Finish()
 
 void __cdecl operator delete(void *pointer)
 {
-    if (pointer && pointer==initialOwner) initialFreed=true;
+    if (pointer && pointer==initialOwner)
+    {
+        initialFreed=true;
+        if (selectedCase==1)
+        {
+            assert(lateReplayFreed && observedReplayOwner->replays[0]==releasedReplay);
+            assert(observedReplayOwner->replays[24]==lateOwnedReplay && observedReplayOwner->unknown268[0]==0x6a);
+        }
+    }
+    if (pointer && pointer==releasedReplay && replaceOwner)
+    {
+        observedReplayOwner->replays[24]=lateOwnedReplay;
+        g_SessionOwner4510=replacementOwner; g_SessionOwner43e4=malloc(4);
+    }
+    if (pointer && pointer==lateOwnedReplay)
+    { assert(g_SessionOwner4510==replacementOwner); lateReplayFreed=true; }
+    if (pointer && pointer==releasedAnimations)
+    {
+        assert(retainedHost.animations==releasedAnimations);
+        assert(releasedAnimations->unknown000[0x3f]==0x5a);
+        for (int i=0;i<8;++i) assert(!releasedAnimations->animationIds[i]);
+        if (selectedCase==7) { g_StageResourceFlags=2; g_SessionOwner43e4=&lateHost; }
+    }
+    if (pointer && pointer==replacementDocument) replacementDocumentFreed=true;
     free(pointer);
 }
 int __cdecl SaveReplayRecording() { ++saved; return -1; }
@@ -131,11 +184,6 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *queue,int command,int 
 }
 // The following owner/service bodies are deliberately bounded fixtures. Their
 // private native calling conventions are not asserted by this CRT executable.
-void DestroySessionOwner4510(void *owner)
-{
-    ++cleanupCalls; assert(owner==initialOwner);
-    if (replaceOwner) { g_SessionOwner4510=replacementOwner; g_SessionOwner43e4=malloc(4); }
-}
 void __stdcall DestroySessionOwner43e4(void *) { ++cleanupCalls; }
 void __stdcall DestroySessionReferences(SecondaryActorReferencesView *) { assert(false); }
 void __stdcall DestroySessionActorFiles(SecondaryHostFilesView *) { assert(false); }
@@ -145,14 +193,24 @@ void __stdcall DestroySessionOwner4524(void *) { assert(false); }
 void DestroySessionOwner4534(void *) { assert(false); }
 void DestroySessionOwner43d4(void *) { assert(false); }
 void __stdcall DestroySessionOwner43c4(void *) { assert(false); }
-void DestroySessionDistortionGate(StageDistortionGateView *) { assert(false); }
-void __cdecl PrepareSessionRetention() { ++retentionCalls; }
+int __fastcall SessionDistortionUpdateCallback(void *) { assert(false); return 0; }
+int __fastcall SessionDistortionDrawCallback(void *) { assert(false); return 0; }
+int __fastcall SessionReplayOwnerUpdateCallback(void *) { assert(false); return 0; }
+int __fastcall SessionReplayOwnerDrawCallback(void *) { assert(false); return 0; }
+extern "C" void __cdecl FixtureFree(void *pointer)
+{
+    if (pointer && pointer==watchedData)
+    {
+        assert(selectedCase==7 && retainedHost.counter==0 && retainedHost.data==pointer);
+        watchedFreed=true;
+        retainedHost.data=afterFreeData;
+    }
+    free(pointer);
+}
 // Startup/script lookup paths are linked but must never run in lifetime cases.
 int __fastcall StageSceneUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall StageSceneDrawCallback(void *) { assert(false); return 0; }
 int __fastcall StageSceneOverlayCallback(void *) { assert(false); return 0; }
-int __stdcall AddToUpdateChain(ChainElement *,int) { assert(false); return 0; }
-int __stdcall AddToDrawChain(ChainElement *,int) { assert(false); return 0; }
 int __stdcall LoadStageSceneStorage(StageSceneStorageView *,const char *) { assert(false); return -1; }
 const char *__cdecl AppendErrorLog(ErrorLogBufferView *,const char *,...) { assert(false); return 0; }
 SecondaryInstruction *__stdcall FindSecondarySubroutine(SecondaryProgramView *,const char *) { assert(false); return 0; }
@@ -175,14 +233,20 @@ int main()
     // Ordinary cleanup: captured allocation, newly published later owner, fresh
     // draw-chain field, captured manager and buffer replacement after GetStatus.
     Reset(1); replaceOwner=replaceBuffer=changeFlags=true;
-    initialOwner=malloc(4); replacementOwner=malloc(4); g_SessionOwner4510=initialOwner;
+    SessionReplayOwnerView *ownedReplays=new SessionReplayOwnerView;
+    releasedReplay=new ReplaySessionView;
+    ownedReplays->replays[0]=releasedReplay;
+    lateOwnedReplay=new ReplaySessionView; observedReplayOwner=ownedReplays;
+    ownedReplays->unknown268[0]=0x6a;
+    initialOwner=ownedReplays; replacementOwner=malloc(4);
+    new SessionDistortionGateStorageView;
     Attach(update,manager.updateHead.link); Attach(draw,manager.drawHead.link);
     Attach(replacementDraw,lateManager.drawHead.link);
     session.updateChain=&update; session.drawChain=&draw; g_MainRuntime.flags=0x8000;
     FixtureRuntimeStorage.settings=0x10;
     Records()[0].buffer=reinterpret_cast<SoundBufferView *>(&firstBuffer);
     DestroyRuntimeSession(&session); Finish();
-    assert(initialFreed && g_SessionOwner4510==replacementOwner && cleanupCalls==2);
+    assert(initialFreed && !g_SessionOwner4510 && cleanupCalls==1 && !g_StageDistortionGate);
     assert(!manager.updateHead.link.next && manager.drawHead.link.next==&draw.link);
     assert(!lateManager.drawHead.link.next && enters==2 && leaves==2 && !g_MainRuntime.criticalDepth[0]);
     assert(enqueued==1 && opcode==4 && stopped==1 && statusCalls==1 && !FixtureRuntimeStorage.clearColor);
@@ -217,9 +281,12 @@ int main()
     StageSceneStorageView *primary=new StageSceneStorageView;
     g_StagePrimary=reinterpret_cast<StageResourceView *>(primary);
     g_StageSecondary=reinterpret_cast<StageResourceView *>(new StageSceneStorageView);
+    memset(&retainedHost,0,sizeof(retainedHost));
+    retainedHost.counter=9; retainedHost.data=malloc(16); g_SessionOwner43e4=&retainedHost;
     DestroyRuntimeSession(&session); Finish();
+    assert(!retainedHost.counter && !retainedHost.data && !retainedHost.animations);
     assert(g_StageSecondary==g_StagePrimary && g_StagePrimary==reinterpret_cast<StageResourceView *>(primary));
-    assert(retentionCalls==1 && !cleanupCalls && !enqueued && g_StageResourceFlags==2 && overlays==0);
+    assert(!cleanupCalls && !enqueued && g_StageResourceFlags==2 && overlays==0);
     for (int i=0;i<7;++i) assert(retainedChains[i].flags==(i==4 ? 6u : 4u));
     for (unsigned int i=0;i<sizeof(g_SessionRetainedPool->records);++i) assert(!g_SessionRetainedPool->records[i]);
     assert(g_SessionRetainedPool->unknown000[0x13]==0x7b && g_SessionRetainedPool->unknown666fd4==0x7b7b7b7b);
@@ -236,6 +303,82 @@ int main()
     DestroyRuntimeSession(&session); Finish();
     assert(g_SessionSettings.continueCount==9 && g_StageResourceFlags==9 && !overlays);
     assert(!FixtureRuntimeStorage.clearColor); delete g_SecondaryMaster; free(ascii);
+
+    // Actual factories register the two independent priorities and preserve
+    // the constructor-then-memset behavior of both physical owners.
+    Reset(5);
+    StageDistortionGateView *gate=CreateSessionDistortionGate();
+    SessionDistortionGateStorageView *gateStorage=reinterpret_cast<SessionDistortionGateStorageView *>(gate);
+    ownedReplays=CreateSessionReplayOwner();
+    assert(gate==g_StageDistortionGate && g_SessionOwner4510==ownedReplays);
+    assert(gateStorage->stateFlags==2 && ownedReplays->stateFlags==2);
+    assert(gateStorage->time.previous==-1 && gateStorage->time.scale==&g_AnimationTimeScale);
+    assert(ownedReplays->firstTime.previous==-1 && ownedReplays->secondTime.previous==-1);
+    assert(!ownedReplays->firstState.unknown008 && !ownedReplays->secondState.unknown008);
+    assert(!ownedReplays->firstState.unknown0d0 && !ownedReplays->secondState.unknown0d0);
+    assert(manager.updateHead.link.next==&ownedReplays->updateChain->link);
+    assert(ownedReplays->updateChain->priority==9 && gateStorage->updateChain->priority==23);
+    assert(manager.drawHead.link.next==&gateStorage->drawChain->link);
+    assert(gateStorage->drawChain->priority==10 && ownedReplays->drawChain->priority==61);
+    assert(gateStorage->updateChain->context==gate && ownedReplays->drawChain->context==ownedReplays);
+    DestroySessionOwner4510(ownedReplays); operator delete(ownedReplays);
+    DestroySessionDistortionGate(gate); operator delete(gateStorage);
+    assert(!manager.updateHead.link.next && !manager.drawHead.link.next);
+    assert(!g_SessionOwner4510 && !g_StageDistortionGate);
+
+    // Retention always releases all eight IDs, even when flag 1 preserves
+    // the document, counter and raw data. The free boundary sees cleared IDs.
+    Reset(6); g_StageResourceFlags=1;
+    memset(&retainedHost,0,sizeof(retainedHost)); retainedHost.counter=9;
+    retainedHost.data=malloc(16); g_SessionOwner43e4=&retainedHost;
+    releasedAnimations=new SessionRetentionAnimationsPrefixView;
+    memset(releasedAnimations,0x5a,sizeof(*releasedAnimations)); retainedHost.animations=releasedAnimations;
+    AnimationBindingVmView bound[8]; AnimationBindingNodeView nodes[8];
+    memset(bound,0,sizeof(bound));
+    for (int i=0;i<8;++i)
+    {
+        bound[i].id=i+1; bound[i].flags=0x60;
+        nodes[i].vm=&bound[i]; nodes[i].next=i==7 ? 0 : &nodes[i+1];
+        releasedAnimations->animationIds[i]=i+1;
+    }
+    reinterpret_cast<AnimationBindingListsView *>(g_RenderBatch)->first=nodes;
+    AnimationDocumentSlotsView *slots=reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch);
+    originalDocument=new AnimationDocumentView; memset(originalDocument,0,sizeof(*originalDocument)); slots->files[27]=originalDocument;
+    PrepareSessionRetention();
+    assert(!retainedHost.animations && retainedHost.counter==9 && retainedHost.data && slots->files[27]==originalDocument);
+    for (int i=0;i<8;++i) assert(bound[i].flags==0x10000060);
+    free(retainedHost.data); delete originalDocument; slots->files[27]=0;
+    reinterpret_cast<AnimationBindingListsView *>(g_RenderBatch)->first=0;
+
+    // The child free changes flags/global host before the resource decision.
+    // Texture release replaces the captured slot, renderer and data pointer.
+    Reset(7); g_StageResourceFlags=9;
+    memset(&retainedHost,0,sizeof(retainedHost)); memset(&lateHost,0,sizeof(lateHost));
+    retainedHost.counter=9; void *oldData=malloc(16); retainedHost.data=oldData;
+    g_SessionOwner43e4=&retainedHost;
+    releasedAnimations=new SessionRetentionAnimationsPrefixView;
+    memset(releasedAnimations,0x5a,sizeof(*releasedAnimations));
+    memset(releasedAnimations->animationIds,0,sizeof(releasedAnimations->animationIds));
+    retainedHost.animations=releasedAnimations;
+    originalRenderer=g_RenderBatch; replacementRenderer=static_cast<RenderBatchView *>(calloc(1,0x88ed54));
+    originalDocument=new AnimationDocumentView; memset(originalDocument,0,sizeof(*originalDocument));
+    replacementDocument=new AnimationDocumentView; memset(replacementDocument,0,sizeof(*replacementDocument));
+    lateDocument=new AnimationDocumentView; memset(lateDocument,0,sizeof(*lateDocument));
+    slots=reinterpret_cast<AnimationDocumentSlotsView *>(originalRenderer); slots->files[27]=originalDocument;
+    reinterpret_cast<AnimationDocumentSlotsView *>(replacementRenderer)->files[27]=lateDocument;
+    originalDocument->data=static_cast<AnimationChunkHeaderView *>(malloc(16));
+    originalDocument->textureCount=1;
+    originalDocument->textures=static_cast<AnimationDocumentTextureView *>(calloc(1,sizeof(AnimationDocumentTextureView)));
+    textureMethods[2]=reinterpret_cast<void *>(TextureRelease); texture.vtable=textureMethods;
+    originalDocument->textures[0].texture=reinterpret_cast<IDirect3DTexture9 *>(&texture);
+    watchedData=malloc(16); afterFreeData=malloc(16);
+    PrepareSessionRetention();
+    assert(watchedFreed && replacementDocumentFreed && !retainedHost.data && !retainedHost.counter && !retainedHost.animations);
+    assert(g_SessionOwner43e4==&lateHost && !slots->files[27]);
+    assert(g_RenderBatch==replacementRenderer && reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch)->files[27]==lateDocument);
+    assert(!originalDocument->data && !originalDocument->textures);
+    free(oldData); free(afterFreeData); delete originalDocument; delete lateDocument;
+    free(replacementRenderer); g_RenderBatch=originalRenderer;
 
     // Continue saturation is signed and does not collapse negative values to 0.
     SessionSettingsPrefixView settings={0}; settings.continueCount=8; settings.RegisterContinue(); assert(settings.continueCount==9);

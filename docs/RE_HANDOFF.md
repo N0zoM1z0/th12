@@ -37,6 +37,30 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Session child lifetimes](SESSION_CHILD_LIFETIMES.md): three lower boundaries
+  now have actual source: distortion cleanup40D9C0, replay owner cleanup431ED0
+  and retention preparation41DBC0, together with their construction/startup/
+  factory paths and eight-ID child41CD90. Seven complete cold owners match with
+  1106 bytes and all57 fields: distortion startup229/factory94; replay owner
+  constructor104/startup264/cleanup216/factory70; retention129. Distortion215
+  and child101 remain complete nonexact sources (ID load/clear scheduling and
+  registers; first manager-load placement also differs for distortion).
+  Factories prove C0 and2E0 allocations; startup421CD0 calls both. Actual chain,
+  replay, animation lookup/release and document bodies are used. Dynamic priority
+  input preserves registration ABI; the established /EHs replay-owner candidate
+  restores its nested replay stack receiver. In the integrated session graph,
+  replay owner itself still becomes stack-passed instead of native EAX, while
+  distortion's EAX receiver is recovered. Session remains1139/1135 with all116
+  fields source-bound. The expanded actual-session CRT driver passes factories,
+  priorities, 25-slot late publication, uncleared slot words, eight-ID retention,
+  late flags and captured renderer/host/data replacement. Current evidence is
+  `.analysis/session-child-lifetimes/`. Nine lower session services, callback
+  bodies, original caller/TU context and native product closure remain open.
+  Integrated callers remain1139/1135,138/141 and439/431 with all116/16/35
+  fields source-bound and no exact credit. Expanded CRT checks and lightweight
+  CI pass; every configured artifact receipt is current, none missing or stale.
+  Superseded support/fixture artifacts were pruned while preserving all current
+  comparison families and compact findings.
 - [Runtime session lifetime](RUNTIME_SESSION_LIFETIME.md): the complete
   422290/1135 cleanup now has maintained C++ source with all 116 native linked
   fields, closing source presence for all five top-level dispatcher owners.
@@ -337,6 +361,17 @@ scripts/repo-python scripts/compare-linked-function.py --unit register-session-c
 scripts/repo-python scripts/compare-linked-function.py --unit show-session-transition-overlay
 scripts/repo-python scripts/compare-linked-function.py --unit stop-session-sound-effects
 scripts/repo-python scripts/test-runtime-session-lifetime.py
+# New complete child owners: seven exact, two honest codegen frontiers.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-session-distortion-gate --unit destroy-session-replay-owner --unit prepare-session-retention
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-distortion-gate
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-distortion-gate
+scripts/repo-python scripts/compare-linked-function.py --unit construct-session-replay-owner
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-replay-owner
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-replay-owner
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-replay-owner
+scripts/repo-python scripts/compare-linked-function.py --unit prepare-session-retention
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-distortion-gate
+scripts/repo-python scripts/compare-linked-function.py --unit release-session-retention-animations
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -353,13 +388,15 @@ without recompiling their producers.
    at 431580 is now sourced; its remaining difference is factory parameter
    placement. Its production reachability is unknown. Constructor/row and
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
-3. Main runtime shutdown at 42F650 now has complete nonexact 431/431 source;
-   recover its original TU/caller context for the first 12 bytes and reconstruct
-   the lower cleanup/retention bodies now exposed by session cleanup422290;
-   its cold complete candidate is 1138/1135 with private EAX/EBX services still
-   declared. Read-only follow-up identified 431ED0/216 (25 replay pointers at
-   204h), 41DBC0/129 (retained host child/resources), and 40D9C0/215 (three
-   animation IDs then chains) as concrete next lower owners. All five top-level
+3. Main runtime shutdown42F650 and session422290 have complete nonexact source;
+   recover actual original caller/TU/ABI context, preserving the independent
+   exact-owner contexts. Session currently1139/1135; distortion215 and eight-ID
+   child101 retain full codegen frontiers. The replay owner216 is exact in its
+   controlled context but becomes stack-passed in the larger session graph.
+   Reconstruct the remaining nine lower services, including host41DC50/742,
+   references436270/415, actor files4096D0/287, retained pool425A00/270 and the
+   remaining named cells in the focused session document. Callbacks40E040/40E050
+   and432700/432710 are genuine fastcall entries with unreconstructed bodies. All five top-level
    dispatcher owners now have source. Gameplay startup238 and recording save639 remain lower boundaries;
    preserve recording output and ignored failure status when reconstructing them. Its ECX save/restore also remains open. Replay destruction has
    complete 429/429 source with four operand differences; retain its native

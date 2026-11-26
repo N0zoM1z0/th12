@@ -9,6 +9,13 @@ name `SecondaryDialogueSessionView` is provisional: the reviewed factory at
 The earlier flag query through `self+8` follows the update chain, not a proven
 separate dialogue-state object. Nominal identity and origin remain unknown.
 
+The later [child-lifetime reconstruction](SESSION_CHILD_LIFETIMES.md) implements
+distortion cleanup, the25-replay owner and retention preparation. Their earlier
+boundary table below is historical for those three entries; nine other service
+bodies remain open. The current integrated session candidate is1139/1135 with
+all116 candidate fields source-bound, after adding actual child bodies. Earlier
+1138-byte results describe the prior context.
+
 ## Reviewed owners and comparison
 
 | Source owner | Native address / complete bytes | Native linked fields |
