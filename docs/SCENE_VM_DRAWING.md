@@ -37,12 +37,12 @@ zero even with a transparent primary color.
 | `0F/10` | Capture XY/width/angle, apply parent contribution, apply world state, reload mode/count/colors, call the matching primitive helper |
 | Other | Return zero |
 
-Primitive helper declarations use decimal mode suffixes and only reviewed
-logical inputs. Their topology and complete bodies remain open. Billboard
+Primitive helpers use decimal mode suffixes and reviewed logical inputs.
+Their actual rectangle, fan, outline and polar bodies are now maintained;
+see [scene primitives](SCENE_PRIMITIVES.md). Billboard
 construction and projected transform preparation now have maintained bodies;
 see [projected VM drawing](PROJECTED_VM_DRAWING.md). World drawing and state have maintained bodies;
-see [world VM drawing](WORLD_VM_DRAWING.md). No guessed primitive implementation or product
-stub is substituted. Applying world state may change the live mode or color;
+see [world VM drawing](WORLD_VM_DRAWING.md). Applying world state may change the live mode or color;
 the second dispatch must reload them while retaining the captured geometry.
 Geometry from one family is not redispatched through the other family.
 
@@ -95,7 +95,7 @@ current pinned compiler/source/producer receipts and exhaustive decoded fields.
 | Fog enable | 54 / 54 | Exact, zero differences, both linked fields |
 | Triangle strip | 309 / 294 | Complete-size rejection, all 11 candidate fields decoded |
 | Triangle fan | 246 / 246 | Exact, zero differences, all ten linked fields |
-| Dispatcher with actual world graph | 1304 / 1264 | Complete-size rejection, all 57 candidate fields decoded |
+| Dispatcher with actual primitive graph | 1396 / 1264 | Complete-size rejection, all 57 candidate fields decoded |
 | Position composition | 91 / 115 | Complete-size rejection, no linked fields |
 | Actual Stage layer caller | 724 / 728 | Complete-size rejection, all 29 candidate fields decoded |
 
@@ -103,8 +103,8 @@ All candidate field inventories are complete; rejected extents receive no
 partial credit. Strip code tests primary alpha as a full-word mask and uses
 later return labels, whereas native compares a byte with an early shared return.
 Natural color-field typing and separate gates are concrete codegen leads.
-With actual world ownership the dispatcher aligns to eight bytes and allocates
-`0x68` bytes versus native `0x24`; the prior scene-only context had an unaligned
+With actual primitive ownership the dispatcher aligns to eight bytes and allocates
+`0x64` bytes versus native `0x24`; the prior scene-only context had an unaligned
 `0x54` frame. Primitive helpers' actual private interfaces and TU context remain
 open. Position composition has
 a twelve-byte local allocation versus native 24, directly stores the result,

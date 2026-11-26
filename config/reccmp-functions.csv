@@ -205,6 +205,14 @@ DrawSceneAnimationVertexStrip,0x0045C3A0,function
 DrawSceneAnimationVertexFan,0x0045C800,function
 DrawSceneAnimationVm,0x0045C900,function
 BuildAnimationQuadForMode,0x0045CDF0,function
+DrawScenePrimitive14,0x0045CE60,function
+DrawScenePrimitive18,0x0045D0A0,function
+DrawScenePrimitive19,0x0045D2E0,function
+DrawScenePrimitive20,0x0045D380,function
+DrawScenePrimitive15,0x0045D430,function
+DrawScenePolyline,0x0045D5D0,function
+DrawScenePrimitive16,0x0045D710,function
+ScenePrimitivePoint::SetPolar,0x0045D890,function
 GetSceneAnimationPosition,0x0045D8C0,function
 FloorAnimationCoordinate,0x0045D970,function
 AccumulateAnimationArgbPixel,0x0045ED50,function

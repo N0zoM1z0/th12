@@ -119,12 +119,12 @@ void RenderBatchView::ApplyAnimationVmWorldState(AnimationVmView *input)
 BASIC(DrawUnrotatedAnimationVm,0) BASIC(DrawAdaptiveAnimationVm,1) BASIC(DrawUnroundedAnimationVm,2)
 BASIC(DrawAdaptiveUnroundedAnimationVm,3) BASIC(DrawBillboardAnimationVm,4) BASIC(DrawProjectedAnimationVm,5)
 BASIC(DrawFoggedBillboardAnimationVm,6) BASIC(DrawFoggedProjectedAnimationVm,7) BASIC(DrawWorldAnimationVm,8)
-void __stdcall DrawScenePrimitive14(RenderBatchView *r,unsigned int c,float x,float y,float w,float h,float t){Shape(14,r,c,0,x,y,w,h,t);}
-void __stdcall DrawScenePrimitive18(RenderBatchView *r,unsigned int c,unsigned int d,float x,float y,float w,float h,float t){Shape(18,r,c,d,x,y,w,h,t);}
-void __stdcall DrawScenePrimitive19(RenderBatchView *r,unsigned int c,float x,float y,float w,float h,float t){Shape(19,r,c,0,x,y,w,h,t);}
-void __stdcall DrawScenePrimitive20(RenderBatchView *r,unsigned int c,unsigned int d,float x,float y,float w,float h,float t){Shape(20,r,c,d,x,y,w,h,t);}
-void __stdcall DrawScenePrimitive15(RenderBatchView *r,unsigned int c,float x,float y,float w,float t,int n,unsigned int d){Shape(15,r,c,d,x,y,w,0,t,n);}
-void __stdcall DrawScenePrimitive16(RenderBatchView *r,float x,float y,float w,float t,int n,unsigned int c){Shape(16,r,c,0,x,y,w,0,t,n);}
+int __stdcall DrawScenePrimitive14(RenderBatchView *r,unsigned int c,float x,float y,float w,float h,float t){Shape(14,r,c,0,x,y,w,h,t);return 0;}
+int __stdcall DrawScenePrimitive18(RenderBatchView *r,unsigned int c,unsigned int d,float x,float y,float w,float h,float t){Shape(18,r,c,d,x,y,w,h,t);return 0;}
+int __stdcall DrawScenePrimitive19(RenderBatchView *r,unsigned int c,float x,float y,float w,float h,float t){Shape(19,r,c,0,x,y,w,h,t);return 0;}
+int __stdcall DrawScenePrimitive20(RenderBatchView *r,unsigned int c,unsigned int d,float x,float y,float w,float h,float t){Shape(20,r,c,d,x,y,w,h,t);return 0;}
+int __stdcall DrawScenePrimitive15(RenderBatchView *r,unsigned int c,float x,float y,float w,float t,int n,unsigned int d){Shape(15,r,c,d,x,y,w,0,t,n);return 0;}
+int __stdcall DrawScenePrimitive16(RenderBatchView *r,float x,float y,float w,float t,int n,unsigned int c){Shape(16,r,c,0,x,y,w,0,t,n);return 0;}
 int main()
 {
     a=static_cast<RenderBatchView *>(calloc(1,sizeof(AnimationDrawRendererView)));b=static_cast<RenderBatchView *>(calloc(1,sizeof(AnimationDrawRendererView)));

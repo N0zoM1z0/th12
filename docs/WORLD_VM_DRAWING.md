@@ -118,7 +118,7 @@ current pinned tool/source/producer receipts and exhaustive decoded fields.
 | World drawing | 1123 / 1123 | Exact, zero differences, all 21 linked fields |
 | Existing strip | 309 / 294 | Size rejection; 11 candidate fields |
 | Existing fan | 246 / 246 | Exact retained, zero differences, all ten fields |
-| Dispatcher with actual world graph | 1304 / 1264 | Size rejection; 57 candidate fields |
+| Dispatcher with actual primitive graph | 1396 / 1264 | Size rejection; 57 candidate fields |
 | Position composition | 91 / 115 | Size rejection; no linked fields |
 | Actual Stage layer | 724 / 728 | Size rejection; 29 candidate fields |
 
@@ -130,8 +130,8 @@ Wrappers retain different genuine builder/submission register placement; the
 projected candidate passes flags in BL instead of the native stack byte.
 The newer geometry/preparation replay is detailed in
 [projected VM drawing](PROJECTED_VM_DRAWING.md).
-Actual world ownership restores dispatcher eight-byte alignment, but its locals
-are `0x68` bytes versus native `0x24`. The prior dispatcher context was 1276
+Actual primitive ownership retains dispatcher eight-byte alignment, but its locals
+are `0x64` bytes versus native `0x24`. The prior dispatcher context was 1276
 bytes with an unaligned `0x54` frame. Those earlier producers are preserved
 under `build/history/world-vm-draw-before/`. No byte credit, cropped extent,
 padding or artificial ABI input compensates for these differences.

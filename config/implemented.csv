@@ -352,3 +352,11 @@ DrawProjectedAnimationVm
 DrawWorldAnimationVm
 BuildBillboardAnimationVmQuad
 PrepareProjectedAnimationVmTransform
+DrawScenePrimitive14
+DrawScenePrimitive18
+DrawScenePrimitive19
+DrawScenePrimitive20
+DrawScenePrimitive15
+DrawScenePolyline
+DrawScenePrimitive16
+ScenePrimitivePoint::SetPolar

@@ -621,12 +621,12 @@ service fixtures. Current cold comparisons and review records are under
 `build/history/scene-vm-draw-before/`. Only the selected Stage-layer context is
 extended with these actual draw owners; other historical contexts are unchanged.
 Fog enable 4302C0/54 and fan 45C800/246 are now exact after full cold replay,
-with two and ten linked fields. With actual world owners, strip remains 309/294,
-dispatcher is 1304/1264, position composition 91/115 and Stage layer 724/728.
+with two and ten linked fields. With actual world and primitive owners, strip remains 309/294,
+dispatcher is 1396/1264, position composition 91/115 and Stage layer 724/728.
 All candidate
 field inventories are complete. Strip uses a word alpha mask and later return
 labels versus native byte comparison/early return; natural color typing and
-separate gates are concrete leads. Dispatcher frame is now aligned 0x68 versus
+separate gates are concrete leads. Dispatcher frame is now aligned 0x64 versus
 native 0x24; its older scene-only producer had an unaligned 0x54 frame. Position
 uses a 0x0C frame/direct output versus native 0x18 and
 commutes x87 input loads. Do not credit source-semantic tests as code matches.
@@ -681,9 +681,35 @@ do not promote it. All thirteen affected owners have cold reports and complete
 candidate field inventories. Existing strip/state/dispatcher/position/Stage-layer
 frontiers otherwise retain their prior extents.
 
+The eight immediate scene primitive owners 45CE60 through 45D8AD now have
+reviewed bodies, boundaries, native operand inventories and genuine compiler
+contexts; see [SCENE_PRIMITIVES.md](SCENE_PRIMITIVES.md). They implement
+solid/gradient rectangles, the half-alpha expanded two-pass variants,
+filled/outlined circles, global-renderer polylines and polar XY. Corrected
+zero-status interfaces are used in the actual dispatcher and test fixtures.
+Source examples cover geometry/colors, mode/geometry cache separation,
+global replacement, ignored HRESULTs, post-flush pointer reload, counter
+updates and strict buffer capacity. Native line counts come from original
+stack arguments, not decompiler loop/radius aliases. The outline owns its
+three-byte alignment gap within 375 bytes; the fan's six-byte LEA is reachable.
+Prior producers/inputs are in `build/history/immediate-primitives-before/`,
+with current reports under `.analysis/immediate-primitives/`.
+
+All 22 affected owners now have cold current-source comparisons, public primary
+PDB ownership and complete decoded field inventories. Exact world 1123,
+projected transform 338, fan 246 and fog enable 54 survive with zero differences.
+All eight new primitive owners remain nonexact; expanded solid has native
+148-byte size but ten differences, and polar is 39/30. A standalone normal
+/fp:fast polar probe is 32/30 with separate FCOS/FSIN and grants no acceptance.
+Dispatcher with actual primitives is 1396/1264 with aligned locals 0x64 versus
+native 0x24. The other existing owner extents remain unchanged; projected
+wrapper is still 48/48 with seven differences. All three owned-source drivers
+(primitive, scene dispatcher and world drawing) pass with real CRT and explicit
+D3D/service fixtures. No original-game runtime claim follows from those tests.
+
 Next substantial reuse leads are fogged drawing 45B610/791 and 45BAC0/534,
-primitive helpers 45CE60 onward, alternate row creation 431580 and renderer
-ownership. Fogged billboard truncates fog channels through __ftol2_sse; both fog
+alternate row creation 431580 and renderer ownership. Fogged billboard
+truncates fog channels through __ftol2_sse; both fog
 paths use current-mode FISTP for final color products. Keep truncation and current
 rounding distinct; do not substitute ordinary casts or unproved double rounding.
 The culling private ABI needs original caller/TU/profile or receiver context;

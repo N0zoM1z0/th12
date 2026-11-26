@@ -1061,7 +1061,8 @@ linked fields, including its actual state and D3DX bindings. Existing fan
 246-byte exactness survives the actual world graph. State 624/648 and wrappers
 47/45, 47/45 and 39/33 retain full-size rejection. The projected wrapper is
 48/48 with seven differences after full replay. Dispatcher becomes
-1304/1264 with an aligned 68-byte hexadecimal local frame versus native 24;
+1396/1264 with an aligned 64-byte hexadecimal local frame versus native 24
+after actual primitive integration;
 actual Stage layer becomes 724/728. Register placement and original TU context
 remain separate from source-semantic test success.
 
@@ -1089,3 +1090,35 @@ D3DX fields cold, including the fixed receiver offset. World 1123 and fan 246
 remain exact in the actual renamed graph. Billboard is 926/976; the projected
 wrapper is now 48/48 but seven bytes differ due to VM/renderer register and
 submission-flags placement. Equal size grants no exact credit.
+
+## Immediate scene primitive buffers and state
+
+See [SCENE_PRIMITIVES.md](SCENE_PRIMITIVES.md). TH12 45CE60 through 45D8AD
+now has maintained rectangle, gradient, two-pass expanded rectangle, filled
+circle, outline, polyline and polar sources. Six dispatcher services return
+zero; their previous void interfaces and binding symbols are corrected.
+Untextured vertices are 20-byte XY/Z/RHW/color records through renderer
++8856B0, distinct from the 28-byte textured batch. The pointer-member address
+is the strict capacity sentinel for outlines/polylines. Equality skips the
+entire operation; rectangles/filled fans have no corresponding guard.
+
+Texture-stage mode is checked/cleared on the live global renderer; geometry
+is checked/updated on the supplied receiver. SELECTARG2 selects diffuse;
+FVF 44 is unconditional. Rectangles/fans flush the global textured batch
+after writing vertices, then disable Z writes. Submission reloads the buffer
+pointer after callbacks. Outlines/polylines do neither operation. HRESULTs
+are ignored. Polyline and outline submit original count-minus-one and count;
+decompiler reuse of loop/stack variables must not replace those stack loads.
+Fan and outline angle steps use stored float-rounded two-pi and the actual
+exact AddAngles owner. Fan includes reachable six-byte loop alignment; the
+outline owns a three-byte gap inside its complete 375-byte extent.
+
+Cold complete comparison retains exact world 1123, transform 338, fan 246 and
+fog enable 54 with every linked field and zero differences in the actual
+primitive graph. New primitives remain nonexact: solid 520/562, gradient
+526/566, expanded solid 148/148 with ten differences, expanded gradient
+170/169, fan 392/413, polyline 303/313, outline 368/375 and polar 39/30.
+Dispatcher becomes 1396/1264 and its aligned frame is 0x64 versus native 0x24.
+All 22 affected owners have current cold reports and complete field inventories.
+The bounded normal polar /fp:fast diagnostic is 32/30 with separate FCOS/FSIN;
+it does not recover the native single FSINCOS or change the canonical profile.

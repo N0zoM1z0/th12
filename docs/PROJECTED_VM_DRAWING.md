@@ -92,6 +92,11 @@ and world matrix `4B5140` are additional concrete integration leads.
 
 ## Cold comparison results
 
+This table records the first projected-geometry integration. The subsequent
+[actual primitive graph](SCENE_PRIMITIVES.md) retains the exact transform,
+world and fan owners; dispatcher is now 1396/1264 with a `0x64` aligned local
+frame. All other extents below remain current.
+
 Every affected producer was rebuilt cold after the rename and actual geometry
 integration. Full public primary-TU PE/MAP/PDB ownership, current source/tool
 receipts and exhaustive candidate field inventories were checked for all

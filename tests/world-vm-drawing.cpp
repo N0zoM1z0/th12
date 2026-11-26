@@ -148,12 +148,12 @@ int AnimationVmDrawRendererView::DrawAnimationVm(AnimationVmView *input,unsigned
 {assert(this==a && input==reinterpret_cast<AnimationVmView *>(vm));++submitCalls;submitFlags=flags;lastRhw=g_AnimationQuad[0].rhw;return 77;}
 #define BASIC(name) int __stdcall name(RenderBatchView *,AnimationVmView *){return 0;}
 BASIC(DrawUnrotatedAnimationVm) BASIC(DrawUnroundedAnimationVm) BASIC(DrawFoggedBillboardAnimationVm) BASIC(DrawFoggedProjectedAnimationVm)
-void __stdcall DrawScenePrimitive14(RenderBatchView *,unsigned int,float,float,float,float,float){}
-void __stdcall DrawScenePrimitive18(RenderBatchView *,unsigned int,unsigned int,float,float,float,float,float){}
-void __stdcall DrawScenePrimitive19(RenderBatchView *,unsigned int,float,float,float,float,float){}
-void __stdcall DrawScenePrimitive20(RenderBatchView *,unsigned int,unsigned int,float,float,float,float,float){}
-void __stdcall DrawScenePrimitive15(RenderBatchView *,unsigned int,float,float,float,float,int,unsigned int){}
-void __stdcall DrawScenePrimitive16(RenderBatchView *,float,float,float,float,int,unsigned int){}
+int __stdcall DrawScenePrimitive14(RenderBatchView *,unsigned int,float,float,float,float,float){return 0;}
+int __stdcall DrawScenePrimitive18(RenderBatchView *,unsigned int,unsigned int,float,float,float,float,float){return 0;}
+int __stdcall DrawScenePrimitive19(RenderBatchView *,unsigned int,float,float,float,float,float){return 0;}
+int __stdcall DrawScenePrimitive20(RenderBatchView *,unsigned int,unsigned int,float,float,float,float,float){return 0;}
+int __stdcall DrawScenePrimitive15(RenderBatchView *,unsigned int,float,float,float,float,int,unsigned int){return 0;}
+int __stdcall DrawScenePrimitive16(RenderBatchView *,float,float,float,float,int,unsigned int){return 0;}
 int main()
 {
     a=static_cast<RenderBatchView *>(calloc(1,sizeof(AnimationDrawRendererView)));b=static_cast<RenderBatchView *>(calloc(1,sizeof(AnimationDrawRendererView)));vm=static_cast<SceneAnimationVmView *>(calloc(1,sizeof(*vm)));assert(a && b && vm);
