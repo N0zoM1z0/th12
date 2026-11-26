@@ -619,3 +619,18 @@ FSINCOS multiplies its unrounded results before final float stores. For angle
 rotation helper is different: its trig results are explicitly float-rounded,
 and aliased output overwrites input X before Y rereads it. These distinctions
 are covered by source examples. See [ACTOR_MOTION.md](ACTOR_MOTION.md).
+
+World position at 00413700 computes float-rounded local+offset, then a separate
+float-rounded delta from world, and invokes the actual motion composer. Direct
+sum assignment is observably different under cancellation and polar mode. TH12
+state flag 10000h enables strict double-half extent clamps; the TH11 flag 2000h
+does not. The enabled branch recomputes local XYZ while preserving the pre-clamp
+velocity. Negative extents are not reordered, and NaN comparisons fall through.
+
+The shared reference owner at 004B4514 exposes a different quantizer: double 128
+scaling, signed truncation at +988/+98C, then double 1/128 normalization into
++97C/+980. Z survives. It and the separate refresh helper assign 1 to eight
+cells from +8334 to +8970 at E4h stride. Full record identity remains open. Tracking
+at +8980/+8984 agrees with actor destruction; the predicate at 00412690 tests
+status +C404 or flag +C414 bit 1. Independent partial views reuse the original
+global's declared type. See [ACTOR_POSITION.md](ACTOR_POSITION.md).

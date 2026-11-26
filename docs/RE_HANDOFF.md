@@ -356,6 +356,17 @@ The source examples cover that one-bit distinction, signed zero and rotation
 aliasing. Ordinary thiscall support preserves the actual polar callee boundary;
 its native FSINCOS instruction selection remains open.
 
+World-position composition and shared reference position/refresh/tracking/status
+owners now have independent complete review and natural TH11-derived source;
+see [ACTOR_POSITION.md](ACTOR_POSITION.md). Preserve TH12's clamp flag 10000h,
+float-rounded velocity followed by real motion composition, double half-extents
+and local XYZ recomputation only in the enabled bounds branch. The source's
+309/306-byte frontier still differs in load/store scheduling and flag access.
+Reference positions truncate to 1/128, unlike motion's downward floor to 1/100.
+The equal-size 133-byte quantizer retains 38 differences because refresh stores
+are interleaved with float stores. Refresh/tracking/status helpers have exact
+complete owners. Existing construction and lifetime views/producers are unchanged.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

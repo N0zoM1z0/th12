@@ -34,6 +34,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [EnemyInf actor construction](docs/ACTOR_CONSTRUCTION.md),
 [EnemyInf lifetime and binding ownership](docs/ACTOR_LIFETIME.md),
 [shared actor/projectile motion](docs/ACTOR_MOTION.md),
+[actor world position and reference state](docs/ACTOR_POSITION.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

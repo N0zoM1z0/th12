@@ -5255,3 +5255,86 @@ size = 30
 frontier = true
 linkages = [
 ]
+
+[units.quantize-secondary-reference-position]
+artifact_kind = "linked-pe"
+source = "src/SecondaryReferencePosition.cpp"
+inputs = ["src/SecondaryReferenceState.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-reference-position-context.cpp"]
+output_dir = "build/match-linked/SecondaryReferencePosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryReferencePositionProbe@12"
+functions = ["QuantizeSecondaryReferencePosition"]
+symbol = "?QuantizeSecondaryReferencePosition@@YGXPBUCameraVector@@@Z"
+target_address = 0x00412570
+size = 133
+frontier = true
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A3D48 },
+  { offset = 11, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
+  { offset = 20, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 34, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 46, type = "DIR32", symbol = "__real@3f80000000000000", target = 0x004A3D40 },
+]
+
+[units.set-secondary-reference-refresh-flags]
+artifact_kind = "linked-pe"
+source = "src/SecondaryReferencePosition.cpp"
+inputs = ["src/SecondaryReferenceState.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-reference-position-context.cpp"]
+output_dir = "build/match-linked/SecondaryReferencePosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryReferencePositionProbe@12"
+functions = ["SetSecondaryReferenceRefreshFlags"]
+symbol = "?SetSecondaryReferenceRefreshFlags@@YGXPAUSecondaryReferenceStateView@@@Z"
+target_address = 0x00412610
+size = 54
+linkages = [
+]
+
+[units.track-secondary-actor]
+artifact_kind = "coff"
+source = "src/SecondaryReferenceAccessors.cpp"
+inputs = ["src/SecondaryReferenceState.hpp", "src/CameraVector.hpp"]
+object = "build/match/SecondaryReferenceAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["TrackSecondaryActor"]
+symbol = "?TrackSecondaryActor@@YIXPAUSecondaryActorConstructionView@@@Z"
+target_address = 0x00412660
+size = 21
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
+]
+
+[units.secondary-actor-reference-status]
+artifact_kind = "coff"
+source = "src/SecondaryReferenceAccessors.cpp"
+inputs = ["src/SecondaryReferenceState.hpp", "src/CameraVector.hpp"]
+object = "build/match/SecondaryReferenceAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SecondaryActorReferenceStatus"]
+symbol = "?SecondaryActorReferenceStatus@@YGHXZ"
+target_address = 0x00412690
+size = 32
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
+]
+
+[units.update-secondary-actor-position]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorPosition.cpp"
+normal_support_sources = ["src/SecondaryMotionPolar.cpp"]
+inputs = ["src/SecondaryActorPosition.hpp", "src/SecondaryMotion.hpp"]
+support_sources = ["src/SecondaryMotion.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionAngle.cpp", "src/SecondaryMotionPolar.cpp", "src/AngleMath.cpp", "probes/secondary-actor-position-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorPositionProbe@12"
+functions = ["UpdateSecondaryActorPosition"]
+symbol = "?UpdateSecondaryActorPosition@@YGXPAUSecondaryActorConstructionState@@@Z"
+target_address = 0x00413700
+size = 306
+frontier = true
+linkages = [
+  { offset = 100, type = "REL32", symbol = "?ComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00464DB0 },
+  { offset = 125, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]

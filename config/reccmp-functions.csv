@@ -39,6 +39,10 @@ StoreSecondaryHostSlot040,0x004124B0,function
 ReadSecondaryHost068,0x004124C0,function
 StoreSecondaryHostSlot01C,0x004124D0,function
 SetSecondaryHostFlag03C,0x004124E0,function
+QuantizeSecondaryReferencePosition,0x00412570,function
+SetSecondaryReferenceRefreshFlags,0x00412610,function
+TrackSecondaryActor,0x00412660,function
+SecondaryActorReferenceStatus,0x00412690,function
 DetachSecondaryActor,0x00412BE0,function
 InitializeSecondaryHost,0x00412C60,function
 ConstructSecondaryDerivedProgram,0x00412DA0,function
@@ -52,6 +56,7 @@ SecondaryMasterUpdateCallback,0x00413210,function
 SecondaryMasterDrawCallback,0x00413220,function
 ConstructSecondaryActor,0x00413230,function
 DestroySecondaryActor,0x00413570,function
+UpdateSecondaryActorPosition,0x00413700,function
 ValidateSecondaryAnimationId,0x0041C890,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function

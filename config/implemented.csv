@@ -38,6 +38,10 @@ StoreSecondaryHostSlot040
 ReadSecondaryHost068
 StoreSecondaryHostSlot01C
 SetSecondaryHostFlag03C
+QuantizeSecondaryReferencePosition
+SetSecondaryReferenceRefreshFlags
+TrackSecondaryActor
+SecondaryActorReferenceStatus
 DetachSecondaryActor
 InitializeSecondaryHost
 ConstructSecondaryDerivedProgram
@@ -51,6 +55,7 @@ SecondaryMasterUpdateCallback
 SecondaryMasterDrawCallback
 ConstructSecondaryActor
 DestroySecondaryActor
+UpdateSecondaryActorPosition
 ValidateSecondaryAnimationId
 QueueMusicWaveRequest
 DisableRuntimeFog

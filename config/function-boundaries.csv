@@ -224,10 +224,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x004124E0,0x004124F4,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x00412500,0x00412529,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00412530,0x00412556,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412570,0x004125F4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412610,0x00412645,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412660,0x00412674,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00412690,0x004126AF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00412570,0x004125F4,reviewed,high,th12-actor-position-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_POSITION.md."
+0x00412610,0x00412645,reviewed,high,th12-actor-position-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_POSITION.md."
+0x00412660,0x00412674,reviewed,high,th12-actor-position-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_POSITION.md."
+0x00412690,0x004126AF,reviewed,high,th12-actor-position-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_POSITION.md."
 0x004126F0,0x00412709,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00412720,0x00412731,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00412780,0x00412798,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -249,7 +249,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00413220,0x00413225,reviewed,high,th12-master-scheduling-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. Initial inventory gap; read-only explicit span, chain callback registration or physical access and complete owner behavior reviewed. docs/MASTER_SCHEDULING.md."
 0x00413230,0x00413562,reviewed,high,th12-actor-construction-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_CONSTRUCTION.md."
 0x00413570,0x004136EF,reviewed,high,th12-actor-lifetime-boundary-2026-11-25,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_LIFETIME.md."
-0x00413700,0x00413831,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00413700,0x00413831,reviewed,high,th12-actor-position-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_POSITION.md."
 0x00413840,0x00414AE4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00414AF0,0x00414C59,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00414C60,0x00414DBD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

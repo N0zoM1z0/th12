@@ -224,10 +224,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004124E0,unknown,SecondaryScriptVm,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x00412500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00412690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00412570,unknown,ActorPosition,indeterminate,unknown,th12-actor-position-origin-2026-11-26
+0x00412610,unknown,ActorPosition,indeterminate,unknown,th12-actor-position-origin-2026-11-26
+0x00412660,unknown,ActorPosition,indeterminate,unknown,th12-actor-position-origin-2026-11-26
+0x00412690,unknown,ActorPosition,indeterminate,unknown,th12-actor-position-origin-2026-11-26
 0x004126F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -249,7 +249,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413220,unknown,MasterScheduling,indeterminate,unknown,th12-master-scheduling-origin-2026-11-26
 0x00413230,unknown,ActorConstruction,indeterminate,unknown,th12-actor-construction-origin-2026-11-25
 0x00413570,unknown,ActorLifetime,indeterminate,unknown,th12-actor-lifetime-origin-2026-11-25
-0x00413700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00413700,unknown,ActorPosition,indeterminate,unknown,th12-actor-position-origin-2026-11-26
 0x00413840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00414AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00414C60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
