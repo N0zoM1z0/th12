@@ -1,5 +1,6 @@
 #include "RuntimeSceneOwners.hpp"
 #include "GameplaySceneLifetime.hpp"
+#include "RuntimeSessionLifetime.hpp"
 #include <new>
 
 void __cdecl ReleaseRuntimeSceneOwners()

@@ -32,4 +32,5 @@ typedef char EndingSceneLayout[(sizeof(EndingSceneView) == 0x28 &&
     offsetof(EndingSceneAnimationsView, worker) == 0xd0) ? 1 : -1];
 
 extern EndingSceneView *g_EndingScene;
-extern void *g_EndingAuxiliary;
+// Shared scene-transition word: session teardown writes 1; ending clears it.
+extern unsigned int g_EndingAuxiliary;

@@ -14,7 +14,8 @@ struct AsciiSceneView : RuntimeTaskView
     unsigned char unknown18f94[0x10];
     int mode, alignment, digits;
     unsigned int unknown18fb0;
-    unsigned char unknown18fb4[0x0c];
+    void *transitionFile;
+    unsigned int unknown18fb8, transitionVmId;
     ChainElement *overlayChain;
     AsciiSceneView();
     ~AsciiSceneView();

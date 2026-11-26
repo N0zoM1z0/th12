@@ -37,6 +37,34 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Runtime session lifetime](RUNTIME_SESSION_LIFETIME.md): the complete
+  422290/1135 cleanup now has maintained C++ source with all 116 native linked
+  fields, closing source presence for all five top-level dispatcher owners.
+  Actual sound queue integration changes outer shutdown to 439/431 with all
+  35 candidate fields source-bound; its private receiver becomes stack-passed.
+  The complete cold session candidate is 1138 bytes and remains nonexact; ordinary
+  declarations preserve honest boundaries for twelve lower cleanup/retention
+  services, including private EAX/EBX receivers. Overlay411B80/88,
+  sound-stop423020/77 and continue4230A0/26 have separate complete recipes.
+  The latter two match cold with zero differences and all three linked fields;
+  overlay remains 83/88 with the factory private-ABI frontier.
+  Mode/variant reloads, retention's exact large clear, replay auxiliary/draw
+  resume, ignored replay-save status, fresh COM buffer after GetStatus and late
+  color selection are retained. Shared cell4CE55C is corrected to a scalar
+  status word. The new CRT driver uses actual session/helpers and maintained
+  child owners with explicit lower-service fixtures. Current evidence and the
+  affected cold-family results are under `.analysis/runtime-session-lifetime/`.
+  Actual session source participates in its own/helper and dispatcher/outer
+  producers. Other exact-owner recipes retain independently controlled lower
+  boundaries. An integrated ending graph grew parent405 to413 by changing its
+  private EBX receiver to stack (child178 stayed exact); keep that diagnostic
+  separate from the controlled exact-owner result and product closure. The
+  controlled cold replay restores parent405/child178 with zero differences.
+  All 17 affected earlier exact owners retain zero differences; title/replay
+  destructor operand frontiers are unchanged. Both CRT drivers, lightweight
+  CI and diff checks pass. Final artifact audit finds every configured family
+  current, with none missing or stale; superseded support objects and fixture
+  binaries were pruned after retaining compact findings.
 - [Gameplay task and ASCII lifetime](GAMEPLAY_SCENE_LIFETIME.md): six complete
   owners now match cold with 1269 bytes and all 101 linked fields: ASCII
   construction 401000/115, destruction 401220/475, size query 402320/6,
@@ -45,8 +73,7 @@ recipes and recent frozen reports take precedence over older experiments.
   ASCII14/4C8 and gameplay30 explain the final member frees; worker10 explains
   gameplay's second Stop. Actual Stage array construction preserves the native
   VM-constructor callback ABI under LTCG. Gameplay now has actual C++ deletion
-  in the five-owner dispatcher, leaving only secondary-session cleanup422290
-  unsourced at that level. Startup42EB10/238 and recording writer43D2E0/639
+  in the five-owner dispatcher, with secondary-session cleanup422290 now sourced in the checkpoint above. Startup42EB10/238 and recording writer43D2E0/639
   remain honest lower boundaries. Recording save status is ignored; cleanup
   captures the workspace after save and clears its global after releasing that
   captured allocation. Source/CRT drivers cover nested cleanup and replacement
@@ -72,7 +99,7 @@ recipes and recent frozen reports take precedence over older experiments.
   differences (EAX versus EDX exit-ID load/push); no exact credit. Native RTTI
   identifies `TitleInf`/`TaskInf` and `ThreadInf`, without establishing complete
   original declarations or authorship. The five-owner/outer producers now use
-  actual title teardown; one other cleanup body remains declared. All five
+  actual title teardown; the remaining top-level body is now sourced in the checkpoint above. All five
   affected earlier exact owners retain zero differences; both caller frontiers
   are unchanged. Three source/CRT drivers pass, including actual VM notification
   and second-worker-stop timing. Current evidence is under
@@ -86,7 +113,7 @@ recipes and recent frozen reports take precedence over older experiments.
   offsets. Its existing Stop remains exact after the header change. The
   five-owner dispatcher at 42F830 is complete source, but remains 139/141
   (native additionally saves/restores ECX). The title body is now complete as
-  described above, leaving one owned cleanup body unimplemented. All
+  described above, with the final top-level cleanup now sourced in the checkpoint above. All
   new/affected native owners have current cold reports, and
   three actual source/CRT drivers pass. Current evidence is under
   `.analysis/runtime-scene-owners/`.
@@ -99,7 +126,7 @@ recipes and recent frozen reports take precedence over older experiments.
   The complete source/CRT driver passes ordered cleanup, live replacements and
   null-resource cases with actual worker, pause/chain and VM bodies. The
   five-owner dispatcher and ending bodies are now actual source in this producer,
-  with one top-level cleanup body still declared. Its first-field rejection is
+  with the final top-level cleanup now sourced in the checkpoint above. Its first-field rejection is
   unchanged. Current outer diagnostics are under `.analysis/outer-runtime-shutdown/`
   and the latest complete owner inventory is in the scene-ownership reports.
 - [Runtime shutdown dependencies](RUNTIME_SHUTDOWN.md): worker stop 464C40/101
@@ -108,7 +135,7 @@ recipes and recent frozen reports take precedence over older experiments.
   failed-wait, replacement, late-lock-flag and depth-wrap cases. Outer cleanup
   42F650/431 now has reviewed boundaries (148 reachable instructions) and its
   caller explicitly supplies EBX=MainRuntime. The outer source is now complete
-  as described above; one of its five-owner cleanup bodies remains unsourced. Current
+  as described above; all five top-level cleanup bodies are now sourced, with lower service bodies still open. Current
   lower-dependency evidence is under `.analysis/runtime-shutdown/`.
 - [Renderer world-buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md):
   complete initializer 45EB30/487 with 25 fields and independent helper
@@ -180,8 +207,8 @@ Selected current frontiers:
 | Projected wrapper | 48 / 48 | Seven differences at 1/2/3/9/10/12/14 |
 | Billboard geometry | 926 / 976 | Native paired trigonometry and source/TU codegen remain open |
 | Stage layer | 724 / 728 | Actual dispatcher and drawing dependencies |
-| Main runtime shutdown | 431 / 431 | Register saves move past sound-drain loop; first field offset differs |
-| Runtime scene owners | 139 / 141 | Native additionally saves/restores ECX; no artificial stack work |
+| Main runtime shutdown | 439 / 431 | Actual queue graph changes private receiver to stack; all 35 fields inventoried |
+| Runtime scene owners | 138 / 141 | Actual session/queue graph changes private receiver allocation; all 16 fields inventoried |
 | Title destructor | 440 / 440 | Two register operand differences for exit-ID load/push |
 
 Accepted world drawing 1123, transform preparation 338, fan 246 and fog enable
@@ -303,6 +330,13 @@ scripts/repo-python scripts/compare-linked-function.py --unit release-gameplay-d
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-gameplay-scene
 scripts/repo-python scripts/compare-linked-function.py --unit create-gameplay-scene
 scripts/repo-python scripts/test-gameplay-scene-lifetime.py
+# Session body is nonexact; helpers have independent full comparisons.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-runtime-session --unit stop-session-sound-effects
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-runtime-session
+scripts/repo-python scripts/compare-linked-function.py --unit register-session-continue
+scripts/repo-python scripts/compare-linked-function.py --unit show-session-transition-overlay
+scripts/repo-python scripts/compare-linked-function.py --unit stop-session-sound-effects
+scripts/repo-python scripts/test-runtime-session-lifetime.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -321,8 +355,12 @@ without recompiling their producers.
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 3. Main runtime shutdown at 42F650 now has complete nonexact 431/431 source;
    recover its original TU/caller context for the first 12 bytes and reconstruct
-   the remaining secondary-session cleanup body called by the now-sourced dispatcher
-   at 42F830. Gameplay startup238 and recording save639 remain lower boundaries;
+   the lower cleanup/retention bodies now exposed by session cleanup422290;
+   its cold complete candidate is 1138/1135 with private EAX/EBX services still
+   declared. Read-only follow-up identified 431ED0/216 (25 replay pointers at
+   204h), 41DBC0/129 (retained host child/resources), and 40D9C0/215 (three
+   animation IDs then chains) as concrete next lower owners. All five top-level
+   dispatcher owners now have source. Gameplay startup238 and recording save639 remain lower boundaries;
    preserve recording output and ignored failure status when reconstructing them. Its ECX save/restore also remains open. Replay destruction has
    complete 429/429 source with four operand differences; retain its native
    stack receiver and all 38 fields. A separately compiled normal-COFF cursor

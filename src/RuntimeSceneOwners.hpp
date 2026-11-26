@@ -9,6 +9,6 @@ extern SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 extern GameplaySceneView *g_GameplayScene;
 extern unsigned int g_RuntimeSceneLoading;
 
-// Reviewed stack-argument/RET4 boundaries; this body remains open.
+// The complete session cleanup body is maintained in RuntimeSessionLifetime.cpp.
 void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *);
 void __cdecl ReleaseRuntimeSceneOwners();

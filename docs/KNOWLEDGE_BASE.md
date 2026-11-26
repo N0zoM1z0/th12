@@ -1463,3 +1463,45 @@ support variant changes replay's call to EAX and produces 140/141. The bounded
 declarations. All eleven earlier affected exact owners stay zero-difference.
 Title/replay remain two/four operand differences; outer shutdown remains 431/431
 with its source-bound diagnostic confined to the first twelve bytes.
+
+## Complete runtime session cleanup source
+
+The final top-level declared cleanup, `422290/1135`, is now maintained in
+`RuntimeSessionLifetime.cpp`; see [session lifetime](RUNTIME_SESSION_LIFETIME.md).
+This adds source presence for the five-owner dispatcher, while twelve lower
+cleanup/retention services still require bodies. No runnable native product or
+runtime equivalence is claimed. The provisional session factory allocates 78h;
+its `+8` is an update chain, correcting the older dialogue-state interpretation.
+
+Mode-dependent retention preserves the target's unguarded owner dereferences,
+exact `666FC0h` clear at pool+14, two separately cleared counters, replay
+auxiliary/draw-only resume and post-callback mode/variant reads. Overlay uses
+ASCII file18FB4/id18FBC, script12h/layer17h at (480,392,0). Audio cleanup visits
+60 records, clears only queue ids[0], ignores status HRESULT and reloads the
+buffer after GetStatus. Final color uses resource flags after those callbacks.
+Cell 4CE55C is a scalar status word (ending0/session1), not an owned pointer.
+Main+9C0 is recorded as a larger partial projection, without enlarging the
+unproven original main owner. Settings at 4B0C40 similarly project existing
+storage; signed continue count+84 saturates at 9 without a lower clamp.
+
+The new source-semantic driver links actual session/helpers and maintained
+Stage/replay/master/VM/document/chain owners with explicit lower-service
+fixtures and larger aliased main backing. Actual session/helper and dispatcher/outer producers link the full new
+body. The independently controlled ending/worker/title/replay/ASCII/gameplay
+recipes retain their prior lower boundaries and are cold-rebuilt for changed
+headers/types. The integrated ending graph changed the private EBX receiver to
+stack and grew 405 to 413, while child178 stayed exact; that diagnostic receives
+no exact credit. Controlled owner exactness and native product closure remain
+separate claims. Private
+EAX/EBX receiver calls remain evidence for reconstructing actual lower bodies,
+not grounds for fake ABI parameters. Current private reports are under
+`.analysis/runtime-session-lifetime/`.
+
+The final controlled replay retains all 17 affected earlier exact owners.
+Continue26 and sound-stop77 add 103 exact bytes with three complete linked
+fields. Title destruction remains 440/440 with two operand differences and
+replay429/429 with four; session1138/1135, overlay83/88, dispatcher138/141 and
+outer439/431 remain unaccepted. Both CRT drivers pass, and the final receipt
+audit finds no missing or stale configured family. The integrated ending413
+experiment and its receipt remain as compact context-sensitivity evidence;
+current controlled ending405/child178 are cold zero-difference owners.

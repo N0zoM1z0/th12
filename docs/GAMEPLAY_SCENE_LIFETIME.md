@@ -20,6 +20,11 @@ bytes and the text-section start for 401000 were independently checked; no
 external interior entry was found. Original nominal member declarations,
 authorship and production TU partition remain indeterminate.
 
+The later [session integration](RUNTIME_SESSION_LIFETIME.md) changes the complete
+caller contexts to dispatcher138/141 and outer439/431, both nonexact. Earlier
+caller results below retain their historical context. The six exact gameplay
+and ASCII unit recipes keep their independently controlled lower boundaries.
+
 ## Physical owners and construction
 
 The sole method in table 49F4B8 is allocation-size query 402320; string data
@@ -133,7 +138,9 @@ VM frees, recording-global replacement before/after capture, ignored save error
 and rearmed second-worker-stop timing. No recording file is written.
 
 The dispatcher source driver now uses actual gameplay and ASCII lifetime too;
-only the secondary-session destructor remains a declared top-level owner.
+the secondary-session destructor now also has complete source; see
+[session lifetime](RUNTIME_SESSION_LIFETIME.md). Its lower service boundaries
+remain open.
 Address-anchor diagnostic images are never executed. These examples do not
 prove concurrent-worker behavior, original/reconstructed game equivalence,
 whole-product ownership or portability.

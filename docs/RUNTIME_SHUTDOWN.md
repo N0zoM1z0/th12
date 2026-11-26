@@ -8,7 +8,7 @@ cold VC9 RTM `/O2 /Ob1 /Gy /MT /EHsc /GL` comparisons:
 | --- | ---: | --- | ---: | --- |
 | `00464C40..00464CA4` | 101 | `RuntimeWorkerView::Stop` | 3 | Exact |
 | `0041CA70..0041CACE` | 95 | `ReleasePauseRecordTiming` | 11 | Exact |
-| `0042F650..0042F7FE` | 431 | `ShutdownMainRuntime` | 35 | Nonexact; leading 12-byte scheduling difference |
+| `0042F650..0042F7FE` | 431 | `ShutdownMainRuntime` | 35 | Nonexact; current candidate 439/431 (session/queue graph) |
 
 The two accepted complete primary contributions have PE/MAP/PDB ownership, current producer
 receipts, exhaustive decoded fields and zero differences. Their independent
@@ -26,6 +26,12 @@ names, authorship or production TU organization. The worker projection is not
 an allocation-size claim. Its constructor and virtual destructor owners now
 have exact C++ source in [scene ownership](RUNTIME_SCENE_OWNERS.md); startup
 owners remain separate, unsourced candidates.
+
+The later [session cleanup integration](RUNTIME_SESSION_LIFETIME.md) changes the
+outer candidate to 439/431: its receiver is stack-passed and all 35 candidate
+fields are source-bound. Earlier 431-byte and leading-12-byte observations
+below describe the prior producer context, not the current candidate. Worker
+Stop and pause exact-unit recipes were not changed by that integration.
 
 ## Worker stop protocol
 

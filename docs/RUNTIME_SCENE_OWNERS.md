@@ -13,14 +13,16 @@ source presence, codegen, origin and native product closure remain separate.
 | Worker constructor `00464BD0` | 21 | 1 | Exact |
 | Worker virtual destructor `00464C20` | 16 | 2 | Exact |
 | Worker scalar deleting destructor `00464BF0` | 36 | 3 | Exact |
-| Five-owner dispatch `0042F830` | 141 | 16 | Nonexact; candidate 139 |
+| Five-owner dispatch `0042F830` | 141 | 16 | Nonexact; current candidate 138 |
 
 All five accepted owners have cold complete primary PE/MAP/PDB ownership,
 current producer receipts and exhaustive zero-difference replay. The existing
 worker Stop retains its complete 101-byte zero-difference comparison. The outer
 shutdown producer now includes the actual dispatcher and ending bodies; its
-431-byte candidate retains the canonical first-field rejection and separate
-12-leading-byte diagnostic. Neither nonexact caller receives exact credit.
+current candidate is 439/431 after actual session/sound queue integration;
+all 35 fields are source-bound but the complete-size guard rejects it. The
+earlier 431-byte/12-leading-byte diagnostic belongs to the prior context; see
+[session lifetime](RUNTIME_SESSION_LIFETIME.md). Neither nonexact caller receives exact credit.
 
 ## Five-owner dispatch
 
@@ -31,7 +33,7 @@ clear those cells itself; cleanup functions can change later selections.
 
 | Global cell | Maintained identity | Native cleanup | Source state |
 | --- | --- | --- | --- |
-| `004B44E8` | Existing `g_SecondaryDialogueSession` | `00422290` | Declared boundary |
+| `004B44E8` | Existing `g_SecondaryDialogueSession` | `00422290` | Complete nonexact source |
 | `004B4530` | `g_TitleScene` | `0043F4F0` | Complete nonexact source |
 | `004B44F8` | `g_GameplayScene` | `0042EC00` | Complete exact source |
 | `004B43D8` | `g_EndingScene` | `00410EA0` | Complete source |
@@ -41,9 +43,9 @@ The first cell keeps its earlier source identity; that query's name does not
 establish the full owner's nominal class. Title loading references `title.anm`
 and `title_v.anm`. The gameplay and replay labels describe provisional roles;
 none of these names claims recovered original identifiers or authorship. The
-remaining declared secondary-session boundary consumes one stack pointer and
-RET4. Its complete body remains open; an ordinary `__stdcall` declaration
-reflects that observed contract. Gameplay and nested ASCII lifetime are now
+secondary-session cleanup consumes one stack pointer and RET4. Its complete
+body is now maintained; see [session lifetime](RUNTIME_SESSION_LIFETIME.md) for
+its lower boundaries and current cold comparisons. Gameplay and nested ASCII lifetime are now
 actual C++ source; see [gameplay lifetime](GAMEPLAY_SCENE_LIFETIME.md).
 Replay teardown is now actual C++ source; see
 [replay lifetime](REPLAY_SESSION_LIFETIME.md) for its conditional global clearing

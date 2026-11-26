@@ -419,3 +419,7 @@ AsciiSceneAllocationSize,0x00402320,function
 ReleaseGameplayDocuments,0x0042E950,function
 DestroyGameplayScene,0x0042EC00,function
 CreateGameplayScene,0x0042EDE0,function
+DestroyRuntimeSession,0x00422290,function
+RegisterSessionContinue,0x004230A0,function
+ShowSessionTransitionOverlay,0x00411B80,function
+StopSessionSoundEffects,0x00423020,function

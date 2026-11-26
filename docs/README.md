@@ -34,6 +34,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Title scene lifetime and native RTTI/size contracts](TITLE_SCENE_LIFETIME.md)
 - [Replay session, input chains and cursor lifetime](REPLAY_SESSION_LIFETIME.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
+- [Runtime session exit, retention, transition overlay and sound stop](RUNTIME_SESSION_LIFETIME.md)
 - [Secondary master ownership and teardown](MASTER_LIFETIME.md)
 - [Secondary master scheduling and physical accessors](MASTER_SCHEDULING.md)
 - [Secondary script manager lifetime and default virtual methods](MANAGER_LIFETIME.md)

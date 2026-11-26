@@ -1,4 +1,5 @@
 #include "RuntimeSceneOwners.hpp"
+#include "RuntimeSessionLifetime.hpp"
 #include "GameplaySceneLifetime.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "SceneAnimationVm.hpp"
@@ -15,9 +16,8 @@ MainRuntimeView g_MainRuntime;
 RenderBatchView *g_RenderBatch;
 ChainManagerView *g_ChainManager;
 EndingSceneView *g_EndingScene;
-void *g_EndingAuxiliary;
+unsigned int g_EndingAuxiliary;
 unsigned int g_RuntimeSceneLoading;
-struct SecondaryDialogueSessionView { int value; };
 SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 TitleSceneView *g_TitleScene;
 GameplaySceneView *g_GameplayScene;
@@ -116,7 +116,7 @@ void ParentCleanup()
     updateElement=Link(chainA); drawElement=Link(chainB); g_ChainManager=&chainA;
     parent=NewScene(); otherScene=NewScene(); animations=NewAnimations(); spareAnimations=NewAnimations();
     parent->updateChain=updateElement; parent->animations=animations;
-    parent->scriptData=script=malloc(16); g_EndingScene=parent; g_EndingAuxiliary=parent;
+    parent->scriptData=script=malloc(16); g_EndingScene=parent; g_EndingAuxiliary=1;
     for (int i=0;i<4;++i) { documents[i]=new AnimationDocumentView; memset(documents[i],0,sizeof(*documents[i])); }
     replacementDocument=new AnimationDocumentView; spareDocument=new AnimationDocumentView;
     memset(replacementDocument,0,sizeof(*replacementDocument)); memset(spareDocument,0,sizeof(*spareDocument));
@@ -187,7 +187,7 @@ extern "C" void __cdecl FixtureFree(void *memory)
     if (mode==2 && memory==script)
     {
         Event('F'); assert(!parent->animations && !Slots(first)->files[31]);
-        parent->scriptData=reinterpret_cast<void *>(3); g_EndingScene=otherScene; g_EndingAuxiliary=otherScene;
+        parent->scriptData=reinterpret_cast<void *>(3); g_EndingScene=otherScene; g_EndingAuxiliary=2;
     }
     free(memory);
 }

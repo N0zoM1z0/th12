@@ -418,3 +418,7 @@ AsciiSceneAllocationSize
 ReleaseGameplayDocuments
 DestroyGameplayScene
 CreateGameplayScene
+DestroyRuntimeSession
+RegisterSessionContinue
+ShowSessionTransitionOverlay
+StopSessionSoundEffects
