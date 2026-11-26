@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/scene-animation-lifecycle'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SceneAnimationVm.cpp', 'src/SceneAnimationPublishing.cpp', 'src/SceneAnimationPool.cpp', 'src/SceneAnimationScriptBinding.cpp', 'src/SceneAnimationFactory.cpp', 'src/AnimationVmLookup.cpp', 'src/SceneAnimationRelations.cpp', 'src/SceneAnimationRemoval.cpp', 'src/SceneAnimationUpdate.cpp', 'src/StageSceneStorage.cpp', 'tests/scene-animation-lifecycle.cpp']
+    sources = ['src/SceneAnimationVm.cpp', 'src/SceneAnimationPublishing.cpp', 'src/SceneAnimationPool.cpp', 'src/SceneAnimationScriptBinding.cpp', 'src/SceneAnimationFactory.cpp', 'src/AnimationVmLookup.cpp', 'src/SceneAnimationRelations.cpp', 'src/SceneAnimationRemoval.cpp', 'src/SceneAnimationUpdate.cpp', 'tests/scene-animation-lifecycle.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

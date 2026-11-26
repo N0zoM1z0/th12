@@ -11,7 +11,7 @@ boundary, field and callback order was checked independently.
 | --- | --- | ---: | ---: | --- |
 | 004026E0 | DestroySceneAnimationVm | 34 | 34 | exact |
 | 00402970 | ConstructStageSceneStorage | 186 | 186 | exact |
-| 00402F40 | CreateStageSceneStorage | 159 | 160 | frontier |
+| 00402F40 | CreateStageSceneStorage | 159 | 159 | exact |
 | 00460C30 | SceneAnimationPrimaryUpdateCallback | 10 | 5 | frontier |
 | 00460C40 | SceneAnimationSecondaryUpdateCallback | 10 | 10 | exact |
 | 00460FE0 | UpdateSceneAnimationPrimary | 227 | 241 | frontier |
@@ -48,10 +48,10 @@ was missing from the earlier allocation graph; no artificial callback was added.
 
 Stage creation allocates 3724 bytes, attempts construction, calls initialization
 even for a null allocation result, and deletes the object when initialization
-returns nonzero. Initialization00402A40 and full Stage destruction 00402CC0 remain
-declaration-only services. The independent StageSceneStorageView is a physical
-construction view; it does not replace the earlier Stage script/resource views
-or claim full Stage loading and destruction.
+returns nonzero. Initialization at 00402A40 and full Stage
+destruction at 00402CC0 now have maintained source, alongside loading and the registered callbacks; see
+[STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md). The physical StageSceneStorageView
+preserves the earlier Stage script/resource projections and shared globals.
 
 ## Removal protocol
 
@@ -114,8 +114,10 @@ and a primary-back ID. Both owners preserve document-counter and lock ordering.
 
 The producer groups follow the actual dependencies. Creation owners retain the
 maintained menu, file-binding, pool/publication and related-creation graph, plus
-the real Stage constructor-address provider. Stage construction/creation uses
-only Stage and VM sources. Update/removal uses its actual registered wrappers,
+the real Stage constructor-address provider. Stage construction/creation now
+uses the actual Stage loader, initialization, destruction, chain, resource,
+animation-document and log providers. Update/removal uses its actual registered
+wrappers,
 both loops, removal and the Stage/VM constructor provider. Unrelated menu and
 sound sources are excluded from those latter groups. Each exact owner requires its own
 complete current cold comparison. Size equality and diagnostic ABI similarities
@@ -127,17 +129,18 @@ and the secondary update callback 10. The real Stage callback producer also
 closes allocation's complete 200-byte owner. Earlier construction 107 and Reset 315
 retain zero differences. Their native field bindings, including the Stage
 constructor's generated EH handler and both vector callbacks, are complete.
-All 20 affected units have current input/tool/producer receipts and complete
-comparison reports. Two normal-COFF owners remain independently accepted; the
-linked owners are split into nine actual producer contexts. No unrelated
+The original twenty-unit comparison is retained under
+`.analysis/scene-vm-lifecycle/`. The subsequent Stage lifecycle batch replays all
+nineteen owners affected by StageSceneStorage.hpp; the independent normal-COFF
+VM constructor does not include that header. No unrelated
 historical menu, sound or stage-tween unit was rebuilt for the shared VM header.
 The superseded combined producer and first removal spelling are preserved in
 the private history directory. Only zero-difference owners enter the exact
 ledger; the measured frontiers in the table remain uncredited.
 
-Stage creation remains 160/159 because its full destructor is declaration-only:
-source emits MOV ECX,ESI where native pushes the receiver. Recover the complete
-Stage destructor and its real caller context; do not force an extra argument.
+Stage creation now passes its complete 159-byte comparison with the real full
+destructor body. The natural linked graph recovers the native stack receiver
+without changing the public C++ declaration; see [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).
 The primary wrapper currently folds into a five-byte jump in its unrooted
 compiler graph. Its real renderer-constructor address use remains open. Native
 update frames align to 8; a private normal-COFF trial with 32 tail slots grew to
@@ -146,20 +149,22 @@ is not retained as source or credited. No inert padding or unused callback was
 added to evade these guards.
 
 `scripts/test-scene-animation-lifecycle.py` builds the maintained sources with
-real VC9 i386 code, CRT and Win32 critical sections. Its explicit fixtures are
-the animation interpreter, Stage initialization and the full Stage destructor.
+real VC9 i386 code, CRT and Win32 critical sections. Its explicit fixture
+supplies the animation interpreter. Stage-specific
+examples have moved to `scripts/test-stage-lifecycle.py`, which executes the
+maintained Stage lifecycle and real chain/document/log cleanup.
 Real member callback entries implement the observed ECX receiver without an
 unused register argument. Examples cover callback-before-unlink/occupancy-clear,
 callback-mutated links, pool and heap removal, child marking, primary/secondary
 callback-return differences, saved-next iteration, layer chains/clamping,
 processed counters and lock-flag reload. Creation examples cover all related
 publication routes, binding failures and interpreter mutation of inherited
-state. Stage examples cover complete construction bytes, real 8+3 member arrays,
+state. The Stage driver covers complete construction bytes, real 8+3 member arrays,
 member destruction and creation success/failure cleanup.
 
 The existing scene-factory and integrated menu examples are also rebuilt for the
-VM header change. Original animation resources, complete Stage lifecycle, full
-interpreter execution and dual-runtime original-game equivalence remain open.
+VM header change. Original animation resources, full Stage update/drawing,
+full interpreter execution and dual-runtime original-game equivalence remain open.
 The diagnostic address-anchor images are never executed. Private reviews,
 operand/CFG audits, comparison reports and test logs live under
 `.analysis/scene-vm-lifecycle/`; previous producers remain under

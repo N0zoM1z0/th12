@@ -317,3 +317,9 @@ UpdateSceneAnimationSecondary
 RemoveSceneAnimationVm
 CreateRelatedSceneAnimationVmId
 CreateInheritedSceneAnimationVmId
+InitializeStageSceneStorage
+DestroyStageSceneStorage
+LoadStageSceneStorage
+StageSceneUpdateCallback
+StageSceneDrawCallback
+StageSceneOverlayCallback

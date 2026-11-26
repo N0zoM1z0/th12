@@ -6595,7 +6595,7 @@ relocations = [
 artifact_kind = "linked-pe"
 source = "src/StageSceneStorage.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationRelations.hpp", "src/StageSceneStorage.hpp"]
-support_sources = ["src/SceneAnimationVm.cpp"]
+support_sources = ["src/StageSceneLifecycle.cpp", "src/StageSceneLoad.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp"]
 normal_support_sources = []
 output_dir = "build/match-linked/StageSceneStorage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -6617,11 +6617,10 @@ linkages = [
 ]
 
 [units.create-stage-scene-storage]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneStorage.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationRelations.hpp", "src/StageSceneStorage.hpp"]
-support_sources = ["src/SceneAnimationVm.cpp"]
+support_sources = ["src/StageSceneLifecycle.cpp", "src/StageSceneLoad.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp"]
 normal_support_sources = []
 output_dir = "build/match-linked/StageSceneStorage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -6808,4 +6807,174 @@ linkages = [
   { offset = 192, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
   { offset = 198, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
   { offset = 204, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+]
+
+[units.initialize-stage-scene-storage]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneLifecycle.cpp"
+inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["src/StageSceneStorage.cpp", "src/StageSceneLoad.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp"]
+output_dir = "build/match-linked/StageSceneLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CreateStageSceneStorage@@YGPAUStageSceneStorageView@@PBD@Z"
+functions = ["InitializeStageSceneStorage"]
+symbol = "?InitializeStageSceneStorage@@YGHPAUStageSceneStorageView@@PBD@Z"
+target_address = 0x00402A40
+size = 630
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0, addend = 0 },
+  { offset = 27, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004B43C0, addend = 0 },
+  { offset = 32, type = "REL32", symbol = "?LoadStageSceneStorage@@YGHPAUStageSceneStorageView@@PBD@Z", target = 0x004044F0, addend = 0 },
+  { offset = 41, type = "DIR32", symbol = "?g_StageResourceLoadError@@3QBDB", target = 0x0049F4D8, addend = 0 },
+  { offset = 46, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 51, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x00464300, addend = 0 },
+  { offset = 90, type = "DIR32", symbol = "__real@c4160000", target = 0x004A43B8, addend = 0 },
+  { offset = 109, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1076 },
+  { offset = 131, type = "DIR32", symbol = "__real@43960000", target = 0x004A43B4, addend = 0 },
+  { offset = 148, type = "DIR32", symbol = "__real@44160000", target = 0x004A43B0, addend = 0 },
+  { offset = 245, type = "DIR32", symbol = "__real@4b12a310", target = 0x004A43AC, addend = 0 },
+  { offset = 286, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 346, type = "DIR32", symbol = "?StageSceneUpdateCallback@@YIHPAX@Z", target = 0x00403EC0, addend = 0 },
+  { offset = 363, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00462380, addend = 0 },
+  { offset = 373, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 431, type = "DIR32", symbol = "?StageSceneDrawCallback@@YIHPAX@Z", target = 0x00403ED0, addend = 0 },
+  { offset = 448, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
+  { offset = 458, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 516, type = "DIR32", symbol = "?StageSceneOverlayCallback@@YIHPAX@Z", target = 0x00403EE0, addend = 0 },
+  { offset = 533, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
+  { offset = 579, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+]
+
+[units.destroy-stage-scene-storage]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneLifecycle.cpp"
+inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["src/StageSceneStorage.cpp", "src/StageSceneLoad.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp"]
+output_dir = "build/match-linked/StageSceneLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CreateStageSceneStorage@@YGPAUStageSceneStorageView@@PBD@Z"
+functions = ["DestroyStageSceneStorage"]
+symbol = "??1StageSceneStorageView@@QAE@XZ"
+target_address = 0x00402CC0
+size = 603
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??1StageSceneStorageView@@QAE@XZ", target = 0x004972F6, addend = 0, eh_static = true },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 53, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 59, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 69, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 80, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 86, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 92, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 101, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 107, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 118, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 126, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 135, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 156, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 162, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 168, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 177, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 183, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 194, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 202, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 214, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 224, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 235, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 241, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 247, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 256, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 262, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 273, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 281, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 294, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 320, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 359, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 387, type = "REL32", symbol = "??1VmBindingBlockView@@QAE@XZ", target = 0x00402870, addend = 0 },
+  { offset = 393, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+  { offset = 412, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004B0CE0, addend = 0 },
+  { offset = 440, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 463, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004604E0, addend = 0 },
+  { offset = 471, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+  { offset = 486, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004B43C0, addend = 0 },
+  { offset = 494, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004B43C0, addend = 0 },
+  { offset = 504, type = "DIR32", symbol = "?g_StageSecondary@@3PAUStageResourceView@@A", target = 0x004B43BC, addend = 0 },
+  { offset = 512, type = "DIR32", symbol = "?g_StageSecondary@@3PAUStageResourceView@@A", target = 0x004B43BC, addend = 0 },
+  { offset = 521, type = "DIR32", symbol = "??1SceneAnimationVmView@@QAE@XZ", target = 0x004026E0, addend = 0 },
+  { offset = 545, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
+  { offset = 550, type = "DIR32", symbol = "??1SceneAnimationVmView@@QAE@XZ", target = 0x004026E0, addend = 0 },
+  { offset = 577, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
+]
+
+[units.load-stage-scene-storage]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneLoad.cpp"
+inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["src/StageSceneStorage.cpp", "src/StageSceneLifecycle.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp"]
+output_dir = "build/match-linked/StageSceneLoad"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CreateStageSceneStorage@@YGPAUStageSceneStorageView@@PBD@Z"
+functions = ["LoadStageSceneStorage"]
+symbol = "?LoadStageSceneStorage@@YGHPAUStageSceneStorageView@@PBD@Z"
+target_address = 0x004044F0
+size = 297
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38, addend = 0 },
+  { offset = 33, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38, addend = 0 },
+  { offset = 78, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38, addend = 0 },
+  { offset = 85, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10, addend = 0 },
+  { offset = 110, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 133, type = "REL32", symbol = "_memcpy", target = 0x0047A330, addend = 0 },
+  { offset = 159, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
+  { offset = 175, type = "DIR32", symbol = "?g_StageAnimationLoadError@@3QBDB", target = 0x0049F588, addend = 0 },
+  { offset = 180, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 185, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
+  { offset = 278, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+]
+
+[units.stage-scene-update-callback]
+frontier = true
+artifact_kind = "coff"
+source = "src/StageSceneCallbacks.cpp"
+inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]
+object = "build/match/StageSceneCallbacks.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["StageSceneUpdateCallback"]
+symbol = "?StageSceneUpdateCallback@@YIHPAX@Z"
+target_address = 0x00403EC0
+size = 10
+relocations = [
+  { offset = 4, type = "REL32", symbol = "?UpdateStageSceneStorage@@YGHPAUStageSceneStorageView@@@Z", target = 0x00403020, addend = 0 },
+]
+
+[units.stage-scene-draw-callback]
+artifact_kind = "coff"
+source = "src/StageSceneCallbacks.cpp"
+inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]
+object = "build/match/StageSceneCallbacks.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["StageSceneDrawCallback"]
+symbol = "?StageSceneDrawCallback@@YIHPAX@Z"
+target_address = 0x00403ED0
+size = 7
+relocations = [
+  { offset = 2, type = "REL32", symbol = "?DrawStageSceneStorage@@YGHPAUStageSceneStorageView@@@Z", target = 0x004036F0, addend = 0 },
+]
+
+[units.stage-scene-overlay-callback]
+artifact_kind = "coff"
+source = "src/StageSceneCallbacks.cpp"
+inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]
+object = "build/match/StageSceneCallbacks.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["StageSceneOverlayCallback"]
+symbol = "?StageSceneOverlayCallback@@YIHPAX@Z"
+target_address = 0x00403EE0
+size = 7
+relocations = [
+  { offset = 2, type = "REL32", symbol = "?DrawStageSceneOverlay@@YGHPAUStageSceneStorageView@@@Z", target = 0x00403B60, addend = 0 },
 ]

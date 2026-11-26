@@ -1,5 +1,4 @@
 #include "SceneAnimationRelations.hpp"
-#include "StageSceneStorage.hpp"
 #include "AnimationVmBindings.hpp"
 #include "MainRuntime.hpp"
 #include <assert.h>
@@ -21,8 +20,6 @@ SceneAnimationVmView *watched,*callbackRemove,*executeRemove,*mutateSource;
 SceneAnimationVmView *executed[32],*updated[32],*released[32];
 int executions,updates,releases,releaseAction,updateAction,bindMode,expectedLayer;
 SceneVmNodeView redirectNext,redirectPrevious;
-int stageInitResult,stageInitCount,stageDestroyCount;
-const char *expectedFilename;
 void Clear()
 {
     assert(!g_MainRuntime.criticalDepth[9]);g_MainRuntime.flags=0;
@@ -159,18 +156,7 @@ void CreationExamples()
     file.busy=1;invalid=Find(CreateInheritedSceneAnimationVmId(&file,1,&parent));file.busy=0;
     assert(invalid && !invalid->file && !invalid->layer && !invalid->offset.x && invalid->rotation.x==13 && invalid->extraOffset.x==16);
 }
-void StageExamples()
-{
-    unsigned char storage[sizeof(StageSceneStorageView)];memset(storage,0xa5,sizeof(storage));
-    StageSceneStorageView *stage=new(storage) StageSceneStorageView;
-    unsigned char expected[sizeof(storage)]={2};assert(memcmp(stage,expected,sizeof(expected))==0);
-    stage->scriptVms[7].generatedVertices=malloc(16);stage->auxiliaryVms[2].generatedVertices=malloc(16);
-    stage->~StageSceneStorageView();assert(stageDestroyCount==1);
-    expectedFilename="synthetic-stage.std";stageInitResult=0;
-    stage=CreateStageSceneStorage(expectedFilename);assert(stage && stageInitCount==1);delete stage;
-    assert(stageDestroyCount==2);stageInitResult=1;
-    assert(!CreateStageSceneStorage(expectedFilename) && stageInitCount==2 && stageDestroyCount==3);
-}
+
 }
 int __stdcall ExecuteAnimationVm(AnimationVmView *raw)
 {
@@ -187,13 +173,6 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *raw)
     }
     assert(executions<32);executed[executions++]=vm;return vm==executeRemove;
 }
-// Stage loading and the full Stage destructor remain explicit service fixtures.
-int __stdcall InitializeStageSceneStorage(StageSceneStorageView *stage,const char *filename)
-{
-    assert(stage && filename==expectedFilename && stage->flags==2 && !stage->scriptVms[0].spriteId);
-    ++stageInitCount;return stageInitResult;
-}
-StageSceneStorageView::~StageSceneStorageView(){++stageDestroyCount;}
 int main()
 {
     registry=static_cast<SceneVmRegistryView *>(calloc(1,sizeof(*registry)));assert(registry);
@@ -202,6 +181,6 @@ int main()
     for(int i=0;i<32;++i)new(&registry->layers[i]) SceneAnimationVmView;
     memset(&file,0,sizeof(file));file.scripts=scripts;file.index=0xabcd1234;
     InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
-    RemovalExamples();UpdateExamples();CreationExamples();StageExamples();
+    RemovalExamples();UpdateExamples();CreationExamples();
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);free(registry);return 0;
 }

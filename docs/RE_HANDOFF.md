@@ -463,31 +463,48 @@ do not. Primary update honors nonzero update callbacks, secondary ignores them.
 Both cache next before calling out. Related creation links only after binding
 and publication; inherited creation reloads rotation/position after execution.
 The lifecycle driver covers these protocols with actual member callbacks and
-explicit interpreter/Stage-service fixtures. All three owned-source runtime
+an explicit interpreter fixture, with Stage examples in their own integration driver. All three owned-source runtime
 checks pass. Complete measured compiler frontiers live in the owner documents.
 
-Next concrete reuse leads are Stage initialization 402A40/630 and full Stage
-destruction 402CC0/603, using TH10/TH11 StageLifecycle as structural references.
-Stage creation is 160/159: its unresolved full destructor currently takes this
-in ECX rather than native's stack receiver. Recover the actual destructor body
-and caller context rather than changing the declaration to force an ABI.
-Renderer construction 45DFA0/2676 owns the primary/secondary callback address uses
-at45E15D/45E1A2. The primary wrapper currently tail-folds to 5 bytes; source its
-real registration/lifetime graph rather than adding an unused callback pointer.
-Native update frames are aligned to 8; the current source frontiers preserve
-that full guard. A private normal-COFF 32-slot-tail trial grew to 250/270 bytes,
-with a full 128-byte secondary frame instead of native 8; do not retain that
-variant or add inert stack padding.
+Stage loading, initialization, full destruction and the three registered Stage
+callbacks now have independently reviewed source; see
+[STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md). The actual full destructor closes
+Stage creation's earlier stack-receiver frontier: its complete 159 bytes now
+compare exactly. Draw/overlay callbacks at 403ED0/403EE0 are seven-byte reviewed
+inventory gaps, excluding following CC padding, and pass normal-COFF comparison.
+Stage header refinements preserve all previously accepted affected owners.
 
-Animation execution 455630 (provisional 12544-byte inventory extent), Stage loading,
-full renderer lifecycle, original animation resources and dual-runtime game
-closure remain open. Current evidence is under `.analysis/scene-vm-lifecycle/`;
-creation/sound/menu reviews remain under their existing private folders. The
-superseded combined producer set is retained under
-`build/history/scene-vm-lifecycle-initial/`, with the preceding committed set
-under `build/history/scene-vm-lifecycle-before/`. Current producer groups follow
-their real dependencies: creation plus the Stage callback provider, Stage plus
-VM construction, and callbacks/update/removal plus Stage/VM construction.
+Stage initialization remains 625/630; destruction is 603/603 with four register
+bytes differing; loading is 297/297 with seventeen register-operand differences.
+The update callback is seven candidate versus ten native bytes, requiring its
+real EBX-receiver update callee. Keep full guards. The final Stage graph retains
+the existing dynamic-mode resource producer so LTCG cannot remove the native
+third resource-loader argument. Destruction preserves signed and unsigned range
+predicates separately. All twenty-five affected units have current cold reports;
+the six earlier exact affected owners retain zero differences.
+
+The Stage driver now owns the actual construction/loading/initialization/cleanup
+examples, real chain removal, document invalidation/destruction, binding cleanup
+and logs, with explicit resource/acquisition/update/draw fixtures. The old VM
+lifecycle driver no longer supplies Stage service stubs. Both owned-source
+VC9/CRT checks pass. Source semantics, byte comparison and original-game runtime
+validation remain separate.
+
+Next concrete reuse leads are the Stage callback targets: update 403020/1742,
+draw 4036F0/1133 and overlay 403B60/854. TH11 StageUpdate.cpp/StageDrawing.cpp
+provide structural references, while TH12 offsets, data ownership and native
+calling protocols still require independent review. Renderer construction
+45DFA0/2676 owns the scene callback address uses at 45E15D/45E1A2; the primary
+scene wrapper still folds to five bytes in its current graph. Native scene
+update frames align to eight; do not add unused arguments or inert frame padding.
+
+Animation execution 455630 (provisional 12544-byte inventory extent), full Stage
+update/drawing, renderer lifecycle, original resources and dual-runtime game
+closure remain open. Current Stage evidence is in `.analysis/stage-lifecycle/`;
+previous committed producers remain under `build/history/stage-lifecycle-before/`
+and the first constant-resource-mode graph under
+`build/history/stage-lifecycle-initial/`. Scene VM evidence remains under
+`.analysis/scene-vm-lifecycle/`. All commits stay local; do not push.
 
 ## Setup state
 

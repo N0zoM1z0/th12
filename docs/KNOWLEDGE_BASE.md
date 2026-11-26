@@ -804,7 +804,8 @@ member-array construction passes VM constructor/destructor addresses to the
 compiler vector helper. Those real uses recover allocation's required ECX
 constructor receiver. Stage then clears all 3724 bytes, including the newly
 constructed VM sprite sentinels, and sets flag mask 2. Initialization and full
-Stage destruction remain declaration-only services.
+Stage destruction now have reviewed source; see the Stage resource lifecycle
+section below.
 
 Removal updates registry heads/tails before calling VM +490, then reloads and
 unlinks callback-mutable nodes. Only a draw node with null previous marks its
@@ -821,5 +822,34 @@ while inherited creation captures layer/offset before execution but reloads
 rotation and source position afterward. Failed binding still publishes and
 performs the later relationship/copy operations. Source examples exercise
 callback mutations, both update protocols, pool/heap removal and actual Stage
-member arrays with explicit interpreter/Stage-service fixtures. Full original
+member arrays. The interpreter remains an explicit fixture; Stage examples now
+execute the real lifecycle in their own driver. Full original
 resources, renderer construction and dual-runtime equivalence remain open.
+
+
+## Stage resource lifecycle
+
+See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md) for the independently reviewed
+initializer at 402A40, destructor at 402CC0, loader at 4044F0 and registered
+callbacks. Stage remains 0x3724 bytes; the 0x90-byte STD header holds signed short
+object/VM counts and a 128-byte ANM name. Cached source and mutable working data
+have separate ownership; relative object pointers are fixed only in the copy.
+The dynamic VM buffer at +1C8 is raw malloc/free storage, unlike the embedded
+8+3 VM arrays whose real destructors run after the Stage destructor body.
+
+Initialization snapshots the variant and publishes the primary Stage before
+I/O, copies 0x118 camera bytes from the existing MainRuntime +434 projection and
+registers update/draw/overlay priorities 12/2/5. Resource loading shares the
+existing ECL filename scratch at 4D4F38. Each chain removal captures its manager
+independently and reloads flag 8000 before leaving critical section 0. Unless
+resource flag 1 retains it, reserved ANM slot `(variant & 1) + 3` is released even
+when loading failed before acquisition. Final delete reloads the slot after
+document destruction. Only matching primary/secondary globals are cleared.
+Preserve the native signed nonnegative and unsigned upper bound predicates.
+
+Full Stage update/draw/overlay implementations remain open. Dynamic resource
+modes must remain represented in linked producer graphs: a graph with only
+constant archive-mode calls incorrectly specializes away a native argument.
+Source tests execute maintained lifecycle/chain/document/log code with real
+VC9 CRT and explicit resource/acquisition/update/draw fixtures; original game
+resources and dual-runtime equivalence remain open.

@@ -4,7 +4,13 @@ DestroySceneAnimationVm,0x004026E0,function
 ConstructSceneAnimationVm,0x004027E0,function
 ReleaseVmBindingBlock,0x00402870,function
 ConstructStageSceneStorage,0x00402970,function
+InitializeStageSceneStorage,0x00402A40,function
+DestroyStageSceneStorage,0x00402CC0,function
 CreateStageSceneStorage,0x00402F40,function
+StageSceneUpdateCallback,0x00403EC0,function
+StageSceneDrawCallback,0x00403ED0,function
+StageSceneOverlayCallback,0x00403EE0,function
+LoadStageSceneStorage,0x004044F0,function
 SeekStageScriptMarker,0x004055D0,function
 StepStageVectorTween,0x00405900,function
 StepStageFogTween,0x00405C90,function
