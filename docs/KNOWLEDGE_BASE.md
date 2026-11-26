@@ -848,7 +848,8 @@ document destruction. Only matching primary/secondary globals are cleared.
 Preserve the native signed nonnegative and unsigned upper bound predicates.
 
 Stage drawing/overlay source now has independent review; see
-[STAGE_DRAWING.md](STAGE_DRAWING.md). Full Stage update remains open. Dynamic resource
+[STAGE_DRAWING.md](STAGE_DRAWING.md). Stage update source is maintained in STAGE_OBJECTS.md; its script/culling/VM
+services remain open. Dynamic resource
 modes must remain represented in linked producer graphs: a graph with only
 constant archive-mode calls incorrectly specializes away a native argument.
 Source tests execute maintained lifecycle/chain/document/log code with real
@@ -880,4 +881,41 @@ before unlocking critical section 9. Timer offset preserves previous, scales
 outside the strict near-one interval and rounds fraction before truncation.
 Overlay completion writes alpha FF, updates flags and then overwrites tint with
 00FFFFFF; preserve the final overwrite. Original-resource drawing and full
-Stage update remain open.
+Stage script interpretation remain open.
+
+
+## Stage object streams, distortion and mesh publication
+
+[STAGE_OBJECTS.md](STAGE_OBJECTS.md) covers complete Stage update, object update,
+layer drawing, mesh reset and publication. Update retains thirteen owned skipped
+bytes inside its 1742-byte extent; publication retains a three-byte skipped LEA
+inside its 123 bytes. Neither analyzer body size is an acceptance boundary.
+
+Object flags are +3, signed layer +2 and primitive stream +1C. VM index and
+stride are signed shorts. Object update executes every nonnegative primitive
+kind, samples instruction +3F0 and reads stride after execution, then clears
+flag 1 only if no VM remains live. Header count reloads after each object.
+Stage update runs object VMs, script, eight embedded VMs and optional three
+auxiliary VMs in that order. It snapshots time scale after the main eight,
+forces one before the first auxiliary call and restores only after the third.
+Camera normalization precedes script execution; the final full camera copy
+includes script changes without a second normalization.
+
+TH12 wave reset height is 128, amplitude tapers from 24 by column, and a global
+4B43CC/+7C gate suppresses mode one. The sphere path snapshots old radius before
+subtracting two without clamping. Carried unnormalized displacement Z begins
+at zero; normalized direction is a separate copy. Account for the preceding
+argument push at 403603: [esp+18] at 403604 still holds phase Y, not radial work.
+The shared random state advances twice for its final phase jitter.
+
+Layer drawing uses mode mask 0F800000, coordinate/scale threshold 02000000,
+fog mode 04000000 and depth-write control bit 12. These differ from TH11.
+The culling offset is a local copy; accepted/rejected/drawn counters share
+Stage +35B0/+35B4/+35B8 with the earlier vector projection. VM flags reload
+after fog-state calls, and primitive stride reloads after drawing. Mesh reset
+uses origin offsets 224/16, UV divisors 640/480, lower-only UV clamps and a
+publication call even for negative rows. Publication copies complete vertices
+from adjacent rows into each VM's +478 strip buffer. The six-word binding block
+is the same physical mesh view; its destructor's rows-minus-one count agrees
+with the publication loop. Full script/culling/VM ownership and original-game
+runtime equivalence remain open.

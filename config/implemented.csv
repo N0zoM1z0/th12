@@ -329,3 +329,8 @@ SelectRuntimeCamera
 ApplyStagePerspectiveCamera
 DrawSceneAnimationLayer
 AddStageTimerOffset
+UpdateStageSceneStorage
+UpdateStageSceneObjects
+DrawStageSceneLayer
+ResetStageMesh
+PublishStageMesh

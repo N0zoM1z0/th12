@@ -54,7 +54,7 @@ void __stdcall ApplyStagePerspectiveCamera(StagePerspectiveCameraView *self);
 void __stdcall SelectRuntimeCamera(MainRuntimeView *self,int index);
 void __stdcall AddStageTimerOffset(StageTimerView *self,float amount);
 int __stdcall DrawSceneAnimationLayer(RenderBatchView *renderer,int layer);
-// Independently observed services; their complete native bodies remain open.
+// Observed VM, Stage-layer and transition service interfaces.
 int __stdcall DrawSceneAnimationVm(RenderBatchView *,SceneAnimationVmView *);
 int __stdcall DrawStageSceneLayer(StageSceneStorageView *,int layer);
 void *__stdcall CreateStageTransition(int kind,int duration,int x,int y,int priority);

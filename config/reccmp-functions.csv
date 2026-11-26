@@ -7,12 +7,15 @@ ConstructStageSceneStorage,0x00402970,function
 InitializeStageSceneStorage,0x00402A40,function
 DestroyStageSceneStorage,0x00402CC0,function
 CreateStageSceneStorage,0x00402F40,function
+UpdateStageSceneStorage,0x00403020,
 DrawStageSceneStorage,0x004036F0,
 DrawStageSceneOverlay,0x00403B60,
 StageSceneUpdateCallback,0x00403EC0,function
 StageSceneDrawCallback,0x00403ED0,function
 StageSceneOverlayCallback,0x00403EE0,function
 LoadStageSceneStorage,0x004044F0,function
+UpdateStageSceneObjects,0x00404620,
+DrawStageSceneLayer,0x004046C0,
 SeekStageScriptMarker,0x004055D0,function
 StepStageVectorTween,0x00405900,function
 StepStageFogTween,0x00405C90,function
@@ -32,6 +35,8 @@ AnimationRandomRange,0x0040D660,function
 PrepareSecondaryMasterDestruction,0x0040E940,function
 UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
+ResetStageMesh,0x00410020,
+PublishStageMesh,0x004101F0,
 AnimationRandomSignedRange,0x00410920,function
 SecondaryManagerDefaultExecute,0x00411CB0,function
 SecondaryManagerDefaultInt,0x00411DA0,function

@@ -513,23 +513,43 @@ renderer and rechecks the lock flag. The owned-source driver exercises these
 protocols with real CRT/critical sections and explicit D3D/D3DX/drawing service
 fixtures. It does not run original resources or diagnostic comparison images.
 
-Next concrete Stage leads are update 403020/1742, object update 404620/153,
-Stage layer drawing 4046C0/728 and culling 403F10/1503. The update analyzer body
-currently omits thirteen bytes inside its inventory span, so review complete
-ownership/CFG before source acceptance. TH11 StageUpdate.cpp/StageLayerDrawing.cpp
-are structural references only. VM drawing 45C900/1151, transition creation
-4529A0/85 and its initialization remain open services. Renderer construction
-45DFA0/2676 owns the scene callback address uses at 45E15D/45E1A2; the primary
-scene wrapper still folds to five bytes in its current graph. Native scene
-update frames align to eight; do not add unused arguments or inert frame padding.
+Stage update 403020/1742, object update 404620/153, Stage-layer drawing
+4046C0/728, mesh reset 410020/325 and publication 4101F0/123 now have independent
+review/source; see [STAGE_OBJECTS.md](STAGE_OBJECTS.md). Keep the update's
+thirteen skipped bytes and publication's three-byte skipped LEA in their
+complete extents. Native sine binds to __CIsin. Sphere phase Y at 403604 is
+loaded after an argument push; do not mistake it for the radial temporary.
 
-Animation execution 455630 (provisional 12544-byte inventory extent), full Stage
-update, renderer lifecycle, original resources and dual-runtime game closure
-remain open. Current drawing reviews/results are in `.analysis/stage-drawing/`;
-previous canonical producers remain in `build/history/stage-drawing-before/`,
-with the superseded first drawing producer in `build/history/stage-drawing-initial/`.
-Lifecycle evidence stays in `.analysis/stage-lifecycle/`, with its corresponding
-history directories. All commits stay local; do not push.
+Publication is complete 123-byte exact. The actual reset/publication producer
+restores reset's complete 325 bytes, but eleven x87 add-order bytes differ.
+Update is 1840/1742, object update 151/153 and layer drawing 728/728 with moved
+linked fields. The update callback now uses a real linked body but remains
+7/10 with a stack receiver instead of native EBX. Keep full calling convention,
+size, field and operand-order guards; do not add unused arguments or padding.
+All nineteen affected units have current cold reports and prior exact results
+are preserved. Both owned-source Stage object/update and reset/publication
+checks pass with real CRT and critical sections, synthetic D3D/D3DX and explicit
+open-service fixtures. Original-game runtime equivalence remains unproven.
+
+Next concrete leads are culling 403F10/1503, Stage script interpretation
+4049A0/provisional3016, VM drawing 45C900/1151 and mesh construction/VM callbacks.
+Culling's actual camera input is logically required; recover its real body to
+close the layer's private calling convention rather than forcing declarations.
+The genuine Stage initializer's callback address use is another concrete lead
+for the remaining EBX update convention. Transition creation 4529A0/85 and its
+initialization remain open. Renderer construction 45DFA0/2676 owns the scene
+callback address uses at 45E15D/45E1A2; the primary scene wrapper still folds to
+five bytes in its current graph. Native scene update frames align to eight.
+
+Animation execution 455630 (provisional 12544-byte extent), full script/culling/
+VM/renderer/mesh construction, original resources and dual-runtime closure
+remain open. Current evidence is in `.analysis/stage-objects/`. Previous
+canonical producers are in `build/history/stage-objects-before/`; initial new
+producers/source inputs in `build/history/stage-objects-initial/`; the
+superseded full reset graph in `build/history/stage-objects-full-mesh/`.
+Canonical reset uses StageSceneMeshPair and publication StageSceneMeshPublication.
+Drawing and lifecycle reports remain in their existing private folders.
+All commits stay local; do not push.
 
 ## Setup state
 

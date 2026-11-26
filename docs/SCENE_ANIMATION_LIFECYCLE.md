@@ -163,7 +163,7 @@ state. The Stage driver covers complete construction bytes, real 8+3 member arra
 member destruction and creation success/failure cleanup.
 
 The existing scene-factory and integrated menu examples are also rebuilt for the
-VM header change. Original animation resources, Stage update and layer drawing,
+VM header change. Original animation resources, full Stage script interpretation and culling,
 full interpreter execution and dual-runtime original-game equivalence remain open.
 The diagnostic address-anchor images are never executed. Private reviews,
 operand/CFG audits, comparison reports and test logs live under

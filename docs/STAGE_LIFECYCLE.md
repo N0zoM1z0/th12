@@ -25,8 +25,9 @@ initial inventory. Their following CC bytes are excluded. The existing
 ten-byte update callback and the three larger owners have no external interior
 entries, inline tables or escaping non-call branches. Original authorship,
 names, nominal classes and production TU organization remain indeterminate.
-The full Stage update body remains an external service. Draw/overlay source is
-now maintained separately in [STAGE_DRAWING.md](STAGE_DRAWING.md).
+Stage update/object/mesh source is maintained in
+[STAGE_OBJECTS.md](STAGE_OBJECTS.md), with draw/overlay source in
+[STAGE_DRAWING.md](STAGE_DRAWING.md).
 
 ## Physical Stage and shared storage
 

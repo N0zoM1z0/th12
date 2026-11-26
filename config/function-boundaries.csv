@@ -26,7 +26,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00402CC0,0x00402F1A,reviewed,high,th12-stage-lifecycle-boundary-2026-11-26,Complete contiguous native code/CFG/returns reviewed; every instruction reachable; no external interior entries or inline data. Callback spans exclude following CC padding. docs/STAGE_LIFECYCLE.md.
 0x00402F20,0x00402F34,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00402F40,0x00402FDE,reviewed,high,th12-scene-animation-lifecycle-boundary-2026-11-26,Complete contiguous code/CFG/returns reviewed; all instructions reachable; no external interior references or inline tables; following CC excluded. Explicit gap callbacks retain unchanged analyzer database. docs/SCENE_ANIMATION_LIFECYCLE.md.
-0x00403020,0x004036ED,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00403020,0x004036ED,reviewed,high,th12-stage-objects-boundary-2026-11-26,"Complete contiguous native extent, reachable CFG and owned alignment/dead instructions reviewed; no external interior entries or inline data. Update retains its thirteen skipped bytes. docs/STAGE_OBJECTS.md."
 0x004036F0,0x00403B5C,reviewed,high,th12-stage-drawing-boundary-2026-11-26,"Complete contiguous native extent, every reachable instruction and following padding reviewed; no external interior entries or inline data. docs/STAGE_DRAWING.md."
 0x00403B60,0x00403EB5,reviewed,high,th12-stage-drawing-boundary-2026-11-26,"Complete contiguous native extent, every reachable instruction and following padding reviewed; no external interior entries or inline data. docs/STAGE_DRAWING.md."
 0x00403EC0,0x00403EC9,reviewed,high,th12-stage-lifecycle-boundary-2026-11-26,Complete contiguous native code/CFG/returns reviewed; every instruction reachable; no external interior entries or inline data. Callback spans exclude following CC padding. docs/STAGE_LIFECYCLE.md.
@@ -34,8 +34,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00403EE0,0x00403EE6,reviewed,high,th12-stage-lifecycle-boundary-2026-11-26,Complete contiguous native code/CFG/returns reviewed; every instruction reachable; no external interior entries or inline data. Callback spans exclude following CC padding. docs/STAGE_LIFECYCLE.md.
 0x00403F10,0x004044EE,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004044F0,0x00404618,reviewed,high,th12-stage-lifecycle-boundary-2026-11-26,Complete contiguous native code/CFG/returns reviewed; every instruction reachable; no external interior entries or inline data. Callback spans exclude following CC padding. docs/STAGE_LIFECYCLE.md.
-0x00404620,0x004046B8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004046C0,0x00404997,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00404620,0x004046B8,reviewed,high,th12-stage-objects-boundary-2026-11-26,"Complete contiguous native extent, reachable CFG and owned alignment/dead instructions reviewed; no external interior entries or inline data. Update retains its thirteen skipped bytes. docs/STAGE_OBJECTS.md."
+0x004046C0,0x00404997,reviewed,high,th12-stage-objects-boundary-2026-11-26,"Complete contiguous native extent, reachable CFG and owned alignment/dead instructions reviewed; no external interior entries or inline data. Update retains its thirteen skipped bytes. docs/STAGE_OBJECTS.md."
 0x004049A0,0x00405567,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004055D0,0x00405640,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x004056E0,0x004057DD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -177,8 +177,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040FB00,0x0040FB5E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0040FBE0,0x0040FD23,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0040FF10,0x0041001A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00410020,0x00410164,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004101F0,0x0041026A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00410020,0x00410164,reviewed,high,th12-stage-objects-boundary-2026-11-26,"Complete contiguous native extent, reachable CFG and owned alignment/dead instructions reviewed; no external interior entries or inline data. Update retains its thirteen skipped bytes. docs/STAGE_OBJECTS.md."
+0x004101F0,0x0041026A,reviewed,high,th12-stage-objects-publication-boundary-2026-11-26,Complete 123-byte extent includes the skipped three-byte LEA at 41020D; no interior entries or inline data; following CC excluded. docs/STAGE_OBJECTS.md.
 0x004102B0,0x004103E5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004105E0,0x00410713,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00410720,0x004107DA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

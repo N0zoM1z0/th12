@@ -118,9 +118,9 @@ introduced.
 
 The producer includes actual Stage callbacks, both camera owners, batch flush,
 fog disable, timer/easing and the six reviewed owners. An ordinary independent
-producer retains dynamic camera indices, layers and timer amounts. VM drawing,
-Stage layer drawing and transition creation remain reviewed external service
-interfaces; their complete implementations are open. Address-anchor comparison
+producer retains dynamic camera indices, layers and timer amounts. Stage-layer drawing now has its own source and comparison in
+[STAGE_OBJECTS.md](STAGE_OBJECTS.md). VM drawing and transition creation remain
+external service interfaces with open implementations. Address-anchor comparison
 images are never executed.
 
 `scripts/test-stage-drawing.py` runs maintained Stage drawing, perspective and
@@ -137,7 +137,8 @@ selection, full camera copy, tint consumption, embedded-VM gating, Stage layers,
 callback/draw link mutation, lock-flag reload, renderer replacement, transition
 thresholds, near-one/scaled timer arithmetic and overlay completion. They use
 synthetic state and service fixtures, not original resources or the original
-runtime. Full Stage update, VM interpretation/drawing, original-resource play,
+runtime. Stage update source now has independent review in STAGE_OBJECTS.md.
+VM interpretation/drawing, original-resource play,
 dual-runtime validation and portability remain open.
 
 Private target-bound reviews, complete fields, comparisons and logs remain in
