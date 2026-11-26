@@ -785,9 +785,41 @@ replacement and real critical sections. Original resources and dual-runtime game
 equivalence remain open. Complete cold comparison outcomes and compiler
 frontiers are recorded in the owner document.
 
-Construction107 and Reset315 pass full canonical comparison. Allocation200 has
-exactly one byte difference: constructor this is ESI in the retained linked
-producer, ECX natively. Constructor-address uses4029BE/4029DB and45DFCD/45DFFE
-are real ABI-recovery leads. Keep the strict rejection; no unused callback or
-callee waiver is introduced. All native absolute operands are independently
+Construction107 and Reset315 pass full canonical comparison. The earlier
+allocation200 constructor-receiver difference is now closed by the actual Stage
+array callback uses4029BE/4029DB. No unused callback or callee waiver was added. All native absolute operands are independently
 audited rather than inferred solely from PE base-relocation metadata.
+
+## Scene VM lifetime, updates and Stage member construction
+
+The VM destructor, Stage construction/creation, both update loops and registered
+callbacks, VM removal and two interpreter-facing creation owners now have
+independent source/boundary/origin review; see
+[SCENE_ANIMATION_LIFECYCLE.md](SCENE_ANIMATION_LIFECYCLE.md). The two ten-byte
+callback inventory gaps at 00460C30/00460C40 have explicit mapped span and
+registration-reference review. No analyzer database mutation was needed.
+
+Stage owns eight VMs at +1CC and three at +2794 inside 3724 bytes. Its actual
+member-array construction passes VM constructor/destructor addresses to the
+compiler vector helper. Those real uses recover allocation's required ECX
+constructor receiver. Stage then clears all 3724 bytes, including the newly
+constructed VM sprite sentinels, and sets flag mask 2. Initialization and full
+Stage destruction remain declaration-only services.
+
+Removal updates registry heads/tails before calling VM +490, then reloads and
+unlinks callback-mutable nodes. Only a draw node with null previous marks its
+following VMs: clear parent +3C and set 10000000. Pool removal clears occupancy and
+frees/clears +478 without Reset; heap removal destroys/deallocates. Primary update
+uses the callback's nonzero result to remove before interpreting; secondary
+ignores that result. Both save next before callbacks and count every visited
+entry, including removals. Primary preserves the incoming count and builds
+layers 0..29; secondary resets the count and clamps surviving layers to 30/31.
+Thirty-two embedded layer heads occupy +8856C8..+88ED47.
+
+Related creation binds/executes before setting parent and linking its draw node,
+while inherited creation captures layer/offset before execution but reloads
+rotation and source position afterward. Failed binding still publishes and
+performs the later relationship/copy operations. Source examples exercise
+callback mutations, both update protocols, pool/heap removal and actual Stage
+member arrays with explicit interpreter/Stage-service fixtures. Full original
+resources, renderer construction and dual-runtime equivalence remain open.

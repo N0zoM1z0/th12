@@ -43,6 +43,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [menu digits, highlighting and sprite binding](docs/MENU_ANIMATION.md),
 [shared sound requests and stopping](docs/SOUND_ENQUEUE.md),
 [scene VM creation, allocation and publication](docs/SCENE_ANIMATION_FACTORY.md),
+[VM lifetime, updates and Stage construction](docs/SCENE_ANIMATION_LIFECYCLE.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

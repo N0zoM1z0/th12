@@ -13,10 +13,10 @@ flags, reset policy or factory signature was copied as a TH12 contract.
 | 004612D0 | PublishSceneVmPrimaryFront | 118 | 93 | frontier |
 | 00461350 | PublishSceneVmSecondaryBack | 123 | 116 | frontier |
 | 004613D0 | PublishSceneVmSecondaryFront | 118 | 93 | frontier |
-| 004621C0 | AllocateSceneAnimationVm | 200 | 200 | frontier |
-| 00454D10 | BindSceneAnimationScript | 223 | 205 | frontier |
+| 004621C0 | AllocateSceneAnimationVm | 200 | 200 | exact |
+| 00454D10 | BindSceneAnimationScript | 223 | 200 | frontier |
 | 00454DF0 | BindSceneAnimationScriptAtPosition | 228 | 233 | frontier |
-| 004615A0 | CreateSceneAnimationVmId | 369 | 188 | frontier |
+| 004615A0 | CreateSceneAnimationVmId | 369 | 193 | frontier |
 
 Each complete contiguous body was decoded and independently traversed: all
 instructions are reachable, every branch stays in its owner, and there are no
@@ -80,39 +80,31 @@ exception guard was added.
 
 ## Compiler and runtime evidence
 
-The normal-COFF constructor and the nine linked owners have complete explicit
-native field manifests, including an independent audit of every decoded
-absolute operand as well as control destinations. The linked-image relocation
-decoder alone does not enumerate the fixed native image's absolute operands.
-Linked recipes use the actual menu joystick caller,
-all five new implementation TUs and the maintained menu/display/sound graph.
-No synthetic receiver or caller was added to force register selection. The
-menu's constant arguments may specialize the factory; diagnostic linked images
-are not runnable games.
+The normal-COFF constructor and linked owners have complete native field
+manifests, including every decoded absolute operand and control destination.
+PE relocation metadata alone is insufficient for the fixed native image.
+Current creation recipes retain the actual menu caller, file binding, allocation,
+publication, related/inherited creation and the real Stage constructor provider.
+Update/removal sources are scoped to their own actual callback graph. Diagnostic
+address-anchor images are not runnable games.
 
-Construction passes the complete 107-byte normal-COFF comparison with its one
-memset relocation. Reset passes the complete 315-byte linked primary-owner
-comparison with its one memset field. Its raw saved-offset-before-layer order,
-separate scale assignments and per-node Reset operations retain native register
-and store scheduling without artificial ABI inputs. The other eight owners
-remain nonexact, with complete current manifests and cold comparisons.
+Construction 107, Reset 315 and allocation 200 pass complete cold comparison.
+Allocation's earlier single-byte ESI/ECX constructor-receiver frontier is closed
+by Stage's actual 8+3 member-array constructor callbacks; see
+[SCENE_ANIMATION_LIFECYCLE.md](SCENE_ANIMATION_LIFECYCLE.md). No artificial callback
+or callee-ABI waiver was added. The standalone normal-COFF constructor and the
+linked callback producer both retain the required ECX constructor entry.
+The other seven creation-group owners remain nonexact. Publication is 116/123
+and 93/118; file binding 200/223 and 233/228; general creation 193/369. Its constant
+menu layer, null position and zero flags specialize the retained producer.
+Full interpreter/gameplay caller and original TU/profile recovery remain open.
 
-Pool allocation is 200/200 with exactly one byte difference at +68: its linked
-constructor receives this in ESI, whereas native uses ECX. The retained
-constructor's independent normal-COFF recipe uses ECX and is exact. Keep this
-real callee-ABI rejection. Native constructor-address uses at 004029BE/004029DB
-and 0045DFCD/0045DFFE are concrete real producer leads; review those owners before
-adding them. Do not add an unused callback merely to pin the convention.
-The menu's constant layer, null position and zero flags specialize creation to
-188/369 bytes. Other producer/caller and TU boundaries remain open.
-
-All 13 affected historical menu/sound owners were cold replayed in their existing
-contexts after the shared factory declaration changed. State 82, pop 48 and sprite
-binding 392 remain exact; their other measured frontiers are unchanged. The final
-VM implementation/header refinement rebuilt only the ten new units in their
-six actual compiler contexts. All 23 current comparisons have verified receipts.
-The superseded first producer set is retained under
-`build/history/scene-vm-factory-initial/`.
+Earlier menu/sound owners were cold replayed after the shared factory declaration
+was introduced; state 82, pop 48 and sprite binding 392 remain separately accepted.
+The lifetime update changes the VM header and its real creation/compiler graph;
+only its 20 affected units were replayed. Current complete reports and receipts
+are under `.analysis/scene-vm-lifecycle/`; the initial creation receipts remain
+under `.analysis/scene-vm-factory/` with superseded artifacts in private history.
 
 `scripts/test-scene-animation-factory.py` builds real VC9 i386 sources with the
 CRT, real Win32 critical sections and an explicit interpreter fixture. It checks

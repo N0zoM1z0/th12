@@ -448,29 +448,46 @@ unused receiver or padding. Positioned/stop have no recovered incoming call in
 this page graph; concrete native caller leads are406BF0/216 and43A6B0/331,
 43D6D0/260 or44A2D0/537. Their callers ignore the stop result.
 
-Scene factory 4615A0/369, its four list publishers, pool allocator, VM constructor/
-reset and both file script binders now have complete reviewed source; see
-[SCENE_ANIMATION_FACTORY.md](SCENE_ANIMATION_FACTORY.md). The actual menu driver
-uses these services with synthetic interpreter-created children. Keep the
-TH12-specific 4B4 layout, second-slot reset, double coordinates and callback/global
-reload order. Construction107 and Reset315 pass complete canonical comparison.
-Allocation200 has one byte difference at+68: linked constructor this is ESI,
-native ECX. Native address uses4029BE/4029DB (owner402970/186) and45DFCD/45DFFE
-are real callback-producer leads to recover that convention. Review them before
-adding any graph body; do not fabricate a callback. Publication116/123 and93/118,
-binding205/223 and233/228, and specialized creation188/369 remain frontiers.
-Private evidence and complete current comparisons are under
-`.analysis/scene-vm-factory/`; older sound/menu evidence remains under
-`.analysis/sound-enqueue/` and `.analysis/menu-joystick-display/`.
+Scene creation, file binding, allocation and publication have reviewed source;
+see [SCENE_ANIMATION_FACTORY.md](SCENE_ANIMATION_FACTORY.md). The lifetime graph
+now adds the real VM destructor, Stage constructor/creator, two update callbacks,
+both list updates, removal and related/inherited creation; see
+[SCENE_ANIMATION_LIFECYCLE.md](SCENE_ANIMATION_LIFECYCLE.md). Stage's real 8+3 VM
+arrays pin constructor callbacks to ECX and close the earlier 200-byte allocation
+frontier. Destruction 34, Stage construction 186, removal 325 and the secondary
+callback 10 pass canonical comparison. Construction 107 and Reset 315 remain exact.
 
-Animation execution 455630 (provisional 12544-byte inventory extent), VM update/
-removal 461450/325 and companion factories 461720/461840 remain concrete reuse leads.
-The uncredited removal lead calls VM +490 before unlinking, marks related VMs
-and clears the pool occupancy byte without Reset; do not copy TH10's reset-on-
-release policy. Its full boundary/origin/callback ownership still needs review.
-Review actual owners before extending the graph. Original animation data, full
-renderer construction/lifecycle and original-vs-reconstruction runtime closure
-remain open. Do not copy TH11's VM flag/layout or three-input factory contract.
+Keep TH12's callback-before-unlink/occupancy-clear order and lack of pool Reset.
+Root draw nodes mark following VMs through parent +3C/flag10000000; attached nodes
+do not. Primary update honors nonzero update callbacks, secondary ignores them.
+Both cache next before calling out. Related creation links only after binding
+and publication; inherited creation reloads rotation/position after execution.
+The lifecycle driver covers these protocols with actual member callbacks and
+explicit interpreter/Stage-service fixtures. All three owned-source runtime
+checks pass. Complete measured compiler frontiers live in the owner documents.
+
+Next concrete reuse leads are Stage initialization 402A40/630 and full Stage
+destruction 402CC0/603, using TH10/TH11 StageLifecycle as structural references.
+Stage creation is 160/159: its unresolved full destructor currently takes this
+in ECX rather than native's stack receiver. Recover the actual destructor body
+and caller context rather than changing the declaration to force an ABI.
+Renderer construction 45DFA0/2676 owns the primary/secondary callback address uses
+at45E15D/45E1A2. The primary wrapper currently tail-folds to 5 bytes; source its
+real registration/lifetime graph rather than adding an unused callback pointer.
+Native update frames are aligned to 8; the current source frontiers preserve
+that full guard. A private normal-COFF 32-slot-tail trial grew to 250/270 bytes,
+with a full 128-byte secondary frame instead of native 8; do not retain that
+variant or add inert stack padding.
+
+Animation execution 455630 (provisional 12544-byte inventory extent), Stage loading,
+full renderer lifecycle, original animation resources and dual-runtime game
+closure remain open. Current evidence is under `.analysis/scene-vm-lifecycle/`;
+creation/sound/menu reviews remain under their existing private folders. The
+superseded combined producer set is retained under
+`build/history/scene-vm-lifecycle-initial/`, with the preceding committed set
+under `build/history/scene-vm-lifecycle-before/`. Current producer groups follow
+their real dependencies: creation plus the Stage callback provider, Stage plus
+VM construction, and callbacks/update/removal plus Stage/VM construction.
 
 ## Setup state
 

@@ -2,8 +2,11 @@
 #include "AnimationDocument.hpp"
 #include "AnimationVmEvents.hpp"
 #include "StageScript.hpp"
+#include <stdlib.h>
 
 struct SceneAnimationVmView;
+typedef int (__thiscall *SceneVmUpdateCallback)(SceneAnimationVmView *);
+typedef void (__thiscall *SceneVmReleaseCallback)(SceneAnimationVmView *);
 struct SceneVmNodeView
 {
     SceneAnimationVmView *vm;
@@ -58,9 +61,11 @@ struct SceneAnimationVmView
 {
     unsigned int id;
     SceneVmNodeView updateNode, drawNode;
-    unsigned int unknown01c;
+    SceneAnimationVmView *nextInDrawLayer;
     int layer;
-    unsigned char unknown024[0x1c];
+    CameraVector rotation;
+    unsigned char unknown030[0x0c];
+    SceneAnimationVmView *parent;
     float scaleX, scaleY;
     unsigned char unknown048[8];
     float scale050, scale054, width, height;
@@ -89,22 +94,32 @@ struct SceneAnimationVmView
     unsigned char unknown3fc[0x28];
     CameraVector position, offset, extraOffset;
     CameraVector drawnCorners[4];
-    unsigned int unknown478;
+    void *generatedVertices;
     SceneVmFlagsView flags;
     unsigned int flags2;
-    unsigned char unknown484[0x10];
+    unsigned int unknown484;
+    SceneVmUpdateCallback updateCallback;
+    unsigned int unknown48c;
+    SceneVmReleaseCallback releaseCallback;
     AnimationVmEventCallback callback;
     unsigned char unknown498[0x1c];
     SceneAnimationVmView();
+    ~SceneAnimationVmView()
+    {
+        if (generatedVertices) free(generatedVertices);
+        generatedVertices = NULL;
+    }
     void Reset();
 };
 struct SceneVmRegistryView
 {
     unsigned char unknown000[0xa0];
     unsigned int executedScripts;
-    unsigned char unknown0a4[0x8856b8 - 0xa4];
+    unsigned char unknown0a4[0x14];
+    unsigned int processedVms;
+    unsigned char unknown0bc[0x8856b8 - 0xbc];
     SceneVmNodeView *first, *firstTail, *second, *secondTail;
-    unsigned char unknown8856c8[0x88ed48 - 0x8856c8];
+    SceneAnimationVmView layers[32];
     unsigned int nextId;
 };
 struct SceneVmPoolView
@@ -120,14 +135,18 @@ struct SceneAnimationFileView : AnimationDocumentView
     void BindScriptAtPosition(SceneAnimationVmView *vm, int script, const CameraVector *position);
 };
 typedef char SceneVmLayout[(sizeof(SceneAnimationVmView) == 0x4b4 &&
+    offsetof(SceneAnimationVmView, parent) == 0x3c &&
     offsetof(SceneAnimationVmView, time) == 0x68 &&
     offsetof(SceneAnimationVmView, tween9) == 0x2c8 &&
     offsetof(SceneAnimationVmView, transform) == 0x2fc &&
     offsetof(SceneAnimationVmView, flags2) == 0x480 &&
+    offsetof(SceneAnimationVmView, updateCallback) == 0x488 &&
+    offsetof(SceneAnimationVmView, releaseCallback) == 0x490 &&
     offsetof(SceneAnimationVmView, callback) == 0x494) ? 1 : -1];
 typedef char SceneVmPoolLayout[(offsetof(SceneVmPoolView, vms) == 0xbc &&
     offsetof(SceneVmPoolView, used) == 0x4b40bc &&
     offsetof(SceneVmPoolView, cursor) == 0x4b50bc) ? 1 : -1];
 typedef char SceneVmRegistryLayout[(offsetof(SceneVmRegistryView, first) == 0x8856b8 &&
     offsetof(SceneVmRegistryView, secondTail) == 0x8856c4 &&
+    offsetof(SceneVmRegistryView, layers) == 0x8856c8 &&
     offsetof(SceneVmRegistryView, nextId) == 0x88ed48) ? 1 : -1];
