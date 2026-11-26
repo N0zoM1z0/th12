@@ -37,14 +37,24 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Complete outer runtime shutdown source](RUNTIME_SHUTDOWN.md#outer-cleanup-at-0042f650):
+  42F650/431 is now sourced with all 35 native linked fields. The cold complete
+  primary contribution is 431 bytes, but the canonical guard rejects its first
+  REL32 at offset 1 versus native 4: three register saves follow rather than
+  precede the sound-drain loop. A separate full-extent source-bound diagnostic
+  finds differences only in the first 12 bytes; no exact credit is granted.
+  The complete source/CRT driver passes ordered cleanup, live replacements and
+  null-resource cases with actual worker, pause/chain and VM bodies. The
+  five-owner boundary at 42F830 remains declared and unimplemented. Current
+  evidence is under `.analysis/outer-runtime-shutdown/`.
 - [Runtime shutdown dependencies](RUNTIME_SHUTDOWN.md): worker stop 464C40/101
   and pause record cleanup 41CA70/95 now match cold with all 14 linked fields
   and zero differences. The actual chain removal/source driver passes timeout,
   failed-wait, replacement, late-lock-flag and depth-wrap cases. Outer cleanup
   42F650/431 now has reviewed boundaries (148 reachable instructions) and its
-  caller explicitly supplies EBX=MainRuntime. The outer owner remains
-  unsourced; its five-owner cleanup at 42F830 is still open. Current evidence
-  is under `.analysis/runtime-shutdown/`.
+  caller explicitly supplies EBX=MainRuntime. The outer source is now complete
+  as described above; its five-owner cleanup at 42F830 is still open. Current
+  lower-dependency evidence is under `.analysis/runtime-shutdown/`.
 - [Renderer world-buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md):
   complete initializer 45EB30/487 with 25 fields and independent helper
   431910/37 with one field now match cold with zero differences. Actual world
@@ -52,7 +62,7 @@ recipes and recent frozen reports take precedence over older experiments.
   passes buffer/device/global replacement, early-template/late-upload and
   release cases. The standalone release helper has no known entry reference;
   the outer cleanup candidate inlines its protocol at 42F6A9..42F6C7. That larger
-  candidate remains unsourced; its boundaries are now reviewed as described
+  owner now has complete nonexact source and reviewed boundaries as described
   above. Current world-buffer reports are
   under `.analysis/renderer-quad-buffer/`.
 - [Registered renderer draw callbacks](SCENE_RENDERER_CALLBACKS.md): all 28
@@ -115,6 +125,7 @@ Selected current frontiers:
 | Projected wrapper | 48 / 48 | Seven differences at 1/2/3/9/10/12/14 |
 | Billboard geometry | 926 / 976 | Native paired trigonometry and source/TU codegen remain open |
 | Stage layer | 724 / 728 | Actual dispatcher and drawing dependencies |
+| Main runtime shutdown | 431 / 431 | Register saves move past sound-drain loop; first field offset differs |
 
 Accepted world drawing 1123, transform preparation 338, fan 246 and fog enable
 54 have complete zero-difference comparisons in their documented contexts.
@@ -194,11 +205,15 @@ scripts/repo-python scripts/build-match-unit.py --unit initialize-scene-renderer
 scripts/repo-python scripts/compare-linked-function.py --unit initialize-scene-renderer-world-buffer
 scripts/repo-python scripts/compare-linked-function.py --unit release-scene-renderer-world-buffer
 scripts/repo-python scripts/test-world-vm-drawing.py
-# Both shutdown dependencies are exact; outer cleanup remains unsourced.
+# Both shutdown dependencies are exact.
 scripts/repo-python scripts/build-match-unit.py --unit stop-runtime-worker --unit release-pause-record-timing
 scripts/repo-python scripts/compare-linked-function.py --unit stop-runtime-worker
 scripts/repo-python scripts/compare-linked-function.py --unit release-pause-record-timing
 scripts/repo-python scripts/test-runtime-shutdown.py
+# Complete outer source remains nonexact; canonical comparison rejects it.
+scripts/repo-python scripts/build-match-unit.py --unit shutdown-main-runtime
+scripts/repo-python scripts/compare-linked-function.py --unit shutdown-main-runtime
+scripts/repo-python scripts/test-main-runtime-shutdown.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -215,9 +230,10 @@ without recompiling their producers.
    at 431580 is now sourced; its remaining difference is factory parameter
    placement. Its production reachability is unknown. Constructor/row and
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
-3. Wider resource/chain cleanup at 42F650 (reviewed 431 bytes), with its now
-   established MainRuntime receiver and the unsourced five-owner cleanup at
-   42F830, plus the renderer destructor's original receiver/TU context. Worker
+3. Main runtime shutdown at 42F650 now has complete nonexact 431/431 source;
+   recover its original TU/caller context for the first 12 bytes and reconstruct
+   the five-owner cleanup at 42F830, plus the renderer destructor's original
+   receiver/TU context. Worker
    stop 464C40/101 and pause cleanup 41CA70/95 are now exact. The
    world-buffer initializer/release helper and 28 draw callbacks through 460FD4,
    construction at 45DFA0/2676 and primary callback 460C30/10 are exact;

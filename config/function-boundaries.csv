@@ -473,7 +473,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042F200,0x0042F28C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042F290,0x0042F31C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042F4B0,0x0042F55D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0042F650,0x0042F7FE,reviewed,high,th12-runtime-shutdown-boundary-2026-11-26,Complete contiguous 431 bytes and 148 reachable instructions; no external interior entry; CC neighbors. Caller44FB69 supplies EBX=MainRuntime; codegen remains unsourced. docs/RUNTIME_SHUTDOWN.md.
+0x0042F650,0x0042F7FE,reviewed,high,th12-runtime-shutdown-boundary-2026-11-26,Complete contiguous 431 bytes and 148 reachable instructions; no external interior entry; CC neighbors. Caller44FB69 supplies EBX=MainRuntime; complete source retains a leading 12-byte scheduling frontier. docs/RUNTIME_SHUTDOWN.md.
 0x0042F830,0x0042F8BC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042F8C0,0x0042FBA1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0042FCA0,0x0042FEAB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

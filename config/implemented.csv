@@ -397,3 +397,4 @@ InitializeSceneRendererWorldBuffer
 ReleaseSceneRendererWorldBuffer
 StopRuntimeWorker
 ReleasePauseRecordTiming
+ShutdownMainRuntime

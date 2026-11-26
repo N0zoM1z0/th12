@@ -1288,7 +1288,33 @@ the record allocation and its element slot are not cleared by this owner.
 The outer cleanup 42F650/431 now has a reviewed contiguous boundary and all
 148 instructions reachable. Caller44FB69 explicitly supplies EBX=MainRuntime,
 confirming DirectInput8/keyboard/joystick receiver offsets 0C/20/24. Four font
-releases are GDI DeleteObject calls, not CloseHandle. The outer owner remains
-unsourced; five-owner cleanup42F830, worker startup/ownership and complete
+releases are GDI DeleteObject calls, not CloseHandle. The complete outer source
+is described below; five-owner cleanup42F830, worker startup/ownership and complete
 production linkage remain open. Source/CRT fixtures cover these lower release
 protocols, not concurrent-worker or original-game runtime equivalence.
+
+## Complete main runtime shutdown source
+
+The complete owner at 42F650/431 is now maintained in `MainRuntimeShutdown.cpp`;
+see [runtime shutdown](RUNTIME_SHUTDOWN.md). Its ordinary dynamic receiver
+naturally compiles to the observed private EBX convention. Actual worker,
+pause/chain, sound enqueue and Pbg release bodies retain their private callee
+relationships in the new producer. Runtime VM deletion uses the actual inline
+vertex cleanup, and a reference to the world-buffer owning slot preserves the
+native slot capture across Release and global replacement.
+
+Cold complete primary ownership is 431 bytes with 35 linked fields. Canonical
+comparison still rejects the first field at candidate offset 1 versus native
+4: the three register saves move from before the sound-drain loop to after it.
+A separate full-extent source-bound diagnostic finds only offsets 0..11 differ;
+this is not exact or partial-match credit. Keep the original field manifest,
+prologue/caller/TU frontier and full function extent intact.
+
+The complete source/CRT driver verifies cleanup order, input reloads after
+Unacquire, callback replacement of the renderer/global/owned slots, late VM
+selection, vertex cleanup before delete, and null resources. Pause cleanup
+clears its global before the enclosing allocation is deleted, so replacement
+during that delete survives; VM globals are cleared after deletion. Four font
+handles remain published, and each is loaded when its DeleteObject call is
+reached. The five-owner boundary42F830 remains unimplemented; source presence
+and these bounded fixtures do not establish native product or game equivalence.

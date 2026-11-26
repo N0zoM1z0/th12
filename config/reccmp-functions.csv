@@ -398,3 +398,4 @@ BeginSecondaryStackFrame,0x004696C0,function
 EndSecondaryStackFrame,0x00469700,function
 StopRuntimeWorker,0x00464C40,function
 ReleasePauseRecordTiming,0x0041CA70,function
+ShutdownMainRuntime,0x0042F650,function

@@ -8,8 +8,9 @@ cold VC9 RTM `/O2 /Ob1 /Gy /MT /EHsc /GL` comparisons:
 | --- | ---: | --- | ---: | --- |
 | `00464C40..00464CA4` | 101 | `RuntimeWorkerView::Stop` | 3 | Exact |
 | `0041CA70..0041CACE` | 95 | `ReleasePauseRecordTiming` | 11 | Exact |
+| `0042F650..0042F7FE` | 431 | `ShutdownMainRuntime` | 35 | Nonexact; leading 12-byte scheduling difference |
 
-Both complete primary contributions have PE/MAP/PDB ownership, current producer
+The two accepted complete primary contributions have PE/MAP/PDB ownership, current producer
 receipts, exhaustive decoded fields and zero differences. Their independent
 borrowed probes preserve dynamic receiver inputs; no register-forcing ABI,
 padding or copied target code is used. The pause context includes the actual
@@ -90,10 +91,39 @@ Its reviewed sequence is:
    at `+1BC`, `+1C0`, `+1C4`, using their actual generated-vertex cleanup.
    Return zero.
 
-The outer owner remains unsourced and receives no exact credit. Its chain of
-resource owners, the worker startup bodies and native product linkage still
-need reconstruction. The standalone world-buffer helper's reachability also
-remains unknown; the inline outer sequence does not establish a call to it.
+The complete outer owner is now maintained in `MainRuntimeShutdown.cpp`, with
+an ordinary receiver declaration. Its new runtime projection retains the three
+VM fields, embedded worker and temporary allocation without changing shared
+headers or claiming the root's full allocation size. The archive call uses the
+existing `g_GameArchive` identity through its independently reviewed Pbg session
+projection. The `"dummy"` argument has maintained character-array source.
+
+The world-buffer local is a reference to the captured owning slot. This retains
+the native ESI slot address across Release, including clearing a replacement in
+that slot while preserving a replacement global renderer. An initial spelling
+retained the enclosing renderer base and emitted 429 bytes; the slot reference
+emits the native address adjustment and final two-byte clear, giving 431 bytes.
+It adds no padding or fabricated input.
+
+The current cold primary PE/MAP/PDB contribution is 431 bytes with all 35
+decoded linked fields. It is still **nonexact**. The candidate schedules
+`push ebp; push esi; push edi` after the nine-byte sound-drain loop; the native
+schedules them before it. Consequently the first REL32 field is at candidate
+offset 1 instead of native offset 4, and the canonical exhaustive-field guard
+rejects the complete owner. The target field manifest is unchanged.
+
+A separately labelled full-extent diagnostic binds all actual candidate fields
+to their genuine source symbols and native destinations. It finds differences
+at offsets 0..11 only; the remaining 419 bytes agree after that normalization.
+This does not bypass the canonical guard or grant partial/exact credit. The
+original TU/caller/compiler context responsible for prologue scheduling remains
+open; the source is not given artificial register inputs or stack work.
+
+`ReleaseRuntimeSceneOwners` remains a declared zero-input boundary at 42F830,
+with a fixed native callee binding. Its five destructor bodies, worker startup
+owners and native product linkage still need reconstruction. The standalone
+world-buffer helper's reachability remains unknown; the inline outer sequence
+does not establish a call to it. The outer owner has no `matches.csv` row.
 
 ## Verification and retained evidence
 
@@ -111,9 +141,30 @@ worker concurrency or prove original/reconstructed game equivalence.
 Target-attested reviews, field/CFG inventories, cold build log and frozen full
 comparison results are retained privately under `.analysis/runtime-shutdown/`.
 
+`scripts/test-main-runtime-shutdown.py` adds the actual complete outer source,
+worker, pause/chain removal and VM construction/destruction, with explicit
+sound, five-owner release, archive, text, COM and Win32 fixtures. A test-only
+symbol alias provides enough backing for the runtime projection while leaving
+the maintained partial root type intact. The test redirects the CRT free
+boundary to observe vertex cleanup before deletion, then uses the real CRT to
+release memory. It checks the full event order, input reloads after Unacquire,
+captured renderer slot, late VM selection, global replacement during deletion,
+font order/reloads, ignored failure returns and the all-null resource path.
+In particular, pause deletion can replace its global *after* pause cleanup has
+cleared it, whereas VM slots are cleared *after* their delete returns.
+
+The current outer producer, complete ownership/field report, strict rejection,
+separate full-extent diagnostic and test log are retained privately under
+`.analysis/outer-runtime-shutdown/`. Unrelated exact recipes were not rebuilt:
+their maintained production inputs did not change.
+
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit stop-runtime-worker --unit release-pause-record-timing
 scripts/repo-python scripts/compare-linked-function.py --unit stop-runtime-worker
 scripts/repo-python scripts/compare-linked-function.py --unit release-pause-record-timing
 scripts/repo-python scripts/test-runtime-shutdown.py
+# Complete outer source is nonexact; the canonical comparison must reject it.
+scripts/repo-python scripts/build-match-unit.py --unit shutdown-main-runtime
+scripts/repo-python scripts/compare-linked-function.py --unit shutdown-main-runtime
+scripts/repo-python scripts/test-main-runtime-shutdown.py
 ```
