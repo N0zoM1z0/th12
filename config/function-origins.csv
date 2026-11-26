@@ -32,7 +32,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00403EC0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00403ED0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00403EE0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
-0x00403F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00403F10,unknown,StageCulling,indeterminate,unknown,th12-stage-culling-origin-2026-11-26
 0x004044F0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00404620,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
 0x004046C0,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26

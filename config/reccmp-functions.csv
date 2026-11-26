@@ -13,6 +13,7 @@ DrawStageSceneOverlay,0x00403B60,
 StageSceneUpdateCallback,0x00403EC0,function
 StageSceneDrawCallback,0x00403ED0,function
 StageSceneOverlayCallback,0x00403EE0,function
+CullStageSceneObject,0x00403F10,
 LoadStageSceneStorage,0x004044F0,function
 UpdateStageSceneObjects,0x00404620,
 DrawStageSceneLayer,0x004046C0,

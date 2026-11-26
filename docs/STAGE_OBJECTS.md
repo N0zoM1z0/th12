@@ -10,7 +10,7 @@ calling inputs were checked against the pinned Japanese 1.00b target.
 | --- | --- | ---: | ---: | --- |
 | 00403020 | UpdateStageSceneStorage | 1742 | 1840 | frontier |
 | 00404620 | UpdateStageSceneObjects | 153 | 151 | frontier |
-| 004046C0 | DrawStageSceneLayer | 728 | 728 | frontier: moved fields |
+| 004046C0 | DrawStageSceneLayer | 728 | 724 | frontier |
 | 00410020 | ResetStageMesh | 325 | 325 | frontier: eleven differences |
 | 004101F0 | PublishStageMesh | 123 | 123 | exact |
 | 00403EC0 | StageSceneUpdateCallback | 10 | 7 | frontier |
@@ -142,8 +142,9 @@ The update callback now has a linked recipe with the real update body. Its
 candidate still pushes its receiver and remains seven versus ten bytes; the
 native EBX-receiver convention requires its actual remaining registration/
 producer context. No unused callback, forced register or fake ABI was added.
-Stage update remains 1840/1742, object update 151/153 and layer drawing 728/728
-with moved exhaustive fields. All full size/ownership/field guards remain.
+Stage update remains 1840/1742 and object update 151/153. The subsequent actual
+culling producer measures layer drawing at 724/728; see
+[STAGE_CULLING.md](STAGE_CULLING.md). All full size/ownership/field guards remain.
 
 The reset recipe uses its actual publication body in a small independent mesh
 producer. This restores all 325 bytes from the earlier 322-byte opaque-callee
@@ -164,8 +165,9 @@ The linked graph contains actual update, mesh, object/layer, registered Stage
 callbacks, drawing/camera/timer, batch/fog, random and angle providers. The
 known normal-COFF angle implementation retains its own compiler lane. The
 reset/publication pair also has a small real producer with the actual
-publication body. Stage script execution, VM interpretation/ drawing and
-culling remain explicit external services. Independent dynamic producer calls
+publication body. Stage script execution and VM interpretation/drawing remain
+external services. Culling has its own maintained source and comparison in
+[STAGE_CULLING.md](STAGE_CULLING.md). Independent dynamic producer calls
 retain logical receiver, layer and geometry inputs; no fake unused argument is
 introduced to force a native private register. Diagnostic address-anchor images
 are never run.
@@ -187,7 +189,7 @@ update driver deliberately retains a publication fixture to inject controlled
 position mutations before distortion.
 
 These checks do not execute original resources, the original EXE or diagnostic
-comparison images. Full script/culling/VM ownership, mesh construction,
+comparison images. Full script/VM ownership, culling codegen, mesh construction,
 whole-game linkage, original-resource play and dual-runtime/portability
 validation remain open. Private reviews, complete fields, snapshots and logs
 are under `.analysis/stage-objects/`; previous canonical producers remain under

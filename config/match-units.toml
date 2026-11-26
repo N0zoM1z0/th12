@@ -7345,7 +7345,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneLayer.cpp"
 inputs = ["src/StageSceneObjects.hpp"]
-support_sources = ["src/StageSceneUpdate.cpp", "src/StageSceneObjects.cpp", "src/StageSceneMesh.cpp", "src/StageSceneDrawing.cpp", "src/StagePerspectiveCamera.cpp", "src/StageTimerOffset.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneCallbacks.cpp", "src/RenderBatch.cpp", "src/RuntimeFog.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/stage-scene-drawing-context.cpp", "probes/stage-scene-objects-context.cpp"]
+support_sources = ["src/StageSceneUpdate.cpp", "src/StageSceneObjects.cpp", "src/StageSceneMesh.cpp", "src/StageSceneDrawing.cpp", "src/StagePerspectiveCamera.cpp", "src/StageTimerOffset.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneCallbacks.cpp", "src/RenderBatch.cpp", "src/RuntimeFog.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/stage-scene-drawing-context.cpp", "probes/stage-scene-objects-context.cpp", "src/StageSceneCulling.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/StageSceneLayer"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -7422,3 +7422,30 @@ symbol = "?PublishStageMesh@@YGXPAUStageMeshView@@@Z"
 target_address = 0x004101F0
 size = 123
 linkages = []
+
+[units.cull-stage-scene-object]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneCulling.cpp"
+inputs = ["src/StageSceneObjects.hpp"]
+support_sources = ["src/StageSceneLayer.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/RenderBatch.cpp", "probes/stage-scene-culling-context.cpp"]
+output_dir = "build/match-linked/StageSceneCulling"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneCullingProbe@28"
+functions = ["CullStageSceneObject"]
+symbol = "?CullStageSceneObject@@YGHPBUStageSceneObjectView@@PBUCameraVector@@MPBUStagePerspectiveCameraView@@@Z"
+target_address = 0x00403F10
+size = 1503
+linkages = [
+  { offset = 191, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 822, type = "REL32", symbol = "_D3DXMatrixTranslation@16", target = 0x0046C6C2 },
+  { offset = 872, type = "REL32", symbol = "_D3DXVec3ProjectArray@36", target = 0x0046C6C8 },
+  { offset = 878, type = "DIR32", symbol = "__real@43d40000", target = 0x004A3E9C },
+  { offset = 895, type = "DIR32", symbol = "__real@43ec0000", target = 0x004A3E98 },
+  { offset = 910, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00 },
+  { offset = 920, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54 },
+  { offset = 1410, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78 },
+  { offset = 1431, type = "DIR32", symbol = "__real@407a000000000000", target = 0x004A3E80 },
+  { offset = 1444, type = "DIR32", symbol = "__real@41800000", target = 0x004A3E68 },
+  { offset = 1465, type = "DIR32", symbol = "__real@407d000000000000", target = 0x004A3E90 },
+]

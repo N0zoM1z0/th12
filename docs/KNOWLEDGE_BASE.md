@@ -919,3 +919,29 @@ from adjacent rows into each VM's +478 strip buffer. The six-word binding block
 is the same physical mesh view; its destructor's rows-minus-one count agrees
 with the publication loop. Full script/culling/VM ownership and original-game
 runtime equivalence remain open.
+
+
+## Stage culling predicates and sixteen samples
+
+See [STAGE_CULLING.md](STAGE_CULLING.md) for complete 403F10/1503 source and its
+actual layer caller. TH12 projects sixteen positions: eight box corners, four
+middle-X/full-Z endpoints, two middle-X/center-Z samples and two quarter-Z
+samples. D3DX projection retains count 16, both twelve-byte strides and the
+actual camera/world matrix inputs. Translation receives a fully initialized
+identity matrix before applying the offset.
+
+Only strictly greater rounded center/eye distance rejects early; equality and
+unordered comparisons continue. Projected depth includes zero and one. Min/max
+updates are independent ordered comparisons, so a valid point updates both
+initial bounds and NaNs update neither. Aggregate screen intersection includes
+all four edges 32/416 and 16/464. TEST AH,41 with JP accepts FCOM equality;
+confusing it with JNE gives a different result. Preserve the native status-mask
+truth table rather than trusting decompiler boolean rewrites or TH11 branches.
+
+The current natural C++ body retains a stack camera and an aligned frame,
+1493/1503. Its real layer caller is 724/728. Fastcall, receiver-method and
+argument-order private diagnostics did not restore native EAX camera input;
+none grants exact credit or changes the maintained API. Controlled projection
+fixtures verify all sixteen source points, float-round distance boundaries,
+NaN/depth/edge behavior and actual layer counters. Original D3DX/game runtime
+and exact culling calling context remain open.

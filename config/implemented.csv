@@ -334,3 +334,4 @@ UpdateStageSceneObjects
 DrawStageSceneLayer
 ResetStageMesh
 PublishStageMesh
+CullStageSceneObject

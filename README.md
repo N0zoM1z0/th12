@@ -47,6 +47,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [Stage loading and teardown](docs/STAGE_LIFECYCLE.md),
 [Stage drawing and cameras](docs/STAGE_DRAWING.md),
 [Stage update, objects and meshes](docs/STAGE_OBJECTS.md),
+[Stage culling](docs/STAGE_CULLING.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

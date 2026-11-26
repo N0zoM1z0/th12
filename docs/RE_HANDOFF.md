@@ -522,8 +522,8 @@ loaded after an argument push; do not mistake it for the radial temporary.
 
 Publication is complete 123-byte exact. The actual reset/publication producer
 restores reset's complete 325 bytes, but eleven x87 add-order bytes differ.
-Update is 1840/1742, object update 151/153 and layer drawing 728/728 with moved
-linked fields. The update callback now uses a real linked body but remains
+Update is 1840/1742 and object update 151/153. Layer drawing now measures
+724/728 with actual culling, as detailed below. The update callback now uses a real linked body but remains
 7/10 with a stack receiver instead of native EBX. Keep full calling convention,
 size, field and operand-order guards; do not add unused arguments or padding.
 All nineteen affected units have current cold reports and prior exact results
@@ -531,25 +531,37 @@ are preserved. Both owned-source Stage object/update and reset/publication
 checks pass with real CRT and critical sections, synthetic D3D/D3DX and explicit
 open-service fixtures. Original-game runtime equivalence remains unproven.
 
-Next concrete leads are culling 403F10/1503, Stage script interpretation
-4049A0/provisional3016, VM drawing 45C900/1151 and mesh construction/VM callbacks.
-Culling's actual camera input is logically required; recover its real body to
-close the layer's private calling convention rather than forcing declarations.
-The genuine Stage initializer's callback address use is another concrete lead
-for the remaining EBX update convention. Transition creation 4529A0/85 and its
-initialization remain open. Renderer construction 45DFA0/2676 owns the scene
-callback address uses at 45E15D/45E1A2; the primary scene wrapper still folds to
-five bytes in its current graph. Native scene update frames align to eight.
+Culling 403F10/1503 now has complete reviewed source, sixteen-sample geometry,
+x87 predicate review and an owned-source integration driver; see
+[STAGE_CULLING.md](STAGE_CULLING.md). Depth includes zero/one and screen bounds
+include equality at all four edges. Min/max updates are independent and ordered;
+do not import TH11's twelve samples or its asymmetric branches. A finite native
+store walk and status-mask truth table are retained privately. The initial
+strict-edge interpretation was corrected before acceptance.
 
-Animation execution 455630 (provisional 12544-byte extent), full script/culling/
-VM/renderer/mesh construction, original resources and dual-runtime closure
-remain open. Current evidence is in `.analysis/stage-objects/`. Previous
-canonical producers are in `build/history/stage-objects-before/`; initial new
-producers/source inputs in `build/history/stage-objects-initial/`; the
-superseded full reset graph in `build/history/stage-objects-full-mesh/`.
-Canonical reset uses StageSceneMeshPair and publication StageSceneMeshPublication.
-Drawing and lifecycle reports remain in their existing private folders.
-All commits stay local; do not push.
+Culling remains 1493/1503 with a stack camera instead of native EAX. The actual
+layer/culling graph is 724/728. Reference fastcall, a natural camera receiver
+method and reordered genuine inputs all retained that frontier in private
+probes; do not repeat them as acceptance evidence. All seven affected units
+have current cold reports; publication remains exact. Source tests exercise
+actual culling and layer drawing with explicit D3DX/D3D/drawing fixtures,
+including the 2^24 rounding boundary, NaNs, all samples and edge equality.
+
+Next substantial reuse leads are Stage script interpretation
+4049A0/provisional3016, VM drawing 45C900/1151 and mesh construction/VM callbacks.
+The culling private ABI needs original caller/TU/profile or receiver context;
+do not force EAX with unused inputs. The genuine Stage initializer's callback
+address use remains a concrete lead for EBX update input. Transition creation
+4529A0/85 and initialization stay open. Renderer construction 45DFA0/2676 owns
+the scene callback uses at 45E15D/45E1A2; the primary scene wrapper still folds
+to five bytes. Native scene update frames align to eight.
+
+Full script/VM/renderer/mesh construction, exact culling/update codegen,
+original resources and dual-runtime closure remain open. Current culling
+reports are in `.analysis/stage-culling/`; old canonical and first new
+producers/inputs remain in `build/history/stage-culling-before/` and
+`build/history/stage-culling-initial/`. Earlier object/drawing/lifecycle reports
+remain in their existing private folders. All commits stay local; do not push.
 
 ## Setup state
 

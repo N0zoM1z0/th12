@@ -66,7 +66,7 @@ extern StageDistortionGateView *g_StageDistortionGate;
 extern RandomStateView g_TextRandomState;
 int __stdcall UpdateStageSceneObjects(StageSceneStorageView *self);
 void __stdcall ResetStageMesh(StageMeshView *,float x,float y,float width,float height);
-// Observed logical inputs of still-open services, including culling's camera.
+// Observed logical service inputs, including culling's camera.
 int __stdcall ExecuteStageSceneScript(StageSceneStorageView *);
 int __stdcall CullStageSceneObject(const StageSceneObjectView *,const CameraVector *,
     float distanceSquared,const StagePerspectiveCameraView *);
