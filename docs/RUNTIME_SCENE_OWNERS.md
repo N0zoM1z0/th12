@@ -32,7 +32,7 @@ clear those cells itself; cleanup functions can change later selections.
 | Global cell | Maintained identity | Native cleanup | Source state |
 | --- | --- | --- | --- |
 | `004B44E8` | Existing `g_SecondaryDialogueSession` | `00422290` | Declared boundary |
-| `004B4530` | `g_TitleScene` | `0043F4F0` | Declared boundary |
+| `004B4530` | `g_TitleScene` | `0043F4F0` | Complete nonexact source |
 | `004B44F8` | `g_GameplayScene` | `0042EC00` | Declared boundary |
 | `004B43D8` | `g_EndingScene` | `00410EA0` | Complete source |
 | `004B4518` | `g_ReplaySession` | `0043B450` | Declared boundary |
@@ -41,10 +41,12 @@ The first cell keeps its earlier source identity; that query's name does not
 establish the full owner's nominal class. Title loading references `title.anm`
 and `title_v.anm`. The gameplay and replay labels describe provisional roles;
 none of these names claims recovered original identifiers or authorship. The
-four declared cleanup boundaries really consume one stack pointer and RET4.
+three remaining declared cleanup boundaries consume one stack pointer and RET4.
 Their complete bodies remain open; ordinary `__stdcall` declarations reflect
-that observed contract. The ending destructor instead obtains its private EBX
-receiver naturally from the actual source graph.
+that observed contract. The ending destructor obtains its private EBX receiver
+naturally from the actual source graph. The newly sourced nonvirtual title
+destructor also retains its native stack receiver/RET4 contract naturally; see
+[title lifetime](TITLE_SCENE_LIFETIME.md) for current codegen and RTTI evidence.
 
 The dispatcher is a complete 141-byte native owner, with 47 reachable
 instructions, 16 linked fields, RET and CC neighbors. Its natural current
@@ -108,8 +110,10 @@ null tests; that diagnostic remains separate from the current complete replay.
 The table at `004A3738` contains a single scalar deleting destructor. The native
 constructor, nondeleting destructor and scalar deleting destructor independently
 support replacing the earlier opaque vtable field with a real virtual destructor.
-Physical offsets and the 0x1C-byte projection remain unchanged. This does not
-establish the original class name or every allocation containing the worker.
+Physical offsets and the 0x1C-byte projection remain unchanged. The later
+[RTTI review](TITLE_SCENE_LIFETIME.md#rtti-and-physical-owner) establishes the
+native name `ThreadInf`; complete original declarations and allocations remain
+open.
 
 | Native owner | Bytes | Maintained C++ source |
 | --- | ---: | --- |

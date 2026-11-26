@@ -1325,8 +1325,8 @@ not establish native product or game equivalence.
 See [RUNTIME_SCENE_OWNERS.md](RUNTIME_SCENE_OWNERS.md). The five-owner dispatcher
 42F830/141 now has complete source and fixed bindings to all five cleanup
 owners. It reloads each global when reached, deletes the captured allocation
-and leaves global clearing to those cleanup bodies. Four bodies remain open;
-the ending parent/child at 410EA0/405 and 410A50/178 now match cold exactly.
+and leaves global clearing to those cleanup bodies. The title is now sourced
+as described below; three bodies remain open. The ending parent/child at 410EA0/405 and 410A50/178 now match cold exactly.
 The ending role follows the initializer's e00.msg/e01.msg/... selection, not
 an assumption from its four renderer file slots.
 
@@ -1353,3 +1353,32 @@ unused ABI input or shifted-field acceptance is used. Three source/CRT drivers
 pass real chain, VM and document cleanup with explicit Win32/four-lower-owner
 fixtures, live replacements and null cases. Original-game equivalence and
 complete product ownership remain open.
+
+## Title lifetime and native RTTI names
+
+See [TITLE_SCENE_LIFETIME.md](TITLE_SCENE_LIFETIME.md). Native RTTI identifies
+TitleInf with a TaskInf base and independently names the worker ThreadInf.
+The title's sole vtable slot is a size query, not a virtual destructor. The
+0x5C38 extent agrees across allocation, that method and the full constructor
+memset. Source uses a nonvirtual title destructor and actual worker member.
+It preserves the constructor's final whole-object clear, including wiped
+selection defaults and vptrs, followed by flags set to 2 and global publication.
+
+Cold complete constructor201, size6 and release28 now match with all seven
+fields and zero differences. A bounded support-TU `/Ob2` candidate allows the
+actual worker constructor to inline as native does, while the title primary
+stays `/Ob1`. This does not recover original production flags or TU partition.
+The 440-byte destructor retains exactly two register operand differences at
+358/363 (EAX versus native EDX for the exit ID), despite complete ownership and
+all 36 fields. No equal-size or register-masked acceptance is granted.
+
+Destruction stops the worker, freshly removes both chains, frees file slots
+24/25, visits exactly 100 replay pointers, signals event1, then frees current
+pending storage and clears the title global before automatic worker destruction.
+Callbacks can replace later replay selections or pending storage and rearm the
+worker for its second stop. Each file Destroy/delete pair captures its slot but
+reloads the allocation pointer after Destroy; later slots use fresh renderers.
+The global release helper deletes its original captured scene despite global
+replacement. Three actual source/CRT drivers pass these paths; existing exact
+ending/worker owners remain exact in rebuilt affected contexts, both caller
+frontiers remain nonexact, and three lower owned cleanup bodies remain open.

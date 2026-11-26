@@ -609,7 +609,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043E720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043E8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043EC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0043EED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0043EED0,unknown,TitleSceneLifetime,indeterminate,unknown,th12-title-scene-lifetime-origin-2026-11-26
 0x0043EEE0,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x0043EF40,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x0043EFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -620,11 +620,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043F0F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043F180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043F1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0043F250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0043F250,unknown,TitleSceneLifetime,indeterminate,unknown,th12-title-scene-lifetime-origin-2026-11-26
 0x0043F3D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0043F4F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0043F4F0,unknown,TitleSceneLifetime,indeterminate,unknown,th12-title-scene-lifetime-origin-2026-11-26
 0x0043F6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0043F720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0043F720,unknown,TitleSceneLifetime,indeterminate,unknown,th12-title-scene-lifetime-origin-2026-11-26
 0x0043F760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043FDE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004411D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

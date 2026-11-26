@@ -16,7 +16,6 @@ EndingSceneView *g_EndingScene;
 void *g_EndingAuxiliary;
 unsigned int g_RuntimeSceneLoading;
 struct SecondaryDialogueSessionView { int value; };
-struct TitleSceneView { int value; };
 struct GameplaySceneView { int value; };
 struct ReplaySessionView { int value; };
 SecondaryDialogueSessionView *g_SecondaryDialogueSession;
@@ -152,8 +151,8 @@ void WrapperCleanup()
     oldEnding=NewScene(); lateEnding=NewScene();
     g_SecondaryDialogueSession=session; g_TitleScene=oldTitle; g_GameplayScene=oldGameplay;
     g_EndingScene=oldEnding; g_ReplaySession=oldReplay; g_RuntimeSceneLoading=1;
-    ReleaseRuntimeSceneOwners(); assert(!strcmp(events,"SsTtGgeRr") && !g_RuntimeSceneLoading);
-    assert(g_SecondaryDialogueSession==replacementSession && g_TitleScene==lateTitle);
+    ReleaseRuntimeSceneOwners(); assert(!strcmp(events,"SstGgeRr") && !g_RuntimeSceneLoading);
+    assert(g_SecondaryDialogueSession==replacementSession && !g_TitleScene);
     assert(g_GameplayScene==lateGameplay && g_ReplaySession==lateReplay && !g_EndingScene);
     ResetEvents(0); delete replacementSession; delete oldTitle; delete oldGameplay; delete oldReplay; delete oldEnding;
     g_SecondaryDialogueSession=0; g_TitleScene=0; g_GameplayScene=0; g_ReplaySession=0; g_EndingScene=0;
@@ -223,7 +222,10 @@ void __cdecl operator delete(void *memory)
     if (mode==3)
     {
         if (memory==session) Event('s');
-        else if (memory==lateTitle) Event('t');
+        else if (memory==lateTitle)
+        {
+            assert(!g_TitleScene); Event('t'); g_GameplayScene=lateGameplay;
+        }
         else if (memory==lateGameplay) Event('g');
         else if (memory==lateEnding) { Event('e'); g_ReplaySession=lateReplay; }
         else if (memory==lateReplay) Event('r');
@@ -236,12 +238,15 @@ void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *self)
     assert(mode==3 && self==session && !g_RuntimeSceneLoading); Event('S');
     g_SecondaryDialogueSession=replacementSession; g_TitleScene=lateTitle;
 }
-void __stdcall DestroyTitleScene(TitleSceneView *self)
-{ assert(mode==3 && self==lateTitle); Event('T'); g_GameplayScene=lateGameplay; }
 void __stdcall DestroyGameplayScene(GameplaySceneView *self)
 { assert(mode==3 && self==lateGameplay); Event('G'); g_EndingScene=lateEnding; }
 void __stdcall DestroyReplaySession(ReplaySessionView *self)
 { assert(mode==3 && self==lateReplay); Event('R'); }
+int __stdcall ExecuteAnimationVm(AnimationVmView *)
+{
+    abort();
+    return -1; // Unreachable; VC9 requires a value after the CRT abort declaration.
+}
 int main()
 {
     first=new SceneVmRegistryView; second=new SceneVmRegistryView;

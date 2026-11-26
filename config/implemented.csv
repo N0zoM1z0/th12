@@ -404,3 +404,7 @@ ReleaseRuntimeSceneOwners
 ConstructRuntimeWorker
 DestroyRuntimeWorker
 DeleteRuntimeWorker
+ConstructTitleScene
+DestroyTitleScene
+TitleSceneAllocationSize
+ReleaseTitleScene

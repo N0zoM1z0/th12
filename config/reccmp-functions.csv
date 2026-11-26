@@ -405,3 +405,7 @@ ReleaseRuntimeSceneOwners,0x0042F830,function
 ConstructRuntimeWorker,0x00464BD0,function
 DestroyRuntimeWorker,0x00464C20,function
 DeleteRuntimeWorker,0x00464BF0,function
+ConstructTitleScene,0x0043F250,function
+DestroyTitleScene,0x0043F4F0,function
+TitleSceneAllocationSize,0x0043EED0,function
+ReleaseTitleScene,0x0043F720,function

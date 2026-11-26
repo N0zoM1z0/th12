@@ -3,7 +3,7 @@
 
 This owned executable uses actual five-owner dispatch, ending destructors,
 worker lifetime, chain removal, VM construction and animation document cleanup.
-Win32/free and four still-unsourced destructor boundaries use bounded fixtures.
+Win32/free and three still-unsourced destructor boundaries use bounded fixtures.
 The real VC9 i386 CRT supplies allocation and memory release. No anchor PE or
 original game code is executed, and full game equivalence is not established.
 """
@@ -17,7 +17,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/runtime-scene-owners'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/RuntimeSceneOwners.cpp', 'src/EndingSceneLifetime.cpp', 'src/RuntimeWorker.cpp', 'src/RuntimeWorkerLifetime.cpp', 'src/ChainRemove.cpp', 'src/SceneAnimationVm.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/runtime-scene-owners.cpp']
+    sources = ['src/RuntimeSceneOwners.cpp', 'src/EndingSceneLifetime.cpp', 'src/TitleSceneLifetime.cpp', 'src/AnimationVmEvents.cpp', 'src/AnimationVmLookup.cpp', 'src/RuntimeWorker.cpp', 'src/RuntimeWorkerLifetime.cpp', 'src/ChainRemove.cpp', 'src/SceneAnimationVm.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/runtime-scene-owners.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

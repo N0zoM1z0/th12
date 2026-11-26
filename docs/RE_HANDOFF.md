@@ -37,6 +37,19 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Title scene lifetime](TITLE_SCENE_LIFETIME.md): constructor 43F250/201,
+  allocation-size virtual method 43EED0/6 and global release 43F720/28 now match
+  cold with all seven linked fields. The title primary TU stays `/Ob1`; its
+  worker-constructor support TU uses the documented `/Ob2` candidate to recover
+  native inlining. The complete destructor 43F4F0/440 has two remaining operand
+  differences (EAX versus EDX exit-ID load/push); no exact credit. Native RTTI
+  identifies `TitleInf`/`TaskInf` and `ThreadInf`, without establishing complete
+  original declarations or authorship. The five-owner/outer producers now use
+  actual title teardown; three other cleanup bodies remain declared. All five
+  affected earlier exact owners retain zero differences; both caller frontiers
+  are unchanged. Three source/CRT drivers pass, including actual VM notification
+  and second-worker-stop timing. Current evidence is under
+  `.analysis/title-scene-lifetime/`.
 - [Ending and runtime scene ownership](RUNTIME_SCENE_OWNERS.md): five complete
   owners now match cold with 656 bytes and all 46 linked fields: ending parent
   410EA0/405, animation child 410A50/178, worker constructor 464BD0/21, virtual
@@ -45,8 +58,9 @@ recipes and recent frozen reports take precedence over older experiments.
   unknown. The worker is now a real C++ virtual lifetime with unchanged physical
   offsets. Its existing Stop remains exact after the header change. The
   five-owner dispatcher at 42F830 is complete source, but remains 139/141
-  (native additionally saves/restores ECX). Four owned cleanup bodies remain
-  unimplemented. All new/affected native owners have current cold reports, and
+  (native additionally saves/restores ECX). The title body is now complete as
+  described above, leaving three owned cleanup bodies unimplemented. All
+  new/affected native owners have current cold reports, and
   three actual source/CRT drivers pass. Current evidence is under
   `.analysis/runtime-scene-owners/`.
 - [Complete outer runtime shutdown source](RUNTIME_SHUTDOWN.md#outer-cleanup-at-0042f650):
@@ -58,7 +72,7 @@ recipes and recent frozen reports take precedence over older experiments.
   The complete source/CRT driver passes ordered cleanup, live replacements and
   null-resource cases with actual worker, pause/chain and VM bodies. The
   five-owner dispatcher and ending bodies are now actual source in this producer,
-  with four lower cleanup bodies still declared. Its first-field rejection is
+  with three lower cleanup bodies still declared. Its first-field rejection is
   unchanged. Current outer diagnostics are under `.analysis/outer-runtime-shutdown/`
   and the latest complete owner inventory is in the scene-ownership reports.
 - [Runtime shutdown dependencies](RUNTIME_SHUTDOWN.md): worker stop 464C40/101
@@ -67,7 +81,7 @@ recipes and recent frozen reports take precedence over older experiments.
   failed-wait, replacement, late-lock-flag and depth-wrap cases. Outer cleanup
   42F650/431 now has reviewed boundaries (148 reachable instructions) and its
   caller explicitly supplies EBX=MainRuntime. The outer source is now complete
-  as described above; four of its five-owner cleanup bodies are still open. Current
+  as described above; three of its five-owner cleanup bodies remain unsourced. Current
   lower-dependency evidence is under `.analysis/runtime-shutdown/`.
 - [Renderer world-buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md):
   complete initializer 45EB30/487 with 25 fields and independent helper
@@ -141,6 +155,7 @@ Selected current frontiers:
 | Stage layer | 724 / 728 | Actual dispatcher and drawing dependencies |
 | Main runtime shutdown | 431 / 431 | Register saves move past sound-drain loop; first field offset differs |
 | Runtime scene owners | 139 / 141 | Native additionally saves/restores ECX; no artificial stack work |
+| Title destructor | 440 / 440 | Two register operand differences for exit-ID load/push |
 
 Accepted world drawing 1123, transform preparation 338, fan 246 and fog enable
 54 have complete zero-difference comparisons in their documented contexts.
@@ -238,6 +253,13 @@ scripts/repo-python scripts/compare-linked-function.py --unit destroy-runtime-wo
 scripts/repo-python scripts/compare-linked-function.py --unit delete-runtime-worker
 scripts/repo-python scripts/compare-linked-function.py --unit release-runtime-scene-owners
 scripts/repo-python scripts/test-runtime-scene-owners.py
+# Exact title construction/size/release; destructor retains two differences.
+scripts/repo-python scripts/build-match-unit.py --unit construct-title-scene
+scripts/repo-python scripts/compare-linked-function.py --unit construct-title-scene
+scripts/repo-python scripts/compare-linked-function.py --unit title-scene-allocation-size
+scripts/repo-python scripts/compare-linked-function.py --unit release-title-scene
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-title-scene
+scripts/repo-python scripts/test-title-scene-lifetime.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -256,9 +278,10 @@ without recompiling their producers.
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 3. Main runtime shutdown at 42F650 now has complete nonexact 431/431 source;
    recover its original TU/caller context for the first 12 bytes and reconstruct
-   the four still-unsourced cleanup bodies called by the now-sourced dispatcher
+   the three still-unsourced cleanup bodies called by the now-sourced dispatcher
    at 42F830. Its ECX save/restore also remains open. Ending parent/child and
-   worker constructor/destructors are now exact; worker startup and native
+   worker constructor/destructors are now exact. Title construction/size/release
+   are exact, while its destructor retains two operand differences. Worker startup and native
    product ownership remain open, as does the renderer destructor's original
    receiver/TU context. Worker
    stop 464C40/101 and pause cleanup 41CA70/95 are now exact. The

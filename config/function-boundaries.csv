@@ -609,7 +609,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043E720,0x0043E834,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043E8D0,0x0043EC75,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043EC80,0x0043EE99,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043EED0,0x0043EED5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0043EED0,0x0043EED5,reviewed,high,th12-title-scene-lifetime-boundary-2026-11-26,Complete 6-byte contiguous owner; all 2 instructions reachable; external interior references absent; RET and CC neighbors reviewed. docs/TITLE_SCENE_LIFETIME.md.
 0x0043EEE0,0x0043EF3A,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
 0x0043EF40,0x0043EF91,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
 0x0043EFA0,0x0043EFC4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -620,11 +620,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043F0F0,0x0043F104,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043F180,0x0043F1BF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043F1E0,0x0043F242,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043F250,0x0043F318,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0043F250,0x0043F318,reviewed,high,th12-title-scene-lifetime-boundary-2026-11-26,Complete 201-byte contiguous owner; all 39 instructions reachable; external interior references absent; RET and CC neighbors reviewed. docs/TITLE_SCENE_LIFETIME.md.
 0x0043F3D0,0x0043F4E2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043F4F0,0x0043F6A7,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0043F4F0,0x0043F6A7,reviewed,high,th12-title-scene-lifetime-boundary-2026-11-26,Complete 440-byte contiguous owner; all 114 instructions reachable; external interior references absent; RET and CC neighbors reviewed. docs/TITLE_SCENE_LIFETIME.md.
 0x0043F6B0,0x0043F719,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043F720,0x0043F73B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0043F720,0x0043F73B,reviewed,high,th12-title-scene-lifetime-boundary-2026-11-26,Complete 28-byte contiguous owner; all 11 instructions reachable; external interior references absent; RET and CC neighbors reviewed. docs/TITLE_SCENE_LIFETIME.md.
 0x0043F760,0x0043FBBD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043FDE0,0x0044116C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004411D0,0x00441516,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
