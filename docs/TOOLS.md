@@ -8,7 +8,7 @@
 | Verify canonical target | `scripts/repo-python scripts/verify-target.py [EXE] [--json]` |
 | Verify tool declarations / files / execution | `scripts/repo-python scripts/verify-toolchain.py --check-declarations` / `--check` / `--execute` |
 | Verify Ghidra/JDK | `scripts/repo-python scripts/verify-analysis-tools.py` |
-| First import with provisional inventory | `scripts/repo-python scripts/ghidra.py import` |
+| Bootstrap an unreviewed inventory only | `scripts/repo-python scripts/ghidra.py import` |
 | Import without changing ledgers | `scripts/repo-python scripts/ghidra.py initialize` |
 | Attest existing private project | `scripts/repo-python scripts/ghidra.py check` |
 | Export private graph/reference metrics | `scripts/repo-python scripts/ghidra.py architecture` |
@@ -25,8 +25,10 @@
 | Focused rendering source tests | `scripts/repo-python scripts/test-fogged-vm-drawing.py` / `scripts/repo-python scripts/test-scene-primitives.py` |
 | Capture original title screen | `scripts/capture-title-screen.sh [OUTPUT.png]` |
 
-Use `--help` for exact options. Probes require explicit flags; `/GL` goes through
-the linked lane. No canonical TH12 unit is seeded from a neighboring game.
+Use `initialize` to create a missing private project while preserving maintained
+ledgers; use `check` on an existing project. Do not re-import inventory to resume
+work or clear caches. Use `--help` for exact options. Probes require explicit
+flags; `/GL` goes through the linked lane. No canonical TH12 unit is seeded from a neighboring game.
 `scan-library-code.py` can suggest VC9 archive candidates, but origin and complete
 boundary review remain manual decisions.
 

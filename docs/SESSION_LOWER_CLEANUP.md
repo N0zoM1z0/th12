@@ -104,10 +104,14 @@ beyond an88h fixture allocation.
 Native notification420F90 is not a complete13-byte function. That span allocates
 stack space, saves registers and dispatches through the jump table at421334.
 Its cases and epilogues extend beyond the inferred analyzer entry body. The
-boundary is marked for review, with no source mapping or exact claim. The
-settings helper retains an honest logical stdcall declaration for it, rather
-than a fabricated return or fake ESI/EAX ABI. This contributes to the86/90
-compiler-context frontier.
+boundary was marked for review at that checkpoint. It has since been reviewed
+and source-mapped through42134F; the current full candidate is828/960 with no
+exact claim. At that checkpoint the settings helper retained a logical stdcall
+boundary. It now includes the maintained event declaration and has an actual
+event/factory
+producer; its body stays86/90 with the restored native parameter allocation
+and remaining register-save frontier. The controlled exact lower-owner producer
+retains its established event boundary.
 
 ## Verification and retained evidence
 

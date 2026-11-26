@@ -9,7 +9,7 @@ runtime validation, and diagnostic anchor executables are never run.
 
 ## Start and evidence
 
-- [TH12 shared-core handoff](RE_HANDOFF.md)
+- [TH12 current reconstruction handoff](RE_HANDOFF.md)
 - [TH12 reconstruction progress](PROGRESS.md)
 - [Reconstruction workflow](RE_WORKFLOW.md)
 - [Oracle policy](ORACLES.md)

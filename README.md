@@ -50,7 +50,7 @@ scripts/repo-python scripts/bootstrap-game.py \
   '/path/to/original-th12-installation'
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-toolchain.py --execute
-scripts/repo-python scripts/ghidra.py import  # once, on a fresh private project
+scripts/repo-python scripts/ghidra.py initialize  # create project without rewriting ledgers
 scripts/repo-python scripts/progress.py
 scripts/repo-python scripts/ci.py
 ```
@@ -70,12 +70,14 @@ then cold-build and strictly compare only the affected units:
 scripts/repo-python scripts/ghidra.py check
 scripts/repo-python scripts/ghidra.py query .analysis/functions.txt list_functions 0 20 ""
 scripts/repo-python scripts/ghidra.py decompile .analysis/owner.txt 0x00401000
-scripts/compile-probe.sh src/Owner.cpp build/Owner.obj /TP /O2 /Gy /MT /Isrc
-scripts/repo-python scripts/replay-exact-units.py --unit OWNER
+scripts/repo-python scripts/build-match-unit.py --unit destroy-session-list-owner
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-list-owner
 ```
 
-The example flags are a probe hypothesis, not recovered production settings.
-Select an accepted unit from `config/matches.csv`. `scripts/build.py` reports the open
+The example selects a complete accepted owner from `config/matches.csv`; inspect
+its actual recipe before changing source or compiler settings. `ghidra.py import`
+and inventory export are for unreviewed bootstrap inventories, not for resuming
+this maintained checkout. `scripts/build.py` reports the open
 whole-build graph rather than linking a placeholder executable.
 
 ## Project map

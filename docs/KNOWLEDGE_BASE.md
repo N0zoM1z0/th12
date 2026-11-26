@@ -1735,3 +1735,20 @@ VC9 shares the factory/store tail of cases2/3/4, emitting9 factory call sites
 instead of native11. All other external identity counts agree. The native
 seven-entry table and all candidate local destinations remain explicitly
 recorded; the differing fixed offsets are never normalized for acceptance.
+
+## Handoff cleanup and current-state guidance
+
+The operator requested handoff after host-event work. The already-running cold
+builds and complete affected checks finished; no further reconstruction was
+started. [The handoff](RE_HANDOFF.md) is now a compact current-state document,
+with original constraints, authoritative ledgers, controlled-context distinctions,
+known nonexact owners and focused resume commands. Older statements that direct
+session cleanup services or420F90 still lack bodies are superseded. Historical
+compiler results remain tied to their named producer contexts.
+
+Setup now recommends `ghidra.py initialize` for a missing private project;
+`import`/inventory export are unreviewed bootstrap operations, not resume steps.
+Cleanup retains every configured family/receipt, all private inputs, both Wine
+prefixes, the analyzer database and Java configuration. Superseded support
+objects, unconfigured scratch/test outputs and rebuildable caches were removed.
+Current audit and storage evidence live under `.analysis/handoff-cleanup/`.

@@ -158,5 +158,8 @@ retaining compact findings; all configured current comparison inputs remain.
 Current cold comparisons, field inventories, receipt audit and passing source
 logs remain under `.analysis/session-child-lifetimes/`. Keep current configured
 families and receipts together; retain compact findings rather than producer
-copies. Reconstruct the remaining nine session lower boundaries and callback
-bodies next, keeping fixed callee bindings and native unguarded paths.
+copies. The then-remaining nine lower boundaries are now sourced in the later
+[host](SESSION_HOST_LIFETIMES.md), [actor-file](SESSION_ACTOR_FILES.md),
+[pool](SESSION_RETAINED_POOL.md) and [lower-cleanup](SESSION_LOWER_CLEANUP.md)
+checkpoints. Continue with callback bodies and original caller/TU context;
+keep fixed callee bindings and native unguarded paths.

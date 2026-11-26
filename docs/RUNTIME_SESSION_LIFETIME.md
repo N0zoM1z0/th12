@@ -9,35 +9,14 @@ name `SecondaryDialogueSessionView` is provisional: the reviewed factory at
 The earlier flag query through `self+8` follows the update chain, not a proven
 separate dialogue-state object. Nominal identity and origin remain unknown.
 
-The subsequent [actor-file checkpoint](SESSION_ACTOR_FILES.md) replaces4096D0
-with its actual owner and2001 automatic VM-bearing record lifetimes, plus
-startup/reset/factory/release sources. The session calls that real C++ destructor
-and frees its captured allocation. The remaining lower-boundary table is
-historical for this entry as well as the other later checkpoints.
-
-The subsequent [retained-pool checkpoint](SESSION_RETAINED_POOL.md) also replaces
-425A00 with an actual paired-VM record array and typed destructor. The retention
-branch keeps its exact raw clear; the current source driver exercises both
-deletion and retention with complete pool allocations. Five lower cleanup
-services remained open at that checkpoint. The subsequent
-[lower-cleanup checkpoint](SESSION_LOWER_CLEANUP.md) now sources all five, plus
-settings adjustment422D70/90. List231, three-chain267 and file193 are exact;
-the two VM owners and settings helper retain complete nonexact comparisons.
-The integrated session is now1140/1135 with all116 candidate fields bound.
-
-The later [child-lifetime reconstruction](SESSION_CHILD_LIFETIMES.md) implements
-distortion cleanup, the25-replay owner and retention preparation. Their earlier
-boundary table below is historical for those three entries; nine other service
-bodies remained open at that checkpoint. Its integrated session candidate was
-1139/1135 with
-all116 candidate fields source-bound, after adding actual child bodies. Earlier
-1138-byte results describe the prior context.
-
-The later [host/references review](SESSION_HOST_LIFETIMES.md) provides actual
-host and references destructors, leaving seven top-level lower cleanup services
-open. Field6CE4 is now identified as a retained-file pointer. Earlier candidate
-sizes below belong to their named historical contexts; recent handoff/ledgers
-and frozen reports govern current comparison results.
+All direct cleanup/retention services used here now have maintained source.
+See [child lifetimes](SESSION_CHILD_LIFETIMES.md),
+[host/references](SESSION_HOST_LIFETIMES.md), [actor files](SESSION_ACTOR_FILES.md),
+[retained pool](SESSION_RETAINED_POOL.md) and [lower cleanup](SESSION_LOWER_CLEANUP.md).
+The settings helper also has actual [host event dispatch](SESSION_HOST_EVENTS.md)
+support. Its original VM interpreter and other incoming callers remain open.
+Current integrated results are in the handoff and latest frozen reports; older
+batch results below describe their named producer contexts.
 
 ## Reviewed owners and comparison
 
@@ -60,9 +39,10 @@ Cold complete PE/MAP/PDB comparison accepts continue26 and sound-stop77 with
 zero differences and all three linked fields. Overlay is 83/88: its two fields
 are inventoried, but the actual VM factory currently chooses file in EAX and
 a different hidden-result/stack layout; native uses layer in EAX and position
-in ECX. Full session cleanup is 1138/1135; all 116 candidate fields bind to
-reviewed symbols, but size, private lower receivers, branch layout and register
-allocation remain nonexact. Neither frontier receives exact credit. Adding actual sound queue source also changes the outer shutdown candidate
+in ECX. The initial session checkpoint was1138/1135; all116 candidate fields
+bound to reviewed symbols. Subsequent integration is1140/1135; private receivers, branch
+layout and register allocation remain nonexact. Neither frontier receives exact
+credit. Adding actual sound queue source also changes the outer shutdown candidate
 from the earlier 431-byte context to 439/431: its receiver becomes stack-passed
 and queue-call placement changes. All 35 fields remain source-bound. It stays
 nonexact. The source-bound field inventory does not relax the canonical size/offset guards.
@@ -204,8 +184,9 @@ all configured current native comparison members and receipts remain together.
 
 Evidence remains under `.analysis/runtime-session-lifetime/`: native review,
 full candidate decoding, current receipt-bound comparisons and source-test logs.
-Continue with actual lower owner bodies and genuine caller/TU evidence for their
-private receivers. Preserve the documented unguarded paths and replay-save
+The direct lower owner bodies are now sourced. Continue with genuine caller/TU
+evidence for their private receivers, callbacks and original VM interpretation.
+Preserve the documented unguarded paths and replay-save
 failure behavior when reconstructing them.
 
 A bounded read-only follow-up reviewed three lower bodies to make the next work

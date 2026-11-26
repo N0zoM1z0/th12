@@ -7,7 +7,7 @@ Japanese 1.00b target was reviewed read-only with local Ghidra and full pinned
 Capstone decoding. Original nominal declarations, authorship, exception flags,
 TU partition and product linkage remain open.
 
-| Complete native owner | Native bytes | Current candidate | Linked fields | Result |
+| Complete native owner | Native bytes | Candidate in this context | Linked fields | Result |
 | --- | ---: | ---: | ---: | --- |
 | Host constructor `41D150` | 242 | 242 | 17 | Exact |
 | Host startup `41D250` | 339 | 339 | 15 | Two operand differences |
@@ -151,9 +151,11 @@ comparisons. Lightweight CI and diff review pass. The final receipt audit finds
 every configured artifact current, with none missing or stale.
 Controlled earlier exact-owner
 contexts are not enlarged merely because new class views exist. Keep current
-comparison families/receipts, preserve the two unresolved large owners, and
-continue with state loader41D3B0, the references constructor/startup and the
-remaining seven lower session cleanup services.
+comparison families/receipts and preserve the two unresolved large owners.
+The state loader and all seven then-remaining cleanup services have since been
+sourced in [state loading](SESSION_HOST_STATE.md), [actor files](SESSION_ACTOR_FILES.md),
+[pool](SESSION_RETAINED_POOL.md) and [lower cleanup](SESSION_LOWER_CLEANUP.md).
+The references constructor/startup and original compiler context remain open.
 
 A bounded follow-up of state loader41D3B0/334 confirms that6CE4 receives slot27
 from `AcquireAnimationDocument`, using filename pointer `4B452C+30`. It consumes
@@ -165,4 +167,5 @@ concrete next source owner, not additional source or exact credit in this batch.
 
 The subsequent [state-loading checkpoint](SESSION_HOST_STATE.md) now provides
 that complete loader and its observed trace. The original compiler context
-and remaining references/startup/lower services are still open.
+and references construction/startup, callbacks and native product linkage remain
+open. The older pending-lower-service recommendations above are historical.

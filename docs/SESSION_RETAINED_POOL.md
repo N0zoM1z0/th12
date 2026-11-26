@@ -106,8 +106,9 @@ reports and passing CRT logs are retained; reproducible test binaries are pruned
 
 Current attested review, complete native/candidate decoding, cold comparisons
 and nonacceptance field inventories are under `.analysis/session-retained-pool/`.
-Original compiler context for record construction, callback bodies, remaining
-lower services and native product/runtime closure remain open.
+Original production TU context, callback bodies and native product/runtime
+closure remain open. The lower cleanup leads below are now sourced in the
+subsequent checkpoint; the accepted record-construction context is recorded above.
 
 A bounded read-only review of the five remaining lower cleanups is retained
 in `remaining-review.txt`. Owner4280D0 drains its18-linked list after two chain
