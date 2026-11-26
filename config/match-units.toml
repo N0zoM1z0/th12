@@ -5716,3 +5716,99 @@ size = 30
 frontier = true
 linkages = [
 ]
+
+[units.merge-joystick-input]
+artifact_kind = "linked-pe"
+source = "src/JoystickInput.cpp"
+inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["MergeJoystickInput"]
+symbol = "?MergeJoystickInput@@YIII@Z"
+target_address = 0x00462A80
+size = 812
+frontier = true
+output_dir = "build/match-linked/JoystickInput"
+support_sources = ["src/KeyboardInput.cpp", "src/InputState.cpp", "src/JoystickAcquireHook.cpp"]
+normal_support_sources = ["src/KeyboardInput.cpp", "src/InputState.cpp", "src/JoystickAcquireHook.cpp"]
+entry = "?PollKeyboardInput@@YAIXZ"
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 28, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 57, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 89, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x0049829C },
+  { offset = 112, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+  { offset = 122, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC },
+  { offset = 155, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 2 },
+  { offset = 185, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 6 },
+  { offset = 217, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 4 },
+  { offset = 246, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 16 },
+  { offset = 278, type = "DIR32", symbol = "?g_JoystickCapabilities@@3UtagJOYCAPSA@@A", target = 0x004CE570, addend = 40 },
+  { offset = 284, type = "DIR32", symbol = "?g_JoystickCapabilities@@3UtagJOYCAPSA@@A", target = 0x004CE570, addend = 36 },
+  { offset = 322, type = "DIR32", symbol = "?g_JoystickCapabilities@@3UtagJOYCAPSA@@A", target = 0x004CE570, addend = 44 },
+  { offset = 334, type = "DIR32", symbol = "?g_JoystickCapabilities@@3UtagJOYCAPSA@@A", target = 0x004CE570, addend = 48 },
+  { offset = 391, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+  { offset = 400, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+  { offset = 417, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+  { offset = 449, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+  { offset = 463, type = "DIR32", symbol = "?g_InputAcquireMessage@@3QBDB", target = 0x004A35B8 },
+  { offset = 468, type = "REL32", symbol = "?InputAcquireHook@@YAXPBDZZ", target = 0x004654B0 },
+  { offset = 510, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+  { offset = 531, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 536, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+  { offset = 570, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC },
+  { offset = 594, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 2 },
+  { offset = 619, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 6 },
+  { offset = 646, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 4 },
+  { offset = 672, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 16 },
+  { offset = 702, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 478 },
+  { offset = 709, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 480 },
+  { offset = 724, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 478 },
+  { offset = 804, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]
+
+[units.initialize-winmm-joystick-capabilities]
+artifact_kind = "linked-pe"
+source = "src/JoystickCapabilities.cpp"
+inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/LogBuffer.cpp"]
+output_dir = "build/match-linked/JoystickCapabilities"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeWinmmJoystickCapabilities@@YAHXZ"
+functions = ["InitializeWinmmJoystickCapabilities"]
+symbol = "?InitializeWinmmJoystickCapabilities@@YAHXZ"
+target_address = 0x004629B0
+size = 105
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x0049829C },
+  { offset = 53, type = "DIR32", symbol = "?g_JoystickUnavailableMessage@@3QBDB", target = 0x004A3570 },
+  { offset = 58, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 63, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
+  { offset = 86, type = "DIR32", symbol = "?g_JoystickCapabilities@@3UtagJOYCAPSA@@A", target = 0x004CE570 },
+  { offset = 94, type = "DIR32", symbol = "__imp__joyGetDevCapsA@12", target = 0x0049828C },
+]
+
+[units.initialize-input-binding-defaults]
+artifact_kind = "coff"
+source = "src/JoystickDefaults.cpp"
+inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+object = "build/match/JoystickDefaults.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["InitializeInputBindingDefaults"]
+symbol = "?InitializeInputBindingDefaults@InputBindingDefaultsView@@QAEPAU1@XZ"
+target_address = 0x004654C0
+size = 98
+relocations = [
+]
+
+[units.input-acquire-hook]
+artifact_kind = "coff"
+source = "src/JoystickAcquireHook.cpp"
+inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+object = "build/match/JoystickAcquireHook.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["InputAcquireHook"]
+symbol = "?InputAcquireHook@@YAXPBDZZ"
+target_address = 0x004654B0
+size = 1
+relocations = [
+]

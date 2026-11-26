@@ -186,6 +186,8 @@ ClearMissingAnimationId,0x00461C50,function
 AddToUpdateChain,0x00462380,function
 AddToDrawChain,0x00462420,function
 UnregisterChainElement,0x00462890,function
+InitializeWinmmJoystickCapabilities,0x004629B0,function
+MergeJoystickInput,0x00462A80,function
 PollJoystickButtons,0x00462DB0,function
 PollKeyboardInput,0x00462EC0,function
 ScatterXorBlocks,0x004639D0,function
@@ -216,6 +218,8 @@ SecondaryMotionAngleDifference,0x00465280,function
 QuantizeSecondaryMotionPosition,0x00465320,function
 SecondaryMotionPair::SetPolar,0x00465390,function
 UpdateInputRepeatState,0x00465440,function
+InputAcquireHook,0x004654B0,function
+InitializeInputBindingDefaults,0x004654C0,function
 InitializeSoundDevice,0x00465640,function
 ConfigurePrimarySoundFormat,0x00465690,function
 MusicSoundBaseConstructor,0x00465D40,function

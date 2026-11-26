@@ -663,3 +663,18 @@ helper entry paths matched the 142-byte scheduler but produced a 7266-byte
 interpreter. The retained actual-root graph improves that to 7202 versus native
 7194 and retains all 90 selectors, while its 158-byte scheduler remains nonexact.
 See [SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).
+
+The gameplay joystick merger at 00462A80 preserves the incoming keyboard mask
+on both backends' failures. WinMM polls slot 0, maps five configured bits and
+uses unsigned midpoint/quarter-band axis comparisons. Capability initialization
+at 004629B0 may probe slot 1 but still requests slot 0's 194h-byte capabilities and
+ignores that API's result. The axis bounds belong to that one capability object;
+DirectInput thresholds are signed WORD fields of the existing runtime root.
+
+Failed DirectInput Poll reacquires at most 401 times and never retries state in
+that invocation. Successful Poll clears the 110h state before reading; the separate
+button-array owner intentionally does not clear/check the state read. The native
+retry hook at 004654B0 is RET-only but called. Keeping it normal COFF preserves
+that call; an LTCG empty-hook trial deletes it and is rejected. Nine binding
+defaults at 004654C0 write only +134..+145 of a partial receiver and return it.
+See [JOYSTICK_INPUT.md](JOYSTICK_INPUT.md) for scope and codegen limits.

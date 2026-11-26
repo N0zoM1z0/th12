@@ -940,8 +940,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00462620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00462740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00462890,unknown,Chain,indeterminate,unknown,th12-linked-core-origin-2026-11-25
-0x004629B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00462A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004629B0,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
+0x00462A80,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
 0x00462DB0,unknown,InputState,indeterminate,unknown,th12-linked-core-origin-2026-11-25
 0x00462EC0,authored_game,InputState,authored,high,th12-borrowed-core-review-2026-11-25
 0x00463910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -983,7 +983,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00465320,unknown,ActorMotion,indeterminate,unknown,th12-actor-motion-origin-2026-11-26
 0x00465390,unknown,ActorMotion,indeterminate,unknown,th12-actor-motion-origin-2026-11-26
 0x00465440,authored_game,InputState,authored,high,th12-borrowed-core-review-2026-11-25
-0x004654B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004654B0,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
+0x004654C0,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
 0x00465640,unknown,MusicPlayback,indeterminate,unknown,th12-music-playback-origin-2026-11-25
 0x00465690,unknown,MusicAudio,indeterminate,unknown,th12-music-audio-origin-2026-11-25
 0x004657A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

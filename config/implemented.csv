@@ -185,6 +185,8 @@ ClearMissingAnimationId
 AddToUpdateChain
 AddToDrawChain
 UnregisterChainElement
+InitializeWinmmJoystickCapabilities
+MergeJoystickInput
 PollJoystickButtons
 PollKeyboardInput
 ScatterXorBlocks
@@ -215,6 +217,8 @@ SecondaryMotionAngleDifference
 QuantizeSecondaryMotionPosition
 SecondaryMotionPair::SetPolar
 UpdateInputRepeatState
+InputAcquireHook
+InitializeInputBindingDefaults
 InitializeSoundDevice
 ConfigurePrimarySoundFormat
 MusicSoundBaseConstructor

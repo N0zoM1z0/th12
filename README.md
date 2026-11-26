@@ -37,6 +37,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [actor world position and reference state](docs/ACTOR_POSITION.md),
 [script call frames and thread scheduling](docs/SCRIPT_CALLS.md),
 [complete generic script interpreter](docs/SCRIPT_INTERPRETER.md),
+[joystick gameplay input and defaults](docs/JOYSTICK_INPUT.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

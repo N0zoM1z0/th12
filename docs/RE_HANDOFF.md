@@ -389,6 +389,18 @@ Five independently reviewed math wrappers pass normal-COFF comparison. The
 interpreter's 90 selectors agree and fixed120h frame is retained, but ESI VM
 caching versus native EDI and the scheduler frame/flag allocation remain open.
 
+Joystick gameplay merge, capability probing, binding defaults and retry trace
+now have complete source; see [JOYSTICK_INPUT.md](JOYSTICK_INPUT.md). The actual
+keyboard caller supplies the retained merge producer. Merge remains 816/812;
+its normal RET-only hook preserves the observed call, whereas the LTCG hook
+trial removes it and is rejected. Capability probing 105, nine WORD defaults 98
+and hook 1 have full exact owners. The defaults are an independently reviewed
+initial inventory gap at 004654C0. Capabilities own the axis limits; thresholds
+project MainRuntime+1DE/+1E0. Preserve fixed device-zero capability lookup after
+slot-one fallback, strict threshold comparisons and the 401-call Acquire cap.
+Mocked WinMM/COM source examples also exercise existing button-array and repeat
+owners; physical controller and original-game runtime validation remain open.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves
