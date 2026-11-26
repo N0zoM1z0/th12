@@ -66,7 +66,7 @@ struct AnimationTemplateVertex
 };
 extern AnimationTemplateVertex g_AnimationTemplateQuad[4];
 
-// Native callback bindings; drawing bodies are separate, unresolved owners.
+// Native callback bindings; bodies are maintained in SceneRendererDrawCallbacks.cpp.
 int __fastcall SceneRendererDrawLayer0Callback(void *context);
 int __fastcall SceneRendererDrawLayer1Callback(void *context);
 int __fastcall SceneRendererDrawLayer2Callback(void *context);

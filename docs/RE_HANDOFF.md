@@ -37,6 +37,14 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Registered renderer draw callbacks](SCENE_RENDERER_CALLBACKS.md): all 28
+  complete owners are now exact, covering 859 bytes and 72 linked fields.
+  All layer forwards, camera/fog/depth boundaries and the full layer-31 tail
+  through 460FD4 are retained. The actual camera/layer/batch source driver passes
+  with replacement and error-return fixtures. All three affected renderer
+  contexts were cold-rebuilt with actual drawing bodies: constructor and primary
+  callback retain zero differences; destructor remains 227/229. Current reports
+  and field inventories are under `.analysis/renderer-callbacks/`.
 - [Renderer destruction](SCENE_RENDERER_CONSTRUCTION.md#renderer-destructor-at-45ea40):
   complete source and native review at 45EA40/229, all 67 instructions reachable
   and nine linked fields. Actual primary/secondary VM draining precedes automatic
@@ -50,9 +58,9 @@ recipes and recent frozen reports take precedence over older experiments.
   differences. Full 0x88ED54 allocation reconciles pool, standalone VM, layer
   heads, buffers and tint. Actual constructor address use also closes primary
   update callback 460C30/10 with one field and zero differences in a separate
-  primary-TU recipe. The real-CRT construction/chain driver passes. Drawing
-  callbacks and wider resource/chain shutdown remain open. Current evidence is in
-  `.analysis/renderer-constructor/`; existing shared headers were unchanged.
+  primary-TU recipe. The real-CRT construction/chain driver passes. Wider
+  resource/chain shutdown remains open. Initial review is in
+  `.analysis/renderer-constructor/`; current actual-graph reports are noted above.
 - [Alternate Stage mesh row](STAGE_MESH_CONSTRUCTION.md#alternate-row-creation-at-431580):
   new complete source and independent boundary/origin review at 431580/173.
   Script 52/layer 1D, with point count also written for small rows. Genuine
@@ -159,6 +167,10 @@ scripts/repo-python scripts/test-scene-renderer-construction.py
 # Native destructor source is complete; full comparison rejects 227/229.
 scripts/repo-python scripts/build-match-unit.py --unit destroy-scene-renderer
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-scene-renderer
+# The 28 callback units share one current cold producer; select its first unit.
+scripts/repo-python scripts/build-match-unit.py --unit scene-renderer-draw-layer-0-callback
+scripts/repo-python scripts/compare-linked-function.py --unit scene-renderer-draw-layer-0-callback
+scripts/repo-python scripts/test-scene-renderer-callbacks.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -175,11 +187,11 @@ without recompiling their producers.
    at 431580 is now sourced; its remaining difference is factory parameter
    placement. Its production reachability is unknown. Constructor/row and
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
-3. Distinct renderer draw callbacks at 460C50 through 460FC9, wider resource/chain
-   shutdown and the destructor's original receiver/TU context. Construction at
-   45DFA0/2676 and primary callback 460C30/10 are exact; destructor source at
-   45EA40 is 227/229. Complete renderer/VM ownership and native product linkage
-   are still required.
+3. Wider renderer resource/chain shutdown and the destructor's original
+   receiver/TU context. The 28 registered draw callbacks through 460FD4,
+   construction at 45DFA0/2676 and primary callback 460C30/10 are exact;
+   destructor source at 45EA40 is 227/229. Complete renderer/VM ownership and
+   native product linkage are still required.
 4. Culling private EAX camera context at 403F10/1503 and natural original
    receiver/caller relationships. See [Stage culling](STAGE_CULLING.md).
 

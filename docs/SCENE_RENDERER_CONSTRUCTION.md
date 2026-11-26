@@ -85,11 +85,14 @@ The 28 draw registrations bind layers 0 through 25, then 30 and 31. Layers
 | 30, 31 | 66, 65 |
 
 Allocation/registration order is layers 0–20, 23, 24, 25, 22, 21, 30, 31;
-the actual chain service sorts by priority. Drawing callback bodies remain
-separate unresolved owners. The source declarations and diagnostic bindings
-preserve their distinct target entries rather than replacing them with one
-universal callback. Existing primary/secondary update bodies and real chain
-registration are maintained support sources in the constructor comparison.
+the actual chain service sorts by priority. All 28 drawing callback bodies now
+have complete source and cold exact comparisons; see
+[SCENE_RENDERER_CALLBACKS.md](SCENE_RENDERER_CALLBACKS.md). Their distinct target
+entries, existing primary/secondary update bodies and real chain registration
+are maintained sources in the constructor comparison. The current diagnostic
+entry also supplies independent camera/batch calls to preserve those genuine
+interfaces. Constructor 2676 and primary callback 10 retain zero differences
+with this actual drawing graph.
 
 Finally the live runtime device receives `SetVertexShader(NULL)`. Its HRESULT
 is ignored. This constructor does not initialize the entire device pipeline.
@@ -120,8 +123,8 @@ returning E_FAIL. The driver uses its own output directory,
 `build/tests/scene-renderer-construction/`, rather than the earlier accidentally
 shared Stage-drawing directory. Destruction checks are described below.
 
-The diagnostic PE has explicit address anchors for unresolved draw callbacks
-and lower services and is never executed. Constructor exact codegen, callback
+The diagnostic PE has explicit address anchors for unresolved lower services
+and is never executed. Constructor exact codegen, callback
 codegen, whole-product closure and original-game runtime equivalence remain
 separate. The full game is still a skeleton. Private read-only review, caller
 allocation evidence, CFG/field audit, cold comparison, frozen owner inventory
@@ -183,3 +186,7 @@ Current destructor artifacts/receipt are in
 `build/match-linked/SceneRendererDestruction/`. Full target/caller review,
 CFG/field audit, candidate ownership/fields, complete comparisons for all three
 affected units and lifetime-driver logs are under `.analysis/renderer-teardown/`.
+The subsequent drawing-callback batch also cold-rebuilds these three owners
+with all actual callback bodies: constructor and primary callback remain exact,
+destructor remains 227/229. Those current reports and receipts are summarized
+under `.analysis/renderer-callbacks/`.

@@ -6643,11 +6643,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationUpdate.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationRelations.hpp", "src/SceneRendererConstruction.hpp"]
-support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationRemoval.cpp", "probes/scene-renderer-construction-context.cpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
 normal_support_sources = []
 output_dir = "build/match-linked/SceneRendererUpdateCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SceneRendererConstructionProbe@4"
+entry = "SceneRendererDrawingProbe@20"
 functions = ["SceneAnimationPrimaryUpdateCallback"]
 symbol = "?SceneAnimationPrimaryUpdateCallback@@YIHPAX@Z"
 target_address = 0x00460C30
@@ -8317,10 +8317,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SceneRendererConstruction.cpp"
 inputs = ["src/SceneRendererConstruction.hpp"]
-support_sources = ["src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "probes/scene-renderer-construction-context.cpp"]
+support_sources = ["src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
 output_dir = "build/match-linked/SceneRendererConstruction"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SceneRendererConstructionProbe@4"
+entry = "SceneRendererDrawingProbe@20"
 functions = ["ConstructSceneRenderer"]
 symbol = "??0SceneRendererView@@QAE@XZ"
 target_address = 0x0045DFA0
@@ -8459,10 +8459,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneRendererDestruction.cpp"
 inputs = ["src/SceneRendererConstruction.hpp"]
-support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "probes/scene-renderer-lifetime-context.cpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
 output_dir = "build/match-linked/SceneRendererDestruction"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SceneRendererLifetimeProbe@8"
+entry = "SceneRendererDrawingProbe@20"
 functions = ["DestroySceneRenderer"]
 symbol = "??1SceneRendererView@@QAE@XZ"
 target_address = 0x0045EA40
@@ -8477,4 +8477,496 @@ linkages = [
   { offset = 156, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
   { offset = 164, type = "DIR32", symbol = "??1SceneAnimationVmView@@QAE@XZ", target = 0x004026E0, addend = 0 },
   { offset = 204, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-0-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer0Callback"]
+symbol = "?SceneRendererDrawLayer0Callback@@YIHPAX@Z"
+target_address = 0x00460C50
+size = 12
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-1-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer1Callback"]
+symbol = "?SceneRendererDrawLayer1Callback@@YIHPAX@Z"
+target_address = 0x00460C60
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-2-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer2Callback"]
+symbol = "?SceneRendererDrawLayer2Callback@@YIHPAX@Z"
+target_address = 0x00460C70
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-3-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer3Callback"]
+symbol = "?SceneRendererDrawLayer3Callback@@YIHPAX@Z"
+target_address = 0x00460C80
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-4-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer4Callback"]
+symbol = "?SceneRendererDrawLayer4Callback@@YIHPAX@Z"
+target_address = 0x00460C90
+size = 126
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1076 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 16, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x00430910, addend = 0 },
+  { offset = 22, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2448 },
+  { offset = 58, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+  { offset = 71, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 76, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 81, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 89, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2448 },
+  { offset = 119, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-5-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer5Callback"]
+symbol = "?SceneRendererDrawLayer5Callback@@YIHPAX@Z"
+target_address = 0x00460D10
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-6-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer6Callback"]
+symbol = "?SceneRendererDrawLayer6Callback@@YIHPAX@Z"
+target_address = 0x00460D20
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-7-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer7Callback"]
+symbol = "?SceneRendererDrawLayer7Callback@@YIHPAX@Z"
+target_address = 0x00460D30
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-8-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer8Callback"]
+symbol = "?SceneRendererDrawLayer8Callback@@YIHPAX@Z"
+target_address = 0x00460D40
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-9-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer9Callback"]
+symbol = "?SceneRendererDrawLayer9Callback@@YIHPAX@Z"
+target_address = 0x00460D50
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-10-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer10Callback"]
+symbol = "?SceneRendererDrawLayer10Callback@@YIHPAX@Z"
+target_address = 0x00460D60
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-11-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer11Callback"]
+symbol = "?SceneRendererDrawLayer11Callback@@YIHPAX@Z"
+target_address = 0x00460D70
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-12-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer12Callback"]
+symbol = "?SceneRendererDrawLayer12Callback@@YIHPAX@Z"
+target_address = 0x00460D80
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-13-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer13Callback"]
+symbol = "?SceneRendererDrawLayer13Callback@@YIHPAX@Z"
+target_address = 0x00460D90
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-14-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer14Callback"]
+symbol = "?SceneRendererDrawLayer14Callback@@YIHPAX@Z"
+target_address = 0x00460DA0
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-15-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer15Callback"]
+symbol = "?SceneRendererDrawLayer15Callback@@YIHPAX@Z"
+target_address = 0x00460DB0
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-16-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer16Callback"]
+symbol = "?SceneRendererDrawLayer16Callback@@YIHPAX@Z"
+target_address = 0x00460DC0
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-17-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer17Callback"]
+symbol = "?SceneRendererDrawLayer17Callback@@YIHPAX@Z"
+target_address = 0x00460DD0
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-18-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer18Callback"]
+symbol = "?SceneRendererDrawLayer18Callback@@YIHPAX@Z"
+target_address = 0x00460DE0
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-19-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer19Callback"]
+symbol = "?SceneRendererDrawLayer19Callback@@YIHPAX@Z"
+target_address = 0x00460DF0
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-20-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer20Callback"]
+symbol = "?SceneRendererDrawLayer20Callback@@YIHPAX@Z"
+target_address = 0x00460E40
+size = 46
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 9, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1308 },
+  { offset = 16, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1312 },
+  { offset = 40, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-21-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer21Callback"]
+symbol = "?SceneRendererDrawLayer21Callback@@YIHPAX@Z"
+target_address = 0x00460E70
+size = 138
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 796 },
+  { offset = 12, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 17, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x00430910, addend = 0 },
+  { offset = 23, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 52, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 58, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+  { offset = 67, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 72, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 93, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 98, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 103, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 130, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-22-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer22Callback"]
+symbol = "?SceneRendererDrawLayer22Callback@@YIHPAX@Z"
+target_address = 0x00460E30
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-23-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer23Callback"]
+symbol = "?SceneRendererDrawLayer23Callback@@YIHPAX@Z"
+target_address = 0x00460E20
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-24-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer24Callback"]
+symbol = "?SceneRendererDrawLayer24Callback@@YIHPAX@Z"
+target_address = 0x00460E10
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-25-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer25Callback"]
+symbol = "?SceneRendererDrawLayer25Callback@@YIHPAX@Z"
+target_address = 0x00460E00
+size = 15
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-30-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer30Callback"]
+symbol = "?SceneRendererDrawLayer30Callback@@YIHPAX@Z"
+target_address = 0x00460F00
+size = 74
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 796 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 16, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x00430910, addend = 0 },
+  { offset = 22, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 58, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+  { offset = 67, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+]
+
+[units.scene-renderer-draw-layer-31-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneRendererDrawCallbacks.cpp"
+inputs = ["src/SceneRendererConstruction.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/SceneRendererConstruction.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/SceneRendererDestruction.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneRendererDrawCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["SceneRendererDrawLayer31Callback"]
+symbol = "?SceneRendererDrawLayer31Callback@@YIHPAX@Z"
+target_address = 0x00460F50
+size = 133
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 516 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 16, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x00430910, addend = 0 },
+  { offset = 22, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 58, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+  { offset = 67, type = "REL32", symbol = "?DrawSceneAnimationLayer@@YGHPAURenderBatchView@@H@Z", target = 0x004611D0, addend = 0 },
+  { offset = 72, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 796 },
+  { offset = 80, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 85, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x00430910, addend = 0 },
+  { offset = 91, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 96, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 123, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
 ]

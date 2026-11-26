@@ -870,8 +870,38 @@ mutation, unlisted buffers and caller-owned cleanup with real CRT services.
 The destructor remains nonexact at 227/229 bytes with all nine fields reviewed;
 VM load/register scheduling and second-loop alignment differ. The affected
 constructor and primary callback retain cold zero differences after header
-replay. Drawing callback owners, wider resource shutdown and whole-product/runtime
-closure remain open.
+replay. Wider resource shutdown and whole-product/runtime closure remain open.
+The registered drawing callbacks are covered below.
+
+## Renderer draw callbacks and camera/state boundaries
+
+See [SCENE_RENDERER_CALLBACKS.md](SCENE_RENDERER_CALLBACKS.md). The 28 distinct
+constructor-registered draw callbacks now have complete sources and cold exact
+owners: 859 bytes and 72 exhaustive fields in total. Twenty-seven were absent
+from the initial inventory. Native entry references, all reachable CFGs,
+neighboring padding and origin were independently reviewed. The final owner
+extends through 460FD4, including the active-index store and final return
+beyond the old 460FC9 lead.
+
+Twenty-three callbacks forward a constant layer. Layer 4 selects camera 2 and
+disables any nonzero fog flag after flushing the live global renderer. Layer
+20 zeros camera 2 and global-renderer offsets; it does not change an independent
+context's offsets. Layer 21 selects camera 1, then independently reloads/flushes
+the renderer for ZWRITE false and ZFUNC ALWAYS. It leaves fog unchanged. Layer
+30 selects camera 1; layer 31 selects camera 0, draws and saves the result,
+then selects camera 1 and returns the saved result. Every viewport submission
+reloads the active pointer after ApplyCamera; the index store follows the call.
+
+The initial reduced graph specialized Flush's receiver away and changed the
+camera contract. Existing independent dynamic camera/batch calls preserve real
+service inputs and close all four initial special-callback frontiers without
+ABI tricks. The actual constructor/primary/destructor graphs now contain these
+callback bodies; full cold replay retains constructor 2676 and primary callback
+10 exact, while destructor remains 227/229. Real-CRT examples run every callback
+and actual layer/camera/batch code with explicit D3DX/device/VM fixtures,
+including renderer replacement between depth submissions and active-camera,
+renderer and device changes across layer-31 restoration. Original D3DX numerics,
+game runtime equivalence and product closure remain open.
 
 
 ## Stage resource lifecycle
