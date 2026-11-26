@@ -339,3 +339,8 @@ ExecuteStageSceneScript
 StageMeshVmCallback
 ConstructStageScriptMesh
 CreateStageMeshRow
+EnableRuntimeFog
+DrawSceneAnimationVertexStrip
+DrawSceneAnimationVertexFan
+DrawSceneAnimationVm
+GetSceneAnimationPosition

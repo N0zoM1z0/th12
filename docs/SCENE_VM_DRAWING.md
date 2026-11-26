@@ -1,0 +1,110 @@
+# Scene VM drawing dispatch and immediate strips
+
+The five maintained owners below were reconstructed from TH12 evidence, using
+TH11's renderer owner as a structural reference. Original nominal types,
+authorship and production TU remain indeterminate.
+
+| Owner | Complete native extent | Observed native inputs |
+| --- | --- | --- |
+| `EnableRuntimeFog` | `4302C0..4302F5`, 54 bytes | EDI runtime |
+| `DrawSceneAnimationVertexStrip` | `45C3A0..45C4C5`, 294 bytes | ECX renderer, EAX VM, stack vertices/count |
+| `DrawSceneAnimationVertexFan` | `45C800..45C8F5`, 246 bytes | EAX VM, stack renderer/vertices/count |
+| `DrawSceneAnimationVm` | `45C900..45CDEF`, 1264 bytes | EAX VM, stack renderer |
+| `GetSceneAnimationPosition` | `45D8C0..45D932`, 115 bytes | ECX VM, EAX hidden output |
+
+The dispatcher previously had an analyzer-only 1151-byte code span. Its full
+owner also includes the alignment NOP at `45CD7F`, the 21-entry dispatch table
+at `45CD80`, and the seven-entry nested table at `45CDD4`. All 28 destinations
+are internal instruction starts; only those owned table cells reference its
+interior. `BuildAnimationQuadForMode` remains a separate owner at `45CDF0`.
+All other owners have complete reachable CFGs and no external interior entries.
+The native manifests retain respectively 2, 11, 10, 57 and zero linked fields.
+
+`DrawSceneAnimationVm` first checks active and visible bits. It does not invoke
+the draw callback: layer traversal invokes that callback before calling this
+dispatcher. The callback can alter the VM seen by dispatch. Adding another
+callback here would duplicate mesh publication. VM flags select `(flags >> 23)
+& 31`; a missing active/visible bit returns `-1`, whereas unknown modes return
+zero even with a transparent primary color.
+
+| Hex mode | Behavior |
+| --- | --- |
+| `00..08` | Primary-alpha gate, then rounded/adaptive/unrounded/billboard/projected/fogged/world helper; propagate its status |
+| `09/0C/0D` | Strip helper with generated vertices and wrapped doubled point count |
+| `0B` | Fan helper with generated vertices and wrapped doubled point count |
+| `11` | Primary-alpha gate; enable fog, draw world, disable fog; return zero |
+| `0E/12/13/14` | Capture XY/width/height/angle, apply parent contribution, apply world state, reload mode and colors, call the matching primitive helper |
+| `0F/10` | Capture XY/width/angle, apply parent contribution, apply world state, reload mode/count/colors, call the matching primitive helper |
+| Other | Return zero |
+
+Primitive helper declarations use decimal mode suffixes and only reviewed
+logical inputs. Their topology and complete bodies remain open, as do several
+projected/world drawing owners. No guessed primitive implementation or product
+stub is substituted. Applying world state may change the live mode or color;
+the second dispatch must reload them while retaining the captured geometry.
+Geometry from one family is not redispatched through the other family.
+
+Position composition first rounds each `position + offset` component to float,
+then adds extra offset and rounds again. X uses sum plus extra; Y/Z use extra
+plus sum in the native x87 sequence. The primitive paths add only the immediate
+parent's composed X/Y, multiply the captured dimensions by its scale, and add
+its Z rotation. They do not recursively traverse ancestors or scale the captured
+position. Point count is at `3FC`, vertex storage at `478`, and colors at
+`3BC/3C0`. Primitive paths do not share the quad paths' primary-alpha gate.
+
+The strip helper has its own active/visible/primary-alpha gates. It flushes a
+nonempty receiver batch, updates receiver texture, enters geometry mode 3 with
+FVF `144` and diffuse ARG2 state, and applies maintained VM draw state. The
+texture-stage operation cache is then read from the **global** renderer at
+`4B5647`, even when that differs from the receiver. If needed, ALPHAOP/COLOROP
+become MODULATE and the live global renderer is reloaded for the cache write.
+It submits triangle strip data with `count - 2`, preserving unsigned wrap.
+
+The fan helper has no active/visible/alpha gates of its own. It enters receiver
+geometry 3, applies draw state, updates receiver texture, unconditionally
+flushes the global batch and disables depth writes. It then tests receiver
+**geometry** against 1, sets diffuse ARG2 and stores geometry 1. This unusual
+cache use is native behavior, not the strip's texture-stage operation cache.
+It submits a triangle fan and leaves depth writes disabled. Neither helper
+introduces a new count guard or restores state beyond the observed protocol.
+
+Fog enable tests the cached word against exactly one, flushes the global batch,
+publishes one, then calls `SetRenderState(FOGENABLE, TRUE)` and returns its
+HRESULT. Already-one returns zero. World-with-fog mode always calls disable
+after drawing, rather than restoring a previously enabled state, and ignores
+the world helper's return value.
+
+`scripts/repo-python scripts/test-scene-vm-drawing.py` builds a real CRT-linked
+VC9 i386 executable from these owners plus maintained draw-state, fog-disable
+and layer traversal. Explicit D3D/flush/basic/projected/world/primitive service
+fixtures record call order and genuine inputs. Examples cover all dispatch
+families, primary-alpha distinctions, parent geometry, a `2^24` float-round
+boundary, late mode/color reloads, distinct receiver/global renderers, global
+replacement during a stage call, wrapped counts, fog HRESULT/cache behavior,
+and callback-before-dispatch under a real critical section. The fixture device
+submits no real graphics. This is source evidence, not original-game runtime
+equivalence, complete rendering ownership or a runnable diagnostic anchor PE.
+
+Current cold results use complete public primary-TU PE/MAP/PDB ownership,
+current pinned compiler/source/producer receipts and exhaustive decoded fields.
+
+| Owner | Candidate / native bytes | Strict result |
+| --- | --- | --- |
+| Fog enable | 54 / 54 | Exact, zero differences, both linked fields |
+| Triangle strip | 309 / 294 | Complete-size rejection, all 11 candidate fields decoded |
+| Triangle fan | 246 / 246 | Exact, zero differences, all ten linked fields |
+| Dispatcher | 1276 / 1264 | Complete-size rejection, all 57 candidate fields decoded |
+| Position composition | 91 / 115 | Complete-size rejection, no linked fields |
+| Actual Stage layer caller | 720 / 728 | Complete-size rejection, all 29 candidate fields decoded |
+
+All candidate field inventories are complete; rejected extents receive no
+partial credit. Strip code tests primary alpha as a full-word mask and uses
+later return labels, whereas native compares a byte with an early shared return.
+Natural color-field typing and separate gates are concrete codegen leads.
+The dispatcher allocates unaligned `0x54` bytes versus native EBP,
+eight-byte stack alignment and a `0x24`-byte allocation. Primitive/world helpers'
+actual private interfaces and TU context remain open. Position composition has
+a twelve-byte local allocation versus native 24, directly stores the result,
+and commutes some x87 input loads; its tested rounding behavior does not waive
+those code differences. No padding, cropped extents or artificial ABI inputs
+are used.

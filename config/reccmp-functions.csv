@@ -86,6 +86,7 @@ DestroySecondaryActor,0x00413570,function
 UpdateSecondaryActorPosition,0x00413700,function
 ValidateSecondaryAnimationId,0x0041C890,function
 QueueMusicWaveRequest,0x004300D0,function
+EnableRuntimeFog,0x004302C0,function
 DisableRuntimeFog,0x00430300,function
 ApplyCamera,0x00430910,function
 ApplyStagePerspectiveCamera,0x00430A70,
@@ -192,7 +193,11 @@ DrawUnrotatedAnimationVm,0x0045A9F0,function
 BuildUnroundedAnimationVmQuad,0x0045AA30,function
 DrawUnroundedAnimationVm,0x0045AE50,function
 BuildRotatedAnimationVmQuad,0x0045AF10,function
+DrawSceneAnimationVertexStrip,0x0045C3A0,function
+DrawSceneAnimationVertexFan,0x0045C800,function
+DrawSceneAnimationVm,0x0045C900,function
 BuildAnimationQuadForMode,0x0045CDF0,function
+GetSceneAnimationPosition,0x0045D8C0,function
 FloorAnimationCoordinate,0x0045D970,function
 AccumulateAnimationArgbPixel,0x0045ED50,function
 AccumulateAnimationA1Pixel,0x0045ED70,function

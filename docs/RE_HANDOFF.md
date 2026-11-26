@@ -605,8 +605,33 @@ release assertions start with bit 10000000 clear, so they verify a real flag
 transition. Original-resource and original-game runtime equivalence remain
 unproven.
 
-Next substantial reuse leads are VM drawing 45C900/1151, alternate row creation
-431580, and renderer/transition ownership.
+Scene VM drawing now has complete dispatcher, strip/fan, position composition
+and fog-enable source; see [SCENE_VM_DRAWING.md](SCENE_VM_DRAWING.md). Dispatcher
+45C900 owns 1264 bytes, not the analyzer's 1151: include the NOP at 45CD7F and
+both tables through 45CDEF. Do not add a second draw callback or hoist primary
+alpha into a common gate. Strip uses global texture-stage cache 4B5647; fan
+uses receiver geometry 4B5642 and leaves depth writes disabled. Primitive paths
+capture geometry before world state but reload mode, colors and count after it.
+
+`test-scene-vm-drawing.py` exercises the maintained dispatcher, strip/fan,
+position, fog enable/disable, draw-state and layer owners with real CRT and
+critical sections. D3D, batch flush and still-open draw helpers are explicit
+service fixtures. Current cold comparisons and review records are under
+`.analysis/scene-vm-draw/`; the prior Stage-layer context is retained under
+`build/history/scene-vm-draw-before/`. Only the selected Stage-layer context is
+extended with these actual draw owners; other historical contexts are unchanged.
+Fog enable 4302C0/54 and fan 45C800/246 are now exact after full cold replay,
+with two and ten linked fields. Strip remains 309/294, dispatcher 1276/1264,
+position composition 91/115 and actual Stage layer 720/728. All six candidate
+field inventories are complete. Strip uses a word alpha mask and later return
+labels versus native byte comparison/early return; natural color typing and
+separate gates are concrete leads. Dispatcher frame is unaligned 0x54 versus
+native aligned 0x24. Position uses a 0x0C frame/direct output versus native 0x18 and
+commutes x87 input loads. Do not credit source-semantic tests as code matches.
+
+Next substantial reuse leads are world drawing 45BCE0/1123, projected drawing
+and primitive helpers 45CE60 onward, alternate row creation 431580, and
+renderer/transition ownership.
 The culling private ABI needs original caller/TU/profile or receiver context;
 do not force EAX with unused inputs. The genuine Stage initializer's callback
 address use remains a concrete lead for EBX update input. Transition creation

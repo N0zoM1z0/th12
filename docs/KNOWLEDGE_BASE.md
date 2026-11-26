@@ -1000,3 +1000,34 @@ and one reviewed linked call. Constructor 231/267 and row 153/171 still differ:
 the current constructor swaps genuine row/column private placement, while
 lookup/factory calls specialize their inputs in the reduced caller graph.
 The interpreter with these actual callees is 3088/3120, update 1840/1742.
+
+## Scene VM dispatch, alpha gates and renderer cache identity
+
+See [SCENE_VM_DRAWING.md](SCENE_VM_DRAWING.md). The dispatcher at 45C900 owns
+1264 bytes through 45CDEF, including one alignment NOP and two tables omitted
+by its old 1151-byte analyzer span. Its 21-way selector and seven-way nested
+selector retain all 28 internal destinations. The layer invokes draw callbacks
+before dispatch; the dispatcher itself does not invoke them again.
+
+TH12's active/visible gates are common, but primary alpha is branch-specific.
+Basic quad/world paths require it; unknown modes return zero, fan dispatch has
+no alpha gate, and primitive families capture geometry without that gate.
+World state is applied before live mode/colors/count are reloaded. Immediate
+parent XY, scale and Z rotation contribute to primitives; the composed position
+helper preserves two float rounds per component. World-with-fog mode enables,
+draws, disables, returns zero and does not restore a previously enabled state.
+
+Strip state uses the receiver's texture/geometry but the live global renderer's
+texture-stage cache at 4B5647. Fan unconditionally flushes the global batch,
+disables depth writes, and then tests/sets the receiver's geometry byte at
+4B5642 to one. These are different caches even when the pointers happen to
+coincide. Native count subtraction and doubled point count wrap as unsigned;
+no new guard is added. Source examples deliberately separate the two renderers
+and replace the global during a D3D stage callback to exercise the final reload.
+
+Complete fog enable (54 bytes/two fields) and fan drawing (246 bytes/ten fields)
+now match cold with their actual maintained draw-state/flush callers and callees.
+Strip 309/294, dispatcher 1276/1264, position 91/115 and actual Stage layer
+720/728 retain full-size rejections. Native byte alpha reads, early shared
+returns, aligned dispatcher locals, position temporaries and private rendering
+helper context are concrete remaining codegen leads.
