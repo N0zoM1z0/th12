@@ -678,3 +678,22 @@ retry hook at 004654B0 is RET-only but called. Keeping it normal COFF preserves
 that call; an LTCG empty-hook trial deletes it and is rejected. Nine binding
 defaults at 004654C0 write only +134..+145 of a partial receiver and return it.
 See [JOYSTICK_INPUT.md](JOYSTICK_INPUT.md) for scope and codegen limits.
+
+## DirectInput setup and missing callback owners
+
+The full initialization/release graph and both callbacks now have natural
+TH10-derived TH12 source; see [DIRECTINPUT_SETUP.md](DIRECTINPUT_SETUP.md). The
+63-byte device callback passes complete normal-COFF comparison. It returns TRUE
+after CreateDevice regardless of HRESULT and stops on a later occupied-slot
+callback. The axis callback uses -1000/+1000 and a separate index reset before
+EnumObjects; its 108-byte candidate retains ten register/scheduling differences.
+
+Callbacks451C70/451CB0 and a duplicate79-byte wrapper451C20 were initial inventory
+gaps. Both451C20 and451D20 call setup451A60, though only451D20 has an identified
+incoming reference. Final linked source preserves both native wrapper bodies.
+The 424/440-byte setup, 28/23-byte release and 74/79-byte wrappers retain global
+receiver specialization; neither a single-wrapper graph nor member-method trial
+removes it. Keep this compiler/TU boundary open without inventing register ABI
+parameters. Receiver configuration mask08h is at+200, distinct from runtime flags
++590. Setup reloads cleanup pointers after COM calls and ignores later joystick
+HRESULTs; source examples exercise those behaviors and both wrappers.

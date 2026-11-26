@@ -5812,3 +5812,145 @@ target_address = 0x004654B0
 size = 1
 relocations = [
 ]
+
+[units.enumerate-joystick-device]
+artifact_kind = "coff"
+source = "src/DirectInputEnumeration.cpp"
+inputs = ["src/DirectInputSetup.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+object = "build/match/DirectInputEnumeration.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["EnumerateJoystickDevice"]
+symbol = "?EnumerateJoystickDevice@@YGHPBEPAX@Z"
+target_address = 0x00451C70
+size = 63
+relocations = [
+  { offset = 5, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+  { offset = 25, type = "DIR32", symbol = "?g_DirectInput8@@3PAUDirectInput8View@@A", target = 0x004CE8F4 },
+  { offset = 36, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+]
+
+[units.enumerate-joystick-axis]
+frontier = true
+artifact_kind = "coff"
+source = "src/DirectInputEnumeration.cpp"
+inputs = ["src/DirectInputSetup.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+object = "build/match/DirectInputEnumeration.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["EnumerateJoystickAxis"]
+symbol = "?EnumerateJoystickAxis@@YGHPBUDirectInputObjectView@@PAX@Z"
+target_address = 0x00451CB0
+size = 108
+relocations = [
+  { offset = 16, type = "DIR32", symbol = "?g_EnumeratedJoystickIndex@@3HA", target = 0x004CE8C8 },
+  { offset = 27, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+]
+
+[units.release-directinput8]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/DirectInputSetup.cpp"
+inputs = ["src/DirectInputSetup.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/ErrorLog.hpp", "src/LogBuffer.hpp"]
+support_sources = ["src/LogBuffer.cpp", "src/DirectInputEnumeration.cpp"]
+normal_support_sources = ["src/DirectInputEnumeration.cpp"]
+output_dir = "build/match-linked/DirectInputSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeInputDevices@@YAIXZ"
+functions = ["ReleaseDirectInput8"]
+symbol = "?ReleaseDirectInput8@InputDeviceOwnerView@@QAEXXZ"
+target_address = 0x004318F0
+size = 23
+linkages = [
+]
+
+[units.initialize-directinput-devices]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/DirectInputSetup.cpp"
+inputs = ["src/DirectInputSetup.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/ErrorLog.hpp", "src/LogBuffer.hpp"]
+support_sources = ["src/LogBuffer.cpp", "src/DirectInputEnumeration.cpp"]
+normal_support_sources = ["src/DirectInputEnumeration.cpp"]
+output_dir = "build/match-linked/DirectInputSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeInputDevices@@YAIXZ"
+functions = ["InitializeDirectInputDevices"]
+symbol = "?InitializeDirectInputDevices@@YAHPAUInputDeviceOwnerView@@@Z"
+target_address = 0x00451A60
+size = 440
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_InputInstance@@3PAUHINSTANCE__@@A", target = 0x004CF3F8 },
+  { offset = 30, type = "DIR32", symbol = "?g_DirectInputIID@@3QBEB", target = 0x004993CC },
+  { offset = 41, type = "REL32", symbol = "_DirectInput8Create@20", target = 0x0046AC64 },
+  { offset = 50, type = "DIR32", symbol = "?g_InputCreateFailureMessage@@3QBDB", target = 0x004A29B4 },
+  { offset = 55, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 66, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
+  { offset = 94, type = "DIR32", symbol = "?g_KeyboardGuid@@3QBEB", target = 0x0049953C },
+  { offset = 126, type = "DIR32", symbol = "?g_InputCreateFailureMessage@@3QBDB", target = 0x004A29B4 },
+  { offset = 140, type = "DIR32", symbol = "?g_KeyboardDataFormat@@3QBEB", target = 0x0049855C },
+  { offset = 192, type = "DIR32", symbol = "?g_KeyboardFormatFailureMessage@@3QBDB", target = 0x004A29D4 },
+  { offset = 200, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0 },
+  { offset = 240, type = "REL32", symbol = "?ReleaseDirectInput8@InputDeviceOwnerView@@QAEXXZ", target = 0x004318F0 },
+  { offset = 245, type = "DIR32", symbol = "?g_KeyboardCoopFailureMessage@@3QBDB", target = 0x004A2A04 },
+  { offset = 250, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 255, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
+  { offset = 280, type = "DIR32", symbol = "?g_KeyboardAcquireMessage@@3QBDB", target = 0x004A2A38 },
+  { offset = 285, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 290, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
+  { offset = 309, type = "DIR32", symbol = "?EnumerateJoystickDevice@@YGHPBEPAX@Z", target = 0x00451C70 },
+  { offset = 333, type = "DIR32", symbol = "?g_JoystickDataFormat@@3QBEB", target = 0x00498764 },
+  { offset = 345, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0 },
+  { offset = 362, type = "DIR32", symbol = "?g_DirectInputCapabilities@@3UDirectInputCapabilitiesView@@A", target = 0x004CE914 },
+  { offset = 379, type = "DIR32", symbol = "?g_DirectInputCapabilities@@3UDirectInputCapabilitiesView@@A", target = 0x004CE914 },
+  { offset = 399, type = "DIR32", symbol = "?EnumerateJoystickAxis@@YGHPBUDirectInputObjectView@@PAX@Z", target = 0x00451CB0 },
+  { offset = 406, type = "DIR32", symbol = "?g_EnumeratedJoystickIndex@@3HA", target = 0x004CE8C8 },
+  { offset = 417, type = "DIR32", symbol = "?g_JoystickEnumeratedMessage@@3QBDB", target = 0x004A2A60 },
+  { offset = 422, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 427, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
+]
+
+[units.initialize-input-devices]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/DirectInputSetup.cpp"
+inputs = ["src/DirectInputSetup.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/ErrorLog.hpp", "src/LogBuffer.hpp"]
+support_sources = ["src/LogBuffer.cpp", "src/DirectInputEnumeration.cpp"]
+normal_support_sources = ["src/DirectInputEnumeration.cpp"]
+output_dir = "build/match-linked/DirectInputSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeInputDevices@@YAIXZ"
+functions = ["InitializeInputDevices"]
+symbol = "?InitializeInputDevices@@YAIXZ"
+target_address = 0x00451D20
+size = 79
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8 },
+  { offset = 16, type = "REL32", symbol = "?InitializeDirectInputDevices@@YAHPAUInputDeviceOwnerView@@@Z", target = 0x00451A60 },
+  { offset = 21, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 29, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 53, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+  { offset = 74, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+]
+
+[units.initialize-input-devices-alternate]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/DirectInputSetup.cpp"
+inputs = ["src/DirectInputSetup.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/ErrorLog.hpp", "src/LogBuffer.hpp"]
+support_sources = ["src/LogBuffer.cpp", "src/DirectInputEnumeration.cpp"]
+normal_support_sources = ["src/DirectInputEnumeration.cpp"]
+output_dir = "build/match-linked/DirectInputSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeInputDevices@@YAIXZ"
+functions = ["InitializeInputDevicesAlternate"]
+symbol = "?InitializeInputDevicesAlternate@@YAIXZ"
+target_address = 0x00451C20
+size = 79
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8 },
+  { offset = 16, type = "REL32", symbol = "?InitializeDirectInputDevices@@YAHPAUInputDeviceOwnerView@@@Z", target = 0x00451A60 },
+  { offset = 21, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 29, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 53, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
+  { offset = 74, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+]

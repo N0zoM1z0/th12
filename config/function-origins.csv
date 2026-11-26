@@ -495,7 +495,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00431780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004317D0,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00431800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004318F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004318F0,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
 0x004319E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004319F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00431B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -767,8 +767,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00451530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004516A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004517A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00451A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00451D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00451A60,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
+0x00451C20,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
+0x00451C70,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
+0x00451CB0,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
+0x00451D20,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
 0x00451DC0,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00451E60,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00451F30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

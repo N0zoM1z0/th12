@@ -401,6 +401,22 @@ slot-one fallback, strict threshold comparisons and the 401-call Acquire cap.
 Mocked WinMM/COM source examples also exercise existing button-array and repeat
 owners; physical controller and original-game runtime validation remain open.
 
+
+DirectInput setup, parent release, device/axis callbacks and both availability
+wrappers now have complete reviewed source; see
+[DIRECTINPUT_SETUP.md](DIRECTINPUT_SETUP.md). The 63-byte device callback passes
+normal-COFF comparison. The 108-byte axis callback retains ten register/scheduling
+differences. Both 79-byte wrappers are real native bodies:451C20 is an initial
+inventory gap with no known incoming reference,451D20 is called from main init.
+The retained actual-path linked producer specializes setup/release to the fixed
+runtime address:424/440,28/23 and74/79 for both wrappers, all rejected by strict
+size guards. Native setup receives EAX and release uses ESI; recover original
+TU/visibility before changing calling conventions. Do not manufacture input
+registers. COM source examples pass all fatal cleanup paths, pointer clearing,
+ignored later HRESULTs, continuation/range protocol and availability updates.
+Canonical scope-specific replay uses the six `*directinput*`/enumeration unit
+names in the manifest; do not broad-replay the historical input cohort.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

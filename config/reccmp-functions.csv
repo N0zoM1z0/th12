@@ -67,6 +67,7 @@ DisableRuntimeFog,0x00430300,function
 ApplyCamera,0x00430910,function
 ReleaseRuntimeSurfaces,0x00431700,function
 CameraTangent,0x004317D0,function
+ReleaseDirectInput8,0x004318F0,function
 InsertPauseContinueScore,0x00431B90,function
 IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
@@ -119,6 +120,11 @@ CreateTextSurface,0x0044D640,function
 InitializeTextResources,0x0044E4D0,function
 MainWindowProc,0x0044FE00,function
 GetFrameClockSeconds,0x004508B0,function
+InitializeDirectInputDevices,0x00451A60,function
+InitializeInputDevicesAlternate,0x00451C20,function
+EnumerateJoystickDevice,0x00451C70,function
+EnumerateJoystickAxis,0x00451CB0,function
+InitializeInputDevices,0x00451D20,function
 PrimeDeviceBackBuffers,0x00451DC0,function
 ResetMainViewport,0x00451E60,function
 FindSoundTrack,0x00453670,function

@@ -495,7 +495,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00431780,0x004317CA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004317D0,0x004317EE,reviewed,high,th12-render-device-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/RENDER_DEVICE.md."
 0x00431800,0x00431824,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004318F0,0x00431906,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x004318F0,0x00431906,reviewed,high,th12-directinput-boundary-2026-11-26,Complete code/CFG/returns and neighboring boundaries; no external interior entries. Callbacks are independently reviewed initial inventory gaps with actual setup callback references. docs/DIRECTINPUT_SETUP.md.
 0x004319E0,0x004319E0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004319F0,0x00431AEE,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00431B30,0x00431B50,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -767,8 +767,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x00451530,0x00451687,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004516A0,0x00451795,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004517A0,0x004518B1,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00451A60,0x00451C17,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00451D20,0x00451D6E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00451A60,0x00451C17,reviewed,high,th12-directinput-boundary-2026-11-26,Complete code/CFG/returns and neighboring boundaries; no external interior entries. Callbacks are independently reviewed initial inventory gaps with actual setup callback references. docs/DIRECTINPUT_SETUP.md.
+0x00451C20,0x00451C6E,reviewed,high,th12-directinput-boundary-2026-11-26,"Complete79-byte initial inventory gap; private call at451C2F, zero external interior references and adjacent CC padding; entry reference remains unknown. docs/DIRECTINPUT_SETUP.md."
+0x00451C70,0x00451CAE,reviewed,high,th12-directinput-boundary-2026-11-26,Complete code/CFG/returns and neighboring boundaries; no external interior entries. Callbacks are independently reviewed initial inventory gaps with actual setup callback references. docs/DIRECTINPUT_SETUP.md.
+0x00451CB0,0x00451D1B,reviewed,high,th12-directinput-boundary-2026-11-26,Complete code/CFG/returns and neighboring boundaries; no external interior entries. Callbacks are independently reviewed initial inventory gaps with actual setup callback references. docs/DIRECTINPUT_SETUP.md.
+0x00451D20,0x00451D6E,reviewed,high,th12-directinput-boundary-2026-11-26,Complete code/CFG/returns and neighboring boundaries; no external interior entries. Callbacks are independently reviewed initial inventory gaps with actual setup callback references. docs/DIRECTINPUT_SETUP.md.
 0x00451DC0,0x00451E5C,reviewed,high,th12-render-device-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/RENDER_DEVICE.md."
 0x00451E60,0x00451EC2,reviewed,high,th12-render-device-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/RENDER_DEVICE.md."
 0x00451F30,0x00452122,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
