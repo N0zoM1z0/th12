@@ -7257,7 +7257,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneUpdate.cpp"
 inputs = ["src/StageSceneObjects.hpp"]
-support_sources = ["src/StageSceneObjects.cpp", "src/StageSceneLayer.cpp", "src/StageSceneMesh.cpp", "src/StageSceneDrawing.cpp", "src/StagePerspectiveCamera.cpp", "src/StageTimerOffset.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneCallbacks.cpp", "src/RenderBatch.cpp", "src/RuntimeFog.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/stage-scene-drawing-context.cpp", "probes/stage-scene-objects-context.cpp", "src/StageSceneScript.cpp"]
+support_sources = ["src/StageSceneObjects.cpp", "src/StageSceneLayer.cpp", "src/StageSceneMesh.cpp", "src/StageSceneDrawing.cpp", "src/StagePerspectiveCamera.cpp", "src/StageTimerOffset.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneCallbacks.cpp", "src/RenderBatch.cpp", "src/RuntimeFog.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/stage-scene-drawing-context.cpp", "probes/stage-scene-objects-context.cpp", "src/StageSceneScript.cpp", "src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/StageSceneUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -7455,7 +7455,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneScript.cpp"
 inputs = ["src/StageSceneScript.hpp"]
-support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/VmBindings.cpp", "probes/stage-scene-script-context.cpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/VmBindings.cpp", "probes/stage-scene-script-context.cpp", "src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/StageSceneScript"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -7557,4 +7557,69 @@ linkages = [
   { offset = 3108, type = "DIR32", target = 0x0040541A, local = true },
   { offset = 3112, type = "DIR32", target = 0x00405493, local = true },
   { offset = 3116, type = "DIR32", target = 0x004054EC, local = true },
+]
+
+[units.stage-mesh-vm-callback]
+artifact_kind = "linked-pe"
+source = "src/StageSceneMeshConstruction.cpp"
+inputs = ["src/StageSceneMeshConstruction.hpp"]
+support_sources = ["src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneMesh.cpp", "src/StageSceneScript.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/VmBindings.cpp", "probes/stage-mesh-construction-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageMeshConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageMeshConstructionProbe@24"
+functions = ["StageMeshVmCallback"]
+symbol = "?StageMeshVmCallback@@YIHPAUSceneAnimationVmView@@@Z"
+target_address = 0x0040FF00
+size = 16
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?PublishStageMesh@@YGXPAUStageMeshView@@@Z", target = 0x004101F0, addend = 0 },
+]
+
+[units.construct-stage-script-mesh]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneMeshConstruction.cpp"
+inputs = ["src/StageSceneMeshConstruction.hpp"]
+support_sources = ["src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneMesh.cpp", "src/StageSceneScript.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/VmBindings.cpp", "probes/stage-mesh-construction-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageMeshConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageMeshConstructionProbe@24"
+functions = ["ConstructStageScriptMesh"]
+symbol = "??0StageScriptMesh@@QAE@HH@Z"
+target_address = 0x0040FF10
+size = 267
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 428 },
+  { offset = 61, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 73, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 101, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 120, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 155, type = "REL32", symbol = "?CreateStageMeshRow@@YG?AUAnimationVmId@@H@Z", target = 0x004314D0, addend = 0 },
+  { offset = 182, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 190, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 218, type = "DIR32", symbol = "?StageMeshVmCallback@@YIHPAUSceneAnimationVmView@@@Z", target = 0x0040FF00, addend = 0 },
+]
+
+[units.create-stage-mesh-row]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneMeshRow.cpp"
+inputs = ["src/StageSceneMeshConstruction.hpp"]
+support_sources = ["src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshPublication.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneMesh.cpp", "src/StageSceneScript.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/VmBindings.cpp", "probes/stage-mesh-construction-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageMeshRow"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageMeshConstructionProbe@24"
+functions = ["CreateStageMeshRow"]
+symbol = "?CreateStageMeshRow@@YG?AUAnimationVmId@@H@Z"
+target_address = 0x004314D0
+size = 171
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
+  { offset = 20, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 28, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 34, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 63, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
 ]

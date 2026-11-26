@@ -49,7 +49,8 @@ test exercises that real call chain. Opcode 17 initializes minimum/current
 radii `112/192`, the `35E8` word to all ones, both normalized phases to zero,
 and uses a `17 x 7` mesh for mode 1 or `17 x 17` otherwise. The observed mesh
 constructor has two logical dimensions; no unused flags argument is added.
-Its body remains unrecovered.
+Its body is now reconstructed alongside row creation and callback publication;
+see [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 
 Oscillator mode 1 uses normalized phase, cosine minus one, and a 512-frame
 period. Mode 2 uses normalized sine with a doubled normalized phase for Z and
@@ -67,7 +68,8 @@ The manifest retains 92 native linked fields, including every table entry and
 the compiler EH-handler binding. Complete cold comparisons are retained for
 the interpreter and its actual Stage update caller. These remain frontiers;
 source coverage does not establish exact code generation or native product
-closure. The current interpreter is 3116/3120 bytes; its caller remains
+closure. With the actual mesh construction graph the interpreter is 3088/3120
+bytes (the prior constructor-anchor context was 3116); its caller remains
 1840/1742. Both formal comparisons reject the complete-owner size difference.
 Candidate decoded field inventories are complete (92 and 54 respectively),
 but no shifted-field diagnostic grants exact credit. The interpreter's local
@@ -82,6 +84,8 @@ VC9 i386 executable from the maintained interpreter, timers/tweens, angle math,
 VM reset/binding and binding-block destructor. Synthetic variable-length STD
 streams cover scheduling, signed strides, three vector channels, fog, Hermite
 endpoints, oscillator samples/wrap, runtime storage, VM disabling/binding and
-mesh replacement. Only unrecovered ANM execution and mesh construction are
-explicit fixtures. This does not run the diagnostic address-anchor PE, original
+mesh replacement. ANM execution and a recording mesh constructor are explicit
+fixtures in this focused driver. The mesh construction driver additionally
+exercises the actual constructor, row creation and publication through the
+interpreter. This does not run the diagnostic address-anchor PE, original
 game or original resources, and grants no original-runtime equivalence claim.

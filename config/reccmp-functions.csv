@@ -37,6 +37,8 @@ AnimationRandomRange,0x0040D660,function
 PrepareSecondaryMasterDestruction,0x0040E940,function
 UpdateReplayInputRepeatState,0x0040F690,function
 SelectMenuItem,0x0040F790,function
+StageMeshVmCallback,0x0040FF00,function
+ConstructStageScriptMesh,0x0040FF10,function
 ResetStageMesh,0x00410020,
 PublishStageMesh,0x004101F0,
 AnimationRandomSignedRange,0x00410920,function
@@ -87,6 +89,7 @@ QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function
 ApplyCamera,0x00430910,function
 ApplyStagePerspectiveCamera,0x00430A70,
+CreateStageMeshRow,0x004314D0,function
 ReleaseRuntimeSurfaces,0x00431700,function
 CameraTangent,0x004317D0,function
 ReleaseDirectInput8,0x004318F0,function

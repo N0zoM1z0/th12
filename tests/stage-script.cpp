@@ -125,7 +125,7 @@ void VmAndMesh()
     }
 }
 }
-// Unrecovered ANM execution and mesh construction are explicit test services.
+// ANM execution and mesh construction are explicit recording test services.
 int __stdcall ExecuteAnimationVm(AnimationVmView *input)
 {
     SceneAnimationVmView *vm=reinterpret_cast<SceneAnimationVmView *>(input);

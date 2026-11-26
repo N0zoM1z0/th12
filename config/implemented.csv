@@ -336,3 +336,6 @@ ResetStageMesh
 PublishStageMesh
 CullStageSceneObject
 ExecuteStageSceneScript
+StageMeshVmCallback
+ConstructStageScriptMesh
+CreateStageMeshRow

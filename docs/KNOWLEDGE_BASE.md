@@ -970,3 +970,33 @@ phase, not the sine result. Modes 3/4 leave time untouched. Synthetic source
 examples distinguish these signals, retain unaffected camera components and
 exercise timer wrap. Neither source tests nor size proximity establish exact
 codegen, original-resource behavior or complete native product closure.
+
+## Stage mesh allocation, row flags and draw callback
+
+See [STAGE_MESH_CONSTRUCTION.md](STAGE_MESH_CONSTRUCTION.md). Constructor
+40FF10/267 and row creation 4314D0/171 now have complete source. Constructor
+address use independently exposes the previously uninventoried 40FF00/16
+callback. Its only logical input is the VM in ECX; it loads the mesh at 498,
+publishes the whole mesh and returns zero. Preserve its real address use and
+the constructor's skipped three-byte LEA when comparing complete owners.
+
+The runtime gate/file remain at 1AC/588, but TH11's VM offsets and flags do not
+carry over. TH12 point count is 3FC, generated vertices 478, flags 47C and draw
+callback 48C. Row creation requests script 51 at layer 1C and allocates twice
+the column count. Only columns greater than two initialize Z/RHW/color and
+point count; the smaller case only applies F07FFFFF to flags. The larger case
+uses mask F67FFFFF and OR 06000000. Constructor rows additionally clear E0.
+
+The six-word mesh allocation retains `rows*4-1` for both row arrays, plus full
+rows-by-columns vertex and position arrays. It creates rows-minus-one VMs and
+keeps their independent lifetime: binding destruction marks VMs for release,
+while each VM owns its generated strip buffer. The integration driver uses the
+actual factory, reset, binding, list publication, lookup, mesh publication and
+binding destructor; only production pool allocation and ANM execution are
+fixtures. Exact codegen and original-game runtime remain separate claims.
+
+The complete 16-byte draw callback now matches cold with its actual publisher
+and one reviewed linked call. Constructor 231/267 and row 153/171 still differ:
+the current constructor swaps genuine row/column private placement, while
+lookup/factory calls specialize their inputs in the reduced caller graph.
+The interpreter with these actual callees is 3088/3120, update 1840/1742.

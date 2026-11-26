@@ -176,7 +176,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040FA30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FB00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FBE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040FF00,unknown,StageMeshConstruction,indeterminate,unknown,th12-stage-mesh-construction-origin-2026-11-26
+0x0040FF10,unknown,StageMeshConstruction,indeterminate,unknown,th12-stage-mesh-construction-origin-2026-11-26
 0x00410020,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
 0x004101F0,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-publication-origin-2026-11-26
 0x004102B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -491,7 +492,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00430BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00430F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004311E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004314D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004314D0,unknown,StageMeshConstruction,indeterminate,unknown,th12-stage-mesh-construction-origin-2026-11-26
 0x00431630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00431700,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00431780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

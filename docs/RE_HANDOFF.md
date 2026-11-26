@@ -559,20 +559,54 @@ otherwise, through a two-dimension constructor declaration.
 
 The real CRT-linked `test-stage-script.py` examples pass with the maintained
 interpreter, timer/tween, angle, VM-reset/binding and binding-destructor owners.
-ANM execution and mesh construction remain explicit test fixtures. The actual
-Stage update diagnostic context now includes the maintained interpreter body.
+ANM execution and mesh construction are explicit fixtures in that focused
+interpreter driver; the later mesh integration driver uses the real mesh
+owners. The actual Stage update diagnostic context includes the maintained
+interpreter body.
 Cold receipts/comparisons are retained in `.analysis/stage-interpreter/`;
 superseded initial inputs/producers are in `build/history/stage-script-initial/`
 and the prior caller context in `build/history/stage-script-before/`.
-Interpreter 3116/3120 and update 1840/1742 both fail complete-size acceptance;
-their complete candidate decoded inventories have 92 and 54 fields. Interpreter
+Before mesh body insertion, interpreter 3116/3120 and update 1840/1742 both
+failed complete-size acceptance; their complete candidate decoded inventories
+had 92 and 54 fields. Interpreter
 frame allocation is A8 versus native A0. Native places the up-tween branch
 between up assignment and FOV; current source emits it after mesh handling.
 Inspect natural source grouping and genuine TU/caller context, not padding or
-artificial register inputs. No exact credit was added in this batch.
+artificial register inputs. Those interpreter-only changes granted no exact
+credit.
 
-Next substantial reuse leads are VM drawing 45C900/1151 and mesh
-construction 40FF10/provisional267 with its VM callbacks.
+Mesh construction 40FF10/267, row creation 4314D0/171 and callback 40FF00/16
+now have complete source and independent review; see
+[STAGE_MESH_CONSTRUCTION.md](STAGE_MESH_CONSTRUCTION.md). The callback was not
+in the initial analyzer function inventory and was added from the constructor's
+address use. Retain the constructor's three skipped LEA bytes. Its native
+inputs are ESI receiver, EAX rows and stack columns; do not add a third flags
+argument. Row creation uses script 51/layer 1C, point count 3FC, vertices 478,
+callback 48C and mesh 498. TH12's masks are F67FFFFF/06000000 for large rows,
+F07FFFFF for columns <=2, and constructor clear E0. Preserve the native
+`rows*4-1` allocation expression and the small-row initialization branch.
+
+The selected interpreter/update contexts now include the real mesh constructor,
+row helper, publication, lookup and VM factory. Current cold outputs and source
+test reports are in `.analysis/stage-mesh-construction/`, with prior caller
+outputs under `build/history/stage-mesh-construction-before/`.
+The complete callback is now exact at 16 bytes with one reviewed call to the
+actual mesh publisher. Constructor remains 231/267, row creation 153/171,
+interpreter with the mesh graph 3088/3120, and update 1840/1742. Constructor
+currently takes rows on the stack and columns in EAX; lookup/factory calls
+specialize away genuine inputs in the reduced graph. Independent real service
+calls and original TU/caller context are concrete leads. Keep these full-size
+rejections separate from the callback's strict exact acceptance.
+
+`test-stage-mesh-construction.py` passes with real CRT and actual interpreter,
+mesh, factory/reset/binding/list-publication/lookup and binding destructor
+owners. Only pool allocation and ANM execution are service fixtures. Its old-VM
+release assertions start with bit 10000000 clear, so they verify a real flag
+transition. Original-resource and original-game runtime equivalence remain
+unproven.
+
+Next substantial reuse leads are VM drawing 45C900/1151, alternate row creation
+431580, and renderer/transition ownership.
 The culling private ABI needs original caller/TU/profile or receiver context;
 do not force EAX with unused inputs. The genuine Stage initializer's callback
 address use remains a concrete lead for EBX update input. Transition creation
@@ -580,7 +614,7 @@ address use remains a concrete lead for EBX update input. Transition creation
 the scene callback uses at 45E15D/45E1A2; the primary scene wrapper still folds
 to five bytes. Native scene update frames align to eight.
 
-Script codegen, full VM/renderer/mesh construction, exact culling/update codegen,
+Exact script/mesh/culling/update codegen, full VM/renderer ownership,
 original resources and dual-runtime closure remain open. Current culling
 reports are in `.analysis/stage-culling/`; old canonical and first new
 producers/inputs remain in `build/history/stage-culling-before/` and
