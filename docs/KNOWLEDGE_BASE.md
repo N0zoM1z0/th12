@@ -1641,3 +1641,53 @@ The real-CRT driver checks dirty record construction, timer offsets and all5328
 reverse generated-buffer frees with late pointer/global publication. Actual
 session tests now use the pool body and complete allocation for retention;
 fixtures and original-game equivalence remain separate.
+
+## Final direct session cleanup services
+
+The [lower session cleanup reconstruction](SESSION_LOWER_CLEANUP.md) now
+sources4280D0/231,43DC30/273,44A120/267,40FA30/193,406930/482 and settings
+helper422D70/90. Three full cold primary PE/MAP/PDB owners match with691 bytes
+and all73 fields: list231, three-chain267 and file193. The two VM owners remain
+281/273 and490/482 with an extra EH-state store and remaining scheduling/ABI
+differences; settings stays86/90 with
+its honest logical notification boundary. All complete candidate fields are
+separately source-bound, granting no exact credit to these three frontiers.
+
+The list saves its next element before virtual slot10, rereads the current
+links for unlinking after that callback, deletes the captured element and leaves
+its head unchanged. Three-chain cleanup clears4B4534 before releasing captured
+ID3C, then clears that field. File cleanup40FA30 marks file10 animations before
+its two chain removals; this corrects the earlier omitted marker. Owner406930
+has three removals8/C/520, not four. It captures bindings504 before global clear,
+deletes the captured child, clears504, then loads raw data500 late, and finally
+runs actual VM4C cleanup. Member/free callbacks can republish globals or fields;
+unconditional post-call clears and captured allocation deletion are retained.
+
+Its selection case releases/clears ID40, adjusts settings by10, then reloads
+ID40 before the ordinary three-ID release. Settings current8/limit90/step94
+extend beyond the old88h prefix. A cap already reached suppresses even negative
+amounts; strictly exceeding it clamps and notifies event2/value0. Quotients use
+current and step reloaded after notification, not cached pre-adjustment state.
+The real-CRT fixtures provide98h settings backing through a linker alias.
+
+Read-only review finds420F90's13-byte analyzer body is only the entry to a
+switch through421334, without a return. Its maintained boundary now explicitly
+needs review; no stub or exact claim is supplied. The complete switch,
+constructors/startups and callbacks remain open. The dedicated CRT driver checks
+saved/fresh links, late chains/flags, file marking, replacement publication,
+settings reloads and actual binding/VM destruction; the expanded parent driver
+uses all five real lower bodies. Original-game equivalence is still untested.
+
+A single primary-TU `/EHsc` follow-up, with all support profiles fixed, removes
+43DC30's EH frame and emits209/273. For406930 it yields482/482 and all45 bound
+candidate fields, but the manager DIR32 is at133 instead of native130. The full
+Oracle rejects that equal-size owner; no exact credit or canonical recipe
+change follows. Compact recipe/receipt/decoding findings retain this failed
+hypothesis without retaining another disposable producer family.
+
+The complete integrated session/dispatcher/outer owners are1140/1135,138/141
+and439/431 with all116/16/35 candidate fields bound and no exact credit.
+Continue26 and sound-stop77 remain exact; overlay remains83/88. Both source
+CRT drivers and lightweight CI pass; every configured receipt is current, with
+none missing or stale. Current comparison families and compact findings remain;
+reproducible test executables are pruned.

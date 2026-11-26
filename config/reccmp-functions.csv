@@ -457,3 +457,9 @@ InitializeSessionRetainedPool,0x00425940,function
 DestroySessionRetainedPool,0x00425A00,function
 CreateSessionRetainedPool,0x00425B10,function
 ReleaseSessionRetainedPool,0x00425C00,function
+DestroySessionOwner44f4,0x004280D0,function
+DestroySessionOwner4524,0x0043DC30,function
+DestroySessionOwner4534,0x0044A120,function
+DestroySessionOwner43d4,0x0040FA30,function
+DestroySessionOwner43c4,0x00406930,function
+AdjustSessionSettingValue,0x00422D70,function

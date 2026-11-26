@@ -4,6 +4,7 @@
 #include "SessionReferencesLifetime.hpp"
 #include "SessionActorFilesLifetime.hpp"
 #include "SessionRetainedPoolLifetime.hpp"
+#include "SessionLowerCleanup.hpp"
 #include "MainRuntime.hpp"
 #include "SoundQueue.hpp"
 #include <new>
@@ -111,7 +112,11 @@ void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *self)
         owner = g_SessionOwner44f4;
         if (owner) { DestroySessionOwner44f4(owner); operator delete(owner); }
         owner = g_SessionOwner4524;
-        if (owner) { DestroySessionOwner4524(owner); operator delete(owner); }
+        if (owner)
+        {
+            static_cast<SessionVmOwner4524PrefixView *>(owner)->~SessionVmOwner4524PrefixView();
+            operator delete(owner);
+        }
         owner = g_SessionOwner4534;
         if (owner) { DestroySessionOwner4534(owner); operator delete(owner); }
     }
@@ -140,7 +145,11 @@ void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *self)
     void *owner = g_SessionOwner43d4;
     if (owner) { DestroySessionOwner43d4(owner); operator delete(owner); }
     owner = g_SessionOwner43c4;
-    if (owner) { DestroySessionOwner43c4(owner); operator delete(owner); }
+    if (owner)
+    {
+        static_cast<SessionVmOwner43c4View *>(owner)->~SessionVmOwner43c4View();
+        operator delete(owner);
+    }
     StageDistortionGateView *gate = g_StageDistortionGate;
     if (gate) { DestroySessionDistortionGate(gate); operator delete(gate); }
     RemoveSessionChain(self->updateChain);

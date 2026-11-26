@@ -37,6 +37,33 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Lower session cleanup](SESSION_LOWER_CLEANUP.md): all five remaining direct
+  cleanup services now have maintained source, plus settings helper422D70/90.
+  Complete list4280D0/231, three-chain44A120/267 and file40FA30/193 match cold
+  with691 bytes/all73 fields. VM owners43DC30 and406930 remain281/273 and490/482
+  with an extra EH-state store and remaining scheduling/ABI differences.
+  Settings remains86/90 with its real switch
+  dependency still open. All23/45/2 candidate fields are separately source-bound,
+  granting no exact credit. File cleanup marks file10 animations before chains;
+  406930 has three removals, correcting earlier notes. Its special selection case
+  reloads ID40 after settings notification. Binding504 is captured before global
+  clear; raw data500 is read after child deletion; actual embedded VMs retain
+  unconditional post-free clears. Settings storage reaches98h, beyond the old88h
+  prefix. Native420F90's13-byte span is only a switch entry, so its boundary is
+  now marked for review. Original constructors/startups and callback bodies
+  remain open. The dedicated CRT driver uses actual chains, marker, bindings and
+  VM cleanup; the actual parent driver also executes all five bodies. Evidence
+  is `.analysis/session-lower-cleanup/`. Current integrated session, dispatcher
+  and outer owners are1140/1135,138/141 and439/431 with all116/16/35 candidate
+  fields bound and no exact credit. The bounded primary-only /EHsc experiment
+  loses4524's native EH frame209/273;43C4 becomes482/482 but its manager field
+  shifts130 to133 and full comparison rejects it. Compact findings preserve
+  that failed hypothesis; the disposable producer is removed. Continue26 and
+  sound-stop77 keep zero differences; overlay remains83/88. Both real-CRT
+  drivers, complete affected comparisons, lightweight CI, generated progress
+  and diff checks pass. Every configured receipt is current, none missing or
+  stale. Current families/receipts and compact findings are retained; source-test
+  binaries are pruned.
 - [Retained-pool lifetime](SESSION_RETAINED_POOL.md): actual cleanup425A00
   replaces another lower session boundary, with complete record/parent
   construction, startup, factory and global release. All seven complete owners
@@ -509,6 +536,16 @@ scripts/repo-python scripts/build-match-unit.py --unit construct-session-actor-f
 scripts/repo-python scripts/compare-linked-function.py --unit construct-session-actor-file-record-host-context
 # This startup variant stays nonexact253/248.
 scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-actor-files-host-context
+
+# Final direct session cleanups: three exact, three full codegen frontiers.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-session-list-owner --unit adjust-session-setting-value
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-list-owner
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-vm-owner-4524
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-three-chain-owner
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-file-owner
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-vm-owner-43c4
+scripts/repo-python scripts/compare-linked-function.py --unit adjust-session-setting-value
+scripts/repo-python scripts/test-session-lower-cleanup.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -527,11 +564,14 @@ without recompiling their producers.
    callback-use evidence remains in [mesh construction](STAGE_MESH_CONSTRUCTION.md).
 3. Main runtime shutdown42F650 and session422290 have complete nonexact source;
    recover actual original caller/TU/ABI context, preserving the independent
-   exact-owner contexts. Session currently1139/1135; distortion215 and eight-ID
+   exact-owner contexts. Session currently1140/1135; distortion215 and eight-ID
    child101 retain full codegen frontiers. The replay owner216 is exact in its
    controlled context but becomes stack-passed in the larger session graph.
-   Reconstruct the remaining five lower services:4280D0/231,43DC30/273,
-   44A120/267,40FA30/193 and406930/482. Pool425A00 and its paired-VM records
+   All five lower services4280D0/231,43DC30/273,44A120/267,40FA30/193
+   and406930/482 now have source; three are exact. Resolve the two VM EH-state
+   frontiers from original declaration/TU evidence, and recover the full
+   420F90 switch behind settings adjustment422D70/90. Its13-byte analyzer entry
+   is not a complete owner. Pool425A00 and its paired-VM records
    now have complete exact sources in documented contexts. Host precleanup468,
    destructor742 and references415 now have complete source; resolve their
    register/slot/EH frontiers from genuine TU/caller evidence. Loader41D3B0/334

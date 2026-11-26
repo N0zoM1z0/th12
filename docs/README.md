@@ -40,6 +40,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Session host state loading and cache consumption](SESSION_HOST_STATE.md)
 - [Session actor-file records and projectile asset lifetime](SESSION_ACTOR_FILES.md)
 - [Retained-pool records, paired VM lifetimes and caller context](SESSION_RETAINED_POOL.md)
+- [Lower session cleanup and settings notification](SESSION_LOWER_CLEANUP.md)
 - [Secondary master ownership and teardown](MASTER_LIFETIME.md)
 - [Secondary master scheduling and physical accessors](MASTER_SCHEDULING.md)
 - [Secondary script manager lifetime and default virtual methods](MANAGER_LIFETIME.md)

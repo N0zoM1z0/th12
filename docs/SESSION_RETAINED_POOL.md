@@ -114,7 +114,11 @@ in `remaining-review.txt`. Owner4280D0 drains its18-linked list after two chain
 removals: next is saved before vtable slot10, current links are reread for
 unlinking, then the captured node is deleted. Owner43DC30 clears4B4524 before
 freeing/clearing490. Owner44A120 removes three chains, clears4B4534 before
-releasing the ID at3C, then clears that ID. Owner40FA30 only removes two chains
-and clears4B43D4. Owner406930 has selection-dependent release, four chain
-removals, child504, data500 and final generated storage4C4. These are concrete
-next-source leads, without additional source presence or exact credit here.
+releasing the ID at3C, then clears that ID. Owner40FA30 first marks file10
+animations using the captured renderer,
+then removes two chains and clears4B43D4. Owner406930 has selection-dependent
+release, three chain removals, child504, data500 and final generated storage4C4.
+The earlier notes omitted the file marker and overstated the chain count.
+These leads are now implemented and compared in
+[lower session cleanup](SESSION_LOWER_CLEANUP.md); this pool checkpoint itself
+does not grant them additional exact credit.

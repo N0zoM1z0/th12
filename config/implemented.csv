@@ -456,3 +456,9 @@ InitializeSessionRetainedPool
 DestroySessionRetainedPool
 CreateSessionRetainedPool
 ReleaseSessionRetainedPool
+DestroySessionOwner44f4
+DestroySessionOwner4524
+DestroySessionOwner4534
+DestroySessionOwner43d4
+DestroySessionOwner43c4
+AdjustSessionSettingValue

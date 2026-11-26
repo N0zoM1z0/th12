@@ -15,6 +15,7 @@
 #include "SessionReferencesLifetime.hpp"
 #include "SessionActorFilesLifetime.hpp"
 #include "SessionRetainedPoolLifetime.hpp"
+#include "SessionLowerCleanup.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,7 +25,8 @@ extern "C" void __cdecl free(void *);
 
 // This projection needs backing beyond the earlier 93Ch MainRuntime view.
 extern "C" { SessionMainRuntimePrefixView FixtureRuntimeStorage; }
-SessionSettingsPrefixView g_SessionSettings;
+extern "C" { SessionSettingValueFieldsView FixtureSettingsStorage; }
+int g_SessionHostPrimarySelection,g_SessionHostSecondarySelection;
 SoundManagerQueueView g_SoundManagerQueue;
 SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 ReplaySessionView *g_ReplaySession;
@@ -78,6 +80,8 @@ bool actorFilesFreed,actorDataFreed;
 SessionRetainedPoolStorageView *releasedPool;
 void *poolPrimaryData,*poolSecondaryData;
 int poolFreeCount;
+void *lowerOwners[5],*lowerBuffers[3];
+int lowerFrees,lowerBufferFrees;
 bool poolFreed;
 void *watchedData, *afterFreeData;
 bool watchedFreed, replacementDocumentFreed;
@@ -121,6 +125,8 @@ HRESULT __stdcall Stop(SoundBufferView *self)
 }
 void Reset(int which)
 {
+    memset(lowerOwners,0,sizeof(lowerOwners));memset(lowerBuffers,0,sizeof(lowerBuffers));
+    lowerFrees=lowerBufferFrees=0;
     selectedCase=which; saved=overlays=enqueued=stopped=statusCalls=cleanupCalls=0;
     enters=leaves=0; replaceOwner=replaceBuffer=changeMode=changeFlags=false;
     initialOwner=replacementOwner=0; initialFreed=false;
@@ -202,6 +208,16 @@ void __cdecl operator delete(void *pointer)
         poolFreed=true;
     }
     if (pointer && pointer==replacementDocument) replacementDocumentFreed=true;
+    if(selectedCase==8 && pointer)
+        for(int i=0;i<5;++i)if(pointer==lowerOwners[i])
+        {
+            ++lowerFrees;
+            if(i==0)assert(!g_SessionOwner44f4);
+            if(i==1)assert(g_SessionOwner4524==reinterpret_cast<void *>(5));
+            if(i==2)assert(!g_SessionOwner4534);
+            if(i==3)assert(!g_SessionOwner43d4);
+            if(i==4)assert(!g_SessionOwner43c4);
+        }
     free(pointer);
 }
 int __cdecl SaveReplayRecording() { ++saved; return -1; }
@@ -221,11 +237,7 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *queue,int command,int 
 }
 // The following owner/service bodies are deliberately bounded fixtures. Their
 // private native calling conventions are not asserted by this CRT executable.
-void DestroySessionOwner44f4(void *) { assert(false); }
-void __stdcall DestroySessionOwner4524(void *) { assert(false); }
-void DestroySessionOwner4534(void *) { assert(false); }
-void DestroySessionOwner43d4(void *) { assert(false); }
-void __stdcall DestroySessionOwner43c4(void *) { assert(false); }
+void __stdcall DispatchSessionHostEvent(SessionHostStorageView *,int,int) { assert(false); }
 AnimationDocumentView *__stdcall AcquireAnimationDocument(int,const char *) { assert(false); return 0; }
 int __stdcall LoadSessionHostState(SessionHostStorageView *) { assert(false); return -1; }
 int __fastcall SessionHostUpdateCallback(void *) { assert(false); return 0; }
@@ -241,6 +253,13 @@ int __fastcall SessionReplayOwnerUpdateCallback(void *) { assert(false); return 
 int __fastcall SessionReplayOwnerDrawCallback(void *) { assert(false); return 0; }
 extern "C" void __cdecl FixtureFree(void *pointer)
 {
+    if(selectedCase==8 && pointer)
+        for(int i=0;i<3;++i)if(pointer==lowerBuffers[i])
+        {
+            ++lowerBufferFrees;
+            if(i==0){assert(!g_SessionOwner4524);g_SessionOwner4524=reinterpret_cast<void *>(5);}
+            else assert(!g_SessionOwner43c4);
+        }
     if(pointer && pointer==poolSecondaryData)
     { assert(selectedCase==1 && !g_SessionRetainedPool && poolFreeCount==0);++poolFreeCount; }
     if(pointer && pointer==poolPrimaryData)
@@ -436,6 +455,26 @@ int main()
     SessionSettingsPrefixView settings={0}; settings.continueCount=8; settings.RegisterContinue(); assert(settings.continueCount==9);
     settings.RegisterContinue(); assert(settings.continueCount==9);
     settings.continueCount=-3; settings.RegisterContinue(); assert(settings.continueCount==-2);
+    // All five actual lower bodies execute through the real session parent.
+    // These are physical-view fixtures, not original parent constructors.
+    Reset(8);
+    reinterpret_cast<AnimationBindingListsView *>(g_RenderBatch)->first=0;
+    reinterpret_cast<AnimationBindingListsView *>(g_RenderBatch)->second=0;
+    SessionListOwner44f4PrefixView *list=new SessionListOwner44f4PrefixView;
+    memset(list,0,sizeof(*list));lowerOwners[0]=g_SessionOwner44f4=list;
+    SessionVmOwner4524PrefixView *vm=new SessionVmOwner4524PrefixView;
+    memset(vm,0,sizeof(*vm));lowerOwners[1]=g_SessionOwner4524=vm;
+    lowerBuffers[0]=vm->vm.generatedVertices=malloc(4);
+    SessionThreeChainOwner4534PrefixView *three=new SessionThreeChainOwner4534PrefixView;
+    memset(three,0,sizeof(*three));lowerOwners[2]=g_SessionOwner4534=three;
+    SessionFileOwner43d4PrefixView *file=new SessionFileOwner43d4PrefixView;
+    memset(file,0,sizeof(*file));lowerOwners[3]=g_SessionOwner43d4=file;
+    SessionVmOwner43c4View *full=new SessionVmOwner43c4View;
+    memset(full,0,sizeof(*full));lowerOwners[4]=g_SessionOwner43c4=full;
+    lowerBuffers[1]=full->data=malloc(4);lowerBuffers[2]=full->vm.generatedVertices=malloc(4);
+    DestroyRuntimeSession(&session);Finish();
+    assert(lowerFrees==5 && lowerBufferFrees==3);
+    assert(g_SessionOwner4524==reinterpret_cast<void *>(5));
     free(g_RenderBatch);
     return 0;
 }

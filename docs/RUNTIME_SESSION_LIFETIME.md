@@ -19,12 +19,17 @@ The subsequent [retained-pool checkpoint](SESSION_RETAINED_POOL.md) also replace
 425A00 with an actual paired-VM record array and typed destructor. The retention
 branch keeps its exact raw clear; the current source driver exercises both
 deletion and retention with complete pool allocations. Five lower cleanup
-services remain open beyond these later checkpoints.
+services remained open at that checkpoint. The subsequent
+[lower-cleanup checkpoint](SESSION_LOWER_CLEANUP.md) now sources all five, plus
+settings adjustment422D70/90. List231, three-chain267 and file193 are exact;
+the two VM owners and settings helper retain complete nonexact comparisons.
+The integrated session is now1140/1135 with all116 candidate fields bound.
 
 The later [child-lifetime reconstruction](SESSION_CHILD_LIFETIMES.md) implements
 distortion cleanup, the25-replay owner and retention preparation. Their earlier
 boundary table below is historical for those three entries; nine other service
-bodies remain open. The current integrated session candidate is1139/1135 with
+bodies remained open at that checkpoint. Its integrated session candidate was
+1139/1135 with
 all116 candidate fields source-bound, after adding actual child bodies. Earlier
 1138-byte results describe the prior context.
 
@@ -132,9 +137,13 @@ projects existing storage at `4B0C40`, not another independent global allocation
 
 Actual Stage, replay, master, ASCII, animation factory, sound queue and their
 maintained dependencies participate in linked contexts. Private calling
-conventions must come from real body/caller context. The remaining cleanup
-boundaries retain ordinary logical declarations; no dummy register arguments
-or fake ABI declarations are supplied.
+conventions must come from real body/caller context. All twelve cleanup/retention
+services in the table now have maintained source.
+The five final lower owners are documented in
+[lower session cleanup](SESSION_LOWER_CLEANUP.md). Its settings helper still
+depends on the unreconstructed event dispatcher420F90; the list element
+release remains a real virtual call. No dummy register arguments or fake ABI
+declarations are supplied.
 
 | Global cell / operation | Native callee | Observed receiver |
 | --- | --- | --- |
@@ -174,8 +183,8 @@ exact owner does not promise the same bytes under an arbitrary larger LTCG graph
 
 `scripts/test-runtime-session-lifetime.py` builds an owned real-CRT VC9 i386
 executable with actual session/helpers, Stage, replay, master, VM, document and
-chain sources. Recording, overlay allocation, queue submission and unreconstructed
-child services are explicit fixtures. It checks captured allocation release,
+chain sources. Recording, overlay allocation, queue submission and host event
+dispatch remain explicit fixtures. It checks captured allocation release,
 later owner publication, manager/draw replacement, buffer replacement after a
 failed status call, mode/variant reload, overlay publication, retention range
 and chain-bit boundaries, continue saturation and late color selection. The

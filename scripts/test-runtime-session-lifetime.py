@@ -3,7 +3,7 @@
 
 Actual retained-pool, actor-file, host/references, distortion/replay owners and retention join the session, Stage, replay,
 master, VM, document and chain sources. The free boundary is a fixture.
-Unreconstructed child services, overlay allocation, recording I/O and audio
+Host event dispatch, overlay allocation, recording I/O and audio
 queue submission use explicit bounded fixtures. No anchor PE is executed.
 """
 from pathlib import Path
@@ -16,7 +16,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/runtime-session-lifetime'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SessionRetainedPoolLifetime.cpp', 'src/SessionRetainedPoolRecord.cpp', 'src/SessionActorFilesLifetime.cpp', 'src/SessionHostLifetime.cpp', 'src/SessionReferencesLifetime.cpp', 'src/SessionDistortionGateLifetime.cpp', 'src/SessionReplayOwnerLifetime.cpp', 'src/SessionRetention.cpp', 'src/ChainRegistration.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/RuntimeSessionLifetime.cpp', 'src/RuntimeSessionHelpers.cpp', 'src/ReplaySessionLifetime.cpp', 'src/ReplayInputLifetime.cpp', 'src/StageSceneStorage.cpp', 'src/StageSceneLifecycle.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/SecondaryMasterDestruction.cpp', 'src/SecondaryMasterPrecleanup.cpp', 'src/SecondaryProgram.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/runtime-session-lifetime.cpp']
+    sources = ['src/SessionLowerCleanup.cpp', 'src/SessionSettingValue.cpp', 'src/SessionRetainedPoolLifetime.cpp', 'src/SessionRetainedPoolRecord.cpp', 'src/SessionActorFilesLifetime.cpp', 'src/SessionHostLifetime.cpp', 'src/SessionReferencesLifetime.cpp', 'src/SessionDistortionGateLifetime.cpp', 'src/SessionReplayOwnerLifetime.cpp', 'src/SessionRetention.cpp', 'src/ChainRegistration.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/RuntimeSessionLifetime.cpp', 'src/RuntimeSessionHelpers.cpp', 'src/ReplaySessionLifetime.cpp', 'src/ReplayInputLifetime.cpp', 'src/StageSceneStorage.cpp', 'src/StageSceneLifecycle.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/SecondaryMasterDestruction.cpp', 'src/SecondaryMasterPrecleanup.cpp', 'src/SecondaryProgram.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/runtime-session-lifetime.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
@@ -34,7 +34,7 @@ def main() -> None:
                '/out:' + windows_path(executable, environment),
                '/libpath:' + windows_path(msvc / 'VC/lib', environment),
                '/libpath:' + windows_path(msvc / 'Microsoft SDKs/Windows/v6.0A/Lib', environment),
-               *[windows_path(obj, environment) for obj in objects], 'kernel32.lib', '/OPT:REF', '/alternatename:?g_MainRuntime@@3UMainRuntimeView@@A=_FixtureRuntimeStorage']
+               *[windows_path(obj, environment) for obj in objects], 'kernel32.lib', '/OPT:REF', '/alternatename:?g_MainRuntime@@3UMainRuntimeView@@A=_FixtureRuntimeStorage', '/alternatename:?g_SessionSettings@@3USessionSettingsPrefixView@@A=_FixtureSettingsStorage']
     linked = run(command, environment=environment)
     (directory / 'link.log').write_text(linked.stdout)
     if linked.returncode:
