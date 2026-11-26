@@ -17,6 +17,7 @@ CullStageSceneObject,0x00403F10,
 LoadStageSceneStorage,0x004044F0,function
 UpdateStageSceneObjects,0x00404620,
 DrawStageSceneLayer,0x004046C0,
+ExecuteStageSceneScript,0x004049A0,
 SeekStageScriptMarker,0x004055D0,function
 StepStageVectorTween,0x00405900,function
 StepStageFogTween,0x00405C90,function

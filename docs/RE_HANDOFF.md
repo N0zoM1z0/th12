@@ -547,8 +547,32 @@ have current cold reports; publication remains exact. Source tests exercise
 actual culling and layer drawing with explicit D3DX/D3D/drawing fixtures,
 including the 2^24 rounding boundary, NaNs, all samples and edge equality.
 
-Next substantial reuse leads are Stage script interpretation
-4049A0/provisional3016, VM drawing 45C900/1151 and mesh construction/VM callbacks.
+Stage script interpretation 4049A0 now has complete source; see
+[STAGE_SCRIPT.md](STAGE_SCRIPT.md). Its complete owner is 3120 bytes: 3016
+executable bytes plus two owned switch tables, not the old analyzer-only code
+span. The 685-instruction CFG and all 26 destinations were reviewed; the
+manifest retains 92 native fields. TH12 adds an up-vector tween at E8 and moves
+fog interpolation to 134. Oscillator mode 1 uses cosine minus one; mode 5
+doubles phase after accounting for the intervening stack push. Disabling the
+oscillator clears eye offset only. Mesh dimensions are 17x7 for mode 1, 17x17
+otherwise, through a two-dimension constructor declaration.
+
+The real CRT-linked `test-stage-script.py` examples pass with the maintained
+interpreter, timer/tween, angle, VM-reset/binding and binding-destructor owners.
+ANM execution and mesh construction remain explicit test fixtures. The actual
+Stage update diagnostic context now includes the maintained interpreter body.
+Cold receipts/comparisons are retained in `.analysis/stage-interpreter/`;
+superseded initial inputs/producers are in `build/history/stage-script-initial/`
+and the prior caller context in `build/history/stage-script-before/`.
+Interpreter 3116/3120 and update 1840/1742 both fail complete-size acceptance;
+their complete candidate decoded inventories have 92 and 54 fields. Interpreter
+frame allocation is A8 versus native A0. Native places the up-tween branch
+between up assignment and FOV; current source emits it after mesh handling.
+Inspect natural source grouping and genuine TU/caller context, not padding or
+artificial register inputs. No exact credit was added in this batch.
+
+Next substantial reuse leads are VM drawing 45C900/1151 and mesh
+construction 40FF10/provisional267 with its VM callbacks.
 The culling private ABI needs original caller/TU/profile or receiver context;
 do not force EAX with unused inputs. The genuine Stage initializer's callback
 address use remains a concrete lead for EBX update input. Transition creation
@@ -556,7 +580,7 @@ address use remains a concrete lead for EBX update input. Transition creation
 the scene callback uses at 45E15D/45E1A2; the primary scene wrapper still folds
 to five bytes. Native scene update frames align to eight.
 
-Full script/VM/renderer/mesh construction, exact culling/update codegen,
+Script codegen, full VM/renderer/mesh construction, exact culling/update codegen,
 original resources and dual-runtime closure remain open. Current culling
 reports are in `.analysis/stage-culling/`; old canonical and first new
 producers/inputs remain in `build/history/stage-culling-before/` and

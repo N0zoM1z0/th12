@@ -335,3 +335,4 @@ DrawStageSceneLayer
 ResetStageMesh
 PublishStageMesh
 CullStageSceneObject
+ExecuteStageSceneScript

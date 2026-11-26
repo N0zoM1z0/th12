@@ -945,3 +945,28 @@ none grants exact credit or changes the maintained API. Controlled projection
 fixtures verify all sixteen source points, float-round distance boundaries,
 NaN/depth/edge behavior and actual layer counters. Original D3DX/game runtime
 and exact culling calling context remain open.
+
+## Stage script dispatch, three tweens and oscillator stack slots
+
+See [STAGE_SCRIPT.md](STAGE_SCRIPT.md). The interpreter at 4049A0 owns 3120
+bytes through 4055CF, including 104 bytes of opcode/oscillator tables after its
+3016-byte executable body. All 685 instructions are reachable; 19 opcode and
+seven oscillator destinations are internal instruction starts. The native
+stack Stage argument and RET4 agree with the maintained ordinary interface.
+
+Compared with TH11, TH12 adds an up-vector tween at E8, shifting fog to 134.
+Opcode zero freezes the cursor and script clock while target, position, fog
+and up tweens still run in that order. Reaching a future instruction advances
+the script clock once. Signed instruction strides and jumps relative to the
+live Stage script base remain distinct operations. Opcode 12 disables eye
+offset without restoring up; opcode 14 uses the 4B4 VM stride and two real
+resets across interpreter and ANM binding. Opcode 17 uses 17x7 or 17x17 meshes,
+two genuine constructor dimensions, and existing binding-block destruction.
+
+Oscillator mode 1 is normalized cosine minus one. Mode 2 uses normalized sine
+and a doubled phase; mode 5 shifts phase by pi and also doubles phase for Z.
+The push at 405446 shifts the stack slot read at 405453: it still contains
+phase, not the sine result. Modes 3/4 leave time untouched. Synthetic source
+examples distinguish these signals, retain unaffected camera components and
+exercise timer wrap. Neither source tests nor size proximity establish exact
+codegen, original-resource behavior or complete native product closure.

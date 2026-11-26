@@ -36,7 +36,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004044F0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00404620,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
 0x004046C0,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
-0x004049A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004049A0,unknown,StageScript,indeterminate,unknown,th12-stage-script-origin-2026-11-26
 0x004055D0,unknown,StageScript,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x004056E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004057E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
