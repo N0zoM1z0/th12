@@ -605,8 +605,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043E8D0,0x0043EC75,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043EC80,0x0043EE99,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043EED0,0x0043EED5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043EEE0,0x0043EF3A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x0043EF40,0x0043EF91,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0043EEE0,0x0043EF3A,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
+0x0043EF40,0x0043EF91,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
 0x0043EFA0,0x0043EFC4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043EFD0,0x0043EFEF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0043F010,0x0043F024,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -625,9 +625,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x004411D0,0x00441516,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00441530,0x004426AB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004426B0,0x004435AB,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004435B0,0x00443900,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x004435B0,0x00443917,reviewed,high,th12-menu-input-boundary-2026-11-26,"Complete849-byte code, three-byte alignment and five-entry20-byte private jump table through443917; five initial interior references originate in own table. Table references private to dispatch. Eight following CC bytes; no DB mutation. docs/MENU_INPUT.md."
 0x00443920,0x004442A6,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004442B0,0x00444376,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x004442B0,0x00444376,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
 0x00444380,0x00444C78,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00444C80,0x004452AF,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004452D0,0x00445A1C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -947,7 +947,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00462A80,0x00462DAB,reviewed,high,th12-input-merge-boundary-2026-11-26,"Complete body, CFG, returns and neighboring padding reviewed; no external interior entries. docs/JOYSTICK_INPUT.md."
 0x00462DB0,0x00462EBA,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
 0x00462EC0,0x00463237,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
-0x00463910,0x00463974,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00463910,0x00463974,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
 0x00463980,0x004639CA,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004639D0,0x00463AEB,reviewed,high,th12-archive-codecs-boundary-2026-11-25,"Complete owner, body ranges, CFG and adjacent INT3 reviewed; internal alignment remains part of the full extent; no external interior entry. docs/ARCHIVE_CODECS.md."
 0x00463AF0,0x00463C0B,reviewed,high,th12-archive-codecs-boundary-2026-11-25,"Complete owner, body ranges, CFG and adjacent INT3 reviewed; internal alignment remains part of the full extent; no external interior entry. docs/ARCHIVE_CODECS.md."
@@ -969,9 +969,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00464640,0x004646DC,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x004646E0,0x00464770,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x00464780,0x004647D5,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
-0x00464900,0x0046493C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464940,0x0046496F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464970,0x004649E8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00464900,0x0046493C,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
+0x00464940,0x0046496F,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
+0x00464970,0x004649E8,reviewed,high,th12-menu-input-boundary-2026-11-26,Complete code/CFG/returns and neighboring padding reviewed; no external interior references. docs/MENU_INPUT.md.
 0x00464A20,0x00464A7F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464A80,0x00464AD2,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Complete native control flow, all body ranges, callers/callees, neighbors and padding reviewed; no external interior entries. docs/STAGE_TWEENS.md."
 0x00464BF0,0x00464C13,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

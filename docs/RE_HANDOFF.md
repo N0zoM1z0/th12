@@ -417,6 +417,22 @@ ignored later HRESULTs, continuation/range protocol and availability updates.
 Canonical scope-specific replay uses the six `*directinput*`/enumeration unit
 names in the manifest; do not broad-replay the historical input cohort.
 
+
+The joystick configuration controller, assignment, shared selection stack/movement,
+page/state timer reset and raw keyboard snapshot are maintained; see
+[MENU_INPUT.md](MENU_INPUT.md). Complete state82 and pop48 owners pass linked
+comparison in the real recovered page graph. Controller820/872, assignment191/199,
+page-change95/91, push63/61, Move121 with40 differences and snapshot115/101 remain
+frontiers. The controller boundary now includes its private five-entry table.
+Source examples pass navigation, duplicate binding exchange, save/cancel priority,
+full18-byte persistence with adjacent canaries and keyboard backend/reacquisition
+semantics. The concrete next shared-menu leads are digit refresh443920/2439 and
+highlighting444380/2297, plus the five-input scene factory4615A0/369 and sound
+queue453D90/135. Recover these real bodies before trying to force the page's
+private calling conventions. Existing full reviews are under
+`.analysis/input-lifetime/`; the highlight review needs a larger disassembly
+before body recovery. Runtime services in the new driver remain explicit fixtures.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

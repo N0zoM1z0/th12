@@ -697,3 +697,22 @@ removes it. Keep this compiler/TU boundary open without inventing register ABI
 parameters. Receiver configuration mask08h is at+200, distinct from runtime flags
 +590. Setup reloads cleanup pointers after COM calls and ignores later joystick
 HRESULTs; source examples exercise those behaviors and both wrappers.
+
+## Menu selection and joystick configuration
+
+The TH12 joystick controller, five-binding assignment, selection stack/movement,
+menu page/state resets and raw keyboard snapshot now have complete source; see
+[MENU_INPUT.md](MENU_INPUT.md). State82 and pop48 pass complete linked comparison
+in the actual recovered controller graph. Page-change95/91, push63/61,
+assignment191/199, controller820/872 and snapshot115/101 remain frontiers;
+Move121/121 retains40 register/scheduling differences. The controller boundary
+now includes its private five-entry jump table, omitted by the initial inventory.
+
+TH12 adds highlight updates, uses layer17h and sounds10/7/9, and closes through
+the actual animation-event helper. Saving copies all18 binding bytes into
+MainRuntime+1CC while preserving the adjacent threshold at+1DE. Item5 reloads
+current global bindings; item6 cancel takes priority over confirm. Only the first
+pressed button among0..30 is considered. Raw keyboard snapshot returns backend
+kinds0/1/2 independently of API success and reacquires on every nonzero DirectInput
+result, including S_FALSE. Native factory4615A0 has five actual source inputs plus
+a hidden ID result; do not reduce it to TH11's older three-input declaration.

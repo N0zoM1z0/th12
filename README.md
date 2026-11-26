@@ -39,6 +39,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [complete generic script interpreter](docs/SCRIPT_INTERPRETER.md),
 [joystick gameplay input and defaults](docs/JOYSTICK_INPUT.md),
 [DirectInput setup and enumeration](docs/DIRECTINPUT_SETUP.md),
+[menu input and joystick configuration](docs/MENU_INPUT.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

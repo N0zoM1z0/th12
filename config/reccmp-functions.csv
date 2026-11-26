@@ -71,6 +71,10 @@ ReleaseDirectInput8,0x004318F0,function
 InsertPauseContinueScore,0x00431B90,function
 IsSecondaryDialogueStateFlag2Set,0x004358C0,function
 SumReplayPayloadBytes,0x0043CDB0,function
+SetConfigurationMenuPage,0x0043EEE0,function
+SetConfigurationMenuState,0x0043EF40,function
+UpdateMenuJoystickPage,0x004435B0,function
+AssignMenuJoystickButton,0x004442B0,function
 ConstructPbgResourceSession,0x0044B5F0,function
 DestroyPbgResourceSession,0x0044B600,function
 OpenPbgFileSession,0x0044B610,function
@@ -196,6 +200,7 @@ InitializeWinmmJoystickCapabilities,0x004629B0,function
 MergeJoystickInput,0x00462A80,function
 PollJoystickButtons,0x00462DB0,function
 PollKeyboardInput,0x00462EC0,function
+ReadMenuKeyboardSnapshot,0x00463910,function
 ScatterXorBlocks,0x004639D0,function
 GatherXorBlocks,0x00463AF0,function
 LoadResourceFile,0x00463C10,function
@@ -215,6 +220,9 @@ AnimationRandomSignedUnit,0x004645E0,function
 AddAngles,0x00464640,function
 NormalizeAngle,0x004646E0,function
 RotateSecondaryMotionPair,0x00464780,function
+PushMenuSelection,0x00464900,function
+PopMenuSelection,0x00464940,function
+MoveMenuSelection,0x00464970,function
 AdvanceStageTimer,0x00464A80,function
 AdvanceSecondaryMotion,0x00464D50,function
 ComposeSecondaryMotion,0x00464DB0,function

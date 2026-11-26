@@ -605,8 +605,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043E8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043EC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043EED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0043EEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0043EF40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0043EEE0,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
+0x0043EF40,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x0043EFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043EFD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043F010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -625,9 +625,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004411D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00441530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004426B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004435B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004435B0,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x00443920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004442B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004442B0,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x00444380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00444C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004452D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -947,7 +947,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00462A80,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
 0x00462DB0,unknown,InputState,indeterminate,unknown,th12-linked-core-origin-2026-11-25
 0x00462EC0,authored_game,InputState,authored,high,th12-borrowed-core-review-2026-11-25
-0x00463910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00463910,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x00463980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004639D0,unknown,ArchiveCodecs,indeterminate,unknown,th12-archive-codecs-origin-2026-11-25
 0x00463AF0,unknown,ArchiveCodecs,indeterminate,unknown,th12-archive-codecs-origin-2026-11-25
@@ -969,9 +969,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00464640,authored_game,AngleMath,authored,high,th12-borrowed-core-review-2026-11-25
 0x004646E0,authored_game,AngleMath,authored,high,th12-borrowed-core-review-2026-11-25
 0x00464780,unknown,ActorMotion,indeterminate,unknown,th12-actor-motion-origin-2026-11-26
-0x00464900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00464940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00464970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00464900,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
+0x00464940,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
+0x00464970,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x00464A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464A80,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00464BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

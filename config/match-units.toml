@@ -5954,3 +5954,207 @@ linkages = [
   { offset = 53, type = "DIR32", symbol = "?g_JoystickDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE90C },
   { offset = 74, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
 ]
+
+[units.set-configuration-menu-page]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ConfigurationMenuState.cpp"
+inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
+support_sources = ["src/MenuSelection.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystick.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/ConfigurationMenuState"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["SetConfigurationMenuPage"]
+symbol = "?SetConfigurationMenuPage@@YGXPAUMenuJoystickView@@H@Z"
+target_address = 0x0043EEE0
+size = 91
+linkages = [
+  { offset = 58, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+]
+
+[units.set-configuration-menu-state]
+artifact_kind = "linked-pe"
+source = "src/ConfigurationMenuState.cpp"
+inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
+support_sources = ["src/MenuSelection.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystick.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/ConfigurationMenuState"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["SetConfigurationMenuState"]
+symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z"
+target_address = 0x0043EF40
+size = 82
+linkages = [
+  { offset = 49, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+]
+
+[units.update-menu-joystick-page]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuJoystick.cpp"
+inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
+support_sources = ["src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/MenuJoystick"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["UpdateMenuJoystickPage"]
+symbol = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+target_address = 0x004435B0
+size = 872
+linkages = [
+  { offset = 21, type = "DIR32", local = true, target = 0x00443904 },
+  { offset = 82, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 104, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
+  { offset = 111, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 0 },
+  { offset = 125, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 2 },
+  { offset = 139, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 4 },
+  { offset = 153, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 6 },
+  { offset = 167, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 16 },
+  { offset = 179, type = "REL32", symbol = "?ApplyMenuJoystickBindings@@YGXPAUMenuJoystickView@@@Z", target = 0x00443920, addend = 0 },
+  { offset = 204, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
+  { offset = 221, type = "REL32", symbol = "?SignalAndExecuteAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x004619E0, addend = 0 },
+  { offset = 241, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 247, type = "REL32", symbol = "?HighlightMenuJoystickSelection@@YGXPAUMenuJoystickView@@@Z", target = 0x00444380, addend = 0 },
+  { offset = 274, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 282, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 293, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 301, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 309, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 320, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 337, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 354, type = "REL32", symbol = "?SignalAndExecuteAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x004619E0, addend = 0 },
+  { offset = 373, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 379, type = "REL32", symbol = "?HighlightMenuJoystickSelection@@YGXPAUMenuJoystickView@@@Z", target = 0x00444380, addend = 0 },
+  { offset = 384, type = "REL32", symbol = "?PollJoystickButtons@@YAPAEXZ", target = 0x00462DB0, addend = 0 },
+  { offset = 414, type = "REL32", symbol = "?AssignMenuJoystickButton@@YGXPAUMenuJoystickView@@HH@Z", target = 0x004442B0, addend = 0 },
+  { offset = 419, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 438, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 0 },
+  { offset = 452, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 2 },
+  { offset = 466, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 4 },
+  { offset = 480, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 6 },
+  { offset = 494, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 16 },
+  { offset = 506, type = "REL32", symbol = "?ApplyMenuJoystickBindings@@YGXPAUMenuJoystickView@@@Z", target = 0x00443920, addend = 0 },
+  { offset = 556, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 0 },
+  { offset = 570, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 2 },
+  { offset = 583, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 0 },
+  { offset = 589, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 4 },
+  { offset = 603, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 6 },
+  { offset = 616, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 4 },
+  { offset = 622, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 460 },
+  { offset = 628, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 8 },
+  { offset = 634, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 464 },
+  { offset = 640, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 12 },
+  { offset = 646, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 16 },
+  { offset = 652, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 468 },
+  { offset = 658, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 472 },
+  { offset = 664, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 476 },
+  { offset = 674, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 691, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 701, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
+  { offset = 718, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 0 },
+  { offset = 732, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 2 },
+  { offset = 746, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 4 },
+  { offset = 760, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 6 },
+  { offset = 774, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004D49EC, addend = 16 },
+  { offset = 786, type = "REL32", symbol = "?ApplyMenuJoystickBindings@@YGXPAUMenuJoystickView@@@Z", target = 0x00443920, addend = 0 },
+  { offset = 796, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 827, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EEE0, addend = 0 },
+  { offset = 835, type = "REL32", symbol = "?PopMenuSelection@@YGXPAUMenuSelectionView@@@Z", target = 0x00464940, addend = 0 },
+  { offset = 852, type = "DIR32", local = true, target = 0x004435C9 },
+  { offset = 856, type = "DIR32", local = true, target = 0x00443667 },
+  { offset = 860, type = "DIR32", local = true, target = 0x004436B5 },
+  { offset = 864, type = "DIR32", local = true, target = 0x004438F7 },
+  { offset = 868, type = "DIR32", local = true, target = 0x004438DA },
+]
+
+[units.assign-menu-joystick-button]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuJoystickAssignment.cpp"
+inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
+support_sources = ["src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystick.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/MenuJoystickAssignment"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["AssignMenuJoystickButton"]
+symbol = "?AssignMenuJoystickButton@@YGXPAUMenuJoystickView@@HH@Z"
+target_address = 0x004442B0
+size = 199
+linkages = [
+  { offset = 182, type = "REL32", symbol = "?ApplyMenuJoystickBindings@@YGXPAUMenuJoystickView@@@Z", target = 0x00443920, addend = 0 },
+  { offset = 193, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+]
+
+[units.read-menu-keyboard-snapshot]
+frontier = true
+artifact_kind = "coff"
+source = "src/MenuKeyboardSnapshot.cpp"
+inputs = ["src/MenuKeyboardSnapshot.hpp", "src/InputBackend.hpp", "src/InputState.hpp"]
+object = "build/match/MenuKeyboardSnapshot.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ReadMenuKeyboardSnapshot"]
+symbol = "?ReadMenuKeyboardSnapshot@@YGHPAE@Z"
+target_address = 0x00463910
+size = 101
+relocations = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 18, type = "DIR32", symbol = "?g_KeyboardPollingEnabled@@3HA", target = 0x004CF3FC },
+  { offset = 27, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 40, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x00498244 },
+  { offset = 51, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 80, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+]
+
+[units.push-menu-selection]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuSelection.cpp"
+inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
+support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystick.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/MenuSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["PushMenuSelection"]
+symbol = "?PushMenuSelection@@YGXPAUMenuSelectionView@@@Z"
+target_address = 0x00464900
+size = 61
+linkages = [
+]
+
+[units.pop-menu-selection]
+artifact_kind = "linked-pe"
+source = "src/MenuSelection.cpp"
+inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
+support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystick.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/MenuSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["PopMenuSelection"]
+symbol = "?PopMenuSelection@@YGXPAUMenuSelectionView@@@Z"
+target_address = 0x00464940
+size = 48
+linkages = [
+]
+
+[units.move-menu-selection]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuSelection.cpp"
+inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
+support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystick.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/MenuSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["MoveMenuSelection"]
+symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z"
+target_address = 0x00464970
+size = 121
+linkages = [
+]
