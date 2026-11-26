@@ -5110,3 +5110,148 @@ linkages = [
   { offset = 5, type = "REL32", symbol = "??1SecondaryActorConstructionView@@UAE@XZ", target = 0x00413570 },
   { offset = 18, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
 ]
+
+[units.advance-secondary-motion]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotion.cpp"
+inputs = ["src/SecondaryMotion.hpp", "src/CameraVector.hpp", "src/AngleMath.hpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp"]
+support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionAngle.cpp", "src/AngleMath.cpp", "probes/secondary-motion-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionProbe@24"
+functions = ["AdvanceSecondaryMotion"]
+symbol = "?AdvanceSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x00464D50
+size = 84
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z", target = 0x00465390 },
+  { offset = 66, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 75, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+]
+
+[units.compose-secondary-motion]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotion.cpp"
+inputs = ["src/SecondaryMotion.hpp", "src/CameraVector.hpp", "src/AngleMath.hpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp"]
+support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionAngle.cpp", "src/AngleMath.cpp", "probes/secondary-motion-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionProbe@24"
+functions = ["ComposeSecondaryMotion"]
+symbol = "?ComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x00464DB0
+size = 243
+frontier = true
+linkages = [
+  { offset = 40, type = "REL32", symbol = "?QuantizeSecondaryMotionPosition@@YGXPAUSecondaryMotionView@@@Z", target = 0x00465320 },
+  { offset = 75, type = "REL32", symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z", target = 0x00465390 },
+  { offset = 109, type = "REL32", symbol = "?SecondaryMotionAngleDifference@@YGMMM@Z", target = 0x00465280 },
+  { offset = 118, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 127, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 140, type = "REL32", symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z", target = 0x00465390 },
+  { offset = 171, type = "REL32", symbol = "?RotateSecondaryMotionPair@@YGXPAUSecondaryMotionPair@@PBU1@M@Z", target = 0x00464780 },
+  { offset = 214, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A3D58 },
+  { offset = 233, type = "REL32", symbol = "?QuantizeSecondaryMotionPosition@@YGXPAUSecondaryMotionView@@@Z", target = 0x00465320 },
+]
+
+[units.recompose-secondary-motion]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotion.cpp"
+inputs = ["src/SecondaryMotion.hpp", "src/CameraVector.hpp", "src/AngleMath.hpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp"]
+support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionAngle.cpp", "src/AngleMath.cpp", "probes/secondary-motion-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionProbe@24"
+functions = ["RecomposeSecondaryMotion"]
+symbol = "?RecomposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x00464EB0
+size = 202
+frontier = true
+linkages = [
+  { offset = 41, type = "REL32", symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z", target = 0x00465390 },
+  { offset = 68, type = "REL32", symbol = "?SecondaryMotionAngleDifference@@YGMMM@Z", target = 0x00465280 },
+  { offset = 77, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 86, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 99, type = "REL32", symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z", target = 0x00465390 },
+  { offset = 130, type = "REL32", symbol = "?RotateSecondaryMotionPair@@YGXPAUSecondaryMotionPair@@PBU1@M@Z", target = 0x00464780 },
+  { offset = 171, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A3D58 },
+  { offset = 192, type = "REL32", symbol = "?QuantizeSecondaryMotionPosition@@YGXPAUSecondaryMotionView@@@Z", target = 0x00465320 },
+]
+
+[units.quantize-secondary-motion-position]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionMath.cpp"
+inputs = ["src/SecondaryMotion.hpp", "src/CameraVector.hpp", "src/AngleMath.hpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp"]
+support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotion.cpp", "src/SecondaryMotionAngle.cpp", "src/AngleMath.cpp", "probes/secondary-motion-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionProbe@24"
+functions = ["QuantizeSecondaryMotionPosition"]
+symbol = "?QuantizeSecondaryMotionPosition@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x00465320
+size = 99
+frontier = true
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A3CE8 },
+  { offset = 32, type = "REL32", symbol = "_floor", target = 0x00493290 },
+  { offset = 46, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A3CE8 },
+  { offset = 71, type = "REL32", symbol = "_floor", target = 0x00493290 },
+  { offset = 88, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A3CE8 },
+]
+
+[units.rotate-secondary-motion-pair]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionMath.cpp"
+inputs = ["src/SecondaryMotion.hpp", "src/CameraVector.hpp", "src/AngleMath.hpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp"]
+support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotion.cpp", "src/SecondaryMotionAngle.cpp", "src/AngleMath.cpp", "probes/secondary-motion-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionProbe@24"
+functions = ["RotateSecondaryMotionPair"]
+symbol = "?RotateSecondaryMotionPair@@YGXPAUSecondaryMotionPair@@PBU1@M@Z"
+target_address = 0x00464780
+size = 86
+frontier = true
+linkages = [
+  { offset = 13, type = "REL32", symbol = "__CIsin", target = 0x004938C0 },
+  { offset = 31, type = "REL32", symbol = "__CIcos", target = 0x004939F0 },
+]
+
+[units.secondary-motion-angle-difference]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAngle.cpp"
+inputs = ["src/SecondaryMotion.hpp", "src/CameraVector.hpp", "src/AngleMath.hpp"]
+support_sources = ["probes/secondary-motion-angle-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionAngleProbe@8"
+functions = ["SecondaryMotionAngleDifference"]
+symbol = "?SecondaryMotionAngleDifference@@YGMMM@Z"
+target_address = 0x00465280
+size = 101
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+  { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+]
+
+[units.secondary-motion-polar]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionPolar.cpp"
+inputs = ["src/SecondaryMotion.hpp", "src/CameraVector.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SecondaryMotion.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionAngle.cpp", "src/AngleMath.cpp", "probes/secondary-motion-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionPolar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionProbe@24"
+functions = ["SecondaryMotionPair::SetPolar"]
+symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z"
+target_address = 0x00465390
+size = 30
+frontier = true
+linkages = [
+]

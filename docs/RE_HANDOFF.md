@@ -344,6 +344,18 @@ ID element. External reference cleanup uses +AAC/78h/256 and tracked +8980/+8984
 Runtime examples use actual destruction, attached-buffer and auxiliary VM/node
 ownership, with game-global virtual service bodies still explicit fixtures.
 
+The shared 34h actor/projectile motion group has independently reviewed owners
+and natural TH11-derived source; see [ACTOR_MOTION.md](ACTOR_MOTION.md). TH12
+normalizes angular advance twice, and its ellipse path uses the separate
+one-turn angle-difference helper followed by two normalizations. Preserve the
+distinction between frame composition and script-triggered recomposition:
+Cartesian recomposition only quantizes, without adding velocity. The polar
+member multiplies unrounded trig results before storing float components;
+the float trig overload would introduce an observable extra rounding step.
+The source examples cover that one-bit distinction, signed zero and rotation
+aliasing. Ordinary thiscall support preserves the actual polar callee boundary;
+its native FSINCOS instruction selection remains open.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

@@ -197,8 +197,15 @@ AnimationRandomUnit,0x004645B0,function
 AnimationRandomSignedUnit,0x004645E0,function
 AddAngles,0x00464640,function
 NormalizeAngle,0x004646E0,function
+RotateSecondaryMotionPair,0x00464780,function
 AdvanceStageTimer,0x00464A80,function
+AdvanceSecondaryMotion,0x00464D50,function
+ComposeSecondaryMotion,0x00464DB0,function
+RecomposeSecondaryMotion,0x00464EB0,function
 EvaluateStageEasing,0x00464F80,function
+SecondaryMotionAngleDifference,0x00465280,function
+QuantizeSecondaryMotionPosition,0x00465320,function
+SecondaryMotionPair::SetPolar,0x00465390,function
 UpdateInputRepeatState,0x00465440,function
 InitializeSoundDevice,0x00465640,function
 ConfigurePrimarySoundFormat,0x00465690,function

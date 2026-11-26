@@ -196,8 +196,15 @@ AnimationRandomUnit
 AnimationRandomSignedUnit
 AddAngles
 NormalizeAngle
+RotateSecondaryMotionPair
 AdvanceStageTimer
+AdvanceSecondaryMotion
+ComposeSecondaryMotion
+RecomposeSecondaryMotion
 EvaluateStageEasing
+SecondaryMotionAngleDifference
+QuantizeSecondaryMotionPosition
+SecondaryMotionPair::SetPolar
 UpdateInputRepeatState
 InitializeSoundDevice
 ConfigurePrimarySoundFormat

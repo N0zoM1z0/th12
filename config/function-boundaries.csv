@@ -965,7 +965,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004645E0,0x00464609,reviewed,high,th12-animation-math-boundary-2026-11-25,"Complete span, control flow, body ranges and neighboring owner/padding reviewed; no external interior references. Internal alignment remains part of the complete extent. docs/ANIMATION_MATH.md."
 0x00464640,0x004646DC,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x004646E0,0x00464770,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
-0x00464780,0x004647D5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00464780,0x004647D5,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
 0x00464900,0x0046493C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464940,0x0046496F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464970,0x004649E8,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
@@ -975,13 +975,13 @@ address,span_end,state,confidence,evidence_id,notes
 0x00464C20,0x00464C2F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464C40,0x00464CA4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00464CB0,0x00464CE7,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464D50,0x00464DA3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464DB0,0x00464EA2,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00464EB0,0x00464F79,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00464D50,0x00464DA3,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
+0x00464DB0,0x00464EA2,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
+0x00464EB0,0x00464F79,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
 0x00464F80,0x0046527B,reviewed,high,th12-stage-tween-boundary-2026-11-25,"Entry dispatch plus all 16 guarded jump-table destinations: 698 reachable code bytes, 2 alignment bytes and complete 64-byte table; 21 RET4 sites. All interior incoming references are own table entries; table itself is private to entry. Four CC bytes precede next owner 00465280. No Ghidra DB mutation. docs/STAGE_TWEENS.md."
-0x00465280,0x004652E4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00465320,0x00465382,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00465390,0x004653AD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00465280,0x004652E4,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
+0x00465320,0x00465382,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
+0x00465390,0x004653AD,reviewed,high,th12-actor-motion-boundary-2026-11-26,"Complete contiguous extent, local CFG, terminal returns and adjacent padding reviewed; no external interior entry. docs/ACTOR_MOTION.md."
 0x00465440,0x004654A8,reviewed,high,th12-borrowed-core-review-2026-11-25,"Reviewed complete native min/max span, terminal return, following CC padding and zero external interior references; docs/BORROWED_CORE.md."
 0x004654B0,0x004654B0,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00465640,0x00465681,reviewed,high,th12-music-playback-boundary-2026-11-25,"Complete owner and surrounding code/padding reviewed; bounded native CFG, physical fields and bindings inspected; no external interior entries. Explicit read-only span review closes an initial inventory gap. One analyzer DATA reference from locale code SVF at 0049F1FC targets an immediate byte, not an entry; its swedish-finland record was independently decoded. docs/MUSIC_PLAYBACK.md."

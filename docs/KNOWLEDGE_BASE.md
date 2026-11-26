@@ -604,3 +604,18 @@ receiver/count/opaque storage. The actor separately deallocates the attached
 block and ultimately its own deleting wrapper owns the actor allocation.
 External references use 256 records of stride 78h and conditional tracking clear.
 See [ACTOR_LIFETIME.md](ACTOR_LIFETIME.md) for compiler frontiers and EH scope.
+
+The shared 34h motion records now have independent actor, moving-object and
+instruction-dispatch caller evidence. TH12 angular advance normalizes twice;
+ellipse reconstruction applies a one-turn signed angle difference and then
+normalizes twice. Script recomposition quantizes Cartesian positions without
+adding velocity. Quantization rounds scaled coordinates to float before floor,
+including negative coordinates. Polar Z uses center Z plus double positive zero.
+
+Do not copy the float-overload polar source without checking precision. Native
+FSINCOS multiplies its unrounded results before final float stores. For angle
+0.2f and magnitude 3.0f, the maintained double-overload source stores X bits
+403C2C3B; an intermediate float cosine changes that to 403C2C3C. The native
+rotation helper is different: its trig results are explicitly float-rounded,
+and aliased output overwrites input X before Y rereads it. These distinctions
+are covered by source examples. See [ACTOR_MOTION.md](ACTOR_MOTION.md).
