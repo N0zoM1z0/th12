@@ -35,7 +35,7 @@ void __cdecl PrepareSessionRetention()
             operator delete(*slot);
             *slot = 0;
         }
-        host->counter = 0;
+        host->retainedFile = 0;
         if (host->data)
         {
             free(host->data);

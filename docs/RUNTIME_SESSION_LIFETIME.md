@@ -16,6 +16,12 @@ bodies remain open. The current integrated session candidate is1139/1135 with
 all116 candidate fields source-bound, after adding actual child bodies. Earlier
 1138-byte results describe the prior context.
 
+The later [host/references review](SESSION_HOST_LIFETIMES.md) provides actual
+host and references destructors, leaving seven top-level lower cleanup services
+open. Field6CE4 is now identified as a retained-file pointer. Earlier candidate
+sizes below belong to their named historical contexts; recent handoff/ledgers
+and frozen reports govern current comparison results.
+
 ## Reviewed owners and comparison
 
 | Source owner | Native address / complete bytes | Native linked fields |
@@ -187,7 +193,7 @@ concrete. Owner cleanup `431ED0/216` removes update/draw chains, deletes exactly
 Retention preparation `41DBC0/129` loads `4B43E4` without a guard, destroys its
 captured child at `6D30` through private-ESI `41CD90`, frees that captured child
 and clears the field. Unless resource bits 0/3 are set, it releases renderer
-slot `4B512C`, clears owner word `6CE4`, frees `6D34` if nonzero and clears that
+slot `4B512C`, clears retained-file pointer `6CE4`, frees `6D34` if nonzero and clears that
 pointer again unconditionally. Distortion cleanup `40D9C0/215` releases IDs at
 `14`/`18`/`1C` through the already maintained `ReleaseSecondaryAnimation`, clearing
 each after its call, then removes update/draw chains and clears `4B43CC`.

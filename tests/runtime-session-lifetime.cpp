@@ -11,6 +11,8 @@
 #include "SessionDistortionGateLifetime.hpp"
 #include "SessionReplayOwnerLifetime.hpp"
 #include "SessionRetention.hpp"
+#include "SessionHostLifetime.hpp"
+#include "SessionReferencesLifetime.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
@@ -33,6 +35,9 @@ StageDistortionGateView *g_StageDistortionGate;
 SessionRetainedPoolPrefixView *g_SessionRetainedPool;
 void *g_SessionOwner4510, *g_SessionOwner43e4, *g_SessionOwner44f4;
 void *g_SessionOwner4524, *g_SessionOwner4534, *g_SessionOwner43d4, *g_SessionOwner43c4;
+void *g_SessionRetainedHostData, *g_SessionRetainedReferencesData;
+extern const char g_SessionHostAnimationFilename[]="front.anm";
+extern const char g_SessionHostAnimationError[]="unreachable fixture";
 unsigned int g_StageResourceFlags, g_StageVariant, g_NextStageVariant;
 unsigned int g_SessionTransitionValue0, g_SessionTransitionValue1, g_EndingAuxiliary;
 float g_AnimationTimeScale;
@@ -62,6 +67,7 @@ SessionRetainedHostPrefixView retainedHost, lateHost;
 SessionRetentionAnimationsPrefixView *releasedAnimations;
 AnimationDocumentView *originalDocument, *replacementDocument, *lateDocument;
 RenderBatchView *originalRenderer, *replacementRenderer;
+SessionHostStorageView *releasedHost;
 void *watchedData, *afterFreeData;
 bool watchedFreed, replacementDocumentFreed;
 struct FakeTexture { void **vtable; } texture;
@@ -69,11 +75,11 @@ void *textureMethods[3];
 ULONG __stdcall TextureRelease(IDirect3DTexture9 *self)
 {
     assert(selectedCase==7 && self==reinterpret_cast<IDirect3DTexture9 *>(&texture));
-    assert(g_SessionOwner43e4==&lateHost && retainedHost.counter==9);
+    assert(g_SessionOwner43e4==&lateHost && retainedHost.retainedFile==reinterpret_cast<AnimationFileView *>(9));
     reinterpret_cast<AnimationDocumentSlotsView *>(originalRenderer)->files[27]=replacementDocument;
     g_RenderBatch=replacementRenderer;
     retainedHost.data=watchedData;
-    retainedHost.counter=27;
+    retainedHost.retainedFile=reinterpret_cast<AnimationFileView *>(27);
     return 4;
 }
 SoundEffectRuntimeView *Records()
@@ -107,7 +113,7 @@ void Reset(int which)
     selectedCase=which; saved=overlays=enqueued=stopped=statusCalls=cleanupCalls=0;
     enters=leaves=0; replaceOwner=replaceBuffer=changeMode=changeFlags=false;
     initialOwner=replacementOwner=0; initialFreed=false;
-    releasedReplay=lateOwnedReplay=0; observedReplayOwner=0; lateReplayFreed=false; releasedAnimations=0; watchedData=afterFreeData=0;
+    releasedHost=0; releasedReplay=lateOwnedReplay=0; observedReplayOwner=0; lateReplayFreed=false; releasedAnimations=0; watchedData=afterFreeData=0;
     watchedFreed=replacementDocumentFreed=false;
     originalDocument=replacementDocument=lateDocument=0;
     memset(&FixtureRuntimeStorage,0,sizeof(FixtureRuntimeStorage));
@@ -153,7 +159,7 @@ void __cdecl operator delete(void *pointer)
     if (pointer && pointer==releasedReplay && replaceOwner)
     {
         observedReplayOwner->replays[24]=lateOwnedReplay;
-        g_SessionOwner4510=replacementOwner; g_SessionOwner43e4=malloc(4);
+        g_SessionOwner4510=replacementOwner; releasedHost=new SessionHostStorageView;
     }
     if (pointer && pointer==lateOwnedReplay)
     { assert(g_SessionOwner4510==replacementOwner); lateReplayFreed=true; }
@@ -164,6 +170,7 @@ void __cdecl operator delete(void *pointer)
         for (int i=0;i<8;++i) assert(!releasedAnimations->animationIds[i]);
         if (selectedCase==7) { g_StageResourceFlags=2; g_SessionOwner43e4=&lateHost; }
     }
+    if (pointer && pointer==releasedHost) ++cleanupCalls;
     if (pointer && pointer==replacementDocument) replacementDocumentFreed=true;
     free(pointer);
 }
@@ -184,8 +191,6 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *queue,int command,int 
 }
 // The following owner/service bodies are deliberately bounded fixtures. Their
 // private native calling conventions are not asserted by this CRT executable.
-void __stdcall DestroySessionOwner43e4(void *) { ++cleanupCalls; }
-void __stdcall DestroySessionReferences(SecondaryActorReferencesView *) { assert(false); }
 void __stdcall DestroySessionActorFiles(SecondaryHostFilesView *) { assert(false); }
 void __stdcall DestroySessionRetainedPool(SessionRetainedPoolPrefixView *) { assert(false); }
 void DestroySessionOwner44f4(void *) { assert(false); }
@@ -193,6 +198,11 @@ void __stdcall DestroySessionOwner4524(void *) { assert(false); }
 void DestroySessionOwner4534(void *) { assert(false); }
 void DestroySessionOwner43d4(void *) { assert(false); }
 void __stdcall DestroySessionOwner43c4(void *) { assert(false); }
+AnimationDocumentView *__stdcall AcquireAnimationDocument(int,const char *) { assert(false); return 0; }
+int __stdcall LoadSessionHostState(SessionHostStorageView *) { assert(false); return -1; }
+int __fastcall SessionHostUpdateCallback(void *) { assert(false); return 0; }
+int __fastcall SessionHostDrawCallback(void *) { assert(false); return 0; }
+int __fastcall SessionHostOverlayCallback(void *) { assert(false); return 0; }
 int __fastcall SessionDistortionUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall SessionDistortionDrawCallback(void *) { assert(false); return 0; }
 int __fastcall SessionReplayOwnerUpdateCallback(void *) { assert(false); return 0; }
@@ -201,7 +211,7 @@ extern "C" void __cdecl FixtureFree(void *pointer)
 {
     if (pointer && pointer==watchedData)
     {
-        assert(selectedCase==7 && retainedHost.counter==0 && retainedHost.data==pointer);
+        assert(selectedCase==7 && retainedHost.retainedFile==0 && retainedHost.data==pointer);
         watchedFreed=true;
         retainedHost.data=afterFreeData;
     }
@@ -282,9 +292,9 @@ int main()
     g_StagePrimary=reinterpret_cast<StageResourceView *>(primary);
     g_StageSecondary=reinterpret_cast<StageResourceView *>(new StageSceneStorageView);
     memset(&retainedHost,0,sizeof(retainedHost));
-    retainedHost.counter=9; retainedHost.data=malloc(16); g_SessionOwner43e4=&retainedHost;
+    retainedHost.retainedFile=reinterpret_cast<AnimationFileView *>(9); retainedHost.data=malloc(16); g_SessionOwner43e4=&retainedHost;
     DestroyRuntimeSession(&session); Finish();
-    assert(!retainedHost.counter && !retainedHost.data && !retainedHost.animations);
+    assert(!retainedHost.retainedFile && !retainedHost.data && !retainedHost.animations);
     assert(g_StageSecondary==g_StagePrimary && g_StagePrimary==reinterpret_cast<StageResourceView *>(primary));
     assert(!cleanupCalls && !enqueued && g_StageResourceFlags==2 && overlays==0);
     for (int i=0;i<7;++i) assert(retainedChains[i].flags==(i==4 ? 6u : 4u));
@@ -327,9 +337,9 @@ int main()
     assert(!g_SessionOwner4510 && !g_StageDistortionGate);
 
     // Retention always releases all eight IDs, even when flag 1 preserves
-    // the document, counter and raw data. The free boundary sees cleared IDs.
+    // the document, retained-file pointer and raw data. The free boundary sees cleared IDs.
     Reset(6); g_StageResourceFlags=1;
-    memset(&retainedHost,0,sizeof(retainedHost)); retainedHost.counter=9;
+    memset(&retainedHost,0,sizeof(retainedHost)); retainedHost.retainedFile=reinterpret_cast<AnimationFileView *>(9);
     retainedHost.data=malloc(16); g_SessionOwner43e4=&retainedHost;
     releasedAnimations=new SessionRetentionAnimationsPrefixView;
     memset(releasedAnimations,0x5a,sizeof(*releasedAnimations)); retainedHost.animations=releasedAnimations;
@@ -345,7 +355,7 @@ int main()
     AnimationDocumentSlotsView *slots=reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch);
     originalDocument=new AnimationDocumentView; memset(originalDocument,0,sizeof(*originalDocument)); slots->files[27]=originalDocument;
     PrepareSessionRetention();
-    assert(!retainedHost.animations && retainedHost.counter==9 && retainedHost.data && slots->files[27]==originalDocument);
+    assert(!retainedHost.animations && retainedHost.retainedFile==reinterpret_cast<AnimationFileView *>(9) && retainedHost.data && slots->files[27]==originalDocument);
     for (int i=0;i<8;++i) assert(bound[i].flags==0x10000060);
     free(retainedHost.data); delete originalDocument; slots->files[27]=0;
     reinterpret_cast<AnimationBindingListsView *>(g_RenderBatch)->first=0;
@@ -354,7 +364,7 @@ int main()
     // Texture release replaces the captured slot, renderer and data pointer.
     Reset(7); g_StageResourceFlags=9;
     memset(&retainedHost,0,sizeof(retainedHost)); memset(&lateHost,0,sizeof(lateHost));
-    retainedHost.counter=9; void *oldData=malloc(16); retainedHost.data=oldData;
+    retainedHost.retainedFile=reinterpret_cast<AnimationFileView *>(9); void *oldData=malloc(16); retainedHost.data=oldData;
     g_SessionOwner43e4=&retainedHost;
     releasedAnimations=new SessionRetentionAnimationsPrefixView;
     memset(releasedAnimations,0x5a,sizeof(*releasedAnimations));
@@ -373,7 +383,7 @@ int main()
     originalDocument->textures[0].texture=reinterpret_cast<IDirect3DTexture9 *>(&texture);
     watchedData=malloc(16); afterFreeData=malloc(16);
     PrepareSessionRetention();
-    assert(watchedFreed && replacementDocumentFreed && !retainedHost.data && !retainedHost.counter && !retainedHost.animations);
+    assert(watchedFreed && replacementDocumentFreed && !retainedHost.data && !retainedHost.retainedFile && !retainedHost.animations);
     assert(g_SessionOwner43e4==&lateHost && !slots->files[27]);
     assert(g_RenderBatch==replacementRenderer && reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch)->files[27]==lateDocument);
     assert(!originalDocument->data && !originalDocument->textures);

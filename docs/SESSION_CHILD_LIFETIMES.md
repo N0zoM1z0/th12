@@ -7,6 +7,9 @@ their reviewed construction/registration/factory paths and retention's eight-ID
 child. Source presence, origin, boundary review, exact codegen, product linkage
 and original/reconstructed runtime equivalence remain separate claims.
 
+The later [host lifetime review](SESSION_HOST_LIFETIMES.md) identifies6CE4 as
+an animation-file pointer; the earlier provisional counter label is corrected.
+
 ## Reviewed complete owners
 
 | Complete native owner | Bytes | Linked fields | Cold result |
@@ -104,7 +107,7 @@ actual compiler/caller evidence and does not add fake ABI parameters.
 
 ## Retention preparation and its child
 
-`SessionRetainedHostPrefixView` only names counter6CE4, child6D30 and data6D34
+`SessionRetainedHostPrefixView` only names retained-file pointer6CE4, child6D30 and data6D34
 through existing storage in `4B43E4`; it is not a full allocation claim. The
 host is loaded without a null guard and captured across all nested callbacks.
 A nonnull child has all eight ID words40..5C released and cleared, including
@@ -116,9 +119,9 @@ Resource bits0/3 are read after child cleanup/deletion. If neither is set,
 preparation captures renderer slot27 at offset4B512C, calls actual document
 destruction, deletes the allocation reloaded from that captured slot, and
 clears the slot. A renderer-global replacement does not retarget this captured
-slot. It then clears the captured host's counter, frees the data pointer read
+slot. It then clears the captured host's retained-file pointer, frees the data pointer read
 after document callbacks, clears it conditionally and again unconditionally.
-With either resource bit set, document/counter/data survive; child cleanup
+With either resource bit set, document/retained-file/data survive; child cleanup
 still occurs. Preparation never clears or follows a replacement host global.
 
 ## Context and verification

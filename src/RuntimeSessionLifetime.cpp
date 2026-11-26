@@ -1,5 +1,7 @@
 #include "RuntimeSessionLifetime.hpp"
 #include "EndingSceneLifetime.hpp"
+#include "SessionHostLifetime.hpp"
+#include "SessionReferencesLifetime.hpp"
 #include "MainRuntime.hpp"
 #include "SoundQueue.hpp"
 #include <new>
@@ -84,10 +86,14 @@ void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *self)
         if (stage) delete stage;
         void *owner = g_SessionOwner4510;
         if (owner) { DestroySessionOwner4510(owner); operator delete(owner); }
-        owner = g_SessionOwner43e4;
-        if (owner) { DestroySessionOwner43e4(owner); operator delete(owner); }
+        SessionHostStorageView *host = static_cast<SessionHostStorageView *>(g_SessionOwner43e4);
+        if (host) { host->~SessionHostStorageView(); operator delete(host); }
         SecondaryActorReferencesView *references = g_SecondaryActorReferences;
-        if (references) { DestroySessionReferences(references); operator delete(references); }
+        if (references)
+        {
+            reinterpret_cast<SessionReferencesLifetimePrefixView *>(references)->~SessionReferencesLifetimePrefixView();
+            operator delete(references);
+        }
         SecondaryHostFilesView *files = g_SecondaryActorFiles;
         if (files) { DestroySessionActorFiles(files); operator delete(files); }
         SessionRetainedPoolPrefixView *pool = g_SessionRetainedPool;

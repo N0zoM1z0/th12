@@ -1529,10 +1529,38 @@ Replay owner cleanup deletes exactly25 raw slots at204, reads later slots when
 reached, leaves their words untouched and clears its global unconditionally.
 Retention captures host43E4 without a guard, releases eight child IDs40..5C,
 deletes captured child6D30 and then rereads resource flags. Bits0/3 retain
-renderer slot27, host counter6CE4 and data6D34. Otherwise document callbacks can
+renderer slot27, host retained-file pointer6CE4 and data6D34. Otherwise document callbacks can
 replace the captured slot allocation, renderer/global host and data; deletion
-uses the reloaded captured slot, while counter/data use the captured host and
+uses the reloaded captured slot, while retained-file/data use the captured host and
 late data pointer. Seven complete cold owners total1106 exact bytes/57 fields;
 distortion cleanup215 and child-ID cleanup101 remain complete nonexact bodies.
 Independent exactness, source runtime examples and whole native product closure
 remain separate. Current private evidence: `.analysis/session-child-lifetimes/`.
+
+## Host VM members and retained-file pointer
+
+See [host/references lifetimes](SESSION_HOST_LIFETIMES.md). Host factory41DF40
+proves6D50h. Constructor242 constructs arrays8/8/2/4 at10/25B0/4B50/54B8 and a
+standalone VM678C before whole-object memset. The VM's +478 free explains6C04;
+this is automatic member cleanup, not a separate temporary. Two timer flags at
+6CD0/6D2C also clear before memset. Flags2/global43E4 publication follow.
+
+New468-byte precleanup evidence identifies6CE4 as the retained animation-file
+pointer passed to MarkMenuFileAnimations. Its first resource9 decision precedes
+child6D30 deletion; its second decision about data6D34/cache4CE8A0 is fresh after
+that callback. It unpauses update, releases three IDs, clears ten state words,
+marks/clears ten IDs and sets flags1C0/state0. Full destruction repeats ID cleanup
+after chain removal, captures renderer/file6D44 for final marking, clears its
+global, then destroys standalone VM and arrays4/2/8/8 in reverse order. Late
+singleton publication during VM frees survives both destructor/global release.
+
+References destruction uses actual VM members14/4C8, file10/dataA2C, resource
+bit1, captured slot7 and cache4CE8A8. A lifetime prefix suffices for that full
+415-byte owner; the complex C59Ch constructor266/startup1557 remain open and
+are not replaced by a simplified constructor. Host constructor242, factory150
+and global releases28/28 have full cold zero-difference owners (448 bytes and
+30 fields). Startup339 retains two private EAX/ECX operand differences; host
+precleanup468, destructor775/742 and references417/415 remain unaccepted.
+The /EHsc references candidate removes extra /EHs member-state stores but does
+not close its slot-address frontier. Source/runtime fixtures, native codegen,
+nominal provenance and product closure remain separate claims.

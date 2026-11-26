@@ -1,5 +1,6 @@
 #pragma once
 #include <stddef.h>
+struct AnimationFileView;
 
 // Prefixes observed through 41DBC0 and 41CD90; full allocations are unknown.
 struct SessionRetentionAnimationsPrefixView
@@ -10,7 +11,7 @@ struct SessionRetentionAnimationsPrefixView
 struct SessionRetainedHostPrefixView
 {
     unsigned char unknown000[0x6ce4];
-    unsigned int counter;
+    AnimationFileView *retainedFile;
     unsigned char unknown6ce8[0x48];
     SessionRetentionAnimationsPrefixView *animations;
     void *data;

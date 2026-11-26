@@ -431,3 +431,11 @@ DestroySessionOwner4510
 CreateSessionReplayOwner
 DestroySessionRetentionAnimations
 PrepareSessionRetention
+ConstructSessionHost
+InitializeSessionHost
+PrepareSessionHostDestruction
+DestroySessionHost
+CreateSessionHost
+ReleaseSessionHost
+DestroySessionReferences
+ReleaseSessionReferences

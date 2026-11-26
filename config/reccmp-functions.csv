@@ -432,3 +432,11 @@ DestroySessionOwner4510,0x00431ED0,function
 CreateSessionReplayOwner,0x00431FB0,function
 DestroySessionRetentionAnimations,0x0041CD90,function
 PrepareSessionRetention,0x0041DBC0,function
+ConstructSessionHost,0x0041D150,function
+InitializeSessionHost,0x0041D250,function
+PrepareSessionHostDestruction,0x0041D9C0,function
+DestroySessionHost,0x0041DC50,function
+CreateSessionHost,0x0041DF40,function
+ReleaseSessionHost,0x0041E000,function
+DestroySessionReferences,0x00436270,function
+ReleaseSessionReferences,0x004364D0,function

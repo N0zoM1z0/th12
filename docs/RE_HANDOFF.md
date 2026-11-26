@@ -37,6 +37,31 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Session host/references lifetimes](SESSION_HOST_LIFETIMES.md): actual host
+  destructor41DC50 and references436270 replace two more session boundaries.
+  Host construction242, startup339, precleanup468, factory150 and both global
+  releases28/28 now have source; four full cold owners match with448 bytes and
+  all30 fields (constructor, factory, releases). Startup339 has two EAX/ECX
+  operand differences; precleanup468 has16 candidate fields versus15 native;
+  host destructor775/742 and references417/415 remain complete frontiers.
+  Factory proves6D50h, with VM arrays8/8/2/4 and one VM678C; generated storage
+  6C04 belongs to that VM. Actual C++ destruction gives standalone then arrays
+  4/2/8/8 in reverse order. Field6CE4 is corrected from a provisional counter to
+  a retained animation-file pointer. Two resource9 decisions straddle child
+  deletion; file/data caches4CE8A0/4CE8A8 and singleton publication before member
+  frees are retained. References use a lifetime prefix only; original C59Ch
+  constructor266/startup1557 remain open. Both the actual session driver and
+  dedicated real-CRT driver pass late ID/global/pointer publication, startup
+  failure/success, priorities, selective retention and23 VM frees. Current
+  reports are `.analysis/session-host-lifetimes/`. Original caller/TU/ABI
+  context, loader41D3B0/334, callback bodies and seven lower session services
+  remain open; the native product remains a skeleton.
+  Final session/dispatcher/outer candidates remain1139/1135,138/141 and439/431
+  with all116/16/35 fields source-bound; none receives exact credit.
+  Independent continue26, sound-stop77 and retention129 remain exact after
+  affected cold rebuilds. Lightweight CI passes; every configured artifact
+  receipt is current, with none missing or stale. Passing CRT logs and complete
+  frozen comparisons are retained alongside the read-only receipt audit.
 - [Session child lifetimes](SESSION_CHILD_LIFETIMES.md): three lower boundaries
   now have actual source: distortion cleanup40D9C0, replay owner cleanup431ED0
   and retention preparation41DBC0, together with their construction/startup/
@@ -372,6 +397,17 @@ scripts/repo-python scripts/compare-linked-function.py --unit create-session-rep
 scripts/repo-python scripts/compare-linked-function.py --unit prepare-session-retention
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-distortion-gate
 scripts/repo-python scripts/compare-linked-function.py --unit release-session-retention-animations
+# Complete host/references owners: four exact, four complete codegen frontiers.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-session-host --unit destroy-session-references
+scripts/repo-python scripts/compare-linked-function.py --unit construct-session-host
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-host
+scripts/repo-python scripts/compare-linked-function.py --unit prepare-session-host-destruction
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-host
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-host
+scripts/repo-python scripts/compare-linked-function.py --unit release-session-host
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-references
+scripts/repo-python scripts/compare-linked-function.py --unit release-session-references
+scripts/repo-python scripts/test-session-host-lifetimes.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -393,9 +429,12 @@ without recompiling their producers.
    exact-owner contexts. Session currently1139/1135; distortion215 and eight-ID
    child101 retain full codegen frontiers. The replay owner216 is exact in its
    controlled context but becomes stack-passed in the larger session graph.
-   Reconstruct the remaining nine lower services, including host41DC50/742,
-   references436270/415, actor files4096D0/287, retained pool425A00/270 and the
-   remaining named cells in the focused session document. Callbacks40E040/40E050
+   Reconstruct the remaining seven lower services, including actor
+   files4096D0/287, retained pool425A00/270 and the
+   remaining named cells in the focused session document. Host precleanup468,
+   destructor742 and references415 now have complete source; resolve their
+   register/slot/EH frontiers from genuine TU/caller evidence. Loader41D3B0/334
+   and the original references constructor/startup remain open. Callbacks40E040/40E050
    and432700/432710 are genuine fastcall entries with unreconstructed bodies. All five top-level
    dispatcher owners now have source. Gameplay startup238 and recording save639 remain lower boundaries;
    preserve recording output and ignored failure status when reconstructing them. Its ECX save/restore also remains open. Replay destruction has
