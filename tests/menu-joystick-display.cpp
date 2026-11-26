@@ -1,5 +1,7 @@
 #include "MenuAnimation.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
+#include <new>
 #include "SoundEffectEnqueue.hpp"
 #include <assert.h>
 #include <stdlib.h>
@@ -20,12 +22,12 @@ union TestVm
     MenuAnimationVmView menu;
     AnimationEventVmView event;
     AnimationSpriteBindingVmView binding;
-    unsigned char storage[0x498];
+    unsigned char storage[0x4b4];
 };
 struct Graph
 {
     TestVm vms[35];
-    AnimationBindingNodeView registry[35];
+    SceneVmNodeView registry[35];
     AnimationBindingListsView *lists;
 };
 Graph graphs[2];MenuJoystickView *menu;
@@ -53,7 +55,7 @@ void Reset()
     for(int f=0;f<2;++f)
     {
         Graph &graph=graphs[f];memset(graph.vms,0,sizeof(graph.vms));memset(graph.registry,0,sizeof(graph.registry));
-        graph.lists->first=graph.registry;graph.lists->second=0;
+        graph.lists->first=reinterpret_cast<AnimationBindingNodeView *>(graph.registry);graph.lists->second=0;
         for(int i=0;i<35;++i)
         {
             TestVm &vm=graph.vms[i];vm.menu.id=i?100+f*1000+(0x2c+i):f+1;
@@ -61,7 +63,8 @@ void Reset()
             vm.menu.drawNode.vm=reinterpret_cast<AnimationBindingVmView *>(&vm);
             vm.menu.drawNode.next=i<34?&graph.vms[i+1].menu.drawNode:0;
             vm.event.callback=Callback;vm.event.event=0x2222;
-            graph.registry[i].vm=reinterpret_cast<AnimationBindingVmView *>(&vm);
+            graph.registry[i].vm=reinterpret_cast<SceneAnimationVmView *>(&vm);
+            graph.registry[i].previous=i?&graph.registry[i-1]:0;
             graph.registry[i].next=i<34?&graph.registry[i+1]:0;
         }
     }
@@ -100,6 +103,13 @@ void Matrix(const D3DMATRIX &m,float x,float y)
 }
 int __stdcall ExecuteAnimationVm(AnimationVmView *raw)
 {
+    SceneAnimationVmView *scene=reinterpret_cast<SceneAnimationVmView *>(raw);
+    if(!scene->id && scene->scriptId==2)
+    {
+        assert(scene->file==&file && scene->layer==0x17 && scene->flags2==0);
+        scene->drawNode.next=reinterpret_cast<SceneVmNodeView *>(&graphs[0].vms[1].menu.drawNode);
+        scene->callback=Callback;
+    }
     TestVm *vm=reinterpret_cast<TestVm *>(raw);assert(executionCount<256 && vm->event.event!=-7);
     executions[executionCount].id=vm->menu.id;executions[executionCount].script=vm->menu.scriptId;
     executions[executionCount++].event=vm->event.event;
@@ -108,17 +118,18 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *raw)
     else if(hook==4 && vm->event.event==0x1f){menu->selection.position.current=4;hook=0;}
     return 0;
 }
-AnimationVmId __stdcall CreateSceneAnimationVmId(void *owner,int script,int layer,
-    const CameraVector *position,unsigned int flags)
-{
-    assert(owner==&file && script==2 && layer==0x17 && !position && !flags);return AnimationVmId(1);
-}
 unsigned char *PollJoystickButtons(){return buttons;}
 int main()
 {
     menu=static_cast<MenuJoystickView *>(calloc(1,sizeof(*menu)));assert(menu);
-    for(int f=0;f<2;++f){graphs[f].lists=static_cast<AnimationBindingListsView *>(calloc(1,sizeof(AnimationBindingListsView)));assert(graphs[f].lists);}
+    for(int f=0;f<2;++f){graphs[f].lists=static_cast<AnimationBindingListsView *>(calloc(1,sizeof(SceneVmRegistryView)));assert(graphs[f].lists);}
     memset(&file,0,sizeof(file));file.data=&header;file.sprites=sprites;
+    unsigned char scriptData=0;unsigned char *scripts[3]={0,0,&scriptData};file.scripts=scripts;
+    for(int f=0;f<2;++f)
+    {
+        SceneVmPoolView *pool=reinterpret_cast<SceneVmPoolView *>(graphs[f].lists);
+        for(int i=0;i<4096;++i)new(&pool->vms[i]) SceneAnimationVmView;
+    }
     for(int i=0;i<96;++i)
     {
         AnimationSpriteView &s=sprites[i];memset(&s,0,sizeof(s));s.width=64;s.height=32;
@@ -151,7 +162,7 @@ int main()
     Vm(0,0x3c).binding.spriteId=-123;ApplyMenuJoystickBindings(menu);assert(Vm(0,0x3c).binding.spriteId==-123);
     // The second lookup uses the matched child's ID, not its original pointer.
     Reset();TestVm duplicate=Vm(0,0x3b);duplicate.binding.spriteId=-123;
-    AnimationBindingNodeView duplicateNode={reinterpret_cast<AnimationBindingVmView *>(&duplicate),graphs[0].registry};
+    AnimationBindingNodeView duplicateNode={reinterpret_cast<AnimationBindingVmView *>(&duplicate),reinterpret_cast<AnimationBindingNodeView *>(graphs[0].registry)};
     graphs[0].lists->first=&duplicateNode;Vm(0,0x3b).binding.spriteId=-124;
     ApplyMenuJoystickBindings(menu);assert(duplicate.binding.spriteId==SpriteFor(0x3b) && Vm(0,0x3b).binding.spriteId==-124);
     Reset();assert(FindMenuAnimationChild(menu,g_RenderBatch,-1)==&Vm(0,0x2d).menu);
@@ -178,13 +189,20 @@ int main()
     Reset();menu->selection.position.current=3;graphs[1].vms[0].menu.id=1;hook=2;
     HighlightMenuJoystickSelection(menu);assert(executions[0].id<1000);
     for(int i=1;i<executionCount;++i)assert(executions[i].id>=1000);
-    Reset();menu->selection.position.current=3;graphs[0].lists->second=graphs[1].registry;hook=3;
+    Reset();menu->selection.position.current=3;graphs[0].lists->second=reinterpret_cast<AnimationBindingNodeView *>(graphs[1].registry);hook=3;
     HighlightMenuJoystickSelection(menu);assert(menu->rootVmId==2 && executions[0].id<1000);
     for(int i=1;i<executionCount;++i)assert(executions[i].id>=1000);
     // Full controller path uses real digit/highlight/assignment/navigation,
-    // sprite binding, lookup and event owners; only outer services are fixtures.
+    // sprite binding, lookup, events and scene creation. Script execution and raw
+    // button acquisition remain service fixtures.
     Reset();g_JoystickBindings.fire=0;g_JoystickBindings.bomb=1;g_JoystickBindings.slow=2;g_JoystickBindings.pause=4;g_JoystickBindings.skip=3;
+    SceneVmRegistryView *registry=reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    registry->first=&graphs[0].registry[1];registry->first->previous=0;
+    registry->firstTail=&graphs[0].registry[34];registry->nextId=0;
     menu->state=0;assert(UpdateMenuJoystickPage(menu)==1 && menu->state==1);CheckDigits();
+    SceneAnimationVmView *created=reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch,AnimationVmId(menu->rootVmId)));
+    assert(created==&reinterpret_cast<SceneVmPoolView *>(g_RenderBatch)->vms[0]);
+    assert(created->scriptId==2 && registry->executedScripts==1 && file.unknown130==1);
     menu->time.current=7;UpdateMenuJoystickPage(menu);assert(menu->state==2 && Vm(0,0x2d).event.event==0x11 && Vm(0,0x2e).event.event==0x1f);
     executionCount=callbackCount=0;g_InputState.pressed=0x20;UpdateMenuJoystickPage(menu);
     assert(menu->selection.position.current==1 && g_SoundManagerQueue.effects.ids[0]==10 && g_SoundManagerQueue.effects.counts[0]==1 && Vm(0,0x2e).event.event==8 && Vm(0,0x2d).event.event==0x1e);
@@ -193,6 +211,7 @@ int main()
     menu->selection.position.current=6;g_InputState.pressed=1;UpdateMenuJoystickPage(menu);
     assert(menu->state==4 && g_JoystickBindings.bomb==8 && g_SoundManagerQueue.effects.ids[2]==9 && g_SoundManagerQueue.effects.counts[2]==1);
     assert(memcmp(reinterpret_cast<unsigned char *>(&g_MainRuntime)+0x1cc,&g_JoystickBindings,18)==0);
-    for(int i=0;i<35;++i)assert(graphs[0].vms[i].event.event==6);
+    assert(created->event==6);
+    for(int i=1;i<35;++i)assert(graphs[0].vms[i].event.event==6);
     for(int f=0;f<2;++f)free(graphs[f].lists);free(menu);return 0;
 }

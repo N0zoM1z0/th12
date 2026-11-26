@@ -1,4 +1,6 @@
 address,name,size,status,match_percent,unit,evidence
+0x00402520,ResetSceneAnimationVm,315,exact,100.00,reset-scene-animation-vm,Cold pinned VC9 /GL PE/MAP/PDB-bound primary contribution complete 315-byte owner; current source/tool/producer receipts and all reviewed native fields replay with zero differences. docs/SCENE_ANIMATION_FACTORY.md.
+0x004027E0,ConstructSceneAnimationVm,107,exact,100.00,construct-scene-animation-vm,Cold pinned VC9 normal-COFF complete 107-byte owner; current source/tool/producer receipts and all reviewed native fields replay with zero differences. docs/SCENE_ANIMATION_FACTORY.md.
 0x00402870,ReleaseVmBindingBlock,231,exact,100.00,release-vm-binding-block,"Cold pinned VC9 /GL complete 231-byte PE/MAP/PDB-bound primary contribution; current source/header/tool/producer receipts, all 6 reviewed linked fields and full replay have zero differences. docs/ACTOR_LIFETIME.md."
 0x00405900,StepStageVectorTween,883,exact,100.00,step-stage-vector-tween,Cold VC9 /GL full 883-byte PE/MAP/PDB-bound primary contribution; all 4 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
 0x00406020,StageVectorTweenFactor,39,exact,100.00,stage-vector-tween-factor,Cold VC9 /GL full 39-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.

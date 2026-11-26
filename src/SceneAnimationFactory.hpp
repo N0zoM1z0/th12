@@ -2,8 +2,14 @@
 #include "AnimationVmId.hpp"
 #include "CameraVector.hpp"
 
-// Reviewed 004615A0 boundary: native layer/position registers plus file,
-// hidden ID result, script and flags on the stack. Keep all five real source
-// inputs; the production LTCG register assignment remains unresolved.
+struct SceneAnimationVmView;
+
+// Five actual source inputs and a by-value ID result. Private native register
+// assignment is left to the real caller/callee compiler context.
 AnimationVmId __stdcall CreateSceneAnimationVmId(void *file, int script,
     int layer, const CameraVector *position, unsigned int flags);
+SceneAnimationVmView *__cdecl AllocateSceneAnimationVm();
+AnimationVmId __stdcall PublishSceneVmPrimaryBack(SceneAnimationVmView *);
+AnimationVmId __stdcall PublishSceneVmPrimaryFront(SceneAnimationVmView *);
+AnimationVmId __stdcall PublishSceneVmSecondaryBack(SceneAnimationVmView *);
+AnimationVmId __stdcall PublishSceneVmSecondaryFront(SceneAnimationVmView *);

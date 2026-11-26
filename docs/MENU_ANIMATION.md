@@ -110,8 +110,8 @@ the retained variant has current canonical producer receipts. Digit refresh
 produces2399/2439 bytes and has20 fewer register/immediate MOV instructions;
 MOV memory load/store counts agree. Its alignment bytes are not padded to close
 that difference.
-Original TU organization, full animation execution and scene factory remain
-open. The shared sound request source is covered in [SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). No invented register arguments, padding, target-byte source
+Original TU organization and full animation execution remain open. The scene
+factory now has reviewed source; see [SCENE_ANIMATION_FACTORY.md](SCENE_ANIMATION_FACTORY.md). The shared sound request source is covered in [SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). No invented register arguments, padding, target-byte source
 or comparator relaxation is used.
 
 ```bash
@@ -128,7 +128,8 @@ changes to selection, root ID and renderer. A full controller run exercises
 opening, navigation, assignment, refresh and saving with these real owners.
 
 The sound fixture has now been replaced by the real shared enqueue owner; see
-[SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). Scene creation, the animation interpreter
-and raw button polling remain service fixtures. Original-game runtime equivalence, physical controller behavior
+[SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). Scene creation now also uses the maintained VM constructor/reset, allocator,
+file binding and four publication owners. The animation interpreter and raw
+button polling remain service fixtures. Original-game runtime equivalence, physical controller behavior
 and complete product linkage remain open; this driver does not execute the
 non-runnable address-anchor harness or embed original game data.

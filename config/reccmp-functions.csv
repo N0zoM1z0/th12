@@ -1,4 +1,6 @@
 name,address,type
+ResetSceneAnimationVm,0x00402520,function
+ConstructSceneAnimationVm,0x004027E0,function
 ReleaseVmBindingBlock,0x00402870,function
 SeekStageScriptMarker,0x004055D0,function
 StepStageVectorTween,0x00405900,function
@@ -144,6 +146,8 @@ PlayQueuedSoundEffect,0x004544B0,function
 MusicStreamingThread,0x004548A0,function
 EnqueueSoundCommand,0x00454960,function
 BindAnimationSprite,0x00454B80,function
+BindSceneAnimationScript,0x00454D10,function
+BindSceneAnimationScriptAtPosition,0x00454DF0,function
 SetAnimationUv,0x004555F0,function
 StepAnimationIntVectorTween,0x004589E0,function
 StepAnimationIntScalarTween,0x00458CF0,function
@@ -188,6 +192,11 @@ UpdateAnimationDocumentSlots,0x004603D0,function
 FreeAnimationDocumentSlot,0x004604A0,function
 DestroyAnimationDocument,0x004604E0,function
 StoreAnimationSprite,0x00460610,function
+PublishSceneVmPrimaryBack,0x00461250,function
+PublishSceneVmPrimaryFront,0x004612D0,function
+PublishSceneVmSecondaryBack,0x00461350,function
+PublishSceneVmSecondaryFront,0x004613D0,function
+CreateSceneAnimationVmId,0x004615A0,function
 FindAnimationVmById,0x00461920,function
 SignalSecondaryAnimationEvent,0x00461970,function
 SignalAndExecuteAnimationEvent,0x004619E0,function
@@ -199,6 +208,7 @@ PositionSecondaryAnimationVm,0x00461B90,function
 GetAnimationVmOffset,0x00461BC0,function
 MarkMenuFileAnimations,0x00461BE0,function
 ClearMissingAnimationId,0x00461C50,function
+AllocateSceneAnimationVm,0x004621C0,function
 AddToUpdateChain,0x00462380,function
 AddToDrawChain,0x00462420,function
 UnregisterChainElement,0x00462890,function

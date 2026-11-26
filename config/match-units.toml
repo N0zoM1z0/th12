@@ -6372,3 +6372,208 @@ linkages = [
   { offset = 115, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 32 },
   { offset = 122, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 80 },
 ]
+
+[units.construct-scene-animation-vm]
+artifact_kind = "coff"
+source = "src/SceneAnimationVm.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+object = "build/match/SceneAnimationVm.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ConstructSceneAnimationVm"]
+symbol = "??0SceneAnimationVmView@@QAE@XZ"
+target_address = 0x004027E0
+size = 107
+relocations = [
+  { offset = 86, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+]
+
+[units.reset-scene-animation-vm]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationVm.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationVm"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["ResetSceneAnimationVm"]
+symbol = "?Reset@SceneAnimationVmView@@QAEXXZ"
+target_address = 0x00402520
+size = 315
+linkages = [
+  { offset = 45, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+]
+
+[units.publish-scene-vm-primary-back]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationPublishing.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationPublishing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["PublishSceneVmPrimaryBack"]
+symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z"
+target_address = 0x00461250
+size = 123
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+]
+
+[units.publish-scene-vm-primary-front]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationPublishing.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationPublishing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["PublishSceneVmPrimaryFront"]
+symbol = "?PublishSceneVmPrimaryFront@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z"
+target_address = 0x004612D0
+size = 118
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+]
+
+[units.publish-scene-vm-secondary-back]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationPublishing.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationPublishing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["PublishSceneVmSecondaryBack"]
+symbol = "?PublishSceneVmSecondaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z"
+target_address = 0x00461350
+size = 123
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+]
+
+[units.publish-scene-vm-secondary-front]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationPublishing.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationPublishing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["PublishSceneVmSecondaryFront"]
+symbol = "?PublishSceneVmSecondaryFront@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z"
+target_address = 0x004613D0
+size = 118
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+]
+
+[units.allocate-scene-animation-vm]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationPool.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationPool"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["AllocateSceneAnimationVm"]
+symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ"
+target_address = 0x004621C0
+size = 200
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 92, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 106, type = "REL32", symbol = "??0SceneAnimationVmView@@QAE@XZ", target = 0x004027E0, addend = 0 },
+  { offset = 115, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 128, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 137, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+]
+
+[units.bind-scene-animation-script]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationScriptBinding.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationScriptBinding"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["BindSceneAnimationScript"]
+symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z"
+target_address = 0x00454D10
+size = 223
+linkages = [
+  { offset = 48, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 138, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 171, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 176, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 207, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+]
+
+[units.bind-scene-animation-script-at-position]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationScriptBinding.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationFactory.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationScriptBinding"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["BindSceneAnimationScriptAtPosition"]
+symbol = "?BindScriptAtPosition@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@HPBUCameraVector@@@Z"
+target_address = 0x00454DF0
+size = 228
+linkages = [
+  { offset = 38, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 154, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 187, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 192, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 216, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+]
+
+[units.create-scene-animation-vm-id]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationFactory.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp"]
+output_dir = "build/match-linked/SceneAnimationFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+functions = ["CreateSceneAnimationVmId"]
+symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z"
+target_address = 0x004615A0
+size = 369
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 34, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 40, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 51, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 133, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 139, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 154, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 215, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 233, type = "REL32", symbol = "?BindScriptAtPosition@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@HPBUCameraVector@@@Z", target = 0x00454DF0, addend = 0 },
+  { offset = 260, type = "REL32", symbol = "?PublishSceneVmSecondaryFront@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x004613D0, addend = 0 },
+  { offset = 277, type = "REL32", symbol = "?PublishSceneVmSecondaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461350, addend = 0 },
+  { offset = 299, type = "REL32", symbol = "?PublishSceneVmPrimaryFront@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x004612D0, addend = 0 },
+  { offset = 314, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461250, addend = 0 },
+  { offset = 328, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 339, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 345, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 351, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+]

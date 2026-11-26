@@ -297,3 +297,13 @@ BindAnimationSprite
 QueueMenuSound
 QueuePositionedSound
 RequestSoundEffectStop
+ConstructSceneAnimationVm
+ResetSceneAnimationVm
+PublishSceneVmPrimaryBack
+PublishSceneVmPrimaryFront
+PublishSceneVmSecondaryBack
+PublishSceneVmSecondaryFront
+AllocateSceneAnimationVm
+BindSceneAnimationScript
+BindSceneAnimationScriptAtPosition
+CreateSceneAnimationVmId

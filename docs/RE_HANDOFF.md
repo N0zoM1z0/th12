@@ -448,12 +448,29 @@ unused receiver or padding. Positioned/stop have no recovered incoming call in
 this page graph; concrete native caller leads are406BF0/216 and43A6B0/331,
 43D6D0/260 or44A2D0/537. Their callers ignore the stop result.
 
-Scene factory4615A0/369 remains a source-open reuse lead, with its four publishing
-helpers461250/123,4612D0/118,461350/123,4613D0/118 and pool allocation4621C0/200.
-Animation execution455630 (provisional12544-byte inventory extent) remains open.
-Source/producer reviews are under `.analysis/sound-enqueue/` and
-`.analysis/menu-joystick-display/`; previous producer artifacts remain under
-`build/history/`.
+Scene factory 4615A0/369, its four list publishers, pool allocator, VM constructor/
+reset and both file script binders now have complete reviewed source; see
+[SCENE_ANIMATION_FACTORY.md](SCENE_ANIMATION_FACTORY.md). The actual menu driver
+uses these services with synthetic interpreter-created children. Keep the
+TH12-specific 4B4 layout, second-slot reset, double coordinates and callback/global
+reload order. Construction107 and Reset315 pass complete canonical comparison.
+Allocation200 has one byte difference at+68: linked constructor this is ESI,
+native ECX. Native address uses4029BE/4029DB (owner402970/186) and45DFCD/45DFFE
+are real callback-producer leads to recover that convention. Review them before
+adding any graph body; do not fabricate a callback. Publication116/123 and93/118,
+binding205/223 and233/228, and specialized creation188/369 remain frontiers.
+Private evidence and complete current comparisons are under
+`.analysis/scene-vm-factory/`; older sound/menu evidence remains under
+`.analysis/sound-enqueue/` and `.analysis/menu-joystick-display/`.
+
+Animation execution 455630 (provisional 12544-byte inventory extent), VM update/
+removal 461450/325 and companion factories 461720/461840 remain concrete reuse leads.
+The uncredited removal lead calls VM +490 before unlinking, marks related VMs
+and clears the pool occupancy byte without Reset; do not copy TH10's reset-on-
+release policy. Its full boundary/origin/callback ownership still needs review.
+Review actual owners before extending the graph. Original animation data, full
+renderer construction/lifecycle and original-vs-reconstruction runtime closure
+remain open. Do not copy TH11's VM flag/layout or three-input factory contract.
 
 ## Setup state
 

@@ -734,7 +734,8 @@ Its three loops preserve live selection reads and actual terminal-row reuse.
 Later lookups see changed root IDs/renderers. Binding retains the VM file pointer,
 an independently observed TH12 difference from TH11, while resetting UVs and
 matrices. Real-source examples integrate the full menu flow with these owners;
-scene creation, interpreter and raw button polling remain service fixtures.
+scene creation now uses actual maintained owners; interpreter and raw button
+polling remain service fixtures.
 
 ## Shared sound request producers and stop scope
 
@@ -755,3 +756,38 @@ state82, pop48 and sprite binder392 preserve exact complete comparisons.
 The full menu driver now tests actual10/7/9 queue IDs/counts rather than a sound
 fixture. Focused producer examples also cover stale counts, gaps, saturation,
 buffer replacement and the pinned negative-count neighbor write.
+
+## Scene VM creation, pool and publication
+
+Ten owners covering 1924 native bytes now have independent boundary/origin and
+source review; see [SCENE_ANIMATION_FACTORY.md](SCENE_ANIMATION_FACTORY.md).
+TH12's VM allocation/stride is 4B4. The 4096-slot renderer pool checks at most
+two slots: first-free is unchanged, second-free is reset, and two occupied slots
+fall back to heap allocation/reset. Cursor advances again after selection.
+Construction runs twelve timer-member masks before memset and spriteId=-1;
+Reset preserves layer and raw offset bits, installs scales/matrix/color/flags,
+clears ten durations and initializes both node owners.
+
+The two lists each have front/back publication, with tails at +8856BC/+8856C4
+and a shared unsigned ID counter +88ED48 that skips zero. Append preserves any
+old successor and repairs its previous link. Binding resets before setting
+script/file/timer fields, clears C00 rather than TH11's 600, and executes before
+incrementing freshly reloaded renderer +A0. Busy/missing scripts memset the VM.
+Factory 4615A0 has five source inputs: flag 1 uses double coordinate intermediates,
+flag 8 also sets position, flags 2/4 select front/secondary publication. Its document
++130 increment precedes allocation, flags2 bit 0 precedes reset, and the lock flag
+is reloaded after interpreter execution. Invalid binding still publishes an ID.
+
+The integrated menu driver now uses these actual services; only interpreter and
+raw button acquisition remain fixtures. Focused VC9/CRT source examples cover
+all routes, pool wrap/fallback, raw offset preservation, ID wrap, callback renderer
+replacement and real critical sections. Original resources and dual-runtime game
+equivalence remain open. Complete cold comparison outcomes and compiler
+frontiers are recorded in the owner document.
+
+Construction107 and Reset315 pass full canonical comparison. Allocation200 has
+exactly one byte difference: constructor this is ESI in the retained linked
+producer, ECX natively. Constructor-address uses4029BE/4029DB and45DFCD/45DFFE
+are real ABI-recovery leads. Keep the strict rejection; no unused callback or
+callee waiver is introduced. All native absolute operands are independently
+audited rather than inferred solely from PE base-relocation metadata.
