@@ -100,17 +100,20 @@ notification and post-callback current/step reloads, plus related flag operation
 and missing IDs. Fixture allocations do not claim original host/ASCII constructors.
 These checks are distinct from original-game runtime equivalence.
 
-Private target reviews, complete candidate decodings, full Oracle results,
-external/local field inventories and CRT logs are under
-`.analysis/session-host-events/`. The recipes retain full native extents and
+Private target reviews, candidate decodings, Oracle results and CRT logs were
+originally generated under `.analysis/session-host-events/`. The operator later
+requested deleting that historical output; it is no longer retained. The findings
+and reproducible recipes remain in this document, maintained source and Git. The recipes retain full native extents and
 all linked fields; no padding, copied bytes, fake ABI arguments or cropped
 comparison is used.
 
 Final affected replay covers all twelve selected complete owners. The three
 controlled exact lower cleanups retain zero differences; integrated session,
 dispatcher and outer candidates stay1140/1135,138/141 and439/431 with all
-116/16/35 candidate fields bound. Every configured artifact receipt is current,
-with none missing or stale. The real-CRT driver, lightweight CI, generated
+116/16/35 candidate fields bound. Every configured artifact receipt was current
+before cleanup, with none missing or stale. Those generated families and receipts
+were subsequently discarded under the operator's cache policy; rebuild the
+selected owner before a fresh replay. The real-CRT driver, lightweight CI, generated
 progress and staged/working diff checks pass.
 
 ```bash

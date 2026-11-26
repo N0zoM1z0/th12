@@ -10,8 +10,8 @@ were allowed to finish. Read [AGENTS.md](../AGENTS.md) before resuming work.
 - Commit prefix: `gpt-6.1-sol:`. Maintain documentation in English.
 - No REA calls and no sub-agents unless requested. Use repository-local scripts.
 - Use `scripts/repo-python`; canonical target is read-only `resources/th12.exe`.
-- Preserve TH12's Ghidra project/Java configuration, both Wine prefixes, private
-  game/manual inputs and current comparison families. Share immutable tools only.
+- Preserve TH12's Ghidra project, Java configuration, both Wine prefixes and
+  private game/manual inputs. Share immutable tools only.
 - Compiler/Ghidra work stays serialized, nice10, one CPU, bounded Java heap.
 
 [Generated progress](PROGRESS.md) supplies current counts. The ledgers separate
@@ -53,8 +53,9 @@ because register saves differ. No new exact credit is assigned to these owners.
 The dedicated CRT driver uses actual factory, pool, script binding/publication,
 lookup, sprite binding, release, flag-bit and settings/event sources. Only VM
 interpretation and Win32 guards are fixtures. All seven cases, thresholds,
-callback replacement and settings reload checks pass. Current complete evidence
-is `.analysis/session-host-events/`; earlier named checkpoints remain historical.
+callback replacement and settings reload checks passed before cache cleanup.
+The raw `.analysis/session-host-events/` output was subsequently discarded at
+the operator's request; the findings remain here, in the topic document and Git.
 
 ## Session ownership and important controlled contexts
 
@@ -83,8 +84,10 @@ seven, nine or twelve of these services still need bodies.
   references construction/startup, host callbacks and several codegen frontiers
   remain open. The old pending-loader recommendation is superseded.
 
-Integrated session/dispatcher/outer results and all linked-field inventories are
-recorded in the latest `.analysis/session-host-events/final-summary.json`.
+The last verified integrated session/dispatcher/outer candidates were1140/1135,
+138/141 and439/431, with all116/16/35 candidate fields bound. Raw field inventories
+and the former `.analysis/session-host-events/final-summary.json` were discarded;
+cold-build selected recipes to repeat the full comparisons.
 Independent exact ending/worker/title/replay/ASCII/gameplay contexts retain their
 established lower boundaries. Arbitrarily expanding an exact producer previously
 changed ending405 to413 despite unchanged child178; preserve that distinction.
@@ -108,7 +111,8 @@ changed ending405 to413 despite unchanged child178; preserve that distinction.
 Historical source batches and failed hypotheses are in the
 [knowledge base](KNOWLEDGE_BASE.md) and [topic index](README.md). Their recorded
 sizes describe named producer contexts, not universally current whole-program
-results. Current ledgers/recipes and verified artifacts take precedence.
+results. Current ledgers/recipes take precedence. Old `.analysis/` paths in topic notes
+are historical provenance labels; the raw files have been removed.
 
 ## Resume and verify
 
@@ -148,22 +152,28 @@ Frontiers return nonzero: read the complete rejection/mismatch, not only size.
 Select actual affected units and consumer families. Do not replay an entire
 historical cohort merely because functions share a header. Ordinary prose edits
 need diff review, not recompilation; `ci.py --full` is for Oracle infrastructure.
-Never run old private mutating `prepare.py`/ledger generators blindly.
+Historical private experiment/ledger generators were removed. Use maintained
+`scripts/` workflows and explicit unit recipes, not an assumed old scratch file.
 
 ## Verification and storage at handoff
 
-The reconstruction checkpoint's complete affected comparisons, source-test log,
-field inventories and receipt audit are in `.analysis/session-host-events/`.
-Post-cleanup validation and reclaimed-storage measurements are retained in
-`.analysis/handoff-cleanup/`. A current receipt proves artifact/source/tool
-provenance, not exactness for a frontier. The final post-cleanup audit has no
-missing or stale configured units. Target/game/tool identities, lightweight CI,
-generated progress, local documentation links and diff checks pass. No TH12
-compiler, analyzer or verification pipeline remains running at handoff.
+Before deletion, all affected complete comparisons and the real-CRT driver
+passed their documented gates, and every configured artifact receipt was current.
+The operator then explicitly requested removing historical evidence and build
+caches. `build/` and the historical `.analysis/` reports, dumps, experiments,
+private scripts and receipts have been deleted; no backup archive was created.
+Only operational Java/runtime state under `.analysis/factory-runtime/` remains.
+There was no `.build/` directory in this checkout.
 
-Keep every configured COFF object family and linked PE/MAP/PDB/support/receipt
-family together. Only obsolete support objects, unconfigured probes, reproducible
-source-test outputs and rebuildable caches are disposable. See
-[artifact retention](RE_ARTIFACTS.md) for exact retained paths and recovery.
-No private inputs, tool selections, Wine prefixes, Java configuration, analyzer
-project or maintained source are removed. Never use `git clean -fdx`.
+Absent generated artifacts are intentional, including previously accepted unit
+caches. Their source/recipe acceptance records remain in the ledgers; a fresh
+comparison requires a cold build of the selected unit first. Do not rebuild the
+entire historical cohort merely to refill caches, or claim receipts are currently
+verified when their files have been removed.
+
+Post-cleanup validation covers the maintained checkout, progress, target/game/
+tool identities and the absence of active TH12 producers. No compiler/analyzer
+job is left running. Source, tests, probes, recipes, ledgers, private game/manual
+inputs, both Wine prefixes, tool selections, analyzer project and Java
+configuration remain. See [artifact policy](RE_ARTIFACTS.md). Never use
+`git clean -fdx`.

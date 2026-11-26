@@ -4,7 +4,10 @@ Read [agent rules](../AGENTS.md) and [the handoff](RE_HANDOFF.md) first.
 [Progress](PROGRESS.md) is generated from the ledgers. Topic documents retain
 batch evidence and failed hypotheses; their historical codegen results must
 be read with the named producer context. The handoff identifies the latest
-results and storage policy. A source test is separate from original-game
+results and storage policy. Historical raw reports/private scripts under
+`.analysis/` and generated comparison caches under `build/` were intentionally
+removed at the operator's request; paths in topic notes label past experiments.
+Recreate a selected owner from its maintained recipe before comparing it. A source test is separate from original-game
 runtime validation, and diagnostic anchor executables are never run.
 
 ## Start and evidence

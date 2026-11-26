@@ -19,6 +19,12 @@ subsystem evidence and current frontiers. Counts come from the ledgers; older
 batch notes describe their recorded compiler contexts, not a claim that the
 whole game or original-resource runtime has been reconstructed.
 
+Historical `.analysis/` reports and generated `build/` comparison caches were
+intentionally discarded at the operator's request. Findings remain in maintained
+source, recipes, ledgers and documentation. Cold-build a selected unit before
+its next comparison; do not repopulate every historical cache. See
+[artifact policy](docs/RE_ARTIFACTS.md).
+
 ## Target
 
 Supply your own copy at ignored `resources/th12.exe`.

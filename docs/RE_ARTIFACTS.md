@@ -1,80 +1,60 @@
-# Private artifacts
+# Private inputs and disposable artifacts
 
-The user supplied the installation at
-`/path/to/original-th12-installation`.
-It is accessed from WSL through `/path/to/game-installations/`.
-The original installation is left untouched.
+The operator explicitly requested removing historical evidence and rebuildable
+outputs, rather than retaining raw reports or compiled snapshots for their own
+sake. This policy supersedes the earlier conservative handoff retention policy.
 
-- `resources/th12.exe`: read-only Japanese 1.00b canonical target.
-- `game/`: independent original EXE, DAT, BGM and custom configuration tool;
-  runtime-generated scores/settings belong here. No existing save is imported.
-- `resources/private/manuals/`: bundled Japanese/Chinese documentation, private.
-- `resources/private/installation.json`: local transfer provenance.
-- `.tools/`: existing payload selectors, per-game prefixes, runtime owner config.
-- `ghidra-project/`: TH12-only analyzer state.
-- `.analysis/`: logs, query/decompiler output, graph metrics and version database.
-- `build/`: disposable compiler/linker artifacts and current comparison contexts.
+## Preserve
 
-The executable and runtime data hashes are tracked in `config/target.toml` and
-`config/game-files.toml`; their contents are not tracked. Recover inputs with
-`bootstrap-game.py INSTALLATION`, tools with `bootstrap-local-tools.py
---from-repository PATH`, then use `ghidra.py initialize` to rebuild a missing project while preserving
-maintained ledgers. Use `import` only for an unreviewed initial inventory. Existing
-conflicting inputs are preserved and reported rather than overwritten.
+- `resources/th12.exe`: ignored, read-only canonical Japanese1.00b target.
+- `game/`: independent original EXE, DAT, BGM, custom tool and runtime save/settings.
+- `resources/private/`: private manuals and installation provenance.
+- `.tools/`: pinned tool selections, owner configuration and both TH12 Wine prefixes.
+- `ghidra-project/`: TH12's private analyzer project/database.
+- `.analysis/factory-runtime/`: operational Java/runtime state, including Java
+  selection, preferences and configuration; generated log files are disposable.
+- Maintained source, probes, tests, scripts, documentation, ledgers and recipes
+  in Git. These retain useful findings and source/recipe checkpoints.
 
-Keep current targets, tools, prefixes, project and unresolved comparison inputs.
-After retaining useful findings, remove superseded experiments; no duplicate
-archive or per-file deletion ledger is needed. Never force-add ignored binaries,
-data, manuals, toolchains, databases or generated decompiler text.
+The supplied installation is left untouched. Immutable shared tool payloads and
+other games' runtime state must not be changed as part of repository cleanup.
 
-## Handoff retention, 2026-11-26
+## Disposable and now removed
 
-Superseded `build/history/`, unconfigured probe/link-probe outputs, reproducible
-source-test executables and an orphan linked context were removed. The Ghidra
-cache was cleared after the read-only project attestation finished; it can be
-recreated on the next analyzer invocation. No backup archive was added.
+`build/` comparison outputs, PE/MAP/PDB/COFF files, support objects, source-test
+executables and receipts are rebuildable caches. Historical `.analysis/` reports,
+decompiler dumps, disassemblies, private experiment scripts, frozen summaries,
+audits and copied version databases were removed. The former
+`.analysis/handoff-cleanup/` evidence was also discarded. No backup archive or
+per-file deletion ledger is retained. No `.build/` directory existed here.
 
-Kept: every configured normal-COFF object family, linked PE/MAP/PDB family and
-receipt; `.analysis/` text reports, field inventories and frozen comparison
-summaries; source/recipe history in Git; private target/game/manual inputs;
-tool payload selections; both TH12 Wine prefixes; and `ghidra-project/`.
-Former compiled-snapshot paths in Git history are historical, not guaranteed
-files in this checkout. Topic notes have been corrected accordingly.
+A generated comparison family may be deleted completely, together with its
+receipt. If a family is retained, all required members and its receipt must
+stay together. Never refresh a receipt by hand to hide stale or missing inputs.
+Accepted-source ledger entries record previous verified comparisons; deleting
+the cache does not create a new result or remove that historical acceptance.
+The checkout no longer claims that all compiled families are present/current.
 
-Recreate a selected compiler family with `build-match-unit.py --unit NAME`.
-Run a corresponding `test-*.py` source driver to recreate its test binary.
-Use `ghidra.py check` to attest an existing project; do not re-import inventory
-to recover a missing cache. The earlier audit remains under `.analysis/handoff/`. The latest receipt audit,
-cleanup measurements and document-link check are under `.analysis/handoff-cleanup/`.
+Topic documents retain their named historical results and paths as context.
+Those paths are not promises that raw output files still exist. Preserve useful
+knowledge in maintained prose and source recipes rather than recreating raw
+archives. Do not rebuild the whole historical cohort merely to refill caches.
 
-Keep a current receipt with all of its required artifacts and source inputs.
-Do not delete members of an active/current family individually or refresh a
-receipt to hide stale inputs. Do not run `git clean -fdx`; it would also remove
-private game files, prefixes and analysis state.
+## Recreate only what is needed
 
-## Latest handoff cleanup
+```bash
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/verify-toolchain.py --check
+scripts/repo-python scripts/build-match-unit.py --unit destroy-session-list-owner
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-list-owner
+```
 
-The host-event reconstruction was completed and committed before final cleanup.
-Its cold comparisons and passing real-CRT log stay in `.analysis/session-host-events/`.
-The current handoff replaces the former long chronological status list; historical
-experiments and failed hypotheses remain in topic documents, the knowledge base
-and Git. Setup/resume instructions now use `ghidra.py initialize` to create a
-missing project without rewriting reviewed ledgers.
-
-Removed: support objects absent from their current verified receipt, reproducible
-`build/tests/` outputs, the unconfigured bootstrap object, old unconfigured COFF
-scratch under `.analysis/`, three superseded ledger generators and rebuildable
-Python/Ghidra cache/temp files. Nonempty source-test logs were retained before
-removing their build directories. No backup archive was created.
-
-Preserved: every configured family member and receipt, all maintained source/
-recipes and compact findings, canonical target, game/save data, private manuals,
-shared tool selections, both TH12 Wine prefixes, analyzer database and Java
-configuration/data/home. The Wine prefixes and configured comparison families
-account for most remaining storage and are not disposable cleanup candidates.
-
-Measurements are in `.analysis/handoff-cleanup/storage.json`; the post-cleanup
-all-unit provenance audit is `.analysis/handoff-cleanup/artifact-audit.json`.
-A missing test executable is expected: rerun its tracked `test-*.py` driver.
-Rebuild only a selected stale/missing comparison producer with an explicit
-`build-match-unit.py --unit NAME`, and never refresh its receipt by hand.
+Inspect the unit recipe and use explicit selectors for actual affected owners.
+A corresponding tracked `test-*.py` driver recreates its source-test executable.
+Use `ghidra.py check` on the existing project, or `ghidra.py initialize` to
+recover a missing project without replacing maintained ledgers. `import` and
+inventory export are for unreviewed bootstrap inventories, not cache recovery.
+Private inputs can be restored with `bootstrap-game.py INSTALLATION`; immutable
+tool selections with `bootstrap-local-tools.py --from-repository PATH`.
+Never use `git clean -fdx`, which would also remove irreplaceable private inputs
+and per-game state.

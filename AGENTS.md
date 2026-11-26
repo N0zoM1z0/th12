@@ -79,13 +79,20 @@ in `docs/RE_HANDOFF.md`. Generate progress from the ledgers with `progress.py`.
 Do not duplicate counts manually or bind prose hashes to executable acceptance.
 
 Keep scratch under `.analysis/`, outputs under `build/`, tools under `.tools/`,
-and the private project under `ghidra-project/`. Preserve current comparison
-inputs; discard superseded experiments after recording their useful findings.
-The handoff cleanup pruned old `build/history/` snapshots, disposable probes,
-test binaries and analyzer caches. Use Git for source/recipe checkpoints and
-retain compact findings instead of accumulating whole producer-directory
-copies. Keep configured current artifact families and receipts together; see
-[artifact retention](docs/RE_ARTIFACTS.md). Do not run `git clean -fdx`: ignored
-paths include irreplaceable local game inputs and per-game state.
+and the private project under `ghidra-project/`. The operator explicitly requested
+removing historical evidence and rebuildable caches, including successful and
+failed comparison outputs. Preserve findings in maintained documentation and
+source/recipe checkpoints in Git; old raw reports, private experiment scripts,
+PE/MAP/PDB/COFF outputs and receipts need not remain on disk.
+
+Generated comparison families may be deleted as complete families, including
+their receipts. If retaining a family, keep all required members together.
+Missing caches after cleanup are intentional: cold-build the selected `--unit`
+before its next comparison. Do not rebuild the historical cohort merely to
+repopulate caches, refresh receipts without a producer run, or treat absent
+outputs as removal of a historical accepted-source ledger entry. Preserve the
+operational Java configuration under `.analysis/factory-runtime/`, both Wine
+prefixes, the analyzer project and private inputs. See
+[artifact retention](docs/RE_ARTIFACTS.md). Never use `git clean -fdx`.
 Never commit game binaries/data, toolchains, private manuals, databases,
 decompiler output, credentials or private endpoints. Never push unless asked.

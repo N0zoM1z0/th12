@@ -7,6 +7,17 @@ Current ledgers and recent complete reports govern exactness. Superseded
 compiled histories were pruned for handoff; see
 [artifact retention](RE_ARTIFACTS.md).
 
+## Raw-artifact cleanup policy
+
+The operator requested discarding historical evidence and rebuildable comparison
+caches after the handoff. Old `.analysis/` paths below describe past experiments;
+their reports, scripts, dumps and frozen summaries are no longer retained.
+`build/` outputs and receipts were also removed as whole generated caches.
+Findings remain in maintained source, recipes, ledgers, these notes and Git.
+Cold-build a selected unit before a fresh comparison; do not refill every old
+producer merely because its cache is absent. Private inputs, tools, Wine
+prefixes, the analyzer project and operational Java configuration are preserved.
+
 ## Original 1.00b identity
 
 The supplied Japanese `th12.exe` is 737,280 bytes, SHA-256
@@ -1752,3 +1763,16 @@ Cleanup retains every configured family/receipt, all private inputs, both Wine
 prefixes, the analyzer database and Java configuration. Superseded support
 objects, unconfigured scratch/test outputs and rebuildable caches were removed.
 Current audit and storage evidence live under `.analysis/handoff-cleanup/`.
+
+## Operator-requested removal of historical evidence
+
+The earlier conservative cleanup retained every configured comparison family
+and compact raw reports. The operator subsequently clarified that historical
+evidence was unnecessary. All generated `build/` comparison caches, including
+receipts, and historical `.analysis/` reports/experiments were then removed.
+Only operational state under `.analysis/factory-runtime/` remains. The earlier
+`.analysis/handoff-cleanup/` audit and storage files were discarded as well;
+there is no secondary archive. The prior acceptance events remain recorded in
+source/recipes and ledgers, while fresh validation requires rebuilding a
+selected owner. This policy supersedes earlier statements that raw evidence or
+current compiled families must always be retained.
