@@ -312,7 +312,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041D0B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041D150,unknown,SessionHostLifetime,indeterminate,unknown,th12-session-host-lifetimes-origin-2026-11-26
 0x0041D250,unknown,SessionHostLifetime,indeterminate,unknown,th12-session-host-lifetimes-origin-2026-11-26
-0x0041D3B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041D3B0,unknown,SessionHostState,indeterminate,unknown,th12-session-host-state-origin-2026-11-26
 0x0041D560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041D9C0,unknown,SessionHostLifetime,indeterminate,unknown,th12-session-host-lifetimes-origin-2026-11-26
 0x0041DBC0,unknown,SessionRetention,indeterminate,unknown,th12-session-child-lifetimes-origin-2026-11-26
@@ -337,7 +337,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004217E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00421820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00421880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00421980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00421980,unknown,SessionHostState,indeterminate,unknown,th12-session-host-state-origin-2026-11-26
 0x004219E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00421A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00421A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

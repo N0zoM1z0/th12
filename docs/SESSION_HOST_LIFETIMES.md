@@ -162,3 +162,7 @@ cache4CE8A0 into data6D34 when nonnull, otherwise copies the path selected by
 `LoadResourceFile`. Acquisition/load failure uses the same error. Success resets
 timer6CC0 to frame-1, sets6D38/6D40 to-1 and copies4B0C44 to6CDC. This is a
 concrete next source owner, not additional source or exact credit in this batch.
+
+The subsequent [state-loading checkpoint](SESSION_HOST_STATE.md) now provides
+that complete loader and its observed trace. The original compiler context
+and remaining references/startup/lower services are still open.

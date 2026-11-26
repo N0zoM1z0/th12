@@ -312,7 +312,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041D0B0,0x0041D14D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0041D150,0x0041D241,reviewed,high,th12-session-host-lifetimes-boundary-2026-11-26,"Complete 242-byte owner; 61 decoded instructions reachable; returned extent, CC neighbors and interior entries reviewed. docs/SESSION_HOST_LIFETIMES.md."
 0x0041D250,0x0041D3A2,reviewed,high,th12-session-host-lifetimes-boundary-2026-11-26,"Complete 339-byte owner; 112 decoded instructions reachable; returned extent, CC neighbors and interior entries reviewed. docs/SESSION_HOST_LIFETIMES.md."
-0x0041D3B0,0x0041D4FD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x0041D3B0,0x0041D4FD,reviewed,high,th12-session-host-state-boundary-2026-11-26,"Complete 334-byte owner; 93 reachable instructions and one three-byte unreachable LEA alignment instruction; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_HOST_STATE.md."
 0x0041D560,0x0041D9B3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x0041D9C0,0x0041DB93,reviewed,high,th12-session-host-lifetimes-boundary-2026-11-26,"Complete 468-byte owner; 128 decoded instructions reachable; returned extent, CC neighbors and interior entries reviewed. docs/SESSION_HOST_LIFETIMES.md."
 0x0041DBC0,0x0041DC40,reviewed,high,th12-session-child-lifetimes-boundary-2026-11-26,Complete 129-byte owner; all 41 decoded instructions reachable; returns/CC neighbors and zero external interior entries reviewed. docs/SESSION_CHILD_LIFETIMES.md.
@@ -337,7 +337,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004217E0,0x004217FD,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00421820,0x0042182F,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00421880,0x004218A4,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00421980,0x00421980,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00421980,0x00421980,reviewed,high,th12-session-host-state-boundary-2026-11-26,Complete one-byte RET owner; CC neighbors and zero external interior entries reviewed. docs/SESSION_HOST_STATE.md.
 0x004219E0,0x00421A0C,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00421A10,0x00421A30,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00421A60,0x00421B3A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

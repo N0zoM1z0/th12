@@ -1564,3 +1564,22 @@ precleanup468, destructor775/742 and references417/415 remain unaccepted.
 The /EHsc references candidate removes extra /EHs member-state stores but does
 not close its slot-address frontier. Source/runtime fixtures, native codegen,
 nominal provenance and product closure remain separate claims.
+
+## Host state loading and cache consumption
+
+See [host state loading](SESSION_HOST_STATE.md). Complete loader41D3B0/334
+acquires slot27 using table4B452C entry12, then consumes cache4CE8A0 or selects
+the path at `6 + 2*[4B0C90] + [4B0C94]`. Table/index reads after acquisition
+remain fresh. The cache path copies data to host6D34, calls the observed RET-only
+trace421980 with format/path and clears the cache. The load path clears shared
+workspace4D4F38, concatenates the selected filename and calls LoadResourceFile
+with null size output/archive mode0. Its result overwrites data6D34. Failure
+keeps the acquired file and does not perform the success-state reset.
+
+Success resets timer6CC0 to frame-1, writes-1 to6D38/6D40 and snapshots score
+4B0C44 at6CDC. A cache published during loading survives because the cache branch
+was already selected. The source uses existing allocation/lifetime views and
+an independent field projection; it adds no invented constructor or resource
+cleanup. Original table/selection identities and whole native product linkage
+remain open. The real-CRT driver uses bounded acquisition/load/log fixtures and
+actual loader/trace; these examples are separate from original-game equivalence.

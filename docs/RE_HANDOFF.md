@@ -37,6 +37,25 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Host state loading](SESSION_HOST_STATE.md): complete loader41D3B0/334 now
+  has source, including slot27 acquisition, cache4CE8A0 consumption, shared
+  filename workspace and actual resource-loader binding. Both failure paths
+  retain native partial state; success resets timer6CC0, indices6D38/6D40 and
+  snapshots score4B0C44 at6CDC. Trace421980 is an observed single RET with a
+  variadic format/path caller. The source driver checks late table/index/score
+  reads, cache publication during loading, failures and both timer states.
+  Current evidence is `.analysis/session-host-state/`. Larger earlier exact
+  contexts keep their controlled lower boundaries; original TU/profile and
+  whole native product closure remain open.
+  With actual startup/acquisition/resource/log bodies, the full primary loader
+  is333/334 with all21 candidate fields source-bound and no exact credit.
+  EAX acquisition/EDI log receivers differ from native ECX; register preservation,
+  index and timer/score scheduling remain open. Independent trace1 is exact in
+  normal COFF with zero relocations and full zero-difference replay. The final
+  source driver passes with real VC9 i386 CRT.
+  Lightweight CI and diff checks pass; every configured artifact receipt is
+  current, with none missing or stale. Current comparison families and compact
+  findings are retained; superseded support/CRT outputs were pruned.
 - [Session host/references lifetimes](SESSION_HOST_LIFETIMES.md): actual host
   destructor41DC50 and references436270 replace two more session boundaries.
   Host construction242, startup339, precleanup468, factory150 and both global
@@ -408,6 +427,11 @@ scripts/repo-python scripts/compare-linked-function.py --unit release-session-ho
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-references
 scripts/repo-python scripts/compare-linked-function.py --unit release-session-references
 scripts/repo-python scripts/test-session-host-lifetimes.py
+# Complete loader remains nonexact; independent one-byte trace is exact.
+scripts/repo-python scripts/build-match-unit.py --unit load-session-host-state --unit trace-session-host-state
+scripts/repo-python scripts/compare-linked-function.py --unit load-session-host-state
+scripts/repo-python scripts/compare-coff-function.py --unit trace-session-host-state
+scripts/repo-python scripts/test-session-host-state.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -434,7 +458,8 @@ without recompiling their producers.
    remaining named cells in the focused session document. Host precleanup468,
    destructor742 and references415 now have complete source; resolve their
    register/slot/EH frontiers from genuine TU/caller evidence. Loader41D3B0/334
-   and the original references constructor/startup remain open. Callbacks40E040/40E050
+   now has complete source; its genuine compiler context and the original
+   references constructor/startup remain open. Callbacks40E040/40E050
    and432700/432710 are genuine fastcall entries with unreconstructed bodies. All five top-level
    dispatcher owners now have source. Gameplay startup238 and recording save639 remain lower boundaries;
    preserve recording output and ignored failure status when reconstructing them. Its ECX save/restore also remains open. Replay destruction has
