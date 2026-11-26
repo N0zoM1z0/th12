@@ -3,6 +3,7 @@
 #include "SessionHostLifetime.hpp"
 #include "SessionReferencesLifetime.hpp"
 #include "SessionActorFilesLifetime.hpp"
+#include "SessionRetainedPoolLifetime.hpp"
 #include "MainRuntime.hpp"
 #include "SoundQueue.hpp"
 #include <new>
@@ -102,7 +103,11 @@ void __stdcall DestroyRuntimeSession(SecondaryDialogueSessionView *self)
             operator delete(files);
         }
         SessionRetainedPoolPrefixView *pool = g_SessionRetainedPool;
-        if (pool) { DestroySessionRetainedPool(pool); operator delete(pool); }
+        if (pool)
+        {
+            reinterpret_cast<SessionRetainedPoolStorageView *>(pool)->~SessionRetainedPoolStorageView();
+            operator delete(pool);
+        }
         owner = g_SessionOwner44f4;
         if (owner) { DestroySessionOwner44f4(owner); operator delete(owner); }
         owner = g_SessionOwner4524;

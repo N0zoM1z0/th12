@@ -1610,4 +1610,34 @@ closure remain separate.
 The bounded retained-pool follow-up425A00/270 proves2664 records at14 of stride
 9D8: their666FC0-byte product equals the existing retention clear. Child cleanup
 425900/63 frees92C then478, consistent with VMs4B4/0; the parent clears4B44F0
-before reverse array destruction. These remain unsourced next-owner findings.
+before reverse array destruction. These were unsourced leads at that checkpoint;
+the following section records their subsequent implementation.
+
+## Retained pool and VM constructor address use
+
+The subsequent [retained-pool reconstruction](SESSION_RETAINED_POOL.md) now
+sources those owners. Records have two actual VMs at0/4B4, timers988/99C and
+stride9D8; all2664 records fit exactly in the666FC0 retention clear. Parent
+construction clears666FE4h, sets flag2 and publishes4B44F0. Startup registers
+update22/draw27. Destruction clears the global before reverse record order and
+secondary/primary VM cleanup. Inline parent construction keeps factory198 and
+the independent constructor57, both with full zero-difference comparison.
+
+All seven complete owners now match in their documented cold contexts, totaling
+845 bytes/all53 fields. The first record-constructor context emitted44/40 because
+VM construction selected ESI instead of native ECX. Actual host VM arrays take
+that constructor's address for vector construction. Retaining both actual
+factories in a controlled diagnostic preserves ECX and recovers full40/40,
+without changing source declarations or constructor body. This is caller/TU
+evidence, not a recovered original combined entry point or native-product proof.
+The old44-byte context remains a nonaccepted diagnostic.
+
+The same genuine host address use also recovers actor-file recordCtor4094B0
+from61/59 to full59/59 with its sole call field, without source or declaration
+changes. Actor-file startup remains253/248 in that context; its private
+acquisition/log frontier is not resolved by this VM-specific finding.
+
+The real-CRT driver checks dirty record construction, timer offsets and all5328
+reverse generated-buffer frees with late pointer/global publication. Actual
+session tests now use the pool body and complete allocation for retention;
+fixtures and original-game equivalence remain separate.

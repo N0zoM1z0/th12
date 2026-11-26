@@ -14,6 +14,7 @@
 #include "SessionHostLifetime.hpp"
 #include "SessionReferencesLifetime.hpp"
 #include "SessionActorFilesLifetime.hpp"
+#include "SessionRetainedPoolLifetime.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
@@ -74,6 +75,10 @@ SessionHostStorageView *releasedHost;
 SessionActorFilesStorageView *releasedActorFiles;
 void *actorGeneratedData;
 bool actorFilesFreed,actorDataFreed;
+SessionRetainedPoolStorageView *releasedPool;
+void *poolPrimaryData,*poolSecondaryData;
+int poolFreeCount;
+bool poolFreed;
 void *watchedData, *afterFreeData;
 bool watchedFreed, replacementDocumentFreed;
 struct FakeTexture { void **vtable; } texture;
@@ -121,6 +126,7 @@ void Reset(int which)
     initialOwner=replacementOwner=0; initialFreed=false;
     releasedHost=0; releasedReplay=lateOwnedReplay=0; observedReplayOwner=0; lateReplayFreed=false; releasedAnimations=0; watchedData=afterFreeData=0;
     releasedActorFiles=0;actorGeneratedData=0;actorFilesFreed=actorDataFreed=false;
+    releasedPool=0;poolPrimaryData=poolSecondaryData=0;poolFreeCount=0;poolFreed=false;
     watchedFreed=replacementDocumentFreed=false;
     originalDocument=replacementDocument=lateDocument=0;
     memset(&FixtureRuntimeStorage,0,sizeof(FixtureRuntimeStorage));
@@ -169,6 +175,9 @@ void __cdecl operator delete(void *pointer)
         g_SessionOwner4510=replacementOwner; releasedHost=new SessionHostStorageView;
         releasedActorFiles=new SessionActorFilesStorageView;
         actorGeneratedData=releasedActorFiles->records[2000].vm.generatedVertices=malloc(4);
+        releasedPool=new SessionRetainedPoolStorageView;
+        poolPrimaryData=releasedPool->records[2663].primaryVm.generatedVertices=malloc(4);
+        poolSecondaryData=releasedPool->records[2663].secondaryVm.generatedVertices=malloc(4);
     }
     if (pointer && pointer==lateOwnedReplay)
     { assert(g_SessionOwner4510==replacementOwner); lateReplayFreed=true; }
@@ -185,6 +194,12 @@ void __cdecl operator delete(void *pointer)
         assert(actorDataFreed && !g_SecondaryActorFiles);
         for(int i=0;i<2001;++i)assert(!releasedActorFiles->records[i].vm.generatedVertices);
         actorFilesFreed=true;
+    }
+    if(pointer && pointer==releasedPool)
+    {
+        assert(poolFreeCount==2 && !g_SessionRetainedPool);
+        assert(!releasedPool->records[2663].primaryVm.generatedVertices && !releasedPool->records[2663].secondaryVm.generatedVertices);
+        poolFreed=true;
     }
     if (pointer && pointer==replacementDocument) replacementDocumentFreed=true;
     free(pointer);
@@ -206,7 +221,6 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *queue,int command,int 
 }
 // The following owner/service bodies are deliberately bounded fixtures. Their
 // private native calling conventions are not asserted by this CRT executable.
-void __stdcall DestroySessionRetainedPool(SessionRetainedPoolPrefixView *) { assert(false); }
 void DestroySessionOwner44f4(void *) { assert(false); }
 void __stdcall DestroySessionOwner4524(void *) { assert(false); }
 void DestroySessionOwner4534(void *) { assert(false); }
@@ -219,12 +233,18 @@ int __fastcall SessionHostDrawCallback(void *) { assert(false); return 0; }
 int __fastcall SessionHostOverlayCallback(void *) { assert(false); return 0; }
 int __fastcall SessionActorFilesUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall SessionActorFilesDrawCallback(void *) { assert(false); return 0; }
+int __fastcall SessionRetainedPoolUpdateCallback(void *) { assert(false); return 0; }
+int __fastcall SessionRetainedPoolDrawCallback(void *) { assert(false); return 0; }
 int __fastcall SessionDistortionUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall SessionDistortionDrawCallback(void *) { assert(false); return 0; }
 int __fastcall SessionReplayOwnerUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall SessionReplayOwnerDrawCallback(void *) { assert(false); return 0; }
 extern "C" void __cdecl FixtureFree(void *pointer)
 {
+    if(pointer && pointer==poolSecondaryData)
+    { assert(selectedCase==1 && !g_SessionRetainedPool && poolFreeCount==0);++poolFreeCount; }
+    if(pointer && pointer==poolPrimaryData)
+    { assert(selectedCase==1 && !g_SessionRetainedPool && poolFreeCount==1);++poolFreeCount; }
     if(pointer && pointer==actorGeneratedData)
     { assert(selectedCase==1 && !g_SecondaryActorFiles);actorDataFreed=true; }
     if (pointer && pointer==watchedData)
@@ -276,6 +296,7 @@ int main()
     DestroyRuntimeSession(&session); Finish();
     assert(initialFreed && !g_SessionOwner4510 && cleanupCalls==1 && !g_StageDistortionGate);
     assert(actorFilesFreed && actorDataFreed && !g_SecondaryActorFiles);
+    assert(poolFreed && poolFreeCount==2 && !g_SessionRetainedPool);
     assert(!manager.updateHead.link.next && manager.drawHead.link.next==&draw.link);
     assert(!lateManager.drawHead.link.next && enters==2 && leaves==2 && !g_MainRuntime.criticalDepth[0]);
     assert(enqueued==1 && opcode==4 && stopped==1 && statusCalls==1 && !FixtureRuntimeStorage.clearColor);
@@ -305,7 +326,8 @@ int main()
     g_SessionOwner4510=&retainedTask; g_SecondaryActorFiles=reinterpret_cast<SecondaryHostFilesView *>(&retainedFiles);
     replay=new ReplaySessionView; g_ReplaySession=replay;
     replay->updateChain=&retainedChains[4]; replay->auxiliaryChain=&retainedChains[5]; replay->drawChain=&retainedChains[6];
-    g_SessionRetainedPool=new SessionRetainedPoolPrefixView;
+    SessionRetainedPoolStorageView *retainedPoolStorage=new SessionRetainedPoolStorageView;
+    g_SessionRetainedPool=reinterpret_cast<SessionRetainedPoolPrefixView *>(retainedPoolStorage);
     memset(g_SessionRetainedPool,0x7b,sizeof(*g_SessionRetainedPool));
     StageSceneStorageView *primary=new StageSceneStorageView;
     g_StagePrimary=reinterpret_cast<StageResourceView *>(primary);
@@ -322,7 +344,8 @@ int main()
     assert(g_SessionRetainedPool->unknown666fdc==0x7b7b7b7b && !g_SessionRetainedPool->count && !g_SessionRetainedPool->cursor);
     assert(FixtureRuntimeStorage.clearColor==0xff000000);
     replay->updateChain=replay->auxiliaryChain=replay->drawChain=0; delete replay;
-    delete g_SessionRetainedPool; delete primary; free(ascii);
+    retainedPoolStorage->updateChain=retainedPoolStorage->drawChain=0;
+    delete retainedPoolStorage; delete primary; free(ascii);
 
     // A differing next stage in mode 14 updates the actual settings projection.
     Reset(4); FixtureRuntimeStorage.mode=14; g_SessionSettings.continueCount=8;

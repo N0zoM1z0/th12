@@ -9,7 +9,7 @@ unknown. Boundaries and origin are reviewed separately from exact codegen.
 | Complete owner | Native bytes | Candidate bytes | Native fields | Result |
 | --- | ---: | ---: | ---: | --- |
 | Parent constructor `409470` | 54 | 54 | 5 | Exact |
-| Record constructor `4094B0` | 59 | 61 | 1 | Complete-size rejection |
+| Record constructor `4094B0` | 59 | 59 | 1 | Exact in subsequent host context |
 | Record destructor `4094F0` | 34 | 34 | 1 | Exact |
 | Startup `409530` | 248 | 253 | 11 | Complete-size rejection |
 | Reset `409630` | 62 | 62 | 4 | Exact |
@@ -17,12 +17,15 @@ unknown. Boundaries and origin are reviewed separately from exact codegen.
 | Factory `4097F0` | 199 | 152 | 11 | Complete-size rejection |
 | Global release `4098E0` | 28 | 28 | 3 | Exact |
 
-Five target-bound cold primary PE/MAP/PDB owners match completely, with465 bytes
-and all39 linked fields. The record constructor retains a private VM-constructor
-receiver difference (ESI versus native ECX), adding register preservation.
-Startup retains private acquisition/log ABI differences. The factory calls its
+The original producer has five target-bound cold primary PE/MAP/PDB owners
+matching completely, with465 bytes and all39 linked fields. The subsequent
+[retained-pool VM-context work](SESSION_RETAINED_POOL.md) recovers the complete
+59-byte record constructor and its call field using actual host construction's
+VM address use. The old61-byte context retains the private ESI/ECX difference
+and receives no exact credit. Startup retains private acquisition/log ABI
+differences, including253/248 in the new context. The factory calls its
 separately emitted54-byte constructor where native inlines that construction;
-its current candidate has seven fields. These owners receive no exact credit.
+its current candidate has seven fields. Startup and factory receive no exact credit.
 
 Each record contains an actual VM at `8`, two timers at `4E4/4F8`, thirteen
 timer partitions at `700` with stride `34`, and a timer at `9D8`.

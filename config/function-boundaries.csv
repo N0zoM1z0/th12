@@ -373,12 +373,13 @@ address,span_end,state,confidence,evidence_id,notes
 0x00424B50,0x00424BC3,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00424CC0,0x00425665,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00425790,0x00425819,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x004258D0,0x004258F7,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00425900,0x0042593E,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00425940,0x004259FC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00425A00,0x00425B0D,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00425B10,0x00425BD5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
-0x00425C00,0x00425C1B,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
+0x00425890,0x004258C8,reviewed,high,th12-session-retained-pool-boundary-2026-11-26,"Explicit constructor absent from initial inventory. Complete 57-byte owner; all 16 instructions reachable; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_RETAINED_POOL.md."
+0x004258D0,0x004258F7,reviewed,high,th12-session-retained-pool-boundary-2026-11-26,"Complete 40-byte owner; all 11 instructions reachable; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_RETAINED_POOL.md."
+0x00425900,0x0042593E,reviewed,high,th12-session-retained-pool-boundary-2026-11-26,"Complete 63-byte owner; all 18 instructions reachable; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_RETAINED_POOL.md."
+0x00425940,0x004259FC,reviewed,high,th12-session-retained-pool-boundary-2026-11-26,"Complete 189-byte owner; all 66 instructions reachable; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_RETAINED_POOL.md."
+0x00425A00,0x00425B0D,reviewed,high,th12-session-retained-pool-boundary-2026-11-26,"Complete 270-byte owner; all 67 instructions reachable; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_RETAINED_POOL.md."
+0x00425B10,0x00425BD5,reviewed,high,th12-session-retained-pool-boundary-2026-11-26,"Complete 198-byte owner; all 61 instructions reachable; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_RETAINED_POOL.md."
+0x00425C00,0x00425C1B,reviewed,high,th12-session-retained-pool-boundary-2026-11-26,"Complete 28-byte owner; all 11 instructions reachable; returned extent, CC neighbors and zero external interior entries reviewed. docs/SESSION_RETAINED_POOL.md."
 0x00425C20,0x00426F7A,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x00426FF0,0x004270AC,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.
 0x004270B0,0x004271B5,provisional,low,ghidra-12.1.3-initial-inventory,Auto-analysis min/max span; complete body and neighboring boundaries require review.

@@ -15,6 +15,12 @@ startup/reset/factory/release sources. The session calls that real C++ destructo
 and frees its captured allocation. The remaining lower-boundary table is
 historical for this entry as well as the other later checkpoints.
 
+The subsequent [retained-pool checkpoint](SESSION_RETAINED_POOL.md) also replaces
+425A00 with an actual paired-VM record array and typed destructor. The retention
+branch keeps its exact raw clear; the current source driver exercises both
+deletion and retention with complete pool allocations. Five lower cleanup
+services remain open beyond these later checkpoints.
+
 The later [child-lifetime reconstruction](SESSION_CHILD_LIFETIMES.md) implements
 distortion cleanup, the25-replay owner and retention preparation. Their earlier
 boundary table below is historical for those three entries; nine other service

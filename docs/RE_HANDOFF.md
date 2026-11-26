@@ -37,6 +37,31 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Retained-pool lifetime](SESSION_RETAINED_POOL.md): actual cleanup425A00
+  replaces another lower session boundary, with complete record/parent
+  construction, startup, factory and global release. All seven complete owners
+  match with845 bytes/all53 fields. The missed constructor425890/57 is recovered
+  through explicit read-only span review. Allocation666FE4h,2664 records of9D8
+  and paired VMs0/4B4 agree exactly with retention's666FC0-byte clear. Timers
+  are988/99C; startup is update22/draw27. The parent clears4B44F0 before reverse
+  records and secondary/primary VM frees. Parent construction is inline in its
+  native factory. RecordCtor first44/40 now matches40/40 in a separate actual
+  host/VM-address-use context; its body/declarations are unchanged. Preserve
+  both that accepted context and the old nonaccepted one. Both real-CRT drivers
+  pass, including all5328 buffer frees and retention on a complete pool owner.
+  Evidence is `.analysis/session-retained-pool/`. Five lower cleanup services,
+  callback bodies, original nominal/TU identity and native product closure
+  remain open.
+  Applying the same genuine host address use also closes actor-file recordCtor
+  4094B0/59 with its one field, without changing its source. Its old61-byte
+  producer remains a nonaccepted diagnostic. Actor-file startup stays253/248
+  in the new context; the bounded experiment does not resolve that frontier.
+  Actual session/dispatcher/outer cold owners stay1139/1135,138/141 and439/431
+  with all116/16/35 candidate fields source-bound and no exact credit. Existing
+  continue26 and sound-stop77 retain zero differences; overlay remains83/88.
+  Both CRT drivers, lightweight CI, generated progress and diff checks pass.
+  Every configured receipt is current, none missing or stale. Current families
+  and compact findings are preserved; reproducible test executables are pruned.
 - [Session actor-file ownership](SESSION_ACTOR_FILES.md): actual cleanup4096D0
   replaces another lower session boundary, with construction/startup/reset/
   factory/global release and real2001-record member lifetimes. Factory proves
@@ -469,6 +494,21 @@ scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-ac
 scripts/repo-python scripts/compare-linked-function.py --unit create-session-actor-files
 scripts/repo-python scripts/compare-linked-function.py --unit release-session-actor-files
 scripts/repo-python scripts/test-session-actor-files.py
+# Seven exact retained-pool owners; the accepted record constructor uses host context.
+scripts/repo-python scripts/build-match-unit.py --unit destroy-session-retained-pool --unit destroy-session-retained-pool-record --unit construct-session-retained-pool-record-host-context
+scripts/repo-python scripts/compare-linked-function.py --unit construct-session-retained-pool
+scripts/repo-python scripts/compare-linked-function.py --unit construct-session-retained-pool-record-host-context
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-retained-pool-record
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-retained-pool
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-retained-pool
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-retained-pool
+scripts/repo-python scripts/compare-linked-function.py --unit release-session-retained-pool
+scripts/repo-python scripts/test-session-retained-pool.py
+# Earlier actor-file record construction also closes in genuine host context.
+scripts/repo-python scripts/build-match-unit.py --unit construct-session-actor-file-record-host-context
+scripts/repo-python scripts/compare-linked-function.py --unit construct-session-actor-file-record-host-context
+# This startup variant stays nonexact253/248.
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-actor-files-host-context
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -490,8 +530,9 @@ without recompiling their producers.
    exact-owner contexts. Session currently1139/1135; distortion215 and eight-ID
    child101 retain full codegen frontiers. The replay owner216 is exact in its
    controlled context but becomes stack-passed in the larger session graph.
-   Reconstruct the remaining six lower services, including retained pool425A00/270 and the
-   remaining named cells in the focused session document. Host precleanup468,
+   Reconstruct the remaining five lower services:4280D0/231,43DC30/273,
+   44A120/267,40FA30/193 and406930/482. Pool425A00 and its paired-VM records
+   now have complete exact sources in documented contexts. Host precleanup468,
    destructor742 and references415 now have complete source; resolve their
    register/slot/EH frontiers from genuine TU/caller evidence. Loader41D3B0/334
    now has complete source; its genuine compiler context and the original
