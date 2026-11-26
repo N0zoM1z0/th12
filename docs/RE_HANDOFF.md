@@ -490,21 +490,46 @@ lifecycle driver no longer supplies Stage service stubs. Both owned-source
 VC9/CRT checks pass. Source semantics, byte comparison and original-game runtime
 validation remain separate.
 
-Next concrete reuse leads are the Stage callback targets: update 403020/1742,
-draw 4036F0/1133 and overlay 403B60/854. TH11 StageUpdate.cpp/StageDrawing.cpp
-provide structural references, while TH12 offsets, data ownership and native
-calling protocols still require independent review. Renderer construction
+Stage primary/overlay drawing, perspective camera application, runtime camera
+selection, animation-layer traversal and timer offset now have independently
+reviewed source; see [STAGE_DRAWING.md](STAGE_DRAWING.md). All six native owners
+have complete CFG/field review. Stage construction storage remains unchanged;
+independent projections name Stage presentation, camera fields, runtime camera
+selection/fog and renderer tint. The shared callback header only changes its
+status comment, and all eight affected historical units have current cold
+comparisons with prior exact results preserved.
+
+Overlay drawing is complete 854-byte exact. Primary drawing remains 1132/1133;
+camera selection is 70/62; perspective is 361/361 with fifteen x87 operand-order
+differences. Layer traversal is 125/126 and timer offset 106/96. Keep all full
+size, field and operand-order guards. TH11's natural temporary-vector/copy
+CameraCross restores the perspective extent, while no arithmetic-order waiver
+or padding is used.
+
+TH12 overlay uses animation layers 26/27, consumes primary tint alpha and
+requests transition `(3,30,0,0,0)`. The first embedded VM's sprite gates the whole
+eight-VM pass. Layer traversal reloads next after callback and draw, captures the
+renderer and rechecks the lock flag. The owned-source driver exercises these
+protocols with real CRT/critical sections and explicit D3D/D3DX/drawing service
+fixtures. It does not run original resources or diagnostic comparison images.
+
+Next concrete Stage leads are update 403020/1742, object update 404620/153,
+Stage layer drawing 4046C0/728 and culling 403F10/1503. The update analyzer body
+currently omits thirteen bytes inside its inventory span, so review complete
+ownership/CFG before source acceptance. TH11 StageUpdate.cpp/StageLayerDrawing.cpp
+are structural references only. VM drawing 45C900/1151, transition creation
+4529A0/85 and its initialization remain open services. Renderer construction
 45DFA0/2676 owns the scene callback address uses at 45E15D/45E1A2; the primary
 scene wrapper still folds to five bytes in its current graph. Native scene
 update frames align to eight; do not add unused arguments or inert frame padding.
 
 Animation execution 455630 (provisional 12544-byte inventory extent), full Stage
-update/drawing, renderer lifecycle, original resources and dual-runtime game
-closure remain open. Current Stage evidence is in `.analysis/stage-lifecycle/`;
-previous committed producers remain under `build/history/stage-lifecycle-before/`
-and the first constant-resource-mode graph under
-`build/history/stage-lifecycle-initial/`. Scene VM evidence remains under
-`.analysis/scene-vm-lifecycle/`. All commits stay local; do not push.
+update, renderer lifecycle, original resources and dual-runtime game closure
+remain open. Current drawing reviews/results are in `.analysis/stage-drawing/`;
+previous canonical producers remain in `build/history/stage-drawing-before/`,
+with the superseded first drawing producer in `build/history/stage-drawing-initial/`.
+Lifecycle evidence stays in `.analysis/stage-lifecycle/`, with its corresponding
+history directories. All commits stay local; do not push.
 
 ## Setup state
 

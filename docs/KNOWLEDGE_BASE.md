@@ -847,9 +847,37 @@ when loading failed before acquisition. Final delete reloads the slot after
 document destruction. Only matching primary/secondary globals are cleared.
 Preserve the native signed nonnegative and unsigned upper bound predicates.
 
-Full Stage update/draw/overlay implementations remain open. Dynamic resource
+Stage drawing/overlay source now has independent review; see
+[STAGE_DRAWING.md](STAGE_DRAWING.md). Full Stage update remains open. Dynamic resource
 modes must remain represented in linked producer graphs: a graph with only
 constant archive-mode calls incorrectly specializes away a native argument.
 Source tests execute maintained lifecycle/chain/document/log code with real
 VC9 CRT and explicit resource/acquisition/update/draw fixtures; original game
 resources and dual-runtime equivalence remain open.
+
+
+## Stage drawing and camera consumers
+
+See [STAGE_DRAWING.md](STAGE_DRAWING.md) for the complete primary/overlay drawing
+owners, perspective application, ordinary-camera selection, animation-layer
+traversal and float timer offset. TH12 consumes Stage tint alpha after copying
+it to the renderer, uses animation layers 26/27 in overlay setup and requests
+transition `(3,30,0,0,0)`. TH11's 25/26 layers and final argument ten differ.
+
+The first embedded VM's sprite gates the entire eight-VM pass; later sprites
+alone do not open it. Stage layers 0..7 follow the perspective/fog restore;
+overlay draws layers 8..11. Stage draw count/tint/accent are +2770/+2774/+2778;
+renderer tint/enabled are +88ED4C/+88ED50. Copy the entire 0x118-byte camera,
+preserving runtime offsets, rather than introducing duplicate globals.
+Perspective uses near/far 30/1800, updates right from target cross up and then
+reloads the renderer. Runtime camera selection deliberately applies the ordinary
+camera first and publishes the selected index after setting the viewport.
+
+Animation-layer traversal reads next after both the +48C callback and draw
+service. A callback that sets destruction bit 10000000 still receives that
+current draw. Its renderer receiver stays captured, while flag 8000 is reloaded
+before unlocking critical section 9. Timer offset preserves previous, scales
+outside the strict near-one interval and rounds fraction before truncation.
+Overlay completion writes alpha FF, updates flags and then overwrites tint with
+00FFFFFF; preserve the final overwrite. Original-resource drawing and full
+Stage update remain open.

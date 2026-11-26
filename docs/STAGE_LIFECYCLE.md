@@ -25,7 +25,8 @@ initial inventory. Their following CC bytes are excluded. The existing
 ten-byte update callback and the three larger owners have no external interior
 entries, inline tables or escaping non-call branches. Original authorship,
 names, nominal classes and production TU organization remain indeterminate.
-The full Stage update/draw/overlay bodies remain external services.
+The full Stage update body remains an external service. Draw/overlay source is
+now maintained separately in [STAGE_DRAWING.md](STAGE_DRAWING.md).
 
 ## Physical Stage and shared storage
 
@@ -138,7 +139,8 @@ padding or artificial register declarations.
 constructor/creator, real chain insertion/removal, binding cleanup, document
 invalidation/destruction and both log owners with real VC9 i386/CRT and Win32
 critical sections. Explicit fixtures supply resource retrieval, animation
-acquisition and the three unrecovered update/draw implementations. Synthetic
+acquisition and the update/drawing services. The drawing owners have their own
+D3D/device-fixture driver. Synthetic
 STD data exercises copy/relative-fixup behavior, source-cache reuse, signed
 object counts, variant snapshotting across I/O, full camera bytes, actual chain
 priorities/context and direct callback results. Success/failure cases cover

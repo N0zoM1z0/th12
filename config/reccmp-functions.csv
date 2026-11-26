@@ -7,6 +7,8 @@ ConstructStageSceneStorage,0x00402970,function
 InitializeStageSceneStorage,0x00402A40,function
 DestroyStageSceneStorage,0x00402CC0,function
 CreateStageSceneStorage,0x00402F40,function
+DrawStageSceneStorage,0x004036F0,
+DrawStageSceneOverlay,0x00403B60,
 StageSceneUpdateCallback,0x00403EC0,function
 StageSceneDrawCallback,0x00403ED0,function
 StageSceneOverlayCallback,0x00403EE0,function
@@ -21,6 +23,7 @@ ScaleStageFog,0x004060D0,function
 AddStageFog,0x00406110,function
 SecondaryScriptCosine,0x00406170,function
 PackStageFog,0x00406250,function
+SelectRuntimeCamera,0x00406550,
 SecondaryScriptSine,0x00406680,function
 SetStageTimer,0x004067E0,function
 SecondaryScriptSquareRoot,0x00408860,function
@@ -76,6 +79,7 @@ ValidateSecondaryAnimationId,0x0041C890,function
 QueueMusicWaveRequest,0x004300D0,function
 DisableRuntimeFog,0x00430300,function
 ApplyCamera,0x00430910,function
+ApplyStagePerspectiveCamera,0x00430A70,
 ReleaseRuntimeSurfaces,0x00431700,function
 CameraTangent,0x004317D0,function
 ReleaseDirectInput8,0x004318F0,function
@@ -205,6 +209,7 @@ SceneAnimationPrimaryUpdateCallback,0x00460C30,function
 SceneAnimationSecondaryUpdateCallback,0x00460C40,function
 UpdateSceneAnimationPrimary,0x00460FE0,function
 UpdateSceneAnimationSecondary,0x004610D0,function
+DrawSceneAnimationLayer,0x004611D0,
 PublishSceneVmPrimaryBack,0x00461250,function
 PublishSceneVmPrimaryFront,0x004612D0,function
 PublishSceneVmSecondaryBack,0x00461350,function
@@ -255,6 +260,7 @@ RotateSecondaryMotionPair,0x00464780,function
 PushMenuSelection,0x00464900,function
 PopMenuSelection,0x00464940,function
 MoveMenuSelection,0x00464970,function
+AddStageTimerOffset,0x00464A20,
 AdvanceStageTimer,0x00464A80,function
 AdvanceSecondaryMotion,0x00464D50,function
 ComposeSecondaryMotion,0x00464DB0,function

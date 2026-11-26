@@ -323,3 +323,9 @@ LoadStageSceneStorage
 StageSceneUpdateCallback
 StageSceneDrawCallback
 StageSceneOverlayCallback
+DrawStageSceneStorage
+DrawStageSceneOverlay
+SelectRuntimeCamera
+ApplyStagePerspectiveCamera
+DrawSceneAnimationLayer
+AddStageTimerOffset

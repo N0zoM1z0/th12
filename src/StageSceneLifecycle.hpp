@@ -11,7 +11,7 @@ int __stdcall LoadStageSceneStorage(StageSceneStorageView *, const char *filenam
 int __fastcall StageSceneUpdateCallback(void *context);
 int __fastcall StageSceneDrawCallback(void *context);
 int __fastcall StageSceneOverlayCallback(void *context);
-// Observed callback targets; full update/drawing implementations remain open.
+// Observed callback targets; the full update implementation remains open.
 int __stdcall UpdateStageSceneStorage(StageSceneStorageView *);
 int __stdcall DrawStageSceneStorage(StageSceneStorageView *);
 int __stdcall DrawStageSceneOverlay(StageSceneStorageView *);
