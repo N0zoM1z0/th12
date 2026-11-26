@@ -28,7 +28,7 @@ void __stdcall SetConfigurationMenuState(MenuJoystickView *, int state);
 void __stdcall AssignMenuJoystickButton(MenuJoystickView *, int selection, int button);
 int __stdcall UpdateMenuJoystickPage(MenuJoystickView *);
 
-// Actual external call boundaries. Display/factory/sound bodies are still open.
+// Display/highlight have maintained bodies; the sound service remains open.
 void __stdcall ApplyMenuJoystickBindings(MenuJoystickView *);
 void __stdcall HighlightMenuJoystickSelection(MenuJoystickView *);
 void __stdcall QueueMenuSound(int sound);

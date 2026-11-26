@@ -420,18 +420,31 @@ names in the manifest; do not broad-replay the historical input cohort.
 
 The joystick configuration controller, assignment, shared selection stack/movement,
 page/state timer reset and raw keyboard snapshot are maintained; see
-[MENU_INPUT.md](MENU_INPUT.md). Complete state82 and pop48 owners pass linked
-comparison in the real recovered page graph. Controller820/872, assignment191/199,
-page-change95/91, push63/61, Move121 with40 differences and snapshot115/101 remain
-frontiers. The controller boundary now includes its private five-entry table.
-Source examples pass navigation, duplicate binding exchange, save/cancel priority,
-full18-byte persistence with adjacent canaries and keyboard backend/reacquisition
-semantics. The concrete next shared-menu leads are digit refresh443920/2439 and
-highlighting444380/2297, plus the five-input scene factory4615A0/369 and sound
-queue453D90/135. Recover these real bodies before trying to force the page's
-private calling conventions. Existing full reviews are under
-`.analysis/input-lifetime/`; the highlight review needs a larger disassembly
-before body recovery. Runtime services in the new driver remain explicit fixtures.
+[MENU_INPUT.md](MENU_INPUT.md). State82 and pop48 pass complete linked comparison
+in the integrated page graph. Controller820/872, assignment192/199, page-change95/91,
+push63/61, Move121 with40 differences and snapshot115/101 remain frontiers.
+The controller boundary includes its private five-entry table. Core source
+examples cover full18-byte persistence with adjacent canaries and keyboard
+backend/reacquisition semantics.
+
+Digit refresh, selection highlighting and sprite binding now have complete
+reviewed source; see [MENU_ANIMATION.md](MENU_ANIMATION.md). Binding392 passes
+complete linked comparison. Digits2399/2439 and highlight2279/2297 remain
+frontiers. The retained highlight expands native two-list lookup; an initial
+public-lookup variant1519 is superseded. Do not pad digits'20 missing MOVs or
+invent register arguments. Integrated source examples execute actual lookup,
+binding, callbacks/events, display/highlight and controller bodies, including
+signed digits, ID collisions, mutable selection/root/renderer and save flow.
+Scene factory4615A0/369 and sound queue453D90/135 remain concrete source-open
+leads; their reviews are under `.analysis/input-lifetime/` and
+`.analysis/menu-joystick-display/`. Sound queue453D90 reads a signed WORD at
+20-byte descriptor+0A and writes existing effect record+4, not its pan at+10.
+The sink is `g_SoundManagerQueue.unknown1988`+sound*24+4 (`004D0E74` for sound0);
+reuse that physical owner rather than TH11's separate four-byte value array.
+Animation execution455630 (provisional12544-byte inventory extent) remains
+open. New compiler reports and retained source/producer variants are under
+`.analysis/menu-joystick-display/`, with previous producer artifacts in
+`build/history/`.
 
 ## Setup state
 

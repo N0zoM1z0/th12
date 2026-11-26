@@ -291,3 +291,6 @@ ReadMenuKeyboardSnapshot
 PushMenuSelection
 PopMenuSelection
 MoveMenuSelection
+ApplyMenuJoystickBindings
+HighlightMenuJoystickSelection
+BindAnimationSprite

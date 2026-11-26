@@ -74,7 +74,9 @@ SumReplayPayloadBytes,0x0043CDB0,function
 SetConfigurationMenuPage,0x0043EEE0,function
 SetConfigurationMenuState,0x0043EF40,function
 UpdateMenuJoystickPage,0x004435B0,function
+ApplyMenuJoystickBindings,0x00443920,function
 AssignMenuJoystickButton,0x004442B0,function
+HighlightMenuJoystickSelection,0x00444380,function
 ConstructPbgResourceSession,0x0044B5F0,function
 DestroyPbgResourceSession,0x0044B600,function
 OpenPbgFileSession,0x0044B610,function
@@ -138,6 +140,7 @@ ProcessSoundQueue,0x00453FA0,function
 PlayQueuedSoundEffect,0x004544B0,function
 MusicStreamingThread,0x004548A0,function
 EnqueueSoundCommand,0x00454960,function
+BindAnimationSprite,0x00454B80,function
 SetAnimationUv,0x004555F0,function
 StepAnimationIntVectorTween,0x004589E0,function
 StepAnimationIntScalarTween,0x00458CF0,function

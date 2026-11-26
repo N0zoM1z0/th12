@@ -704,7 +704,7 @@ The TH12 joystick controller, five-binding assignment, selection stack/movement,
 menu page/state resets and raw keyboard snapshot now have complete source; see
 [MENU_INPUT.md](MENU_INPUT.md). State82 and pop48 pass complete linked comparison
 in the actual recovered controller graph. Page-change95/91, push63/61,
-assignment191/199, controller820/872 and snapshot115/101 remain frontiers;
+assignment192/199, controller820/872 and snapshot115/101 remain frontiers;
 Move121/121 retains40 register/scheduling differences. The controller boundary
 now includes its private five-entry jump table, omitted by the initial inventory.
 
@@ -716,3 +716,22 @@ pressed button among0..30 is considered. Raw keyboard snapshot returns backend
 kinds0/1/2 independently of API success and reacquires on every nonzero DirectInput
 result, including S_FALSE. Native factory4615A0 has five actual source inputs plus
 a hidden ID result; do not reduce it to TH11's older three-input declaration.
+
+## Joystick digit/highlight owners and sprite binding
+
+The full2439-byte digit display,2297-byte highlight and392-byte sprite binding
+owners have independently reviewed source; see [MENU_ANIMATION.md](MENU_ANIMATION.md).
+Every native instruction is reachable, and no private inline tables or external
+interior entries occur. Binding passes linked comparison. Digit display remains
+2399/2439; direct-list highlight2279/2297 supersedes a1519-byte public-lookup trial.
+All affected menu linked owners are explicitly replayed with the real new bodies.
+
+Digit sprites add2Ch rather than TH11's2Ah. Refresh caches the renderer, locates
+children by script and performs the observed second lookup by ID. Highlight
+uses child pointers directly, callbacks before event stores, and immediate
+interpreter execution without the global event helper's relationship broadcast.
+Its three loops preserve live selection reads and actual terminal-row reuse.
+Later lookups see changed root IDs/renderers. Binding retains the VM file pointer,
+an independently observed TH12 difference from TH11, while resetting UVs and
+matrices. Real-source examples integrate the full menu flow with these owners;
+scene creation, interpreter, sound and raw button polling remain service fixtures.

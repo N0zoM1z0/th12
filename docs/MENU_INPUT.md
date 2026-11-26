@@ -14,7 +14,7 @@ remain indeterminate.
 | 0043EEE0 | SetConfigurationMenuPage | 91 | 95-byte linked frontier |
 | 0043EF40 | SetConfigurationMenuState | 82 | Exact linked PE |
 | 004435B0 | UpdateMenuJoystickPage | 872 | 820-byte linked frontier |
-| 004442B0 | AssignMenuJoystickButton | 199 | 191-byte linked frontier |
+| 004442B0 | AssignMenuJoystickButton | 199 | 192-byte linked frontier |
 | 00463910 | ReadMenuKeyboardSnapshot | 101 | 115-byte normal-COFF frontier |
 | 00464900 | PushMenuSelection | 61 | 63-byte linked frontier |
 | 00464940 | PopMenuSelection | 48 | Exact linked PE |
@@ -96,8 +96,9 @@ The 004615A0 factory boundary has five real source inputs: file, script, layer,
 position and flags, plus the hidden four-byte ID result. Native LTCG supplies
 layer/position in EAX/ECX and the remaining values on the stack. The declaration
 retains all actual inputs; its body and private ABI selection remain open.
-Digit refresh00443920, highlighting00444380 and sound queue00453D90 are also
-reviewed call boundaries whose bodies are not reconstructed by this batch.
+Digit refresh00443920 and highlighting00444380 now have maintained bodies,
+with their sprite binder; see [MENU_ANIMATION.md](MENU_ANIMATION.md). Sound
+queue00453D90 remains a reviewed source-open call boundary.
 Existing animation events and joystick polling are reused as real compiler
 support, without changing their sources or replaying unrelated exact owners.
 
@@ -116,14 +117,14 @@ returns are not success indicators. This differs from TH10's Win32 return0.
 The canonical state82 and pop48 owners pass complete cold primary-source
 PE/MAP/PDB comparison, with their one/zero decoded native fields and current
 source/header/support/tool receipts. Each producer uses the actual maintained
-joystick controller as its root, with the maintained helper sources and existing
-animation/polling support. Other rows retain complete rejected candidates;
+joystick controller as its root, with the maintained helper sources, integrated
+digit/highlight/sprite-binding owners and existing animation/polling support. Other rows retain complete rejected candidates;
 matching Move's size does not grant exact credit. The page's complete table and
 all native linkage fields remain declared. No invented register parameters,
 address-byte source, synthetic production call paths or Oracle relaxation is used.
 
 The page, assignment and page-change contexts still differ in argument/register
-selection and optimization; the factory/display/sound bodies and original
+selection and optimization; the factory/sound bodies and original
 production TU context remain open. Push has no caller in this recovered page
 and retains the ordinary source parameter boundary. Snapshot's ordinary
 stack-parameter producer differs from the native ESI boundary. Private reviews,
