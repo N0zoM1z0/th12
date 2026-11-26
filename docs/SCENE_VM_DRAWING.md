@@ -38,8 +38,9 @@ zero even with a transparent primary color.
 | Other | Return zero |
 
 Primitive helper declarations use decimal mode suffixes and only reviewed
-logical inputs. Their topology and complete bodies remain open, as do several
-projected/world drawing owners. No guessed primitive implementation or product
+logical inputs. Their topology and complete bodies remain open, as do projected
+and billboard construction. World drawing and state now have maintained bodies;
+see [world VM drawing](WORLD_VM_DRAWING.md). No guessed primitive implementation or product
 stub is substituted. Applying world state may change the live mode or color;
 the second dispatch must reload them while retaining the captured geometry.
 Geometry from one family is not redispatched through the other family.
@@ -93,17 +94,18 @@ current pinned compiler/source/producer receipts and exhaustive decoded fields.
 | Fog enable | 54 / 54 | Exact, zero differences, both linked fields |
 | Triangle strip | 309 / 294 | Complete-size rejection, all 11 candidate fields decoded |
 | Triangle fan | 246 / 246 | Exact, zero differences, all ten linked fields |
-| Dispatcher | 1276 / 1264 | Complete-size rejection, all 57 candidate fields decoded |
+| Dispatcher with actual world graph | 1304 / 1264 | Complete-size rejection, all 57 candidate fields decoded |
 | Position composition | 91 / 115 | Complete-size rejection, no linked fields |
-| Actual Stage layer caller | 720 / 728 | Complete-size rejection, all 29 candidate fields decoded |
+| Actual Stage layer caller | 724 / 728 | Complete-size rejection, all 29 candidate fields decoded |
 
 All candidate field inventories are complete; rejected extents receive no
 partial credit. Strip code tests primary alpha as a full-word mask and uses
 later return labels, whereas native compares a byte with an early shared return.
 Natural color-field typing and separate gates are concrete codegen leads.
-The dispatcher allocates unaligned `0x54` bytes versus native EBP,
-eight-byte stack alignment and a `0x24`-byte allocation. Primitive/world helpers'
-actual private interfaces and TU context remain open. Position composition has
+With actual world ownership the dispatcher aligns to eight bytes and allocates
+`0x68` bytes versus native `0x24`; the prior scene-only context had an unaligned
+`0x54` frame. Primitive helpers' actual private interfaces and TU context remain
+open. Position composition has
 a twelve-byte local allocation versus native 24, directly stores the result,
 and commutes some x87 input loads; its tested rounding behavior does not waive
 those code differences. No padding, cropped extents or artificial ABI inputs

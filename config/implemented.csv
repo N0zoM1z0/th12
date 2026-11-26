@@ -344,3 +344,9 @@ DrawSceneAnimationVertexStrip
 DrawSceneAnimationVertexFan
 DrawSceneAnimationVm
 GetSceneAnimationPosition
+ApplyAnimationVmWorldState
+DrawAdaptiveAnimationVm
+DrawAdaptiveUnroundedAnimationVm
+DrawBillboardAnimationVm
+DrawProjectedAnimationVm
+DrawWorldAnimationVm

@@ -183,6 +183,7 @@ AnimationIntScalarTweenFactor,0x00459330,function
 AnimationFloatPairTweenFactor,0x00459360,function
 AnimationFloatScalarTweenFactor,0x00459390,function
 ScaleAnimationColorChannel,0x00459A40,function
+ApplyAnimationVmWorldState,0x00459A60,function
 ApplyAnimationVmDrawState,0x00459CF0,function
 DrawAnimationVm,0x00459E50,function
 ResetRenderBatchBuffers,0x0045A380,function
@@ -193,6 +194,11 @@ DrawUnrotatedAnimationVm,0x0045A9F0,function
 BuildUnroundedAnimationVmQuad,0x0045AA30,function
 DrawUnroundedAnimationVm,0x0045AE50,function
 BuildRotatedAnimationVmQuad,0x0045AF10,function
+DrawAdaptiveAnimationVm,0x0045B1B0,function
+DrawAdaptiveUnroundedAnimationVm,0x0045B1E0,function
+DrawBillboardAnimationVm,0x0045B5E0,function
+DrawProjectedAnimationVm,0x0045BA90,function
+DrawWorldAnimationVm,0x0045BCE0,function
 DrawSceneAnimationVertexStrip,0x0045C3A0,function
 DrawSceneAnimationVertexFan,0x0045C800,function
 DrawSceneAnimationVm,0x0045C900,function

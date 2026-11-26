@@ -1031,3 +1031,35 @@ Strip 309/294, dispatcher 1276/1264, position 91/115 and actual Stage layer
 720/728 retain full-size rejections. Native byte alpha reads, early shared
 returns, aligned dispatcher locals, position temporaries and private rendering
 helper context are concrete remaining codegen leads.
+
+## World-state blend operation, matrix phases and wrapper differences
+
+See [WORLD_VM_DRAWING.md](WORLD_VM_DRAWING.md). World state at 459A60 owns
+648 bytes: its 617-byte code body, a three-byte skipped LEA, and a seven-entry
+absolute table. World drawing at 45BCE0 retains the complete 1123-byte body.
+TH12 blend mode 2 selects SRCALPHA/ONE and REVSUBTRACT; all other handled modes
+publish ADD. Blend and filtering reload VM flags after their cache-change flush;
+texture factor retains the color captured before its flush.
+
+World drawing copies base 2FC to saved 33C when dirty 0C is set and override
+8000 is clear. Scale precedes rotations X/Y/Z; flag 08 clears before the matrix
+calls and 04 after them. Anchoring uses absolute rounded half extents. XY are
+captured before world-state calls, while Z is reloaded with extra offset after
+them. Texture invalidation checks U twice, ignores V alone, and includes UV
+scales 50/54; texture matrix 37C receives those scales and the first UV corner
+plus offsets. World geometry uses stride 20/FVF102 and the global texture-stage
+operation cache independently from receiver texture/geometry caches.
+
+Both adaptive wrappers call rotated geometry unconditionally in TH12, removing
+TH11's zero-angle selection. Billboard failure bypasses submission; projected
+submission preserves status while restoring all four RHWs. Owned-source tests
+exercise real state/draw/wrapper bodies with explicit D3D/D3DX and lower drawing
+fixtures; marker matrices establish call protocol rather than original numerics.
+
+World drawing now matches the complete 1123-byte cold primary owner with 21
+linked fields, including its actual state and D3DX bindings. Existing fan
+246-byte exactness survives the actual world graph. State 624/648 and wrappers
+47/45, 47/45, 38/33 and 47/48 retain full-size rejection. Dispatcher becomes
+1304/1264 with an aligned 68-byte hexadecimal local frame versus native 24;
+actual Stage layer becomes 724/728. Register placement and original TU context
+remain separate from source-semantic test success.

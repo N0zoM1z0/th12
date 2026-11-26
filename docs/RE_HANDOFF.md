@@ -621,16 +621,39 @@ service fixtures. Current cold comparisons and review records are under
 `build/history/scene-vm-draw-before/`. Only the selected Stage-layer context is
 extended with these actual draw owners; other historical contexts are unchanged.
 Fog enable 4302C0/54 and fan 45C800/246 are now exact after full cold replay,
-with two and ten linked fields. Strip remains 309/294, dispatcher 1276/1264,
-position composition 91/115 and actual Stage layer 720/728. All six candidate
+with two and ten linked fields. With actual world owners, strip remains 309/294,
+dispatcher is 1304/1264, position composition 91/115 and Stage layer 724/728.
+All candidate
 field inventories are complete. Strip uses a word alpha mask and later return
 labels versus native byte comparison/early return; natural color typing and
-separate gates are concrete leads. Dispatcher frame is unaligned 0x54 versus
-native aligned 0x24. Position uses a 0x0C frame/direct output versus native 0x18 and
+separate gates are concrete leads. Dispatcher frame is now aligned 0x68 versus
+native 0x24; its older scene-only producer had an unaligned 0x54 frame. Position
+uses a 0x0C frame/direct output versus native 0x18 and
 commutes x87 input loads. Do not credit source-semantic tests as code matches.
 
-Next substantial reuse leads are world drawing 45BCE0/1123, projected drawing
-and primitive helpers 45CE60 onward, alternate row creation 431580, and
+World drawing 45BCE0/1123, renderer world state 459A60/648 and four draw wrappers
+now have complete source; see [WORLD_VM_DRAWING.md](WORLD_VM_DRAWING.md).
+The state's old 617-byte analyzer span omitted three skipped alignment bytes
+and its seven-entry table through 459CE7. TH12 blend mode 2 uses SRCALPHA/ONE
+and REVSUBTRACT. Both adaptive wrappers always build rotated geometry, including
+zero angle. World drawing preserves the repeated U-offset test, UV scales at
+50/54, matrix override flag 8000, early XY capture and post-state Z reload.
+
+`test-world-vm-drawing.py` passes with real CRT and actual world state/drawing,
+wrappers, dispatch and fog owners. D3DX marker fixtures test alias/call protocol
+only; they do not prove original matrix numerics. Current reviews and cold
+reports are under `.analysis/world-vm-draw/`, with prior drawing/layer contexts
+retained under `build/history/world-vm-draw-before/`.
+World drawing is now complete 1123-byte exact with all 21 fields and actual
+world-state/D3DX bindings. Fan remains complete 246-byte exact in the new graph.
+World state is 624/648, adaptive wrappers 47/45 each, billboard 38/33 and
+projected 47/48. All eleven affected owners have current full cold comparisons
+and exhaustive candidate field inventories. World state lacks native EBX
+preservation and merges a device field; wrapper builder/submission conventions
+remain concrete calling-context leads. Keep the state table and full extents.
+
+Next substantial reuse leads are projected/billboard construction 45B930 and
+45B210, primitive helpers 45CE60 onward, alternate row creation 431580, and
 renderer/transition ownership.
 The culling private ABI needs original caller/TU/profile or receiver context;
 do not force EAX with unused inputs. The genuine Stage initializer's callback
