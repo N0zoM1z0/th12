@@ -463,3 +463,6 @@ DestroySessionOwner4534,0x0044A120,function
 DestroySessionOwner43d4,0x0040FA30,function
 DestroySessionOwner43c4,0x00406930,function
 AdjustSessionSettingValue,0x00422D70,function
+DispatchSessionHostEvent,0x00420F90,function
+SetSecondaryAnimationFlagBit1,0x00461D40,function
+ClearSecondaryAnimationFlagBit1,0x00461D80,function

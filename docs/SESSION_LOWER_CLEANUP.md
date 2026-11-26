@@ -81,7 +81,12 @@ The experiment's recipes, receipt, complete decoding and report are retained
 compactly in `.analysis/session-lower-cleanup/`; its disposable producer is
 removed. The configured `/EHs` contexts remain the maintained candidates.
 
-## Settings and the incomplete dispatcher boundary
+## Settings and the former incomplete dispatcher boundary
+
+The subsequent [host event checkpoint](SESSION_HOST_EVENTS.md) now reconstructs
+all960 bytes through42134F. The13-byte hypothesis below describes the earlier
+checkpoint; the current boundary is fully reviewed and source-mapped. Its new
+candidate remains nonexact, as do settings and the two VM owners.
 
 Helper422D70 reads current8, limit90 and step94. If current is already at or
 above the limit, it returns0 without applying even a negative amount. Otherwise

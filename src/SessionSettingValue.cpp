@@ -1,9 +1,5 @@
 #include "SessionLowerCleanup.hpp"
-#include "SessionHostLifetime.hpp"
-
-// Logical boundary only. 420F90 is a switch dispatcher, not the thirteen-byte
-// entry span inferred by initial analysis; its complete body remains open.
-void __stdcall DispatchSessionHostEvent(SessionHostStorageView *,int code,int value);
+#include "SessionHostEvents.hpp"
 
 int __stdcall AdjustSessionSettingValue(SessionSettingsPrefixView *view,int amount)
 {

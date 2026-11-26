@@ -1691,3 +1691,47 @@ Continue26 and sound-stop77 remain exact; overlay remains83/88. Both source
 CRT drivers and lightweight CI pass; every configured receipt is current, with
 none missing or stale. Current comparison families and compact findings remain;
 reproducible test executables are pruned.
+
+## Complete host event switch and flag-bit helpers
+
+The [host event reconstruction](SESSION_HOST_EVENTS.md) closes the false13-byte
+420F90 boundary: the complete owner is960 bytes through42134F. Explicit span
+review, seven destination CFG traversal and neighbors account for263 reachable
+instructions, three loop-alignment bytes, two tail-alignment bytes and a28-byte
+absolute jump table. No maintained owner overlaps; no external interior
+references were found. No analyzer database mutation or inventory refresh was
+used to replace the maintained boundary hypothesis.
+
+Seven ordinary C++ cases now preserve label/digit/separator/effect ownership.
+Event0 releases/clears/recreates eight digits from the current ASCII file and
+binds spriteF3+digit through each VM's own file. A sticky nonzero state controls
+bit1; zero does not force a final digit. Separators use original input thresholds
+1000000/1000 and sprite101. Events0/1 set6CB8 before creating effect4E into6CB4,
+without releasing the previous effect ID. Case5 is a no-op shared epilogue.
+Host/file/renderer/ASCII/slot mutation during actual factory callbacks is
+observable at the subsequent native loads and returned-ID stores.
+
+The newly sourced64-byte461D40/461D80 owners set/clear mask2 in flags47C and
+related VMs when marker018 permits. Neither changes a missing caller ID.
+Complete cold primary candidates match size and both fields but differ at
+operand bytes1/8: native ECX versus candidate EAX ID load/push. No exact credit.
+Dispatcher is828/960 with32 bound external fields and eight differing local
+fields. The full canonical comparison retains fixed local destinations and
+rejects the candidate; no cropped or masked acceptance is used.
+
+Actual event/factory support restores the settings helper's native EAX settings,
+EBX amount and ESI host/EAX event call without changing its body. The helper
+remains86/90: native saves ECX/ESI/EDI at entry; candidate saves EDI then ESI
+only after the cap check. This is genuine callee/caller context evidence, not
+recovered original flags or exactness. Original other incoming callers and the
+VM interpreter remain open. The dedicated real-CRT driver uses actual factory,
+pool, script binding/publication, lookup, sprite binding, release, flag-bit and
+settings/event sources, with explicit interpreter/Win32 fixtures. It passes all
+seven events, thresholds, callback replacements and real settings notification;
+original-game runtime equivalence remains unproven.
+
+The complete dispatcher inventory also isolates the missing two external fields:
+VC9 shares the factory/store tail of cases2/3/4, emitting9 factory call sites
+instead of native11. All other external identity counts agree. The native
+seven-entry table and all candidate local destinations remain explicitly
+recorded; the differing fixed offsets are never normalized for acceptance.

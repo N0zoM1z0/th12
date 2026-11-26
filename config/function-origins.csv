@@ -329,7 +329,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041FCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00420E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00420E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00420F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00420F90,unknown,SessionHostEvents,indeterminate,unknown,th12-session-host-events-origin-2026-11-26
 0x00421350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00421430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004214B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -964,8 +964,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461BC0,unknown,AnimationBindings,indeterminate,unknown,th12-animation-bindings-origin-2026-11-25
 0x00461BE0,unknown,AnimationLifecycle,indeterminate,unknown,th12-animation-lifecycle-origin-2026-11-25
 0x00461C50,unknown,AnimationBindings,indeterminate,unknown,th12-animation-bindings-origin-2026-11-25
-0x00461D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00461D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00461D40,unknown,AnimationVmFlagBit,indeterminate,unknown,th12-session-host-events-origin-2026-11-26
+0x00461D80,unknown,AnimationVmFlagBit,indeterminate,unknown,th12-session-host-events-origin-2026-11-26
 0x00461DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461E30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

@@ -462,3 +462,6 @@ DestroySessionOwner4534
 DestroySessionOwner43d4
 DestroySessionOwner43c4
 AdjustSessionSettingValue
+DispatchSessionHostEvent
+SetSecondaryAnimationFlagBit1
+ClearSecondaryAnimationFlagBit1

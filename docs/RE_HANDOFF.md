@@ -37,6 +37,24 @@ recipes and recent frozen reports take precedence over older experiments.
 
 ## Latest reconstruction checkpoint
 
+- [Host events and flag-bit operations](SESSION_HOST_EVENTS.md):420F90 now has
+  complete960-byte source and reviewed boundary through42134F, including seven
+  jump-table entries. The old13-byte entry is not a complete owner. CFG accounts
+  for263 reachable instructions, five alignment bytes and28 table bytes, with
+  no external interior references. Seven event cases retain digit/separator
+  ownership, sticky nonzero bit1, fresh file/ASCII/renderer loads and captured
+  host/returned-ID stores. Events0/1 set6CB8 before effect4E and overwrite6CB4
+  without releasing its prior ID. New461D40/461D80 sources set/clear mask2 on VM
+  and related nodes without clearing missing IDs. Their full64/64 candidates
+  differ only at operand bytes1/8; dispatcher828/960 has32 bound external and
+  eight different local fields. None receives exact credit. Actual event/factory
+  context restores settings EAX/EBX and the ESI/EAX notification call, but its
+  body stays86/90 with register-save placement differences. Its body is unchanged.
+  The real-CRT driver with actual factory/pool/script binding/publication,
+  sprite/lookup/release/flag/settings/event sources passes all seven events,
+  threshold and callback-mutation checks. Only interpreter/Win32 are fixtures.
+  Evidence is `.analysis/session-host-events/`. Other original event callers,
+  VM interpretation, compiler context and native product closure remain open.
 - [Lower session cleanup](SESSION_LOWER_CLEANUP.md): all five remaining direct
   cleanup services now have maintained source, plus settings helper422D70/90.
   Complete list4280D0/231, three-chain44A120/267 and file40FA30/193 match cold
@@ -546,6 +564,13 @@ scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-fi
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-session-vm-owner-43c4
 scripts/repo-python scripts/compare-linked-function.py --unit adjust-session-setting-value
 scripts/repo-python scripts/test-session-lower-cleanup.py
+# Complete seven-event switch, two flag helpers and actual settings provider.
+scripts/repo-python scripts/build-match-unit.py --unit dispatch-session-host-event --unit set-secondary-animation-flag-bit-1 --unit adjust-session-setting-value
+scripts/repo-python scripts/compare-linked-function.py --unit dispatch-session-host-event
+scripts/repo-python scripts/compare-linked-function.py --unit set-secondary-animation-flag-bit-1
+scripts/repo-python scripts/compare-linked-function.py --unit clear-secondary-animation-flag-bit-1
+scripts/repo-python scripts/compare-linked-function.py --unit adjust-session-setting-value
+scripts/repo-python scripts/test-session-host-events.py
 ```
 
 Do not cold-replay the whole historical cohort merely because functions share
@@ -569,9 +594,12 @@ without recompiling their producers.
    controlled context but becomes stack-passed in the larger session graph.
    All five lower services4280D0/231,43DC30/273,44A120/267,40FA30/193
    and406930/482 now have source; three are exact. Resolve the two VM EH-state
-   frontiers from original declaration/TU evidence, and recover the full
-   420F90 switch behind settings adjustment422D70/90. Its13-byte analyzer entry
-   is not a complete owner. Pool425A00 and its paired-VM records
+   frontiers from original declaration/TU evidence. The420F90 switch is now
+   sourced behind settings adjustment422D70/90. The full
+   960-byte owner is reviewed; reconstruct genuine incoming callers420E70/276,
+   422CE0/76 and40E5E0/321 to recover original constraints and register-save
+   context, preserving the complete switch rather than its old13-byte entry.
+   Pool425A00 and its paired-VM records
    now have complete exact sources in documented contexts. Host precleanup468,
    destructor742 and references415 now have complete source; resolve their
    register/slot/EH frontiers from genuine TU/caller evidence. Loader41D3B0/334
