@@ -878,7 +878,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045D9A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045DCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045DF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045DFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045DFA0,unknown,SceneRendererConstruction,indeterminate,unknown,th12-scene-renderer-construction-origin-2026-11-26
 0x0045EA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045EB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045ED50,unknown,AnimationPixels,indeterminate,unknown,th12-animation-pixels-origin-2026-11-25

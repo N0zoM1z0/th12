@@ -67,6 +67,7 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Rendering and geometry
 
 - [Camera, device setup and batch submission](RENDER_DEVICE.md)
+- [Complete scene renderer construction and registered chains](SCENE_RENDERER_CONSTRUCTION.md)
 - [Animation geometry and submission](ANIMATION_DRAWING.md)
 - [Animation geometry mode and parented rotation](ANIMATION_GEOMETRY_MODE.md)
 - [Scene VM drawing dispatch and immediate strips](SCENE_VM_DRAWING.md)

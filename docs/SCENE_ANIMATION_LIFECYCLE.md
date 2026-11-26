@@ -12,7 +12,7 @@ boundary, field and callback order was checked independently.
 | 004026E0 | DestroySceneAnimationVm | 34 | 34 | exact |
 | 00402970 | ConstructStageSceneStorage | 186 | 186 | exact |
 | 00402F40 | CreateStageSceneStorage | 159 | 159 | exact |
-| 00460C30 | SceneAnimationPrimaryUpdateCallback | 10 | 5 | frontier |
+| 00460C30 | SceneAnimationPrimaryUpdateCallback | 10 | 10 | exact in actual renderer-construction context |
 | 00460C40 | SceneAnimationSecondaryUpdateCallback | 10 | 10 | exact |
 | 00460FE0 | UpdateSceneAnimationPrimary | 227 | 241 | frontier |
 | 004610D0 | UpdateSceneAnimationSecondary | 243 | 246 | frontier |
@@ -141,9 +141,13 @@ ledger; the measured frontiers in the table remain uncredited.
 Stage creation now passes its complete 159-byte comparison with the real full
 destructor body. The natural linked graph recovers the native stack receiver
 without changing the public C++ declaration; see [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).
-The primary wrapper currently folds into a five-byte jump in its unrooted
-compiler graph. Its real renderer-constructor address use remains open. Native
-update frames align to 8; a private normal-COFF trial with 32 tail slots grew to
+The earlier unrooted primary wrapper folded into a five-byte jump. The complete
+renderer constructor now supplies its real address use at 45E15D. A separate
+cold primary-TU recipe with that actual source recovers all ten native bytes
+and its one callee field with zero differences; see
+[SCENE_RENDERER_CONSTRUCTION.md](SCENE_RENDERER_CONSTRUCTION.md). The existing
+secondary callback context remains separately accepted. Native update frames
+align to 8; a private normal-COFF trial with 32 tail slots grew to
 250/270 bytes and gave secondary a 128-byte frame instead of native 8. That trial
 is not retained as source or credited. No inert padding or unused callback was
 added to evade these guards.

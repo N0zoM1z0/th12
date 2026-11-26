@@ -363,3 +363,4 @@ ScenePrimitivePoint::SetPolar
 DrawFoggedBillboardAnimationVm
 DrawFoggedProjectedAnimationVm
 CreateAlternateStageMeshRow
+ConstructSceneRenderer

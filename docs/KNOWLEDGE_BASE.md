@@ -830,8 +830,38 @@ rotation and source position afterward. Failed binding still publishes and
 performs the later relationship/copy operations. Source examples exercise
 callback mutations, both update protocols, pool/heap removal and actual Stage
 member arrays. The interpreter remains an explicit fixture; Stage examples now
-execute the real lifecycle in their own driver. Full original
-resources, renderer construction and dual-runtime equivalence remain open.
+execute the real lifecycle in their own driver. Full original resources and
+dual-runtime equivalence remain open. Renderer construction is now independently
+recovered as described below; its destruction and complete product ownership
+remain open.
+
+## Scene renderer allocation, member reset and registered chains
+
+See [SCENE_RENDERER_CONSTRUCTION.md](SCENE_RENDERER_CONSTRUCTION.md). The complete
+45DFA0/2676 constructor now matches cold with all 126 linked fields, including
+EH, real VM member callbacks, fixed globals and registration destinations.
+Boundary review retains the skipped three-byte LEA at 45E10D. Allocation at
+44F762 independently confirms 0x88ED54 bytes; its caller publishes g_RenderBatch
+after construction, so the constructor does not replace that global itself.
+
+The 4096 pool VMs, independent VM at 4B5180 and 32 layer heads at 8856C8 all
+construct before the entire allocation is cleared. Only pool VMs receive Reset
+afterward. Standalone/layer-head sprite sentinels and all batch pointers remain
+zero. Four surface keys become -1; mode is one and byte 4B5644 is FF. Two global
+quad templates receive RHW/UV writes, preserving their earlier fields and the
+textured quad's colors. The 24-byte records at 4D4788 have an opaque prefix;
+their consumers and original type remain unknown.
+
+Thirty chain allocations preserve unknown flag bits and OR low bits 3. Update
+priorities are primary 27 and secondary 8; draw registrations cover layers
+0..25 and 30/31 with the documented distinct priorities. The final device call
+is SetVertexShader(NULL), with ignored HRESULT. Real constructor address use
+also closes the primary update callback's earlier five-byte-folding frontier:
+its separate cold primary-TU owner now matches all ten bytes and one callee
+field. Existing secondary acceptance is unchanged. The source driver covers
+construction/real chain services with explicit callback/device/allocation
+fixtures, not original-game execution. Renderer teardown, drawing callback
+owners and whole-product/runtime closure remain open.
 
 
 ## Stage resource lifecycle
