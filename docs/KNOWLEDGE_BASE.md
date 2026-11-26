@@ -1267,3 +1267,28 @@ fan 246 remains exact, while dispatcher 1396/1264, strip 309/294, position
 91/115 and Stage layer 724/728 remain nonexact. Neither new owner receives
 exact credit. Incoming-mode tests do not establish unmasked exception,
 out-of-range conversion or original-game runtime equivalence.
+
+## Runtime worker stop and outer cleanup receiver
+
+See [RUNTIME_SHUTDOWN.md](RUNTIME_SHUTDOWN.md). Complete worker stop 464C40/101
+and pause record cleanup 41CA70/95 now match cold with all 14 fields and zero
+differences. The worker reasserts stop/active flags before each one-millisecond
+Sleep after a 200-millisecond wait times out. It reloads the handle for later
+waits and CloseHandle; every non-timeout result, including WAIT_FAILED, reaches
+close and clears handle/entry afterward. A null handle preserves all fields.
+Neither thread ID nor the opaque +14 field is cleared.
+
+Pause cleanup captures the element at receiver+0C and the global chain manager
+before entering critical section zero. It independently retests runtime flag
+8000 after actual chain removal; callbacks can therefore change which leave
+path executes. The byte depth wraps naturally. The global pause record pointer
+is cleared last and unconditionally, even after replacement or with no element;
+the record allocation and its element slot are not cleared by this owner.
+
+The outer cleanup 42F650/431 now has a reviewed contiguous boundary and all
+148 instructions reachable. Caller44FB69 explicitly supplies EBX=MainRuntime,
+confirming DirectInput8/keyboard/joystick receiver offsets 0C/20/24. Four font
+releases are GDI DeleteObject calls, not CloseHandle. The outer owner remains
+unsourced; five-owner cleanup42F830, worker startup/ownership and complete
+production linkage remain open. Source/CRT fixtures cover these lower release
+protocols, not concurrent-worker or original-game runtime equivalence.

@@ -395,3 +395,5 @@ SceneRendererDrawLayer30Callback
 SceneRendererDrawLayer31Callback
 InitializeSceneRendererWorldBuffer
 ReleaseSceneRendererWorldBuffer
+StopRuntimeWorker
+ReleasePauseRecordTiming

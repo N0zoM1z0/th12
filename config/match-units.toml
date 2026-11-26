@@ -9026,3 +9026,47 @@ size = 37
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
 ]
+
+[units.stop-runtime-worker]
+artifact_kind = "linked-pe"
+source = "src/RuntimeWorker.cpp"
+inputs = ["src/RuntimeWorker.hpp"]
+support_sources = ["probes/runtime-worker-context.cpp"]
+output_dir = "build/match-linked/RuntimeWorker"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeWorkerProbe@4"
+functions = ["StopRuntimeWorker"]
+symbol = "?Stop@RuntimeWorkerView@@QAEXXZ"
+target_address = 0x00464C40
+size = 101
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 0x004980F4, addend = 0 },
+  { offset = 45, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x00498084, addend = 0 },
+  { offset = 88, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4, addend = 0 },
+]
+
+[units.release-pause-record-timing]
+artifact_kind = "linked-pe"
+source = "src/PauseRecordRelease.cpp"
+inputs = ["src/PauseRecordRelease.hpp"]
+support_sources = ["src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/pause-record-release-context.cpp"]
+output_dir = "build/match-linked/PauseRecordRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PauseRecordReleaseProbe@4"
+functions = ["ReleasePauseRecordTiming"]
+symbol = "?ReleasePauseRecordTiming@@YGXPAUPauseRecordTimingView@@@Z"
+target_address = 0x0041CA70
+size = 95
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 17, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 34, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 40, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 49, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 55, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 66, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 72, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 78, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 85, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004B43E0, addend = 0 },
+]

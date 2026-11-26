@@ -74,8 +74,8 @@ the captured receiver's slot afterward. It does not reload the global renderer
 or release a second pointer that a callback placed in the same slot. The returned
 reference count is ignored. No null-renderer guard is present.
 
-A separate, still-unsourced cleanup candidate with provisional extent
-`42F650..42F7FE` contains the same
+A separate, still-unsourced cleanup owner with now-reviewed extent
+`42F650..42F7FE` (see [runtime shutdown](RUNTIME_SHUTDOWN.md)) contains the same
 release/clear protocol at `42F6A9..42F6C7`. This establishes actual outer cleanup
 of the world buffer beyond the renderer destructor's VM-only body, without
 claiming that the standalone helper is called there. The larger shutdown owner
