@@ -7,8 +7,12 @@ StageFogTweenFactor
 SubtractStageFog
 ScaleStageFog
 AddStageFog
+SecondaryScriptCosine
 PackStageFog
+SecondaryScriptSine
 SetStageTimer
+SecondaryScriptSquareRoot
+SecondaryScriptAtan2
 AnimationRandomRange
 PrepareSecondaryMasterDestruction
 UpdateReplayInputRepeatState
@@ -247,6 +251,7 @@ ConfigureControllerMusicDecoder
 SaveMusicDecoderPosition
 TraceSecondaryScript
 EnterSecondaryScriptFrame
+RunSecondaryScript
 UpdateSecondaryScripts
 ReadSecondaryIntArgument
 ReadSecondaryFloatArgument
@@ -257,6 +262,8 @@ SecondaryFloatDestination
 StartSecondaryThread
 FindSecondaryThread
 StopSecondaryThreads
+SecondaryScriptAngleDifference
+SecondaryScriptPolarPair::SetPolar
 InstallSecondaryProgram
 FindSecondarySubroutine
 CreateSecondaryManager

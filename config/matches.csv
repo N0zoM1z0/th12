@@ -6,8 +6,12 @@ address,name,size,status,match_percent,unit,evidence
 0x00406090,SubtractStageFog,61,exact,100.00,subtract-stage-fog,Cold VC9 /GL full 61-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
 0x004060D0,ScaleStageFog,64,exact,100.00,scale-stage-fog,Cold VC9 /GL full 64-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
 0x00406110,AddStageFog,61,exact,100.00,add-stage-fog,Cold VC9 /GL full 61-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00406170,SecondaryScriptCosine,31,exact,100.00,script-cosine,Cold pinned VC9 normal-COFF complete 31-byte extent; all 1 reviewed TH12 relocations replayed with zero differences. docs/SCRIPT_INTERPRETER.md.
 0x00406250,PackStageFog,171,exact,100.00,pack-stage-fog,Cold VC9 /GL full 171-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00406680,SecondaryScriptSine,31,exact,100.00,script-sine,Cold pinned VC9 normal-COFF complete 31-byte extent; all 1 reviewed TH12 relocations replayed with zero differences. docs/SCRIPT_INTERPRETER.md.
 0x004067E0,SetStageTimer,59,exact,100.00,set-stage-timer,Cold VC9 /GL full 59-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/STAGE_TWEENS.md.
+0x00408860,SecondaryScriptSquareRoot,31,exact,100.00,script-square-root,Cold pinned VC9 normal-COFF complete 31-byte extent; all 1 reviewed TH12 relocations replayed with zero differences. docs/SCRIPT_INTERPRETER.md.
+0x004088C0,SecondaryScriptAtan2,34,exact,100.00,script-atan2,Cold pinned VC9 normal-COFF complete 34-byte extent; all 1 reviewed TH12 relocations replayed with zero differences. docs/SCRIPT_INTERPRETER.md.
 0x0040D660,AnimationRandomRange,50,exact,100.00,animation-random-range,Cold VC9 /GL full 50-byte PE/MAP/PDB-bound primary contribution; all 3 fields and full replay zero-difference; docs/ANIMATION_MATH.md.
 0x0040F690,UpdateReplayInputRepeatState,137,exact,100.00,replay-input-repeat-state,Cold pinned VC9 complete 137-byte COFF extent; all 0 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
 0x0040F790,SelectMenuItem,33,exact,100.00,select-menu-item,Cold pinned VC9 complete 33-byte COFF extent; all 0 independently reviewed TH12 target bindings replayed with zero differences. docs/BORROWED_CORE.md.
@@ -203,6 +207,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004690B0,SecondaryFloatDestination,89,exact,100.00,secondary-float-destination,Cold VC9 /GL full 89-byte PE/MAP/PDB-bound primary contribution; all 2 fields and full replay zero-difference; docs/SCRIPT_VALUES.md.
 0x004691B0,FindSecondaryThread,36,exact,100.00,find-secondary-thread,Cold VC9 /GL full 36-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.
 0x004691E0,StopSecondaryThreads,31,exact,100.00,stop-secondary-threads,Cold VC9 /GL full 31-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.
+0x00469200,SecondaryScriptAngleDifference,101,exact,100.00,script-angle-difference,Cold pinned VC9 normal-COFF complete 101-byte extent; all 3 reviewed TH12 relocations replayed with zero differences. docs/SCRIPT_INTERPRETER.md.
 0x004694F0,FindSecondarySubroutine,126,exact,100.00,find-secondary-subroutine,Cold VC9 /GL full 126-byte PE/MAP/PDB-bound primary contribution; all 0 fields and full replay zero-difference; docs/SCRIPT_SUPPORT.md.
 0x00469570,CreateSecondaryManager,77,exact,100.00,create-secondary-manager,"Cold pinned VC9 /GL complete 77-byte PE/MAP/PDB-bound primary contribution; current source/header/tool/producer receipts, all 3 reviewed linked fields and full replay have zero differences. docs/MANAGER_LIFETIME.md."
 0x004695C0,InitializeSecondaryContext,28,exact,100.00,initialize-secondary-context,Cold VC9 /GL full 28-byte PE/MAP/PDB-bound primary contribution; all 1 fields and full replay zero-difference; docs/SCRIPT_PROGRAM.md.

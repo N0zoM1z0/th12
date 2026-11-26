@@ -46,13 +46,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406090,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x004060D0,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00406110,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
-0x00406170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00406170,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x004061B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004061E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00406250,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00406340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00406550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00406680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00406680,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x004067E0,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00406880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00406930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -82,9 +82,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004086B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004087B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00408820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00408860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00408860,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x00408880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004088C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004088C0,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x004088F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00408910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004089C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1023,7 +1023,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00466E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466EA0,unknown,ScriptCalls,indeterminate,unknown,th12-script-calls-origin-2026-11-26
 0x00466F00,unknown,ScriptCalls,indeterminate,unknown,th12-script-calls-origin-2026-11-26
-0x00467170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467170,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x00468D90,unknown,ScriptCalls,indeterminate,unknown,th12-script-calls-origin-2026-11-26
 0x00468E20,unknown,ScriptSupport,indeterminate,unknown,th12-script-values-origin-2026-11-25
 0x00468EC0,unknown,ScriptSupport,indeterminate,unknown,th12-script-values-origin-2026-11-25
@@ -1034,8 +1034,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00469110,unknown,ScriptCalls,indeterminate,unknown,th12-script-calls-origin-2026-11-26
 0x004691B0,unknown,ScriptSupport,indeterminate,unknown,th12-script-support-origin-2026-11-25
 0x004691E0,unknown,ScriptSupport,indeterminate,unknown,th12-script-support-origin-2026-11-25
-0x00469200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00469270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00469200,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
+0x00469270,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x004692E0,unknown,ScriptSupport,indeterminate,unknown,th12-script-program-origin-2026-11-25
 0x004694F0,unknown,ScriptSupport,indeterminate,unknown,th12-script-support-origin-2026-11-25
 0x00469570,unknown,ScriptManager,indeterminate,unknown,th12-manager-lifetime-origin-2026-11-25

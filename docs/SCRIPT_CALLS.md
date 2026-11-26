@@ -11,14 +11,16 @@ was identified.
 | --- | --- | ---: | --- |
 | 00466F00 | EnterSecondaryScriptFrame | 614 | 588-byte frontier |
 | 00469110 | StartSecondaryThread | 147 | 144-byte frontier |
-| 00468D90 | UpdateSecondaryScripts | 142 | 140-byte frontier |
+| 00468D90 | UpdateSecondaryScripts | 142 | 158-byte frontier with actual-root graph |
 | 00466EA0 | TraceSecondaryScript | 1 | Exact |
 
-The three substantive owners retain strict complete-size rejections. In this
+Frame entry, thread start and scheduling retain strict complete-size rejections. In this
 natural linked context frame entry takes the destination in ESI and skip in EDX,
 instead of native EAX destination / stack skip. Thread start consequently calls
-that different boundary. The scheduler lacks the actual private interpreter
-callee. These are preserved reconstruction frontiers, not accepted exact code.
+that different boundary. The complete interpreter source is now present. A
+diagnostic with extra helper entry paths matched the scheduler, but the final
+actual-root graph changes that context and remains nonexact. See
+[SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).
 
 ## TH12 frame metadata
 
@@ -90,10 +92,11 @@ and clears the node's links, and deletes the node. Successful iteration completi
 restores manager.current to embedded main and returns zero. The distinction
 between manager.current and node.vm is retained at the deletion point.
 
-RunSecondaryScript at 00467170 is a reviewed native call boundary only. The
-full interpreter body is not supplied. Its original private EAX VM / stack delta
-ABI is not reproduced by adding fake register parameters to the C++ declaration.
-This missing real callee context also limits scheduler codegen closure.
+RunSecondaryScript at 00467170 now has complete maintained source in
+SecondaryScriptExecution.cpp. The current root graph retains its EAX VM / stack
+delta entry shape, but register/frame generation and complete interpreter and
+scheduler bytes still differ. No fake register parameters are introduced.
+Exact closure and original-game runtime equivalence remain open.
 
 ## Validation scope
 

@@ -375,8 +375,19 @@ tags after them. A lookup miss clears caller.instruction, keeps the selected
 manager.current and does not roll back metadata. Thread creation publishes the
 allocation before calling frame entry and ignores failure. Scheduling snapshots
 next before execution and distinguishes main failure from auxiliary cleanup.
-The actual interpreter remains declaration-only; its private EAX VM boundary
-requires genuine caller/callee reconstruction. Do not invent an ABI adapter.
+The complete interpreter now has maintained source and a repaired 7194-byte
+boundary including both inline tables; see
+[SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md). Preserve TH12's 61 explicit
+opcodes, opcode 89 signed-angle difference, opcode 87 argument indices 1..4,
+double squared-distance intermediates and opcode 85 word negation. The final
+actual-root graph produces a 7202/7194-byte interpreter, 158/142-byte scheduler
+and 34/30-byte script polar member; these receive no exact credit. A diagnostic
+with extra helper entry paths matched the scheduler but produced a larger
+interpreter; its receipt is retained privately. Real-bytecode tests execute call/return, thread
+creation/control and deferred scheduling without the earlier interpreter fixture.
+Five independently reviewed math wrappers pass normal-COFF comparison. The
+interpreter's 90 selectors agree and fixed120h frame is retained, but ESI VM
+caching versus native EDI and the scheduler frame/flag allocation remain open.
 
 ## Setup state
 

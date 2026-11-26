@@ -1,0 +1,224 @@
+#include "SecondaryScriptInterpreter.hpp"
+#include <assert.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+namespace
+{
+struct Stream
+{
+    unsigned int data[512];
+    int used;
+    Stream() : used(0) { memset(data, 0, sizeof(data)); }
+    SecondaryInstruction *Add(int opcode, int words = 0, int references = 0, int time = 0)
+    {
+        assert(used + 16 + words * 4 <= sizeof(data));
+        SecondaryInstruction *result = reinterpret_cast<SecondaryInstruction *>(
+            reinterpret_cast<unsigned char *>(data) + used);
+        result->time = time; result->opcode = static_cast<short>(opcode);
+        result->bytes = static_cast<unsigned short>(16 + words * 4);
+        result->arguments = static_cast<unsigned char>(words);
+        result->references = static_cast<unsigned short>(references);
+        result->difficulty = 0xff;
+        used += result->bytes;
+        return result;
+    }
+};
+SecondaryValue *Args(SecondaryInstruction *instruction)
+{ return reinterpret_cast<SecondaryValue *>(instruction + 1); }
+struct Manager : SecondaryManager
+{
+    int globalInteger, hooks, yield;
+    float globalReal;
+    Manager() : globalInteger(0), hooks(0), yield(0), globalReal(0.0f)
+    {
+        memset(&main, 0, sizeof(main)); ResetSecondaryMainThread(this);
+        main.difficulty = 0xff; main.stack.frame = 64; program = 0;
+    }
+    virtual int ExecuteInstruction() { ++hooks; return yield ? -1 : 0; }
+    virtual int ReadGlobalInt(int reference) { assert(reference == -2); return globalInteger; }
+    virtual int *GlobalIntPointer(int reference) { assert(reference == -2); return &globalInteger; }
+    virtual float ReadGlobalFloat(int reference) { assert(reference == -2); return globalReal; }
+    virtual float *GlobalFloatPointer(int reference) { assert(reference == -2); return &globalReal; }
+};
+bool Near(float first, float second)
+{ return fabs(static_cast<double>(first) - second) < 0.00001; }
+float Bits(unsigned int bits)
+{ float value; memcpy(&value, &bits, 4); return value; }
+void PushInt(Manager &manager, int value)
+{ assert(PushSecondaryValue(&manager.main.stack, 'i', &value) == 0); }
+void PushFloat(Manager &manager, float value)
+{ assert(PushSecondaryValue(&manager.main.stack, 'f', &value) == 0); }
+int PopInt(Manager &manager)
+{ int value; assert(PopSecondaryValue(&manager.main.stack, 'i', &value) == 0); return value; }
+float PopFloat(Manager &manager)
+{ float value; assert(PopSecondaryValue(&manager.main.stack, 'f', &value) == 0); return value; }
+void FinishOne(Manager &manager, Stream &stream)
+{
+    SecondaryInstruction *future = stream.Add(0, 0, 0, 100);
+    manager.main.instruction = reinterpret_cast<SecondaryInstruction *>(stream.data);
+    assert(RunSecondaryScript(&manager.main, 0.5f) == 0);
+    assert(manager.main.instruction == future && manager.main.time == 0.5f);
+}
+void Arithmetic()
+{
+    struct IntegerCase { int opcode, left, right, result; };
+    const IntegerCase integers[] = {
+        {50,7,3,10},{52,7,3,4},{54,-7,3,-21},{56,-7,3,-2},{58,-7,3,-1},
+        {59,7,7,1},{61,7,3,1},{63,3,7,1},{65,7,7,1},{67,7,3,1},{69,7,7,1},
+        {73,0,7,1},{74,3,0,0},{75,6,3,5},{76,6,3,7},{77,6,3,2}
+    };
+    for (unsigned int i = 0; i < sizeof(integers)/sizeof(*integers); ++i)
+    {
+        Manager manager; Stream stream; stream.Add(integers[i].opcode);
+        PushInt(manager, integers[i].left); PushInt(manager, integers[i].right);
+        FinishOne(manager, stream); assert(PopInt(manager) == integers[i].result);
+        assert(manager.main.stack.top == 0);
+    }
+    struct RealCase { int opcode; float left, right, result; };
+    const RealCase reals[] = {{51,1.25f,2.5f,3.75f},{53,5.5f,1.25f,4.25f},
+        {55,-2,3,-6},{57,7.5f,2.5f,3}};
+    for (unsigned int i = 0; i < sizeof(reals)/sizeof(*reals); ++i)
+    {
+        Manager manager; Stream stream; stream.Add(reals[i].opcode);
+        PushFloat(manager,reals[i].left); PushFloat(manager,reals[i].right);
+        FinishOne(manager,stream); assert(PopFloat(manager)==reals[i].result);
+    }
+    const int comparisons[] = {60,62,64,66,68,70};
+    for (int i=0;i<6;++i)
+    {
+        Manager manager; Stream stream; stream.Add(comparisons[i]);
+        PushFloat(manager,Bits(0x7fc00001)); PushFloat(manager,1.0f);
+        FinishOne(manager,stream); assert(PopInt(manager)==(comparisons[i]==62));
+    }
+    { Manager m; Stream s; s.Add(50); PushInt(m,7); PushFloat(m,3.75f);
+      FinishOne(m,s); assert(PopInt(m)==10); }
+    { Manager m; Stream s; s.Add(71); PushInt(m,0); FinishOne(m,s); assert(PopInt(m)==1); }
+    { Manager m; Stream s; s.Add(72); PushFloat(m,0.0f); FinishOne(m,s); assert(PopInt(m)==1); }
+    { Manager m; Stream s; s.Add(84); PushFloat(m,3.75f); FinishOne(m,s); assert(PopInt(m)==-3); }
+    // Native opcode85 negates the stored word, rather than numeric float sign.
+    { Manager m; Stream s; s.Add(85); PushFloat(m,1.0f); FinishOne(m,s); assert(PopFloat(m)==-4.0f); }
+}
+void ValuesAndMath()
+{
+    { Manager m; Stream s; Args(s.Add(42,1))[0].integer=17; FinishOne(m,s); assert(PopInt(m)==17); }
+    { Manager m; Stream s; Args(s.Add(44,1))[0].real=2.25f; FinishOne(m,s); assert(PopFloat(m)==2.25f); }
+    { Manager m; Stream s; Args(s.Add(43,1,1))[0].integer=0; PushFloat(m,7.75f);
+      FinishOne(m,s); assert(*reinterpret_cast<int *>(m.main.stack.data+64)==7); }
+    { Manager m; Stream s; Args(s.Add(45,1,1))[0].real=0.0f; PushInt(m,7);
+      FinishOne(m,s); assert(*reinterpret_cast<float *>(m.main.stack.data+64)==7.0f); }
+    { Manager m; Stream s; m.globalInteger=9; Args(s.Add(78,1,1))[0].integer=-2;
+      FinishOne(m,s); assert(PopInt(m)==9 && m.globalInteger==8); }
+    { Manager m; Stream s; s.Add(79); PushFloat(m,0.5f); FinishOne(m,s); assert(Near(PopFloat(m),0.47942555f)); }
+    { Manager m; Stream s; s.Add(80); PushFloat(m,0.0f); FinishOne(m,s); assert(PopFloat(m)==1.0f); }
+    { Manager m; Stream s; s.Add(88); PushFloat(m,9.0f); FinishOne(m,s); assert(PopFloat(m)==3.0f); }
+    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(81,4,3));
+      a[0].real=0; a[1].real=4; a[2].real=0; a[3].real=2;
+      FinishOne(m,s); assert(*reinterpret_cast<float *>(m.main.stack.data+64)==2.0f);
+      assert(*reinterpret_cast<float *>(m.main.stack.data+68)==0.0f); }
+    { Manager m; Stream s; m.globalReal=7.0f; Args(s.Add(82,1,1))[0].real=-2.0f;
+      FinishOne(m,s); assert(Near(m.globalReal,0.7168145f)); }
+    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(86,3,1));
+      a[0].real=0; a[1].real=3; a[2].real=4;
+      FinishOne(m,s); assert(*reinterpret_cast<float *>(m.main.stack.data+64)==25.0f); }
+    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(87,5,1));
+      a[0].real=0; a[1].real=1; a[2].real=2; a[3].real=4; a[4].real=6;
+      FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),0.9272952f)); }
+    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(89,3,1));
+      a[0].real=0; a[1].real=0; a[2].real=4;
+      FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),-2.2831855f)); }
+}
+void Control()
+{
+    for (int opcode=12;opcode<=14;++opcode)
+    {
+        Manager m; Stream s; SecondaryInstruction *jump=s.Add(opcode,2);
+        Args(jump)[0].integer=24; Args(jump)[1].integer=3;
+        SecondaryInstruction *future=s.Add(0,0,0,100);
+        m.main.instruction=jump;
+        if (opcode!=12) PushInt(m,opcode==14);
+        assert(RunSecondaryScript(&m.main,0.5f)==0 && m.main.instruction==future && m.main.time==3.5f);
+    }
+    { Manager m; Stream s; Args(s.Add(83,1))[0].integer=2; s.Add(0,0,0,100);
+      m.main.instruction=reinterpret_cast<SecondaryInstruction *>(s.data);
+      assert(RunSecondaryScript(&m.main,0.5f)==0 && m.main.time==-1.5f); }
+    { Manager m; Stream s; SecondaryInstruction *stop=s.Add(1,0,0,2); m.main.instruction=stop;
+      for(int i=0;i<4;++i) assert(RunSecondaryScript(&m.main,0.5f)==0);
+      assert(m.main.time==2.0f && RunSecondaryScript(&m.main,0.5f)==-1 && !m.main.instruction); }
+    { Manager m; Stream s; SecondaryInstruction *stop=s.Add(1); stop->difficulty=0;
+      FinishOne(m,s); assert(m.hooks==0); }
+    { Manager m; Stream s; SecondaryInstruction *hook=s.Add(999); m.main.instruction=hook; m.yield=1;
+      assert(RunSecondaryScript(&m.main,0.5f)==0 && m.main.instruction==hook && m.main.time==0 && m.hooks==1); }
+    { Manager m; Stream s; s.Add(999); FinishOne(m,s); assert(m.hooks==1); }
+    { Manager m; m.main.instruction=0; assert(RunSecondaryScript(&m.main,0.5f)==-1 && m.main.time==0); }
+    { Manager m; Stream s; s.Add(30,9); SecondaryInstruction *trace=reinterpret_cast<SecondaryInstruction *>(s.data);
+      trace->arguments=3; unsigned char *p=reinterpret_cast<unsigned char *>(trace+1);
+      *reinterpret_cast<int *>(p)=16; strcpy(reinterpret_cast<char *>(p+4),"%f/%d/%%");
+      p[20]='g'; p[21]='f'; *reinterpret_cast<float *>(p+24)=2.5f;
+      p[28]='i'; p[29]='i'; *reinterpret_cast<int *>(p+32)=7;
+      FinishOne(m,s); assert(m.main.stack.top==0); }
+}
+struct Program : SecondaryProgramView
+{
+    virtual int Install(void *) { abort(); return -1; }
+    virtual int ProcessExtension(void *) { abort(); return -1; }
+};
+void CallsAndThreads()
+{
+    Stream child,worker; child.used=worker.used=16;
+    Args(child.Add(40,1))[0].integer=4;
+    Args(child.Add(42,1,1))[0].integer=0;
+    Args(child.Add(43,1,1))[0].integer=-2;
+    child.Add(10);
+    Args(worker.Add(40,1))[0].integer=0; worker.Add(10);
+    Program program;
+    program.subroutineCount=2;
+    program.subroutines=static_cast<SecondarySubroutine *>(malloc(2*sizeof(SecondarySubroutine)));
+    program.subroutines[0].name="child"; program.subroutines[0].body=reinterpret_cast<unsigned char *>(child.data);
+    program.subroutines[1].name="worker"; program.subroutines[1].body=reinterpret_cast<unsigned char *>(worker.data);
+    {
+        Manager m; m.program=&program; m.main.stack.frame=0; Stream parent;
+        Args(parent.Add(40,1))[0].integer=0;
+        SecondaryInstruction *call=parent.Add(11,7); call->arguments=2;
+        unsigned char *p=reinterpret_cast<unsigned char *>(call+1);
+        *reinterpret_cast<int *>(p)=16; strcpy(reinterpret_cast<char *>(p+4),"child");
+        p[20]=p[21]='i'; *reinterpret_cast<int *>(p+24)=7;
+        Args(parent.Add(42,1))[0].integer=99;
+        FinishOne(m,parent);
+        assert(m.globalInteger==7 && m.main.stack.frame==0 && m.main.stack.top==12);
+        assert(PopInt(m)==99 && m.main.stack.top==4 && m.current==&m.main);
+    }
+    {
+        Manager m; m.program=&program; Stream parent;
+        SecondaryInstruction *spawn=parent.Add(15,5); spawn->arguments=1;
+        unsigned char *p=reinterpret_cast<unsigned char *>(spawn+1);
+        *reinterpret_cast<int *>(p)=16; strcpy(reinterpret_cast<char *>(p+4),"worker");
+        parent.Add(0,0,0,100); m.main.instruction=reinterpret_cast<SecondaryInstruction *>(parent.data);
+        assert(UpdateSecondaryScripts(&m,0.5f)==0 && m.threads.next);
+        assert(m.threads.next->vm->time==0 && m.threads.next->vm->stack.top==16);
+        assert(UpdateSecondaryScripts(&m,0.5f)==0 && !m.threads.next && m.current==&m.main);
+    }
+    {
+        Manager m; m.program=&program; Stream parent;
+        SecondaryInstruction *spawn=parent.Add(16,5); spawn->arguments=2;
+        unsigned char *p=reinterpret_cast<unsigned char *>(spawn+1);
+        *reinterpret_cast<int *>(p)=12; strcpy(reinterpret_cast<char *>(p+4),"worker");
+        *reinterpret_cast<int *>(p+16)=55;
+        FinishOne(m,parent); assert(m.threads.next->vm->id==55);
+        SecondaryVm *other=m.threads.next->vm; other->flags=0x80;
+        Stream controls; Args(controls.Add(18,1))[0].integer=55;
+        Args(controls.Add(19,1))[0].integer=55;
+        SecondaryValue *set=Args(controls.Add(20,2)); set[0].integer=55; set[1].integer=9;
+        Args(controls.Add(17,1))[0].integer=55; controls.Add(21);
+        m.main.time=0; FinishOne(m,controls);
+        assert(other->flags==0x80 && other->unknown1018==9 && other->instruction==0);
+        ReleaseSecondaryAuxiliaryThreads(&m); ResetSecondaryMainThread(&m);
+    }
+}
+}
+int main()
+{
+    Arithmetic(); ValuesAndMath(); Control(); CallsAndThreads();
+    return 0;
+}

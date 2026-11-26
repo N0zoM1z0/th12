@@ -1,0 +1,131 @@
+# Complete secondary script interpreter source
+
+The full TH12 interpreter now has maintained natural C++ source, adapted from
+TH11 after independent complete target review. It connects actual frame entry,
+thread creation, scheduling, typed stack operations, references and program
+lookup. Actor-specific virtual instruction/global services remain outside this
+generic execution owner.
+
+| TH12 entry | Owner | Native bytes | Cold status |
+| --- | --- | ---: | --- |
+| 00467170 | RunSecondaryScript | 7,194 | 7,202-byte frontier |
+| 00468D90 | UpdateSecondaryScripts | 142 | 158-byte frontier |
+| 00406680 | SecondaryScriptSine | 31 | Exact normal COFF |
+| 00406170 | SecondaryScriptCosine | 31 | Exact normal COFF |
+| 00408860 | SecondaryScriptSquareRoot | 31 | Exact normal COFF |
+| 004088C0 | SecondaryScriptAtan2 | 34 | Exact normal COFF |
+| 00469200 | SecondaryScriptAngleDifference | 101 | Exact normal COFF |
+| 00469270 | SecondaryScriptPolarPair::SetPolar | 30 | 34-byte frontier |
+
+Frame entry and thread start remain 588/614 and 144/147-byte frontiers in the
+new actual caller graph. The historical one-byte trace owner remains exact.
+The scheduler remains nonexact in the final actual-root producer.
+
+## Full extent and dispatch ownership
+
+The initial inventory covered only 6,855 bytes ending at 00468C36. Independent
+review establishes a full **7,194-byte** owner through 00468D89: 6,855 code bytes,
+one NOP, a 62-entry/248-byte absolute jump table at 00468C38 and a 90-byte selector
+map at 00468D30. Six CC bytes separate the next function at 00468D90.
+
+All 1,812 decoded code instructions are reachable from the entry and guarded
+dispatch targets; there are two RET4 sites. The unsigned opcode guard is 89.
+Every table destination is a real instruction boundary. All 62 initially
+external references into the code are entries in that same table. Every table
+slot and selector byte was checked for incoming references: only the dispatch
+references the table/map starts. The analyzer database is unchanged.
+
+All 61 explicit native opcode IDs are present in source, including TH12's new
+opcode 89. Unknown opcodes use the actual manager virtual slot. The canonical
+manifest includes all 197 native linked fields, including fixed local table/map
+destinations. Table data is not cropped, masked away or emitted as copied bytes.
+The candidate's 90 selector bytes agree, but its full extent still differs.
+The function-boundary ledger is repaired; the candidate count is unchanged.
+
+## Target-specific semantics
+
+The interpreter processes instructions whose signed integer time is at most
+the VM's float time, subject to difficulty-mask intersection. Skipped instructions
+still advance by their stored byte length. Jumps and calls suppress ordinary
+advance. A normal time gate adds delta; a terminating instruction returns -1.
+A virtual ExecuteInstruction result of -1 yields zero without advancing the
+instruction or adding delta.
+
+Return opcode 10 restores instruction, time and then the extra saved stack-top
+word documented in [SCRIPT_CALLS.md](SCRIPT_CALLS.md). Omitting that last word
+would break the TH12 call protocol. Actual bytecode examples now enter a child,
+read its transferred parameter, return to its parent and preserve the old top.
+
+The math arms differ from the borrowed implementation. Opcode 86 retains
+double component intermediates for squared distance. Opcode 87 reserves argument
+zero for its destination and reads start X/Y at 1/2 and end X/Y at 3/4 in the
+observed order before atan2. Opcode 89 reads current at 1, target at 2 and stores
+the one-turn signed difference through destination zero.
+
+Opcode 85 deliberately negates the converted **32-bit word**, not the numeric
+float sign. Native NEG on float 1.0's bits therefore produces float -4.0. Source
+and tests retain that behavior instead of substituting arithmetic float negation.
+Typed underflow behavior, signed division/remainder, wrapping integer arithmetic,
+post-decrement's old-value result and assignment-before-tag-conversion are also
+retained. This does not claim malformed-bytecode safety.
+
+Trace opcode 30 retains allocation, format scanning, caller reference evaluation,
+integer/real conversion, variadic calls and cleanup even though the target trace
+callee is RET-only. No output behavior is invented.
+
+## Math owners and codegen context
+
+The sine, cosine, square-root and atan2 wrappers preserve their native aligned
+float return locals. The signed-angle helper is a distinct physical owner from
+the already recovered motion copy at 00465280. Its three double constants replay
+independently. The polar member uses double trig values before final float stores;
+its native FSINCOS selection remains unresolved.
+
+The four CRT identities were cross-checked against symbol-bearing code sections
+from the pinned VC9 libcmt archive: _sin_, _cos_, _sqrt_ and _87ctriga_ objects.
+All nonrelocated section bytes agree at the observed symbol offsets. This is
+callee-identity evidence; no CRT function receives separate exact credit here.
+
+Producer graphs use the complete maintained interpreter, frame/start/scheduler,
+reference, lookup and typed-stack source. Real math and trace support TUs retain
+their ordinary compiled boundaries. The root probe now calls only the scheduler,
+following the native scheduler-to-execution-to-frame/start graph.
+
+An earlier diagnostic that also exposed direct internal helper calls produced
+a 7,266-byte interpreter and an exact 142-byte scheduler. Removing those extra
+entry paths improves the interpreter to 7,202 bytes but changes register/frame
+generation and leaves a 158-byte scheduler. The final manifests retain the actual-root
+graph; that earlier scheduler result receives no canonical credit. No fake
+calling convention or padding reconciles the contexts. Current PE/MAP/PDB
+ownership, all linked fields and source/tool receipts remain required. All
+linked execution owners still fail strict whole-size guards. No Oracle
+implementation changed.
+
+The current interpreter receives EAX and retains the native fixed120h stack
+allocation, but caches its VM in ESI rather than native EDI. The scheduler now
+uses an aligned frame and a stack first-node flag instead of native's register
+flag. Entry shape and near-equal sizes do not close these full-body differences.
+
+## Actual-source execution
+
+```bash
+scripts/repo-python scripts/test-script-interpreter.py
+```
+
+This driver uses the real maintained RunSecondaryScript and scheduler, not the
+separate scheduler-contract fixture in the earlier call tests. It links the real
+VC9 i386 CRT and runs in TH12's runtime prefix. The diagnostic address-anchor
+comparison images are never executed.
+
+Bounded bytecode examples cover integer/float arithmetic and conversions,
+comparisons including NaN, bitwise/logical operations, native word negation,
+local/global assignments, math/vector/angle arms, jumps, time gating, difficulty
+skips, virtual yield and trace evaluation. A real child call transfers a parameter
+and restores the three-word return metadata. Real thread instructions exercise
+creation, ID lookup, control and stop; real scheduling defers a newly created
+thread until the next update and then reclaims its completed VM/node.
+
+The test manager supplies explicit virtual service fixtures, and program loader
+overrides abort if invoked. No game files or original actor virtual bodies are
+substituted. Original-game runtime/exception-path equivalence, exact full
+interpreter codegen, complete actor services and portability remain open.

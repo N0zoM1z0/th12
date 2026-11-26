@@ -1,14 +1,7 @@
-#include "SecondaryScriptCalls.hpp"
+#include "SecondaryScriptInterpreter.hpp"
 
-extern "C" int __stdcall SecondaryScriptCallsProbe(int kind, SecondaryManager *manager,
-    SecondaryVm *destination, SecondaryVm *caller, int id, int skip, float delta)
+// Actual root path: scheduling calls execution; execution calls frame/start.
+extern "C" int __stdcall SecondaryScriptCallsProbe(SecondaryManager *manager, float delta)
 {
-    switch (kind)
-    {
-    case 0: return EnterSecondaryScriptFrame(destination, caller, skip);
-    case 1: StartSecondaryThread(manager, id, skip); break;
-    case 2: return UpdateSecondaryScripts(manager, delta);
-    case 3: TraceSecondaryScript(id, delta); break;
-    }
-    return 0;
+    return UpdateSecondaryScripts(manager, delta);
 }

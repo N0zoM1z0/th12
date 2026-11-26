@@ -646,3 +646,20 @@ its VM/node. The scheduler at 00468D90 snapshots next before interpreter calls,
 retains auxiliaries on main failure and frees failing auxiliaries. Trace at
 00466EA0 is RET-only; calling arguments still evaluate. See
 [SCRIPT_CALLS.md](SCRIPT_CALLS.md) for complete source and runtime fixture scope.
+
+The complete secondary interpreter source now follows the TH12 table, not the
+TH11 opcode set alone. Its physical extent is 7194 bytes: 6855 code, one NOP,
+62 jump-table pointers and 90 selector bytes. The prior code-only inventory
+boundary omitted both private tables. Full CFG and all table/map incoming
+references were reviewed without changing the analyzer database.
+
+TH12 opcode 89 stores the one-turn difference of target argument 2 from current 1.
+Opcode 87 uses destination 0, start 1/2 and end 3/4. Squared-distance 86 retains
+double intermediates. Opcode 85 applies integer NEG to the converted float word,
+so float 1.0 becomes float -4.0; this observed behavior is preserved. Return 10
+restores the extra stack-top snapshot. Real-bytecode tests now join actual
+interpreter, call frame, thread creation and scheduling. A producer with extra
+helper entry paths matched the 142-byte scheduler but produced a 7266-byte
+interpreter. The retained actual-root graph improves that to 7202 versus native
+7194 and retains all 90 selectors, while its 158-byte scheduler remains nonexact.
+See [SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).

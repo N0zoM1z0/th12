@@ -8,8 +8,12 @@ StageFogTweenFactor,0x00406050,function
 SubtractStageFog,0x00406090,function
 ScaleStageFog,0x004060D0,function
 AddStageFog,0x00406110,function
+SecondaryScriptCosine,0x00406170,function
 PackStageFog,0x00406250,function
+SecondaryScriptSine,0x00406680,function
 SetStageTimer,0x004067E0,function
+SecondaryScriptSquareRoot,0x00408860,function
+SecondaryScriptAtan2,0x004088C0,function
 AnimationRandomRange,0x0040D660,function
 PrepareSecondaryMasterDestruction,0x0040E940,function
 UpdateReplayInputRepeatState,0x0040F690,function
@@ -248,6 +252,7 @@ ConfigureControllerMusicDecoder,0x00466E60,function
 SaveMusicDecoderPosition,0x00466E70,function
 TraceSecondaryScript,0x00466EA0,function
 EnterSecondaryScriptFrame,0x00466F00,function
+RunSecondaryScript,0x00467170,function
 UpdateSecondaryScripts,0x00468D90,function
 ReadSecondaryIntArgument,0x00468E20,function
 ReadSecondaryFloatArgument,0x00468EC0,function
@@ -258,6 +263,8 @@ SecondaryFloatDestination,0x004690B0,function
 StartSecondaryThread,0x00469110,function
 FindSecondaryThread,0x004691B0,function
 StopSecondaryThreads,0x004691E0,function
+SecondaryScriptAngleDifference,0x00469200,function
+SecondaryScriptPolarPair::SetPolar,0x00469270,function
 InstallSecondaryProgram,0x004692E0,function
 FindSecondarySubroutine,0x004694F0,function
 CreateSecondaryManager,0x00469570,function
