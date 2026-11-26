@@ -1059,7 +1059,33 @@ fixtures; marker matrices establish call protocol rather than original numerics.
 World drawing now matches the complete 1123-byte cold primary owner with 21
 linked fields, including its actual state and D3DX bindings. Existing fan
 246-byte exactness survives the actual world graph. State 624/648 and wrappers
-47/45, 47/45, 38/33 and 47/48 retain full-size rejection. Dispatcher becomes
+47/45, 47/45 and 39/33 retain full-size rejection. The projected wrapper is
+48/48 with seven differences after full replay. Dispatcher becomes
 1304/1264 with an aligned 68-byte hexadecimal local frame versus native 24;
 actual Stage layer becomes 724/728. Register placement and original TU context
 remain separate from source-semantic test success.
+
+## Billboard depth masks and transform-only projection preparation
+
+See [PROJECTED_VM_DRAWING.md](PROJECTED_VM_DRAWING.md). TH12 45B210/976 builds
+a camera-facing quad from projected origin and camera-right distance. It
+captures angle/translation, reloads camera for the second projection, and reads
+dimensions/anchors afterward. The AH,05/JNP depth masks reject ordered outside
+depth but permit unordered depth. NaN reaches the second projection and quad
+writes; a positive ordered source gate changes behavior. Native uses the shared
+exact square-root owner 408860 and two FSINCOS pairs for the captured angle.
+
+TH12 45B930/338 only prepares the renderer world matrix, unlike TH11's larger
+quad-emitting helper. Its name is corrected to PrepareProjectedAnimationVmTransform
+in source, wrappers, test fixtures and bindings. Saved-matrix X/Y translation
+is augmented; Z is replaced by composed VM translation. No quad or projection
+write is added. Fixed receiver offset 4B5140 at 45BA48 must not be replayed as
+an image address. Source tests verify untouched vertex fields, matrix-only
+effects, depth edges/NaN, camera replacement and late dimension reads. Fog
+paths still require distinct truncating and current-mode FISTP reconstruction.
+
+Transform preparation now matches its complete 338-byte primary owner and six
+D3DX fields cold, including the fixed receiver offset. World 1123 and fan 246
+remain exact in the actual renamed graph. Billboard is 926/976; the projected
+wrapper is now 48/48 but seven bytes differ due to VM/renderer register and
+submission-flags placement. Equal size grants no exact credit.

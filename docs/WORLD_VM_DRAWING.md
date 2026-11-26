@@ -88,9 +88,9 @@ strip starting at vertex zero. Successful drawing returns zero.
 Both adaptive wrappers always call the rotated quad builder and submit flags
 zero, including at zero rotation. The TH11 zero-angle branch is absent.
 Billboard creation failure returns `-1` without submission; success propagates
-submission status. The projected wrapper calls its builder, submits flags
+submission status. The projected wrapper calls transform preparation, submits flags
 zero, restores all four global quad RHW fields to one and preserves submission
-status. It does not introduce a new builder-status branch.
+status. It does not introduce a new preparation-status branch.
 
 `scripts/repo-python scripts/test-world-vm-drawing.py` builds an owned CRT-linked
 VC9 i386 program using actual world state/drawing/wrappers, dispatch, fog and
@@ -101,7 +101,9 @@ the V-only cache behavior, UV scales, receiver/global identity, fog/world
 integration and wrapper status/RHW rules. D3DX marker matrices verify call and
 alias protocols, not original D3DX numerical results. The test passed with
 real Windows i386 CRT; original resources, original-game runtime equivalence
-and complete projected/billboard construction remain open.
+and complete rendering closure remain open. Actual billboard construction and
+projected transform preparation are now described in
+[projected VM drawing](PROJECTED_VM_DRAWING.md).
 
 Current cold comparisons use complete public primary-TU PE/MAP/PDB ownership,
 current pinned tool/source/producer receipts and exhaustive decoded fields.
@@ -111,8 +113,8 @@ current pinned tool/source/producer receipts and exhaustive decoded fields.
 | World state | 624 / 648 | Size rejection; 22 candidate fields versus 23 native |
 | Adaptive wrapper | 47 / 45 | Size rejection; six candidate fields |
 | Adaptive unrounded wrapper | 47 / 45 | Size rejection; six candidate fields |
-| Billboard wrapper | 38 / 33 | Size rejection; two candidate fields |
-| Projected wrapper | 47 / 48 | Size rejection; six candidate fields |
+| Billboard wrapper with actual geometry | 39 / 33 | Size rejection; two candidate fields |
+| Projected wrapper with actual preparation | 48 / 48 | Seven byte differences after full replay; six candidate fields |
 | World drawing | 1123 / 1123 | Exact, zero differences, all 21 linked fields |
 | Existing strip | 309 / 294 | Size rejection; 11 candidate fields |
 | Existing fan | 246 / 246 | Exact retained, zero differences, all ten fields |
@@ -126,6 +128,8 @@ the callee's own different codegen remains a separate frontier. The state
 candidate omits native EBX preservation and merges one absolute device field.
 Wrappers retain different genuine builder/submission register placement; the
 projected candidate passes flags in BL instead of the native stack byte.
+The newer geometry/preparation replay is detailed in
+[projected VM drawing](PROJECTED_VM_DRAWING.md).
 Actual world ownership restores dispatcher eight-byte alignment, but its locals
 are `0x68` bytes versus native `0x24`. The prior dispatcher context was 1276
 bytes with an unaligned `0x54` frame. Those earlier producers are preserved

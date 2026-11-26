@@ -196,7 +196,9 @@ DrawUnroundedAnimationVm,0x0045AE50,function
 BuildRotatedAnimationVmQuad,0x0045AF10,function
 DrawAdaptiveAnimationVm,0x0045B1B0,function
 DrawAdaptiveUnroundedAnimationVm,0x0045B1E0,function
+BuildBillboardAnimationVmQuad,0x0045B210,function
 DrawBillboardAnimationVm,0x0045B5E0,function
+PrepareProjectedAnimationVmTransform,0x0045B930,function
 DrawProjectedAnimationVm,0x0045BA90,function
 DrawWorldAnimationVm,0x0045BCE0,function
 DrawSceneAnimationVertexStrip,0x0045C3A0,function

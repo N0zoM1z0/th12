@@ -142,7 +142,7 @@ extern "C" D3DMATRIX *WINAPI D3DXMatrixMultiply(D3DMATRIX *out,const D3DMATRIX *
 void __stdcall BuildRotatedAnimationVmQuad(AnimationVmView *input,CameraVector *p0,CameraVector *p1,CameraVector *p2,CameraVector *p3)
 {assert(input==reinterpret_cast<AnimationVmView *>(vm) && p0==reinterpret_cast<CameraVector *>(g_AnimationQuad) && p1==reinterpret_cast<CameraVector *>(g_AnimationQuad+1) && p2==reinterpret_cast<CameraVector *>(g_AnimationQuad+2) && p3==reinterpret_cast<CameraVector *>(g_AnimationQuad+3));++buildCalls;}
 int __stdcall BuildBillboardAnimationVmQuad(AnimationVmView *input){assert(input==reinterpret_cast<AnimationVmView *>(vm));return billboardResult;}
-int __stdcall BuildProjectedAnimationVmQuad(RenderBatchView *renderer,AnimationVmView *input)
+int __stdcall PrepareProjectedAnimationVmTransform(RenderBatchView *renderer,AnimationVmView *input)
 {assert(renderer==a && input==reinterpret_cast<AnimationVmView *>(vm));for(int i=0;i<4;++i){g_AnimationQuad[i].rhw=0.25f;g_AnimationQuad[i].color=10+i;}return projectedResult;}
 int AnimationVmDrawRendererView::DrawAnimationVm(AnimationVmView *input,unsigned char flags)
 {assert(this==a && input==reinterpret_cast<AnimationVmView *>(vm));++submitCalls;submitFlags=flags;lastRhw=g_AnimationQuad[0].rhw;return 77;}

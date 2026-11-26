@@ -646,15 +646,46 @@ reports are under `.analysis/world-vm-draw/`, with prior drawing/layer contexts
 retained under `build/history/world-vm-draw-before/`.
 World drawing is now complete 1123-byte exact with all 21 fields and actual
 world-state/D3DX bindings. Fan remains complete 246-byte exact in the new graph.
-World state is 624/648, adaptive wrappers 47/45 each, billboard 38/33 and
-projected 47/48. All eleven affected owners have current full cold comparisons
+World state is 624/648, adaptive wrappers 47/45 each, billboard now 39/33 and
+projected 48/48 with seven byte differences after actual geometry integration.
+All affected owners have current full cold comparisons
 and exhaustive candidate field inventories. World state lacks native EBX
 preservation and merges a device field; wrapper builder/submission conventions
 remain concrete calling-context leads. Keep the state table and full extents.
 
-Next substantial reuse leads are projected/billboard construction 45B930 and
-45B210, primitive helpers 45CE60 onward, alternate row creation 431580, and
-renderer/transition ownership.
+Billboard construction 45B210/976 and projected transform preparation
+45B930/338 now have full reviewed source; see
+[PROJECTED_VM_DRAWING.md](PROJECTED_VM_DRAWING.md). The latter only writes the
+renderer world matrix at 4B5140. Its bootstrap name was corrected everywhere to
+`PrepareProjectedAnimationVmTransform`; do not add TH11's quad projection work.
+The ADD of 4B5140 at 45BA48 is a fixed receiver-relative offset, not a relocatable
+image pointer. Billboard captures angle/world translation before projection,
+reloads the active camera for the second projection, and reads dimensions/flags
+afterward. Depth endpoints and unordered depth continue: AH,05/JNP rejects less,
+not NaN. Do not transplant the reference source's positive ordered depth gate.
+
+Source examples and renamed world regression pass under real VC9 i386 CRT.
+They use actual billboard/transform/wrapper/math bodies with explicit D3DX and
+submission fixtures; original projection numerics and FP-environment effects
+remain unproven. Native billboard has two FSINCOS pairs, including an early
+pair whose results are overwritten. Keep that as a codegen frontier rather
+than inventing inert trigonometric work. Invalid anchor-three behavior is open.
+Current records are under `.analysis/projected-vm-draw/`; prior source inputs,
+producer families and manifest are in `build/history/projected-vm-draw-before/`.
+Transform preparation is now exact at the complete 338 bytes and all six D3DX
+fields; the fixed receiver offset remains unnormalized. World 1123 and fan
+246 exactness both survive the renamed actual graph. Billboard is 926/976 with
+23 candidate fields versus 20 native. The projected wrapper's equal 48-byte
+size has seven register/flags-placement differences at offsets 1/2/3/9/10/12/14;
+do not promote it. All thirteen affected owners have cold reports and complete
+candidate field inventories. Existing strip/state/dispatcher/position/Stage-layer
+frontiers otherwise retain their prior extents.
+
+Next substantial reuse leads are fogged drawing 45B610/791 and 45BAC0/534,
+primitive helpers 45CE60 onward, alternate row creation 431580 and renderer
+ownership. Fogged billboard truncates fog channels through __ftol2_sse; both fog
+paths use current-mode FISTP for final color products. Keep truncation and current
+rounding distinct; do not substitute ordinary casts or unproved double rounding.
 The culling private ABI needs original caller/TU/profile or receiver context;
 do not force EAX with unused inputs. The genuine Stage initializer's callback
 address use remains a concrete lead for EBX update input. Transition creation

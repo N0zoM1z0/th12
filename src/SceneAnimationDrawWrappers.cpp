@@ -21,7 +21,7 @@ int __stdcall DrawBillboardAnimationVm(RenderBatchView *renderer,AnimationVmView
 }
 int __stdcall DrawProjectedAnimationVm(RenderBatchView *renderer,AnimationVmView *vm)
 {
-    BuildProjectedAnimationVmQuad(renderer,vm);
+    PrepareProjectedAnimationVmTransform(renderer,vm);
     int result=reinterpret_cast<AnimationVmDrawRendererView *>(renderer)->DrawAnimationVm(vm,0);
     g_AnimationQuad[0].rhw=g_AnimationQuad[1].rhw=g_AnimationQuad[2].rhw=g_AnimationQuad[3].rhw=1.0f;
     return result;

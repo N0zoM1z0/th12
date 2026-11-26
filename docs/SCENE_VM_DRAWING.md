@@ -38,8 +38,9 @@ zero even with a transparent primary color.
 | Other | Return zero |
 
 Primitive helper declarations use decimal mode suffixes and only reviewed
-logical inputs. Their topology and complete bodies remain open, as do projected
-and billboard construction. World drawing and state now have maintained bodies;
+logical inputs. Their topology and complete bodies remain open. Billboard
+construction and projected transform preparation now have maintained bodies;
+see [projected VM drawing](PROJECTED_VM_DRAWING.md). World drawing and state have maintained bodies;
 see [world VM drawing](WORLD_VM_DRAWING.md). No guessed primitive implementation or product
 stub is substituted. Applying world state may change the live mode or color;
 the second dispatch must reload them while retaining the captured geometry.

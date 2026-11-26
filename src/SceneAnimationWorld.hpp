@@ -22,4 +22,4 @@ extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationY(D3DMATRIX *,float);
 extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationZ(D3DMATRIX *,float);
 extern "C" D3DMATRIX *WINAPI D3DXMatrixMultiply(D3DMATRIX *,const D3DMATRIX *,const D3DMATRIX *);
 int __stdcall BuildBillboardAnimationVmQuad(AnimationVmView *);
-int __stdcall BuildProjectedAnimationVmQuad(RenderBatchView *,AnimationVmView *);
+int __stdcall PrepareProjectedAnimationVmTransform(RenderBatchView *,AnimationVmView *);
