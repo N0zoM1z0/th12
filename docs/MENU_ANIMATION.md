@@ -95,7 +95,7 @@ exception behavior outside ordinary finite game inputs remains unestablished.
 All three owners have complete native linkage manifests and cold VC9 linked
 PE/MAP/PDB comparisons in the actual maintained joystick-page graph. The real
 lookup, events, assignment, navigation and polling sources are compiler support.
-All seven earlier menu linked units are explicitly replayed after integration;
+All ten earlier menu linked units are explicitly replayed after sound integration;
 unrelated historical owners and raw keyboard snapshot are not rebuilt.
 The accepted392-byte sprite binder replays its complete owner and native double
 constant with zero differences. Equal length by itself grants no exact credit.
@@ -110,8 +110,8 @@ the retained variant has current canonical producer receipts. Digit refresh
 produces2399/2439 bytes and has20 fewer register/immediate MOV instructions;
 MOV memory load/store counts agree. Its alignment bytes are not padded to close
 that difference.
-Original TU organization, full animation execution, scene factory and menu sound
-queue remain open. No invented register arguments, padding, target-byte source
+Original TU organization, full animation execution and scene factory remain
+open. The shared sound request source is covered in [SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). No invented register arguments, padding, target-byte source
 or comparator relaxation is used.
 
 ```bash
@@ -127,7 +127,8 @@ example, callback-before-store checks, a null callback, and callback/execution
 changes to selection, root ID and renderer. A full controller run exercises
 opening, navigation, assignment, refresh and saving with these real owners.
 
-Only scene creation, the animation interpreter, sound and raw button polling are
-service fixtures. Original-game runtime equivalence, physical controller behavior
+The sound fixture has now been replaced by the real shared enqueue owner; see
+[SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). Scene creation, the animation interpreter
+and raw button polling remain service fixtures. Original-game runtime equivalence, physical controller behavior
 and complete product linkage remain open; this driver does not execute the
 non-runnable address-anchor harness or embed original game data.

@@ -136,6 +136,9 @@ ResetMainViewport,0x00451E60,function
 FindSoundTrack,0x00453670,function
 StartPreparedMusicFile,0x00453890,function
 ClosePreparedMusic,0x00453C30,function
+QueueMenuSound,0x00453D90,function
+QueuePositionedSound,0x00453E20,function
+RequestSoundEffectStop,0x00453F10,function
 ProcessSoundQueue,0x00453FA0,function
 PlayQueuedSoundEffect,0x004544B0,function
 MusicStreamingThread,0x004548A0,function

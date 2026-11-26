@@ -421,7 +421,7 @@ names in the manifest; do not broad-replay the historical input cohort.
 The joystick configuration controller, assignment, shared selection stack/movement,
 page/state timer reset and raw keyboard snapshot are maintained; see
 [MENU_INPUT.md](MENU_INPUT.md). State82 and pop48 pass complete linked comparison
-in the integrated page graph. Controller820/872, assignment192/199, page-change95/91,
+in the integrated page graph. Controller824/872, assignment197/199, page-change95/91,
 push63/61, Move121 with40 differences and snapshot115/101 remain frontiers.
 The controller boundary includes its private five-entry table. Core source
 examples cover full18-byte persistence with adjacent canaries and keyboard
@@ -435,15 +435,24 @@ public-lookup variant1519 is superseded. Do not pad digits'20 missing MOVs or
 invent register arguments. Integrated source examples execute actual lookup,
 binding, callbacks/events, display/highlight and controller bodies, including
 signed digits, ID collisions, mutable selection/root/renderer and save flow.
-Scene factory4615A0/369 and sound queue453D90/135 remain concrete source-open
-leads; their reviews are under `.analysis/input-lifetime/` and
-`.analysis/menu-joystick-display/`. Sound queue453D90 reads a signed WORD at
-20-byte descriptor+0A and writes existing effect record+4, not its pan at+10.
-The sink is `g_SoundManagerQueue.unknown1988`+sound*24+4 (`004D0E74` for sound0);
-reuse that physical owner rather than TH11's separate four-byte value array.
-Animation execution455630 (provisional12544-byte inventory extent) remains
-open. New compiler reports and retained source/producer variants are under
-`.analysis/menu-joystick-display/`, with previous producer artifacts in
+Shared sound requests and stopping now have complete source; see
+[SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). Zero-pan134/135, positioned168/164 and
+stop131/133 are all frontiers. Descriptor+0A (stride20) writes existing runtime
+record+4; signed pan samples use double intermediates. Positive stop queues-1;
+negative IDs stop60 records without flushing requests, reloading buffers after
+GetStatus. Focused tests pass and the full menu-animation driver now uses actual
+sound requests. All13 affected linked units have complete current comparisons;
+state82, pop48 and binder392 remain exact. Native queue inputEDX/pointer-end
+iteration differs from the source's ECX/counter loop. Do not force those with an
+unused receiver or padding. Positioned/stop have no recovered incoming call in
+this page graph; concrete native caller leads are406BF0/216 and43A6B0/331,
+43D6D0/260 or44A2D0/537. Their callers ignore the stop result.
+
+Scene factory4615A0/369 remains a source-open reuse lead, with its four publishing
+helpers461250/123,4612D0/118,461350/123,4613D0/118 and pool allocation4621C0/200.
+Animation execution455630 (provisional12544-byte inventory extent) remains open.
+Source/producer reviews are under `.analysis/sound-enqueue/` and
+`.analysis/menu-joystick-display/`; previous producer artifacts remain under
 `build/history/`.
 
 ## Setup state

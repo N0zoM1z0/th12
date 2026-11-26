@@ -798,9 +798,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00453AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00453C30,unknown,SoundDispatch,indeterminate,unknown,th12-sound-dispatch-origin-2026-11-25
 0x00453CD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00453D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00453E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00453F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00453D90,unknown,SoundEnqueue,indeterminate,unknown,th12-sound-enqueue-origin-2026-11-26
+0x00453E20,unknown,SoundEnqueue,indeterminate,unknown,th12-sound-enqueue-origin-2026-11-26
+0x00453F10,unknown,SoundEnqueue,indeterminate,unknown,th12-sound-enqueue-origin-2026-11-26
 0x00453FA0,unknown,SoundDispatch,indeterminate,unknown,th12-sound-dispatch-origin-2026-11-25
 0x004544B0,unknown,SoundDispatch,indeterminate,unknown,th12-sound-dispatch-origin-2026-11-25
 0x00454580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

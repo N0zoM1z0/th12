@@ -28,7 +28,7 @@ void __stdcall SetConfigurationMenuState(MenuJoystickView *, int state);
 void __stdcall AssignMenuJoystickButton(MenuJoystickView *, int selection, int button);
 int __stdcall UpdateMenuJoystickPage(MenuJoystickView *);
 
-// Display/highlight have maintained bodies; the sound service remains open.
+// Display/highlight and sound enqueue have maintained bodies.
 void __stdcall ApplyMenuJoystickBindings(MenuJoystickView *);
 void __stdcall HighlightMenuJoystickSelection(MenuJoystickView *);
 void __stdcall QueueMenuSound(int sound);

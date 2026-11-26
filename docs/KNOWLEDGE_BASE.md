@@ -704,7 +704,7 @@ The TH12 joystick controller, five-binding assignment, selection stack/movement,
 menu page/state resets and raw keyboard snapshot now have complete source; see
 [MENU_INPUT.md](MENU_INPUT.md). State82 and pop48 pass complete linked comparison
 in the actual recovered controller graph. Page-change95/91, push63/61,
-assignment192/199, controller820/872 and snapshot115/101 remain frontiers;
+assignment197/199, controller824/872 and snapshot115/101 remain frontiers;
 Move121/121 retains40 register/scheduling differences. The controller boundary
 now includes its private five-entry jump table, omitted by the initial inventory.
 
@@ -734,4 +734,24 @@ Its three loops preserve live selection reads and actual terminal-row reuse.
 Later lookups see changed root IDs/renderers. Binding retains the VM file pointer,
 an independently observed TH12 difference from TH11, while resetting UVs and
 matrices. Real-source examples integrate the full menu flow with these owners;
-scene creation, interpreter, sound and raw button polling remain service fixtures.
+scene creation, interpreter and raw button polling remain service fixtures.
+
+## Shared sound request producers and stop scope
+
+Zero-pan453D90, positioned453E20 and stop453F10 now have complete source; see
+[SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). All reuse the existing sound manager's
+12-slot request queue and24-byte runtime records. The descriptor stride is20,
+with signed+0A copied only for new requests into runtime+4. Neither field is pan.
+Positioned requests preserve double intermediate precision;0.576f yields2,
+where an intermediate float product would yield3. Positive stop writes a-1
+count; any negative ID stops exactly60 buffers immediately, preserving requests.
+GetStatus/Stop results are ignored, the record buffer is reloaded after status,
+and all-stop saves only status bit0.
+
+Current producer frontiers are134/135,168/164 and131/133. No extra ABI receiver,
+index guard, flush or manufactured return was added. The graph now includes
+the actual queue body: controller824/872 and assignment197/199 remain open;
+state82, pop48 and sprite binder392 preserve exact complete comparisons.
+The full menu driver now tests actual10/7/9 queue IDs/counts rather than a sound
+fixture. Focused producer examples also cover stale counts, gaps, saturation,
+buffer replacement and the pinned negative-count neighbor write.

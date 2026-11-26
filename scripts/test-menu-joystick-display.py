@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/menu-joystick-display'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/MenuJoystick.cpp', 'src/MenuSelection.cpp', 'src/ConfigurationMenuState.cpp', 'src/MenuJoystickAssignment.cpp', 'src/MenuJoystickDisplay.cpp', 'src/MenuJoystickHighlight.cpp', 'src/AnimationSpriteBinding.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationVmEvents.cpp', 'tests/menu-joystick-display.cpp']
+    sources = ['src/MenuJoystick.cpp', 'src/MenuSelection.cpp', 'src/ConfigurationMenuState.cpp', 'src/MenuJoystickAssignment.cpp', 'src/MenuJoystickDisplay.cpp', 'src/MenuJoystickHighlight.cpp', 'src/AnimationSpriteBinding.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationVmEvents.cpp', 'src/SoundEffectEnqueue.cpp', 'tests/menu-joystick-display.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

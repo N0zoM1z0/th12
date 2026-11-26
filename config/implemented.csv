@@ -294,3 +294,6 @@ MoveMenuSelection
 ApplyMenuJoystickBindings
 HighlightMenuJoystickSelection
 BindAnimationSprite
+QueueMenuSound
+QueuePositionedSound
+RequestSoundEffectStop

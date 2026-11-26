@@ -1,5 +1,6 @@
 #include "MenuAnimation.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SoundEffectEnqueue.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,6 +10,8 @@ MainRuntimeView g_MainRuntime;
 InputStateView g_InputState;
 JoystickBindingsView g_JoystickBindings;
 float g_AnimationTimeScale=1.0f;
+SoundManagerQueueView g_SoundManagerQueue;
+SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
 
 namespace
 {
@@ -31,7 +34,7 @@ AnimationChunkHeaderView header;
 AnimationSpriteView sprites[96];
 unsigned char buttons[128];
 struct Execution {unsigned int id;int script,event;};
-Execution executions[256];int executionCount,callbackCount,soundCount,lastSound;
+Execution executions[256];int executionCount,callbackCount;
 int hook;
 TestVm &Vm(int family,int script){return graphs[family].vms[script-0x2d+1];}
 void __fastcall Callback(AnimationEventVmView *vm,int event)
@@ -45,6 +48,8 @@ void Reset()
 {
     memset(menu,0,sizeof(*menu));memset(&g_MainRuntime,0,sizeof(g_MainRuntime));
     memset(&g_InputState,0,sizeof(g_InputState));memset(buttons,0,sizeof(buttons));
+    memset(&g_SoundManagerQueue,0,sizeof(g_SoundManagerQueue));
+    for(int i=0;i<12;++i)g_SoundManagerQueue.effects.ids[i]=-1;
     for(int f=0;f<2;++f)
     {
         Graph &graph=graphs[f];memset(graph.vms,0,sizeof(graph.vms));memset(graph.registry,0,sizeof(graph.registry));
@@ -66,7 +71,7 @@ void Reset()
     menu->time.flags=1;menu->time.scale=&g_AnimationTimeScale;
     const short bindings[]={0,9,10,31,-1};
     for(int i=0;i<5;++i)menu->joystickBindings[i]=bindings[i];
-    executionCount=callbackCount=soundCount=lastSound=hook=0;
+    executionCount=callbackCount=hook=0;
 }
 int Row(int script)
 {
@@ -108,7 +113,6 @@ AnimationVmId __stdcall CreateSceneAnimationVmId(void *owner,int script,int laye
 {
     assert(owner==&file && script==2 && layer==0x17 && !position && !flags);return AnimationVmId(1);
 }
-void __stdcall QueueMenuSound(int sound){++soundCount;lastSound=sound;}
 unsigned char *PollJoystickButtons(){return buttons;}
 int main()
 {
@@ -183,11 +187,11 @@ int main()
     menu->state=0;assert(UpdateMenuJoystickPage(menu)==1 && menu->state==1);CheckDigits();
     menu->time.current=7;UpdateMenuJoystickPage(menu);assert(menu->state==2 && Vm(0,0x2d).event.event==0x11 && Vm(0,0x2e).event.event==0x1f);
     executionCount=callbackCount=0;g_InputState.pressed=0x20;UpdateMenuJoystickPage(menu);
-    assert(menu->selection.position.current==1 && lastSound==10 && Vm(0,0x2e).event.event==8 && Vm(0,0x2d).event.event==0x1e);
+    assert(menu->selection.position.current==1 && g_SoundManagerQueue.effects.ids[0]==10 && g_SoundManagerQueue.effects.counts[0]==1 && Vm(0,0x2e).event.event==8 && Vm(0,0x2d).event.event==0x1e);
     g_InputState.pressed=0;buttons[8]=0x80;UpdateMenuJoystickPage(menu);CheckDigits();
-    assert(menu->joystickBindings[1]==8 && lastSound==7);buttons[8]=0;
+    assert(menu->joystickBindings[1]==8 && g_SoundManagerQueue.effects.ids[1]==7 && g_SoundManagerQueue.effects.counts[1]==1);buttons[8]=0;
     menu->selection.position.current=6;g_InputState.pressed=1;UpdateMenuJoystickPage(menu);
-    assert(menu->state==4 && g_JoystickBindings.bomb==8 && lastSound==9);
+    assert(menu->state==4 && g_JoystickBindings.bomb==8 && g_SoundManagerQueue.effects.ids[2]==9 && g_SoundManagerQueue.effects.counts[2]==1);
     assert(memcmp(reinterpret_cast<unsigned char *>(&g_MainRuntime)+0x1cc,&g_JoystickBindings,18)==0);
     for(int i=0;i<35;++i)assert(graphs[0].vms[i].event.event==6);
     for(int f=0;f<2;++f)free(graphs[f].lists);free(menu);return 0;

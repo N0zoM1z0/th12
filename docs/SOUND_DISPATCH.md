@@ -130,3 +130,12 @@ are cold rebuilt after the header/storage changes. Private reviews, CFG/table
 checks, data bindings, compiler logs and canonical reports are under
 `.analysis/sound-dispatch/`. These producer images remain non-runnable; audible
 playback, full audio-data ownership and whole-product linkage remain open.
+
+## Shared request producers
+
+The zero-pan/positioned producers and queued/immediate stop owner are maintained
+in [SOUND_ENQUEUE.md](SOUND_ENQUEUE.md). They use this same manager and24-byte
+effect records. Descriptor+0A from a20-byte stride is saved to runtime+4, not pan.
+Negative all-stop traverses60 records without clearing the request queue. These
+producer contexts do not change or automatically replay the existing dispatch
+and playback contexts documented above.

@@ -41,6 +41,7 @@ boundary/origin/source/exact ledgers. The first shared-core batch has complete e
 [DirectInput setup and enumeration](docs/DIRECTINPUT_SETUP.md),
 [menu input and joystick configuration](docs/MENU_INPUT.md),
 [menu digits, highlighting and sprite binding](docs/MENU_ANIMATION.md),
+[shared sound requests and stopping](docs/SOUND_ENQUEUE.md),
 [Pbg directories](docs/PBG_DIRECTORY.md),
 [archive/replay codecs](docs/ARCHIVE_CODECS.md),
 [animation drawing](docs/ANIMATION_DRAWING.md)

@@ -13,8 +13,8 @@ remain indeterminate.
 | --- | --- | ---: | --- |
 | 0043EEE0 | SetConfigurationMenuPage | 91 | 95-byte linked frontier |
 | 0043EF40 | SetConfigurationMenuState | 82 | Exact linked PE |
-| 004435B0 | UpdateMenuJoystickPage | 872 | 820-byte linked frontier |
-| 004442B0 | AssignMenuJoystickButton | 199 | 192-byte linked frontier |
+| 004435B0 | UpdateMenuJoystickPage | 872 | 824-byte linked frontier |
+| 004442B0 | AssignMenuJoystickButton | 199 | 197-byte linked frontier |
 | 00463910 | ReadMenuKeyboardSnapshot | 101 | 115-byte normal-COFF frontier |
 | 00464900 | PushMenuSelection | 61 | 63-byte linked frontier |
 | 00464940 | PopMenuSelection | 48 | Exact linked PE |
@@ -98,7 +98,8 @@ layer/position in EAX/ECX and the remaining values on the stack. The declaration
 retains all actual inputs; its body and private ABI selection remain open.
 Digit refresh00443920 and highlighting00444380 now have maintained bodies,
 with their sprite binder; see [MENU_ANIMATION.md](MENU_ANIMATION.md). Sound
-queue00453D90 remains a reviewed source-open call boundary.
+request00453D90 and its pan/stop companions are maintained in
+[SOUND_ENQUEUE.md](SOUND_ENQUEUE.md).
 Existing animation events and joystick polling are reused as real compiler
 support, without changing their sources or replaying unrelated exact owners.
 
@@ -124,7 +125,7 @@ all native linkage fields remain declared. No invented register parameters,
 address-byte source, synthetic production call paths or Oracle relaxation is used.
 
 The page, assignment and page-change contexts still differ in argument/register
-selection and optimization; the factory/sound bodies and original
+selection and optimization; the factory body and original
 production TU context remain open. Push has no caller in this recovered page
 and retains the ordinary source parameter boundary. Snapshot's ordinary
 stack-parameter producer differs from the native ESI boundary. Private reviews,
