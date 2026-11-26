@@ -367,6 +367,17 @@ The equal-size 133-byte quantizer retains 38 differences because refresh stores
 are interleaved with float stores. Refresh/tracking/status helpers have exact
 complete owners. Existing construction and lifetime views/producers are unchanged.
 
+Script frame entry, thread creation and scheduling now have complete reviewed
+source; see [SCRIPT_CALLS.md](SCRIPT_CALLS.md). TH12 adds a post-argument stack-top
+snapshot before time/instruction metadata: initial arguments start at 16, nested
+arguments at savedTop+12. Retain caller-context reference reads and reload target
+tags after them. A lookup miss clears caller.instruction, keeps the selected
+manager.current and does not roll back metadata. Thread creation publishes the
+allocation before calling frame entry and ignores failure. Scheduling snapshots
+next before execution and distinguishes main failure from auxiliary cleanup.
+The actual interpreter remains declaration-only; its private EAX VM boundary
+requires genuine caller/callee reconstruction. Do not invent an ABI adapter.
+
 ## Setup state
 
 Original inputs and manuals remain private; original Windows files and saves

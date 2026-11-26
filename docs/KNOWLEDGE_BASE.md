@@ -634,3 +634,15 @@ cells from +8334 to +8970 at E4h stride. Full record identity remains open. Trac
 at +8980/+8984 agrees with actor destruction; the predicate at 00412690 tests
 status +C404 or flag +C414 bit 1. Independent partial views reuse the original
 global's declared type. See [ACTOR_POSITION.md](ACTOR_POSITION.md).
+
+The TH12 call frame at 00466F00 differs from TH11 by an extra post-argument
+stack-top snapshot. Fresh arguments start at 16 after zero/snapshot/time/return
+words; nested arguments start at savedTop+12. Same-VM typed reference evaluation
+can pop the stack, so the snapshot is not necessarily the original saved top.
+The destination tag is reloaded after virtual reference resolution. A missing
+subroutine leaves manager.current selected, zeroes caller.instruction and keeps
+published metadata. Thread start at 00469110 ignores failure after publishing
+its VM/node. The scheduler at 00468D90 snapshots next before interpreter calls,
+retains auxiliaries on main failure and frees failing auxiliaries. Trace at
+00466EA0 is RET-only; calling arguments still evaluate. See
+[SCRIPT_CALLS.md](SCRIPT_CALLS.md) for complete source and runtime fixture scope.

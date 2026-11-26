@@ -1,0 +1,126 @@
+# Script call frames, thread creation and scheduling
+
+TH11's natural script helpers provide the starting structure, but TH12's actual
+call-frame protocol differs. Four native owners now have independent complete
+instruction/CFG/return/neighbor review, maintained source and current native
+comparison units. Existing candidate boundaries remain unchanged, including the
+single unreachable alignment NOP inside frame entry. No external interior entry
+was identified.
+
+| TH12 entry | Operation | Native bytes | Cold candidate/status |
+| --- | --- | ---: | --- |
+| 00466F00 | EnterSecondaryScriptFrame | 614 | 588-byte frontier |
+| 00469110 | StartSecondaryThread | 147 | 144-byte frontier |
+| 00468D90 | UpdateSecondaryScripts | 142 | 140-byte frontier |
+| 00466EA0 | TraceSecondaryScript | 1 | Exact |
+
+The three substantive owners retain strict complete-size rejections. In this
+natural linked context frame entry takes the destination in ESI and skip in EDX,
+instead of native EAX destination / stack skip. Thread start consequently calls
+that different boundary. The scheduler lacks the actual private interpreter
+callee. These are preserved reconstruction frontiers, not accepted exact code.
+
+## TH12 frame metadata
+
+Frame entry at 00466F00 receives destination VM, caller VM and skip count.
+It saves the destination's original stack top before any parameter evaluation.
+For an initially empty stack it pushes the zero prefix and places transferred
+arguments at byte **16**. For an existing stack, arguments begin at savedTop+12.
+TH11 instead starts these areas at 12 and savedTop+8.
+
+The extra TH12 word is a snapshot of the destination's **current** stack top
+after argument evaluation. For a fresh frame that snapshot is four. With an
+existing stack, raw-pop the saved frame word, restore the original top and its
+last word, then push the snapshot, caller time bits and caller instruction
+pointer. A fresh frame writes the snapshot followed by two zero words. Argument
+storage follows these three words, but is not added to stack.top by this helper.
+The stack frame field itself is not reset here.
+
+Original top and snapshot are deliberately separate: a reference read from the
+same VM can pop typed values before the snapshot is captured. Combining them
+would corrupt the call protocol. Each metadata push retains the native strict
+top+4 < 4096 test and wrapping integer addition. Argument writes do not gain a
+new capacity check. This source is not a malformed-bytecode safety claim.
+
+## Typed argument transfer and context publication
+
+The first payload word selects the typed-record offset; skip advances both that
+offset and the argument index. Records advance by eight bytes, outputs by four.
+Source tags `f` and `g` select float; other source tags select integer. Target
+tag `f` selects float storage; other target tags select integer storage. The
+reference bit uses the actual argument index. References resolve in the caller
+VM through the maintained integer/float readers, including local, typed-pop and
+virtual global reads.
+
+The destination tag is reloaded from caller.instruction **after** a reference
+read. The instruction pointer and argument count are also read again at their
+observed points. A virtual read can change them; caching the old record's target
+tag as in the borrowed source would change observable behavior.
+
+After metadata publication, the caller's manager.current becomes the destination
+and the actual program lookup selects payload+4. The selected current VM receives
+the returned instruction and time zero. Success restores the previous context.
+On a miss, the RET-only variadic trace is called with the name, caller.instruction
+becomes null and the function returns -1 **without** restoring manager.current.
+There is no stack rollback or new lookup-failure cleanup.
+
+## Thread ownership
+
+StartSecondaryThread at 00469110 allocates an actual 1024h VM and Ch list node.
+The VM member constructor initializes stack top/frame. The body sets time, ID,
+owner, null instruction and inherited difficulty; it does not zero the remaining
+VM storage or invent allocation-failure recovery. The new node is inserted at
+the auxiliary-list head, repairing the old first node's previous link, before
+calling real frame entry. Its return status is ignored. A failed call therefore
+leaves the allocated thread published and retains frame entry's failure context.
+
+Existing lifetime release/reset operations own subsequent cleanup. The embedded
+main VM and borrowed program are not separate thread allocations.
+
+## Scheduler boundary
+
+UpdateSecondaryScripts at 00468D90 starts at the embedded root node. Each next
+pointer is snapshotted **before** interpreter execution. A thread inserted during
+that execution need not run until the next update. The manager publishes the
+node VM as current before calling the interpreter with the supplied delta.
+
+Failure of the first/main execution returns -1 immediately and preserves the
+auxiliary list. Failure of a later execution deletes manager.current, unlinks
+and clears the node's links, and deletes the node. Successful iteration completion
+restores manager.current to embedded main and returns zero. The distinction
+between manager.current and node.vm is retained at the deletion point.
+
+RunSecondaryScript at 00467170 is a reviewed native call boundary only. The
+full interpreter body is not supplied. Its original private EAX VM / stack delta
+ABI is not reproduced by adding fake register parameters to the C++ declaration.
+This missing real callee context also limits scheduler codegen closure.
+
+## Validation scope
+
+TraceSecondaryScript at 00466EA0 is a real one-byte RET owner with variadic call
+sites. Its empty C++ implementation has normal-COFF full-owner comparison.
+Frame producers compile that actual trace TU as normal COFF to retain the
+observed call boundary. A source-only LTCG empty trace could remove the call;
+no invented output behavior is added.
+
+All linked units retain exhaustive native callee fields, current source/tool
+receipts and complete primary-source PE/MAP/PDB ownership. Size equality and
+masked diagnostics grant no exact credit. Diagnostic anchor images are not run.
+
+```bash
+scripts/repo-python scripts/test-script-calls.py
+```
+
+Source examples link actual frame/start/scheduler, reference/lookup and
+release/reset implementations with the real pinned VC9 i386 CRT. The actual
+program TU supplies its base vtable; test load/extension overrides abort if
+invoked and never execute.
+The interpreter is an explicit test fixture that returns selected statuses and
+can call the actual thread creator. No fixture interpreter is production source.
+
+Cases cover all four type conversions, local/virtual references, skip indexing,
+instruction mutation during a virtual read, fresh/nested metadata, same-VM
+typed-pop snapshot capture, blocked metadata pushes, lookup miss publication,
+allocation/list insertion/difficulty inheritance, main versus auxiliary failure,
+next-node snapshot behavior and actual lifetime cleanup. Whole-interpreter,
+original-game runtime, exception-path and portability equivalence remain open.

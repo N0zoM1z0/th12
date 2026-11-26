@@ -245,12 +245,16 @@ ReadMusicDecoder
 CloseMusicDecoder
 ConfigureControllerMusicDecoder
 SaveMusicDecoderPosition
+TraceSecondaryScript
+EnterSecondaryScriptFrame
+UpdateSecondaryScripts
 ReadSecondaryIntArgument
 ReadSecondaryFloatArgument
 ReadSecondaryIntReference
 ReadSecondaryFloatReference
 SecondaryIntDestination
 SecondaryFloatDestination
+StartSecondaryThread
 FindSecondaryThread
 StopSecondaryThreads
 InstallSecondaryProgram

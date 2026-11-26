@@ -1,0 +1,215 @@
+#include "SecondaryScriptCalls.hpp"
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+
+namespace
+{
+struct FixtureProgram : SecondaryProgramView
+{
+    // Table lookup only; never substitute an executable loader or extension.
+    virtual int Install(void *) { abort(); return -1; }
+    virtual int ProcessExtension(void *) { abort(); return -1; }
+};
+struct Packet
+{
+    SecondaryInstruction instruction;
+    unsigned char payload[128];
+    void Initialize(int count, int skip = 0, const char *name = "child")
+    {
+        memset(this, 0, sizeof(*this));
+        instruction.arguments = static_cast<unsigned char>(count + skip + 1);
+        *reinterpret_cast<int *>(payload) = 16 - skip * 4;
+        strcpy(reinterpret_cast<char *>(payload + 4), name);
+    }
+    void Integer(int slot, char source, char destination, int value)
+    {
+        int offset = 20 + slot * 8;
+        payload[offset] = source; payload[offset + 1] = destination;
+        *reinterpret_cast<int *>(payload + offset + 4) = value;
+    }
+    void Real(int slot, char source, char destination, float value)
+    {
+        Integer(slot, source, destination, 0);
+        *reinterpret_cast<float *>(payload + 24 + slot * 8) = value;
+    }
+};
+struct FixtureManager : SecondaryManager
+{
+    Packet *replacement;
+    int integerCalls, floatCalls;
+    FixtureManager() : replacement(0), integerCalls(0), floatCalls(0)
+    {
+        memset(&main, 0, sizeof(main));
+        ResetSecondaryMainThread(this);
+        main.difficulty = 0x24;
+        program = 0;
+    }
+    virtual int ReadGlobalInt(int reference)
+    {
+        assert(reference == -2); ++integerCalls;
+        if (replacement) current->instruction = &replacement->instruction;
+        return 7;
+    }
+    virtual float ReadGlobalFloat(int reference)
+    {
+        assert(reference == -2); ++floatCalls;
+        return 2.75f;
+    }
+};
+unsigned int &Word(SecondaryVm &vm, int offset)
+{ return *reinterpret_cast<unsigned int *>(vm.stack.data + offset); }
+float RealWord(SecondaryVm &vm, int offset)
+{ return *reinterpret_cast<float *>(vm.stack.data + offset); }
+void InitializeVm(SecondaryVm &vm, FixtureManager &manager, Packet &packet)
+{
+    memset(&vm, 0xa5, sizeof(vm));
+    vm.stack.top = vm.stack.frame = 0;
+    vm.owner = &manager;
+    vm.instruction = &packet.instruction;
+    vm.time = 4.5f;
+}
+int mode, calls, ids[8];
+bool spawned;
+}
+
+// Explicit interpreter-boundary fixture. No production interpreter body is
+// supplied; it tests only scheduler consumption of results and list mutation.
+int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
+{
+    assert(delta == 0.5f && self->owner->current == self);
+    assert(calls < 8); ids[calls++] = self->id;
+    if (mode == 1 && self->id == -1) return 1;
+    if (mode == 2 && !spawned && self->id == -1)
+    {
+        spawned = true;
+        StartSecondaryThread(self->owner, 33, 0);
+    }
+    return self->id == 10;
+}
+
+int main()
+{
+    FixtureProgram program;
+    program.subroutines = static_cast<SecondarySubroutine *>(malloc(sizeof(SecondarySubroutine)));
+    program.subroutineCount = 1;
+    unsigned int body[8] = { 0 };
+    program.subroutines[0].name = "child";
+    program.subroutines[0].body = reinterpret_cast<unsigned char *>(body);
+    SecondaryInstruction *entry = reinterpret_cast<SecondaryInstruction *>(body + 4);
+    FixtureManager manager;
+    manager.program = &program;
+    Packet packet;
+    packet.Initialize(4);
+    packet.Integer(0, 'i', 'i', -7);
+    packet.Integer(1, 'i', 'f', 9);
+    packet.Real(2, 'f', 'i', -3.75f);
+    packet.Real(3, 'g', 'f', 2.5f);
+    SecondaryVm destination;
+    InitializeVm(manager.main, manager, packet);
+    InitializeVm(destination, manager, packet);
+    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+    assert(destination.instruction == entry && destination.time == 0.0f);
+    assert(destination.stack.top == 16 && destination.stack.frame == 0);
+    assert(Word(destination, 0) == 0 && Word(destination, 4) == 4);
+    assert(Word(destination, 8) == 0 && Word(destination, 12) == 0);
+    assert(static_cast<int>(Word(destination, 16)) == -7 && RealWord(destination, 20) == 9.0f);
+    assert(static_cast<int>(Word(destination, 24)) == -3 && RealWord(destination, 28) == 2.5f);
+    assert(manager.current == &manager.main && destination.flags == 0xa5a5a5a5);
+
+    // Nested calls retain three metadata words before their argument area.
+    packet.Initialize(1); packet.Integer(0, 'i', 'i', 42);
+    InitializeVm(destination, manager, packet);
+    destination.stack.top = 20; Word(destination, 16) = 0x11223344;
+    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+    assert(destination.stack.top == 32 && Word(destination, 16) == 0x11223344);
+    assert(Word(destination, 20) == 20 && RealWord(destination, 24) == 4.5f);
+    assert(Word(destination, 28) == reinterpret_cast<unsigned int>(&packet.instruction));
+    assert(Word(destination, 32) == 42);
+
+    packet.Initialize(1, 1); packet.Integer(0, 'i', 'f', 0);
+    packet.instruction.references = 4;
+    InitializeVm(manager.main, manager, packet);
+    manager.main.stack.frame = 64; Word(manager.main, 64) = 11;
+    InitializeVm(destination, manager, packet);
+    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 1) == 0);
+    assert(RealWord(destination, 16) == 11.0f);
+
+    // The virtual read can change the caller's instruction. Destination tags
+    // are loaded after that read, rather than cached from the old packet.
+    Packet replacement;
+    packet.Initialize(1); packet.Integer(0, 'i', 'i', -2); packet.instruction.references = 2;
+    replacement.Initialize(1); replacement.Integer(0, 'i', 'f', -2);
+    manager.replacement = &replacement;
+    InitializeVm(manager.main, manager, packet);
+    InitializeVm(destination, manager, packet);
+    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+    assert(RealWord(destination, 16) == 7.0f && manager.integerCalls == 1);
+    manager.replacement = 0;
+    packet.Initialize(1); packet.Real(0, 'g', 'i', -2.0f); packet.instruction.references = 2;
+    InitializeVm(manager.main, manager, packet); InitializeVm(destination, manager, packet);
+    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+    assert(Word(destination, 16) == 2 && manager.floatCalls == 1);
+
+    // A same-VM typed reference pops the caller stack before TH12 captures its
+    // previous-top metadata; savedTop and previousTop are deliberately distinct.
+    packet.Initialize(1); packet.Integer(0, 'i', 'i', -1); packet.instruction.references = 2;
+    InitializeVm(manager.main, manager, packet);
+    manager.main.stack.top = 20;
+    Word(manager.main, 8) = 0x55; Word(manager.main, 12) = 'i'; Word(manager.main, 16) = 31;
+    assert(EnterSecondaryScriptFrame(&manager.main, &manager.main, 0) == 0);
+    assert(manager.main.stack.top == 32 && Word(manager.main, 16) == 0x55);
+    assert(Word(manager.main, 20) == 12 && Word(manager.main, 32) == 31);
+
+    packet.Initialize(0);
+    InitializeVm(manager.main, manager, packet); InitializeVm(destination, manager, packet);
+    destination.stack.top = 4092; Word(destination, 4088) = 0x12345678;
+    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+    assert(destination.stack.top == 4092 && Word(destination, 4088) == 0x12345678);
+    packet.Initialize(0, 0, "missing");
+    InitializeVm(manager.main, manager, packet); InitializeVm(destination, manager, packet);
+    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == -1);
+    assert(destination.instruction == 0 && destination.time == 0.0f);
+    assert(manager.main.instruction == 0 && manager.current == &destination);
+
+    // Actual allocation, difficulty inheritance, head insertion and cleanup.
+    packet.Initialize(0);
+    InitializeVm(manager.main, manager, packet);
+    manager.main.difficulty = 0x24; manager.main.id = -1; manager.current = &manager.main;
+    StartSecondaryThread(&manager, 11, 0);
+    SecondaryThread *tail = manager.threads.next;
+    StartSecondaryThread(&manager, 10, 0);
+    SecondaryThread *head = manager.threads.next;
+    assert(head->next == tail && tail->previous == head && head->previous == &manager.threads);
+    assert(head->vm->owner == &manager && head->vm->id == 10 && head->vm->difficulty == 0x24);
+    assert(head->vm->instruction == entry && head->vm->stack.top == 16 && head->vm->stack.frame == 0);
+    mode = calls = 0;
+    assert(UpdateSecondaryScripts(&manager, 0.5f) == 0);
+    assert(calls == 3 && ids[0] == -1 && ids[1] == 10 && ids[2] == 11);
+    assert(manager.threads.next == tail && tail->previous == &manager.threads);
+    assert(manager.current == &manager.main);
+    mode = 1; calls = 0;
+    assert(UpdateSecondaryScripts(&manager, 0.5f) == -1);
+    assert(calls == 1 && manager.threads.next == tail);
+    ReleaseSecondaryAuxiliaryThreads(&manager); ResetSecondaryMainThread(&manager);
+
+    InitializeVm(manager.main, manager, packet); manager.main.id = -1;
+    manager.main.difficulty = 0x24;
+    mode = 2; calls = 0; spawned = false;
+    assert(UpdateSecondaryScripts(&manager, 0.5f) == 0);
+    assert(calls == 1 && manager.threads.next->vm->id == 33);
+    mode = 0; calls = 0;
+    assert(UpdateSecondaryScripts(&manager, 0.5f) == 0 && calls == 2);
+    ReleaseSecondaryAuxiliaryThreads(&manager); ResetSecondaryMainThread(&manager);
+    packet.Initialize(0, 0, "missing");
+    InitializeVm(manager.main, manager, packet);
+    StartSecondaryThread(&manager, 44, 0);
+    assert(manager.threads.next && manager.threads.next->vm->id == 44);
+    assert(manager.threads.next->vm->instruction == 0 && manager.main.instruction == 0);
+    assert(manager.current == manager.threads.next->vm);
+    ReleaseSecondaryAuxiliaryThreads(&manager); ResetSecondaryMainThread(&manager);
+    int evaluated = 0;
+    TraceSecondaryScript(++evaluated, 1.0);
+    assert(evaluated == 1);
+    return 0;
+}

@@ -5338,3 +5338,78 @@ linkages = [
   { offset = 100, type = "REL32", symbol = "?ComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00464DB0 },
   { offset = 125, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
 ]
+
+[units.enter-secondary-script-frame]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptFrame.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryThreadStart.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptTrace.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "probes/secondary-script-calls-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryScriptFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptCallsProbe@28"
+functions = ["EnterSecondaryScriptFrame"]
+symbol = "?EnterSecondaryScriptFrame@@YGHPAUSecondaryVm@@0H@Z"
+target_address = 0x00466F00
+size = 614
+frontier = true
+linkages = [
+  { offset = 169, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x00468F70 },
+  { offset = 244, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x00468FE0 },
+  { offset = 275, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 537, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x004694F0 },
+  { offset = 568, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+]
+
+[units.start-secondary-thread]
+artifact_kind = "linked-pe"
+source = "src/SecondaryThreadStart.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryScriptFrame.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptTrace.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "probes/secondary-script-calls-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryThreadStart"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptCallsProbe@28"
+functions = ["StartSecondaryThread"]
+symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z"
+target_address = 0x00469110
+size = 147
+frontier = true
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 45, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 137, type = "REL32", symbol = "?EnterSecondaryScriptFrame@@YGHPAUSecondaryVm@@0H@Z", target = 0x00466F00 },
+]
+
+[units.update-secondary-scripts]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptScheduling.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryScriptFrame.cpp", "src/SecondaryThreadStart.cpp", "src/SecondaryScriptTrace.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "probes/secondary-script-calls-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryScriptScheduling"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptCallsProbe@28"
+functions = ["UpdateSecondaryScripts"]
+symbol = "?UpdateSecondaryScripts@@YGHPAUSecondaryManager@@M@Z"
+target_address = 0x00468D90
+size = 142
+frontier = true
+linkages = [
+  { offset = 36, type = "REL32", symbol = "?RunSecondaryScript@@YGHPAUSecondaryVm@@M@Z", target = 0x00467170 },
+  { offset = 61, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 104, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.trace-secondary-script]
+artifact_kind = "coff"
+source = "src/SecondaryScriptTrace.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+object = "build/match/SecondaryScriptTrace.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["TraceSecondaryScript"]
+symbol = "?TraceSecondaryScript@@YAXZZ"
+target_address = 0x00466EA0
+size = 1
+relocations = [
+]
