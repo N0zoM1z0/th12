@@ -36,6 +36,20 @@ Consequently there is no affected accepted function to replay at this step.
 
 ## Remaining work in this package
 
+The next layout checkpoint adds `AnimationVmExecutionState.hpp`, a checked
+4B4-byte execution projection, including the distinct +488 update, +48C draw,
++4A8 execution and +4AC sprite-selection hooks. It preserves the existing
+argument, tween and scene projections rather than defining another allocation
+or claiming an original nominal class. The +524 additive vector aliases
+`g_MainRuntime`; the vector at `004CE8D0` is separate storage.
+
+Operands also expose four bytes and two unsigned halfwords without changing
+their four-byte size. Opcode 65 reads the packed halfwords at instruction
++8/+A, rather than two four-byte arguments. These headers compile with VC9;
+no accepted producer includes the new execution projection yet. The complete
+110-arm body has passed its initial VC9 compilation in private scratch, but
+still needs its maintained producer, complete comparison and source examples.
+
 Implement all native dispatch arms and exits as a complete natural C++ owner.
 Use the actual related/inherited factory and script-binding cycle; preserve
 captured instruction pointers, late operand/global loads and callback results.

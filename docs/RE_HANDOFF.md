@@ -52,7 +52,10 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 [R02 B's first checkpoint](ANIMATION_VM_EXECUTION.md) supplies the VC9-checked
 instruction layout, without a stub body or new source/exact mapping. Opcode 100
 uses reference bits 100h/200h at `004567B0`/`004567CD`; +6 is a word, correcting
-R00's byte projection. The complete interpreter body and its gate remain open.
+R00's byte projection. The next checkpoint adds the checked 4B4-byte execution
+view and opcode 65's packed halfwords. The private complete 110-arm body has
+passed initial VC9 compilation; its maintained producer, full comparison and
+source examples remain open, so the interpreter source gate is still pending.
 
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners.
 Integer read and both destinations are cold exact at 211/162/104 bytes with all

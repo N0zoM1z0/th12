@@ -6,6 +6,8 @@ union AnimationVmOperand
     int integer;
     unsigned int bits;
     float real;
+    struct { unsigned short low, high; } halves;
+    unsigned char bytes[4];
 };
 
 // Variable-length native ANM instruction. Operands follow this eight-byte header.
