@@ -2082,3 +2082,26 @@ manager identities, and live locking flags. Main callbacks run outside the lock;
 auxiliary callbacks can clear the live flag while depth remains one, preserving
 the native missing exit release. R03 A1's source gate passes. Renderer state/
 buffer/lifecycle integration with these chains and R02 VM owners is next.
+
+
+## R03 A2 integrates renderer execution without owned-provider fixtures
+
+[Renderer execution](RENDERER_EXECUTION.md) now connects 56 actual providers,
+including constructor/destructor, reset/state/submission, both chain executors,
+two update/28 draw callbacks and the complete VM graph. Both locking modes pass
+real-CRT examples. Actual script termination reclaims a pool slot; surviving VMs
+publish in layers 0/31 and submit two quad batches through real cameras, layer
+walking and drawing. Destruction releases actual generated storage and invokes
+input observers before the test caller separately unregisters all chains.
+Device/SDK numerics are explicit input boundaries; no owned provider is replaced.
+
+Complete cold alternate constructor/destructor contributions are 2530/2676 and
+227/229, with all 126/9 candidate fields decoded. Strict full-size acceptance
+fails. Native registration passes ESI element/EBX priority with RET; the combined
+candidate uses ESI element/stack priority with RET4. Constructor itself retains
+its stack receiver/EAX result/RET4. This is concrete TU/private-ABI evidence;
+the independent exact constructor remains unchanged. Reset's declaration-only
+include is cold-replayed at 56/56, still 23 differing bytes after its one field
+is bound. No exact rows change. The scoped A2 source gate passes; R03 B drawing
+families and actual consumers now precede Stage/resource recovery and full
+presentation. Whole-product and original/reconstructed runtime remain open.

@@ -35,6 +35,10 @@ The existing complete renderer projection is 88ED54 bytes. Constructor
 callbacks. Destructor `0045EA40/229` remains an independent frontier. Existing
 construction and callback drivers still contain some owned callback/drawing
 fixtures; retain those narrow observations and add actual integration as needed.
+The [R03 A2 driver](RENDERER_EXECUTION.md) now supplies this actual integration
+with 56 owned providers and both locking modes. Its complete alternate
+constructor/destructor contexts remain 2530/2676 and 227/229; the independent
+accepted producers are preserved.
 
 Read-only constructor traversal identifies these seven direct targets:
 
@@ -123,6 +127,8 @@ null.
 2. **R03 A2:** integrate renderer state/buffers, lifecycle, registered callbacks
    and actual R02 interpretation with real chain owners. Preserve existing exact
    contexts and distinguish SDK/device test inputs from owned-provider fixtures.
+   The [scoped source gate now passes](RENDERER_EXECUTION.md); combined codegen
+   and native product/runtime gates remain open.
 3. **R03 B/C:** close drawing families, rendering resource/reset services and
    Stage acquisition/update/culling/layer ownership. Resolve the device and
    conditional scene recovery leads in the relevant resource groups.

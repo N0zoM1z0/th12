@@ -1,4 +1,5 @@
 #include "RenderBatch.hpp"
+#include "RenderBatchReset.hpp"
 
 namespace
 {

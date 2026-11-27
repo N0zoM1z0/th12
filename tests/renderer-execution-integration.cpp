@@ -1,0 +1,229 @@
+#include "SceneRendererConstruction.hpp"
+#include "AnimationVmExecutionState.hpp"
+#include "StageSceneDrawing.hpp"
+#include "ProjectedAnimation.hpp"
+#include "FoggedAnimation.hpp"
+#include "AsciiSceneLifetime.hpp"
+#include "Chain.hpp"
+#include "RenderBatchReset.hpp"
+#include <assert.h>
+#include <new>
+#include <stdlib.h>
+#include <string.h>
+
+struct RendererTestRuntime
+{
+    MainRuntimeView prefix;
+    unsigned char tail[sizeof(StageRuntimeView)-sizeof(MainRuntimeView)];
+};
+RendererTestRuntime g_RendererTestRuntime;
+#pragma comment(linker,"/alternatename:?g_MainRuntime@@3UMainRuntimeView@@A=?g_RendererTestRuntime@@3URendererTestRuntime@@A")
+RenderBatchView *g_RenderBatch;
+ChainManagerView *g_ChainManager;
+AsciiSceneView *g_AsciiScene;
+RandomStateView g_PrimaryRandomState = {0x1234,0,0},g_TextRandomState = {0x5678,0,0};
+CameraVector g_AnimationExternalVector = {0,0,0};
+float g_AnimationTimeScale = 1.0f;
+RenderVertex g_AnimationQuad[4];
+AnimationTemplateVertex g_AnimationTemplateQuad[4];
+
+namespace
+{
+SceneRendererView *renderer;
+void *methods[119];struct Device {void **methods;} device;
+int shaders,batches,looks,perspectives,viewports,transforms,releases;
+unsigned int releasedIds[2];
+RenderVertex submitted[6];
+int Count(ChainNode *head)
+{int n=0;for(ChainNode *p=head->next;p;p=p->next)++n;return n;}
+void Identity(D3DMATRIX *matrix)
+{memset(matrix,0,sizeof(*matrix));matrix->_11=matrix->_22=matrix->_33=matrix->_44=1;}
+HRESULT WINAPI Shader(IDirect3DDevice9 *self,IDirect3DVertexShader9 *shader)
+{
+    assert(self==reinterpret_cast<IDirect3DDevice9 *>(&device) && !shader);
+    assert(!g_RenderBatch && renderer->mode==1);
+    assert(Count(&g_ChainManager->updateHead.link)==2 && Count(&g_ChainManager->drawHead.link)==28);
+    ++shaders;return E_FAIL;
+}
+HRESULT WINAPI Transform(IDirect3DDevice9 *,D3DTRANSFORMSTATETYPE kind,const D3DMATRIX *)
+{assert(kind==D3DTS_VIEW || kind==D3DTS_PROJECTION);++transforms;return E_FAIL;}
+HRESULT WINAPI Viewport(IDirect3DDevice9 *,const D3DVIEWPORT9 *viewport)
+{
+    assert(viewport==&StageRuntime(&g_MainRuntime).activeCamera->viewport);
+    assert(viewport->Width==640 && viewport->Height==480);++viewports;return E_FAIL;
+}
+HRESULT WINAPI State(IDirect3DDevice9 *,D3DRENDERSTATETYPE kind,DWORD value)
+{
+    if(kind==D3DRS_FOGENABLE)assert(!value && !StageRuntime(&g_MainRuntime).fogEnabled);
+    else assert((kind==D3DRS_ZWRITEENABLE && value==FALSE) || (kind==D3DRS_ZFUNC && value==D3DCMP_ALWAYS));
+    return E_FAIL;
+}
+HRESULT WINAPI Stage(IDirect3DDevice9 *,DWORD stage,D3DTEXTURESTAGESTATETYPE,DWORD)
+{assert(stage==0);return E_FAIL;}
+HRESULT WINAPI Fvf(IDirect3DDevice9 *,DWORD value)
+{assert(value==(D3DFVF_XYZRHW|D3DFVF_DIFFUSE|D3DFVF_TEX1));return E_FAIL;}
+HRESULT WINAPI Texture(IDirect3DDevice9 *,DWORD stage,IDirect3DBaseTexture9 *texture)
+{assert(!stage && texture==reinterpret_cast<IDirect3DBaseTexture9 *>(0x1000));return E_FAIL;}
+HRESULT WINAPI Sampler(IDirect3DDevice9 *,DWORD stage,D3DSAMPLERSTATETYPE,DWORD)
+{assert(!stage);return E_FAIL;}
+HRESULT WINAPI Draw(IDirect3DDevice9 *,D3DPRIMITIVETYPE kind,UINT count,const void *data,UINT stride)
+{
+    assert(kind==D3DPT_TRIANGLELIST && count==2 && stride==sizeof(RenderVertex));
+    assert(data>=renderer->vertices && data<renderer->vertices+0x20000);
+    memcpy(submitted,data,sizeof(submitted));++batches;return E_FAIL;
+}
+void CheckRegistration()
+{
+    ChainElement *heads[]={&g_ChainManager->updateHead,&g_ChainManager->drawHead};
+    for(int list=0;list<2;++list)
+    {
+        int priority=-1,n=0;ChainNode *previous=&heads[list]->link;
+        for(ChainNode *node=previous->next;node;node=node->next)
+        {
+            ChainElement *element=node->element;
+            assert(node->previous==previous && &element->link==node && element->context==renderer);
+            assert((element->flags&3)==3 && !element->unknown0c && !element->auxiliaryCallback);
+            assert(element->priority>priority);priority=element->priority;previous=node;++n;
+        }
+        assert(n==(list?28:2));
+    }
+    assert(g_ChainManager->updateHead.link.next->element->callback==SceneAnimationSecondaryUpdateCallback);
+    assert(g_ChainManager->updateHead.link.next->next->element->callback==SceneAnimationPrimaryUpdateCallback);
+}
+void Buffers()
+{
+    renderer->quadCount=9;renderer->primitiveCount=11;
+    ResetRenderBatchBuffers();
+    assert(!renderer->quadCount && !renderer->primitiveCount);
+    assert(renderer->nextVertex==renderer->vertices && renderer->batchStart==renderer->vertices);
+    assert(renderer->nextPrimitive==renderer->primitiveVertices && renderer->primitiveStart==renderer->primitiveVertices);
+    RenderVertex quad[4];memset(quad,0,sizeof(quad));
+    for(int i=0;i<4;++i){quad[i].x=static_cast<float>(i);quad[i].color=0xff000000u+i;quad[i].rhw=1;}
+    assert(AppendRenderQuad(g_RenderBatch,quad)==0 && renderer->quadCount==1);
+    FlushRenderBatch(g_RenderBatch);
+    const int order[]={0,1,2,1,2,3};
+    for(int i=0;i<6;++i)assert(submitted[i].x==quad[order[i]].x && submitted[i].color==quad[order[i]].color);
+    assert(!renderer->quadCount && renderer->batchStart==renderer->nextVertex && renderer->nextVertex==renderer->vertices+6);
+    ResetRenderBatchBuffers();
+}
+struct Command {AnimationVmInstruction header;AnimationVmOperand args[3];};
+Command script[6],terminal;
+void CommandAt(int index,int opcode,int time=0,unsigned short references=0)
+{
+    script[index].header.opcode=static_cast<short>(opcode);script[index].header.byteSize=sizeof(Command);
+    script[index].header.time=static_cast<short>(time);script[index].header.references=references;
+}
+SceneAnimationVmView *Find(unsigned int id)
+{return reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch,AnimationVmId(id)));}
+struct ReleaseObserver
+{
+    void Invoke()
+    {
+        SceneAnimationVmView *vm=reinterpret_cast<SceneAnimationVmView *>(this);
+        assert(releases<2 && vm->generatedVertices && renderer->used[vm-renderer->pool]);
+        releasedIds[releases++]=vm->id;
+    }
+};
+SceneVmReleaseCallback ReleaseEntry()
+{
+    union Entry {void(ReleaseObserver::*member)();SceneVmReleaseCallback callback;} entry;
+    typedef char MemberSize[sizeof(entry)==4?1:-1];entry.member=&ReleaseObserver::Invoke;return entry.callback;
+}
+void ExecutionAndDrawing()
+{
+    SceneAnimationFileView file;memset(&file,0,sizeof(file));
+    AnimationChunkHeaderView data={0};AnimationSpriteView sprite;memset(&sprite,0,sizeof(sprite));
+    AnimationDocumentTextureView texture={0};texture.texture=reinterpret_cast<IDirect3DTexture9 *>(0x1000);
+    sprite.texture=&texture;sprite.width=10;sprite.height=20;sprite.textureWidth=sprite.textureHeight=128;
+    sprite.scaleX=sprite.scaleY=1;sprite.u0=0.25f;sprite.v0=0.5f;sprite.u1=0.75f;sprite.v1=1;
+    unsigned char *scripts[]={reinterpret_cast<unsigned char *>(script),reinterpret_cast<unsigned char *>(&terminal)};
+    file.data=&data;file.scripts=scripts;file.sprites=&sprite;file.index=7;
+    unsigned int first=CreateSceneAnimationVmId(&file,0,0,0,0).value;
+    unsigned int dead=CreateSceneAnimationVmId(&file,1,0,0,0).value;
+    unsigned int second=CreateSceneAnimationVmId(&file,0,31,0,4).value;
+    SceneAnimationVmView *a=Find(first),*b=Find(second);assert(a && b && Find(dead));
+    assert(renderer->poolCursor==3 && renderer->used[0] && renderer->used[1] && renderer->used[2]);
+    assert(reinterpret_cast<SceneVmRegistryView *>(renderer)->executedScripts==3);
+    assert(g_ChainManager->ExecuteUpdateChain()==2 && !Find(dead) && !renderer->used[1]);
+    assert(reinterpret_cast<AnimationVmExecutionView *>(a)->integers[0]==42 && a->time.current==2);
+    assert(a->nextInDrawLayer==0 && renderer->layers[0].nextInDrawLayer==a && renderer->layers[31].nextInDrawLayer==b);
+    assert(reinterpret_cast<SceneVmRegistryView *>(renderer)->processedVms==3);
+    StageRuntime(&g_MainRuntime).activeCamera=&StageRuntime(&g_MainRuntime).cameras[1].view;
+    StageRuntime(&g_MainRuntime).activeCameraIndex=1;StageRuntime(&g_MainRuntime).fogEnabled=3;
+    batches=looks=perspectives=viewports=transforms=0;
+    assert(ExecuteDrawChain()==28);
+    assert(batches==2 && looks==5 && perspectives==5 && viewports==5 && transforms==10);
+    assert(!renderer->quadCount && renderer->batchStart==renderer->nextVertex);
+    assert(renderer->nextVertex==renderer->vertices+12 && renderer->textureStageMode==1);
+    assert(submitted[0].x==95 && submitted[0].y==90 && submitted[0].color==0xff112233);
+    assert(submitted[5].x==105 && submitted[5].y==110);
+    assert(!StageRuntime(&g_MainRuntime).fogEnabled && StageRuntime(&g_MainRuntime).activeCameraIndex==1);
+    assert(!g_MainRuntime.criticalDepth[0] && !g_MainRuntime.criticalDepth[9]);
+    a->generatedVertices=malloc(32);b->generatedVertices=malloc(32);
+    renderer->pool[4095].generatedVertices=malloc(32);renderer->standalone.generatedVertices=malloc(32);
+    renderer->layers[31].generatedVertices=malloc(32);
+    assert(a->generatedVertices && b->generatedVertices && renderer->pool[4095].generatedVertices && renderer->standalone.generatedVertices && renderer->layers[31].generatedVertices);
+    a->releaseCallback=b->releaseCallback=ReleaseEntry();releases=0;
+    renderer->~SceneRendererView();
+    assert(releases==2 && releasedIds[0]==first && releasedIds[1]==second);
+    const size_t offsets[]={offsetof(SceneRendererView,pool)+offsetof(SceneAnimationVmView,generatedVertices),
+        offsetof(SceneRendererView,pool)+4095*sizeof(SceneAnimationVmView)+offsetof(SceneAnimationVmView,generatedVertices),
+        offsetof(SceneRendererView,standalone)+offsetof(SceneAnimationVmView,generatedVertices),
+        offsetof(SceneRendererView,layers)+31*sizeof(SceneAnimationVmView)+offsetof(SceneAnimationVmView,generatedVertices)};
+    for(int i=0;i<4;++i){void *value;memcpy(&value,reinterpret_cast<unsigned char *>(renderer)+offsets[i],sizeof(value));assert(!value);}
+    // Registration and the global pointer survive the destructor in the target.
+    assert(g_RenderBatch==reinterpret_cast<RenderBatchView *>(renderer));
+    assert(Count(&g_ChainManager->updateHead.link)==2 && Count(&g_ChainManager->drawHead.link)==28);
+}
+void Example(bool locking)
+{
+    ChainManagerView manager;memset(&manager,0,sizeof(manager));
+    manager.updateHead.link.element=&manager.updateHead;manager.drawHead.link.element=&manager.drawHead;g_ChainManager=&manager;
+    g_MainRuntime.flags=locking?0x8000:0;g_RenderBatch=0;
+    for(int i=0;i<3;++i)
+    {
+        CameraView &camera=StageRuntime(&g_MainRuntime).cameras[i].view;
+        camera.viewport.Width=640;camera.viewport.Height=480;camera.viewport.MaxZ=1;
+        camera.offsetX=camera.offsetY=0;
+    }
+    void *storage=malloc(sizeof(SceneRendererView));assert(storage);renderer=static_cast<SceneRendererView *>(storage);
+    int previous=shaders;assert(new(storage) SceneRendererView==renderer && shaders==previous+1);
+    CheckRegistration();
+    assert(renderer->pool[4095].flags.value==7 && !renderer->standalone.flags.value && !renderer->layers[31].flags.value);
+    g_RenderBatch=reinterpret_cast<RenderBatchView *>(renderer);
+    Buffers();ExecutionAndDrawing();
+    while(manager.updateHead.link.next)UnregisterChainElement(&manager,manager.updateHead.link.next->element);
+    while(manager.drawHead.link.next)UnregisterChainElement(&manager,manager.drawHead.link.next->element);
+    free(storage);renderer=0;g_RenderBatch=0;g_ChainManager=0;
+}
+}
+
+// SDK numerics are explicit input boundaries; all owned camera/drawing code runs.
+extern "C" D3DMATRIX *WINAPI D3DXMatrixLookAtLH(D3DMATRIX *out,const CameraVector *eye,const CameraVector *at,const CameraVector *up)
+{assert(eye->x==320 && eye->y==240 && eye->z>1000 && !at->z && up->y==-1);Identity(out);++looks;return out;}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixPerspectiveFovLH(D3DMATRIX *out,float fov,float aspect,float nearPlane,float farPlane)
+{assert(fov>0.3f && aspect>1.3f && nearPlane==1 && farPlane==10000);Identity(out);++perspectives;return out;}
+static __declspec(noreturn) void UnexpectedSdkMath(){abort();}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationX(D3DMATRIX *,float){UnexpectedSdkMath();}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationY(D3DMATRIX *,float){UnexpectedSdkMath();}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationZ(D3DMATRIX *,float){UnexpectedSdkMath();}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixMultiply(D3DMATRIX *,const D3DMATRIX *,const D3DMATRIX *){UnexpectedSdkMath();}
+extern "C" CameraVector *WINAPI D3DXVec3Project(CameraVector *,const CameraVector *,const D3DVIEWPORT9 *,const D3DMATRIX *,const D3DMATRIX *,const D3DMATRIX *){UnexpectedSdkMath();}
+extern "C" FogTransformVector *WINAPI D3DXVec3Transform(FogTransformVector *,const CameraVector *,const D3DMATRIX *){UnexpectedSdkMath();}
+int main()
+{
+    memset(script,0,sizeof(script));memset(&terminal,0,sizeof(terminal));
+    CommandAt(0,3);CommandAt(1,48);script[1].args[0].real=100;script[1].args[1].real=100;
+    CommandAt(2,67);script[2].args[0].integer=2;
+    CommandAt(3,52);script[3].args[0].integer=0x11;script[3].args[1].integer=0x22;script[3].args[2].integer=0x33;
+    CommandAt(4,6,0,1);script[4].args[0].integer=10000;script[4].args[1].integer=42;
+    CommandAt(5,0,100);terminal.header.opcode=2;terminal.header.byteSize=sizeof(Command);
+    device.methods=methods;methods[92]=reinterpret_cast<void *>(Shader);methods[44]=reinterpret_cast<void *>(Transform);
+    methods[47]=reinterpret_cast<void *>(Viewport);methods[57]=reinterpret_cast<void *>(State);
+    methods[67]=reinterpret_cast<void *>(Stage);methods[89]=reinterpret_cast<void *>(Fvf);
+    methods[65]=reinterpret_cast<void *>(Texture);methods[69]=reinterpret_cast<void *>(Sampler);methods[83]=reinterpret_cast<void *>(Draw);
+    g_MainRuntime.d3dDevice=&device;
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[0]);InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    Example(false);Example(true);
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);DeleteCriticalSection(&g_MainRuntime.criticalSections[0]);return 0;
+}

@@ -236,8 +236,11 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R03 A2**: renderer state/buffer/lifecycle integration, followed by
-drawing families and Stage ownership. [R03 A1](CHAIN_EXECUTION.md) passes its
+package is **R03 B**: drawing-family contracts and actual consumers, followed by
+Stage/resources/recovery ownership. [R03 A2](RENDERER_EXECUTION.md) passes actual
+renderer lifecycle/buffer, two-update/28-draw chain and R02 execution examples.
+Its full constructor/destructor contexts remain nonexact and preserve the
+independent accepted producers. [R03 A1](CHAIN_EXECUTION.md) passes its
 source gate with both maintained chain executors, one complete exact draw owner
 and passing real-CRT protocols. [R02 C](ANIMATION_CONSUMERS.md) passes actual execution
 behind events, update/removal, factories/binding and host/settings notifications.

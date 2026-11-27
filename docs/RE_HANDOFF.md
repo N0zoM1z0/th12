@@ -49,14 +49,26 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R03 A2 renderer execution](RENDERER_EXECUTION.md) now passes actual lifecycle,
+buffer/state, two-update/28-draw chain and R02 VM integration with 56 owned
+providers. Both locking modes pass real-CRT examples, including terminal VM
+reclamation, layer publication, two quad submissions and destructor cleanup.
+SDK methods remain explicit synthetic input boundaries; no owned provider is
+replaced. Complete cold constructor/destructor contexts are 2530/2676 and
+227/229 with all 126/9 candidate fields decoded. Registration's candidate
+ESI/stack-priority/RET4 differs from native ESI/EBX/RET. The selected reset replay
+remains 56/56 with 23 differing bytes. No exact rows change. **R03 B drawing-family
+contracts and actual consumers are next**, followed by Stage/resource recovery;
+full presentation remains behind those providers.
+
 [R03 A1 chain execution](CHAIN_EXECUTION.md) now has both complete maintained
 owners and passing real-CRT callback/lock/removal protocols. Draw is cold exact
 at 284 bytes with all 24 fields, six table cells and fixed local destinations.
 Update is a complete 312/352 frontier with 27 fields; stack manager/RET4 differs
 from native EBX/RET and requires the later actual frame callers. The old borrowed
 probe remains unchanged. **R03 A2 renderer state/buffer/lifecycle integration
-is next**, using actual chains and R02 interpretation. No product/runtime gate
-is closed.
+now passes its scoped source gate** using actual chains and R02 interpretation.
+No product/runtime gate is closed.
 
 [R03's entry register](RENDERER_DEPENDENCIES.md) reviews the lower reset/flush/
 append owners and actual constructor/frame consumers. Reset's complete 56-byte
@@ -64,8 +76,8 @@ frontier remains 23 differing bytes; one grouped-assignment experiment produced
 identical code and was reverted. Actual frame callbacks and post-frame/recovery
 helpers expose missing maintained owners. The two chain
 executors are now maintained as described above. Borrowed probe definitions stay
-independent. Next integrate
-renderer lifecycle/callbacks with actual R02 execution; defer full presentation
+independent. Renderer lifecycle/callbacks now integrate
+with actual R02 execution; defer full presentation
 callbacks until their drawing/Stage/recovery providers are present.
 
 [R02 C](ANIMATION_CONSUMERS.md) now replaces the event driver's interpreter
