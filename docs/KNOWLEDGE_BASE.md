@@ -2125,3 +2125,28 @@ coordinates, counts, strides, bytes and buffer consumption in both locking
 modes. No owned provider is replaced. B2 quad/projected/fogged/world execution,
 direct polyline consumers and rendering resources/recovery remain ahead of full
 presentation and the native-product/runtime gates.
+
+
+## R03 B2 closes scoped drawing integration and the billboard wrapper
+
+[Drawing execution](DRAWING_EXECUTION.md) now cold-runs 58 actual providers with
+all twenty explicit dispatcher modes, direct polyline and world-buffer lifetime.
+Dirty matrix calls, stale scratch-corner submission, enqueued versus restored
+RHW, partial/full fog color conversion, depth/fog rejection and actual world
+buffer upload/binding/release pass in both locking modes. Controlled SDK vectors/
+matrices verify owned dataflow, not D3DX numerical or original-game equivalence.
+
+The complete actual renderer/VM wrapper contexts are 47/45, 47/45, 33/33 and
+47/48, with all 6/6/2/6 candidate fields decoded. Billboard alone is cold exact,
+including both real callee bindings and native ESI VM/stack renderer/RET4.
+Original independent producers are preserved. The scoped dispatcher-family
+source gate passes; render-target release/recreation, surface capture and device
+pipeline state now precede Stage integration.
+
+Full native inspection also corrects two previous recovery-role hypotheses.
+40DD50/381 handles elapsed time and conditional records, with additional missing
+40D710/82 and 40D770/56 services. 41CB70/257 handles clock/frame averaging and
+shared host flags. Neither calls a device. Partial storage aliases do not prove
+their original owner identity. These timing/record contracts belong in R05/R07;
+R08's full frame/presentation pass must retain their conditional paths. R03 can
+advance its resource/Stage graph without introducing owned-service fixtures.

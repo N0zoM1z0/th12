@@ -2,8 +2,9 @@
 
 The real-CRT integration driver connects the maintained renderer constructor,
 destructor, buffer reset/submission, chain registration/dispatch/removal, all 28
-registered draw callbacks and the R02 VM execution graph. Its 56 owned provider
-sources contain no test replacements for owned functions. The older narrow
+registered draw callbacks and the R02 VM execution graph. The A2 checkpoint
+used 56 owned providers; [B2](DRAWING_EXECUTION.md) adds world-buffer and polyline
+ownership for 58. These sources contain no test replacements for owned functions. The older narrow
 construction/callback drivers remain useful for their independent observations.
 
 This closes the scoped A2 source dependency gate. It does not close drawing
@@ -49,8 +50,10 @@ unregisters those chains and frees the renderer allocation afterward.
 Device methods are synthetic SDK inputs and deliberately return E_FAIL. The
 owned sources retain the native ignored-HRESULT behavior while updating their
 caches/cursors. Look-at and perspective SDK inputs validate the actual camera
-parameters and return identity matrices. Six unexercised SDK math methods abort
-if reached. Release observers are input callbacks, not substitutes for owned
+parameters and return identity matrices. B2 now exercises the other SDK math
+methods with controlled matrix/vector inputs; their initial A2 fail-fast
+boundaries have been replaced by explicit protocol checks. Release observers
+are input callbacks, not substitutes for owned
 removal or destruction. The executable links the real VC9 i386 CRT and Win32
 services; no address-anchor executable is run and no game files are loaded.
 

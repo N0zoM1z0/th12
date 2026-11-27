@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R03 B2](DRAWING_EXECUTION.md) passes the cold real-CRT driver with 58 actual
+providers, covering all twenty explicit dispatcher modes, direct polyline
+consumption and actual world-buffer upload/release. SDK numerics remain controlled
+inputs. The billboard wrapper is cold exact at 33 bytes with both callee fields
+in the actual renderer/VM context; native ESI VM/stack renderer/RET4 emerges
+naturally. Adaptive variants remain 47/45 each; projected is 47/48. Existing
+independent producers are retained. The scoped dispatcher-family source gate
+passes. **R03 C1 render-target release/recreation, surface capture and baseline
+device state are next**, then Stage integration. Native review also corrects
+40DD50/41CB70 to timing/record paths; 40D710/82 and 40D770/56 are additional
+missing record services. Assign those contracts to R05/R07 before full frame
+closure in R08. See the [revised dependency register](RENDERER_DEPENDENCIES.md).
+
 [R03 B1 drawing execution](DRAWING_EXECUTION.md) now makes the complete strip
 owner cold exact at 294 bytes with all 11 linked fields. The existing packed
 alpha-byte view and separate gates reproduce the native early return naturally.
@@ -56,8 +69,8 @@ The selected four-owner replay retains fan exact at 246 bytes; dispatcher and
 position remain complete 1396/1264 and 91/115 frontiers. Actual renderer
 integration now covers generated strip/fan and all six dispatcher primitives,
 including parent geometry, two-pass half alpha and transparent-color distinctions.
-**R03 B2 quad/projected/fogged/world integration is next**; direct polyline
-consumers, resource/reset/recovery and Stage ownership still follow before full
+**R03 B2 quad/projected/fogged/world integration now passes**; direct polyline
+consumption is included there. Resource/reset/recovery and Stage ownership follow before full
 presentation. No product/runtime gate is closed.
 
 [R03 A2 renderer execution](RENDERER_EXECUTION.md) now passes actual lifecycle,

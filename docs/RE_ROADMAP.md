@@ -142,6 +142,13 @@ ownership and explicit remaining product dependencies. Start from
 [Stage script](STAGE_SCRIPT.md), [mesh](STAGE_MESH_CONSTRUCTION.md) and
 [culling](STAGE_CULLING.md).
 
+The refined register separates device/resource work from conditional timing/
+record paths. R03 C1 begins with flagged render-target release/recreation,
+surface capture and baseline device state; Stage integration follows. Complete
+frame/presentation closure waits for the R05/R07 timing/record contracts and
+their missing lower services, then joins R08 orchestration. Do not satisfy those
+conditional paths by leaving synthetic optional pointers null.
+
 R04 proceeds through program installation/reference/stack services, call-frame
 entry/thread scheduling, then actor construction/destruction/position/motion.
 The generic interpreter already has full maintained source at `00467170` and
@@ -236,8 +243,10 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R03 B2**: actual quad/projected/fogged/world integration, followed
-by direct polyline consumers and Stage/resources/recovery ownership.
+package is **R03 C1**: render-target release/recreation, surface capture and
+baseline device state, followed by Stage/resources/recovery integration.
+[R03 B2](DRAWING_EXECUTION.md) passes all dispatcher-family, direct polyline and
+world-buffer source examples, with one additional exact billboard wrapper.
 [R03 B1](DRAWING_EXECUTION.md) closes strip exact codegen and integrates actual
 strip/fan plus six dispatcher primitive modes. [R03 A2](RENDERER_EXECUTION.md) passes actual
 renderer lifecycle/buffer, two-update/28-draw chain and R02 execution examples.

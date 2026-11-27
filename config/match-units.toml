@@ -12764,3 +12764,98 @@ linkages = [
   { offset = 164, type = "DIR32", symbol = "??1SceneAnimationVmView@@QAE@XZ", target = 0x004026E0, addend = 0 },
   { offset = 204, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
 ]
+
+
+[units.draw-adaptive-animation-vm-execution-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationDrawWrappers.cpp"
+inputs = ["src/SceneAnimationWorld.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/CameraMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/RenderBatchReset.cpp", "src/Camera.cpp", "src/SceneRendererWorldBuffer.cpp", "src/ScenePrimitivePolyline.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp", "src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SceneDrawWrappersExecution"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["DrawAdaptiveAnimationVm"]
+symbol = "?DrawAdaptiveAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045B1B0
+size = 45
+linkages = [
+  { offset = 4, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0 },
+  { offset = 9, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 84 },
+  { offset = 14, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 56 },
+  { offset = 19, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 28 },
+  { offset = 24, type = "REL32", target = 0x0045AF10, symbol = "?BuildRotatedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", addend = 0 },
+  { offset = 35, type = "REL32", target = 0x00459E50, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", addend = 0 },
+]
+
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+
+
+[units.draw-adaptive-unrounded-animation-vm-execution-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationDrawWrappers.cpp"
+inputs = ["src/SceneAnimationWorld.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/CameraMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/RenderBatchReset.cpp", "src/Camera.cpp", "src/SceneRendererWorldBuffer.cpp", "src/ScenePrimitivePolyline.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp", "src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SceneDrawWrappersExecution"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["DrawAdaptiveUnroundedAnimationVm"]
+symbol = "?DrawAdaptiveUnroundedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045B1E0
+size = 45
+linkages = [
+  { offset = 4, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0 },
+  { offset = 9, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 84 },
+  { offset = 14, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 56 },
+  { offset = 19, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 28 },
+  { offset = 24, type = "REL32", target = 0x0045AF10, symbol = "?BuildRotatedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", addend = 0 },
+  { offset = 35, type = "REL32", target = 0x00459E50, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", addend = 0 },
+]
+
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+
+
+[units.draw-billboard-animation-vm-execution-context]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationDrawWrappers.cpp"
+inputs = ["src/SceneAnimationWorld.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/CameraMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/RenderBatchReset.cpp", "src/Camera.cpp", "src/SceneRendererWorldBuffer.cpp", "src/ScenePrimitivePolyline.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp", "src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SceneDrawWrappersExecution"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["DrawBillboardAnimationVm"]
+symbol = "?DrawBillboardAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045B5E0
+size = 33
+linkages = [
+  { offset = 3, type = "REL32", target = 0x0045B210, symbol = "?BuildBillboardAnimationVmQuad@@YGHPAUAnimationVmView@@@Z", addend = 0 },
+  { offset = 26, type = "REL32", target = 0x00459E50, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", addend = 0 },
+]
+
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+
+
+[units.draw-projected-animation-vm-execution-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationDrawWrappers.cpp"
+inputs = ["src/SceneAnimationWorld.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/CameraMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/RenderBatchReset.cpp", "src/Camera.cpp", "src/SceneRendererWorldBuffer.cpp", "src/ScenePrimitivePolyline.cpp", "probes/render-camera-context.cpp", "probes/scene-renderer-drawing-context.cpp", "src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SceneDrawWrappersExecution"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneRendererDrawingProbe@20"
+functions = ["DrawProjectedAnimationVm"]
+symbol = "?DrawProjectedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
+target_address = 0x0045BA90
+size = 48
+linkages = [
+  { offset = 5, type = "REL32", target = 0x0045B930, symbol = "?PrepareProjectedAnimationVmTransform@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z", addend = 0 },
+  { offset = 16, type = "REL32", target = 0x00459E50, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", addend = 0 },
+  { offset = 24, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 96 },
+  { offset = 31, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 68 },
+  { offset = 37, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 40 },
+  { offset = 43, type = "DIR32", target = 0x004D47E8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 12 },
+]
+
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]

@@ -2,7 +2,7 @@
 """Run bounded source-semantic examples with the pinned VC9 i386 compiler.
 
 This executable contains the maintained sources, real CRT and synthetic test
-inputs. Six unexercised SDK math entrypoints fail immediately if called.
+inputs. SDK math returns controlled matrices/vectors at explicit input boundaries.
 It has no diagnostic address anchors or game files. It does not prove
 original-game runtime equivalence, malformed-input safety or portability.
 """
@@ -73,6 +73,8 @@ def main() -> None:
         'src/SceneAnimationLayerDrawing.cpp',
         'src/RenderBatchReset.cpp',
         'src/Camera.cpp',
+        'src/SceneRendererWorldBuffer.cpp',
+        'src/ScenePrimitivePolyline.cpp',
         'tests/renderer-execution-integration.cpp',
     ]
     objects = []

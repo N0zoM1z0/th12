@@ -7,6 +7,7 @@
 #include "Chain.hpp"
 #include "RenderBatchReset.hpp"
 #include "ScenePrimitives.hpp"
+#include "SceneRendererWorldBuffer.hpp"
 #include <assert.h>
 #include <new>
 #include <stdlib.h>
@@ -27,6 +28,7 @@ CameraVector g_AnimationExternalVector = {0,0,0};
 float g_AnimationTimeScale = 1.0f;
 RenderVertex g_AnimationQuad[4];
 AnimationTemplateVertex g_AnimationTemplateQuad[4];
+SceneWorldQuadTemplateVertex g_WorldQuadTemplate[4];
 
 namespace
 {
@@ -41,6 +43,12 @@ unsigned int familyCount,familyStride,familyVertices;
 const unsigned char *familyData;
 int familyCalls;
 unsigned char familyOutput[2][8*sizeof(RenderVertex)];
+bool quadFamily,worldSubmission;
+int projects,vectorTransforms,rotations,multiplies,worldDraws,streams,bufferReleases;
+float projectionDepth=0.5f;
+void *bufferMethods[14];struct Buffer {void **methods;} worldBuffer;
+SceneWorldQuadVertex upload[4];
+D3DMATRIX worldMatrix;
 int Count(ChainNode *head)
 {int n=0;for(ChainNode *p=head->next;p;p=p->next)++n;return n;}
 void Identity(D3DMATRIX *matrix)
@@ -52,8 +60,12 @@ HRESULT WINAPI Shader(IDirect3DDevice9 *self,IDirect3DVertexShader9 *shader)
     assert(Count(&g_ChainManager->updateHead.link)==2 && Count(&g_ChainManager->drawHead.link)==28);
     ++shaders;return E_FAIL;
 }
-HRESULT WINAPI Transform(IDirect3DDevice9 *,D3DTRANSFORMSTATETYPE kind,const D3DMATRIX *)
-{assert(kind==D3DTS_VIEW || kind==D3DTS_PROJECTION);++transforms;return E_FAIL;}
+HRESULT WINAPI Transform(IDirect3DDevice9 *,D3DTRANSFORMSTATETYPE kind,const D3DMATRIX *matrix)
+{
+    if(quadFamily){assert(kind==D3DTS_WORLD || kind==D3DTS_TEXTURE0);if(kind==D3DTS_WORLD)worldMatrix=*matrix;}
+    else assert(kind==D3DTS_VIEW || kind==D3DTS_PROJECTION);
+    ++transforms;return E_FAIL;
+}
 HRESULT WINAPI Viewport(IDirect3DDevice9 *,const D3DVIEWPORT9 *viewport)
 {
     assert(viewport==&StageRuntime(&g_MainRuntime).activeCamera->viewport);
@@ -61,7 +73,7 @@ HRESULT WINAPI Viewport(IDirect3DDevice9 *,const D3DVIEWPORT9 *viewport)
 }
 HRESULT WINAPI State(IDirect3DDevice9 *,D3DRENDERSTATETYPE kind,DWORD value)
 {
-    if(kind==D3DRS_FOGENABLE)assert(!value && !StageRuntime(&g_MainRuntime).fogEnabled);
+    if(kind==D3DRS_FOGENABLE)assert(value==static_cast<DWORD>(StageRuntime(&g_MainRuntime).fogEnabled));
     else if(kind==D3DRS_TEXTUREFACTOR)assert(value==static_cast<unsigned int>(renderer->mode));
     else assert((kind==D3DRS_ZWRITEENABLE && value==FALSE) || (kind==D3DRS_ZFUNC && value==D3DCMP_ALWAYS));
     return E_FAIL;
@@ -69,7 +81,7 @@ HRESULT WINAPI State(IDirect3DDevice9 *,D3DRENDERSTATETYPE kind,DWORD value)
 HRESULT WINAPI Stage(IDirect3DDevice9 *,DWORD stage,D3DTEXTURESTAGESTATETYPE,DWORD)
 {assert(stage==0);return E_FAIL;}
 HRESULT WINAPI Fvf(IDirect3DDevice9 *,DWORD value)
-{assert(value==(D3DFVF_XYZRHW|D3DFVF_DIFFUSE|((drawingFamily && familyStride==20)?0:D3DFVF_TEX1)));return E_FAIL;}
+{assert(value==(worldSubmission?(D3DFVF_XYZ|D3DFVF_TEX1):(D3DFVF_XYZRHW|D3DFVF_DIFFUSE|((drawingFamily && familyStride==20)?0:D3DFVF_TEX1))));return E_FAIL;}
 HRESULT WINAPI Texture(IDirect3DDevice9 *,DWORD stage,IDirect3DBaseTexture9 *texture)
 {assert(!stage && texture==reinterpret_cast<IDirect3DBaseTexture9 *>(0x1000));return E_FAIL;}
 HRESULT WINAPI Sampler(IDirect3DDevice9 *,DWORD stage,D3DSAMPLERSTATETYPE,DWORD)
@@ -85,6 +97,25 @@ HRESULT WINAPI Draw(IDirect3DDevice9 *,D3DPRIMITIVETYPE kind,UINT count,const vo
     assert(kind==D3DPT_TRIANGLELIST && count==2 && stride==sizeof(RenderVertex));
     assert(data>=renderer->vertices && data<renderer->vertices+0x20000);
     memcpy(submitted,data,sizeof(submitted));++batches;return E_FAIL;
+}
+HRESULT WINAPI CreateBuffer(IDirect3DDevice9 *,UINT bytes,DWORD usage,DWORD fvf,D3DPOOL pool,IDirect3DVertexBuffer9 **out,HANDLE *shared)
+{
+    assert(bytes==sizeof(upload) && !usage && fvf==0x102 && pool==D3DPOOL_MANAGED && !shared);
+    assert(out==&reinterpret_cast<SceneWorldQuadBufferView *>(renderer)->worldVertices && !*out);
+    *out=reinterpret_cast<IDirect3DVertexBuffer9 *>(&worldBuffer);return E_FAIL;
+}
+HRESULT WINAPI LockBuffer(IDirect3DVertexBuffer9 *self,UINT offset,UINT bytes,void **out,DWORD flags)
+{assert(self==reinterpret_cast<IDirect3DVertexBuffer9 *>(&worldBuffer) && !offset && !bytes && !flags);*out=upload;return E_FAIL;}
+HRESULT WINAPI UnlockBuffer(IDirect3DVertexBuffer9 *self)
+{assert(self==reinterpret_cast<IDirect3DVertexBuffer9 *>(&worldBuffer));return E_FAIL;}
+ULONG WINAPI ReleaseBuffer(IDirect3DVertexBuffer9 *self)
+{assert(self==reinterpret_cast<IDirect3DVertexBuffer9 *>(&worldBuffer) && renderer->unknown4b564c);++bufferReleases;return 7;}
+HRESULT WINAPI Stream(IDirect3DDevice9 *,UINT index,IDirect3DVertexBuffer9 *buffer,UINT offset,UINT stride)
+{assert(!index && !offset && stride==20 && buffer==reinterpret_cast<IDirect3DVertexBuffer9 *>(&worldBuffer));++streams;return E_FAIL;}
+HRESULT WINAPI DrawWorld(IDirect3DDevice9 *,D3DPRIMITIVETYPE kind,UINT start,UINT count)
+{
+    assert(worldSubmission && kind==D3DPT_TRIANGLESTRIP && !start && count==2);
+    assert(StageRuntime(&g_MainRuntime).fogEnabled==(worldDraws?1:0));++worldDraws;return E_FAIL;
 }
 void CheckRegistration()
 {
@@ -212,8 +243,85 @@ void StreamAndPrimitiveFamilies(SceneAnimationVmView *vm)
     const int defaults[]={10,21,31};
     for(int i=0;i<3;++i)
     {vm->flags.value=3u|(static_cast<unsigned int>(defaults[i])<<23);familyCalls=0;assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0 && !familyCalls);}
+    ScenePrimitivePoint points[2]={{1,2},{3,4}};unsigned int colors[2]={0x12345678,0xabcdef01};
+    unsigned char *begin=renderer->nextPrimitive;
+    ExpectFamily(D3DPT_LINESTRIP,1,sizeof(ScenePrimitiveVertex),2,begin);
+    assert(DrawScenePolyline(points,colors,2)==0 && familyCalls==1 && renderer->nextPrimitive==begin+40);
+    assert(PrimitiveOutput(0)[0].position.x==1 && PrimitiveOutput(0)[1].position.y==4 && PrimitiveOutput(0)[1].color==colors[1]);
+    begin=renderer->nextPrimitive;
+    renderer->nextPrimitive=reinterpret_cast<unsigned char *>(&renderer->nextPrimitive)-3*sizeof(ScenePrimitiveVertex);
+    familyCalls=0;assert(DrawScenePolyline(points,colors,2)==0 && !familyCalls);
+    renderer->nextPrimitive=begin;
+    ExpectFamily(D3DPT_LINESTRIP,0xffffffffu,sizeof(ScenePrimitiveVertex),0,begin);
+    assert(DrawScenePolyline(0,0,0)==0 && familyCalls==1 && renderer->nextPrimitive==begin);
     vm->parent=0;vm->color=0xff112233;free(vm->generatedVertices);vm->generatedVertices=0;
     drawingFamily=false;
+}
+void QuadAndWorldFamilies(SceneAnimationVmView *vm)
+{
+    quadFamily=true;worldSubmission=false;projects=vectorTransforms=rotations=multiplies=worldDraws=streams=bufferReleases=0;
+    ResetRenderBatchBuffers();
+    for(int i=0;i<4;++i)g_WorldQuadTemplate[i].unknown00c=0x12345678;
+    InitializeSceneRendererWorldBuffer();
+    SceneWorldQuadBufferView &buffer=*reinterpret_cast<SceneWorldQuadBufferView *>(renderer);
+    assert(streams==1 && !memcmp(upload,buffer.quad,sizeof(upload)));
+    assert(upload[0].position.x==-128 && upload[3].position.y==128 && upload[3].u==1 && upload[3].v==1);
+    for(int i=0;i<4;++i)assert(g_WorldQuadTemplate[i].unknown00c==0x12345678 && g_AnimationTemplateQuad[i].rhw==1);
+    StageRuntimeView &runtime=StageRuntime(&g_MainRuntime);
+    StageCameraVectorsView &vectors=*reinterpret_cast<StageCameraVectorsView *>(runtime.activeCamera);
+    vectors.right.x=1;vectors.right.y=vectors.right.z=0;
+    for(int i=0;i<3;++i){runtime.cameras[i].fogStart=1000;runtime.cameras[i].fogEnd=2000;}
+    Identity(&vm->transform);Identity(&vm->savedTransform);Identity(&vm->textureTransform);
+    vm->scale050=vm->scale054=1;vm->rotation.x=vm->rotation.y=vm->rotation.z=0;
+    const int modes[]={0,1,2,3,4,5,6,7,8,17};
+    for(int n=0;n<10;++n)
+    {
+        int mode=modes[n];vm->flags.value=3u|(static_cast<unsigned int>(mode)<<23);
+        worldSubmission=mode==8 || mode==17;batches=0;
+        if(mode==5)
+        {
+            vm->flags.value|=12;vm->rotation.x=1;vm->rotation.y=2;vm->rotation.z=0.25f;
+            for(int i=0;i<4;++i){g_AnimationQuad[i].x=80+(i&1)*10.0f;g_AnimationQuad[i].y=90+(i>>1)*20.0f;g_AnimationQuad[i].rhw=2.0f+i;}
+        }
+        assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0);
+        if(worldSubmission)
+        {assert(!renderer->quadCount && !batches && worldMatrix._41==100 && worldMatrix._42==100);}
+        else
+        {
+            assert(renderer->quadCount==1);FlushRenderBatch(g_RenderBatch);assert(batches==1);
+            if(mode==0)assert(submitted[0].x==94.5f && submitted[0].y==89.5f);
+            if(mode==2 || mode==4 || mode==6)assert(submitted[0].x==95 && submitted[0].y==90);
+            if(mode==5)
+            {
+                assert(submitted[0].x==80 && submitted[0].y==90 && submitted[0].rhw==2 && !(vm->flags.value&12));
+                assert(rotations==3 && multiplies==3 && renderer->world._41==100 && renderer->world._42==100);
+                for(int i=0;i<4;++i)assert(g_AnimationQuad[i].rhw==1);
+                vm->rotation.x=vm->rotation.y=vm->rotation.z=0;
+            }
+            assert(submitted[0].color==vm->color);
+        }
+    }
+    assert(projects==4 && vectorTransforms==4 && worldDraws==2 && streams==2 && !runtime.fogEnabled);
+    worldSubmission=false;
+    // Real fog conversion with controlled SDK coordinates: distance exactly 100.
+    vectors.position.x=100;vectors.position.y=vectors.position.z=0;
+    runtime.cameras[0].fogStart=0;runtime.cameras[0].fogEnd=200;
+    runtime.cameras[1].fogStart=0;runtime.cameras[1].fogEnd=200;runtime.cameras[1].fogColor=0xdeadbeef;
+    vm->flags.value=3u|(6u<<23);batches=0;
+    assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0);FlushRenderBatch(g_RenderBatch);
+    assert(batches==1 && submitted[0].color==0x7f09111a);
+    reinterpret_cast<StageCameraVectorsView *>(&runtime.cameras[0].view)->position=vectors.position;
+    vm->flags.value=3u|(7u<<23);batches=0;
+    assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0);FlushRenderBatch(g_RenderBatch);
+    assert(batches==1 && submitted[0].color!=vm->color && submitted[2].color==0xffadbeef);
+    runtime.cameras[1].fogEnd=75;vm->flags.value=3u|(6u<<23);batches=0;
+    assert(DrawSceneAnimationVm(g_RenderBatch,vm)==-1 && !renderer->quadCount && !batches);
+    projectionDepth=2;vm->flags.value=3u|(4u<<23);
+    int before=projects;assert(DrawSceneAnimationVm(g_RenderBatch,vm)==-1 && projects==before+1 && !renderer->quadCount);
+    projectionDepth=0.5f;
+    ReleaseSceneRendererWorldBuffer();assert(bufferReleases==1 && !buffer.worldVertices);
+    ReleaseSceneRendererWorldBuffer();assert(bufferReleases==1);
+    quadFamily=false;
 }
 void ExecutionAndDrawing()
 {
@@ -246,6 +354,7 @@ void ExecutionAndDrawing()
     assert(!StageRuntime(&g_MainRuntime).fogEnabled && StageRuntime(&g_MainRuntime).activeCameraIndex==1);
     assert(!g_MainRuntime.criticalDepth[0] && !g_MainRuntime.criticalDepth[9]);
     StreamAndPrimitiveFamilies(a);
+    QuadAndWorldFamilies(a);
     a->generatedVertices=malloc(32);b->generatedVertices=malloc(32);
     renderer->pool[4095].generatedVertices=malloc(32);renderer->standalone.generatedVertices=malloc(32);
     renderer->layers[31].generatedVertices=malloc(32);
@@ -285,18 +394,31 @@ void Example(bool locking)
 }
 }
 
-// SDK numerics are explicit input boundaries; all owned camera/drawing code runs.
+// SDK numerics are controlled input boundaries; all owned camera/drawing code runs.
 extern "C" D3DMATRIX *WINAPI D3DXMatrixLookAtLH(D3DMATRIX *out,const CameraVector *eye,const CameraVector *at,const CameraVector *up)
 {assert(eye->x==320 && eye->y==240 && eye->z>1000 && !at->z && up->y==-1);Identity(out);++looks;return out;}
 extern "C" D3DMATRIX *WINAPI D3DXMatrixPerspectiveFovLH(D3DMATRIX *out,float fov,float aspect,float nearPlane,float farPlane)
 {assert(fov>0.3f && aspect>1.3f && nearPlane==1 && farPlane==10000);Identity(out);++perspectives;return out;}
-static __declspec(noreturn) void UnexpectedSdkMath(){abort();}
-extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationX(D3DMATRIX *,float){UnexpectedSdkMath();}
-extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationY(D3DMATRIX *,float){UnexpectedSdkMath();}
-extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationZ(D3DMATRIX *,float){UnexpectedSdkMath();}
-extern "C" D3DMATRIX *WINAPI D3DXMatrixMultiply(D3DMATRIX *,const D3DMATRIX *,const D3DMATRIX *){UnexpectedSdkMath();}
-extern "C" CameraVector *WINAPI D3DXVec3Project(CameraVector *,const CameraVector *,const D3DVIEWPORT9 *,const D3DMATRIX *,const D3DMATRIX *,const D3DMATRIX *){UnexpectedSdkMath();}
-extern "C" FogTransformVector *WINAPI D3DXVec3Transform(FogTransformVector *,const CameraVector *,const D3DMATRIX *){UnexpectedSdkMath();}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationX(D3DMATRIX *out,float angle)
+{assert(quadFamily && rotations==0 && angle==1);Identity(out);++rotations;return out;}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationY(D3DMATRIX *out,float angle)
+{assert(quadFamily && rotations==1 && angle==2);Identity(out);++rotations;return out;}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationZ(D3DMATRIX *out,float angle)
+{assert(quadFamily && rotations==2 && angle==0.25f);Identity(out);++rotations;return out;}
+extern "C" D3DMATRIX *WINAPI D3DXMatrixMultiply(D3DMATRIX *out,const D3DMATRIX *left,const D3DMATRIX *right)
+{assert(quadFamily && out==left && right!=left);*out=*left;++multiplies;return out;}
+extern "C" CameraVector *WINAPI D3DXVec3Project(CameraVector *out,const CameraVector *in,const D3DVIEWPORT9 *viewport,const D3DMATRIX *projection,const D3DMATRIX *view,const D3DMATRIX *world)
+{
+    CameraView *camera=StageRuntime(&g_MainRuntime).activeCamera;
+    assert(quadFamily && viewport==&camera->viewport && projection==&camera->projection && view==&camera->view);
+    assert(world->_41==100 && world->_42==100 && world->_43==0);
+    out->x=100+in->x*2;out->y=100+in->y*2;out->z=projectionDepth;++projects;return out;
+}
+extern "C" FogTransformVector *WINAPI D3DXVec3Transform(FogTransformVector *out,const CameraVector *in,const D3DMATRIX *matrix)
+{
+    assert(quadFamily && matrix==&renderer->world);
+    out->x=in->x+matrix->_41;out->y=in->y+matrix->_42;out->z=in->z+matrix->_43;out->w=1;++vectorTransforms;return out;
+}
 int main()
 {
     memset(script,0,sizeof(script));memset(&terminal,0,sizeof(terminal));
@@ -309,6 +431,9 @@ int main()
     methods[47]=reinterpret_cast<void *>(Viewport);methods[57]=reinterpret_cast<void *>(State);
     methods[67]=reinterpret_cast<void *>(Stage);methods[89]=reinterpret_cast<void *>(Fvf);
     methods[65]=reinterpret_cast<void *>(Texture);methods[69]=reinterpret_cast<void *>(Sampler);methods[83]=reinterpret_cast<void *>(Draw);
+    methods[26]=reinterpret_cast<void *>(CreateBuffer);methods[100]=reinterpret_cast<void *>(Stream);methods[81]=reinterpret_cast<void *>(DrawWorld);
+    worldBuffer.methods=bufferMethods;bufferMethods[2]=reinterpret_cast<void *>(ReleaseBuffer);
+    bufferMethods[11]=reinterpret_cast<void *>(LockBuffer);bufferMethods[12]=reinterpret_cast<void *>(UnlockBuffer);
     g_MainRuntime.d3dDevice=&device;
     InitializeCriticalSection(&g_MainRuntime.criticalSections[0]);InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
     Example(false);Example(true);

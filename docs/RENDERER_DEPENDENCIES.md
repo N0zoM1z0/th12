@@ -103,13 +103,13 @@ unmapped leads:
 
 | Entry | Bytes | Current assignment |
 | --- | ---: | --- |
-| `00431630` | 194 | Runtime surface/device recovery lead |
-| `0044F370` | 135 | Recovery lifecycle lead; exact role requires owner review |
-| `0044F400` | 162 | Recovery lifecycle lead; exact role requires owner review |
-| `00451200` | 801 | Device-state recovery lead |
+| `00431630` | 194 | Capture animation render-target surfaces, bind scripts 81/82 and capture the back buffer |
+| `0044F370` | 135 | Release flagged animation render-target textures across 32 captured file slots |
+| `0044F400` | 162 | Recreate flagged render-target textures from live presentation parameters |
+| `00451200` | 801 | Install baseline device pipeline state and invalidate selected renderer caches |
 | `00450810` | 156 | Shared post-frame lead |
-| `0040DD50` | 381 | Conditional scene recovery lead |
-| `0041CB70` | 257 | Conditional scene recovery lead |
+| `0040DD50` | 381 | Conditional elapsed-time/record processing; requires two further record services |
+| `0041CB70` | 257 | Clock/frame-count averaging and shared host-flag updates |
 
 These are scope leads, not a claimed complete transitive closure or source
 specification. Inspect their own callers/providers before writing bodies. The
@@ -117,6 +117,32 @@ CRT conversion entry `004931E0` is library provenance, not a missing authored
 helper to replace with a fixture. Optional scene pointers still imply required
 source paths; do not skip recovery merely because a synthetic test leaves them
 null.
+
+### R03 C prerequisites and the cross-package frame boundary
+
+After B2's actual dispatcher-family integration, C1 starts with the two flagged
+render-target texture owners, then surface capture and baseline pipeline state.
+Their complete native bodies expose concrete existing projections: 20-byte
+AnimationDocumentTextureView rows, 32 renderer file slots, runtime presentation
+parameters and the R02 file BindScript owner. Release reloads the live slot/file/
+texture table after the COM call before clearing; recreation instead keeps the
+captured row for its bytes-per-pixel store and reloads the presentation format
+after CreateTexture. Preserve these distinct mutation protocols.
+
+Full native review refines two earlier role hypotheses: 40DD50 and 41CB70 are
+timing/record services, not device-recovery bodies. The former uses frame-clock
+samples, elapsed-time arithmetic, conditional stored/computed records and
+additional missing `0040D710/82` and `0040D770/56` providers. The latter has one
+direct clock provider, interval/frame averages, shared host flags and runtime
+frame-count input. Neither contains a device call. Existing storage names
+PauseRecordTiming, StageDistortionGate and SecondaryDialogueSession are partial
+aliases, not proof of the original nominal owner of these timing paths.
+
+Assign the timing/record contracts and lower leads to R05/R07 before accepting
+full-frame closure. R03 may reconstruct the now-independent resource/pipeline
+services and Stage graph first. Reconcile complete presentation/frame owners in
+R08 after those cross-package contracts exist. A null synthetic optional pointer
+cannot discharge the native conditional record paths.
 
 ## Dependency order inside R03
 
@@ -135,10 +161,12 @@ null.
    [B1](DRAWING_EXECUTION.md) now supplies cold exact strip codegen and actual
    strip/fan/dispatcher-primitive integration; B2 continues quad/projected/fogged/
    world execution before the scoped drawing gate can close.
-4. **R03 D:** reconstruct the three complete post-frame helpers and frame
-   callbacks after their recovery/provider obligations are present. This supplies
-   genuine caller evidence for the reset frontier. Retain unresolved TU/type/flag
-   questions for R09 without claiming whole-product or runtime closure.
+4. **R03 D / R08:** prepare the three post-frame helpers and frame callbacks
+   after their resource/Stage providers exist. Their conditional timing/record
+   dependencies cross into R05/R07, so complete frame closure belongs to the
+   R08 orchestration pass. Actual frame callers then supply genuine context for
+   the reset frontier. Retain unresolved TU/type/flag questions for R09 without
+   claiming whole-product or runtime closure.
 
 This order avoids implementing top-level presentation against new service
 stubs or tuning the same isolated reset expression repeatedly. Source presence,
