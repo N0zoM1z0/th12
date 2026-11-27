@@ -1,5 +1,11 @@
 # Script call frames, thread creation and scheduling
 
+[Installed SCPT execution](SCRIPT_EXECUTION.md) adds actual resource/program,
+interpreter, frame and scheduler integration. The focused fixture tests below
+remain separate contract examples; their interpreter fixture is not used in
+that integration driver. Historical producer results below retain their named
+contexts.
+
 TH11's natural script helpers provide the starting structure, but TH12's actual
 call-frame protocol differs. Four native owners now have independent complete
 instruction/CFG/return/neighbor review, maintained source and current native

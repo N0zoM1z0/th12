@@ -63,6 +63,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [SCPT program installation and lifecycle](SCRIPT_PROGRAM.md)
 - [Script extensions and host startup](SCRIPT_EXTENSION.md)
 - [Actual SCPT resources, extensions and reference/stack integration](SCRIPT_RESOURCES.md)
+- [Installed SCPT interpreter, frame and scheduler integration](SCRIPT_EXECUTION.md)
 - [Script call frames, thread creation and scheduling](SCRIPT_CALLS.md)
 - [Complete secondary script interpreter source](SCRIPT_INTERPRETER.md)
 

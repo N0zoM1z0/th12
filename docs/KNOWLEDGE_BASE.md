@@ -2529,3 +2529,29 @@ Warm normal-clearing-constructor and POD value-initialization diagnostics retain
 with the same three field offsets. These are negative diagnostics with no cold
 credit; maintained production owners stay unchanged. Collect genuine consumer/
 construction/TU evidence instead of repeating syntax or extra-input variants.
+
+## Installed SCPT now reaches actual interpreter, frames and scheduling
+
+[R04 B execution](SCRIPT_EXECUTION.md) passes 35 actual owned providers and real
+CRT in both lock modes. A nine-entry sorted synthetic program is acquired and
+installed through the actual archive/resource/program graph. All executed names,
+instructions and call lookups stay in the retained installed blob. Parent/child
+execution verifies saved top 44 versus post-reference snapshot 36, parameter
+conversion, local arithmetic/math and three-word return restoration. Actual
+trace formatting retains its real RET-only provider.
+
+Actual thread instructions and scheduling defer newly published workers, inherit
+owner/difficulty, maintain links, control IDs and reclaim termination/return.
+FindSecondaryThread checks root/main before auxiliaries: reset main and an
+anonymous worker both have ID -1, so lookup selects main in that setup. Targeted
+termination uses distinct positive IDs; no unique-ID policy is invented.
+Main failure preserves its published unexecuted worker, requiring release then
+reset. Missing frame lookup retains written metadata and nulls caller instruction;
+a distinct destination exposes manager.current remaining there on failure.
+
+Four actual resource-to-scheduler native recipes preserve the original complete
+owners, including interpreter table/map and all 197 native fields. The first
+cold interpreter result remains 7202/7194 and decodes all 195 candidate fields;
+strict complete-size rejection grants no credit. Remaining frame/thread/scheduler
+contexts and R04 B's dependency gate are pending at this execution checkpoint.
+Concrete actor overrides and product/original-runtime closure remain separate.

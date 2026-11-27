@@ -14142,3 +14142,283 @@ linkages = [
   { offset = 107, type = "DIR32", symbol = "?g_AnimationReadyTraceFormat@@3QBDB", target = 0x004A33A0 },
   { offset = 112, type = "REL32", symbol = "?TraceAnimationLoad@@YAXZZ", target = 0x004622E0 },
 ]
+
+
+[units.run-secondary-script-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptExecution.cpp"
+inputs = ["src/SecondaryScriptInterpreter.hpp", "src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SecondaryScriptFrame.cpp", "src/SecondaryThreadStart.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp", "src/AngleMath.cpp", "probes/script-execution-resource-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryScriptExecutionResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptExecutionResourceProbe@32"
+functions = ["RunSecondaryScript"]
+symbol = "?RunSecondaryScript@@YGHPAUSecondaryVm@@M@Z"
+target_address = 0x00467170
+size = 7194
+linkages = [
+  { offset = 89, type = "DIR32", target = 0x00468C38, local = true },
+  { offset = 99, type = "REL32", symbol = "?EndSecondaryStackFrame@@YGHPAUSecondaryStack@@@Z", target = 0x00469700 },
+  { offset = 230, type = "REL32", symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z", target = 0x00469110 },
+  { offset = 246, type = "REL32", symbol = "?StopSecondaryThreads@@YGXPAUSecondaryManager@@@Z", target = 0x004691E0 },
+  { offset = 278, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x00468F70 },
+  { offset = 291, type = "REL32", symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z", target = 0x00469110 },
+  { offset = 304, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 317, type = "REL32", symbol = "?FindSecondaryThread@@YGPAUSecondaryThread@@PAUSecondaryManager@@H@Z", target = 0x004691B0 },
+  { offset = 343, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 356, type = "REL32", symbol = "?FindSecondaryThread@@YGPAUSecondaryThread@@PAUSecondaryManager@@H@Z", target = 0x004691B0 },
+  { offset = 385, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 398, type = "REL32", symbol = "?FindSecondaryThread@@YGPAUSecondaryThread@@PAUSecondaryManager@@H@Z", target = 0x004691B0 },
+  { offset = 428, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 441, type = "REL32", symbol = "?FindSecondaryThread@@YGPAUSecondaryThread@@PAUSecondaryManager@@H@Z", target = 0x004691B0 },
+  { offset = 459, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 478, type = "REL32", symbol = "?EnterSecondaryScriptFrame@@YGHPAUSecondaryVm@@0H@Z", target = 0x00466F00 },
+  { offset = 549, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 628, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 683, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 710, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 722, type = "REL32", symbol = "?BeginSecondaryStackFrame@@YGHPAUSecondaryStack@@H@Z", target = 0x004696C0 },
+  { offset = 735, type = "REL32", symbol = "?EndSecondaryStackFrame@@YGHPAUSecondaryStack@@@Z", target = 0x00469700 },
+  { offset = 748, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 767, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 779, type = "REL32", symbol = "?SecondaryIntDestination@@YGPAHPAUSecondaryVm@@@Z", target = 0x00469080 },
+  { offset = 841, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 857, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 876, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 890, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+  { offset = 1022, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1079, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1108, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 1172, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1229, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1258, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 1316, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1370, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1399, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 1463, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1520, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1552, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 1610, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1664, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 1693, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 1849, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 1993, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 2149, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 2293, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 2357, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2420, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2464, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 2528, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2591, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2681, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2744, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2834, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2897, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 2987, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 3050, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 3134, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 3194, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 3281, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 3318, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 3497, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 3680, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 3851, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 4010, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 4169, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 4352, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 4465, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 4529, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 4592, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 4639, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 4703, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 4766, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 4813, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 4877, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 4940, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 4979, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5043, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 5106, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 5145, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5209, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 5272, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 5311, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5369, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 5389, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5418, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5504, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5517, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+  { offset = 5530, type = "REL32", symbol = "?SecondaryIntDestination@@YGPAHPAUSecondaryVm@@@Z", target = 0x00469080 },
+  { offset = 5548, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5635, type = "REL32", symbol = "?SecondaryScriptSine@@YGMM@Z", target = 0x00406680 },
+  { offset = 5653, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5740, type = "REL32", symbol = "?SecondaryScriptSquareRoot@@YGMM@Z", target = 0x00408860 },
+  { offset = 5758, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5845, type = "REL32", symbol = "?SecondaryScriptCosine@@YGMM@Z", target = 0x00406170 },
+  { offset = 5863, type = "REL32", symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z", target = 0x00469610 },
+  { offset = 5880, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 5896, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 5905, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 5921, type = "REL32", symbol = "?SetPolar@SecondaryScriptPolarPair@@QAEXMM@Z", target = 0x00469270 },
+  { offset = 5930, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+  { offset = 5948, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+  { offset = 5971, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 5987, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6016, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+  { offset = 6046, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6055, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 6068, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+  { offset = 6091, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6107, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6120, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6148, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6169, type = "REL32", symbol = "?SecondaryScriptAtan2@@YGMMM@Z", target = 0x004088C0 },
+  { offset = 6182, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+  { offset = 6202, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6218, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+  { offset = 6227, type = "REL32", symbol = "?SecondaryScriptAngleDifference@@YGMMM@Z", target = 0x00469200 },
+  { offset = 6240, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+  { offset = 6264, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 6279, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+  { offset = 6311, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 6365, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+  { offset = 6461, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x00468F70 },
+  { offset = 6521, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x00468FE0 },
+  { offset = 6540, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+  { offset = 6622, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x00468F70 },
+  { offset = 6674, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x00468FE0 },
+  { offset = 6687, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 6693, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+  { offset = 6712, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+  { offset = 6732, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+  { offset = 6742, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+  { offset = 6752, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 6856, type = "DIR32", local = true, target = 0x00468BEA },
+  { offset = 6860, type = "DIR32", local = true, target = 0x00468C24 },
+  { offset = 6864, type = "DIR32", local = true, target = 0x004671CD },
+  { offset = 6868, type = "DIR32", local = true, target = 0x0046734A },
+  { offset = 6872, type = "DIR32", local = true, target = 0x004673FC },
+  { offset = 6876, type = "DIR32", local = true, target = 0x004673AE },
+  { offset = 6880, type = "DIR32", local = true, target = 0x0046735F },
+  { offset = 6884, type = "DIR32", local = true, target = 0x0046724C },
+  { offset = 6888, type = "DIR32", local = true, target = 0x0046726F },
+  { offset = 6892, type = "DIR32", local = true, target = 0x0046729C },
+  { offset = 6896, type = "DIR32", local = true, target = 0x004672C3 },
+  { offset = 6900, type = "DIR32", local = true, target = 0x004672ED },
+  { offset = 6904, type = "DIR32", local = true, target = 0x00467318 },
+  { offset = 6908, type = "DIR32", local = true, target = 0x0046725F },
+  { offset = 6912, type = "DIR32", local = true, target = 0x004689DF },
+  { offset = 6916, type = "DIR32", local = true, target = 0x00467432 },
+  { offset = 6920, type = "DIR32", local = true, target = 0x0046744B },
+  { offset = 6924, type = "DIR32", local = true, target = 0x00467458 },
+  { offset = 6928, type = "DIR32", local = true, target = 0x00467478 },
+  { offset = 6932, type = "DIR32", local = true, target = 0x004674C4 },
+  { offset = 6936, type = "DIR32", local = true, target = 0x004674E5 },
+  { offset = 6940, type = "DIR32", local = true, target = 0x00467537 },
+  { offset = 6944, type = "DIR32", local = true, target = 0x00467816 },
+  { offset = 6948, type = "DIR32", local = true, target = 0x004675CD },
+  { offset = 6952, type = "DIR32", local = true, target = 0x004678B2 },
+  { offset = 6956, type = "DIR32", local = true, target = 0x00467663 },
+  { offset = 6960, type = "DIR32", local = true, target = 0x00467942 },
+  { offset = 6964, type = "DIR32", local = true, target = 0x004676F0 },
+  { offset = 6968, type = "DIR32", local = true, target = 0x004679DE },
+  { offset = 6972, type = "DIR32", local = true, target = 0x00467789 },
+  { offset = 6976, type = "DIR32", local = true, target = 0x00467A6E },
+  { offset = 6980, type = "DIR32", local = true, target = 0x00467E6F },
+  { offset = 6984, type = "DIR32", local = true, target = 0x00467B19 },
+  { offset = 6988, type = "DIR32", local = true, target = 0x00467F22 },
+  { offset = 6992, type = "DIR32", local = true, target = 0x00467BB2 },
+  { offset = 6996, type = "DIR32", local = true, target = 0x00467FD9 },
+  { offset = 7000, type = "DIR32", local = true, target = 0x00467C4B },
+  { offset = 7004, type = "DIR32", local = true, target = 0x00468084 },
+  { offset = 7008, type = "DIR32", local = true, target = 0x00467CE4 },
+  { offset = 7012, type = "DIR32", local = true, target = 0x00468123 },
+  { offset = 7016, type = "DIR32", local = true, target = 0x00467D7D },
+  { offset = 7020, type = "DIR32", local = true, target = 0x004681C2 },
+  { offset = 7024, type = "DIR32", local = true, target = 0x00467E0A },
+  { offset = 7028, type = "DIR32", local = true, target = 0x00468279 },
+  { offset = 7032, type = "DIR32", local = true, target = 0x004682EA },
+  { offset = 7036, type = "DIR32", local = true, target = 0x00468398 },
+  { offset = 7040, type = "DIR32", local = true, target = 0x00468446 },
+  { offset = 7044, type = "DIR32", local = true, target = 0x004684EC },
+  { offset = 7048, type = "DIR32", local = true, target = 0x00468592 },
+  { offset = 7052, type = "DIR32", local = true, target = 0x004686F9 },
+  { offset = 7056, type = "DIR32", local = true, target = 0x00468725 },
+  { offset = 7060, type = "DIR32", local = true, target = 0x004687F7 },
+  { offset = 7064, type = "DIR32", local = true, target = 0x00468860 },
+  { offset = 7068, type = "DIR32", local = true, target = 0x00468909 },
+  { offset = 7072, type = "DIR32", local = true, target = 0x00467411 },
+  { offset = 7076, type = "DIR32", local = true, target = 0x00468638 },
+  { offset = 7080, type = "DIR32", local = true, target = 0x004686A3 },
+  { offset = 7084, type = "DIR32", local = true, target = 0x004688BE },
+  { offset = 7088, type = "DIR32", local = true, target = 0x00468933 },
+  { offset = 7092, type = "DIR32", local = true, target = 0x0046878E },
+  { offset = 7096, type = "DIR32", local = true, target = 0x004689A5 },
+  { offset = 7100, type = "DIR32", local = true, target = 0x00468BD9 },
+]
+
+
+[units.enter-secondary-script-frame-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptFrame.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SecondaryScriptExecution.cpp", "src/SecondaryThreadStart.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp", "src/AngleMath.cpp", "probes/script-execution-resource-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryScriptFrameResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptExecutionResourceProbe@32"
+functions = ["EnterSecondaryScriptFrame"]
+symbol = "?EnterSecondaryScriptFrame@@YGHPAUSecondaryVm@@0H@Z"
+target_address = 0x00466F00
+size = 614
+linkages = [
+  { offset = 169, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x00468F70 },
+  { offset = 244, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x00468FE0 },
+  { offset = 275, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 537, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x004694F0 },
+  { offset = 568, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x00466EA0 },
+]
+
+
+[units.start-secondary-thread-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryThreadStart.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SecondaryScriptExecution.cpp", "src/SecondaryScriptFrame.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp", "src/AngleMath.cpp", "probes/script-execution-resource-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryThreadStartResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptExecutionResourceProbe@32"
+functions = ["StartSecondaryThread"]
+symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z"
+target_address = 0x00469110
+size = 147
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 45, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 137, type = "REL32", symbol = "?EnterSecondaryScriptFrame@@YGHPAUSecondaryVm@@0H@Z", target = 0x00466F00 },
+]
+
+
+[units.update-secondary-scripts-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptScheduling.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SecondaryScriptExecution.cpp", "src/SecondaryScriptFrame.cpp", "src/SecondaryThreadStart.cpp", "src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp", "src/AngleMath.cpp", "probes/script-execution-resource-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryScriptSchedulingResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptExecutionResourceProbe@32"
+functions = ["UpdateSecondaryScripts"]
+symbol = "?UpdateSecondaryScripts@@YGHPAUSecondaryManager@@M@Z"
+target_address = 0x00468D90
+size = 142
+linkages = [
+  { offset = 36, type = "REL32", symbol = "?RunSecondaryScript@@YGHPAUSecondaryVm@@M@Z", target = 0x00467170 },
+  { offset = 61, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 104, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]

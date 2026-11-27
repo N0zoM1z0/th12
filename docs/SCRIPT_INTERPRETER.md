@@ -1,5 +1,10 @@
 # Complete secondary script interpreter source
 
+[Installed SCPT execution](SCRIPT_EXECUTION.md) connects this interpreter to
+actual resource acquisition, program installation and base manager defaults.
+It complements the focused virtual-service fixtures below; actor overrides
+remain separate. Historical producer results below retain their named contexts.
+
 The full TH12 interpreter now has maintained natural C++ source, adapted from
 TH11 after independent complete target review. It connects actual frame entry,
 thread creation, scheduling, typed stack operations, references and program

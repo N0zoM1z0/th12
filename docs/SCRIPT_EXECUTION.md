@@ -1,0 +1,108 @@
+# Installed SCPT execution, call frames and scheduling
+
+R04 B connects actual archive/resource/SCPT installation to the maintained
+generic interpreter, frame entry, thread creation and scheduler. The real-CRT
+driver has 35 owned translation units, the existing SDK forwarder and synthetic
+input files. It passes in both lock modes, reusing R04 A's actual acquisition/
+extension examples; no owned provider is replaced. Base manager virtual defaults remain
+actual base defaults. Actor-specific instructions and global references are
+separate R04 C/R06 services.
+
+## Installed instructions and nested frames
+
+The driver adds an encrypted `execution.ecl` entry to its prepared archive.
+Actual Pbg I/O, cipher scatter, resource loading and program installation supply
+nine sorted subroutines. Every executed instruction, subroutine name and frame
+lookup points into the retained installed blob; the test does not build a
+replacement program table. Actual program destruction releases the installed
+table before the caller frees the input blob.
+
+A parent reserves 32 local bytes, pushes typed float 7.75 and calls a child with
+a referenced float-to-integer parameter. Saved top is 44, but evaluating that
+same-VM typed-pop reference reduces current top to 36. Frame entry retains both
+values, transfers integer seven and saves the post-evaluation snapshot. The
+child reserves eight local bytes, computes integer twelve and square root three
+with actual stack/reference/math owners, then returns. Parent resumes after the
+call, pushes marker 99 and reaches its future time gate. Metadata still records
+snapshot 36, caller time zero and the actual call pointer. The marker pop returns
+top to 36. Trace formatting also consumes installed records through the actual
+RET-only variadic trace owner.
+
+This checks the three-word TH12 return metadata under actual execution rather
+than a scheduler or interpreter fixture. It does not add malformed-input checks
+or change the native stack-capacity policy.
+
+## Thread publication and ownership
+
+Two explicit-ID workers publish at the auxiliary-list head through actual
+StartSecondaryThread. The scheduler snapshots next before running the parent,
+so neither new worker executes during that first update. Fresh metadata is
+zero/four/zero/zero; difficulty and owner come from the parent. The next update
+runs both workers, creates their local frames and stores marker 37.
+
+Installed control instructions set/clear bit zero without changing other flag
+bits, update the selected thread's +1018 cell and null the other worker's
+instruction. Actual scheduling unlinks and deletes the terminated VM/node,
+repairs the root link and restores main as current. The survivor advances to
+its timed return and is reclaimed. A separate installed stop program nulls both
+workers and actual scheduling reclaims them.
+
+Anonymous creation uses ID -1. FindSecondaryThread starts with the embedded
+root/main, whose reset ID is also -1. A lookup for -1 therefore finds main before
+the anonymous auxiliary worker in this setup. The driver checks that collision
+separately and uses distinct positive IDs for targeted termination. This is an
+observed lookup order, not a uniqueness guarantee or a new ID allocator.
+
+## Failure publication and cleanup
+
+Main termination returns -1 immediately and leaves its newly published worker
+unexecuted and linked. Actual release followed by actual main reset performs
+cleanup: release alone retains root links, while reset alone would discard a
+live auxiliary allocation. No automatic failure cleanup is added.
+
+A missing nested subroutine leaves caller instruction null and the already
+written sixteen-byte fresh-frame metadata intact. A separate destination-VM
+call checks the less visible publication consequence: failure leaves
+manager.current pointing at that destination, with caller/destination instruction
+null. Success restores the previous current context; failure does not roll back
+the stack or current pointer.
+
+```bash
+scripts/repo-python scripts/test-script-execution.py
+```
+
+These are bounded maintained-source examples with real CRT/Wine execution over
+synthetic inputs. Archive bootstrap, original global/data initialization,
+concrete actor virtual services, whole-product closure, original/reconstructed
+runtime parity and portability remain open.
+
+## Complete native contexts
+
+Four selected recipes retain the actual resource/program-to-scheduler root and
+the complete lower graph. Actual allocation/deletion retains the derived/base
+program vtables. An independent BeginLoad receiver preserves its real input
+contract. Internal interpreter/frame/thread helpers have no extra diagnostic
+entry arms. The math, polar and RET-only trace translation units retain the
+historical ordinary-COFF boundaries; the remaining owned graph uses VC9 /GL.
+These address-anchor images are never executed.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit run-secondary-script-resource-context --unit enter-secondary-script-frame-resource-context --unit start-secondary-thread-resource-context --unit update-secondary-scripts-resource-context
+scripts/repo-python scripts/compare-linked-function.py --unit run-secondary-script-resource-context
+scripts/repo-python scripts/compare-linked-function.py --unit enter-secondary-script-frame-resource-context
+scripts/repo-python scripts/compare-linked-function.py --unit start-secondary-thread-resource-context
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-scripts-resource-context
+```
+
+The interpreter manifest covers its full 7,194-byte owner, including the
+62-entry jump table and 90-byte selector map, with all 197 native linked fields
+and fixed local destinations. Frame entry, thread creation and scheduling retain
+their complete 614/147/142-byte native owners and five/three/three fields. Cold
+comparison and primary PE/MAP/PDB ownership are required independently of the
+execution examples. Historical canonical recipes and exact entries stay intact.
+
+The first complete cold interpreter context is 7,202/7,194 bytes and fails the
+strict complete-size guard. Its full primary contribution decodes 195 linked
+fields and the entire 62-entry table/90-byte map. This does not satisfy the 197
+native fields or fixed local destinations. Frame/thread/scheduler comparisons
+are still being produced at this execution checkpoint; R04 B's gate is pending.

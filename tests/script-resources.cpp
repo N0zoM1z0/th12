@@ -12,6 +12,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef TH12_SCRIPT_EXECUTION_EXAMPLES
+unsigned int BuildInstalledScriptExecutionInput(unsigned char *,unsigned int);
+void RunInstalledScriptExecution();
+#endif
+
 MainRuntimeView g_MainRuntime;
 RenderBatchView *g_RenderBatch;
 ArchiveStateView g_GameArchive;
@@ -32,7 +37,12 @@ extern const char g_SecondaryAnimationLoadError[]="extension animation error\n";
 
 namespace
 {
+#ifdef TH12_SCRIPT_EXECUTION_EXAMPLES
+const char archivePath[]="build/tests/script-execution/generated-archive.bin";
+unsigned char executionInput[8192];
+#else
 const char archivePath[]="build/tests/script-resources/generated-archive.bin";
+#endif
 struct Command {SecondaryInstruction header;SecondaryValue args[4];};
 struct ProgramInput
 {
@@ -70,7 +80,7 @@ struct ProgramInput
 struct AnmInput {AnimationChunkHeaderView header;char name[4];};
 struct ResourceRendererInput {unsigned char bytes[0x8856c8];};
 ResourceRendererInput *renderer;
-ArchiveEntryView directory[5];ProgramInput parent,child,missing;AnmInput animation;
+ArchiveEntryView directory[6];ProgramInput parent,child,missing;AnmInput animation;
 unsigned int reads,seeks,creates,releases,descriptions;
 bool lockingInput;SecondaryMasterView *replacementMaster;
 
@@ -135,16 +145,29 @@ void OpenArchive(DiskArchiveInput &stream)
     DWORD count=0;assert(WriteFile(output,packed,packedSize,&count,0) && count==packedSize);
     assert(WriteFile(output,&childBytes,sizeof(childBytes),&count,0) && count==sizeof(childBytes));
     assert(WriteFile(output,&animationBytes,sizeof(animationBytes),&count,0) && count==sizeof(animationBytes));
-    assert(WriteFile(output,&missingBytes,sizeof(missingBytes),&count,0) && count==sizeof(missingBytes));assert(CloseHandle(output));
+    assert(WriteFile(output,&missingBytes,sizeof(missingBytes),&count,0) && count==sizeof(missingBytes));
+#ifdef TH12_SCRIPT_EXECUTION_EXAMPLES
+    unsigned int executionSize=BuildInstalledScriptExecutionInput(executionInput,sizeof(executionInput));
+    Encode(executionInput,executionSize,"execution.ecl");
+    assert(WriteFile(output,executionInput,executionSize,&count,0) && count==executionSize);
+#endif
+    assert(CloseHandle(output));
     memset(directory,0,sizeof(directory));directory[0].name="parent.ecl";directory[0].size=sizeof(parent);
     directory[1].name="child.ecl";directory[1].offset=packedSize;directory[1].size=sizeof(child);
     directory[2].name="synthetic.anm";directory[2].offset=packedSize+sizeof(child);directory[2].size=sizeof(animation);
     directory[3].name="missing.ecl";directory[3].offset=directory[2].offset+sizeof(animation);directory[3].size=sizeof(missing);
     directory[4].offset=directory[3].offset+sizeof(missing);
+#ifdef TH12_SCRIPT_EXECUTION_EXAMPLES
+    directory[4].name="execution.ecl";directory[4].size=executionSize;
+    directory[5].offset=directory[4].offset+executionSize;
+#endif
     stream.file=static_cast<PbgLowLevelFileView *>(malloc(sizeof(*stream.file)));assert(stream.file);
     stream.file->vtable=0;stream.file->access=GENERIC_READ;
     stream.file->handle=CreateFileA(archivePath,GENERIC_READ,FILE_SHARE_READ,0,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,0);assert(stream.file->handle!=INVALID_HANDLE_VALUE);
     g_GameArchive.entries=directory;g_GameArchive.entryCount=4;g_GameArchive.filename=archivePath;g_GameArchive.stream=&stream;
+#ifdef TH12_SCRIPT_EXECUTION_EXAMPLES
+    g_GameArchive.entryCount=5;
+#endif
 }
 void DeleteProgram(SecondaryProgramWithExtensions *program)
 {
@@ -214,6 +237,9 @@ void Examples(bool locking)
     assert(g_RenderBatch==global && !Slots().files[9] && reads==before+1 && !direct->textures[0].texture && creates==1);
     FreeAnimationDocumentSlot(reinterpret_cast<RenderBatchView *>(other),9);
     assert(!otherSlots->files[9] && g_RenderBatch==global && releases==1);free(other);
+#ifdef TH12_SCRIPT_EXECUTION_EXAMPLES
+    before=reads;RunInstalledScriptExecution();assert(reads==before+1);
+#endif
     stream.file->Close();assert(stream.file->handle==INVALID_HANDLE_VALUE);free(stream.file);
     g_GameArchive.stream=0;g_SecondaryMaster=0;assert(DeleteFileA(archivePath));
     for(int i=0;i<12;++i)assert(!g_MainRuntime.criticalDepth[i]);

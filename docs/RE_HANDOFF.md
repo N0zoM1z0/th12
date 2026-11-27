@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R04 B installed SCPT execution](SCRIPT_EXECUTION.md) now passes the 35-provider
+real-CRT graph in both lock modes. Actual archive/resource installation feeds
+interpreter/frame/thread/scheduler execution without owned-provider fixtures.
+Same-VM typed-pop retains distinct saved-top/snapshot values; actual scheduling
+defers new threads, controls/reclaims workers and preserves main-failure state.
+Missing-call publication and root/main ID -1 lookup precedence are explicit.
+Four selected actual-resource native recipes are retained. Interpreter is
+complete 7202/7194 with 195 candidate versus 197 native fields; the remaining
+three cold producers are pending at this checkpoint. **R04 B stays active.**
+No exact entry or production owner body changes. Actor virtual/global services,
+whole-product and original/reconstructed runtime closure remain separate.
+
 [R04 A actual SCPT resources](SCRIPT_RESOURCES.md) pass the 27-provider real-CRT
 graph in both lock modes and all eight selected complete cold contexts are
 classified. Context initialization/selection/file-load retain 28/36/95-byte
