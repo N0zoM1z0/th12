@@ -120,7 +120,7 @@ Independent exact ending/worker/title/replay/ASCII/gameplay contexts retain thei
 established lower boundaries. Arbitrarily expanding an exact producer previously
 changed ending405 to413 despite unchanged child178; preserve that distinction.
 
-## Next reconstruction work, when requested
+## Next reconstruction batch
 
 Pending review states for the current tracked candidates are closed. Inventory
 closure and indeterminate provenance remain separate follow-up work. In
@@ -129,19 +129,25 @@ fragment/shared-owner relationships before using those ranges for exact units.
 Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
-1. Recover genuine incoming event callers420E70/276,422CE0/76 and40E5E0/321.
-   Use their real constraints to investigate event bounds, shared case tails and
-   settings register saves. The full960-byte switch is already sourced/reviewed.
-2. Recover declaration/TU/EH context for the two VM cleanup owners and the host/
-   references frontiers. Preserve callbacks, captured allocations, late field
-   reloads and unconditional post-free clears.
-3. Continue original callback bodies and references construction/startup, then
-   native product ownership. Gameplay startup238 and recording writer639 remain
-   real boundaries; recording failure status is ignored by cleanup.
-4. For rendering, use [mesh](STAGE_MESH_CONSTRUCTION.md),
-   [culling](STAGE_CULLING.md), [fog](FOGGED_VM_DRAWING.md) and
-   [renderer](SCENE_RENDERER_CONSTRUCTION.md) records. Original private ABI/TU
-   context is still needed; do not substitute padding, fake registers or masks.
+Follow the [reconstruction roadmap](RE_ROADMAP.md). The next package is **R00
+for the animation VM dependency group**: map `00455630` and its actual direct
+helpers/callers to existing sources, native providers or missing owners. Record
+ABI/global/callback contracts in the architecture register. Close only the
+missing R01 lower services before starting R02 helper/interpreter/consumer work.
+The owner at `00455630..004588EF` has reviewed full ownership but no maintained
+interpreter body; existing binding, update, event, menu and Stage sources call it.
+
+The roadmap supersedes the earlier host-event-first queue. Preserve its leads
+for R05: incoming callers `00420E70`, `00422CE0`, `0040E5E0`; settings/event
+register-save questions; references construction/startup; and host callbacks.
+VM cleanup TU/EH questions belong with their actual consumer packages. Gameplay
+startup and recording-writer source remains available; it is not a missing-body
+task. Rendering follows R02 in R03 using the existing mesh/culling/fog/renderer
+records and genuine private ABI/TU context.
+
+Each source package must leave its dependency-gate result, exact/frontier
+results and one next package here. Current roadmap batches are planned; this
+documentation change did not implement or compare a new native owner.
 
 Historical source batches and failed hypotheses are in the
 [knowledge base](KNOWLEDGE_BASE.md) and [topic index](README.md). Their recorded

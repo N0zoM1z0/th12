@@ -1,5 +1,10 @@
 # Reconstruction workflow
 
+Select the active batch and package from the [roadmap](RE_ROADMAP.md) and current
+handoff before selecting functions. Reconstruct its missing dependencies first;
+retain unrelated exact contexts. The roadmap separates a usable dependency
+contract from strict exact acceptance and defines the handoff between batches.
+
 1. Verify the canonical TH12 target and inspect the current handoff and relevant
    ledger rows. Query the attested project for complete body ranges, callers,
    neighbors, tables and data references.

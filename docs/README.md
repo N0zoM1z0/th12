@@ -13,6 +13,7 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Start and evidence
 
 - [TH12 current reconstruction handoff](RE_HANDOFF.md)
+- [Reconstruction roadmap and batch order](RE_ROADMAP.md)
 - [TH12 reconstruction progress](PROGRESS.md)
 - [Origin and boundary inventory review](ORIGIN_BOUNDARY_REVIEW.md)
 - [Reconstruction workflow](RE_WORKFLOW.md)

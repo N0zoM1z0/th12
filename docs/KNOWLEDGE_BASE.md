@@ -1804,3 +1804,21 @@ them as reviewed candidates. No maintained source, exact recipe or historical
 acceptance record changed. The read-only analyzer project and target were
 preserved; temporary exports/audit scripts were discarded under the artifact
 policy after retaining these findings.
+
+## Reconstruction dependency order
+
+The [roadmap](RE_ROADMAP.md) replaces isolated-function selection with bounded
+dependency packages. The next package maps the animation VM at `00455630` to
+actual lower providers and callers, fills its missing shared services, then
+reconstructs helpers, the complete interpreter and its consumers. This owner is
+still declaration-only despite existing calls from binding, update, events,
+menus and Stage source. The generic secondary interpreter at `00467170` already
+has maintained source and is a separate reuse boundary.
+
+Subsequent batches assemble rendering/Stage, generic scripts/actors, session
+owners, game systems, audio/replay/UI and scene transitions before native
+product closure and runtime comparison. Host-event caller leads remain in R05.
+Dependency readiness requires supported behavior and ABI; exact acceptance
+still requires its own complete cold zero-difference comparison. Existing exact
+producer contexts are preserved while actual caller/TU questions are revisited.
+The roadmap changes the work order, not ledger states or whole-build closure.

@@ -94,8 +94,9 @@ copied. `bootstrap-game.py --check` verifies the pinned runtime inputs.
 
 ## Working loop
 
-Read [AGENTS.md](AGENTS.md) and [the handoff](docs/RE_HANDOFF.md). Review a complete
-TH12 boundary and origin, maintain natural C/C++, record an explicit unit recipe,
+Read [AGENTS.md](AGENTS.md), [the handoff](docs/RE_HANDOFF.md) and the active
+[roadmap batch](docs/RE_ROADMAP.md). Review a complete TH12 boundary and origin,
+maintain natural C/C++, record an explicit unit recipe,
 then cold-build and strictly compare only the affected units:
 
 ```bash
@@ -124,6 +125,7 @@ whole-build graph rather than linking a placeholder executable.
 ## Project map
 
 - [Progress](docs/PROGRESS.md): generated candidate, review, source and exact totals.
+- [Roadmap](docs/RE_ROADMAP.md): dependency order, work packages and batch gates.
 - [Oracles](docs/ORACLES.md): what each comparison can establish.
 - [Tools](docs/TOOLS.md) and [shared runtime](docs/SHARED_TOOLS.md): commands and setup.
 - [Workflow](docs/RE_WORKFLOW.md): acceptance and phase order.
