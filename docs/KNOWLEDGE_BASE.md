@@ -2621,3 +2621,36 @@ native71/237/266/271 and different script/body cache/EBP save scheduling. Both
 remain complete frontiers. This lower dependency gate passes; the remaining six
 unmapped state-update services follow in coherent packages. Complete actor,
 production TU, product and original/reconstructed runtime remain open.
+
+## Actor thresholds expose life/time priority and the caller's real script switch
+
+[Threshold selection](ACTOR_THRESHOLDS.md) adds complete 0041A6F0 source. All
+140 native instructions are reachable, complete returns/neighbors are reviewed
+and no external interior entry exists. Only the first active life threshold is
+examined; a separate first eligible timed slot publishes signed countdown cells
+at host +6D38/+6D3C. Life and time triggers reset the actual frame timer and
+respectively clear/set flag 800000h. Consumed null scripts do not roll back their
+threshold mutation. Time expiry retains distortion bits/clock/selection and
+master +18 update ordering, including bit 3's bypass of master clearing.
+
+Real-CRT prepared-input examples pass priority, wrapping counter difference,
+countdown clamp/negative remainder, unchanged +6D40, timer scale retention and
+gate/master alternatives. Cold full primary ownership is 506 versus native 525,
+with seven versus six fields. Candidate's cursor/index/division/branch scheduling
+differs and duplicates the master load. Strict size rejection grants no exact
+credit. The leaf dependency gate passes; complete actor execution remains open.
+Actual state calls consume the returned name through auxiliary release/main
+reset, actual lookup and scheduling, independently supporting the pointer type.
+
+## Actor pair tween is a distinct physical copy of the existing ANM pair owner
+
+Full target-to-target comparison of actor 0041C020/673 and animation 00458E40/673
+finds no nonfield byte differences after accounting for the four decoded address
+operands. Layout and operations can reuse the maintained natural pair source;
+do not reverse engineer another tween algorithm or assume actor-only semantics.
+The actor factor is 0041C3B0/39 instead of animation 00459360/39, and reaches the
+same actual easing owner 00464F80. Keep those physical identities and fixed callee
+bindings separate. This reuse finding confers no source mapping or exact credit
+on either still-unmapped actor owner. Next review the 39-byte actor factor's
+complete incoming/neighbor contract and supply both physical owners with the
+existing pair/timer/easing implementation. Preserve historical ANM producers.

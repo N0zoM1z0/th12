@@ -269,6 +269,14 @@ The entry register separates nine unmapped direct state services. First review
 Recover remaining actor/cross-system lower packages before claiming complete
 state-update/factory execution. Preserve the actual R06 cycles if confirmed.
 
+The first lower package now passes with two exacts and complete rebind frontiers.
+[Threshold selection](ACTOR_THRESHOLDS.md) also has complete source, real-CRT
+protocols and a classified 506/525 frontier, leaving five direct services unmapped.
+Next reuse the existing pair tween implementation for physical actor copies
+0041C020/673 and 0041C3B0/39; preserve their separate native callee bindings and
+historical ANM producers. The ending service's missing counter/effect lower
+owners remain a separate required group before complete actor execution.
+
 R04 A passes its bounded dependency gate through 27 actual providers, recursive archive/ANM/
 SCPT acquisition, installed-data reference/stack examples and eight complete
 selected cold contexts. Context initialization/selection/file-load preserve their

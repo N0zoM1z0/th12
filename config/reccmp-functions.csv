@@ -516,3 +516,4 @@ SecondaryActorDistortionStatus,0x00412780,function
 PositionSecondaryAnimationById,0x00461E30,function
 RebindSecondaryAnimation,0x00461F40,function
 RebindSceneAnimationScript,0x00454FA0,function
+SelectSecondaryActorThresholdScript,0x0041A6F0,function

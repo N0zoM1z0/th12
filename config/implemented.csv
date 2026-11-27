@@ -515,3 +515,4 @@ SecondaryActorDistortionStatus
 PositionSecondaryAnimationById
 RebindSecondaryAnimation
 RebindSceneAnimationScript
+SelectSecondaryActorThresholdScript

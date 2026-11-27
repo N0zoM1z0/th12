@@ -28,8 +28,8 @@ native owner review; no database changes or inventory refresh are needed.
 ## Lower services before the state consumer
 
 The initial query found nine direct targets without source. The first three
-now have maintained source; six remain unmapped. Their reviewed inventory sizes
-guide bounded packages, not acceptance by size:
+and the threshold selector now have maintained source; five remain unmapped.
+Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 
 | Entry | Current bytes | Initial observation / next action |
 | --- | ---: | --- |
@@ -37,8 +37,8 @@ guide bounded packages, not acceptance by size:
 | 00461E30 | 63 | Actual ID-pointer position, complete cold exact; [source](../src/SecondaryAnimationPosition.cpp) |
 | 00461F40 | 36 | Actual ID-pointer rebind, two register-byte frontier; [source](../src/SecondaryAnimationScript.cpp) |
 | 00414AF0 | 362 | Actor-associated state service; full semantic/ABI review pending |
-| 0041A6F0 | 525 | Actor-associated state service; full semantic/ABI review pending |
-| 0041C020 | 673 | Actor-associated state service; full semantic/ABI review pending |
+| 0041A6F0 | 525 | [Life/time threshold selector](ACTOR_THRESHOLDS.md), complete 506/525 frontier; source dependency gate passes |
+| 0041C020 | 673 | Pair tween step; first recover its unmapped 39-byte factor at 0041C3B0 |
 | 00437980 | 244 | Cross-system state-update service; full semantic/ABI review pending |
 | 004391C0 | 304 | Cross-system state-update service; full semantic/ABI review pending |
 | 00439ED0 | 1438 | Cross-system state-update service; full semantic/ABI review pending |
@@ -58,6 +58,18 @@ lower packages before closing the full state updater and creator. Identify any
 R06 cycle from actual calls and record its revised dependency order. A missing
 required service keeps its consumer execution path open; optional null inputs,
 base virtual defaults and aborting fixtures do not implement it.
+
+The ending service at 00414AF0 has unmapped direct lower owners 00412140/451 and
+004273F0/1798. Its actual sound/animation providers already have source. Preserve
+that lower package before production ending/creation execution; do not skip it
+by disabling death effects. The threshold selector has no outbound calls and
+now uses actual timer/session projections with a classified complete frontier.
+
+The actor pair step at 0041C020/673 is a distinct physical copy of the existing
+ANM step at 00458E40/673. All nonfield bytes agree when the four decoded address
+operands are accounted for. Reuse the maintained pair/timer/easing implementation
+under the actor's physical identities; its factor binding is 0041C3B0/39 rather
+than animation 00459360/39. This target-copy finding is not exact/source credit.
 
 ## Reuse and separate obligations
 

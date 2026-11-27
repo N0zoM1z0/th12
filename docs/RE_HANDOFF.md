@@ -49,13 +49,25 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actor threshold selection](ACTOR_THRESHOLDS.md) now supplies complete 0041A6F0
+source with all 140 native instructions/returns/neighbors reviewed and no external
+interior entry. Real-CRT examples pass first-active life/time priority, wrapping
+difference, countdown and timer/distortion/master protocols on prepared inputs.
+Cold complete candidate 506/native 525 has seven/six fields and strict size
+rejection; cursor/division/tail scheduling and a duplicated master load differ.
+No exact credit. The selector's bounded dependency gate passes; five direct
+state-update services remain unmapped. Next recover pair factor 0041C3B0/39 before
+pair step 0041C020/673. Ending 00414AF0/362 also depends on unmapped 00412140/451
+and 004273F0/1798. Reuse existing owned providers and record these groups before
+full actor state/factory execution.
+
 [R04 C lower services](ACTOR_SERVICES.md) now supplies complete distortion status,
 ID-pointer positioning/rebinding and the 285-byte lower rebind owner. Independent
 full CFG reaches 10/16/10/65 instructions with no external interior references.
 The 48-provider real-CRT graph passes actual interpreter/lookup/reset, alias and
 miss handling, retained tween8/9/timer scale and post-execution renderer reload.
 Four source mappings are added; attribution stays indeterminate. Initial cold
-status is exact25; wrapper57/63 and30/36 omit renderer fields under specialized
+status is exact at 25 bytes; wrapper57/63 and 30/36 omit renderer fields under specialized
 lookup, while lower285/285 has shifted fields. The retained actual lookup renderer
 input restores complete position63 exact/all five fields; status25 remains exact
 with its one field. Both enter the canonical ledger after full review. Rebind

@@ -268,7 +268,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041A000,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041A560,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041A680,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x0041A6F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0041A6F0,unknown,ActorThresholds,indeterminate,unknown,th12-actor-threshold-origin-2026-11-28
 0x0041A900,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041A910,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041A950,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

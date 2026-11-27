@@ -14503,3 +14503,26 @@ linkages = [
   { offset = 266, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x455630 },
   { offset = 271, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc },
 ]
+
+
+[units.select-secondary-actor-threshold-script]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorThresholds.cpp"
+inputs = ["src/SecondaryActorThresholds.hpp"]
+support_sources = ["probes/secondary-actor-thresholds-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorThresholds"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorThresholdsProbe@4"
+functions = ["SelectSecondaryActorThresholdScript"]
+symbol = "?SelectSecondaryActorThresholdScript@@YGPBDPAUSecondaryActorConstructionView@@@Z"
+target_address = 0x0041A6F0
+size = 525
+linkages = [
+  { offset = 180, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
+  { offset = 301, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x4b43e4 },
+  { offset = 414, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
+  { offset = 458, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x4b43cc },
+  { offset = 492, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x4b43c4 },
+  { offset = 509, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc },
+]
