@@ -108,6 +108,7 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Stage and cameras
 
 - [Stage resource loading, initialization and destruction](STAGE_LIFECYCLE.md)
+- [Actual Stage archive/ANM acquisition and lifetime integration](STAGE_RESOURCES.md)
 - [Stage drawing, cameras and layer traversal](STAGE_DRAWING.md)
 - [Stage update, object streams and mesh consumers](STAGE_OBJECTS.md)
 - [Stage object culling and layer integration](STAGE_CULLING.md)

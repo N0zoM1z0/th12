@@ -381,6 +381,7 @@ void Control(bool locking)
 }
 
 }
+void RunStageResourceExamples(SceneRendererView *renderer,bool locking);
 int main()
 {
     renderer=static_cast<SceneRendererView *>(calloc(1,sizeof(*renderer)));stage=static_cast<StageSceneStorageView *>(calloc(1,sizeof(*stage)));assert(renderer && stage);
@@ -388,6 +389,7 @@ int main()
     for(int locking=0;locking<2;++locking){ObjectsAndScript(locking!=0);Mesh(locking!=0);Gates(locking!=0);Drawing(locking!=0);Control(locking!=0);}
     ClearMesh();if(rendererConstructed)renderer->~SceneRendererView();
     else for(int i=0;i<4096;++i)if(renderer->used[i])renderer->pool[i].~SceneAnimationVmView();
+    for(int locking=0;locking<2;++locking)RunStageResourceExamples(renderer,locking!=0);
     for(int i=0;i<12;++i)DeleteCriticalSection(&g_MainRuntime.criticalSections[i]);
     free(stage);free(renderer);return 0;
 }

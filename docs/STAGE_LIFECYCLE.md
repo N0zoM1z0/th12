@@ -1,5 +1,11 @@
 # Stage resource loading, initialization and destruction
 
+The later [actual resource integration](STAGE_RESOURCES.md) executes this family
+through real archive/ANM acquisition, activation/update/draw and teardown without
+owned-provider fixtures. The focused fixture and historical native contexts
+below remain independent observations; selected actual-provider comparisons
+are recorded with that integration.
+
 The complete TH12 Stage loader, initializer, destructor and three registered
 callbacks now have independently reviewed source. TH10's `StageLifecycle.cpp`
 and TH11's `StageLifecycle.cpp`/`StageResource.hpp` supplied structural references;

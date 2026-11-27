@@ -2427,3 +2427,18 @@ recovers the native allocation/construction/clear/initializer sequence. Independ
 factory/timer inputs and an escaping owner address preserve the real interfaces.
 No source-body, ABI or padding change was needed. This is an accepted per-unit
 context, not proof of original production TU/profile or whole-product closure.
+
+## Stage source execution now includes actual resource acquisition and teardown
+
+[Stage resources](STAGE_RESOURCES.md) passes a 96-provider real-CRT graph in both
+lock modes. Generated compressed STD and ANM archive inputs traverse actual Pbg
+I/O, cipher/decompression, resource lookup, ANM acquisition/decode/slots and Stage
+copy/cache/fixups/init/activation/update/billboard draw/deletion. Retention and
+missing/invalid acquisition cleanup use actual lifetime and log owners.
+The initial camera and runtime camera-two publication are the same cell; compare
+later loads against their live full snapshot, not stale pre-draw matrix bytes.
+Raw VM allocation/reset and disabled-to-enabled node ownership are retained.
+No owned provider fixture or new exact credit is introduced. Complete selected
+actual-provider native comparisons remain before C2's scoped dependency gate;
+R04's program/reference/stack graph follows, with full frame/product/runtime
+closure still assigned to later packages.

@@ -308,3 +308,20 @@ Stage initialization/teardown remain the next C2 source gate.
 missing runtime-unlock/trace declarations in maintained source. The actual
 archive/resource and reserved-slot ANM acquisition path remains to be integrated
 through Stage initialization, the newly sourced activation and teardown.
+
+## Actual archive/ANM acquisition and Stage lifetime integration
+
+[Stage resources](STAGE_RESOURCES.md) extends the real-CRT driver to 96 actual
+owned translation units. Both lock modes pass generated compressed STD and ANM
+archive loading, real cipher/decompression/Pbg I/O, actual reserved-slot document
+acquisition/decoding, copy/fixups/cache reuse, disabled chain registration,
+activation, ANM marker/clock and billboard GPU submission, resource retention,
+deletion and missing/invalid-resource cleanup. The test preserves raw dynamic-VM
+allocation and uses actual SDK math with explicit device/stream inputs. No owned
+provider is replaced. Initialization and update share runtime camera two; each
+load checks all camera bytes against its current input before overrides.
+
+The source-execution prerequisite passes. Selected complete native acquisition/
+lifetime contexts are being cold-built before closing the bounded C2 dependency
+gate. Existing exact rows, original production TU/global data, R08 orchestration,
+native product and original/reconstructed runtime remain separate.

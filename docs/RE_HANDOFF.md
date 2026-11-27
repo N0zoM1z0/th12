@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual Stage resources](STAGE_RESOURCES.md) now pass the 96-provider real-CRT
+driver in both lock modes. Actual archive/Pbg I/O, cipher/decompression, ANM
+acquisition/slot completion and texture ownership feed Stage copy/fixups/cache,
+disabled initialization, activation/ANM update, billboard draw and teardown.
+Retained resources and missing/invalid acquisition cleanup also pass. Each load
+uses a fresh complete camera-two snapshot; initialization and update share that
+storage. No owned provider is replaced and no native source body changes.
+**Next finish the selected complete cold acquisition/lifetime comparisons, then
+close C2's scoped dependency gate and enter R04 program/reference/stack services.**
+Full frame recovery remains assigned to R05/R07/R08; exact/product/runtime remain
+open. The new comparison contexts are pending; do not treat source execution as
+new exact acceptance.
+
 [Retained Stage inlining](STAGE_CONTROL.md#bounded-inlining-comparison) closes the
 complete 161-byte retained control exact with all six fields. A bounded VC9 /Ob2
 actual-provider context naturally inlines its real factory call; source body,
