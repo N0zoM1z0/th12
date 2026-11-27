@@ -1,4 +1,4 @@
-# TH12 reconstruction handoff — 2026-11-27
+# TH12 reconstruction handoff — 2026-11-28
 
 The current candidate inventory has completed its pending origin/boundary review;
 see [the review decisions](ORIGIN_BOUNDARY_REVIEW.md) and
@@ -55,10 +55,19 @@ interpreter/frame/thread/scheduler execution without owned-provider fixtures.
 Same-VM typed-pop retains distinct saved-top/snapshot values; actual scheduling
 defers new threads, controls/reclaims workers and preserves main-failure state.
 Missing-call publication and root/main ID -1 lookup precedence are explicit.
-Four selected actual-resource native recipes are retained. Interpreter is
-complete 7202/7194 with 195 candidate versus 198 native fields; the remaining
-three cold producers are pending at this checkpoint. **R04 B stays active.**
-No exact entry or production owner body changes. Actor virtual/global services,
+All four complete cold actual-resource contexts are classified: interpreter
+7202/7194 (195/198 fields), frame 588/614 (five), thread start 144/147 (three),
+scheduler 158/142 (three). Full ownership/decoding retain strict size rejection.
+Native selector-map +82 was missing in the older 197-field list; both frontier
+manifests now require all 198 fields without changing producer/source contracts.
+**R04 B's bounded dependency gate passes; next R04 C actor ownership and genuine
+incoming contexts.** The [actor entry register](ACTOR_EXECUTION.md) starts with
+state updater 413840, which the unsourced 412990 factory calls before publishing
+its node. First review its small direct helpers 412780/461E30/461F40 and missing
+lower 454FA0, then the remaining six unmapped direct services in coherent groups.
+Reuse actual motion/position,
+construction/lifetime and installed SCPT services. Keep missing actor virtual/
+global services explicit. No exact entry or production body changes in R04 B;
 whole-product and original/reconstructed runtime closure remain separate.
 
 [R04 A actual SCPT resources](SCRIPT_RESOURCES.md) pass the 27-provider real-CRT

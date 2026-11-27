@@ -101,11 +101,37 @@ their complete 614/147/142-byte native owners and five/three/three fields. Cold
 comparison and primary PE/MAP/PDB ownership are required independently of the
 execution examples. Historical canonical recipes and exact entries stay intact.
 
-The first complete cold interpreter context is 7,202/7,194 bytes and fails the
-strict complete-size guard. Its full primary contribution decodes 195 linked
-fields and the entire 62-entry table/90-byte map. This does not satisfy the 198
-native fields or fixed local destinations. Frame/thread/scheduler comparisons
-are still being produced at this execution checkpoint; R04 B's gate is pending.
+The complete cold interpreter context is 7,202/7,194 bytes and fails the strict
+complete-size guard. Its full primary contribution decodes 195 linked fields
+and the entire 62-entry table/90-byte map. The 90 selector bytes agree in full;
+the native table/map offsets remain fixed requirements. The candidate has one
+fewer PushSecondaryValue call and two fewer SecondaryFloatDestination calls:
+shared store tails replace the two latter sites. This accounts for 195 versus
+198 fields without treating missing calls as replayed fields. Its VM cache is
+ESI versus native EDI, with changed dispatch/loop/register scheduling despite
+the same fixed 120h stack allocation. Size and near-identical dispatch data do
+not establish a complete match.
+
+Frame entry is 588/614 bytes with all five candidate fields decoded. Destination
+is ESI and skip EDX rather than native EAX and stack skip. Candidate uses a
+rotating reference mask and different payload-load/loop scheduling. Native
+reloads the per-iteration index for its variable shift. Thread start is 144/147
+bytes with three fields; its complete native allocation/list protocol is
+retained, but the changed frame-call interface removes native's final skip push
+and destination move. No fake argument or register declaration repairs this.
+Scheduler is 158/142 bytes with all three fields decoded. It retains the native
+EDI manager and next-node snapshot protocol, but introduces an EBP/aligned frame
+and stores the first-node flag on the stack instead of native EBP. None of the
+four complete primary owners passes its native size guard. Extra internal helper
+entry arms are not introduced to reproduce the historical diagnostic scheduler
+exact. The source bodies and historical producer contexts remain unchanged.
+
+| Complete owner | Native/candidate bytes | Native/candidate fields | Strict result |
+| --- | ---: | ---: | --- |
+| RunSecondaryScript | 7194/7202 | 198/195 | Complete-size rejection |
+| EnterSecondaryScriptFrame | 614/588 | 5/5 | Complete-size rejection |
+| StartSecondaryThread | 147/144 | 3/3 | Complete-size rejection |
+| UpdateSecondaryScripts | 142/158 | 3/3 | Complete-size rejection |
 
 A read-only instruction/operand audit corrects the earlier 197-field count to
 198: native +82 is the absolute selector-map reference to 00468D30. Both native
@@ -116,3 +142,12 @@ base-relocation directory, so this target audit uses decoded operand addresses
 and the reviewed table/map layout, not the candidate-PE relocation decoder.
 The latter still covers the complete candidate contribution. Existing cold
 receipts remain bound to the unchanged producer; none is refreshed or forged.
+
+All four selected cold contexts have complete primary ownership, full candidate
+field decoding and classified strict rejections. Together with the actual
+installed-program execution examples, **R04 B's bounded dependency gate passes**.
+No new exact row is added. Proceed to R04 C actor construction/position/motion/
+lifetime and genuine caller context; retain these private-ABI/TU/inlining/frame
+frontiers for R09. Concrete actor virtual/global services stay explicit R04 C/
+R06 obligations. Before cache cleanup all four producer receipts were verified;
+recreate only selected units when they are needed again.

@@ -2567,3 +2567,27 @@ code/table audit. No source, producer or exact acceptance changes; the current
 complete 7202-byte candidate remains size-rejected. The stripped original has
 no base-relocation directory, so its field audit cannot use candidate-PE
 relocations as a substitute for actual decoded native operands.
+
+## R04 B dependency gate passes with four classified complete frontiers
+
+All four selected actual-resource contexts are cold-built, receipt-verified and
+decoded over their complete primary PE/MAP/PDB contributions. Interpreter
+7202/7194, frame 588/614, thread start 144/147 and scheduler 158/142 remain strict
+size rejections with 195/5/3/3 candidate fields against 198/5/3/3 native fields.
+Interpreter's full selector map agrees; shared store tails remove two destination
+calls, while one typed-push call also disappears. Fixed native table/field
+locations and callee bindings are still required. Frame receiver/skip and its
+rotating mask differ; thread start follows that altered call boundary. Scheduler
+has an aligned EBP frame/stack first-node flag rather than native register flag.
+No extra helper entry paths or fake ABI declarations obtain exact credit.
+
+The passing 35-provider installed-program examples and classified complete
+comparisons close R04 B's bounded dependency gate. R04 C follows with actual
+actor state/motion/position, construction/lifetime and incoming creator context.
+Native 00412990 calls unsourced state update 00413840 before node publication;
+that state dependency must precede production creation. Reuse existing owners
+instead of rebuilding generic interpreter or using manual registration as an
+actual factory. Concrete actor overrides, R09 native/TU convergence, whole-product
+and original/reconstructed runtime closure remain open. Exact acceptance is
+unchanged, and this batch's complete generated families are disposable after
+retaining these findings.

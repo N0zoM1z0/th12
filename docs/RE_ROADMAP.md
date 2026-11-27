@@ -2,9 +2,10 @@
 
 Reconstruct complete dependency groups in a stable order so each batch supplies
 the code, interfaces and ownership evidence needed by the next. The active
-package is R04 B: actual generic interpreter, call-frame, thread creation and
-scheduler integration. R04 A now passes its bounded resource/program/reference/
-stack dependency gate after R03 C2.
+package is R04 C: actor construction, state/motion/position and lifetime with
+genuine incoming contexts. R04 A resource/program/reference/stack and R04 B
+installed-program interpreter/frame/thread/scheduler dependency gates pass
+after R03 C2.
 Keep remaining native codegen frontiers separate from these scoped source gates.
 
 This is the execution order for future reconstruction. Current totals and
@@ -241,10 +242,34 @@ commands before beginning R11 portability work.
 
 ## Current execution queue
 
-The active package is **R04 B**: actual generic interpreter/call-frame entry,
-thread creation and scheduler integration. Use [actual SCPT resources](SCRIPT_RESOURCES.md),
-[calls](SCRIPT_CALLS.md) and [interpreter](SCRIPT_INTERPRETER.md). R04 A now passes
-its bounded dependency gate through 27 actual providers, recursive archive/ANM/
+The active package is **R04 C**: actor construction, state/motion/position and
+lifetime with genuine incoming contexts. Reuse [installed SCPT execution](SCRIPT_EXECUTION.md),
+[construction](ACTOR_CONSTRUCTION.md), [motion](ACTOR_MOTION.md),
+[position](ACTOR_POSITION.md), [lifetime](ACTOR_LIFETIME.md) and the
+[actor execution entry register](ACTOR_EXECUTION.md).
+R04 B passes its bounded dependency gate through 35 actual providers, installed
+instruction/frame/thread/scheduler execution in both lock modes and four complete
+selected cold native contexts. Interpreter 7202/7194, frame 588/614, thread start
+144/147 and scheduler 158/142 retain strict complete-size rejection. The corrected
+interpreter manifest includes all 198 native fields; no new exact row follows.
+
+R04 C starts with actual state update at 00413840 and its missing direct lower
+services, then the actual 00412990 creator. The creator calls state update before
+publishing its embedded node, so manual test registration is insufficient as
+production creation. Reuse existing constructor/member, motion/position,
+destruction/detach and binding cleanup source. Do not invent a factory shortcut
+that skips state update merely to reach list publication. Integrate installed
+program/lookup/frame services in that genuine ownership graph. Concrete actor
+virtual/global services remain explicit R04 C/R06 work; base defaults and aborting
+fixtures do not implement them. Preserve input-blob lifetime and the distinction
+between actor VM IDs and the separate +1E0 sentinel cells.
+
+The entry register separates nine unmapped direct state services. First review
+00412780, 00461E30 and 00461F40 with the latter's missing 00454FA0 lower owner.
+Recover remaining actor/cross-system lower packages before claiming complete
+state-update/factory execution. Preserve the actual R06 cycles if confirmed.
+
+R04 A passes its bounded dependency gate through 27 actual providers, recursive archive/ANM/
 SCPT acquisition, installed-data reference/stack examples and eight complete
 selected cold contexts. Context initialization/selection/file-load preserve their
 independent canonical exacts; installer/extension and lower acquisition retain
@@ -253,11 +278,9 @@ receiver contract but does not close those mismatches. Warm construction/value-
 init/loop/signed-size diagnostics also stay nonexact; do not repeat input/syntax
 variants without new caller/TU evidence.
 
-Reuse those maintained owners and the existing full generic interpreter. Actual
-actor construction/position/motion/lifetime follows R04 B. Keep concrete actor
-virtual/global services with their own R04 C/R06 owners rather than treating base
-defaults as game behavior. Preserve input-blob lifetime, call-frame metadata,
-argument evaluation effects and thread publication/scheduling order.
+Reuse those maintained owners and the existing full generic interpreter.
+Preserve call-frame metadata, argument evaluation effects and thread publication/
+scheduling order while adding actor consumers.
 
 [R03 C2](STAGE_EXECUTION.md) now passes its bounded dependency gate through a
 96-provider real-CRT graph in both lock modes: actual archive/Pbg I/O, cipher/
