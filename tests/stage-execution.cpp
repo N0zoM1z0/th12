@@ -2,6 +2,12 @@
 #include "AnimationVmExecutionState.hpp"
 #include "SceneRendererConstruction.hpp"
 #include "AsciiSceneLifetime.hpp"
+#include "SceneAnimationRelations.hpp"
+#include "SceneTransitionCreation.hpp"
+#include "SceneTransitionDrawing.hpp"
+#include "RuntimeSceneOwners.hpp"
+#include "RenderBatchReset.hpp"
+#include <new>
 #include <assert.h>
 #include <math.h>
 #include <stdlib.h>
@@ -18,12 +24,16 @@ StageDistortionGateView *g_StageDistortionGate;
 CameraVector g_AnimationExternalVector={0,0,0};
 float g_AnimationTimeScale=1;
 RenderVertex g_AnimationQuad[4];
+AnimationTemplateVertex g_AnimationTemplateQuad[4];
+ChainManagerView *g_ChainManager;
+unsigned int g_EndingAuxiliary;
+SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 namespace
 {
 typedef AnimationVmExecutionView Vm;
 struct Command {AnimationVmInstruction header;AnimationVmOperand args[3];};
 struct Object {StageSceneObjectView header;StageScenePrimitiveView primitives[2];};
-SceneRendererView *renderer;StageSceneStorageView *stage;
+SceneRendererView *renderer;StageSceneStorageView *stage;bool rendererConstructed;
 SceneAnimationFileView file;AnimationChunkHeaderView fileHeader;AnimationSpriteView sprite;
 AnimationDocumentTextureView texture;unsigned char *scripts[0x52];Command animation[3][4];
 StageScriptInstruction stageScript[5];Object objects[2];StageSceneObjectView *objectTable[2];SceneAnimationVmView objectVms[2];
@@ -49,6 +59,7 @@ void ClearMesh()
 void Reset(bool locking)
 {
     ClearMesh();
+    if(rendererConstructed){renderer->~SceneRendererView();rendererConstructed=false;}
     for(int i=0;i<4096;++i)if(renderer->used[i])renderer->pool[i].~SceneAnimationVmView();
     memset(renderer,0,sizeof(*renderer));memset(stage,0,sizeof(*stage));memset(objects,0,sizeof(objects));
     memset(&blob,0,sizeof(blob));memset(&file,0,sizeof(file));memset(&sprite,0,sizeof(sprite));
@@ -157,13 +168,129 @@ void Gates(bool locking)
     SetStageTimer(&stage->timer35c0,30);
     assert(UpdateStageSceneStorage(stage)==1 && stage->reset35d8==10 && !stage->scriptVms[0].instruction && !State().scriptTime.current);
 }
+void *deviceMethods[119];struct Device {void **methods;} device;
+ChainManagerView manager;StageSceneInstanceView entries[2];
+int quads,strips,rectangles;bool drawLocked;StageMeshView *submittedMesh;
+HRESULT WINAPI GpuState(IDirect3DDevice9 *,D3DRENDERSTATETYPE,DWORD){assert(!g_MainRuntime.criticalDepth[0]);return E_FAIL;}
+HRESULT WINAPI GpuStage(IDirect3DDevice9 *,DWORD,D3DTEXTURESTAGESTATETYPE,DWORD){return E_FAIL;}
+HRESULT WINAPI GpuSampler(IDirect3DDevice9 *,DWORD,D3DSAMPLERSTATETYPE,DWORD){return E_FAIL;}
+HRESULT WINAPI GpuTexture(IDirect3DDevice9 *,DWORD stage,IDirect3DBaseTexture9 *){assert(!stage);return E_FAIL;}
+HRESULT WINAPI GpuShader(IDirect3DDevice9 *,IDirect3DVertexShader9 *shader){assert(!shader);return E_FAIL;}
+HRESULT WINAPI GpuFvf(IDirect3DDevice9 *,DWORD fvf){assert(fvf==0x44 || fvf==0x144);return E_FAIL;}
+HRESULT WINAPI GpuViewport(IDirect3DDevice9 *,const D3DVIEWPORT9 *value)
+{assert(value->Width && value->Height && value->MaxZ>value->MinZ);return E_FAIL;}
+HRESULT WINAPI GpuTransform(IDirect3DDevice9 *,D3DTRANSFORMSTATETYPE,const D3DMATRIX *){return E_FAIL;}
+HRESULT WINAPI GpuClear(IDirect3DDevice9 *,DWORD count,const D3DRECT *rect,DWORD flags,D3DCOLOR color,float z,DWORD stencil)
+{assert(count==1 && rect && flags==(D3DCLEAR_TARGET|D3DCLEAR_ZBUFFER) && !color && z==1 && !stencil);return E_FAIL;}
+HRESULT WINAPI GpuDraw(IDirect3DDevice9 *,D3DPRIMITIVETYPE kind,UINT count,const void *data,UINT stride)
+{
+    assert(!g_MainRuntime.criticalDepth[0] && g_MainRuntime.criticalDepth[9]==(drawLocked?1:0));
+    if(stride==sizeof(SceneTransitionVertex))
+    {
+        assert(kind==D3DPT_TRIANGLESTRIP && count==2);
+        const SceneTransitionVertex *v=static_cast<const SceneTransitionVertex *>(data);
+        assert(v[0].position.x==32 && v[0].position.y==16 && v[3].position.x==416 && v[3].position.y==464);
+        assert(v[0].color==0xff000000);++rectangles;
+    }
+    else if(kind==D3DPT_TRIANGLELIST)
+    {
+        assert(stride==sizeof(RenderVertex) && count==2);const RenderVertex *v=static_cast<const RenderVertex *>(data);
+        for(int i=0;i<6;++i)assert(v[i].x>200 && v[i].x<250 && v[i].y>200 && v[i].y<260 && v[i].rhw==1);
+        ++quads;
+    }
+    else
+    {
+        assert(submittedMesh && kind==D3DPT_TRIANGLESTRIP && stride==sizeof(RenderVertex));
+        assert(count==static_cast<unsigned int>(submittedMesh->columns*2-2) && strips<submittedMesh->rows-1);
+        assert(data==submittedMesh->rowVms[strips]->generatedVertices);
+        const RenderVertex *v=static_cast<const RenderVertex *>(data);
+        for(int column=0;column<submittedMesh->columns;++column)
+        {
+            assert(!memcmp(v+column*2,submittedMesh->vertices+strips*submittedMesh->columns+column,sizeof(*v)));
+            assert(!memcmp(v+column*2+1,submittedMesh->vertices+(strips+1)*submittedMesh->columns+column,sizeof(*v)));
+        }
+        ++strips;
+    }
+    return E_FAIL;
+}
+void Gpu()
+{
+    g_MainRuntime.d3dDevice=&device;device.methods=deviceMethods;
+    deviceMethods[43]=reinterpret_cast<void *>(GpuClear);deviceMethods[44]=reinterpret_cast<void *>(GpuTransform);
+    deviceMethods[47]=reinterpret_cast<void *>(GpuViewport);deviceMethods[57]=reinterpret_cast<void *>(GpuState);
+    deviceMethods[65]=reinterpret_cast<void *>(GpuTexture);deviceMethods[67]=reinterpret_cast<void *>(GpuStage);
+    deviceMethods[69]=reinterpret_cast<void *>(GpuSampler);deviceMethods[83]=reinterpret_cast<void *>(GpuDraw);
+    deviceMethods[89]=reinterpret_cast<void *>(GpuFvf);deviceMethods[92]=reinterpret_cast<void *>(GpuShader);
+    D3DVIEWPORT9 &view=StageCamera(stage).view.viewport;view.X=32;view.Y=16;view.Width=384;view.Height=448;view.MinZ=0;view.MaxZ=1;
+    stage->camera.eyeOffset.x=stage->camera.eyeOffset.y=0;stage->distanceSquared=9610000;
+    memset(entries,0,sizeof(entries));entries[0].objectIndex=entries[1].objectIndex=-1;
+    stage->instances=reinterpret_cast<unsigned char *>(entries);
+    quads=strips=rectangles=0;drawLocked=false;submittedMesh=0;
+    assert(!manager.updateHead.link.next && !manager.drawHead.link.next);memset(&manager,0,sizeof(manager));
+    manager.updateHead.link.element=&manager.updateHead;manager.drawHead.link.element=&manager.drawHead;g_ChainManager=&manager;
+    g_EndingAuxiliary=0;g_SecondaryDialogueSession=0;
+    new(renderer) SceneRendererView;rendererConstructed=true;
+    assert(manager.updateHead.link.next && manager.drawHead.link.next && renderer->pool[4095].flags.value==7);
+    for(int i=0;i<4;++i)assert(g_AnimationQuad[i].rhw==1);
+    // Detach the real renderer chains to isolate the Stage and transition inputs.
+    if(g_MainRuntime.flags&0x8000){EnterCriticalSection(&g_MainRuntime.criticalSections[0]);++g_MainRuntime.criticalDepth[0];}
+    while(manager.updateHead.link.next)UnregisterChainElement(&manager,manager.updateHead.link.next->element);
+    while(manager.drawHead.link.next)UnregisterChainElement(&manager,manager.drawHead.link.next->element);
+    if(g_MainRuntime.flags&0x8000){LeaveCriticalSection(&g_MainRuntime.criticalSections[0]);--g_MainRuntime.criticalDepth[0];}
+    ResetRenderBatchBuffers();
+}
+void Drawing(bool locking)
+{
+    Reset(locking);Gpu();blob.objectCount=1;stage->scriptFlags=1;
+    assert(UpdateStageSceneStorage(stage)==1);
+    animation[0][2].args[0].real=224;animation[0][2].args[1].real=240;animation[0][2].args[2].real=100;
+    file.BindScript(objectVms,0);objects[0].header.flags=1;objects[0].header.layer=2;
+    objects[0].header.position.z=100;objects[0].header.extents.x=objects[0].header.extents.y=objects[0].header.extents.z=8;
+    entries[0].objectIndex=0;
+    assert(DrawStageSceneStorage(stage)==1 && quads==1 && !renderer->quadCount);
+    assert(StageCounters(stage).acceptedObjects==1 && !StageCounters(stage).rejectedObjects && StageCounters(stage).drawnPrimitives==1);
+    entries[0].offset.x=100000;quads=0;
+    assert(DrawStageSceneStorage(stage)==1 && !quads && StageCounters(stage).rejectedObjects==1 && !StageCounters(stage).acceptedObjects);
+
+    Reset(locking);Gpu();stage->scriptFlags=1;
+    animation[0][2].args[0].real=224;animation[0][2].args[1].real=240;animation[0][2].args[2].real=100;
+    CreateSceneAnimationVmId(&file,0,26,0,0);
+    assert(UpdateSceneAnimationPrimary(reinterpret_cast<SceneVmRegistryView *>(renderer))==1);
+    // Overlay flushes queued quads after the layer's lock has been released.
+    drawLocked=false;
+    assert(DrawStageSceneOverlay(stage)==1 && quads==1 && renderer->layers[26].nextInDrawLayer);
+    assert(!g_MainRuntime.criticalDepth[9]);
+
+    Reset(locking);Gpu();stageScript[0].opcode=17;stageScript[0].byteSize=sizeof(StageScriptInstruction);stageScript[0].args.words[0]=1;
+    assert(UpdateStageSceneStorage(stage)==1);submittedMesh=StageMesh(stage);
+    assert(UpdateSceneAnimationPrimary(reinterpret_cast<SceneVmRegistryView *>(renderer))==1);
+    assert(renderer->layers[28].nextInDrawLayer==submittedMesh->rowVms[0]);
+    submittedMesh->vertices[8].x+=17;drawLocked=locking;
+    assert(DrawSceneAnimationLayer(g_RenderBatch,28)==1 && strips==16);Strip(submittedMesh);
+    ClearMesh();assert(UpdateSceneAnimationPrimary(reinterpret_cast<SceneVmRegistryView *>(renderer))==1);
+    assert(!renderer->first && !renderer->layers[28].nextInDrawLayer);
+    for(int i=0;i<16;++i)assert(!renderer->used[i] && !renderer->pool[i].generatedVertices);
+
+    Reset(locking);Gpu();stage->scriptFlags=4;SetStageTimer(&stage->timer35c0,0);
+    assert(DrawStageSceneStorage(stage)==1 && manager.updateHead.link.next && manager.drawHead.link.next);
+    SceneTransitionView *transition=static_cast<SceneTransitionView *>(manager.updateHead.link.next->element->context);
+    assert(transition->kind==3 && transition->duration==30 && transition->alpha==255 && !transition->value0 && !transition->value1 && !transition->value2);
+    assert(transition->updateChain->priority==14 && transition->drawChain->priority==11);
+    assert(ExecuteDrawChain()==1 && rectangles==1);
+    assert(DrawStageSceneOverlay(stage)==1 && !stage->timer35c0.current && !(stage->scriptFlags&6) && StagePresentation(stage).tint==0x00ffffff);
+    assert(manager.ExecuteUpdateChain()==1 && transition->time.current==1);
+    SetStageTimer(&transition->time,30);assert(manager.ExecuteUpdateChain()==1);
+    assert(!manager.updateHead.link.next && !manager.drawHead.link.next && !g_MainRuntime.criticalDepth[0]);
+}
+
 }
 int main()
 {
     renderer=static_cast<SceneRendererView *>(calloc(1,sizeof(*renderer)));stage=static_cast<StageSceneStorageView *>(calloc(1,sizeof(*stage)));assert(renderer && stage);
     for(int i=0;i<12;++i)InitializeCriticalSection(&g_MainRuntime.criticalSections[i]);
-    for(int locking=0;locking<2;++locking){ObjectsAndScript(locking!=0);Mesh(locking!=0);Gates(locking!=0);}
-    ClearMesh();for(int i=0;i<4096;++i)if(renderer->used[i])renderer->pool[i].~SceneAnimationVmView();
+    for(int locking=0;locking<2;++locking){ObjectsAndScript(locking!=0);Mesh(locking!=0);Gates(locking!=0);Drawing(locking!=0);}
+    ClearMesh();if(rendererConstructed)renderer->~SceneRendererView();
+    else for(int i=0;i<4096;++i)if(renderer->used[i])renderer->pool[i].~SceneAnimationVmView();
     for(int i=0;i<12;++i)DeleteCriticalSection(&g_MainRuntime.criticalSections[i]);
     free(stage);free(renderer);return 0;
 }

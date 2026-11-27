@@ -370,3 +370,13 @@ still pass all x87 modes, phase/gate/RNG and chain lifetime checks. The creation
 producer with independent registration input was also cold rebuilt; factory
 remains exact and initializer's complete equal-size/field-position frontier is
 recorded above. No historical header cohort was replayed.
+
+
+## Actual Stage consumer integration
+
+[Stage execution](STAGE_EXECUTION.md#actual-drawing-and-transition-integration)
+now executes the actual six-word Stage transition branch through real factory,
+registered callbacks, inset GPU submission, timer progression and auxiliary
+cleanup in both lock modes. This extends the independent nine-mode examples to
+the actual Stage consumer. It does not close the three transition codegen
+frontiers or Stage acquisition/lifetime, native-product and runtime gates.

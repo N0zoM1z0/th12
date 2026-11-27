@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual Stage drawing/transition integration](STAGE_EXECUTION.md#actual-drawing-and-transition-integration)
+now passes a real-CRT 72-provider graph in both lock modes. Actual renderer
+constructor/destructor and buffer reset supply quad initialization/lifetime;
+actual culling/layer traversal submit ordinary quads and overlay; actual primary
+update builds row draw lists, real callbacks publish all sixteen strips, and
+actual removal frees retired rows. Stage creates the real `(3,30,0,0,0,11)` fade
+and actual chain dispatch draws/releases it. Deferred quads submit after the
+layer lock; direct strips submit while locked. No owned service is replaced.
+Drawing native contexts are being refined with independent camera/runtime/timer
+inputs; **next actual Stage acquisition/init/teardown**. Full C2, native exact,
+product and original/reconstructed runtime remain open.
+
 [Actual Stage update integration](STAGE_EXECUTION.md#actual-scriptobjectmesh-update-integration)
 now passes a real-CRT 53-provider graph with actual ANM execution, Stage/object
 iteration, script binding, mesh/row construction, pool allocation, publication,

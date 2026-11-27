@@ -2353,3 +2353,21 @@ the dead incoming parameter slot for its live count where native reserves anothe
 local word. Main update keeps two final phase-Y normalization call sites where
 native merges their tail. Type/TU/profile/float convergence remains open; no dummy
 stack storage, padding or fake calling convention is introduced.
+
+
+## Stage drawing requires renderer initialization and distinct flush protocols
+
+[Actual Stage drawing/transition integration](STAGE_EXECUTION.md#actual-drawing-and-transition-integration)
+passes 72 actual owned translation units in both lock modes. The initial drawing
+attempt exposed a missing renderer-construction prerequisite: ordinary quad RHW
+comes from the actual constructor. The driver now uses actual construction,
+buffer reset and destruction, rather than filling that state independently.
+
+Actual culling and Stage traversal submit ordinary quads, while actual primary
+update builds overlay/mesh draw lists. Buffered overlay quads flush after the
+layer lock is released; generated strips submit directly while locked. Real row
+callbacks publish all sixteen strips; actual mesh cleanup/update removes marked
+rows and frees their buffers. Stage's six-word transition branch creates a real
+fade, and actual draw/update dispatch exercises inset submission and auxiliary
+self-deletion. Actual Stage acquisition/init/teardown remains next; native exact,
+whole-product and original/reconstructed runtime closure remain open.

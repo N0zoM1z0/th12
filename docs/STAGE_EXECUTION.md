@@ -119,8 +119,8 @@ providers still belong to R05/R07 before full frame closure in R08.
 
 ## Actual script/object/mesh update integration
 
-The bounded `test-stage-execution.py` graph now uses 53 actual owned translation
-units. Stage update calls actual object iteration, Stage interpretation and ANM
+The initial `test-stage-execution.py` update checkpoint used 53 actual owned
+translation units; the drawing follow-up below extends the current driver. Stage update calls actual object iteration, Stage interpretation and ANM
 execution. Stage command fourteen performs actual reset/binding and ANM execution;
 command seventeen performs actual mesh destruction/construction, row VM factory,
 pool allocation, binding, list publication, lookup and generated-strip allocation.
@@ -198,3 +198,54 @@ scripts/repo-python scripts/compare-linked-function.py --unit update-stage-scene
 scripts/repo-python scripts/compare-linked-function.py --unit update-stage-scene-objects
 scripts/repo-python scripts/compare-linked-function.py --unit execute-stage-scene-script
 ```
+
+## Actual drawing and transition integration
+
+The current driver extends the initial update checkpoint to 72 actual owned
+translation units, with real renderer construction/destruction and buffer reset,
+culling, layer traversal, camera/perspective/fog, all ANM drawing providers,
+renderer update/removal and the complete transition graph. The same real-CRT
+examples pass with locking disabled/enabled; no owned service is replaced.
+
+Renderer construction is a real prerequisite: it initializes ordinary quad RHW
+and template state. A zeroed synthetic renderer alone left RHW uninitialized in
+the first drawing attempt. The driver now invokes the maintained constructor,
+verifies its real chain installation/quad initialization, detaches those chains
+through actual removal to isolate Stage inputs, and calls the actual buffer
+resetter. Renderer teardown uses its actual destructor. It does not seed a
+replacement quad or insert a test implementation of initialization.
+
+An ordinary Stage object binds/executes a real ANM program, passes actual
+perspective culling with the Wine SDK math implementation, traverses its Stage
+layer and submits a buffered six-vertex quad. A distant instance exercises the
+actual rejection path and counters. Overlay creates a layer-26 VM through the
+actual pool/factory and builds the draw list through actual primary update.
+Buffered quad submission occurs after the layer lock is released; the test
+checks that deferred flush protocol at the synthetic GPU endpoint.
+
+A Stage-created 17-by-7 mesh supplies sixteen actual row VMs. Actual primary
+update builds their layer-28 list. After a vertex changes, actual layer traversal
+invokes the installed row callback and all sixteen strips reach the GPU with
+every submitted vertex matching the current mesh. These strips submit directly
+while the layer's actual lock is held. Destroying the mesh and running actual
+primary update removes every marked row, frees generated buffers and clears
+pool usage/list state. No manual draw-list or strip publication substitutes for
+those providers.
+
+The Stage transition branch calls the actual factory with `(3,30,0,0,0,11)`.
+Its registered update/draw elements retain priorities fourteen/eleven and actual
+owner values. Actual draw dispatch submits the black inset rectangle; overlay
+finishes the Stage timer protocol; actual update dispatch advances the fade and
+then invokes auxiliary self-deletion of both chains at frame thirty. Lock depths
+and lists return to zero/empty. SDK failures are ignored where the owned code
+ignores them; no address-anchor image is run.
+
+```bash
+scripts/repo-python scripts/test-stage-execution.py
+```
+
+This passes the bounded Stage update/draw/transition source integration gate.
+Actual Stage acquisition/init/teardown remains the next C2 prerequisite. The
+native codegen frontiers, full C2, complete executable and original/reconstructed
+runtime gates remain separate and open. SDK math under Wine and synthetic GPU
+inputs do not establish original-game rendering or native SDK byte equivalence.
