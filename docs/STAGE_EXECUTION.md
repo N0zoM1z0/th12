@@ -163,3 +163,38 @@ This actual update graph is the prerequisite for the next drawing/transition
 integration, then acquisition/init/teardown. Selected actual-provider native
 comparisons are tracked separately below; passing source examples add no exact
 credit. Complete C2, native product and original/reconstructed runtime are open.
+
+### Cold actual-provider update contexts
+
+The three selected Stage update/object/script recipes now use the actual
+53-source dependency graph and independent Stage/mesh/geometry inputs. Their
+ordinary declarations and native target extents are unchanged. Cold pinned VC9
+builds produce complete public primary-TU PE/MAP/PDB contributions:
+
+| Owner | Native bytes | Candidate bytes | Native/candidate fields | Result |
+| --- | ---: | ---: | ---: | --- |
+| UpdateStageSceneStorage | 1742 | 1789 | 53/54 | Full-size rejection |
+| UpdateStageSceneObjects | 153 | 151 | 1/1 | Full-size rejection |
+| ExecuteStageSceneScript | 3120 | 3100 | 92/92 | Full-size rejection |
+
+Every candidate's entire owned extent is decoded and normalized. No prefix,
+matching field count or source example enters the exact ledger. The earlier
+partly anchored update/script contexts produced 1840/3088 bytes; actual ANM and
+pool bodies change optimization and yield 1789/3100. Those sizes remain
+frontiers, not a proxy for semantic or whole-product completion.
+
+Objects retains a stack receiver and actual stack-argument ANM call. Its
+candidate reserves one local word and reuses the dead incoming parameter slot
+for the live count; native reserves two words. Loop alignment/control flow and
+the frame teardown consequently differ. No padding, dummy local or forced ABI
+is added to fill the two-byte size gap. Main update additionally retains two
+separate final phase-Y NormalizeAngle calls where native shares one tail call
+between its two distortion modes. Original class/TU/profile and float lowering
+remain later convergence evidence.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-stage-scene-storage --unit update-stage-scene-objects --unit execute-stage-scene-script
+scripts/repo-python scripts/compare-linked-function.py --unit update-stage-scene-storage
+scripts/repo-python scripts/compare-linked-function.py --unit update-stage-scene-objects
+scripts/repo-python scripts/compare-linked-function.py --unit execute-stage-scene-script
+```

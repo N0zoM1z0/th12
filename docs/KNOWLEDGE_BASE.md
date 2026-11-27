@@ -2340,3 +2340,16 @@ it does not create a second global or declare a complete original class extent.
 SDK math forwards to the target-imported d3dx9_40 DLL name under Wine. This is
 source integration evidence, not original-game/native-SDK runtime parity.
 Drawing/transition and acquisition/lifetime integration remain open.
+
+
+## Actual Stage caller contexts keep complete update/script frontiers
+
+[Cold Stage contexts](STAGE_EXECUTION.md#cold-actual-provider-update-contexts)
+now include actual ANM execution, pool allocation, mesh/row creation and lookup.
+Complete primary PE/MAP/PDB owners are 1789/1742, 151/153 and 3100/3120 for update,
+objects and script, with all 54/1/92 candidate fields decoded. No source example,
+matching field count or prefix grants exact credit. The objects candidate reuses
+the dead incoming parameter slot for its live count where native reserves another
+local word. Main update keeps two final phase-Y normalization call sites where
+native merges their tail. Type/TU/profile/float convergence remains open; no dummy
+stack storage, padding or fake calling convention is introduced.

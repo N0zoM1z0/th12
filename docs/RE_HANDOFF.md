@@ -57,8 +57,10 @@ camera-two copy, mesh replacement, baseline-versus-deformed strip publication,
 RNG and gates. SDK math forwards to Wine's actual d3dx9_40; no owned fixture is
 used. Runtime storage includes command thirteen's native +9C0h cell. No exact
 credit is added by these execution examples. Selected cold actual-provider
-comparisons are in progress; **next drawing/transition integration**, then actual
-Stage acquisition/init/teardown. Whole-product/runtime remain open.
+comparisons retain update 1789/1742, objects 151/153 and script 3100/3120, with
+complete ownership and all 54/1/92 candidate fields decoded; none is exact.
+**Next drawing/transition integration**, then actual Stage acquisition/init/
+teardown. Whole-product/runtime remain open.
 
 [Transition refinement](SCENE_TRANSITIONS.md#follow-up-cold-replay) closes
 increasing alpha exact at 130 bytes/all five fields by retaining its full-width
