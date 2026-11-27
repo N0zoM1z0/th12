@@ -290,3 +290,20 @@ fixups/source-cache reuse, initialization and teardown. Preserve raw dynamic-VM
 allocation and the initializer's disabled chain bits. Trace their later binding/
 enabling callers before claiming a runnable Stage startup. Complete native
 exact, product and original/reconstructed runtime closure remain open.
+
+
+## Activation prerequisite for actual initialization
+
+[Stage control review and reconstruction](STAGE_CONTROL.md) identifies the
+actual 4056E0 activation that follows disabled-chain/raw-VM initialization.
+The 74-provider driver now executes it and both real retained/primary countdown
+controls. Primary control is cold exact; the two other complete frontiers remain.
+This resolves the later-binding/enabling lead above. The parent 4227C0/989
+session/gameplay orchestration belongs to R08. Actual resource acquisition and
+Stage initialization/teardown remain the next C2 source gate.
+
+
+[Shared resource prerequisites](STAGE_RESOURCE_SUPPORT.md) additionally close the
+missing runtime-unlock/trace declarations in maintained source. The actual
+archive/resource and reserved-slot ANM acquisition path remains to be integrated
+through Stage initialization, the newly sourced activation and teardown.

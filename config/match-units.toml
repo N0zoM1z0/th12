@@ -13565,3 +13565,112 @@ linkages = [
   { offset = 818, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
   { offset = 825, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2448 },
 ]
+
+[units.activate-stage-scene-storage]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneControl.cpp"
+inputs = ["src/StageSceneControl.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "src/StageSceneUpdate.cpp", "src/StageSceneObjects.cpp", "src/StageSceneScript.cpp", "src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/StageSceneMesh.cpp", "src/SceneAnimationFactory.cpp", "src/VmBindings.cpp", "src/StageSceneDrawing.cpp", "src/StageSceneLayer.cpp", "src/StageSceneCulling.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneTransitionCreation.cpp", "src/SceneTransitionDrawing.cpp", "src/SceneTransitionUpdate.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/RenderBatchReset.cpp", "probes/stage-scene-control-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageSceneControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneControlProbe@44"
+functions = ["ActivateStageSceneStorage"]
+symbol = "?ActivateStageSceneStorage@@YAXXZ"
+target_address = 0x4056e0
+size = 254
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x4b43c0, addend = 0 },
+  { offset = 139, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x402520, addend = 0 },
+  { offset = 168, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x454d10, addend = 0 },
+]
+
+[units.begin-retained-stage-scene-transition]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageSceneControl.cpp"
+inputs = ["src/StageSceneControl.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "src/StageSceneUpdate.cpp", "src/StageSceneObjects.cpp", "src/StageSceneScript.cpp", "src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/StageSceneMesh.cpp", "src/SceneAnimationFactory.cpp", "src/VmBindings.cpp", "src/StageSceneDrawing.cpp", "src/StageSceneLayer.cpp", "src/StageSceneCulling.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneTransitionCreation.cpp", "src/SceneTransitionDrawing.cpp", "src/SceneTransitionUpdate.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/RenderBatchReset.cpp", "probes/stage-scene-control-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageSceneControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneControlProbe@44"
+functions = ["BeginRetainedStageSceneTransition"]
+symbol = "?BeginRetainedStageSceneTransition@@YAXXZ"
+target_address = 0x4057e0
+size = 161
+linkages = [
+  { offset = 109, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+  { offset = 4, type = "DIR32", symbol = "?g_StageSecondary@@3PAUStageResourceView@@A", target = 0x4b43bc, addend = 0 },
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 34, type = "REL32", symbol = "_memset", target = 0x477420, addend = 0 },
+  { offset = 58, type = "REL32", symbol = "?InitializeSceneTransition@@YGXPAUSceneTransitionView@@HHHHHH@Z", target = 0x452a60, addend = 0 },
+  { offset = 121, type = "DIR32", symbol = "__real@41f00000", target = 0x4a3e14, addend = 0 },
+]
+
+[units.begin-primary-stage-scene-transition]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/StageSceneControl.cpp"
+inputs = ["src/StageSceneControl.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "src/StageSceneUpdate.cpp", "src/StageSceneObjects.cpp", "src/StageSceneScript.cpp", "src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/StageSceneMesh.cpp", "src/SceneAnimationFactory.cpp", "src/VmBindings.cpp", "src/StageSceneDrawing.cpp", "src/StageSceneLayer.cpp", "src/StageSceneCulling.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/SceneAnimationUpdate.cpp", "src/SceneAnimationRemoval.cpp", "src/SceneTransitionCreation.cpp", "src/SceneTransitionDrawing.cpp", "src/SceneTransitionUpdate.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/SceneRendererDrawCallbacks.cpp", "src/RenderBatchReset.cpp", "probes/stage-scene-control-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageSceneControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneControlProbe@44"
+functions = ["BeginPrimaryStageSceneTransition"]
+symbol = "?BeginPrimaryStageSceneTransition@@YAXXZ"
+target_address = 0x405890
+size = 103
+linkages = [
+  { offset = 53, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+  { offset = 1, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x4b43c0, addend = 0 },
+  { offset = 65, type = "DIR32", symbol = "__real@42700000", target = 0x4a4040, addend = 0 },
+]
+
+[units.leave-runtime-critical-section]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeCritical.cpp"
+support_sources = ["src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/JoystickAcquireHook.cpp", "probes/resource-runtime-context.cpp", "src/ResourceTrace.cpp"]
+output_dir = "build/match-linked/RuntimeCriticalResource"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ResourceRuntimeProbe@24"
+functions = ["LeaveRuntimeCriticalSection"]
+symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z"
+target_address = 0x431800
+size = 37
+linkages = [
+  { offset = 25, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49808c, addend = 0 },
+]
+
+[units.archive-trace]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/ResourceTrace.cpp"
+support_sources = ["src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/JoystickAcquireHook.cpp", "probes/resource-runtime-context.cpp", "src/RuntimeCritical.cpp"]
+output_dir = "build/match-linked/ResourceTrace"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ResourceRuntimeProbe@24"
+functions = ["ArchiveTrace"]
+symbol = "?ArchiveTrace@@YAXPBDZZ"
+target_address = 0x44bcd0
+size = 1
+linkages = [
+]
+
+[units.animation-load-trace]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/ResourceTrace.cpp"
+support_sources = ["src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/JoystickAcquireHook.cpp", "probes/resource-runtime-context.cpp", "src/RuntimeCritical.cpp"]
+output_dir = "build/match-linked/ResourceTrace"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ResourceRuntimeProbe@24"
+functions = ["TraceAnimationLoad"]
+symbol = "?TraceAnimationLoad@@YAXZZ"
+target_address = 0x4622e0
+size = 1
+linkages = [
+]

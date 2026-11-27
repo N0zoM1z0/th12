@@ -2388,3 +2388,31 @@ input-only refinement is not a fix for the remaining context/TU differences.
 Actual loading/init/teardown is next. Preserve raw object-VM allocation, source
 cache/relative fixups and initially disabled chains; later binding/enabling
 callers are required before runnable-startup claims.
+
+
+## Stage initialization is followed by a separate actual activation owner
+
+[Stage controls](STAGE_CONTROL.md) close a concrete missing dependency: 4056E0
+enables update/draw/overlay chains, binds primitive scripts into a flat raw-VM
+sequence, writes back indices after binding and sets the script cursor without
+resetting its clock. Native 4227C0 calls activation before retained/primary
+countdowns. The parent session/gameplay orchestration remains an R08 owner.
+
+Primary countdown is complete cold exact at 103 bytes and three fields. The
+activation 251/254 and retained countdown 122/161 remain full contribution/field
+frontiers; retained currently calls the actual factory where native inlines it.
+Real-CRT examples through 74 actual providers pass callback activation, ANM
+markers/indexing and retained/primary fade/timer cleanup in both lock modes.
+Actual resource/ANM acquisition and Stage init/teardown remain next.
+
+
+## Stage acquisition still needed shared unlock and actual trace bodies
+
+[Shared resource prerequisites](STAGE_RESOURCE_SUPPORT.md) now include the actual
+37-byte runtime unlock and two full one-byte trace entries. Both trace owners
+are cold exact; their empty bodies are attested native RET behavior, not resource
+or decoder replacements. Runtime unlock has one remaining commuted SIB byte in
+its complete owner; its Win32 IAT field replays and nested actual lock/depth/
+recursion examples pass. A pointer-order rewrite emitted identical code and was
+reverted to the direct array expression. Resource/ANM acquisition and Stage
+init/activation/teardown remain the next source integration gate.

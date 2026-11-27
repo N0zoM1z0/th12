@@ -1,4 +1,6 @@
 #include "StageSceneMeshConstruction.hpp"
+#include "StageSceneControl.hpp"
+#include "ChainRegistration.hpp"
 #include "AnimationVmExecutionState.hpp"
 #include "SceneRendererConstruction.hpp"
 #include "AsciiSceneLifetime.hpp"
@@ -21,6 +23,7 @@ RenderBatchView *g_RenderBatch;
 AsciiSceneView *g_AsciiScene;
 RandomStateView g_PrimaryRandomState={0x1234,0,0},g_TextRandomState={0x5678,0,0};
 StageDistortionGateView *g_StageDistortionGate;
+StageResourceView *g_StagePrimary,*g_StageSecondary;
 CameraVector g_AnimationExternalVector={0,0,0};
 float g_AnimationTimeScale=1;
 RenderVertex g_AnimationQuad[4];
@@ -283,12 +286,106 @@ void Drawing(bool locking)
     assert(!manager.updateHead.link.next && !manager.drawHead.link.next && !g_MainRuntime.criticalDepth[0]);
 }
 
+void ControlChains()
+{
+    ChainElement **cells[]={&stage->updateChain,&stage->drawChain,&stage->overlayChain};
+    ChainCallback callbacks[]={StageSceneUpdateCallback,StageSceneDrawCallback,StageSceneOverlayCallback};
+    const int priorities[]={12,2,5};
+    for(int i=0;i<3;++i)
+    {
+        ChainElement *e=new ChainElement;memset(e,0,sizeof(*e));e->SetCallback(callbacks[i]);
+        e->context=stage;e->flags=1u|(0x20u<<i);e->link.element=e;*cells[i]=e;
+        if(!i)AddToUpdateChain(e,priorities[i]);else AddToDrawChain(e,priorities[i]);
+    }
+}
+void ClearControlChains()
+{
+    if(g_MainRuntime.flags&0x8000){EnterCriticalSection(&g_MainRuntime.criticalSections[0]);++g_MainRuntime.criticalDepth[0];}
+    while(manager.updateHead.link.next)UnregisterChainElement(&manager,manager.updateHead.link.next->element);
+    while(manager.drawHead.link.next)UnregisterChainElement(&manager,manager.drawHead.link.next->element);
+    if(g_MainRuntime.flags&0x8000){LeaveCriticalSection(&g_MainRuntime.criticalSections[0]);--g_MainRuntime.criticalDepth[0];}
+    stage->updateChain=stage->drawChain=stage->overlayChain=0;
+}
+void Control(bool locking)
+{
+    Reset(locking);Gpu();g_StagePrimary=reinterpret_cast<StageResourceView *>(stage);ControlChains();
+    struct ControlObject {StageSceneObjectView header;StageScenePrimitiveView primitives[3];} inputs[2];
+    StageSceneObjectView *table[2]={&inputs[0].header,&inputs[1].header};SceneAnimationVmView vms[3];
+    memset(inputs,0,sizeof(inputs));
+    for(int i=0;i<3;++i)
+    {
+        memset(vms+i,0,sizeof(vms[i]));vms[i].Reset();vms[i].offset.x=17.0f+i;vms[i].layer=23+i;
+    }
+    for(int i=0;i<2;++i)
+    {
+        inputs[i].header.flags=0xf2;
+        for(int j=0;j<3;++j)
+        {
+            inputs[i].primitives[j].kind=-1;inputs[i].primitives[j].vmIndex=-5;
+            inputs[i].primitives[j].byteSize=sizeof(StageScenePrimitiveView);
+        }
+    }
+    inputs[0].primitives[0].kind=1;inputs[0].primitives[0].scriptId=0;
+    inputs[0].primitives[1].kind=0;inputs[0].primitives[1].scriptId=1;
+    inputs[1].primitives[0].kind=2;inputs[1].primitives[0].scriptId=0;
+    blob.objectCount=2;blob.vmCount=3;stage->objects=table;stage->objectVms=vms;
+    SetStageTimer(&State().scriptTime,17);stage->instruction=stageScript+4;stage->scriptVms[7].id=55;
+    ActivateStageSceneStorage();
+    assert(stage->updateChain->flags==0x23 && stage->drawChain->flags==0x43 && stage->overlayChain->flags==0x83);
+    assert(inputs[0].header.flags==1 && inputs[1].header.flags==1);
+    assert(inputs[0].primitives[0].vmIndex==0 && inputs[0].primitives[1].vmIndex==1 && inputs[1].primitives[0].vmIndex==2);
+    assert(inputs[0].primitives[2].vmIndex==-5 && stage->instruction==stageScript);
+    assert(State().scriptTime.current==17 && stage->scriptVms[7].id==55 && renderer->poolCursor==0);
+    assert(reinterpret_cast<SceneVmRegistryView *>(renderer)->executedScripts==3);
+    for(int i=0;i<3;++i)
+    {
+        assert(vms[i].file==&file && vms[i].sprite==&sprite && vms[i].time.current==1);
+        assert(reinterpret_cast<Vm *>(vms+i)->integers[1]==(i==1?222:111));
+        assert(vms[i].offset.x==17.0f+i && vms[i].layer==23+i);
+    }
+    assert(manager.ExecuteUpdateChain()==1 && !vms[1].instruction && vms[0].time.current==2 && vms[2].time.current==2);
+    assert(ExecuteDrawChain()==2 && !g_MainRuntime.criticalDepth[0]);
+    blob.objectCount=0;stage->instruction=stageScript+4;ActivateStageSceneStorage();
+    assert(stage->instruction==stageScript && reinterpret_cast<SceneVmRegistryView *>(renderer)->executedScripts==3);
+    blob.objectCount=-1;ActivateStageSceneStorage();assert(reinterpret_cast<SceneVmRegistryView *>(renderer)->executedScripts==3);
+    ClearControlChains();stage->objects=objectTable;stage->objectVms=objectVms;
+
+    Reset(locking);Gpu();g_StageSecondary=reinterpret_cast<StageResourceView *>(stage);stage->scriptFlags=0x20;
+    BeginRetainedStageSceneTransition();
+    assert(stage->scriptFlags==0x22 && stage->timer35c0.current==30 && stage->timer35c0.previous==29 && stage->timer35c0.fraction==30);
+    assert(stage->timer35c0.scale==&g_AnimationTimeScale && stage->timer35c0.flags==1);
+    SceneTransitionView *fade=static_cast<SceneTransitionView *>(manager.updateHead.link.next->element->context);
+    assert(fade->kind==2 && fade->duration==30 && !fade->value0 && !fade->value1 && !fade->value2);
+    assert(fade->updateChain->priority==14 && fade->drawChain->priority==11);
+    SetStageTimer(&fade->time,30);assert(manager.ExecuteUpdateChain()==1 && fade->alpha==255);
+    assert(ExecuteDrawChain()==1 && rectangles==1);
+    SetStageTimer(&fade->time,32);assert(manager.ExecuteUpdateChain()==1 && !manager.updateHead.link.next && !manager.drawHead.link.next);
+    for(int i=0;i<30;++i)assert(DrawStageSceneOverlay(stage)==1);
+    assert(stage->scriptFlags==0x28 && !stage->timer35c0.current && StagePresentation(stage).tint==0x00ffffff);
+    assert(DrawStageSceneStorage(stage)==1);
+
+    Reset(locking);Gpu();g_StagePrimary=reinterpret_cast<StageResourceView *>(stage);stage->scriptFlags=0x20;
+    BeginPrimaryStageSceneTransition();
+    assert(stage->scriptFlags==0x24 && stage->timer35c0.current==60 && stage->timer35c0.previous==59 && stage->timer35c0.fraction==60);
+    assert(stage->timer35c0.flags==1 && stage->timer35c0.scale==&g_AnimationTimeScale);
+    assert(UpdateStageSceneStorage(stage)==1 && !stage->reset35d8);
+    assert(DrawStageSceneOverlay(stage)==1 && stage->timer35c0.current==59);
+    assert(UpdateStageSceneStorage(stage)==1 && stage->reset35d8==1);
+    SetStageTimer(&stage->timer35c0,29);assert(DrawStageSceneStorage(stage)==1);
+    fade=static_cast<SceneTransitionView *>(manager.updateHead.link.next->element->context);
+    assert(fade->kind==3 && fade->duration==30 && stage->timer35c0.current==1);
+    assert(ExecuteDrawChain()==1 && rectangles==1);
+    assert(DrawStageSceneOverlay(stage)==1 && stage->scriptFlags==0x21 && !stage->timer35c0.current);
+    SetStageTimer(&fade->time,30);assert(manager.ExecuteUpdateChain()==1);
+    assert(!manager.updateHead.link.next && !manager.drawHead.link.next);
+}
+
 }
 int main()
 {
     renderer=static_cast<SceneRendererView *>(calloc(1,sizeof(*renderer)));stage=static_cast<StageSceneStorageView *>(calloc(1,sizeof(*stage)));assert(renderer && stage);
     for(int i=0;i<12;++i)InitializeCriticalSection(&g_MainRuntime.criticalSections[i]);
-    for(int locking=0;locking<2;++locking){ObjectsAndScript(locking!=0);Mesh(locking!=0);Gates(locking!=0);Drawing(locking!=0);}
+    for(int locking=0;locking<2;++locking){ObjectsAndScript(locking!=0);Mesh(locking!=0);Gates(locking!=0);Drawing(locking!=0);Control(locking!=0);}
     ClearMesh();if(rendererConstructed)renderer->~SceneRendererView();
     else for(int i=0;i<4096;++i)if(renderer->used[i])renderer->pool[i].~SceneAnimationVmView();
     for(int i=0;i<12;++i)DeleteCriticalSection(&g_MainRuntime.criticalSections[i]);

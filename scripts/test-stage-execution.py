@@ -89,6 +89,8 @@ def main() -> None:
         'src/SceneRendererDestruction.cpp',
         'src/SceneRendererDrawCallbacks.cpp',
         'src/RenderBatchReset.cpp',
+        'src/StageSceneControl.cpp',
+        'src/StageSceneCallbacks.cpp',
         'tests/stage-execution-sdk.cpp',
         'tests/stage-execution.cpp',
     ]

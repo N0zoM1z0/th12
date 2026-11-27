@@ -49,6 +49,25 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Shared resource prerequisites](STAGE_RESOURCE_SUPPORT.md) now supply actual
+runtime unlock and the two verified RET-only trace owners. Both trace entries
+are complete cold exact at one byte each. Unlock is complete 37/37 with all one
+IAT field replayed and one commuted SIB byte still different; nested real Win32
+lock/recursion/depth examples pass on independent runtime inputs. These providers
+remove actual declaration gaps before Stage loading. **Next actual archive/
+resource and reserved-slot ANM acquisition through Stage init/activation/teardown**;
+retain the scoped control/source gates and all native/product/runtime frontiers.
+
+[Stage controls](STAGE_CONTROL.md) now supply actual primary activation and
+retained/primary transition countdowns. Activation enables all three chains and
+binds raw object VMs sequentially before resetting the script cursor. Primary
+control is complete cold exact at 103 bytes/all three fields; activation 251/254
+and retained control 122/161 remain full frontiers. The 74-provider Stage driver
+passes actual activation/binding/callback execution and both countdown/fade
+protocols in both lock modes. Native 4227C0/989 is their R08 orchestration caller.
+**Next actual resource/ANM acquisition and Stage init/teardown**; keep all exact,
+whole-product and original/reconstructed runtime obligations separate.
+
 [Actual Stage drawing/transition integration](STAGE_EXECUTION.md#actual-drawing-and-transition-integration)
 now passes a real-CRT 72-provider graph in both lock modes. Actual renderer
 constructor/destructor and buffer reset supply quad initialization/lifetime;

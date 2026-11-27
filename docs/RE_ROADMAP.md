@@ -267,7 +267,11 @@ construction/publication in both lock modes. Drawing/transition integration,
 then acquisition/lifetime remain before complete C2. The update/draw/transition
 follow-up now passes a 72-provider real-CRT graph with actual renderer lifetime,
 culling/layers, row-list construction/callbacks, GPU submission and fade cleanup.
-Acquisition/init/teardown is next before complete C2. Device reset/frame/product/
+[Separate activation and countdown controls](STAGE_CONTROL.md) now supply the
+actual disabled-chain/raw-VM enabling path with 74-provider execution examples.
+Primary countdown is cold exact; activation/retained control retain full native
+frontiers. Resource/ANM acquisition and Stage init/teardown are next before
+complete C2. Device reset/frame/product/
 runtime gates remain separate.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and

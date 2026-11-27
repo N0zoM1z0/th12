@@ -38,9 +38,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004046C0,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
 0x004049A0,unknown,StageScript,indeterminate,unknown,th12-stage-script-origin-2026-11-26
 0x004055D0,unknown,StageScript,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
-0x004056E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x004057E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00405890,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004056E0,unknown,StageControl,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004057E0,unknown,StageControl,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00405890,unknown,StageControl,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00405900,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00405C90,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00406020,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
@@ -500,7 +500,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00431700,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00431780,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004317D0,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
-0x00431800,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00431800,unknown,RuntimeCritical,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004318F0,unknown,InputDirectInput,indeterminate,unknown,th12-directinput-origin-2026-11-26
 0x00431910,unknown,SceneRendererWorldBuffer,indeterminate,unknown,th12-renderer-world-buffer-release-origin-2026-11-26
 0x004319E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
@@ -685,7 +685,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044BC20,unknown,PbgDirectory,indeterminate,unknown,th12-pbg-directory-origin-2026-11-25
 0x0044BC50,unknown,PbgResourceSession,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x0044BCC0,unknown,PbgDirectory,indeterminate,unknown,th12-pbg-directory-origin-2026-11-25
-0x0044BCD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0044BCD0,unknown,ResourceTrace,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044BD20,unknown,PbgLowLevelFile,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x0044BD70,unknown,PbgLowLevelFile,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x0044BDA0,unknown,PbgSupport,indeterminate,unknown,th12-pbg-support-origin-2026-11-25
@@ -979,7 +979,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00462020,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00462060,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004621C0,unknown,SceneAnimationFactory,indeterminate,unknown,th12-scene-animation-factory-origin-2026-11-26
-0x004622E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004622E0,unknown,ResourceTrace,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00462330,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00462380,unknown,Chain,indeterminate,unknown,th12-linked-core-origin-2026-11-25
 0x00462420,unknown,Chain,indeterminate,unknown,th12-linked-core-origin-2026-11-25
