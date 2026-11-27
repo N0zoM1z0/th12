@@ -496,7 +496,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004311E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004314D0,unknown,StageMeshConstruction,indeterminate,unknown,th12-stage-mesh-construction-origin-2026-11-26
 0x00431580,unknown,StageMeshConstruction,indeterminate,unknown,th12-alternate-stage-mesh-row-origin-2026-11-26
-0x00431630,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00431630,unknown,RuntimeSurfaceCapture,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00431700,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00431780,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004317D0,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25

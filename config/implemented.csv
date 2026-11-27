@@ -488,3 +488,4 @@ ExecuteDrawChain
 ReleaseAnimationRenderTargets
 RecreateAnimationRenderTargets
 InitializeRuntimeDeviceState
+CaptureRuntimeSurfaces

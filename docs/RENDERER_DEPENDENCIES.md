@@ -98,8 +98,8 @@ part of the complete owners, beyond the analyzer's executable body ranges.
 
 The three post-frame helpers are not leaf wrappers. Their observed direct
 providers include already owned ReleaseRuntimeSurfaces and GetFrameClockSeconds,
-Win32 Sleep and the CRT float-conversion service. They also reach these currently
-unmapped leads:
+Win32 Sleep and the CRT float-conversion service. Their reviewed leads now have
+the following roles; current source acceptance is recorded below:
 
 | Entry | Bytes | Current assignment |
 | --- | ---: | --- |
@@ -134,6 +134,11 @@ examples. Surface capture and baseline pipeline state remain open.
 Baseline pipeline state is now [cold exact](RUNTIME_DEVICE_STATE.md) at 801
 bytes with all 37 fields. Its 34 SDK calls and late renderer selection pass
 real-CRT reentrant protocols. Surface capture remains open.
+Surface capture now has a [complete 198/194 frontier](RUNTIME_SURFACE_CAPTURE.md)
+and actual R02 binding/VM examples. The 48-provider resource/pipeline/capture/
+release driver passes C1's scoped source gate. Continue with
+[C2 Stage execution](STAGE_EXECUTION.md), including its newly identified genuine
+six-word transition prerequisite before actual Stage drawing integration.
 
 Full native review refines two earlier role hypotheses: 40DD50 and 41CB70 are
 timing/record services, not device-recovery bodies. The former uses frame-clock

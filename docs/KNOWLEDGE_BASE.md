@@ -2185,3 +2185,30 @@ call and renderer replacement/introduction/clearing during the last call. Only
 the final renderer is changed and adjacent cache bytes remain intact. Boundary
 review is target-attested; origin remains indeterminate. Surface capture and
 its actual script-binding graph remain the next C1 obligation before Stage.
+
+
+## R03 C1 surface capture integrates actual scripts and preserves its ABI frontier
+
+[Surface capture](RUNTIME_SURFACE_CAPTURE.md) now uses actual file binding and
+the complete R02 VM graph. The full cold owner is 198/194 with all three fields
+decoded; stack receiver/RET4 and local EDI save differ from native EAX/RET and
+whole-owner save. Five actual callers remain future context, without forced ABI
+declarations. A nonnull primary surface skips everything; otherwise scripts
+81/82/81 interleave surface capture, conditional camera-zero-to-two copy and
+fresh file/VM/device reads. Real script assignments prove actual execution.
+
+The 48-provider driver passes separate-receiver and reentrant cases plus actual
+render-target release/recreation, baseline state, capture and surface release.
+SDK outputs remain controlled inputs; no owned provider is replaced. C1's scoped
+source gate passes while combined exact/reset/product/runtime gates stay open.
+
+## R03 C2 reveals the missing sixth transition argument
+
+[Stage execution's entry register](STAGE_EXECUTION.md) records native Stage call
+40391D pushing (3,30,0,0,0,11), factory 4529A0/85 returning RET18h and forwarding
+six words plus its allocated receiver. The existing five-word maintained
+header/caller/fixture is incomplete. Initializer 452A60/1172 uses the sixth word
+as actual AddToDrawChain priority; eleven is a real logical input. Correct the
+consumer coherently and reconstruct the full initializer/callback dependencies
+before Stage integration. Do not let a fixture matching the current declaration
+stand in for native ABI evidence or silently skip the transition branch.

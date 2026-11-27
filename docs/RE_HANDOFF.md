@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Surface capture](RUNTIME_SURFACE_CAPTURE.md) now has a complete 198/194-byte
+cold frontier with all three candidate fields decoded and actual R02 binding/
+interpreter providers. Stack receiver/RET4 and conditional EDI save differ from
+native EAX/RET and whole-owner save. The 48-provider real-CRT driver passes
+scripts 81/82, camera fallback, live file/VM/device changes and actual C1 resource/
+pipeline/capture/release integration. **C1's scoped source gate passes.**
+Next is [R03 C2 Stage execution](STAGE_EXECUTION.md). Native review found a
+concrete prerequisite error: Stage's transition call pushes `(3,30,0,0,0,11)`
+and the 85-byte factory returns RET18h, while the maintained header/caller and
+fixture currently use five words. Correct this coherently with full selected
+comparisons, then source the transition initializer/callback graph before Stage
+integration. The sixth word is real draw priority, not a fake ABI input.
+
 [Baseline device state](RUNTIME_DEVICE_STATE.md) is now cold exact on its first
 candidate: complete 801 bytes, all 37 linked fields. The real-CRT source driver
 passes all 34 SDK inputs and reentrant device/final-renderer selection cases.

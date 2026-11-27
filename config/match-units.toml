@@ -12948,3 +12948,22 @@ linkages = [
   { offset = 732, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
   { offset = 754, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
 ]
+
+[units.capture-runtime-surfaces]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSurfaceCapture.cpp"
+inputs = ["src/RuntimeSurfaceCapture.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolar.cpp", "src/SceneAnimationWorldState.cpp", "src/AnimationVmDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "src/RuntimeFog.cpp", "src/RuntimeFogEnable.cpp", "src/SceneAnimationWorldDraw.cpp", "src/AnimationFoggedProjected.cpp", "src/AnimationFoggedBillboard.cpp", "src/ProjectedAnimationTransform.cpp", "src/AnimationBillboardQuad.cpp", "probes/runtime-surface-capture-context.cpp"]
+output_dir = "build/match-linked/RuntimeSurfaceCapture"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSurfaceCaptureProbe@4"
+functions = ["CaptureRuntimeSurfaces"]
+symbol = "?CaptureRuntimeSurfaces@@YGXPAURuntimeSurfaceCaptureView@@@Z"
+target_address = 0x00431630
+size = 194
+linkages = [
+  { offset = 66, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 142, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 162, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+]

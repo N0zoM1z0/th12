@@ -243,8 +243,12 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R03 C1**: render-target release/recreation, surface capture and
-baseline device state, followed by Stage/resources/recovery integration.
+package is **R03 C2**: Stage execution's actual transition, VM/mesh/draw and
+acquisition/lifetime graph. [C1 surface capture](RUNTIME_SURFACE_CAPTURE.md)
+passes actual 48-provider source integration and retains its complete native
+frontier. [C2's entry register](STAGE_EXECUTION.md) identifies a six-word native
+transition contract that must replace the existing five-word consumer before
+integration. Device reset/frame/product/runtime gates remain separate.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
 baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)
