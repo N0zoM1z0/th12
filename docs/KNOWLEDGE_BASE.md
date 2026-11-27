@@ -1822,3 +1822,35 @@ Dependency readiness requires supported behavior and ABI; exact acceptance
 still requires its own complete cold zero-difference comparison. Existing exact
 producer contexts are preserved while actual caller/TU questions are revisited.
 The roadmap changes the work order, not ledger states or whole-build closure.
+
+## R00 native animation VM dependencies
+
+[The R00 register](ANIMATION_VM_DEPENDENCIES.md) now supplies the complete direct
+callee/caller and parameter-helper contracts for `00455630`. Independent raw
+decoding finds 271 direct calls to 40 entries, plus three dynamic calls. Existing
+source covers 21 target entries, CRT providers cover five, and fourteen owners
+remain missing. Those missing dependencies establish R01 A/B/C and R02 A target
+groups; broad file/input/device reconstruction is not a prerequisite for this VM.
+Related/inherited VM creation recursively enters the interpreter through real
+script binding, so its producer context is not a simple acyclic graph.
+
+A whole-text E8/relative-target scan adds four actual caller gaps to the
+analyzer's direct-call set: `00406440..00406446`, `0041B490..0041B4C5`,
+`004219C0..004219DE`, `00458960..0045898D`. Generated draw callback
+`0045DF30..0045DF49` is also untracked. These are explicit ownership leads;
+R00 does not insert source/exact mappings for them.
+
+VM +4AC is a sprite-selector callback with ECX VM/EDX input and an EAX result
+used by sprite binding. VM +4A8 returns status: its nonzero branch bypasses the
+usual animation-scale restore. Both differ from event +494, update +488 and
+draw +48C, and their concrete installation provenance remains R05/R06 work.
+The generated-storage owner has known update/draw targets and uses real
+allocation/free, RNG and a separately located FSINCOS helper.
+
+[Architecture](ARCHITECTURE.md#startup-and-storage-roots) records the actual CRT
+XI/XC order and game-entry/data roots. In particular, startup registers callback
+`0042F560` through `AddToUpdateChain`; that callback sets animation scale and
+seeds the two distinct RNG states using the low word of timeGetTime. Runtime
+vector aliases and scalar precision are retained without inventing original
+class members. R00 leaves all reconstruction/acceptance ledgers unchanged and
+advances the next package to R01 A, not to a claimed implemented VM.

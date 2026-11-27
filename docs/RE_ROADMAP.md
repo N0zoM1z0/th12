@@ -232,10 +232,20 @@ commands before beginning R11 portability work.
 
 ## Current execution queue
 
-The next package is **R00 for the R02 dependency group**, followed by only its
-missing R01 prerequisites, then R02 A/B/C. The older host-event-first priority is
-superseded by this dependency order; its concrete leads are preserved in R05.
-All source batches in this roadmap are planned, not newly completed by planning.
+**R00 is complete for the first animation VM group**; see the
+[native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
+[startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
+package is **R01 A**: timer helpers `00406340`/`0043ADB0` and the identified shared
+storage contracts. Follow with six tween initializers in R01 B, then the polar
+and generated-storage/callback group in R01 C. Those packages supply the actual
+missing prerequisites for R02 A/B/C. There is no broad archive/input/device
+rewrite scheduled ahead of the VM.
+
+The scoped register contains the concrete target lists, native ABIs, existing
+providers, recursive binding edges, untracked caller/callback leads and assigned
+later ownership obligations. R00 completion is an analysis result: source
+dependency gates and exact acceptance for its missing owners remain open.
+The older host-event-first priority remains superseded; its leads are in R05.
 
 For each active package, the handoff must name the batch/package, selected target
 owners, required providers, dependency-gate result, exact/frontier results, and

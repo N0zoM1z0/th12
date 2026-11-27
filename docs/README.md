@@ -16,6 +16,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Reconstruction roadmap and batch order](RE_ROADMAP.md)
 - [TH12 reconstruction progress](PROGRESS.md)
 - [Origin and boundary inventory review](ORIGIN_BOUNDARY_REVIEW.md)
+- [R00 animation VM dependencies and native contracts](ANIMATION_VM_DEPENDENCIES.md)
 - [Reconstruction workflow](RE_WORKFLOW.md)
 - [Oracle policy](ORACLES.md)
 - [Tools](TOOLS.md)

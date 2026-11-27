@@ -49,6 +49,24 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R00](ANIMATION_VM_DEPENDENCIES.md) now has a complete scoped native dependency
+register for the animation VM. Canonical-byte traversal accounts for all VM and
+four helper code/table/map bytes. All 40 direct targets are assigned: 21 existing
+source owners, five CRT providers and fourteen missing owners. The missing
+services are concrete timer/tween and polar/generated-storage groups, followed
+by the four R02 argument helpers. Actual binding/factory recursion is retained.
+The whole-text relative-call scan also finds four untracked forwarding bodies
+missed by analyzer caller queries. Do not mistake them for existing source.
+
+Native callback slots +4A8/+4AC differ from the previously modeled event/update
+callbacks. +4AC returns the sprite selector; a nonzero +4A8 return takes the
+terminal path before the usual time-scale restore. Concrete hook installation
+remains assigned to R05/R06. [Architecture](ARCHITECTURE.md) now records shared
+storage aliases, scalar constants, PE/CRT/game-entry roots, XI/XC initialization
+order, global exit registrations and the actual registration-time RNG seed path.
+No source, ledger, recipe or exact acceptance changed; raw read-only observations
+were reduced to these maintained contracts and discarded after checks.
+
 [Inventory review](ORIGIN_BOUNDARY_REVIEW.md) independently checked canonical-byte
 CFGs, full incoming references, neighbors, switch bounds/maps and pinned VC9
 archive fingerprints. Switch extents now include their private data. Two
@@ -129,13 +147,24 @@ fragment/shared-owner relationships before using those ranges for exact units.
 Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
-Follow the [reconstruction roadmap](RE_ROADMAP.md). The next package is **R00
-for the animation VM dependency group**: map `00455630` and its actual direct
-helpers/callers to existing sources, native providers or missing owners. Record
-ABI/global/callback contracts in the architecture register. Close only the
-missing R01 lower services before starting R02 helper/interpreter/consumer work.
-The owner at `00455630..004588EF` has reviewed full ownership but no maintained
-interpreter body; existing binding, update, event, menu and Stage sources call it.
+Follow the [reconstruction roadmap](RE_ROADMAP.md) and its completed
+[R00 register](ANIMATION_VM_DEPENDENCIES.md). The next source package is **R01 A**:
+
+- Reconstruct complete timer-reset helper `00406340/52` and integer-offset
+  wrapper `0043ADB0/20`, using their actual VM calls and the existing timer views.
+- Reuse `AddStageTimerOffset` at `00464A20` and `SetStageTimer` at `004067E0`;
+  preserve integer NEG/conversion order, initialization flags and scale aliases.
+- Carry the primary/secondary RNG and external-vector/constant contracts from
+  architecture into needed declarations/bindings without duplicate storage.
+- Create complete recipes for the new owners and compare their entire extents.
+  Neither new owner has an existing `--unit` selector. Existing provider recipes
+  are replayed only if their actual producer inputs change.
+
+R01 B then reconstructs `00425790`, `00459530`, `004595C0`, `00459640`,
+`00459830`, `004599B0`; R01 C supplies `004594B0`, `0045DF50`, `0045D9A0`,
+`0045DCD0` and currently untracked draw callback `0045DF30..0045DF49`.
+The complete register lists the native interfaces and reuse boundaries. Then
+R02 A/B/C implements argument access, full VM and actual consumer integration.
 
 The roadmap supersedes the earlier host-event-first queue. Preserve its leads
 for R05: incoming callers `00420E70`, `00422CE0`, `0040E5E0`; settings/event
@@ -146,8 +175,9 @@ task. Rendering follows R02 in R03 using the existing mesh/culling/fog/renderer
 records and genuine private ABI/TU context.
 
 Each source package must leave its dependency-gate result, exact/frontier
-results and one next package here. Current roadmap batches are planned; this
-documentation change did not implement or compare a new native owner.
+results and one next package here. R00 analysis is complete; all new source
+packages above remain planned. The interpreter at `00455630..004588EF` still
+has no maintained body.
 
 Historical source batches and failed hypotheses are in the
 [knowledge base](KNOWLEDGE_BASE.md) and [topic index](README.md). Their recorded
@@ -172,7 +202,20 @@ Only use `ghidra.py initialize` to recover a missing project without rewriting
 ledgers. `import`/inventory export are bootstrap operations for unreviewed
 inventories, not ordinary resume or cache recovery steps.
 
-Focused recipes and the owned-source driver:
+Focused read-only entry points for R01 A:
+
+```bash
+scripts/repo-python scripts/ghidra.py query .analysis/r01-timer-review.txt review 0x00406340 0x0043ADB0
+scripts/repo-python scripts/ghidra.py query .analysis/r01-timer-callers.txt callers 0x00406340 0x0043ADB0
+scripts/repo-python scripts/ghidra.py query .analysis/r00-vm-callees.txt callees 0x00455630 0x004551B0
+```
+
+The analyzer caller query omits the four raw-decoded VM callers documented in
+R00. No R01 helper recipe exists yet. If a reused provider's actual inputs
+change, select its existing `set-stage-timer` or `add-stage-timer-offset` recipe
+for a cold build and full comparison; the latter remains a frontier.
+
+Retained session recipes and the owned-source driver for their own packages:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit dispatch-session-host-event --unit set-secondary-animation-flag-bit-1 --unit adjust-session-setting-value
