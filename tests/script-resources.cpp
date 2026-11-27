@@ -204,6 +204,16 @@ void Examples(bool locking)
     assert(reads==before+1 && !Document(replacement) && Slots().files[8] && !Slots().files[8]->data);
     assert(!g_RuntimeLog.hasError && strstr(g_RuntimeLog.buffer.text,"extension animation error"));
     DeleteProgram(program);FreeAnimationDocumentSlot(g_RenderBatch,8);assert(!Slots().files[8] && releases==1);
+
+    // The explicit BeginLoad receiver can differ from Acquire's global renderer.
+    ResourceRendererInput *other=static_cast<ResourceRendererInput *>(calloc(1,sizeof(*other)));assert(other);
+    RenderBatchView *global=g_RenderBatch;before=reads;
+    AnimationDocumentView *direct=BeginLoadAnimationDocument(reinterpret_cast<RenderBatchView *>(other),"synthetic.anm",9);
+    AnimationDocumentSlotsView *otherSlots=reinterpret_cast<AnimationDocumentSlotsView *>(other);
+    assert(direct && direct==otherSlots->files[9] && direct->index==9 && !direct->busy && direct->data);
+    assert(g_RenderBatch==global && !Slots().files[9] && reads==before+1 && !direct->textures[0].texture && creates==1);
+    FreeAnimationDocumentSlot(reinterpret_cast<RenderBatchView *>(other),9);
+    assert(!otherSlots->files[9] && g_RenderBatch==global && releases==1);free(other);
     stream.file->Close();assert(stream.file->handle==INVALID_HANDLE_VALUE);free(stream.file);
     g_GameArchive.stream=0;g_SecondaryMaster=0;assert(DeleteFileA(archivePath));
     for(int i=0;i<12;++i)assert(!g_MainRuntime.criticalDepth[i]);

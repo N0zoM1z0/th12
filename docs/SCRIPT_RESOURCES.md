@@ -92,6 +92,88 @@ scripts/repo-python scripts/compare-linked-function.py --unit load-secondary-pro
 scripts/repo-python scripts/compare-linked-function.py --unit process-secondary-program-extension-resource-context
 ```
 
-Cold native results are pending before R04 A's bounded dependency gate can close.
+The first complete cold contexts give these results:
+
+| Owner | Native/candidate bytes | Candidate/native fields | Complete strict result |
+| --- | ---: | ---: | --- |
+| InstallSecondaryProgram | 513/513 | 3/3 | Field positions differ |
+| InitializeSecondaryContext | 28/28 | 1/1 | Exact |
+| SelectSecondaryScript | 36/36 | 1/1 | Exact |
+| LoadSecondaryProgramFile | 95/95 | 5/5 | Exact |
+| ProcessSecondaryProgramExtension | 238/238 | 5/5 | One differing byte, +49 |
+
+Each result covers the complete primary PE/MAP/PDB contribution. The three exact
+owners already have historical canonical acceptance, which remains unchanged.
+Installer's fields remain 103/222/228 instead of native 104/223/236. Allocation
+lowering, header/register scheduling, the removed redundant free guard and loop
+alignment differ; equal size does not replay its native linkage positions.
+Extension replays all five fields but still supplies acquisition index in EAX
+versus native ECX at +49. The actual program/resource graph alone does not close
+either frontier. No new exact owner is added by those repeated results.
+
+## Independent acquisition receiver
+
+The first graph's Acquire path specializes BeginLoadAnimationDocument's renderer
+to the global singleton. Canonical acquisition pushes its captured renderer and
+index to BeginLoad; this is a real callee input, not an extra ABI parameter to
+invent. The follow-up adds an independent actual BeginLoad renderer/name/index
+call alongside the full program graph. Owned declarations and source bodies stay
+unchanged. A real-CRT example also passes a second prepared renderer: BeginLoad
+publishes document nine into that receiver while the global renderer/table stay
+unchanged. Actual slot release frees that partial document without decoding it.
+
+The renderer-input-only extension context cold-rebuilds to the same complete
+238-byte/one-byte difference. Independent receiver retention is meaningful source
+semantics, but does not alone restore the acquisition slot register. BeginLoad
+and Acquire now have complete primary-owner cold results:
+
+| Owner | Native/candidate bytes | Candidate/native fields | Complete strict result |
+| --- | ---: | ---: | --- |
+| BeginLoadAnimationDocument | 454/450 | 20/20 | Complete-size rejection |
+| AcquireAnimationDocument | 124/129 | 9/8 | Complete-size rejection |
+
+BeginLoad retains its real renderer/index stack inputs and RET8. Its allocation
+null branch, chunk-loop alignment/gate and return placement still differ. This
+450-byte context therefore is not explained solely by the historical singleton
+specialization. Acquire now passes both renderer and index to BeginLoad, but
+keeps EAX index/ECX global renderer instead of native ECX/EAX. It conditionally
+saves/loads Sleep and duplicates the runtime-flag field around its rotated loop;
+the native complete manifest has eight fields, candidate nine. No field movement,
+missing-field or equal-size waiver is introduced.
+
+Native cached/ready trace calls remain in both the original
+and candidate acquisition; the original reuses EAX/ECX across the RET-only trace,
+so its known register effects also matter. Do not replace those calls with a
+new logger or assume that an empty provider is simply absent from codegen.
+
+The new BeginLoad context uses the maintained stdcall LoadResourceFile source
+symbol at the same fixed 463C10 callee address. The historical frontier manifest
+predates that header and retains a cdecl spelling; it stays separate rather than
+silently changing its producer or acceptance history.
+
+Bounded warm diagnostics also remain nonexact. A normal clearing
+constructor and POD value-initialization each leave BeginLoad/Acquire at 450/129.
+An explicit infinite loop with the same top-level flags/busy breaks also leaves
+450/129 and twenty/nine fields. Signed byte-count arithmetic for the installer
+retains 513 and the same 103/222/228 fields. None is cold acceptance evidence;
+the maintained owners remain unchanged. Further syntax/extra-input variants are
+not the next evidence. Original construction/TU/loop context remains an R09
+question, with actual interpreter/call-frame consumers providing the next R04
+dependency context.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit process-secondary-program-extension-renderer-input --unit animation-document-load-script-resources --unit animation-document-acquire-script-resources
+scripts/repo-python scripts/compare-linked-function.py --unit process-secondary-program-extension-renderer-input
+scripts/repo-python scripts/compare-linked-function.py --unit animation-document-load-script-resources
+scripts/repo-python scripts/compare-linked-function.py --unit animation-document-acquire-script-resources
+```
+
+The eight selected complete native comparisons, actual acquisition/extension/
+installation examples and installed-data reference/stack checks pass R04 A's
+bounded dependency gate. Next is R04 B: actual interpreter, call-frame entry,
+thread creation and scheduling with these installed programs and maintained
+lower services. Preserve the existing real generic interpreter and identify
+actor-specific virtual/global services separately before actor integration.
+
 Passing source examples do not add exact credit or close the native product,
 original production TU/profile/link order, original-game runtime or portability.

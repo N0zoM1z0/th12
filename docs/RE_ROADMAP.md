@@ -2,8 +2,9 @@
 
 Reconstruct complete dependency groups in a stable order so each batch supplies
 the code, interfaces and ownership evidence needed by the next. The active
-package is R04 A: actual SCPT program installation/extensions and reference/stack
-integration. R03 C2 now passes its bounded resource/ANM/Stage dependency gate.
+package is R04 B: actual generic interpreter, call-frame, thread creation and
+scheduler integration. R04 A now passes its bounded resource/program/reference/
+stack dependency gate after R03 C2.
 Keep remaining native codegen frontiers separate from these scoped source gates.
 
 This is the execution order for future reconstruction. Current totals and
@@ -240,13 +241,23 @@ commands before beginning R11 portability work.
 
 ## Current execution queue
 
-The active package is **R04 A**: actual SCPT installation and ANIM/ECLI extension
-integration, followed by reference/stack services. Use the
-[entry register](STAGE_RESOURCES.md#r04-entry-register). Actual call-frame/thread/
-scheduler integration follows those contracts, then actor construction/position/
-motion/lifetime. Reuse the maintained generic interpreter and actual R03
-resource/ANM providers. Keep actor virtual/global services with their concrete
-R04/R06 owners rather than treating base defaults as game behavior.
+The active package is **R04 B**: actual generic interpreter/call-frame entry,
+thread creation and scheduler integration. Use [actual SCPT resources](SCRIPT_RESOURCES.md),
+[calls](SCRIPT_CALLS.md) and [interpreter](SCRIPT_INTERPRETER.md). R04 A now passes
+its bounded dependency gate through 27 actual providers, recursive archive/ANM/
+SCPT acquisition, installed-data reference/stack examples and eight complete
+selected cold contexts. Context initialization/selection/file-load preserve their
+independent canonical exacts; installer/extension and lower acquisition retain
+explicit native frontiers. Independent renderer input restores BeginLoad's real
+receiver contract but does not close those mismatches. Warm construction/value-
+init/loop/signed-size diagnostics also stay nonexact; do not repeat input/syntax
+variants without new caller/TU evidence.
+
+Reuse those maintained owners and the existing full generic interpreter. Actual
+actor construction/position/motion/lifetime follows R04 B. Keep concrete actor
+virtual/global services with their own R04 C/R06 owners rather than treating base
+defaults as game behavior. Preserve input-blob lifetime, call-frame metadata,
+argument evaluation effects and thread publication/scheduling order.
 
 [R03 C2](STAGE_EXECUTION.md) now passes its bounded dependency gate through a
 96-provider real-CRT graph in both lock modes: actual archive/Pbg I/O, cipher/

@@ -1,5 +1,12 @@
 # Animation document lifecycle
 
+The later [actual SCPT resource graph](SCRIPT_RESOURCES.md#independent-acquisition-receiver)
+retains an independent BeginLoad renderer input and verifies its separate slot
+publication at runtime. Its complete cold owners are BeginLoad 450/454 and
+Acquire 129/124 with twenty/nine candidate fields. Receiver retention resolves
+that diagnostic specialization without closing construction/loop/register
+frontiers. Historical contexts below remain separate.
+
 This extends the reviewed [chunk and texture family](ANIMATION_RESOURCES.md)
 with TH12's document allocation, cache acquisition, teardown, slot scan and VM
 invalidation. TH11 supplies natural C++ control flow; TH12's complete native

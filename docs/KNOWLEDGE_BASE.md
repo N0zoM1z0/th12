@@ -2490,3 +2490,42 @@ stack/frame owners consume pointers into installed blobs without substituting
 program tables or acquisition providers. Five selected complete native contexts
 remain before R04 A's gate. R04 B adds actual interpreter/call-frame/thread/
 scheduler execution; concrete actor virtual/global services remain R04/R06.
+
+## R04 resource context preserves three exact consumers and two frontiers
+
+[Selected SCPT comparisons](SCRIPT_RESOURCES.md#selected-native-contexts) retain
+full context initialization 28/28, selection 36/36 and file loading 95/95 exact
+through actual providers; their historical canonical recipes stay unchanged.
+Install remains 513/513 with fields 103/222/228 versus native 104/223/236, and
+extension remains 238/238 with all five fields replayed and its +49 slot-register
+difference. This is no new exact credit.
+
+An independent real BeginLoad renderer input is required before its generic
+receiver can be retained in the diagnostic graph. Actual source examples verify
+publication into a second renderer without replacing the global table. This
+input alone still leaves extension's one-byte frontier. The original acquisition
+passes renderer/index to BeginLoad and reuses EAX/ECX across its RET-only trace;
+both candidate/original still contain those trace calls. Primary BeginLoad/
+Acquire comparisons now give complete 450/454 and 129/124 with twenty/nine
+candidate fields. BeginLoad has its real stack receiver/index and RET8; its null
+allocation branch, chunk-loop gate/alignment and returns still differ. Acquire
+restores both pushes but retains its index/global-renderer register swap,
+conditional Sleep save/load and duplicate flags field versus native eight.
+The new context keeps the same fixed native resource-loader address with its
+maintained source symbol, while the old cdecl-spelling frontier stays separate.
+
+## R04 A lower dependency gate passes; syntax-only diagnostics stay negative
+
+All eight selected cold program/acquisition contexts are classified. The actual
+27-provider resource/recursive installation and installed-data reference/stack
+examples pass in both lock modes, including independent renderer publication.
+R04 A's bounded dependency gate passes; actual interpreter/call-frame/thread/
+scheduler integration is next in R04 B. Actor-specific virtual/global services,
+native exact/product/original-runtime closure remain separate.
+
+Warm normal-clearing-constructor and POD value-initialization diagnostics retain
+450/129. An equivalent explicit flags/busy-gated infinite loop retains the same
+450/129 and twenty/nine fields. Signed installer allocation sizing retains 513
+with the same three field offsets. These are negative diagnostics with no cold
+credit; maintained production owners stay unchanged. Collect genuine consumer/
+construction/TU evidence instead of repeating syntax or extra-input variants.

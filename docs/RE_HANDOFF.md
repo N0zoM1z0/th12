@@ -49,16 +49,26 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
-[R04 A actual SCPT resources](SCRIPT_RESOURCES.md) now pass a 27-provider real-CRT
-graph in both lock modes. Actual resource/Pbg/cipher/decompression and ANM slot
-providers feed recursive parent/child installation, duplicate sorting/lookup,
-shared filename mutation, cached ANM and a post-I/O master-root reload. Actual
-context/reference/stack owners consume installed instructions. Missing ANM
-publishes null/nonfatal log while Install retains its file and ignores extension
-failure. No owned provider is replaced. **Next finish five selected cold native
-contexts before R04 A's gate, then actual interpreter/call-frame/thread/scheduler
-integration in R04 B.** Historical exacts, actor virtual services, native product
-and original/reconstructed runtime stay separate; no new exact row yet.
+[R04 A actual SCPT resources](SCRIPT_RESOURCES.md) pass the 27-provider real-CRT
+graph in both lock modes and all eight selected complete cold contexts are
+classified. Context initialization/selection/file-load retain 28/36/95-byte
+exacts under actual providers; their historical canonical recipes stay intact.
+Installer 513/513 still has shifted three fields; extension 238/238 still has
+its +49 slot-register difference after all five fields replay. Independent
+BeginLoad receiver publication is verified; complete BeginLoad 450/454 retains
+its real stack receiver/index, while Acquire 129/124 has nine fields versus
+native eight. Construction/null/loop/register frontiers remain explicit.
+
+Actual archive/Pbg/cipher/decompression and ANM providers feed recursive SCPT
+installation, caching, post-I/O master publication, duplicate lookup and real
+installed-data context/reference/stack operations. Missing ANM preserves the
+native nonfatal/ignored-extension-return policy. **R04 A's bounded dependency
+gate passes. Next R04 B: actual interpreter/call-frame entry/thread creation/
+scheduling with these installed programs and lower services.** Warm constructor,
+value-init, loop-gate and signed-size diagnostics leave complete mismatches and
+receive no exact credit; production owners stay unchanged. No new canonical
+exact row is added. Actor virtual/global services, native product and original/
+reconstructed runtime remain separate.
 
 [Actual Stage resources](STAGE_RESOURCES.md) pass the 96-provider real-CRT
 execution graph in both lock modes and all selected complete cold comparisons
@@ -458,18 +468,18 @@ Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
 Follow the [reconstruction roadmap](RE_ROADMAP.md). The active package is
-**R04 A: actual SCPT program installation/extensions and reference/stack
-integration**. Start with the [entry register](STAGE_RESOURCES.md#r04-entry-register),
-[programs](SCRIPT_PROGRAM.md), [extensions](SCRIPT_EXTENSION.md),
-[references](SCRIPT_VALUES.md) and [stack/thread support](SCRIPT_SUPPORT.md).
-Reuse the actual R03 resource/ANM providers and all maintained generic script
-owners. Preserve SCPT/ANM layout separation, input-blob lifetime, recursive
-installation and the shared filename workspace. Actual call-frame/thread/
-scheduler integration follows these lower contracts, then actor construction/
-position/motion/lifetime. Concrete actor virtual/global services belong to their
-own R04/R06 owners; base defaults and synthetic receivers do not close them.
+**R04 B: actual generic interpreter, call-frame entry, thread creation and
+scheduler integration**. Start with [actual SCPT resources](SCRIPT_RESOURCES.md),
+[calls](SCRIPT_CALLS.md), [interpreter](SCRIPT_INTERPRETER.md),
+[references](SCRIPT_VALUES.md) and [thread lifetime](SCRIPT_THREAD_LIFETIME.md).
+Reuse the installed program/extension/resource graph and all maintained generic
+owners. Preserve SCPT/ANM separation, input-blob lifetime, argument-evaluation
+mutation, frame metadata, thread publication and scheduling order. Actual actor
+construction/position/motion/lifetime follows these contracts. Concrete actor
+virtual/global services belong to their own R04 C/R06 owners; base defaults and
+synthetic receivers do not close them.
 
-R00 analysis, R01 A/B/C, R02 A/B/C and the scoped R03 A/B/C source gates pass.
+R00 analysis, R01 A/B/C, R02 A/B/C, scoped R03 A/B/C and R04 A source gates pass.
 Complete native frontiers remain in their topic matrices; none is waived by a
 source gate, equal size, field count or call-site count. Retain the renderer
 [recovery obligations](RENDERER_DEPENDENCIES.md) across R05/R07 before R08 frame
