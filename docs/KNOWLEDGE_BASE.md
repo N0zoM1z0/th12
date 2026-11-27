@@ -2677,3 +2677,30 @@ This pair package's bounded dependency gate passes. Four direct state services
 remain unmapped; inspect the ending service's 451/1798-byte lower owners next.
 Native source/TU convergence, full actor/product execution and original/runtime
 FP exception behavior remain open. Historical ANM producers are unchanged.
+
+## Ending dependencies reveal drop distribution and reuse the retained item pool
+
+[Drop review](ACTOR_DROPS.md) corrects the provisional 451-byte "counter handling"
+label: 00412140 distributes numeric types 1..18 from the existing 58h actor area.
+It visits eighteen count words but clears nineteen, retaining primary type and
+dimensions. Counts/dimensions/position are reloaded around actual creation.
+Its signed RNG conversion differs from the existing signed-unit wrapper's
+earlier unsigned-to-float rounding; reuse actual text RNG generation with the
+observed rounding boundaries. Position Z adds double positive zero.
+
+All122/457 native instructions in 451/1798 are reachable, returns/neighbors and
+incoming refs are reviewed without external interior entries. The 1798-byte
+factory uses the existing 2664-record pool at 4B44F0: 600 ordinary, 16 special and
+2048 ring records. Reuse existing global/lifetime/ANM providers. Full linear
+groups return their end pointer; busy ring returns can still advance index/issue
+cells. Preserve those policies instead of inventing null-failure cleanup.
+
+Two actual math leaves now have source: ellipse 41C9D0/30 and velocity 427D00/30.
+Their complete cold /GL /fp:fast primary owners are 26/32 bytes with zero decoded
+address fields, separate FCOS/FSIN and an EAX receiver instead of native
+FSINCOS/ECX spill. Strict size rejection grants no exact credit. Real-CRT data
+cases pass geometry, negative magnitude and negative zero. An initial fast test
+TU folded the -0 literal to FLDZ; precise test-input construction preserves its
+sign bit while owned math remains fast. The unchanged sign assertion then passes.
+Full distribution/factory/ending source and original-runtime FP behavior remain
+open; these actual callers provide the next codegen context.

@@ -518,3 +518,5 @@ RebindSceneAnimationScript
 SelectSecondaryActorThresholdScript
 StepSecondaryActorPairTween
 SecondaryActorPairTweenFactor
+SetSecondaryDropEllipse
+SetSecondaryItemVelocity

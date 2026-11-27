@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Ending/drop prerequisites](ACTOR_DROPS.md) now supply actual ellipse 41C9D0 and
+velocity 427D00 source. Full 30-byte native owners each have eleven reachable
+instructions and no external interior entry. Cold /GL /fp:fast candidates 26/32
+have complete primary ownership/decoding and zero fields; separate FCOS/FSIN and
+private EAX receiver differ from native FSINCOS/ECX spill. No exact credit.
+Real-CRT geometry/signed-zero examples pass with precise test inputs; fast owned
+source is unchanged. Four direct state services remain unmapped. **Next implement
+item factory 4273F0/1798 using existing retained-pool/ANM/sound/timer providers,
+then distribution 412140/451 and ending 414AF0/362.** Full 122/457-instruction CFG
+reviews establish the distributor's eighteen visited/nineteen cleared count
+words, different signed-RNG rounding, and pool 600/16/2048 partition/return rules.
+No full factory/distribution runtime is claimed by the math examples.
+
 [Actor pair tween](ACTOR_PAIR_TWEEN.md) now supplies distinct physical step/
 factor source, with complete 221/16-instruction CFG/return/neighbor review and no
 external interior entry. The real-CRT four-provider driver passes actual state
@@ -496,7 +509,7 @@ seven, nine or twelve of these services still need bodies.
   490/482; the separate primary-only `/EHsc` experiment loses one native EH
   frame209/273 and yields a nonexact482/482 for the other. Do not accept by size.
 - [Retained pool](SESSION_RETAINED_POOL.md): seven exact owners,2664 records
-  with paired VMs and stride9D8 in allocation666FE4h. Record construction is
+  with paired VMs and stride 9D8 in allocation666FE4h. Record construction is
   exact40 in `construct-session-retained-pool-record-host-context`; the old44-byte
   context remains a diagnostic. Genuine host array constructor address use
   preserves the native ECX VM-constructor convention.

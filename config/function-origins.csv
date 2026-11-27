@@ -300,7 +300,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041C6A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041C780,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041C890,unknown,AnimationBindings,indeterminate,unknown,th12-animation-bindings-origin-2026-11-25
-0x0041C9D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0041C9D0,unknown,SecondaryDropMath,indeterminate,unknown,th12-secondary-drop-math-origin-2026-11-28
 0x0041CA10,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041CA70,unknown,RuntimeShutdown,indeterminate,unknown,th12-runtime-shutdown-origin-2026-11-26
 0x0041CAD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
@@ -389,7 +389,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00427B00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00427B90,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00427CA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00427D00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00427D00,unknown,SecondaryDropMath,indeterminate,unknown,th12-secondary-drop-math-origin-2026-11-28
 0x00427D60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00427D70,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00427D80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

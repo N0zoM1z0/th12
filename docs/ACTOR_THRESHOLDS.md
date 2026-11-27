@@ -88,5 +88,5 @@ This leaf's source/ABI/field protocol and classified complete comparison pass
 its bounded dependency gate. Five direct state-update services remain without
 mapped source. The pair tween 673-byte owner depends on its unmapped 39-byte factor
 at 0041C3B0; recover that lower factor before the pair step. The 362-byte ending
-service also reaches unmapped 451-byte counter handling and 1798-byte effect/item
+service also reaches unmapped 451-byte drop distribution and 1798-byte item
 creation, so its real dependency group must precede full state/factory execution.

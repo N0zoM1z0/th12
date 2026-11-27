@@ -65,6 +65,14 @@ that lower package before production ending/creation execution; do not skip it
 by disabling death effects. The threshold selector has no outbound calls and
 now uses actual timer/session projections with a classified complete frontier.
 
+[Drop review](ACTOR_DROPS.md) identifies 451 as distribution over the existing 58h
+descriptor, not counter handling. Factory 1798 reuses the actual 2664-record pool
+and its ordinary 600/special 16/ring 2048 partition. Its lower velocity helper and
+distribution's ellipse helper now have source with complete 26/32 versus native
+30/30 frontiers. Recover actual factory first, distribution next, then ending;
+preserve signed RNG rounding, eighteen visited/nineteen cleared count words and
+native full/busy return behavior.
+
 The actor pair step at 0041C020/673 is a distinct physical copy of the existing
 ANM step at 00458E40/673. All nonfield bytes agree when the four decoded address
 operands are accounted for. Reuse the maintained pair/timer/easing implementation

@@ -274,8 +274,15 @@ The first lower package now passes with two exacts and complete rebind frontiers
 protocols and a classified 506/525 frontier, leaving five direct services unmapped.
 Next reuse the existing pair tween implementation for physical actor copies
 0041C020/673 and 0041C3B0/39; preserve their separate native callee bindings and
-historical ANM producers. The ending service's missing counter/effect lower
+historical ANM producers. The ending service's missing distribution/item lower
 owners remain a separate required group before complete actor execution.
+
+[Drop dependency review](ACTOR_DROPS.md) supplies the two actual ellipse/velocity
+math leaves and their complete 26/32 versus 30/30 cold frontiers. Factory 1798 now
+has maintained direct callees. Reuse the actual retained pool and ANM services,
+then distribute drops 451 and close ending 362 before full state/factory execution.
+The distributor visits eighteen count words but clears nineteen, and its signed
+RNG conversion has a different rounding point from the existing unit wrapper.
 
 R04 A passes its bounded dependency gate through 27 actual providers, recursive archive/ANM/
 SCPT acquisition, installed-data reference/stack examples and eight complete

@@ -14564,3 +14564,35 @@ size = 39
 linkages = [
   { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x464f80, addend = 0 },
 ]
+
+
+[units.secondary-drop-ellipse]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDropMath.cpp"
+inputs = ["src/SecondaryDropMath.hpp"]
+support_sources = ["probes/secondary-drop-math-context.cpp"]
+output_dir = "build/match-linked/SecondaryDropMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/fp:fast", "/GL"]
+entry = "SecondaryDropMathProbe@24"
+functions = ["SetSecondaryDropEllipse"]
+symbol = "?Set@SecondaryDropEllipse@@QAEXMMM@Z"
+target_address = 0x41c9d0
+size = 30
+linkages = []
+
+
+[units.secondary-item-velocity]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDropMath.cpp"
+inputs = ["src/SecondaryDropMath.hpp"]
+support_sources = ["probes/secondary-drop-math-context.cpp"]
+output_dir = "build/match-linked/SecondaryDropMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/fp:fast", "/GL"]
+entry = "SecondaryDropMathProbe@24"
+functions = ["SetSecondaryItemVelocity"]
+symbol = "?Set@SecondaryItemVelocity@@QAEXMM@Z"
+target_address = 0x427d00
+size = 30
+linkages = []
