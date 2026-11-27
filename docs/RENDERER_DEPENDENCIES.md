@@ -1,0 +1,135 @@
+# Rendering dependency register — R03 entry checkpoint
+
+R02 A/B/C's source gates pass. R03 starts from the existing rendering sources and
+actual native consumers, preserving independent exact producers. This bounded
+register does not close R03, transitive device recovery, native-product build or
+runtime equivalence. Names remain source views; origin classifications are not
+changed by a plausible rendering role.
+
+## Lower state and submission
+
+| Native owner | Bytes | Maintained source | Existing canonical result |
+| --- | ---: | --- | --- |
+| `00459CF0` ApplyAnimationVmDrawState | 344 | AnimationDrawState.cpp | Exact |
+| `0045A380` ResetRenderBatchBuffers | 56 | RenderBatchReset.cpp | Frontier |
+| `0045A3C0` FlushRenderBatch | 213 | RenderBatch.cpp | Exact |
+| `0045A4A0` AppendRenderQuad | 142 | AnimationDrawState.cpp | Exact |
+
+Fresh target-attested read-only review covers the complete reset, flush and
+append owners, references and neighboring extents. No external interior entry
+is present. Reset has no callees; its sole linked field is the global renderer
+pointer. Its three actual callers are `00450080`, `004503F0` and `00450600`.
+
+The reset's cold complete comparison remains 56/56 with 23 differing bytes after
+binding the global field. Native keeps zero in EDX and reuses ECX for two buffer
+bases; the candidate reuses ECX for zero. One natural three-pair chained-
+assignment experiment produced identical complete candidate bytes and was
+reverted. No source/profile change or exact credit remains. Revisit the actual
+frame callers after their provider graph is sourced; do not force registers or
+invent a return contract from incidental EAX contents.
+
+## Renderer construction and registration
+
+The existing complete renderer projection is 88ED54 bytes. Constructor
+`0045DFA0..0045EA13` is independently exact, as are its 28 registered draw
+callbacks. Destructor `0045EA40/229` remains an independent frontier. Existing
+construction and callback drivers still contain some owned callback/drawing
+fixtures; retain those narrow observations and add actual integration as needed.
+
+Read-only constructor traversal identifies these seven direct targets:
+
+| Target | Role and ownership |
+| --- | --- |
+| `00402520` | Actual VM reset in SceneAnimationVm.cpp; exact context retained |
+| `004027E0` | Actual VM constructor in SceneAnimationVm.cpp; exact context retained |
+| `00462380` | Update-chain insertion in ChainRegistration.cpp; exact context retained |
+| `00462420` | Draw-chain insertion in ChainRegistration.cpp; exact context retained |
+| `0046C9EA` | VC9 operator-new library provider; fingerprint provenance is not exact credit |
+| `0046CE49` | VC9 EH vector-construction iterator; same library caveat |
+| `00477420` | VC9 memset provider; same library caveat |
+
+The constructor additionally calls the D3D device indirectly and stores callback
+addresses. The direct-target list does not replace the complete 126-field
+constructor manifest or claim closure of its registered callback graph.
+
+## Actual frame consumers expose missing maintained owners
+
+These three reviewed entries call reset/flush, camera selection, chain execution,
+worker stop and clock services. They currently have no maintained source owners:
+
+| Entry | Complete bytes | Direct post-frame helper lead |
+| --- | ---: | --- |
+| `00450080` | 337 | `004501E0/525` |
+| `004503F0` | 397 | `00450580/119` |
+| `00450600` | 286 | `00450720/226` |
+
+Their direct target union contains the three helper leads, the two chain
+executors below, and already owned DisableRuntimeFog, ApplyCamera,
+GetFrameClockSeconds, ResetRenderBatchBuffers, FlushRenderBatch and
+StopRuntimeWorker. Sleep is a separate Win32 import; parsing an analyzer callee
+list must not stop at its EXTERNAL line and silently omit later native targets.
+All three frame callback extents have complete read-only review; no stub or
+source mapping is added by this register.
+
+The header declares `ChainManagerView::ExecuteUpdateChain` and
+`ExecuteDrawChain`, but their only current definitions are in the borrowed
+`probes/chain-dispatch-context.cpp`. Those definitions constrain other diagnostic
+producers; they are not accepted TH12 maintained owners. Leave that independent
+probe unchanged when adding target-reviewed source.
+
+| Chain executor | Complete native extent | Private table | Required lower service |
+| --- | --- | --- | --- |
+| Update | `004624C0..0046261F` / 352 | Nine entries at `004625FC` | Actual UnregisterChainElement; Win32 critical section 0 |
+| Draw | `00462620..0046273B` / 284 | Six entries at `00462724` | Same |
+
+Both use saved next-node pointers. Lock release/reacquisition surrounds the main
+callback, while update auxiliary callbacks execute under the current chain lock.
+Live runtime flag checks control each lock operation. Update supports restart,
+pause and auxiliary outcomes in addition to the common retry/remove/stop cases;
+draw does not acquire those update-only semantics. Native tables/alignment are
+part of the complete owners, beyond the analyzer's executable body ranges.
+
+## Transitive presentation and recovery obligations
+
+The three post-frame helpers are not leaf wrappers. Their observed direct
+providers include already owned ReleaseRuntimeSurfaces and GetFrameClockSeconds,
+Win32 Sleep and the CRT float-conversion service. They also reach these currently
+unmapped leads:
+
+| Entry | Bytes | Current assignment |
+| --- | ---: | --- |
+| `00431630` | 194 | Runtime surface/device recovery lead |
+| `0044F370` | 135 | Recovery lifecycle lead; exact role requires owner review |
+| `0044F400` | 162 | Recovery lifecycle lead; exact role requires owner review |
+| `00451200` | 801 | Device-state recovery lead |
+| `00450810` | 156 | Shared post-frame lead |
+| `0040DD50` | 381 | Conditional scene recovery lead |
+| `0041CB70` | 257 | Conditional scene recovery lead |
+
+These are scope leads, not a claimed complete transitive closure or source
+specification. Inspect their own callers/providers before writing bodies. The
+CRT conversion entry `004931E0` is library provenance, not a missing authored
+helper to replace with a fixture. Optional scene pointers still imply required
+source paths; do not skip recovery merely because a synthetic test leaves them
+null.
+
+## Dependency order inside R03
+
+1. **R03 A1:** promote the two target-reviewed chain executors into maintained
+   source, using the actual remover and shared MainRuntime lock fields. Keep
+   borrowed diagnostic producer inputs intact. Compile complete owners early,
+   compare all code/table/alignment bytes and exercise callback control flow.
+2. **R03 A2:** integrate renderer state/buffers, lifecycle, registered callbacks
+   and actual R02 interpretation with real chain owners. Preserve existing exact
+   contexts and distinguish SDK/device test inputs from owned-provider fixtures.
+3. **R03 B/C:** close drawing families, rendering resource/reset services and
+   Stage acquisition/update/culling/layer ownership. Resolve the device and
+   conditional scene recovery leads in the relevant resource groups.
+4. **R03 D:** reconstruct the three complete post-frame helpers and frame
+   callbacks after their recovery/provider obligations are present. This supplies
+   genuine caller evidence for the reset frontier. Retain unresolved TU/type/flag
+   questions for R09 without claiming whole-product or runtime closure.
+
+This order avoids implementing top-level presentation against new service
+stubs or tuning the same isolated reset expression repeatedly. Source presence,
+complete native comparison, exact codegen and product/runtime gates stay separate.

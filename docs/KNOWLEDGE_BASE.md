@@ -2047,3 +2047,21 @@ gate passes for the scoped event/update/removal/factory/binding/host graph.
 R03 A renderer state and buffer submission is next; original hook installation,
 whole-product convergence and original/reconstructed runtime remain R05/R06,
 R09 and R10 obligations respectively.
+
+
+## R03 entry register identifies the actual missing foundation
+
+[Rendering dependencies](RENDERER_DEPENDENCIES.md) now distinguish existing exact
+state/submission/lifecycle owners from unmapped frame/presentation/recovery
+paths. A complete cold reset replay remains 56/56 with 23 differing bytes. One
+natural grouped-assignment experiment generated identical complete code and was
+reverted; no maintained source/profile or exact status changes.
+
+The three actual reset callers at 450080/337, 4503F0/397 and 450600/286 lack
+maintained source and require three post-frame helpers plus shared services.
+Crucially, chain executors 4624C0/352 and 462620/284 have only borrowed probe
+implementations. Their target-reviewed maintained owners, actual remover and
+shared lock fields are R03 A1, ahead of renderer integration. Presentation helpers
+also reach unmapped device/conditional scene recovery leads, so full presentation
+moves after the relevant drawing/Stage/recovery providers instead of gaining
+new service stubs. Existing exact producer inputs remain independent.

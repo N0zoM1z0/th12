@@ -129,7 +129,8 @@ producer graph merely because the interpreter now has source.
 
 ## R03 through R05 assemble reusable owners
 
-R03 proceeds through renderer state/buffer submission, drawing families, and
+R03 follows the [bounded dependency register](RENDERER_DEPENDENCIES.md): actual
+chain execution, renderer state/buffer integration, drawing families, and
 then background Stage resources, script/update, culling and layer publication.
 Reuse the sourced renderer callbacks and device helpers. Resolve their remaining
 geometry/private-ABI questions with actual callers. Stage background script and
@@ -235,7 +236,8 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R03 A**: renderer state/buffer submission, then drawing families
+package is **R03 A1**: target-reviewed chain execution, then renderer
+state/buffer integration and drawing families
 and Stage ownership. [R02 C](ANIMATION_CONSUMERS.md) passes actual execution
 behind events, update/removal, factories/binding and host/settings notifications.
 [R02 B](ANIMATION_VM_EXECUTION.md) supplies the complete interpreter and passes

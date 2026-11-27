@@ -49,6 +49,16 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R03's entry register](RENDERER_DEPENDENCIES.md) reviews the lower reset/flush/
+append owners and actual constructor/frame consumers. Reset's complete 56-byte
+frontier remains 23 differing bytes; one grouped-assignment experiment produced
+identical code and was reverted. Actual frame callbacks and post-frame/recovery
+helpers expose missing maintained owners. **R03 A1 is next: the two chain
+executors at 004624C0/352 and 00462620/284.** Existing borrowed probe definitions
+are not maintained TH12 source owners and must remain independent. Then integrate
+renderer lifecycle/callbacks with actual R02 execution; defer full presentation
+callbacks until their drawing/Stage/recovery providers are present.
+
 [R02 C](ANIMATION_CONSUMERS.md) now replaces the event driver's interpreter
 fixture with actual execution. Signed callback/traversal/replaced-payload
 examples pass, including the real consumption/clearing of the executed event.
@@ -217,12 +227,14 @@ Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
 Follow the [reconstruction roadmap](RE_ROADMAP.md). The active package is
-**R03 A: renderer state/buffer submission**, followed by drawing families and
+**R03 A1: chain execution for renderer state/buffer submission**, followed by
+actual renderer integration, drawing families and
 background Stage resources/script/update/culling/layer publication. Start with
 [renderer construction](SCENE_RENDERER_CONSTRUCTION.md),
 [callbacks](SCENE_RENDERER_CALLBACKS.md), [device submission](RENDER_DEVICE.md)
-and [drawing state](ANIMATION_DRAWING.md). Establish the bounded owner/provider
-register and inspect actual consumers before selecting new source or contexts.
+and [drawing state](ANIMATION_DRAWING.md). Follow the bounded
+[dependency register](RENDERER_DEPENDENCIES.md), including its later recovery
+obligations, before selecting new source or contexts.
 Use the real R02 VM/update/event/binding graph and existing chain owners when
 integrating renderer lifecycle/callback examples. Preserve independent exact
 producers; add bounded actual caller contexts only where they answer a concrete
