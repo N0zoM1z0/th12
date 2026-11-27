@@ -2550,8 +2550,20 @@ reset. Missing frame lookup retains written metadata and nulls caller instructio
 a distinct destination exposes manager.current remaining there on failure.
 
 Four actual resource-to-scheduler native recipes preserve the original complete
-owners, including interpreter table/map and all 197 native fields. The first
+owners, including interpreter table/map and all 198 native fields. The first
 cold interpreter result remains 7202/7194 and decodes all 195 candidate fields;
 strict complete-size rejection grants no credit. Remaining frame/thread/scheduler
 contexts and R04 B's dependency gate are pending at this execution checkpoint.
 Concrete actor overrides and product/original-runtime closure remain separate.
+
+## Interpreter selector-map field audit corrects the native manifest
+
+The full native operand audit identifies 198 fields, correcting the earlier
+197-field claim. The omitted absolute memory displacement is native +82,
+pointing at the 90-byte selector map at 00468D30. Both interpreter frontier
+manifests now require that fixed local destination, in addition to +89 and the
+62 table cells. All other existing fields agree with the independent decoded
+code/table audit. No source, producer or exact acceptance changes; the current
+complete 7202-byte candidate remains size-rejected. The stripped original has
+no base-relocation directory, so its field audit cannot use candidate-PE
+relocations as a substitute for actual decoded native operands.

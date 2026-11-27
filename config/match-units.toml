@@ -5461,6 +5461,7 @@ target_address = 0x00467170
 size = 7194
 frontier = true
 linkages = [
+  { offset = 82, type = "DIR32", target = 0x00468D30, local = true },
   { offset = 89, type = "DIR32", target = 0x00468C38, local = true },
   { offset = 99, type = "REL32", symbol = "?EndSecondaryStackFrame@@YGHPAUSecondaryStack@@@Z", target = 0x00469700 },
   { offset = 230, type = "REL32", symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z", target = 0x00469110 },
@@ -14159,6 +14160,7 @@ symbol = "?RunSecondaryScript@@YGHPAUSecondaryVm@@M@Z"
 target_address = 0x00467170
 size = 7194
 linkages = [
+  { offset = 82, type = "DIR32", target = 0x00468D30, local = true },
   { offset = 89, type = "DIR32", target = 0x00468C38, local = true },
   { offset = 99, type = "REL32", symbol = "?EndSecondaryStackFrame@@YGHPAUSecondaryStack@@@Z", target = 0x00469700 },
   { offset = 230, type = "REL32", symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z", target = 0x00469110 },

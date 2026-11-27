@@ -95,7 +95,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-s
 ```
 
 The interpreter manifest covers its full 7,194-byte owner, including the
-62-entry jump table and 90-byte selector map, with all 197 native linked fields
+62-entry jump table and 90-byte selector map, with all 198 native linked fields
 and fixed local destinations. Frame entry, thread creation and scheduling retain
 their complete 614/147/142-byte native owners and five/three/three fields. Cold
 comparison and primary PE/MAP/PDB ownership are required independently of the
@@ -103,6 +103,16 @@ execution examples. Historical canonical recipes and exact entries stay intact.
 
 The first complete cold interpreter context is 7,202/7,194 bytes and fails the
 strict complete-size guard. Its full primary contribution decodes 195 linked
-fields and the entire 62-entry table/90-byte map. This does not satisfy the 197
+fields and the entire 62-entry table/90-byte map. This does not satisfy the 198
 native fields or fixed local destinations. Frame/thread/scheduler comparisons
 are still being produced at this execution checkpoint; R04 B's gate is pending.
+
+A read-only instruction/operand audit corrects the earlier 197-field count to
+198: native +82 is the absolute selector-map reference to 00468D30. Both native
+interpreter manifests now include that fixed local field, alongside +89 and all
+62 jump-table cells. This changes comparison requirements only; neither source,
+producer contract nor accepted ledger changes. The original stripped PE has no
+base-relocation directory, so this target audit uses decoded operand addresses
+and the reviewed table/map layout, not the candidate-PE relocation decoder.
+The latter still covers the complete candidate contribution. Existing cold
+receipts remain bound to the unchanged producer; none is refreshed or forged.

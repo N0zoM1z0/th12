@@ -56,7 +56,7 @@ Same-VM typed-pop retains distinct saved-top/snapshot values; actual scheduling
 defers new threads, controls/reclaims workers and preserves main-failure state.
 Missing-call publication and root/main ID -1 lookup precedence are explicit.
 Four selected actual-resource native recipes are retained. Interpreter is
-complete 7202/7194 with 195 candidate versus 197 native fields; the remaining
+complete 7202/7194 with 195 candidate versus 198 native fields; the remaining
 three cold producers are pending at this checkpoint. **R04 B stays active.**
 No exact entry or production owner body changes. Actor virtual/global services,
 whole-product and original/reconstructed runtime closure remain separate.

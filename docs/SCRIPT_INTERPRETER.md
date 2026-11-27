@@ -42,8 +42,11 @@ references the table/map starts. The analyzer database is unchanged.
 
 All 61 explicit native opcode IDs are present in source, including TH12's new
 opcode 89. Unknown opcodes use the actual manager virtual slot. The canonical
-manifest includes all 197 native linked fields, including fixed local table/map
+manifest includes all 198 native linked fields, including fixed local table/map
 destinations. Table data is not cropped, masked away or emitted as copied bytes.
+R04 B's operand audit added the previously omitted selector-map field at native
++82 to both frontier manifests. The earlier 197-field claim was incomplete;
+source/producer contracts and accepted entries are unchanged.
 The candidate's 90 selector bytes agree, but its full extent still differs.
 The function-boundary ledger is repaired; the candidate count is unchanged.
 
