@@ -60,13 +60,12 @@ scripts/repo-python scripts/test-stage-drawing.py
 scripts/repo-python scripts/test-stage-objects.py
 ```
 
-## Transition provider closure still needs owner review
+## Transition provider source closure
 
-The initializer's actual callback-address stores identify these entries. A
-missing ledger row is explicitly an untracked candidate lead, not an inferred
-function extent or source owner:
+The initializer's actual callback-address stores identify these reviewed owners.
+All now have maintained source; exact and frontier results remain separate:
 
-| Callback entry | Current complete ledger extent |
+| Owner entry | Current complete ledger extent |
 | --- | --- |
 | 451ED0 | 93 bytes, actual update source, cold exact |
 | 452350 | 132 bytes; source and cold exact viewport draw |
@@ -80,33 +79,32 @@ function extent or source owner:
 | 4526E0 | 265 bytes, actual update source, cold exact |
 | 4527F0 | 361 bytes, actual update source, 345-byte frontier |
 | 452960 | 27 bytes; source and cold exact release callback |
+| 4529A0 | 85 bytes; actual six-word factory, cold exact |
+| 452A60 | 1172 bytes including alignment/table; 1216-byte initializer frontier |
 
 Direct calls from the reviewed callback bodies additionally expose the existing
 reviewed 451F30/499 (called by 452350/452470/452540/452680) and cleanup 452F00/166
 (called by 452960). Already owned providers include actual SetStageTimer,
 AdvanceStageTimer, RandomNext32, FlushRenderBatch and UnregisterChainElement.
-The CRT delete provider stays a library binding. Follow the untracked entries'
-own callees before claiming a complete transitive closure. Existing neighbor
-452140/517 is also unsourced; its role needs actual reference review.
+The CRT delete/new providers stay library bindings. The reviewed sixteen-owner
+transition graph now has actual timer, RNG, chain, drawing and lifetime providers,
+with all nine factory modes executed through real draw/update and cleanup in
+both locking modes. Initializer and three update callbacks retain complete
+native frontiers; the scoped source gate grants no extra exact credit.
 
-Cleanup 452F00/166 and release 452960/27 now have actual source and complete cold
-exact comparisons with real-CRT chain/lock/self-deletion examples. The
-499-byte rectangle helper and all five drawing callbacks are also cold exact
-with actual registered-chain SDK examples. Six update callbacks remain before
-the complete initializer/factory and Stage graph. The
-[bounded owner review](SCENE_TRANSITIONS.md) also adds the five missing
-callbacks with complete extents and indeterminate origins. The earlier register
-mistakenly called 451F30 untracked; its existing reviewed row is preserved.
-Reconstruct actual lower timer/draw/cleanup services before the callback/
-initializer/factory consumer graph. Do not install empty callbacks to run Stage
-against the wrong transition behavior or infer complete executable coverage
-from the provisional inventory's reviewed status.
+The [bounded owner review and actual creation graph](SCENE_TRANSITIONS.md) retain
+five previously missing callback boundaries and indeterminate origins. The
+earlier register mistakenly called 451F30 untracked; its existing reviewed row is
+preserved. Neighbor 452140/517 is not called by this sixteen-owner graph and its
+separate role remains unclaimed. Actual Stage integration is next: existing
+focused Stage fixtures do not establish it. Whole-product/runtime remain open.
 
 ## Dependency order
 
-1. Review the complete transition factory/initializer/callback closure. Correct
-   the six-word Stage consumer and reconstruct lower transition owners using
-   actual chains and rendering helpers before opening the transition path.
+1. The scoped transition source gate now passes: six-word factory/initializer,
+   actual callbacks, chains and rendering helpers have bounded execution
+   examples. Integrate this actual creation path into Stage's transition branch;
+   preserve its four full codegen frontiers without broad historical replay.
 2. Integrate Stage script/object/mesh update with actual R02 interpretation,
    factory/binding and generated vertices, retaining the runtime camera alias.
 3. Integrate actual culling, layer traversal, perspective/camera, fog/state and

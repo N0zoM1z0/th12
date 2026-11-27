@@ -280,3 +280,70 @@ scripts/repo-python scripts/test-scene-transition-update.py
 Next reconstruct the complete initializer and factory using these actual
 callbacks and chain providers; retain the three update frontiers for genuine
 caller/type/TU evidence. Complete transition/Stage/product/runtime gates are open.
+
+## Actual nine-mode creation graph
+
+The six-word CreateStageTransition factory and stack-receiver initializer now
+use actual chain construction/registration, all six update callbacks, all five
+drawing callbacks, timer reset and auxiliary release. No owned fixture supplies
+any edge in this graph. The factory constructs the timer member, clears the full
+44h allocation, enables owner flag two and forwards all six words. Its complete
+85-byte primary PE/MAP/PDB contribution and all three linked fields replay cold
+with zero differences; only this owner enters the exact ledger.
+
+The initializer's native extent is 1172 bytes: 1133 code bytes, three alignment
+bytes and nine four-byte local switch destinations. Read-only analyzer body
+membership covers code only; its nine apparent outside interior references are
+from the owned trailing table, not independent entry points. Canonical table,
+branch and padding review retains the ledger's full extent. The maintained
+candidate is a complete 1216-byte primary contribution, with all 54 linked fields
+exhaustively decoded, including the dispatch/table fields. Its shared immediate
+handling and register save/layout differ; the strict full-size guard rejects it.
+No prefix, table masking or matching factory credit is assigned to initializer.
+
+| Kind | Update | Drawing | Initial alpha |
+| ---: | --- | --- | ---: |
+| 0 | Decreasing alpha | Fullscreen with viewport | 0 |
+| 1 | Linear shake | None | 0 |
+| 2 | Increasing alpha | Inset | 0 |
+| 3 | Decreasing alpha | Inset | 255 |
+| 4 | Repeating alpha | Inset, alternate color | 0 |
+| 5 | Increasing alpha | Fullscreen with viewport | 0 |
+| 6 | Pulse | Fullscreen | 0 |
+| 7 | Pulse | Inset secondary | 0 |
+| 8 | Envelope shake | None | 0 |
+
+Update priority is fourteen; draw priority is the sixth caller word, independently
+of duration and the three mode-dependent values. New chain elements clear only
+the constructor's observed flag bit, initialize callback/link cells and retain
+unrelated uninitialized cells until their real assignments. Both owned/enabled
+bits are set. Auxiliary release is installed only on update after registration.
+Fields and timer are then assigned. Initializer does not clear an existing owner,
+reset an already initialized timer's scale/other flags, or synthesize a fallback
+for out-of-range modes. Allocation-failure paths remain their observed contract;
+real-CRT examples do not inject allocation failures.
+
+The source execution driver runs factory-created objects in all nine modes
+through actual draw/update dispatch, then real cleanup. Synthetic SDK endpoints
+validate full/inset vertices, colors and viewport updates outside the chain lock.
+Both lock modes cover callback identity, ownership/enable bits, chain priorities,
+all six forwarded words, clock initialization, actual RNG use and removal.
+Zero-duration kind three finishes through auxiliary deletion of both chains;
+kind four's zero return leaves owner/draw alive until explicit cleanup. A direct
+initializer example preserves existing nondefault storage and initialized timer
+scale/flags. No anchor-linked executable is run.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-scene-transition --unit create-stage-transition
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-scene-transition
+scripts/repo-python scripts/compare-linked-function.py --unit create-stage-transition
+scripts/repo-python scripts/test-scene-transition-creation.py
+```
+
+The reviewed sixteen-owner transition dependency graph now has actual source and
+bounded execution examples. This scoped source gate is separate from the four
+remaining native codegen frontiers, actual Stage integration and whole-product/
+original-reconstructed runtime closure. Neighbor 452140 is not called by these
+sixteen owners; its separate role remains unclaimed rather than inferred from
+physical proximity. Next integrate the actual Stage script/VM/mesh/draw and
+acquisition/lifetime graph, including this real creation path.

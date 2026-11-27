@@ -261,6 +261,10 @@ actual timer/RNG/chain source examples; decreasing alpha, pulse and linear shake
 are cold exact, while increasing/repeating alpha and envelope shake retain
 complete native frontiers. Initializer/factory are next before the transition
 source gate and actual Stage integration.
+The actual nine-mode initializer/factory now close the scoped sixteen-owner
+transition source gate with real chain, timer, RNG, drawing and lifetime examples.
+Factory is cold exact; initializer retains its complete 1216/1172 frontier.
+Actual Stage script/VM/mesh/draw and acquisition/lifetime integration is next.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
 baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)

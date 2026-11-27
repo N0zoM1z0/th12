@@ -49,6 +49,16 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Transition creation](SCENE_TRANSITIONS.md#actual-nine-mode-creation-graph) now
+supplies the actual nine-mode initializer and six-word factory. Factory is cold
+exact at 85 bytes/all three fields; initializer is complete 1216/1172 with all
+54 fields decoded and remains a frontier. Actual factory-to-update/draw/cleanup
+examples cover all nine modes and both lock modes, including priority, clock,
+RNG, SDK rectangle and zero/seven-result lifetime protocols. The sixteen-owner
+transition source gate passes; its four exact frontiers remain open.
+**Next integrate actual Stage script/VM/mesh/draw and acquisition/lifetime
+providers**, including this creation path. Product/runtime closure is still open.
+
 [Transition updates](SCENE_TRANSITIONS.md) now supply all six actual callbacks.
 Decreasing alpha, pulse and linear shake are complete cold exact at 93/123/265
 bytes with all 4/7/11 fields. Increasing alpha is 130/130 with one instruction-byte

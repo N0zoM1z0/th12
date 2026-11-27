@@ -2286,3 +2286,20 @@ actual auxiliary deletion. Real-CRT examples verify both protocols with actual
 Win32 locks, fixed RNG seeds/offsets, phase/pause behavior and x87 control-word
 restoration. Initializer/factory and actual Stage integration remain next;
 whole-game exact and original/reconstructed runtime closure remain open.
+
+
+## R03 C2 transition creation uses all six words and nine native modes
+
+[Actual transition creation](SCENE_TRANSITIONS.md#actual-nine-mode-creation-graph)
+closes the scoped sixteen-owner source graph with actual chain, timer, RNG,
+drawing and lifetime providers. Factory is complete cold exact at 85 bytes and
+three fields. Initializer remains a complete 1216/1172 frontier with all 54 fields,
+including its nine-entry owned table; no prefix or masked credit is accepted.
+
+All nine factory modes execute through real registered update/draw and cleanup
+in both locking modes. Two shake modes create no draw chain; other modes retain
+their native viewport/inset/fullscreen callback identities. Update priority is
+fourteen and draw priority comes from word six. Direct initialization preserves
+existing initialized timer scale/flags and opaque owner storage. Zero/seven
+finish protocols remain distinct. Actual Stage integration and native-product/
+original-reconstructed runtime closure remain open.
