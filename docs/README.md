@@ -77,6 +77,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Animation document lifecycle](ANIMATION_LIFECYCLE.md)
 - [Animation transparent-pixel processing](ANIMATION_PIXELS.md)
 - [File-loaded and uploaded animation textures](ANIMATION_TEXTURE_LOADING.md)
+- [Animation VM execution — R02 B in progress](ANIMATION_VM_EXECUTION.md)
 - [Animation VM arguments and destinations — R02 A](ANIMATION_VM_ARGUMENTS.md)
 - [Generated animation storage and polar owners — R01 C](GENERATED_ANIMATION.md)
 - [Animation VM tween initialization — R01 B](ANIMATION_VM_TWEEN_SETUP.md)

@@ -49,6 +49,11 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R02 B's first checkpoint](ANIMATION_VM_EXECUTION.md) supplies the VC9-checked
+instruction layout, without a stub body or new source/exact mapping. Opcode 100
+uses reference bits 100h/200h at `004567B0`/`004567CD`; +6 is a word, correcting
+R00's byte projection. The complete interpreter body and its gate remain open.
+
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners.
 Integer read and both destinations are cold exact at 211/162/104 bytes with all
 21/14/11 fields, maps/tables and fixed local destinations. Float read remains a
@@ -187,7 +192,7 @@ complete authored-game coverage.
 
 Follow the [reconstruction roadmap](RE_ROADMAP.md), completed
 [R00 register](ANIMATION_VM_DEPENDENCIES.md) and [R01 A](ANIMATION_VM_TIMERS.md).
-The next source package is **R02 B**: implement the entire animation VM
+The active source package is **R02 B**: implement the entire animation VM
 `00455630..004588EF/12992`, including all 112 dispatch-table entries and every
 actual opcode arm/exit. All direct lower services now have owned source or
 identified CRT providers. Reuse the R00 dependency register, R01 A/B/C and R02 A;

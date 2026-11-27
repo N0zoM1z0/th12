@@ -46,7 +46,8 @@ The main table is `00458730`, with 112 entries through `004588EF`. A signed
 represent opcode values -1 through 110. Repeated/default destinations are
 retained; table size is not a claim of 112 distinct implemented operations.
 Instruction +2 is the unsigned byte length, +4 the signed time, and +6 the
-argument/reference flag byte. The time gate compares the instruction's signed
+argument/reference flag word. R02 B confirms high bits 100h/200h in opcode 100
+at `004567B0`/`004567CD`; most other arms test only its low byte. The time gate compares the instruction's signed
 time with VM +6C. R02 must implement every native dispatch arm and exit.
 
 The helper tables are `00455380`/26 entries, `0045547C`/12 entries with byte map

@@ -1939,3 +1939,13 @@ position/rotation/global aliases, both RNG state routes and nonconsuming fallbac
 paths using real provider source. R02 A's source dependency gate passes. R02 B's
 complete VM is next, and supplies the actual context to revisit the float reader
 alongside retained R01 helper frontiers.
+
+## R02 B instruction references include the high byte
+
+[The execution checkpoint](ANIMATION_VM_EXECUTION.md) adds the VC9-checked
+instruction/operand layout without a stub interpreter or acceptance changes.
+Opcode 100 tests word masks 100h/200h at `004567B0`/`004567CD` for operands 8/9.
+The +6 reference field is therefore a 16-bit word, correcting R00's low-byte
+projection. Reference resolution remains specific to each opcode and operand.
+The complete VM body, full comparison and actual caller-context replays remain
+pending in R02 B; its source dependency gate is not yet passed.
