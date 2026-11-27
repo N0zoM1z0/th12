@@ -12457,3 +12457,63 @@ linkages = [
   { offset = 222, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
   { offset = 228, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
 ]
+
+[units.dispatch-session-host-event-execution-context]
+artifact_kind = "linked-pe"
+source = "src/SessionHostEvents.cpp"
+inputs = []
+support_sources = ["probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp"]
+output_dir = "build/match-linked/SessionHostEventsExecution"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SessionHostEventsProbe@24"
+functions = ["DispatchSessionHostEvent"]
+symbol = "?DispatchSessionHostEvent@@YGXPAUSessionHostStorageView@@HH@Z"
+target_address = 0x420f90
+size = 960
+frontier = true
+linkages = [
+  { offset = 9, type = "DIR32", local = true, target = 0x421334, addend = 0 },
+  { offset = 21, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 54, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 100, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 105, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8, addend = 0 },
+  { offset = 141, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 180, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
+  { offset = 186, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x461920, addend = 0 },
+  { offset = 211, type = "REL32", symbol = "?BindAnimationSprite@@YGHPAUAnimationDocumentView@@HPAUAnimationVmView@@@Z", target = 0x454b80, addend = 0 },
+  { offset = 225, type = "REL32", symbol = "?ClearSecondaryAnimationFlagBit1@@YGXPBI@Z", target = 0x461d80, addend = 0 },
+  { offset = 232, type = "REL32", symbol = "?SetSecondaryAnimationFlagBit1@@YGXPBI@Z", target = 0x461d40, addend = 0 },
+  { offset = 284, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 309, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8, addend = 0 },
+  { offset = 334, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 344, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
+  { offset = 356, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x461920, addend = 0 },
+  { offset = 376, type = "REL32", symbol = "?BindAnimationSprite@@YGHPAUAnimationDocumentView@@HPAUAnimationVmView@@@Z", target = 0x454b80, addend = 0 },
+  { offset = 388, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 408, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8, addend = 0 },
+  { offset = 435, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 445, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
+  { offset = 457, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x461920, addend = 0 },
+  { offset = 477, type = "REL32", symbol = "?BindAnimationSprite@@YGHPAUAnimationDocumentView@@HPAUAnimationVmView@@@Z", target = 0x454b80, addend = 0 },
+  { offset = 514, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 545, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 583, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 631, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 662, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 700, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 731, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 769, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 800, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 838, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 869, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 907, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0, addend = 0 },
+  { offset = 932, type = "DIR32", local = true, target = 0x420f9d, addend = 0 },
+  { offset = 936, type = "DIR32", local = true, target = 0x4211a9, addend = 0 },
+  { offset = 940, type = "DIR32", local = true, target = 0x42121e, addend = 0 },
+  { offset = 944, type = "DIR32", local = true, target = 0x421263, addend = 0 },
+  { offset = 948, type = "DIR32", local = true, target = 0x4212a8, addend = 0 },
+  { offset = 952, type = "DIR32", local = true, target = 0x421329, addend = 0 },
+  { offset = 956, type = "DIR32", local = true, target = 0x4212ed, addend = 0 },
+]
+[units.dispatch-session-host-event-execution-context.support_profiles]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]

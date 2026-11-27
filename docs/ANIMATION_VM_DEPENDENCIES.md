@@ -3,7 +3,9 @@
 R00 is complete for the first animation VM group.
 [R02 B](ANIMATION_VM_EXECUTION.md) now supplies the complete interpreter, passing
 source examples and actual helper-context replays. Its source gate passes with
-explicit exact frontiers. The next source package is **R02 C** below.
+explicit exact frontiers. [R02 C](ANIMATION_CONSUMERS.md) now passes actual
+consumer integration; **R03 A renderer state/buffer submission** is next.
+The rows below retain the scoped dependency assignments and their later owners.
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners:
 three exact owners and a float-reader precision/code-generation frontier.
 [R01 C](GENERATED_ANIMATION.md) supplies the polar/generated-storage group,

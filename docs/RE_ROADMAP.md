@@ -235,7 +235,9 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R02 C**: actual animation consumer integration.
+package is **R03 A**: renderer state/buffer submission, then drawing families
+and Stage ownership. [R02 C](ANIMATION_CONSUMERS.md) passes actual execution
+behind events, update/removal, factories/binding and host/settings notifications.
 [R02 B](ANIMATION_VM_EXECUTION.md) supplies the complete interpreter and passes
 its source gate with real-CRT examples and seven actual helper-context replays.
 Its full 13,744/12,992-byte codegen frontier remains open.
@@ -248,13 +250,13 @@ group with two exact polar owners and three retained frontiers.
 exact owners and three retained frontiers. The actual VM producer in R02 B
 supplied the retained caller-context findings. Keep the remaining helper
 frontiers for R09 TU/type convergence, with R03 rendering callers also informing
-R01 C creation/update/draw. These packages supply the prerequisites for R02 C.
-No broad archive/input/device rewrite is scheduled ahead of consumer integration.
+R01 C creation/update/draw. These packages supply the prerequisites for R03.
+No broad archive/input/device rewrite is scheduled ahead of lower rendering.
 
 The scoped register contains the concrete target lists, native ABIs, existing
 providers, recursive binding edges, untracked caller/callback leads and assigned
-later ownership obligations. R00 completion is an analysis result: source
-dependency gate remains open for R02 C; R01 B/C and R02 A/B exact frontiers remain
+later ownership obligations. R00 completion is an analysis result. R01 A/B/C and R02 A/B/C source gates pass;
+R01 B/C and R02 A/B/C exact frontiers remain
 explicit later convergence work.
 The older host-event-first priority remains superseded; its leads are in R05.
 

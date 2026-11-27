@@ -2029,3 +2029,21 @@ with all 12/11 fields decoded. Secondary strict replay binds all 11 fields but
 finds 46 differing bytes; primary still lacks the native EBP/aligned frame and
 has different tail-loop lowering. No exact rows change. Outer host coverage is
 still pending before R02 C's source gate passes.
+
+
+## R02 C host integration closes the scoped source gate
+
+All seven host events, five digit/threshold inputs, transition replacement and
+settings equality/overflow/already-at-limit paths now pass through actual VM
+execution. Distinct attached/ASCII file inputs and script-written marker cells
+prove that real binding/interpretation/publication took place. Existing narrow
+reentrant boundary examples remain separate from the new integration driver.
+
+The cold actual-execution dispatcher is 884/960 with all 42 candidate fields
+and 11 factory sites, versus the independent 828-byte/nine-site context. Native
+also has 42 fields and 11 sites; ESI host/EAX code/stack value/RET4 is retained.
+Full-size acceptance still fails, so no exact rows are added. R02 C's source
+gate passes for the scoped event/update/removal/factory/binding/host graph.
+R03 A renderer state and buffer submission is next; original hook installation,
+whole-product convergence and original/reconstructed runtime remain R05/R06,
+R09 and R10 obligations respectively.

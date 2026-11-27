@@ -124,3 +124,19 @@ scripts/repo-python scripts/compare-linked-function.py --unit clear-secondary-an
 scripts/repo-python scripts/compare-linked-function.py --unit adjust-session-setting-value
 scripts/repo-python scripts/test-session-host-events.py
 ```
+
+
+## R02 C actual interpretation context
+
+[Consumer integration](ANIMATION_CONSUMERS.md) now exercises every host event,
+digit/threshold binding, transition replacement and settings notification through
+the actual interpreter and owned providers. Published script-marker cells and
+future instruction pointers establish actual execution. Existing reentrant
+boundary examples remain separate; original hook installers are still R05/R06
+work.
+
+The cold actual-execution dispatcher is 884/960 with all 42 candidate fields
+decoded and 11 factory sites, matching the native site's count. It retains ESI
+host/EAX code/stack value/RET4. The independent 828-byte/nine-site producer is
+unchanged. Full extent acceptance fails; local offsets, bounds/frame and
+scheduling remain frontiers. Matching call/field counts grant no exact credit.

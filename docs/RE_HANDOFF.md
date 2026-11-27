@@ -61,8 +61,10 @@ The real-CRT update/removal/outer-factory integration driver also passes. Its
 complete cold primary/secondary owners are 241/227 and 243/243, with all 12/11
 candidate fields decoded. Secondary reaches strict replay but retains 46 differing
 bytes; primary still lacks the native aligned frame and tail-loop lowering.
-**Outer host/settings notification coverage is next.** R02 C's source gate is
-still open.
+The actual host/settings driver passes all seven events and threshold/limit
+paths. Its cold dispatcher is 884/960 with all 42 fields decoded and the native
+11 factory sites restored. Full-size acceptance fails; no exact credit changes.
+R02 C's scoped source gate passes. **R03 A renderer state/buffer submission is next.**
 
 [R02 B](ANIMATION_VM_EXECUTION.md) now supplies the complete first 110-arm VM
 source, checked instruction/state layouts and a cold producer with 28 actual
@@ -76,7 +78,7 @@ recursion and the native pre-reset RNG flag write. Seven selected helper caller-
 replays are complete. Alpha now has the native stack-mode/RET12 ABI and 132-byte
 size, with 35 differing bytes; colors are 220/216, generated creation/update/draw
 803/805, 604/598, 29/26, and float read 544/568. No exact credit is granted. The
-R02 B source dependency gate passes. **R02 C actual consumer integration is next.**
+R02 B source dependency gate passes; R02 C integration is described above.
 
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners.
 Integer read and both destinations are cold exact at 211/162/104 bytes with all
@@ -214,38 +216,36 @@ fragment/shared-owner relationships before using those ranges for exact units.
 Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
-Follow the [reconstruction roadmap](RE_ROADMAP.md), completed
-[R00 register](ANIMATION_VM_DEPENDENCIES.md) and [R01 A](ANIMATION_VM_TIMERS.md).
-The active source package is **R02 B**: implement the entire animation VM
-`00455630..004588EF/12992`, including all 112 dispatch-table entries and every
-actual opcode arm/exit. All direct lower services now have owned source or
-identified CRT providers. Reuse the R00 dependency register, R01 A/B/C and R02 A;
-do not introduce fixtures for supported providers. Use the actual related/
-inherited factory and script-binding recursion. Preserve the +4AC sprite-selector
-result and +4A8 nonzero exit that bypasses the usual time-scale restore.
+Follow the [reconstruction roadmap](RE_ROADMAP.md). The active package is
+**R03 A: renderer state/buffer submission**, followed by drawing families and
+background Stage resources/script/update/culling/layer publication. Start with
+[renderer construction](SCENE_RENDERER_CONSTRUCTION.md),
+[callbacks](SCENE_RENDERER_CALLBACKS.md), [device submission](RENDER_DEVICE.md)
+and [drawing state](ANIMATION_DRAWING.md). Establish the bounded owner/provider
+register and inspect actual consumers before selecting new source or contexts.
+Use the real R02 VM/update/event/binding graph and existing chain owners when
+integrating renderer lifecycle/callback examples. Preserve independent exact
+producers; add bounded actual caller contexts only where they answer a concrete
+ABI/TU question. Continue acquisition/update/draw/destruction ownership through
+the Stage topics once the lower rendering graph is supported.
 
-Use bounded internal work checkpoints for this large owner, but partial opcode
-coverage cannot pass its source dependency gate or enter the exact ledger.
-Compile a complete natural candidate early and compare the full ownership extent,
-all tables and every decoded field. Add an actual VM producer as a separate
-context for R02 A's float reader and R01 B/C helper frontiers; preserve their
-independent selected recipes. R03 supplies actual fan-provider caller/TU evidence
-for the generated draw callback. Keep precise R09 convergence questions where
-still unresolved. R02 C then integrates real execution into existing consumers
-and their focused drivers.
+R00 analysis, R01 A/B/C and R02 A/B/C source gates pass. The complete VM body,
+instruction layouts, recursive services and actual event/update/removal/factory/
+host examples are maintained. Exact frontiers remain in their topic matrices;
+none is waived by a source gate, equal size, field count or call-site count.
+Preserve precise R09 TU/type/flag convergence questions. No reconstructed native
+product or original-game runtime comparison has been closed.
 
 The roadmap supersedes the earlier host-event-first queue. Preserve its leads
 for R05: incoming callers `00420E70`, `00422CE0`, `0040E5E0`; settings/event
-register-save questions; references construction/startup; and host callbacks.
-VM cleanup TU/EH questions belong with their actual consumer packages. Gameplay
-startup and recording-writer source remains available; it is not a missing-body
-task. Rendering follows R02 in R03 using the existing mesh/culling/fog/renderer
-records and genuine private ABI/TU context.
+register-save questions; references construction/startup; and original host hook
+installation. Gameplay startup and recording-writer source already exist.
+Keep VM cleanup TU/EH questions with their actual consumer packages.
 
-Each source package must leave its dependency-gate result, exact/frontier
-results and one next package here. R00 analysis, R01 A/B/C and R02 A source
-gates are complete; R02 B/C source packages remain planned. The interpreter at
-`00455630..004588EF` still has no maintained body.
+Each source package must retain its dependency-gate result, complete native
+comparison findings and one next package here. Do not treat boundary/origin
+review completion as full authored-game coverage or close product/runtime gates
+with synthetic source examples.
 
 Historical source batches and failed hypotheses are in the
 [knowledge base](KNOWLEDGE_BASE.md) and [topic index](README.md). Their recorded
@@ -270,19 +270,19 @@ Only use `ghidra.py initialize` to recover a missing project without rewriting
 ledgers. `import`/inventory export are bootstrap operations for unreviewed
 inventories, not ordinary resume or cache recovery steps.
 
-Focused read-only entry points for R02 B:
+Focused read-only entry points for R03 A:
 
 ```bash
-scripts/repo-python scripts/ghidra.py query .analysis/r02-vm-review.txt review 0x00455630
-scripts/repo-python scripts/ghidra.py query .analysis/r02-vm-callees.txt callees 0x00455630
-scripts/repo-python scripts/ghidra.py query .analysis/r00-vm-callees.txt callees 0x00455630 0x004551B0
+scripts/repo-python scripts/ghidra.py query .analysis/r03-state-review.txt review 0x0045A380 0x0045A3C0 0x0045A4A0
+scripts/repo-python scripts/ghidra.py query .analysis/r03-construction-callees.txt callees 0x0045DFA0
 ```
 
 The analyzer caller query omits the four raw-decoded VM callers documented in
-R00. Selected R01 A/B/C and R02 A replay commands are in their topics. No
-complete VM recipe exists yet. If a reused provider's actual inputs
-change, select its existing `set-stage-timer` or `add-stage-timer-offset` recipe
-for a cold build and full comparison; the latter remains a frontier.
+R00. Complete VM and consumer replay commands are in
+[execution](ANIMATION_VM_EXECUTION.md) and [integration](ANIMATION_CONSUMERS.md).
+Cold-build explicit selected units after cache cleanup; no historical cohort
+rebuild is needed. Reused providers need complete affected comparisons only
+when their actual source/ABI/producer inputs change.
 
 Retained session recipes and the owned-source driver for their own packages:
 
