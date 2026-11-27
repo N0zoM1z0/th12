@@ -7,10 +7,15 @@ the repository's own runtime Wine prefix, and progress was regenerated from
 the ledgers. No new reconstruction or exact acceptance was added.
 Read [AGENTS.md](../AGENTS.md) before resuming work.
 
+Publication follow-up: the operator requested removing machine-specific paths
+from the public documentation and Git history, then force pushing the sanitized
+history. Setup examples use generic paths; repository-relative tool, input and
+analysis paths retain their existing meaning.
+
 ## Constraints and authoritative state
 
-- Initial public publication is authorized. Keep subsequent commits local unless
-  the operator explicitly requests another push.
+- Initial public publication and the path-cleanup force push are authorized.
+  Keep subsequent commits local unless the operator explicitly requests another push.
 - Commit prefix: `gpt-6.1-sol:`. Maintain documentation in English.
 - No REA calls and no sub-agents unless requested. Use repository-local scripts.
 - Use `scripts/repo-python`; canonical target is read-only `resources/th12.exe`.

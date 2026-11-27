@@ -79,7 +79,7 @@ repository; it creates new TH12 runtime state and never copies a Wine prefix.
 python3 scripts/bootstrap-local-tools.py \
   --from-repository /path/to/th11
 scripts/repo-python scripts/bootstrap-game.py \
-  '/path/to/original-th12-installation'
+  /path/to/original-th12-installation
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-toolchain.py --execute
 scripts/repo-python scripts/ghidra.py initialize  # create project without rewriting ledgers

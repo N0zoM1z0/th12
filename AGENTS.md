@@ -9,8 +9,9 @@ The operator requires the commit prefix `gpt-6.1-sol:` and no REA calls; use the
 repository-local analysis and comparison scripts directly.
 
 The operator authorized initial publication to the public `N0zoM1z0/th12`
-repository, using TH10's README and GitHub metadata template. This supersedes
-the earlier local-only instruction for that publication. Subsequent
+repository, using TH10's README and GitHub metadata template, followed by
+removal of machine-specific paths from Git history and a force push. This
+supersedes the earlier local-only instruction for those publications. Subsequent
 reconstruction work and local commits do not imply permission to push again;
 keep later commits local unless the operator explicitly requests a push.
 
