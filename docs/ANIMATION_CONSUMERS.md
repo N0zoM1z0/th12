@@ -48,13 +48,52 @@ scripts/repo-python scripts/test-animation-events.py
 Both frontier comparisons return nonzero. Complete generated families are
 disposable after findings are retained; cold-build selected units before replay.
 
-## Next work
+## Remaining work
 
-Integrate actual interpretation with primary/secondary update, removal and layer
-publication. Exercise terminal script results and the native difference in how
-the two update paths treat their update callback result. R02 B already exercises
-real related creation/binding/publication recursion; R02 C must also cover the
-relevant outer factory/host paths. Keep unimplemented original hook installation
+Complete actual outer host-event and settings-notification coverage. The update,
+removal and factory driver below already supplies the next source checkpoint.
+Keep unimplemented original hook installation
 assigned to R05/R06 rather than inventing a script operation to install a hook.
 Remaining ABI/TU frontiers feed R09, and original/reconstructed game runtime
 comparison remains R10 work.
+
+## Update, removal and factory source examples
+
+`scripts/test-animation-update-integration.py` now passes with the actual
+interpreter, pool, publication, both update paths, removal, binding and outer/
+related/inherited factories. Existing `scene-animation-lifecycle` boundary
+examples remain separate, retaining their synthetic reentrancy observations.
+The new driver has no interpreter or owned-provider substitute; synthetic member
+callbacks are protocol inputs, and only the unexercised SDK math boundaries
+are service fixtures.
+
+The primary path honors a nonzero update-callback result before interpretation.
+The secondary path ignores it, executes the VM and clamps unsupported layers to
+30. Both honor a terminal interpreter result, including actual opcode 2 before
+the execution observer can run. Examples check saved traversal cursors,
+ordered layer chains, processed counts, release-time link mutation, detached
+children, pool and heap cleanup, and live critical-section exit conditions.
+
+Actual scripts also execute during all related publication choices, inherited
+binding and outer factory creation. A script writes the child's rotation before
+the inherited factory overwrites it with the source rotation after binding;
+its separate position write survives. Other examples retain file/script IDs,
+pre-reset RNG flag clearing, shifted offsets and bind-at-position behavior.
+These are source protocols, not original-game runtime equivalence.
+
+Two selected primary-owner contexts were cold-built with the real execution and
+removal providers. Complete PDB ownership and decoding give primary 241/227
+bytes with 12 fields, and secondary 243/243 bytes with 11 fields. The primary
+still lacks the native EBP/aligned frame and lowers its layer-tail loop
+differently. The secondary reaches strict full replay with all 11 fields bound,
+but 46 bytes differ in tail initialization/capture and store scheduling. Both
+remain exact frontiers; independent historical contexts are unchanged.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-scene-animation-primary-execution-context --unit update-scene-animation-secondary-execution-context
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-animation-primary-execution-context
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-animation-secondary-execution-context
+scripts/repo-python scripts/test-animation-update-integration.py
+```
+
+Both comparisons return nonzero. Outer host coverage is still pending.

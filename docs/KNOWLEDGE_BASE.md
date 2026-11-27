@@ -2015,3 +2015,17 @@ frame and unconditional EDI save. Stack event/RET8 still differs from native
 BX event/RET4, so complete strict acceptance fails. The independent 102-byte
 exact notification context is preserved. No exact rows are added. Update/removal
 and outer factory/host integration remain open in R02 C.
+
+
+R02 C's actual update/removal/factory source examples now pass. Primary update
+honors its callback result before execution, while secondary update ignores it
+and still runs the VM. Both remove actual opcode-2 terminations before the
+execution observer. Real pool/heap cleanup, saved cursors, layer ordering,
+critical-section conditions and related/inherited/outer binding paths are
+exercised without owned-provider substitutes. Script-set rotation is overwritten
+by inherited source rotation after binding, while its position write survives.
+Complete actual-context primary/secondary update owners are 241/227 and 243/243,
+with all 12/11 fields decoded. Secondary strict replay binds all 11 fields but
+finds 46 differing bytes; primary still lacks the native EBP/aligned frame and
+has different tail-loop lowering. No exact rows change. Outer host coverage is
+still pending before R02 C's source gate passes.

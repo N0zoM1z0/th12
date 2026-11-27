@@ -12400,3 +12400,60 @@ linkages = [
   { offset = 55, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630 },
   { offset = 110, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630 },
 ]
+
+[units.update-scene-animation-primary-execution-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationUpdate.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationRelations.hpp", "src/StageSceneStorage.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationRemoval.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/SceneAnimationUpdateExecution"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?SceneAnimationSecondaryUpdateCallback@@YIHPAX@Z"
+functions = ["UpdateSceneAnimationPrimary"]
+symbol = "?UpdateSceneAnimationPrimary@@YGHPAUSceneVmRegistryView@@@Z"
+target_address = 0x00460FE0
+size = 227
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 33, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 39, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 101, type = "REL32", symbol = "?RemoveSceneAnimationVm@@YGHPAUSceneVmRegistryView@@PAUSceneAnimationVmView@@@Z", target = 0x00461450, addend = 0 },
+  { offset = 127, type = "REL32", symbol = "?RemoveSceneAnimationVm@@YGHPAUSceneVmRegistryView@@PAUSceneAnimationVmView@@@Z", target = 0x00461450, addend = 0 },
+  { offset = 135, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 145, type = "REL32", symbol = "?RemoveSceneAnimationVm@@YGHPAUSceneVmRegistryView@@PAUSceneAnimationVmView@@@Z", target = 0x00461450, addend = 0 },
+  { offset = 189, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 200, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 206, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 212, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+]
+
+[units.update-scene-animation-secondary-execution-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationUpdate.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationRelations.hpp", "src/StageSceneStorage.hpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationRemoval.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/SceneAnimationUpdateExecution"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?SceneAnimationSecondaryUpdateCallback@@YIHPAX@Z"
+functions = ["UpdateSceneAnimationSecondary"]
+symbol = "?UpdateSceneAnimationSecondary@@YGHPAUSceneVmRegistryView@@@Z"
+target_address = 0x004610D0
+size = 243
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 24, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 30, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 36, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 109, type = "REL32", symbol = "?RemoveSceneAnimationVm@@YGHPAUSceneVmRegistryView@@PAUSceneAnimationVmView@@@Z", target = 0x00461450, addend = 0 },
+  { offset = 131, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 141, type = "REL32", symbol = "?RemoveSceneAnimationVm@@YGHPAUSceneVmRegistryView@@PAUSceneAnimationVmView@@@Z", target = 0x00461450, addend = 0 },
+  { offset = 205, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 216, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 222, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 228, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+]

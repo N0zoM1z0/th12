@@ -55,9 +55,14 @@ examples pass, including the real consumption/clearing of the executed event.
 Two cold real-execution contexts yield complete 106/102 and 130/129-byte
 notification/execution frontiers with all 2/4 candidate fields decoded. The
 latter regains EBP/aligned frame and unconditional EDI save, while both retain
-stack event/RET8 versus native BX/RET4. No exact credit changes. **Primary and
-secondary update/removal integration is next**, followed by outer factory/host
-coverage. R02 C's source gate remains open.
+stack event/RET8 versus native BX/RET4. No exact credit changes.
+
+The real-CRT update/removal/outer-factory integration driver also passes. Its
+complete cold primary/secondary owners are 241/227 and 243/243, with all 12/11
+candidate fields decoded. Secondary reaches strict replay but retains 46 differing
+bytes; primary still lacks the native aligned frame and tail-loop lowering.
+**Outer host/settings notification coverage is next.** R02 C's source gate is
+still open.
 
 [R02 B](ANIMATION_VM_EXECUTION.md) now supplies the complete first 110-arm VM
 source, checked instruction/state layouts and a cold producer with 28 actual
