@@ -1949,3 +1949,22 @@ The +6 reference field is therefore a 16-bit word, correcting R00's low-byte
 projection. Reference resolution remains specific to each opcode and operand.
 The complete VM body, full comparison and actual caller-context replays remain
 pending in R02 B; its source dependency gate is not yet passed.
+
+## R02 B complete execution source and first native frontier
+
+[Animation VM execution](ANIMATION_VM_EXECUTION.md) now supplies all 110 explicit
+arms and the complete event/frame/exit paths. The cold recipe uses real lower
+services and factory/pool/publication/script-binding recursion. Its complete
+primary PDB contribution is 13,744 bytes versus the 12,992-byte native owner;
+all 421 candidate fields decode, with 435 native manifest fields including the
+112-entry private table. The strict complete comparison rejects the size
+mismatch; source examples and helper caller-context replays remain pending.
+No exact ledger changes follow from opcode coverage.
+
+Opcode 65 uses packed halfwords at instruction +8/+A. Opcode 37's native FCOM
+and parity branch implement ordered greater-than, including NaN rejection;
+negating the decompiler's apparent <= predicate would lose that behavior.
+Wait preserves frame work while freezing the script clock, and the +4A8 hook's
+terminal path deliberately leaves the forced global scale in place. Candidate
+suffix merging, duplicated acos/atan sites and an unpublic pooled constant are
+retained as concrete codegen questions for actual TU convergence.

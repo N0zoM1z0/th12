@@ -482,3 +482,4 @@ ReadAnimationFloatArgument
 ReadAnimationIntArgument
 AnimationFloatDestination
 AnimationIntDestination
+ExecuteAnimationVm

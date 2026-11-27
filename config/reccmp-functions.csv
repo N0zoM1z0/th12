@@ -483,3 +483,4 @@ ReadAnimationFloatArgument,0x004551B0,function
 ReadAnimationIntArgument,0x004553F0,function
 AnimationFloatDestination,0x004554D0,function
 AnimationIntDestination,0x00455580,function
+ExecuteAnimationVm,0x00455630,function

@@ -49,13 +49,16 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
-[R02 B's first checkpoint](ANIMATION_VM_EXECUTION.md) supplies the VC9-checked
-instruction layout, without a stub body or new source/exact mapping. Opcode 100
-uses reference bits 100h/200h at `004567B0`/`004567CD`; +6 is a word, correcting
-R00's byte projection. The next checkpoint adds the checked 4B4-byte execution
-view and opcode 65's packed halfwords. The private complete 110-arm body has
-passed initial VC9 compilation; its maintained producer, full comparison and
-source examples remain open, so the interpreter source gate is still pending.
+[R02 B](ANIMATION_VM_EXECUTION.md) now supplies the complete first 110-arm VM
+source, checked instruction/state layouts and a cold producer with 28 actual
+provider sources, including factory/script-binding recursion. Its full primary
+PDB contribution is 13,744/12,992 bytes; 421 candidate fields are fully decoded
+against a 435-field native manifest. The strict Oracle rejects the unequal
+complete extent; no exact credit is granted. Shared suffixes, acos/atan call
+duplication and a pooled constant without a unique MAP public remain frontiers.
+Source examples and selected helper caller-context replays are next; the R02 B
+source dependency gate remains open. Commit the driver separately after it
+passes, then proceed to R02 C's actual consumer integration.
 
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners.
 Integer read and both destinations are cold exact at 211/162/104 bytes with all

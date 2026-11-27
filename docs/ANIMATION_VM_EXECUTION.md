@@ -1,67 +1,92 @@
 # Animation VM execution — R02 B in progress
 
-The interpreter at `00455630..004588EF` remains a pending complete-source owner.
-R01 A/B/C and R02 A supply its direct lower services. This document records
-bounded implementation checkpoints; it does not grant partial opcode coverage
-source-dependency or exact acceptance. Existing ledgers remain authoritative.
+`AnimationVmExecution.cpp` supplies the complete first source candidate for
+`00455630..004588EF`. It covers all 110 explicit opcode arms, default advancement,
+event dispatch, frame updates and exits. R01 A/B/C and R02 A supply its lower
+services. The source dependency gate remains open pending source examples and
+actual caller-context checks; this checkpoint grants no exact acceptance.
 
-## Instruction layout checkpoint
+## Instruction and execution layout
 
-`AnimationVmInstruction.hpp` supplies the supported eight-byte header and
-four-byte integer/float operand union. Native instruction length advances in
-bytes, not operand counts. Opcode and time are signed 16-bit fields; byte size
-and reference mask are unsigned 16-bit fields. Layout assertions were compiled
-with the pinned VC9 i386 compiler.
+`AnimationVmInstruction.hpp` supplies an eight-byte header and four-byte operand
+union. Instruction length advances in bytes, not operand counts.
 
 | Offset | Field | Native interpretation |
 | --- | --- | --- |
 | +0 | opcode | Signed word; dispatch adds one before unsigned <=111 guard |
 | +2 | byteSize | Unsigned word used to advance the instruction pointer |
 | +4 | time | Signed word compared to current VM time +6C |
-| +6 | references | Unsigned word; individual operands may honor selected bits |
-| +8 | operands | Variable number of four-byte words, interpreted per opcode |
+| +6 | references | Unsigned word; each opcode decides which operands honor it |
+| +8 | operands | Variable four-byte words, with integer, float, byte and halfword views |
 
-R00 described +6 as a byte because most arms test only its low byte. Opcode 100
-also tests word masks 100h and 200h at `004567B0` and `004567CD`, selecting
-operands 8 and 9 at instruction +28/+2C. Treating +7 as reserved would silently
-lose these references. The dependency register is corrected to a word. Do not
-infer that every operand of every opcode resolves references merely because a
-corresponding mask bit exists; each native arm determines where it applies.
+Opcode 100 tests word masks 100h/200h at `004567B0`/`004567CD`, selecting
+operands 8/9. This corrects R00's earlier byte projection. Opcode 65 instead
+reads packed unsigned halfwords at +8/+A, attested at `004564DA`/`004564F3`.
+Neither field permits generic reference resolution for every argument.
 
-The helper methods expose the original operand storage and advance by the
-actual unsigned byte size. They add no decoder validation, opcode behavior or
-interpreter stub. No native owner mapping, recipe or exact ledger entry is
-created by this header checkpoint, and no existing producer includes it yet.
-Consequently there is no affected accepted function to replay at this step.
+`AnimationVmExecutionState.hpp` supplies a VC9-checked 4B4-byte physical projection.
+It preserves the argument, tween and scene layouts without claiming an original
+nominal class. The +488 update, +48C draw, +4A8 execution and +4AC sprite-selection
+slots remain distinct. The +524 additive vector aliases `g_MainRuntime`; the
+vector rooted at `004CE8D0` is separate storage. Layout assertions also cover
+saved timer/instruction state, both flag words and generated storage.
 
-## Remaining work in this package
+## Complete owner behavior
 
-The next layout checkpoint adds `AnimationVmExecutionState.hpp`, a checked
-4B4-byte execution projection, including the distinct +488 update, +48C draw,
-+4A8 execution and +4AC sprite-selection hooks. It preserves the existing
-argument, tween and scene projections rather than defining another allocation
-or claiming an original nominal class. The +524 additive vector aliases
-`g_MainRuntime`; the vector at `004CE8D0` is separate storage.
+The captured instruction determines ordinary advancement even after callbacks.
+Opcodes 0/64 and unsupported values advance through the default path. Jumps
+reload the script base after the timer call. Event search retains the last -1
+marker fallback, saves the full timer and instruction, and clears the pending
+event. Wait subtracts one script frame but still performs motion, UV, tween,
+geometry and hook work before the normal tick.
 
-Operands also expose four bytes and two unsigned halfwords without changing
-their four-byte size. Opcode 65 reads the packed halfwords at instruction
-+8/+A, rather than two four-byte arguments. These headers compile with VC9;
-no accepted producer includes the new execution projection yet. The complete
-110-arm body has passed its initial VC9 compilation in private scratch, but
-still needs its maintained producer, complete comparison and source examples.
+The sprite hook returns the selector used by binding. File and ASCII fallback
+loads occur after that hook. Random sprite selection always uses the secondary
+RNG and has no zero-span guard; integer random opcode 40 does have that guard.
+Raw control fields, byte truncations, operand evaluation order, wrapped integer
+arithmetic and writable destination fallbacks are retained per opcode.
 
-Implement all native dispatch arms and exits as a complete natural C++ owner.
-Use the actual related/inherited factory and script-binding cycle; preserve
-captured instruction pointers, late operand/global loads and callback results.
-Keep the native +4AC sprite selection and +4A8 early terminal path distinct from
-event/update/draw slots. Preserve explicit time-scale restoration on the native
-paths, including the documented early-hook exception, rather than introducing
-an unconditional cleanup guard.
+Float comparisons use ordered C++ predicates. In particular, opcode 37's native
+`FCOMPP`, `TEST AH,5` and shared parity branch at `00455A8A..00455B03` implement
+ordered greater-than; a decompiler's apparent negated less-or-equal expression
+would incorrectly accept NaN. Opcode 39 likewise uses ordered greater-or-equal.
 
-Compile the first complete body early. Its full comparison must cover 12,992
-bytes, the 112-entry private table, all local destinations and every external
-binding. Preserve existing independent exact producers and add the actual VM
-context separately for R02 A's float reader and R01 B/C helper frontiers. Then
-exercise the owned interpreter with the relevant consumer protocols in R02 C.
-No anchor executable is a runnable game and no fixture can close a missing
-opcode or required source service.
+Frame processing preserves motion before tweens, one-step UV wrapping, complete
+color channels, parent-relative ribbon positions and generated strip closure.
+The final timer update is inline, matching the absence of a native timer-advance
+call there. Ordinary exits restore the captured global time scale. A nonzero
++4A8 hook result returns before both the tick and restoration; no unconditional
+cleanup guard is introduced.
+
+## First complete native comparison
+
+The `execute-animation-vm` recipe cold-compiles the actual interpreter with 28
+real provider sources, including the related/inherited factory, pool,
+publication and script-binding recursion. It preserves independent exact
+producer inputs. The diagnostic anchor PE is never executed.
+
+The native manifest accounts for 435 fields across all 12,992 bytes, including
+271 direct call sites to 40 targets and all 112 private table entries. The
+non-address `AND ECX,600000h` operand is deliberately excluded. Fixed local
+addresses remain fixed; they are not normalized into new candidate offsets.
+
+The initial complete PDB contribution is **13,744 bytes**, versus **12,992**
+native bytes. Full candidate decoding covers **421 fields**, including 113
+local fields. The strict Oracle rejects its unequal complete extent. No prefix
+comparison, size-only credit or exact ledger entry is used.
+
+Candidate lowering merges some native suffixes: float reads have 84 rather than
+92 call sites, and sprite binding and child lookup share tails. Conversely,
+acos/atan have two sites each rather than one. One pooled double constant
+(6.2831854820251465) lacks a unique MAP public; the other external candidate
+fields resolve to manifest symbols with their actual addends. These are
+codegen/ownership frontiers, not permission to relax acceptance.
+
+## Next checks
+
+Run the actual-CRT driver in `scripts/test-animation-vm-execution.py`; it supplies
+synthetic script/global inputs and real lower/factory/binding owners. Then
+replay selected helper frontiers as primary owners in this real caller context,
+retaining their independent contexts. R02 C replaces the interpreter fixture
+in the relevant existing binding/update/event/host drivers. Source examples do
+not establish original-game runtime equivalence or whole-product closure.
