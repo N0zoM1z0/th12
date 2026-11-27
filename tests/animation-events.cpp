@@ -1,10 +1,38 @@
-#include "AnimationVmEvents.hpp"
+#include "AnimationVmExecutionState.hpp"
+#include "AsciiSceneLifetime.hpp"
+#include "ProjectedAnimation.hpp"
+#include "FoggedAnimation.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
 
 RenderBatchView *g_RenderBatch;
-static AnimationEventVmView parent, first, second, replacement, later, nested;
+MainRuntimeView g_MainRuntime = {0};
+AsciiSceneView *g_AsciiScene;
+RandomStateView g_PrimaryRandomState = {0x1234, 0, 0};
+RandomStateView g_TextRandomState = {0x5678, 0, 0};
+CameraVector g_AnimationExternalVector = {1.0f, 2.0f, 3.0f};
+float g_AnimationTimeScale = 1.0f;
+RenderVertex g_AnimationQuad[4];
+
+// Only unexercised SDK math entrypoints are fixtures. Unexpected drawing fails
+// immediately; the interpreter and every owned provider use maintained source.
+static __declspec(noreturn) void UnexpectedSdkMath() { abort(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationX(D3DMATRIX *, float) { UnexpectedSdkMath(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationY(D3DMATRIX *, float) { UnexpectedSdkMath(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationZ(D3DMATRIX *, float) { UnexpectedSdkMath(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixMultiply(D3DMATRIX *, const D3DMATRIX *, const D3DMATRIX *) { UnexpectedSdkMath(); }
+extern "C" CameraVector *WINAPI D3DXVec3Project(CameraVector *, const CameraVector *,
+    const D3DVIEWPORT9 *, const D3DMATRIX *, const D3DMATRIX *, const D3DMATRIX *) { UnexpectedSdkMath(); }
+extern "C" FogTransformVector *WINAPI D3DXVec3Transform(FogTransformVector *, const CameraVector *, const D3DMATRIX *) { UnexpectedSdkMath(); }
+
+struct EventVm : AnimationEventVmView
+{
+    unsigned char executionTail[0x4b4 - sizeof(AnimationEventVmView)];
+    int OnExecute();
+};
+typedef char FullEventVmStorage[sizeof(EventVm) == sizeof(AnimationVmExecutionView) ? 1 : -1];
+static EventVm parent, first, second, replacement, later, nested;
 static AnimationEventNodeView n0, n1, n2, n3;
 static int trace[32], traceSize, mode, expectedEvent;
 enum { Normal, SuppressInCallback, ReplaceHead, ReplacePayloadAndNext, SuppressInExecute };
@@ -28,25 +56,44 @@ static void __fastcall EventFixture(AnimationEventVmView *vm, int event)
     }
 }
 
-// Explicit service fixture: this is not the original 12544-byte interpreter.
-int __stdcall ExecuteAnimationVm(AnimationVmView *opaque)
+// Actual VM reaches this real member hook after event consumption and frame work.
+int EventVm::OnExecute()
 {
-    AnimationEventVmView *vm = reinterpret_cast<AnimationEventVmView *>(opaque);
-    if (vm == &replacement)
-        assert(vm->event == OriginalEvent(vm->id));
-    else
-        assert(vm->event == expectedEvent); // Store precedes interpreter call.
-    trace[traceSize++] = 200 + vm->id;
-    if (vm == &parent && mode == SuppressInExecute) vm->marker018 = vm;
+    AnimationVmExecutionView *vm = reinterpret_cast<AnimationVmExecutionView *>(this);
+    assert(!event && vm->integers[0] == 1);
+    assert(vm->savedInstruction && vm->savedTime.flags == 1);
+    trace[traceSize++] = 200 + id;
+    if (this == &parent && mode == SuppressInExecute) marker018 = this;
     return 0;
 }
+
+static AnimationVmExecutionHook ExecutionHook()
+{
+    int (EventVm::*member)() = &EventVm::OnExecute;
+    typedef char MemberSize[sizeof(member) == sizeof(AnimationVmExecutionHook) ? 1 : -1];
+    AnimationVmExecutionHook hook;
+    memcpy(&hook, &member, sizeof(hook));
+    return hook;
+}
+struct EventCommand
+{
+    AnimationVmInstruction header;
+    AnimationVmOperand args[2];
+};
+static EventCommand script[5];
 
 static void Reset(int setting, short event)
 {
     AnimationEventVmView *vms[] = { &parent, &first, &second, &replacement, &later, &nested };
     for (int i = 0; i < 6; ++i)
     {
-        memset(vms[i], 0, sizeof(*vms[i]));
+        memset(vms[i], 0, sizeof(EventVm));
+        AnimationVmExecutionView *full = reinterpret_cast<AnimationVmExecutionView *>(vms[i]);
+        full->scriptStart = reinterpret_cast<unsigned char *>(script);
+        full->instruction = &script[0].header;
+        full->time.scale = &g_AnimationTimeScale;
+        full->time.flags = 1;
+        full->executionHook = ExecutionHook();
         vms[i]->id = i == 0 ? 77 : i;
         vms[i]->event = OriginalEvent(vms[i]->id);
         vms[i]->callback = EventFixture;
@@ -71,6 +118,14 @@ static void Expect(const int *expected, int count)
 
 int main()
 {
+    memset(script, 0, sizeof(script));
+    for (int i = 0; i < 5; ++i) script[i].header.byteSize = sizeof(EventCommand);
+    script[0].header.opcode = 63; // Saved instruction and restored waiting point.
+    script[1].header.opcode = 64; script[1].args[0].integer = -1;
+    script[2].header.opcode = 6; script[2].header.references = 1;
+    script[2].args[0].integer = 10000; script[2].args[1].integer = 1;
+    script[3].header.opcode = 63; // Executes frame work and the installed member hook.
+    script[4].header.opcode = -1;
     AnimationBindingListsView *lists = static_cast<AnimationBindingListsView *>(
         calloc(1, sizeof(AnimationBindingListsView)));
     assert(lists != 0);
@@ -113,7 +168,7 @@ int main()
     SignalAndExecuteAnimationEvent(AnimationVmId(77), -2);
     const int reloadedPayload[] = { 177, 277, 101, 203, 104, 204 };
     Expect(reloadedPayload, 6);
-    assert(first.event == -2 && replacement.event == OriginalEvent(replacement.id));
+    assert(first.event == -2 && !replacement.event);
 
     Reset(Normal, 1);
     parent.callback = first.callback = second.callback = 0;

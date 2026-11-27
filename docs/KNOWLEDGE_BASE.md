@@ -1997,3 +1997,21 @@ including update/removal and event propagation. Preserve remaining exact
 frontiers for production TU/type evidence in R09, with R03 rendering callers
 also informing generated-animation helpers. ST0 observations constrain returned
 hardware precision, not the original nominal float/double declaration.
+
+
+## R02 C event propagation now executes the owned interpreter
+
+[Consumer integration](ANIMATION_CONSUMERS.md) removes the event driver's
+`ExecuteAnimationVm` fixture. Complete VM storage, real fallback-marker lookup,
+reference assignment and wait/frame processing now drive the existing signed
+notification, suppression and live-node mutation examples. The captured child
+is notified, but a changed payload is executed and consumes its old event; the
+unexecuted child's new event remains pending. Real member observer inputs
+preserve the existing trace checks without replacing owned providers.
+
+The cold actual-execution event contexts are 106/102 and 130/129 with all 2/4
+candidate fields decoded. The execution variant regains its native EBP/aligned
+frame and unconditional EDI save. Stack event/RET8 still differs from native
+BX event/RET4, so complete strict acceptance fails. The independent 102-byte
+exact notification context is preserved. No exact rows are added. Update/removal
+and outer factory/host integration remain open in R02 C.

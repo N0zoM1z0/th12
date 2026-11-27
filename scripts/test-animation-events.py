@@ -2,7 +2,8 @@
 """Run bounded source-semantic examples with the pinned VC9 i386 compiler.
 
 This executable contains the maintained sources, real CRT and synthetic test
-inputs. It has no diagnostic address anchors or game files. It does not prove
+inputs. Six unexercised SDK math entrypoints fail immediately if called.
+It has no diagnostic address anchors or game files. It does not prove
 original-game runtime equivalence, malformed-input safety or portability.
 """
 from pathlib import Path
@@ -15,11 +16,58 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/animation-events'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/AnimationVmLookup.cpp', 'src/AnimationVmEvents.cpp', 'tests/animation-events.cpp']
+    sources = [
+        'src/AnimationVmExecution.cpp',
+        'src/AnimationVmArguments.cpp',
+        'src/AnimationVmTimers.cpp',
+        'src/AnimationVmTweenSetup.cpp',
+        'src/AnimationTween.cpp',
+        'src/StageTween.cpp',
+        'src/StageEasing.cpp',
+        'src/StageTimerOffset.cpp',
+        'src/AnimationRandom.cpp',
+        'src/Random.cpp',
+        'src/SecondaryScriptMath.cpp',
+        'src/CameraMath.cpp',
+        'src/AngleMath.cpp',
+        'src/AnimationSpriteBinding.cpp',
+        'src/AnimationDrawingMath.cpp',
+        'src/AnimationGeometryMode.cpp',
+        'src/AnimationGeometry.cpp',
+        'src/AnimationVmRotation.cpp',
+        'src/AnimationVmPolar.cpp',
+        'src/GeneratedAnimation.cpp',
+        'src/GeneratedAnimationPolar.cpp',
+        'src/SceneAnimationVmDrawing.cpp',
+        'src/SceneAnimationRelations.cpp',
+        'src/SceneAnimationPool.cpp',
+        'src/SceneAnimationVm.cpp',
+        'src/SceneAnimationScriptBinding.cpp',
+        'src/SceneAnimationPublishing.cpp',
+        'src/AnimationVmBindingOps.cpp',
+        'src/AnimationVmLookup.cpp',
+        'src/AnimationDrawState.cpp',
+        'src/RenderBatch.cpp',
+        'src/ScenePrimitiveRectangles.cpp',
+        'src/ScenePrimitiveCircles.cpp',
+        'src/ScenePrimitivePolar.cpp',
+        'src/SceneAnimationWorldState.cpp',
+        'src/AnimationVmDraw.cpp',
+        'src/SceneAnimationDrawWrappers.cpp',
+        'src/RuntimeFog.cpp',
+        'src/RuntimeFogEnable.cpp',
+        'src/SceneAnimationWorldDraw.cpp',
+        'src/AnimationFoggedProjected.cpp',
+        'src/AnimationFoggedBillboard.cpp',
+        'src/ProjectedAnimationTransform.cpp',
+        'src/AnimationBillboardQuad.cpp',
+        'src/AnimationVmEvents.cpp',
+        'tests/animation-events.cpp',
+    ]
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
-        compile_source(ROOT / source, output, ['/TP', '/O2', '/Ob1', '/MT', '/EHsc', '/Isrc'])
+        compile_source(ROOT / source, output, ['/TP', '/O2', '/Ob1', '/Gy', '/MT', '/EHsc', '/Isrc'])
         objects.append(output)
     executable = directory / 'animation-events.exe'
     executable.unlink(missing_ok=True)
@@ -29,7 +77,7 @@ def main() -> None:
                '/out:' + windows_path(executable, environment),
                '/libpath:' + windows_path(msvc / 'VC/lib', environment),
                '/libpath:' + windows_path(msvc / 'Microsoft SDKs/Windows/v6.0A/Lib', environment),
-               *[windows_path(obj, environment) for obj in objects], 'kernel32.lib']
+               *[windows_path(obj, environment) for obj in objects], 'kernel32.lib', '/OPT:REF']
     linked = run(command, environment=environment)
     (directory / 'link.log').write_text(linked.stdout)
     if linked.returncode:
@@ -44,7 +92,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('animation event source examples passed (VC9 i386, real CRT)')
+    print('animation event propagation with actual VM source examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':

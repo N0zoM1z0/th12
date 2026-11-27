@@ -55,10 +55,11 @@ the interpreter. Node.next is read after execution as well. Source retains these
 distinct identities and ordering instead of sharing a cached payload or saved
 next pointer across all operations.
 
-The original interpreter entry is 00455630. Its observed boundary uses a real
-stack VM argument and RET4; its result is unused by these callers. Its provisional
-12544-byte inventory is not reconstructed or accepted here. The source supplies
-only a declaration, and the runtime examples use an explicit service fixture.
+The interpreter entry is `00455630`, with a real stack VM argument and RET4;
+its result is unused here. [R02 B](ANIMATION_VM_EXECUTION.md) supplies its complete
+12,992-byte native owner hypothesis and complete source candidate. R02 C now
+uses that source in this topic's runtime examples; it no longer defines an
+interpreter service fixture.
 
 ## Compiler evidence and the retained frontier
 
@@ -77,9 +78,14 @@ extent guard rejects it. The real interpreter's caller/profile/alignment context
 remains open. No unused double, padding, fake argument or compiler-byte patch is
 introduced to force that shape.
 
-Private reviews, complete field manifests, diagnostic assembly and cold reports
-are under `.analysis/animation-events/`. Diagnostic address-anchor images are
-never executed. No Oracle implementation changed.
+[R02 C's actual execution contexts](ANIMATION_CONSUMERS.md) now cold-build
+notification at 106/102 and notify/execute at 130/129, with all 2/4 candidate
+fields decoded. Both strict full-size comparisons reject them. Real execution
+restores the latter's EBP/aligned frame and unconditional EDI preservation, but
+the event is a stack argument with RET8 instead of native BX with RET4. The
+independent exact 102-byte producer and 113-byte frontier remain unchanged.
+Private historical reports are disposable; maintained recipes and findings
+supply reproducible cold comparisons. No Oracle implementation changed.
 
 ## Source examples
 
@@ -87,15 +93,17 @@ never executed. No Oracle implementation changed.
 scripts/repo-python scripts/test-animation-events.py
 ```
 
-The maintained event and lookup sources link with VC9 i386 and the real CRT.
-Real fastcall callback fixtures check signed negative events and observation of
-the previous event value. They mutate parent marker/head, current node payload
-and next to distinguish cached event recipients from live traversal/execution
-recipients. The explicit ExecuteAnimationVm fixture checks the event store has
-already happened, records actual pointer identity and can suppress propagation
+The driver links the actual interpreter and owned lower providers with VC9 i386
+and the real CRT. Callback inputs check signed negative events and observe the
+previous event value. They mutate parent marker/head, current node payload and
+next to distinguish captured notification recipients from live traversal and
+execution recipients. Actual instruction processing consumes and clears the
+executed VM's event, writes a reference-based assignment and reaches a real
+member observer after wait/frame work. That observer can suppress propagation
 by changing the root marker. Cases also cover null callbacks, misses and no
-recursive grandchild notifications.
+recursive grandchild notification.
 
-These fixtures supply no game interpreter or original callback bodies. Complete
-gameplay, original/reconstructed runtime equivalence, malformed relationship
-handling and portability remain open.
+No owned provider is replaced. Six unexercised SDK math service fixtures fail if
+called. Original callback implementations, complete gameplay,
+original/reconstructed runtime equivalence, malformed relationship handling and
+portability remain open.

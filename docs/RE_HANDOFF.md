@@ -49,6 +49,16 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R02 C](ANIMATION_CONSUMERS.md) now replaces the event driver's interpreter
+fixture with actual execution. Signed callback/traversal/replaced-payload
+examples pass, including the real consumption/clearing of the executed event.
+Two cold real-execution contexts yield complete 106/102 and 130/129-byte
+notification/execution frontiers with all 2/4 candidate fields decoded. The
+latter regains EBP/aligned frame and unconditional EDI save, while both retain
+stack event/RET8 versus native BX/RET4. No exact credit changes. **Primary and
+secondary update/removal integration is next**, followed by outer factory/host
+coverage. R02 C's source gate remains open.
+
 [R02 B](ANIMATION_VM_EXECUTION.md) now supplies the complete first 110-arm VM
 source, checked instruction/state layouts and a cold producer with 28 actual
 provider sources, including factory/script-binding recursion. Its full primary

@@ -86,7 +86,7 @@ codegen/ownership frontiers, not permission to relax acceptance.
 
 `scripts/test-animation-vm-execution.py` passes with synthetic scripts/globals,
 the actual interpreter and real lower/factory/pool/publication/binding owners.
-Its only function fixtures are six unexercised D3DX SDK math entrypoints that
+Its only provider fixtures are six unexercised D3DX SDK math entrypoints that
 terminate the test if called. All owned drawing providers needed for linking
 come from maintained source; no diagnostic anchor code is executed.
 
