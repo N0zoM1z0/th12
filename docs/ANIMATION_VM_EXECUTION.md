@@ -1,10 +1,10 @@
-# Animation VM execution — R02 B in progress
+# Animation VM execution — R02 B source gate
 
 `AnimationVmExecution.cpp` supplies the complete first source candidate for
 `00455630..004588EF`. It covers all 110 explicit opcode arms, default advancement,
 event dispatch, frame updates and exits. R01 A/B/C and R02 A supply its lower
-services. The real-CRT source examples pass. The source dependency gate remains
-open pending actual helper caller-context checks; no exact acceptance is granted.
+services. The real-CRT source examples and selected helper caller-context checks
+are complete. The source dependency gate passes; exact acceptance remains open.
 
 ## Instruction and execution layout
 
@@ -104,7 +104,47 @@ the complete VM reset at `00454D3F`. The existing exact reset clears that bit.
 The test now checks zero after successful child binding, preserving the native
 ordering rather than moving the write after reset.
 
-Replay selected helper frontiers as primary owners in this real caller context,
-retaining their independent contexts. R02 C replaces the interpreter fixture
-in the relevant existing binding/update/event/host drivers. Source examples do
-not establish original-game runtime equivalence or whole-product closure.
+## Actual helper caller-context replays
+
+Seven explicit `-vm-context` selectors cold-build three primary-owner contexts.
+Each uses the actual VM/factory/binding SCC, without the old probe entry. The
+independent R01/R02 A recipes and their accepted producer inputs are unchanged.
+All complete contributions decode; the strict Oracle rejects all seven as
+nonexact. Primary alpha alone reaches the native full size and enters replay.
+
+| Owner | Candidate/native bytes | Candidate fields | Retained finding |
+| --- | --- | --- | --- |
+| Secondary color initializer | 220/216 | 1 | Capture/store scheduling remains different |
+| Primary color initializer | 220/216 | 1 | Capture/store scheduling remains different |
+| Primary alpha initializer | 132/132 | 1 | Actual caller restores three stack bytes and RET12; 35 differing bytes remain |
+| Generated creator | 803/805 | 46 | All native field sites represented; EDI VM and 38h frame differ from native EBX/28h |
+| Generated update | 604/598 | 3 | Existing register/closure frontier remains |
+| Generated draw | 29/26 | 2 | Existing fan-forwarding register frontier remains |
+| Float argument reader | 544/568 | 48 | Three native post-RNG float store/reload pairs remain absent |
+
+The creator's near size does not establish near exactness: full instruction
+review still finds different center-position capture/copy lowering and register
+allocation. Alpha's actual ABI is useful new evidence, while its first 35 bytes
+still schedule mode/initial capture differently. Preserve both context variants
+for R09 production TU/type/flag convergence; rendering consumers also inform the
+R01 C frontiers in R03. ST0 precision establishes the returned hardware value,
+not the original C++ float/double nominal declaration.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit execute-animation-vm
+scripts/repo-python scripts/compare-linked-function.py --unit execute-animation-vm
+scripts/repo-python scripts/test-animation-vm-execution.py
+scripts/repo-python scripts/build-match-unit.py --unit configure-animation-secondary-color-tween-vm-context --unit configure-animation-color-tween-vm-context --unit configure-animation-alpha-tween-vm-context --unit create-generated-animation-vm-context --unit update-generated-animation-vertices-vm-context --unit draw-generated-animation-vertices-vm-context --unit read-animation-float-argument-vm-context
+```
+
+Use each explicit helper selector with `compare-linked-function.py --unit` after
+its cold build. These frontier comparisons return nonzero. No historical cohort
+replay is needed. Complete generated families may be removed after findings are
+retained; their next comparison requires a cold build.
+
+R02 B's source dependency gate passes: the complete owner, layouts, direct
+providers and recursive binding interfaces are present, reviewed and exercised.
+R02 C now integrates real interpretation into relevant binding/update/event/host
+consumer drivers. Existing narrow fixture tests remain useful only as boundary
+protocol evidence until replaced or supplemented with actual execution. Source
+examples do not establish original-game equivalence or whole-product closure.

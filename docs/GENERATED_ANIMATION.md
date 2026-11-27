@@ -156,3 +156,12 @@ The next package is R02 A's four argument/destination helpers. R02 B supplies th
 actual full VM context for retained helper frontiers. Existing drawing-provider
 ABI/TU questions remain assigned to R03/R09; other historical exact producers
 are not enlarged or replayed solely because this package calls a shared service.
+
+R02 B's [actual VM contexts](ANIMATION_VM_EXECUTION.md#actual-helper-caller-context-replays)
+now give a complete 803/805-byte creator with 46 candidate fields, versus the
+independent 775-byte/41-field context. Full instruction review still finds EDI
+VM/38h local frame versus native EBX/28h and different center-position capture
+lowering. Update/draw remain 604/598 and 29/26, with all 3/2 candidate fields.
+All three fail strict complete acceptance. These retained contexts inform R03
+rendering callers and R09 convergence; neither size nor field-count agreement
+grants partial exact credit.

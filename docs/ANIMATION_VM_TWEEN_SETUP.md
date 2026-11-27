@@ -105,3 +105,11 @@ complete behavior, native interfaces, storage and the sole external scale alias
 are supported. Three owners pass exact acceptance and three remain frontiers.
 R01 C's polar/generated-storage/callback group is next. Complete generated
 families are disposable under the artifact policy after findings are retained.
+
+R02 B's [actual VM contexts](ANIMATION_VM_EXECUTION.md#actual-helper-caller-context-replays)
+now replay the three retained frontiers as complete primary owners. Both colors
+are 220/216 with one fully decoded field. Primary alpha is 132/132: real caller
+information restores stack mode and RET12, but full strict replay still finds
+35 differing bytes in mode/initial capture scheduling. The independent 130-byte
+DL-mode context is retained. No source or existing exact producer input changes;
+remaining convergence belongs to actual production TU/type evidence in R09.

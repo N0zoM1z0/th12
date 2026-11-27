@@ -1,7 +1,9 @@
 # Animation VM dependency register
 
-R00 is complete for the first animation VM group. The next source package is
-**R02 B**, followed by R02 C below.
+R00 is complete for the first animation VM group.
+[R02 B](ANIMATION_VM_EXECUTION.md) now supplies the complete interpreter, passing
+source examples and actual helper-context replays. Its source gate passes with
+explicit exact frontiers. The next source package is **R02 C** below.
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners:
 three exact owners and a float-reader precision/code-generation frontier.
 [R01 C](GENERATED_ANIMATION.md) supplies the polar/generated-storage group,

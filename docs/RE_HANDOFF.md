@@ -57,9 +57,11 @@ against a 435-field native manifest. The strict Oracle rejects the unequal
 complete extent; no exact credit is granted. Shared suffixes, acos/atan call
 duplication and a pooled constant without a unique MAP public remain frontiers.
 The real-CRT source examples pass, including actual child binding/publication
-recursion and the native pre-reset RNG flag write. Selected helper caller-context
-replays are running; the R02 B source dependency gate remains open until their
-findings are retained, followed by R02 C actual consumer integration.
+recursion and the native pre-reset RNG flag write. Seven selected helper caller-context
+replays are complete. Alpha now has the native stack-mode/RET12 ABI and 132-byte
+size, with 35 differing bytes; colors are 220/216, generated creation/update/draw
+803/805, 604/598, 29/26, and float read 544/568. No exact credit is granted. The
+R02 B source dependency gate passes. **R02 C actual consumer integration is next.**
 
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners.
 Integer read and both destinations are cold exact at 211/162/104 bytes with all
@@ -68,7 +70,7 @@ full 544/568-byte frontier with 48 decoded candidate fields. Its double-return
 prototype preserves unrounded integer ST0 values; three native post-random-call
 float stores/reloads remain absent. A bounded strict-profile 868-byte experiment
 was rejected. Real-CRT routing, writable fallback, precision, alias and RNG tests
-pass. The source dependency gate passes. **R02 B is next.**
+pass. The source dependency gate passes; R02 B caller-context results are above.
 
 [R01 C](GENERATED_ANIMATION.md) supplies both polar members and complete generated
 storage/creator/update/draw sources. Both polar owners are cold exact at 30 bytes
@@ -86,9 +88,9 @@ color owners remain complete 216/216-byte frontiers with 50/46 differing bytes,
 and primary alpha is 130/132 with DL mode/RET8 versus native stack mode/RET12.
 The source dependency gate passes. Real-CRT examples cover all six, raw pair
 payloads, byte zero-extension, control behavior and color input alias capture.
-R02 B's actual VM producer is the next discriminating context for those three
-frontiers; preserve the independent recipe and retain later R09 convergence
-questions if needed. R01 C is now complete as described above.
+R02 B's actual VM producer now supplies the three additional caller-context
+frontiers described above. Preserve independent recipes and retain the remaining
+R09 TU/type convergence questions. R01 C is complete as described above.
 
 [R01 A](ANIMATION_VM_TIMERS.md) is complete: timer reset `00406340/52` and
 integer-offset wrapper `0043ADB0/20` have natural C++ source and complete cold

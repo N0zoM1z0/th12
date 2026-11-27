@@ -1978,3 +1978,22 @@ called. The child test also confirms a native ordering consequence: flags2 bit
 `00461797 -> 00454D3F -> 00402520`. Its original survival expectation was wrong;
 production source ordering is preserved. Helper caller-context replays remain
 open before the R02 B source gate passes.
+
+## R02 B actual caller contexts close its source gate
+
+Seven selected frontiers were cold-built in three real VM/factory/binding
+contexts, preserving independent exact producers. Both colors are 220/216;
+primary alpha is 132/132 with the native three stack bytes and RET12. The strict
+full alpha replay still finds 35 differing bytes in capture/store ordering.
+Generated creation/update/draw are 803/805, 604/598, 29/26 with all 46/3/2
+candidate fields decoded. The creator still has EDI VM/38h frame versus native
+EBX/28h and different center-vector copy lowering. Float read remains 544/568
+with 48 fields. All seven fail exact acceptance; no matches are added.
+
+The complete interpreter, owned provider graph, real-CRT protocols and actual
+caller replays pass R02 B's source dependency gate. R02 C is the next package:
+replace or supplement relevant consumer interpreter fixtures with real execution,
+including update/removal and event propagation. Preserve remaining exact
+frontiers for production TU/type evidence in R09, with R03 rendering callers
+also informing generated-animation helpers. ST0 observations constrain returned
+hardware precision, not the original nominal float/double declaration.

@@ -128,3 +128,10 @@ entire `00455630..004588EF` VM and compare all 12,992 bytes, all dispatch arms, 
 existing selected helper contexts while adding the actual VM context. R01 B/C
 frontiers have explicit revisit obligations there and in R03/R09; partial
 interpreter opcode coverage cannot pass its source dependency gate.
+
+R02 B's [actual VM context](ANIMATION_VM_EXECUTION.md#actual-helper-caller-context-replays)
+cold-replays the float reader as a complete primary owner. It remains 544/568
+with all 48 candidate fields decoded and fails the strict complete-size gate.
+The independent three exact helper producers are unchanged. Returned ST0
+precision does not prove the original nominal float/double declaration; real
+production declaration/TU convergence remains open in R09.
