@@ -118,3 +118,96 @@ scripts/repo-python scripts/test-scene-transition-lifetime.py
 The rectangle helper and drawing/update callbacks remain next before the actual
 initializer/factory/Stage source gate. Generated families are disposable; use
 selected cold rebuilds after cleanup.
+
+## Exact rectangle submission and five drawing callbacks
+
+The complete lower rectangle owner and all five callers now have maintained
+source using actual batch flush, callback installation and chain dispatch.
+
+| Owner | Entry | Native bytes | Linked fields | Cold result |
+| --- | --- | ---: | ---: | --- |
+| Rectangle submission | 451F30 | 499 | 14 | Exact |
+| Viewport/fullscreen callback | 452350 | 132 | 11 | Exact |
+| Inset callback | 452470 | 74 | 5 | Exact |
+| Fullscreen callback | 452540 | 64 | 3 | Exact |
+| Second inset callback | 452580 | 74 | 5 | Exact |
+| Alternate-color callback | 452680 | 81 | 5 | Exact |
+
+Every result is the complete primary-source PE/MAP/PDB contribution with current
+cold provenance, exhaustive fields, fixed local destinations and zero differing
+bytes. Boundary/origin reviews remain separate and original authorship remains
+indeterminate. No assembly, forced register declaration, copied target bytes,
+padding or comparison change is used.
+
+### Stack vertices, state and live cache selection
+
+The rectangle helper flushes the initially selected global batch, then constructs
+TL/TR/BL/BR 20-byte XYZ/RHW/color vertices. A natural three-float point temporary
+and ordinary vector copies retain the native local/store sequence; no shared
+CameraVector change is needed. Z is zero and RHW one. Negative coordinates,
+transparent colors and packed high bits do not gain new culling/clamping gates.
+
+Temporary alpha/color operations are **SELECTARG1**, with DIFFUSE in argument
+one. Destination blend becomes INVSRCALPHA and FVF becomes 44h before a two-
+primitive triangle strip. These are this helper's own state operations, distinct
+from the buffer-backed primitive helpers' argument-two selection. Its first
+full-size candidate had exactly two wrong SELECTARG2 immediates; strict byte
+comparison identified both, and the independent native SDK sequence checks the
+actual argument-one protocol.
+
+After DrawPrimitiveUP, the current global renderer is selected once. Geometry,
+sprite/texture and selected blend/cache cells are invalidated in native order.
+Other neighboring cells, including texture-stage mode, remain unchanged. Four
+SDK operations then restore MODULATE and TEXTURE argument one, reloading the
+device for each call. Replacing the global again during restoration does not
+redirect the earlier completed cache writes. No Z-write update, draw-call-count
+increment or restoration of the caller's previous blend/FVF is invented.
+
+### Callback dataflow and private interfaces
+
+Fullscreen bounds are (0,0,640,480); inset bounds are (32,16,416,464). Default
+color ORs alpha shifted by 24 with the complete value0 word. The alternate
+callback instead masks value1 to its RGB bytes before ORing alpha. Unsigned
+shifting preserves native low-byte/wrap behavior without signed-shift UB.
+
+The viewport variant first flushes, stores viewport X then Y as zero, captures
+the device, writes width/height 640/480 and calls SetViewport. MinZ/MaxZ remain
+unchanged. Alpha/color are read afterward, so the viewport SDK input can mutate
+the color seen by rectangle submission. Ordinary callbacks capture their color
+before the helper's flush; later mutation does not recolor the submitted quad.
+All callbacks return native one despite SDK E_FAIL results.
+
+The first direct-call-only producer changed callback context to EAX. Its
+complete results were equal-size nonexact owners, with alternate 82/81. The
+final producer installs the actual callback addresses in real chain elements,
+registers them with actual priority inputs and executes the actual draw chain.
+This genuine address-use context naturally retains ECX callbacks, EBX color and
+EDI rectangle inputs; alternate becomes complete 81-byte exact. Logical owner
+declarations are unchanged. The viewport's X/Y stores also retain their observed
+order; a reversed chained assignment is not treated as equivalent exact codegen.
+
+### Source execution and remaining closure
+
+The real-CRT driver uses actual submission, batch flush, lifecycle, registration,
+removal and dispatch. Synthetic SDK inputs validate every vertex and state
+argument, ignored failures, distinct global renderers/devices, post-draw cache
+selection and replacement during restoration. Actual queued-batch flush proves
+color capture before mutation; the viewport case proves its later color read.
+All five callbacks also run through real registered draw chains with locking
+disabled/enabled; SDK calls run outside the chain lock and final depth is zero.
+No owned helper is replaced and no address-anchor PE is executed.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit draw-scene-transition-rectangle --unit draw-scene-transition-viewport-callback --unit draw-scene-transition-inset-callback --unit draw-scene-transition-fullscreen-callback --unit draw-scene-transition-inset-secondary-callback --unit draw-scene-transition-alternate-callback
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-transition-rectangle
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-transition-viewport-callback
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-transition-inset-callback
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-transition-fullscreen-callback
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-transition-inset-secondary-callback
+scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-transition-alternate-callback
+scripts/repo-python scripts/test-scene-transition-drawing.py
+```
+
+Next reconstruct the six update callbacks using actual timer/random/session
+providers, then the complete initializer/factory before Stage integration.
+The complete transition source gate, native product and runtime remain open.

@@ -2250,3 +2250,22 @@ lock; actual dispatcher invokes release while locked, cleanup recursively
 removes both owned elements, and depth/list/count checks pass. No owned provider
 is replaced. Rectangle submission and callbacks remain next before complete
 transition/Stage integration; product/runtime gates remain open.
+
+
+## R03 C2 transition drawing is exact through actual callback address use
+
+[Transition drawing](SCENE_TRANSITIONS.md) now supplies the complete rectangle
+helper and five drawing callbacks. Cold primary PE/MAP/PDB owners are exact at
+499/132/74/64/74/81 bytes with all 14/11/5/3/5/5 fields. Ordinary point temporaries
+and vector copies retain the stack-vertex sequence without a shared type change.
+Two initial helper-byte differences identified SELECTARG1 rather than SELECTARG2.
+Actual callback installation/dispatch restores native ECX entry use after the
+direct-call-only producer had selected EAX; no owner ABI declaration changes.
+
+Real-CRT examples run actual flush, lifecycle and chain providers with SDK inputs.
+They check all vertices/state words, viewport preservation and late color read,
+color captured before a queued flush, post-draw cache selection, live device/
+global replacement and restoration. Real registered draw chains pass with both
+locking modes and SDK calls outside the lock. Six update callbacks, initializer
+and factory remain before complete transition/Stage closure. Product/runtime
+equivalence is still open.

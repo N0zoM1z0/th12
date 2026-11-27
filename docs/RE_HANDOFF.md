@@ -49,6 +49,16 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Transition drawing](SCENE_TRANSITIONS.md) now adds complete cold exact rectangle
+submission and five callbacks: 499/132/74/64/74/81 bytes, all 14/11/5/3/5/5 fields.
+Actual callback installation and chain execution naturally retain the native
+fastcall/private interfaces. Real-CRT tests pass stack vertices, SELECTARG1,
+viewport/color capture, live renderer/device changes, actual queued flush and
+registered draw chains in both locking modes. No owned provider fixture is used.
+**Next reconstruct six update callbacks**, then the initializer/factory before
+actual Stage integration. Timer/random providers and existing shared-state
+aliases must be reused; complete transition/product/runtime gates remain open.
+
 [Transition cleanup](SCENE_TRANSITIONS.md) now supplies the actual destructor
 and auxiliary release callback, cold exact at 166/27 bytes with all 19/2 fields.
 Native private receivers emerge from genuine lifetime/dispatch callers. Real-CRT

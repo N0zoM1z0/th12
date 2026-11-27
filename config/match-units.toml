@@ -13018,3 +13018,136 @@ linkages = [
   { offset = 10, type = "REL32", symbol = "??1SceneTransitionView@@QAE@XZ", target = 0x452f00, addend = 0 },
   { offset = 16, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46ca4f, addend = 0 },
 ]
+
+[units.draw-scene-transition-rectangle]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionDrawing.cpp"
+inputs = ["src/SceneTransitionDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionDrawingProbe@28"
+functions = ["DrawSceneTransitionRectangle"]
+symbol = "?DrawSceneTransitionRectangle@@YGXPBUSceneTransitionRectangle@@I@Z"
+target_address = 0x451f30
+size = 499
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
+  { offset = 11, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x45a3c0, addend = 0 },
+  { offset = 162, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 241, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 262, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 282, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 302, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 322, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 340, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 367, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
+  { offset = 413, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 432, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 453, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 474, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+]
+
+[units.draw-scene-transition-viewport-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionDrawing.cpp"
+inputs = ["src/SceneTransitionDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionDrawingProbe@28"
+functions = ["DrawSceneTransitionViewportCallback"]
+symbol = "?DrawSceneTransitionViewportCallback@@YIHPAX@Z"
+target_address = 0x452350
+size = 132
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
+  { offset = 23, type = "DIR32", symbol = "__real@44200000", target = 0x4a3ec4, addend = 0 },
+  { offset = 36, type = "DIR32", symbol = "__real@43f00000", target = 0x4a3ec0, addend = 0 },
+  { offset = 45, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x45a3c0, addend = 0 },
+  { offset = 52, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 220 },
+  { offset = 57, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 224 },
+  { offset = 62, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 8 },
+  { offset = 68, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 228 },
+  { offset = 78, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 232 },
+  { offset = 95, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 220 },
+  { offset = 116, type = "REL32", symbol = "?DrawSceneTransitionRectangle@@YGXPBUSceneTransitionRectangle@@I@Z", target = 0x451f30, addend = 0 },
+]
+
+[units.draw-scene-transition-inset-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionDrawing.cpp"
+inputs = ["src/SceneTransitionDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionDrawingProbe@28"
+functions = ["DrawSceneTransitionInsetCallback"]
+symbol = "?DrawSceneTransitionInsetCallback@@YIHPAX@Z"
+target_address = 0x452470
+size = 74
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@42000000", target = 0x4a3d78, addend = 0 },
+  { offset = 19, type = "DIR32", symbol = "__real@41800000", target = 0x4a3e68, addend = 0 },
+  { offset = 35, type = "DIR32", symbol = "__real@43d00000", target = 0x4a3ebc, addend = 0 },
+  { offset = 50, type = "DIR32", symbol = "__real@43e80000", target = 0x4a3eb8, addend = 0 },
+  { offset = 59, type = "REL32", symbol = "?DrawSceneTransitionRectangle@@YGXPBUSceneTransitionRectangle@@I@Z", target = 0x451f30, addend = 0 },
+]
+
+[units.draw-scene-transition-fullscreen-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionDrawing.cpp"
+inputs = ["src/SceneTransitionDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionDrawingProbe@28"
+functions = ["DrawSceneTransitionFullscreenCallback"]
+symbol = "?DrawSceneTransitionFullscreenCallback@@YIHPAX@Z"
+target_address = 0x452540
+size = 64
+linkages = [
+  { offset = 22, type = "DIR32", symbol = "__real@44200000", target = 0x4a3ec4, addend = 0 },
+  { offset = 36, type = "DIR32", symbol = "__real@43f00000", target = 0x4a3ec0, addend = 0 },
+  { offset = 49, type = "REL32", symbol = "?DrawSceneTransitionRectangle@@YGXPBUSceneTransitionRectangle@@I@Z", target = 0x451f30, addend = 0 },
+]
+
+[units.draw-scene-transition-inset-secondary-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionDrawing.cpp"
+inputs = ["src/SceneTransitionDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionDrawingProbe@28"
+functions = ["DrawSceneTransitionInsetSecondaryCallback"]
+symbol = "?DrawSceneTransitionInsetSecondaryCallback@@YIHPAX@Z"
+target_address = 0x452580
+size = 74
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@42000000", target = 0x4a3d78, addend = 0 },
+  { offset = 19, type = "DIR32", symbol = "__real@41800000", target = 0x4a3e68, addend = 0 },
+  { offset = 35, type = "DIR32", symbol = "__real@43d00000", target = 0x4a3ebc, addend = 0 },
+  { offset = 50, type = "DIR32", symbol = "__real@43e80000", target = 0x4a3eb8, addend = 0 },
+  { offset = 59, type = "REL32", symbol = "?DrawSceneTransitionRectangle@@YGXPBUSceneTransitionRectangle@@I@Z", target = 0x451f30, addend = 0 },
+]
+
+[units.draw-scene-transition-alternate-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionDrawing.cpp"
+inputs = ["src/SceneTransitionDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-drawing-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionDrawingProbe@28"
+functions = ["DrawSceneTransitionAlternateCallback"]
+symbol = "?DrawSceneTransitionAlternateCallback@@YIHPAX@Z"
+target_address = 0x452680
+size = 81
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@42000000", target = 0x4a3d78, addend = 0 },
+  { offset = 18, type = "DIR32", symbol = "__real@41800000", target = 0x4a3e68, addend = 0 },
+  { offset = 37, type = "DIR32", symbol = "__real@43d00000", target = 0x4a3ebc, addend = 0 },
+  { offset = 51, type = "DIR32", symbol = "__real@43e80000", target = 0x4a3eb8, addend = 0 },
+  { offset = 66, type = "REL32", symbol = "?DrawSceneTransitionRectangle@@YGXPBUSceneTransitionRectangle@@I@Z", target = 0x451f30, addend = 0 },
+]

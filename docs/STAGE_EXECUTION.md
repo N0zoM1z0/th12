@@ -69,14 +69,14 @@ function extent or source owner:
 | Callback entry | Current complete ledger extent |
 | --- | --- |
 | 451ED0 | 93 bytes; newly reviewed, no source |
-| 452350 | 132 bytes, reviewed, no source |
+| 452350 | 132 bytes; source and cold exact viewport draw |
 | 4523E0 | 130 bytes; newly reviewed, no source |
-| 452470 | 74 bytes, reviewed, no source |
+| 452470 | 74 bytes; source and cold exact inset draw |
 | 4524C0 | 123 bytes; newly reviewed, no source |
-| 452540 | 64 bytes, reviewed, no source |
-| 452580 | 74 bytes; newly reviewed, no source |
+| 452540 | 64 bytes; source and cold exact fullscreen draw |
+| 452580 | 74 bytes; source and cold exact second inset draw |
 | 4525D0 | 172 bytes, reviewed, no source |
-| 452680 | 81 bytes, reviewed, no source |
+| 452680 | 81 bytes; source and cold exact alternate draw |
 | 4526E0 | 265 bytes, reviewed, no source |
 | 4527F0 | 361 bytes; newly reviewed, no source |
 | 452960 | 27 bytes; source and cold exact release callback |
@@ -91,6 +91,9 @@ own callees before claiming a complete transitive closure. Existing neighbor
 
 Cleanup 452F00/166 and release 452960/27 now have actual source and complete cold
 exact comparisons with real-CRT chain/lock/self-deletion examples. The
+499-byte rectangle helper and all five drawing callbacks are also cold exact
+with actual registered-chain SDK examples. Six update callbacks remain before
+the complete initializer/factory and Stage graph. The
 [bounded owner review](SCENE_TRANSITIONS.md) also adds the five missing
 callbacks with complete extents and indeterminate origins. The earlier register
 mistakenly called 451F30 untracked; its existing reviewed row is preserved.
