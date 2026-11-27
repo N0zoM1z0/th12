@@ -490,3 +490,5 @@ ReleaseAnimationRenderTargets,0x0044F370,function
 RecreateAnimationRenderTargets,0x0044F400,function
 InitializeRuntimeDeviceState,0x00451200,function
 CaptureRuntimeSurfaces,0x00431630,function
+DestroySceneTransition,0x00452F00,function
+ReleaseSceneTransitionCallback,0x00452960,function

@@ -252,6 +252,9 @@ four selected complete comparisons retain the overlay/callback exacts. Actual
 transition providers must be reconstructed next. [Bounded owner review](SCENE_TRANSITIONS.md)
 now covers five missing callbacks; the shared rectangle helper was already
 reviewed. Device reset/frame/product/runtime gates remain separate.
+Transition [cleanup and release](SCENE_TRANSITIONS.md) are now cold exact with
+actual chain execution examples. Rectangle submission and callback providers
+remain ahead of the initializer/factory and Stage source gate.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
 baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)

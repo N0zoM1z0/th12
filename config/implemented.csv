@@ -489,3 +489,5 @@ ReleaseAnimationRenderTargets
 RecreateAnimationRenderTargets
 InitializeRuntimeDeviceState
 CaptureRuntimeSurfaces
+DestroySceneTransition
+ReleaseSceneTransitionCallback

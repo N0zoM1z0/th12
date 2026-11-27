@@ -2232,3 +2232,21 @@ Two raw E9 candidates into 451ED0 are address-operand bytes in the preceding
 viewport owner, not instruction starts. Origin remains indeterminate and no
 source/exact credit changes. Reconstruct actual lower drawing/timer/cleanup
 services before the callbacks, initializer, factory and Stage integration.
+
+
+## R03 C2 transition cleanup and auxiliary release are exact
+
+[Transition lifetime](SCENE_TRANSITIONS.md) now supplies destructor 452F00/166
+and release callback 452960/27. Both complete cold primary PE/MAP/PDB owners
+replay exactly with all 19/2 linked fields, actual chain providers and native
+EAX/ECX receivers. No forced ABI or artificial returns are introduced. Cleanup
+reloads manager independently for each chain, preserves live lock-flag checks
+and leaves the dying object's pointer cells unchanged. Release uses real CRT
+delete and returns its observed zero, including for null context.
+
+Real-CRT examples pass partial/complete chain removal and actual auxiliary
+self-deletion in both locking modes. Main callback returns seven outside the
+lock; actual dispatcher invokes release while locked, cleanup recursively
+removes both owned elements, and depth/list/count checks pass. No owned provider
+is replaced. Rectangle submission and callbacks remain next before complete
+transition/Stage integration; product/runtime gates remain open.

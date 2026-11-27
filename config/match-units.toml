@@ -12967,3 +12967,54 @@ linkages = [
   { offset = 142, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
   { offset = 162, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
 ]
+
+[units.destroy-scene-transition]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionLifetime.cpp"
+inputs = ["src/SceneTransition.hpp"]
+support_sources = ["src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-lifetime-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionLifetimeProbe@8"
+functions = ["DestroySceneTransition"]
+symbol = "??1SceneTransitionView@@QAE@XZ"
+target_address = 0x452f00
+size = 166
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x498088, addend = 0 },
+  { offset = 17, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x4ce89c, addend = 0 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 38, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2064 },
+  { offset = 46, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2352 },
+  { offset = 55, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x462890, addend = 0 },
+  { offset = 61, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 72, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2064 },
+  { offset = 78, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49808c, addend = 0 },
+  { offset = 84, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2352 },
+  { offset = 93, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x4ce89c, addend = 0 },
+  { offset = 108, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 115, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2064 },
+  { offset = 123, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2352 },
+  { offset = 132, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x462890, addend = 0 },
+  { offset = 138, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2064 },
+  { offset = 151, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49808c, addend = 0 },
+  { offset = 157, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2352 },
+]
+
+[units.release-scene-transition-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionLifetime.cpp"
+inputs = ["src/SceneTransition.hpp"]
+support_sources = ["src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-lifetime-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionLifetimeProbe@8"
+functions = ["ReleaseSceneTransitionCallback"]
+symbol = "?ReleaseSceneTransitionCallback@@YIHPAX@Z"
+target_address = 0x452960
+size = 27
+linkages = [
+  { offset = 10, type = "REL32", symbol = "??1SceneTransitionView@@QAE@XZ", target = 0x452f00, addend = 0 },
+  { offset = 16, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46ca4f, addend = 0 },
+]

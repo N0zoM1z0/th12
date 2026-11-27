@@ -66,3 +66,55 @@ must use these actual providers and all nine native mode destinations. Track
 further transitive obligations explicitly; existing neighbor 452140/517 still
 needs its own role/reference review. Scoped source integration, complete exact
 codegen, native-product closure and runtime equivalence remain separate.
+
+## Actual cleanup and auxiliary release
+
+The 44-byte SceneTransitionView retains the observed chain, alpha/value and
+embedded timer offsets. Its constructor clears the timer's lazy-init bit as
+seen before the factory's full clear; no original nominal class is claimed.
+The actual destructor and auxiliary release callback now have maintained source.
+
+| Owner | Native bytes | Linked fields | Complete cold result |
+| --- | ---: | ---: | --- |
+| Destructor 452F00..452FA5 | 166 | 19 | Exact, zero differences |
+| Release callback 452960..45297A | 27 | 2 | Exact, zero differences |
+
+Cleanup samples update element and current manager before its first null test,
+conditionally locks through the live runtime flag, removes through the actual
+chain owner and rereads the flag before unlocking. It then independently reloads
+the draw element and global manager for the second removal. It does not clear
+the dying object's chain-pointer cells. No unconditional RAII unlock or extra
+pointer reset is introduced.
+
+The actual fastcall release callback deletes a nonnull context through this
+destructor and real CRT delete, then returns native zero. Null context is accepted
+by the delete expression. The cold producer includes actual chain removal and
+dispatch plus genuine lifetime/auxiliary-installation operations. Native EAX
+destructor receiver/RET and ECX callback receiver emerge naturally; no forced
+register declaration or unused ABI argument is added.
+
+Both complete primary-source PE/MAP/PDB contributions, current cold producer
+provenance, every linked field and fixed local destination replay exactly.
+Target-attested read-only review independently retains both complete boundaries,
+zero external interior references and following padding. Origin remains
+indeterminate. Only these two full results enter matches.csv.
+
+The real-CRT driver uses actual insertion, removal, dispatch and Win32 critical
+section zero. Both locking modes cover absent/update-only/draw-only/both chains,
+unowned elements whose link/callback cells can be inspected, and the original
+uncleared transition cells through raw storage after destruction. The live
+auxiliary path returns code seven from the main callback, invokes actual release
+under the dispatcher lock and removes/frees both owned elements and their owner.
+Nested locking returns depth to zero, lists become empty and dispatch returns
+one. No owned lifetime/chain provider is replaced or anchor executable run.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit destroy-scene-transition --unit release-scene-transition-callback
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-scene-transition
+scripts/repo-python scripts/compare-linked-function.py --unit release-scene-transition-callback
+scripts/repo-python scripts/test-scene-transition-lifetime.py
+```
+
+The rectangle helper and drawing/update callbacks remain next before the actual
+initializer/factory/Stage source gate. Generated families are disposable; use
+selected cold rebuilds after cleanup.

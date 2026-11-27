@@ -79,7 +79,7 @@ function extent or source owner:
 | 452680 | 81 bytes, reviewed, no source |
 | 4526E0 | 265 bytes, reviewed, no source |
 | 4527F0 | 361 bytes; newly reviewed, no source |
-| 452960 | 27 bytes, reviewed, no source |
+| 452960 | 27 bytes; source and cold exact release callback |
 
 Direct calls from the reviewed callback bodies additionally expose the existing
 reviewed 451F30/499 (called by 452350/452470/452540/452680) and cleanup 452F00/166
@@ -89,7 +89,9 @@ The CRT delete provider stays a library binding. Follow the untracked entries'
 own callees before claiming a complete transitive closure. Existing neighbor
 452140/517 is also unsourced; its role needs actual reference review.
 
-The [bounded owner review](SCENE_TRANSITIONS.md) now adds the five missing
+Cleanup 452F00/166 and release 452960/27 now have actual source and complete cold
+exact comparisons with real-CRT chain/lock/self-deletion examples. The
+[bounded owner review](SCENE_TRANSITIONS.md) also adds the five missing
 callbacks with complete extents and indeterminate origins. The earlier register
 mistakenly called 451F30 untracked; its existing reviewed row is preserved.
 Reconstruct actual lower timer/draw/cleanup services before the callback/

@@ -49,6 +49,14 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Transition cleanup](SCENE_TRANSITIONS.md) now supplies the actual destructor
+and auxiliary release callback, cold exact at 166/27 bytes with all 19/2 fields.
+Native private receivers emerge from genuine lifetime/dispatch callers. Real-CRT
+examples pass actual insertion/removal/dispatch and nested Win32 locks, including
+auxiliary self-deletion during update. No owned provider fixture is used.
+**Next reconstruct the lower transition rectangle helper and drawing callbacks**,
+then update callbacks/initializer/factory before actual Stage integration.
+
 [Transition owner review](SCENE_TRANSITIONS.md) adds five actual initializer-
 referenced callbacks missed by auto-analysis: 451ED0/93, 4523E0/130, 4524C0/123,
 452580/74 and 4527F0/361. Full recursive CFG, explicit read-only spans, every
