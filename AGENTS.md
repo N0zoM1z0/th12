@@ -8,10 +8,11 @@ existing work. Use English for maintained documentation and commit messages.
 The operator requires the commit prefix `gpt-6.1-sol:` and no REA calls; use the
 repository-local analysis and comparison scripts directly.
 
-The operator's current instruction is **do not push**. Keep all commits local.
-Do not run `git push` or publish repository changes unless the operator explicitly
-requests that action in a later message. Reconstruction work and local commits
-do not imply permission to push.
+The operator authorized initial publication to the public `N0zoM1z0/th12`
+repository, using TH10's README and GitHub metadata template. This supersedes
+the earlier local-only instruction for that publication. Subsequent
+reconstruction work and local commits do not imply permission to push again;
+keep later commits local unless the operator explicitly requests a push.
 
 Prioritize exact reconstruction and useful knowledge. Inspect the relevant
 owner, write natural C/C++, compile early, compare the complete affected extent,

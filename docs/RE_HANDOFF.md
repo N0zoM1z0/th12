@@ -1,12 +1,16 @@
-# TH12 reconstruction handoff — 2026-11-26
+# TH12 reconstruction handoff — 2026-11-27
 
-The operator requested cleanup and handoff to another agent. No new reconstruction
-was started after that request; the already-running cold builds and verification
-were allowed to finish. Read [AGENTS.md](../AGENTS.md) before resuming work.
+After the cleanup handoff, the operator authorized initial publication to the
+public `N0zoM1z0/th12` repository with TH10's README and GitHub metadata template.
+The original Japanese 1.00b title screen was captured again under Xvfb using
+the repository's own runtime Wine prefix, and progress was regenerated from
+the ledgers. No new reconstruction or exact acceptance was added.
+Read [AGENTS.md](../AGENTS.md) before resuming work.
 
 ## Constraints and authoritative state
 
-- Keep commits local. **Do not push** unless the operator explicitly asks later.
+- Initial public publication is authorized. Keep subsequent commits local unless
+  the operator explicitly requests another push.
 - Commit prefix: `gpt-6.1-sol:`. Maintain documentation in English.
 - No REA calls and no sub-agents unless requested. Use repository-local scripts.
 - Use `scripts/repo-python`; canonical target is read-only `resources/th12.exe`.

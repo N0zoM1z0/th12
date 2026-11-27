@@ -1,33 +1,29 @@
 # 東方星蓮船 ～ Undefined Fantastic Object
 
-Source reconstruction of the original Japanese **TH12 1.00b**, following the
-[TH10 reconstruction workflow](https://github.com/N0zoM1z0/th10).
+Agent workflow: follow the highest-priority requirements in [AGENTS.md](AGENTS.md).
+Use affected exact checks and searchable Markdown knowledge; ordinary notes do
+not require full CI or replay.
 
-<p align="center"><img src="resources/progress.svg" alt="TH12 reconstruction progress"></p>
+<p align="center">
+  <img
+    src="resources/title-screen.png"
+    width="640"
+    alt="Original Japanese TH12 1.00b title screen">
+</p>
 
-<p align="center"><img src="resources/title-screen.png" width="640" alt="Original Japanese TH12 1.00b title screen"></p>
+<p align="center">
+  <img src="resources/progress.svg" alt="TH12 reconstruction progress">
+</p>
 
-This checkout contains maintained TH12 source, pinned VC9 compiler recipes,
-normal-COFF and linked-PE comparison Oracles, a private Ghidra project and
-independent boundary/origin/source/exact ledgers. The native game product is
-still open: `config/build.toml` is explicitly a skeleton, and diagnostic anchor
-executables are never runnable game replacements.
+This project reconstructs the original Japanese TH12 version 1.00b executable,
+following the [TH10 reconstruction workflow](https://github.com/N0zoM1z0/th10).
+It tracks target identity, candidate boundaries, origin, source presence,
+codegen exactness, native-product closure, runtime semantics, and portability as
+separate facts.
 
-Start with [AGENTS.md](AGENTS.md), the [handoff](docs/RE_HANDOFF.md) and generated
-[progress](docs/PROGRESS.md). The [documentation index](docs/README.md) groups
-subsystem evidence and current frontiers. Counts come from the ledgers; older
-batch notes describe their recorded compiler contexts, not a claim that the
-whole game or original-resource runtime has been reconstructed.
+## Exact target
 
-Historical `.analysis/` reports and generated `build/` comparison caches were
-intentionally discarded at the operator's request. Findings remain in maintained
-source, recipes, ledgers and documentation. Cold-build a selected unit before
-its next comparison; do not repopulate every historical cache. See
-[artifact policy](docs/RE_ARTIFACTS.md).
-
-## Target
-
-Supply your own copy at ignored `resources/th12.exe`.
+Supply your own legal copy at the ignored path `resources/th12.exe`.
 
 | Property | Required value |
 | --- | --- |
@@ -42,6 +38,36 @@ The [pinned thcrap version database](https://github.com/thpatch/thcrap-tsa/blob/
 identifies this exact SHA as TH12 v1.00b `(original)`. The bundled `th12c.exe`
 is a separate Chinese-patched executable. Full identity, PE sections, mapped
 text hash and Rich records live in [config/target.toml](config/target.toml).
+
+```bash
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/validate-tracking.py --require-target
+scripts/repo-python scripts/progress.py --check
+```
+
+Original executables, game data, Ghidra projects, decompiler output, and
+downloaded tools are private and never committed.
+
+## Current status
+
+[PROGRESS.md](docs/PROGRESS.md) is generated from the ledgers and is the count
+authority. The candidate inventory remains provisional, and boundary and origin
+review remain incomplete. Exact function counts are not whole-game completion
+or byte coverage. The native game product is still open:
+`config/build.toml` is explicitly a skeleton, and diagnostic anchor executables
+are never runnable game replacements. Runtime semantics and portability remain
+open.
+
+A new agent reads [AGENTS.md](AGENTS.md), then [the current handoff](docs/RE_HANDOFF.md)
+for owner priorities, then the selected owner's source and ledger rows.
+[KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) holds durable TH12 findings, and the
+[documentation index](docs/README.md) groups subsystem evidence and frontiers.
+
+Historical `.analysis/` reports and generated `build/` comparison caches were
+intentionally discarded at the operator's request. Findings remain in maintained
+source, recipes, ledgers and documentation. Cold-build a selected unit before
+its next comparison; do not repopulate every historical cache. See
+[artifact policy](docs/RE_ARTIFACTS.md).
 
 ## Local setup
 
@@ -86,6 +112,15 @@ and inventory export are for unreviewed bootstrap inventories, not for resuming
 this maintained checkout. `scripts/build.py` reports the open
 whole-build graph rather than linking a placeholder executable.
 
+## Required phase order
+
+1. Reconcile authored boundaries and recover exact historical-toolchain units.
+2. Close and exercise the faithful Windows i386 product, including data owners,
+   initializers, resources, libraries, and runtime scenarios.
+3. Perform semantic reconstruction using both the original target and the
+   reconstructed native i386 product as runtime Oracles.
+4. Start portability only after the native semantic baseline is trustworthy.
+
 ## Project map
 
 - [Progress](docs/PROGRESS.md): generated candidate, review, source and exact totals.
@@ -99,3 +134,7 @@ whole-build graph rather than linking a placeholder executable.
 Original binaries/data, tool payloads, private documents, databases and generated
 decompiler text are ignored. Public CI checks declarations and syntax without
 these inputs; `scripts/ci.py --full` also runs the synthetic Oracle controls.
+
+## License
+
+This project uses the [MIT license](LICENSE).
