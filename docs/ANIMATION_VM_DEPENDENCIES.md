@@ -1,7 +1,9 @@
 # Animation VM dependency register
 
 R00 is complete for the first animation VM group. The next source package is
-**R01 B**, followed by R01 C and R02 A/B/C below.
+**R01 C**, followed by R02 A/B/C below.
+[R01 B](ANIMATION_VM_TWEEN_SETUP.md) supplies all six initializers: three exact
+and three documented code-generation frontiers.
 [R01 A](ANIMATION_VM_TIMERS.md) now supplies both timer owners with complete
 cold exact comparisons. The analysis observations below describe the R00 state;
 current source and acceptance states take precedence in the ledgers. This
@@ -62,7 +64,7 @@ code-generation differences. Missing entries below remain unmapped owners.
 | `00406680` | 1 | SecondaryScriptSine | [SecondaryScriptMath.cpp](../src/SecondaryScriptMath.cpp); exact ledger; `script-sine` |
 | `004067E0` | 4 | SetStageTimer | [StageTween.cpp](../src/StageTween.cpp); exact ledger; `set-stage-timer` |
 | `0040D660` | 1 | AnimationRandomRange | [AnimationRandom.cpp](../src/AnimationRandom.cpp); exact ledger; `animation-random-range` |
-| `00425790` | 1 | Configure VM tween at +1AC | Missing; **R01 B** |
+| `00425790` | 1 | Configure VM tween at +1AC | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); exact ledger; **R01 B complete** |
 | `004317D0` | 1 | CameraTangent | [CameraMath.cpp](../src/CameraMath.cpp); exact ledger; `camera-tangent` |
 | `0043ADB0` | 1 | Negate integer offset and delegate to the timer offset service | [AnimationVmTimers.cpp](../src/AnimationVmTimers.cpp); exact ledger; **R01 A complete** |
 | `00454B80` | 2 | BindAnimationSprite | [AnimationSpriteBinding.cpp](../src/AnimationSpriteBinding.cpp); exact ledger; `bind-animation-sprite` |
@@ -77,11 +79,11 @@ code-generation differences. Missing entries below remain unmapped owners.
 | `00459100` | 2 | StepAnimationFloatScalarTween | [AnimationTween.cpp](../src/AnimationTween.cpp); exact ledger; `step-animation-float-scalar-tween` |
 | `004592B0` | 2 | ResetAnimationScalarTweenTime | [AnimationTween.cpp](../src/AnimationTween.cpp); exact ledger; `reset-animation-scalar-tween-time` |
 | `004594B0` | 4 | Compute a float pair using FSINCOS and radius | Missing; **R01 C** |
-| `00459530` | 1 | Configure VM tween at +1E8 | Missing; **R01 B** |
-| `004595C0` | 1 | Configure VM byte scalar tween at +270 | Missing; **R01 B** |
-| `00459640` | 1 | Configure VM color-triple tween at +224 | Missing; **R01 B** |
-| `00459830` | 1 | Configure VM color-triple tween at +E8 | Missing; **R01 B** |
-| `004599B0` | 2 | Configure VM byte scalar tween at +134 | Missing; **R01 B** |
+| `00459530` | 1 | Configure VM tween at +1E8 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); exact ledger; **R01 B complete** |
+| `004595C0` | 1 | Configure VM byte scalar tween at +270 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); exact ledger; **R01 B complete** |
+| `00459640` | 1 | Configure VM color-triple tween at +224 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); source frontier; **R01 B complete** |
+| `00459830` | 1 | Configure VM color-triple tween at +E8 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); source frontier; **R01 B complete** |
+| `004599B0` | 2 | Configure VM byte scalar tween at +134 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); source frontier; **R01 B complete** |
 | `0045CDF0` | 2 | BuildAnimationQuadForMode | [AnimationGeometryMode.cpp](../src/AnimationGeometryMode.cpp); source frontier; `build-animation-quad-for-mode` |
 | `0045D9A0` | 1 | Replace generated storage and install update/draw callbacks | Missing; **R01 C** |
 | `00461720` | 5 | CreateRelatedSceneAnimationVmId | [SceneAnimationRelations.cpp](../src/SceneAnimationRelations.cpp); source frontier; `create-related-scene-animation-vm-id` |

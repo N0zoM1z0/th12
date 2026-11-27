@@ -1870,3 +1870,21 @@ scaled offset behavior. The called offset provider remains the independent
 106/96-byte frontier; its supported ABI permits the two new helper dependency
 gates to close without granting it exact credit. Existing provider contexts
 are unchanged. R01 B's six tween initializers are the next source package.
+
+## R01 B typed tween setup and capture frontiers
+
+[The initializer package](ANIMATION_VM_TWEEN_SETUP.md) supplies complete source
+for the six VM pair/color/alpha setup owners. Both scale owners (138 bytes each)
+and secondary alpha (118 bytes) pass cold full-extent zero-difference comparison
+with exhaustive scale bindings and native private ABIs. Two 216-byte color
+owners remain nonexact with 50/46 byte differences in capture/register/store
+scheduling. Primary alpha remains 130/132 with candidate DL mode/RET8 versus
+native stack mode/RET12. Equal size never grants the color owners exact credit.
+
+Color inputs are captured after control clearing and before endpoint stores;
+real-CRT checks cover both alias scenarios, byte zero-extension, pair payloads,
+control preservation/clearing and timer initialization. Inline three-argument
+vector construction did not restore native capture scheduling. R02 B's actual
+VM context is the next discriminating producer for these three frontiers; retain
+the independent context and carry unresolved questions to R09 if necessary.
+R01 B's source dependency gate passes; R01 C is next.

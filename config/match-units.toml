@@ -11312,3 +11312,102 @@ linkages = [
 ]
 [units.clear-secondary-animation-flag-bit-1.support_profiles]
 "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+[units.configure-animation-scale-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmTweenSetup.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-tween-setup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmTweenSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmTweenSetupProbe@40"
+functions = ["ConfigureAnimationScaleTween"]
+symbol = "?ConfigureAnimationScaleTween@@YGXPAUAnimationVmTweenSetupView@@HEPBUAnimationFloatPair@@1@Z"
+target_address = 0x00425790
+size = 138
+linkages = [
+  { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.configure-animation-secondary-scale-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmTweenSetup.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-tween-setup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmTweenSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmTweenSetupProbe@40"
+functions = ["ConfigureAnimationSecondaryScaleTween"]
+symbol = "?ConfigureAnimationSecondaryScaleTween@@YGXPAUAnimationVmTweenSetupView@@HEPBUAnimationFloatPair@@1@Z"
+target_address = 0x00459530
+size = 138
+linkages = [
+  { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.configure-animation-secondary-alpha-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmTweenSetup.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-tween-setup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmTweenSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmTweenSetupProbe@40"
+functions = ["ConfigureAnimationSecondaryAlphaTween"]
+symbol = "?ConfigureAnimationSecondaryAlphaTween@@YGXPAUAnimationVmTweenSetupView@@HEEE@Z"
+target_address = 0x004595C0
+size = 118
+linkages = [
+  { offset = 83, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.configure-animation-secondary-color-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmTweenSetup.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-tween-setup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmTweenSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmTweenSetupProbe@40"
+functions = ["ConfigureAnimationSecondaryColorTween"]
+symbol = "?ConfigureAnimationSecondaryColorTween@@YGXPAUAnimationVmTweenSetupView@@HEPBE1@Z"
+target_address = 0x00459640
+size = 216
+frontier = true
+linkages = [
+  { offset = 177, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.configure-animation-color-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmTweenSetup.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-tween-setup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmTweenSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmTweenSetupProbe@40"
+functions = ["ConfigureAnimationColorTween"]
+symbol = "?ConfigureAnimationColorTween@@YGXPAUAnimationVmTweenSetupView@@HEPBE1@Z"
+target_address = 0x00459830
+size = 216
+frontier = true
+linkages = [
+  { offset = 177, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.configure-animation-alpha-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmTweenSetup.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-tween-setup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmTweenSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmTweenSetupProbe@40"
+functions = ["ConfigureAnimationAlphaTween"]
+symbol = "?ConfigureAnimationAlphaTween@@YGXPAUAnimationVmTweenSetupView@@HEEE@Z"
+target_address = 0x004599B0
+size = 132
+frontier = true
+linkages = [
+  { offset = 97, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
