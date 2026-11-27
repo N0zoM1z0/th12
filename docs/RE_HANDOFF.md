@@ -56,9 +56,10 @@ PDB contribution is 13,744/12,992 bytes; 421 candidate fields are fully decoded
 against a 435-field native manifest. The strict Oracle rejects the unequal
 complete extent; no exact credit is granted. Shared suffixes, acos/atan call
 duplication and a pooled constant without a unique MAP public remain frontiers.
-Source examples and selected helper caller-context replays are next; the R02 B
-source dependency gate remains open. Commit the driver separately after it
-passes, then proceed to R02 C's actual consumer integration.
+The real-CRT source examples pass, including actual child binding/publication
+recursion and the native pre-reset RNG flag write. Selected helper caller-context
+replays are running; the R02 B source dependency gate remains open until their
+findings are retained, followed by R02 C actual consumer integration.
 
 [R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners.
 Integer read and both destinations are cold exact at 211/162/104 bytes with all

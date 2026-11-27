@@ -1,0 +1,306 @@
+#include "AnimationVmExecutionState.hpp"
+#include "MainRuntime.hpp"
+#include "AsciiSceneLifetime.hpp"
+#include "Random.hpp"
+#include "ProjectedAnimation.hpp"
+#include "FoggedAnimation.hpp"
+#include <assert.h>
+#include <limits.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+MainRuntimeView g_MainRuntime = {0};
+RenderBatchView *g_RenderBatch;
+AsciiSceneView *g_AsciiScene;
+RandomStateView g_PrimaryRandomState = {0x1234, 0, 0};
+RandomStateView g_TextRandomState = {0x5678, 0, 0};
+CameraVector g_AnimationExternalVector = {1.0f, 2.0f, 3.0f};
+float g_AnimationTimeScale = 1.0f;
+RenderVertex g_AnimationQuad[4];
+
+// Only unexercised SDK math entrypoints are fixtures. Unexpected drawing fails
+// immediately; the interpreter and every owned provider use maintained source.
+static __declspec(noreturn) void UnexpectedSdkMath() { abort(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationX(D3DMATRIX *, float) { UnexpectedSdkMath(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationY(D3DMATRIX *, float) { UnexpectedSdkMath(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixRotationZ(D3DMATRIX *, float) { UnexpectedSdkMath(); }
+extern "C" D3DMATRIX *WINAPI D3DXMatrixMultiply(D3DMATRIX *, const D3DMATRIX *, const D3DMATRIX *) { UnexpectedSdkMath(); }
+extern "C" CameraVector *WINAPI D3DXVec3Project(CameraVector *, const CameraVector *,
+    const D3DVIEWPORT9 *, const D3DMATRIX *, const D3DMATRIX *, const D3DMATRIX *) { UnexpectedSdkMath(); }
+extern "C" FogTransformVector *WINAPI D3DXVec3Transform(FogTransformVector *, const CameraVector *, const D3DMATRIX *) { UnexpectedSdkMath(); }
+
+namespace
+{
+typedef AnimationVmExecutionView Vm;
+struct Command
+{
+    AnimationVmInstruction header;
+    AnimationVmOperand args[10];
+};
+struct Program
+{
+    Command commands[24];
+    int count;
+    Program() : count(0) { memset(commands, 0, sizeof(commands)); }
+    Command &Add(int opcode, int time = 0, unsigned short references = 0)
+    {
+        assert(count < 24);
+        Command &c = commands[count++];
+        c.header.opcode = static_cast<short>(opcode);
+        c.header.byteSize = sizeof(Command);
+        c.header.time = static_cast<short>(time);
+        c.header.references = references;
+        return c;
+    }
+    int Offset(int index) const { return index * sizeof(Command); }
+};
+void Start(Vm &vm, Program &program)
+{
+    memset(&vm, 0, sizeof(vm));
+    vm.scriptStart = reinterpret_cast<unsigned char *>(program.commands);
+    vm.instruction = &program.commands[0].header;
+    vm.time.scale = &g_AnimationTimeScale;
+    vm.time.flags = 1;
+    vm.scale.x = vm.scale.y = 1.0f;
+    vm.color.value = 0xffffffff;
+}
+int Execute(Vm &vm) { return ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&vm)); }
+struct HookVm : Vm
+{
+    int FinishEarly()
+    {
+        assert(g_AnimationTimeScale == 1.0f);
+        integers[0] = 91;
+        return 1;
+    }
+};
+AnimationVmExecutionHook EarlyHook()
+{
+    int (HookVm::*member)() = &HookVm::FinishEarly;
+    typedef char SingleInheritanceMemberSize[sizeof(member) == sizeof(AnimationVmExecutionHook) ? 1 : -1];
+    AnimationVmExecutionHook callback;
+    // Install a real VC9 member callback in the observed one-word physical slot.
+    memcpy(&callback, &member, sizeof(callback));
+    return callback;
+}
+void EntryAndClock()
+{
+    Program program;
+    program.Add(0, 100);
+    Vm vm;
+    Start(vm, program);
+    vm.instruction = NULL;
+    vm.flags = 0x80040000;
+    g_AnimationTimeScale = 0.25f;
+    assert(Execute(vm) == 1 && g_AnimationTimeScale == 0.25f);
+    vm.instruction = &program.commands[0].header;
+    assert(Execute(vm) == 0 && g_AnimationTimeScale == 0.25f && vm.time.current == 0);
+    vm.flags = 0x80000000;
+    vm.angularVelocity.z = 0.5f;
+    vm.scaleVelocity.x = 2.0f;
+    assert(Execute(vm) == 0 && g_AnimationTimeScale == 0.25f);
+    assert(vm.time.current == 1 && vm.time.previous == 0 && vm.rotation.z == 0.5f && vm.scale.x == 3.0f);
+    vm.executionHook = EarlyHook();
+    int previous = vm.time.current;
+    assert(Execute(vm) == 1 && g_AnimationTimeScale == 1.0f && vm.time.current == previous);
+    assert(vm.integers[0] == 91);
+    Start(vm, program);
+    g_AnimationTimeScale = 0.25f;
+    assert(Execute(vm) == 0 && vm.time.current == 0 && vm.time.fraction == 0.25f);
+    g_AnimationTimeScale = 1.0f;
+}
+void ArithmeticAndReferences()
+{
+    Program program;
+    Command &sum = program.Add(18, 0, 1);
+    sum.args[0].integer = 10000; sum.args[1].integer = INT_MAX; sum.args[2].integer = 1;
+    Command &copy = program.Add(7, 0, 3);
+    copy.args[0].real = 10004.0f; copy.args[1].real = 10000.0f;
+    Command &mod = program.Add(17, 0, 1);
+    mod.args[0].real = 10001.0f; mod.args[1].real = 4.0f;
+    Command &random = program.Add(40, 0, 1);
+    random.args[0].integer = 10002; random.args[1].integer = 0;
+    Command &packed = program.Add(65, 0, 0xffff);
+    packed.args[0].halves.low = 2; packed.args[0].halves.high = 1;
+    program.Add(0); program.Add(64); program.Add(200); program.Add(2);
+    Vm vm;
+    Start(vm, program);
+    vm.integers[1] = 15;
+    unsigned int primary = g_PrimaryRandomState.calls, secondary = g_TextRandomState.calls;
+    assert(Execute(vm) == 1 && !vm.instruction);
+    assert(vm.integers[0] == INT_MIN && vm.reals[0] == static_cast<float>(INT_MIN));
+    // 10001 is a readable integer selector, but a float destination falls back
+    // to the writable operand itself. Compound fmod must resolve its left value.
+    assert(mod.args[0].real == 3.0f && vm.integers[1] == 15);
+    assert(vm.integers[2] == 0 && g_PrimaryRandomState.calls == primary && g_TextRandomState.calls == secondary);
+    assert(((vm.flags >> 19) & 3) == 2 && ((vm.flags >> 21) & 3) == 1);
+
+    Program bezier;
+    Command &curve = bezier.Add(100, 0, 0x300);
+    curve.args[0].integer = 20;
+    for (int i = 1; i < 10; ++i) curve.args[i].real = static_cast<float>(i);
+    curve.args[8].real = 10004.0f; curve.args[9].real = 10005.0f;
+    bezier.Add(2);
+    Start(vm, bezier); vm.reals[0] = 30.0f; vm.reals[1] = 40.0f;
+    assert(Execute(vm) == 1 && vm.positionTween.duration == 20 && vm.positionTween.mode == 8);
+    assert(vm.positionTween.control1.x == 1.0f && vm.positionTween.control2.x == 7.0f);
+    assert(vm.positionTween.control2.y == 30.0f && vm.positionTween.control2.z == 40.0f);
+    assert(vm.positionTween.target.x == 4.0f && vm.positionTween.target.y == 5.0f && vm.positionTween.target.z == 6.0f);
+}
+void OrderedComparisons()
+{
+    union { unsigned int bits; float real; } nan;
+    nan.bits = 0x7fc00001;
+    for (int opcode = 29; opcode <= 39; opcode += 2)
+    {
+        Program program;
+        Command &branch = program.Add(opcode);
+        branch.args[0].real = nan.real; branch.args[1].real = 1.0f;
+        branch.args[2].integer = program.Offset(3); branch.args[3].integer = 0;
+        Command &no = program.Add(6, 0, 1);
+        no.args[0].integer = 10000; no.args[1].integer = 1;
+        program.Add(2);
+        Command &yes = program.Add(6, 0, 1);
+        yes.args[0].integer = 10000; yes.args[1].integer = 2;
+        program.Add(2);
+        Vm vm; Start(vm, program);
+        assert(Execute(vm) == 1 && vm.integers[0] == (opcode == 31 ? 2 : 1));
+    }
+}
+void EventWaitAndRestore()
+{
+    Program program;
+    program.Add(63);
+    Command &marker = program.Add(64, 10); marker.args[0].integer = 7;
+    Command &handler = program.Add(6, 10, 1);
+    handler.args[0].integer = 10000; handler.args[1].integer = 55;
+    program.Add(81, 10);
+    program.Add(-1);
+    Vm vm; Start(vm, program);
+    vm.event = 7; vm.flags = 0x2000;
+    vm.time.current = 7; vm.time.previous = 6; vm.time.fraction = 7.0f; vm.time.flags = 5;
+    vm.scaleVelocity.y = 2.0f;
+    assert(Execute(vm) == 0 && vm.integers[0] == 55 && !vm.event);
+    assert(vm.savedInstruction == &program.commands[0].header && vm.savedTime.current == 7);
+    assert(vm.savedTime.previous == 6 && vm.savedTime.fraction == 7.0f && vm.savedTime.flags == 5);
+    assert(vm.instruction == &program.commands[0].header && vm.time.current == 7 && vm.time.fraction == 7.0f);
+    assert(vm.scale.y == 3.0f && (vm.flags & 0x2000));
+
+    Program fallback;
+    fallback.Add(63);
+    Command &first = fallback.Add(64); first.args[0].integer = -1;
+    Command &old = fallback.Add(6, 0, 1); old.args[0].integer = 10000; old.args[1].integer = 1;
+    fallback.Add(2);
+    Command &last = fallback.Add(64); last.args[0].integer = -1;
+    Command &selected = fallback.Add(6, 0, 1); selected.args[0].integer = 10000; selected.args[1].integer = 2;
+    fallback.Add(2); fallback.Add(-1);
+    Start(vm, fallback); vm.event = 123;
+    assert(Execute(vm) == 1 && vm.integers[0] == 2 && !vm.event);
+
+    Program missing;
+    missing.Add(63); missing.Add(-1);
+    Start(vm, missing); vm.event = 99; vm.uvVelocity.x = 2.25f;
+    assert(Execute(vm) == 0 && !vm.event && vm.time.current == 0 && vm.uvOffset.x == 1.25f);
+}
+SceneAnimationFileView firstFile, secondFile;
+AnimationChunkHeaderView data;
+AnimationSpriteView sprites[265];
+int selectorCalls;
+int __fastcall SelectSprite(Vm *vm, int input)
+{
+    assert((vm->flags & 1) && input == 4);
+    ++selectorCalls;
+    vm->file = &secondFile;
+    vm->instruction = NULL; // Ordinary advance must still use the captured instruction.
+    return 8;
+}
+void SpriteBindingAndRandom()
+{
+    memset(sprites, 0, sizeof(sprites));
+    firstFile.data = secondFile.data = &data;
+    firstFile.sprites = secondFile.sprites = sprites;
+    sprites[8].width = 37.0f; sprites[8].height = 29.0f;
+    sprites[8].textureWidth = sprites[8].textureHeight = 128.0f;
+    sprites[264] = sprites[8]; sprites[264].width = 91.0f;
+    Program program;
+    Command &bind = program.Add(3); bind.args[0].integer = 4;
+    program.Add(2);
+    Vm vm; Start(vm, program); vm.spriteSelector = SelectSprite; vm.file = &firstFile;
+    vm.time.current = 9;
+    assert(Execute(vm) == 1 && selectorCalls == 1 && vm.file == &secondFile);
+    assert(vm.spriteId == 8 && vm.width == 37.0f && vm.spriteChangeTime == 9);
+    Start(vm, program); vm.file = &firstFile;
+    bind.args[0].integer = -5;
+    g_AsciiScene = static_cast<AsciiSceneView *>(calloc(1, sizeof(AsciiSceneView)));
+    assert(g_AsciiScene); g_AsciiScene->transitionFile = &secondFile;
+    assert(Execute(vm) == 1 && vm.spriteId == 264 && vm.width == 91.0f);
+    free(g_AsciiScene); g_AsciiScene = NULL;
+
+    Program random;
+    Command &choose = random.Add(102); choose.args[0].integer = 8; choose.args[1].integer = 1;
+    random.Add(2);
+    Start(vm, random); vm.file = &firstFile; vm.flags2 = 1;
+    unsigned int primary = g_PrimaryRandomState.calls, secondary = g_TextRandomState.calls;
+    assert(Execute(vm) == 1 && vm.spriteId == 8);
+    assert(g_PrimaryRandomState.calls == primary && g_TextRandomState.calls == secondary + 2);
+}
+void RelatedFactoryRecursion()
+{
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+    assert(g_RenderBatch);
+    Program child;
+    Command &write = child.Add(6, 0, 1); write.args[0].integer = 10000; write.args[1].integer = 77;
+    child.Add(2);
+    unsigned char *scripts[1] = {reinterpret_cast<unsigned char *>(child.commands)};
+    firstFile.scripts = scripts;
+    Program program;
+    Command &create = program.Add(96); create.args[0].integer = 0;
+    create.args[1].real = 12.0f; create.args[2].real = 14.0f;
+    program.Add(2);
+    Vm parent; Start(parent, program); parent.file = &firstFile; parent.layer = 9;
+    assert(Execute(parent) == 1);
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    assert(registry->first && registry->executedScripts == 1);
+    Vm *created = reinterpret_cast<Vm *>(registry->first->vm);
+    assert(created->parent == &parent && created->layer == 9 && created->integers[0] == 77);
+    assert(created->extraOffset.x == 12.0f && created->extraOffset.y == 14.0f);
+    assert(!created->instruction);
+    // Native factory ORs this bit before BindScript calls the full VM reset.
+    assert(created->flags2 == 0);
+    assert(reinterpret_cast<SceneAnimationVmView *>(&parent)->drawNode.next ==
+        &reinterpret_cast<SceneAnimationVmView *>(created)->drawNode);
+    free(g_RenderBatch); g_RenderBatch = NULL;
+}
+void GeometryAndTweenPhase()
+{
+    Program program; program.Add(0, 100);
+    Vm vm; Start(vm, program);
+    vm.flags = 13u << 23;
+    vm.scale.x = 2.0f; vm.scale.y = 4.0f;
+    vm.rotation.x = 1.0f; vm.rotation.z = 0.5f;
+    vm.position.x = 2.0f; vm.position.z = 3.0f;
+    vm.integers[0] = 3; vm.integers[1] = 2;
+    RenderVertex vertices[8]; memset(vertices, 0, sizeof(vertices)); vm.generated = vertices;
+    assert(Execute(vm) == 0);
+    assert(vertices[0].x == 7.0f && vertices[0].y == 0.0f && vertices[0].z == 3.0f);
+    assert(vertices[1].x == 5.0f && vertices[1].y == 0.0f && vertices[4].v == 2.0f);
+    Start(vm, program); vm.flags = 9u << 23; vm.generated = vertices;
+    vm.scale.x = 2.0f; vm.scale.y = 4.0f; vm.integers[0] = 4; vm.integers[1] = 2;
+    assert(Execute(vm) == 0);
+    assert(vertices[6].x == vertices[0].x && vertices[7].x == vertices[1].x);
+    assert(vertices[6].v == 2.0f && vertices[7].v == 2.0f);
+    Start(vm, program);
+    vm.uvVelocity.x = 0.25f;
+    vm.uVelocityTween.duration = 2; vm.uVelocityTween.initial = 0.25f; vm.uVelocityTween.target = 0.75f;
+    vm.uVelocityTween.time.flags = 1; vm.uVelocityTween.time.scale = &g_AnimationTimeScale;
+    assert(Execute(vm) == 0 && vm.uvOffset.x == 0.25f && vm.uvVelocity.x == 0.5f);
+    assert(Execute(vm) == 0 && vm.uvOffset.x == 0.75f && vm.uvVelocity.x == 0.75f);
+}
+}
+int main()
+{
+    EntryAndClock(); ArithmeticAndReferences(); OrderedComparisons();
+    EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
+    return 0;
+}

@@ -1968,3 +1968,13 @@ Wait preserves frame work while freezing the script clock, and the +4A8 hook's
 terminal path deliberately leaves the forced global scale in place. Candidate
 suffix merging, duplicated acos/atan sites and an unpublic pooled constant are
 retained as concrete codegen questions for actual TU convergence.
+
+R02 B's real-CRT source driver now passes entry/clock/hook, arithmetic/reference,
+NaN comparison, event/wait, sprite mutation/fallback/RNG, actual child
+factory/binding/publication, ribbon/arc and tween-phase examples. No owned
+provider is a function fixture; six unexercised SDK math boundaries fail if
+called. The child test also confirms a native ordering consequence: flags2 bit
+0 is written at `0046176F`, then cleared by the reset reached through
+`00461797 -> 00454D3F -> 00402520`. Its original survival expectation was wrong;
+production source ordering is preserved. Helper caller-context replays remain
+open before the R02 B source gate passes.

@@ -3,8 +3,8 @@
 `AnimationVmExecution.cpp` supplies the complete first source candidate for
 `00455630..004588EF`. It covers all 110 explicit opcode arms, default advancement,
 event dispatch, frame updates and exits. R01 A/B/C and R02 A supply its lower
-services. The source dependency gate remains open pending source examples and
-actual caller-context checks; this checkpoint grants no exact acceptance.
+services. The real-CRT source examples pass. The source dependency gate remains
+open pending actual helper caller-context checks; no exact acceptance is granted.
 
 ## Instruction and execution layout
 
@@ -82,11 +82,29 @@ acos/atan have two sites each rather than one. One pooled double constant
 fields resolve to manifest symbols with their actual addends. These are
 codegen/ownership frontiers, not permission to relax acceptance.
 
-## Next checks
+## Source examples and next checks
 
-Run the actual-CRT driver in `scripts/test-animation-vm-execution.py`; it supplies
-synthetic script/global inputs and real lower/factory/binding owners. Then
-replay selected helper frontiers as primary owners in this real caller context,
+`scripts/test-animation-vm-execution.py` passes with synthetic scripts/globals,
+the actual interpreter and real lower/factory/pool/publication/binding owners.
+Its only function fixtures are six unexercised D3DX SDK math entrypoints that
+terminate the test if called. All owned drawing providers needed for linking
+come from maintained source; no diagnostic anchor code is executed.
+
+The driver checks entry/disabled ordering, fractional and forced clocks, the
+early-hook scale exception, wrapped arithmetic, writable operand fallback,
+zero-bound RNG consumption, packed opcode 65, high reference bits in opcode 100,
+all six float comparison predicates with NaN, event fallback and timer restore,
+wait-frame work, sprite-hook cursor/file mutation, negative sprite fallback,
+secondary random sprite selection, real child binding/publication recursion,
+ribbon/arc vertices and closure, and UV updates before velocity tweens.
+
+The initial child test incorrectly expected flags2 bit 0 to survive binding.
+Native `0046176F` sets it before `00461797` calls BindScript; BindScript calls
+the complete VM reset at `00454D3F`. The existing exact reset clears that bit.
+The test now checks zero after successful child binding, preserving the native
+ordering rather than moving the write after reset.
+
+Replay selected helper frontiers as primary owners in this real caller context,
 retaining their independent contexts. R02 C replaces the interpreter fixture
 in the relevant existing binding/update/event/host drivers. Source examples do
 not establish original-game runtime equivalence or whole-product closure.
