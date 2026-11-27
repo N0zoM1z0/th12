@@ -49,6 +49,15 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Transition owner review](SCENE_TRANSITIONS.md) adds five actual initializer-
+referenced callbacks missed by auto-analysis: 451ED0/93, 4523E0/130, 4524C0/123,
+452580/74 and 4527F0/361. Full recursive CFG, explicit read-only spans, every
+incoming reference and adjacent padding are reviewed; origin stays indeterminate.
+The prior register's sixth missing lead, 451F30, already has a reviewed 499-byte
+row and is preserved. No source/exact credit changes. **Next reconstruct lower
+transition drawing and cleanup**, then callbacks/initializer/factory before
+actual Stage integration. Existing timer/chain providers must be reused.
+
 [R03 C2's transition consumer correction](STAGE_EXECUTION.md) now uses the actual
 six-word tuple `(3,30,0,0,0,11)` consistently in source, declaration, fixtures and
 callee binding. Both focused real-CRT drivers pass. Complete main Stage draw is
@@ -56,8 +65,8 @@ callee binding. Both focused real-CRT drivers pass. Complete main Stage draw is
 COFF callbacks retain their complete seven-byte exact results. No exact count
 changes. **Next review/reconstruct the actual transition provider closure**:
 factory 4529A0/85, initializer 452A60/1172, twelve callback entries, cleanup and
-lower drawing/timer services. Six concrete untracked entry/helper leads are
-listed in the register; review their full extents/origins before new ledger rows.
+lower drawing/timer services. The five previously missing callback entries are
+now reviewed in the latest checkpoint; the shared drawing helper was already tracked.
 Actual transition, VM/mesh/draw and acquisition/lifetime integration remain open.
 
 [Surface capture](RUNTIME_SURFACE_CAPTURE.md) now has a complete 198/194-byte

@@ -249,8 +249,9 @@ passes actual 48-provider source integration and retains its complete native
 frontier. [C2's entry register](STAGE_EXECUTION.md) identifies a six-word native
 transition contract; the source/header/fixtures/binding are now corrected and
 four selected complete comparisons retain the overlay/callback exacts. Actual
-transition providers, including six untracked callback/helper leads, must be
-reviewed/reconstructed next. Device reset/frame/product/runtime gates remain separate.
+transition providers must be reconstructed next. [Bounded owner review](SCENE_TRANSITIONS.md)
+now covers five missing callbacks; the shared rectangle helper was already
+reviewed. Device reset/frame/product/runtime gates remain separate.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
 baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)

@@ -68,33 +68,34 @@ function extent or source owner:
 
 | Callback entry | Current complete ledger extent |
 | --- | --- |
-| 451ED0 | Untracked; review CFG, neighbors and incoming references |
+| 451ED0 | 93 bytes; newly reviewed, no source |
 | 452350 | 132 bytes, reviewed, no source |
-| 4523E0 | Untracked; review required |
+| 4523E0 | 130 bytes; newly reviewed, no source |
 | 452470 | 74 bytes, reviewed, no source |
-| 4524C0 | Untracked; review required |
+| 4524C0 | 123 bytes; newly reviewed, no source |
 | 452540 | 64 bytes, reviewed, no source |
-| 452580 | Untracked; review required |
+| 452580 | 74 bytes; newly reviewed, no source |
 | 4525D0 | 172 bytes, reviewed, no source |
 | 452680 | 81 bytes, reviewed, no source |
 | 4526E0 | 265 bytes, reviewed, no source |
-| 4527F0 | Untracked; review required |
+| 4527F0 | 361 bytes; newly reviewed, no source |
 | 452960 | 27 bytes, reviewed, no source |
 
-Direct calls from the reviewed callback bodies additionally expose untracked
-451F30 (called by 452350/452470/452540/452680) and reviewed cleanup 452F00/166
+Direct calls from the reviewed callback bodies additionally expose the existing
+reviewed 451F30/499 (called by 452350/452470/452540/452680) and cleanup 452F00/166
 (called by 452960). Already owned providers include actual SetStageTimer,
 AdvanceStageTimer, RandomNext32, FlushRenderBatch and UnregisterChainElement.
 The CRT delete provider stays a library binding. Follow the untracked entries'
 own callees before claiming a complete transitive closure. Existing neighbor
 452140/517 is also unsourced; its role needs actual reference review.
 
-Recover the six untracked leads' complete code/alignment/table extents and review
-origin before adding source/exact rows. This is a bounded extension of the
-provisional inventory, not permission to overwrite maintained classifications
-or declare executable gaps closed. Reconstruct actual lower timer/draw/cleanup
-services before the callback/initializer/factory consumer graph. Do not install
-empty callbacks to run Stage against the wrong transition behavior.
+The [bounded owner review](SCENE_TRANSITIONS.md) now adds the five missing
+callbacks with complete extents and indeterminate origins. The earlier register
+mistakenly called 451F30 untracked; its existing reviewed row is preserved.
+Reconstruct actual lower timer/draw/cleanup services before the callback/
+initializer/factory consumer graph. Do not install empty callbacks to run Stage
+against the wrong transition behavior or infer complete executable coverage
+from the provisional inventory's reviewed status.
 
 ## Dependency order
 

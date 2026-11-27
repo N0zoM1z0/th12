@@ -2223,8 +2223,12 @@ No exact credit changes or comparator exceptions are introduced.
 
 The initializer's actual callback-address stores expose twelve callback entries;
 five lack ledger rows (451ED0,4523E0,4524C0,452580,4527F0). Reviewed draw callbacks
-also call untracked 451F30; cleanup 452F00/166 reaches actual chain removal.
-These six untracked leads require full boundary/origin review before new source/
-exact rows. The provisional inventory's completed review does not imply these
-gaps were already owned. Reconstruct actual lower drawing/timer/cleanup services
-before the callbacks, initializer, factory and Stage transition integration.
+also call the reviewed 451F30/499 helper; cleanup 452F00/166 reaches actual chain removal.
+The shared 451F30 helper was incorrectly described as untracked: its reviewed
+499-byte row already exists. [Bounded transition review](SCENE_TRANSITIONS.md)
+now adds the five missing callbacks with complete 93/130/123/74/361-byte extents,
+target-attested read-only spans, recursive CFGs and all incoming references.
+Two raw E9 candidates into 451ED0 are address-operand bytes in the preceding
+viewport owner, not instruction starts. Origin remains indeterminate and no
+source/exact credit changes. Reconstruct actual lower drawing/timer/cleanup
+services before the callbacks, initializer, factory and Stage integration.
