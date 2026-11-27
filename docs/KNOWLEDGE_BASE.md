@@ -2321,3 +2321,22 @@ any ABI declaration change. Initializer returns from 1216 to 1172 bytes with
 all 54 fields decoded, while case/field layout still fails exhaustive replay.
 Factory remains complete cold exact. Actual update examples still pass; three
 transition codegen frontiers remain before later whole-product exact closure.
+
+
+## Actual Stage update depends on ANM execution and two-stage strip publication
+
+[Stage update integration](STAGE_EXECUTION.md#actual-scriptobjectmesh-update-integration)
+passes actual Stage/script/object, ANM binding/execution, pool/factory/lookup and
+mesh construction/publication in both lock modes. Command seventeen rebuilds
+17-by-7/17-by-17 meshes, and actual cleanup marks old row VMs. Reset publishes a
+baseline before distortion changes interior vertices; the installed row callback
+republishes the complete deformed mesh. No owned publication/execution fixture
+supplies these effects. Markers, clocks, IDs/layers, camera copy, RNG and gate
+examples pass using actual maintained providers.
+
+Command thirteen's canonical store is 4CF2A8, shared runtime +9C0h. The test root
+extends its single runtime allocation past both existing partial projections;
+it does not create a second global or declare a complete original class extent.
+SDK math forwards to the target-imported d3dx9_40 DLL name under Wine. This is
+source integration evidence, not original-game/native-SDK runtime parity.
+Drawing/transition and acquisition/lifetime integration remain open.

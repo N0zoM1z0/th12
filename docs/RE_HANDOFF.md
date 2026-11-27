@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual Stage update integration](STAGE_EXECUTION.md#actual-scriptobjectmesh-update-integration)
+now passes a real-CRT 53-provider graph with actual ANM execution, Stage/object
+iteration, script binding, mesh/row construction, pool allocation, publication,
+lookup and cleanup. Both lock modes cover clocks/markers, object finish, complete
+camera-two copy, mesh replacement, baseline-versus-deformed strip publication,
+RNG and gates. SDK math forwards to Wine's actual d3dx9_40; no owned fixture is
+used. Runtime storage includes command thirteen's native +9C0h cell. No exact
+credit is added by these execution examples. Selected cold actual-provider
+comparisons are in progress; **next drawing/transition integration**, then actual
+Stage acquisition/init/teardown. Whole-product/runtime remain open.
+
 [Transition refinement](SCENE_TRANSITIONS.md#follow-up-cold-replay) closes
 increasing alpha exact at 130 bytes/all five fields by retaining its full-width
 session expression. All six update units were cold rebuilt: four are exact;

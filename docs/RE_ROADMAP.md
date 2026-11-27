@@ -261,7 +261,11 @@ providers in both lock modes. The scoped transition source gate passes. Genuine
 independent registration input removes constant-priority specialization and
 returns initializer to 1172/1172; field positions/case layout still differ and
 receive no exact credit. Actual Stage script/VM/mesh/draw and acquisition/lifetime
-integration is next. Device reset/frame/product/runtime gates remain separate.
+integration is next. The first actual Stage update graph now passes real-CRT
+examples through ANM binding/execution, pool/factory/lookup and mesh/row
+construction/publication in both lock modes. Drawing/transition integration,
+then acquisition/lifetime remain before complete C2. Device reset/frame/product/
+runtime gates remain separate.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
 baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)

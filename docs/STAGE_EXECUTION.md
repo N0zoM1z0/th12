@@ -116,3 +116,50 @@ focused Stage fixtures do not establish it. Whole-product/runtime remain open.
 Keep complete native comparisons, exact codegen, the scoped source gate, native
 product and original/reconstructed runtime separate. Conditional timing/record
 providers still belong to R05/R07 before full frame closure in R08.
+
+## Actual script/object/mesh update integration
+
+The bounded `test-stage-execution.py` graph now uses 53 actual owned translation
+units. Stage update calls actual object iteration, Stage interpretation and ANM
+execution. Stage command fourteen performs actual reset/binding and ANM execution;
+command seventeen performs actual mesh destruction/construction, row VM factory,
+pool allocation, binding, list publication, lookup and generated-strip allocation.
+No owned provider in this graph is replaced by a test function.
+
+The real-CRT examples pass with locking disabled/enabled. Synthetic ANM programs
+write independent markers, bind a sprite and finish one object while another
+continues. A Stage program changes camera position, binds a script VM and writes
+the runtime command cell on its next frame. The examples verify object lifetime,
+actual binding counts and VM/script clocks, plus the complete runtime camera-two
+copy and observed Stage update gates.
+
+Command seventeen constructs 17-by-7 and then 17-by-17 meshes through the actual
+renderer pool and ANM script 51h. Every row retains actual ID, layer, sprite,
+point-count, mesh and callback bindings. Reset publishes baseline strips before
+Stage's distortion modifies interior vertices; invoking the actual row callback
+then republishes every adjacent-row strip. The test compares every published
+vertex with its source. A live distortion gate preserves the existing mesh and
+phase. Replacing the mesh marks old row VMs for removal through actual binding
+cleanup; sphere update advances the actual RNG. No publication hook injects or
+manufactures positions.
+
+SDK math forwards to `d3dx9_40.dll`, the DLL name imported by the canonical PE.
+Wine supplies those SDK implementations, rather than test-authored normalize/
+projection/matrix math. This is a source integration check, not original Windows
+SDK or original/reconstructed game runtime equivalence. SDK drawing endpoints
+and Stage acquisition/teardown are outside this first update checkpoint.
+
+Stage command thirteen stores to canonical 4CF2A8, runtime +9C0h. The test's
+single shared runtime storage explicitly extends through that cell, beyond the
+partial MainRuntimeView and StageRuntimeView projections. This preserves the
+existing global alias without claiming a complete original runtime class size.
+
+```bash
+scripts/repo-python scripts/test-stage-execution.py
+```
+
+The focused historical Stage drivers retain their narrower fixture observations.
+This actual update graph is the prerequisite for the next drawing/transition
+integration, then acquisition/init/teardown. Selected actual-provider native
+comparisons are tracked separately below; passing source examples add no exact
+credit. Complete C2, native product and original/reconstructed runtime are open.
