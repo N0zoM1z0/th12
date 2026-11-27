@@ -1914,3 +1914,28 @@ only the fan draw service is a fixture for callback forwarding. Creator/update/
 draw remain full 775/805, 604/598 and 29/26 frontiers. Their next discriminating
 contexts are the actual VM in R02 B and fan-provider callers/TU in R03, followed
 by R09 convergence where still unresolved. R02 A is the next source package.
+
+## R02 A selector maps, writable fallback and x87 return precision
+
+[Animation VM arguments](ANIMATION_VM_ARGUMENTS.md) now have four complete owners.
+Integer read and both destinations are cold exact at 211/162/104 bytes, including
+all table/map bytes, 21/14/11 linked fields and fixed local destinations. Unmatched
+destinations retain the exact writable operand pointer; guarded selector gaps do
+not automatically reference a VM/global cell. Primary `g_PrimaryRandomState` and
+secondary `g_TextRandomState` remain distinct storage, and globals are actual
+MainRuntime aliases without duplicate definitions.
+
+A real-CRT precision check exposed that integer arms of the float reader retain
+16777217 in ST0 until a caller narrows it to float. The maintained double-return
+prototype expresses that supported contract; RNG unit/range values are float,
+while raw unsigned random words retain all 32 bits. The revised reader remains
+544/568 with three missing post-call float store/reload pairs. Native providers
+already return rounded floats. A single strict-profile experiment produced 868
+bytes and was rejected; no volatile stores or padding were introduced to force
+size. The full candidate decoder covers all 48 fields, with no exact credit.
+
+The source driver passes writable operand scenarios, truncation, precision,
+position/rotation/global aliases, both RNG state routes and nonconsuming fallback
+paths using real provider source. R02 A's source dependency gate passes. R02 B's
+complete VM is next, and supplies the actual context to revisit the float reader
+alongside retained R01 helper frontiers.

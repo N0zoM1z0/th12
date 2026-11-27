@@ -478,3 +478,7 @@ GeneratedAnimationPolarPair::SetPolar
 CreateGeneratedAnimation
 GeneratedAnimationVmView::UpdateGeneratedVertices
 GeneratedAnimationVmView::DrawGeneratedVertices
+ReadAnimationFloatArgument
+ReadAnimationIntArgument
+AnimationFloatDestination
+AnimationIntDestination

@@ -49,6 +49,15 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners.
+Integer read and both destinations are cold exact at 211/162/104 bytes with all
+21/14/11 fields, maps/tables and fixed local destinations. Float read remains a
+full 544/568-byte frontier with 48 decoded candidate fields. Its double-return
+prototype preserves unrounded integer ST0 values; three native post-random-call
+float stores/reloads remain absent. A bounded strict-profile 868-byte experiment
+was rejected. Real-CRT routing, writable fallback, precision, alias and RNG tests
+pass. The source dependency gate passes. **R02 B is next.**
+
 [R01 C](GENERATED_ANIMATION.md) supplies both polar members and complete generated
 storage/creator/update/draw sources. Both polar owners are cold exact at 30 bytes
 using the native x87 pair primitive; creator/update/draw remain complete
@@ -57,7 +66,7 @@ byte and 41/3/2 candidate fields; native manifests retain 46/3/2 fields. The new
 draw callback `0045DF30..0045DF49` is tracked and boundary/origin reviewed.
 Real-CRT source examples pass replacement, RNG consumption, callback forwarding,
 UV whole-buffer shifts, alpha clearing, Z accumulation and ring closure. R01 C's
-source dependency gate passes. **R02 A is next.**
+source dependency gate passes. R02 A is now complete as described above.
 
 [R01 B](ANIMATION_VM_TWEEN_SETUP.md) supplies the six complete tween initializers.
 Both pair owners and secondary alpha are cold exact (138/138/118 bytes); both
@@ -178,19 +187,23 @@ complete authored-game coverage.
 
 Follow the [reconstruction roadmap](RE_ROADMAP.md), completed
 [R00 register](ANIMATION_VM_DEPENDENCIES.md) and [R01 A](ANIMATION_VM_TIMERS.md).
-The next source package is **R02 A**: float argument reader `004551B0/568`,
-integer argument reader `004553F0/211`, float destination resolver `004554D0/162`
-and integer destination resolver `00455580/104`. Reuse exact random providers and
-the reviewed CRT float-conversion binding. Preserve all selector maps/tables,
-float rounding/conversion, globals, writable-operand fallback pointers and
-actual VM private ABIs. The R00 register accounts for every table/map byte.
+The next source package is **R02 B**: implement the entire animation VM
+`00455630..004588EF/12992`, including all 112 dispatch-table entries and every
+actual opcode arm/exit. All direct lower services now have owned source or
+identified CRT providers. Reuse the R00 dependency register, R01 A/B/C and R02 A;
+do not introduce fixtures for supported providers. Use the actual related/
+inherited factory and script-binding recursion. Preserve the +4AC sprite-selector
+result and +4A8 nonzero exit that bypasses the usual time-scale restore.
 
-Then R02 B implements the complete VM and supplies the actual caller context for
-R01 B's three initializer frontiers and R01 C's creation/update frontiers. R03
-supplies actual fan-provider caller/TU evidence for the generated draw callback.
-Keep independent recipes and precise R09 convergence questions where still open;
-no unrelated historical cohort replay is implied. R02 C integrates real VM
-execution with existing consumer sources and their focused drivers.
+Use bounded internal work checkpoints for this large owner, but partial opcode
+coverage cannot pass its source dependency gate or enter the exact ledger.
+Compile a complete natural candidate early and compare the full ownership extent,
+all tables and every decoded field. Add an actual VM producer as a separate
+context for R02 A's float reader and R01 B/C helper frontiers; preserve their
+independent selected recipes. R03 supplies actual fan-provider caller/TU evidence
+for the generated draw callback. Keep precise R09 convergence questions where
+still unresolved. R02 C then integrates real execution into existing consumers
+and their focused drivers.
 
 The roadmap supersedes the earlier host-event-first queue. Preserve its leads
 for R05: incoming callers `00420E70`, `00422CE0`, `0040E5E0`; settings/event
@@ -201,8 +214,8 @@ task. Rendering follows R02 in R03 using the existing mesh/culling/fog/renderer
 records and genuine private ABI/TU context.
 
 Each source package must leave its dependency-gate result, exact/frontier
-results and one next package here. R00 analysis and R01 A/B/C source gates are
-complete; R02 source packages remain planned. The interpreter at
+results and one next package here. R00 analysis, R01 A/B/C and R02 A source
+gates are complete; R02 B/C source packages remain planned. The interpreter at
 `00455630..004588EF` still has no maintained body.
 
 Historical source batches and failed hypotheses are in the
@@ -228,17 +241,17 @@ Only use `ghidra.py initialize` to recover a missing project without rewriting
 ledgers. `import`/inventory export are bootstrap operations for unreviewed
 inventories, not ordinary resume or cache recovery steps.
 
-Focused read-only entry points for R02 A:
+Focused read-only entry points for R02 B:
 
 ```bash
-scripts/repo-python scripts/ghidra.py query .analysis/r02-argument-review.txt review 0x004551B0 0x004553F0 0x004554D0 0x00455580
-scripts/repo-python scripts/ghidra.py query .analysis/r02-argument-callers.txt callers 0x004551B0 0x004553F0 0x004554D0 0x00455580
+scripts/repo-python scripts/ghidra.py query .analysis/r02-vm-review.txt review 0x00455630
+scripts/repo-python scripts/ghidra.py query .analysis/r02-vm-callees.txt callees 0x00455630
 scripts/repo-python scripts/ghidra.py query .analysis/r00-vm-callees.txt callees 0x00455630 0x004551B0
 ```
 
 The analyzer caller query omits the four raw-decoded VM callers documented in
-R00. Selected R01 A/B/C replay commands are in their topics. No R02 A
-recipe exists yet. If a reused provider's actual inputs
+R00. Selected R01 A/B/C and R02 A replay commands are in their topics. No
+complete VM recipe exists yet. If a reused provider's actual inputs
 change, select its existing `set-stage-timer` or `add-stage-timer-offset` recipe
 for a cold build and full comparison; the latter remains a frontier.
 

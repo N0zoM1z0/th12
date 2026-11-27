@@ -58,7 +58,7 @@ invented value/provider.
 | --- | --- | --- |
 | `004B2ED0` | Shared float animation scale, read/written by VM and timer services | Existing `g_AnimationTimeScale` binding; VM snapshot/override/exit behavior is specified in the dependency register. |
 | `004B43B8` | ASCII singleton pointer; VM fallback reads file pointer at +18FB4 and binds sprite 108h | Existing `g_AsciiScene`; preserve the actual unguarded fallback and late load. Scene publication remains R08. |
-| `004CE560..004CE567` | Primary 8-byte RNG state, selected by VM flags2 bit 0 | Same supported `RandomStateView` representation as the second state; it has no existing named global recipe binding. R01 A must supply an independent alias/provider without folding it into the second RNG. |
+| `004CE560..004CE567` | Primary 8-byte RNG state, selected by VM flags2 bit 0 | Same supported `RandomStateView` representation as the second state. R02 A declares `g_PrimaryRandomState` in `AnimationVmArguments.hpp` and binds this distinct storage; it is not folded into the second RNG. |
 | `004CE568..004CE56F` | Second 8-byte RNG state, also used by several unconditional VM random paths | Existing `g_TextRandomState`; it is not interchangeable with the primary state. RNG helper/VM selection branches must be preserved. |
 | `004CE8CC` | Renderer pointer used by existing factories, lookups and draw callback | Existing `g_RenderBatch` and its overlapping physical views; game entry publishes the constructed renderer at `0044F77F`. |
 | `004CE8D0`, `004CE8D4`, `004CE8D8` | Three consecutive sampled words copied into VM coordinate fields | Producer/class identity remains open for R06/R09. R01 A can expose the observed vector view, but must not infer it is a member of the following runtime object. |

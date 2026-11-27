@@ -1,7 +1,9 @@
 # Animation VM dependency register
 
 R00 is complete for the first animation VM group. The next source package is
-**R02 A**, followed by R02 B/C below.
+**R02 B**, followed by R02 C below.
+[R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination owners:
+three exact owners and a float-reader precision/code-generation frontier.
 [R01 C](GENERATED_ANIMATION.md) supplies the polar/generated-storage group,
 including the now tracked draw callback: two exact polar owners and three
 documented creation/update/draw frontiers.
@@ -71,10 +73,10 @@ code-generation differences. Missing entries below remain unmapped owners.
 | `004317D0` | 1 | CameraTangent | [CameraMath.cpp](../src/CameraMath.cpp); exact ledger; `camera-tangent` |
 | `0043ADB0` | 1 | Negate integer offset and delegate to the timer offset service | [AnimationVmTimers.cpp](../src/AnimationVmTimers.cpp); exact ledger; **R01 A complete** |
 | `00454B80` | 2 | BindAnimationSprite | [AnimationSpriteBinding.cpp](../src/AnimationSpriteBinding.cpp); exact ledger; `bind-animation-sprite` |
-| `004551B0` | 92 | Read float argument/reference value | Missing; **R02 A** |
-| `004553F0` | 78 | Read integer argument/reference value | Missing; **R02 A** |
-| `004554D0` | 15 | Resolve float destination pointer | Missing; **R02 A** |
-| `00455580` | 13 | Resolve integer destination pointer | Missing; **R02 A** |
+| `004551B0` | 92 | Read float argument/reference value | [AnimationVmArguments.cpp](../src/AnimationVmArguments.cpp); source frontier; **R02 A complete** |
+| `004553F0` | 78 | Read integer argument/reference value | [AnimationVmArguments.cpp](../src/AnimationVmArguments.cpp); exact ledger; **R02 A complete** |
+| `004554D0` | 15 | Resolve float destination pointer | [AnimationVmArguments.cpp](../src/AnimationVmArguments.cpp); exact ledger; **R02 A complete** |
+| `00455580` | 13 | Resolve integer destination pointer | [AnimationVmArguments.cpp](../src/AnimationVmArguments.cpp); exact ledger; **R02 A complete** |
 | `004555F0` | 4 | SetAnimationUv | [AnimationDrawingMath.cpp](../src/AnimationDrawingMath.cpp); exact ledger; `set-animation-uv` |
 | `004589E0` | 2 | StepAnimationIntVectorTween | [AnimationTween.cpp](../src/AnimationTween.cpp); source frontier; `step-animation-int-vector-tween` |
 | `00458CF0` | 2 | StepAnimationIntScalarTween | [AnimationTween.cpp](../src/AnimationTween.cpp); source frontier; `step-animation-int-scalar-tween` |
@@ -139,7 +141,7 @@ Natural C/C++ declarations and genuine callers must recover the compiler context
 | Owner | Inputs and result | Native evidence |
 | --- | --- | --- |
 | `00455630` | Stack VM pointer; EAX status; RET4 | Entry `45563F` loads [EBP+8] into EDI. Callers push the VM. Terminal/absent-instruction paths yield 1; ordinary/disabled paths yield 0. |
-| `004551B0` | EAX VM, stack float value; ST0 float; RET4 | `4551B0..4551B9` loads the float, captures EAX and converts a duplicate for selector lookup. VM call `45586F` supplies both real inputs. |
+| `004551B0` | EAX VM, stack float value; ST0 result retaining full integer precision; RET4 | `4551B0..4551B9` loads the float, captures EAX and converts a duplicate for selector lookup. VM call `45586F` supplies both real inputs. |
 | `004553F0` | ECX VM, EAX integer value; EAX value; RET | Example `4556EA..4556EC`; float-cell arms tail to `4931E0`. |
 | `004554D0` | ESI VM, EDI pointer to float argument; EAX destination pointer; RET | `457248..45724D` supplies both registers; unmatched selectors return the original pointer. |
 | `00455580` | EDX VM, EAX pointer to integer argument; EAX destination pointer; RET | `4556D5..4556DB`; unmatched selectors preserve the original pointer. |

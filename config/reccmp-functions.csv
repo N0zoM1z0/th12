@@ -479,3 +479,7 @@ GeneratedAnimationPolarPair::SetPolar,0x0045DF50,function
 CreateGeneratedAnimation,0x0045D9A0,function
 GeneratedAnimationVmView::UpdateGeneratedVertices,0x0045DCD0,function
 GeneratedAnimationVmView::DrawGeneratedVertices,0x0045DF30,function
+ReadAnimationFloatArgument,0x004551B0,function
+ReadAnimationIntArgument,0x004553F0,function
+AnimationFloatDestination,0x004554D0,function
+AnimationIntDestination,0x00455580,function

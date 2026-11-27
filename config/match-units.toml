@@ -11542,3 +11542,158 @@ linkages = [
   { offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
   { offset = 19, type = "REL32", symbol = "?DrawSceneAnimationVertexFan@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@PBURenderVertex@@I@Z", target = 0x0045C800 },
 ]
+
+[units.read-animation-float-argument]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArguments.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-arguments-context.cpp", "src/Random.cpp", "src/AnimationRandom.cpp"]
+output_dir = "build/match-linked/AnimationVmArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmArgumentsProbe@16"
+functions = ["ReadAnimationFloatArgument"]
+symbol = "?ReadAnimationFloatArgument@@YGNPAUAnimationVmArgumentView@@M@Z"
+target_address = 0x004551B0
+size = 568
+frontier = true
+linkages = [
+  { offset = 10, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 31, type = "DIR32", local = true, target = 0x00455380 },
+  { offset = 165, type = "DIR32", symbol = "?g_PrimaryRandomState@@3URandomStateView@@A", target = 0x004CE560, addend = 0 },
+  { offset = 172, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+  { offset = 177, type = "REL32", symbol = "?AnimationRandomUnit@@YGMPAURandomStateView@@@Z", target = 0x004645B0, addend = 0 },
+  { offset = 203, type = "DIR32", symbol = "?g_PrimaryRandomState@@3URandomStateView@@A", target = 0x004CE560, addend = 0 },
+  { offset = 210, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+  { offset = 215, type = "REL32", symbol = "?AnimationRandomSignedUnit@@YGMPAURandomStateView@@@Z", target = 0x004645E0, addend = 0 },
+  { offset = 242, type = "DIR32", symbol = "__real@40490fdb", target = 0x004A4098, addend = 0 },
+  { offset = 251, type = "DIR32", symbol = "?g_PrimaryRandomState@@3URandomStateView@@A", target = 0x004CE560, addend = 0 },
+  { offset = 258, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+  { offset = 263, type = "REL32", symbol = "?AnimationRandomSignedRange@@YGMPAURandomStateView@@M@Z", target = 0x00410920, addend = 0 },
+  { offset = 347, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1076 },
+  { offset = 359, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1080 },
+  { offset = 371, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1084 },
+  { offset = 383, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1112 },
+  { offset = 395, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1116 },
+  { offset = 407, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1120 },
+  { offset = 424, type = "DIR32", symbol = "?g_PrimaryRandomState@@3URandomStateView@@A", target = 0x004CE560, addend = 0 },
+  { offset = 431, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+  { offset = 436, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00464440, addend = 0 },
+  { offset = 454, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10, addend = 0 },
+  { offset = 464, type = "DIR32", local = true, target = 0x004551D3 },
+  { offset = 468, type = "DIR32", local = true, target = 0x004551DF },
+  { offset = 472, type = "DIR32", local = true, target = 0x004551EB },
+  { offset = 476, type = "DIR32", local = true, target = 0x004551F7 },
+  { offset = 480, type = "DIR32", local = true, target = 0x00455203 },
+  { offset = 484, type = "DIR32", local = true, target = 0x0045520F },
+  { offset = 488, type = "DIR32", local = true, target = 0x0045521B },
+  { offset = 492, type = "DIR32", local = true, target = 0x00455227 },
+  { offset = 496, type = "DIR32", local = true, target = 0x00455233 },
+  { offset = 500, type = "DIR32", local = true, target = 0x0045523F },
+  { offset = 504, type = "DIR32", local = true, target = 0x00455297 },
+  { offset = 508, type = "DIR32", local = true, target = 0x0045524B },
+  { offset = 512, type = "DIR32", local = true, target = 0x00455271 },
+  { offset = 516, type = "DIR32", local = true, target = 0x004552C7 },
+  { offset = 520, type = "DIR32", local = true, target = 0x004552D3 },
+  { offset = 524, type = "DIR32", local = true, target = 0x004552DF },
+  { offset = 528, type = "DIR32", local = true, target = 0x00455306 },
+  { offset = 532, type = "DIR32", local = true, target = 0x00455312 },
+  { offset = 536, type = "DIR32", local = true, target = 0x0045531E },
+  { offset = 540, type = "DIR32", local = true, target = 0x0045532A },
+  { offset = 544, type = "DIR32", local = true, target = 0x00455336 },
+  { offset = 548, type = "DIR32", local = true, target = 0x00455342 },
+  { offset = 552, type = "DIR32", local = true, target = 0x0045534E },
+  { offset = 556, type = "DIR32", local = true, target = 0x004552EB },
+  { offset = 560, type = "DIR32", local = true, target = 0x004552F4 },
+  { offset = 564, type = "DIR32", local = true, target = 0x004552FD },
+]
+
+[units.read-animation-int-argument]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArguments.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-arguments-context.cpp", "src/Random.cpp", "src/AnimationRandom.cpp"]
+output_dir = "build/match-linked/AnimationVmArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmArgumentsProbe@16"
+functions = ["ReadAnimationIntArgument"]
+symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z"
+target_address = 0x004553F0
+size = 211
+linkages = [
+  { offset = 14, type = "DIR32", local = true, target = 0x004554AC },
+  { offset = 21, type = "DIR32", local = true, target = 0x0045547C },
+  { offset = 60, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 71, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 82, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 93, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 120, type = "DIR32", symbol = "?g_PrimaryRandomState@@3URandomStateView@@A", target = 0x004CE560, addend = 0 },
+  { offset = 127, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+  { offset = 132, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00464440, addend = 0 },
+  { offset = 140, type = "DIR32", local = true, target = 0x00455409 },
+  { offset = 144, type = "DIR32", local = true, target = 0x00455410 },
+  { offset = 148, type = "DIR32", local = true, target = 0x00455417 },
+  { offset = 152, type = "DIR32", local = true, target = 0x0045541E },
+  { offset = 156, type = "DIR32", local = true, target = 0x00455425 },
+  { offset = 160, type = "DIR32", local = true, target = 0x00455430 },
+  { offset = 164, type = "DIR32", local = true, target = 0x0045543B },
+  { offset = 168, type = "DIR32", local = true, target = 0x00455446 },
+  { offset = 172, type = "DIR32", local = true, target = 0x00455451 },
+  { offset = 176, type = "DIR32", local = true, target = 0x00455458 },
+  { offset = 180, type = "DIR32", local = true, target = 0x0045545F },
+  { offset = 184, type = "DIR32", local = true, target = 0x00455479 },
+]
+
+[units.animation-float-destination]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArguments.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-arguments-context.cpp", "src/Random.cpp", "src/AnimationRandom.cpp"]
+output_dir = "build/match-linked/AnimationVmArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmArgumentsProbe@16"
+functions = ["AnimationFloatDestination"]
+symbol = "?AnimationFloatDestination@@YGPAMPAUAnimationVmArgumentView@@PAM@Z"
+target_address = 0x004554D0
+size = 162
+linkages = [
+  { offset = 20, type = "DIR32", local = true, target = 0x0045555C },
+  { offset = 3, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 27, type = "DIR32", local = true, target = 0x00455530 },
+  { offset = 96, type = "DIR32", local = true, target = 0x004554EF },
+  { offset = 100, type = "DIR32", local = true, target = 0x004554F6 },
+  { offset = 104, type = "DIR32", local = true, target = 0x004554FD },
+  { offset = 108, type = "DIR32", local = true, target = 0x00455504 },
+  { offset = 112, type = "DIR32", local = true, target = 0x0045550B },
+  { offset = 116, type = "DIR32", local = true, target = 0x00455512 },
+  { offset = 120, type = "DIR32", local = true, target = 0x00455519 },
+  { offset = 124, type = "DIR32", local = true, target = 0x00455520 },
+  { offset = 128, type = "DIR32", local = true, target = 0x00455524 },
+  { offset = 132, type = "DIR32", local = true, target = 0x00455528 },
+  { offset = 136, type = "DIR32", local = true, target = 0x0045552C },
+]
+
+[units.animation-int-destination]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArguments.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-arguments-context.cpp", "src/Random.cpp", "src/AnimationRandom.cpp"]
+output_dir = "build/match-linked/AnimationVmArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmArgumentsProbe@16"
+functions = ["AnimationIntDestination"]
+symbol = "?AnimationIntDestination@@YGPAHPAUAnimationVmArgumentView@@PAH@Z"
+target_address = 0x00455580
+size = 104
+linkages = [
+  { offset = 16, type = "DIR32", local = true, target = 0x004555C0 },
+  { offset = 64, type = "DIR32", local = true, target = 0x00455594 },
+  { offset = 68, type = "DIR32", local = true, target = 0x0045559B },
+  { offset = 72, type = "DIR32", local = true, target = 0x004555A2 },
+  { offset = 76, type = "DIR32", local = true, target = 0x004555A9 },
+  { offset = 80, type = "DIR32", local = true, target = 0x004555BD },
+  { offset = 84, type = "DIR32", local = true, target = 0x004555BD },
+  { offset = 88, type = "DIR32", local = true, target = 0x004555BD },
+  { offset = 92, type = "DIR32", local = true, target = 0x004555BD },
+  { offset = 96, type = "DIR32", local = true, target = 0x004555B0 },
+  { offset = 100, type = "DIR32", local = true, target = 0x004555B7 },
+]
