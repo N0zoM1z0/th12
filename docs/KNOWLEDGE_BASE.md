@@ -2442,3 +2442,23 @@ No owned provider fixture or new exact credit is introduced. Complete selected
 actual-provider native comparisons remain before C2's scoped dependency gate;
 R04's program/reference/stack graph follows, with full frame/product/runtime
 closure still assigned to later packages.
+
+## Actual Stage resource contexts retain concrete private-ABI frontiers
+
+[Complete resource comparisons](STAGE_RESOURCES.md#complete-native-comparison-contexts)
+give initializer 619/630 (all 21 candidate fields) and destructor 603/603 (all
+47 native fields replay, four register bytes differ). The initializer's eleven
+missing bytes are three stack-priority pushes versus native EBX moves plus the
+missing conditional EBX save/restore. Independent actual registration input
+cold-rebuilds to the same result. A return-consuming warm diagnostic also stays
+unchanged and receives no cold/exact credit. Further input-only variants are not
+the next evidence to collect.
+
+Loader is complete 297/297, with eleven candidate fields, but shifted field
+positions fail the strict manifest before byte replay. Its actual acquisition
+uses EAX index/stack filename versus native ECX/EBX and changes Stage's saved
+receiver/scan/alignment arrangement. R04's actual ECL extension is a genuine
+next consumer: its previous one-byte frontier records the same acquisition slot
+register difference. Preserve historical exact recipes; equal size and supported
+source behavior do not close these native owner frontiers. Creator comparison
+is pending before the bounded C2 dependency gate can close.

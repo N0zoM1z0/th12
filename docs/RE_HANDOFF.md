@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Selected actual resource contexts](STAGE_RESOURCES.md#complete-native-comparison-contexts)
+now retain complete initializer 619/630 with 21 decoded fields, destructor
+603/603 with all 47 fields replayed/four register bytes, and loader 297/297 with
+eleven fields but changed linkage positions. An independent registration input
+cold-rebuild leaves initializer/destructor unchanged; consuming its return in a
+separate warm diagnostic also leaves them unchanged, without exact credit.
+**Next finish creator's selected cold comparison before closing C2**, then enter
+the [R04 entry register](STAGE_RESOURCES.md#r04-entry-register). Actual ECL
+extension calls supply a useful next acquisition context (native ECX/EBX versus
+current EAX/stack); do not repeat priority-input tweaks without new evidence.
+
 [Actual Stage resources](STAGE_RESOURCES.md) now pass the 96-provider real-CRT
 driver in both lock modes. Actual archive/Pbg I/O, cipher/decompression, ANM
 acquisition/slot completion and texture ownership feed Stage copy/fixups/cache,

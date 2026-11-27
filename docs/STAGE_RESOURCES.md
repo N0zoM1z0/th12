@@ -98,5 +98,69 @@ scripts/repo-python scripts/compare-linked-function.py --unit load-stage-scene-s
 scripts/repo-python scripts/compare-linked-function.py --unit create-stage-scene-storage-resource-context
 ```
 
-The new contexts are pending cold producer/Oracle results. Existing exact rows
-and reviewed boundaries/origins remain unchanged.
+The first shared cold family gives these complete results:
+
+| Owner | Native/candidate bytes | Exhaustive candidate/native fields | Strict result |
+| --- | ---: | ---: | --- |
+| InitializeStageSceneStorage | 630/619 | 21/21 | Complete-size rejection |
+| DestroyStageSceneStorage | 603/603 | 47/47 | Four differing bytes |
+| LoadStageSceneStorage | 297/297 | 11/11 | Exhaustive field positions differ |
+
+Initialization uses EBX for Stage and stack priority at all three registration
+sites, versus native EBP for Stage and EBX for priority. The three five-byte
+native priority moves become two-byte pushes, and the native conditional EBX
+save/restore disappears. These eleven bytes explain the size delta; every
+candidate byte and all twenty-one fields are decoded, with no prefix credit.
+
+Destruction replays all forty-seven native fields. Its remaining differences
+are 468/469 (post-document slot reload/push EDX versus native EAX) and 533/538
+(first generated vector-destructor buffer EAX versus native EDX). This is the
+same four-byte frontier as the historical controlled producer; including actual
+resource/execution providers does not close it.
+
+Loader retains a full 297-byte primary contribution, but its equal size does
+not preserve field positions. Candidate Stage is EBX, acquisition index EAX and
+filename on the stack; native uses Stage EBP and acquisition ECX/EBX. The early
+string scan/save ordering and loop alignment also differ. All 297 candidate
+bytes and eleven fields are decoded; the strict Oracle rejects the linkage
+positions before byte replay. This is separate from the historical controlled
+297-byte/seventeen-difference result. R04's actual program extension adds a
+genuine acquisition consumer and is the next relevant caller context; its old
+one-byte extension frontier already records the same ECX-versus-EAX slot input.
+
+The additional bounded registration-input context is now cold-compared. It adds
+an actual ChainElement/priority input and calls the real update/draw registration
+APIs, without changing an owned declaration or source body. It retains complete
+619/603-byte owners with all 21/47 fields decoded and the same four destructor
+differences. This input alone does not restore the native priority ABI; retain
+that negative finding before repeating it. Creator's cold comparison is pending.
+A separate warm
+diagnostic also consumed the real registration return through an output word;
+it retained 619/603 and the same four destructor differences. It has no cold
+acceptance eligibility or exact credit. Existing exact rows and reviewed
+boundaries/origins remain unchanged.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-stage-scene-storage-resource-registration-input --unit destroy-stage-scene-storage-resource-registration-input
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-stage-scene-storage-resource-registration-input
+scripts/repo-python scripts/compare-linked-function.py --unit destroy-stage-scene-storage-resource-registration-input
+```
+
+## R04 entry register
+
+The next package reuses these actual resource/ANM providers for
+SecondaryProgramWithExtensions::LoadFile, SecondaryProgramView::Install and the
+ANIM/ECLI extension. Their source is already maintained; the first task is actual
+SCPT installation/extension integration, including recursive LoadFile and its
+shared filename workspace. Preserve the base constructor's complete clear and
+the real derived vptr restoration, input-blob lifetime, sorted insertion and
+reserved animation slots beginning at eight. Do not merge SCPT and ANM/Stage
+instruction layouts or replace extension dispatch with a synthetic override.
+
+Program/reference/stack services precede actual call-frame/thread/scheduler
+integration, which precedes actor construction/position/motion/lifetime. Reuse
+the maintained generic interpreter. Concrete actor virtual/global services still
+need their own native owners in R04/R06; zero-return base defaults and synthetic
+receiver tests do not close those services. See [programs](SCRIPT_PROGRAM.md),
+[extensions](SCRIPT_EXTENSION.md), [references](SCRIPT_VALUES.md),
+[calls](SCRIPT_CALLS.md) and [actor construction](ACTOR_CONSTRUCTION.md).
