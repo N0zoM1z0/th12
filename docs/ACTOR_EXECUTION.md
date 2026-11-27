@@ -3,7 +3,9 @@
 R04 B's installed-program dependency gate passes; actor creation and execution
 must now reuse that actual graph together with existing construction, motion,
 position, animation and lifetime owners. This register records the next native
-dependencies. It does not claim new source, exact acceptance or actor execution.
+dependencies. [The first lower package](ACTOR_SERVICES.md) now has complete
+source and passes its bounded dependency gate, with exact status/position and
+explicit complete rebind frontiers. Full actor execution remains open.
 
 ## Actual creation depends on state update
 
@@ -25,14 +27,15 @@ native owner review; no database changes or inventory refresh are needed.
 
 ## Lower services before the state consumer
 
-Nine direct targets currently have no mapped source. Their current reviewed
-inventory sizes guide bounded packages, not acceptance by size:
+The initial query found nine direct targets without source. The first three
+now have maintained source; six remain unmapped. Their reviewed inventory sizes
+guide bounded packages, not acceptance by size:
 
 | Entry | Current bytes | Initial observation / next action |
 | --- | ---: | --- |
-| 00412780 | 25 | Tests bits zero and five together at the existing 4B43CC owner's +7C; reuse that global declaration |
-| 00461E30 | 63 | Actual VM-ID lookup followed by coordinate stores with three native double constants; review alias/order contract |
-| 00461F40 | 36 | Actual VM-ID lookup followed by 00454FA0 with the found VM's +3F8 file; recover that lower owner first |
+| 00412780 | 25 | Actual distortion query, complete cold exact; [source](../src/SecondaryActorDistortionStatus.cpp) |
+| 00461E30 | 63 | Actual ID-pointer position, complete cold exact; [source](../src/SecondaryAnimationPosition.cpp) |
+| 00461F40 | 36 | Actual ID-pointer rebind, two register-byte frontier; [source](../src/SecondaryAnimationScript.cpp) |
 | 00414AF0 | 362 | Actor-associated state service; full semantic/ABI review pending |
 | 0041A6F0 | 525 | Actor-associated state service; full semantic/ABI review pending |
 | 0041C020 | 673 | Actor-associated state service; full semantic/ABI review pending |
@@ -40,14 +43,15 @@ inventory sizes guide bounded packages, not acceptance by size:
 | 004391C0 | 304 | Cross-system state-update service; full semantic/ABI review pending |
 | 00439ED0 | 1438 | Cross-system state-update service; full semantic/ABI review pending |
 
-The first package is the three small direct services plus the 285-byte lower
-owner at 00454FA0. That owner was already recorded as unmapped in the R02
+The completed first lower package is the three small direct services plus the
+285-byte rebind owner at 00454FA0. That owner was already recorded as unmapped in the R02
 [consumer dependency register](ANIMATION_VM_DEPENDENCIES.md); this actual actor
 caller now provides a concrete next context. Reuse actual VM lookup and existing
 physical views. Review complete boundaries/origin, operand layout, callee/global
 contracts and incoming consumers before adding natural source or a native recipe.
-Compile early and compare complete selected owners. No new source is present at
-this entry-register checkpoint.
+Compile early and compare complete selected owners. The first package now has
+complete source, four cold comparisons and a passing 48-provider real-CRT graph;
+its equal-size lower rebind remains field-rejected.
 
 Then review the remaining actor-associated and cross-system services as coherent
 lower packages before closing the full state updater and creator. Identify any

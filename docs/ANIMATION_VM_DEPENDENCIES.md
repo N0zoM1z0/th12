@@ -246,7 +246,7 @@ the selected entry; it does not rule out runtime-computed callers.
 | `00454D10` | 1 | [BindSceneAnimationScript](../src/SceneAnimationScriptBinding.cpp); reuse/integrate in R02 C |
 | `00454DF0` | 1 | [BindSceneAnimationScriptAtPosition](../src/SceneAnimationScriptBinding.cpp); reuse/integrate in R02 C |
 | `00454EE0` | 1 | Tracked, no mapped source; audit call contract in R02 C, assign full owner in R05/R06/R08 after registration/type review |
-| `00454FA0` | 1 | Tracked, no mapped source; audit call contract in R02 C, assign full owner in R05/R06/R08 after registration/type review |
+| `00454FA0` | 1 | [RebindSceneAnimationScript](../src/SceneAnimationScriptRebinding.cpp); R04 C actual ID-wrapper/interpreter integration, complete field-position frontier; see [actor services](ACTOR_SERVICES.md) |
 | `00458960` | 1 | Untracked: `00458960..0045898D`: ECX VM-array base/EAX count, stride 4B4h and signed script-ID gate; R02 C |
 | `00460FE0` | 1 | [UpdateSceneAnimationPrimary](../src/SceneAnimationUpdate.cpp); reuse/integrate in R02 C |
 | `004610D0` | 1 | [UpdateSceneAnimationSecondary](../src/SceneAnimationUpdate.cpp); reuse/integrate in R02 C |

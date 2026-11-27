@@ -234,7 +234,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00412690,unknown,ActorPosition,indeterminate,unknown,th12-actor-position-origin-2026-11-26
 0x004126F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00412720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00412780,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00412780,unknown,ActorServices,indeterminate,unknown,th12-actor-lower-services-origin-2026-11-28
 0x004127B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004128E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00412900,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
@@ -826,7 +826,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00454D10,unknown,SceneAnimationFactory,indeterminate,unknown,th12-scene-animation-factory-origin-2026-11-26
 0x00454DF0,unknown,SceneAnimationFactory,indeterminate,unknown,th12-scene-animation-factory-origin-2026-11-26
 0x00454EE0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00454FA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00454FA0,unknown,AnimationRebinding,indeterminate,unknown,th12-actor-lower-services-origin-2026-11-28
 0x004551B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004553F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004554D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
@@ -973,9 +973,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461D40,unknown,AnimationVmFlagBit,indeterminate,unknown,th12-session-host-events-origin-2026-11-26
 0x00461D80,unknown,AnimationVmFlagBit,indeterminate,unknown,th12-session-host-events-origin-2026-11-26
 0x00461DD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00461E30,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00461E30,unknown,ActorServices,indeterminate,unknown,th12-actor-lower-services-origin-2026-11-28
 0x00461EA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00461F40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00461F40,unknown,ActorServices,indeterminate,unknown,th12-actor-lower-services-origin-2026-11-28
 0x00462020,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00462060,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004621C0,unknown,SceneAnimationFactory,indeterminate,unknown,th12-scene-animation-factory-origin-2026-11-26

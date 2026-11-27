@@ -511,3 +511,7 @@ BeginPrimaryStageSceneTransition
 LeaveRuntimeCriticalSection
 ArchiveTrace
 TraceAnimationLoad
+SecondaryActorDistortionStatus
+PositionSecondaryAnimationById
+RebindSecondaryAnimation
+RebindSceneAnimationScript

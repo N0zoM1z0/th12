@@ -2591,3 +2591,33 @@ actual factory. Concrete actor overrides, R09 native/TU convergence, whole-produ
 and original/reconstructed runtime closure remain open. Exact acceptance is
 unchanged, and this batch's complete generated families are disposable after
 retaining these findings.
+
+## R04 C lower services preserve the existing VM during rebind
+
+[Actor services](ACTOR_SERVICES.md) supplies complete source for 412780/25,
+461E30/63, 461F40/36 and 454FA0/285. Independent raw CFG reaches all 10/16/10/65
+instructions, with no external interior reference and unchanged native extents.
+Status reads a full word at the existing distortion owner's +7C and tests bits
+zero/five together. ID-pointer position/rebind wrappers preserve lookup misses
+without clearing the caller's ID. Their first-list/second-list lookup is actual.
+
+The lower rebind owner preserves the VM on a busy/missing script. Success undoes
+X mirroring, resets the low flag word/color/main timer and only eight tween
+durations, captures the selected body and executes the actual interpreter.
+Positions, callbacks, IDs and tween8/9 survive; initialized timer scale survives.
+The renderer is reloaded after execution before incrementing +A0. A passing
+48-provider real-CRT graph verifies these protocols, including a real member
+execution hook that changes the renderer input. No owned provider is replaced.
+
+Initial cold status is complete exact25; position/rebind wrapper57/63 and30/36
+lose their renderer fields through lookup specialization. Lower285/285 has four
+fields but shifted positions/register saves. The retained follow-up supplies
+actual lookup's independent renderer input without changing production bodies.
+The cold follow-up accepts complete status25/all one field and position63/all
+five fields with zero differences. Both enter the canonical exact ledger after
+full boundary/origin review. Wrapper36/36 replays all three fields but retains
+two ID register bytes at +1/+8; lower285/285 has fields70/238/267/272 versus
+native71/237/266/271 and different script/body cache/EBP save scheduling. Both
+remain complete frontiers. This lower dependency gate passes; the remaining six
+unmapped state-update services follow in coherent packages. Complete actor,
+production TU, product and original/reconstructed runtime remain open.

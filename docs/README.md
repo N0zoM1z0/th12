@@ -70,6 +70,7 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Actors and motion
 
 - [Actor execution entry register and dependency order — R04 C](ACTOR_EXECUTION.md)
+- [Actor distortion and animation-ID lower services](ACTOR_SERVICES.md)
 - [EnemyInf actor and state construction](ACTOR_CONSTRUCTION.md)
 - [EnemyInf unlinking, VM bindings and destruction ownership](ACTOR_LIFETIME.md)
 - [Shared actor and projectile motion](ACTOR_MOTION.md)

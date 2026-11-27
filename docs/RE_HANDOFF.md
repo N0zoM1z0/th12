@@ -49,6 +49,22 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R04 C lower services](ACTOR_SERVICES.md) now supplies complete distortion status,
+ID-pointer positioning/rebinding and the 285-byte lower rebind owner. Independent
+full CFG reaches 10/16/10/65 instructions with no external interior references.
+The 48-provider real-CRT graph passes actual interpreter/lookup/reset, alias and
+miss handling, retained tween8/9/timer scale and post-execution renderer reload.
+Four source mappings are added; attribution stays indeterminate. Initial cold
+status is exact25; wrapper57/63 and30/36 omit renderer fields under specialized
+lookup, while lower285/285 has shifted fields. The retained actual lookup renderer
+input restores complete position63 exact/all five fields; status25 remains exact
+with its one field. Both enter the canonical ledger after full review. Rebind
+wrapper is complete 36/36 with all three fields replayed and two differing ID
+register bytes. Lower is complete 285/285 with fields 70/238/267/272 versus
+native 71/237/266/271; body-cache/register saves differ. These two remain explicit
+frontiers. The lower package's bounded dependency gate passes; R04 C continues
+with the remaining six unmapped state-update services in coherent groups.
+
 [R04 B installed SCPT execution](SCRIPT_EXECUTION.md) now passes the 35-provider
 real-CRT graph in both lock modes. Actual archive/resource installation feeds
 interpreter/frame/thread/scheduler execution without owned-provider fixtures.
