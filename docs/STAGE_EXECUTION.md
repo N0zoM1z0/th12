@@ -69,18 +69,18 @@ All now have maintained source; exact and frontier results remain separate:
 | --- | --- |
 | 451ED0 | 93 bytes, actual update source, cold exact |
 | 452350 | 132 bytes; source and cold exact viewport draw |
-| 4523E0 | 130 bytes, actual update source, one-byte frontier |
+| 4523E0 | 130 bytes, actual update source, cold exact |
 | 452470 | 74 bytes; source and cold exact inset draw |
 | 4524C0 | 123 bytes, actual update source, cold exact |
 | 452540 | 64 bytes; source and cold exact fullscreen draw |
 | 452580 | 74 bytes; source and cold exact second inset draw |
-| 4525D0 | 172 bytes, actual update source, 174-byte frontier |
+| 4525D0 | 172 bytes, actual update source, four-byte frontier |
 | 452680 | 81 bytes; source and cold exact alternate draw |
 | 4526E0 | 265 bytes, actual update source, cold exact |
-| 4527F0 | 361 bytes, actual update source, 345-byte frontier |
+| 4527F0 | 361 bytes, actual update source, 354-byte frontier |
 | 452960 | 27 bytes; source and cold exact release callback |
 | 4529A0 | 85 bytes; actual six-word factory, cold exact |
-| 452A60 | 1172 bytes including alignment/table; 1216-byte initializer frontier |
+| 452A60 | 1172 bytes including alignment/table; equal-size initializer frontier |
 
 Direct calls from the reviewed callback bodies additionally expose the existing
 reviewed 451F30/499 (called by 452350/452470/452540/452680) and cleanup 452F00/166
@@ -89,7 +89,7 @@ AdvanceStageTimer, RandomNext32, FlushRenderBatch and UnregisterChainElement.
 The CRT delete/new providers stay library bindings. The reviewed sixteen-owner
 transition graph now has actual timer, RNG, chain, drawing and lifetime providers,
 with all nine factory modes executed through real draw/update and cleanup in
-both locking modes. Initializer and three update callbacks retain complete
+both locking modes. Initializer and two update callbacks retain complete
 native frontiers; the scoped source gate grants no extra exact credit.
 
 The [bounded owner review and actual creation graph](SCENE_TRANSITIONS.md) retain
@@ -104,7 +104,7 @@ focused Stage fixtures do not establish it. Whole-product/runtime remain open.
 1. The scoped transition source gate now passes: six-word factory/initializer,
    actual callbacks, chains and rendering helpers have bounded execution
    examples. Integrate this actual creation path into Stage's transition branch;
-   preserve its four full codegen frontiers without broad historical replay.
+   preserve its three full codegen frontiers without broad historical replay.
 2. Integrate Stage script/object/mesh update with actual R02 interpretation,
    factory/binding and generated vertices, retaining the runtime camera alias.
 3. Integrate actual culling, layer traversal, perspective/camera, fog/state and

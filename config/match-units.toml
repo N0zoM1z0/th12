@@ -13173,7 +13173,7 @@ linkages = [
 ]
 
 [units.update-scene-transition-increasing-alpha]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/SceneTransitionUpdate.cpp"
 inputs = ["src/SceneTransitionUpdate.hpp"]
@@ -13302,7 +13302,7 @@ inputs = ["src/SceneTransitionCreation.hpp"]
 support_sources = ["src/SceneTransitionUpdate.cpp", "src/SceneTransitionDrawing.cpp", "src/SceneTransitionLifetime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-creation-context.cpp"]
 output_dir = "build/match-linked/SceneTransitionCreation"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SceneTransitionCreationProbe@40"
+entry = "SceneTransitionCreationProbe@44"
 functions = ["InitializeSceneTransition"]
 symbol = "?InitializeSceneTransition@@YGXPAUSceneTransitionView@@HHHHHH@Z"
 target_address = 0x452a60
@@ -13372,7 +13372,7 @@ inputs = ["src/SceneTransitionCreation.hpp"]
 support_sources = ["src/SceneTransitionUpdate.cpp", "src/SceneTransitionDrawing.cpp", "src/SceneTransitionLifetime.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/RenderBatch.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-creation-context.cpp"]
 output_dir = "build/match-linked/SceneTransitionCreation"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SceneTransitionCreationProbe@40"
+entry = "SceneTransitionCreationProbe@44"
 functions = ["CreateStageTransition"]
 symbol = "?CreateStageTransition@@YGPAXHHHHHH@Z"
 target_address = 0x4529a0

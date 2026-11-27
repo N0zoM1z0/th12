@@ -14,8 +14,6 @@ struct TransitionSessionFlagsView
 };
 __forceinline unsigned int SessionFlags()
 {return reinterpret_cast<TransitionSessionFlagsView *>(g_SecondaryDialogueSession)->flags;}
-__forceinline bool Paused(unsigned int flags)
-{return (((flags>>2)|flags)&1)!=0;}
 __forceinline void Shake(float magnitude)
 {
     CameraView &camera=StageRuntime(&g_MainRuntime).cameras[2].view;
@@ -60,8 +58,12 @@ int __fastcall UpdateSceneTransitionIncreasingAlphaCallback(void *context)
     }
     int end=static_cast<int>(static_cast<unsigned int>(duration)+2u);
     if(self->time.current>=end)return 7;
-    if(!g_SecondaryDialogueSession || !Paused(SessionFlags()))AdvanceStageTimer(&self->time);
-    return 1;
+    if(g_SecondaryDialogueSession)
+    {
+        unsigned int flags=SessionFlags();
+        if(((flags>>2)|flags)&1)return 1;
+    }
+    AdvanceStageTimer(&self->time);return 1;
 }
 int __fastcall UpdateSceneTransitionPulseCallback(void *context)
 {
@@ -94,8 +96,9 @@ int __fastcall UpdateSceneTransitionRepeatingAlphaCallback(void *context)
     }
     else
     {
-        --self->value0;self->alpha=0;
-        if(static_cast<int>(self->value0)<=0)return 0;
+        int &cycles=reinterpret_cast<int &>(self->value0);
+        --cycles;self->alpha=0;
+        if(cycles<=0)return 0;
         SetStageTimer(&self->time,0);
     }
     AdvanceStageTimer(&self->time);return 1;
@@ -117,21 +120,25 @@ int __fastcall UpdateSceneTransitionEnvelopeShakeCallback(void *context)
 {
     SceneTransitionView *self=static_cast<SceneTransitionView *>(context);
     if(g_EndingAuxiliary)return 7;
-    if(!g_SecondaryDialogueSession)return 1;
-    unsigned int flags=SessionFlags();
-    if(Paused(flags))return 1;
-    if(flags&0x72)return 1;
-    AdvanceStageTimer(&self->time);
-    float factor;
-    if(self->time.current<static_cast<int>(self->value0))
-        factor=self->time.fraction/static_cast<int>(self->value0);
-    else if(self->time.current<static_cast<int>(self->value0+self->value1))factor=1;
-    else
+    if(g_SecondaryDialogueSession)
     {
-        if(self->time.current>=static_cast<int>(self->value0+self->value1+self->value2))return 7;
-        float remaining=self->value0+self->value1+self->value2-self->time.fraction;
-        factor=remaining/self->value2;
+        unsigned int flags=SessionFlags();
+        if(!(((flags>>2)|flags)&1) && !(flags&0x72))
+        {
+            AdvanceStageTimer(&self->time);
+            float factor;
+            if(self->time.current<static_cast<int>(self->value0))
+                factor=self->time.fraction/static_cast<int>(self->value0);
+            else if(self->time.current<static_cast<int>(self->value0+self->value1))factor=1;
+            else if(self->time.current<static_cast<int>(self->value0+self->value1+self->value2))
+            {
+                float remaining=self->value0+self->value1+self->value2-self->time.fraction;
+                factor=remaining/self->value2;
+            }
+            else return 7;
+            float magnitude=self->duration*factor;
+            Shake(magnitude);
+        }
     }
-    float magnitude=self->duration*factor;
-    Shake(magnitude);return 1;
+    return 1;
 }

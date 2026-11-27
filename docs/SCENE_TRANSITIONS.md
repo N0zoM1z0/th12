@@ -208,9 +208,8 @@ scripts/repo-python scripts/compare-linked-function.py --unit draw-scene-transit
 scripts/repo-python scripts/test-scene-transition-drawing.py
 ```
 
-Next reconstruct the six update callbacks using actual timer/random/session
-providers, then the complete initializer/factory before Stage integration.
-The complete transition source gate, native product and runtime remain open.
+This drawing checkpoint supplies the update/creation follow-ups below. Actual
+Stage integration, native product and runtime remain separate open gates.
 
 ## Actual update callbacks
 
@@ -223,18 +222,21 @@ through actual installation, registration and dispatch. No owner ABI is changed.
 | Callback | Native bytes | Candidate bytes | Linked fields | Cold result |
 | --- | ---: | ---: | ---: | --- |
 | Decreasing alpha 451ED0 | 93 | 93 | 4 | Exact |
-| Increasing alpha 4523E0 | 130 | 130 | 5 | One byte differs |
+| Increasing alpha 4523E0 | 130 | 130 | 5 | Exact |
 | Pulse 4524C0 | 123 | 123 | 7 | Exact |
-| Repeating alpha 4525D0 | 172 | 174 | 5 | Frontier |
+| Repeating alpha 4525D0 | 172 | 172 | 5 | Four bytes differ |
 | Linear shake 4526E0 | 265 | 265 | 11 | Exact |
-| Envelope shake 4527F0 | 361 | 345 | 14 | Frontier |
+| Envelope shake 4527F0 | 361 | 354 | 14 | Frontier |
 
 Every candidate has a complete public primary-source PDB contribution and
-exhaustively decoded linked fields. Only the three full zero-difference replays
-enter the exact ledger. Increasing alpha differs at +6Bh: native OR ECX,EAX
-versus candidate OR CL,AL before the same low-bit test. Repeating alpha retains
-an extra load for its cycle comparison; envelope shake retains different early
-exit layout and integer allocation. Unequal extents receive no prefix credit.
+exhaustively decoded linked fields. Only four full zero-difference replays enter
+the exact ledger. Increasing alpha initially differed at +6Bh: the bool pause
+helper narrowed OR to CL,AL. Keeping the actual full-width session expression at
+the callback restores native OR ECX,EAX and complete exact codegen. Repeating
+alpha now uses a signed view of its mode-dependent cycle word; its complete
+172-byte candidate differs at +89h/+8Bh/+8Ch/+8Eh in comparison/alpha-store
+ordering. Envelope shake retains different gate/save/return layout at 354/361.
+Unequal extents receive no prefix credit.
 
 Decreasing/increasing alpha update alpha before their finish test, then advance
 the actual timer. Increasing alpha allows two final frames and pauses only its
@@ -277,9 +279,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit update-scene-trans
 scripts/repo-python scripts/test-scene-transition-update.py
 ```
 
-Next reconstruct the complete initializer and factory using these actual
-callbacks and chain providers; retain the three update frontiers for genuine
-caller/type/TU evidence. Complete transition/Stage/product/runtime gates are open.
+The creation graph below uses these actual callbacks and chain providers.
+Retain the two update frontiers for genuine caller/type/TU evidence. Actual
+Stage integration and complete native exact/product/runtime gates remain open.
 
 ## Actual nine-mode creation graph
 
@@ -296,10 +298,19 @@ bytes and nine four-byte local switch destinations. Read-only analyzer body
 membership covers code only; its nine apparent outside interior references are
 from the owned trailing table, not independent entry points. Canonical table,
 branch and padding review retains the ledger's full extent. The maintained
-candidate is a complete 1216-byte primary contribution, with all 54 linked fields
-exhaustively decoded, including the dispatch/table fields. Its shared immediate
-handling and register save/layout differ; the strict full-size guard rejects it.
-No prefix, table masking or matching factory credit is assigned to initializer.
+candidate is a complete 1172-byte primary contribution, with all 54 linked fields
+exhaustively decoded, including the dispatch/table fields. Its case four/five
+placement and constructor instruction scheduling still differ; two callback
+field positions differ and the strict exhaustive-field guard rejects it.
+Equal size, table masking and the exact factory grant no initializer credit.
+
+The initial 1216-byte producer only called AddToUpdateChain with constant priority
+fourteen. LTCG specialized that provider and omitted the native EBX priority
+input, reusing EBX for shared flag immediates instead. A genuine independent
+chain element/priority input to actual registration prevents that specialization:
+the initializer returns to 1172 bytes with conditional EBX save and native priority
+setup. This changes caller evidence, not owner ABI declarations. The updated
+producer cold-replays the factory exact again; the initializer stays nonexact.
 
 | Kind | Update | Drawing | Initial alpha |
 | ---: | --- | --- | ---: |
@@ -341,9 +352,21 @@ scripts/repo-python scripts/test-scene-transition-creation.py
 ```
 
 The reviewed sixteen-owner transition dependency graph now has actual source and
-bounded execution examples. This scoped source gate is separate from the four
+bounded execution examples. This scoped source gate is separate from the three
 remaining native codegen frontiers, actual Stage integration and whole-product/
 original-reconstructed runtime closure. Neighbor 452140 is not called by these
 sixteen owners; its separate role remains unclaimed rather than inferred from
 physical proximity. Next integrate the actual Stage script/VM/mesh/draw and
 acquisition/lifetime graph, including this real creation path.
+
+
+### Follow-up cold replay
+
+After preserving the full-width session expression and signed cycle view, all
+six update units were cold rebuilt together. Decreasing/increasing alpha, pulse
+and linear shake replay exact with every linked field; repeating alpha retains
+four byte differences and envelope shake remains 354/361. Actual update examples
+still pass all x87 modes, phase/gate/RNG and chain lifetime checks. The creation
+producer with independent registration input was also cold rebuilt; factory
+remains exact and initializer's complete equal-size/field-position frontier is
+recorded above. No historical header cohort was replayed.

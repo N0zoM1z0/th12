@@ -1,10 +1,11 @@
 # TH12 reconstruction roadmap
 
 Reconstruct complete dependency groups in a stable order so each batch supplies
-the code, interfaces and ownership evidence needed by the next. The immediate
-priority is the missing animation VM at `00455630`: maintained animation binding,
-update, event, menu and Stage sources already call it. Completing that owner
-removes a shared execution gap before further work on its consumers.
+the code, interfaces and ownership evidence needed by the next. The active
+package is R03 C2: actual Stage script/VM/mesh/drawing and acquisition/lifetime
+integration. R02 supplies actual animation VM execution; R03's transition source
+graph now supplies the six-word creation path required by Stage. Keep remaining
+native codegen frontiers separate from these scoped source gates.
 
 This is the execution order for future reconstruction. Current totals and
 acceptance states come from [progress](PROGRESS.md) and the existing ledgers;
@@ -249,22 +250,18 @@ passes actual 48-provider source integration and retains its complete native
 frontier. [C2's entry register](STAGE_EXECUTION.md) identifies a six-word native
 transition contract; the source/header/fixtures/binding are now corrected and
 four selected complete comparisons retain the overlay/callback exacts. Actual
-transition providers must be reconstructed next. [Bounded owner review](SCENE_TRANSITIONS.md)
-now covers five missing callbacks; the shared rectangle helper was already
-reviewed. Device reset/frame/product/runtime gates remain separate.
-Transition [cleanup and release](SCENE_TRANSITIONS.md) are now cold exact with
-actual chain execution examples. Rectangle submission and callback providers
-remain ahead of the initializer/factory and Stage source gate.
-The rectangle helper and all five drawing callbacks are now cold exact with
-actual registered-chain source examples. All six update callbacks now have
-actual timer/RNG/chain source examples; decreasing alpha, pulse and linear shake
-are cold exact, while increasing/repeating alpha and envelope shake retain
-complete native frontiers. Initializer/factory are next before the transition
-source gate and actual Stage integration.
-The actual nine-mode initializer/factory now close the scoped sixteen-owner
-transition source gate with real chain, timer, RNG, drawing and lifetime examples.
-Factory is cold exact; initializer retains its complete 1216/1172 frontier.
-Actual Stage script/VM/mesh/draw and acquisition/lifetime integration is next.
+transition providers now have actual maintained source. [Bounded owner review
+and creation](SCENE_TRANSITIONS.md) cover five previously missing callback
+boundaries and the complete sixteen-owner graph. Cleanup, rectangle submission,
+all five drawing callbacks, four update callbacks and the six-word factory are
+cold exact. Repeating alpha and envelope shake retain complete native frontiers.
+
+All nine modes execute through actual chain, timer, RNG, drawing and lifetime
+providers in both lock modes. The scoped transition source gate passes. Genuine
+independent registration input removes constant-priority specialization and
+returns initializer to 1172/1172; field positions/case layout still differ and
+receive no exact credit. Actual Stage script/VM/mesh/draw and acquisition/lifetime
+integration is next. Device reset/frame/product/runtime gates remain separate.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
 baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)

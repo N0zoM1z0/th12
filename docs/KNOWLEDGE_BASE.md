@@ -2303,3 +2303,21 @@ fourteen and draw priority comes from word six. Direct initialization preserves
 existing initialized timer scale/flags and opaque owner storage. Zero/seven
 finish protocols remain distinct. Actual Stage integration and native-product/
 original-reconstructed runtime closure remain open.
+
+
+## Callback expression width and genuine priority inputs constrain LTCG
+
+[Transition refinement](SCENE_TRANSITIONS.md#follow-up-cold-replay) closes the
+complete 130-byte increasing-alpha owner exact. Its inline bool pause helper
+narrowed the OR to a byte; keeping the full session expression at the callback
+restores native OR ECX,EAX. A signed cycle view removes repeating alpha's extra
+load, but four comparison/store-order bytes still differ in the full 172-byte
+owner. Envelope shake remains 354/361; no matching-prefix credit is assigned.
+
+Creation's first graph used only update priority fourteen. LTCG specialized
+AddToUpdateChain, removing its native EBX argument and changing the initializer.
+A genuine independent chain/priority input prevents that specialization without
+any ABI declaration change. Initializer returns from 1216 to 1172 bytes with
+all 54 fields decoded, while case/field layout still fails exhaustive replay.
+Factory remains complete cold exact. Actual update examples still pass; three
+transition codegen frontiers remain before later whole-product exact closure.

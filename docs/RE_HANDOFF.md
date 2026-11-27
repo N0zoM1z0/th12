@@ -49,6 +49,16 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Transition refinement](SCENE_TRANSITIONS.md#follow-up-cold-replay) closes
+increasing alpha exact at 130 bytes/all five fields by retaining its full-width
+session expression. All six update units were cold rebuilt: four are exact;
+repeating alpha is 172/172 with four byte differences, envelope shake 354/361.
+Actual update execution checks still pass. Independent actual registration
+input removes constant-priority specialization in creation: initializer is now
+1172/1172, all 54 fields decoded, but case/field positions differ. Factory cold
+replays exact again. **Next actual Stage integration**; three transition exact
+frontiers and whole-product/runtime closure remain open.
+
 [Transition creation](SCENE_TRANSITIONS.md#actual-nine-mode-creation-graph) now
 supplies the actual nine-mode initializer and six-word factory. Factory is cold
 exact at 85 bytes/all three fields; initializer is complete 1216/1172 with all
