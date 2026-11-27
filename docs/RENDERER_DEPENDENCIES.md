@@ -131,6 +131,9 @@ after CreateTexture. Preserve these distinct mutation protocols.
 The [first C1 batch](ANIMATION_RENDER_TARGETS.md) now supplies both actual texture
 owners: cold exact 135/162 bytes, all 1/6 fields and passing real-CRT mutation
 examples. Surface capture and baseline pipeline state remain open.
+Baseline pipeline state is now [cold exact](RUNTIME_DEVICE_STATE.md) at 801
+bytes with all 37 fields. Its 34 SDK calls and late renderer selection pass
+real-CRT reentrant protocols. Surface capture remains open.
 
 Full native review refines two earlier role hypotheses: 40DD50 and 41CB70 are
 timing/record services, not device-recovery bodies. The former uses frame-clock

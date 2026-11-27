@@ -2169,3 +2169,19 @@ Real-CRT examples verify file/table/global/count mutations, null/unmarked rows,
 signed counts, first/last slots, old-texture overwrite and both pixel sizes.
 Surface capture 431630/194 and baseline pipeline 451200/801 remain next; the
 scoped C1, native-product and runtime gates are still open.
+
+
+## R03 C1 baseline pipeline is exact with live device and late renderer reads
+
+[Device state](RUNTIME_DEVICE_STATE.md) supplies the complete 451200/801 owner.
+The first cold candidate is exact with all 37 fields, including the two scalar
+fog constants. Natural float-word access retains the native x87 local sequence.
+All 34 ordered SDK calls reload the live device and ignore HRESULTs; only after
+them does the owner select the current renderer and invalidate five cache cells.
+No new status return, fog-cache write or prior-state restoration is introduced.
+
+Real-CRT examples validate every SDK input, device replacement after the first
+call and renderer replacement/introduction/clearing during the last call. Only
+the final renderer is changed and adjacent cache bytes remain intact. Boundary
+review is target-attested; origin remains indeterminate. Surface capture and
+its actual script-binding graph remain the next C1 obligation before Stage.

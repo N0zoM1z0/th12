@@ -49,6 +49,14 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Baseline device state](RUNTIME_DEVICE_STATE.md) is now cold exact on its first
+candidate: complete 801 bytes, all 37 linked fields. The real-CRT source driver
+passes all 34 SDK inputs and reentrant device/final-renderer selection cases.
+Actual source retains float-state words, ignored HRESULTs and the five late
+cache assignments. Existing boundary/origin classifications are preserved.
+**Surface capture 431630/194 is next**, with actual R02 file script binding;
+the scoped C1 source gate remains open until that graph is integrated.
+
 [R03 C1's first render-target batch](ANIMATION_RENDER_TARGETS.md) supplies actual
 release/recreation owners with cold exact 135/162-byte primary contributions and
 all 1/6 linked fields. Real-CRT mutation protocols pass: release clears through

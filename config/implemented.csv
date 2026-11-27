@@ -487,3 +487,4 @@ ExecuteUpdateChain
 ExecuteDrawChain
 ReleaseAnimationRenderTargets
 RecreateAnimationRenderTargets
+InitializeRuntimeDeviceState

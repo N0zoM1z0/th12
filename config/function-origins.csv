@@ -772,7 +772,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004508B0,unknown,TextClock,indeterminate,unknown,th12-text-clock-origin-2026-11-25
 0x00450A70,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00450CC0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00451200,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00451200,unknown,RuntimeDeviceState,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00451530,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004516A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004517A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

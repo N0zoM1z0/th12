@@ -488,3 +488,4 @@ ExecuteUpdateChain,0x004624C0,function
 ExecuteDrawChain,0x00462620,function
 ReleaseAnimationRenderTargets,0x0044F370,function
 RecreateAnimationRenderTargets,0x0044F400,function
+InitializeRuntimeDeviceState,0x00451200,function

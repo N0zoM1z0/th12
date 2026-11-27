@@ -247,7 +247,9 @@ package is **R03 C1**: render-target release/recreation, surface capture and
 baseline device state, followed by Stage/resources/recovery integration.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
-baseline state remain the next prerequisites before the scoped C1 gate passes.
+baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)
+is now cold exact at 801 bytes with 37 fields and passes reentrant SDK protocols;
+surface capture remains before the scoped C1 gate passes.
 [R03 B2](DRAWING_EXECUTION.md) passes all dispatcher-family, direct polyline and
 world-buffer source examples, with one additional exact billboard wrapper.
 [R03 B1](DRAWING_EXECUTION.md) closes strip exact codegen and integrates actual
