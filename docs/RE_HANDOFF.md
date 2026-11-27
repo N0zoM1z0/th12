@@ -57,9 +57,13 @@ update builds row draw lists, real callbacks publish all sixteen strips, and
 actual removal frees retired rows. Stage creates the real `(3,30,0,0,0,11)` fade
 and actual chain dispatch draws/releases it. Deferred quads submit after the
 layer lock; direct strips submit while locked. No owned service is replaced.
-Drawing native contexts are being refined with independent camera/runtime/timer
-inputs; **next actual Stage acquisition/init/teardown**. Full C2, native exact,
-product and original/reconstructed runtime remain open.
+Cold actual-provider drawing contexts retain main 1105/1133 (80 fields) and
+overlay 854/854 (all 69 fields replay; 25 gate/register-save bytes differ).
+Independent camera/runtime/timer inputs leave those results unchanged. The
+existing canonical overlay exact recipe is preserved. **Next actual Stage
+acquisition/init/teardown**, preserving cache/fixups/slot ownership and disabled
+chain initialization; trace later raw-VM binding/chain enabling before claiming
+runnable startup. Full C2, native exact, product and runtime remain open.
 
 [Actual Stage update integration](STAGE_EXECUTION.md#actual-scriptobjectmesh-update-integration)
 now passes a real-CRT 53-provider graph with actual ANM execution, Stage/object

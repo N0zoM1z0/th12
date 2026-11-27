@@ -249,3 +249,44 @@ Actual Stage acquisition/init/teardown remains the next C2 prerequisite. The
 native codegen frontiers, full C2, complete executable and original/reconstructed
 runtime gates remain separate and open. SDK math under Wine and synthetic GPU
 inputs do not establish original-game rendering or native SDK byte equivalence.
+
+### Cold actual-provider drawing contexts
+
+Two additional drawing recipes preserve the canonical accepted contexts and
+supply the actual 68-source Stage/ANM/drawing/transition graph. Independent
+factory words, chain priorities, layer inputs, camera/runtime and timer inputs
+remain real logical inputs; no ABI declaration is changed. Both selected
+owners were cold-built as a complete shared primary-TU family.
+
+| Owner | Native/candidate bytes | Exhaustive fields | Complete result |
+| --- | ---: | ---: | --- |
+| Main Stage draw, integrated | 1133/1105 | 80 | Full-size rejection |
+| Overlay Stage draw, integrated | 854/854 | 69 | 25 byte differences |
+
+Every candidate's complete owned extent is decoded and normalized. Overlay
+replays all 69 fields but differs at offsets 0..23 (excluding unchanged bytes)
+and 844/850 in register-save/gate/restore ordering. Its core size and linked
+fields do not grant exact credit. The accepted canonical overlay remains under
+its unchanged existing recipe; this additional provider context is nonexact.
+Main's native prologue establishes an eight-byte-aligned frame; the integrated
+candidate uses a different ordinary frame/register arrangement. It remains a
+complete 1105-byte frontier with all eighty fields decoded.
+
+The first integrated producer already gave 1105/854 with the same 25 overlay
+byte differences. Retaining independent camera/runtime/timer calls cold-rebuilds
+to the same results. Thus those helper inputs alone do not close the remaining
+frame/save/TU differences. Keep this negative finding before repeating that
+experiment. No padding, artificial return/register declaration, masked table or
+matching-prefix credit is introduced.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit draw-stage-scene-storage-integrated --unit draw-stage-scene-overlay-integrated
+scripts/repo-python scripts/compare-linked-function.py --unit draw-stage-scene-storage-integrated
+scripts/repo-python scripts/compare-linked-function.py --unit draw-stage-scene-overlay-integrated
+```
+
+Next source gate: actual Stage loading, reserved-slot ANM acquisition, relative
+fixups/source-cache reuse, initialization and teardown. Preserve raw dynamic-VM
+allocation and the initializer's disabled chain bits. Trace their later binding/
+enabling callers before claiming a runnable Stage startup. Complete native
+exact, product and original/reconstructed runtime closure remain open.

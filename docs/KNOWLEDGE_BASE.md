@@ -2371,3 +2371,20 @@ rows and frees their buffers. Stage's six-word transition branch creates a real
 fade, and actual draw/update dispatch exercises inset submission and auxiliary
 self-deletion. Actual Stage acquisition/init/teardown remains next; native exact,
 whole-product and original/reconstructed runtime closure remain open.
+
+
+## Actual Stage drawing context keeps full frame/save differences separate
+
+[Integrated drawing comparisons](STAGE_EXECUTION.md#cold-actual-provider-drawing-contexts)
+retain complete primary PE/MAP/PDB owners: main 1105/1133 with eighty fields,
+overlay 854/854 with all 69 fields replayed and 25 gate/register-save/restore byte
+differences. Canonical overlay exact remains under its existing accepted recipe.
+The additional context is nonexact; equal size or core-body agreement adds no
+exact credit. Native main establishes an eight-byte-aligned frame while the
+candidate uses a different frame/register arrangement.
+
+Independent camera/runtime/timer calls produce the same cold results, so that
+input-only refinement is not a fix for the remaining context/TU differences.
+Actual loading/init/teardown is next. Preserve raw object-VM allocation, source
+cache/relative fixups and initially disabled chains; later binding/enabling
+callers are required before runnable-startup claims.
