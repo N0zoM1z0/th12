@@ -64,3 +64,23 @@ Actual Stage loading can now reuse these source providers along with the
 resource archive/cipher, ANM acquisition/decoding and slot/lifetime owners. The
 complete Stage acquisition gate, native exact/product closure and original/
 reconstructed runtime comparison remain open.
+
+## Entry register for the next integration
+
+- Stage loader calls LoadResourceFile with archive mode zero. That path uses the
+  archive directory/stream; it has no automatic disk fallback. Preserve the
+  existing source-cache branch and relative fixups in the copied STD data.
+- Uncached ANM acquisition sets busy to one and waits while runtime flags 180h
+  are clear. A serialized source example can use the observed 100h caller state,
+  then actual UpdateAnimationDocumentSlots/AdvanceAnimationDocument to finish
+  decoding before activation. Cached acquisition returns its existing slot.
+- A generated ANM chunk named `@R` selects actual CreateAnimationRenderTarget,
+  which calls device CreateTexture directly. Actual decoding still queries
+  level-zero dimensions and installs sprite/script records. This provides a
+  concrete SDK-input path through real acquisition/decoding without game files.
+
+The relevant Stage consumers are loader 4044F0/297, initializer 402A40/630,
+destructor 402CC0/603 and creator 402F40/159. Reuse their maintained source and
+actual activation/countdown providers; preserve their raw object-VM allocation
+and ownership rules. These are next-work inputs, not completed acquisition
+execution or exact results.

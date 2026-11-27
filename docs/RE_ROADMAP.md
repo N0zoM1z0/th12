@@ -269,8 +269,9 @@ follow-up now passes a 72-provider real-CRT graph with actual renderer lifetime,
 culling/layers, row-list construction/callbacks, GPU submission and fade cleanup.
 [Separate activation and countdown controls](STAGE_CONTROL.md) now supply the
 actual disabled-chain/raw-VM enabling path with 74-provider execution examples.
-Primary countdown is cold exact; activation/retained control retain full native
-frontiers. Resource/ANM acquisition and Stage init/teardown are next before
+Both countdowns are cold exact: the retained owner recovers its complete native
+factory inlining through a bounded /Ob2 context. Activation retains its full
+native frontier. Resource/ANM acquisition and Stage init/teardown are next before
 complete C2. Device reset/frame/product/
 runtime gates remain separate.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target

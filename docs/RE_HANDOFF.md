@@ -49,6 +49,15 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Retained Stage inlining](STAGE_CONTROL.md#bounded-inlining-comparison) closes the
+complete 161-byte retained control exact with all six fields. A bounded VC9 /Ob2
+actual-provider context naturally inlines its real factory call; source body,
+ABI and alignment are unchanged. The earlier /Ob1 122-byte context remains a
+separate diagnostic frontier. Both countdown controls are now exact; activation
+251/254 and runtime unlock's single SIB byte remain open. **Next actual archive/
+resource and reserved-slot ANM acquisition through Stage init/activation/teardown**;
+original TU/profile, product and runtime closure remain separate.
+
 [Shared resource prerequisites](STAGE_RESOURCE_SUPPORT.md) now supply actual
 runtime unlock and the two verified RET-only trace owners. Both trace entries
 are complete cold exact at one byte each. Unlock is complete 37/37 with all one

@@ -9,7 +9,7 @@ indeterminate.
 | Entry | Full native bytes | Candidate bytes | Native/candidate fields | Cold result |
 | --- | ---: | ---: | ---: | --- |
 | ActivateStageSceneStorage 4056E0 | 254 | 251 | 3/3 | Full-size rejection |
-| BeginRetainedStageSceneTransition 4057E0 | 161 | 122 | 6/4 | Full-size rejection |
+| BeginRetainedStageSceneTransition 4057E0 | 161 | 161 | 6/6 | Exact with /Ob2 |
 | BeginPrimaryStageSceneTransition 405890 | 103 | 103 | 3/3 | Exact |
 
 Canonical full-byte disassembly and target-attested read-only references retain
@@ -45,15 +45,17 @@ register convention is added.
 The retained control captures the secondary Stage before allocation, creates
 actual transition `(2,30,0,0,0,11)`, sets its Stage timer to thirty and ORs flag two.
 The native body inlines allocation, member construction, full clear and actual
-initializer; the current natural source calls the real factory. The 122-byte
-candidate consequently has four fields versus six native fields. Original TU/
-inlining convergence remains open; neither implementation gets prefix credit.
+initializer; the natural source calls the real factory. The initial /Ob1 context
+kept that call and produced 122 bytes/four fields. The bounded /Ob2 actual-provider
+context now naturally inlines it and produces the complete native 161-byte
+owner. All six linked fields and every owned byte replay with zero differences.
+No source body, ABI declaration or alignment padding was changed to obtain it.
+Original production TU/profile convergence remains open.
 
 The primary control captures the primary Stage, sets its timer to sixty and ORs
 flag four. Actual SetStageTimer supplies lazy initialization and preserves the
 observed previous/current/fraction/scale/flags protocol. The complete primary
-PE/MAP/PDB contribution and all three fields cold-replay exactly. This alone
-enters the exact ledger.
+PE/MAP/PDB contribution and all three fields cold-replay exactly. Both complete results enter the exact ledger.
 
 The direct orchestration caller is reviewed native 4227C0/989: it invokes
 activation at 42282C, then, when retained Stage is present, retained transition
@@ -90,3 +92,21 @@ scripts/repo-python scripts/test-stage-execution.py
 Next complete actual Stage loading/acquisition/init/teardown with these controls
 available. Keep scoped source gates, native exact, native product and original/
 reconstructed runtime closure separate.
+
+
+## Bounded inlining comparison
+
+Native retained control contains actual allocation/member construction/full clear/
+initializer operations. This concrete missing-inlining difference justified one
+VC9 /Ob2 comparison over the direct retained-transition dependency graph, with
+independent dynamic factory/timer inputs and an escaping retained-owner address.
+All owned callees use actual source. The complete primary contribution is exact
+at 161 bytes and six fields. Its accepted recipe is separate from the earlier
+/Ob1 122-byte frontier; it does not prove original production TU partition or
+that every caller should use /Ob2. The 74-provider execution examples already
+exercise the unchanged source and real allocation/timer/transition protocols.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit begin-retained-stage-scene-transition-inline
+scripts/repo-python scripts/compare-linked-function.py --unit begin-retained-stage-scene-transition-inline
+```

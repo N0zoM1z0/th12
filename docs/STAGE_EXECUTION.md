@@ -297,7 +297,8 @@ exact, product and original/reconstructed runtime closure remain open.
 [Stage control review and reconstruction](STAGE_CONTROL.md) identifies the
 actual 4056E0 activation that follows disabled-chain/raw-VM initialization.
 The 74-provider driver now executes it and both real retained/primary countdown
-controls. Primary control is cold exact; the two other complete frontiers remain.
+controls. Both countdown controls are now cold exact; activation retains its
+complete native frontier.
 This resolves the later-binding/enabling lead above. The parent 4227C0/989
 session/gameplay orchestration belongs to R08. Actual resource acquisition and
 Stage initialization/teardown remain the next C2 source gate.

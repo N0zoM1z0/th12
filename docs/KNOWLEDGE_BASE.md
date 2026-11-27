@@ -2416,3 +2416,14 @@ its complete owner; its Win32 IAT field replays and nested actual lock/depth/
 recursion examples pass. A pointer-order rewrite emitted identical code and was
 reverted to the direct array expression. Resource/ANM acquisition and Stage
 init/activation/teardown remain the next source integration gate.
+
+
+## Native retained transition recovers exact through genuine inlining
+
+[Retained control](STAGE_CONTROL.md#bounded-inlining-comparison) is now complete
+cold exact at 161 bytes/all six fields. The /Ob1 context kept the natural factory
+call and produced 122 bytes; a bounded /Ob2 context over actual direct providers
+recovers the native allocation/construction/clear/initializer sequence. Independent
+factory/timer inputs and an escaping owner address preserve the real interfaces.
+No source-body, ABI or padding change was needed. This is an accepted per-unit
+context, not proof of original production TU/profile or whole-product closure.
