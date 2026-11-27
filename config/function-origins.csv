@@ -286,11 +286,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041BB40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041BD20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041BF50,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x0041C020,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0041C020,unknown,ActorPairTween,indeterminate,unknown,th12-actor-pair-tween-origin-2026-11-28
 0x0041C300,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041C320,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041C350,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x0041C3B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0041C3B0,unknown,ActorPairTween,indeterminate,unknown,th12-actor-pair-tween-origin-2026-11-28
 0x0041C4C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041C510,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041C530,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

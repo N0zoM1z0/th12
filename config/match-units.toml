@@ -14526,3 +14526,41 @@ linkages = [
   { offset = 492, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x4b43c4 },
   { offset = 509, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc },
 ]
+
+
+[units.step-secondary-actor-pair-tween]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorTween.cpp"
+inputs = ["src/SecondaryActorTween.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "probes/secondary-actor-tween-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorTweenProbe@8"
+functions = ["StepSecondaryActorPairTween"]
+symbol = "?StepSecondaryActorPairTween@@YG?AUAnimationFloatPair@@PAUAnimationFloatPairTween@@@Z"
+target_address = 0x41c020
+size = 673
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80 },
+  { offset = 70, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
+  { offset = 363, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4a3fd8 },
+  { offset = 579, type = "REL32", symbol = "?SecondaryActorPairTweenFactor@@YGMPAUAnimationFloatPairTween@@@Z", target = 0x41c3b0 },
+]
+
+
+[units.secondary-actor-pair-tween-factor]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorTween.cpp"
+inputs = ["src/SecondaryActorTween.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "probes/secondary-actor-tween-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorTweenProbe@8"
+functions = ["SecondaryActorPairTweenFactor"]
+symbol = "?SecondaryActorPairTweenFactor@@YGMPAUAnimationFloatPairTween@@@Z"
+target_address = 0x41c3b0
+size = 39
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x464f80, addend = 0 },
+]

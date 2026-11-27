@@ -28,7 +28,7 @@ native owner review; no database changes or inventory refresh are needed.
 ## Lower services before the state consumer
 
 The initial query found nine direct targets without source. The first three
-and the threshold selector now have maintained source; five remain unmapped.
+the threshold selector and pair step now have maintained source; four remain unmapped.
 Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 
 | Entry | Current bytes | Initial observation / next action |
@@ -38,7 +38,7 @@ Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 | 00461F40 | 36 | Actual ID-pointer rebind, two register-byte frontier; [source](../src/SecondaryAnimationScript.cpp) |
 | 00414AF0 | 362 | Actor-associated state service; full semantic/ABI review pending |
 | 0041A6F0 | 525 | [Life/time threshold selector](ACTOR_THRESHOLDS.md), complete 506/525 frontier; source dependency gate passes |
-| 0041C020 | 673 | Pair tween step; first recover its unmapped 39-byte factor at 0041C3B0 |
+| 0041C020 | 673 | [Pair tween step](ACTOR_PAIR_TWEEN.md), complete 673/673 frontier; its 39-byte actor factor is exact |
 | 00437980 | 244 | Cross-system state-update service; full semantic/ABI review pending |
 | 004391C0 | 304 | Cross-system state-update service; full semantic/ABI review pending |
 | 00439ED0 | 1438 | Cross-system state-update service; full semantic/ABI review pending |
@@ -70,6 +70,12 @@ ANM step at 00458E40/673. All nonfield bytes agree when the four decoded address
 operands are accounted for. Reuse the maintained pair/timer/easing implementation
 under the actor's physical identities; its factor binding is 0041C3B0/39 rather
 than animation 00459360/39. This target-copy finding is not exact/source credit.
+
+The actor pair/factor source and complete comparisons now close their bounded
+dependency gate. Factor is cold exact at 39 bytes/all one field; step 673/673 replays all
+four fields with 52 differing mode17/Hermite bytes. Two native-order expression
+diagnostics retain 677/four fields and are not adopted. Next inspect the ending
+service's actual lower dependencies before adding its production body.
 
 ## Reuse and separate obligations
 

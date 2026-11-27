@@ -2654,3 +2654,26 @@ bindings separate. This reuse finding confers no source mapping or exact credit
 on either still-unmapped actor owner. Next review the 39-byte actor factor's
 complete incoming/neighbor contract and supply both physical owners with the
 existing pair/timer/easing implementation. Preserve historical ANM producers.
+
+## Actor pair source preserves physical bindings and closes its factor exact
+
+[Actor pair tween](ACTOR_PAIR_TWEEN.md) now has source under distinct actor step/
+factor symbols, reusing the existing pair 3Ch projection and natural algorithm.
+Complete independent CFG reaches all 221/16 instructions with six/one returns
+and no external interior references. State update's four actual calls pass
+records at state +324/+39C/+360/+3D8 and an eight-byte result area. No fake ABI
+argument or copied native bytes supplies that aggregate return contract.
+
+The real-CRT four-provider driver passes timer/easing, completion, accumulation,
+accelerated accumulation, Hermite, factor-range and actual state pair-storage
+examples. Cold factor 39/all one field replays exactly and enters the canonical
+ledger after boundary/origin review. Full step 673/673 replays all four fields
+but retains52 differing mode17/Hermite operand/store bytes. Natural-vector and
+narrower native-order expression diagnostics both have complete 677-byte primary
+owners/four fields and fail the full-size guard. Neither is adopted or credited;
+recover genuine caller/TU evidence rather than repeating syntax variants.
+
+This pair package's bounded dependency gate passes. Four direct state services
+remain unmapped; inspect the ending service's 451/1798-byte lower owners next.
+Native source/TU convergence, full actor/product execution and original/runtime
+FP exception behavior remain open. Historical ANM producers are unchanged.

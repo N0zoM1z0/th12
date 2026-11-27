@@ -516,3 +516,5 @@ PositionSecondaryAnimationById
 RebindSecondaryAnimation
 RebindSceneAnimationScript
 SelectSecondaryActorThresholdScript
+StepSecondaryActorPairTween
+SecondaryActorPairTweenFactor

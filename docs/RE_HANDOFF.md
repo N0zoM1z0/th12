@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actor pair tween](ACTOR_PAIR_TWEEN.md) now supplies distinct physical step/
+factor source, with complete 221/16-instruction CFG/return/neighbor review and no
+external interior entry. The real-CRT four-provider driver passes actual state
+pair storage, timer/easing and all distinct step protocols. Factor 39/all one
+field is cold exact and enters the canonical ledger. Step 673/673 replays all
+four fields but retains52 mode17/Hermite byte differences. Two bounded natural
+expression diagnostics remain complete 677/four-field size rejections; neither
+is adopted. **Pair dependency gate passes; next ending 00414AF0's direct lower
+group 00412140/451 and 004273F0/1798**, then remaining cross-system services before
+full state 00413840 and creator 00412990. Historical ANM producers stay intact.
+
 [Actor threshold selection](ACTOR_THRESHOLDS.md) now supplies complete 0041A6F0
 source with all 140 native instructions/returns/neighbors reviewed and no external
 interior entry. Real-CRT examples pass first-active life/time priority, wrapping

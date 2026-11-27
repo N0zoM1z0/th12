@@ -52,6 +52,12 @@ those callers independently establish the value roles. The stage factor at
 `00406020` and secondary pair factor at `0041C3B0` remain distinct owners.
 Identical factor code alone does not justify assigning their types.
 
+[R04 C actor pair review](ACTOR_PAIR_TWEEN.md) independently establishes the
+0041C020/673 and 0041C3B0/39 physical actor copies and reuses this natural pair
+algorithm under distinct source symbols. Actor factor is cold exact at 39 bytes; its step
+retains a complete 673/673 frontier. The historical ANM producers below remain
+unchanged, and neither physical factor may replace the other's fixed binding.
+
 The accepted scalar step advances time while duration is positive, clamps at
 completion, and retains modes 7, 17 and 8 for accumulation, accelerated
 accumulation and four-coefficient Hermite interpolation. Other modes interpolate
