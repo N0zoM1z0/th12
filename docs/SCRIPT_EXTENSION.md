@@ -1,5 +1,10 @@
 # Script extensions and host startup
 
+The later [actual SCPT resource integration](SCRIPT_RESOURCES.md) exercises the
+real extension with archive acquisition, ANM caching, recursive virtual loading
+and post-I/O master publication. It preserves the focused observations below;
+full host callbacks and actor services remain separate packages.
+
 The TH11 ANIM/ECLI extension parser and host/chain setup now have independently
 reviewed TH12 source. The full derived constructor, host initialization and pause
 helper pass complete comparison. The extension parser retains one private-callee

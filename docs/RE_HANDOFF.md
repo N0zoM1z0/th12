@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R04 A actual SCPT resources](SCRIPT_RESOURCES.md) now pass a 27-provider real-CRT
+graph in both lock modes. Actual resource/Pbg/cipher/decompression and ANM slot
+providers feed recursive parent/child installation, duplicate sorting/lookup,
+shared filename mutation, cached ANM and a post-I/O master-root reload. Actual
+context/reference/stack owners consume installed instructions. Missing ANM
+publishes null/nonfatal log while Install retains its file and ignores extension
+failure. No owned provider is replaced. **Next finish five selected cold native
+contexts before R04 A's gate, then actual interpreter/call-frame/thread/scheduler
+integration in R04 B.** Historical exacts, actor virtual services, native product
+and original/reconstructed runtime stay separate; no new exact row yet.
+
 [Actual Stage resources](STAGE_RESOURCES.md) pass the 96-provider real-CRT
 execution graph in both lock modes and all selected complete cold comparisons
 are classified. Creator is exact at 159 bytes/all seven fields; its historical

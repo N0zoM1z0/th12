@@ -13958,3 +13958,103 @@ linkages = [
   { offset = 550, type = "DIR32", symbol = "??1SceneAnimationVmView@@QAE@XZ", target = 0x004026E0, addend = 0 },
   { offset = 577, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x0046CF1E, addend = 0 },
 ]
+
+
+[units.install-secondary-program-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgram.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["src/SecondaryProgramFile.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "probes/script-resources-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgramResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptResourcesProbe@40"
+functions = ["InstallSecondaryProgram"]
+symbol = "?Install@SecondaryProgramView@@UAEHPAX@Z"
+target_address = 0x004692E0
+size = 513
+linkages = [
+  { offset = 104, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 223, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+  { offset = 236, type = "REL32", symbol = "_free", target = 0x0046C941 },
+]
+
+
+[units.initialize-secondary-context-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgram.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["src/SecondaryProgramFile.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "probes/script-resources-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgramResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptResourcesProbe@40"
+functions = ["InitializeSecondaryContext"]
+symbol = "?Initialize@SecondaryManager@@QAEHPAUSecondaryProgramView@@PBD@Z"
+target_address = 0x004695C0
+size = 28
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x004694F0 },
+]
+
+
+[units.select-secondary-script-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgram.cpp"
+inputs = ["src/SecondaryScriptCore.hpp"]
+support_sources = ["src/SecondaryProgramFile.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "probes/script-resources-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgramResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptResourcesProbe@40"
+functions = ["SelectSecondaryScript"]
+symbol = "?Select@SecondaryManager@@QAEHPAUSecondaryProgramView@@PBD@Z"
+target_address = 0x004695E0
+size = 36
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x004694F0 },
+]
+
+
+[units.load-secondary-program-file-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgramFile.cpp"
+inputs = ["src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/ResourceFile.hpp"]
+support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "probes/script-resources-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgramFileResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScriptResourcesProbe@40"
+functions = ["LoadSecondaryProgramFile"]
+symbol = "?LoadFile@SecondaryProgramWithExtensions@@UAEHPBD@Z"
+target_address = 0x00412450
+size = 95
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38 },
+  { offset = 26, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38 },
+  { offset = 60, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38 },
+  { offset = 67, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10 },
+  { offset = 75, type = "REL32", symbol = "?Install@SecondaryProgramView@@UAEHPAX@Z", target = 0x004692E0 },
+]
+
+
+[units.process-secondary-program-extension-resource-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgramExtension.cpp"
+inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["ProcessSecondaryProgramExtension"]
+symbol = "?ProcessExtension@SecondaryProgramWithExtensions@@UAEHPAX@Z"
+target_address = 0x00412DD0
+size = 238
+support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "probes/script-resources-context.cpp"]
+output_dir = "build/match-linked/SecondaryProgramExtensionResources"
+entry = "ScriptResourcesProbe@40"
+linkages = [
+  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 58, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 156, type = "DIR32", symbol = "?g_SecondaryAnimationLoadError@@3QBDB", target = 0x0049F434 },
+  { offset = 161, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
+  { offset = 166, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
+]

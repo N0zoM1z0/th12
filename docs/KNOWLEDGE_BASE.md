@@ -2473,3 +2473,20 @@ R04's actual SCPT installation/ANIM/ECLI extension, reference/stack and call-fra
 integration follows in dependency order. Native private-ABI/TU frontiers and
 full frame/product/original-runtime closure remain open. Rebuild explicit units
 after removing this batch's complete generated families; retain findings here.
+
+## R04 actual SCPT resources feed installed-data reference and stack contracts
+
+[SCPT resources](SCRIPT_RESOURCES.md) passes a 27-provider real-CRT graph in both
+lock modes. Actual parent/child SCPT archive loading, ANIM acquisition/cache,
+ECLI recursion, base installation and derived dispatch preserve shared filename
+and input-blob lifetime. Publication reloads the master after the actual ANM I/O
+input changes it. Missing ANM logs nonfatally and returns -1 from extension, but
+Install ignores that result and LoadFile still succeeds with its installed file.
+
+Child Alpha inserts before parent Alpha, but binary lookup in the four-entry
+table selects the parent at its middle index. Duplicate insertion order is not
+a newest-wins lookup policy. Actual lookup/context/reference/destination/typed
+stack/frame owners consume pointers into installed blobs without substituting
+program tables or acquisition providers. Five selected complete native contexts
+remain before R04 A's gate. R04 B adds actual interpreter/call-frame/thread/
+scheduler execution; concrete actor virtual/global services remain R04/R06.

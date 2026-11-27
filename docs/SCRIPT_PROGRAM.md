@@ -1,5 +1,10 @@
 # SCPT program installation and lifecycle
 
+The later [actual SCPT resource integration](SCRIPT_RESOURCES.md) now connects
+this family to real archive/ANM acquisition, recursive ANIM/ECLI dispatch and
+installed-data reference/stack examples. The focused fixtures and historical
+native contexts below remain independent evidence.
+
 Seven independently reviewed TH12 owners now have natural source adapted from
 TH11. Program destruction, default extension dispatch, context initialization,
 script selection and file loading pass complete native comparison. The complete
