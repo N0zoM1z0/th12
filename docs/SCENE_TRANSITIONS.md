@@ -211,3 +211,72 @@ scripts/repo-python scripts/test-scene-transition-drawing.py
 Next reconstruct the six update callbacks using actual timer/random/session
 providers, then the complete initializer/factory before Stage integration.
 The complete transition source gate, native product and runtime remain open.
+
+## Actual update callbacks
+
+All six reviewed update owners now have maintained source using actual
+AdvanceStageTimer, SetStageTimer, RandomNext32 and chain/lifetime providers.
+EndingAuxiliary, SecondaryDialogueSession and runtime camera two refer to their
+existing storage; the session flags are read at +60h. Callback addresses escape
+through actual installation, registration and dispatch. No owner ABI is changed.
+
+| Callback | Native bytes | Candidate bytes | Linked fields | Cold result |
+| --- | ---: | ---: | ---: | --- |
+| Decreasing alpha 451ED0 | 93 | 93 | 4 | Exact |
+| Increasing alpha 4523E0 | 130 | 130 | 5 | One byte differs |
+| Pulse 4524C0 | 123 | 123 | 7 | Exact |
+| Repeating alpha 4525D0 | 172 | 174 | 5 | Frontier |
+| Linear shake 4526E0 | 265 | 265 | 11 | Exact |
+| Envelope shake 4527F0 | 361 | 345 | 14 | Frontier |
+
+Every candidate has a complete public primary-source PDB contribution and
+exhaustively decoded linked fields. Only the three full zero-difference replays
+enter the exact ledger. Increasing alpha differs at +6Bh: native OR ECX,EAX
+versus candidate OR CL,AL before the same low-bit test. Repeating alpha retains
+an extra load for its cycle comparison; envelope shake retains different early
+exit layout and integer allocation. Unequal extents receive no prefix credit.
+
+Decreasing/increasing alpha update alpha before their finish test, then advance
+the actual timer. Increasing alpha allows two final frames and pauses only its
+timer for session bits zero/two. Pulse ignores ending/session gates; its falling
+phase finishes only after frame eight. It neither clamps alpha nor invents a
+phase change when its rising duration expires.
+
+Repeating alpha captures value1's high byte, uses unsigned floating conversion
+with the native inline x87 truncation/control-word restore, clamps negative
+alpha, decrements its cycle count and resets the timer before advancing another
+cycle. Explicit double/int64 casts instead selected a different conversion and
+were removed. Its ending/finished result is **zero**, not seven: the actual
+update dispatcher removes the update element without invoking auxiliary release.
+The owner and draw element survive. The source preserves this distinction.
+
+Linear shake advances first, exits at duration without resetting offsets, then
+rounds product, quotient and sum through float. Envelope shake requires a
+session and clear gate bits, advances first and computes attack/hold/decay.
+Each active shake consumes two actual RandomNext32 calls (four seed steps),
+independently selecting zero, positive or negative magnitude for X and Y. Gated
+and completed paths consume no random samples and retain prior offsets.
+
+The real-CRT source examples pass alpha endpoints, paused alpha writes, pulse
+phases, unsigned truncation under all four x87 rounding modes with control-word
+restoration, cycle reset/finish, fixed RNG seed/offset goldens, negative amplitude,
+a concrete three-round float example, envelope phases and gates. Real registered
+chains distinguish zero-result removal from seven-result auxiliary self-deletion
+with actual Win32 chain/RNG locks disabled and enabled. No owned provider is
+replaced and no address-anchor executable is run. These examples are source
+semantics, not an original/reconstructed game runtime comparison.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-scene-transition-decreasing-alpha --unit update-scene-transition-increasing-alpha --unit update-scene-transition-pulse --unit update-scene-transition-repeating-alpha --unit update-scene-transition-linear-shake --unit update-scene-transition-envelope-shake
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-transition-decreasing-alpha
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-transition-increasing-alpha
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-transition-pulse
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-transition-repeating-alpha
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-transition-linear-shake
+scripts/repo-python scripts/compare-linked-function.py --unit update-scene-transition-envelope-shake
+scripts/repo-python scripts/test-scene-transition-update.py
+```
+
+Next reconstruct the complete initializer and factory using these actual
+callbacks and chain providers; retain the three update frontiers for genuine
+caller/type/TU evidence. Complete transition/Stage/product/runtime gates are open.

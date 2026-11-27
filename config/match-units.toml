@@ -13151,3 +13151,145 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "__real@43e80000", target = 0x4a3eb8, addend = 0 },
   { offset = 66, type = "REL32", symbol = "?DrawSceneTransitionRectangle@@YGXPBUSceneTransitionRectangle@@I@Z", target = 0x451f30, addend = 0 },
 ]
+
+[units.update-scene-transition-decreasing-alpha]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionUpdate.cpp"
+inputs = ["src/SceneTransitionUpdate.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-update-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionUpdateProbe@28"
+functions = ["UpdateSceneTransitionDecreasingAlphaCallback"]
+symbol = "?UpdateSceneTransitionDecreasingAlphaCallback@@YIHPAX@Z"
+target_address = 0x451ed0
+size = 93
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_EndingAuxiliary@@3IA", target = 0x4ce55c, addend = 0 },
+  { offset = 38, type = "DIR32", symbol = "__real@406fe00000000000", target = 0x4a3ed0, addend = 0 },
+  { offset = 53, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 81, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+]
+
+[units.update-scene-transition-increasing-alpha]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionUpdate.cpp"
+inputs = ["src/SceneTransitionUpdate.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-update-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionUpdateProbe@28"
+functions = ["UpdateSceneTransitionIncreasingAlphaCallback"]
+symbol = "?UpdateSceneTransitionIncreasingAlphaCallback@@YIHPAX@Z"
+target_address = 0x4523e0
+size = 130
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_EndingAuxiliary@@3IA", target = 0x4ce55c, addend = 0 },
+  { offset = 43, type = "DIR32", symbol = "__real@406fe00000000000", target = 0x4a3ed0, addend = 0 },
+  { offset = 52, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 91, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x4b44e8, addend = 0 },
+  { offset = 118, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+]
+
+[units.update-scene-transition-pulse]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionUpdate.cpp"
+inputs = ["src/SceneTransitionUpdate.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-update-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionUpdateProbe@28"
+functions = ["UpdateSceneTransitionPulseCallback"]
+symbol = "?UpdateSceneTransitionPulseCallback@@YIHPAX@Z"
+target_address = 0x4524c0
+size = 123
+linkages = [
+  { offset = 31, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a3d48, addend = 0 },
+  { offset = 40, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 51, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+  { offset = 74, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a3d48, addend = 0 },
+  { offset = 80, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x4a3ec8, addend = 0 },
+  { offset = 85, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 103, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+]
+
+[units.update-scene-transition-repeating-alpha]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionUpdate.cpp"
+inputs = ["src/SceneTransitionUpdate.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-update-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionUpdateProbe@28"
+functions = ["UpdateSceneTransitionRepeatingAlphaCallback"]
+symbol = "?UpdateSceneTransitionRepeatingAlphaCallback@@YIHPAX@Z"
+target_address = 0x4525d0
+size = 172
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_EndingAuxiliary@@3IA", target = 0x4ce55c, addend = 0 },
+  { offset = 59, type = "DIR32", symbol = "__real@4f800000", target = 0x4a3e10, addend = 0 },
+  { offset = 120, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+  { offset = 150, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x4067e0, addend = 0 },
+  { offset = 158, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+]
+
+[units.update-scene-transition-linear-shake]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionUpdate.cpp"
+inputs = ["src/SceneTransitionUpdate.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-update-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionUpdateProbe@28"
+functions = ["UpdateSceneTransitionLinearShakeCallback"]
+symbol = "?UpdateSceneTransitionLinearShakeCallback@@YIHPAX@Z"
+target_address = 0x4526e0
+size = 265
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_EndingAuxiliary@@3IA", target = 0x4ce55c, addend = 0 },
+  { offset = 30, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+  { offset = 78, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x4ce568, addend = 0 },
+  { offset = 114, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x464440, addend = 0 },
+  { offset = 150, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1308 },
+  { offset = 162, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1308 },
+  { offset = 171, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x4ce568, addend = 0 },
+  { offset = 176, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x464440, addend = 0 },
+  { offset = 216, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1312 },
+  { offset = 232, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1312 },
+  { offset = 250, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1312 },
+]
+
+[units.update-scene-transition-envelope-shake]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionUpdate.cpp"
+inputs = ["src/SceneTransitionUpdate.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/SceneTransitionLifetime.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "probes/scene-transition-update-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionUpdateProbe@28"
+functions = ["UpdateSceneTransitionEnvelopeShakeCallback"]
+symbol = "?UpdateSceneTransitionEnvelopeShakeCallback@@YIHPAX@Z"
+target_address = 0x4527f0
+size = 361
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_EndingAuxiliary@@3IA", target = 0x4ce55c, addend = 0 },
+  { offset = 23, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x4b44e8, addend = 0 },
+  { offset = 67, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+  { offset = 143, type = "DIR32", symbol = "__real@4f800000", target = 0x4a3e10, addend = 0 },
+  { offset = 172, type = "DIR32", symbol = "__real@4f800000", target = 0x4a3e10, addend = 0 },
+  { offset = 183, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x4ce568, addend = 0 },
+  { offset = 199, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x464440, addend = 0 },
+  { offset = 235, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1308 },
+  { offset = 247, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1308 },
+  { offset = 256, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x4ce568, addend = 0 },
+  { offset = 261, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x464440, addend = 0 },
+  { offset = 301, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1312 },
+  { offset = 315, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1312 },
+  { offset = 331, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1312 },
+]

@@ -256,8 +256,11 @@ Transition [cleanup and release](SCENE_TRANSITIONS.md) are now cold exact with
 actual chain execution examples. Rectangle submission and callback providers
 remain ahead of the initializer/factory and Stage source gate.
 The rectangle helper and all five drawing callbacks are now cold exact with
-actual registered-chain source examples. Six update callbacks are next before
-the initializer/factory and complete transition source gate.
+actual registered-chain source examples. All six update callbacks now have
+actual timer/RNG/chain source examples; decreasing alpha, pulse and linear shake
+are cold exact, while increasing/repeating alpha and envelope shake retain
+complete native frontiers. Initializer/factory are next before the transition
+source gate and actual Stage integration.
 [C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
 lifetime owners exact and passes actual mutation protocols. Surface capture and
 baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)

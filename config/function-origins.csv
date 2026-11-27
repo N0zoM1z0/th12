@@ -792,9 +792,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004524C0,unknown,SceneTransition,indeterminate,unknown,th12-transition-origin-review-2026-11-27
 0x00452540,unknown,SceneTransition,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00452580,unknown,SceneTransition,indeterminate,unknown,th12-transition-origin-review-2026-11-27
-0x004525D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004525D0,unknown,SceneTransition,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00452680,unknown,SceneTransition,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x004526E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004526E0,unknown,SceneTransition,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004527F0,unknown,SceneTransition,indeterminate,unknown,th12-transition-origin-review-2026-11-27
 0x00452960,unknown,SceneTransition,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004529A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

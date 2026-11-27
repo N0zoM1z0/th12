@@ -68,17 +68,17 @@ function extent or source owner:
 
 | Callback entry | Current complete ledger extent |
 | --- | --- |
-| 451ED0 | 93 bytes; newly reviewed, no source |
+| 451ED0 | 93 bytes, actual update source, cold exact |
 | 452350 | 132 bytes; source and cold exact viewport draw |
-| 4523E0 | 130 bytes; newly reviewed, no source |
+| 4523E0 | 130 bytes, actual update source, one-byte frontier |
 | 452470 | 74 bytes; source and cold exact inset draw |
-| 4524C0 | 123 bytes; newly reviewed, no source |
+| 4524C0 | 123 bytes, actual update source, cold exact |
 | 452540 | 64 bytes; source and cold exact fullscreen draw |
 | 452580 | 74 bytes; source and cold exact second inset draw |
-| 4525D0 | 172 bytes, reviewed, no source |
+| 4525D0 | 172 bytes, actual update source, 174-byte frontier |
 | 452680 | 81 bytes; source and cold exact alternate draw |
-| 4526E0 | 265 bytes, reviewed, no source |
-| 4527F0 | 361 bytes; newly reviewed, no source |
+| 4526E0 | 265 bytes, actual update source, cold exact |
+| 4527F0 | 361 bytes, actual update source, 345-byte frontier |
 | 452960 | 27 bytes; source and cold exact release callback |
 
 Direct calls from the reviewed callback bodies additionally expose the existing

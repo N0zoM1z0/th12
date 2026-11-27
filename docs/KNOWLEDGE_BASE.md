@@ -2269,3 +2269,20 @@ global replacement and restoration. Real registered draw chains pass with both
 locking modes and SDK calls outside the lock. Six update callbacks, initializer
 and factory remain before complete transition/Stage closure. Product/runtime
 equivalence is still open.
+
+
+## R03 C2 update callbacks retain their distinct timer and lifetime contracts
+
+[Six transition update owners](SCENE_TRANSITIONS.md#actual-update-callbacks) now
+use actual timer, RNG, shared session/runtime state and chain/lifetime providers.
+Decreasing alpha, pulse and linear shake are complete cold exact; the other
+three retain full contribution/field diagnostics without exact credit. Unsigned
+float conversion, explicit float rounds and callback address use are observable
+codegen requirements; no artificial ABI/register declarations are introduced.
+
+Repeating alpha returns zero on ending/cycle finish, so actual dispatch removes
+only update and preserves draw/owner. Other finish paths return seven and invoke
+actual auxiliary deletion. Real-CRT examples verify both protocols with actual
+Win32 locks, fixed RNG seeds/offsets, phase/pause behavior and x87 control-word
+restoration. Initializer/factory and actual Stage integration remain next;
+whole-game exact and original/reconstructed runtime closure remain open.

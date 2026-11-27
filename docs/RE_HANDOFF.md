@@ -49,6 +49,15 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Transition updates](SCENE_TRANSITIONS.md) now supply all six actual callbacks.
+Decreasing alpha, pulse and linear shake are complete cold exact at 93/123/265
+bytes with all 4/7/11 fields. Increasing alpha is 130/130 with one instruction-byte
+difference; repeating alpha 174/172 and envelope shake 345/361 remain frontiers.
+Real timer/RNG/chain examples pass phase/gate/rounding/seed and auxiliary lifetime
+protocols in both lock modes. Repeating alpha's native zero return removes only
+its update element; seven invokes actual release. **Next reconstruct initializer
+and factory**, then actual Stage integration. Whole-product/runtime remain open.
+
 [Transition drawing](SCENE_TRANSITIONS.md) now adds complete cold exact rectangle
 submission and five callbacks: 499/132/74/64/74/81 bytes, all 14/11/5/3/5/5 fields.
 Actual callback installation and chain execution naturally retain the native
