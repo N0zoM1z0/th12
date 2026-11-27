@@ -7675,7 +7675,6 @@ linkages = [
 normal_support_sources = ["src/AngleMath.cpp"]
 
 [units.draw-scene-animation-vertex-strip]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmDrawing.cpp"
 inputs = ["src/SceneAnimationVmDrawing.hpp"]

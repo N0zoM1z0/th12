@@ -6,6 +6,7 @@
 #include "AsciiSceneLifetime.hpp"
 #include "Chain.hpp"
 #include "RenderBatchReset.hpp"
+#include "ScenePrimitives.hpp"
 #include <assert.h>
 #include <new>
 #include <stdlib.h>
@@ -34,6 +35,12 @@ void *methods[119];struct Device {void **methods;} device;
 int shaders,batches,looks,perspectives,viewports,transforms,releases;
 unsigned int releasedIds[2];
 RenderVertex submitted[6];
+bool drawingFamily;
+D3DPRIMITIVETYPE familyKind;
+unsigned int familyCount,familyStride,familyVertices;
+const unsigned char *familyData;
+int familyCalls;
+unsigned char familyOutput[2][8*sizeof(RenderVertex)];
 int Count(ChainNode *head)
 {int n=0;for(ChainNode *p=head->next;p;p=p->next)++n;return n;}
 void Identity(D3DMATRIX *matrix)
@@ -55,19 +62,26 @@ HRESULT WINAPI Viewport(IDirect3DDevice9 *,const D3DVIEWPORT9 *viewport)
 HRESULT WINAPI State(IDirect3DDevice9 *,D3DRENDERSTATETYPE kind,DWORD value)
 {
     if(kind==D3DRS_FOGENABLE)assert(!value && !StageRuntime(&g_MainRuntime).fogEnabled);
+    else if(kind==D3DRS_TEXTUREFACTOR)assert(value==static_cast<unsigned int>(renderer->mode));
     else assert((kind==D3DRS_ZWRITEENABLE && value==FALSE) || (kind==D3DRS_ZFUNC && value==D3DCMP_ALWAYS));
     return E_FAIL;
 }
 HRESULT WINAPI Stage(IDirect3DDevice9 *,DWORD stage,D3DTEXTURESTAGESTATETYPE,DWORD)
 {assert(stage==0);return E_FAIL;}
 HRESULT WINAPI Fvf(IDirect3DDevice9 *,DWORD value)
-{assert(value==(D3DFVF_XYZRHW|D3DFVF_DIFFUSE|D3DFVF_TEX1));return E_FAIL;}
+{assert(value==(D3DFVF_XYZRHW|D3DFVF_DIFFUSE|((drawingFamily && familyStride==20)?0:D3DFVF_TEX1)));return E_FAIL;}
 HRESULT WINAPI Texture(IDirect3DDevice9 *,DWORD stage,IDirect3DBaseTexture9 *texture)
 {assert(!stage && texture==reinterpret_cast<IDirect3DBaseTexture9 *>(0x1000));return E_FAIL;}
 HRESULT WINAPI Sampler(IDirect3DDevice9 *,DWORD stage,D3DSAMPLERSTATETYPE,DWORD)
 {assert(!stage);return E_FAIL;}
 HRESULT WINAPI Draw(IDirect3DDevice9 *,D3DPRIMITIVETYPE kind,UINT count,const void *data,UINT stride)
 {
+    if(drawingFamily)
+    {
+        assert(familyCalls<2 && kind==familyKind && count==familyCount && stride==familyStride);
+        assert(data==familyData+familyCalls*familyVertices*stride && familyVertices<=8);
+        memcpy(familyOutput[familyCalls],data,familyVertices*stride);++familyCalls;return E_FAIL;
+    }
     assert(kind==D3DPT_TRIANGLELIST && count==2 && stride==sizeof(RenderVertex));
     assert(data>=renderer->vertices && data<renderer->vertices+0x20000);
     memcpy(submitted,data,sizeof(submitted));++batches;return E_FAIL;
@@ -129,6 +143,78 @@ SceneVmReleaseCallback ReleaseEntry()
     union Entry {void(ReleaseObserver::*member)();SceneVmReleaseCallback callback;} entry;
     typedef char MemberSize[sizeof(entry)==4?1:-1];entry.member=&ReleaseObserver::Invoke;return entry.callback;
 }
+void ExpectFamily(D3DPRIMITIVETYPE kind,unsigned int count,unsigned int stride,unsigned int vertices,const void *data)
+{
+    familyKind=kind;familyCount=count;familyStride=stride;familyVertices=vertices;
+    familyData=static_cast<const unsigned char *>(data);familyCalls=0;memset(familyOutput,0,sizeof(familyOutput));
+}
+ScenePrimitiveVertex *PrimitiveOutput(int call)
+{return reinterpret_cast<ScenePrimitiveVertex *>(familyOutput[call]);}
+void StreamAndPrimitiveFamilies(SceneAnimationVmView *vm)
+{
+    drawingFamily=true;
+    SceneVmGeometryView &geometry=*reinterpret_cast<SceneVmGeometryView *>(vm);
+    vm->generatedVertices=malloc(6*sizeof(RenderVertex));assert(vm->generatedVertices);
+    RenderVertex *vertices=static_cast<RenderVertex *>(vm->generatedVertices);
+    for(int i=0;i<6;++i)
+    {memset(&vertices[i],0,sizeof(vertices[i]));vertices[i].x=static_cast<float>(i);vertices[i].rhw=1;vertices[i].color=0xff000000u+i;}
+    geometry.pointCount=3;
+    const int streamModes[]={9,12,13,11};
+    for(int i=0;i<4;++i)
+    {
+        vm->flags.value=3u|(static_cast<unsigned int>(streamModes[i])<<23);
+        ExpectFamily(i==3?D3DPT_TRIANGLEFAN:D3DPT_TRIANGLESTRIP,4,sizeof(RenderVertex),6,vertices);
+        assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0 && familyCalls==1);
+        assert(!memcmp(familyOutput[0],vertices,6*sizeof(RenderVertex)));
+        assert(renderer->geometry==(i==3?1:3) && renderer->textureStageMode==1);
+    }
+    // Fan accepts transparent primary color; strip has its own alpha gate.
+    vm->color=0x00112233;
+    ExpectFamily(D3DPT_TRIANGLEFAN,4,sizeof(RenderVertex),6,vertices);
+    assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0 && familyCalls==1);
+    vm->flags.value=3u|(9u<<23);familyCalls=0;
+    assert(DrawSceneAnimationVm(g_RenderBatch,vm)==-1 && !familyCalls);
+    vm->color=0xff112233;
+    vm->flags.value&=~1u;assert(DrawSceneAnimationVm(g_RenderBatch,vm)==-1 && !familyCalls);
+    vm->flags.value|=1u;vm->flags.value&=~2u;
+    assert(DrawSceneAnimationVm(g_RenderBatch,vm)==-1 && !familyCalls);
+    SceneAnimationVmView parent;memset(&parent,0,sizeof(parent));
+    parent.position.x=10;parent.position.y=20;parent.scaleX=2;parent.scaleY=3;
+    vm->parent=&parent;vm->rotation.z=0;vm->alternateColor=0x80445566;geometry.pointCount=4;
+    const int primitiveModes[]={14,18,19,20,15,16};
+    for(int i=0;i<6;++i)
+    {
+        int mode=primitiveModes[i];bool circle=mode==15 || mode==16;
+        unsigned char *begin=renderer->nextPrimitive;
+        vm->flags.value=3u|(static_cast<unsigned int>(mode)<<23);
+        ExpectFamily(mode==15?D3DPT_TRIANGLEFAN:(mode==16?D3DPT_LINESTRIP:D3DPT_TRIANGLESTRIP),
+            circle?4:2,sizeof(ScenePrimitiveVertex),mode==15?6:(mode==16?5:4),begin);
+        int calls=(mode==19 || mode==20)?2:1;
+        assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0 && familyCalls==calls);
+        assert(renderer->nextPrimitive==begin+calls*familyVertices*sizeof(ScenePrimitiveVertex));
+        ScenePrimitiveVertex *last=PrimitiveOutput(calls-1);
+        assert(last[0].rhw==1 && last[0].z==0 && last[0].color==vm->color);
+        assert(last[0].position.x==(mode==15?110:(mode==16?130:120)));
+        assert(last[0].position.y==(circle?120:150));
+        if(mode==18 || mode==20)assert(last[1].color==vm->alternateColor && last[2].color==vm->color);
+        if(mode==19 || mode==20)
+        {
+            assert(PrimitiveOutput(0)[0].color==0x7f112233);
+            assert(PrimitiveOutput(0)[0].position.x==120.5f && PrimitiveOutput(0)[0].position.y==150.5f);
+        }
+        if(mode==15)assert(last[1].color==vm->alternateColor && last[1].position.x==130 && last[1].position.y==120);
+        assert(renderer->geometry==1 && renderer->textureStageMode==0);
+    }
+    // Primitive dispatch does not inherit the textured families' alpha gate.
+    vm->color=0x00112233;vm->flags.value=3u|(14u<<23);
+    ExpectFamily(D3DPT_TRIANGLESTRIP,2,sizeof(ScenePrimitiveVertex),4,renderer->nextPrimitive);
+    assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0 && familyCalls==1 && PrimitiveOutput(0)[0].color==0x00112233);
+    const int defaults[]={10,21,31};
+    for(int i=0;i<3;++i)
+    {vm->flags.value=3u|(static_cast<unsigned int>(defaults[i])<<23);familyCalls=0;assert(DrawSceneAnimationVm(g_RenderBatch,vm)==0 && !familyCalls);}
+    vm->parent=0;vm->color=0xff112233;free(vm->generatedVertices);vm->generatedVertices=0;
+    drawingFamily=false;
+}
 void ExecutionAndDrawing()
 {
     SceneAnimationFileView file;memset(&file,0,sizeof(file));
@@ -159,6 +245,7 @@ void ExecutionAndDrawing()
     assert(submitted[5].x==105 && submitted[5].y==110);
     assert(!StageRuntime(&g_MainRuntime).fogEnabled && StageRuntime(&g_MainRuntime).activeCameraIndex==1);
     assert(!g_MainRuntime.criticalDepth[0] && !g_MainRuntime.criticalDepth[9]);
+    StreamAndPrimitiveFamilies(a);
     a->generatedVertices=malloc(32);b->generatedVertices=malloc(32);
     renderer->pool[4095].generatedVertices=malloc(32);renderer->standalone.generatedVertices=malloc(32);
     renderer->layers[31].generatedVertices=malloc(32);

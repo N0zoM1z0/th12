@@ -10,7 +10,9 @@ CameraVector __stdcall GetSceneAnimationPosition(const SceneAnimationVmView *vm)
 int __stdcall DrawSceneAnimationVertexStrip(RenderBatchView *renderer,SceneAnimationVmView *vm,
     const RenderVertex *vertices,unsigned int count)
 {
-    if(!(vm->flags.value&1) || !(vm->flags.value&2) || !(vm->color>>24))return -1;
+    if(!(vm->flags.value&1))return -1;
+    if(!(vm->flags.value&2))return -1;
+    if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
     AnimationDrawRendererView *state=reinterpret_cast<AnimationDrawRendererView *>(renderer);
     if(renderer->quadCount)FlushRenderBatch(renderer);
     if(state->texture!=vm->sprite->texture)

@@ -93,16 +93,17 @@ current pinned compiler/source/producer receipts and exhaustive decoded fields.
 | Owner | Candidate / native bytes | Strict result |
 | --- | --- | --- |
 | Fog enable | 54 / 54 | Exact, zero differences, both linked fields |
-| Triangle strip | 309 / 294 | Complete-size rejection, all 11 candidate fields decoded |
+| Triangle strip | 294 / 294 | Cold exact, all 11 linked fields; R03 B1 packed-alpha refinement |
 | Triangle fan | 246 / 246 | Exact, zero differences, all ten linked fields |
 | Dispatcher with actual primitive graph | 1396 / 1264 | Complete-size rejection, all 57 candidate fields decoded |
 | Position composition | 91 / 115 | Complete-size rejection, no linked fields |
 | Actual Stage layer caller | 724 / 728 | Complete-size rejection, all 29 candidate fields decoded |
 
 All candidate field inventories are complete; rejected extents receive no
-partial credit. Strip code tests primary alpha as a full-word mask and uses
-later return labels, whereas native compares a byte with an early shared return.
-Natural color-field typing and separate gates are concrete codegen leads.
+partial credit. [R03 B1](DRAWING_EXECUTION.md) resolves the strip lead with the
+existing packed alpha-byte view and separate gates. Its complete cold owner now
+matches every byte and all 11 fields; fan remains exact. Actual dispatcher-to-
+primitive integration supplements the older narrow service-fixture examples.
 With actual primitive ownership the dispatcher aligns to eight bytes and allocates
 `0x64` bytes versus native `0x24`; the prior scene-only context had an unaligned
 `0x54` frame. Primitive helpers' actual private interfaces and TU context remain

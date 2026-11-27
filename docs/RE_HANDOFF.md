@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R03 B1 drawing execution](DRAWING_EXECUTION.md) now makes the complete strip
+owner cold exact at 294 bytes with all 11 linked fields. The existing packed
+alpha-byte view and separate gates reproduce the native early return naturally.
+The selected four-owner replay retains fan exact at 246 bytes; dispatcher and
+position remain complete 1396/1264 and 91/115 frontiers. Actual renderer
+integration now covers generated strip/fan and all six dispatcher primitives,
+including parent geometry, two-pass half alpha and transparent-color distinctions.
+**R03 B2 quad/projected/fogged/world integration is next**; direct polyline
+consumers, resource/reset/recovery and Stage ownership still follow before full
+presentation. No product/runtime gate is closed.
+
 [R03 A2 renderer execution](RENDERER_EXECUTION.md) now passes actual lifecycle,
 buffer/state, two-update/28-draw chain and R02 VM integration with 56 owned
 providers. Both locking modes pass real-CRT examples, including terminal VM
@@ -57,8 +68,8 @@ SDK methods remain explicit synthetic input boundaries; no owned provider is
 replaced. Complete cold constructor/destructor contexts are 2530/2676 and
 227/229 with all 126/9 candidate fields decoded. Registration's candidate
 ESI/stack-priority/RET4 differs from native ESI/EBX/RET. The selected reset replay
-remains 56/56 with 23 differing bytes. No exact rows change. **R03 B drawing-family
-contracts and actual consumers are next**, followed by Stage/resource recovery;
+remains 56/56 with 23 differing bytes. This A2 checkpoint changed no exact rows.
+**R03 B drawing-family contracts and actual consumers now follow** before Stage/resource recovery;
 full presentation remains behind those providers.
 
 [R03 A1 chain execution](CHAIN_EXECUTION.md) now has both complete maintained

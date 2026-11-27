@@ -236,8 +236,10 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R03 B**: drawing-family contracts and actual consumers, followed by
-Stage/resources/recovery ownership. [R03 A2](RENDERER_EXECUTION.md) passes actual
+package is **R03 B2**: actual quad/projected/fogged/world integration, followed
+by direct polyline consumers and Stage/resources/recovery ownership.
+[R03 B1](DRAWING_EXECUTION.md) closes strip exact codegen and integrates actual
+strip/fan plus six dispatcher primitive modes. [R03 A2](RENDERER_EXECUTION.md) passes actual
 renderer lifecycle/buffer, two-update/28-draw chain and R02 execution examples.
 Its full constructor/destructor contexts remain nonexact and preserve the
 independent accepted producers. [R03 A1](CHAIN_EXECUTION.md) passes its

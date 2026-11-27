@@ -2105,3 +2105,23 @@ include is cold-replayed at 56/56, still 23 differing bytes after its one field
 is bound. No exact rows change. The scoped A2 source gate passes; R03 B drawing
 families and actual consumers now precede Stage/resource recovery and full
 presentation. Whole-product and original/reconstructed runtime remain open.
+
+
+## R03 B1 closes the strip through its existing packed alpha type
+
+The native strip's third gate reads byte VM+3BF. Using the existing
+AnimationDrawVmView color union's alpha byte and separate active/visible gates
+replaces the former full-word shift test. Ordinary VC9 now yields the complete
+native 294-byte owner, all 11 linked fields, fixed locals and zero differences.
+The selected cold family also retains fan exact at 246 bytes, while dispatcher
+and position remain complete 1396/1264 and 91/115 frontiers. Boundary/origin
+review is unchanged; indeterminate authorship remains separate from exact codegen.
+
+[Actual drawing integration](DRAWING_EXECUTION.md) now runs modes 9/12/13/11
+and 14/18/19/20/15/16 through real state, geometry, parent position/scale,
+primitive/polar, flush and SDK submission. Checks retain the fan/strip alpha
+distinction, transparent primitives, two-pass half-alpha expansion, inherited
+coordinates, counts, strides, bytes and buffer consumption in both locking
+modes. No owned provider is replaced. B2 quad/projected/fogged/world execution,
+direct polyline consumers and rendering resources/recovery remain ahead of full
+presentation and the native-product/runtime gates.

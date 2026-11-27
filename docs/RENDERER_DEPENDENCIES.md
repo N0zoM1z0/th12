@@ -132,6 +132,9 @@ null.
 3. **R03 B/C:** close drawing families, rendering resource/reset services and
    Stage acquisition/update/culling/layer ownership. Resolve the device and
    conditional scene recovery leads in the relevant resource groups.
+   [B1](DRAWING_EXECUTION.md) now supplies cold exact strip codegen and actual
+   strip/fan/dispatcher-primitive integration; B2 continues quad/projected/fogged/
+   world execution before the scoped drawing gate can close.
 4. **R03 D:** reconstruct the three complete post-frame helpers and frame
    callbacks after their recovery/provider obligations are present. This supplies
    genuine caller evidence for the reset frontier. Retain unresolved TU/type/flag
