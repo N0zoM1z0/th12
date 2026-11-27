@@ -138,10 +138,11 @@ gaps can contain code, data, thunks, tables, and padding. While origin review,
 indeterminate attribution, or inventory closure remain pending, the authored
 exact denominator for the complete game is unknown. The SVG reports canonical
 exact functions over provisional tracked candidates, alongside completed
-origin/boundary review. Neither percentage is whole-game completion or byte
-coverage. Authorship classification remains a separate measure. A mapped name,
-maintained source, successful compilation or Ghidra similarity does not
-contribute to the exact totals.
+origin/boundary review. A completed review can retain an indeterminate origin;
+see [inventory review decisions](ORIGIN_BOUNDARY_REVIEW.md). Neither percentage
+is whole-game completion or byte coverage. Authorship classification remains a
+separate measure. A mapped name, maintained source, successful compilation or
+Ghidra similarity does not contribute to the exact totals.
 """
 
 

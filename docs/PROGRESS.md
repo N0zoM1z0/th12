@@ -6,14 +6,14 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Measure | Count |
 | --- | ---: |
 | Tracked 1.00b function candidates | 2,149 |
-| Boundary reviewed | 467 |
-| Boundary provisional | 1,682 |
+| Boundary reviewed | 2,149 |
+| Boundary provisional | 0 |
 | Boundary needs focused review | 0 |
-| Origin review pending | 1,682 |
+| Origin review pending | 0 |
 | Confirmed authored functions | 5 |
 | Confirmed authored code bytes | 1,436 |
-| Classified exclusions | 0 |
-| Reviewed, origin indeterminate | 462 |
+| Classified exclusions | 911 |
+| Reviewed, origin indeterminate | 1,233 |
 | Source-present mappings | 467 |
 | Source-present with authored origin | 5 |
 | Source-present origin review pending | 0 |
@@ -29,7 +29,8 @@ gaps can contain code, data, thunks, tables, and padding. While origin review,
 indeterminate attribution, or inventory closure remain pending, the authored
 exact denominator for the complete game is unknown. The SVG reports canonical
 exact functions over provisional tracked candidates, alongside completed
-origin/boundary review. Neither percentage is whole-game completion or byte
-coverage. Authorship classification remains a separate measure. A mapped name,
-maintained source, successful compilation or Ghidra similarity does not
-contribute to the exact totals.
+origin/boundary review. A completed review can retain an indeterminate origin;
+see [inventory review decisions](ORIGIN_BOUNDARY_REVIEW.md). Neither percentage
+is whole-game completion or byte coverage. Authorship classification remains a
+separate measure. A mapped name, maintained source, successful compilation or
+Ghidra similarity does not contribute to the exact totals.

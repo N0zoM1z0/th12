@@ -1,5 +1,12 @@
 # TH12 reconstruction handoff — 2026-11-27
 
+The current candidate inventory has completed its pending origin/boundary review;
+see [the review decisions](ORIGIN_BOUNDARY_REVIEW.md) and
+[generated progress](PROGRESS.md). This includes conservative indeterminate
+attributions and reviewed library/internal fragments. It does not close original
+authorship, executable gaps, source reconstruction or the native product. No
+source, recipe, mapping or exact acceptance was changed in this review.
+
 After the cleanup handoff, the operator authorized initial publication to the
 public `N0zoM1z0/th12` repository with TH10's README and GitHub metadata template.
 The original Japanese 1.00b title screen was captured again under Xvfb using
@@ -41,6 +48,18 @@ comparison remain open. Address-anchor executables must never be run as games.
 Real-CRT fixture tests verify owned source behavior, not original-game equivalence.
 
 ## Latest completed work
+
+[Inventory review](ORIGIN_BOUNDARY_REVIEW.md) independently checked canonical-byte
+CFGs, full incoming references, neighbors, switch bounds/maps and pinned VC9
+archive fingerprints. Switch extents now include their private data. Two
+overgrown analyzer spans were repaired: floor at `493290` ends at `4933B0`,
+with external fallback `493DE4`; cos continuation `493A48` ends at `493AD8`,
+with external shared exits `4956FE`/`49570B`. Primary CRT sections include omitted exception/epilogue/trap bytes;
+nested funclets and assembler fragments remain excluded candidates, not exact
+standalone owners. Imports are bound through the original PE IAT descriptors.
+Unproven authorship stays indeterminate. All earlier reviewed/source/exact rows
+were preserved verbatim. Only tracking/docs/progress checks were needed; no
+compiler or native runtime comparison was run.
 
 [Host events](SESSION_HOST_EVENTS.md) now covers the full `420F90..42134F` owner:
 960 bytes including the seven-entry jump table. The former13-byte analyzer body
@@ -102,6 +121,13 @@ established lower boundaries. Arbitrarily expanding an exact producer previously
 changed ending405 to413 despite unchanged child178; preserve that distinction.
 
 ## Next reconstruction work, when requested
+
+Pending review states for the current tracked candidates are closed. Inventory
+closure and indeterminate provenance remain separate follow-up work. In
+particular, resolve noncontiguous floor fallback `493DE4` and the documented
+fragment/shared-owner relationships before using those ranges for exact units.
+Do not reopen bootstrap inventory export or treat the completed review bar as
+complete authored-game coverage.
 
 1. Recover genuine incoming event callers420E70/276,422CE0/76 and40E5E0/321.
    Use their real constraints to investigate event bounds, shared case tails and
@@ -171,7 +197,10 @@ passed their documented gates, and every configured artifact receipt was current
 The operator then explicitly requested removing historical evidence and build
 caches. `build/` and the historical `.analysis/` reports, dumps, experiments,
 private scripts and receipts have been deleted; no backup archive was created.
-Only operational Java/runtime state under `.analysis/factory-runtime/` remains.
+Operational Java/runtime state under `.analysis/factory-runtime/` is preserved.
+The subsequent inventory-review exports, archive fingerprints, private audit
+scripts and reports were likewise discarded after their findings were retained
+in the ledgers and review document.
 There was no `.build/` directory in this checkout.
 
 Absent generated artifacts are intentional, including previously accepted unit

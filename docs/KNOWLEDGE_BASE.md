@@ -1776,3 +1776,31 @@ there is no secondary archive. The prior acceptance events remain recorded in
 source/recipes and ledgers, while fresh validation requires rebuilding a
 selected owner. This policy supersedes earlier statements that raw evidence or
 current compiled families must always be retained.
+
+## Candidate origin and boundary review closure
+
+The current pending inventory review is complete; the decisions and repaired
+extent tables are in [ORIGIN_BOUNDARY_REVIEW.md](ORIGIN_BOUNDARY_REVIEW.md), with
+totals generated in [PROGRESS.md](PROGRESS.md). Canonical-byte CFG and incoming
+reference checks were separated from archive provenance, source presence and
+exact acceptance. Unknown authorship remains explicitly indeterminate. Pinned
+VC9 section fingerprints classify library-family exclusions at medium confidence;
+COMDAT aliases and unchecked relocation fields supply no exact credit. Original
+PE import descriptors independently bind the import-thunk exclusions.
+
+Private switch tables/maps now belong to their reviewed owners. The most serious
+overgrown spans were floor at `493290`, which absorbed unrelated code through
+`493EB8`, and cos local continuation `493A48`, which extended to remote shared
+exit `49570A`. Their physical ends are `4933B0` and `493AD8`; fallback `493DE4`
+and exits `4956FE`/`49570B` remain external. The floor fallback is a separate
+inventory-closure lead.
+
+The two interleaved-table copy bodies at `47A330`/`47A6A0` each account for 711
+code, 120 table and 38 alignment bytes. Negative table indexes are genuine and bounded.
+Both fingerprint memcpy/memmove, so the exact public symbol remains ambiguous.
+Library funclets, shared exits and assembler labels can overlap parent spans;
+reviewed exclusions must not become standalone exact owners merely by counting
+them as reviewed candidates. No maintained source, exact recipe or historical
+acceptance record changed. The read-only analyzer project and target were
+preserved; temporary exports/audit scripts were discarded under the artifact
+policy after retaining these findings.

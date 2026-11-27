@@ -14,6 +14,7 @@ runtime validation, and diagnostic anchor executables are never run.
 
 - [TH12 current reconstruction handoff](RE_HANDOFF.md)
 - [TH12 reconstruction progress](PROGRESS.md)
+- [Origin and boundary inventory review](ORIGIN_BOUNDARY_REVIEW.md)
 - [Reconstruction workflow](RE_WORKFLOW.md)
 - [Oracle policy](ORACLES.md)
 - [Tools](TOOLS.md)
