@@ -3,11 +3,12 @@
 TH11's StageDrawing, PerspectiveCamera and layer traversal supplied structural
 references for six independently reviewed TH12 owners. TH12 uses different
 renderer/Stage offsets, consumes the primary tint alpha, uses animation layers
-26/27 in the overlay and requests a transition with final argument zero.
+26/27 in the overlay and requests a transition with six words, ending in draw
+priority eleven. R03 C2 corrected the earlier incomplete five-word declaration.
 
 | Entry | Owner | Native bytes | Candidate bytes | Result |
 | --- | --- | ---: | ---: | --- |
-| 004036F0 | DrawStageSceneStorage | 1133 | 1132 | frontier |
+| 004036F0 | DrawStageSceneStorage | 1133 | 1134 | frontier; six-word transition corrected |
 | 00403B60 | DrawStageSceneOverlay | 854 | 854 | exact |
 | 00406550 | SelectRuntimeCamera | 62 | 70 | frontier |
 | 00430A70 | ApplyStagePerspectiveCamera | 361 | 361 | frontier: fifteen differences |
@@ -52,7 +53,7 @@ fog enable also consults and updates its physical cache.
 
 Primary drawing sets depth writes, LESSEQUAL and the three fog parameters, then
 clears the viewport. Flag 4 and reset counter below 34 select black; other
-cases select fog color. Flag 4 with timer below 30 requests `(3,30,0,0,0)`, sets
+cases select fog color. Flag 4 with timer below 30 requests `(3,30,0,0,0,11)`, sets
 flag 1 and calls the real current-frame timer setter with one. At 30 or above,
 it clears tint alpha and flag 1.
 
@@ -97,7 +98,8 @@ callbacks retain exact comparison. Only the overlay's full zero-difference
 owner enters the exact ledger. The unchanged Stage storage header does not
 require replay of the wider scene-VM or historical camera/timer cohorts.
 
-The primary drawing entry retains a 1132/1133 complete-owner rejection. Camera
+After R03 C2's required sixth argument, the primary drawing entry retains a
+1134/1133 complete-owner rejection with all 80 candidate fields decoded. Camera
 selection is 70/62. Perspective owns all 361 bytes and replays every native field,
 but fifteen bytes differ because VC9 commutes x87 addition/multiplication
 operands. Their floating-point and instruction-order differences are not waived.

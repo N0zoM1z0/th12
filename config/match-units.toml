@@ -7064,7 +7064,7 @@ linkages = [
   { offset = 454, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1284 },
   { offset = 465, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1292 },
   { offset = 476, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
-  { offset = 558, type = "REL32", symbol = "?CreateStageTransition@@YGPAXHHHHH@Z", target = 0x004529A0 },
+  { offset = 558, type = "REL32", symbol = "?CreateStageTransition@@YGPAXHHHHHH@Z", target = 0x004529A0 },
   { offset = 576, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x004067E0 },
   { offset = 607, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
   { offset = 687, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8 },

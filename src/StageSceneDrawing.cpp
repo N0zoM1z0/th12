@@ -79,7 +79,7 @@ int __stdcall DrawStageSceneStorage(StageSceneStorageView *self)
     {
         if(self->timer35c0.current<30)
         {
-            CreateStageTransition(3,30,0,0,0);
+            CreateStageTransition(3,30,0,0,0,11);
             self->scriptFlags|=1;SetStageTimer(&self->timer35c0,1);
         }
         else

@@ -204,7 +204,8 @@ int __stdcall DrawSceneAnimationVm(RenderBatchView *,SceneAnimationVmView *vm)
     assert(drawCount<32);drawn[drawCount++]=vm->id;
     if(changeStride && vm->id==10)objects[0].commands[0].byteSize=2*sizeof(StageScenePrimitiveView);return 1;
 }
-void *__stdcall CreateStageTransition(int,int,int,int,int){return 0;}
+void *__stdcall CreateStageTransition(int kind,int duration,int value0,int value1,int value2,int priority)
+{assert(kind==3 && duration==30 && !value0 && !value1 && !value2 && priority==11);return 0;}
 extern "C" D3DMATRIX *WINAPI D3DXMatrixLookAtLH(D3DMATRIX *out,const CameraVector *,const CameraVector *,const CameraVector *)
 {
     memset(out,0,sizeof(*out));if(replaceCamera){StageRuntime(&g_MainRuntime).activeCamera=&StageRuntime(&g_MainRuntime).cameras[1].view;replaceCamera=false;}return out;

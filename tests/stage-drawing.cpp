@@ -173,8 +173,8 @@ int __stdcall DrawStageSceneLayer(StageSceneStorageView *self,int layer)
     assert(self==stage);Record(5,layer);
     if(replaceOnLastLayer && layer==7)g_RenderBatch=reinterpret_cast<RenderBatchView *>(replacement);return 1;
 }
-void *__stdcall CreateStageTransition(int kind,int duration,int x,int y,int priority)
-{assert(kind==3 && duration==30 && !x && !y && !priority);++transitionCount;return 0;}
+void *__stdcall CreateStageTransition(int kind,int duration,int value0,int value1,int value2,int priority)
+{assert(kind==3 && duration==30 && !value0 && !value1 && !value2 && priority==11);++transitionCount;return 0;}
 extern "C" D3DMATRIX *WINAPI D3DXMatrixLookAtLH(D3DMATRIX *out,const CameraVector *eye,const CameraVector *at,const CameraVector *up)
 {eyeSeen=*eye;atSeen=*at;upSeen=*up;memset(out,0,sizeof(*out));return out;}
 extern "C" D3DMATRIX *WINAPI D3DXMatrixPerspectiveFovLH(D3DMATRIX *out,float fov,float aspect,float nearPlane,float farPlane)

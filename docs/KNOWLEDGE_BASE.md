@@ -2212,3 +2212,19 @@ as actual AddToDrawChain priority; eleven is a real logical input. Correct the
 consumer coherently and reconstruct the full initializer/callback dependencies
 before Stage integration. Do not let a fixture matching the current declaration
 stand in for native ABI evidence or silently skip the transition branch.
+
+
+C2 now corrects that consumer coherently to six words, including real draw
+priority eleven. Both focused Stage source drivers pass, and cold selected
+comparisons retain overlay exact at 854 bytes/all 69 fields plus both seven-byte
+normal-COFF callback exacts. Main draw is a complete 1134/1133 frontier with all
+80 candidate fields decoded, replacing the old incomplete-call 1132-byte result.
+No exact credit changes or comparator exceptions are introduced.
+
+The initializer's actual callback-address stores expose twelve callback entries;
+five lack ledger rows (451ED0,4523E0,4524C0,452580,4527F0). Reviewed draw callbacks
+also call untracked 451F30; cleanup 452F00/166 reaches actual chain removal.
+These six untracked leads require full boundary/origin review before new source/
+exact rows. The provisional inventory's completed review does not imply these
+gaps were already owned. Reconstruct actual lower drawing/timer/cleanup services
+before the callbacks, initializer, factory and Stage transition integration.

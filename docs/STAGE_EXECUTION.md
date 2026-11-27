@@ -15,12 +15,11 @@ clears the complete object, sets object flag two and forwards the receiver plus
 all six words to 452A60. Allocation failure returns null. This is native evidence
 for a real sixth argument, not permission to add an unused ABI parameter.
 
-The maintained Stage header/caller currently declare/pass five words and its
-synthetic transition fixture follows that incomplete declaration. They need a
-coherent correction before actual transition integration. Update the source
-call, header, fixtures and binding symbols together, then cold-compare selected
-affected Stage owners. The earlier five-word source examples do not validate
-the native transition contract.
+The earlier maintained Stage header/caller and synthetic fixture used only five
+words. C2 now corrects the source call, declaration, both drawing/object fixtures
+and linked binding symbol coherently. The three intermediate words retain
+neutral names pending initializer/callback type review. The earlier five-word
+source examples did not validate the native transition contract.
 
 The complete initializer `452A60..452EF3` owns 1172 bytes including its nine-cell
 switch tail at 452ED0. It registers actual update/draw callbacks using the
@@ -30,6 +29,72 @@ is passed to AddToDrawChain at 452E12. Stage's observed value is eleven.
 Review the other words and all callback owners before assigning their final
 types/names or writing the initializer. Invalid modes do not gain a fabricated
 safe fallback. Linear decoding of the private table is not executable CFG proof.
+
+### Consumer correction checkpoint
+
+Both Stage drawing/object real-CRT drivers pass after the six-word correction.
+The transition fixture now checks the native priority eleven and all three zero
+intermediate words. It remains an explicit owned-provider fixture, so these
+focused examples do not close actual transition integration.
+
+| Selected owner | Candidate/native bytes | Complete result |
+| --- | --- | --- |
+| Main Stage draw | 1134/1133 | Full-size rejection; all 80 candidate fields decoded |
+| Overlay Stage draw | 854/854 | Cold exact retained; all 69 fields, zero differences |
+| Draw callback | 7/7 | Normal COFF exact retained; its sole relocation |
+| Overlay callback | 7/7 | Normal COFF exact retained; its sole relocation |
+
+All four directly selected owners are cold-built with current input/tool/
+producer provenance. The incomplete five-word main candidate had 1132 bytes;
+adding the required argument does not by itself close exact codegen. No prefix,
+shifted-field or size-only credit is granted and no comparison rule changes.
+Actual transition providers and Stage callers are the next useful context.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit draw-stage-scene-storage --unit draw-stage-scene-overlay --unit stage-scene-draw-callback --unit stage-scene-overlay-callback
+scripts/repo-python scripts/compare-linked-function.py --unit draw-stage-scene-storage
+scripts/repo-python scripts/compare-linked-function.py --unit draw-stage-scene-overlay
+scripts/repo-python scripts/compare-coff-function.py --unit stage-scene-draw-callback
+scripts/repo-python scripts/compare-coff-function.py --unit stage-scene-overlay-callback
+scripts/repo-python scripts/test-stage-drawing.py
+scripts/repo-python scripts/test-stage-objects.py
+```
+
+## Transition provider closure still needs owner review
+
+The initializer's actual callback-address stores identify these entries. A
+missing ledger row is explicitly an untracked candidate lead, not an inferred
+function extent or source owner:
+
+| Callback entry | Current complete ledger extent |
+| --- | --- |
+| 451ED0 | Untracked; review CFG, neighbors and incoming references |
+| 452350 | 132 bytes, reviewed, no source |
+| 4523E0 | Untracked; review required |
+| 452470 | 74 bytes, reviewed, no source |
+| 4524C0 | Untracked; review required |
+| 452540 | 64 bytes, reviewed, no source |
+| 452580 | Untracked; review required |
+| 4525D0 | 172 bytes, reviewed, no source |
+| 452680 | 81 bytes, reviewed, no source |
+| 4526E0 | 265 bytes, reviewed, no source |
+| 4527F0 | Untracked; review required |
+| 452960 | 27 bytes, reviewed, no source |
+
+Direct calls from the reviewed callback bodies additionally expose untracked
+451F30 (called by 452350/452470/452540/452680) and reviewed cleanup 452F00/166
+(called by 452960). Already owned providers include actual SetStageTimer,
+AdvanceStageTimer, RandomNext32, FlushRenderBatch and UnregisterChainElement.
+The CRT delete provider stays a library binding. Follow the untracked entries'
+own callees before claiming a complete transitive closure. Existing neighbor
+452140/517 is also unsourced; its role needs actual reference review.
+
+Recover the six untracked leads' complete code/alignment/table extents and review
+origin before adding source/exact rows. This is a bounded extension of the
+provisional inventory, not permission to overwrite maintained classifications
+or declare executable gaps closed. Reconstruct actual lower timer/draw/cleanup
+services before the callback/initializer/factory consumer graph. Do not install
+empty callbacks to run Stage against the wrong transition behavior.
 
 ## Dependency order
 

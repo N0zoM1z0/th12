@@ -57,5 +57,5 @@ int __stdcall DrawSceneAnimationLayer(RenderBatchView *renderer,int layer);
 // Observed VM, Stage-layer and transition service interfaces.
 int __stdcall DrawSceneAnimationVm(RenderBatchView *,SceneAnimationVmView *);
 int __stdcall DrawStageSceneLayer(StageSceneStorageView *,int layer);
-void *__stdcall CreateStageTransition(int kind,int duration,int x,int y,int priority);
+void *__stdcall CreateStageTransition(int kind,int duration,int value0,int value1,int value2,int priority);
 extern "C" CameraVector *WINAPI D3DXVec3Normalize(CameraVector *,const CameraVector *);

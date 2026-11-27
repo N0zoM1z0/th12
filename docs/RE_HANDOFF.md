@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R03 C2's transition consumer correction](STAGE_EXECUTION.md) now uses the actual
+six-word tuple `(3,30,0,0,0,11)` consistently in source, declaration, fixtures and
+callee binding. Both focused real-CRT drivers pass. Complete main Stage draw is
+1134/1133 with 80 fields; overlay retains 854-byte/69-field exact and both normal
+COFF callbacks retain their complete seven-byte exact results. No exact count
+changes. **Next review/reconstruct the actual transition provider closure**:
+factory 4529A0/85, initializer 452A60/1172, twelve callback entries, cleanup and
+lower drawing/timer services. Six concrete untracked entry/helper leads are
+listed in the register; review their full extents/origins before new ledger rows.
+Actual transition, VM/mesh/draw and acquisition/lifetime integration remain open.
+
 [Surface capture](RUNTIME_SURFACE_CAPTURE.md) now has a complete 198/194-byte
 cold frontier with all three candidate fields decoded and actual R02 binding/
 interpreter providers. Stack receiver/RET4 and conditional EDI save differ from
@@ -57,9 +68,9 @@ scripts 81/82, camera fallback, live file/VM/device changes and actual C1 resour
 pipeline/capture/release integration. **C1's scoped source gate passes.**
 Next is [R03 C2 Stage execution](STAGE_EXECUTION.md). Native review found a
 concrete prerequisite error: Stage's transition call pushes `(3,30,0,0,0,11)`
-and the 85-byte factory returns RET18h, while the maintained header/caller and
-fixture currently use five words. Correct this coherently with full selected
-comparisons, then source the transition initializer/callback graph before Stage
+and the 85-byte factory returns RET18h, while the earlier maintained header/caller
+and fixture used five words. The latest C2 checkpoint above corrects that
+consumer; source the transition initializer/callback graph before Stage
 integration. The sixth word is real draw priority, not a fake ABI input.
 
 [Baseline device state](RUNTIME_DEVICE_STATE.md) is now cold exact on its first
