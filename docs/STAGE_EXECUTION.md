@@ -321,7 +321,14 @@ allocation and uses actual SDK math with explicit device/stream inputs. No owned
 provider is replaced. Initialization and update share runtime camera two; each
 load checks all camera bytes against its current input before overrides.
 
-The source-execution prerequisite passes. Selected complete native acquisition/
-lifetime contexts are being cold-built before closing the bounded C2 dependency
-gate. Existing exact rows, original production TU/global data, R08 orchestration,
-native product and original/reconstructed runtime remain separate.
+Selected cold acquisition/lifetime contexts are complete: creator is exact at
+159 bytes/all seven fields; initializer 619/630, loader 297/297 with shifted
+fields and destructor 603/603 with four register bytes remain explicit frontiers.
+Independent registration input and a separate return-consuming warm diagnostic
+do not close those differences. Historical accepted producers remain preserved.
+
+Together with the earlier actual update/mesh/draw/transition examples, this
+passes C2's bounded dependency gate. Next is R04's actual program installation/
+extension and reference/stack graph, using these resource providers. Existing
+exact rows, original production TU/global data, R08 orchestration, native product
+and original/reconstructed runtime remain separate.

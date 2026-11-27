@@ -1,5 +1,9 @@
 # Shared resource prerequisites for Stage acquisition
 
+The later [actual resource integration](STAGE_RESOURCES.md) now exercises these
+providers through Stage loading, activation/update/draw and teardown. The
+prerequisite checkpoint and independent native contexts below remain preserved.
+
 The existing resource/document sources still declared three physical native
 providers without maintained bodies. They are now reconstructed before actual
 Stage loading integration, with independent runtime/index and resource inputs.

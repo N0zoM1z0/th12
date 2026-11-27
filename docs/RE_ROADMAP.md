@@ -2,10 +2,9 @@
 
 Reconstruct complete dependency groups in a stable order so each batch supplies
 the code, interfaces and ownership evidence needed by the next. The active
-package is R03 C2: actual Stage script/VM/mesh/drawing and acquisition/lifetime
-integration. R02 supplies actual animation VM execution; R03's transition source
-graph now supplies the six-word creation path required by Stage. Keep remaining
-native codegen frontiers separate from these scoped source gates.
+package is R04 A: actual SCPT program installation/extensions and reference/stack
+integration. R03 C2 now passes its bounded resource/ANM/Stage dependency gate.
+Keep remaining native codegen frontiers separate from these scoped source gates.
 
 This is the execution order for future reconstruction. Current totals and
 acceptance states come from [progress](PROGRESS.md) and the existing ledgers;
@@ -241,44 +240,33 @@ commands before beginning R11 portability work.
 
 ## Current execution queue
 
-**R00 is complete for the first animation VM group**; see the
-[native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
-[startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R03 C2**: Stage execution's actual transition, VM/mesh/draw and
-acquisition/lifetime graph. [C1 surface capture](RUNTIME_SURFACE_CAPTURE.md)
-passes actual 48-provider source integration and retains its complete native
-frontier. [C2's entry register](STAGE_EXECUTION.md) identifies a six-word native
-transition contract; the source/header/fixtures/binding are now corrected and
-four selected complete comparisons retain the overlay/callback exacts. Actual
-transition providers now have actual maintained source. [Bounded owner review
-and creation](SCENE_TRANSITIONS.md) cover five previously missing callback
-boundaries and the complete sixteen-owner graph. Cleanup, rectangle submission,
-all five drawing callbacks, four update callbacks and the six-word factory are
-cold exact. Repeating alpha and envelope shake retain complete native frontiers.
+The active package is **R04 A**: actual SCPT installation and ANIM/ECLI extension
+integration, followed by reference/stack services. Use the
+[entry register](STAGE_RESOURCES.md#r04-entry-register). Actual call-frame/thread/
+scheduler integration follows those contracts, then actor construction/position/
+motion/lifetime. Reuse the maintained generic interpreter and actual R03
+resource/ANM providers. Keep actor virtual/global services with their concrete
+R04/R06 owners rather than treating base defaults as game behavior.
 
-All nine modes execute through actual chain, timer, RNG, drawing and lifetime
-providers in both lock modes. The scoped transition source gate passes. Genuine
-independent registration input removes constant-priority specialization and
-returns initializer to 1172/1172; field positions/case layout still differ and
-receive no exact credit. Actual Stage script/VM/mesh/draw and acquisition/lifetime
-integration is next. The first actual Stage update graph now passes real-CRT
-examples through ANM binding/execution, pool/factory/lookup and mesh/row
-construction/publication in both lock modes. Drawing/transition integration,
-then acquisition/lifetime remain before complete C2. The update/draw/transition
-follow-up now passes a 72-provider real-CRT graph with actual renderer lifetime,
-culling/layers, row-list construction/callbacks, GPU submission and fade cleanup.
-[Separate activation and countdown controls](STAGE_CONTROL.md) now supply the
-actual disabled-chain/raw-VM enabling path with 74-provider execution examples.
-Both countdowns are cold exact: the retained owner recovers its complete native
-factory inlining through a bounded /Ob2 context. Activation retains its full
-native frontier. Resource/ANM acquisition and Stage init/teardown are next before
-complete C2. Device reset/frame/product/
-runtime gates remain separate.
-[C1's first batch](ANIMATION_RENDER_TARGETS.md) closes both complete render-target
-lifetime owners exact and passes actual mutation protocols. Surface capture and
-baseline state were its next prerequisites. [Baseline state](RUNTIME_DEVICE_STATE.md)
-is now cold exact at 801 bytes with 37 fields and passes reentrant SDK protocols;
-surface capture remains before the scoped C1 gate passes.
+[R03 C2](STAGE_EXECUTION.md) now passes its bounded dependency gate through a
+96-provider real-CRT graph in both lock modes: actual archive/Pbg I/O, cipher/
+decompression, ANM acquisition/decode/slots, Stage copy/cache/fixups/init,
+activation/update/billboard drawing and teardown, together with the earlier
+actual mesh/transition/draw paths. Complete selected resource comparisons retain
+an exact 159-byte creator and explicit initializer/loader/destructor frontiers.
+Independent registration input and a return-consuming warm diagnostic do not
+close the priority/save differences. Actual ECL extension is the next useful
+acquisition caller context; preserve historical accepted producers.
+
+The sixteen-owner transition graph and both Stage countdown controls have
+maintained source and real-CRT protocols; their remaining native frontiers stay
+in [transitions](SCENE_TRANSITIONS.md) and [controls](STAGE_CONTROL.md).
+[C1 surface capture](RUNTIME_SURFACE_CAPTURE.md) passes its actual resource/
+pipeline/capture/release source gate; baseline state and both render-target
+lifetime owners are cold exact. Full presentation/recovery still depends on
+R05/R07 timing/record contracts before R08 orchestration. Source gates do not
+close original TU/global data, native exact, product or runtime requirements.
+
 [R03 B2](DRAWING_EXECUTION.md) passes all dispatcher-family, direct polyline and
 world-buffer source examples, with one additional exact billboard wrapper.
 [R03 B1](DRAWING_EXECUTION.md) closes strip exact codegen and integrates actual

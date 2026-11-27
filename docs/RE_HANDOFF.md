@@ -49,29 +49,26 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
-[Selected actual resource contexts](STAGE_RESOURCES.md#complete-native-comparison-contexts)
-now retain complete initializer 619/630 with 21 decoded fields, destructor
-603/603 with all 47 fields replayed/four register bytes, and loader 297/297 with
-eleven fields but changed linkage positions. An independent registration input
-cold-rebuild leaves initializer/destructor unchanged; consuming its return in a
-separate warm diagnostic also leaves them unchanged, without exact credit.
-**Next finish creator's selected cold comparison before closing C2**, then enter
-the [R04 entry register](STAGE_RESOURCES.md#r04-entry-register). Actual ECL
-extension calls supply a useful next acquisition context (native ECX/EBX versus
-current EAX/stack); do not repeat priority-input tweaks without new evidence.
+[Actual Stage resources](STAGE_RESOURCES.md) pass the 96-provider real-CRT
+execution graph in both lock modes and all selected complete cold comparisons
+are classified. Creator is exact at 159 bytes/all seven fields; its historical
+canonical acceptance stays unchanged. Initializer 619/630 (21 fields), destructor
+603/603 (all 47 fields replayed/four register bytes) and loader 297/297 (eleven
+fields, shifted positions) remain complete frontiers. Independent registration
+input and a separate return-consuming warm diagnostic do not close them. No
+new exact row or native source-body change is introduced by this integration.
 
-[Actual Stage resources](STAGE_RESOURCES.md) now pass the 96-provider real-CRT
-driver in both lock modes. Actual archive/Pbg I/O, cipher/decompression, ANM
-acquisition/slot completion and texture ownership feed Stage copy/fixups/cache,
-disabled initialization, activation/ANM update, billboard draw and teardown.
-Retained resources and missing/invalid acquisition cleanup also pass. Each load
-uses a fresh complete camera-two snapshot; initialization and update share that
-storage. No owned provider is replaced and no native source body changes.
-**Next finish the selected complete cold acquisition/lifetime comparisons, then
-close C2's scoped dependency gate and enter R04 program/reference/stack services.**
-Full frame recovery remains assigned to R05/R07/R08; exact/product/runtime remain
-open. The new comparison contexts are pending; do not treat source execution as
-new exact acceptance.
+Actual archive/Pbg I/O, cipher/decompression, ANM acquisition/slot completion,
+Stage copy/fixups/cache, disabled initialization, activation/ANM update, billboard
+draw, retention and missing/invalid-resource cleanup pass without owned-provider
+fixtures. Each load uses a fresh complete camera-two snapshot; initialization
+and update share that storage. Together with the earlier actual mesh/transition/
+drawing examples, **C2's bounded dependency gate passes**. **Next R04 A: actual
+SCPT installation/ANIM/ECLI extension, then reference/stack services**, following
+the [entry register](STAGE_RESOURCES.md#r04-entry-register). Actual extension calls
+are useful acquisition context (native ECX/EBX versus current EAX/stack); do not
+repeat priority-input tweaks without new evidence. Full frame recovery remains
+assigned to R05/R07/R08; native exact/product/runtime closure remains open.
 
 [Retained Stage inlining](STAGE_CONTROL.md#bounded-inlining-comparison) closes the
 complete 161-byte retained control exact with all six fields. A bounded VC9 /Ob2
@@ -450,26 +447,23 @@ Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
 Follow the [reconstruction roadmap](RE_ROADMAP.md). The active package is
-**R03 A2: renderer state/buffer/lifecycle integration**, followed by
-actual renderer integration, drawing families and
-background Stage resources/script/update/culling/layer publication. Start with
-[renderer construction](SCENE_RENDERER_CONSTRUCTION.md),
-[callbacks](SCENE_RENDERER_CALLBACKS.md), [device submission](RENDER_DEVICE.md)
-and [drawing state](ANIMATION_DRAWING.md). Follow the bounded
-[dependency register](RENDERER_DEPENDENCIES.md), including its later recovery
-obligations, before selecting new source or contexts.
-Use the real R02 VM/update/event/binding graph and existing chain owners when
-integrating renderer lifecycle/callback examples. Preserve independent exact
-producers; add bounded actual caller contexts only where they answer a concrete
-ABI/TU question. Continue acquisition/update/draw/destruction ownership through
-the Stage topics once the lower rendering graph is supported.
+**R04 A: actual SCPT program installation/extensions and reference/stack
+integration**. Start with the [entry register](STAGE_RESOURCES.md#r04-entry-register),
+[programs](SCRIPT_PROGRAM.md), [extensions](SCRIPT_EXTENSION.md),
+[references](SCRIPT_VALUES.md) and [stack/thread support](SCRIPT_SUPPORT.md).
+Reuse the actual R03 resource/ANM providers and all maintained generic script
+owners. Preserve SCPT/ANM layout separation, input-blob lifetime, recursive
+installation and the shared filename workspace. Actual call-frame/thread/
+scheduler integration follows these lower contracts, then actor construction/
+position/motion/lifetime. Concrete actor virtual/global services belong to their
+own R04/R06 owners; base defaults and synthetic receivers do not close them.
 
-R00 analysis, R01 A/B/C and R02 A/B/C source gates pass. The complete VM body,
-instruction layouts, recursive services and actual event/update/removal/factory/
-host examples are maintained. Exact frontiers remain in their topic matrices;
-none is waived by a source gate, equal size, field count or call-site count.
-Preserve precise R09 TU/type/flag convergence questions. No reconstructed native
-product or original-game runtime comparison has been closed.
+R00 analysis, R01 A/B/C, R02 A/B/C and the scoped R03 A/B/C source gates pass.
+Complete native frontiers remain in their topic matrices; none is waived by a
+source gate, equal size, field count or call-site count. Retain the renderer
+[recovery obligations](RENDERER_DEPENDENCIES.md) across R05/R07 before R08 frame
+closure. Preserve independent exact producers and precise R09 TU/type/flag
+questions. No native product or original-game runtime comparison is closed.
 
 The roadmap supersedes the earlier host-event-first queue. Preserve its leads
 for R05: incoming callers `00420E70`, `00422CE0`, `0040E5E0`; settings/event

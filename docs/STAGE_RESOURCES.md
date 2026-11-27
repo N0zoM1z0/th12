@@ -72,8 +72,9 @@ Stage nodes, published primary or reserved document behind.
 scripts/repo-python scripts/test-stage-execution.py
 ```
 
-These source examples and the previous actual mesh/transition/drawing examples
-address the bounded C2 dependency gate. They do not establish original-game
+These passing source examples, the previous actual mesh/transition/drawing
+examples and the complete selected comparisons below pass the bounded C2
+dependency gate. They do not establish original-game
 runtime parity, production globals/strings/cipher data, original TU/profile/link
 order, malformed-input safety or a runnable native product. The parent
 4227C0/989 Stage/session orchestration remains assigned to R08. Conditional
@@ -98,13 +99,20 @@ scripts/repo-python scripts/compare-linked-function.py --unit load-stage-scene-s
 scripts/repo-python scripts/compare-linked-function.py --unit create-stage-scene-storage-resource-context
 ```
 
-The first shared cold family gives these complete results:
+The selected cold actual-provider contexts give these complete results:
 
 | Owner | Native/candidate bytes | Exhaustive candidate/native fields | Strict result |
 | --- | ---: | ---: | --- |
 | InitializeStageSceneStorage | 630/619 | 21/21 | Complete-size rejection |
 | DestroyStageSceneStorage | 603/603 | 47/47 | Four differing bytes |
 | LoadStageSceneStorage | 297/297 | 11/11 | Exhaustive field positions differ |
+| CreateStageSceneStorage | 159/159 | 7/7 | Exact, zero differing bytes |
+
+Creator replays its complete primary PE/MAP/PDB contribution and all seven
+fields, including its own generated EH handler and required constructor/
+initializer/destructor bindings. It was already exact under the historical
+canonical recipe, which stays unchanged; this additional actual-provider exact
+does not increase the exact-owner ledger count.
 
 Initialization uses EBX for Stage and stack priority at all three registration
 sites, versus native EBP for Stage and EBX for priority. The three five-byte
@@ -133,9 +141,8 @@ an actual ChainElement/priority input and calls the real update/draw registratio
 APIs, without changing an owned declaration or source body. It retains complete
 619/603-byte owners with all 21/47 fields decoded and the same four destructor
 differences. This input alone does not restore the native priority ABI; retain
-that negative finding before repeating it. Creator's cold comparison is pending.
-A separate warm
-diagnostic also consumed the real registration return through an output word;
+that negative finding before repeating it. A separate warm diagnostic also
+consumed the real registration return through an output word;
 it retained 619/603 and the same four destructor differences. It has no cold
 acceptance eligibility or exact credit. Existing exact rows and reviewed
 boundaries/origins remain unchanged.

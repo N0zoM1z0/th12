@@ -2460,5 +2460,16 @@ uses EAX index/stack filename versus native ECX/EBX and changes Stage's saved
 receiver/scan/alignment arrangement. R04's actual ECL extension is a genuine
 next consumer: its previous one-byte frontier records the same acquisition slot
 register difference. Preserve historical exact recipes; equal size and supported
-source behavior do not close these native owner frontiers. Creator comparison
-is pending before the bounded C2 dependency gate can close.
+source behavior do not close these native owner frontiers.
+
+## C2 dependency gate passes with an actual-provider exact creator
+
+Creator's selected actual-resource context cold-replays all 159 bytes and seven
+fields with zero differences. Its existing canonical exact recipe is preserved;
+the exact-owner count does not increase. Complete selected resource/lifetime
+comparisons and the passing 96-provider execution graph now close C2's bounded
+dependency gate, alongside the earlier actual update/mesh/draw/transition graph.
+R04's actual SCPT installation/ANIM/ECLI extension, reference/stack and call-frame
+integration follows in dependency order. Native private-ABI/TU frontiers and
+full frame/product/original-runtime closure remain open. Rebuild explicit units
+after removing this batch's complete generated families; retain findings here.

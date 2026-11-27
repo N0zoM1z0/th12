@@ -65,7 +65,9 @@ check and destruction remain part of that orchestration obligation.
 
 ## Actual source execution
 
-The real-CRT Stage driver now includes 74 actual owned translation units. Both
+The control checkpoint used 74 actual owned translation units; the current
+driver extends it through [actual resource acquisition](STAGE_RESOURCES.md).
+Both
 locking modes cover three actual Stage callbacks, three primitive bindings
 across two objects, ignored old VM indices, different primitive kinds, preserved
 VM offset/layer, independent ANM markers and clocks, script-cursor reset and
