@@ -1,8 +1,11 @@
 # Animation VM dependency register
 
 R00 is complete for the first animation VM group. The next source package is
-**R01 A**, followed by R01 B/C and R02 A/B/C below. This register identifies the
-actual owners, native interfaces, data aliases and remaining providers required
+**R01 B**, followed by R01 C and R02 A/B/C below.
+[R01 A](ANIMATION_VM_TIMERS.md) now supplies both timer owners with complete
+cold exact comparisons. The analysis observations below describe the R00 state;
+current source and acceptance states take precedence in the ledgers. This
+register identifies actual owners, native interfaces, data aliases and remaining providers required
 by `00455630`; it does not implement them or grant source/exact credit.
 [Architecture](ARCHITECTURE.md#startup-and-storage-roots) records the associated
 startup, initializer, storage and vtable roots. [The roadmap](RE_ROADMAP.md)
@@ -55,13 +58,13 @@ code-generation differences. Missing entries below remain unmapped owners.
 | --- | ---: | --- | --- |
 | `00405900` | 3 | StepStageVectorTween | [StageTween.cpp](../src/StageTween.cpp); exact ledger; `step-stage-vector-tween` |
 | `00406170` | 1 | SecondaryScriptCosine | [SecondaryScriptMath.cpp](../src/SecondaryScriptMath.cpp); exact ledger; `script-cosine` |
-| `00406340` | 3 | Reset vector-tween timer at receiver +30 | Missing; **R01 A** |
+| `00406340` | 3 | Reset vector-tween timer at receiver +30 | [AnimationVmTimers.cpp](../src/AnimationVmTimers.cpp); exact ledger; **R01 A complete** |
 | `00406680` | 1 | SecondaryScriptSine | [SecondaryScriptMath.cpp](../src/SecondaryScriptMath.cpp); exact ledger; `script-sine` |
 | `004067E0` | 4 | SetStageTimer | [StageTween.cpp](../src/StageTween.cpp); exact ledger; `set-stage-timer` |
 | `0040D660` | 1 | AnimationRandomRange | [AnimationRandom.cpp](../src/AnimationRandom.cpp); exact ledger; `animation-random-range` |
 | `00425790` | 1 | Configure VM tween at +1AC | Missing; **R01 B** |
 | `004317D0` | 1 | CameraTangent | [CameraMath.cpp](../src/CameraMath.cpp); exact ledger; `camera-tangent` |
-| `0043ADB0` | 1 | Negate integer offset and delegate to the timer offset service | Missing; **R01 A** |
+| `0043ADB0` | 1 | Negate integer offset and delegate to the timer offset service | [AnimationVmTimers.cpp](../src/AnimationVmTimers.cpp); exact ledger; **R01 A complete** |
 | `00454B80` | 2 | BindAnimationSprite | [AnimationSpriteBinding.cpp](../src/AnimationSpriteBinding.cpp); exact ledger; `bind-animation-sprite` |
 | `004551B0` | 92 | Read float argument/reference value | Missing; **R02 A** |
 | `004553F0` | 78 | Read integer argument/reference value | Missing; **R02 A** |

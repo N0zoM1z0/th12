@@ -465,3 +465,5 @@ AdjustSessionSettingValue
 DispatchSessionHostEvent
 SetSecondaryAnimationFlagBit1
 ClearSecondaryAnimationFlagBit1
+ResetAnimationVectorTweenTime
+SubtractStageTimerFrames

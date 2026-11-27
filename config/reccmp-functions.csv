@@ -466,3 +466,5 @@ AdjustSessionSettingValue,0x00422D70,function
 DispatchSessionHostEvent,0x00420F90,function
 SetSecondaryAnimationFlagBit1,0x00461D40,function
 ClearSecondaryAnimationFlagBit1,0x00461D80,function
+ResetAnimationVectorTweenTime,0x00406340,function
+SubtractStageTimerFrames,0x0043ADB0,function

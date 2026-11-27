@@ -49,6 +49,14 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R01 A](ANIMATION_VM_TIMERS.md) is complete: timer reset `00406340/52` and
+integer-offset wrapper `0043ADB0/20` have natural C++ source and complete cold
+zero-difference PE/MAP/PDB-bound comparisons, including their external fields.
+The real-CRT i386 source examples pass both initialization paths, scale/flags
+preservation and wrapped INT_MIN conversion. The existing offset provider
+remains an independent 106/96-byte frontier; its native ESI/stack-float ABI is
+preserved. No existing provider producer input changed. **R01 B is next.**
+
 [R00](ANIMATION_VM_DEPENDENCIES.md) now has a complete scoped native dependency
 register for the animation VM. Canonical-byte traversal accounts for all VM and
 four helper code/table/map bytes. All 40 direct targets are assigned: 21 existing
@@ -147,24 +155,19 @@ fragment/shared-owner relationships before using those ranges for exact units.
 Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
-Follow the [reconstruction roadmap](RE_ROADMAP.md) and its completed
-[R00 register](ANIMATION_VM_DEPENDENCIES.md). The next source package is **R01 A**:
+Follow the [reconstruction roadmap](RE_ROADMAP.md), completed
+[R00 register](ANIMATION_VM_DEPENDENCIES.md) and [R01 A](ANIMATION_VM_TIMERS.md).
+The next source package is **R01 B**: reconstruct complete tween initializers
+`00425790/138`, `00459530/138`, `004595C0/118`, `00459640/216`,
+`00459830/216` and `004599B0/132`. Preserve byte zero-extension, input capture,
+control-value clearing and timer initialization/store ordering. Recover each
+actual VM call and native private ABI before acceptance. Use the existing typed
+tween views where their physical layouts are supported.
 
-- Reconstruct complete timer-reset helper `00406340/52` and integer-offset
-  wrapper `0043ADB0/20`, using their actual VM calls and the existing timer views.
-- Reuse `AddStageTimerOffset` at `00464A20` and `SetStageTimer` at `004067E0`;
-  preserve integer NEG/conversion order, initialization flags and scale aliases.
-- Carry the primary/secondary RNG and external-vector/constant contracts from
-  architecture into needed declarations/bindings without duplicate storage.
-- Create complete recipes for the new owners and compare their entire extents.
-  Neither new owner has an existing `--unit` selector. Existing provider recipes
-  are replayed only if their actual producer inputs change.
-
-R01 B then reconstructs `00425790`, `00459530`, `004595C0`, `00459640`,
-`00459830`, `004599B0`; R01 C supplies `004594B0`, `0045DF50`, `0045D9A0`,
-`0045DCD0` and currently untracked draw callback `0045DF30..0045DF49`.
-The complete register lists the native interfaces and reuse boundaries. Then
-R02 A/B/C implements argument access, full VM and actual consumer integration.
+R01 C then supplies `004594B0`, `0045DF50`, `0045D9A0`, `0045DCD0` and
+currently untracked draw callback `0045DF30..0045DF49`. The complete register
+lists interfaces and reuse boundaries. R02 A/B/C follows with argument access,
+the full VM and actual consumer integration.
 
 The roadmap supersedes the earlier host-event-first queue. Preserve its leads
 for R05: incoming callers `00420E70`, `00422CE0`, `0040E5E0`; settings/event
@@ -175,8 +178,8 @@ task. Rendering follows R02 in R03 using the existing mesh/culling/fog/renderer
 records and genuine private ABI/TU context.
 
 Each source package must leave its dependency-gate result, exact/frontier
-results and one next package here. R00 analysis is complete; all new source
-packages above remain planned. The interpreter at `00455630..004588EF` still
+results and one next package here. R00 analysis and R01 A are complete;
+R01 B/C and R02 source packages remain planned. The interpreter at `00455630..004588EF` still
 has no maintained body.
 
 Historical source batches and failed hypotheses are in the
@@ -202,16 +205,17 @@ Only use `ghidra.py initialize` to recover a missing project without rewriting
 ledgers. `import`/inventory export are bootstrap operations for unreviewed
 inventories, not ordinary resume or cache recovery steps.
 
-Focused read-only entry points for R01 A:
+Focused read-only entry points for R01 B:
 
 ```bash
-scripts/repo-python scripts/ghidra.py query .analysis/r01-timer-review.txt review 0x00406340 0x0043ADB0
-scripts/repo-python scripts/ghidra.py query .analysis/r01-timer-callers.txt callers 0x00406340 0x0043ADB0
+scripts/repo-python scripts/ghidra.py query .analysis/r01-tween-review.txt review 0x00425790 0x00459530 0x004595C0 0x00459640 0x00459830 0x004599B0
+scripts/repo-python scripts/ghidra.py query .analysis/r01-tween-callers.txt callers 0x00425790 0x00459530 0x004595C0 0x00459640 0x00459830 0x004599B0
 scripts/repo-python scripts/ghidra.py query .analysis/r00-vm-callees.txt callees 0x00455630 0x004551B0
 ```
 
 The analyzer caller query omits the four raw-decoded VM callers documented in
-R00. No R01 helper recipe exists yet. If a reused provider's actual inputs
+R00. The selected R01 A replay commands are in its timer topic. No R01 B
+initializer recipe exists yet. If a reused provider's actual inputs
 change, select its existing `set-stage-timer` or `add-stage-timer-offset` recipe
 for a cold build and full comparison; the latter remains a frontier.
 

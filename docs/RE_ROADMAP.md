@@ -235,16 +235,17 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R01 A**: timer helpers `00406340`/`0043ADB0` and the identified shared
-storage contracts. Follow with six tween initializers in R01 B, then the polar
-and generated-storage/callback group in R01 C. Those packages supply the actual
+package is **R01 B**: six tween initializers. [R01 A](ANIMATION_VM_TIMERS.md)
+closed the timer helpers `00406340`/`0043ADB0` with complete exact comparisons.
+Follow R01 B with the polar and generated-storage/callback group in R01 C.
+Those packages supply the actual
 missing prerequisites for R02 A/B/C. There is no broad archive/input/device
 rewrite scheduled ahead of the VM.
 
 The scoped register contains the concrete target lists, native ABIs, existing
 providers, recursive binding edges, untracked caller/callback leads and assigned
 later ownership obligations. R00 completion is an analysis result: source
-dependency gates and exact acceptance for its missing owners remain open.
+dependency gates and exact acceptance remain open for R01 B/C and R02 owners.
 The older host-event-first priority remains superseded; its leads are in R05.
 
 For each active package, the handoff must name the batch/package, selected target

@@ -1854,3 +1854,19 @@ seeds the two distinct RNG states using the low word of timeGetTime. Runtime
 vector aliases and scalar precision are retained without inventing original
 class members. R00 leaves all reconstruction/acceptance ledgers unchanged and
 advances the next package to R01 A, not to a claimed implemented VM.
+
+## R01 A timer services and wrapping integer conversion
+
+[The timer package](ANIMATION_VM_TIMERS.md) supplies complete source for
+`00406340/52` and `0043ADB0/20`. Both cold VC9 linked-PE owners are exact with
+complete PDB ownership and one external field each. Ordinary declarations
+naturally produce EAX tween and ESI timer/EAX frames, without synthetic ABI
+arguments. The timer-reset prefix is physical, not an original class claim;
+initialization preserves other flags and an initialized timer's scale pointer.
+
+Frame subtraction wraps integer NEG before conversion to float, including
+INT_MIN. The real-CRT i386 examples cover this edge, both reset branches and
+scaled offset behavior. The called offset provider remains the independent
+106/96-byte frontier; its supported ABI permits the two new helper dependency
+gates to close without granting it exact credit. Existing provider contexts
+are unchanged. R01 B's six tween initializers are the next source package.

@@ -77,6 +77,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Animation document lifecycle](ANIMATION_LIFECYCLE.md)
 - [Animation transparent-pixel processing](ANIMATION_PIXELS.md)
 - [File-loaded and uploaded animation textures](ANIMATION_TEXTURE_LOADING.md)
+- [Animation VM timer services — R01 A](ANIMATION_VM_TIMERS.md)
 - [Animation VM lookup, release marking and offset access](ANIMATION_BINDINGS.md)
 - [Animation event callbacks and live relationship traversal](ANIMATION_EVENTS.md)
 - [Animation tweens and random wrappers](ANIMATION_MATH.md)
