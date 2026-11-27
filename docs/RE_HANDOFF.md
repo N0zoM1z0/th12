@@ -49,6 +49,15 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R03 C1's first render-target batch](ANIMATION_RENDER_TARGETS.md) supplies actual
+release/recreation owners with cold exact 135/162-byte primary contributions and
+all 1/6 linked fields. Real-CRT mutation protocols pass: release clears through
+the reloaded slot/table, while recreation writes bytes-per-pixel to its captured
+row using the post-call format. Both retain the captured 32-slot table even if
+the global renderer changes. Existing origin classifications and independent
+producers are preserved. **Surface capture 431630/194 and baseline device state
+451200/801 are next** before the scoped C1 source gate and Stage integration.
+
 [R03 B2](DRAWING_EXECUTION.md) passes the cold real-CRT driver with 58 actual
 providers, covering all twenty explicit dispatcher modes, direct polyline
 consumption and actual world-buffer upload/release. SDK numerics remain controlled

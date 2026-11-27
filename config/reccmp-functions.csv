@@ -486,3 +486,5 @@ AnimationIntDestination,0x00455580,function
 ExecuteAnimationVm,0x00455630,function
 ExecuteUpdateChain,0x004624C0,function
 ExecuteDrawChain,0x00462620,function
+ReleaseAnimationRenderTargets,0x0044F370,function
+RecreateAnimationRenderTargets,0x0044F400,function

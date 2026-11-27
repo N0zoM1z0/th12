@@ -485,3 +485,5 @@ AnimationIntDestination
 ExecuteAnimationVm
 ExecuteUpdateChain
 ExecuteDrawChain
+ReleaseAnimationRenderTargets
+RecreateAnimationRenderTargets

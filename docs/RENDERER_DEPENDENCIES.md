@@ -128,6 +128,9 @@ parameters and the R02 file BindScript owner. Release reloads the live slot/file
 texture table after the COM call before clearing; recreation instead keeps the
 captured row for its bytes-per-pixel store and reloads the presentation format
 after CreateTexture. Preserve these distinct mutation protocols.
+The [first C1 batch](ANIMATION_RENDER_TARGETS.md) now supplies both actual texture
+owners: cold exact 135/162 bytes, all 1/6 fields and passing real-CRT mutation
+examples. Surface capture and baseline pipeline state remain open.
 
 Full native review refines two earlier role hypotheses: 40DD50 and 41CB70 are
 timing/record services, not device-recovery bodies. The former uses frame-clock

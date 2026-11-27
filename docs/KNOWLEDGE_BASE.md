@@ -2150,3 +2150,22 @@ shared host flags. Neither calls a device. Partial storage aliases do not prove
 their original owner identity. These timing/record contracts belong in R05/R07;
 R08's full frame/presentation pass must retain their conditional paths. R03 can
 advance its resource/Stage graph without introducing owned-service fixtures.
+
+
+## R03 C1 render-target lifetime is exact with distinct post-COM reloads
+
+[Render-target lifetime](ANIMATION_RENDER_TARGETS.md) supplies complete 44F370/135
+and 44F400/162 owners, both cold exact with all 1/6 fields. Existing document,
+texture, slot and runtime views suffice. Natural indexed predicates, post-gate
+row capture and pointer-before-counter loop order recover the native code from
+initial complete 130/135 and 176/162 candidates. No forced ABI or comparator
+change is used. Boundary review is preserved and origin remains indeterminate.
+
+Release captures the 32-slot table but reloads its current file/texture table
+after Release before clearing. Recreation retains the selected row across
+CreateTexture and uses the post-call presentation format for bytes-per-pixel.
+Both reread live counts/tables for later iterations and ignore SDK results.
+Real-CRT examples verify file/table/global/count mutations, null/unmarked rows,
+signed counts, first/last slots, old-texture overwrite and both pixel sizes.
+Surface capture 431630/194 and baseline pipeline 451200/801 remain next; the
+scoped C1, native-product and runtime gates are still open.

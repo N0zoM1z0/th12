@@ -756,8 +756,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F180,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044F200,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044F2C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x0044F370,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x0044F400,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0044F370,unknown,AnimationRenderTargets,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0044F400,unknown,AnimationRenderTargets,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044F4B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044F560,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044FE00,unknown,MainWindow,indeterminate,unknown,th12-linked-core-origin-2026-11-25
