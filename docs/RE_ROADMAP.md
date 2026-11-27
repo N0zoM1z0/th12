@@ -235,19 +235,22 @@ commands before beginning R11 portability work.
 **R00 is complete for the first animation VM group**; see the
 [native dependency register](ANIMATION_VM_DEPENDENCIES.md) and
 [startup/storage roots](ARCHITECTURE.md#startup-and-storage-roots). The next
-package is **R01 C**: polar and generated-storage/callback owners.
+package is **R02 A**: the four VM argument/destination helpers.
+[R01 C](GENERATED_ANIMATION.md) supplies the polar/generated-storage/callback
+group with two exact polar owners and three retained frontiers.
 [R01 A](ANIMATION_VM_TIMERS.md) closed both timer helpers with exact comparisons;
 [R01 B](ANIMATION_VM_TWEEN_SETUP.md) supplies all six initializers with three
 exact owners and three retained frontiers. Revisit those three with the actual
-VM producer in R02 B. These packages supply the actual
-missing prerequisites for R02 A/B/C. There is no broad archive/input/device
+VM producer in R02 B; retain R01 C creation/update/draw frontiers for their
+actual caller/TU contexts. These packages supply the actual prerequisites
+for R02 A/B/C. There is no broad archive/input/device
 rewrite scheduled ahead of the VM.
 
 The scoped register contains the concrete target lists, native ABIs, existing
 providers, recursive binding edges, untracked caller/callback leads and assigned
 later ownership obligations. R00 completion is an analysis result: source
-dependency gates remain open for R01 C and R02 owners; R01 B exact frontiers
-remain explicit later convergence work.
+dependency gates remain open for R02 owners; R01 B/C exact frontiers remain
+explicit later convergence work.
 The older host-event-first priority remains superseded; its leads are in R05.
 
 For each active package, the handoff must name the batch/package, selected target

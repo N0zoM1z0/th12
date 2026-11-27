@@ -474,3 +474,8 @@ ConfigureAnimationSecondaryAlphaTween,0x004595C0,function
 ConfigureAnimationSecondaryColorTween,0x00459640,function
 ConfigureAnimationColorTween,0x00459830,function
 ConfigureAnimationAlphaTween,0x004599B0,function
+AnimationVmPolarPair::SetPolar,0x004594B0,function
+GeneratedAnimationPolarPair::SetPolar,0x0045DF50,function
+CreateGeneratedAnimation,0x0045D9A0,function
+GeneratedAnimationVmView::UpdateGeneratedVertices,0x0045DCD0,function
+GeneratedAnimationVmView::DrawGeneratedVertices,0x0045DF30,function

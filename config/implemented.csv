@@ -473,3 +473,8 @@ ConfigureAnimationSecondaryAlphaTween
 ConfigureAnimationSecondaryColorTween
 ConfigureAnimationColorTween
 ConfigureAnimationAlphaTween
+AnimationVmPolarPair::SetPolar
+GeneratedAnimationPolarPair::SetPolar
+CreateGeneratedAnimation
+GeneratedAnimationVmView::UpdateGeneratedVertices
+GeneratedAnimationVmView::DrawGeneratedVertices

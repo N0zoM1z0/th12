@@ -1,7 +1,10 @@
 # Animation VM dependency register
 
 R00 is complete for the first animation VM group. The next source package is
-**R01 C**, followed by R02 A/B/C below.
+**R02 A**, followed by R02 B/C below.
+[R01 C](GENERATED_ANIMATION.md) supplies the polar/generated-storage group,
+including the now tracked draw callback: two exact polar owners and three
+documented creation/update/draw frontiers.
 [R01 B](ANIMATION_VM_TWEEN_SETUP.md) supplies all six initializers: three exact
 and three documented code-generation frontiers.
 [R01 A](ANIMATION_VM_TIMERS.md) now supplies both timer owners with complete
@@ -78,14 +81,14 @@ code-generation differences. Missing entries below remain unmapped owners.
 | `00458E40` | 2 | StepAnimationFloatPairTween | [AnimationTween.cpp](../src/AnimationTween.cpp); source frontier; `step-animation-float-pair-tween` |
 | `00459100` | 2 | StepAnimationFloatScalarTween | [AnimationTween.cpp](../src/AnimationTween.cpp); exact ledger; `step-animation-float-scalar-tween` |
 | `004592B0` | 2 | ResetAnimationScalarTweenTime | [AnimationTween.cpp](../src/AnimationTween.cpp); exact ledger; `reset-animation-scalar-tween-time` |
-| `004594B0` | 4 | Compute a float pair using FSINCOS and radius | Missing; **R01 C** |
+| `004594B0` | 4 | Compute a float pair using FSINCOS and radius | [Generated animation](GENERATED_ANIMATION.md); exact ledger; **R01 C complete** |
 | `00459530` | 1 | Configure VM tween at +1E8 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); exact ledger; **R01 B complete** |
 | `004595C0` | 1 | Configure VM byte scalar tween at +270 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); exact ledger; **R01 B complete** |
 | `00459640` | 1 | Configure VM color-triple tween at +224 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); source frontier; **R01 B complete** |
 | `00459830` | 1 | Configure VM color-triple tween at +E8 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); source frontier; **R01 B complete** |
 | `004599B0` | 2 | Configure VM byte scalar tween at +134 | [AnimationVmTweenSetup.cpp](../src/AnimationVmTweenSetup.cpp); source frontier; **R01 B complete** |
 | `0045CDF0` | 2 | BuildAnimationQuadForMode | [AnimationGeometryMode.cpp](../src/AnimationGeometryMode.cpp); source frontier; `build-animation-quad-for-mode` |
-| `0045D9A0` | 1 | Replace generated storage and install update/draw callbacks | Missing; **R01 C** |
+| `0045D9A0` | 1 | Replace generated storage and install update/draw callbacks | [Generated animation](GENERATED_ANIMATION.md); source frontier; **R01 C complete** |
 | `00461720` | 5 | CreateRelatedSceneAnimationVmId | [SceneAnimationRelations.cpp](../src/SceneAnimationRelations.cpp); source frontier; `create-related-scene-animation-vm-id` |
 | `00461840` | 2 | CreateInheritedSceneAnimationVmId | [SceneAnimationRelations.cpp](../src/SceneAnimationRelations.cpp); source frontier; `create-inherited-scene-animation-vm-id` |
 | `00461C50` | 2 | ClearMissingAnimationId | [AnimationVmBindingOps.cpp](../src/AnimationVmBindingOps.cpp); exact ledger; `clear-missing-animation-id` |
@@ -118,8 +121,8 @@ The generated-storage service adds this small closure:
 | --- | --- |
 | `0045D9A0 -> 0046C941` | Real CRT free; old +478 storage is freed and cleared before the new allocation. |
 | `0045D9A0 -> 0045DF50` | Missing second physical FSINCOS pair helper; R01 C. Same code shape as `004594B0` does not merge ownership. |
-| `0045D9A0` stores `0045DCD0` at VM +488 | Missing 598-byte update callback, ECX VM, EAX zero; calls `0045DF50`; R01 C. |
-| `0045D9A0` stores `0045DF30` at VM +48C | Missing, untracked 26-byte draw callback `0045DF30..0045DF49`; ECX VM, EAX zero; R01 C must register/review this owner before source/exact acceptance. |
+| `0045D9A0` stores `0045DCD0` at VM +488 | Complete [R01 C source](GENERATED_ANIMATION.md); 604/598-byte frontier, ECX VM, EAX zero; calls `0045DF50`. |
+| `0045D9A0` stores `0045DF30` at VM +48C | Now registered/reviewed with complete [R01 C source](GENERATED_ANIMATION.md); `0045DF30..0045DF49`, 29/26-byte frontier; ECX VM, EAX zero. |
 | `0045DF30 -> 0045C800` | Existing `DrawSceneAnimationVertexFan` source frontier in `SceneAnimationVmDrawing.cpp`; VM in EAX, stack renderer/vertex pointer/count, RET12. The callback supplies current `g_RenderBatch`, VM +478 and count 33. |
 
 The creator allocates `4B0h` bytes and publishes that pointer at +478 without a
@@ -147,7 +150,7 @@ Natural C/C++ declarations and genuine callers must recover the compiler context
 | `004595C0` | EAX VM, ECX duration, DL mode; stack initial/target byte values; RET8 | Call `456ADD`; scalar tween +270, timer +280, duration/mode +294/+298. |
 | `004599B0` | EAX VM, ECX duration; stack byte mode/initial/target; RET12 | Call `4562AD`; scalar tween +134, timer +144, duration/mode +158/+15C. |
 | `004594B0` / `0045DF50` | ECX output pair; stack angle/radius; RET8 | FSINCOS writes radius*cos(angle) and radius*sin(angle). Preserve separate physical owners. |
-| `0045D9A0` | EBX VM; EAX zero; RET | Caller `456E29` supplies VM; native creator installs the storage and callbacks above. |
+| `0045D9A0` | EBX VM; EAX zero; RET | Caller `456E2B` supplies VM; native creator installs the storage and callbacks above. |
 
 Other direct providers retain the calling conventions recorded in
 `functions.csv` and their existing recipes. In particular, sprite binding is
@@ -242,7 +245,7 @@ the selected entry; it does not rule out runtime-computed callers.
 | `004610D0` | 1 | [UpdateSceneAnimationSecondary](../src/SceneAnimationUpdate.cpp); reuse/integrate in R02 C |
 | `004619E0` | 2 | [SignalAndExecuteAnimationEvent](../src/AnimationVmEvents.cpp); reuse/integrate in R02 C |
 
-The untracked wrappers and the draw callback above remain explicit inventory
+The untracked wrappers remain explicit inventory
 leads, not automatic CSV insertions or source/exact claims. Their source batches
 must record reviewed ownership before adding a unit. Reconstructing all larger
 incoming gameplay bodies is not required to implement a correctly typed VM;
@@ -284,7 +287,7 @@ already-existing `--unit` names.
 | Actual callers and context | Whole-text relative-call scan agrees with all mapped entry references and adds four decoded untracked bodies. Passed for the static direct-call scope. |
 | ABI, shared globals and callbacks | Machine contracts, private slots, constants and alias/provenance obligations recorded here and in architecture. Dynamic target provenance remains explicitly assigned to R05/R06. Passed for register creation, not an implemented dependency gate. |
 | Original startup/data roots | PE/CRT/game-entry chain, actual XI/XC table order, data/worker-vtable and registration/seed roots in architecture. Later source ownership assigned to R07/R09. Passed. |
-| Bounded executable queue | R01 A/B/C then R02 A/B/C with concrete targets and gates above. Passed; next is R01 A. |
+| Bounded executable queue | R01 A/B/C then R02 A/B/C with concrete targets and gates above. Passed at the R00 checkpoint; current source queue is at the top. |
 | Preservation and acceptance | No source/recipe/ledger changes or new exact claim. Target/tool checks, read-only attestation, private coverage audit, local link checks, lightweight CI and diff review verify this documentation batch. |
 
 This batch ran no compiler or native game comparison. Existing cache absence is

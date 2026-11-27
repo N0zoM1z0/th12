@@ -882,6 +882,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045D970,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
 0x0045D9A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0045DCD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0045DF30,unknown,GeneratedAnimation,indeterminate,unknown,th12-generated-animation-origin-2026-11-27
 0x0045DF50,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0045DFA0,unknown,SceneRendererConstruction,indeterminate,unknown,th12-scene-renderer-construction-origin-2026-11-26
 0x0045EA40,unknown,SceneRendererConstruction,indeterminate,unknown,th12-scene-renderer-destruction-origin-2026-11-26

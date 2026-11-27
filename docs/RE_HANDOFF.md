@@ -49,6 +49,16 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R01 C](GENERATED_ANIMATION.md) supplies both polar members and complete generated
+storage/creator/update/draw sources. Both polar owners are cold exact at 30 bytes
+using the native x87 pair primitive; creator/update/draw remain complete
+775/805, 604/598 and 29/26 frontiers. Full candidate decoding covers every owned
+byte and 41/3/2 candidate fields; native manifests retain 46/3/2 fields. The new
+draw callback `0045DF30..0045DF49` is tracked and boundary/origin reviewed.
+Real-CRT source examples pass replacement, RNG consumption, callback forwarding,
+UV whole-buffer shifts, alpha clearing, Z accumulation and ring closure. R01 C's
+source dependency gate passes. **R02 A is next.**
+
 [R01 B](ANIMATION_VM_TWEEN_SETUP.md) supplies the six complete tween initializers.
 Both pair owners and secondary alpha are cold exact (138/138/118 bytes); both
 color owners remain complete 216/216-byte frontiers with 50/46 differing bytes,
@@ -57,7 +67,7 @@ The source dependency gate passes. Real-CRT examples cover all six, raw pair
 payloads, byte zero-extension, control behavior and color input alias capture.
 R02 B's actual VM producer is the next discriminating context for those three
 frontiers; preserve the independent recipe and retain later R09 convergence
-questions if needed. **R01 C is next.**
+questions if needed. R01 C is now complete as described above.
 
 [R01 A](ANIMATION_VM_TIMERS.md) is complete: timer reset `00406340/52` and
 integer-offset wrapper `0043ADB0/20` have natural C++ source and complete cold
@@ -168,18 +178,19 @@ complete authored-game coverage.
 
 Follow the [reconstruction roadmap](RE_ROADMAP.md), completed
 [R00 register](ANIMATION_VM_DEPENDENCIES.md) and [R01 A](ANIMATION_VM_TIMERS.md).
-The next source package is **R01 C**: polar helpers `004594B0/30` and
-`0045DF50/30`, generated-storage creator `0045D9A0/805`, update callback
-`0045DCD0/598` and untracked draw callback `0045DF30..0045DF49/26`. Review and
-register the latter before source/exact acceptance. Preserve the two distinct
-FSINCOS owners, real malloc/free, the secondary RNG state, generated allocation
-and callback publication order. Reuse the existing RandomNext32 and
-DrawSceneAnimationVertexFan sources with their supported native interfaces.
+The next source package is **R02 A**: float argument reader `004551B0/568`,
+integer argument reader `004553F0/211`, float destination resolver `004554D0/162`
+and integer destination resolver `00455580/104`. Reuse exact random providers and
+the reviewed CRT float-conversion binding. Preserve all selector maps/tables,
+float rounding/conversion, globals, writable-operand fallback pointers and
+actual VM private ABIs. The R00 register accounts for every table/map byte.
 
-Then R02 A/B/C reconstructs argument access, the full VM and actual consumer
-integration. Retain the three R01 B frontier comparisons as explicit affected
-units when the actual VM producer becomes available; do not replay unrelated
-historical contexts. The complete register lists interfaces and reuse boundaries.
+Then R02 B implements the complete VM and supplies the actual caller context for
+R01 B's three initializer frontiers and R01 C's creation/update frontiers. R03
+supplies actual fan-provider caller/TU evidence for the generated draw callback.
+Keep independent recipes and precise R09 convergence questions where still open;
+no unrelated historical cohort replay is implied. R02 C integrates real VM
+execution with existing consumer sources and their focused drivers.
 
 The roadmap supersedes the earlier host-event-first queue. Preserve its leads
 for R05: incoming callers `00420E70`, `00422CE0`, `0040E5E0`; settings/event
@@ -190,8 +201,8 @@ task. Rendering follows R02 in R03 using the existing mesh/culling/fog/renderer
 records and genuine private ABI/TU context.
 
 Each source package must leave its dependency-gate result, exact/frontier
-results and one next package here. R00 analysis and R01 A/B source gates are
-complete; R01 C and R02 source packages remain planned. The interpreter at
+results and one next package here. R00 analysis and R01 A/B/C source gates are
+complete; R02 source packages remain planned. The interpreter at
 `00455630..004588EF` still has no maintained body.
 
 Historical source batches and failed hypotheses are in the
@@ -217,16 +228,16 @@ Only use `ghidra.py initialize` to recover a missing project without rewriting
 ledgers. `import`/inventory export are bootstrap operations for unreviewed
 inventories, not ordinary resume or cache recovery steps.
 
-Focused read-only entry points for R01 C:
+Focused read-only entry points for R02 A:
 
 ```bash
-scripts/repo-python scripts/ghidra.py query .analysis/r01-generated-review.txt review 0x004594B0 0x0045DF50 0x0045D9A0 0x0045DCD0
-scripts/repo-python scripts/ghidra.py query .analysis/r01-generated-draw.txt review_span 0x0045DF30 0x0045DF49
+scripts/repo-python scripts/ghidra.py query .analysis/r02-argument-review.txt review 0x004551B0 0x004553F0 0x004554D0 0x00455580
+scripts/repo-python scripts/ghidra.py query .analysis/r02-argument-callers.txt callers 0x004551B0 0x004553F0 0x004554D0 0x00455580
 scripts/repo-python scripts/ghidra.py query .analysis/r00-vm-callees.txt callees 0x00455630 0x004551B0
 ```
 
 The analyzer caller query omits the four raw-decoded VM callers documented in
-R00. Selected R01 A/B replay commands are in their topics. No R01 C
+R00. Selected R01 A/B/C replay commands are in their topics. No R02 A
 recipe exists yet. If a reused provider's actual inputs
 change, select its existing `set-stage-timer` or `add-stage-timer-offset` recipe
 for a cold build and full comparison; the latter remains a frontier.

@@ -1888,3 +1888,29 @@ vector construction did not restore native capture scheduling. R02 B's actual
 VM context is the next discriminating producer for these three frontiers; retain
 the independent context and carry unresolved questions to R09 if necessary.
 R01 B's source dependency gate passes; R01 C is next.
+
+## R01 C generated storage and the native x87 primitive
+
+[Generated animation](GENERATED_ANIMATION.md) now has complete creator/update/
+draw source and two distinct polar members. The formerly untracked draw owner
+`0045DF30..0045DF49` is reviewed and registered without changing the analyzer.
+Its callback publication is the sole mapped incoming entry reference and both
+neighbors are separated by INT3 padding. Origin remains indeterminate.
+
+The native polar receiver save/reload suggested inline assembly. One bounded
+MSVC i386 hardware-primitive experiment reproduced all 30 bytes; retained x87
+source naturally gets compiler-generated receiver storage and RET8. Both selected
+polar owners are cold exact, with complete primary PE/MAP/PDB ownership and no
+external fields. This is supported native FSINCOS behavior, not raw target-byte
+storage, fake ABI parameters or a claim about original class names. Earlier
+C++ cos/sin candidates were 34 bytes with two CRT calls. Other historical polar
+frontiers remain unchanged until their own packages select a replay.
+
+Creation consumes 65 secondary RNG draws, preserves allocation/publication order
+and initializes 31 ring points. Update wraps negative UV by shifting all 33
+vertices, uses the same drift for U/V, accumulates ring Z and closes the fan with
+a complete vertex copy. The real-CRT test covers these behaviors and replacement;
+only the fan draw service is a fixture for callback forwarding. Creator/update/
+draw remain full 775/805, 604/598 and 29/26 frontiers. Their next discriminating
+contexts are the actual VM in R02 B and fan-provider callers/TU in R03, followed
+by R09 convergence where still unresolved. R02 A is the next source package.
