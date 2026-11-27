@@ -49,13 +49,22 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[R03 A1 chain execution](CHAIN_EXECUTION.md) now has both complete maintained
+owners and passing real-CRT callback/lock/removal protocols. Draw is cold exact
+at 284 bytes with all 24 fields, six table cells and fixed local destinations.
+Update is a complete 312/352 frontier with 27 fields; stack manager/RET4 differs
+from native EBX/RET and requires the later actual frame callers. The old borrowed
+probe remains unchanged. **R03 A2 renderer state/buffer/lifecycle integration
+is next**, using actual chains and R02 interpretation. No product/runtime gate
+is closed.
+
 [R03's entry register](RENDERER_DEPENDENCIES.md) reviews the lower reset/flush/
 append owners and actual constructor/frame consumers. Reset's complete 56-byte
 frontier remains 23 differing bytes; one grouped-assignment experiment produced
 identical code and was reverted. Actual frame callbacks and post-frame/recovery
-helpers expose missing maintained owners. **R03 A1 is next: the two chain
-executors at 004624C0/352 and 00462620/284.** Existing borrowed probe definitions
-are not maintained TH12 source owners and must remain independent. Then integrate
+helpers expose missing maintained owners. The two chain
+executors are now maintained as described above. Borrowed probe definitions stay
+independent. Next integrate
 renderer lifecycle/callbacks with actual R02 execution; defer full presentation
 callbacks until their drawing/Stage/recovery providers are present.
 
@@ -227,7 +236,7 @@ Do not reopen bootstrap inventory export or treat the completed review bar as
 complete authored-game coverage.
 
 Follow the [reconstruction roadmap](RE_ROADMAP.md). The active package is
-**R03 A1: chain execution for renderer state/buffer submission**, followed by
+**R03 A2: renderer state/buffer/lifecycle integration**, followed by
 actual renderer integration, drawing families and
 background Stage resources/script/update/culling/layer publication. Start with
 [renderer construction](SCENE_RENDERER_CONSTRUCTION.md),

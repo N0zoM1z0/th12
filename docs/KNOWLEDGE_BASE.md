@@ -2065,3 +2065,20 @@ shared lock fields are R03 A1, ahead of renderer integration. Presentation helpe
 also reach unmapped device/conditional scene recovery leads, so full presentation
 moves after the relevant drawing/Stage/recovery providers instead of gaining
 new service stubs. Existing exact producer inputs remain independent.
+
+
+## R03 A1 promotes actual chain execution and closes draw codegen
+
+[Chain execution](CHAIN_EXECUTION.md) now has maintained owners using the real
+remover and shared MainRuntime flag/critical-section/depth fields. The independent
+borrowed probe is unchanged. Complete draw dispatch is cold exact at 284 bytes,
+with all 24 fields, six switch cells and fixed local targets. Update remains a
+complete 312/352 frontier with 27 fields; its current stack manager/RET4 differs
+from native EBX/RET. Actual later frame callers provide the relevant ABI context.
+
+Real-CRT/Win32 examples pass all callback outcomes, negative/default codes,
+retry after flag changes, restart, paused/auxiliary paths, captured traversal and
+manager identities, and live locking flags. Main callbacks run outside the lock;
+auxiliary callbacks can clear the live flag while depth remains one, preserving
+the native missing exit release. R03 A1's source gate passes. Renderer state/
+buffer/lifecycle integration with these chains and R02 VM owners is next.

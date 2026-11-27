@@ -29,6 +29,7 @@ runtime validation, and diagnostic anchor executables are never run.
 
 - [Shared core recovered from the TH11 reference](BORROWED_CORE.md)
 - [Shared VC9 linked owners](LINKED_SHARED_CORE.md)
+- [Chain execution and callback control flow — R03 A1](CHAIN_EXECUTION.md)
 - [Shared archive and replay codecs](ARCHIVE_CODECS.md)
 - [Pbg session opening and directory construction](PBG_DIRECTORY.md)
 - [Pbg sessions and disk opening](PBG_SUPPORT.md)
@@ -77,7 +78,8 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Animation document lifecycle](ANIMATION_LIFECYCLE.md)
 - [Animation transparent-pixel processing](ANIMATION_PIXELS.md)
 - [File-loaded and uploaded animation textures](ANIMATION_TEXTURE_LOADING.md)
-- [Animation VM execution — R02 B in progress](ANIMATION_VM_EXECUTION.md)
+- [Animation VM execution — R02 B source gate](ANIMATION_VM_EXECUTION.md)
+- [Actual VM consumer integration — R02 C](ANIMATION_CONSUMERS.md)
 - [Animation VM arguments and destinations — R02 A](ANIMATION_VM_ARGUMENTS.md)
 - [Generated animation storage and polar owners — R01 C](GENERATED_ANIMATION.md)
 - [Animation VM tween initialization — R01 B](ANIMATION_VM_TWEEN_SETUP.md)
@@ -91,6 +93,7 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Rendering and geometry
 
 - [Camera, device setup and batch submission](RENDER_DEVICE.md)
+- [Rendering dependency order and missing frame/recovery owners — R03](RENDERER_DEPENDENCIES.md)
 - [Scene renderer construction, destruction and registered chains](SCENE_RENDERER_CONSTRUCTION.md)
 - [Registered renderer draw callbacks and camera/state transitions](SCENE_RENDERER_CALLBACKS.md)
 - [Renderer world-quad buffer upload and release](SCENE_RENDERER_WORLD_BUFFER.md)

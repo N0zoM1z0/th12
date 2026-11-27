@@ -71,11 +71,12 @@ list must not stop at its EXTERNAL line and silently omit later native targets.
 All three frame callback extents have complete read-only review; no stub or
 source mapping is added by this register.
 
-The header declares `ChainManagerView::ExecuteUpdateChain` and
-`ExecuteDrawChain`, but their only current definitions are in the borrowed
-`probes/chain-dispatch-context.cpp`. Those definitions constrain other diagnostic
-producers; they are not accepted TH12 maintained owners. Leave that independent
-probe unchanged when adding target-reviewed source.
+At this entry checkpoint the header declared both executors while definitions
+existed only in the borrowed `probes/chain-dispatch-context.cpp`. R03 A1 now adds
+[target-reviewed maintained owners](CHAIN_EXECUTION.md): draw is cold exact at
+284 bytes with all 24 fields; update remains a complete 312/352-byte frontier.
+Actual callback/lock/removal examples pass and A1's source gate is closed.
+The independent borrowed probe and accepted producer inputs remain unchanged.
 
 | Chain executor | Complete native extent | Private table | Required lower service |
 | --- | --- | --- | --- |
