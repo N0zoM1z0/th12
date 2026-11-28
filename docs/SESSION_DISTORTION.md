@@ -85,8 +85,8 @@ The next direct dispatcher owner40E060/1400 creates/publishes the gate's start
 animations and writes formatted centered text through460800/225. That concrete
 missing text chain must precede start source:
 
-1. Existing TextSurface/resources feed missing pixel helpers44DC20/165 and
-   44D8B0/872.
+1. Existing TextSurface/resources feed the now supplied [pixel helpers](TEXT_SURFACE_PIXELS.md)
+   44DC20/165 and44D8B0/872, with complete nonexact cold frontiers.
 2. Missing outlined/solid GDI-to-texture owners44E660/631 and44E8E0/392 consume
    those helpers and actual D3DX/COM/Win32 providers.
 3. Sprite rectangle adapter4606B0/172 consumes both, then the variadic centered

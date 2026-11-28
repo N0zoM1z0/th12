@@ -665,3 +665,5 @@ EmitSecondaryDrops
 RequestSecondaryActorsByScriptCleanup
 AddSessionRawScore
 EndSessionDistortion
+InvertTextSurfaceAlpha
+FillTextSurfaceTransparentColors

@@ -216,9 +216,14 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    saves/counter scheduling and sound ECX-versus-EDX remain frontiers. Actual
    ANM/host/score/record/sound examples pass active/inactive/success/failure/
    replay/callback order and captured gate/live success cases in both locks.
-   Next actual start40E060/1400 requires the six-owner text chain first:
-   pixel helpers44DC20/165 and44D8B0/872 ->GDI/texture44E660/631 and44E8E0/392
-   ->sprite adapter4606B0/172 ->centered formatter460800/225 ->complete start.
+   Actual start40E060/1400 requires the text chain first. Pixel helpers44DC20/
+   165 and44D8B0/872 now have complete source: cold149/165 (3 relocations,147
+   differing/missing positions) and863/872 (12 fields versus11 native,830
+   differences). Neither is exact. Actual-CRT pixel/format/neighbor/row examples
+   pass;16-bit fill halves means while32-bit does not, and bottom uses full
+   surface height. See [pixel contracts](TEXT_SURFACE_PIXELS.md).
+   Next GDI/texture44E660/631 and44E8E0/392 ->sprite adapter4606B0/172
+   ->centered formatter460800/225 ->complete start40E060/1400.
    Reuse existing TextSurface/resources and actual Win32/D3DX/COM providers;
    no null sprite or fake text service closes start. See
    [session/distortion contracts](SESSION_DISTORTION.md), then reference-angle

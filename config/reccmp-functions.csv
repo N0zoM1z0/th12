@@ -666,3 +666,5 @@ EmitSecondaryDrops,0x00412100,function
 RequestSecondaryActorsByScriptCleanup,0x00414DC0,function
 AddSessionRawScore,0x0040E730,function
 EndSessionDistortion,0x0040E5E0,function
+InvertTextSurfaceAlpha,0x0044DC20,function
+FillTextSurfaceTransparentColors,0x0044D8B0,function

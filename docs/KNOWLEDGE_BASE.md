@@ -4069,3 +4069,28 @@ Start40E060/1400 needs centered text460800/225 ->sprite adapter4606B0/172
 and44D8B0/872. Reconstruct those six in producer order using existing TextSurface
 and actual Win32/D3DX/COM, then complete start, reference-angle consumer/factory
 and the full dispatcher. Pending private text hypotheses support that next batch.
+
+
+## Text pixel producers before centered start text
+
+[Both actual pixel helpers](TEXT_SURFACE_PIXELS.md) now have complete source.
+Alpha44DC20/165 inverts32-bit alpha bytes, toggles16-bit alpha nibbles, or toggles
+A1 alpha then clears the whole transparent word. Two A1 inversions lose RGB.
+Unsupported formats return false; recognized empty work returns true. Fill
+44D8B0/872 always returns true and processes only A8/A4. Cardinal neighbors
+contribute if any alpha is nonzero; transparent targets preserve zero alpha.
+32-bit writes unsigned integer means;16-bit additionally halves them. Updated
+transparent RGB never propagates as opaque input. Destination pointer progression
+is contiguous width, while vertical neighbors use pitch; bottom checks the full
+surface height, so one requested row still reads its next unprocessed row.
+
+Cold complete normal-COFF149/native165 and863/native872 bind every3/12 actual
+relocation to canonical TextSurface versus3/11 native fields; full147/830
+differing/missing positions include16/9 missing bytes. Neither is exact. Native
+A1 expanded RMW, loop/save and field reload/caching remain codegen questions for
+the actual GDI caller context, not permission for inert padding. Guarded real-CRT
+pixel/format/neighbor/row examples pass with no owned substitutions. Boundaries,
+GDI references, origin and raw exterior-interior candidates were reviewed.
+Next outlined/solid GDI-to-texture44E660/631 and44E8E0/392 using these leaves and
+existing TextSurface/Win32/D3DX/COM, then4606B0/172 ->460800/225 ->40E060/1400.
+Completed pixel outputs are disposable; pending consumer hypotheses remain.

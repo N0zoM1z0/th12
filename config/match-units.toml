@@ -18254,3 +18254,45 @@ symbol = "?AddRawScore@SessionScoreView@@QAEXH@Z"
 target_address = 0x0040E730
 size = 41
 linkages = []
+
+[units.invert-text-surface-alpha]
+frontier = true
+artifact_kind = "coff"
+source = "src/TextSurfacePixels.cpp"
+inputs = ["src/TextSurfacePixels.hpp", "src/TextSurface.hpp"]
+object = "build/match/TextSurfacePixels.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["InvertTextSurfaceAlpha"]
+symbol = "?InvertTextSurfaceAlpha@@YG_NH@Z"
+target_address = 0x0044DC20
+size = 165
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 7, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 21, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+]
+
+[units.fill-text-surface-transparent-colors]
+frontier = true
+artifact_kind = "coff"
+source = "src/TextSurfacePixels.cpp"
+inputs = ["src/TextSurfacePixels.hpp", "src/TextSurface.hpp"]
+object = "build/match/TextSurfacePixels.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["FillTextSurfaceTransparentColors"]
+symbol = "?FillTextSurfaceTransparentColors@@YG_NI@Z"
+target_address = 0x0044D8B0
+size = 872
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 37, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 57, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 205, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 268, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 441, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 494, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 521, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 637, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 698, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+  { offset = 816, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004B0D48 },
+]
