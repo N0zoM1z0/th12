@@ -681,3 +681,4 @@ EmitSessionActorRecords
 ExecuteSecondaryActorInstruction
 QueueAsciiText
 FormatAsciiText
+ClassifyRotatedSecondaryContact

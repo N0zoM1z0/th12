@@ -314,7 +314,15 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    discarded draft; natural strcpy reproduces the full queue. Real-CRT raw bits,
   320-slot/255-byte boundary, varargs, empty and live count/options/full-capacity
    ordering examples pass. See [ASCII queue](ASCII_TEXT_QUEUE.md).
-   **Next:437A80/637 rotated contact provider, then those eight callbacks.** Reuse actual emission/ANM/
+   Completed source437A80/637 rotated contact: cold primary623/637, all7
+   fields uniquely bound, full491 differences including14 missing bytes. Natural
+   float overloads recover native trig rounding and EAX/RET12;14h/34h locals and
+   floating spill/branch order remain frontiers. Actual transition/ANM/CRT
+   examples pass equality, rotations, NaNs, signed/inner-only gates and both
+   locks. Unlike the circle, rectangle returns1 only when calling the real
+   transition. See [rotated contact](ROTATED_CONTACT.md).
+   **Next:the eight actual state callbacks above, starting with their complete
+   ECX state/return/callee contracts.** Reuse actual emission/ANM/
    damage/graze/laser families. No fake callback/vtable or null lower service
    closes the gate. Then revisit private ABI/frontiers
    in genuine callers and execute the real constructor/script/controller cycle.

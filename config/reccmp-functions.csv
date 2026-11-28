@@ -682,3 +682,4 @@ EmitSessionActorRecords,0x0040B5E0,function
 ExecuteSecondaryActorInstruction,0x004154D0,function
 QueueAsciiText,0x004014F0,function
 FormatAsciiText,0x004015C0,function
+ClassifyRotatedSecondaryContact,0x00437A80,function

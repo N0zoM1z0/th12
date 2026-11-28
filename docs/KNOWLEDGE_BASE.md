@@ -4359,3 +4359,31 @@ control scans are empty; apparent pointer windows4A9795..4A9855 are inside
 24-byte numerical triples, not code pointers. The actual callback41B5F0 and
 Ascii scene startup/draw/runtime remain open. Next supply437A80 rotated contact,
 then the eight state callbacks. See [ASCII contracts](ASCII_TEXT_QUEUE.md).
+
+## Complete rotated contact dependency437A80
+
+The637-byte rotated classifier uses actual reference extents9E4/9E8, not the
+circle's config radius. Rotate float XY differences by negative angle, float-
+round sine/cosine, use16-times extents for near margins and unscaled extents
+for inner contact. Only ordered strict rejection returns0/2, preserving edge
+and unordered paths. Host+6D30, states2/4/3, flags2 and positive signed grace
+block only inner contact. It returns1 only when invoking the real transition;
+the circle's positive-grace return1 rule must not be copied here.
+
+Initial normal609/637 and double-intrinsic linked604/637 (all7 fields,569 full
+differences) are discarded. Native repeated float result stores are explained
+by the pinned math header's natural float overload/helper return boundaries.
+Using those overloads plus a negative-angle local gives retained cold623/637,
+all seven uniquely bound fields and491 full differing/missing positions,
+including14 missing bytes. EAX position/RET12 is recovered;14h versus native34h
+locals and spill/branch layout remain open for actual41B4D0 caller/type context.
+No forced register, volatile spill, padding or target edit grants exact credit.
+
+The existing actual-provider contact driver now also passes rectangle/rotation/
+edge/negative-width/extent/NaN cases, inner-only gates, positive/zero/negative
+signed grace and actual transition/ANM/sound effects in both lock modes. It
+links the real CRT math and all owned transition providers; no fixture callback
+or virtual service closes the actual hook. Fresh whole-text/file raw interior
+scans are empty; boundaries/origin remain reviewed/indeterminate. Continue the
+eight state table callbacks after the completed ASCII and rotated-contact
+prerequisites. See [rotated contact](ROTATED_CONTACT.md).

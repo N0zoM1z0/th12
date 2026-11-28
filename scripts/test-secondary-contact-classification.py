@@ -63,6 +63,7 @@ def main() -> None:
         'src/AnimationBillboardQuad.cpp',
         'src/SecondaryContact.cpp',
         'src/SecondaryContactClassification.cpp',
+        'src/SecondaryRotatedContact.cpp',
         'src/SceneAnimationFactory.cpp',
         'src/SoundEffectEnqueue.cpp',
         'tests/stage-execution-sdk.cpp',

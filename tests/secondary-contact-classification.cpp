@@ -10,6 +10,7 @@
 #include "Random.hpp"
 #include <assert.h>
 #include <limits.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -145,9 +146,85 @@ void ActualTransition()
         assert(file.unknown130==33 && registry->executedScripts==34);
     }
 }
+void RotatedExtents(float x,float y)
+{
+    float *values=reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(owner)+0x9e4);
+    values[0]=x;values[1]=y;
+}
+void ObserveRotated(const CameraVector &position,float angle,float width,float length,int expected)
+{
+    unsigned char ownerCopy[sizeof(*owner)];memcpy(ownerCopy,owner,sizeof(ownerCopy));
+    CameraVector input=position;
+    assert(ClassifyRotatedSecondaryContact(&position,angle,width,length)==expected);
+    assert(!memcmp(ownerCopy,owner,sizeof(ownerCopy)) && !memcmp(&input,&position,sizeof(input)));
+    assert(!file.unknown130 && !registry->executedScripts && !registry->first);
+    assert(g_SoundManagerQueue.effects.ids[0]==-1 && !g_MainRuntime.criticalDepth[9]);
+}
+void RotatedGeometry()
+{
+    const struct { float x,y; int expected; } cases[]={
+        {0,0,0},{-1,0,0},{11,0,0},{5,-3,0},{5,3,0},
+        {-1.125f,0,2},{11.125f,0,2},{5,-3.125f,2},{5,3.125f,2},
+        {-16,0,2},{26,0,2},{5,-18,2},{5,18,2},
+        {-16.125f,0,0},{26.125f,0,0},{5,-18.125f,0},{5,18.125f,0},
+    };
+    CameraVector p={0,0,-999};
+    for(unsigned int i=0;i<sizeof(cases)/sizeof(cases[0]);++i)
+    {
+        Reset();RotatedExtents(1,1);owner->position.x=cases[i].x;owner->position.y=cases[i].y;
+        ObserveRotated(p,0,4,10,cases[i].expected);
+    }
+    Reset();RotatedExtents(1,1);owner->position.y=5;
+    ObserveRotated(p,1.5707963705062866f,4,10,0);
+    Reset();RotatedExtents(1,1);owner->position.x=5;
+    ObserveRotated(p,1.5707963705062866f,4,10,2);
+    Reset();RotatedExtents(1,1);owner->position.y=-5;
+    ObserveRotated(p,-1.5707963705062866f,4,10,0);
+    Reset();RotatedExtents(1,1);owner->position.x=owner->position.y=3.535534f;
+    ObserveRotated(p,0.7853981852531433f,4,10,0);
+    Reset();RotatedExtents(1,1);owner->position.x=5;
+    ObserveRotated(p,0,-2.25f,10,2);ObserveRotated(p,0,2.25f,10,0);
+    Reset();RotatedExtents(-1,1);ObserveRotated(p,0,4,10,0);
+    Reset();RotatedExtents(0,0);owner->position.x=10;ObserveRotated(p,0,4,10,0);
+    owner->position.x=10.125f;ObserveRotated(p,0,4,10,0);
+}
+void RotatedGatesAndTransition()
+{
+    CameraVector p={0,0,0};
+    const int blocked[]={2,4,3};
+    for(unsigned int i=0;i<sizeof(blocked)/sizeof(blocked[0]);++i)
+    {
+        Reset();RotatedExtents(1,1);owner->state=blocked[i];owner->graceTime.current=0;
+        ObserveRotated(p,0,4,10,0);
+        owner->position.x=12;ObserveRotated(p,0,4,10,2);
+    }
+    Reset();RotatedExtents(1,1);owner->flags=2;owner->graceTime.current=0;ObserveRotated(p,0,4,10,0);
+    Reset();RotatedExtents(1,1);host->animations=&retention;owner->graceTime.current=0;
+    ObserveRotated(p,0,4,10,0);owner->position.x=12;ObserveRotated(p,0,4,10,2);
+    Reset();RotatedExtents(1,1);owner->graceTime.current=INT_MAX;ObserveRotated(p,0,4,10,0);
+    float nan=FloatBits(0x7fc12345);
+    Reset();RotatedExtents(1,1);ObserveRotated(p,nan,4,10,0);
+    Reset();RotatedExtents(nan,nan);ObserveRotated(p,0,nan,nan,0);
+    const int frames[]={0,-1,INT_MIN};
+    for(int unordered=0;unordered<2;++unordered)
+    for(unsigned int i=0;i<sizeof(frames)/sizeof(frames[0]);++i)
+    {
+        Reset();RotatedExtents(1,1);owner->graceTime.current=frames[i];
+        gate.flags=1;gate.elapsedFrames=59;selection->selectionGate=1;
+        p.x=unordered?nan:0;
+        assert(ClassifyRotatedSecondaryContact(&p,0,4,10)==1);
+        assert(owner->state==4 && owner->contactTime.previous==-1 && !owner->contactTime.current);
+        assert(owner->graceTime.current==6 && owner->graceTime.previous==5);
+        assert(file.unknown130==33 && !embeddedFile.unknown130 && registry->executedScripts==34);
+        assert(gate.flags==0x21 && g_SoundManagerQueue.effects.ids[0]==2);
+        assert(!g_MainRuntime.criticalDepth[9]);
+        assert(ClassifyRotatedSecondaryContact(&p,0,4,10)==0);
+    }
+}
 }
 int main()
 {
+    _set_abort_behavior(0,_CALL_REPORTFAULT);
     // Prepared physical inputs; the transition, ANM, lookup, interpreter, timer
     // and sound owners all execute. No callback or owned provider is replaced.
     registry=static_cast<SceneVmRegistryView *>(calloc(1,sizeof(*registry)));
@@ -166,6 +243,7 @@ int main()
     for(int locking=0;locking<2;++locking)
     {
         g_MainRuntime.flags=locking?0x8000:0;Boundaries();Unordered();Gates();ActualTransition();
+        RotatedGeometry();RotatedGatesAndTransition();
     }
     assert(!g_PrimaryRandomState.calls && !g_TextRandomState.calls);
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);

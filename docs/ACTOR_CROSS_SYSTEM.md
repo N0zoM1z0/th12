@@ -698,3 +698,23 @@ dispatcher; follow its [service queue](ACTOR_INSTRUCTIONS.md) before executing
 the recursive state/creator/ending/controller cycle.
 Keep native frontiers, source gates, original runtime and whole-product closure
 separate.
+
+
+## Rotated contact prerequisite for the actor hook
+
+The distinct437A80/637 owner now has complete source in
+`SecondaryRotatedContact.cpp`, using negative-angle float trig results,16-times
+reference extent near margins and unscaled inner margins. All outside/near
+rejections are ordered; NaNs proceed to the state gates. Rectangle returns1
+only after calling the real transition for nonpositive grace, whereas the
+circle returns1 even when positive grace skips that call. Shared host/state/
+flag gates affect only inner contact, preserving near result2.
+
+Cold full primary623/native637 retains491 differing/missing positions, including
+14 missing bytes; all seven fields bind actual CRT math/constants/owners and
+transition. EAX position/RET12 and repeated trig return roundings are recovered,
+while frame14h/34h and spill/branch layouts remain nonexact. Expanded actual-
+provider source examples pass both locks, rotated/edge/unordered/signed cases
+and real ANM/transition side effects. No callback or virtual fixture replaces
+an owned provider. See [full rotated contact contracts](ROTATED_CONTACT.md)
+and continue the actual41B4D0 hook after the rest of the callback prerequisites.
