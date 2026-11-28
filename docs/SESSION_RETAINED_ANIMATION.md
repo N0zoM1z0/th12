@@ -212,7 +212,9 @@ The three strict comparisons intentionally reject the retained frontiers.
 ## Actual slot+1C dependency order
 
 The actual family vtables 4A0654/4A0704/4A06AC resolve slot+1C to
-**42A1F0/1537,42B750/1594,42DF00/1240**, respectively. Do not substitute the
+**42A1F0/1537,42B750/1594,42DF00/1240**, respectively. These three complete
+nominal area bodies now have source and full cold comparison frontiers in
+[area contracts](LASER_AREA.md); none is exact. Do not substitute the
 adjacent 278-byte owners 42AA60/42C080/42E5B0; they are different slots.
 4286F0 writes manager+470/+474/+478, invokes these actual slot+1C owners and
 sums their EAX results. Its complete source and runtime gate remain open.

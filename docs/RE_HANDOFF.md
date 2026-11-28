@@ -149,12 +149,22 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    The nominal LaserLineInf::Transition now owns the complete line body; its
    physical-view adapter has no native mapping. All three affected cold owners
    were compared completely and actual-provider source examples pass.
-   Next supply all three area owners in source dependency order
-   ->4286F0/95, using actual item/ANM providers. Full native sample endpoint/
-   bitmask/return review remains needed. Other line virtual bodies and descriptor
+   All three nominal area owners now have complete source in LaserArea.cpp/
+   LaserCurveArea.cpp:
+   cold1606/native1537 (40/42 fields),1632/native1594 (50/49),1160/native1240
+   (43/43), with full1489/1445/1116 differing/missing positions; none is exact.
+   All branches, endpoint/flags/NaN/return contracts, full child settings and
+   publication-before-virtual-initialization order are retained in
+   [area contracts](LASER_AREA.md). Actual-provider real-CRT curve examples pass
+   both locks, first-hole/record-copy/flags2/unordered paths using physical direct
+   inputs; no family constructor/vtable fixture closes native split execution.
+   Next supply4286F0/95, then remaining factory/session dependencies. Other line virtual bodies and descriptor
    data must close before live split construction; no fixture vtable or inherited
    default closes a concrete override. Family constructors428560/73 and4285B0/62
-   remain pending for the later428450 factory.
+   are now cold complete exact, all6/5 fields, with bound exact base123/VM107.
+   Infinite writes extension+2C=8 before VM construction; preserve its untouched
+   +65C and curve+F9C/+FA0. Next use all three genuine constructors for428450/208;
+   see [construction contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4
    linked fields) and newly inventoried sprite callback428AC0/59 (both DIR32+4).
    Preserving binding does not Reset; capture one script pointer for start/PC.

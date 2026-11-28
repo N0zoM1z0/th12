@@ -5,9 +5,9 @@ struct LaserLineInitialDataView
 {
     CameraVector position;
     float angle;
-    unsigned int unknown010;
+    float value010;
     float length;
-    unsigned int unknown018;
+    float value018;
     float value01c, speed;
     short descriptor, variant;
     float offsetDistance;

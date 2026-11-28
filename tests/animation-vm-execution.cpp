@@ -25,6 +25,7 @@
 #include "SoundEffectEnqueue.hpp"
 #include "SceneAnimationPreservingBinding.hpp"
 #include "LaserAnimationDescriptors.hpp"
+#include "LaserDataConstruction.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <math.h>
@@ -754,6 +755,96 @@ void InitializeTransitionList(SessionObjectTransitionView *objects, TransitionTe
         objects[family].length = 33;
     }
 }
+int ApplyCurveArea(SessionObjectTransitionView &object, const CameraVector &center,
+    float radius, unsigned int flags, int respectProtection)
+{
+    // Passive physical inputs, direct qualified owned body, no vtable or native
+    // constructor fixture. This does not execute native-family construction.
+    return reinterpret_cast<LaserCurveInf *>(&object)->LaserCurveInf::ApplyArea(
+        &center, radius, flags, respectProtection);
+}
+void ResetCurveInput(SessionObjectTransitionView &object, SessionTransitionNodeView *nodes)
+{
+    memset(&object, 0, sizeof(object));
+    object.nodes = nodes; object.nodeCount = 7; object.transitionState = 7;
+    object.nodeScript = -1;
+    for (int i = 0; i < 7; ++i)
+    {
+        memset(&nodes[i], i + 1, sizeof(nodes[i]));
+        nodes[i].position.x = static_cast<float>(i * 16);
+        nodes[i].position.y = 100;
+        nodes[i].position.z = static_cast<float>(40 + i);
+    }
+}
+void CurveAreaExamples(SceneAnimationFileView &file, SecondaryItemPoolView &pool,
+    SceneVmRegistryView &registry)
+{
+    SessionObjectTransitionView object;
+    SessionTransitionNodeView nodes[7], original[7];
+    CameraVector center = {0, 100, 0};
+    unsigned int effects = file.unknown130, items = pool.ringIssues;
+    ResetCurveInput(object, nodes); object.protection = 1;
+    assert(ApplyCurveArea(object, center, 1000, 2, 1) == 0);
+    assert(object.nodeCount == 7 && object.transitionState == 7);
+    center.x = 1000;
+    assert(ApplyCurveArea(object, center, 0, 2, 0) == 0);
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+
+    center.x = 0;
+    assert(ApplyCurveArea(object, center, 1000, 2, 0) == 7);
+    assert(reinterpret_cast<unsigned char *>(&object)[0x7c] == 1);
+    assert(object.nodeCount == 7 && object.transitionState == 7);
+    effects += 3; items += 3;
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+    SceneAnimationVmView *last = registry.firstTail->vm;
+    assert(last->scriptId == 2 && last->offset.z == 46 && last->layer == 23);
+
+    ResetCurveInput(object, nodes); memcpy(original, nodes, sizeof(nodes));
+    center.x = 8;
+    assert(ApplyCurveArea(object, center, 8, 0, 0) == 2);
+    assert(object.nodeCount == 5 && object.transitionState == 7);
+    assert(!memcmp(nodes, original + 2, 5 * sizeof(*nodes)));
+    assert(!reinterpret_cast<unsigned char *>(&object)[0x7c]);
+    ++effects;
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+
+    ResetCurveInput(object, nodes); memcpy(original, nodes, sizeof(nodes));
+    center.x = 40;
+    assert(ApplyCurveArea(object, center, 8, 2, 0) == 2);
+    assert(object.nodeCount == 3 && !memcmp(nodes, original + 4, 3 * sizeof(*nodes)));
+    effects += 2; items += 2;
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+
+    ResetCurveInput(object, nodes); memcpy(original, nodes, sizeof(nodes));
+    center.x = 88;
+    assert(ApplyCurveArea(object, center, 8, 0, 0) == 2);
+    assert(object.nodeCount == 5 && !memcmp(nodes, original, 5 * sizeof(*nodes)));
+    ++effects;
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+
+    ResetCurveInput(object, nodes);
+    for (int i = 0; i < 7; ++i) nodes[i].position.x = (i == 1 || i == 4) ? 100.0f : 0.0f;
+    memcpy(original, nodes, sizeof(nodes)); center.x = 100;
+    assert(ApplyCurveArea(object, center, 0, 0, 0) == 2);
+    assert(object.nodeCount == 5 && !memcmp(nodes, original + 2, 5 * sizeof(*nodes)));
+    assert(nodes[2].position.x == 100); // A later selected island is retained.
+    ++effects;
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+
+    ResetCurveInput(object, nodes); object.nodeCount = 1;
+    nodes[0].position.x = center.x = 500;
+    assert(ApplyCurveArea(object, center, 0, 2, 0) == 1);
+    ++effects;
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+
+    ResetCurveInput(object, nodes); center.x = 0;
+    unsigned int nanBits = 0x7fc00000; float nanRadius;
+    memcpy(&nanRadius, &nanBits, sizeof(nanRadius));
+    assert(ApplyCurveArea(object, center, nanRadius, 2, 0) == 7);
+    effects += 3; items += 3;
+    assert(file.unknown130 == effects && pool.ringIssues == items);
+    assert(!g_MainRuntime.criticalDepth[9]);
+}
 void SessionObjectTransitions()
 {
     TransitionTestOwner owner; memset(&owner, 0, sizeof(owner)); g_SessionOwner44f4 = &owner;
@@ -834,6 +925,7 @@ void SessionObjectTransitions()
         owner.first = NULL;
         assert(ResetAndTransitionSessionObjects() == 0 && TransitionSessionObjects(1, 0) == 1);
         assert(file.unknown130 == 18 && pool->ringIssues == 12 && !g_MainRuntime.criticalDepth[9]);
+        CurveAreaExamples(file, *pool, *registry);
         free(g_RenderBatch); g_RenderBatch = NULL;
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]); g_MainRuntime.flags = 0;

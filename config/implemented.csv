@@ -648,3 +648,8 @@ LaserDataInf::Slot50
 SelectLaserLineSprite
 BindSceneAnimationScriptPreservingVm
 LaserLineInf::Slot04
+LaserLineInf::ApplyArea
+LaserInfiniteInf::ApplyArea
+LaserCurveInf::ApplyArea
+LaserInfiniteInf::LaserInfiniteInf
+LaserCurveInf::LaserCurveInf

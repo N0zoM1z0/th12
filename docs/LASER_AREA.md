@@ -1,0 +1,170 @@
+# Laser area owners before dispatcher list services
+
+The actual slot+1C bodies are line42A1F0/1537, infinite42B750/1594 and
+curve42DF00/1240. All three are integer thiscall owners with center pointer,
+float radius, unsigned flags and integer respect-protection inputs, EAX result
+and RET16. The result is the initial selected sample/node count, including
+selected entries that produce no item or effect. Ghidra's void result is wrong.
+The slot+24 278-byte neighbors implement different operations.
+
+`LaserArea.cpp` (line/infinite) and `LaserCurveArea.cpp` supply complete
+nominal `ApplyArea` bodies. Shared emission operations are in
+`LaserAreaEmission.hpp`. Source, exact
+codegen, complete concrete construction, whole-product closure and runtime
+equivalence remain separate. Native RTTI proves that all three families directly
+derive from LaserDataInf. Their 21-entry tables differ from the base in exactly
+the declared concrete slots; missing overrides remain declarations.
+
+## Shared emission and construction contracts
+
+Respecting nonzero protection+44C returns0 without changes. Every owner uses a
+256-byte mark array with no native bound clamp; do not invent one. Radius squared
+and each squared planar distance are stored as floats before selection. Native
+line/curve selection is `!(radiusSquared < distanceSquared)`; infinite selection
+is `!(distanceSquared > radiusSquared)`. Both include unordered results.
+
+Area emissions create the actual type9 item first, then the actual ANM effect.
+The item uses angle-1.5707963705062866f and speed0.6000000238418579f. Effect script
+is twice the live signed short+4, with line/infinite/curve selectors at+47A/+4A6/
++46E. Each effect captures current44F4+488, conditionally enters runtime critical
+section9, increments the file reference count, allocates a real VM, sets flags2
+bit0/layer23 and offset(x+32+192,y+16,z), binds, publishes primary-back, and rereads
+the runtime lock flag before leave/depth decrement. No source-only emission
+helper is assigned an invented native address.
+
+Line children use the actual `new LaserLineInf` constructor. The manager's
+last/count/serial/file fields are+464/+468/+46C/+488; the list starts at+18.
+If signed count<256, increment the wrapping serial, clamp its signed value to
+at least10000h, allocate, then read that captured manager's live serial into
+child+80. Assign previous to last, write last->next, increment count and update
+last **before virtual Slot04**. Leave next to real construction. Native allocation
+failure is not guarded before these writes. Capacity skips allocation and does
+not restore the mother's discarded pieces. The initializer may change global
+manager state, so later runs reload44F4 as observed. No fixture constructor,
+manual vtable or inherited default supplies a missing concrete override.
+
+The initializer data's+10/+18 words are now observed float inputs (`value010`,
+`value018`); this does not change its1E8h layout. Base+7C is a byte written by the
+area path, separate from whole-object transition state+C. Opaque base tween
+storage is retained; the area physical view does not assert nominal tween types.
+
+## Line sampling and splitting
+
+Snapshot the initial position including z. Polar(angle,8) establishes the first
+sample; force sample z0 and double the polar vector for16-unit steps. Start
+distance8, accept length>=16 and continue while distance+8<=live length. Thus
+length16 includes one sample and32 includes two, unlike whole-object transition.
+Selection marks/counts every hit. Flags bit0 permits a radius32-screen item;
+the effect is unconditional even offscreen. Upper flag bits alone do not emit
+items. The native ordered rectangle rejects equality at the four boundaries;
+unordered coordinates are not silently rejected.
+
+No hits leaves the object unchanged. All samples selected writes byte+7C=1 and
+leaves state+C unchanged. For a partial leading selected prefix k, add step*k to
+the live mother position and subtract k*16 from its live length. If the rounded
+new length is not ordered>24, mark+7C and return. Otherwise write new length to
+extension+10 (object+464) and removed length to base+78.
+
+Keep the first unselected run in the mother. If it reaches the sample end, leave
+the rest of its length alone. Otherwise subtract `(liveLength-keptRunLength)`
+from extension+10, set liveLength=keptRunLength, and mark+7C if ordered<24.
+For each subsequent unselected run, copy the **full live1E8h extension**, set
+both+10/+14 to run*16 and only create it if ordered>24. Its position is the initial
+position snapshot+step*absoluteRunStart, not the sampled point offset by8. Other
+fields, sound and offsetDistance remain copied. Capture the current manager
+across the allocation/constructor/initializer; reload it after a spawned run.
+
+## Infinite sampling and conversion to line children
+
+The first point/step/z rules are the same, but length>16 and distance+8<liveLength
+are strict. Every selected sample counts. Flags bit0 and screen radius32 permit
+an item only after a second **ordered** squared-distance<=radiusSquared test;
+the native recomputes dy while retaining dx squared. Unordered selections can
+therefore produce effects but no items. The effect itself is clipped at radius32,
+unlike this family's whole-object transition's radius16 clipping.
+
+If a leading prefix is selected, set mother length0 without moving it or writing
++7C. Otherwise keep the first unselected prefix at prefixCount*16. Every later
+unselected run is considered for a line child only when its start position is
+inside radius32; there is no24-unit threshold. Zero the entire1E8h settings, then
+write position, live angle, both+10/+14=run*16, +18=live object+474-start*16,
++1C=live base+70, speed+20=8 and descriptor/variant from+4A4/+4A6. OffsetDistance,
+opaque fields and **sound remain0**. Do not invent muted sound-1. Use the same
+real child publication/virtual initialization sequence.
+
+## Curve selection and first-hole handling
+
+Capture nodes+F9C at entry, walk fixed14h records and reread signed nodeCount+470
+each iteration. Preserve node z. Mark/count every selection, but emit only for
+indices divisible3. **Any nonzero flags word** permits the item after the actual
+42E820 radius32 rectangle provider; the effect is unconditional even offscreen.
+
+All scanned nodes selected marks+7C without changing nodeCount. A partial leading
+selected prefix k shifts every complete14h record nodes[k..liveCount-1] to front
+and subtracts k from live count; later selected islands remain. Reload the live
+array/count through the shift; preserve opaque node bytes too.
+
+With no leading selection, find the first selected island after the kept prefix.
+If that island reaches the end, set count to the kept prefix length. If it ends
+before a right tail, first emit all kept prefix nodes at indices0,3,6,... using
+live storage/script and the same flag/item/effect rules, then shift the right
+tail to front and subtract its starting index from live count. The original hit
+count remains the result. This is not arbitrary compaction or a cloned curve.
+
+Actual exterior callers40808B/408569 form flags2 or3 from distortion+7C bit0,
+while4092B2 forms0 or1. These consumers make the curve's whole-word flag test
+material: flags2 emits its eligible items but does not enable line/infinite
+items. Dispatcher4190A0/4190D9/419112/41914B passes flags1/0/1/0 with protection1.
+Controller436C9C/436CAD passes(0,1)/(0,0). All supply the center in ESI and radius,
+flags and protection as three stack words to4286F0/RET12.
+
+## Complete cold comparison
+
+| Nominal owner | Candidate/native bytes | Candidate/native fields | Full differing/missing positions |
+| --- | --- | --- | --- |
+| LaserLineInf::ApplyArea | 1606/1537 | 40/42 | 1489, including69 extra bytes |
+| LaserInfiniteInf::ApplyArea | 1632/1594 | 50/49 | 1445, including38 extra bytes |
+| LaserCurveInf::ApplyArea | 1160/1240 | 43/43 | 1116, including80 missing bytes |
+
+The selected pinned VC9 cold receipt binds all sources, tools and producer
+artifacts. Each complete primary owner has matching PE/MAP/PDB identity and an
+exhaustive decoded field inventory. Every candidate field resolves uniquely to
+its actual source symbol/alias and canonical destination, including GS cookie/
+check, real new/constructor, imports, globals and constants. The additional float16
+constant is bound to4A3E68. All internal branches, extra bytes and missing bytes
+remain in the comparison; nothing is masked. Strict acceptance rejects all
+three complete sizes, and none enters `matches.csv`.
+
+Entry/RET, adjacent extents, all branches and actual family-vtable references
+were reviewed against the canonical target. Boundary/origin review remains
+separate; original authorship and production TU/profile are unestablished.
+The source helpers expand the observed lower calls, without manufactured ABI
+arguments, byte padding or copied target instructions.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit area-laser-line --unit area-laser-infinite --unit area-laser-curve
+scripts/repo-python scripts/compare-linked-function.py --unit area-laser-line
+scripts/repo-python scripts/compare-linked-function.py --unit area-laser-infinite
+scripts/repo-python scripts/compare-linked-function.py --unit area-laser-curve
+scripts/repo-python scripts/test-animation-vm-execution.py
+```
+
+## Remaining execution gate
+
+The actual-ANM/VC9 real-CRT driver executes the qualified curve body with
+passive physical input storage and actual item/rectangle/allocation/binding/
+interpreter/publication providers. Both lock branches pass protection/no-hit,
+all-selected, leading-prefix shift, middle-hole prefix emission, trailing
+truncation, retention of a later selected island, full14h record copies,
+flags2 item enablement, offscreen effects, node z and unordered-radius cases.
+It supplies no curve constructor or vtable fixture and makes no native-family
+construction claim. The first combined-TU test link pulled in the line split
+constructor chain; separating curve into its own TU permits this bounded actual
+provider execution without replacing a missing concrete owner.
+
+The line constructor and base providers are exact separately; initializer758
+and the actual transition owners have source but retain full comparison frontiers.
+Other concrete virtual bodies and canonical descriptor data still prevent live
+line split construction and native-family runtime closure. Diagnostic PE address
+anchors are never executed. Ordinary shared-header declarations do not warrant
+replaying an unrelated historical exact cohort.

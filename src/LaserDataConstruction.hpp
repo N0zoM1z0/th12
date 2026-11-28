@@ -81,6 +81,52 @@ public:
     LaserLineInf();
 };
 
+class LaserInfiniteInf : public LaserDataInf
+{
+public:
+    virtual void Slot00();
+    virtual int Slot04(const void *);
+    virtual int Slot08();
+    virtual int Slot0c();
+    virtual int Unlink();
+    virtual int Transition(int, int);
+    virtual int Slot18(const CameraVector *, float, unsigned int, int);
+    virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
+    virtual int Slot24(unsigned int, unsigned int);
+
+    LaserExtensionStorageView<0x208> extension;
+    unsigned int unknown65c;
+    SceneAnimationVmView firstVm, secondVm;
+
+    LaserInfiniteInf();
+};
+
+struct SessionTransitionNodeView;
+class LaserCurveInf : public LaserDataInf
+{
+public:
+    virtual void Slot00();
+    virtual int Slot04(const void *);
+    virtual int Slot08();
+    virtual int Slot0c();
+    virtual int Unlink();
+    virtual int Transition(int, int);
+    virtual int Slot18(const CameraVector *, float, unsigned int, int);
+    virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
+    virtual int Slot24(unsigned int, unsigned int);
+    virtual int Slot2c();
+    virtual int Slot30();
+    virtual int Slot34();
+    virtual int Slot50();
+
+    LaserExtensionStorageView<0x1e0> extension;
+    SceneAnimationVmView firstVm, secondVm;
+    SessionTransitionNodeView *nodes;
+    unsigned int unknownfa0;
+
+    LaserCurveInf();
+};
+
 typedef char LaserConstructionLayout[(
     sizeof(LaserTweenStorageView) == 0x34 &&
     offsetof(LaserTweenStorageView, time) == 0x14 &&
@@ -97,4 +143,11 @@ typedef char LaserConstructionLayout[(
     sizeof(LaserLineInf) == 0xfa4 &&
     offsetof(LaserLineInf, extension) == 0x454 &&
     offsetof(LaserLineInf, firstVm) == 0x63c &&
-    offsetof(LaserLineInf, secondVm) == 0xaf0) ? 1 : -1];
+    offsetof(LaserLineInf, secondVm) == 0xaf0 &&
+    sizeof(LaserInfiniteInf) == 0xfc8 &&
+    offsetof(LaserInfiniteInf, firstVm) == 0x660 &&
+    offsetof(LaserInfiniteInf, secondVm) == 0xb14 &&
+    sizeof(LaserCurveInf) == 0xfa4 &&
+    offsetof(LaserCurveInf, firstVm) == 0x634 &&
+    offsetof(LaserCurveInf, secondVm) == 0xae8 &&
+    offsetof(LaserCurveInf, nodes) == 0xf9c) ? 1 : -1];

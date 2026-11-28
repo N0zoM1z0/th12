@@ -131,11 +131,40 @@ semantics while preserving this node's own links/state. It introduces no owned
 provider or vtable replacement. These are source examples, not native/rebuilt
 runtime equivalence or concrete family construction.
 
-Continue through actual line construction/initialization and area splitting,
-then the three complete slot+1C providers and4286F0's list caller. The two other
-family constructors428560/73 and4285B0/62 are direct LaserDataInf children, not
-line-derived classes. Their separate extension sizes/VM locations and uninitialized
-tail words must be preserved when closing the actual428450 factory later.
+The three complete slot+1C providers now have source and full nonexact frontiers
+in [area contracts](LASER_AREA.md), followed by4286F0's separate list service.
+
+## Infinite and curve construction
+
+`LaserFamilyConstruction.cpp` supplies the actual428560/73 and4285B0/62 owners.
+Both are direct LaserDataInf children. Empty outer constructor bodies retain
+natural base/member initialization; no explicit self return, register declaration
+or target-byte padding is used. A genuine new-expression caller retains the
+observed allocated-EAX input, while real normal-COFF VM support preserves ECX.
+
+Infinite installs its own4A0704 vtable, clears its208h extension+454 and writes
+float8 to extension+2C **before** constructing the two real VMs at+660/+B14.
+The specialized physical extension-storage constructor represents those observed
+operations in that order. The word+65C stays untouched; allocation extent isFC8.
+Curve installs4A06AC, clears1E0h at+454 and constructs real VMs+634/+AE8. Its
+node pointer+F9C and final word+FA0 stay untouched; allocation extent isFA4.
+Do not introduce a zero initializer for these native-uninitialized fields.
+
+Both complete cold primary PE/MAP/PDB owners replay with zero differences:
+73 bytes/all6 fields and62 bytes/all5 fields. Same-context base123/all3 fields
+and actual normal ECX VM107/all1 field independently replay fully exact. Native
+RET/adjacency, sole real factory callers4284C6/4284AE and RTTI/vtable relations
+were reviewed; full unaligned raw pointer and exterior E8/E9 scans find no
+interior reference candidate. Origins and original TU/flags remain unestablished.
+These exact constructors still do not supply all concrete virtual overrides,
+canonical descriptor data or native-family runtime closure.
+
+Next supply the actual428450/208 factory using all three real constructors.
+It enforces signed count<256, increments/clamps serial before family selection,
+publishes the new node before virtual initialization and returns the captured
+manager's live serial after the callback. An unknown family still consumes a
+serial without creating a node; a full manager returns0 before incrementing.
+Its input is the actual family stack word plus private EDI settings pointer.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit construct-laser-data --unit construct-laser-line --unit laser-base-unlink
@@ -143,6 +172,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-da
 scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-line
 scripts/repo-python scripts/compare-coff-function.py --unit laser-base-unlink
 scripts/repo-python scripts/test-laser-data-construction.py
+scripts/repo-python scripts/build-match-unit.py --unit construct-laser-infinite --unit construct-laser-curve
+scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-infinite
+scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-curve
 ```
 
 The remaining base virtual units use the explicit `laser-base-slotXX`,

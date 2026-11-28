@@ -54,6 +54,7 @@ def main() -> None:
         'src/SessionActorRecordTransition.cpp',
         'src/SessionRetainedAnimationConstruction.cpp',
         'src/SessionObjectTransition.cpp',
+        'src/LaserCurveArea.cpp',
         'src/SessionObjectListServices.cpp',
         'src/SessionObjectGeometry.cpp',
         'src/SessionObjectPolar.cpp',

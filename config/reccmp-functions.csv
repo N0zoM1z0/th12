@@ -649,3 +649,8 @@ LaserDataInf::Slot50,0x00427EB0,function
 SelectLaserLineSprite,0x00428AC0,function
 BindSceneAnimationScriptPreservingVm,0x00454EE0,function
 LaserLineInf::Slot04,0x004287C0,function
+LaserLineInf::ApplyArea,0x0042A1F0,function
+LaserInfiniteInf::ApplyArea,0x0042B750,function
+LaserCurveInf::ApplyArea,0x0042DF00,function
+LaserInfiniteInf::LaserInfiniteInf,0x00428560,function
+LaserCurveInf::LaserCurveInf,0x004285B0,function

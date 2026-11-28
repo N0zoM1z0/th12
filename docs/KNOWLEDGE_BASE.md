@@ -123,6 +123,42 @@ Actual-provider list/timer/item/effect examples pass in both lock branches.
 Next follow the distinct slot+1C providers required by 4286F0, then its caller
 and remaining session/factory owners. See [contracts](SESSION_RETAINED_ANIMATION.md).
 
+## Remaining laser family constructors before the session factory
+
+Actual infinite428560/73 and curve4285B0/62 now have complete natural source
+in `LaserFamilyConstruction.cpp` and cold zero-difference primary PE/MAP/PDB
+comparisons, all6/5 exhaustive linked fields. Same-context base123/all3 and
+normal ECX VM107/all1 also replay fully exact with actual allocated-EAX inputs.
+Native RTTI, entry/RET/adjacency, sole factory callers and raw interior-reference
+scans were reviewed; origin remains indeterminate. Infinite clears208h and
+initializes extension+2C=8 before its VMs+660/+B14, leaving+65C untouched. Curve
+clears1E0h before VMs+634/+AE8, leaving+F9C/+FA0 untouched. Native-family virtual/
+data/runtime closure remains open. Next actual428450/208 uses all three real
+constructors; preserve serial consumption on invalid family and publication
+before virtual initialization. See [construction](LASER_CONSTRUCTION.md).
+
+## Actual laser area bodies before the slot+1C list caller
+
+Complete nominal line42A1F0/1537, infinite42B750/1594 and curve42DF00/1240
+source is now in `LaserArea.cpp`/`LaserCurveArea.cpp`.
+Cold complete1606/1537,1632/1594,1160/1240
+comparisons bind all40/50/43 candidate fields (native42/49/43) and retain
+full1489/1445/1116 differing/missing positions, including69/38 extra bytes and
+80 missing bytes respectively. None is exact. All return the initial selected
+count (RET16),
+not void. Their item/ANM providers and genuine line new-expression are supplied;
+other concrete virtual/data owners still prevent native split execution.
+Line has inclusive16-unit sampling, flags bit0 and unconditional effects;
+infinite has strict sampling, bit0 plus a second ordered distance test for
+items, and radius32 effect clipping. Curve treats any nonzero flag alike and
+processes every third node; its first-hole algorithm preserves later selected
+islands rather than compacting every hit. Area+7C is separate from state+C.
+Actual-provider real-CRT curve examples pass both locks, all first-hole paths,
+flags2, unordered selection and full node record copies. Physical direct-call
+inputs do not supply family construction or a native vtable.
+See [complete area contracts](LASER_AREA.md) for all branch/data/publication
+ordering, copied versus zeroed child settings and remaining acceptance gates.
+
 ## Actual session-object transitions before dispatcher list services
 
 The complete slot+14 owners 42A800/604,42BD90/741,42E3E0/460 now have source in
