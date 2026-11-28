@@ -82,21 +82,20 @@ int SecondaryActorConstructionState::PublishHookScore()
 int SecondaryActorConstructionState::TrackRecordScale()
 {
     SessionActorFileRecordView *record=Records()->records;
-    int i=0;
-    for(;i<2000;++i,++record)
+    for(int i=0;i<2000;++i,++record)
     {
         SessionActorRecordEmissionFields &self=EmissionFields(record);
-        if((self.flags&1) && self.state==1 && Parameter(this,2)==self.value50c) break;
+        if(!(self.flags&1) || self.state!=1 || Parameter(this,2)!=self.value50c) continue;
+        const CameraVector &position=self.position;
+        double dy=static_cast<double>(world.position.y)-position.y;
+        double dx=static_cast<double>(world.position.x)-position.x;
+        float squared=static_cast<float>(dx*dx+dy*dy);
+        float distance=sqrt(squared);
+        SceneAnimationVmView *vm=Find(animationIds[0]);
+        if(!vm) animationIds[0]=0;
+        vm->flags.value|=8;
+        At<float>(vm,0x58)=distance;
+        return 0;
     }
-    if(i>=2000) return frame.current>=20;
-    const CameraVector &position=EmissionFields(record).position;
-    double dy=static_cast<double>(world.position.y)-position.y;
-    double dx=static_cast<double>(world.position.x)-position.x;
-    float squared=static_cast<float>(dx*dx+dy*dy);
-    float distance=sqrt(squared);
-    SceneAnimationVmView *vm=Find(animationIds[0]);
-    if(!vm) animationIds[0]=0;
-    vm->flags.value|=8;
-    At<float>(vm,0x58)=distance;
-    return 0;
+    return frame.current>=20;
 }

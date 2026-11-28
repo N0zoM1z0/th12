@@ -100,7 +100,7 @@ and the following string pointers do not prove declared C++ array capacities.
 
 | Role | Observed selectors and entries | Current source status |
 | --- | --- | --- |
-|update4AF0FC|1:41AA70/291,2:41B5F0/325,3:41B740/1018,4:41BB40/476,5:41BD20/550,6:41BF50/193|Six complete first source members; nonexact |
+|update4AF0FC|1:41AA70/291,2:41B5F0/325,3:41B740/1018,4:41BB40/476,5:41BD20/550,6:41BF50/193|Six complete source members; Track193 exact, five nonexact |
 |damage4AF118|1:41ABA0/348|Complete first source member through actual damage providers; nonexact |
 |contact4AF120|1:41B4D0/280|Complete first source member through actual geometry/graze providers; nonexact |
 
@@ -220,3 +220,10 @@ and do not use the generic decoder's256-index limit as a prefix comparison.
 Strict ownership intentionally rejects; no exact or whole-runtime credit.
 The updater separately retains4727/native4773, all132 fields bound, and the
 state constructor126 remains cold complete exact. No historical cohort replay.
+
+The independent callback continuation now accepts complete Track41BF50/193
+with all four fields, actual native-ABI lookup79 and repeated actual-CRT/SDK
+examples. The other seven callbacks remain nonexact. Callback probing retains
+independent real lookup renderer/ID inputs; no production ABI was annotated.
+These selected callback changes do not replay the historical dispatcher or
+state-updater cohort and do not close their codegen/runtime gates.

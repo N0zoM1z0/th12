@@ -301,10 +301,14 @@ passing. The437A80/637 prerequisite now has complete623/native637 source, all se
 fields and actual-provider geometry/transition examples, with an open codegen
 frontier. All eight actual callbacks41AA70/41ABA0/41B4D0/41B5F0/41B740/
 41BB40/41BD20/41BF50 now have complete first source and full native comparisons;
-none is exact. Thin state-member pointers recover the native ECX receiver and
+Track41BF50/193 is now cold complete exact; the other seven remain frontiers.
+Thin state-member pointers recover the native ECX receiver and
 observed table payload. Query/score and combined contact/damage/graze examples
-pass real providers; the latter cover both locks. Next refine genuine lookup/
-caller ABI, close concrete laser virtual/data dependencies, then execute the
+pass real providers; the latter cover both locks. Independent real lookup
+inputs and a natural first-match early return now close Track193, with a
+same-context complete exact79 lookup. Next refine remaining callback vector/
+local lifetime and caller contexts, close concrete laser virtual/data
+dependencies, then execute the
 actual actor constructor/script/controller cycle. See
 [callback contracts](ACTOR_INSTRUCTION_HOOKS.md) and [the dispatcher](ACTOR_DISPATCHER.md).
 Exact codegen, native pool initialization and original/reconstructed runtime

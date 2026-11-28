@@ -4390,8 +4390,9 @@ prerequisites. See [rotated contact](ROTATED_CONTACT.md).
 
 ## Complete actor instruction callback source and thin state members
 
-All eight observed table callbacks now have maintained first source, divided
-into query/score, contact/damage and laser dependencies. The native receiver is
+The initial eight-body checkpoint supplied maintained first source, divided
+into query/score, contact/damage and laser dependencies. The later tracking
+refinement below supersedes its nonexact Track result. The native receiver is
 the state in ECX; all return an integer with RET. The updater consumes update/
 damage results and ignores contact's zero. Four-byte member-function pointers
 express the actual interface naturally. Pinned VC9 normal COFF verifies state/
@@ -4443,3 +4444,27 @@ including all115 DWORD destinations and356 map bytes. All602 candidate fields
 are decoded;597 bind uniquely, five pi fields remain raw, and full16964
 differing/missing positions include3620 missing bytes. Earlier16953 was the
 pre-table context. This selected cold replay adds no exact/runtime credit.
+
+
+## Exact actor record tracking after restoring the real lookup contract
+
+41BF50 now has complete cold193-byte primary PE/MAP/PDB zero-difference replay
+with all four native fields. The source handles a found record inside the loop
+and returns immediately, preserving the native first-match search instead of
+the discarded five-record-unrolled/post-break371-byte candidate. An independent
+real renderer/ID lookup in the probes prevents LTCG from specializing that input
+to the sole callback global. Production signatures remain unchanged; no fake
+ABI, no-inline stand-in, padding or flag sweep is used.
+
+Both callback contexts independently retain the actual complete79-byte lookup
+with zero fields/every byte exact and native EDX renderer/stack-ID/RET4. Track's
+reviewed boundary/origin/raw scans and actual table entry remain; repeated
+actual-CRT/SDK first-match/absent/NaN/frame/sentinel/VM-field examples pass.
+Track alone enters the exact ledger. Query291/291 and score289/325 remain their
+previous complete frontiers. Ring362/348/all12 fields/full294 differences and
+contact278/280/all11/full267 supersede the earlier renderer-specialized contexts;
+those equally sized or shorter candidates had never earned exact credit.
+Source/runtime checks, canonical data, other callbacks and whole actor-cycle
+closure remain separate. Continue their vector/local and genuine caller
+contracts, then concrete laser family construction. See
+[callback contracts](ACTOR_INSTRUCTION_HOOKS.md).

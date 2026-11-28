@@ -1,7 +1,7 @@
 # Actor instruction state callbacks
 
-The eight observed callbacks now have complete first source bodies. None is
-accepted exact. Source availability, complete native comparison, concrete
+The eight observed callbacks now have complete first source bodies. Track
+41BF50/193 is cold complete exact; the other seven retain codegen frontiers. Source availability, complete native comparison, concrete
 family execution and original/reconstructed runtime parity remain separate.
 The current source mappings and complete recipes are authoritative; generated
 progress remains the count authority.
@@ -105,18 +105,18 @@ differences include the complete longer extent, missing and extra bytes.
 | Owner | Candidate/native bytes | Bound/candidate fields (native) | Full differing/missing/extra positions |
 | --- | --- | --- | --- |
 |pull-nearby-session-records|291/291|7/7 (7)|264|
-|compute-actor-ring-damage|348/348|11/11 (12)|127|
-|check-actor-hook-contact|271/280|10/10 (11)|213|
+|compute-actor-ring-damage|362/348|12/12 (12)|294|
+|check-actor-hook-contact|278/280|11/11 (11)|267|
 |publish-actor-hook-score|289/325|12/12 (14)|281|
 |split-actor-hook-lasers|977/1018|25/25 (26)|946|
 |create-actor-hook-lines|525/476|12/12 (10)|474|
 |scatter-actor-hook-lasers|498/550|13/14 (17)|479|
-|track-actor-hook-record-scale|371/193|3/3 (4)|314|
+|track-actor-hook-record-scale|193/193|4/4 (4)|0|
 
-Strict comparison rejects both equal-size owners on exhaustive field layout;
-it rejects the other six on their complete owner sizes. No exact addition.
-Track's unrolled search, the ring/rectangle spill and ABI schedule, score
-inlining, laser local frames and allocation/EH remain explicit frontiers. No
+Track193 passes strict complete ownership, all four fields and every byte.
+Pull's equal-size field layout still rejects; the other six reject their full
+owner sizes. Ring/rectangle spill and ABI scheduling, score inlining, laser
+local frames and allocation/EH remain explicit frontiers. No
 masked diagnostic or partial owner can enter the exact ledger. The first
 monolithic score284/325 context is superseded by the retained independent
 289/325 context; logical source partition does not establish original TUs.
@@ -155,9 +155,28 @@ live native-family construction can execute. Diagnostic
 anchor images are never executed. Continue these actual dependencies before
 claiming the full constructor/script/controller/dispatcher cycle.
 
-The current query-only context lets LTCG fold the renderer argument of the
-actual lookup to its sole global input. Track also unrolls five search records
-before the found action. Native retains the renderer parameter and a single
-record loop. Next retain independent real lookup inputs, move the found action
-into the natural early-return loop, and compare the full owners again. Do not
-use a fake no-inline wrapper, ABI annotation or flag sweep to force those shapes.
+## Exact first-match tracking and real lookup inputs
+
+The initial371/193 search unrolled five records and tested the count again after
+breaking. Putting the found action inside the natural loop and returning there
+matches the native single-record search. The initial isolated callback contexts
+also let LTCG specialize the actual lookup's renderer to its sole global input,
+removing that input and a required caller field. An independent real renderer/ID
+query in each probe now preserves the actual API. No production signature,
+register annotation, padding, no-inline substitute or flag sweep was introduced.
+
+The selected cold Track owner is exactly193 bytes, all four native fields and
+all bytes zero-difference. In both callback contexts, the actual lookup support
+owner is also a complete79-byte zero-field/zero-difference PDB contribution,
+retaining native EDX renderer/stack-ID/RET4. Existing boundary/origin review,
+actual table entry and raw-interior findings remain valid. Repeated actual-CRT/
+SDK leaf examples pass first-match, NaN, absent/signed frame, final-record/
+sentinel, VM flags8/+58 and unchanged+40/+44. Track alone enters the exact ledger.
+
+Ring now retains362/native348 with all12 fields and294 full differing/extra
+positions; contact278/native280 retains all11 fields and267 full differing/
+missing positions. These supersede the348/348 and271/280 contexts that had
+specialized the renderer input away. Equal size under that incomplete callee
+context granted no exact credit. Actual ring/contact source bodies and their
+passing combined runtime examples are unchanged. Continue native vector/local
+lifetime and incoming-context work before the concrete laser-family gate.

@@ -323,7 +323,9 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    locks. Unlike the circle, rectangle returns1 only when calling the real
    transition. See [rotated contact](ROTATED_CONTACT.md).
    **Completed first source:all eight actual state callbacks**, split into
-   query/score, contact/damage and laser dependency groups. None is exact.
+   query/score, contact/damage and laser dependency groups. Track41BF50/193 is
+   now cold complete exact with all4 fields and same-context exact79 lookup;
+   the other seven remain nonexact.
    Native ECX/RET is modeled by compiler-checked four-byte state member pointers;
    actual observed table runs now reference all eight maintained members.
    Full native results, raw Z/stack-lifetime and data obligations are in
@@ -334,9 +336,13 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Combined ring/contact actual damage/graze/ANM examples now pass both locks:
    31 samples/compression/cap/negative damage, signed multiples of3, double
    script144 graze publication and the actual inner transition.
-   **Next:preserve the real lookup renderer input and native early-return
-   search in the callback comparison contexts, then concrete laser virtual/data
-   closure for live split/create/scatter.** Reuse
+   The native first-match early return and independent real lookup inputs now
+   close Track193; repeated actual CRT/SDK examples pass. Updated complete
+   ring362/native348 and contact278/native280 retain all12/11 fields and
+   full294/267 differences; neither is exact.
+   **Next:continue the remaining callback vector/local-lifetime and genuine
+   incoming-context frontiers, then concrete laser virtual/data closure for
+   live split/create/scatter.** Reuse
    actual providers. No fixture callback/vtable or null lower service closes
    the gate. Revisit private ABI/frontiers in genuine callers and execute the
    real constructor/script/controller cycle afterwards.
