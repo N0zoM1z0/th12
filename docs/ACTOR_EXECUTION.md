@@ -59,19 +59,26 @@ R06 cycle from actual calls and record its revised dependency order. A missing
 required service keeps its consumer execution path open; optional null inputs,
 base virtual defaults and aborting fixtures do not implement it.
 
-The ending service at 00414AF0 has unmapped direct lower owners 00412140/451 and
-004273F0/1798. Its actual sound/animation providers already have source. Preserve
-that lower package before production ending/creation execution; do not skip it
-by disabling death effects. The threshold selector has no outbound calls and
-now uses actual timer/session projections with a classified complete frontier.
+The ending service at 00414AF0 remains unmapped. Its direct lower distribution
+00412140/451 and item factory 004273F0/1798 now have complete maintained source,
+passing 49/48-provider real-CRT graphs and classified full native frontiers. Its
+actual sound/animation providers also have source. Next implement the complete
+ending protocol; do not skip death effects or its concrete callback dependency.
+The threshold selector has no outbound calls and uses actual timer/session
+projections with a classified complete frontier.
 
 [Drop review](ACTOR_DROPS.md) identifies 451 as distribution over the existing 58h
 descriptor, not counter handling. Factory 1798 reuses the actual 2664-record pool
 and its ordinary 600/special 16/ring 2048 partition. Its lower velocity helper and
 distribution's ellipse helper now have source with complete 26/32 versus native
-30/30 frontiers. Recover actual factory first, distribution next, then ending;
-preserve signed RNG rounding, eighteen visited/nineteen cleared count words and
-native full/busy return behavior.
+30/30 frontiers. Factory/distribution source gates now pass, retaining native
+full/busy returns and the count/RNG distinctions. Next ending must retain the
+concrete R06 cycle:
+44A92F stores callback 44A890 at actor+103C; the 8-byte callback calls 44AF00/1700,
+which reloads session 4B4534/actor+34 and reaches creator 412990 again. The callback
+entry was absent from the inventory at discovery and needs focused boundary/
+origin review. Close the ending/callback/controller/creator/state group using
+actual providers; a null hook or test replacement cannot establish that path.
 
 The actor pair step at 0041C020/673 is a distinct physical copy of the existing
 ANM step at 00458E40/673. All nonfield bytes agree when the four decoded address

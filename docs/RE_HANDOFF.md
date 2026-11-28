@@ -49,6 +49,21 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete drop distribution](ACTOR_DROPS.md) now supplies 412140/451 source using
+the actual item factory and direct RNG/ellipse/normalization owners. Both lock
+modes pass the 49-provider real-CRT graph, including18 visited/19 cleared counts,
+all types, geometry, empty/full capacity, RNG consumption and ANM/sound effects.
+Retained cold 463/native 451 has complete primary ownership/decoding and 26 fields:
+21 canonical symbol bindings, three double 2^32 corrections and two unnamed pi
+bindings stay explicit. Initial431/23 specialized the RNG receiver; independent
+input restores the three global fields. No exact credit. Native shared ellipse/
+item temporary is retained as a checked common-prefix union. **Next ending 414AF0.**
+A real callback cycle is now found:44A92F stores44A890 in actor+103C; callback
+44A890/8 calls 44AF00/1700, which reaches creator 412990 again. The eight-byte entry
+was missing from inventory and needs its own boundary/origin record. Full ending/
+state/creator execution must close this R04/R06 group with actual providers.
+
+
 [Complete item factory](ACTOR_DROPS.md) now supplies 4273F0/1798 source using the
 existing retained pool, ANM interpreter, timers and sound providers. All four
 groups, end-pointer exhaustion, busy-ring/index/issue protocols and distinct

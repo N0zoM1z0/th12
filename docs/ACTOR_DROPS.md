@@ -1,17 +1,16 @@
 # Actor ending, drop distribution and pooled item creation
 
 R04 C's remaining ending service reaches a drop distributor and pooled item
-factory. Their lower geometry/motion helpers now have maintained natural C++
-source. The complete item factory now has maintained source and passing actual-
-provider examples. Distribution and ending remain unmapped; implement them in
-that dependency order. This register does not claim completed actor execution.
+factory. The math leaves, complete item factory and distribution now have
+maintained source and passing actual-provider examples. Ending remains the
+next owner. This register does not claim completed actor execution.
 
 | Entry | Native bytes | Current operation/status |
 | --- | ---: | --- |
 | 0041C9D0 | 30 | SecondaryDropEllipse::Set, maintained source; cold 26-byte frontier |
 | 00427D00 | 30 | SecondaryItemVelocity::Set, maintained source; cold 32-byte frontier |
 | 004273F0 | 1798 | CreateSecondaryItem; complete source, cold 1761-byte frontier |
-| 00412140 | 451 | Drop distribution; depends on the actual factory |
+| 00412140 | 451 | DistributeSecondaryDrops; complete source, cold 463-byte frontier |
 | 00414AF0 | 362 | Actor ending; depends on distribution/factory and existing sound/ANM services |
 
 ## Native helpers and complete comparison
@@ -155,5 +154,82 @@ claim executed pool bootstrap or a reconstructed game. Both lock modes pass all
 ordinary/special numeric types, issue-threshold and ring-wrap/busy protocols,
 linear exhaustion/last-free selection, unrelated-byte/timer-scale retention,
 NaN X/Y preservation and nonpositive-Y signed-zero handling. This passes the
-bounded factory source-dependency gate; distribution and ending still require
-their actual source/producer work before full actor execution.
+bounded factory source-dependency gate; the following distribution checkpoint
+extends it, while ending/full actor execution remain open.
+
+## Distribution source and actual-provider execution
+
+`DistributeSecondaryDrops` now implements the complete 451-byte native owner.
+The checked descriptor view overlays the existing 58h effect storage without
+changing construction's maintained opaque member or its accepted producer.
+Primary type and width/height survive; only the nineteen count words are cleared.
+The loop still visits types 1..18, rereads count/dimensions/position around actual
+creation and consumes its initial RNG value even when no positive count exists.
+Full ordinary capacity still consumes both RNG updates per requested drop.
+
+The native ellipse-output pointer and final item-position pointer select the
+same twelve-byte temporary. The source models those common XY prefixes with
+an explicit union view, writes Z afterward and passes the actual vector to
+the factory. The initial separate offset/vector formulation was semantically
+valid but did not retain this observed storage ownership; it is not retained.
+The ellipse helper still owns only its reviewed eight-byte prefix.
+
+```bash
+scripts/repo-python scripts/test-secondary-drop-distribution.py
+scripts/repo-python scripts/build-match-unit.py --unit distribute-secondary-drops
+scripts/repo-python scripts/compare-linked-function.py --unit distribute-secondary-drops
+```
+
+The retained cold primary PE/MAP/PDB owner is 463/native 451, with exhaustive
+decoding and all 26 candidate fields examined against26 native fields. Twenty-one
+resolve through the declared canonical symbols. Three unsigned-to-double
+corrections use a double 2^32 constant instead of the native float constant;
+two pi references point to the correct eight-byte value without a public MAP
+symbol. Neither issue is bypassed or normalized for credit. The strict complete-
+size rejection and these open bindings keep the unit nonexact. Frame alignment,
+private receiver/argument contracts, temporary storage and
+count/descriptor registers remain different.
+
+The first bounded context emitted 431/23 because every RandomNext32 call was
+specialized to the text-global receiver. An independent actual generator input
+restores its receiver contract and all three text-global fields, producing
+463/26. The observed common-prefix temporary correction retains 463/26 while
+reducing the local allocation from 28h to 20h; it is retained for faithful ownership,
+not size credit. Recover the actual ending/creator context before more source/
+profile convergence experiments. The historical math/factory producers are unchanged.
+
+The 49-provider real-CRT graph executes actual RNG/ellipse/normalization/factory,
+ANM interpreter/allocation/binding/publication, timer and sound source in both
+lock modes. Prepared pool/renderer/script inputs remain explicit. It covers
+all eighteen emitted types, nineteen cleared words, ignored negative/last
+counts, empty and exhausted capacity, deterministic nonuniform geometry,
+signed-zero Z, RNG calls/final seed, seven ANM publications and both sound queues.
+No owned provider is replaced. These examples pass the bounded distribution
+source-dependency gate, not original-game runtime or product equivalence.
+
+Initial geometry expectations incorrectly used rotated RNG state words as
+Next32's result. Native/maintained Next32 joins the unrotated high/low
+intermediates and only rotates the stored state; Next16 returns that rotated
+state. With input seed 5678, the first Next32 result is 5AF59892 and stored state
+624A. Correcting the reference numbers preserves the geometry assertions and
+unchanged RNG/distribution math. The examples then pass; the later native-
+temporary source correction also passes with only the affected provider rebuilt.
+
+## Ending callback introduces a real R06 cycle
+
+The actor's +103C callback is not merely an unspecified optional hook.
+Native44A92F stores immediate44A890 there after creator 412990 returns. The
+eight-byte callback at 44A890 calls 44AF00, returns integer zero and ends before
+eight INT3 bytes and the 44A8A0 owner. Controller44AF00 reloads global4B4534 and
+its actor pointer+34, then calls creator 412990 again. Therefore the concrete
+cycle is ending 414AF0 -> callback 44A890 -> controller 44AF00 -> creator 412990 ->
+state 413840 -> ending. The callback entry was absent from the candidate inventory
+when this focused producer review found it; it needs its own maintained boundary/
+origin record before acceptance. This is an inventory-gap finding, not source
+or exact credit.
+
+Keep this actual R04/R06 group explicit. A null callback or substitute test hook
+cannot establish complete production ending/state/creator execution. Implement
+ending's complete protocol, then close the concrete callback/controller and
+remaining cross-system services as a mutually dependent package with the actual
+creator/state owners. The distributor/factory gates alone do not close it.

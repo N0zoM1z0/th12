@@ -521,3 +521,4 @@ SecondaryActorPairTweenFactor
 SetSecondaryDropEllipse
 SetSecondaryItemVelocity
 CreateSecondaryItem
+DistributeSecondaryDrops

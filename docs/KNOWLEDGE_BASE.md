@@ -2724,3 +2724,31 @@ factory context still emits velocity32/native30 with separate FCOS/FSIN. Do not
 force private registers or remove a native path to fix sizes. The bounded
 factory source gate passes, but pool bootstrap/product/runtime equivalence and
 distribution451/ending362 remain open. Continue with actual distribution next.
+
+## Drop distribution closes its source gate and reveals the ending callback cycle
+
+[DistributeSecondaryDrops](ACTOR_DROPS.md) now has complete source using the
+actual factory, text RNG, ellipse and normalization. The49-provider real-CRT
+graph passes both lock modes, all 18 types/19 cleared words, negative/last-count
+ignore, empty/full capacity RNG consumption, deterministic geometry, signed-zero
+Z and actual ANM/sound effects. The same native 12-byte ellipse/item temporary
+is represented by common XY prefixes; separate source temporaries are not retained.
+
+Cold complete primary 463/native 451 has26 decoded fields. Twenty-one resolve
+through canonical symbols; three unsigned corrections use double 2^32 instead
+of native float 2^32, and two pi values lack a public MAP identity. No exact credit
+or weaker normalization follows. An independent RNG input restores three global
+fields missing from the initial 431/23 specialized context. Stack alignment/private
+argument/store allocation remain open; use the actual ending caller next.
+
+Next32 returns the unrotated high/low intermediates and rotates only stored
+state, unlike Next16. Correcting reference geometry values, without changing
+the RNG/math implementation or weakening assertions, resolves the initial test
+expectation failure. Seed 5678 gives result 5AF59892/state 624A on the first call.
+
+The actual ending callback is concrete:44A92F stores44A890 at actor+103C. The
+eight-byte wrapper calls 44AF00 and returns0; eight INT3 bytes separate it from
+44A8A0. Controller44AF00 reloads4B4534/actor+34 and creates another actor through
+412990. This creates an ending/callback/controller/creator/state cycle assigned
+to the R04/R06 package. The callback was an untracked inventory gap at discovery.
+A null callback or replacement test hook does not close this production path.
