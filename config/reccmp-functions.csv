@@ -676,3 +676,6 @@ StartSessionDistortion,0x0040E060,function
 ConstructSessionActorEmissionRequest,0x00409400,function
 SelectSessionActorRecordSprite,0x0040D430,function
 SessionActorRecordPolarPair::SetPolar,0x0040D640,function
+CreateSessionActorRecord,0x0040A250,function
+UpdateSessionActorRecordControls,0x0040AA60,function
+EmitSessionActorRecords,0x0040B5E0,function

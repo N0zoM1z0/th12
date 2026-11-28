@@ -290,7 +290,10 @@ ANM/GDI/D3D checks. The reference-angle package is the actual record-emission
 cycle40A250/2064 ->40AA60/2932 ->40B5E0/136 ->40A250. Its request409400/33,
 newly inventoried record selector40D430/59 and polar40D640/30 prerequisites are
 now cold complete exact; see [emission contracts](SESSION_ACTOR_EMISSION.md).
-Continue all three complete recursive owners before the full dispatcher. Use current ledger source mappings rather than historical
+All three recursive owners now have complete source, full2060/2064,3320/2932
+and132/136 comparison frontiers, and actual-provider recursive ANM/source checks.
+Continue the full17740-byte dispatcher; exact codegen, native pool initialization
+and original/reconstructed runtime remain separate. Use current ledger source mappings rather than historical
 missing-provider counts. Preserve native
 17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.
 

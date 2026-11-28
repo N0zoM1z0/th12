@@ -15,7 +15,8 @@ cannot close their source/runtime gate.
 actual request clear extent and the distinct polar pair. Nominal source names
 are reconstruction roles. They do not claim original authorship or replace an
 existing allocation. Existing record lifetime/transition/area and real animation
-providers are reused; the complete factory/updater/consumer still need source.
+providers are reused. The complete factory/updater/consumer now have maintained
+source with the separate native frontiers below.
 
 ### Request constructor409400/33
 
@@ -93,11 +94,11 @@ scripts/repo-python scripts/compare-coff-function.py --unit session-actor-record
 scripts/repo-python scripts/test-session-actor-emission-leaves.py
 ```
 
-## Next complete dependency cycle
+## Complete dependency cycle and native frontiers
 
-Reconstruct the whole40A250/2064 factory,40AA60/2932 updater and40B5E0/136
-consumer together, compiling early through actual maintained providers. Their
-recursive calls must remain real bodies. The outer consumer stops its nested
+The whole40A250/2064 factory,40AA60/2932 updater and40B5E0/136 consumer now
+share the maintained SessionActorEmission.cpp owner. Their recursive calls run
+through real bodies and actual maintained providers. The outer consumer stops its nested
 loops only on factory result1; spacing rejection-1 continues. The factory scans
 actual records/state532 and wraps through the existing state5 sentinel, writes
 position/velocity/timers and the real callback/owner, binds through actual
@@ -105,15 +106,236 @@ preserving454EE0, copies all18 24h command records, runs the updater and actual
 ANM interpreter, then publishes the next pool cursor. Full table tails belong
 to both native factory and updater extents; never compare only reachable bytes.
 
-Before writing those owners, finish raw instruction/field review of the request,
-record/control projection, both owned switch families and shared descriptor
-metadata. Check timer/control queue lifetimes and actual callbacks across nested
-emission. Preserve native request fields, signed counts, random/FPU evaluation,
-score/reference position reads and return distinctions. The retained private
-hypotheses are leads; no decompiler pointer casts or inferred owner extents are
-acceptance evidence. Then complete4154D0/17740 and revisit private ABI frontiers
-in its genuine caller context.
+Raw instruction/field review binds the request, record/control projection, owned
+switch families and shared descriptor metadata below. Preserve timer/control
+queue lifetimes and actual callbacks across nested emission. The native frame,
+private ABI, original member declarations and data ownership remain separate
+exact obligations. Next complete4154D0/17740, then revisit these frontiers in its
+genuine caller context.
 
 Completed leaf comparison/test families, receipts and raw boundary reports are
-disposable after these findings and source/recipes are retained. Pending
-factory/updater/consumer hypotheses support the next coherent package.
+disposable after these findings and source/recipes are retained. Their useful
+factory/updater/consumer findings are now retained below; raw hypotheses are
+disposable after the complete source/recipe checkpoint.
+
+
+## Physical request, record and descriptor contract
+
+The request's columns/rows are signed shorts+1F8/+1FA, pattern is the word+1FC,
+flags+200 and positioned sound+204 follow them; followup sound+208 defaults-1
+and the signed control cursor is+20C. Commands are18 24-byte records from+24.
+Their first four words have explicit integer/float/bit views, followed by type
+mask+10 and an INTEGER concurrent word+14. The opaque36 bytes after commands
+remain untyped; they are not proof of original member types or padding policy.
+The existing214h constructor still cold replays33 bytes and its sole relocation
+exactly after this physical field refinement.
+
+The existing9F8h record has flags/filter at0/4, VM+8, position/velocity+4BC/+4C8,
+speed/angle+4D4/+4D8 and width/height+4DC/+4E0. Existing timers+4E4/+4F8 precede
+protection+520, cleanup script+524, active/initial control masks+528/+52C and
+state+532. Followup sound/control cursor/metadata script are+544/+548/+54C;
+18 copied commands fill550..6FF. Thirteen existing34h timer partitions at700
+now have physical parameter projections: magnitude, angle, vector, duration,
+limit and count. The real position tween is+9A8..9F3, with descriptor/variant
+signed shorts+9F4/+9F6. These are views of existing storage, not a second owner.
+
+Shared descriptor offsetsC4/C8/CC are float extent, metadata script and cleanup
+mode. The physical view names those words without claiming a canonical row
+count or valid variant capacity. The new signed cleanup-script lookup at4B0BB0
+is separate from the three already reviewed sprite-color tables at4B0BD0/
+4B0C10/4B0C30. Its data extent and canonical contents remain open.
+
+## Factory and live callback ordering
+
+The factory receives five stack inputs and returns1 for a full2000-record scan,
+-1 for minimum squared-distance rejection and0 for completed emission. It scans
+from the entry pool cursor, wraps when the NEXT record has state5, and retains
+the original cursor on both failures. Rejection occurs after writing speed,
+normalized angle and position (including literal z0.1), before state, timers,
+VM binding or control publication. The spacing threshold is owner+60 and the
+reference position is the same existing97Ch projection used by reference angle.
+
+Patterns0/1 alternate symmetric spread with odd/even column-count rules; only0
+adds the reference angle. Patterns2/3 emit circles with/without that angle;
+4/5 add half a circle step. Pattern6 randomizes angle,7 randomizes speed on a
+circle,8 randomizes both. Signed row interpolation uses rows as divisor. Random
+range rounds the span, unsigned random unit and scaled offset separately; it
+captures span before actual RandomNext32 and reads the low endpoint afterward.
+Keep the actual AddAngles(angle,0) call and float-rounded pi/two-pi doubles.
+An offset radius changes x/y, then position.z is overwritten with0.1.
+
+On success, set flags/state, reset existing timers to frame-1 and compute only
+velocity x/y, preserving velocity.z. Store request flags before resetting the
+real VM, then install the actual record selector/owner and bind through the
+real preserving binder. Read cleanup metadata after binding. Factory modes0..4
+set the cleanup script; mode5/default preserves the old script, unlike the
+updater's mode5. Load remaining metadata, followup sound and protection10; capture the initial
+mask, clear the active mask and set the selected cursor before copying all18
+command records.
+
+Inspect the first selected REQUEST command after that copy. Type2 generates
+event=(low16(value2)+7) modulo16, invokes the live callback before assigning the
+VM event, sets state2, snapshots velocity*4 into float components, subtracts
+those from position and increments the live control cursor. Other types signal
+event2 with the same callback-before-event order. Run the actual control updater
+and ANM interpreter, then publish the selected record's NEXT pointer. This final
+outer publication can overwrite a cursor advanced by nested emission.
+
+## Full control owner
+
+A signed cursor>=18 returns. Each iteration captures the selected command and
+type, then stops on type0, a nonconcurrent command while any mask is active, or
+a type already present in the active mask. Concurrent and display-flag operands
+are integer/bit tests:80000000 is nonzero even though it is floating negative
+zero. Unknown nonzero types advance normally. Type80000000 advances without
+setting a mask;200000 stores value50C and advances once;400000 replaces the
+cursor without adding one.
+
+Types1/4/8/10/20/40/100 configure actual existing timed controls, with native
+frame and parameter order. Angle resolution uses current angle for ordered
+inputs<=-990, reference angle for ordered>=990, otherwise the supplied value,
+including NaN. Speed fallback uses supplied value only when ordered>-999;
+NaN takes current speed. Direct velocity type4000000 differs: values below-990
+or NaN retain angle/speed, values>=990 add the reference angle to float(value-
+999), and ordinary values pass through. Preserve its independent comparisons.
+
+Types400/1000/20000/40000/800000/8000000/20000000 target the corresponding existing
+timer blocks, including SetStageTimer versus SetFrame(-1), vector/polar parameters,
+raw signed durations and division without an invented zero clamp. Type2000000
+sets position-tween initial/target/global controls and calls the real vector
+timer reset; its provisional z addition precedes an explicit z0 write. Sprite
+changes800 and1000000 store signed-short record fields, read extent/script
+using the full integer command descriptor, reset/rebind through real providers,
+then read cleanup mode through the live signed-short record descriptor. They
+support cleanup mode5=12. Only1000000 then signals event2. Types200/2000/
+4000/10000000 keep their real filter, cleanup, positioned-sound and VM-flag paths.
+
+Recursive type80000 constructs the actual214h request. Packed value2 supplies
+low-byte first cursor, signed byte1 variant, unsigned byte2 descriptor and bits
+24..30 pattern; high bit requests cleanup afterward. The next command supplies
+angle/spread/row count/flags. Store the parent cursor+1 before copying its whole
+command queue and calling the real consumer. After recursion increment the LIVE
+cursor once; without cleanup continue there, with cleanup call the real
+transition and pass through the ordinary tail increment once more. Callbacks
+may change that cursor. No artificial recursion bound or replacement provider
+is introduced.
+
+The consumer captures the entry pool owner before computing one reference angle,
+then reevaluates signed counts across real factory calls. Only result1 stops the
+nested loops; -1 continues. The final flags80/positioned-sound read stays live,
+even for empty counts or pool exhaustion. It always returns0.
+
+## Complete cold comparison
+
+The selected O2/Ob1/Oi/GL context owns all three complete public contributions
+in the primary source object. Independent real service inputs retain general
+factory, binding, timer, random and sound contracts. Exact-size guards reject
+all three; no entry is added to matches.csv:
+
+| Complete owner | Candidate/native | Decoded candidate/native fields | Full differing/missing positions |
+| --- | ---: | ---: | ---: |
+| Factory40A250 | 2060/2064 | 59/55 | 1720, including4 missing bytes |
+| Control updater40AA60 | 3320/2932 | 74/69 | 3094, including388 extra bytes |
+| Consumer40B5E0 | 132/136 | 4/4 | 72, including4 missing bytes |
+
+Every candidate byte, alignment byte and owned switch/byte-map byte participates
+in that comparison. Fixed relative branches are unchanged; local absolute table
+fields are rebased while retaining their candidate destination offsets. No
+field masking or size-only credit is used. Factory entry-through-RET is2005
+bytes (including six internal alignment bytes), followed by three alignment
+bytes and56 table bytes; updater is2798 through RET, two alignment bytes and132
+owned data bytes. Neither reachable-byte count is a comparison prefix.
+
+All74 updater and all4 consumer fields are uniquely symbol-bound. Factory55
+of59 fields are symbol-bound; four addresses reference private pi/two-pi data
+which lack MAP public/static names and complete PDB data ownership. Their8-byte
+values agree with the actual source constants, but those four encoded addresses
+are LEFT UNCHANGED in the complete diagnostic. They are not granted anonymous
+literal acceptance or silently rewritten onto a guessed global. This remaining
+binding obligation is separate from the large instruction/frame differences.
+
+Factory retains RET20 but uses an aligned EBP/1Ch frame versus native ESP/10h.
+Updater takes its record on the stack/RET4 and emits a GS cookie with228h frame,
+versus native ECX/RET and aligned220h. Its opaque request bytes, original member
+types and per-TU flags remain hypotheses; neither disabling cookies nor changing
+opaque storage merely to remove this frontier is acceptance. Consumer retains
+ESI request but passes reference position in EAX versus native ECX, with test/
+epilogue differences. The actual4099E0 record tick is another updater caller,
+not a supplied runtime closure.
+
+The initial range helper captured both float endpoints by value: full2096/2064,
+1816 differences. Keeping field references captures the span before PRNG and
+reads the low endpoint afterward, matching native field lifetimes; the cold
+result becomes2060/2064 and1720 differences. These remain nonexact. The event
+subtype explicitly consumes low16 before adding7, preserving native word wrap
+without depending on signed int overflow in an unrelated high word.
+
+Full same-context real-provider replay independently retains VM Reset315 (one
+field), preserving binder185 (four), vector timer reset52 (one), SetStageTimer59
+(one) and RandomNext32/153 (eight) with zero differences. The existing normal-
+COFF request33 remains exact after its header refinement. Other complete
+providers remain frontiers: reference angle101/106 (three fields,103 differences),
+cleanup291/494 (five/18,478), generic scene factory365/369 (18,289), menu sound134/
+135 (nine,114) and positioned sound168/164 (13/12,119). AddAngles has all157
+bytes but two private pi fields remain unbound in this GL image; its separate
+normal-COFF exact recipe is unchanged. Support-only observations add no exact
+ledger entries.
+
+Mapped boundary/origin/caller review covers all three owners. The14 factory and
+17 updater exterior-to-analyzer-body references all originate in their owned
+table tails; the consumer has none. Raw unaligned pointer windows were inspected:
+45E374 is bytes of the real CALL462420,4A401D/4A4415 cross numeric constants4800/
+3600, and498EA3 lies inside a16-byte GUID-shaped readonly sequence with no mapped
+reference to consumer interior40B611. None establishes another callable entry;
+the latter data owner's provenance remains open. Raw exterior E8/E9 interior
+branch scans are empty. Origins remain indeterminate independently of source.
+
+## Actual-provider source execution
+
+The real-CRT animation driver links the complete recursive sources, actual ANM
+interpreter/preserving binder/selector/VM/polar/timer/random/cleanup/sound providers,
+and executes factory, control and recursion groups in both runtime lock modes.
+It retains the existing interpreter/source examples as well. Checks include:
+
+- All nine patterns, signed row interpolation, actual seeded random call counts,
+  metadata mode differences, retained velocity.z and initialized timer scale.
+- Partial writes before spacing rejection, full pool result1, state5 wrap and
+  cursor retention/publication; type2 event/word wrap and position backtracking.
+- Stop/skip/concurrent/already-active/unknown command paths, negative-zero integer
+  tests, -990/990/-999 sentinels and NaNs, signed frames/durations, zero-divisor
+  floating behavior, real sprite rebinding, position-tween fields and VM flags.
+- Real cleanup callbacks changing the live cursor, queue contents/pans and
+  balanced locks. The input callback is an event hook, not an owned replacement.
+- Actual recursive parent ->consumer ->factory ->updater ->consumer ->factory
+  execution with two real child records, copied controls/metadata and interpreted
+  sprite/variable effects, optional parent cleanup, final sound and the outer
+  cursor overwrite. No fixture publishes the child records.
+
+The pool bytes, sentinel/cursor starting state, descriptor rows, script/sprite
+resources and reference coordinates are explicit input fixtures. Linking the
+whole pool-lifetime TU exposed still-missing registered update/draw callback and
+resource-acquisition dependencies; no stubs were added for them. The bounded
+emission driver therefore supplies that existing input storage and does not
+claim native host initialization or original-game runtime equivalence. The
+six older SDK-math fixtures remain unexercised; every exercised game provider
+uses maintained source. Actual canonical data/native construction/whole-game
+execution remain separate gates.
+
+The first complete runtime graph compiled once. After the link dependency was
+resolved by removing the unsupported lifetime TU from this bounded fixture,
+only changed/new owner/test files were recompiled/relinked; the final endpoint
+lifetime adjustment recompiled just the emission owner. All current groups pass.
+Completed comparison/test families, receipts and raw reviews are removed after
+retaining these source/recipes/findings.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit create-session-actor-record --unit update-session-actor-record-controls --unit emit-session-actor-records
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-actor-record
+scripts/repo-python scripts/compare-linked-function.py --unit update-session-actor-record-controls
+scripts/repo-python scripts/compare-linked-function.py --unit emit-session-actor-records
+scripts/repo-python scripts/test-animation-vm-execution.py
+```
+
+The strict linked comparisons intentionally fail. Continue with the full
+4154D0/17740 dispatcher, then genuine-caller/private ABI and native product/
+runtime closure, without promoting source presence to exactness.

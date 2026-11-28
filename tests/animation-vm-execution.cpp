@@ -1358,8 +1358,10 @@ void RetainedAnimationConstruction()
     g_SecondaryActorFiles = NULL; g_StageDistortionGate = NULL;
 }
 }
+void SessionActorEmissionExamples();
 int main()
 {
+    _set_abort_behavior(0, _CALL_REPORTFAULT);
     EntryAndClock(); ArithmeticAndReferences(); OrderedComparisons();
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
     ActorFactoryPublication();
@@ -1371,5 +1373,6 @@ int main()
     SessionRecordAreaServices();
     SessionObjectTransitions();
     RetainedAnimationConstruction();
+    SessionActorEmissionExamples();
     return 0;
 }

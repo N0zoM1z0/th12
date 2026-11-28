@@ -675,3 +675,6 @@ StartSessionDistortion
 ConstructSessionActorEmissionRequest
 SelectSessionActorRecordSprite
 SessionActorRecordPolarPair::SetPolar
+CreateSessionActorRecord
+UpdateSessionActorRecordControls
+EmitSessionActorRecords

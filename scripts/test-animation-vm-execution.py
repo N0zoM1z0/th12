@@ -60,6 +60,11 @@ def main() -> None:
         'src/SessionActorRecordCleanup.cpp',
         'src/SessionActorRecordTransition.cpp',
         'src/SessionActorRecordArea.cpp',
+        'src/SessionActorEmission.cpp',
+        'src/SessionActorEmissionRequest.cpp',
+        'src/SessionActorRecordPolar.cpp',
+        'src/SessionActorRecordSprite.cpp',
+        'src/SecondaryActorGeometry.cpp',
         'src/SecondaryActorArea.cpp',
         'src/SecondaryCounter.cpp',
         'src/SessionRetainedAnimationConstruction.cpp',
@@ -93,6 +98,7 @@ def main() -> None:
         'src/ProjectedAnimationTransform.cpp',
         'src/AnimationBillboardQuad.cpp',
         'tests/animation-vm-execution.cpp',
+        'tests/session-actor-emission.cpp',
     ]
     objects = []
     for source in sources:

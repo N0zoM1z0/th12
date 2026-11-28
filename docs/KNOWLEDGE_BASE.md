@@ -4244,3 +4244,43 @@ and independent polar/signed-zero/control-word examples pass. Native pool,
 recursive execution and original-game runtime remain open. Next finish physical
 request/record/control review and reconstruct the complete recursive package;
 then the full4154D0 dispatcher and genuine-caller ABI frontiers.
+
+
+## Complete record emission cycle through actual providers
+
+[40A250/40AA60/40B5E0](SESSION_ACTOR_EMISSION.md) now share maintained complete
+source, including all owned table/byte-map extents. Request214h fields,18 24h
+commands, existing9F8h record/timer partitions and D0h descriptor metadata have
+explicit physical projections. No second owner/allocation or canonical data is
+invented. Preserve integer concurrent/display-flag tests (negative-zero bits are
+nonzero), ordered angle/speed sentinel/NaN behavior, signed duration, actual
+SetStageTimer versus SetFrame and low-word event wrap.
+
+Factory rejects full pool with1 and spacing with-1 after partial position writes;
+consumer continues on-1 and captures its entry pool/reference angle while later
+counts/sound stay live. Actual recursion increments the parent cursor before
+copy/call and afterward, with one further tail increment after requested cleanup.
+Its final outer factory cursor can overwrite nested publication. Range span is
+captured before PRNG, low endpoint read afterward; keeping those field references
+reduces complete2096/2064 and1816 differences to2060/2064 and1720, still nonexact.
+
+Cold complete primary factory2060/2064 has59 fields,55 symbol-bound; four private
+pi/two-pi address fields have no MAP/PDB data ownership and are left unchanged
+in every-byte diagnostics. Updater3320/2932 has all74 fields and3094 differences;
+consumer132/136 has all4 and72. Frame/GS/stack-versus-ECX/private argument and
+switch differences remain. Strict full-size rejection and unresolved fields
+prevent exact credit; no ledger exact is added. Actual VM315/binder185/vector
+reset52/SetTimer59/Random153 support extents replay independently with every
+field/byte exact, and the refined request constructor remains cold33-byte normal
+exact. AddAngles' separate normal exact survives; its GL private-data fields do
+not receive anonymous literal acceptance.
+
+Factory/control/recursive actual-CRT/ANM source groups pass both locks, including
+all patterns, wrap/reject/full, real selector binding/queue/timers, NaNs/negative-
+zero integer cases, event wrap, actual child emission and final cursor/sound.
+Linking the whole host lifetime TU exposed unprovided registration/acquisition
+callbacks, so the bounded driver keeps pool/resource/reference storage as inputs
+and substitutes no owned body. Native host construction, canonical data and
+original runtime remain open. Completed raw reviews/caches are disposable.
+Next the full4154D0 dispatcher, then genuine-caller/private ABI and product/
+runtime closure; source presence is not exactness.

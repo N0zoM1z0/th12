@@ -264,9 +264,20 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    and paired polar40D640/30 (zero relocations). Full boundary/origin/caller/raw
    scans and actual-CRT poisoned-storage/selector/polar leaf examples pass.
    Selector uses record9F4/9F6 through VM+4B0; five actual installations are
-   reviewed. All three large owners remain missing: updater can recurse through
-   consumer/factory, so reconstruct their complete cycle through actual bodies.
-   See [emission contracts and recovery](SESSION_ACTOR_EMISSION.md). Keep concrete
+   reviewed. The complete recursive cycle now has source in SessionActorEmission.cpp:
+   factory2060/native2064 (59 decoded fields,55 symbol-bound and4 unresolved
+   private pi addresses left unchanged;1720 differences), updater3320/2932
+   (all74 fields,3094 differences) and consumer132/136 (all4 fields,72 differences).
+   Complete PDB owners and every table/byte-map byte are compared; no exact added.
+   Header request/record/control/descriptor projections retain real offsets and
+   raw integer/concurrency/packed-byte behavior. Actual CRT/ANM factory/control/
+   recursion groups pass both locks, real child publication, outer cursor
+   overwrite, low-word event wrap, masks/NaNs/timers and callbacks. Pool storage
+   and resources are inputs; host initialization/registered callbacks stay open.
+   VM Reset315/binder185/vector reset52/SetTimer59/Random153 retain full zero-
+   difference support replays; request33 remains cold normal exact. See
+   [emission contracts and recovery](SESSION_ACTOR_EMISSION.md). Next complete
+   the full dispatcher. Keep concrete
    laser virtual/data/native-family execution as the separate R06 gate. Do not execute diagnostic factory/area anchor images.
    See [construction/factory contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4
