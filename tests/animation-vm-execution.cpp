@@ -18,6 +18,9 @@
 #include "StageSceneMeshConstruction.hpp"
 #include "SessionLowerCleanup.hpp"
 #include "SecondaryActorInstructionSetup.hpp"
+#include "SessionObjectTransition.hpp"
+#include "SecondaryItemFactory.hpp"
+#include "SoundEffectEnqueue.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <math.h>
@@ -40,6 +43,9 @@ ActorInstructionPositionCache g_ActorInstructionPositionCache;
 SecondaryMasterView *g_SecondaryMaster;
 SecondaryHostFilesView *g_SecondaryActorFiles;
 StageDistortionGateView *g_StageDistortionGate;
+SessionRetainedPoolPrefixView *g_SessionRetainedPool;
+SoundManagerQueueView g_SoundManagerQueue;
+SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
 
 // Only unexercised SDK math entrypoints are fixtures. Unexpected drawing fails
 // immediately; the interpreter and every owned provider use maintained source.
@@ -641,11 +647,106 @@ void __fastcall ObserveRetainedConstruction(AnimationEventVmView *, int event)
         }
     ++retainedObservations;
 }
+
+struct TransitionTestOwner : SessionListOwner44f4PrefixView
+{
+    unsigned char unknown01c[0x488 - 0x1c];
+    SceneAnimationFileView *file;
+};
+typedef int (SessionObjectTransitionView::*TransitionMethod)(int, int);
+struct TransitionTestVtable
+{
+    void *unused[5];
+    int (__thiscall *transition)(SessionOwnedNodeView *, int, int);
+};
+TransitionMethod transitionMethods[] = {
+    &SessionObjectTransitionView::TransitionLine,
+    &SessionObjectTransitionView::TransitionClippedLine,
+    &SessionObjectTransitionView::TransitionNodes
+};
+void InitializeTransitionList(SessionObjectTransitionView *objects, TransitionTestVtable *tables)
+{
+    typedef char NativeMethodPointer[(sizeof(TransitionMethod) == 4 &&
+        offsetof(TransitionTestVtable, transition) == 0x14 &&
+        offsetof(TransitionTestOwner, file) == 0x488) ? 1 : -1];
+    // Synthetic input vtables point directly to the three actual owned bodies.
+    // This does not reconstruct the still-missing native family constructors.
+    memset(objects, 0, sizeof(*objects) * 3);
+    memset(tables, 0, sizeof(*tables) * 3);
+    for (int family = 0; family < 3; ++family)
+    {
+        memcpy(&tables[family].transition, &transitionMethods[family], 4);
+        objects[family].vtable = reinterpret_cast<SessionOwnedNodeVtableView *>(&tables[family]);
+        objects[family].position.y = 100;
+        objects[family].length = 33;
+    }
+}
+void SessionObjectTransitions()
+{
+    TransitionTestOwner owner; memset(&owner, 0, sizeof(owner)); g_SessionOwner44f4 = &owner;
+    SecondaryItemPoolView *pool = static_cast<SecondaryItemPoolView *>(calloc(1, sizeof(*pool)));
+    assert(pool); g_SessionRetainedPool = reinterpret_cast<SessionRetainedPoolPrefixView *>(pool);
+    Program program; program.Add(2);
+    unsigned char *scripts[5];
+    for (int i = 0; i < 5; ++i) scripts[i] = reinterpret_cast<unsigned char *>(program.commands);
+    SceneAnimationFileView file;
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    for (int locked = 0; locked < 2; ++locked)
+    {
+        g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54)); assert(g_RenderBatch);
+        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+        memset(&file, 0, sizeof(file)); file.scripts = scripts; owner.file = &file;
+        memset(pool, 0, sizeof(*pool)); g_MainRuntime.flags = locked ? 0x8000 : 0;
+        SessionObjectTransitionView objects[3]; TransitionTestVtable tables[3];
+        InitializeTransitionList(objects, tables);
+        for (int family = 0; family < 3; ++family)
+        {
+            objects[family].protection = 1; objects[family].transitionState = 7;
+            assert((objects[family].*transitionMethods[family])(1, 1) == 0);
+            assert(objects[family].transitionState == 7 && !file.unknown130 && !pool->ringIssues);
+            objects[family].length = 16;
+            assert((objects[family].*transitionMethods[family])(1, 0) == 0);
+            assert(objects[family].transitionState == 1 && !file.unknown130 && !pool->ringIssues);
+        }
+        objects[0].position.x = objects[1].position.x = 500;
+        objects[0].length = objects[1].length = 33;
+        assert(objects[0].TransitionLine(1, 0) == 2 && file.unknown130 == 2 && !pool->ringIssues);
+        assert(objects[1].TransitionClippedLine(1, 0) == 2 && file.unknown130 == 2 && !pool->ringIssues);
+        objects[0].position.x = objects[1].position.x = 0;
+        assert(objects[0].TransitionLine(1, 0) == 2 && file.unknown130 == 4 && pool->ringIssues == 2);
+        assert(objects[1].TransitionClippedLine(1, 0) == 2 && file.unknown130 == 6 && pool->ringIssues == 4);
+        SessionTransitionNodeView nodes[7] = {0};
+        for (int j = 0; j < 7; ++j) { nodes[j].position.x = 1000; nodes[j].position.y = 100; }
+        nodes[0].position.x = 0; nodes[3].position.x = -224; nodes[6].position.x = 1000;
+        objects[2].nodes = nodes; objects[2].nodeCount = 7;
+        objects[2].nodeScript = -1; // Signed short produces script 2.
+        assert(objects[2].TransitionNodes(1, 0) == 0 && file.unknown130 == 9 && pool->ringIssues == 5);
+        SceneAnimationVmView *vm = registry->first->vm;
+        assert(vm->scriptId == 4 && vm->layer == 23 && vm->offset.x == 732 && vm->offset.y == 116);
+        for (int j = 0; j < 6; ++j) vm = vm->updateNode.next->vm;
+        assert(vm->scriptId == 2 && vm->offset.x == 224 && vm->offset.y == 116);
+        assert(registry->executedScripts == 9 && !g_MainRuntime.criticalDepth[9]);
+        for (int j = 0; j < 5; ++j)
+        {
+            SecondaryItemView &item = pool->records[616 + j];
+            assert(item.state == 5 && item.type == 9 && item.unknown9b8 == 9);
+            assert(fabs(item.velocity.y + 0.6) < 0.00001 && item.velocityZ == 0);
+        }
+        assert(pool->records[616].position.x == 8 && pool->records[617].position.x == 24);
+        assert(pool->records[620].position.x == 0 && pool->ringIndex == 5);
+        free(g_RenderBatch); g_RenderBatch = NULL;
+    }
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]); g_MainRuntime.flags = 0;
+    free(pool); g_SessionRetainedPool = NULL; g_SessionOwner44f4 = NULL;
+}
 void RetainedAnimationConstruction()
 {
     struct TransitionedObject : SessionOwnedNodeView { int state; } transitioned;
     memset(&transitioned, 0, sizeof(transitioned)); transitioned.state = 1;
-    SessionListOwner44f4PrefixView objects = {0};
+    TransitionTestOwner objects; memset(&objects, 0, sizeof(objects));
+    SessionObjectTransitionView mixed[3]; TransitionTestVtable tables[3];
+    SessionTransitionNodeView nodes[4] = {0};
+    for (int node = 0; node < 4; ++node) nodes[node].position.y = 100;
     g_SessionOwner44f4 = &objects;
     SessionActorFilesStorageView *records = static_cast<SessionActorFilesStorageView *>(
         calloc(1, sizeof(SessionActorFilesStorageView)));
@@ -666,8 +767,8 @@ void RetainedAnimationConstruction()
     unsigned char data[64] = {0};
     SessionRetainedAnimationEntry *entries = reinterpret_cast<SessionRetainedAnimationEntry *>(data);
     entries[0].offset = 32; entries[1].offset = 48; host->data = data;
-    Program programs[4]; unsigned char *scripts[4];
-    for (int i = 0; i < 4; ++i)
+    Program programs[5]; unsigned char *scripts[5];
+    for (int i = 0; i < 5; ++i)
     {
         Command &write = programs[i].Add(6, 0, 1);
         write.args[0].integer = 10000; write.args[1].integer = 100 + i; programs[i].Add(2);
@@ -680,6 +781,10 @@ void RetainedAnimationConstruction()
         g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
         assert(g_RenderBatch);
         memset(&file, 0, sizeof(file)); file.scripts = scripts;
+        objects.file = &file;
+        InitializeTransitionList(mixed, tables);
+        mixed[0].next = &transitioned; transitioned.next = &mixed[1];
+        mixed[1].next = &mixed[2]; mixed[2].nodes = nodes; mixed[2].nodeCount = 4;
         StageMeshRuntime().animationFile = &file;
         SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
         ActorInstructionSettingsView &settings =
@@ -696,7 +801,7 @@ void RetainedAnimationConstruction()
             memset(&record, 0, sizeof(record)); record.state532 = 1;
             RecordPosition(record).x = 300; RecordEndingScript(record) = -1;
             record.vm.callback = ObserveRetainedConstruction;
-            objects.first = selection == 2 ? &transitioned : NULL;
+            objects.first = selection == 2 ? &mixed[0] : NULL;
             SelectSessionRetainedAnimation(index);
             SessionRetainedAnimationStorageView *current =
                 reinterpret_cast<SessionRetainedAnimationStorageView *>(host->animations);
@@ -729,8 +834,10 @@ void RetainedAnimationConstruction()
             assert(current->colors[0] == 0xf8f08f && current->colors[1] == 0x8088ff && current->colors[2] == 0xd8d8d8);
             assert(master->first == &actorNode && master->count == 1 && actor->state.flags == 0x1000000);
             assert(master->time.current == beforeTime + selection + 1);
-            assert(file.unknown130 == static_cast<unsigned int>((selection + 1) * 4));
+            assert(file.unknown130 == static_cast<unsigned int>((selection + 1) * 4 + (selection == 2 ? 6 : 0)));
             assert(registry->executedScripts == file.unknown130 && !registry->second);
+            if (selection == 2)
+                for (int family = 0; family < 3; ++family) assert(mixed[family].transitionState == 1);
         }
         DestroySessionRetentionAnimations(host->animations); operator delete(host->animations); host->animations = NULL;
         free(g_RenderBatch); g_RenderBatch = NULL;
@@ -750,6 +857,7 @@ int main()
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();
     SessionRecordCleanup();
+    SessionObjectTransitions();
     RetainedAnimationConstruction();
     return 0;
 }

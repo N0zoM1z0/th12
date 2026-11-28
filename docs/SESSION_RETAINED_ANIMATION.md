@@ -2,8 +2,9 @@
 
 This package supplies the complete 41F900/732 constructor and 41FBE0/180 selector
 before the remaining actor dispatcher. The existing 41CD90 cleanup body and the
-actual record/master/animation providers are reused. No complete dispatcher,
-whole-product or mixed-session-object runtime gate follows from source presence.
+actual record/master/animation providers are reused. The three actual slot+14
+transition bodies are supplied as the next dependency package. Source presence
+does not establish exact codegen, complete dispatcher or whole-product closure.
 
 ## Physical owner and constructor
 
@@ -93,15 +94,17 @@ relative entry offsets, old-ID release, publication after construction,
 unchanged/changed settings values and actual record/master cleanup effects.
 All corrected bounded cases pass. The fixture links the actual document cleanup/
 marking providers needed by the existing retention TU; no owned link stub is
-introduced. Its physical object list is empty or contains an already-transitioned state 1 exclusion; it
-does not supply a substitute for any owned virtual provider. That branch coverage
-does not establish mixed-list or complete actor-cycle equivalence.
+introduced. The expanded fixture also supplies a mixed list pointing directly
+to all three actual transition bodies, with a state 1 exclusion between them.
+It observes six additional real effect publications and all three final states.
+These synthetic input vtables do not reconstruct native family constructors or
+establish original/reconstructed runtime or complete actor-cycle equivalence.
 
-## Remaining virtual transitions
+## Supplied virtual transitions
 
 Constructors 428520/428560/4285B0 install vtables 4A0654/4A0704/4A06AC. Actual
-slot+14 bodies 42A800/604,42BD90/741 and 42E3E0/460 still need source and complete
-caller/type review. Their real game callees are the already supplied item factory
+slot+14 bodies 42A800/604,42BD90/741 and 42E3E0/460 now have complete maintained
+source in `SessionObjectTransition.cpp`. Their real game callees are the supplied item factory
 4273F0, actual ANM providers, and the polar leaf 42E880 used by the first two.
 42A800 owns 604 bytes, including three alignment bytes which Ghidra excludes
 from its 601-byte instruction set; do not compare a truncated 601-byte prefix.
@@ -119,6 +122,85 @@ selector: all three actual slot+14 bodies store 1 there after their transition.
 Native 42BD90 does so at 42BE61, alongside the observed 42A800/42E3E0 tail stores.
 The constructor skips state 1. This does not justify omitting a vtable family
 from the mixed-list source/runtime obligation.
+
+All three have the actual receiver in ECX, two integer stack inputs and RET8.
+The inputs request item emission and respect for the nonzero protection word
+at+44C. If both protection conditions hold, the functions return zero without
+changing state or emitting anything. Otherwise they finish by writing state 1.
+The physical prefix exposes only observed fields; original nominal family names
+and constructor ownership are still unknown.
+
+The two line owners compute a pair with angle+68 and magnitude 8 through the
+actual 42E880 primitive. They start at position+50 plus that pair and sample every
+16 units while length+6C is greater than distance+8, starting distance 8. Length
+16 produces no samples, and length 33 produces two. Both return the number of
+samples visited. **42A800 emits an effect even outside the screen; 42BD90 clips
+effects against a radius-16 rectangle, but still counts clipped samples.**
+Their signed script words are+47A and+4A6, respectively; the effect script is
+twice that value plus 4. Effects precede items in these two owners.
+
+The node owner captures the array pointer+F9C, reads its live signed count+470,
+copies each position and advances by 14h. Only indices divisible by three emit.
+It emits an eligible item before the effect, uses signed script+46E doubled plus
+4, emits effects outside the screen too, and always returns zero. It neither
+unlinks the object nor frees the captured node array.
+
+An item is type 9, angle -1.5707963705062866f and speed 0.6000000238418579f,
+through the actual 4273F0 owner. Its radius-32 screen test rejects ordered
+`x+32 <= -192`, `x-32 >= 192`, `y+32 <= 0` or `y-32 >= 448`. The effect clipping
+test uses radius 16 instead. Equality is outside; unordered coordinates are not
+silently converted to an ordered rejection.
+
+Each effect reloads the actual 44F4+488 file, increments its reference count,
+allocates a real VM, sets flags2 bit 0 and layer 23, writes offset
+`(x+32+192, y+16, z)`, binds the selected script and publishes primary-back.
+The actual runtime flag 8000h guards critical section/depth 9 and is read again
+after script execution/publication before unlocking. Source helpers explicitly
+expand these observed lower calls into each owner; no private helper address is
+invented as a native callee. Original production headers and flags remain unknown.
+
+### Full transition comparisons and bounded execution
+
+| Owner | Complete candidate/native | Candidate/native fields | Full differing/missing positions |
+| --- | --- | --- | --- |
+| TransitionLine | 579/604 | 29/28 | 562, including 25 missing bytes |
+| TransitionClippedLine | 689/741 | 32/31 | 721, including 52 missing bytes |
+| TransitionNodes | 450/460 | 24/24 | 418, including 10 missing bytes |
+
+Cold pinned VC9 builds have complete primary PE/MAP/PDB ownership, exhaustive
+decoded candidate fields and unique source-symbol bindings. The two line
+candidates additionally load float 16 from the canonical constant pool at
+4A3E68; native code instead retains/reuses double 16. This extra field is included
+in the full comparison. No missing bytes, fixed local branches or relocations
+are masked. Strict native-size acceptance rejects all three; no exact row is added.
+The initial ordinary-inline source produced 404/518/282 bytes with outlined
+helpers; a bounded /Ob2 context produced the same sizes. Explicit expansion
+recovers the observed lower-call boundary but does not prove original flags.
+
+Native entry/RET, adjacent boundaries and all vtable references were reviewed
+read-only. No exterior interior instruction reference or raw E8/E9 candidate was
+found. Three unaligned raw pointer candidates are false positives: file offsets
+1084 and 7031B span an ADD immediate and a CALL encoding, respectively; A30C1
+overlaps the float 96 constant at 4A40C0. They are not interior entries. Origins
+remain indeterminate.
+
+The actual-ANM/VC9 real-CRT examples pass both lock branches, protection early
+returns, length-16 exclusion, two-sample returns, off-screen line versus clipped
+effects, signed-short node scripts, every-third-node emission, ordered rectangle
+equality, actual item pool/ring/velocity state, effect positions and the mixed
+retained-constructor list. All called item, polar, allocation, binding, interpreter
+and publication bodies are maintained providers. Native family construction,
+full actor execution and original/reconstructed runtime comparison remain open.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit transition-session-line --unit transition-session-clipped-line --unit transition-session-nodes
+scripts/repo-python scripts/compare-linked-function.py --unit transition-session-line
+scripts/repo-python scripts/compare-linked-function.py --unit transition-session-clipped-line
+scripts/repo-python scripts/compare-linked-function.py --unit transition-session-nodes
+scripts/repo-python scripts/test-animation-vm-execution.py
+```
+
+The three strict comparisons intentionally reject the retained frontiers.
 
 ## Virtual-caller and stack-lifetime cautions
 

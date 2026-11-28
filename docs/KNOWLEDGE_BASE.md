@@ -10,6 +10,34 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Actual session-object transitions before dispatcher list services
+
+The complete slot+14 owners 42A800/604,42BD90/741,42E3E0/460 now have source in
+`SessionObjectTransition.cpp`. Cold complete candidate extents 579/689/450 have
+29/32/24 uniquely bound fields versus native 28/31/24. Full 562/721/418 differing
+or missing positions include 25/52/10 missing bytes; none is exact. The extra
+line-owner field is canonical float 16 versus native retained double 16. Ordinary
+inline and /Ob2 both left outlined helpers at 404/518/282; explicit expansion
+restores actual lower-call boundaries. Original headers/TU/flags remain unknown.
+
+All inputs are actual two-integer thiscall/RET8 contracts. Respecting nonzero
+protection+44C returns zero without changing state; otherwise all three finish
+with state+0C=1. Line owners sample at 8 then every 16 units and count all visited
+samples. 42A800 emits off-screen effects; 42BD90 clips radius 16 but still counts
+clipped samples. Both emit effects before eligible radius-32 type-9 items.
+42E3E0 visits a captured 14h-stride node array+F9C with live count+470, processes
+every third node, emits items before effects and returns zero. Signed short
+scripts+47A/+4A6/+46E select twice the value plus 4. Preserve ordered boundary
+rejection, live length/count rereads, genuine polar and real ANM/item providers.
+
+Actual ANM/real-CRT examples pass both locks, protection, sampling/clipping,
+signed script and node stride, item ring/velocity and mixed retained-constructor
+list execution through all three real bodies. Synthetic input vtables do not
+close native family construction or original/reconstructed runtime equivalence.
+Next supply actual dispatcher list callers 428670/428750, then the distinct
+slot+1C dependency for 4286F0 and remaining factory/session owners. See
+[complete transition contracts](SESSION_RETAINED_ANIMATION.md).
+
 ## Retained animation construction and actual virtual state
 
 Both 41F900/732 and 41FBE0/180 now have complete natural source, reusing actual
@@ -26,8 +54,8 @@ without a missing-ID fallback. Host publication and index/settings assignment
 follow the complete constructor. Relative table offsets are loaded as part of
 the new-expression arguments, after allocation. Actual ANM/CRT examples cover
 both locks, field defaults, old-ID release, publication timing, settings
-preservation/reset, real transitive cleanup, and only empty/already-transitioned
-object lists. They do not close the actual slot+14 or complete actor cycle.
+preservation/reset and real transitive cleanup. The following transition package
+adds mixed-list source execution; the complete actor cycle remains open.
 
 The+0C word is **transition state**, not the constructor's class-family selector:
 42A800 and 42E3E0 store 1 at their tails, and 42BD90 does so at 42BE61. The constructor
@@ -35,8 +63,8 @@ skips state 1. Concrete vtables still lead to the real 604/741/460-byte provider
 Their item/ANM callees already have source; the paired 42E880/30 polar leaf is now
 cold normal-COFF exact, zero relocations, after complete caller/boundary/origin
 review. Preserve 42A800's complete 604-byte extent, not Ghidra's 601 instruction
-bytes. This is the next scoped dependency package before remaining dispatcher
-services and the full 4154D0 owner. Actual 428670/428750 call slot+14;4286F0 calls
+bytes. These actual providers now have source and full comparison frontiers as
+recorded above. Actual 428670/428750 call slot+14;4286F0 calls
 slot+1C and sums results, so it is a separate service. Ghidra's float second input
 for 42A800 is not evidence: integer input stack+8 is overwritten by the FST at
 42A828 and reused as float scratch later. Native stack lifetimes govern types.

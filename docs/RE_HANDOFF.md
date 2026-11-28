@@ -109,13 +109,22 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    cold 663/native732 and 162/native180 comparisons remain nonexact; all 24/eight
    fields, EH/cookie and missing bytes were reviewed. See
    [retained construction](SESSION_RETAINED_ANIMATION.md).
-   Next supply actual session-object+14 providers 42A800/604,42BD90/741,42E3E0/460.
-   Existing item/ANM callees are supplied, and their paired 42E880/30 leaf is now
-   exact. Object+0C is transition state (all three write 1), not a class selector.
+   Completed source: actual session-object+14 providers 42A800/604,42BD90/741,
+   42E3E0/460. Cold full 579/604,689/741,450/460 comparisons remain nonexact:
+   29/32/24 uniquely bound fields, full562/721/418 differing/missing positions.
+   Both line owners count samples; only 42BD90 clips effects (radius16). The node
+   owner processes every third 14h-stride node and returns0; all use actual item/
+   ANM providers and paired exact 42E880 where needed. Object+0C is transition
+   state (all three write1), not a class selector.
    Keep 42A800's full 604 bytes, including three alignment bytes. Its purported
    float argument is reused integer stack+8 scratch; follow the documented
    native stack lifetimes. 428670/428750 call slot+14;4286F0 uses slot+1C.
-   Mixed-list execution remains open; empty/state 1 fixtures do not close it.
+   Actual mixed-list source examples now pass all three bodies, a state1 skip,
+   both lock branches and real effect publications. Synthetic input vtables do
+   not close native family construction or original/reconstructed equivalence.
+   Next supply actual dispatcher list callers 428670/121 and 428750/47. Then
+   follow 4286F0's distinct slot+1C providers before that caller and the pending
+   factory/session dependencies. Preserve next+8 before every virtual call.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
 4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers
@@ -154,7 +163,10 @@ The same driver now also passes the session-record rectangle/transition/sweep
 examples through actual providers, including callback ordering and active final
 slot exclusion. The retained constructor/replacement driver additionally passes
 all four scripts, timer/field defaults, old release, publication/index/settings
-order and real cleanup dependencies, in both lock branches. Mixed-list and full
+order and real cleanup dependencies, in both lock branches. Its expanded mixed
+list executes all three real transition bodies and skips state1; separate source
+examples check protection, sample counts, clipping and actual item-ring effects.
+Native family construction, original/reconstructed equivalence and full
 actor-cycle execution remain open. Earlier animation-factory and
 argument fixture findings remain in the topic documents; no whole-game runtime
 claim follows from these bounded tests.
