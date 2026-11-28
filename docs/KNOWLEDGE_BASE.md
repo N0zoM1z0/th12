@@ -3228,3 +3228,24 @@ zero-relocation zero-difference checks and enter the exact ledger. These close
 type2 body prerequisites, not the lower-provider frontiers or original runtime.
 Completed families are removed. Next original descriptor3/4 and full data supplier
 before controller/state integration; no historical cohort replay is needed.
+
+
+## Type 4 emitter initialization is exact, but its update creates real type 3
+
+[The independent170-byte initializer](SECONDARY_EFFECTS.md) now has cold complete
+primary PE/MAP/PDB ownership, all5 fields and zero differences after boundary/
+origin review. The48-byte record stores raw XYZ, timer0, offsets0/0 and speeds
++18/-18; VM offset copies before mask2 clear while layer is retained. Actual-CRT
+full-record/VM/old-data/raw-NaN/signed-zero and both input-alias cases pass.
+
+Fresh target-attested calls and raw bytes order the next work: type3 requires
+its own101/101 angle leaves and30-byte XY helper before full ribbon update;
+existing angle/motion/area/atan2 providers are available. Both101-byte bodies are
+identical to separately owned exact465280, but require their own source/binding
+contexts. Type4 update emits type3 twice every4 new frames with sound28, then
+advances its clock. Its second bounce test reads offset1 again after updating
+offset0; preserve that observed behavior and reloads across real calls.
+
+The data supplier/controller gate follows those actual3/4 families. Current170-
+byte exact and hypothesis review do not close them or original runtime. Completed
+initializer/fixture families are removed; pending ribbon/emitter review is private.

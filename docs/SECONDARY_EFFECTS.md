@@ -577,3 +577,76 @@ hook bodies supplied; their original initial data definition remains open. Next
 review/source actual3/4 families, retain the complete original descriptor provider,
 then join the concrete controller with state/creator/ending. Bootstrap, original
 runtime, native product and unrelated exact frontiers remain separate obligations.
+
+
+## Type 4 emitter initialization is exact; type 3 precedes emission closure
+
+`SecondaryRibbonEmitter.cpp` supplies46A250/170 with a checked48-byte record:
+XYZ0, timerC, offsets20/24 and speeds28/2C. It publishes actual malloc storage
+before clearing it, resets offset1 then offset0, sets speeds+18/-18, copies raw
+input XYZ, initializes the actual timer to0, copies XYZ into VM offset and clears
+VM mask2. It retains layer and every other VM byte, with no old-data release or
+new allocation/null policy. Coordinate copying is untransformed and bitwise;
+it must not reuse the pulse's translation arithmetic.
+
+Cold pinned VC9 /GL complete170-byte primary PE/MAP/PDB ownership, current receipt
+and all5 canonical fields replay with zero differences after the existing and
+focused boundary/origin reviews. All51 instructions are recursively reachable,
+ending at RET before6 INT3 bytes. The only observed entry pointer is4AF1C4;
+full fixed-control/raw-pointer scans find no external interior targets. The unit
+enters the exact ledger without claiming original nominal classes or authorship.
+
+Actual-CRT full48-byte data/VM/old-data tests pass finite and raw signaling/quiet
+NaN/negative-zero payloads, VM-offset alias and generated-slot alias. The latter
+checks both early new-pointer publication and copying the old flag word into
+position.Y before VM mask2 is cleared. The expected VM image changes only data,
+offset and that mask; layer is preserved. Actual timer/easing sources are linked.
+No original-runtime, fault-injection or full emitter execution claim follows.
+
+Target-attested local call review establishes the remaining dependency order:
+
+```mermaid
+flowchart LR
+  A[Angle and XY leaves] --> B[Type 3 ribbon update]
+  C[Area and motion owners] --> B
+  D[Type 3 ribbon initialization] --> E[Type 4 emission update]
+  B --> E
+  F[Type 4 initialization: exact] --> E
+  E --> G[Original descriptor provider]
+  G --> H[Controller and state/creator integration]
+```
+
+Type3 initialization469750/1511 uses actual normalization twice and circular-area
+creation in addition to malloc/memset. Its malloc extent is418h, with an initial
+12-point history and24 render vertices; raw first-input/clearing order and FP
+footprints still need full source review. Type3 update469D40/1236 uses the already
+sourced motion/angle owners, CRT atan2 and three missing leaves. Actual42E770/101
+and46A520/101 are byte-identical to the separately owned exact465280 angle-difference
+body, including their fixed constants/branches. Their source and acceptance must
+remain separate owners. Actual46A4A0/30 is the XY polar leaf; existing similar
+polar sources do not automatically grant it exact credit. Canonical4937AA already
+has the maintained `__CIatan2` binding; reuse that role rather than the decompiler's
+incorrect integer-call hypothesis.
+
+Type4 update46A300/368 depends on real type3 through the general creator, so its
+full execution gate follows type3. Raw native review confirms: signed current<300
+captures current VM offset; a new frame divisible by4 queues positioned sound28,
+then creates type3 twice from a six-float payload. It uses offset1 before updating
+it by speed1 and inverts speed1 when the updated absolute offset reaches24. After
+the first real creation call, it uses/updates offset0 but tests **offset1 again**
+before inverting speed0. Do not repair that second test to offset0. Angle payload
+is stored float negative-half-pi; the trailing XYZ is the current reference
+position. It reloads fields between real calls and always advances the actual
+timer on nonterminal calls. These are retained raw findings, not source acceptance
+for the pending1511/1236/368-byte owners or their draw/release/event gaps.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-secondary-ribbon-emitter
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-secondary-ribbon-emitter
+scripts/repo-python scripts/test-secondary-ribbon-emitter.py
+```
+
+The selected initializer comparison is exact. Completed initializer/fixture
+families and receipts are removed after checkpointing. Pending type3/4 hypotheses
+remain private; next supply their angle/XY leaves, then ribbon initialization/
+update and actual emitter update/hooks before the original descriptor provider.

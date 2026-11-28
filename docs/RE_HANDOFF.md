@@ -49,6 +49,21 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Type4 emitter initialization](SECONDARY_EFFECTS.md) now supplies46A250/170 as
+cold complete linked-PE exact: primary PE/MAP/PDB ownership, current receipt,
+all5 fields and zero differences after boundary/origin review. Actual-CRT48-byte
+data/VM/old-data/raw-NaN/signed-zero/offset-alias/generated-slot-alias checks pass,
+including copy before VM mask2 clear. Layer is retained. Completed families and
+receipts are removed; pending type3/4 review is private.
+**Next source the type3 leaves42E770/101 and46A520/101 (both byte-identical to
+separately owned exact465280), plus46A4A0/30 XY polar. Then469750/1511 ribbon init
+and469D40/1236 update with actual area/motion/atan2 providers, followed by46A300/368
+emitter update and real3/4 empty hooks.** Type4 creates type3 twice every4 new
+frames with sound28; the second bounce checks offset1 again, not offset0. Preserve
+reloads across calls. Retain original descriptor data only with real providers,
+then controller/state/creator/ending; native product and original runtime are open.
+
+
 [Complete type2 callback source](SECONDARY_EFFECTS.md) now supplies update87,
 draw72 and release/event3/3 through actual creator/trail/timer/world/circle/flush.
 Both-lock actual64-TU unit/half/double/frozen creation/removal cases pass child/

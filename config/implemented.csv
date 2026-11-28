@@ -554,3 +554,4 @@ DrawSecondaryPulseEffect
 ReleaseSecondaryPulseEffect
 HandleSecondaryPulseEvent
 UpdateSecondaryPulseEffect
+InitializeSecondaryRibbonEmitter

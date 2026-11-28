@@ -555,3 +555,4 @@ DrawSecondaryPulseEffect,0x00410840,function
 ReleaseSecondaryPulseEffect,0x00410890,function
 HandleSecondaryPulseEvent,0x004108A0,function
 UpdateSecondaryPulseEffect,0x004107E0,function
+InitializeSecondaryRibbonEmitter,0x0046A250,function
