@@ -9,6 +9,7 @@ existing narrow scheduler views; they do not merge unreviewed actor behavior.
 | --- | ---: | --- | --- |
 | `004123C0` | 126 | ConstructSecondaryActorState | Exact |
 | `00413230` | 819 | ConstructSecondaryActor | Frontier: 825-byte candidate |
+| `00412990` | 582 | CreateSecondaryActor | Frontier: 610-byte candidate |
 
 Both complete existing extents have CFG/reference/neighbor review and no external
 interior entry. There is no new inventory gap or match-size waiver. Original
@@ -20,7 +21,8 @@ The actor vtable at 0049FC50 has complete-object locator 004AA3E4 and type
 descriptor 004B2EF8 naming `.?AVEnemyInf@@`. Its hierarchy names EnemyInf then
 SptInf, independently supporting the observed manager base. The actual factory
 pushes **27B8h** before operator new at 004129A0 and calls the constructor at
-004129B3. That allocation observation does not reconstruct the factory.
+004129B3. The complete factory is now supplied below; this allocation observation
+alone did not establish its behavior.
 
 The maintained construction view has the existing 103Ch manager base, one word
 at +103C, state at +1040 with observed clear extent **1774h**, and a final word
@@ -118,3 +120,71 @@ registers its completed node before invoking the real actor/base destructor
 chain, and verifies the master becomes empty afterward. Unreviewed game-global
 overrides are not supplied. Full gameplay, original/reconstructed game runtime
 equivalence and portability remain open.
+
+## Actual creator and state-before-publication protocol
+
+`SecondaryActorFactory.cpp` now supplies all of `00412990`, including its
+504 native code bytes, 20-byte five-entry switch table and 58-byte index map.
+The existing checked 80-byte creation block and name/block/RET8 declaration
+remain unchanged. No code-only prefix or shortened owner is substituted.
+
+The creator captures the canonical master before allocation and invokes the
+actual constructor. It copies position into local motion, the +1604 word,
+both initial counter values and primary drop type. The low bits of two parameter
+words assign state flag bits 18 and 25; unrelated bits survive. Difficulty is
+the low byte of the masked shift derived from canonical settings+68. All twelve
+raw parameter words copy into the existing 48-byte +23C storage, without numeric
+conversion of possible float values. The late timer is initialized if required
+and then set to previous 1, current 2, fraction 2. The +234 word becomes zero;
+counter values at least 1,000 add state flag 20000000h.
+
+**Actual state update runs before list publication, ID assignment and default
+ending settings. Its return value is ignored.** This order allows scripts/hooks
+to create and register children first. The outer creator continues to use its
+captured master after that call. It reads the current master ID twice, assigns
+the actor's +27B4 identity and ending sound `(id&1)+3`, and defaults the ending
+script to 84. If state +224 is 1, indices 0/54 select 84, 5/55 select 81,
+10/56 select 87 and 15/57 select 90. Other indices retain the default. File index
+becomes zero. These writes occur after the first script run, as native does.
+
+The real embedded node is appended to the captured master's list. If an existing
+tail has a successor, the creator preserves and relinks that successor before
+installing the new tail. It does not blanket-clear the node or replace native
+publication with a fixture registration. Count increments, the previous-ID word
+captures the current ID, and incremented unsigned ID zero wraps to one.
+
+The selected cold pinned VC9 producer includes actual state, its direct game
+providers, actor construction/state construction/destruction, detach, bindings,
+and independent incoming creation/construction/update inputs. Its complete
+primary PE/MAP/PDB contribution is **610 bytes**, with current receipt and full
+decoded ownership: 532 code bytes, 20 table bytes and 58 map bytes. All **14 fields**
+are accounted: seven canonical externals with native multiplicities and seven
+owned switch/table fields. The full 58-byte byte map agrees with native.
+
+The genuine constructor context removes the normal-COFF candidate's EH frame
+(666-byte preliminary owner); no exception-model flag was changed. The linked
+diagnostic still promotes the parameter block to EBX/RET4, while native keeps
+both inputs on the stack/RET8. It caches the state subobject and spills the
+captured master/actor; register and store scheduling also differ. All fixed local
+table destinations remain acceptance obligations. Complete diagnostic replay
+includes the 28 additional candidate bytes; strict native acceptance rejects
+the owner size. No exact credit follows the matching byte-map contents.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit create-secondary-actor
+scripts/repo-python scripts/compare-linked-function.py --unit create-secondary-actor
+```
+
+The diagnostic is never run. Completed creator/state comparison families are
+removed after checkpointing. The real controller/state/creator/ending cycle
+still needs the game virtual services before runtime execution. Actual slot-zero
+adapter 4154C0/11 tail-jumps to state instruction dispatcher **4154D0/17,740**;
+the adapter alone cannot close it. Global accessors 419A20/1,232, 419EF0/270,
+41A000/1,364 and 41A560/278 follow. Their missing direct leaves are 41C4C0/52
+(XY distance), 41C530/32 (motion velocity angle) and 4377A0/106 (reference angle
+with float-rounded deltas and special coincident-vector result +pi/2). Reuse
+the existing random, VM and generic interpreter providers. Supply those leaves
+and accessors before the large instruction dispatcher, then revisit creator
+ABI in its genuine instruction/controller callers and execute the recursive
+gate. Base defaults, aborting virtuals and manual node publication do not close
+those dependencies.

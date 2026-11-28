@@ -570,3 +570,4 @@ UpdateSecondaryRibbonEmitter
 RunSecondaryEndingController
 SecondaryActorEndingCallback
 UpdateSecondaryActorState
+CreateSecondaryActor

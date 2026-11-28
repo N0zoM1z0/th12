@@ -15985,3 +15985,34 @@ linkages = [
   { offset = 4702, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A3CE0 },
   { offset = 4752, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
 ]
+
+[units.create-secondary-actor]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorFactory.cpp"
+inputs = ["src/SecondaryActorFactory.hpp"]
+support_sources = ["src/SecondaryActorStateUpdate.cpp", "src/StageTween.cpp", "src/StageSceneMesh.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryCounter.cpp", "src/SecondaryReferenceAccessors.cpp", "src/SecondaryActorDistortionStatus.cpp", "src/SecondaryActorPosition.cpp", "src/SecondaryActorEnding.cpp", "src/SecondaryActorThresholds.cpp", "src/SecondaryActorTween.cpp", "src/AnimationVmBindingOps.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryGraze.cpp", "src/SecondaryDamage.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SceneAnimationPool.cpp", "src/AngleMath.cpp", "src/SecondaryMotion.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryAnimationPosition.cpp", "src/SecondaryAnimationScript.cpp", "src/StageTimerOffset.cpp", "src/SecondaryActorConstruction.cpp", "src/SecondaryActorStateConstruction.cpp", "src/SecondaryManagerLifecycle.cpp", "probes/secondary-actor-construction-context.cpp", "src/VmBindings.cpp", "src/SecondaryActorDetach.cpp", "src/SecondaryActorDestruction.cpp", "probes/secondary-actor-factory-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryActorFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorFactoryProbe@16"
+functions = ["CreateSecondaryActor"]
+symbol = "?CreateSecondaryActor@@YGPAUSecondaryActorConstructionView@@PBDPBUSecondaryActorCreationParameters@@@Z"
+target_address = 0x00412990
+size = 582
+frontier = true
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 17, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 36, type = "REL32", symbol = "??0SecondaryActorConstructionView@@QAE@PBD@Z", target = 0x00413230 },
+  { offset = 140, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 104 },
+  { offset = 216, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 228, type = "DIR32", symbol = "__real@40000000", target = 0x004A4014 },
+  { offset = 311, type = "REL32", symbol = "?UpdateSecondaryActorState@@YGHPAUSecondaryActorStateView@@@Z", target = 0x00413840 },
+  { offset = 371, type = "DIR32", local = true, target = 0x00412B9C },
+  { offset = 378, type = "DIR32", local = true, target = 0x00412B88 },
+  { offset = 504, type = "DIR32", local = true, target = 0x00412B0E },
+  { offset = 508, type = "DIR32", local = true, target = 0x00412B16 },
+  { offset = 512, type = "DIR32", local = true, target = 0x00412B2E },
+  { offset = 516, type = "DIR32", local = true, target = 0x00412B22 },
+  { offset = 520, type = "DIR32", local = true, target = 0x00412B38 },
+]

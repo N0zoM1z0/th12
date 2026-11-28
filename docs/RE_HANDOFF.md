@@ -49,6 +49,21 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual creator](ACTOR_CONSTRUCTION.md) now supplies 412990/582, including state
+before publication, captured master/late ID/default settings, actual node append,
+20-byte table and 58-byte map. Cold complete primary 610/native 582 has all 14
+fields: seven canonical externals with native multiplicities and seven owned
+table/map fields; the full map agrees. Real constructor context removes normal
+COFF EH overhead, but diagnostic EBX parameters/RET4, state subobject caching,
+spills and local offsets remain strict frontiers. No exact/runtime gate credit.
+**Next three actual leaves 41C4C0/52, 41C530/32, 4377A0/106, then four global
+accessors 419A20/1232, 419EF0/270, 41A000/1364, 41A560/278.** Slot-zero adapter
+4154C0/11 tail-jumps to the actual 4154D0/17740 state instruction dispatcher;
+both must be supplied before recursive controller runtime. Reuse generic
+interpreter/random/VM services. Revisit creator's ABI with genuine instruction/
+controller callers. Completed selected producer families are removed; local
+source and replay recipes remain. No live producer remains at this checkpoint.
+
 [Complete state update](ACTOR_STATE_UPDATE.md) supplies 413840/4773 through its
 existing state-on-stack/RET4 interface and all 34 direct game providers. Cold
 complete primary ownership is 4755 bytes; all 133 decoded fields have canonical

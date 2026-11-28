@@ -3456,3 +3456,28 @@ the full table/map. Actor vtable 49FC50 requires real 4154C0/11, 419A20/1232,
 419EF0/270, 41A000/1364 and 41A560/278 overrides before recursive controller
 runtime. Existing base defaults, aborting test overrides and manual registration
 do not satisfy those dependencies. Native product and original runtime stay open.
+
+## Actual actor creator and remaining instruction owner
+
+[The full 582-byte creator](ACTOR_CONSTRUCTION.md) now has source: real allocation/
+construction, raw creation values, bit assignments and timer setup precede the
+actual state update, which runs before node publication and whose result is
+ignored. Identity and default ending settings are assigned afterwards using the
+captured master. Child creation can therefore precede the parent's registration.
+The real append retains an existing successor, and unsigned ID zero wraps to one.
+
+Cold complete primary ownership is 610 bytes, all decoded with current receipt,
+seven canonical external and seven owned dispatch/table fields. The complete
+58-byte map agrees; changed local targets and extra code remain strict rejection.
+Genuine constructor context removes normal-COFF EH overhead without changing
+exception flags. The diagnostic still promotes parameters to EBX/RET4 and caches
+the state subobject, whereas native has two stack inputs/RET8. Revisit with actual
+instruction/controller callers; do not force registers or accept equal data as
+exact code. Completed selected comparison families are removed.
+
+The actual 11-byte slot-zero adapter tail-jumps to **4154D0/17,740**, an additional
+state instruction owner required by the recursive gate. First supply the three
+missing accessor leaves 41C4C0/52, 41C530/32 and 4377A0/106, then the four real
+global accessors and the large dispatcher/adapter. Existing random/VM/generic
+interpreter sources are reuse inputs. Whole recursive runtime and product remain
+open; this checkpoint supplies no fixture stubs or virtual substitutes.
