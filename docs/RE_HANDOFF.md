@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Concrete damage callback dependencies](ACTOR_CROSS_SYSTEM.md) are now traced:
+437680 resolves descriptor+30 through 4AEE10; actual 43A950/243 emits six shots via
+439630/928 and mutable descriptor 4B3358. Its update 43AA50/100 creates the same
+128-area table consumed by 1438 through actual 4390F0/194. These cannot be replaced
+by null/test callbacks. **Next 4390F0/194 area producer and 43ACC0/30 geometry, then
+439630/928 factory, actual 43A950/243 burst and 43AA50/100 update, then 439ED0/1438.**
+Reached 43A470/11 create callback clears shot+54/+64 and returns 0/RET4; it is a
+newly reviewed inventory gap: all 4 instructions/11 bytes, table pointer, INT3
+neighbors and no fixed external interior entry; origin remains indeterminate.
+The full loader/callback product domain stays open. This review alone adds no source or exact credit.
+
+
 [Actual special-damage dispatch](ACTOR_CROSS_SYSTEM.md) now supplies 406DE0/116
 using all three actual subowners. The 58h settings projection fits inside the
 unchanged 88h canonical prefix; selectors+50/+54 and wrapping unsigned six-way

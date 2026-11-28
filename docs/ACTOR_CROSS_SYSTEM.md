@@ -320,6 +320,77 @@ Next inspect the concrete shot callback producers before 1438 damage, then the
 state/creator and ending/controller cycle. Completed dispatch artifacts and
 raw review output are removed under the retention policy.
 
+## Concrete shot callback dependency review
+
+The next damage source must preserve the real indirect call at 43A065. It passes
+captured reference owner in ECX, shot record in EDX and target position on the
+stack; the integer result vetoes collision when nonzero. A logical fastcall
+callback declaration therefore has three real inputs even if one particular
+body ignores owner/target. Unused inputs here are an observed callback contract,
+not register-forcing dummy parameters.
+
+The actual configuration loader 437680/162 publishes the loaded block at owner
++A2C, fixes each group offset at+268 (stride8), then visits 34h descriptors until
+the signed first byte is negative. It resolves descriptor callback indexes
++24/+28/+2C/+30 through four native tables. The damage callback table base is
+4AEE10: index0 is null, index1 is43A950, and the next word is null. A complete
+logical table length and shipped configuration domain are not established merely
+by neighboring words. No valid-data claim permits arbitrary indexes to be
+silently clamped or converted into a null callback.
+
+Actual43A950/243 has a complete reviewed boundary, no fixed external interior
+entry and an integer-zero result after its effects. It consumes one real RNG32
+value, converts it to unsigned double before the 2^-31 correction/offset, rounds
+the signed unit and pi product separately to float, and calls actual angle
+normalization. Six iterations write angle to mutable static descriptor 4B3358+14,
+compute XY radius 12 through actual 43ACC0/30 (Z initialized zero), add the source
+shot position, and call actual 439630/928. Each iteration, including the sixth,
+normalizes float(angle+double(float-rounded pi/3)). Pool exhaustion does not
+short-circuit this loop or the final angle step.
+
+The typed static descriptor observations are: first byte 30, signed damage word
+at+2 equals 2, XY offsets 0, dimensions 24/24, mutable angle 0 initially, speed 3,
+emitter 0/type4, initial/hit scripts 8/9, sound 40, null create/other/hit callbacks,
+and update callback 43AA50/100. These are semantic field observations, not bytes
+to embed as an opaque target blob. The hit descriptor is mutable global state;
+a local temporary would lose its actual publication and alias behavior.
+
+439630/928 searches 256 retained 78h shot records starting at owner+A58, writes
+state/descriptor/timer/damage/dimensions/motion, handles emitter/beam rules and
+normalizes genuine angle modes, creates/looks up real ANM IDs, calls the actual
+create callback when present, queues configured sound and publishes translated
+VM position. Its null/missing-VM paths must not acquire invented safe returns.
+Full-pool and already-active beam paths return zero without replacing a shot.
+The static hit-burst descriptor has a null create callback; that does not close
+all other descriptor callback paths for the generic factory.
+
+The other callback dependency is 43AA50/100: state 2 returns immediately; ordered
+positive speed decreases by double(float0.1). Once speed is nonpositive or
+unordered, it sets state 2, signals actual animation event 2 and invokes actual
+4390F0/194 circular-area creation with radius 12, scalar 1.4, frame 15, damage 4.
+The latter searches 128 retained 74h areas at owner+8988, clears the chosen record
+and its 34h motion, writes flags 3/position/radius/scalar, initializes current/fraction
+frame and previous(frame-1), damage/accumulator/limit 999999 and period 4. Full
+capacity returns the one-past pointer unchanged. These areas are exactly the
+second loop consumed by 1438 damage, so their producer belongs to this package.
+
+The concrete order is now: 4390F0/194 area producer and 43ACC0/30 geometry, then
+439630/928 retained-shot factory, then43A950/243 hit burst using its actual mutable
+descriptor and 43AA50/100 update contract; finally439ED0/1438 joins these providers.
+Also review the reached11-byte create callback at43A470..43A47A: it clears shot
+actor pointer+54 and serial+64, returns 0 with RET4, and is separated by INT3.
+That table-reached inventory gap now has its own reviewed boundary and
+indeterminate origin rows after target-attested read-only span, neighbor and
+fixed-control/full-PE absolute-pointer checks. All four instructions/eleven
+bytes are covered, with two preceding and five following INT3 bytes and no
+external interior reference. Source/exact acceptance remains open. Its stores
+must not be mistaken for a default no-op callback. Other loader/create/update
+callbacks remain explicit later product obligations until reconstructed.
+
+Damage's actual direct callers are413840 state and41ABA0. The bounded dispatch
+gate is already supplied. No source mapping, exact count or full damage gate is
+changed by this callback/producer review alone.
+
 ## Preserve the concrete cycle
 
 Ending 414AF0 dispatches the actor+103C callback after clearing primary/count

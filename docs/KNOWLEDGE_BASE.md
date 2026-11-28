@@ -2903,3 +2903,23 @@ frontiers; no exact row is added. All actual supported owners remain 476/86/20.
 Real-CRT six-way/gate/wrapping/read-only examples pass without replacement
 owned providers. The bounded dispatch gate passes; concrete shot callbacks,
 1438 damage and the controller/state/creator cycle remain open.
+
+## Damage's actual hit callback creates a retained-shot dependency group
+
+[Concrete callback review](ACTOR_CROSS_SYSTEM.md) traces 437680's descriptor+30
+index resolution through 4AEE10 to actual 43A950/243. The 1438 damage call supplies
+real ECX owner/EDX shot/stack target-position inputs and tests the callback result.
+43A950 generates six radius 12 shots through 439630/928 and a mutable descriptor
+at 4B3358; actual RNG/rounding/normalization and all six iterations remain required
+even at capacity. A null callback in a prepared test cannot close this path.
+
+The descriptor's update callback 43AA50/100 eventually signals event 2 and creates
+actual 4390F0/194 circular damage, the same 128-area table consumed by 1438. Recover
+this producer and 43ACC0 geometry, then the retained-shot factory, real hit burst
+and update contract before joining damage. Reached create callback 43A470/11 is
+an inventory gap: it clears shot+54/+64 before returning 0, rather than doing
+nothing. Its complete four-instruction/eleven-byte boundary, table pointer,
+adjacent INT3 and absence of fixed external interior references now have separate
+reviewed/indeterminate ledger records; source/exact remain open. Full table length,
+other configuration callbacks and original runtime remain open. This focused
+review adds knowledge and ordering only, without source/exact acceptance.

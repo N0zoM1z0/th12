@@ -8,6 +8,14 @@ origin records. See [the callback dependency review](ACTOR_DROPS.md). No source
 mapping or exact row follows from this inventory addition. The original review
 below remains a historical record of its cohort.
 
+Focused shot follow-up (2026-11-28): create-callback table 4AEDF4 reaches the
+previously untracked 43A470..43A47A. Its four instructions/eleven bytes clear shot
+tracking pointer+54 and serial+64, then return0/RET4. Target-attested read-only
+span review, canonical control/pointer scans and two preceding/five following
+INT3 bytes support the complete boundary without an external interior entry.
+A separate reviewed boundary and indeterminate origin are added, without source
+or exact acceptance. See [the concrete callback group](ACTOR_CROSS_SYSTEM.md).
+
 This review closes the pending review states in the current candidate inventory.
 [Generated progress](PROGRESS.md) remains the authority for totals. Completion
 means each tracked candidate received a boundary decision and an origin decision;
