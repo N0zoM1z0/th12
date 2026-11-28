@@ -1,5 +1,6 @@
 #include "TextSurfaceRendering.hpp"
 #include "SpriteText.hpp"
+#include "SceneAnimationVm.hpp"
 #include "AnimationTexture.hpp"
 #include "MainRuntime.hpp"
 #include <assert.h>
@@ -22,6 +23,8 @@ namespace
 {
 RECT uploadedSource, uploadedDestination;
 int uploads;
+SceneAnimationVmView *observedVm;
+int formatterUploads;
 HRESULT uploadResult;
 }
 
@@ -39,10 +42,99 @@ extern "C" HRESULT WINAPI D3DXLoadSurfaceFromMemory(IDirect3DSurface9 *destinati
     assert(function && destination && !destinationPalette && !sourcePalette && filter == 4 && colorKey == 0);
     assert(sourceMemory == g_TextSurface.pixels && sourceFormat == g_TextSurface.format &&
         sourcePitch == static_cast<UINT>(g_TextSurface.pitch));
+    if (observedVm)
+    {
+        assert(!(observedVm->flags.value & 1)); // Native visibility update follows the whole draw.
+        ++formatterUploads;
+    }
     uploadedSource = *sourceRect; uploadedDestination = *destinationRect; ++uploads;
     uploadResult = function(destination, destinationPalette, destinationRect, sourceMemory,
         sourceFormat, sourcePitch, sourcePalette, sourceRect, filter, colorKey);
     return uploadResult;
+}
+
+namespace
+{
+void FillTextureInput(IDirect3DTexture9 *texture)
+{
+    D3DLOCKED_RECT locked; assert(SUCCEEDED(texture->LockRect(0, &locked, NULL, 0)));
+    for (int row = 0; row < 64; ++row)
+    {
+        unsigned int *pixels = reinterpret_cast<unsigned int *>(static_cast<unsigned char *>(locked.pBits) + row * locked.Pitch);
+        for (int column = 0; column < 1024; ++column) pixels[column] = 0x11223344;
+    }
+    assert(SUCCEEDED(texture->UnlockRect(0)));
+}
+void CopyTextureOutput(IDirect3DTexture9 *texture, unsigned int *output)
+{
+    D3DLOCKED_RECT locked; assert(SUCCEEDED(texture->LockRect(0, &locked, NULL, D3DLOCK_READONLY)));
+    for (int row = 0; row < 64; ++row)
+        memcpy(output + row * 1024, static_cast<unsigned char *>(locked.pBits) + row * locked.Pitch, 1024 * 4);
+    assert(SUCCEEDED(texture->UnlockRect(0)));
+}
+void RightAlignedFormatter(IDirect3DTexture9 *texture)
+{
+    unsigned char *workspace = static_cast<unsigned char *>(malloc(g_TextSurface.imageBytes));
+    unsigned int *image = static_cast<unsigned int *>(malloc(1024 * 64 * 4));
+    unsigned int *reference = static_cast<unsigned int *>(malloc(1024 * 64 * 4));
+    assert(workspace && image && reference);
+    AnimationDocumentTextureView textureView; memset(&textureView, 0, sizeof(textureView)); textureView.texture = texture;
+    AnimationSpriteView sprite; memset(&sprite, 0, sizeof(sprite)); sprite.texture = &textureView;
+    sprite.left = 10.75f; sprite.top = 5.25f; sprite.right = 106.125f; sprite.bottom = 25.875f;
+    sprite.width = 96.75f; // Width is read independently of the rounded destination edges.
+    for (int scenario = 0; scenario < 7; ++scenario)
+    {
+        SceneAnimationVmView vm;
+        vm.sprite = &sprite; vm.flags.value = 0x40;
+        vm.flags2 = scenario == 2 ? 0x108 : 0x100;
+        unsigned char size = scenario == 0 ? 0 : scenario == 1 ? 9 : scenario == 3 ? 4 : 17;
+        vm.unknown498[4] = size;
+        SceneAnimationVmView expected; memcpy(&expected, &vm, sizeof(vm)); expected.flags.value |= 1;
+        FillTextureInput(texture);
+        int before = uploads;
+        observedVm = &vm;
+        int font = scenario == 2 ? 3 : scenario == 1 ? 2 : 0;
+        unsigned int spacing = scenario == 1 ? 10 : 0;
+        const char *text; int expectedX;
+        if (scenario == 0)
+        { vm.FormatRightAlignedText(RGB(255,255,255), 0, font, spacing, "%s:%d", "AB", 7); text = "AB:7"; expectedX = 64; }
+        else if (scenario == 1)
+        { vm.FormatRightAlignedText(RGB(255,255,255), 0, font, spacing, "X%02d", 7); text = "X07"; expectedX = 84; }
+        else if (scenario == 2)
+        { vm.FormatRightAlignedText(RGB(255,255,255), 0, font, spacing, "%s", "HI"); text = "HI"; expectedX = 80; }
+        else if (scenario == 3)
+        { vm.FormatRightAlignedText(RGB(255,255,255), 0, font, spacing, "OK"); text = "OK"; expectedX = 93; }
+        else if (scenario == 4)
+        { vm.FormatRightAlignedText(RGB(255,255,255), 0, font, spacing, "%s/%03d/%.1f", "A", 7, 2.5); text = "A/007/2.5"; expectedX = 24; }
+        else if (scenario == 5)
+        {
+            int countSetting = _set_printf_count_output(1);
+            vm.FormatRightAlignedText(RGB(255,255,255), 0, font, spacing, "ABCD%n",
+                reinterpret_cast<int *>(vm.unknown498 + 4));
+            _set_printf_count_output(countSetting);
+            expected.unknown498[4] = 4;
+            text = "ABCD"; expectedX = 64; // Height17 was captured before the real vsprintf writes4.
+        }
+        else
+        { vm.FormatRightAlignedText(RGB(255,255,255), 0, font, spacing, ""); text = ""; expectedX = 96; }
+        observedVm = NULL;
+        assert(!memcmp(&expected, &vm, sizeof(vm)));
+        assert(uploads == before + (scenario == 3 ? 0 : 1));
+        if (scenario != 3) assert(SUCCEEDED(uploadResult));
+        memcpy(workspace, g_TextSurface.pixels, g_TextSurface.imageBytes);
+        CopyTextureOutput(texture, image);
+        FillTextureInput(texture);
+        RenderSpriteText(size ? size : 17, text, font, texture, &sprite, expectedX,
+            RGB(255,255,255), 0, scenario == 2 ? 1 : 0, spacing);
+        assert(!memcmp(workspace, g_TextSurface.pixels, g_TextSurface.imageBytes));
+        if (scenario != 3) assert(SUCCEEDED(uploadResult));
+        CopyTextureOutput(texture, reference);
+        assert(!memcmp(image, reference, 1024 * 64 * 4));
+        printf("formatter scenario %d passed\n", scenario); fflush(stdout);
+    }
+    assert(formatterUploads == 6);
+    free(workspace); free(image); free(reference);
+}
 }
 
 int main()
@@ -135,6 +227,7 @@ int main()
         assert(changed && (scenario == 3 ? !colored : colored));
         assert(SUCCEEDED(texture->UnlockRect(0)));
     }
+    RightAlignedFormatter(texture);
     DeleteObject(g_LargeGothicFont); DeleteObject(g_LargeMinchoFont);
     DeleteObject(g_SmallGothicFont); DeleteObject(g_SmallMinchoFont);
     assert(ReleaseTextSurface());

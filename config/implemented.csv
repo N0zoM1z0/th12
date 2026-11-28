@@ -670,3 +670,4 @@ FillTextSurfaceTransparentColors
 RenderOutlinedTextSurface
 RenderSolidTextSurface
 RenderSpriteText
+FormatRightAlignedSpriteText

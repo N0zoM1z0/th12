@@ -1,8 +1,9 @@
 # Sprite text adapter and width-aligned formatter before start
 
-The next actual start dependency is4606B0/172, then460800/225. Reuse the
+The actual start dependency path is4606B0/172, then460800/225. Reuse the
 [actual GDI owners](TEXT_SURFACE_RENDERING.md) and their pixel/resource providers.
-The full formatter remains the next selected owner at this checkpoint.
+Both have complete source with separate native frontiers; start40E060 is the
+next selected consumer.
 
 ## Adapter4606B0/172
 
@@ -56,7 +57,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit render-sprite-text
 scripts/repo-python scripts/test-text-surface-rendering.py
 ```
 
-## Corrected alignment label for the next owner
+## Corrected alignment label
 
 Earlier notes called460800 a centered formatter. Native instructions and the
 adjacent4608F0 consumer distinguish them:
@@ -76,9 +77,82 @@ height1..8 skips drawing. It does not sanitize the format into a literal string
 or add a null-sprite fallback. Its five named stack inputs are foreground,
 shadow, font choice, spacing and format, plus variadic values; receiver is ESI.
 A decompiler132-byte buffer hypothesis alone does not prove original capacity;
-review the natural source/compiler frame and full225-byte owner next.
+the natural source/compiler frame below retains that distinction.
 
 Completed adapter comparison/test families and private raw reviews are
 rebuildable and removed after source/recipes/findings are retained. Pending
-formatter/start hypotheses support the same dependency package. Next complete
-460800, then40E060, then the reference-angle factory/consumer and full4154D0.
+formatter/start hypotheses support the same dependency package. Next40E060, then the reference-angle factory/consumer and full4154D0.
+
+
+## Complete right-aligned owner460800/225
+
+[SceneAnimationVmView::FormatRightAlignedText](../src/SceneAnimationVmText.cpp)
+now supplies the full owner. Its real class receiver naturally retains native
+ESI under GL; the five fixed stack inputs and variadic values use cdecl/RET.
+The header adds only this member declaration, without changing VM storage,
+constructors or historical owner bodies. Only the affected new context is cold
+replayed, not unrelated cohorts sharing that header.
+
+Capture unsigned VM byte+49C first, using default17 when zero. Call real
+vsprintf with the supplied format/variadic values and a natural128-byte local
+buffer. Keep the format as a format, including conversions. Only after formatting
+and byte strlen, read the live sprite+3F4 and flags2+480 solid bit3. Unsigned
+32-bit multiplication/SHR1 produces the half advance; compute width minus that
+advance directly before the actual truncating __ftol2_sse boundary. Do not cast
+width first, divide width by2 or introduce an intermediate float-rounded store.
+The compiler retains the native DWORD2^32 correction field for unsigned x87
+conversion, even though the preceding logical shift bounds its input.
+
+Forward actual sprite->texture->texture, sprite rectangle, font, colors, spacing
+and solid to the real adapter. After the entire adapter/GDI/upload call returns,
+OR VM flags+47C with1, preserving other bits. That write still occurs when positive
+height1..8 makes the adapter skip drawing. A valid sprite/texture is read before
+that height gate; there is no new null fallback.
+
+Selected cold O2/Ob1/GL yields a complete227-byte primary PE/MAP/PDB contribution
+versus native225, all six exhaustive fields uniquely assigned and112 differing/
+extra positions including two extra bytes. Every fixed local destination is
+kept; no masks or size-only acceptance are used. Both source and native have the
+8Ch frame, same buffer base/security-cookie layout and ESI receiver. Natural
+char[128] reproduces that frame; this does not prove original source capacity
+or turn Ghidra's132-byte inferred gap into a required array size.
+
+The initial read-byte-then-default form also had227 bytes but167 differences.
+A direct default17 followed by a positive-byte test restores the native prologue
+and loop alignment, reducing that count to112. Adapter argument/register setup
+and scheduling remain different; strict comparison rejects the full size and no
+exact entry is added. Do not add padding, fake ABI parameters or rewrite the
+source around copied target instructions to remove those two bytes.
+
+Complete support replay in this receipt-bound caller context retains adapter
+170/native172 (six fields,152 differences), outlined637/631 (24/25 fields,611)
+and solid403/392 (18/19,329). All missing/extra bytes are counted. The solid
+context improves some register bytes relative to its independent388-difference
+producer, but neither context is exact. Full formatter entry/RET, adjacent
+boundaries, indeterminate origin, actual40E228/423D37 sites and raw interior
+scans were reviewed; no external interior candidate exists.
+
+Seven formatter examples now run through actual VM construction, real CRT
+vsprintf, actual adapter/GDI/pixels, Wine D3D9 COM and real D3DX9_40 under Xvfb.
+Their complete scratch pixels and actual texture outputs equal independent
+literal-x adapter calls: default17, size9, mixed string/integer/double conversions,
+solid bit3, empty formatting and positive size4 skip. Checks prove right-aligned
+rather than centered placement, post-upload flags1 and full preservation of the
+other VM bytes. A valid %n writes the VM size field during real vsprintf; drawing
+still uses the captured17, while the field becomes4. The CRT count setting is
+restored afterward. Draw paths also require successful actual upload HRESULTs.
+
+The existing ten direct GDI/adapter paths continue to pass. These synthetic
+resource/input examples do not supply canonical font/ANM data, original glyph
+pixels or whole-game equivalence. The full baseline driver passed, then only
+new/changed owners and the changed test were recompiled/relinked for integration.
+Completed comparison/test/review families are removed after findings are saved.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit format-right-aligned-sprite-text
+scripts/repo-python scripts/compare-linked-function.py --unit format-right-aligned-sprite-text
+scripts/repo-python scripts/test-text-surface-rendering.py
+```
+
+The strict comparison intentionally fails. Next complete start40E060/1400 using
+this real owner; its name is passed as the actual format, not rewritten to %s.

@@ -110,6 +110,8 @@ struct SceneAnimationVmView
         generatedVertices = NULL;
     }
     void Reset();
+    void __cdecl FormatRightAlignedText(COLORREF foreground, COLORREF shadow,
+        int font, unsigned int spacing, const char *format, ...);
 };
 struct SceneVmRegistryView
 {

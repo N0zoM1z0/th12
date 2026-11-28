@@ -4150,3 +4150,32 @@ uses int(width)/2 minus quarter advance. Next reconstruct the complete225-byte
 post-format live fields and final flags1, then40E060. Source buffer capacity is
 not proved by Ghidra's132-byte stack hypothesis. Keep its full original frame/
 cookie/epilogue and all fields in comparison, without padding or fake ABI.
+
+
+## Complete right-aligned VM formatter and actual variadic/GDI integration
+
+[460800/225](SPRITE_TEXT.md) is now a real SceneAnimationVmView member. Natural
+GL code retains ESI receiver and the8Ch buffer/security-cookie frame with a128-
+byte source buffer; that frame does not prove original source capacity. Capture
+unsigned size/default17 before vsprintf; read sprite/flags2 afterward. Unsigned
+half advance precedes direct width subtraction/truncation, then actual sprite
+texture/adapter/GDI and finally flags1. Do not replace the supplied format with
+a literal wrapper or skip the final flag for height1..8.
+
+Cold full primary227/native225 binds all6 fields,112 differing/extra positions
+including two extra bytes; nonexact. A natural default17/positive-byte form
+reduces the earlier167 differences without changing extent. Private adapter
+argument/register scheduling remains. Complete same-context adapter170/172,
+outlined637/631 and solid403/392 retain152/611/329 differences with all6/24/18
+fields; none is exact. Boundaries/origin/two actual incoming sites/raw interior
+scans pass. Header member declaration does not justify unrelated cohort replay.
+
+Seven real-CRT/GDI/D3D formatter examples match complete scratch and texture
+outputs from independent literal-x adapter calls, proving right alignment,
+mixed string/integer/double varargs, empty/solid/skip and post-upload flags1.
+Valid %n updates size to4 during real vsprintf while captured17 still draws;
+the process-local CRT setting is restored. Actual VM constructor and all owned
+providers execute, with real successful D3DX upload HRESULTs. Canonical resource
+and original-game runtime remain separate. Completed artifacts are disposable.
+Next the full1400-byte40E060 start owner, then reference-angle factory40A250/
+consumer40B5E0 and the whole17740-byte dispatcher.

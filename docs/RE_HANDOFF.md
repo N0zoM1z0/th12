@@ -236,7 +236,15 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    incoming registers and lower outlined ABI remain frontiers. Actual GDI/D3D/
    CRT adapter examples pass early heights1/8, default0/negative, height9,
    fractional/negative RECT conversion and both paths. See [sprite text](SPRITE_TEXT.md).
-   Next right-aligned formatter460800/225 ->complete start40E060/1400.
+   Completed right-aligned formatter460800/225: cold primary227/225, all6
+   fields uniquely bound, full112 differing/extra positions including2 extra
+   bytes. Natural VM member retains ESI and8Ch buffer/cookie frame; original
+   buffer capacity stays unproved. Adapter argument/register scheduling remains
+   nonexact. Real CRT/GDI/D3D seven-case formatter examples pass literal-x pixel/
+   texture equivalence, mixed varargs, solid/empty/skip, final flags1 and size
+   capture before a valid %n write; successful upload HRESULTs are required.
+   See [sprite/formatter contracts](SPRITE_TEXT.md).
+   Next complete start40E060/1400 through these actual providers.
    The earlier centered label was wrong;4608F0 is the separate centered service.
    Formatter argument3 is font choice, not Y.
    Reuse existing TextSurface/resources and actual Win32/D3DX/COM providers;

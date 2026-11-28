@@ -116,5 +116,6 @@ scripts/repo-python scripts/test-text-surface-rendering.py
 Both strict comparisons intentionally fail. Completed comparison/test/normal
 compile/review families, XDG caches and receipts are removed after recording
 these findings. Keep pending adapter/formatter/start hypotheses for the same
-package. Next actual4606B0 ->460800 ->40E060; preserve the formatter's unsigned
-half-advance, float-to-integer boundary and full variadic buffer owner.
+package. The actual [adapter/formatter](SPRITE_TEXT.md) now have complete source with
+independent native frontiers and real-provider examples. Next40E060; preserve
+unsigned half-advance, float-to-integer ordering and the full variadic owner.

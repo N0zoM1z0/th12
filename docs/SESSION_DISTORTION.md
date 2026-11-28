@@ -90,8 +90,9 @@ missing text chain must precede start source:
 2. Now supplied [outlined/solid GDI-to-texture owners](TEXT_SURFACE_RENDERING.md)
    44E660/631 and44E8E0/392 consume those helpers and actual D3DX/COM/Win32
    providers; both retain complete native frontiers.
-3. Sprite rectangle adapter4606B0/172 consumes both, then the variadic right-aligned
-   formatter460800/225 consumes that adapter.
+3. Now supplied [sprite adapter and right-aligned formatter](SPRITE_TEXT.md)
+   4606B0/172 and460800/225 consume those owners, retaining full170/172 and
+   227/225 native frontiers and real-provider source examples.
 4. Complete start40E060/1400, then reference-angle consumer40B5E0/136 with its
    actual factory40A250 before the complete17740-byte dispatcher.
 
