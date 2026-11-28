@@ -95,7 +95,8 @@ store/register schedule differ; the strict full-extent guard rejects it. Native
 constructor/profile/subobject lifetime context remains open. No padding or fake
 register declarations relax that rejection.
 
-The game-global EnemyInf virtual overrides remain declaration-only. Subsequent
+The later [pointer-global package](ACTOR_GLOBALS.md) supplies two real overrides;
+value and instruction services remain separate. Subsequent
 [lifetime review](ACTOR_LIFETIME.md) supplies the actual actor destructor,
 detach and binding cleanup source, now included in the construction producer.
 Its address-anchor image is never executed. Private review, RTTI/allocation records,

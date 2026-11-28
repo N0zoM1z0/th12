@@ -571,3 +571,5 @@ RunSecondaryEndingController
 SecondaryActorEndingCallback
 UpdateSecondaryActorState
 CreateSecondaryActor
+SecondaryActorGlobalIntPointer
+SecondaryActorGlobalFloatPointer

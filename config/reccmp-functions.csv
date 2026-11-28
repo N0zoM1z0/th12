@@ -572,3 +572,5 @@ RunSecondaryEndingController,0x0044AF00,function
 SecondaryActorEndingCallback,0x0044A890,function
 UpdateSecondaryActorState,0x00413840,function
 CreateSecondaryActor,0x00412990,function
+SecondaryActorGlobalIntPointer,0x00419EF0,function
+SecondaryActorGlobalFloatPointer,0x0041A560,function

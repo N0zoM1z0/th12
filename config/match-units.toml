@@ -16016,3 +16016,69 @@ linkages = [
   { offset = 516, type = "DIR32", local = true, target = 0x00412B22 },
   { offset = 520, type = "DIR32", local = true, target = 0x00412B38 },
 ]
+
+[units.secondary-actor-global-int-pointer]
+artifact_kind = "coff"
+source = "src/SecondaryActorGlobalPointers.cpp"
+inputs = ["src/SecondaryActorGlobals.hpp"]
+object = "build/match/SecondaryActorGlobalPointers.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SecondaryActorGlobalIntPointer"]
+symbol = "?GlobalIntPointer@SecondaryActorConstructionView@@UAEPAHH@Z"
+target_address = 0x00419EF0
+size = 270
+relocations = [
+  { offset = 21, type = "DIR32", symbol = "$LN47", target = 0x00419FD0, local = true },
+  { offset = 28, type = "DIR32", symbol = "$LN48", target = 0x00419FA0, local = true },
+  { offset = 69, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 80, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 91, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 103, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 120, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 136, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 153, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 176, type = "DIR32", symbol = "$LN12", target = 0x00419F10, local = true },
+  { offset = 180, type = "DIR32", symbol = "$LN11", target = 0x00419F19, local = true },
+  { offset = 184, type = "DIR32", symbol = "$LN10", target = 0x00419F22, local = true },
+  { offset = 188, type = "DIR32", symbol = "$LN9", target = 0x00419F2B, local = true },
+  { offset = 192, type = "DIR32", symbol = "$LN8", target = 0x00419F34, local = true },
+  { offset = 196, type = "DIR32", symbol = "$LN7", target = 0x00419F3F, local = true },
+  { offset = 200, type = "DIR32", symbol = "$LN6", target = 0x00419F4A, local = true },
+  { offset = 204, type = "DIR32", symbol = "$LN5", target = 0x00419F55, local = true },
+  { offset = 208, type = "DIR32", symbol = "$LN4", target = 0x00419F66, local = true },
+  { offset = 212, type = "DIR32", symbol = "$LN3", target = 0x00419F77, local = true },
+  { offset = 216, type = "DIR32", symbol = "$LN2", target = 0x00419F87, local = true },
+  { offset = 220, type = "DIR32", symbol = "$LN1", target = 0x00419F98, local = true },
+]
+
+[units.secondary-actor-global-float-pointer]
+artifact_kind = "coff"
+source = "src/SecondaryActorGlobalPointers.cpp"
+inputs = ["src/SecondaryActorGlobals.hpp"]
+object = "build/match/SecondaryActorGlobalPointers.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SecondaryActorGlobalFloatPointer"]
+symbol = "?GlobalFloatPointer@SecondaryActorConstructionView@@UAEPAMH@Z"
+target_address = 0x0041A560
+size = 278
+relocations = [
+  { offset = 21, type = "DIR32", symbol = "$LN50", target = 0x0041A644, local = true },
+  { offset = 28, type = "DIR32", symbol = "$LN51", target = 0x0041A610, local = true },
+  { offset = 106, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 123, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 139, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 156, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 176, type = "DIR32", symbol = "$LN13", target = 0x0041A580, local = true },
+  { offset = 180, type = "DIR32", symbol = "$LN12", target = 0x0041A589, local = true },
+  { offset = 184, type = "DIR32", symbol = "$LN11", target = 0x0041A592, local = true },
+  { offset = 188, type = "DIR32", symbol = "$LN10", target = 0x0041A59B, local = true },
+  { offset = 192, type = "DIR32", symbol = "$LN5", target = 0x0041A5C8, local = true },
+  { offset = 196, type = "DIR32", symbol = "$LN4", target = 0x0041A5D9, local = true },
+  { offset = 200, type = "DIR32", symbol = "$LN3", target = 0x0041A5EA, local = true },
+  { offset = 204, type = "DIR32", symbol = "$LN2", target = 0x0041A5FA, local = true },
+  { offset = 208, type = "DIR32", symbol = "$LN9", target = 0x0041A5A4, local = true },
+  { offset = 212, type = "DIR32", symbol = "$LN8", target = 0x0041A5AD, local = true },
+  { offset = 216, type = "DIR32", symbol = "$LN7", target = 0x0041A5B6, local = true },
+  { offset = 220, type = "DIR32", symbol = "$LN6", target = 0x0041A5BF, local = true },
+  { offset = 224, type = "DIR32", symbol = "$LN1", target = 0x0041A60B, local = true },
+]

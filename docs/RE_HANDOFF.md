@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Two actual pointer globals](ACTOR_GLOBALS.md), 419EF0/270 and 41A560/278, are
+cold complete normal-COFF exact. All 21/19 DIR32 fields and complete switch/map/
+alignment bytes have zero differences. Each local uses its actual COFF symbol
+index and same-section fixed target; duplicate `$LN` spellings are not global
+bindings. Existing boundary/origin reviews remain. Full raw text scan's sole
+possible hit is inside FSUBP at 423D1A; no exterior interior entry/pointer.
+Checked creation storage now has four integers followed by eight floats.
+**Next three geometry leaves and actual integer/float value readers**; keep their
+distinct RNG, clock, conversion and fallback behavior. Then actual 4154C0/11
+adapter plus 4154D0/17740 dispatcher before recursive runtime. Completed selected
+object/receipt families are removed; local recipe/source checkpoints remain.
+
 [Actual creator](ACTOR_CONSTRUCTION.md) now supplies 412990/582, including state
 before publication, captured master/late ID/default settings, actual node append,
 20-byte table and 58-byte map. Cold complete primary 610/native 582 has all 14

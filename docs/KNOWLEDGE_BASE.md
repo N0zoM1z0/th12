@@ -3481,3 +3481,29 @@ missing accessor leaves 41C4C0/52, 41C530/32 and 4377A0/106, then the four real
 global accessors and the large dispatcher/adapter. Existing random/VM/generic
 interpreter sources are reuse inputs. Whole recursive runtime and product remain
 open; this checkpoint supplies no fixture stubs or virtual substitutes.
+
+## Exact actor pointer-global virtual owners
+
+[The actual integer/float pointer methods](ACTOR_GLOBALS.md), 419EF0/270 and
+41A560/278, now have complete natural member source and cold normal-COFF zero
+differences. All 21/19 DIR32 fields, code, alignment, tables and maps are covered
+by current receipts. Scoped local fields use actual COFF symbol indexes, owner
+sections and fixed offsets; repeated `$LN` spellings must not be resolved through
+a name-only dictionary. Seven/four external fields bind the canonical master.
+No comparator changes or local-offset waivers were needed.
+
+Creation's existing 48-byte values project to four integers and eight floats.
+Pointer references expose own cells, selected-actor cells and three integer
+master words, returning null for unsupported references and retaining unchecked
+selected-pointer arithmetic. Source order groups all eight own float cells before
+the four selected cells, reproducing native physical blocks without padding.
+The 270-byte owner includes three alignment bytes, 48 table bytes and 46 map
+bytes; the 278-byte owner includes 52 table and 50 map bytes.
+
+Full raw text scanning identifies one false opcode start at 423D1B inside the
+verified FSUBP at 423D1A. No decoded exterior interior branch or raw pointer is
+present; existing boundary confidence and indeterminate authorship remain.
+Next three actual geometry leaves and both complete value readers, whose native
+RNG/clock/conversion/fallback differences preclude a shared cast-based reader,
+then the actual adapter/large instruction dispatcher. Whole recursive runtime
+and native product remain open. Completed selected object families are removed.
