@@ -356,15 +356,27 @@ void PreservingScriptBindingAndLaserSelector()
         assert(SelectLaserLineSprite(&vm, -7) == -7);
         assert(SelectLaserLineSprite(&vm, 2) == 2);
         owner.descriptor = 1; owner.variant = 16;
+        owner.descriptor = -32768; owner.variant = -472;
+        vm.spriteSelector = SelectLaserCurveSprite;
+        assert(SelectLaserCurveSprite(&vm, -32768) == 8);
+        assert(SelectLaserCurveSprite(&vm, 32767) == 8);
+        BindSceneAnimationScriptPreservingVm(&file, reinterpret_cast<SceneAnimationVmView *>(&vm), 0);
+        assert(vm.spriteSelector == SelectLaserCurveSprite && vm.spriteId == 8);
+        assert(vm.width == 37 && vm.height == 29);
+        owner.variant = -32768;
+        assert(SelectLaserCurveSprite(&vm, 0) == -32288);
+        owner.variant = 32767;
+        assert(SelectLaserCurveSprite(&vm, 0) == 33247);
+        owner.descriptor = 1; owner.variant = 16;
     }
-    assert(registry->executedScripts == 2);
+    assert(registry->executedScripts == 4);
     for (int busy = 0; busy < 2; ++busy)
     {
         Vm vm; memset(&vm, 0xa5, sizeof(vm)); file.busy = busy;
         BindSceneAnimationScriptPreservingVm(&file, reinterpret_cast<SceneAnimationVmView *>(&vm), busy ? 0 : 1);
         const unsigned char *bytes = reinterpret_cast<const unsigned char *>(&vm);
         for (unsigned int i = 0; i < sizeof(vm); ++i) assert(bytes[i] == 0);
-        assert(registry->executedScripts == 2);
+        assert(registry->executedScripts == 4);
     }
     free(g_RenderBatch); g_RenderBatch = NULL;
 }

@@ -469,6 +469,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042DF00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042E3E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042E5B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0042E6D0,unknown,LaserFamilyInitialization,indeterminate,unknown,th12-laser-curve-selector-origin-2026-11-28
 0x0042E770,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042E820,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042E880,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

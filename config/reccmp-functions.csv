@@ -656,3 +656,6 @@ LaserInfiniteInf::LaserInfiniteInf,0x00428560,function
 LaserCurveInf::LaserCurveInf,0x004285B0,function
 CreateSessionLaser,0x00428450,function
 ApplyAreaToSessionObjects,0x004286F0,function
+SelectLaserCurveSprite,0x0042E6D0,function
+LaserInfiniteInf::Slot04,0x0042AB80,function
+LaserCurveInf::Slot04,0x0042C3F0,function

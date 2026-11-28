@@ -1,0 +1,130 @@
+# Infinite and curve initialization before native family execution
+
+`LaserFamilyInitialization.cpp` supplies the complete nominal virtual Slot04
+owners: infinite42AB80/543 and curve42C3F0/815. Both take ECX receiver and one
+stack record pointer, return0 in EAX and RET4. Their native inputs, callbacks,
+buffers and timer/motion writes are distinct from the line initializer758.
+Source, exact codegen, concrete-family construction and runtime equivalence
+remain separate obligations.
+
+## Shared VM protocol
+
+Copy the complete input extension before state or VM operations:208h infinite,
+1E0h curve. Install state/unknown010 as3/1 and2/2, respectively; the line uses2/0.
+These are separate words. Snapshot the signed descriptor/variant words into
+common+450/+452, Reset first VM and install its actual sprite selector/owner
+at VM+4AC/+4B0. Use the actual preserving185-byte binder, which does not Reset.
+If a callback exists, call it with event2, then assign VM event2 and execute the
+actual interpreter. First flags apply masksFFFFFF3F/F0C7FFFF and OR20/C00000.
+
+Read the live variant and capture the current global manager's file+488 after
+first execution. Reset second VM, assign both tail bytes+49D/+49C=16, then regular
+BindScript(variant+35h), callback/event2/execute and flags masksFFFFFF3F/F0FFFFFF,
+OR20/800000. The second regular binder clears the pre-bind tail writes; do not
+move them later. Files, variant inputs and fields observed after callbacks must
+not be replaced by stale snapshots or a single global-owner capture.
+
+## Infinite543
+
+Its initial data contains position+0, angle+18, value020+20, length+24, speed+2C,
+sound+40, ID+48, offsetDistance+4C and signed descriptor/variant+50/+52. Remaining
+record bytes stay opaque. Copy all208h bytes. VMs are at+660/+B14. First script
+comes from the actual D0h descriptor row; selector428AC0 is shared with line.
+
+After both VM executions, queue nonnegative sound at x0, then copy the live
+settings position. If offsetDistance!=0 (including unordered), add the actual
+paired polar(angle,offsetDistance) to x/y, leaving z copied. Store live length
+to+6C, constant2 to+70, **input ID to+80**, unknown65C=0, live speed to+74 and angle
+to+68. Thus this initializer overwrites the ID published by the generic factory;
+do not move generic publication after the virtual call to restore that serial.
+The factory still returns its captured manager's live serial after the call.
+
+There is **no protection-timer setup**, second/third timer reset or velocity
+polar call in this owner. Preserve velocity+5C/+60/+64, value078, other base
+storage and timer values rather than importing line defaults. The constructor's
+untouched+65C is first written here; extension speed+2C=8 was only its pre-copy
+construction default.
+
+## Curve815 and actual allocations
+
+Its initial data contains position+0, angle+C, value010+10, speed+14, signed
+descriptor/variant+18/+1A, signed nodeCount+1C, offsetDistance+20, sound+1D8 and
+the final opaque word+1DC. VMs are at+634/+AE8. First script is signed descriptor
++D9h, with no descriptor table lookup; its selector is the separate42E6D0 body.
+
+After the second VM flags, call actual CRT **malloc**, not new[]: first
+nodeCount*56 bytes into+FA0, then nodeCount*20 into nodes+F9C. Sizes use32-bit
+unsigned multiplication. Do not insert zeroing, failure guards, negative-count
+clamps or old-buffer frees. The56-byte record type/contents remain unreviewed;
+this owner leaves that allocation uninitialized. `storagefa0` now records the
+observed pointer role without changing the FA4h class extent or constructor's
+untouched tail behavior.
+
+Copy live position, optionally add polar(angle,offsetDistance), then initialize
+each20-byte node with the full position, live angle at+C and speed at+10. The
+array pointer and signed count are live reads, not one cached allocation/count
+pair. Existing physical node consumers retain their compatible20-byte view.
+
+Set protection timer to30 using the real timer protocol, queue nonnegative sound
+at x0, and SetFrame(-1) on **secondTime only**. Finally store value010 to+70,
+angle to+68, speed to+74 and set velocity x/y using the actual paired polar.
+Leave length+6C, velocity z+64, first/third timers and other base bytes alone.
+No geometry buffer fill, protection clear or arbitrary node compaction is added.
+
+## Actual curve sprite callback19
+
+The callback at42E6D0 was missing from the function inventory. Its complete
+four-instruction19-byte extent ends in RET at42E6E2, followed by CC padding.
+The sole raw entry pointer is the actual curve initializer's VM selector write;
+full unaligned pointer and exterior E8/E9 scans find no interior reference.
+No verified original symbols/authorship/TU are known, so origin is indeterminate.
+
+`SelectLaserCurveSprite` uses the real shared fastcall callback contract: VM
+ECX, incoming sprite EDX. It ignores the incoming sprite and descriptor, reads
+the signed owner variant at+452 through VM+4B0, and returns variant+1E0h.
+Complete cold pinned VC9 normal-COFF19 bytes, zero relocations and every byte
+replay exactly. This is separate from line's17-by-3 descriptor selector.
+
+The actual-ANM/real-CRT driver passes both timer states through the preserving
+binder and real interpreter sprite opcode, retaining this selector and producing
+the expected sprite dimensions with variant-472 ->sprite8. Direct source calls
+check ignored incoming values, an invalid unused descriptor and both signed-short
+extremes. Synthetic descriptor rows and passive owner input are test data, not
+canonical table data or native-family construction.
+
+## Complete comparisons and remaining gates
+
+| Nominal initializer | Candidate/native bytes | Candidate/native fields | Full differing/missing positions |
+| --- | --- | --- | --- |
+| LaserInfiniteInf::Slot04 | 482/543 | 13/13 | 514, including61 missing bytes |
+| LaserCurveInf::Slot04 | 736/815 | 16/16 | 786, including79 missing bytes |
+
+Each cold primary owner has complete matching PE/MAP/PDB identity, exhaustive
+decoded fields and unique actual symbol/canonical-target bindings. Include the
+infinite indexed descriptor displacement, all malloc and lower calls, selectors,
+timer globals and constants. No linked field, internal branch, missing byte or
+fixed local destination is masked. Strict acceptance rejects both complete
+sizes; neither enters the exact ledger.
+
+Required actual providers in this same context independently replay completely
+with zero differences: base123/all3 fields, infinite constructor73/6, curve
+constructor62/5, normal-ABI VM constructor107/1, Reset315/1, preserving binder
+185/4, line selector59/2 and curve selector19/0. The real Stage VM member array
+construction retains the constructor-address ABI; source declarations do not
+invent register parameters. Other concrete virtual and descriptor/data owners
+remain open, so the diagnostic anchor PE is never executed as a game or fixture.
+The source examples above execute the real binder/interpreter/selectors without
+claiming these full initializers or native-family runtime closure.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit select-laser-curve-sprite
+scripts/repo-python scripts/compare-coff-function.py --unit select-laser-curve-sprite
+scripts/repo-python scripts/build-match-unit.py --unit initialize-laser-infinite --unit initialize-laser-curve
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-laser-infinite
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-laser-curve
+scripts/repo-python scripts/test-animation-vm-execution.py
+```
+
+The two initializer comparisons intentionally reject retained frontiers. Continue
+the remaining dispatcher direct-callee register in producer/consumer order;
+retain concrete virtual/data/native-family execution as the separate R06 gate.

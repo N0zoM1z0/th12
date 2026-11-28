@@ -122,7 +122,7 @@ public:
     LaserExtensionStorageView<0x1e0> extension;
     SceneAnimationVmView firstVm, secondVm;
     SessionTransitionNodeView *nodes;
-    unsigned int unknownfa0;
+    void *storagefa0;
 
     LaserCurveInf();
 };

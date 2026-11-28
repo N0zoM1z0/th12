@@ -17955,3 +17955,80 @@ linkages = [
   { offset = 131, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
   { offset = 143, type = "REL32", symbol = "??0LaserLineInf@@QAE@XZ", target = 0x00428520, addend = 0 },
 ]
+
+[units.select-laser-curve-sprite]
+artifact_kind = "coff"
+source = "src/LaserCurveSprite.cpp"
+inputs = ["src/LaserAnimationDescriptors.hpp"]
+object = "build/match/LaserCurveSprite.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SelectLaserCurveSprite"]
+symbol = "?SelectLaserCurveSprite@@YIHPAUAnimationVmExecutionView@@H@Z"
+target_address = 0x0042E6D0
+size = 19
+relocations = []
+
+[units.initialize-laser-infinite]
+artifact_kind = "linked-pe"
+source = "src/LaserFamilyInitialization.cpp"
+inputs = ["src/LaserFamilyInitialization.hpp"]
+support_sources = ["src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserFamilyConstruction.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/LaserLineSprite.cpp", "src/LaserCurveSprite.cpp", "src/SessionObjectPolar.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "src/StageSceneStorage.cpp", "probes/laser-family-initialization-context.cpp"]
+normal_support_sources = ["src/SessionObjectPolar.cpp", "src/LaserLineSprite.cpp", "src/LaserCurveSprite.cpp"]
+support_profiles = { "src/LaserFamilyConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"] }
+output_dir = "build/match-linked/LaserFamilyInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "LaserFamilyInitializationProbe@12"
+functions = ["LaserInfiniteInf::Slot04"]
+symbol = "?Slot04@LaserInfiniteInf@@UAEHPBX@Z"
+target_address = 0x0042AB80
+size = 543
+frontier = true
+linkages = [
+  { offset = 79, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 92, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 108, type = "DIR32", symbol = "?SelectLaserLineSprite@@YIHPAUAnimationVmExecutionView@@H@Z", target = 0x00428AC0, addend = 0 },
+  { offset = 120, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 0 },
+  { offset = 133, type = "REL32", symbol = "?BindSceneAnimationScriptPreservingVm@@YGXPAUSceneAnimationFileView@@PAUSceneAnimationVmView@@H@Z", target = 0x00454EE0, addend = 0 },
+  { offset = 170, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 182, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 251, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 276, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 313, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 377, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x00453E20, addend = 0 },
+  { offset = 450, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880, addend = 0 },
+  { offset = 492, type = "DIR32", symbol = "__real@40000000", target = 0x004A4014, addend = 0 },
+]
+
+[units.initialize-laser-curve]
+artifact_kind = "linked-pe"
+source = "src/LaserFamilyInitialization.cpp"
+inputs = ["src/LaserFamilyInitialization.hpp"]
+support_sources = ["src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserFamilyConstruction.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/LaserLineSprite.cpp", "src/LaserCurveSprite.cpp", "src/SessionObjectPolar.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "src/StageSceneStorage.cpp", "probes/laser-family-initialization-context.cpp"]
+normal_support_sources = ["src/SessionObjectPolar.cpp", "src/LaserLineSprite.cpp", "src/LaserCurveSprite.cpp"]
+support_profiles = { "src/LaserFamilyConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"] }
+output_dir = "build/match-linked/LaserFamilyInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "LaserFamilyInitializationProbe@12"
+functions = ["LaserCurveInf::Slot04"]
+symbol = "?Slot04@LaserCurveInf@@UAEHPBX@Z"
+target_address = 0x0042C3F0
+size = 815
+frontier = true
+linkages = [
+  { offset = 76, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 89, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 99, type = "DIR32", symbol = "?SelectLaserCurveSprite@@YIHPAUAnimationVmExecutionView@@H@Z", target = 0x0042E6D0, addend = 0 },
+  { offset = 124, type = "REL32", symbol = "?BindSceneAnimationScriptPreservingVm@@YGXPAUSceneAnimationFileView@@PAUSceneAnimationVmView@@H@Z", target = 0x00454EE0, addend = 0 },
+  { offset = 153, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 165, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 233, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 258, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 295, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 367, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 395, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 479, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880, addend = 0 },
+  { offset = 599, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 646, type = "DIR32", symbol = "__real@41f00000", target = 0x004A3E14, addend = 0 },
+  { offset = 691, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x00453E20, addend = 0 },
+  { offset = 800, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880, addend = 0 },
+]

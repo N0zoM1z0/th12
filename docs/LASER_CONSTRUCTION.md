@@ -180,9 +180,10 @@ all complete required constructor owners independently replay exactly: base123/
 Full208-byte entry/RET/adjacency and native dispatcher/family uses were reviewed;
 raw unaligned pointer and exterior E8/E9 scans find no interior candidate.
 The diagnostic image retains unresolved concrete virtual/data anchors and is
-never executed. Infinite Slot04 42AB80/543 and curve Slot04 42C3F0/815 still need
-source, followed by other actual concrete virtual/data owners before live
-factory/split construction. No inherited base default or fixture initializer
+never executed. Infinite Slot04 42AB80/543 and curve Slot04 42C3F0/815 now have
+complete source and full nonexact482/543,736/815 comparisons in
+[family initialization](LASER_FAMILY_INITIALIZATION.md). Other actual concrete
+virtual/data owners remain before live factory/split construction. No inherited base default or fixture initializer
 closes those gates.
 
 ```bash

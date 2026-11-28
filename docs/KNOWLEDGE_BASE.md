@@ -123,6 +123,35 @@ Actual-provider list/timer/item/effect examples pass in both lock branches.
 Next follow the distinct slot+1C providers required by 4286F0, then its caller
 and remaining session/factory owners. See [contracts](SESSION_RETAINED_ANIMATION.md).
 
+## Infinite/curve initialization and exact curve sprite selector
+
+Both actual virtual Slot04 owners now have complete nominal source in
+`LaserFamilyInitialization.cpp`: infinite42AB80/543 ->482 bytes/all13 fields,
+curve42C3F0/815 ->736/all16. Full514/786 differing/missing positions retain
+61/79 missing bytes; neither is exact. Same-context base123, constructors73/62,
+VM107/Reset315, preserving185 and selectors59/19 independently replay completely
+zero-difference with every field. The infinite descriptor displacement is an
+indexed DIR32 and is included in the exhaustive field list.
+
+Infinite copies208h, uses state3/unknown010=1, shared line descriptor selector,
+leaves timers/velocity alone and overwrites+80 with input ID after VM/sound/
+position setup. Curve copies1E0h, uses state2/unknown010=2, mallocs nodeCount*56
+then*20, initializes complete20-byte position/angle/speed records and sets
+protection30/second timer-1 before final motion/polar. No new[], safety clamps,
+extra zeroing, old-buffer free or substituted base override is introduced.
+
+New callback42E6D0/19 was absent from the inventory: complete cold normal-COFF
+exact with zero relocations, full boundary/origin/sole initializer literal use
+and raw-interior review. It returns signed owner+452 variant+480 through the
+real fastcall selector API, ignoring descriptor/incoming sprite. Actual ANM/
+real-CRT binder/interpreter examples pass both timer states, variant-472 ->8,
+ignored incoming values/descriptor and signed-short extremes. No native-family
+construction or canonical descriptor-data claim follows.
+Continue the remaining dispatcher direct consumers, starting scoped owners
+40CAA0/312 ->40CF60/717 after actual receiver/contract review; preserve concrete
+virtual/data execution as R06 work.
+See [full contracts](LASER_FAMILY_INITIALIZATION.md).
+
 ## Exact session area list caller
 
 `ApplyAreaToSessionObjects`4286F0/95 is cold complete linked-PE exact: full primary
@@ -149,8 +178,9 @@ positions include9 extra bytes. Settings remains stack/RET8 versus native EDI/
 RET4, and the candidate reloads last instead of native caching. No exact credit.
 All five actual bound constructors in this same context replay fully exact:
 base123, line62, infinite73, curve62 and normal ECX VM107 with all3/5/6/5/1 fields.
-The real infinite543/curve815-byte initializers remain source obligations; other
-concrete virtual/data owners still prevent family/runtime closure. Revisit the
+The real infinite543/curve815-byte initializers now have source and full
+nonexact frontiers below; other concrete virtual/data owners still prevent
+family/runtime closure. Revisit the
 factory ABI in genuine callers after dispatcher source, without fake register
 parameters. See [construction/factory contracts](LASER_CONSTRUCTION.md).
 

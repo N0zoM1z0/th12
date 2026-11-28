@@ -175,9 +175,24 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    including9 extra bytes. Candidate keeps settings stack/RET8 versus native
    EDI/RET4 and reloads last; revisit in genuine dispatcher callers. Same-context
    base123/line62/infinite73/curve62/VM107 all replay complete exact.
-   Next supply actual infinite Slot04 42AB80/543 and curve Slot04 42C3F0/815,
-   then required concrete virtual/data owners and remaining direct-callee
-   register dependencies. Do not execute diagnostic factory/area anchor images.
+   Both actual initializers now have complete nominal source in
+   LaserFamilyInitialization.cpp: cold482/native543 and736/native815, all13/16
+   fields uniquely bound, full514/786 differing/missing positions including
+   61/79 missing bytes. Neither is exact. Infinite preserves timers/velocity,
+   writes constant2 to+70 and overwrites+80 with input ID. Curve allocates
+   nodeCount*56 then*20 via actual malloc, fills full nodes and sets protection30/
+   second timer-1. Newly inventoried curve selector42E6D0/19 is complete cold
+   normal-COFF exact (zero relocations); signed variant+480 ignores incoming
+   sprite/descriptor. Actual interpreter/binder selector examples pass both
+   timer states and short extremes. In this initializer context, complete
+   base123, family constructors73/62, VM107/Reset315, preserving185 and selectors
+   59/19 all independently replay exactly, with every field. See
+   [family initializer contracts](LASER_FAMILY_INITIALIZATION.md).
+   Continue remaining dispatcher direct-callee register consumers in roadmap
+   order, beginning scoped owners40CAA0/312 and40CF60/717; inspect their actual
+   receivers/contracts before editing, then the remaining session/drop/
+   reference-angle providers. Keep concrete
+   laser virtual/data/native-family execution as the separate R06 gate. Do not execute diagnostic factory/area anchor images.
    See [construction/factory contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4
    linked fields) and newly inventoried sprite callback428AC0/59 (both DIR32+4).
