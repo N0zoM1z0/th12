@@ -750,3 +750,6 @@ std::bad_alloc::bad_alloc(copy),0x0044F180,function
 std::bad_alloc::`scalar deleting destructor',0x0044D2B0,function
 std::char_traits<char>::_Copy_s,0x0044D310,function
 std::char_traits<char>::_Move_s,0x0044D340,function
+PlaySessionMusic,0x00430150,function
+StartSoundManager,0x00452FD0,function
+SpendSessionBomb,0x00422F20,function

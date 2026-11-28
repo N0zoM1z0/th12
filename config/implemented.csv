@@ -749,3 +749,6 @@ std::bad_alloc::bad_alloc(copy)
 std::bad_alloc::`scalar deleting destructor'
 std::char_traits<char>::_Copy_s
 std::char_traits<char>::_Move_s
+PlaySessionMusic
+StartSoundManager
+SpendSessionBomb

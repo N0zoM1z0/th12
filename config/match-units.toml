@@ -20497,7 +20497,7 @@ linkages = [
 [units.queue-session-dummy-music]
 artifact_kind = "linked-pe"
 source = "src/SessionSoundCommands.cpp"
-inputs = ["src/SoundQueue.hpp", "src/RuntimeSessionLifetime.hpp", "src/MainRuntime.hpp"]
+inputs = ["src/SoundQueue.hpp", "src/RuntimeSessionLifetime.hpp", "src/MainRuntime.hpp", "src/GameplaySceneLifetime.hpp"]
 support_sources = ["src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "probes/session-sound-commands-context.cpp"]
 output_dir = "build/match-linked/SessionSoundCommands"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -20804,3 +20804,66 @@ symbol = "??$_Allocate@D@std@@YAPADIPAD@Z"
 target_address = 0x0044F0A0
 size = 85
 linkages = []
+
+[units.start-sound-manager]
+artifact_kind = "coff"
+source = "src/SoundManagerStartup.cpp"
+inputs = ["src/SoundQueue.hpp"]
+object = "build/match/SoundManagerStartup.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["StartSoundManager"]
+symbol = "?StartSoundManager@@YGHPAUHWND__@@@Z"
+target_address = 0x00452FD0
+size = 66
+relocations = [
+  { offset = 8, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8 },
+  { offset = 13, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 25, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8 },
+  { offset = 32, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8 },
+  { offset = 37, type = "DIR32", symbol = "?SoundManagerThread@@YGKPAX@Z", target = 0x004530E0 },
+  { offset = 46, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8 },
+  { offset = 52, type = "DIR32", symbol = "__imp__CreateThread@24", target = 0x004980F0 },
+  { offset = 57, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8 },
+]
+
+[units.spend-session-bomb]
+artifact_kind = "coff"
+source = "src/SessionStateLeaves2.cpp"
+inputs = ["src/SoundQueue.hpp", "src/SoundBuffer.hpp", "src/RuntimeSessionLifetime.hpp", "src/SessionHostState.hpp", "src/SessionLowerCleanup.hpp"]
+object = "build/match/SessionStateLeaves2.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SpendSessionBomb"]
+symbol = "?SpendSessionBomb@@YAXXZ"
+target_address = 0x00422F20
+size = 59
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+  { offset = 9, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+  { offset = 30, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+  { offset = 36, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+  { offset = 46, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+  { offset = 54, type = "REL32", symbol = "?UpdateSessionHostBombs@@YGXPAXHH@Z", target = 0x0041CF40 },
+]
+
+[units.play-session-music]
+artifact_kind = "linked-pe"
+source = "src/SessionSoundCommands.cpp"
+inputs = ["src/SoundQueue.hpp", "src/RuntimeSessionLifetime.hpp", "src/MainRuntime.hpp", "src/GameplaySceneLifetime.hpp"]
+support_sources = ["src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "probes/session-sound-commands-context.cpp"]
+output_dir = "build/match-linked/SessionSoundCommands"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSoundCommandsProbe@28"
+functions = ["PlaySessionMusic"]
+symbol = "?PlaySessionMusic@@YGHHH@Z"
+target_address = 0x00430150
+size = 75
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 512 },
+  { offset = 15, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A0A20, addend = 0 },
+  { offset = 20, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 25, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
+  { offset = 37, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A0A20, addend = 0 },
+  { offset = 42, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 47, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
+  { offset = 53, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+]

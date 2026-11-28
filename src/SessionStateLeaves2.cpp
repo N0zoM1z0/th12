@@ -45,3 +45,22 @@ void __cdecl UpdateSessionOwner43c4Selection()
         break;
     }
 }
+
+struct SessionBombFieldsView
+{
+    unsigned char unknown000[0x60];
+    int bombs, bombFragments;
+};
+void __stdcall UpdateSessionHostBombs(void *host, int bombs, int fragments);
+
+// Spends one stock with the [0, 8] clamp and refreshes the host display.
+void __cdecl SpendSessionBomb()
+{
+    SessionBombFieldsView *settings = reinterpret_cast<SessionBombFieldsView *>(&g_SessionSettings);
+    if (--settings->bombs < 0)
+        settings->bombs = 0;
+    else if (settings->bombs > 8)
+        settings->bombs = 8;
+    if (g_SessionOwner43e4)
+        UpdateSessionHostBombs(g_SessionOwner43e4, settings->bombs, settings->bombFragments);
+}
