@@ -3269,3 +3269,29 @@ The next actual owner is469750/1511 initialization, before469D40/1236 update and
 has12 XYZ points. Read-only constants confirm464 startY,128 phase numerator,
 20 area radius and-3 scalar. Original table/bootstrap/product/runtime stay open.
 Completed selected comparison/test families are removed; source/recipes remain.
+
+
+## Complete ribbon initialization and retained codegen frontier
+
+[The1511-byte native initializer](SECONDARY_EFFECTS.md) now has complete source:
+1048-byte storage,24 raw-XYZ vertices,12 history points, double normalization,
+actual guarded circular-area creation and timer initialization. The VM data
+pointer is published before snapshotting head X; reference input follows clearing,
+and the angle is reread after VM offset is written. Offset alias therefore yields
+angle0. Aggregate copies preserve raw signaling NaNs; scalar FP copies did not.
+The actual-CRT full data/VM/canary/128-area image, occupied slot, startup guard,
+old-data, aliases, raw nonfinite/signed-zero and300-radian final BFCBE378 cases
+pass. No owned providers are stubbed and no game-runtime claim follows.
+
+Cold retained primary1562/native1511 owns/decodes all14 fields with unique
+canonical assignments and constant-byte checks. Strict size rejection remains;
+the late scale field at+1516 is part of the complete candidate, not a reason to
+compare a prefix. Native field manifest stays unchanged. Dynamic diagnostic area
+inputs prevent LTCG specializing away real frame/damage/owner parameters. The
+sequential cursor experiment1581/1Ch frame was rejected; retained indexed source
+has the native14h frame. UV/instruction scheduling, history addressing and vertex
+cursor displacement choices remain open. Full437-instruction/native1511 review
+finds only descriptor4AF1AC, no external interior controls/pointers and9 trailing
+INT3 bytes. Existing conservative origins stay intact. Next actual469D40/1236
+update, real3/4 hooks and46A300/368 emission precede descriptor/controller closure.
+Completed selected comparison/test/review families are removed after checkpoint.

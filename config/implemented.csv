@@ -558,3 +558,4 @@ InitializeSecondaryRibbonEmitter
 SecondaryRibbonSegmentAngleDifference
 SecondaryRibbonReflectionAngleDifference
 SecondaryRibbonPair::SetPolar
+InitializeSecondaryRibbonEffect

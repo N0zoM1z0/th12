@@ -702,3 +702,92 @@ its12-point XYZ history follows. Read-only constants confirm startY464,
 phase numerator128 and circular-area radius20/scalar-3. Preserve the actual
 input-publication/clearing order, area guard and forward history fill. Original
 descriptor data, controller/state/creator cycle, product and runtime remain open.
+
+## Complete type 3 ribbon initialization source
+
+`SecondaryRibbonEffect.cpp` supplies the full469750/1511 initialization behavior
+with checked418h storage:24 vertices at0 (1Ch each),12 XYZ history points2A0,
+34h motion330, opaque90h at364, timer3F4, reference XYZ408 and area pointer414.
+The six-float input is X/Y/angle followed by reference XYZ. Original nominal
+types remain open; physical checks do not establish original class organization.
+
+Actual malloc storage is published into the VM before the first input read.
+The first XYZ aggregate is captured before memset, its Z is reset to0 and Y to464.
+Reference XYZ is copied after clearing. VM offset and motion position receive
+the captured head, then input.angle is reread and passed through NormalizeAngle
+twice with a float argument between calls. Consequently an input overlapping
+VM offset observes its newly written Z=0 as the angle. Snapshotting all six
+inputs up front would change native behavior. Raw aggregate copies also retain
+signaling-NaN coordinate bits; individual FP assignments are unsuitable here.
+Speed becomes32. The forward history fill propagates head through all12 points,
+without passing overlapping ranges to memcpy.
+
+When the actual references global is nonnull, the real circular-area allocator
+receives motion position, radius20, scalar-3, frame999 and damage10. The returned
+area is retained, mask2 cleared, width128 and height24 assigned. The guard is on
+the references owner only; no new pool-exhaustion/null policy is introduced.
+VM pointCount at3FC becomes12. Sequential vertex pairs retain raw history XYZ,
+RHW1 and white RGB. Their alpha ramps are255-floor(i*255/12) and192-floor(i*192/12).
+Left U uses VM offsetU+corner0.U; right U uses offsetV+corner1.U, preserving the
+actual64/84 field choices. Both V values start at0 and advance by128/speed after
+each pair. The actual timer is set to0. Layer, flags, old generated storage and
+every other VM byte are retained.
+
+Fresh read-only review accounts for all437 recursively reachable instructions
+and1511 bytes, fixed local destinations,9 trailing INT3 bytes and no exterior
+control entries into the owner. Exhaustive raw section pointer scanning finds
+only descriptor slot4AF1AC pointing to the entry, with no interior pointers.
+Existing reviewed boundary and indeterminate origin classifications are retained.
+
+The real-CRT fixture links actual area, normalization, timer and easing owners.
+Complete418h data and VM+canary images pass guarded startup and real-area paths,
+raw signaling/quiet NaN and signed zero, offset alias, generated-slot alias and
+old-data retention. The occupied first area is skipped; the second is initialized,
+and the rest of the full owner/128-record image stays unchanged. Fixed expected
+alpha tables, U/V values and all history points pass. A300-radian case checks the
+two bounded normalization calls against the final float bits BFCBE378; one call
+would still leave its angle above pi. No game-runtime equivalence is claimed.
+
+The retained indexed-pair source has a cold complete1562/native1511-byte primary
+PE/MAP/PDB contribution and current receipt. Its complete decoding has14 fields,
+each assigned uniquely to the corresponding canonical symbol; constant bytes
+are checked against the original data. The original14-field manifest is retained.
+The strict native-size comparison rejects the unequal complete contribution,
+without prefix or masked credit. The timer global at candidate+1516 is outside
+the native1511-byte extent and is still included in the diagnostic full-owner
+decode; no shortened comparison hides that field.
+
+| Field | Candidate offset | Native offset |
+| --- | ---: | ---: |
+| malloc / memset | 17 / 60 | 17 / 60 |
+| start Y | 66 | 66 |
+| NormalizeAngle calls | 155 / 164 | 155 / 164 |
+| speed / references global | 184 / 209 | 180 / 209 |
+| area scalar / radius | 232 / 258 | 229 / 255 |
+| actual area allocator | 267 | 264 |
+| width / height | 273 / 304 | 270 / 301 |
+| phase numerator / timer scale global | 344 / 1516 | 338 / 1465 |
+
+The first scalar-coordinate candidate was1567 bytes and used FP coordinate
+loads/stores; aggregate XYZ source restores raw moves and the native input
+snapshot. A context exposing only initializer calls allowed LTCG to specialize
+the real area's frame/damage/owner arguments and omit its native pushes.
+The retained diagnostic probe also exposes the actual area interface with
+independent dynamic inputs, preserving those real arguments. An explicit
+sequential vertex/history cursor experiment expanded to1581 bytes and a1Ch
+local frame; it was rejected in favor of the indexed source's native14h frame.
+The remaining frontier is instruction/UV scheduling, history destination
+addressing and the vertex cursor's displacement choices after natural unrolling.
+No inert operations, invented ABI or size tuning is used to obtain acceptance.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-secondary-ribbon-effect
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-secondary-ribbon-effect
+scripts/repo-python scripts/test-secondary-ribbon-effect.py
+```
+
+The selected comparison is an expected full-size rejection; the real-CRT source
+checks pass. Completed generated families and receipts are removed after
+checkpointing. Next source469D40/1236 update using actual motion, ribbon angle/XY,
+area and CRT atan2 providers, then real type3/4 empty hooks and46A300/368 emission.
+The original descriptor provider and controller/state/creator cycle follow.

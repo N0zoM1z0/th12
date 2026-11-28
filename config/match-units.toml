@@ -15529,3 +15529,33 @@ target_address = 0x0046A4A0
 size = 30
 linkages = [
 ]
+
+[units.initialize-secondary-ribbon-effect]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRibbonEffect.cpp"
+inputs = ["src/SecondaryRibbonEffect.hpp", "src/SceneAnimationVm.hpp", "src/AnimationDrawingViews.hpp", "src/SecondaryDamageAreas.hpp", "src/StageTween.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SecondaryDamageAreas.cpp", "src/AngleMath.cpp", "src/StageTween.cpp", "probes/secondary-ribbon-effect-context.cpp"]
+output_dir = "build/match-linked/SecondaryRibbonEffect"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRibbonEffectProbe@44"
+functions = ["InitializeSecondaryRibbonEffect"]
+symbol = "?InitializeSecondaryRibbonEffect@@YIHPAUSceneAnimationVmView@@PBUSecondaryRibbonInput@@@Z"
+target_address = 0x00469750
+size = 1511
+frontier = true
+linkages = [
+  { offset = 17, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 60, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 66, type = "DIR32", symbol = "__real@43e80000", target = 0x004A3EB8 },
+  { offset = 155, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 164, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 180, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78 },
+  { offset = 209, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
+  { offset = 229, type = "DIR32", symbol = "__real@c0400000", target = 0x004A4134 },
+  { offset = 255, type = "DIR32", symbol = "__real@41a00000", target = 0x004A4130 },
+  { offset = 264, type = "REL32", symbol = "?CreateSecondaryCircularDamage@@YGPAUSecondaryDamageAreaView@@PAUSecondaryActorReferencesView@@PBUCameraVector@@MMHH@Z", target = 0x004390F0 },
+  { offset = 270, type = "DIR32", symbol = "__real@43000000", target = 0x004A3DB8 },
+  { offset = 301, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00 },
+  { offset = 338, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A3D48 },
+  { offset = 1465, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]

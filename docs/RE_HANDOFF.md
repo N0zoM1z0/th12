@@ -49,6 +49,22 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Type3 ribbon initialization](SECONDARY_EFFECTS.md) now supplies469750/1511 with
+actual1048-byte state,24 vertices/12 history, normalization/area/timer providers.
+Real-CRT full data/VM/canary/pool retention, occupied-slot/guard, raw nonfinite/
+signed-zero, offset/generated-slot alias and300-radian double-normalization cases
+pass final sources. Cold complete primary1562/native1511 owns/decodes all14 fields
+with unique canonical assignments; strict size rejects, no exact credit. Retained
+indexed source keeps native14h frame; sequential cursor1581/1Ch was rejected.
+UV scheduling, vertex displacement and history destination addressing remain.
+Completed selected comparison/test/review families and receipts are removed.
+**Next469D40/1236 actual ribbon update using the supplied ribbon math leaves,
+motion/area and CRT atan2. Then real type3/4 empty hooks and46A300/368 emission**
+before the original descriptor provider/controller/state/creator cycle. Raw input
+publication/angle reread and native right-U offsetV+corner1.U must be preserved.
+Native product and original-runtime comparison remain open.
+
+
 [Ribbon math prerequisites](SECONDARY_EFFECTS.md) now supply42E770/101,
 46A520/101 and46A4A0/30 as independent cold complete linked-PE exact owners:
 primary PE/MAP/PDB ownership, current receipts, exhaustive3/3/0 fields and zero
