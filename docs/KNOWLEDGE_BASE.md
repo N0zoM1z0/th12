@@ -3027,3 +3027,22 @@ order differ; strict size rejection grants no exact credit. Final ordinary
 geometry support and CRT checks use precise math, with only that test helper
 rebuilt for the final graph. Actual known hit-callback behavior is now supplied
 for 1438 damage, followed by state/creator/controller closure.
+
+## Damage integration preserves three different FP and timer protocols
+
+[The complete 1438-byte integration contract](SECONDARY_DAMAGE.md) now retains
+fresh target-attested span/neighbor/interior review and canonical control-flow
+inspection before source. The existing 467 reachable instructions plus 3 alignment
+bytes agree with 468 linear instructions; all 54 local edges and both RET8 exits
+are accounted for. No source/exact acceptance is added by this review.
+
+Shot boxes round to float, and beam top/bottom round again after a half-height
+shift. Ordered separation/negative target-bottom excludes shots; unordered
+bounds survive. Area axis bounds retain extended precision, circles round only
+squared distance, and rotated paths round deltas/trig/results at distinct stores.
+Area modulo eligibility is the opposite of the shot new-multiple predicate.
+Ordinary hit conversion writes position.Z=float 0.1 and **speed** times 0.125,
+not velocity: EDI is shot+18, so EDI+14 resolves record+2C. Preserve callback/
+event/reload ordering, same-pass new-shot scanning, capped result and wrapping
+score arithmetic. All required lower sources are now available; next reconstruct
+this actual owner with those interfaces before actor state/creator/controller.

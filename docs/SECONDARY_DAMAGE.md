@@ -1,0 +1,119 @@
+# Secondary damage integration contract
+
+The next owner is the complete 439ED0..43A46D (1438-byte) damage service, called
+by 413840 state and 41ABA0. All required lower sources and the concrete nonnull
+hit callback are now available; see [their reconstruction](ACTOR_CROSS_SYSTEM.md).
+This review does not add damage source or exact acceptance. Existing boundary
+and indeterminate-origin classifications remain intact.
+
+A fresh target-attested read-only span review covers all 1438 bytes and finds no
+external interior entry. Independent canonical decoding covers 468 linear
+instructions, including the three-byte alignment instruction; the existing
+recursive review's 467 reachable instructions/1435 code bytes plus 3 alignment
+bytes remain consistent. All 54 fixed conditional/local edges stay in the owner.
+There are two RET8 exits and thirteen call sites, including one indirect hit
+callback and repeated lower services. No analyzer project or target is changed.
+
+## Existing interfaces and physical storage
+
+| Observation | Source/interface to reuse |
+| --- | --- |
+| Canonical reference root 4B4514, captured once at entry | `g_SecondaryActorReferences`; do not duplicate player storage |
+| File+10, timer previous/current+A30/+A34 | Existing file and contact-timer physical projections |
+| 256 shots at+A58, stride 78h | `SecondaryShotView`, `SecondaryShotOwnerView` |
+| 128 areas at+8988, stride 74h, observed end C388 | `SecondaryDamageAreaView`, `SecondaryDamageAreasView` |
+| Descriptor type+1D, hit script+20, hit callback+30 | `SecondaryShotDescriptor`, actual `EmitSecondaryShotHitBurst` |
+| Timer multiple predicate 407700 | `SecondaryDamageTimerView::IsNewMultiple` |
+| VM event 461970, clear-ID 461C50, release 461A70 | Actual event/lookup/binding sources |
+| VM creation 4615A0 and position translation 422C10 | Actual ANM factory and damage-position helper |
+| Special damage 406DE0 | Actual six-way dispatch and all three real subowners |
+| Rotated-area sine 4938C0/cosine 4939F0 | Existing pinned CRT bindings `__CIsin` / `__CIcos` |
+| Score 4B0C44 | Existing `g_SecondaryActorScore`; retain settings/score alias identity |
+
+These are observed prefixes and role names, not original nominal class or full
+allocation claims. A future checked damage view must agree with the existing
+file/timer/shot/area offsets rather than replacing old accepted declarations.
+
+## Required native ordering
+
+1. Capture the reference owner. Equal owner timer current/previous returns zero
+   before dereferencing position/size or touching shots, dispatch, areas or score.
+   Otherwise compute four target bounds, each rounded to float from position ±
+   size*double 0.5, once before processing 256 live records.
+2. Skip shot states 0 and 2. Round all four shot bounds to float. Type 2 additionally
+   subtracts height*double 0.5 from the already-rounded top and bottom, rounding
+   both again; replacing this with a single position-minus-height loses a store.
+   Reject only ordered separation or ordered target-bottom<0. Touching and
+   unordered bounds survive the corresponding comparisons.
+3. Call the captured descriptor's hit pointer when nonnull, with actual ECX
+   captured owner/EDX shot/stack target-position inputs. Nonzero vetoes that shot.
+   The built-in nonnull owner is the actual six-shot burst. Do not substitute a
+   null hook or constant-result fixture. Its new records remain visible to later
+   iterations of this same 256-slot scan; do not snapshot the active set.
+4. After an accepted callback, reload the descriptor and set shot.hit(+58)=1.
+   Type 2 signals event 2 once when signaled(+5C) is zero, then sets signaled=1.
+   Type 2/4 contribute base damage only when the actual new-multiple predicate
+   accepts period 4; other types contribute unconditionally. The signal precedes
+   the predicate, and descriptor/type must be reloaded after intervening calls.
+5. Current descriptor types 2/4 keep their primary VM/state. Other types resolve
+   the existing ID, capture old VM rotation.Z, release through the actual helper,
+   clear the record ID and create layer 23/hit-script+5 through the captured owner
+   file. Type 3 alone reads session 43C4+3C: nonzero selects hit-script+6 and adds
+   signed shot.damage/3 after creation. Zero uses the ordinary+5 branch.
+6. Resolve the returned record ID again, set VM mask 4 and restore captured
+   rotation.Z. Set shot position.Z to float 0.1, state 2 and speed*=double 0.125,
+   then invoke the actual translation into that VM's offset. In the native loop
+   EDI denotes shot+18: EDI+14 is record+2C **speed**, while EDI+4 is record+1C Z.
+   The multiplier is not a velocity-component update. Preserve the native ID
+   clear followed by dereference; do not invent a missing-VM safe return.
+7. Add actual special-dispatch damage, then visit all 128 timed areas of the
+   originally captured owner. Area eligibility is active mask 1 and
+   `(current==previous || current%period!=0)`. This is the opposite multiple gate
+   from type2/4 shots. Equal frames short-circuit division, even for period 0;
+   do not normalize a new-frame zero divisor or replace it with another period.
+8. Apply the selected geometry below. Add the area's old damage to the result
+   and its accumulated value with i386 wrapping. Reaching/exceeding the signed
+   limit sets area.damage=0 after the current contribution. It leaves flags,
+   timer and other state intact.
+9. Cap a signed result>=80 at 80. Zero returns without reading/updating score.
+   Other signed results use `((result/10)+10)/10` with truncation toward zero;
+   score addition wraps before the signed upper clamp to 999999999 at 1e9. Keep
+   negative-result behavior and the zero-result early exit rather than adding
+   a lower clamp, sanitization or score update on every call.
+
+## Distinct floating-point footprints
+
+The native x87 shot checks leave target bottom over zero on the FP stack. The
+AH/parity test excludes ordered negative bottom and allows unordered bottom;
+an ordinary `bottom>=0` conjunction would change the NaN branch.
+
+Area mask 2 selects a circle before reading angle. Compute squared radius in
+extended/double arithmetic, squared XY distance with the native subtraction/
+addition tree, then round distance to float before comparing. Only ordered
+distance>radiusSquared excludes it: equality and unordered comparisons pass.
+Signed radius is squared; target dimensions are not part of this circle test.
+
+For noncircle angle==0, area position ± width/height*double 0.5 is compared
+directly against the stored target float bounds. There are **no area-bound float
+stores** on this path. Reusing the rounded shot-rectangle helper is incorrect.
+Exclude ordered separation only; preserve signed extents without normalization.
+
+Nonzero/unordered angle selects the rotated path. First round target-minus-area
+XY differences to float and store float(-angle). Call actual sine then cosine,
+rounding each result to float. Compute rotated X=dx*cos-dy*sin and
+Y=dy*cos+dx*sin, each rounded to float. The four outside tests use the original
+target half-width/height and area half-width/height in extended/double arithmetic;
+the target dimensions are not additionally rotated. Preserve each inequality's
+operation tree, equality and unordered branches rather than replacing it with
+an absolute-distance or summed-width shortcut.
+
+## Bounded implementation checks
+
+The complete source gate must join actual providers for frame suppression,
+ordinary/type2/type3/type4 shots, timer polarity, ANM replacement/rotation/Z/speed,
+special dispatch, all three area geometries/counters and result/score arithmetic.
+Use actual hit burst to exercise same-pass slot mutation, shared descriptor and
+RNG/ANM effects. Known callback behavior does not authorize a fabricated nonzero
+veto provider; retain the native branch structurally and keep the wider loader/
+callback domain explicit. Prepared owned-graph results do not close actor/player
+bootstrap, the state/creator/controller cycle or original-game runtime.

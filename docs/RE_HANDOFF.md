@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Damage integration contract](SECONDARY_DAMAGE.md) now records the full 1438-byte
+native span, all local control flow, current canonical fields and source/provider
+order. It is a source prerequisite review, not a source or exact claim. Preserve
+rounded shot/beam boxes versus unrounded area-axis bounds, circle/rotated float
+stores, unordered outside tests and inverted area modulo eligibility. Ordinary
+hit conversion multiplies **speed+2C** by 0.125 and writes position.Z+1C=float 0.1.
+**Next implement 439ED0/1438 with all actual providers and the real hit burst,**
+including same-pass slot mutation, event/descriptor reloads, VM replacement and
+result/score wrapping. Then continue state/creator and the concrete controller.
+
+
 [Actual six-shot hit burst](ACTOR_CROSS_SYSTEM.md) now supplies 43A950/243 and typed
 writable 4B3358 descriptor with actual update pointer. Both-lock real-CRT six/partial/
 full capacity, uint high-bit/shared angle, ANM/sound/retained-memory and actual

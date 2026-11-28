@@ -672,6 +672,15 @@ Completed comparison/test families and raw hit review are discarded.
 Next 439ED0/1438 joins all 256 shots, special dispatch and 128 timed areas before
 the actor state/creator and concrete ending/controller group.
 
+## Next complete damage integration
+
+The [1438-byte native integration contract](SECONDARY_DAMAGE.md) retains the
+selected owner's complete span/control/FP/callback/VM/area/score review. All lower
+sources are now present, including the concrete hit burst. Implement this owner
+as one joined service; retain the distinct shot/area rounding and modulo gates,
+actual callback side effects and same-pass array mutation before state/creator.
+This review itself changes no source mapping or exact acceptance.
+
 ## Preserve the concrete cycle
 
 Ending 414AF0 dispatches the actor+103C callback after clearing primary/count
