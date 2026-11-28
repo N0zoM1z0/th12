@@ -3366,3 +3366,31 @@ zero unknown002,27 nonnull fields. Types0/6 only initialize motion; their other
 slots are null. Neighbor motion copy/update/clone gaps are separate from table
 closure. Retain original168-byte writable initial supplier next, then actual
 controller/state/creator/ending. Prepared fixture rows did not close that supplier.
+
+
+## Original effect descriptor data supplier and canonical consumers
+
+[The original writable array](SECONDARY_EFFECTS.md) now has source in
+SecondaryEffectDescriptors.cpp/.hpp: complete168 bytes, seven24-byte rows,
+scripts77/0/0/210/0/0/-1, zero unknown words and27 real callback bindings.
+Types0/6 have only the shared motion initializer; type5 shares type1's hooks.
+Cold normal-COFF inspection finds one full `.data` contribution, all27 DIR32
+zero-addend fields and no `.text`/`.CRT` initializer. Complete relocation replay
+against canonical source-owner addresses gives zero data differences. Distinct
+MOVSX byte-table uses at40D845/43CE93/447B64/447BA0 support the next-data boundary
+at4AF208. This adds no function exact credit or final linked-address proof.
+
+The actual-CRT fixture now links81 TUs and the real supplier, saving its entry
+image before explicit test mutation. Original-default emitter/type3 lifetimes
+and signed/asymmetric/equal/frozen cases pass both locks, alongside actual type0
+script77/full motion/null hooks, type5 green ramp/shared update/62 RNG16 steps,
+and type6 disabled mesh with nonnull initializer deliberately unused. Canonical
+rows remain unchanged across actual consumers. Original ANM resources/game
+scheduler/runtime remain open. Completed data and full fixture families are
+removed after checkpointing; next actual1700-byte controller/state/creator cycle.
+
+Review method follow-up: linear text decoding stops at40F653 at inline data.
+A full raw fixed-branch encoding scan over every617173 text bytes independently
+confirms no exterior interior entries for all supplied ribbon leaves/init/update/
+emitter and six hooks; recursive CFG and exhaustive raw pointer checks remain.
+Do not use a linear iterator's early stop as whole-text reference coverage.

@@ -1,4 +1,6 @@
-#include "SecondaryEffectFactory.hpp"
+#include "SecondaryEffectDescriptors.hpp"
+#include "SecondaryMotionEffect.hpp"
+#include "SecondaryGreenTrailEffect.hpp"
 #include "SecondaryPulseEffect.hpp"
 #include "SecondaryRibbonEffect.hpp"
 #include "SecondaryRibbonEmitter.hpp"
@@ -28,9 +30,8 @@ SecondaryActorReferencesView *g_SecondaryActorReferences;
 SoundManagerQueueView g_SoundManagerQueue;
 SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
 
-// Prepared writable descriptor inputs, not a reconstruction of the original
-// seven-row initial table. Rows1..4 use actual owned callback providers.
-SecondaryEffectDescriptor g_SecondaryEffectDescriptors[5];
+// Preserve the compiled original initial supplier for canonical consumers.
+// Other cases deliberately prepare alternate descriptor configurations.
 
 namespace
 {
@@ -43,34 +44,39 @@ SceneAnimationFileView file;
 AnimationVmInstruction halt={2,8,0,0};
 unsigned char *scripts[256];
 SecondaryDamageAreasView areas;
+SecondaryEffectDescriptor descriptorDefaults[SecondaryEffectDescriptorCount];
 
-void Reset()
+void Reset(bool canonical=false)
 {
     assert(!registry->first && !registry->second);
     memset(registry,0,sizeof(*registry));memset(ownerBytes,0xa5,sizeof(ownerBytes));
     owner->file=reinterpret_cast<AnimationFileView *>(&file);g_SessionOwner43d4=owner;
     Head()->next=0;Head()->previous=0;
     file.index=7;file.unknown130=0;file.busy=0;file.scripts=scripts;
-    memset(g_SecondaryEffectDescriptors,0,sizeof(g_SecondaryEffectDescriptors));
-    SecondaryEffectDescriptor &d=g_SecondaryEffectDescriptors[1];
-    d.script=0;d.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryTrailEffect);
-    d.update=UpdateSecondaryTrailEffect;
-    d.draw=DrawSecondaryTrailEffect;d.release=ReleaseSecondaryTrailEffect;d.event=HandleSecondaryTrailEvent;
-    SecondaryEffectDescriptor &pulse=g_SecondaryEffectDescriptors[2];
-    pulse.script=0;
-    pulse.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryPulseEffect);
-    pulse.update=UpdateSecondaryPulseEffect;pulse.draw=DrawSecondaryPulseEffect;
-    pulse.release=ReleaseSecondaryPulseEffect;pulse.event=HandleSecondaryPulseEvent;
-    SecondaryEffectDescriptor &ribbon=g_SecondaryEffectDescriptors[3];
-    ribbon.script=210;
-    ribbon.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryRibbonEffect);
-    ribbon.update=UpdateSecondaryRibbonEffect;ribbon.draw=DrawSecondaryRibbonEffect;
-    ribbon.release=ReleaseSecondaryRibbonEffect;ribbon.event=HandleSecondaryRibbonEvent;
-    SecondaryEffectDescriptor &emitter=g_SecondaryEffectDescriptors[4];
-    emitter.script=0;
-    emitter.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryRibbonEmitter);
-    emitter.update=UpdateSecondaryRibbonEmitter;emitter.draw=DrawSecondaryRibbonEmitter;
-    emitter.release=ReleaseSecondaryRibbonEmitter;emitter.event=HandleSecondaryRibbonEmitterEvent;
+    if(canonical)memcpy(g_SecondaryEffectDescriptors,descriptorDefaults,sizeof(descriptorDefaults));
+    else
+    {
+        memset(g_SecondaryEffectDescriptors,0,sizeof(g_SecondaryEffectDescriptors));
+        SecondaryEffectDescriptor &d=g_SecondaryEffectDescriptors[1];
+        d.script=0;d.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryTrailEffect);
+        d.update=UpdateSecondaryTrailEffect;
+        d.draw=DrawSecondaryTrailEffect;d.release=ReleaseSecondaryTrailEffect;d.event=HandleSecondaryTrailEvent;
+        SecondaryEffectDescriptor &pulse=g_SecondaryEffectDescriptors[2];
+        pulse.script=0;
+        pulse.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryPulseEffect);
+        pulse.update=UpdateSecondaryPulseEffect;pulse.draw=DrawSecondaryPulseEffect;
+        pulse.release=ReleaseSecondaryPulseEffect;pulse.event=HandleSecondaryPulseEvent;
+        SecondaryEffectDescriptor &ribbon=g_SecondaryEffectDescriptors[3];
+        ribbon.script=210;
+        ribbon.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryRibbonEffect);
+        ribbon.update=UpdateSecondaryRibbonEffect;ribbon.draw=DrawSecondaryRibbonEffect;
+        ribbon.release=ReleaseSecondaryRibbonEffect;ribbon.event=HandleSecondaryRibbonEvent;
+        SecondaryEffectDescriptor &emitter=g_SecondaryEffectDescriptors[4];
+        emitter.script=0;
+        emitter.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryRibbonEmitter);
+        emitter.update=UpdateSecondaryRibbonEmitter;emitter.draw=DrawSecondaryRibbonEmitter;
+        emitter.release=ReleaseSecondaryRibbonEmitter;emitter.event=HandleSecondaryRibbonEmitterEvent;
+    }
     memset(&areas,0,sizeof(areas));g_SecondaryActorReferences=NULL;
     memset(&g_SoundManagerQueue,0,sizeof(g_SoundManagerQueue));
     memset(g_SoundEffectEnqueueDescriptors,0,sizeof(g_SoundEffectEnqueueDescriptors));
@@ -262,7 +268,7 @@ int UpdateRibbons(SceneAnimationVmView *emitter)
 }
 void Emitter(float scale,int calls,int expectedEvents,bool withAreas)
 {
-    Reset();g_AnimationTimeScale=scale;
+    Reset(true);g_AnimationTimeScale=scale;
     g_SecondaryActorReferences=withAreas?&areas.references:NULL;
     CameraVector input={96,30,7};
     AnimationVmId result=CreateSecondaryRetainedEffect(4,&input);
@@ -328,7 +334,7 @@ void Emitter(float scale,int calls,int expectedEvents,bool withAreas)
 }
 void EmitterBounce(bool crossCheck)
 {
-    Reset();CameraVector input={96,30,7};
+    Reset(true);CameraVector input={96,30,7};
     CreateSecondaryRetainedEffect(4,&input);SceneAnimationVmView *vm=registry->first->vm;
     SecondaryRibbonEmitterView *effect=static_cast<SecondaryRibbonEmitterView *>(vm->generatedVertices);
     effect->offsets[0]=crossCheck?0.0f:100.0f;effect->speeds[0]=7;
@@ -342,7 +348,7 @@ void EmitterBounce(bool crossCheck)
 }
 void EmitterFrame(int frame,int previous,bool emission)
 {
-    Reset();CameraVector input={0,0,0};
+    Reset(true);CameraVector input={0,0,0};
     CreateSecondaryRetainedEffect(4,&input);SceneAnimationVmView *vm=registry->first->vm;
     SecondaryRibbonEmitterView *effect=static_cast<SecondaryRibbonEmitterView *>(vm->generatedVertices);
     effect->time.current=frame;effect->time.previous=previous;effect->time.fraction=static_cast<float>(frame);
@@ -356,9 +362,50 @@ void EmitterFrame(int frame,int previous,bool emission)
     else assert(effect->offsets[0]==0 && effect->offsets[1]==0);
     RemoveAll();
 }
+void CanonicalDefaults()
+{
+    Reset(true);
+    SecondaryMotionView input;memset(&input,0,sizeof(input));
+    input.position.x=3.5f;input.position.y=-2;input.position.z=7;
+    input.velocity.x=11;input.velocity.y=12;input.velocity.z=13;
+    input.speed=4;input.angle=0.25f;input.radius=9;input.radialVelocity=-0.5f;
+    input.tilt=-1;input.ellipseRatio=2;input.flags=0x12345678;
+    AnimationVmId motion=CreateSecondaryRetainedEffect(0,&input);
+    SceneAnimationVmView *vm=ById(motion.value);
+    assert(motion.value==1 && vm && vm->scriptId==77 && vm->layer==23);
+    assert(vm->generatedVertices && !memcmp(vm->generatedVertices,&input,sizeof(input)));
+    assert(!memcmp(&vm->offset,&input.position,sizeof(vm->offset)));
+    assert(!vm->updateCallback && !vm->unknown48c && !vm->releaseCallback && !vm->callback);
+    CameraVector position={5,9,7};
+    AnimationVmId green=CreateSecondaryRetainedEffect(5,&position);
+    SceneAnimationVmView *trail=ById(green.value);
+    assert(green.value==2 && trail && trail->scriptId==0 && trail->layer==13);
+    SecondaryTrailEffectView *data=static_cast<SecondaryTrailEffectView *>(trail->generatedVertices);
+    assert(data->colors[0].value==0xff40ffff && data->colors[8].value==0xff40ff00);
+    assert(data->colors[15].value==0x8f40ff00 && g_TextRandomState.calls==2);
+    assert(trail->updateCallback==reinterpret_cast<SceneVmUpdateCallback>(UpdateSecondaryTrailEffect));
+    assert(trail->unknown48c==reinterpret_cast<unsigned int>(DrawSecondaryTrailEffect));
+    assert(trail->releaseCallback==reinterpret_cast<SceneVmReleaseCallback>(ReleaseSecondaryTrailEffect));
+    assert(trail->callback==reinterpret_cast<AnimationVmEventCallback>(HandleSecondaryTrailEvent));
+    int ticks=0;while(trail->updateCallback(trail)==0)assert(++ticks<=15);
+    assert(ticks==15 && g_TextRandomState.calls==62 && file.unknown130==2);
+    // Type6 has a real initializer address, but the native -1 mesh branch must
+    // leave it unused. A null input therefore remains unaccessed here.
+    assert(g_SecondaryEffectDescriptors[6].initialize==g_SecondaryEffectDescriptors[0].initialize);
+    assert(CreateSecondaryRetainedEffect(6,NULL).value==0);
+    SecondaryEffectNodeView *node=Head()->next;
+    assert(node && node->mesh && !node->update && !node->draw && !node->next);
+    assert(node->mesh->rows==0 && node->mesh->columns==0 && !node->mesh->ids);
+    assert(file.unknown130==2 && registry->nextId==2 && g_TextRandomState.calls==62);
+    reinterpret_cast<VmBindingBlockView *>(node->mesh)->~VmBindingBlockView();
+    delete node->mesh;delete node;Head()->next=NULL;
+    assert(!memcmp(g_SecondaryEffectDescriptors,descriptorDefaults,sizeof(descriptorDefaults)));
+    RemoveAll();
+}
 }
 int main()
 {
+    memcpy(descriptorDefaults,g_SecondaryEffectDescriptors,sizeof(descriptorDefaults));
     registry=static_cast<SceneVmRegistryView *>(calloc(1,sizeof(*registry)));assert(registry);
     g_RenderBatch=reinterpret_cast<RenderBatchView *>(registry);
     for(int i=0;i<256;++i)scripts[i]=reinterpret_cast<unsigned char *>(&halt);
@@ -369,6 +416,7 @@ int main()
         g_MainRuntime.flags=locking?0x8000:0;
         Trail();NoInitializer();Mesh(false);Mesh(true);
         Pulse(1.0f,50,50);Pulse(0.5f,100,50);Pulse(2.0f,25,25);FrozenPulse();
+        CanonicalDefaults();
         Emitter(1,300,75,true);Emitter(0.5f,600,75,true);Emitter(2,150,75,true);
         Emitter(3,100,25,true);Emitter(0,86,1,true);Emitter(1,300,75,false);
         EmitterBounce(false);EmitterBounce(true);

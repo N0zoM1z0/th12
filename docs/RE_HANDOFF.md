@@ -49,6 +49,25 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Original effect descriptors](SECONDARY_EFFECTS.md) now have the actual writable
+168-byte seven-row initial provider in SecondaryEffectDescriptors.cpp/.hpp.
+Cold normal-COFF full `.data` ownership, all27 zero-addend DIR32 fields and full
+canonical-binding replay give zero data differences; no code/.CRT initializer
+is emitted. Byte-table indexing starts separately at4AF208. No function exact
+count changes or final linked-address/product claims follow this data check.
+The81-TU actual-CRT fixture links this provider, restores its entry image for
+canonical consumers and passes both-lock emitter/type3 creation/update/removal,
+asymmetric/negative/equal/frozen cases plus actual type0 motion, type5 green trail
+and type6 disabled mesh. ANM halt inputs remain prepared resources. Completed
+selected data/fixture families are removed; no live producer remains.
+**Next concrete44AF00/1700 controller, then413840 state /412990 creator /414AF0
+ending cycle.** All seven table rows now have actual source providers; type0/6
+null hooks require no guessed adjacent motion bodies. Preserve the controller's
+full switch table/alignment extent and actual ten type1 creations. New raw full-
+text branch scanning covers all617173 bytes; linear decoding alone stops early
+at40F653. Existing boundary/origin conservatism and product/runtime gates remain.
+
+
 [Complete emitter update](SECONDARY_EFFECTS.md) now supplies46A300/368 through
 actual sound28, two type3 creations, repeated offset1 second-bounce test and
 actual timer. Cold complete primary365/native368 owns/decodes all10 fields with

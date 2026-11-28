@@ -1007,3 +1007,80 @@ Types0/6 have only motion initialization, with four null hook slots each. Their
 adjacent copy/update/clone gaps are separate owners, not missing table providers.
 Retain the real seven-row initial definition and exercise its actual consumers
 before concrete controller/state/creator closure; product/runtime stay open.
+
+## Original seven-row descriptor supplier and canonical consumers
+
+`SecondaryEffectDescriptors.cpp` now defines the actual writable initial array
+at canonical4AF160, with its checked complete168-byte declaration in
+`SecondaryEffectDescriptors.hpp`. The original unsized factory extern remains
+compatible. No runtime type-range guard or new initialization routine is added.
+
+| Type | Script | Initializer | Update / draw / release / event |
+| --- | ---: | --- | --- |
+| 0 | 77 | Motion | All null |
+| 1 | 0 | Blue trail | Actual shared trail hooks |
+| 2 | 0 | Pulse | Actual pulse hooks |
+| 3 | 210 | Ribbon | Actual ribbon hooks |
+| 4 | 0 | Ribbon emitter | Actual emitter hooks |
+| 5 | 0 | Green trail | Same hook owners as type1 |
+| 6 | -1 | Same motion initializer as type0 | All null |
+
+Every unknown002 word is zero. All27 nonnull fields bind real maintained owner
+symbols, including the repeated motion initializer and shared trail hooks. The
+seven-row extent ends at4AF208, where distinct byte-oriented lookup data begins.
+Raw references at40D845,43CE93,447B64 and447BA0 use MOVSX byte indexing into that
+next table. The following bytes do not form further callback descriptors.
+
+A cold pinned normal-COFF compilation owns the complete168-byte writable `.data`
+contribution at offset0 under the actual array symbol. There is no emitted code
+or `.CRT` initializer. All27 DIR32 fields have zero source addends and exactly
+the expected nonnull slot offsets; each canonical target resolves through the
+maintained source-owner ledger. Replaying every relocation and comparing the
+entire168-byte data image gives zero differences. No bytes are masked or copied
+from the target into source. This is complete data-provider evidence, not a new
+function exact entry, final linked-address proof or native product closure.
+
+The creator fixture now links81 TUs, including the actual supplier plus motion
+and green-trail initializers. It no longer defines a replacement descriptor
+array. Its entry image is saved once before test mutation and restored for
+canonical consumers; deliberately changed/no-initializer cases remain explicit
+prepared inputs. All emitter lifetimes, asymmetric/signed/equal frame cases and
+actual type3 child update/removal now use the original defaults in both locking
+modes. The preceding78-TU result remains a historical prepared-input checkpoint.
+
+Additional actual-default consumers pass: type0 selects script77/layer23, copies
+the entire52-byte motion and VM offset, and installs four null hooks; type5
+selects the real green initializer and shared hooks, passes its initial color
+ramp and15 updates/62 RNG16 steps; type6 selects the actual -1 mesh branch,
+retains null update/draw and does not call its nonnull motion initializer even
+with null input. Real disabled mesh construction, tail append, cleanup and VM
+removal run. Canonical data remains unchanged across those consumers. Actual ANM
+script bodies are still prepared halt inputs, not reconstructed original ANM
+resources, and no original-game runtime claim follows these examples.
+
+```bash
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/verify-toolchain.py --check
+scripts/compile-probe.sh src/SecondaryEffectDescriptors.cpp build/data/SecondaryEffectDescriptors.obj /TP /O2 /Ob1 /Gy /MT /Isrc /EHsc
+scripts/repo-python scripts/test-secondary-effect-factory.py
+```
+
+The data inspection uses the existing normal-COFF reader in
+`compare-coff-function.py` to inspect the one complete `.data` owner, all27
+relocations, zero addends and their source symbols, then binds canonical owner
+addresses before the complete comparison. That function comparator's command
+line remains function-only; no data acceptance lane or manufactured function
+entry is introduced. Current tools/target were verified before the cold compile.
+The final fixture's new sources and test TU were compiled and relinked with the
+unchanged ordered provider objects, then the full fixture was executed again.
+Completed data/fixture families are removed after checkpointing.
+
+Review follow-up: straight-line decoding of `.text` stops at40F653 because of
+inline data and cannot establish a whole-text scan. A fresh raw scan checks every
+possible fixed relative branch/call encoding across all617173 text bytes, in
+addition to recursive owner CFGs and exhaustive raw section pointers. It finds
+no exterior interior targets for the supplied ribbon math, initialization,
+update, emitter update or six hooks. Original conservative boundary/origin
+classifications remain intact. Next concrete44AF00/1700 controller and the
+state/creator/ending cycle; TU/link/data/resource/product/runtime closure remains
+separate from these supplied descriptor consumers.
