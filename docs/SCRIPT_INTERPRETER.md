@@ -20,7 +20,7 @@ generic execution owner.
 | 00408860 | SecondaryScriptSquareRoot | 31 | Exact normal COFF |
 | 004088C0 | SecondaryScriptAtan2 | 34 | Exact normal COFF |
 | 00469200 | SecondaryScriptAngleDifference | 101 | Exact normal COFF |
-| 00469270 | SecondaryScriptPolarPair::SetPolar | 30 | 34-byte frontier |
+| 00469270 | SecondaryScriptPolarPair::SetPolar | 30 | Exact (inline-asm FSINCOS) |
 
 Frame entry and thread start remain 588/614 and 144/147-byte frontiers in the
 new actual caller graph. The historical one-byte trace owner remains exact.

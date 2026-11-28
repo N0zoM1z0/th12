@@ -62,6 +62,7 @@ struct MusicSoundBaseView
 {
     MusicSoundBaseView(SoundBufferView **initial, DWORD bytes, DWORD count, MusicDecoderView *wave);
     virtual ~MusicSoundBaseView();
+    SoundBufferView *GetBuffer(DWORD index);
     SoundBufferView **buffers;
     unsigned int bufferBytes;
     MusicDecoderView *decoder;
@@ -131,6 +132,5 @@ int __cdecl ProcessSoundQueue();
 DWORD WINAPI MusicStreamingThread(void *context);
 void __stdcall EnqueueSoundCommand(SoundManagerQueueView *self, int opcode,
     int value, const char *text);
-SoundBufferView *__stdcall FirstMusicBuffer(MusicControllerView *self);
 void __stdcall SetMusicBufferVolume(MusicControllerView *self, int baseVolume);
 void __stdcall PlayQueuedSoundEffect(SoundEffectRuntimeView *self, int pan);

@@ -8,7 +8,7 @@ extern "C" int __stdcall SoundQueueProbe(int kind, SoundManagerQueueView *manage
     case 0: return ProcessSoundQueue();
     case 1: return MusicStreamingThread(context);
     case 2: EnqueueSoundCommand(manager, opcode, value, text); break;
-    case 3: return reinterpret_cast<int>(FirstMusicBuffer(music));
+    case 3: return reinterpret_cast<int>(music->GetBuffer(0));
     case 4: SetMusicBufferVolume(music, value); break;
     case 5:
     {

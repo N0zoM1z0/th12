@@ -8,8 +8,8 @@ cycle remains open. This register does not claim completed actor execution.
 
 | Entry | Native bytes | Current operation/status |
 | --- | ---: | --- |
-| 0041C9D0 | 30 | SecondaryDropEllipse::Set, maintained source; cold 26-byte frontier |
-| 00427D00 | 30 | SecondaryItemVelocity::Set, maintained source; cold 32-byte frontier |
+| 0041C9D0 | 30 | SecondaryDropEllipse::Set; exact inline-asm FSINCOS primitive |
+| 00427D00 | 30 | SecondaryItemVelocity::Set; exact inline-asm FSINCOS primitive |
 | 004273F0 | 1798 | CreateSecondaryItem; complete source, cold 1761-byte frontier |
 | 00412140 | 451 | DistributeSecondaryDrops; complete source, cold 463-byte frontier |
 | 00414AF0 | 362 | EndSecondaryActor; complete source, cold 344-byte frontier; callback/controller execution open |

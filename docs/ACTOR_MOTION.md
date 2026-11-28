@@ -13,7 +13,7 @@ their names do not establish an original nominal class or translation unit.
 | 00465320 | QuantizeSecondaryMotionPosition | 99 | 88-byte frontier |
 | 00464780 | RotateSecondaryMotionPair | 86 | 90-byte frontier |
 | 00465280 | SecondaryMotionAngleDifference | 101 | Exact |
-| 00465390 | SecondaryMotionPair::SetPolar | 30 | 34-byte frontier |
+| 00465390 | SecondaryMotionPair::SetPolar | 30 | Exact (inline-asm FSINCOS) |
 
 The two exact owners pass complete cold comparison, including all three callee
 fields for advance and all three constant fields for angle difference. The
@@ -80,11 +80,10 @@ arithmetic and rereads input X after storing output X. Aliased input/output is
 therefore observable; an alias-safe temporary matrix operation would change it.
 The native frame alignment and x87 scheduling remain separate codegen questions.
 
-The pair member at 00465390 receives ECX and returns RET8. Its native FSINCOS
-results are multiplied by magnitude before the final float stores. The C++
-source must use double trig overloads to preserve that absence of an intermediate
-float trig result. Natural CRT trig calls do not establish identical instruction
-selection or complete exceptional-value behavior.
+The pair member at 00465390 receives ECX and returns RET8. It is exact as the
+inline `__asm` FSINCOS primitive shared by every physical polar-pair owner: one
+reduction, extended products and two float stores. C `sin`/`cos` forms compile
+to separate FCOS/FSIN and an EAX receiver.
 
 ## Verification scope
 

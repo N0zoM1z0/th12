@@ -1,9 +1,9 @@
 # TH12 reconstruction handoff — 2026-11-28
 
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
-rows. Reconstruction stopped for the operator's transfer request. No compiler,
-analyzer or source-test job remains running, and no experimental source change
-is left pending. This is a local checkpoint; do not push without a new request.
+rows. This is a local checkpoint; do not push without a new request. The current
+operator requires commit messages prefixed `claude-opus-5.5:` with no trailer and
+replay of affected units only (not the whole historical cohort).
 
 ## State and authority
 
@@ -25,6 +25,12 @@ inventory denominator and indeterminate authorship remain open.
 | Native product status | `config/build.toml` |
 
 Latest reconstruction checkpoints:
+
+- Duplicate-body/leaf batch: 38 new exact owners (polar `__asm` copies, trace
+  hooks, laser `Unlink` overrides, chain pauses, playfield tests, angle-difference
+  copies, `D3DThreadInf` deleting destructor, singleton releases, `GetBuffer`,
+  gameplay startup and its two chain thunks, four record wall reflections).
+  See [the knowledge base](KNOWLEDGE_BASE.md#duplicate-body-owners-trace-hooks-and-standard-abi-leaves).
 
 - `ac2668b`: all eight actor instruction callbacks, actual member-pointer tables,
   affected dispatcher/updater comparisons and bounded real-provider tests.
@@ -65,6 +71,14 @@ Native16758 reachable code bytes are not the contiguous entry-through-RET length
 that native prefix is16769 bytes.
 
 ## Next work, when reconstruction is requested
+
+0. Cheap queues first: rerun the masked duplicate-body scan after each batch;
+   the game's own `std::basic_string<char>`/`bad_alloc`/`_Allocate<char>`
+   COMDATs near 0044EA80-0044F180 and 0044D280-0044D2B0 should come from an
+   explicit instantiation TU (`src/StlStringInstances.cpp`, not yet compared).
+   The record update 004099E0 and its control handlers 0040B670-0040C480 form
+   one package; their private ABIs need the real caller. Fixing `QueueMenuSound`
+   (EDX) closes the bounce driver 0040BEF0.
 
 1. Continue the seven nonexact callbacks using the actual incoming/callee and
    vector/local-lifetime contracts in [the callback topic](ACTOR_INSTRUCTION_HOOKS.md).

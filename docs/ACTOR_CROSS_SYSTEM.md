@@ -21,7 +21,7 @@ now have complete owner source. Damage now has complete owner source. Ending con
 | 004390F0 | 194 | CreateSecondaryCircularDamage; complete cold linked-PE exact with all3 fields |
 | 00439630 | 928 | CreateSecondaryShot; full877/native928 source, all31 fields decoded and28 bindings resolved; three constants stay open |
 | 0043A470 | 11 | InitializeSecondaryShotTracking; complete cold normal-COFF exact with zero relocations |
-| 0043ACC0 | 30 | SecondaryShotOffset::Set; complete32/native30 geometry, zero fields, actual burst dependency |
+| 0043ACC0 | 30 | SecondaryShotOffset::Set; exact inline-asm FSINCOS primitive |
 | 0043A950 | 243 | EmitSecondaryShotHitBurst; complete241/native243 with all15 fields decoded, real six/partial/full capacity and update-to-area graph |
 | 0043AA50 | 100 | UpdateSecondaryBurstShot; complete cold linked-PE exact with all 6 fields and actual event/area source gate |
 | 00439ED0 | 1438 | ComputeSecondaryDamage; complete1279/native1438 primary with all21 fields bound and passing actual joined graph |

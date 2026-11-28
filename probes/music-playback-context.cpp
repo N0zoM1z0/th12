@@ -33,7 +33,7 @@ extern "C" HRESULT __stdcall MusicPlaybackProbe(int kind, MusicControllerView *m
     case 23: return MusicDecoderSavedPosition(decoder);
     case 24: return ConfigureControllerMusicDecoder(music, record, setting);
     case 25: SaveMusicDecoderPosition(decoder); break;
-    case 33: return reinterpret_cast<HRESULT>(FirstMusicBuffer(music));
+    case 33: return reinterpret_cast<HRESULT>(music->GetBuffer(0));
     case 26: return RecreateMusicBuffers(music);
     case 27: return ConfigurePrimarySoundFormat(reinterpret_cast<SoundDeviceOwnerView *>(data));
     case 28: InitializeSoundDeviceOwner(reinterpret_cast<SoundDeviceOwnerView *>(data)); break;

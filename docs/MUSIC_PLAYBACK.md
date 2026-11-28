@@ -11,7 +11,7 @@ update callers. This graph is a compile/comparison artifact, not a runnable game
 | `00465640` | 66 | InitializeSoundDevice | Exact |
 | `00465D40` | 119 | MusicSoundBaseView constructor | Frontier |
 | `00465FE0` | 570 | RefillMusicBuffer | Frontier |
-| `004662F0` | 19 | FirstMusicBuffer | Frontier |
+| `004662F0` | 19 | MusicSoundBaseView::GetBuffer (index 0 propagated) | Exact |
 | `00466310` | 49 | QueryMusicBufferInterface | Exact |
 | `00466350` | 133 | PlayMusicStream | Frontier |
 | `00466600` | 78 | IsAnyMusicBufferPlaying | Exact |
@@ -138,5 +138,5 @@ bodies were previously present only as uncredited producer support. Existing
 accepted source and producer inputs are unchanged. No Oracle implementation was
 modified. Private span/CFG/data reviews, cold logs and canonical reports are in
 `.analysis/music-decoder/`; current images are under `build/match-linked/MusicPlayback`
-and `FirstMusicBuffer`. Audible playback, decoder runtime validation and whole-game
+and `GetBuffer`. Audible playback, decoder runtime validation and whole-game
 linkage remain open.

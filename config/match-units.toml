@@ -2569,9 +2569,9 @@ linkages = [
   { offset = 264, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 21100 },
   { offset = 277, type = "REL32", symbol = "?ResetMusicPosition@@YGJPAUMusicControllerView@@@Z", target = 0x004669F0 },
   { offset = 293, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 21100 },
-  { offset = 298, type = "REL32", symbol = "?FirstMusicBuffer@@YGPAUSoundBufferView@@PAUMusicControllerView@@@Z", target = 0x004662F0 },
+  { offset = 298, type = "REL32", symbol = "?GetBuffer@MusicSoundBaseView@@QAEPAUSoundBufferView@@K@Z", target = 0x004662F0 },
   { offset = 351, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 21100 },
-  { offset = 398, type = "REL32", symbol = "?FirstMusicBuffer@@YGPAUSoundBufferView@@PAUMusicControllerView@@@Z", target = 0x004662F0 },
+  { offset = 398, type = "REL32", symbol = "?GetBuffer@MusicSoundBaseView@@QAEPAUSoundBufferView@@K@Z", target = 0x004662F0 },
   { offset = 407, type = "REL32", symbol = "?ResetMusicPosition@@YGJPAUMusicControllerView@@@Z", target = 0x004669F0 },
   { offset = 412, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 21100 },
   { offset = 440, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 21100 },
@@ -3574,11 +3574,10 @@ support_sources = ["src/MusicStream.cpp", "probes/music-playback-context.cpp", "
 output_dir = "build/match-linked/FirstMusicBuffer"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MusicPlaybackProbe@44"
-functions = ["FirstMusicBuffer"]
-symbol = "?FirstMusicBuffer@@YGPAUSoundBufferView@@PAUMusicControllerView@@@Z"
+functions = ["MusicSoundBaseView::GetBuffer"]
+symbol = "?GetBuffer@MusicSoundBaseView@@QAEPAUSoundBufferView@@K@Z"
 target_address = 0x004662F0
 size = 19
-frontier = true
 linkages = [
 ]
 
@@ -5284,7 +5283,6 @@ functions = ["SecondaryMotionPair::SetPolar"]
 symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z"
 target_address = 0x00465390
 size = 30
-frontier = true
 linkages = [
 ]
 
@@ -5746,7 +5744,6 @@ functions = ["SecondaryScriptPolarPair::SetPolar"]
 symbol = "?SetPolar@SecondaryScriptPolarPair@@QAEXMM@Z"
 target_address = 0x00469270
 size = 30
-frontier = true
 linkages = [
 ]
 
@@ -8235,7 +8232,6 @@ linkages = [
 ]
 
 [units.set-scene-primitive-polar]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ScenePrimitivePolar.cpp"
 inputs = ["src/ScenePrimitives.hpp"]
@@ -14567,7 +14563,6 @@ linkages = [
 
 
 [units.secondary-drop-ellipse]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDropMath.cpp"
 inputs = ["src/SecondaryDropMath.hpp"]
@@ -14583,7 +14578,6 @@ linkages = []
 
 
 [units.secondary-item-velocity]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDropMath.cpp"
 inputs = ["src/SecondaryDropMath.hpp"]
@@ -14998,7 +14992,6 @@ relocations = []
 
 
 [units.secondary-shot-offset]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryShotSupport.cpp"
 inputs = ["src/SecondaryShots.hpp"]
@@ -15236,7 +15229,6 @@ linkages = [
 ]
 
 [units.secondary-trail-point-polar]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryTrailPolar.cpp"
 inputs = ["src/SecondaryTrailEffect.hpp"]
@@ -19872,3 +19864,569 @@ linkages = [
   { offset = 147, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
   { offset = 157, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
 ]
+
+[units.polar-pair-004092f0]
+artifact_kind = "coff"
+source = "src/RecordPolarPairs.cpp"
+inputs = ["src/RecordPolarPairs.hpp"]
+object = "build/match/RecordPolarPairs.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["PolarPair004092F0::SetPolar"]
+symbol = "?SetPolar@PolarPair004092F0@@QAEXMM@Z"
+target_address = 0x004092F0
+size = 30
+relocations = []
+
+[units.polar-pair-0040d4d0]
+artifact_kind = "coff"
+source = "src/RecordPolarPairs.cpp"
+inputs = ["src/RecordPolarPairs.hpp"]
+object = "build/match/RecordPolarPairs.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["PolarPair0040D4D0::SetPolar"]
+symbol = "?SetPolar@PolarPair0040D4D0@@QAEXMM@Z"
+target_address = 0x0040D4D0
+size = 30
+relocations = []
+
+[units.polar-pair-004393d0]
+artifact_kind = "coff"
+source = "src/RecordPolarPairs.cpp"
+inputs = ["src/RecordPolarPairs.hpp"]
+object = "build/match/RecordPolarPairs.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["PolarPair004393D0::SetPolar"]
+symbol = "?SetPolar@PolarPair004393D0@@QAEXMM@Z"
+target_address = 0x004393D0
+size = 30
+relocations = []
+
+[units.trace-runtime-scene]
+artifact_kind = "coff"
+source = "src/DebugTraces.cpp"
+inputs = []
+object = "build/match/DebugTraces.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["TraceRuntimeScene"]
+symbol = "?TraceRuntimeScene@@YAXPBDZZ"
+target_address = 0x004319E0
+size = 1
+relocations = []
+
+[units.trace-sound-queue]
+artifact_kind = "coff"
+source = "src/DebugTraces.cpp"
+inputs = []
+object = "build/match/DebugTraces.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["TraceSoundQueue"]
+symbol = "?TraceSoundQueue@@YAXPBDZZ"
+target_address = 0x00454B00
+size = 1
+relocations = []
+
+[units.trace-music-stream]
+artifact_kind = "coff"
+source = "src/DebugTraces.cpp"
+inputs = []
+object = "build/match/DebugTraces.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["TraceMusicStream"]
+symbol = "?TraceMusicStream@@YAXPBDZZ"
+target_address = 0x00466E90
+size = 1
+relocations = []
+
+[units.laser-line-unlink]
+artifact_kind = "coff"
+source = "src/LaserFamilyUnlink.cpp"
+inputs = ["src/LaserDataConstruction.hpp"]
+object = "build/match/LaserFamilyUnlink.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["LaserLineInf::Unlink"]
+symbol = "?Unlink@LaserLineInf@@UAEHXZ"
+target_address = 0x00429BB0
+size = 3
+relocations = []
+
+[units.laser-infinite-unlink]
+artifact_kind = "coff"
+source = "src/LaserFamilyUnlink.cpp"
+inputs = ["src/LaserDataConstruction.hpp"]
+object = "build/match/LaserFamilyUnlink.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["LaserInfiniteInf::Unlink"]
+symbol = "?Unlink@LaserInfiniteInf@@UAEHXZ"
+target_address = 0x0042B1C0
+size = 3
+relocations = []
+
+[units.secondary-damage-angle-difference]
+artifact_kind = "linked-pe"
+source = "src/AngleDifferenceCopies.cpp"
+inputs = ["src/AngleDifferenceCopies.hpp"]
+support_sources = ["probes/angle-difference-copies-context.cpp"]
+output_dir = "build/match-linked/AngleDifferenceCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AngleDifferenceCopiesProbe@12"
+functions = ["SecondaryDamageAngleDifference"]
+symbol = "?SecondaryDamageAngleDifference@@YGMMM@Z"
+target_address = 0x004087B0
+size = 101
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+  { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+]
+
+[units.session-actor-record-angle-difference]
+artifact_kind = "linked-pe"
+source = "src/AngleDifferenceCopies.cpp"
+inputs = ["src/AngleDifferenceCopies.hpp"]
+support_sources = ["probes/angle-difference-copies-context.cpp"]
+output_dir = "build/match-linked/AngleDifferenceCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AngleDifferenceCopiesProbe@12"
+functions = ["SessionActorRecordAngleDifference"]
+symbol = "?SessionActorRecordAngleDifference@@YGMMM@Z"
+target_address = 0x0040D4F0
+size = 101
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+  { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+]
+
+[units.secondary-shot-angle-difference]
+artifact_kind = "linked-pe"
+source = "src/AngleDifferenceCopies.cpp"
+inputs = ["src/AngleDifferenceCopies.hpp"]
+support_sources = ["probes/angle-difference-copies-context.cpp"]
+output_dir = "build/match-linked/AngleDifferenceCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AngleDifferenceCopiesProbe@12"
+functions = ["SecondaryShotAngleDifference"]
+symbol = "?SecondaryShotAngleDifference@@YGMMM@Z"
+target_address = 0x0043ACE0
+size = 101
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+  { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+]
+
+[units.pause-session-distortion-gate-chains]
+artifact_kind = "coff"
+source = "src/SessionChainPause.cpp"
+inputs = ["src/SessionDistortionGateLifetime.hpp", "src/StageSceneObjects.hpp", "src/Chain.hpp"]
+object = "build/match/SessionChainPause.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["PauseSessionDistortionGateChains"]
+symbol = "?PauseSessionDistortionGateChains@@YAXXZ"
+target_address = 0x0040D990
+size = 35
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC },
+]
+
+[units.pause-session-owner-4510-chains]
+artifact_kind = "coff"
+source = "src/SessionChainPause.cpp"
+inputs = ["src/SessionDistortionGateLifetime.hpp", "src/StageSceneObjects.hpp", "src/Chain.hpp"]
+object = "build/match/SessionChainPause.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["PauseSessionOwner4510Chains"]
+symbol = "?PauseSessionOwner4510Chains@@YAXXZ"
+target_address = 0x00431EA0
+size = 35
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner4510@@3PAXA", target = 0x004B4510 },
+]
+
+[units.secondary-actor-position-outside]
+artifact_kind = "coff"
+source = "src/SecondaryActorPositionBounds.cpp"
+inputs = ["src/CameraVector.hpp"]
+object = "build/match/SecondaryActorPositionBounds.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["IsSecondaryActorPositionOutside"]
+symbol = "?IsSecondaryActorPositionOutside@@YIHPBUCameraVector@@MM@Z"
+target_address = 0x0041C780
+size = 93
+relocations = [
+  { offset = 14, type = "DIR32", symbol = "__real@c068000000000000", target = 0x004A3D60 },
+  { offset = 29, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 51, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A3D58 },
+  { offset = 67, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50 },
+]
+
+[units.release-session-owner-43c4]
+artifact_kind = "linked-pe"
+source = "src/SessionOwnerRelease.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/RuntimeSessionLifetime.hpp"]
+support_sources = ["src/SessionLowerCleanup.cpp", "probes/session-owner-release-context.cpp", "probes/session-lower-cleanup-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/chain-registration-context.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "src/VmBindings.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionSettingValue.cpp"]
+output_dir = "build/match-linked/SessionOwnerRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SessionOwnerReleaseProbe@12"
+functions = ["ReleaseSessionOwner43c4"]
+symbol = "?ReleaseSessionOwner43c4@@YAXXZ"
+target_address = 0x00406BD0
+size = 28
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x004B43C4, addend = 0 },
+  { offset = 13, type = "REL32", symbol = "??1SessionVmOwner43c4View@@QAE@XZ", target = 0x00406930, addend = 0 },
+  { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.release-session-owner-4524]
+artifact_kind = "linked-pe"
+source = "src/SessionOwnerRelease.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/RuntimeSessionLifetime.hpp"]
+support_sources = ["src/SessionLowerCleanup.cpp", "probes/session-owner-release-context.cpp", "probes/session-lower-cleanup-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/chain-registration-context.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "src/VmBindings.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionSettingValue.cpp"]
+output_dir = "build/match-linked/SessionOwnerRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SessionOwnerReleaseProbe@12"
+functions = ["ReleaseSessionOwner4524"]
+symbol = "?ReleaseSessionOwner4524@@YAXXZ"
+target_address = 0x0043DDF0
+size = 28
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SessionOwner4524@@3PAXA", target = 0x004B4524, addend = 0 },
+  { offset = 13, type = "REL32", symbol = "??1SessionVmOwner4524PrefixView@@QAE@XZ", target = 0x0043DC30, addend = 0 },
+  { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.reduce-session-setting-value]
+artifact_kind = "coff"
+source = "src/SessionStateLeaves.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/SecondaryProgramExtension.hpp", "src/SessionHostState.hpp", "src/StageSceneLifecycle.hpp", "src/RuntimeSessionLifetime.hpp"]
+object = "build/match/SessionStateLeaves.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ReduceSessionSettingValue"]
+symbol = "?ReduceSessionSettingValue@@YGHH@Z"
+target_address = 0x00439440
+size = 35
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+  { offset = 11, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+  { offset = 18, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+  { offset = 26, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40 },
+]
+
+[units.publish-session-score]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionStateLeaves.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/SecondaryProgramExtension.hpp", "src/SessionHostState.hpp", "src/StageSceneLifecycle.hpp", "src/RuntimeSessionLifetime.hpp"]
+support_sources = ["probes/session-state-leaves-context.cpp"]
+output_dir = "build/match-linked/SessionStateLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionStateLeavesProbe@4"
+functions = ["PublishSessionScore"]
+symbol = "?PublishSessionScore@@YAXXZ"
+target_address = 0x00431B30
+size = 33
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
+  { offset = 7, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 4 },
+  { offset = 21, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 0 },
+  { offset = 28, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 0 },
+]
+
+[units.advance-session-stage-variant]
+artifact_kind = "coff"
+source = "src/SessionStateLeaves.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/SecondaryProgramExtension.hpp", "src/SessionHostState.hpp", "src/StageSceneLifecycle.hpp", "src/RuntimeSessionLifetime.hpp"]
+object = "build/match/SessionStateLeaves.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["AdvanceSessionStageVariant"]
+symbol = "?AdvanceSessionStageVariant@@YAXXZ"
+target_address = 0x004217E0
+size = 30
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0 },
+  { offset = 12, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0 },
+  { offset = 20, type = "DIR32", symbol = "?g_SessionHostAssetTables@@3PAY0BA@PBDA", target = 0x004AEBF0 },
+  { offset = 25, type = "DIR32", symbol = "?g_SessionHostAssetTable@@3PAPBDA", target = 0x004B452C },
+]
+
+[units.has-secondary-master-slot]
+artifact_kind = "coff"
+source = "src/SessionStateLeaves.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/SecondaryProgramExtension.hpp", "src/SessionHostState.hpp", "src/StageSceneLifecycle.hpp", "src/RuntimeSessionLifetime.hpp"]
+object = "build/match/SessionStateLeaves.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["HasSecondaryMasterSlot"]
+symbol = "?HasSecondaryMasterSlot@@YAHXZ"
+target_address = 0x00449F20
+size = 39
+relocations = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+]
+
+[units.pause-session-owner-4534-chains]
+artifact_kind = "coff"
+source = "src/SessionStateLeaves.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/SecondaryProgramExtension.hpp", "src/SessionHostState.hpp", "src/StageSceneLifecycle.hpp", "src/RuntimeSessionLifetime.hpp"]
+object = "build/match/SessionStateLeaves.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["PauseSessionOwner4534Chains"]
+symbol = "?PauseSessionOwner4534Chains@@YAXXZ"
+target_address = 0x0044A0F0
+size = 47
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner4534@@3PAXA", target = 0x004B4534 },
+]
+
+[units.initialize-gameplay-scene]
+artifact_kind = "linked-pe"
+source = "src/GameplaySceneStartup.cpp"
+inputs = ["src/GameplaySceneLifetime.hpp", "src/AsciiSceneLifetime.hpp", "src/ChainRegistration.hpp", "src/RuntimeSurfaceCapture.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/GameplaySceneLifetime.cpp", "probes/chain-registration-context.cpp", "src/ChainRegistration.cpp", "src/RuntimeWorker.cpp", "src/RuntimeSurfaceCapture.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationRelations.cpp", "probes/gameplay-scene-startup-context.cpp"]
+output_dir = "build/match-linked/GameplaySceneStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "GameplaySceneStartupProbe@20"
+functions = ["InitializeGameplayScene"]
+symbol = "?InitializeGameplayScene@@YGHPAUGameplaySceneView@@@Z"
+target_address = 0x0042EB10
+size = 238
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 71, type = "DIR32", symbol = "?GameplaySceneUpdateCallback@@YIHPAX@Z", target = 0x0042EF70, addend = 0 },
+  { offset = 88, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00462380, addend = 0 },
+  { offset = 98, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 156, type = "DIR32", symbol = "?GameplaySceneDrawCallback@@YIHPAX@Z", target = 0x0042EF80, addend = 0 },
+  { offset = 173, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
+  { offset = 184, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40, addend = 0 },
+  { offset = 195, type = "DIR32", symbol = "?GameplaySceneLoadThread@@YGIPAX@Z", target = 0x0042E9B0, addend = 0 },
+  { offset = 204, type = "DIR32", symbol = "?GameplaySceneLoadThread@@YGIPAX@Z", target = 0x0042E9B0, addend = 0 },
+  { offset = 219, type = "REL32", symbol = "__beginthreadex", target = 0x0046E54B, addend = 0 },
+]
+
+[units.gameplay-scene-update-callback]
+artifact_kind = "linked-pe"
+source = "src/GameplaySceneStartup.cpp"
+inputs = ["src/GameplaySceneLifetime.hpp", "src/AsciiSceneLifetime.hpp", "src/ChainRegistration.hpp", "src/RuntimeSurfaceCapture.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/GameplaySceneLifetime.cpp", "probes/chain-registration-context.cpp", "src/ChainRegistration.cpp", "src/RuntimeWorker.cpp", "src/RuntimeSurfaceCapture.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationRelations.cpp", "probes/gameplay-scene-startup-context.cpp"]
+output_dir = "build/match-linked/GameplaySceneStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "GameplaySceneStartupProbe@20"
+functions = ["GameplaySceneUpdateCallback"]
+symbol = "?GameplaySceneUpdateCallback@@YIHPAX@Z"
+target_address = 0x0042EF70
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateGameplaySceneLoading@@YAHPAUGameplaySceneView@@@Z", target = 0x0042EEA0, addend = 0 },
+]
+
+[units.gameplay-scene-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/GameplaySceneStartup.cpp"
+inputs = ["src/GameplaySceneLifetime.hpp", "src/AsciiSceneLifetime.hpp", "src/ChainRegistration.hpp", "src/RuntimeSurfaceCapture.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/GameplaySceneLifetime.cpp", "probes/chain-registration-context.cpp", "src/ChainRegistration.cpp", "src/RuntimeWorker.cpp", "src/RuntimeSurfaceCapture.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationRelations.cpp", "probes/gameplay-scene-startup-context.cpp"]
+output_dir = "build/match-linked/GameplaySceneStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "GameplaySceneStartupProbe@20"
+functions = ["GameplaySceneDrawCallback"]
+symbol = "?GameplaySceneDrawCallback@@YIHPAX@Z"
+target_address = 0x0042EF80
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawGameplaySceneLoading@@YAHPAUGameplaySceneView@@@Z", target = 0x0042EF00, addend = 0 },
+]
+
+[units.update-gameplay-scene-loading]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GameplaySceneStartup.cpp"
+inputs = ["src/GameplaySceneLifetime.hpp", "src/AsciiSceneLifetime.hpp", "src/ChainRegistration.hpp", "src/RuntimeSurfaceCapture.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/GameplaySceneLifetime.cpp", "probes/chain-registration-context.cpp", "src/ChainRegistration.cpp", "src/RuntimeWorker.cpp", "src/RuntimeSurfaceCapture.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationRelations.cpp", "probes/gameplay-scene-startup-context.cpp"]
+output_dir = "build/match-linked/GameplaySceneStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "GameplaySceneStartupProbe@20"
+functions = ["UpdateGameplaySceneLoading"]
+symbol = "?UpdateGameplaySceneLoading@@YAHPAUGameplaySceneView@@@Z"
+target_address = 0x0042EEA0
+size = 83
+linkages = []
+
+[units.draw-gameplay-scene-loading]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GameplaySceneStartup.cpp"
+inputs = ["src/GameplaySceneLifetime.hpp", "src/AsciiSceneLifetime.hpp", "src/ChainRegistration.hpp", "src/RuntimeSurfaceCapture.hpp", "src/SceneAnimationFactory.hpp"]
+support_sources = ["src/GameplaySceneLifetime.cpp", "probes/chain-registration-context.cpp", "src/ChainRegistration.cpp", "src/RuntimeWorker.cpp", "src/RuntimeSurfaceCapture.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationRelations.cpp", "probes/gameplay-scene-startup-context.cpp"]
+output_dir = "build/match-linked/GameplaySceneStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "GameplaySceneStartupProbe@20"
+functions = ["DrawGameplaySceneLoading"]
+symbol = "?DrawGameplaySceneLoading@@YAHPAUGameplaySceneView@@@Z"
+target_address = 0x0042EF00
+size = 109
+linkages = []
+
+[units.session-actor-rectangle-outside-extended]
+artifact_kind = "coff"
+source = "src/SessionActorRecordBounds.cpp"
+inputs = ["src/CameraVector.hpp"]
+object = "build/match/SessionActorRecordBounds.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["IsSessionActorRectangleOutsideExtended"]
+symbol = "?IsSessionActorRectangleOutsideExtended@@YIHPBUCameraVector@@MM@Z"
+target_address = 0x00409900
+size = 103
+relocations = [
+  { offset = 6, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 18, type = "DIR32", symbol = "__real@c068000000000000", target = 0x004A3D60 },
+  { offset = 37, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 59, type = "DIR32", symbol = "__real@c050000000000000", target = 0x004A3DA0 },
+  { offset = 75, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50 },
+]
+
+[units.session-actor-rectangle-outside]
+artifact_kind = "coff"
+source = "src/SessionActorRecordBounds.cpp"
+inputs = ["src/CameraVector.hpp"]
+object = "build/match/SessionActorRecordBounds.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["IsSessionActorRectangleOutside"]
+symbol = "?IsSessionActorRectangleOutside@@YIHPBUCameraVector@@MM@Z"
+target_address = 0x00409970
+size = 103
+relocations = [
+  { offset = 6, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 18, type = "DIR32", symbol = "__real@c068000000000000", target = 0x004A3D60 },
+  { offset = 37, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 59, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A3D58 },
+  { offset = 75, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50 },
+]
+
+[units.d3d-thread-scalar-delete]
+artifact_kind = "linked-pe"
+source = "src/D3DThreadLifetime.cpp"
+inputs = ["src/RuntimeWorker.hpp"]
+support_sources = ["src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "probes/d3d-thread-lifetime-context.cpp"]
+output_dir = "build/match-linked/D3DThreadLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "D3DThreadLifetimeProbe@8"
+functions = ["D3DThreadInf::`scalar deleting destructor'"]
+symbol = "??_GD3DThreadInf@@UAEPAXI@Z"
+target_address = 0x0044D110
+size = 36
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "??_7RuntimeWorkerView@@6B@", target = 0x004A3738, addend = 0 },
+  { offset = 10, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40, addend = 0 },
+  { offset = 23, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.session-actor-record-bounce]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordBounce.cpp"
+inputs = ["src/SessionActorEmissionFields.hpp", "src/SessionActorRecordCleanup.hpp", "src/SoundEffectEnqueue.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SessionActorRecordPolar.cpp", "src/SessionActorRecordCleanup.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-actor-record-bounce-context.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordBounce"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordBounceProbe@8"
+functions = ["BounceSessionActorRecord"]
+symbol = "?BounceSessionActorRecord@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040BEF0
+size = 258
+linkages = [
+  { offset = 22, type = "REL32", symbol = "?IsSessionActorPositionOutside@@YIHPBUCameraVector@@MM@Z", target = 0x0040D560, addend = 0 },
+  { offset = 49, type = "REL32", symbol = "?BounceSessionActorRecordTop@@YAHPAUSessionActorFileRecordView@@@Z", target = 0x0040BE50, addend = 0 },
+  { offset = 74, type = "REL32", symbol = "?BounceSessionActorRecordBottom@@YAHPAUSessionActorFileRecordView@@@Z", target = 0x0040BE90, addend = 0 },
+  { offset = 97, type = "REL32", symbol = "?BounceSessionActorRecordRight@@YAHPAUSessionActorFileRecordView@@@Z", target = 0x0040BDE0, addend = 0 },
+  { offset = 120, type = "REL32", symbol = "?BounceSessionActorRecordLeft@@YAHPAUSessionActorFileRecordView@@@Z", target = 0x0040BD70, addend = 0 },
+  { offset = 141, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x004A3E70, addend = 0 },
+  { offset = 193, type = "REL32", symbol = "?SetPolar@SessionActorRecordPolarPair@@QAEXMM@Z", target = 0x0040D640, addend = 0 },
+  { offset = 219, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+]
+
+[units.session-actor-record-bounce-top]
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordBounce.cpp"
+inputs = ["src/SessionActorEmissionFields.hpp", "src/SessionActorRecordCleanup.hpp", "src/SoundEffectEnqueue.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SessionActorRecordPolar.cpp", "src/SessionActorRecordCleanup.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-actor-record-bounce-context.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordBounce"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordBounceProbe@8"
+functions = ["BounceSessionActorRecordTop"]
+symbol = "?BounceSessionActorRecordTop@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040BE50
+size = 61
+linkages = []
+
+[units.session-actor-record-bounce-bottom]
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordBounce.cpp"
+inputs = ["src/SessionActorEmissionFields.hpp", "src/SessionActorRecordCleanup.hpp", "src/SoundEffectEnqueue.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SessionActorRecordPolar.cpp", "src/SessionActorRecordCleanup.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-actor-record-bounce-context.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordBounce"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordBounceProbe@8"
+functions = ["BounceSessionActorRecordBottom"]
+symbol = "?BounceSessionActorRecordBottom@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040BE90
+size = 81
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50, addend = 0 },
+]
+
+[units.session-actor-record-bounce-left]
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordBounce.cpp"
+inputs = ["src/SessionActorEmissionFields.hpp", "src/SessionActorRecordCleanup.hpp", "src/SoundEffectEnqueue.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SessionActorRecordPolar.cpp", "src/SessionActorRecordCleanup.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-actor-record-bounce-context.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordBounce"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordBounceProbe@8"
+functions = ["BounceSessionActorRecordLeft"]
+symbol = "?BounceSessionActorRecordLeft@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040BD70
+size = 103
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@c3400000", target = 0x004A3D98, addend = 0 },
+  { offset = 48, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8, addend = 0 },
+  { offset = 64, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00464640, addend = 0 },
+  { offset = 82, type = "DIR32", symbol = "__real@c078000000000000", target = 0x004A3D90, addend = 0 },
+]
+
+[units.session-actor-record-bounce-right]
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordBounce.cpp"
+inputs = ["src/SessionActorEmissionFields.hpp", "src/SessionActorRecordCleanup.hpp", "src/SoundEffectEnqueue.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SessionActorRecordPolar.cpp", "src/SessionActorRecordCleanup.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-actor-record-bounce-context.cpp"]
+normal_support_sources = ["src/JoystickButtons.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordBounce"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordBounceProbe@8"
+functions = ["BounceSessionActorRecordRight"]
+symbol = "?BounceSessionActorRecordRight@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040BDE0
+size = 103
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@43400000", target = 0x004A3D88, addend = 0 },
+  { offset = 48, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8, addend = 0 },
+  { offset = 64, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00464640, addend = 0 },
+  { offset = 82, type = "DIR32", symbol = "__real@4078000000000000", target = 0x004A3D80, addend = 0 },
+]
+
+[units.update-secondary-arc-shot]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotArcUpdate.cpp"
+inputs = ["src/SecondaryShots.hpp", "src/SessionLowerCleanup.hpp", "src/AngleMath.hpp"]
+support_sources = ["probes/secondary-shot-arc-update-context.cpp"]
+output_dir = "build/match-linked/SecondaryShotArcUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryShotArcUpdateProbe@12"
+functions = ["UpdateSecondaryArcShot"]
+symbol = "?UpdateSecondaryArcShot@@YIHPAUSecondaryActorReferencesView@@PAUSecondaryShotView@@@Z"
+target_address = 0x0043AB60
+size = 141
+linkages = []

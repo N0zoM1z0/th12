@@ -80,7 +80,7 @@ int __cdecl ProcessSoundQueue()
                 }
                 else if (command->step == 5)
                 {
-                    SoundBufferView *buffer = FirstMusicBuffer(g_SoundManagerQueue.musicController);
+                    SoundBufferView *buffer = g_SoundManagerQueue.musicController->GetBuffer(0);
                     command->value = g_SoundManagerQueue.musicController->decoder->record->dataSize != 0;
                     if (FAILED(RefillMusicBuffer(g_SoundManagerQueue.musicController, buffer, command->value)))
                         goto RemoveCommand;
@@ -109,7 +109,7 @@ int __cdecl ProcessSoundQueue()
             }
             else if (command->step == 3)
             {
-                SoundBufferView *buffer = FirstMusicBuffer(g_SoundManagerQueue.musicController);
+                SoundBufferView *buffer = g_SoundManagerQueue.musicController->GetBuffer(0);
                 ResetMusicPosition(g_SoundManagerQueue.musicController);
                 command->value = g_SoundManagerQueue.musicController->decoder->record->dataSize != 0;
                 if (FAILED(RefillMusicBuffer(g_SoundManagerQueue.musicController, buffer, command->value)))
@@ -301,9 +301,11 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *self, int opcode,
     LeaveSoundSection();
 }
 
-SoundBufferView *__stdcall FirstMusicBuffer(MusicControllerView *self)
+SoundBufferView *MusicSoundBaseView::GetBuffer(DWORD index)
 {
-    return self->buffers ? (self->bufferCount > 0 ? self->buffers[0] : 0) : 0;
+    if (!buffers) return NULL;
+    if (index >= bufferCount) return NULL;
+    return buffers[index];
 }
 
 void __stdcall SetMusicBufferVolume(MusicControllerView *self, int baseVolume)

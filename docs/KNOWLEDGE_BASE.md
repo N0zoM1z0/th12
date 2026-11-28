@@ -21,6 +21,79 @@ seven other callbacks and full actor/runtime cycle remain open. Read
 Named raw outputs and producer receipts below describe historical checkpoints,
 not artifacts guaranteed to remain on disk.
 
+## Duplicate-body owners, trace hooks and standard-ABI leaves
+
+A masked byte-signature scan (relative calls and absolute data/immediate
+addresses zeroed) finds unsourced or nonexact bodies identical to an exact
+owner. Each copy keeps its own native owner and caller family; identical code
+does not merge ownership. The linked recipe uses `/opt:noicf`, so copies stay
+distinct even in one TU.
+
+- The paired x87 polar primitive (push ECX, FSINCOS, RET8) is the inline
+  `__asm` form already exact at 0040D640, not C `sin`/`cos`. It closes the
+  seven earlier FCOS/FSIN frontiers (004108E0, 00427D00, 0043ACC0, 0045D890,
+  00465390, 00469270 and the RET12 ellipse 0041C9D0) and three new copies
+  (004092F0, 0040D4D0, 004393D0). The eleven exact consumers that link those
+  sources replay with zero differences.
+- RET-only callees that still receive format arguments are empty `__cdecl`
+  trace hooks: snapshot/scene 004319E0, sound queue 00454B00 and music stream
+  00466E90. They live in a separate TU: existing exact contexts link them as
+  unresolved anchors, and defining them there would let LTCG drop the calls.
+- Line/infinite laser vtable slot 10h (004A0664/004A0714) are `return 0`
+  overrides of `Unlink`, not the base unlink body.
+- Other exact copies: wrapped angle difference (004087B0, 0040D4F0, 0043ACE0),
+  chain pauses for the distortion gate and owner 4510 (0040D990, 00431EA0),
+  the secondary-actor playfield test 0041C780, and singleton releases of
+  owners 43C4/4524 (00406BD0, 0043DDF0) in the actual lower-cleanup context.
+- RTTI names the runtime worker `ThreadInf`; 0044D110 is the deleting
+  destructor of `D3DThreadInf : ThreadInf`, whose implicit destructor stores
+  only the base vtable before the private ESI `Stop`.
+
+Standard-ABI leaves without private callees compile as normal COFF:
+meter reduction 00439440, stage-variant advance 004217E0 (signed comparison
+of the unsigned variant), master slot scan 00449F20, the three-chain pause
+0044A0F0 and the extent-aware playfield tests 00409900/00409970.
+
+`FirstMusicBuffer` (004662F0) is the DirectX sample `GetBuffer(DWORD index)`
+after LTCG propagated the constant index 0: native `cmp count,0; jbe` is
+`index >= bufferCount`, not a signed `count > 0` test.
+
+Open frontiers from this batch:
+
+- Score publication 00431B30: natural local-score forms compile to 31 bytes;
+  native copies the score from ECX to EAX before the high-score compare (33).
+- Arc shot update 0043AB60 (table 4AEBE8): an inline velocity-to-polar helper
+  reproduces the native reload and single float rounding, but native also has
+  an 8-byte aligned frame (133/141). `atan2f` in LTCG produces the frame but
+  adds a second rounding. No flag sweep was attempted.
+- `QueueMenuSound` 00453D90 takes EDX natively. The current source gives ECX.
+  A pointer-bounded loop gives EDX but an unsigned `jb`; native has a signed
+  `jl` on the slot pointer (LFTR of a signed index). That register is the only
+  remaining difference in the record bounce driver 0040BEF0 (9 bytes).
+
+## Gameplay scene startup and record wall bounce
+
+`InitializeGameplayScene` (0042EB10, RET4 stack scene) is exact only with its
+actual creator `CreateGameplayScene` and independent chain-registration
+callers in the link; with the startup as the sole caller LTCG passes the scene
+in EBX and constant-propagates both chain priorities. The worker start
+(Stop, entry, active, stop flag, `_beginthreadex`) is inlined here; an
+out-of-line private copy exists at 00464CB0. The loader thread procedure
+0042E9B0 is outside the provisional inventory. Its two fastcall chain thunks
+0042EF70/0042EF80 are exact. The ESI loading bodies 0042EEA0/0042EF00 remain
+open: `CaptureRuntimeSurfaces` and `CreateSceneAnimationVmId` need contexts
+that give them their native EAX/ECX register arguments.
+
+The record update 004099E0 dispatches the control-flag handlers 0040B670 to
+0040C480 with each record in a different register (EDX, EAX, EDI). Those ABIs
+come from the real caller. The wall-bounce helpers are an exception: top and
+bottom (0040BE50/0040BE90, ECX) and right and left (0040BDE0/0040BD70, ESI)
+are exact with a small probe. Timed control 4 holds the replacement speed,
+count, limit and wall mask (1 top, 2 bottom, 4 left, 8 right, 10h count only).
+The bounce context must link `AngleMath.cpp` as a normal object; under `/GL`
+LTCG stores the pi literal in AngleMath's internal `kPi`, leaving no public
+symbol to bind. Native shares that storage at 004A3CD8.
+
 ## Complete laser line initialization before live concrete splitting
 
 Actual4287C0/758 now has complete nominal `LaserLineInf::Slot04` source. Cold
