@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual special-damage leaves](ACTOR_CROSS_SYSTEM.md) now supply 4073B0/464,
+4079D0/94 and 408C10/20 over the existing 43C4 session. Complete cold 20/zero-field
+nonnegative-Y owner is exact and enters the canonical ledger. Rectangle 476/native 464
+and sweep 86/native 94 have complete primary ownership/decoding and all 8/3 constants
+uniquely bound, with stack/prologue/x87 frontiers retained and no exact credit.
+Real-CRT read-only geometry/frame/fraction/rounding/unordered examples pass.
+Third rectangle bottom is Y-32; all three contributions accumulate.
+**Next actual 406DE0/116 dispatch using these bodies and canonical settings+50/+54**,
+then 1438 damage with concrete shot callbacks before state/creator/controller.
+Cold-build selected units before comparisons; completed leaf families are removed.
+
+
 [Damage helper leaves](ACTOR_CROSS_SYSTEM.md) now supply 407700/29 timer predicate
 and 422C10/35 translation with actual incoming caller/neighbor/interior review.
 The timer is cold normal-COFF exact: complete 29-byte COMDAT, zero relocations,

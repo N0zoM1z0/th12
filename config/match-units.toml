@@ -14873,3 +14873,63 @@ linkages = [
   { offset = 10, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a3d28 },
   { offset = 21, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
 ]
+
+
+[units.secondary-rectangle-damage]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialDamage.cpp"
+inputs = ["src/SecondarySpecialDamage.hpp"]
+support_sources = ["probes/secondary-special-damage-context.cpp"]
+output_dir = "build/match-linked/SecondarySpecialDamage"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondarySpecialDamageProbe@16"
+functions = ["SecondaryRectangleDamage"]
+symbol = "?RectangleDamage@SecondarySpecialDamageView@@QBEHPBUCameraVector@@0@Z"
+target_address = 0x4073b0
+size = 464
+linkages = [
+  { offset = 46, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
+  { offset = 97, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
+  { offset = 126, type = "DIR32", symbol = "__real@407e000000000000", target = 0x4a3d10 },
+  { offset = 142, type = "DIR32", symbol = "__real@4040000000000000", target = 0x4a3d70 },
+  { offset = 234, type = "DIR32", symbol = "__real@4050000000000000", target = 0x4a3e88 },
+  { offset = 263, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4a3d50 },
+  { offset = 343, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a3d48 },
+  { offset = 372, type = "DIR32", symbol = "__real@407a000000000000", target = 0x4a3e80 },
+]
+
+
+[units.secondary-sweep-damage]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialDamage.cpp"
+inputs = ["src/SecondarySpecialDamage.hpp"]
+support_sources = ["probes/secondary-special-damage-context.cpp"]
+output_dir = "build/match-linked/SecondarySpecialDamage"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondarySpecialDamageProbe@16"
+functions = ["SecondarySweepDamage"]
+symbol = "?SweepDamage@SecondarySpecialDamageView@@QBEHPBUCameraVector@@@Z"
+target_address = 0x4079d0
+size = 94
+linkages = [
+  { offset = 27, type = "DIR32", symbol = "__real@403e000000000000", target = 0x4a3e78 },
+  { offset = 33, type = "DIR32", symbol = "__real@407c000000000000", target = 0x4a3d50 },
+  { offset = 43, type = "DIR32", symbol = "__real@404e000000000000", target = 0x4a3d20 },
+]
+
+
+[units.secondary-nonnegative-y-damage]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialDamage.cpp"
+inputs = ["src/SecondarySpecialDamage.hpp"]
+support_sources = ["probes/secondary-special-damage-context.cpp"]
+output_dir = "build/match-linked/SecondarySpecialDamage"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondarySpecialDamageProbe@16"
+functions = ["SecondaryNonnegativeYDamage"]
+symbol = "?SecondaryNonnegativeYDamage@@YGHPBUCameraVector@@@Z"
+target_address = 0x408c10
+size = 20
+linkages = []

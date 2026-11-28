@@ -226,6 +226,61 @@ Next recover the 116-byte dispatch's real subowners 4073B0/464,4079D0/94 and
 2 to 4073B0,3 to 4079D0 and 4 to 408C10. Retain the actual session+3C gate and the
 two canonical setting words rather than replacing these paths with constants.
 
+## Actual special-damage subowners
+
+The three real 406DE0 dispatch destinations now have natural source in
+`SecondarySpecialDamage`, with a checked read-only projection of the existing
+43C4 session. Its timer at+14 is the existing first timer and X/Y at+508/+50C
+lie inside the existing opaque tail. This is neither a second global nor a new
+allocation-size claim. Reviewed 150/31/9-instruction native boundaries and
+indeterminate origins remain intact.
+
+Rectangle damage 4073B0 only evaluates geometry on a new frame divisible by four
+(including negative multiples). It rounds all target/area bounds to float.
+Relative to session X/Y, the three boxes are X±16,Y-480..Y+32 (30 damage),
+X±64,Y-448..Y (20), and X±128,Y-416..Y-32 (20). Contributions accumulate to 70;
+there is no first-hit exit or size normalization. The retained 32 constant on
+the native x87 stack, not the earlier16 width constant, supplies the third
+bottom bound. Touching counts, and only ordered separation excludes an overlap;
+NaN bounds therefore survive the corresponding axis tests.
+
+Sweep 4079D0 returns zero before integer frame 30. For frames 30..89 the threshold
+is float(448-(fraction-30)*448/60); from 90 onward it is zero. Integer current
+and fraction are independent native fields. Ordered Y>=threshold gives 16,
+unordered gives zero. Nonnegative-Y 408C10 gives 14 for ordered Y>=0, including
+negative zero, otherwise zero. These constants are actual native damage results.
+
+```bash
+scripts/repo-python scripts/test-secondary-special-damage.py
+scripts/repo-python scripts/build-match-unit.py --unit secondary-rectangle-damage --unit secondary-sweep-damage --unit secondary-nonnegative-y-damage
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-rectangle-damage
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-sweep-damage
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-nonnegative-y-damage
+```
+
+The cold primary owners are 476/native 464 and 86/native 94. Complete primary
+PE/MAP/PDB ownership and exhaustive decoding identify all 8/3 constant fields,
+with the same canonical destination multiplicities as native. Rectangle retains
+an aligned prologue, different early-return placement and x87 scheduling;
+sweep has a smaller frame and reversed FP operands/branch form. Strict complete
+size rejection remains; no prefix, padding or fake parameter earns credit.
+The real incoming dispatch is the next context evidence, not an unrelated
+syntax/profile search.
+
+The third owner is a complete cold 20/native 20 contribution with zero linked
+fields and zero byte differences. It enters the canonical exact ledger after
+boundary/origin review. Its natural integer accumulator matches the native
+zero/result branch; no copied bytes or fake receiver is used. The real-CRT
+checks pass unchanged-memory, all three box contributions, edge contacts,
+negative extents/frames, NaN/infinity/signed-zero, independent phase/fraction
+and float-rounded target/threshold examples. They do not establish original
+runtime, full damage callbacks or product closure. Completed comparison/test
+families and raw leaf reviews are discarded under the retention policy.
+
+Next reconstruct actual 116 dispatch with these three bodies, preserving the
+session+3C gate, canonical settings+50/+54 and wrapping unsigned table guard.
+Then close 1438 damage with its concrete shot callbacks before state/creator.
+
 ## Preserve the concrete cycle
 
 Ending 414AF0 dispatches the actor+103C callback after clearing primary/count

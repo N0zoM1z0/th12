@@ -2866,3 +2866,23 @@ Its six raw entries select zero for 0/1/5 and the three owners for 2/3/4 respect
 retain the session+3C gate and existing canonical setting words. It is not a
 constant-return placeholder. Damage record callbacks and the actual controller/
 state/creator execution group remain open beyond these lower leaves.
+
+## Special damage uses accumulated boxes and distinct timer fields
+
+[The actual three dispatch subowners](ACTOR_CROSS_SYSTEM.md) now have checked
+source over the existing 43C4 session, without duplicate storage or a nominal
+allocation claim. Rectangle damage accumulates 30+20+20, tests only new multiples
+of four, rounds every bound to float and excludes only ordered separation.
+The last bottom bound is Y-32: native retains the 32 constant across the x87
+comparisons. Negative extents are not normalized and NaN axis tests survive.
+Sweep uses integer frames for30/90 gates and independent fraction for its
+float-rounded448-(fraction-30)*448/60 threshold. Ordered Y>=0 supplies the third
+actual 14-damage path, including negative zero.
+
+Cold complete20/native 20 nonnegative-Y code is exact, with zero fields and a
+current receipt after boundary/origin review. Rectangle 476/native 464 and
+sweep 86/native 94 completely own/decode all 8/3 constant fields with canonical
+native destinations, but retain stack/prologue/x87 frontiers and no exact
+credit. Real-CRT prepared-input read-only/rounding/unordered examples pass.
+Actual116 dispatch is next; real 1438 record callbacks and the controller/state/
+creator cycle remain open. No original-game runtime or product closure follows.
