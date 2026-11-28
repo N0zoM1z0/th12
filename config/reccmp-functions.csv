@@ -532,3 +532,4 @@ TranslateSecondaryDamagePosition,0x00422C10,function
 SecondaryRectangleDamage,0x004073B0,function
 SecondarySweepDamage,0x004079D0,function
 SecondaryNonnegativeYDamage,0x00408C10,function
+ComputeSecondarySpecialDamage,0x00406DE0,function

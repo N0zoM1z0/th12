@@ -2886,3 +2886,20 @@ native destinations, but retain stack/prologue/x87 frontiers and no exact
 credit. Real-CRT prepared-input read-only/rounding/unordered examples pass.
 Actual116 dispatch is next; real 1438 record callbacks and the controller/state/
 creator cycle remain open. No original-game runtime or product closure follows.
+
+## Special-damage dispatch reuses canonical settings and all three real bodies
+
+[ComputeSecondarySpecialDamage](ACTOR_CROSS_SYSTEM.md) now reconstructs the 116-byte
+six-way switch using the existing43C4 session and settings root 4B0C40. Its 58h
+read projection is inside the original 88h prefix; selectors are+50/+54 rather
+than the unrelated+90/+94 fields. Wrapping secondary+2*primary, unsigned range
+guard and entries 0/1/5 zero, 2/3/4 rectangle/sweep/nonnegative-Y are preserved.
+
+The complete cold 112/native 116 primary owns/decodes all 13 fields, including the
+six-entry raw table. All three globals and three real callees resolve uniquely;
+seven native local destinations stay fixed rather than masking changed offsets.
+EAX/EDI input, frame/save layout, early return and sweep tail-JMP remain codegen
+frontiers; no exact row is added. All actual supported owners remain 476/86/20.
+Real-CRT six-way/gate/wrapping/read-only examples pass without replacement
+owned providers. The bounded dispatch gate passes; concrete shot callbacks,
+1438 damage and the controller/state/creator cycle remain open.

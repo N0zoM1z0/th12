@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual special-damage dispatch](ACTOR_CROSS_SYSTEM.md) now supplies 406DE0/116
+using all three actual subowners. The 58h settings projection fits inside the
+unchanged 88h canonical prefix; selectors+50/+54 and wrapping unsigned six-way
+guard are retained. Real-CRT gate/six-result/wrapping/read-only examples pass.
+Complete cold 112/native 116 primary owns/decodes all 13 fields: three globals,
+three actual callees and seven fixed native local table fields. Entry/frame/
+early-return/tail-JMP and table offsets remain nonexact; no exact row is added.
+Supported leaves remain 476/86/20; historical primary caches stay deleted.
+**Next concrete shot callback producers/contracts before 439ED0/1438 damage**,
+then 413840 state/412990 creator and the concrete ending/controller group.
+Cold-build the selected dispatch before replay; completed families are removed.
+
+
 [Actual special-damage leaves](ACTOR_CROSS_SYSTEM.md) now supply 4073B0/464,
 4079D0/94 and 408C10/20 over the existing 43C4 session. Complete cold 20/zero-field
 nonnegative-Y owner is exact and enters the canonical ledger. Rectangle 476/native 464

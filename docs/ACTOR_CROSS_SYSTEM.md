@@ -4,8 +4,8 @@ The completed item/distribution sources and the maintained ending body expose
 the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
 symbols or proof of authorship. Graze, contact transition/classification and the
-timer/position leaves now have complete source; the other entries below still
-require source.
+timer/position leaves and actual special-damage dispatch now have complete
+source; damage and the ending controller dependencies remain open.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
 | --- | ---: | --- |
@@ -14,8 +14,11 @@ require source.
 | 00437980 | 244 | ClassifySecondaryContact; complete source, cold238/244 with all5 fields; actual transition gate passes |
 | 00407700 | 29 | SecondaryDamageTimerView::IsNewMultiple; complete cold normal-COFF exact, zero relocations |
 | 00422C10 | 35 | TranslateSecondaryDamagePosition; complete 35/all 3-field replay, six register-operand bytes remain |
-| 00406DE0 | 116 | Six-entry bounded switch over two game-setting words; dispatches 4073B0/4079D0/408C10 under session-owner+3C gate |
-| 00439ED0 | 1438 | Contact damage over 256 records then 128 timed areas; callbacks, VM events/release/replacement, timer predicate, translation,006DE0 dispatch and CRT trig |
+| 00406DE0 | 116 | ComputeSecondarySpecialDamage; actual six-way dispatch source, complete112/native116 with all 13 fields and passing real-CRT gate |
+| 004073B0 | 464 | SecondarySpecialDamageView::RectangleDamage; full476/native464 with all8 constants, accumulated30/20/20 boxes |
+| 004079D0 | 94 | SecondarySpecialDamageView::SweepDamage; full86/native94 with all3 constants, independent frame/fraction |
+| 00408C10 | 20 | SecondaryNonnegativeYDamage; complete cold linked-PE exact, zero fields |
+| 00439ED0 | 1438 | Contact damage over 256 records then 128 timed areas; callbacks, VM events/release/replacement, timer predicate, translation,406DE0 dispatch and CRT trig |
 | 0040FBE0 | 324 | Additional actual lower creator called by the concrete ending controller; complete semantic/ABI review pending |
 | 0044AF00 | 1700 | Concrete ending controller reaches 412990,40FBE0, actual item/ANM/sound and CRT conversion; required by callback 44A890 |
 
@@ -280,6 +283,42 @@ families and raw leaf reviews are discarded under the retention policy.
 Next reconstruct actual 116 dispatch with these three bodies, preserving the
 session+3C gate, canonical settings+50/+54 and wrapping unsigned table guard.
 Then close 1438 damage with its concrete shot callbacks before state/creator.
+
+## Actual special-damage dispatch
+
+`ComputeSecondarySpecialDamage` now supplies the complete 406DE0/116 protocol,
+calling all three actual subowners. It reads the existing session+3C gate before
+settings or geometry. The checked 58h selector projection lies inside the
+unchanged 88h canonical settings prefix, with words+50/+54 (4B0C90/4B0C94).
+The index is wrapping unsigned secondary+2*primary and the native guard is
+unsigned >5. Entries 0/1/5 return zero, 2 calls rectangle, 3 sweep and 4 nonnegative-Y.
+No missing behavior is replaced by a test callback or constant result.
+
+```bash
+scripts/repo-python scripts/test-secondary-special-damage-dispatch.py
+scripts/repo-python scripts/build-match-unit.py --unit compute-secondary-special-damage
+scripts/repo-python scripts/compare-linked-function.py --unit compute-secondary-special-damage
+```
+
+The cold complete primary is 112/native 116, with exhaustive decoding of all 13
+linked fields: three global references, three actual callee bindings and seven
+local table fields (table base plus six entries). All six external symbols/
+addends resolve uniquely. Both raw six-entry tables and branch identities are
+reviewed. Canonical local destinations remain fixed in the recipe; changed
+candidate offsets do not earn masked or exact credit. Entry EAX versus native
+EDI position, frame/save/early-return layout and sweep tail-JMP versus native
+CALL remain open. The strict complete-size comparator rejects it.
+
+Actual supported subowners remain 476/86/20 in this incoming context. Their
+historical primary comparison family is not rebuilt merely to fill deleted
+caches. The new three-source real-CRT driver passes actual six-way results,
+zero/negative gate, out-of-range and wrapping selector cases, early-path null
+input nonaccess and bytewise read-only owner/settings checks. Prepared storage
+is explicit; no reconstructed session constructor, full damage execution or
+original runtime is claimed. The bounded dispatch dependency gate passes.
+Next inspect the concrete shot callback producers before 1438 damage, then the
+state/creator and ending/controller cycle. Completed dispatch artifacts and
+raw review output are removed under the retention policy.
 
 ## Preserve the concrete cycle
 

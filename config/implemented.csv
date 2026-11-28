@@ -531,3 +531,4 @@ TranslateSecondaryDamagePosition
 SecondaryRectangleDamage
 SecondarySweepDamage
 SecondaryNonnegativeYDamage
+ComputeSecondarySpecialDamage
