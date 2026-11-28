@@ -533,3 +533,5 @@ SecondarySweepDamage
 SecondaryNonnegativeYDamage
 ComputeSecondarySpecialDamage
 CreateSecondaryCircularDamage
+InitializeSecondaryShotTracking
+SecondaryShotOffset::Set

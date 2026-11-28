@@ -438,6 +438,49 @@ Completed producer comparison/test families and raw review are discarded.
 Next 43ACC0 geometry and the reviewed 43A470 tracking initializer, then actual
 439630 shot creation before the real hit burst/update and 1438 damage.
 
+## Shot tracking and burst geometry prerequisites
+
+`SecondaryShots.hpp` checks the actual 78h shot stride and timer/motion/state/ID/
+tracking/damage/dimension/descriptor offsets. The actor pointer at shot+54 and
+owner+A58 matches the existing reference-record view at owner+AAC; no second
+reference root is introduced. The file/shot prefix ends 8258, while emitter and
+beam storage beyond it remain separate observations rather than an invented
+complete class or allocation claim.
+
+The real tracking initializer 43A470/11 now clears tracked actor+54 and serial+64
+and returns 0. Its fastcall inputs are the actual create-call protocol (ECX owner,
+EDX shot, stack creation argument), not unused register-forcing parameters.
+The complete cold normal-COFF single-function COMDAT has zero relocations and
+all eleven bytes match with the current target/source/tool receipt. The prior
+individual table/neighbor/interior-entry review supports canonical exact entry;
+origin remains indeterminate. A real-CRT call through that callback type checks
+both writes, zero result, repeat use and every retained record byte.
+
+Burst-offset 43ACC0/30 has natural cos/sin double math with final float stores,
+checked XY-only output and no invented Z write. Its sole direct caller is the
+actual 43A950 burst. The cold /GL /fp:fast complete primary is 32/native 30, with
+exhaustive zero fields. Separate FCOS/FSIN and private EAX input differ from
+native FSINCOS plus ECX stack spill. The strict full-size comparison rejects it;
+no inline bytes, forced ABI or padding closes the frontier. The real-CRT owned
+TU retains fast math while precise test inputs verify finite geometry, signed
+radii, signed-zero angle/radius and neighboring-byte retention. Huge-angle/FP
+exception parity and original runtime remain open.
+
+```bash
+scripts/repo-python scripts/test-secondary-shot-support.py
+scripts/repo-python scripts/build-match-unit.py --unit initialize-secondary-shot-tracking --unit secondary-shot-offset
+scripts/repo-python scripts/compare-coff-function.py --unit initialize-secondary-shot-tracking
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-shot-offset
+```
+
+The bounded support gate passes. Completed normal/linked comparison families,
+real-CRT outputs and raw geometry review are discarded; selected recipes stay
+replayable from source. Next reconstruct complete 439630/928 retained-shot factory,
+using actual ANM/lookup/timer/RNG/angle/motion/sound owners and this real tracking
+callback. Preserve other descriptor callbacks as real indirect dependencies;
+passing prepared null-callback examples cannot close their product behavior.
+Then actual 43A950 hit burst/update 43AA50 and 1438 damage join the group.
+
 ## Preserve the concrete cycle
 
 Ending 414AF0 dispatches the actor+103C callback after clearing primary/count

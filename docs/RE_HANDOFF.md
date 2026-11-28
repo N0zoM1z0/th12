@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Shot tracking and burst geometry](ACTOR_CROSS_SYSTEM.md) now have source.
+Tracking 43A470/11 is cold normal-COFF exact: full single-function COMDAT, current
+receipt, zero relocations and zero differences after individual boundary/origin
+review. Geometry 43ACC0 is complete 32/native 30 with exhaustive zero fields;
+FCOS/FSIN/private EAX versus FSINCOS/ECX spill stays nonexact. Real-CRT callback/
+retained-byte/geometry/signed-zero examples pass. Checked 78h shot layout agrees
+with the existing AAC reference pointer, without changing old global views.
+**Next complete 439630/928 retained-shot factory with actual providers and real
+configured callbacks; then 43A950/243 hit burst/update 43AA50/100 before 439ED0/1438.**
+All completed support families are removed; cold-build selected recipes to replay.
+
+
 [Actual circular-area producer](ACTOR_CROSS_SYSTEM.md) now supplies 4390F0/194.
 Its complete cold primary PE/MAP/PDB contribution, all 3 linked fields and every
 byte match after current receipt and boundary/origin review; it enters exact.

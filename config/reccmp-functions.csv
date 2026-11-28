@@ -534,3 +534,5 @@ SecondarySweepDamage,0x004079D0,function
 SecondaryNonnegativeYDamage,0x00408C10,function
 ComputeSecondarySpecialDamage,0x00406DE0,function
 CreateSecondaryCircularDamage,0x004390F0,function
+InitializeSecondaryShotTracking,0x0043A470,function
+SecondaryShotOffset::Set,0x0043ACC0,function

@@ -2941,3 +2941,21 @@ endpoints, stored-float rounding, negative/unordered inputs and alias sequencing
 Prepared data remain explicit; this exact owner does not close 1438 damage,
 shot callbacks or original runtime. Geometry 43ACC0 and real tracking initializer
 43A470 precede the required 439630 factory and 43A950 hit burst.
+
+## The tracking create callback is exact and shot storage views agree
+
+[InitializeSecondaryShotTracking](ACTOR_CROSS_SYSTEM.md) now supplies the reached
+43A470 callback: actual tracked actor/serial clears and zero result, with the
+native three-input callback contract. Its complete cold 11-byte normal-COFF
+COMDAT, zero relocations and current receipt replay every byte exactly after
+individual boundary/origin review. Real-CRT indirect callback tests retain all
+other shot bytes; no default no-op or fake ABI supplies this owner.
+
+The checked 78h shot view places motion 14, actor 54 and descriptor 74; owner+A58+
+actor 54 agrees with the existing AAC reference view. The observed 8258 prefix
+does not claim complete storage. Actual burst geometry 43ACC0 remains 32/native 30,
+with complete primary ownership/decoding and zero fields: separate FCOS/FSIN
+and private EAX versus native FSINCOS/ECX spill. Finite/signed-radius/signed-zero/
+neighbor-memory examples pass with real CRT, without exact or original-runtime
+credit. The next actual 928 factory must preserve configured callbacks and use
+the existing ANM/motion/angle/RNG/timer/sound providers before hit burst/damage.
