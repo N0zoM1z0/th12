@@ -526,3 +526,5 @@ EndSecondaryActor
 RegisterSecondaryGraze
 EnterSecondaryContactState
 ClassifySecondaryContact
+SecondaryDamageTimerMultiple
+TranslateSecondaryDamagePosition

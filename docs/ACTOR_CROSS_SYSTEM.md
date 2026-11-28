@@ -3,16 +3,17 @@
 The completed item/distribution sources and the maintained ending body expose
 the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
-symbols or proof of authorship. Graze, contact transition and classification now
-have complete source; the other entries below still require source.
+symbols or proof of authorship. Graze, contact transition/classification and the
+timer/position leaves now have complete source; the other entries below still
+require source.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
 | --- | ---: | --- |
 | 004391C0 | 304 | RegisterSecondaryGraze; complete source, all 22 fields replay at native positions; ten stack-byte differences remain |
 | 00438370 | 561 | EnterSecondaryContactState; complete source and passing 47-provider graph; full 508/561 frontier with 18/17 fields |
 | 00437980 | 244 | ClassifySecondaryContact; complete source, cold238/244 with all5 fields; actual transition gate passes |
-| 00407700 | 29 | Timer current differs from previous and current modulo the supplied period is zero; no outbound calls |
-| 00422C10 | 35 | Actual XYZ translation: X+32+192 doubles, Y+16 double, Z copy; no outbound calls |
+| 00407700 | 29 | SecondaryDamageTimerView::IsNewMultiple; complete cold normal-COFF exact, zero relocations |
+| 00422C10 | 35 | TranslateSecondaryDamagePosition; complete 35/all 3-field replay, six register-operand bytes remain |
 | 00406DE0 | 116 | Six-entry bounded switch over two game-setting words; dispatches 4073B0/4079D0/408C10 under session-owner+3C gate |
 | 00439ED0 | 1438 | Contact damage over 256 records then 128 timed areas; callbacks, VM events/release/replacement, timer predicate, translation,006DE0 dispatch and CRT trig |
 | 0040FBE0 | 324 | Additional actual lower creator called by the concrete ending controller; complete semantic/ABI review pending |
@@ -187,6 +188,44 @@ rebuilt before relinking the unchanged owned providers. No source behavior or
 assertion was weakened. The complete native 84-instruction boundary and reviewed
 indeterminate origin remain intact; no exact row is added.
 
+## Damage timer and position leaves
+
+Both complete native leaves now have natural source in `SecondaryDamageHelpers`.
+The timer uses current/previous from the already reviewed twenty-byte timer
+prefix and returns 1 only when they differ and current modulo period is zero.
+Equal frames short-circuit division, including a zero period; no replacement
+period or clamp is added. The vector helper writes X+32+192 and Y+16 using the
+native double constants, then copies Z. Its actual damage caller uses the
+output buffer and does not require an invented pointer-result contract.
+
+```bash
+scripts/repo-python scripts/test-secondary-damage-helpers.py
+scripts/repo-python scripts/build-match-unit.py --unit secondary-damage-timer-multiple --unit translate-secondary-damage-position
+scripts/repo-python scripts/compare-coff-function.py --unit secondary-damage-timer-multiple
+scripts/repo-python scripts/compare-linked-function.py --unit translate-secondary-damage-position
+```
+
+Native 11/10-instruction CFGs, returns, neighbors and incoming references are
+reviewed. Timer's callers 439ED0 and 4411D0 test its integer result; the vector's
+439ED0 caller uses the written VM offset. Neither has external interior entries.
+The cold complete normal-COFF timer owner is a single 29-byte COMDAT with zero
+relocations and a valid current producer receipt. All bytes match, so this unit
+enters the canonical exact ledger after the retained boundary/origin review.
+
+The vector's cold primary PE/MAP/PDB owner is 35/native 35; exhaustive decoding
+and all three constant fields replay at native offsets. Six operand bytes
+(+1,+15,+17,+26,+29,+32) exchange EAX/ECX source/destination roles. It remains
+nonexact; no fake ABI or forced receiver swaps them. The actual damage caller
+is the next producer evidence. The real-CRT helper examples pass signed
+period/new-frame behavior, unchanged timer fields, nonuniform translation,
+in-place aliasing and negative-zero Z. These do not establish full shot/area
+ownership, original-game runtime or product closure.
+
+Next recover the 116-byte dispatch's real subowners 4073B0/464,4079D0/94 and
+408C10/20 before 1438 damage. The raw six-entry table maps indexes 0/1/5 to zero,
+2 to 4073B0,3 to 4079D0 and 4 to 408C10. Retain the actual session+3C gate and the
+two canonical setting words rather than replacing these paths with constants.
+
 ## Preserve the concrete cycle
 
 Ending 414AF0 dispatches the actor+103C callback after clearing primary/count
@@ -194,8 +233,8 @@ drop state. Its known callback 44A890 reaches 44AF00; that controller creates
 `UFO_EtBreak2` through 412990, reentering state 413840. A complete ending gate
 therefore needs this R04/R06 group, not a null hook or replacement callback.
 
-Next recover the29-byte timer/35-byte translation leaves and the real006DE0
-dispatch owners before 1438. Review concrete record callbacks before claiming
+Next close the 116-byte dispatch with its actual 464/94/20-byte subowners before
+1438 damage. Review concrete record callbacks before claiming
 damage execution; base defaults or test returns cannot supply them. Close these
 with state/creator and the concrete 1700/324 controller dependencies as one
 mutually dependent execution package. Keep native frontiers, source gates,

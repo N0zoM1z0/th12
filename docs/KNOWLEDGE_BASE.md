@@ -2845,3 +2845,24 @@ zero-return block moves. No fake volatile/ABI/local or exact credit follows.
 The supported transition remains 508; no historical cache cohort is rebuilt.
 Next actual 29-byte timer/35-byte position leaves and the real 116-byte dispatch
 subowners before 1438 damage and the concrete controller/state/creator group.
+
+## Damage timer closes exact while translation retains its register frontier
+
+[SecondaryDamageTimerView::IsNewMultiple](ACTOR_CROSS_SYSTEM.md) has complete
+29-byte normal-COFF exact codegen, zero relocations and a current cold producer
+receipt. It matches every byte after full 11-instruction boundary/caller review.
+The actual 439ED0 and 4411D0 callers consume its integer result. It enters the
+canonical ledger; original nominal types/authorship remain indeterminate.
+
+Translation 422C10 has complete 35-byte primary PE/MAP/PDB ownership and three
+exhaustive constant fields at native offsets. Six ModRM operand bytes exchange
+EAX/ECX input/output roles; no fake receiver or exact credit closes them. The
+actual damage caller uses the written buffer, so source declares no invented
+pointer result. Real-CRT helper examples pass signed period/new-frame cases,
+unchanged timer data, nonuniform/in-place translation and signed-zero Z.
+
+The next 116-byte dispatch must call actual 4073B0/464,4079D0/94 and 408C10/20 bodies.
+Its six raw entries select zero for 0/1/5 and the three owners for 2/3/4 respectively;
+retain the session+3C gate and existing canonical setting words. It is not a
+constant-return placeholder. Damage record callbacks and the actual controller/
+state/creator execution group remain open beyond these lower leaves.

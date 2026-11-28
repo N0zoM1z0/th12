@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Damage helper leaves](ACTOR_CROSS_SYSTEM.md) now supply 407700/29 timer predicate
+and 422C10/35 translation with actual incoming caller/neighbor/interior review.
+The timer is cold normal-COFF exact: complete 29-byte COMDAT, zero relocations,
+current target/tool/source receipt and zero differences. It enters the canonical
+ledger; origin stays indeterminate. Translation is complete 35/all 3-field replay
+with six EAX/ECX operand bytes different (+1,+15,+17,+26,+29,+32), without exact
+credit or forced ABI. Real-CRT period/read-only/alias/signed-zero examples pass.
+**Next real 406DE0/116 dispatch: first 4073B0/464,4079D0/94,408C10/20 subowners.**
+The guarded six-entry raw table maps 0/1/5 to zero,2 to 464,3 to 94 and 4 to 20. Preserve
+canonical session+3C and setting words 4B0C90/4B0C94. Then damage 439ED0/1438 with
+actual callbacks before full state/creator and the concrete ending/controller.
+
 [Contact classifier](ACTOR_CROSS_SYSTEM.md) now supplies 437980/244 and passes the
 48-provider real-CRT source gate in both lock modes, using the actual 561
 transition. Squared-distance float rounding, signed radii, unordered/equality

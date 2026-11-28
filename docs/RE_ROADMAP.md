@@ -287,8 +287,9 @@ Graze 304 now passes its 46-provider source gate; full 304/all 22 fields retain 
 stack-byte differences without exact credit. Transition 561 also passes its
 47-provider source gate; full 508/native 561 has 18/17 fields and no exact credit.
 Contact244 now passes its48-provider source gate with cold238/native244/all5
-fields. Next29-byte timer/35-byte translation leaves and real006DE0 dispatch
-subowners before1438 damage. The actual cycle is 44A890/8 ->44AF00/1700 ->creator 412990 ->state 413840
+fields. Damage timer29 is now cold exact; translation35 replays all3 fields
+with six register bytes different. Next actual464/94/20 subowners and116-byte
+dispatch before1438 damage. The actual cycle is 44A890/8 ->44AF00/1700 ->creator 412990 ->state 413840
 ->ending.
 The callback inventory gap now has reviewed boundary/origin records. Close this
 R04/R06 group with actual providers; null hooks cannot close full ending/state/

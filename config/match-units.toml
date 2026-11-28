@@ -14840,3 +14840,36 @@ linkages = [
   { offset = 165, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x4b43e4 },
   { offset = 228, type = "REL32", symbol = "?EnterSecondaryContactState@@YGXPAUSecondaryActorReferencesView@@@Z", target = 0x438370 },
 ]
+
+
+[units.secondary-damage-timer-multiple]
+artifact_kind = "coff"
+source = "src/SecondaryDamageHelpers.cpp"
+inputs = ["src/SecondaryDamageHelpers.hpp", "src/StageScript.hpp", "src/CameraVector.hpp"]
+object = "build/match/SecondaryDamageHelpers.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["SecondaryDamageTimerMultiple"]
+symbol = "?IsNewMultiple@SecondaryDamageTimerView@@QAEHH@Z"
+target_address = 0x407700
+size = 29
+relocations = []
+
+
+[units.translate-secondary-damage-position]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamageHelpers.cpp"
+inputs = ["src/SecondaryDamageHelpers.hpp"]
+support_sources = ["probes/secondary-damage-helpers-context.cpp"]
+output_dir = "build/match-linked/SecondaryDamageHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDamageHelpersProbe@20"
+functions = ["TranslateSecondaryDamagePosition"]
+symbol = "?TranslateSecondaryDamagePosition@@YGXPAUCameraVector@@PBU1@@Z"
+target_address = 0x422c10
+size = 35
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@4040000000000000", target = 0x4a3d70 },
+  { offset = 10, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a3d28 },
+  { offset = 21, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
+]
