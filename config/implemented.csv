@@ -522,3 +522,4 @@ SetSecondaryDropEllipse
 SetSecondaryItemVelocity
 CreateSecondaryItem
 DistributeSecondaryDrops
+EndSecondaryActor

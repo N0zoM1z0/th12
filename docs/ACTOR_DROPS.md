@@ -2,8 +2,9 @@
 
 R04 C's remaining ending service reaches a drop distributor and pooled item
 factory. The math leaves, complete item factory and distribution now have
-maintained source and passing actual-provider examples. Ending remains the
-next owner. This register does not claim completed actor execution.
+maintained source and passing actual-provider examples. Ending now also has its
+complete body and bounded direct-path examples; its concrete callback/controller
+cycle remains open. This register does not claim completed actor execution.
 
 | Entry | Native bytes | Current operation/status |
 | --- | ---: | --- |
@@ -11,7 +12,7 @@ next owner. This register does not claim completed actor execution.
 | 00427D00 | 30 | SecondaryItemVelocity::Set, maintained source; cold 32-byte frontier |
 | 004273F0 | 1798 | CreateSecondaryItem; complete source, cold 1761-byte frontier |
 | 00412140 | 451 | DistributeSecondaryDrops; complete source, cold 463-byte frontier |
-| 00414AF0 | 362 | Actor ending; depends on distribution/factory and existing sound/ANM services |
+| 00414AF0 | 362 | EndSecondaryActor; complete source, cold 344-byte frontier; callback/controller execution open |
 
 ## Native helpers and complete comparison
 
@@ -238,3 +239,58 @@ cannot establish complete production ending/state/creator execution. Implement
 ending's complete protocol, then close the concrete callback/controller and
 remaining cross-system services as a mutually dependent package with the actual
 creator/state owners. The distributor/factory gates alone do not close it.
+
+## Ending body and explicit remaining execution gate
+
+`EndSecondaryActor` now supplies the complete 362-byte native protocol, whose
+90 instructions and indirect callback/return contract are reviewed. A checked
+three-int projection names the existing state+1678 sound/script/file-index cells;
+the existing construction header, storage and accepted producer are unchanged.
+World position is actor+1074 and the existing drop prefix is actor+2660.
+
+The optional positioned sound precedes the optional layer 4 ANM. The ANM file is
+selected from the actual master slots beginning at+40; capture script/file and
+world-position pointer, enter critical-section 9 when required, allocate/bind/
+publish through actual owners, and reload the runtime flag before leaving.
+The actual primary drop precedes distribution. Distribution always runs, even
+for zero counts, and primary type is cleared only afterward. A nonnull actor
+callback is invoked with the actor in its actual receiver contract; its result
+is ignored before the native integer-one result. It is not replaced or removed.
+
+```bash
+scripts/repo-python scripts/test-secondary-actor-ending.py
+scripts/repo-python scripts/build-match-unit.py --unit end-secondary-actor
+scripts/repo-python scripts/compare-linked-function.py --unit end-secondary-actor
+```
+
+The retained /GL primary owner is 344/native 362 with complete MAP/PDB ownership
+and exhaustive decoding of 20 fields. All 20 uniquely resolve to the native
+destination multiplicities, including both imports and every actual lower
+binding. Strict complete-size rejection grants no exact credit. The actor uses
+an EBP/stack receiver rather than native ESI, register saves are scheduled
+differently, the zero-position branch stores directly instead of copying a
+three-word temporary, and private lower argument contracts differ. The probe
+keeps independent actual distribution/RNG/factory inputs to prevent specialization
+to one actor or default motion.
+
+One bounded ordinary-COFF boundary diagnostic for the actual item-factory and
+script-binding support TUs emitted 348/all 20 fields. It restores those two native
+entry conventions, but also forces sound and VM-publication calls to ordinary
+stack contracts, unlike their native private calls. It is not adopted: a smaller
+size gap does not establish the original TU partition or all required callee
+contracts. The final selected all-/GL context is cold rebuilt. Do not repeat
+source/flag variants before the actual state/creator caller provides more evidence.
+
+The 50-provider real-CRT driver passes both lock modes for empty direct paths,
+distinct indexed ANM files, translated publication, positioned sound, primary
+and distributed ordinary/ring/special items, clearing and RNG consumption. Pool,
+renderer, actor and master data are prepared inputs; actor/pool bootstrap is not
+claimed. Crucially, these examples do not execute the known nonnull 44A890/44AF00
+callback/controller cycle. No callback fixture supplies it, and **the complete
+ending source-dependency gate remains open**. Source presence and passing direct
+examples do not close full state/creator, native product or original runtime.
+
+Next follow [the concrete cross-system register](ACTOR_CROSS_SYSTEM.md): recover
+304 using existing lower owners, transition 561 before contact 244, then the real
+timer/translation and dispatch prerequisites of damage 1438. Close these with
+the callback/controller and genuine state/creator instead of disabling a path.

@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Ending body](ACTOR_DROPS.md) now supplies 414AF0/362 source, including actual
+sound/ANM, primary/distributed drops, clearing and conditional actor callback.
+The 50-provider real-CRT graph passes both lock modes over prepared direct inputs;
+the known nonnull 44A890/44AF00 cycle is not exercised or replaced, so the complete
+ending gate remains open. Retained cold 344/native 362 has full primary ownership/
+decoding and all 20 canonical destination bindings. A348/all 20 ordinary-COFF
+factory/binding diagnostic changes other private callee contracts and is not
+adopted. Final all-/GL context is cold rebuilt; no exact credit. Three direct
+state services remain unmapped. **Next follow [cross-system prerequisites](ACTOR_CROSS_SYSTEM.md):
+4391C0/304 using existing ANM/sound owners, then 438370/561 before contact 437980/244,
+and timer/translation/real 406DE0 dispatch before damage 439ED0/1438.** Close the
+concrete controller/callback/state/creator group together; preserve actual
+4B4514 and session/game-setting globals rather than introducing duplicate storage.
+
 [Ending callback inventory gap](ACTOR_DROPS.md) now has focused boundary/origin
 records for 44A890..44A897. All three instructions/eight bytes, adjacent INT3
 separation, the actor+103C pointer store and absence of fixed external interior

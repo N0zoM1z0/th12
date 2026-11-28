@@ -277,18 +277,18 @@ Next reuse the existing pair tween implementation for physical actor copies
 historical ANM producers. The ending service's missing distribution/item lower
 owners remain a separate required group before complete actor execution.
 
-[Drop dependency review](ACTOR_DROPS.md) supplies the two actual ellipse/velocity
-math leaves and their complete 26/32 versus 30/30 cold frontiers. Factory 1798 now
-has complete maintained source and passes its 48-provider real-CRT source gate
-in both lock modes. Cold 1761/native 1798 has all 46 fields/destination multiplicities
-classified without exact credit. Distribution 451 now also passes its 49-provider
-source gate in both lock modes; full cold 463/26 fields remains nonexact. Next
-implement ending 362 and retain its actual callback cycle:44A890/8 ->44AF00/1700
-->creator 412990 ->state 413840 ->ending. Review the newly found callback inventory
-gap, then close this R04/R06 group together with the remaining cross-system
-services. Null hooks cannot close full ending/state/actor-creator execution.
-The distributor visits eighteen count words but clears nineteen, and its signed
-RNG conversion has a different rounding point from the existing unit wrapper.
+[Drop dependency review](ACTOR_DROPS.md) supplies the math leaves, full item
+factory and distribution. The factory/distribution source gates pass in both
+lock modes with classified 1761/1798 and 463/451 frontiers. Ending 362 now also
+has complete source, a 344/362 cold frontier with all 20 fields, and passing
+50-provider direct-path examples. Its complete gate remains open for the real
+callback/controller cycle. Follow [cross-system prerequisites](ACTOR_CROSS_SYSTEM.md):
+304,561 before 244, and timer/translation/real 006DE0 dispatch before 1438. The
+actual cycle is 44A890/8 ->44AF00/1700 ->creator 412990 ->state 413840 ->ending.
+The callback inventory gap now has reviewed boundary/origin records. Close this
+R04/R06 group with actual providers; null hooks cannot close full ending/state/
+actor-creator execution. Distribution still visits eighteen count words and
+clears nineteen, preserving its distinct signed-RNG rounding.
 
 R04 A passes its bounded dependency gate through 27 actual providers, recursive archive/ANM/
 SCPT acquisition, installed-data reference/stack examples and eight complete

@@ -27,8 +27,9 @@ native owner review; no database changes or inventory refresh are needed.
 
 ## Lower services before the state consumer
 
-The initial query found nine direct targets without source. The first three
-the threshold selector and pair step now have maintained source; four remain unmapped.
+The initial query found nine direct targets without source. The first three,
+threshold selector, pair step and ending now have maintained source; three
+remain unmapped.
 Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 
 | Entry | Current bytes | Initial observation / next action |
@@ -36,7 +37,7 @@ Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 | 00412780 | 25 | Actual distortion query, complete cold exact; [source](../src/SecondaryActorDistortionStatus.cpp) |
 | 00461E30 | 63 | Actual ID-pointer position, complete cold exact; [source](../src/SecondaryAnimationPosition.cpp) |
 | 00461F40 | 36 | Actual ID-pointer rebind, two register-byte frontier; [source](../src/SecondaryAnimationScript.cpp) |
-| 00414AF0 | 362 | Actor-associated state service; full semantic/ABI review pending |
+| 00414AF0 | 362 | [Ending body](ACTOR_DROPS.md), complete 344/362 frontier; direct-path examples pass, concrete callback/controller gate remains open |
 | 0041A6F0 | 525 | [Life/time threshold selector](ACTOR_THRESHOLDS.md), complete 506/525 frontier; source dependency gate passes |
 | 0041C020 | 673 | [Pair tween step](ACTOR_PAIR_TWEEN.md), complete 673/673 frontier; its 39-byte actor factor is exact |
 | 00437980 | 244 | Cross-system state-update service; full semantic/ABI review pending |
@@ -59,11 +60,14 @@ R06 cycle from actual calls and record its revised dependency order. A missing
 required service keeps its consumer execution path open; optional null inputs,
 base virtual defaults and aborting fixtures do not implement it.
 
-The ending service at 00414AF0 remains unmapped. Its direct lower distribution
-00412140/451 and item factory 004273F0/1798 now have complete maintained source,
-passing 49/48-provider real-CRT graphs and classified full native frontiers. Its
-actual sound/animation providers also have source. Next implement the complete
-ending protocol; do not skip death effects or its concrete callback dependency.
+The ending service at 00414AF0 now has its complete body and a 344/362 frontier.
+Its direct lower distribution 00412140/451 and item factory 004273F0/1798 have
+complete maintained source, passing 49/48-provider real-CRT graphs and classified
+full native frontiers. Its
+actual sound/animation providers also have source. The 50-provider direct-path
+examples pass in both lock modes; its known nonnull controller cycle remains
+unexecuted and the complete ending gate stays open. Next follow the explicit
+[cross-system provider order](ACTOR_CROSS_SYSTEM.md) before state/creator closure.
 The threshold selector has no outbound calls and uses actual timer/session
 projections with a classified complete frontier.
 
@@ -76,9 +80,10 @@ full/busy returns and the count/RNG distinctions. Next ending must retain the
 concrete R06 cycle:
 44A92F stores callback 44A890 at actor+103C; the 8-byte callback calls 44AF00/1700,
 which reloads session 4B4534/actor+34 and reaches creator 412990 again. The callback
-entry was absent from the inventory at discovery and needs focused boundary/
-origin review. Close the ending/callback/controller/creator/state group using
-actual providers; a null hook or test replacement cannot establish that path.
+entry was absent from inventory at discovery and now has its own reviewed
+boundary/indeterminate origin records. Close the ending/callback/controller/
+creator/state group using actual providers; a null hook or test replacement
+cannot establish that path.
 
 The actor pair step at 0041C020/673 is a distinct physical copy of the existing
 ANM step at 00458E40/673. All nonfield bytes agree when the four decoded address

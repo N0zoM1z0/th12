@@ -14704,3 +14704,41 @@ linkages = [
   { offset = 381, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x4646e0 },
   { offset = 435, type = "REL32", symbol = "_memset", target = 0x477420 },
 ]
+
+
+[units.end-secondary-actor]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorEnding.cpp"
+inputs = ["src/SecondaryActorEnding.hpp"]
+support_sources = ["src/SecondaryDropDistribution.cpp", "src/SecondaryItemFactory.cpp", "src/SecondaryDropMath.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/secondary-actor-ending-context.cpp"]
+support_profiles = { "src/SecondaryDropMath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/fp:fast"] }
+output_dir = "build/match-linked/SecondaryActorEnding"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorEndingProbe@32"
+functions = ["EndSecondaryActor"]
+symbol = "?EndSecondaryActor@@YGHPAUSecondaryActorConstructionView@@@Z"
+target_address = 0x414af0
+size = 362
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x453e20 },
+  { offset = 51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 67, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc },
+  { offset = 84, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2280 },
+  { offset = 90, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x498088 },
+  { offset = 96, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2361 },
+  { offset = 107, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x4621c0 },
+  { offset = 182, type = "DIR32", symbol = "__real@4040000000000000", target = 0x4a3d70 },
+  { offset = 188, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a3d28 },
+  { offset = 203, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
+  { offset = 231, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x454d10 },
+  { offset = 240, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x461250 },
+  { offset = 246, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 257, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2280 },
+  { offset = 263, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49808c },
+  { offset = 269, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2361 },
+  { offset = 297, type = "DIR32", symbol = "__real@400ccccd", target = 0x4a42c0 },
+  { offset = 310, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x4a4060 },
+  { offset = 320, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x4273f0 },
+  { offset = 326, type = "REL32", symbol = "?DistributeSecondaryDrops@@YGXPAUSecondaryDropDistributionView@@PBUCameraVector@@@Z", target = 0x412140 },
+]

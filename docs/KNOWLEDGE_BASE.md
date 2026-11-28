@@ -2764,3 +2764,27 @@ absolute-pointer and canonical fixed-control scans find no external references.
 Its actual indirect consumer is ending 414AF0. Reviewed origin stays indeterminate;
 callback role is not original-authorship proof. Source/exact ledgers are unchanged,
 and the real R04/R06 controller/creator/state/ending cycle remains open.
+
+## Complete ending body retains the actual controller obligation
+
+[EndSecondaryActor](ACTOR_DROPS.md) now supplies sound, indexed ANM, primary and
+distributed drops, post-distribution primary clear and actual conditional callback
+dispatch. Its native callback result is ignored before returning 1. All 90 native
+instructions and the 20 address fields are reviewed. Retained cold primary 344
+versus 362 has complete ownership/decoding and canonical field multiplicities;
+register/save/temporary/private argument contracts remain different. No exact
+credit follows. A348/all 20 ordinary-COFF boundary diagnostic restores factory/
+binding entries but changes sound/publication ABIs; it is not adopted.
+
+The 50-provider real-CRT direct-input graph passes both lock modes, indexed ANM
+file selection, sound, primary/distributed ordinary/ring/special items, clearing
+and RNG consumption. The real nonnull callback 44A890/controller 44AF00 cycle is
+not executed or replaced, so the complete ending gate stays open. Actor/master/
+pool/renderer bootstrap and original runtime/product are not established.
+
+[Cross-system prerequisites](ACTOR_CROSS_SYSTEM.md) now define the next actual
+provider order:304 with existing lower owners,561 transition before 244 contact,
+then 29-byte timer predicate/35-byte translation and the real 116-byte dispatch
+subowners before 1438 damage. Reuse existing 4B4514 reference storage and existing
+session/settings declarations. These close with the concrete controller/state/
+creator group; optional null callbacks cannot close production execution.
