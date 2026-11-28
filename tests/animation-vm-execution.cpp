@@ -12,6 +12,9 @@
 #include "SecondaryActorEnding.hpp"
 #include "SecondaryMasterLifecycle.hpp"
 #include "SessionActorRecordCleanup.hpp"
+#include "SessionActorRecordArea.hpp"
+#include "SecondaryActorArea.hpp"
+#include "SecondaryActorConstruction.hpp"
 #include "SessionActorFilesLifetime.hpp"
 #include "StageSceneObjects.hpp"
 #include "SessionRetainedAnimationConstruction.hpp"
@@ -53,6 +56,10 @@ SoundManagerQueueView g_SoundManagerQueue;
 SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
 // Synthetic input rows; the canonical table's data owner remains open.
 LaserAnimationDescriptorView g_LaserAnimationDescriptors[2];
+// Synthetic color inputs; the canonical three table owners remain open.
+unsigned int g_SessionRecordSmallSpriteColors[4];
+unsigned int g_SessionRecordMediumSpriteColors[4];
+unsigned int g_SessionRecordLargeSpriteColors[4];
 
 // Only unexercised SDK math entrypoints are fixtures. Unexpected drawing fails
 // immediately; the interpreter and every owned provider use maintained source.
@@ -943,6 +950,167 @@ void SessionObjectTransitions()
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]); g_MainRuntime.flags = 0;
     free(pool); g_SessionRetainedPool = NULL; g_SessionOwner44f4 = NULL;
 }
+void ResetRecordAreaInput(SessionActorFileRecordView &record, int state, float x,
+    float width = 0.0f)
+{
+    memset(&record, 0, sizeof(record)); record.state532 = static_cast<unsigned short>(state);
+    SessionActorRecordAreaFields &fields = *reinterpret_cast<SessionActorRecordAreaFields *>(&record);
+    fields.flags = 0x20; fields.position.x = x; fields.position.y = 100; fields.position.z = 7;
+    fields.width = width; fields.height = 0; fields.value53c = 123;
+    RecordEndingScript(record) = -1;
+}
+void __fastcall MoveAreaRecordInCallback(AnimationEventVmView *vm, int event)
+{
+    assert(event == 1);
+    SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(
+        reinterpret_cast<unsigned char *>(vm) - 8);
+    assert(record->state532 == 3);
+    RecordPosition(*record).x = 500;
+}
+void SessionRecordAreaServices()
+{
+    SessionActorFilesStorageView *host = static_cast<SessionActorFilesStorageView *>(calloc(1, sizeof(*host)));
+    SecondaryMasterView *master = static_cast<SecondaryMasterView *>(calloc(1, sizeof(*master)));
+    SecondaryActorConstructionView *actors = static_cast<SecondaryActorConstructionView *>(calloc(3, sizeof(*actors)));
+    SecondaryItemPoolView *pool = static_cast<SecondaryItemPoolView *>(calloc(1, sizeof(*pool)));
+    assert(host && master && actors && pool);
+    SecondaryMasterActorNodeView nodes[3];
+    struct Gate { unsigned char opaque[0x78]; int value; unsigned int flags; } gate;
+    memset(&gate, 0, sizeof(gate));
+    g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(&gate);
+    g_SecondaryActorFiles = reinterpret_cast<SecondaryHostFilesView *>(host);
+    g_SecondaryMaster = master;
+    g_SessionRetainedPool = reinterpret_cast<SessionRetainedPoolPrefixView *>(pool);
+    Program program; program.Add(2);
+    unsigned char *scripts[97];
+    for (int i = 0; i < 97; ++i) scripts[i] = reinterpret_cast<unsigned char *>(program.commands);
+    SceneAnimationFileView file;
+    unsigned int nanBits = 0x7fc12345; float nanValue; memcpy(&nanValue, &nanBits, 4);
+    for (int i = 0; i < 4; ++i)
+    {
+        g_SessionRecordSmallSpriteColors[i] = 0x10000000u + i;
+        g_SessionRecordMediumSpriteColors[i] = 0x20000000u + i;
+        g_SessionRecordLargeSpriteColors[i] = 0x30000000u + i;
+    }
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    for (int locked = 0; locked < 2; ++locked)
+    {
+        memset(host, 0, sizeof(*host)); memset(master, 0, sizeof(*master));
+        memset(actors, 0, 3 * sizeof(*actors)); memset(pool, 0, sizeof(*pool));
+        memset(&file, 0, sizeof(file)); file.scripts = scripts;
+        host->file = reinterpret_cast<AnimationFileView *>(&file);
+        g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54)); assert(g_RenderBatch);
+        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+        g_MainRuntime.flags = locked ? 0x8000 : 0;
+        for (int i = 0; i < 3; ++i)
+        {
+            nodes[i].actor = reinterpret_cast<SecondaryActorDeleteView *>(actors + i);
+            nodes[i].next = i == 2 ? NULL : nodes + i + 1;
+            actors[i].state.flags = 0x800; actors[i].state.world.position.y = 100;
+            actors[i].state.counter.value = 200000;
+        }
+        master->first = nodes;
+        actors[1].state.world.position.x = 32; actors[2].state.world.position.x = 33;
+        actors[1].state.counter.flags = 1; actors[1].state.counter.baseline = 123;
+        actors[1].state.counter.scaled = 1400003;
+        CameraVector center = {0, 100, 0};
+        DamageSecondaryActorsInCircle(&center, 16, 0);
+        assert(actors[0].state.counter.value == 100001 && actors[1].state.counter.value == 185714);
+        assert(actors[1].state.counter.scaled == 1300004 && actors[2].state.counter.value == 200000);
+        for (int i = 0; i < 3; ++i) actors[i].state.counter.value = 200000;
+        DamageSecondaryActorsInCircle(&center, nanValue, 1);
+        for (int i = 0; i < 3; ++i) assert(actors[i].state.counter.value == 200000);
+        actors[0].state.world.position.x = -194; actors[1].state.world.position.x = -193.5f;
+        actors[2].state.flags = 0; center.x = -194;
+        DamageSecondaryActorsInCircle(&center, 0, 1);
+        assert(pool->ringIssues == 1 && pool->records[616].position.x == -193.5f);
+        assert(actors[0].state.counter.value == 100001); // Damage precedes radius-2 item clipping.
+        center.x = 0; actors[0].state.world.position.x = 26; actors[1].state.world.position.x = 27;
+        for (int i = 0; i < 2; ++i)
+        { actors[i].state.counter.value = 200000; actors[i].state.counter.flags = 0; }
+
+        ResetRecordAreaInput(host->records[0], 2, 9);
+        ResetRecordAreaInput(host->records[1], 2, 11);
+        ResetRecordAreaInput(host->records[2], 2, 0);
+        reinterpret_cast<SessionActorRecordAreaFields *>(&host->records[2])->filterValue = -1;
+        ResetRecordAreaInput(host->records[3], 4, 0); // Cleanup returns0, but circle still emits an item.
+        ResetRecordAreaInput(host->records[4], 2, 15, 10);
+        ResetRecordAreaInput(host->records[5], 2, 15.25f, 10);
+        ResetRecordAreaInput(host->records[2000], 2, 0);
+        gate.value = 96; gate.flags = 1;
+        assert(CleanupSessionActorRecordsInCircle(&center, 30, 1, -1) == 0);
+        assert(host->records[0].state532 == 3 && host->records[1].state532 == 2);
+        assert(host->records[2].state532 == 2 && host->records[3].state532 == 4);
+        assert(host->records[4].state532 == 3 && host->records[5].state532 == 2);
+        assert(host->records[2000].state532 == 2 && pool->ringIssues == 5);
+        assert(actors[0].state.counter.value == 100001 && actors[1].state.counter.value == 200000);
+        for (int i = 0; i < 3; ++i) actors[i].state.flags = 0;
+        for (int boundary = 0; boundary < 2; ++boundary)
+        {
+            memset(host->records, 0, 10 * sizeof(host->records[0]));
+            ResetRecordAreaInput(host->records[0], 2, 25);
+            gate.value = boundary ? 100 : 95;
+            CleanupSessionActorRecordsInCircle(&center, 30, 0, 0);
+            assert(host->records[0].state532 == 3 && pool->ringIssues == 5);
+        }
+        memset(host->records, 0, 10 * sizeof(host->records[0]));
+        ResetRecordAreaInput(host->records[0], 2, 0); gate.flags = 0;
+        actors[0].state.flags = 0x800; actors[0].state.world.position.x = 0;
+        actors[0].state.counter.value = 200000;
+        CleanupSessionActorRecordsInCircle(&center, nanValue, 1, 0);
+        assert(host->records[0].state532 == 3 && pool->ringIssues == 6);
+        assert(actors[0].state.counter.value == 200000); // Record NaN selection differs from actor selection.
+        actors[0].state.flags = 0;
+        ResetRecordAreaInput(host->records[0], 2, 0);
+        host->records[0].vm.callback = MoveAreaRecordInCallback;
+        CleanupSessionActorRecordsInCircle(&center, 0, 1, 0);
+        assert(RecordPosition(host->records[0]).x == 500 && pool->ringIssues == 6);
+
+        memset(host->records, 0, 10 * sizeof(host->records[0]));
+        CameraVector *query = reinterpret_cast<CameraVector *>(reinterpret_cast<unsigned char *>(host) + 0x44);
+        query[0].x = 0; query[0].y = 100; query[1].x = query[1].y = 20;
+        AnimationSpriteView sizes[4]; memset(sizes, 0, sizeof(sizes));
+        sizes[0].width = 16; sizes[1].width = 32; sizes[2].width = 33; sizes[3].width = nanValue;
+        for (int i = 0; i < 7; ++i) ResetRecordAreaInput(host->records[i], i == 1 ? 4 : i == 6 ? 3 : 2, 0);
+        RecordPosition(host->records[0]).x = -10; RecordPosition(host->records[1]).x = 10;
+        RecordPosition(host->records[5]).x = 11;
+        ResetRecordAreaInput(host->records[8], 2, nanValue);
+        for (int i = 0; i < 4; ++i)
+        {
+            host->records[i].vm.sprite = sizes + i;
+            reinterpret_cast<SessionActorRecordAreaFields *>(&host->records[i])->variant = static_cast<short>(i == 3 ? 0 : i + 1);
+        }
+        host->records[8].vm.sprite = sizes;
+        gate.value = 99; gate.flags = 1;
+        assert(MarkSessionActorRecordsInRectangle(1) == 0 && file.unknown130 == 0 && pool->ringIssues == 6);
+        assert(reinterpret_cast<SessionActorRecordAreaFields *>(&host->records[0])->value53c == 123);
+        gate.flags = 0;
+        assert(MarkSessionActorRecordsInRectangle(7) == 0 && file.unknown130 == 6 && pool->ringIssues == 12);
+        const unsigned int colors[] = {0x10000001, 0x20000002, 0x30000003, 0x30000000, 0xffffffff, 0x10000000};
+        SceneVmNodeView *node = registry->first;
+        for (int i = 0; i < 6; ++i, node = node->next)
+        {
+            assert(node && node->vm->scriptId == 0x60 && node->vm->layer == 23 && node->vm->color == colors[i]);
+            assert(node->vm->offset.y == 116 && node->vm->offset.z == 7);
+        }
+        assert(!node && registry->executedScripts == 6 && registry->first->vm->offset.x == 214);
+        assert(host->records[0].state532 == 2 && host->records[1].state532 == 4);
+        assert(reinterpret_cast<SessionActorRecordAreaFields *>(&host->records[0])->value53c == 0);
+        assert(RecordFlags(host->records[0]) == 0x28 && RecordFlags(host->records[5]) == 0x20);
+        assert(RecordFlags(host->records[2000]) == 0x20 && host->records[2000].state532 == 2);
+        MarkSessionActorRecordsInRectangle(0);
+        assert(file.unknown130 == 12 && registry->executedScripts == 12 && pool->ringIssues == 12);
+        memset(host->records, 0, 10 * sizeof(host->records[0]));
+        ResetRecordAreaInput(host->records[0], 2, 500); query[0].x = 500;
+        MarkSessionActorRecordsInRectangle(1);
+        assert(file.unknown130 == 13 && pool->ringIssues == 13 && registry->firstTail->vm->offset.x == 724);
+        assert(!g_MainRuntime.criticalDepth[9]);
+        free(g_RenderBatch); g_RenderBatch = NULL;
+    }
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]); g_MainRuntime.flags = 0;
+    free(host); free(master); free(actors); free(pool);
+    g_SecondaryActorFiles = NULL; g_SecondaryMaster = NULL; g_SessionRetainedPool = NULL; g_StageDistortionGate = NULL;
+}
 void RetainedAnimationConstruction()
 {
     struct TransitionedObject : SessionOwnedNodeView { int state; } transitioned;
@@ -1062,6 +1230,7 @@ int main()
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();
     SessionRecordCleanup();
+    SessionRecordAreaServices();
     SessionObjectTransitions();
     RetainedAnimationConstruction();
     return 0;

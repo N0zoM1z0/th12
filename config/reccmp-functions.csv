@@ -659,3 +659,6 @@ ApplyAreaToSessionObjects,0x004286F0,function
 SelectLaserCurveSprite,0x0042E6D0,function
 LaserInfiniteInf::Slot04,0x0042AB80,function
 LaserCurveInf::Slot04,0x0042C3F0,function
+DamageSecondaryActorsInCircle,0x00414F40,function
+CleanupSessionActorRecordsInCircle,0x0040CAA0,function
+MarkSessionActorRecordsInRectangle,0x0040CF60,function

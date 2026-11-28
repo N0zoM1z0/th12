@@ -658,3 +658,6 @@ ApplyAreaToSessionObjects
 SelectLaserCurveSprite
 LaserInfiniteInf::Slot04
 LaserCurveInf::Slot04
+DamageSecondaryActorsInCircle
+CleanupSessionActorRecordsInCircle
+MarkSessionActorRecordsInRectangle

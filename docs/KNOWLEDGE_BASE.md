@@ -3986,3 +3986,28 @@ and projection/animation services followed by drop/session/projectile dependenci
 before complete dispatcher source. 412100/52 calls item/drop services and is not
 counter reset4120A0. Completed bridge comparison/test families are removed;
 pending dispatcher hypotheses remain private.
+
+
+## Dispatcher record-area owners and master actor circle dependency
+
+[Actual record-area contracts](SESSION_ACTOR_RECORD_AREA.md) now supply complete
+40CAA0/312 and40CF60/717 source plus their lower414F40/369 actor-circle owner.
+The shared distortion gate divides circle radius by3 but makes rectangle return
+immediately. Circle records accept unordered distance, actor damage rejects it;
+record cleanup's return does not gate item emission, and live position is read
+after the actual callback. Both services exclude the2001st allocated record.
+Rectangle marks flags8 without changing state, emits unclipped items and publishes
+script96/layer23 effects before live sprite/color selection. Width NaN selects
+the large unsized color table. Native table capacities/data are still open.
+
+Cold full primary results are317/native312,676/native717 and369/native369;
+all11/28/11 fields are uniquely bound, with299/670/25 differing positions. Equal
+actor size does not grant exact credit: frame/saves/empty-list cleanup differ.
+Ob2 retains native counter inlining; normal-COFF actual item source retains its
+four-stack-argument ABI. The actual GetOffset caller prevents lookup from being
+specialized to a global renderer: same-context complete lookup79/GetOffset27,
+predicate93 and counter61 independently replay every byte/field. No exact ledger
+entry is added for the three new owners. Actual-provider real-CRT branch/order/
+NaN/color/item examples pass both locks; synthetic data does not close original
+runtime or native construction. Completed generated families are disposable.
+Next actual drop wrapper412100/52, then remaining direct dispatcher dependencies.

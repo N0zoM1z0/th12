@@ -25,8 +25,8 @@ invented nominal classes or signatures.
 | 00408910 | 32 | 3 | 00416A7E | [SetActorInstructionMotionAngle](../src/SecondaryInstructionPresentation.cpp) |
 | 00409310 | 63 | 4 | 004175E2 | [ActorInstructionRandomAngle](../src/SecondaryInstructionPresentation.cpp) |
 | 0040B5E0 | 136 | 1 | 00417E6B | Pending: reference-angle consumer; factory40A250 follows |
-| 0040CAA0 | 312 | 4 | 0041908F | Pending: review actual caller and owner |
-| 0040CF60 | 717 | 2 | 004187B1 | Pending: review actual caller and owner |
+| 0040CAA0 | 312 | 4 | 0041908F | [CleanupSessionActorRecordsInCircle](../src/SessionActorRecordArea.cpp) |
+| 0040CF60 | 717 | 2 | 004187B1 | [MarkSessionActorRecordsInRectangle](../src/SessionActorRecordArea.cpp) |
 | 0040E060 | 1400 | 1 | 00418942 | Pending: review actual caller and owner |
 | 0040E5E0 | 321 | 1 | 00418975 | Pending: review actual caller and owner |
 | 0040E730 | 41 | 1 | 00415AF4 | Pending: review actual caller and owner |

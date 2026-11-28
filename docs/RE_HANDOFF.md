@@ -188,10 +188,18 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    base123, family constructors73/62, VM107/Reset315, preserving185 and selectors
    59/19 all independently replay exactly, with every field. See
    [family initializer contracts](LASER_FAMILY_INITIALIZATION.md).
+   Completed source: actual record-circle40CAA0/312 and rectangle40CF60/717,
+   after supplying the circle's actor dependency414F40/369. Cold complete primary
+   comparisons retain317/312 (11 fields,299 differences),676/717 (28 fields,670
+   differences) and369/369 (11 fields,25 differences); none is exact. The actor
+   frame/save frontier remains despite equal extent. Real counter/item ABI and
+   renderer-dependent lookup are retained. Actual-provider real-CRT examples
+   pass gates/filter/NaNs/live callback position/colors/publication/both locks;
+   canonical color table ownership and native family construction remain open.
+   See [record-area contracts](SESSION_ACTOR_RECORD_AREA.md).
    Continue remaining dispatcher direct-callee register consumers in roadmap
-   order, beginning scoped owners40CAA0/312 and40CF60/717; inspect their actual
-   receivers/contracts before editing, then the remaining session/drop/
-   reference-angle providers. Keep concrete
+   order, beginning actual item/drop wrapper412100/52, then its remaining
+   session/drop/reference-angle dependencies. Keep concrete
    laser virtual/data/native-family execution as the separate R06 gate. Do not execute diagnostic factory/area anchor images.
    See [construction/factory contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4
