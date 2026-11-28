@@ -18192,3 +18192,65 @@ linkages = [
   { offset = 319, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
   { offset = 355, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80, addend = 0 },
 ]
+
+[units.add-session-raw-score]
+frontier = true
+artifact_kind = "coff"
+source = "src/SessionScore.cpp"
+inputs = ["src/SessionScore.hpp"]
+object = "build/match/SessionScore.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["AddSessionRawScore"]
+symbol = "?AddRawScore@SessionScoreView@@QAEXH@Z"
+target_address = 0x0040E730
+size = 41
+relocations = []
+
+[units.end-session-distortion]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionDistortionEnd.cpp"
+inputs = ["src/SessionDistortion.hpp", "src/SessionScore.hpp"]
+support_sources = ["src/SessionScore.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmEvents.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-distortion-end-context.cpp"]
+output_dir = "build/match-linked/SessionDistortionEnd"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionEndProbe@32"
+functions = ["EndSessionDistortion"]
+symbol = "?EndSessionDistortion@@YAXXZ"
+target_address = 0x0040E5E0
+size = 321
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 24, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004B43C0, addend = 0 },
+  { offset = 39, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 48, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 57, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 70, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70, addend = 0 },
+  { offset = 88, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70, addend = 0 },
+  { offset = 119, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 4 },
+  { offset = 141, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 4 },
+  { offset = 149, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 4 },
+  { offset = 165, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
+  { offset = 173, type = "REL32", symbol = "?DispatchSessionHostEvent@@YGXPAUSessionHostStorageView@@HH@Z", target = 0x00420F90, addend = 0 },
+  { offset = 178, type = "DIR32", symbol = "?g_ReplaySession@@3PAUReplaySessionView@@A", target = 0x004B4518, addend = 0 },
+  { offset = 189, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90, addend = 0 },
+  { offset = 195, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x004B0C94, addend = 0 },
+  { offset = 207, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 299, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 306, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
+  { offset = 313, type = "REL32", symbol = "?DispatchSessionHostEvent@@YGXPAUSessionHostStorageView@@HH@Z", target = 0x00420F90, addend = 0 },
+]
+
+[units.add-session-raw-score-end-context]
+artifact_kind = "linked-pe"
+source = "src/SessionScore.cpp"
+inputs = ["src/SessionScore.hpp", "src/SessionDistortion.hpp"]
+support_sources = ["src/SessionDistortionEnd.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmEvents.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-distortion-end-context.cpp"]
+output_dir = "build/match-linked/SessionScoreEndContext"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionEndProbe@32"
+functions = ["AddSessionRawScore"]
+symbol = "?AddRawScore@SessionScoreView@@QAEXH@Z"
+target_address = 0x0040E730
+size = 41
+linkages = []

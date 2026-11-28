@@ -9,6 +9,10 @@
 #include "RuntimeSessionLifetime.hpp"
 #include "SessionRetention.hpp"
 #include "SecondaryMasterCleanup.hpp"
+#include "SessionDistortion.hpp"
+#include "SessionScore.hpp"
+#include "SessionHostEvents.hpp"
+#include "SessionHostState.hpp"
 #include "SecondaryActorEnding.hpp"
 #include "SecondaryMasterLifecycle.hpp"
 #include "SessionActorRecordCleanup.hpp"
@@ -51,6 +55,10 @@ ActorInstructionPositionCache g_ActorInstructionPositionCache;
 SecondaryMasterView *g_SecondaryMaster;
 SecondaryHostFilesView *g_SecondaryActorFiles;
 StageDistortionGateView *g_StageDistortionGate;
+StageResourceView *g_StagePrimary;
+ReplaySessionView *g_ReplaySession;
+ReplayRecordingWorkspacePrefixView *g_ReplayRecordingWorkspace;
+int g_SessionHostPrimarySelection, g_SessionHostSecondarySelection;
 SessionRetainedPoolPrefixView *g_SessionRetainedPool;
 SoundManagerQueueView g_SoundManagerQueue;
 SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
@@ -629,6 +637,116 @@ void MasterCleanupPublication()
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
     g_MainRuntime.flags = 0; free(actors); free(master); g_SecondaryMaster = NULL;
+}
+
+SessionDistortionFields *observedDistortion, *replacementDistortion;
+int distortionEvents, distortionAction;
+void __fastcall ObserveDistortionEnd(AnimationEventVmView *vm, int event)
+{
+    assert(event == 1 && vm->event == 17);
+    assert(observedDistortion->flags & 1);
+    assert(reinterpret_cast<StageSceneStorageView *>(g_StagePrimary)->scriptFlags & 1);
+    assert(vm->id == observedDistortion->animationIds[distortionEvents]);
+    ++distortionEvents;
+    if (distortionAction && distortionEvents == 1)
+        g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(replacementDistortion);
+    if (distortionAction && distortionEvents == 3) observedDistortion->flags &= ~2u;
+}
+void SessionDistortionEndServices()
+{
+    SessionHostStorageView *host = static_cast<SessionHostStorageView *>(calloc(1, sizeof(*host)));
+    StageSceneStorageView *stage = static_cast<StageSceneStorageView *>(calloc(1, sizeof(*stage)));
+    ReplaySessionView *replay = static_cast<ReplaySessionView *>(calloc(1, sizeof(*replay)));
+    unsigned char *workspace = static_cast<unsigned char *>(calloc(1, 0x1b000));
+    AsciiSceneView *ascii = static_cast<AsciiSceneView *>(calloc(1, sizeof(*ascii)));
+    assert(host && stage && replay && workspace && ascii);
+    g_SessionOwner43e4 = host; g_StagePrimary = reinterpret_cast<StageResourceView *>(stage);
+    g_AsciiScene = ascii; g_SessionHostPrimarySelection = 1; g_SessionHostSecondarySelection = 1;
+    Program program; program.Add(2);
+    unsigned char *scripts[128];
+    for (int i = 0; i < 128; ++i) scripts[i] = reinterpret_cast<unsigned char *>(program.commands);
+    SceneAnimationFileView file; AnimationChunkHeaderView header;
+    AnimationSpriteView sprites[264]; memset(&header, 0, sizeof(header)); memset(sprites, 0, sizeof(sprites));
+    for (int i = 0; i < 264; ++i)
+    { sprites[i].width = sprites[i].height = 16; sprites[i].textureWidth = sprites[i].textureHeight = 256; }
+    SessionDistortionFields self, other;
+    observedDistortion = &self; replacementDistortion = &other;
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    for (int locked = 0; locked < 2; ++locked)
+    for (int scenario = 0; scenario < 5; ++scenario)
+    {
+        g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54)); assert(g_RenderBatch);
+        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+        memset(host, 0, sizeof(*host)); memset(stage, 0, sizeof(*stage));
+        memset(&self, 0, sizeof(self)); memset(&other, 0x5a, sizeof(other));
+        memset(&file, 0, sizeof(file)); file.scripts = scripts; file.sprites = sprites; file.data = &header;
+        host->attachedFile = &file; ascii->transitionFile = &file;
+        g_MainRuntime.flags = locked ? 0x8000 : 0;
+        g_ReplaySession = replay; g_ReplayRecordingWorkspace = reinterpret_cast<ReplayRecordingWorkspacePrefixView *>(workspace);
+        *reinterpret_cast<int *>(replay->unknown010) = scenario == 2 ? 1 : 0;
+        self.flags = scenario == 0 ? 0x22 : scenario == 3 ? 0x21 : 0x23;
+        self.index = 2; self.rawScore = 1234560; self.limitedScore = 77; self.duration = 88;
+        g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(&self);
+        reinterpret_cast<SessionScoreView *>(&g_SessionSettings)->score = 5;
+        memset(&g_SoundManagerQueue, 0, sizeof(g_SoundManagerQueue));
+        for (int i = 0; i < 12; ++i) g_SoundManagerQueue.effects.ids[i] = -1;
+        distortionEvents = 0; distortionAction = scenario == 4;
+        self.primaryId = CreateSceneAnimationVmId(&file, 1, 4, 0, 1).value;
+        self.positionId = CreateSceneAnimationVmId(&file, 1, 4, 0, 1).value;
+        for (int i = 0; i < 3; ++i)
+        {
+            self.animationIds[i] = CreateSceneAnimationVmId(&file, 1, 4, 0, 1).value;
+            AnimationEventVmView *vm = reinterpret_cast<AnimationEventVmView *>(
+                FindAnimationVmById(g_RenderBatch, AnimationVmId(self.animationIds[i])));
+            vm->event = 17; vm->callback = ObserveDistortionEnd;
+        }
+        unsigned int primary = self.primaryId, position = self.positionId;
+        SessionDistortionRecord *selected = reinterpret_cast<SessionDistortionRecord *>(workspace + 3 * 0x45f4 + 2 * 0x90 + 0x66c);
+        SessionDistortionRecord *combined = reinterpret_cast<SessionDistortionRecord *>(workspace + 2 * 0x90 + 0x1aa24);
+        memset(selected, 0, sizeof(*selected)); memset(combined, 0, sizeof(*combined));
+        selected->clears = 99998; combined->clears = 99999;
+        selected->attempts = combined->attempts = 123;
+        bool success = scenario == 1 || scenario == 2;
+        // Inactive/failure paths must not access either recording input.
+        if (!success) { g_ReplaySession = NULL; g_ReplayRecordingWorkspace = NULL; }
+        EndSessionDistortion();
+        if (scenario == 0)
+        {
+            assert(!distortionEvents && !stage->scriptFlags && self.flags == 0x22);
+            assert(self.primaryId == primary && self.positionId == position && registry->executedScripts == 5);
+        }
+        else
+        {
+            assert(distortionEvents == 3 && stage->scriptFlags == 1 && !self.primaryId && !self.positionId);
+            assert(!(self.flags & 0x21) && self.rawScore == 1234560 && self.limitedScore == 77 && self.duration == 88);
+            assert(reinterpret_cast<AnimationBindingVmView *>(FindAnimationVmById(g_RenderBatch,
+                AnimationVmId(primary)))->flags & 0x10000000);
+            assert(reinterpret_cast<AnimationBindingVmView *>(FindAnimationVmById(g_RenderBatch,
+                AnimationVmId(position)))->flags & 0x10000000);
+            for (int i = 0; i < 3; ++i)
+                assert(reinterpret_cast<AnimationEventVmView *>(FindAnimationVmById(g_RenderBatch,
+                    AnimationVmId(self.animationIds[i])))->event == 1);
+            SceneAnimationVmView *transition = reinterpret_cast<SceneAnimationVmView *>(
+                FindAnimationVmById(g_RenderBatch, AnimationVmId(host->transitionIds[0])));
+            assert(transition && transition->scriptId == (success ? 0x2b : 0x2c));
+            assert(registry->executedScripts == (success ? 17 : 7));
+        }
+        assert(reinterpret_cast<SessionScoreView *>(&g_SessionSettings)->score == (success ? 123461 : 5));
+        assert(selected->clears == (scenario == 1 ? 99999 : 99998) && combined->clears == 99999);
+        assert(selected->attempts == 123 && combined->attempts == 123);
+        assert(g_SoundManagerQueue.effects.ids[0] == (success ? 0x30 : -1));
+        if (scenario == 4)
+        {
+            assert(g_StageDistortionGate == reinterpret_cast<StageDistortionGateView *>(&other));
+            assert(other.flags == 0x5a5a5a5a && other.primaryId == 0x5a5a5a5a);
+        }
+        assert(!g_MainRuntime.criticalDepth[9]);
+        free(g_RenderBatch); g_RenderBatch = NULL;
+    }
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]); g_MainRuntime.flags = 0;
+    free(host); free(stage); free(replay); free(workspace); free(ascii);
+    g_SessionOwner43e4 = NULL; g_StagePrimary = NULL; g_ReplaySession = NULL;
+    g_ReplayRecordingWorkspace = NULL; g_AsciiScene = NULL; g_StageDistortionGate = NULL;
 }
 
 int recordCallbackCount, recordStateSeen, recordEventSeen;
@@ -1248,6 +1366,7 @@ int main()
     PreservingScriptBindingAndLaserSelector();
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();
+    SessionDistortionEndServices();
     SessionRecordCleanup();
     SessionRecordAreaServices();
     SessionObjectTransitions();

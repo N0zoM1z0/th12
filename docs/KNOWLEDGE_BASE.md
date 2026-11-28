@@ -4035,3 +4035,37 @@ Ob1 until the actual dispatcher/TU supplies the native factory partition. Two
 raw interior pointer candidates are ASCII ENA language tags, not code entries.
 Next actual session/distortion score/end/start chain before the reference-angle
 consumer/factory and whole dispatcher. No product/runtime closure is claimed.
+
+
+## Actual score caller context and distortion end ordering
+
+[Session/distortion contracts](SESSION_DISTORTION.md) now supply score40E730/41
+and End40E5E0/321. Normal-COFF score43 loads a register before IMUL; natural
+assignment forms stay43 and Os switches division algorithms. The actual End
+caller recovers folded stack IMUL under GL: cold complete primary41-byte
+PE/MAP/PDB owner, zero fields/every byte exact, native ECX/stack/RET4. Only that
+producer enters the exact ledger. Signed division truncates toward zero; i386
+wrapping precedes the signed upper-only cap. Actual-CRT extremes pass.
+
+End captures the gate, sets Stage scriptFlags1 and notifies all three ANM IDs
+before clearing active, releasing/zeroing primary and position IDs and clearing
+mask20h. Only then read live success mask2. Success adds rawScore/10, calls real
+host event(0,rawScore), conditionally increments two90h-stride recording clears
+when replay mode!=1 and queues sound30h. Failure calls host event(1,0) without
+record access. Native callbacks can replace the singleton and clear success;
+actual-provider real-CRT examples prove captured gate/live flags, pre-event-write
+callback order, score/host/digit/record/audio effects and both lock branches.
+
+Cold complete End271/native321 binds all18 fields versus19 native, full272
+differing/missing positions including50 absent bytes. Score inlining, save/field/
+counter scheduling and sound ECX versus native EDX remain frontiers. Same-context
+lookup79/GetOffset27/release66/event102 independently replay every byte/field.
+A sole constant-sound caller removes its sound input; restore a dynamic actual
+service input and keep the remaining register frontier explicit. No End exact
+or native gate/product/runtime closure follows.
+
+Start40E060/1400 needs centered text460800/225 ->sprite adapter4606B0/172
+->outlined/solid GDI upload44E660/631 and44E8E0/392 ->pixel helpers44DC20/165
+and44D8B0/872. Reconstruct those six in producer order using existing TextSurface
+and actual Win32/D3DX/COM, then complete start, reference-angle consumer/factory
+and the full dispatcher. Pending private text hypotheses support that next batch.

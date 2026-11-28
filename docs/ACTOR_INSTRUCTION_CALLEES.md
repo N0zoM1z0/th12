@@ -28,8 +28,8 @@ invented nominal classes or signatures.
 | 0040CAA0 | 312 | 4 | 0041908F | [CleanupSessionActorRecordsInCircle](../src/SessionActorRecordArea.cpp) |
 | 0040CF60 | 717 | 2 | 004187B1 | [MarkSessionActorRecordsInRectangle](../src/SessionActorRecordArea.cpp) |
 | 0040E060 | 1400 | 1 | 00418942 | Pending: review actual caller and owner |
-| 0040E5E0 | 321 | 1 | 00418975 | Pending: review actual caller and owner |
-| 0040E730 | 41 | 1 | 00415AF4 | Pending: review actual caller and owner |
+| 0040E5E0 | 321 | 1 | 00418975 | [EndSessionDistortion](../src/SessionDistortionEnd.cpp) |
+| 0040E730 | 41 | 1 | 00415AF4 | [SessionScoreView::AddRawScore](../src/SessionScore.cpp) |
 | 0040FF10 | 267 | 1 | 0041956F | [ConstructStageScriptMesh](../src/StageSceneMeshConstruction.cpp) |
 | 00412100 | 52 | 1 | 00417A2E | [EmitSecondaryDrops](../src/SecondaryDropEmission.cpp) |
 | 004124E0 | 21 | 1 | 00417AF1 | [SetSecondaryHostFlag03C](../src/SecondaryMasterAccessors.cpp) |

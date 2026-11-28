@@ -206,8 +206,22 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Both reuse actual lower providers; bounded real-CRT examples cover drop
    consumption, filtered marking/effects and timer advancement in both locks.
    See [drop/filtered-cleanup contracts](ACTOR_INSTRUCTION_DROPS.md).
-   Next session/distortion chain40E730/41 ->40E5E0/321 ->40E060/1400, identifying
-   each actual lower dependency before its consumer, then reference-angle
+   Completed exact raw score40E730/41: cold primary PE/MAP/PDB in the actual
+   End caller context, zero fields/every byte/native ECX-stack-RET4. Normal COFF
+   stays43/41; genuine callers recover the native folded stack IMUL. Signed
+   divide/wrap/upper-cap real-CRT examples pass. End40E5E0/321 has complete source:
+   cold271/321, all18 candidate fields versus19 native, full272 differing/missing
+   positions including50 missing bytes. Lookup79/GetOffset27/release66/event102
+   independently replay complete exact in that context; End's score inlining,
+   saves/counter scheduling and sound ECX-versus-EDX remain frontiers. Actual
+   ANM/host/score/record/sound examples pass active/inactive/success/failure/
+   replay/callback order and captured gate/live success cases in both locks.
+   Next actual start40E060/1400 requires the six-owner text chain first:
+   pixel helpers44DC20/165 and44D8B0/872 ->GDI/texture44E660/631 and44E8E0/392
+   ->sprite adapter4606B0/172 ->centered formatter460800/225 ->complete start.
+   Reuse existing TextSurface/resources and actual Win32/D3DX/COM providers;
+   no null sprite or fake text service closes start. See
+   [session/distortion contracts](SESSION_DISTORTION.md), then reference-angle
    consumer40B5E0/136 and factory40A250. Keep concrete
    laser virtual/data/native-family execution as the separate R06 gate. Do not execute diagnostic factory/area anchor images.
    See [construction/factory contracts](LASER_CONSTRUCTION.md).

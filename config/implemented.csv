@@ -663,3 +663,5 @@ CleanupSessionActorRecordsInCircle
 MarkSessionActorRecordsInRectangle
 EmitSecondaryDrops
 RequestSecondaryActorsByScriptCleanup
+AddSessionRawScore
+EndSessionDistortion
