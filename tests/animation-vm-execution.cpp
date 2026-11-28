@@ -23,6 +23,8 @@
 #include "SessionObjectGeometry.hpp"
 #include "SecondaryItemFactory.hpp"
 #include "SoundEffectEnqueue.hpp"
+#include "SceneAnimationPreservingBinding.hpp"
+#include "LaserAnimationDescriptors.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <math.h>
@@ -48,6 +50,8 @@ StageDistortionGateView *g_StageDistortionGate;
 SessionRetainedPoolPrefixView *g_SessionRetainedPool;
 SoundManagerQueueView g_SoundManagerQueue;
 SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
+// Synthetic input rows; the canonical table's data owner remains open.
+LaserAnimationDescriptorView g_LaserAnimationDescriptors[2];
 
 // Only unexercised SDK math entrypoints are fixtures. Unexpected drawing fails
 // immediately; the interpreter and every owned provider use maintained source.
@@ -300,6 +304,67 @@ void RelatedFactoryRecursion()
     assert(created->flags2 == 0);
     assert(reinterpret_cast<SceneAnimationVmView *>(&parent)->drawNode.next ==
         &reinterpret_cast<SceneAnimationVmView *>(created)->drawNode);
+    free(g_RenderBatch); g_RenderBatch = NULL;
+}
+void PreservingScriptBindingAndLaserSelector()
+{
+    struct Owner
+    {
+        unsigned char unknown000[0x450];
+        short descriptor, variant;
+    } owner;
+    memset(&owner, 0, sizeof(owner)); owner.descriptor = 1; owner.variant = 16;
+    memset(g_LaserAnimationDescriptors, 0, sizeof(g_LaserAnimationDescriptors));
+    g_LaserAnimationDescriptors[0].sprites[0][0] = -1;
+    g_LaserAnimationDescriptors[1].sprites[16][2] = 8;
+    Program program;
+    Command &write = program.Add(6, 0, 1);
+    write.args[0].integer = 10000; write.args[1].integer = 98;
+    Command &bind = program.Add(3); bind.args[0].integer = 2;
+    program.Add(2);
+    unsigned char *scripts[2] = {reinterpret_cast<unsigned char *>(program.commands), NULL};
+    SceneAnimationFileView file; memset(&file, 0, sizeof(file));
+    file.data = &data; file.scripts = scripts; file.sprites = sprites; file.index = 0x12345;
+    memset(sprites, 0, sizeof(sprites));
+    sprites[8].width = 37; sprites[8].height = 29;
+    sprites[8].textureWidth = sprites[8].textureHeight = 128;
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54)); assert(g_RenderBatch);
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    for (int initialized = 0; initialized < 2; ++initialized)
+    {
+        Vm vm; Start(vm, program); vm.id = 0x123456; vm.layer = 9;
+        vm.position.x = 11; vm.position.y = 13; vm.offset.x = 17; vm.extraOffset.y = 19;
+        vm.scale.x = 2; vm.scale.y = 3; vm.extraIntegers[0] = 0x7654321;
+        vm.flags = 0x80800c01; vm.flags2 = 0x12345678;
+        vm.spriteSelector = SelectLaserLineSprite;
+        vm.unknown4b0 = reinterpret_cast<unsigned int>(&owner);
+        float customScale = 0.5f;
+        vm.time.flags = initialized ? 0x81 : 0x80; vm.time.scale = &customScale;
+        vm.time.current = 19; vm.time.previous = 18; vm.time.fraction = 19.25f;
+        BindSceneAnimationScriptPreservingVm(&file, reinterpret_cast<SceneAnimationVmView *>(&vm), 0);
+        assert(vm.id == 0x123456 && vm.layer == 9 && vm.scale.x == 2 && vm.scale.y == 3);
+        assert(vm.position.x == 11 && vm.position.y == 13 && vm.offset.x == 17 && vm.extraOffset.y == 19);
+        assert(vm.flags == 0x80800001 && vm.flags2 == 0x12345678);
+        assert(vm.scriptId == 0 && vm.fileId == 0x2345 && vm.file == &file && !vm.instruction);
+        assert(vm.integers[0] == 98 && vm.extraIntegers[0] == 0x7654321);
+        assert(vm.spriteSelector == SelectLaserLineSprite && vm.unknown4b0 == reinterpret_cast<unsigned int>(&owner));
+        assert(vm.spriteId == 8 && vm.width == 37 && vm.height == 29);
+        assert(vm.time.flags == 0x81 && vm.time.previous == -1 && vm.time.current == 0 && vm.time.fraction == 0);
+        assert(vm.time.scale == (initialized ? &customScale : &g_AnimationTimeScale));
+        owner.descriptor = 0; owner.variant = -32768;
+        assert(SelectLaserLineSprite(&vm, -7) == -7);
+        assert(SelectLaserLineSprite(&vm, 2) == 2);
+        owner.descriptor = 1; owner.variant = 16;
+    }
+    assert(registry->executedScripts == 2);
+    for (int busy = 0; busy < 2; ++busy)
+    {
+        Vm vm; memset(&vm, 0xa5, sizeof(vm)); file.busy = busy;
+        BindSceneAnimationScriptPreservingVm(&file, reinterpret_cast<SceneAnimationVmView *>(&vm), busy ? 0 : 1);
+        const unsigned char *bytes = reinterpret_cast<const unsigned char *>(&vm);
+        for (unsigned int i = 0; i < sizeof(vm); ++i) assert(bytes[i] == 0);
+        assert(registry->executedScripts == 2);
+    }
     free(g_RenderBatch); g_RenderBatch = NULL;
 }
 void GeometryAndTweenPhase()
@@ -889,6 +954,7 @@ int main()
     EntryAndClock(); ArithmeticAndReferences(); OrderedComparisons();
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
     ActorFactoryPublication();
+    PreservingScriptBindingAndLaserSelector();
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();
     SessionRecordCleanup();

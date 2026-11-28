@@ -148,6 +148,16 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    bitmask/return review remains needed; no fixture vtable or inherited default
    closes a concrete override. Other family constructors428560/73 and4285B0/62
    remain pending for the later428450 factory.
+   New initializer prerequisites now exact: preserving binder454EE0/185 (all4
+   linked fields) and newly inventoried sprite callback428AC0/59 (both DIR32+4).
+   Preserving binding does not Reset; capture one script pointer for start/PC.
+   Sprite callback uses signed words+450/+452 and actual17-by-3 mappings in each
+   D0h descriptor row; first negative mapping means identity. Canonical table
+   extent/data remains open. See [initializer contracts](LASER_LINE_INITIALIZATION.md)
+   before continuing the complete758-byte Slot04 owner and concrete dispatch.
+   Actual ANM/real-CRT preserving-bind/selector examples pass both timer states,
+   retained VM fields, script/sprite effects, identity fallback and full failure
+   clears. Synthetic descriptor rows do not supply the native data owner.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
 4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers

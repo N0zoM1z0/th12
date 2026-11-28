@@ -10,6 +10,30 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Exact preserving binding and newly discovered laser sprite selector
+
+Actual4287C0 first requires454EE0 preserving binding and selector428AC0. Both
+now have full exact source: linked-PE185 with all4 fields, and normal-COFF59
+with both descriptor DIR32+4 fields. Selector428AC0 was a label omitted by the
+old function inventory; actual line/infinite initializer address stores establish
+its genuine59-byte/16-instruction boundary and ECX VM/EDX sprite callback ABI.
+Focused ledgers add that owner, with origin indeterminate and no interior refs.
+
+The preserving binder retains the VM, captures one script pointer for both
+start/instruction, resets real timer state, executes and only then reloads renderer
+for its counter increment; null script/busy file clears all4B4 bytes. Separate
+assignments gave194 rather than185 due pointer-table reloads across VM writes;
+the native single capture is a natural chained assignment. This is distinct
+from reset-capable454D10. Selector uses signed descriptor/variant words+450/+452,
+negative first mapping means identity, otherwise a17-by-3 sprite mapping within
+the0D0h descriptor row. Flattening51 values yielded52 bytes/one field; the actual
+triple layout yields full59/two fields. Canonical descriptor table extent/content
+and complete4287C0 initialization/nominal dispatch remain open. Actual ANM/CRT
+examples pass preserved state, both timer branches, real selector/sprite binding,
+identity and complete null-script/busy-file clears using synthetic descriptor
+input rows; no canonical-data or concrete-family closure follows. See
+[full contracts](LASER_LINE_INITIALIZATION.md).
+
 ## Exact laser base/line construction and actual RTTI hierarchy
 
 Native Complete Object Locators, TypeDescriptors and hierarchy records now prove

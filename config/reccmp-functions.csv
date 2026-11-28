@@ -646,3 +646,5 @@ LaserDataInf::Slot44,0x00427E80,function
 LaserDataInf::Slot48,0x00427E90,function
 LaserDataInf::Slot4c,0x00427EA0,function
 LaserDataInf::Slot50,0x00427EB0,function
+SelectLaserLineSprite,0x00428AC0,function
+BindSceneAnimationScriptPreservingVm,0x00454EE0,function

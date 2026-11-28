@@ -43,6 +43,8 @@ def main() -> None:
         'src/SceneAnimationPool.cpp',
         'src/SceneAnimationVm.cpp',
         'src/SceneAnimationScriptBinding.cpp',
+        'src/SceneAnimationPreservingBinding.cpp',
+        'src/LaserLineSprite.cpp',
         'src/SceneAnimationPublishing.cpp',
         'src/SecondaryActorAnimation.cpp',
         'src/SecondaryInstructionUi.cpp',
