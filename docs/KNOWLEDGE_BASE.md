@@ -3544,3 +3544,19 @@ Reference-angle alignment/private ABI also needs its other incoming R06 owners
 No constructor-to-script or recursive controller runtime gate is claimed.
 Completed comparison/test/review families are removed; the pending private
 instruction hypothesis is retained for the next package.
+
+## Exact actor-to-state instruction adapter
+
+[The actual virtual adapter](ACTOR_GLOBALS.md), 4154C0/11, is now natural member
+forwarding source and cold full normal-COFF exact with its sole actual REL32 at
++7/current receipt/zero differences. It adjusts ECX by the checked 1040h state
+offset and tail-jumps to 4154D0. Full raw text and pointer scans find no exterior
+interior entry, and only actual vtable49FC50 references its entry. Origin remains
+indeterminate. State::ExecuteInstruction denotes the real, still missing 17,740-
+byte dispatcher; no substitute body, fake return or runtime closure is supplied.
+
+Next invert its actual bounded dispatch maps into opcodes and identify direct
+services, starting with missing argument bridges. The private hypothesis uses
+compact case IDs and has unnormalized-switch/ABI warnings, so raw instructions
+and map bounds remain authoritative. Selected adapter outputs are removed;
+the pending state-instructions hypothesis remains private.

@@ -16426,3 +16426,17 @@ linkages = [
   { offset = 1356, type = "DIR32", local = true, target = 0x0041A41B },
   { offset = 1360, type = "DIR32", local = true, target = 0x0041A427 },
 ]
+
+[units.secondary-actor-instruction-adapter]
+artifact_kind = "coff"
+source = "src/SecondaryActorInstructionAdapter.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp"]
+object = "build/match/SecondaryActorInstructionAdapter.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SecondaryActorInstructionAdapter"]
+symbol = "?ExecuteInstruction@SecondaryActorConstructionView@@UAEHXZ"
+target_address = 0x004154C0
+size = 11
+relocations = [
+  { offset = 7, type = "REL32", symbol = "?ExecuteInstruction@SecondaryActorConstructionState@@QAEHXZ", target = 0x004154D0 },
+]

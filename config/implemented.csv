@@ -578,3 +578,4 @@ SecondaryActorVelocityAngle
 SecondaryActorReferenceAngle
 SecondaryActorReadGlobalInt
 SecondaryActorReadGlobalFloat
+SecondaryActorInstructionAdapter

@@ -73,6 +73,8 @@ struct SecondaryConstructionSlot
 struct SecondaryActorConstructionState
 {
     SecondaryActorConstructionState();
+    // Native 4154D0 instruction owner; its full dispatcher is a separate task.
+    int ExecuteInstruction();
     SecondaryConstructionMotion snapshot, world, local, offset;
     float extentX, extentY, extentZ, unknown0dc;
     unsigned int animationIds[16];

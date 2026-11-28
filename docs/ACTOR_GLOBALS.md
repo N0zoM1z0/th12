@@ -199,3 +199,34 @@ scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-re
 
 The first two comparisons pass; the remaining three reject complete owner size.
 Completed selected producer/test/review families are removed after checkpointing.
+
+## Actual instruction adapter
+
+`SecondaryActorInstructionAdapter.cpp` now supplies the existing actor virtual
+slot zero at 4154C0. A natural member forwarder returns
+`state.ExecuteInstruction()`. The state member declaration denotes the actual
+4154D0 instruction entry; its full body remains a separate dependency.
+
+Cold normal-COFF comparison covers the complete 11-byte COMDAT, current receipt
+and sole REL32 at +7 bound to 4154D0, with zero differences. It naturally emits
+the checked actor-to-state ECX adjustment by 1040h followed by the real tail JMP.
+No register annotation, naked wrapper, replacement dispatcher or manufactured
+return value is introduced. Actual generic script execution checks the virtual
+result, so the reconstructed member interface retains its integer status.
+
+Full raw scanning of all 617,173 text bytes finds no exterior interior opcode
+candidate. Whole-file pointer scanning finds only the actual vtable slot at
+49FC50, pointing to the adapter entry. Existing reviewed boundary and
+indeterminate origin remain unchanged. This exact adapter supplies no partial
+exact credit to the 17,740-byte dispatcher or closure of constructor/script/runtime.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit secondary-actor-instruction-adapter
+scripts/repo-python scripts/compare-coff-function.py --unit secondary-actor-instruction-adapter
+```
+
+The selected object/receipt family is removed after checkpointing. Next recover
+the complete state dispatch map and direct service register from the actual
+4154D0 owner, supply its missing argument/service dependencies in order, then
+write and compare the full owner. Its private decompiler hypothesis contains
+unnormalized switch/ABI warnings; native map bounds and instructions govern.

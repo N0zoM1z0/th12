@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual instruction adapter](ACTOR_GLOBALS.md), 4154C0/11, is cold complete
+normal-COFF exact with its sole REL32/current receipt/zero differences. Natural
+member forwarding adjusts ECX by state offset1040h and tail-jumps to4154D0;
+the actual state member is declaration-only, with no substitute body. Full raw
+text/pointer review finds no exterior interior entry and only vtable49FC50 entry.
+**Next full4154D0/17740 dispatcher map and direct dependency register**, then
+missing argument/service owners before the complete dispatcher source. Private
+state-instructions.c has unnormalized-switch/ABI warnings: inspect native map
+bounds and operands. Do not copy its compact case numbers as actual opcodes.
+Selected adapter outputs/receipt are removed; the pending hypothesis is retained.
+
 [Geometry and both value-global overrides](ACTOR_GLOBALS.md) now have complete
 source. 41C4C0/52 XY distance and 41C530/32 velocity angle are cold full primary
 exact, each with its actual sole CRT field/current receipt/zero differences.
