@@ -544,3 +544,6 @@ AppendSecondaryEffectNode,0x004109F0,function
 InitializeSecondaryTrailEffect,0x004102B0,function
 UpdateSecondaryTrailEffect,0x004103F0,function
 SetSecondaryTrailPointPolar,0x004108E0,function
+DrawSecondaryTrailEffect,0x00410590,function
+ReleaseSecondaryTrailEffect,0x004105C0,function
+HandleSecondaryTrailEvent,0x004105D0,function

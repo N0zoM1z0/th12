@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual trail drawing/callbacks](SECONDARY_EFFECTS.md) now supplies410590/42
+through real world-state/polyline/flush. CRT pending-quads/cache/capacity/zero-count
+and SDK mutation cases pass without owned stubs. Cold complete42/all3 bindings
+retains8 polyline argument-setup differences, with nativeECX/EDX/stack versus
+candidateEDX/stack/EAX; no drawing exact credit. The actual4105C0/3 release and
+4105D0/3 event each pass cold complete normal-COFF, zero relocations and zero
+byte differences after boundary/origin review, and are accepted exact.
+**Next reconstruct40FBE0/324 general retained-effect creator and its canonical
+descriptor provider/remaining hook domains before44AF00 controller and state/
+creator/ending closure.** All type1 initializer/update/draw/callback bodies now
+have source. Completed families/receipts/raw callback reviews are removed.
+
+
 [Actual trail update and callback review](SECONDARY_EFFECTS.md) now supplies
 4103F0/407 and4108E0/30 polar source. The four known type1/5 callback gaps are
 explicit reviewed candidates with conservative origins and complete extents.

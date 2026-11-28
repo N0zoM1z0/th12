@@ -543,3 +543,6 @@ AppendSecondaryEffectNode
 InitializeSecondaryTrailEffect
 UpdateSecondaryTrailEffect
 SetSecondaryTrailPointPolar
+DrawSecondaryTrailEffect
+ReleaseSecondaryTrailEffect
+HandleSecondaryTrailEvent

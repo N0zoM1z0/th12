@@ -221,3 +221,60 @@ scripts/repo-python scripts/test-secondary-trail-effect.py
 Completed families and raw update/polar/initializer reviews are removed after
 checkpointing. Next source actual draw410590 through existing real world-state/
 polyline providers and the two actual3-byte callback owners, then general creator.
+
+
+## Actual drawing and the two native empty callbacks
+
+`SecondaryTrailDrawing.cpp` supplies410590/42 through actual world-state,
+polyline and flush owners. It captures renderer and generated-data pointer
+before applying world state, then reads the captured record's current count and
+colors after that call. The polyline owner independently captures the then-current
+global renderer. This distinction remains observable when SDK calls mutate the
+VM slot, old record or global renderer. The source does not clamp point count,
+skip zero, or substitute a drawing provider.
+
+Cold complete primary PE/MAP/PDB ownership is42 bytes with all3 decoded linked
+fields uniquely bound at native offsets+1/+14/+34. Full replay retains8 different
+bytes at+18/+20/+24/+25/+26/+27/+30/+32. These are polyline argument setup: native
+ECX points/EDX colors/stack count versus current private EDX points/stack colors/
+EAX count. The existing lower provider's declaration/context remains a frontier;
+no fake ABI or padding is added to the caller. There is no exact credit for this
+owner despite matching size and all field destinations.
+
+A separate real-CRT fixture links actual world-state, polyline and flush, with
+only the external D3D device interface prepared by the test. It passes real
+pending-quad submission before the line, blend/factor/filter/cache updates,
+read-only VM/trail storage, strict capacity equality, native zero-count unsigned
+-1 submission and SDK-time mutation of global renderer/generated-data/count/color.
+The mutation example verifies capture/reload order through both actual owners;
+no owned Flush or world-state stub is used. This does not prove a real D3D/game
+runtime or complete reconstructed scheduling.
+
+The actual4105C0 and4105D0 owners each consist solely of `xor eax,eax; ret`.
+`SecondaryTrailCallbacks.cpp` reconstructs those separate return-zero release and
+event bodies. They are original descriptor type1/5 entries established by pointer
+and boundary review, not fixture replacements for missing behavior. The generated
+allocation is independently freed by actual VM removal. Their native inputs are
+unused; the source keeps the observed release/event roles, without claiming the
+original nominal C++ declarations.
+
+Each selected normal-COFF unit has one complete3-byte COMDAT, a current cold
+source/tool/target receipt, zero relocations and zero differences across every
+byte. Both enter the exact ledger after the existing boundary/origin review.
+Their source-semantic nonaccess/read-only/null-input checks pass in the actual
+CRT drawing fixture. Exact credit is confined to those two3-byte bodies; it does
+not extend to initializer/update/draw, the descriptor table, creator or product.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit release-secondary-trail-effect --unit handle-secondary-trail-event --unit draw-secondary-trail-effect
+scripts/repo-python scripts/compare-coff-function.py --unit release-secondary-trail-effect
+scripts/repo-python scripts/compare-coff-function.py --unit handle-secondary-trail-event
+scripts/repo-python scripts/compare-linked-function.py --unit draw-secondary-trail-effect
+scripts/repo-python scripts/test-secondary-trail-drawing.py
+```
+
+The two COFF comparisons are exact; drawing remains an8-byte mismatch. Completed
+families/receipts and raw drawing/callback reviews are removed after checkpointing.
+The actual type1 initializer/update/draw/release/event bodies are now supplied.
+Next reconstruct the general324-byte creator, its canonical descriptor provider
+and remaining initializer/hook domains before closing controller/state recursion.

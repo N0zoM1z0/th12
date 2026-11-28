@@ -15249,3 +15249,47 @@ symbol = "?Set@SecondaryTrailPoint@@QAEXMM@Z"
 target_address = 0x4108e0
 size = 30
 linkages = []
+
+
+[units.release-secondary-trail-effect]
+artifact_kind = "coff"
+source = "src/SecondaryTrailCallbacks.cpp"
+inputs = ["src/SecondaryTrailCallbacks.hpp"]
+object = "build/match/SecondaryTrailCallbacks.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["ReleaseSecondaryTrailEffect"]
+symbol = "?ReleaseSecondaryTrailEffect@@YIHPAUSceneAnimationVmView@@@Z"
+target_address = 0x4105c0
+size = 3
+relocations = []
+
+[units.handle-secondary-trail-event]
+artifact_kind = "coff"
+source = "src/SecondaryTrailCallbacks.cpp"
+inputs = ["src/SecondaryTrailCallbacks.hpp"]
+object = "build/match/SecondaryTrailCallbacks.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["HandleSecondaryTrailEvent"]
+symbol = "?HandleSecondaryTrailEvent@@YIHPAUAnimationEventVmView@@H@Z"
+target_address = 0x4105d0
+size = 3
+relocations = []
+
+[units.draw-secondary-trail-effect]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryTrailDrawing.cpp"
+inputs = ["src/SecondaryTrailCallbacks.hpp"]
+support_sources = ["src/SceneAnimationWorldState.cpp", "src/ScenePrimitivePolyline.cpp", "src/RenderBatch.cpp", "probes/secondary-trail-drawing-context.cpp"]
+output_dir = "build/match-linked/SecondaryTrailDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryTrailDrawingProbe@28"
+functions = ["DrawSecondaryTrailEffect"]
+symbol = "?DrawSecondaryTrailEffect@@YIHPAUSceneAnimationVmView@@@Z"
+target_address = 0x410590
+size = 42
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc },
+  { offset = 14, type = "REL32", symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@Z", target = 0x459a60 },
+  { offset = 34, type = "REL32", symbol = "?DrawScenePolyline@@YGHPBUScenePrimitivePoint@@PBIH@Z", target = 0x45d5d0 },
+]

@@ -3119,3 +3119,21 @@ polar leaf32/native30 has zero fields; native FSINCOS/ECX spill remains open.
 Affected initializer cold replay retains310/all9 fields and22 differences. No
 exact acceptance or original-runtime claim is added; completed families are
 removed. Actual drawing and the two actual3-byte callback owners are next.
+
+
+## Trail drawing captures old data before world state, then reloads count/colors
+
+[The actual42-byte draw owner](SECONDARY_EFFECTS.md) now joins real world-state,
+polyline and flush. Its real-CRT SDK-mutation example retains the captured old
+record while observing its changed count/colors and the new global renderer in
+polyline. Pending quad flush, caches, strict capacity, native zero-count underflow
+and retained VM/data checks pass without owned provider replacements.
+
+Cold complete42-byte primary/all3 fields retains8 argument-setup differences:
+native pointsECX/colorsEDX/stack count versus candidate pointsEDX/stack colors/
+countEAX. It remains nonexact. The separately reviewed actual3-byte release and
+event entries now each pass cold normal-COFF full COMDAT, zero relocations and
+zero differences and enter the exact ledger. They are real descriptor callbacks;
+actual VM removal owns allocation release. No larger callback/creator/runtime
+closure follows. The concrete type1 body graph is sourced; general creator,
+canonical descriptor provider and remaining callback domains are next.
