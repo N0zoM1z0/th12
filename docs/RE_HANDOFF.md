@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Ribbon math prerequisites](SECONDARY_EFFECTS.md) now supply42E770/101,
+46A520/101 and46A4A0/30 as independent cold complete linked-PE exact owners:
+primary PE/MAP/PDB ownership, current receipts, exhaustive3/3/0 fields and zero
+byte differences after focused review. Actual-CRT endpoint/one-turn/precision/
+signed-zero/unordered/canary checks pass final sources. Ordinary sin/cos34-byte
+candidate was rejected; retained XY source uses the native paired x87 primitive.
+Completed selected comparison/test families and receipts are removed.
+**Next469750/1511 type3 ribbon initialization, then469D40/1236 actual update,
+46A300/368 emission and real3/4 hooks.** The initializer has24 vertices of28 bytes
+(2A0h),12 XYZ history points, startY464, phase numerator128, area radius20/scalar-3.
+Preserve early publication/input clearing/area guard. Original descriptor provider,
+controller/state/creator cycle, native product and original runtime remain open.
+
+
 [Type4 emitter initialization](SECONDARY_EFFECTS.md) now supplies46A250/170 as
 cold complete linked-PE exact: primary PE/MAP/PDB ownership, current receipt,
 all5 fields and zero differences after boundary/origin review. Actual-CRT48-byte

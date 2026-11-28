@@ -650,3 +650,55 @@ The selected initializer comparison is exact. Completed initializer/fixture
 families and receipts are removed after checkpointing. Pending type3/4 hypotheses
 remain private; next supply their angle/XY leaves, then ribbon initialization/
 update and actual emitter update/hooks before the original descriptor provider.
+
+## Type 3 angle and XY prerequisites are exact
+
+The separate physical owners42E770/101 and46A520/101 now have natural C++
+source as `SecondaryRibbonSegmentAngleDifference` and
+`SecondaryRibbonReflectionAngleDifference`. Each applies at most one turn
+correction, comparing against double(float pi) and preserving the subtraction
+tree and float return. Their shared bytes with465280 did not grant acceptance:
+each independent cold producer passes complete primary PE/MAP/PDB ownership,
+current receipt, all3 canonical linked fields and zero differences. Fixed local
+branches and RET8 remain part of those comparisons.
+
+The actual46A4A0/30 pair owner is also cold complete exact, with no linked fields.
+The first ordinary `sin/cos` candidate was34 bytes: ESI destination and separate
+`__CIcos`/`__CIsin` calls at+5/+20, fully decoded over its complete owned extent.
+It was rejected. The retained source uses the explicit paired x87 primitive
+already used by the independent generated-animation pair owners. FSINCOS,
+unrounded multiplication and final float stores preserve the observed operation;
+the compiler supplies the native ECX spill, stack inputs and RET8. No copied
+target bytes, padding or fabricated ABI was introduced. Final cold replay covers
+all30 bytes with zero differences, and the final source was executed by the CRT
+fixture after this change.
+
+Fresh target-attested read-only review confirms34/11/34 instructions, complete
+101/30/101-byte boundaries, terminal returns, following INT3 padding and no
+external interior references.42E770 is also called from438E80; the source role
+name does not imply exclusive ribbon ownership.46A520 and46A4A0 have direct
+callers in469D40. Existing reviewed classifications stay intact, including
+indeterminate original authorship and nominal classes.
+
+The actual-CRT math fixture passes both angle owners at equality/adjacent-float
+pi boundaries, positive/negative corrections, large one-turn-only results,
+signed zero, NaN and infinities. The actual pair passes cardinal/negative radius,
+multiply-before-rounding, signed-zero, NaN and surrounding canary checks. These
+are bounded source checks, not original-game runtime equivalence.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit secondary-ribbon-segment-angle-difference --unit secondary-ribbon-reflection-angle-difference --unit secondary-ribbon-polar
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-ribbon-segment-angle-difference
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-ribbon-reflection-angle-difference
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-ribbon-polar
+scripts/repo-python scripts/test-secondary-ribbon-math.py
+```
+
+All three selected comparisons are exact. Completed generated families and
+receipts are removed after checkpointing. Next reconstruct469750/1511 ribbon
+initialization, then469D40/1236 update and46A300/368 emission through the actual
+providers. The initializer's vertex stride is28 bytes:24 vertices occupy2A0h;
+its12-point XYZ history follows. Read-only constants confirm startY464,
+phase numerator128 and circular-area radius20/scalar-3. Preserve the actual
+input-publication/clearing order, area guard and forward history fill. Original
+descriptor data, controller/state/creator cycle, product and runtime remain open.

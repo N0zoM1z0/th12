@@ -555,3 +555,6 @@ ReleaseSecondaryPulseEffect
 HandleSecondaryPulseEvent
 UpdateSecondaryPulseEffect
 InitializeSecondaryRibbonEmitter
+SecondaryRibbonSegmentAngleDifference
+SecondaryRibbonReflectionAngleDifference
+SecondaryRibbonPair::SetPolar

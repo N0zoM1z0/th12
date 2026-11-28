@@ -15478,3 +15478,54 @@ linkages = [
   { offset = 54, type = "DIR32", symbol = "__real@c1900000", target = 0x4a4044 },
   { offset = 107, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
 ]
+
+[units.secondary-ribbon-segment-angle-difference]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRibbonSegmentAngle.cpp"
+inputs = ["src/SecondaryRibbonMath.hpp"]
+support_sources = ["probes/secondary-ribbon-segment-angle-context.cpp"]
+output_dir = "build/match-linked/SecondaryRibbonSegmentAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRibbonSegmentAngleProbe@8"
+functions = ["SecondaryRibbonSegmentAngleDifference"]
+symbol = "?SecondaryRibbonSegmentAngleDifference@@YGMMM@Z"
+target_address = 0x0042E770
+size = 101
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+  { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+]
+
+[units.secondary-ribbon-reflection-angle-difference]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRibbonReflectionAngle.cpp"
+inputs = ["src/SecondaryRibbonMath.hpp"]
+support_sources = ["probes/secondary-ribbon-reflection-angle-context.cpp"]
+output_dir = "build/match-linked/SecondaryRibbonReflectionAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRibbonReflectionAngleProbe@8"
+functions = ["SecondaryRibbonReflectionAngleDifference"]
+symbol = "?SecondaryRibbonReflectionAngleDifference@@YGMMM@Z"
+target_address = 0x0046A520
+size = 101
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 35, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+  { offset = 69, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+]
+
+[units.secondary-ribbon-polar]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRibbonPolar.cpp"
+inputs = ["src/SecondaryRibbonMath.hpp"]
+support_sources = ["probes/secondary-ribbon-polar-context.cpp"]
+output_dir = "build/match-linked/SecondaryRibbonPolar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRibbonPolarProbe@12"
+functions = ["SecondaryRibbonPair::SetPolar"]
+symbol = "?SetPolar@SecondaryRibbonPair@@QAEXMM@Z"
+target_address = 0x0046A4A0
+size = 30
+linkages = [
+]

@@ -3249,3 +3249,23 @@ offset0; preserve that observed behavior and reloads across real calls.
 The data supplier/controller gate follows those actual3/4 families. Current170-
 byte exact and hypothesis review do not close them or original runtime. Completed
 initializer/fixture families are removed; pending ribbon/emitter review is private.
+
+
+## Ribbon angle and XY prerequisite closure
+
+[The three real leaf owners](SECONDARY_EFFECTS.md) now pass independent cold
+complete primary PE/MAP/PDB comparisons:42E770/101 and46A520/101 each bind all3
+constants;46A4A0/30 has no linked fields. All replay with zero differences after
+fresh target-attested boundary review. Origins remain indeterminate. The angles
+retain once-only correction and exact float-pi subtraction trees. The XY source
+uses the native paired x87 primitive, as already established for independent
+generated-animation owners; ordinary sin/cos was rejected at34 bytes with two
+CRT calls and ESI destination. No padding, bytes or fake ABI hides that failure.
+Final actual-CRT endpoints/adjacent floats, one-turn, signed-zero, NaN/infinity,
+negative-radius, multiplication precision and pair-canary checks pass.
+
+The next actual owner is469750/1511 initialization, before469D40/1236 update and
+46A300/368 emission. Its24 vertices have28-byte stride and occupy2A0h; history
+has12 XYZ points. Read-only constants confirm464 startY,128 phase numerator,
+20 area radius and-3 scalar. Original table/bootstrap/product/runtime stay open.
+Completed selected comparison/test families are removed; source/recipes remain.
