@@ -134,11 +134,20 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    278-byte owners). First prerequisite supplied/exact: 42E820/93 rectangle
    predicate, all four constant DIR32, separate from byte-identical40D560.
    Actual node-area calls pass radius32; ordered edges/NaNs pass real-CRT examples.
-   Next reconstruct base427EC0/123 ->line constructor428520/62 used for actual
-   area splitting, then complete all three area providers ->4286F0/95. Reuse real
-   4027E0 VM constructors and actual item/ANM providers; no fixture vtable/default
-   or fake split-object constructor closes that dependency. Full native sample
-   endpoint/bitmask/return review is still needed for the area providers.
+   Completed exact: base427EC0/123 and line constructor428520/62 used for actual
+   splitting; full primary PE/MAP/PDB owners, all3/5 fields, actual ESI/EAX input
+   contexts and bound normal107-byte ECX VM constructor replay exactly. All21
+   actual base virtual bodies also match complete normal-COFF; their compiler
+   table order matches the native21 entries. [Native RTTI](LASER_CONSTRUCTION.md)
+   proves LaserLineInf/LaserInfiniteInf/LaserCurveInf directly derive LaserDataInf.
+   Base actual-CRT poisoned-storage/timer/unlink examples pass; concrete family
+   dispatch remains open. Next supply actual line initializer4287C0/758 and
+   integrate nominal overrides with the already-supplied physical transition
+   owner before the real area split path. Then complete all three area providers
+   ->4286F0/95, using actual item/ANM providers. Full native sample endpoint/
+   bitmask/return review remains needed; no fixture vtable or inherited default
+   closes a concrete override. Other family constructors428560/73 and4285B0/62
+   remain pending for the later428450 factory.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
 4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers
@@ -182,6 +191,9 @@ list executes all three real transition bodies and skips state1; separate source
 examples check protection, sample counts, clipping and actual item-ring effects.
 Both actual list services additionally pass empty/state1/protected lists, reset
 of transitioned objects, timer scale/flag preservation and real item/effect counts.
+The separate actual-base driver passes poisoned full454h storage/guards, cleared
+vtable, canonical timer fields and genuine middle/tail unlink behavior. It links
+all actual base methods and never supplies a concrete-family vtable replacement.
 Native family construction, original/reconstructed equivalence and full
 actor-cycle execution remain open. Earlier animation-factory and
 argument fixture findings remain in the topic documents; no whole-game runtime

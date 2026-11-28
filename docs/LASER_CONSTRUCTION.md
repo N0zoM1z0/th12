@@ -1,0 +1,151 @@
+# Laser construction before session area services
+
+This package reconstructs the real base and line constructors needed by the
+actual slot+1C area providers. Concrete virtual dispatch and native-product
+closure remain separate from constructor codegen and real-CRT base examples.
+
+## Native class and vtable evidence
+
+The original PE's Complete Object Locators, TypeDescriptors and class hierarchy
+descriptors bind these four names and direct inheritance relations. They do not
+establish source authorship, original member names or production TU partition.
+
+| Vtable | Complete Object Locator | TypeDescriptor | Native class | Direct base |
+| --- | --- | --- | --- | --- |
+| 4A05FC | 4AA5A4 | 4B3168 | LaserDataInf | none |
+| 4A0654 | 4AA558 | 4B314C | LaserLineInf | LaserDataInf |
+| 4A06AC | 4AA50C | 4B3130 | LaserCurveInf | LaserDataInf |
+| 4A0704 | 4AA4C0 | 4B3110 | LaserInfiniteInf | LaserDataInf |
+
+All four tables contain 21 entries through slot+50. The adjacent pointer belongs
+to the next RTTI/table family, not an additional virtual function. The area slots
+remain +1C: 42A1F0/1537,42B750/1594,42DF00/1240 for line/infinite/curve. Whole-object
+transition is +14, and the adjacent 278-byte geometric services are +24.
+
+The genuine base table is now supplied by natural C++ virtual declarations and
+`LaserDataDefaults.cpp`. Every compiler-emitted table entry was checked against
+the native order, without filling unimplemented concrete slots with defaults.
+
+| Slot | Native entry | Bytes | Actual base behavior |
+| --- | --- | ---: | --- |
+| 00 | 427D60 | 1 | empty void body |
+| 04 | 427D70 | 5 | zero result, RET4 |
+| 08 | 427D80 | 3 | zero result, RET |
+| 0C | 427D90 | 3 | zero result, RET |
+| 10 | 427DA0 | 25 | unlink this node; zero result |
+| 14 | 427DF0 | 5 | zero result, RET8 |
+| 18 | 427DD0 | 5 | zero result, RET16 |
+| 1C | 427DC0 | 5 | zero result, RET16 |
+| 20 | 427DE0 | 5 | zero result, RET16 |
+| 24 | 427E00 | 5 | zero result, RET8 |
+| 28 | 427E10 | 3 | zero result, RET |
+| 2C | 427E20 | 3 | zero result, RET |
+| 30 | 427E30 | 3 | zero result, RET |
+| 34 | 427E40 | 3 | zero result, RET |
+| 38 | 427E50 | 3 | zero result, RET |
+| 3C | 427E60 | 3 | zero result, RET |
+| 40 | 427E70 | 3 | zero result, RET |
+| 44 | 427E80 | 3 | zero result, RET |
+| 48 | 427E90 | 3 | zero result, RET |
+| 4C | 427EA0 | 3 | zero result, RET |
+| 50 | 427EB0 | 3 | zero result, RET |
+
+All 21 complete normal-COFF owners match cold with zero relocations and no byte
+differences after boundary/origin/vtable-reference and raw interior-reference
+review. These genuine native empty/zero bodies are not replacements for any
+concrete override. Slot names and unused argument types remain physical views;
+opaque incoming words do not prove original logical parameter types.
+
+Unlink writes `previous->next = next`, then reloads next and, if nonnull, writes
+`next->previous = previous`. It returns zero without clearing its own links,
+changing state, freeing the object, or maintaining an external count. There is
+no invented null-previous guard. All these base entries have actual vtable uses;
+some are inherited by the concrete families, so they cannot simply be omitted
+from the source data owner.
+
+## Base construction and storage
+
+`LaserDataInf` has the full 454h base extent. It contains previous/next+4/+8,
+transition state+C, three real 14h timers+14/+28/+3C, position+50, angle+68,
+18 physical 34h records starting+70, and a final timer+438/protection+44C.
+Each 34h record exposes the observed timer+14 and otherwise opaque storage;
+the original nominal interpolation type is not established by a stride.
+
+Native construction installs its real vtable before member initialization,
+clears timer initialization bits at+24/+38/+4C, at+94+n*34h for n=0..17 and at
++448, then clears all 454h bytes. **That memset clears the vtable word too.**
+The first timer then resets to frame-1, with current/fraction zero, flags1 and
+the canonical time-scale pointer. Other base bytes stay zero. Natural C++
+member construction and the real `SceneVmTimer::SetFrame` supply this ordering;
+there is no explicit manufactured self return or private register declaration.
+
+The 427EC0 native owner is123 bytes; its ordinary ECX-ABI COFF candidate was126.
+The selected actual-constructor LTCG context recovers the genuine ESI receiver,
+full123-byte primary PE/MAP/PDB extent, base-vtable DIR32, memset REL32 and
+time-scale DIR32 with zero differences. Source presence, exact codegen and product closure remain
+independent, and the original per-TU flags remain a reconstruction hypothesis.
+
+## Line construction and remaining concrete ownership
+
+Native 428520/62 receives the allocation in EAX, calls the real base, installs
+the line vtable, clears the 1E8h extension+454 and invokes the real 107-byte VM
+constructor 4027E0 at+63C and+AF0. The final complete allocation size is FA4.
+The observed extension clear is represented by a member-storage constructor
+before the two real VM members. Expanding that clear avoids inventing a native
+address for a source-only helper. It does not establish original member types.
+
+The initial source context emitted a 51-byte owner with the extension constructor
+outlined; explicit expansion produced a full 62-byte owner with five uniquely
+bound fields and six register differences. Its diagnostic private VM receiver
+differed from the actual normal-COFF VM constructor ABI. Keeping that VM as real
+normal-COFF support binds ECX and replays its entire 107-byte body/sole relocation
+exactly. With `/EHsc`, the line constructor then retained a 121-byte unwind owner.
+The selected line profile omits `/EHsc`, preserving the observed absence of that
+frame. A genuine `new LaserLineInf` caller supplies the allocation in EAX,
+matching the actual factory/area allocation form. It replaces the earlier
+placement-only diagnostic input; no dummy argument/register declaration is used.
+
+The final complete cold 62-byte primary PE/MAP/PDB owner, all five decoded fields
+and every byte match exactly. The required base callee in this same selected
+context independently replays its complete 123 bytes and all three fields with
+the actual ESI receiver. Entry/RET, adjacency, native callers and full raw
+interior-reference scans cover both constructors and all base entries; no
+interior reference candidate was found. Origins remain indeterminate. Exact
+constructor codegen does not prove original compiler flags, nominal member types,
+concrete dispatch or whole-product closure.
+
+The line table declares all 12 native concrete overrides, including the already
+supplied physical transition owner. These nominal overrides are not supplied
+by inherited base defaults. Integration with the real initializer4287C0, area
+providers, cleanup and other concrete bodies remains open. A diagnostic address
+anchor image with unresolved concrete entries is never executed as a game or
+used as a fixture table for runtime assertions.
+
+## Bounded source examples and next order
+
+`test-laser-data-construction.py` links the actual base constructor and all real
+base virtual definitions with the pinned VC9 real CRT. It checks a poisoned
+454h allocation and guards, the cleared vtable word, every byte outside the
+initialized timer, actual scale/flags/frame fields, and middle/tail unlink
+semantics while preserving this node's own links/state. It introduces no owned
+provider or vtable replacement. These are source examples, not native/rebuilt
+runtime equivalence or concrete family construction.
+
+Continue through actual line construction/initialization and area splitting,
+then the three complete slot+1C providers and4286F0's list caller. The two other
+family constructors428560/73 and4285B0/62 are direct LaserDataInf children, not
+line-derived classes. Their separate extension sizes/VM locations and uninitialized
+tail words must be preserved when closing the actual428450 factory later.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit construct-laser-data --unit construct-laser-line --unit laser-base-unlink
+scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-data
+scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-line
+scripts/repo-python scripts/compare-coff-function.py --unit laser-base-unlink
+scripts/repo-python scripts/test-laser-data-construction.py
+```
+
+The remaining base virtual units use the explicit `laser-base-slotXX`,
+`laser-base-transition` and `laser-base-applyarea` selectors in the manifest;
+their single producer context is shared by the genuine defaults TU. Do not
+replay unrelated historical header cohorts or restore deleted caches by hand.

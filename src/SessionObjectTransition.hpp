@@ -8,8 +8,8 @@ struct SessionTransitionNodeView
     unsigned char unknown00c[8];
 };
 
-// Observed common physical fields of the three session-object families. The
-// original nominal hierarchy and the remaining constructor fields are unproved.
+// Observed common physical fields of the three session-object families. Native
+// RTTI now binds the LaserDataInf hierarchy; unreviewed fields stay opaque.
 struct SessionObjectTransitionView : SessionOwnedNodeView
 {
     int transitionState;

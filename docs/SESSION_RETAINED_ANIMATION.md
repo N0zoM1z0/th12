@@ -127,8 +127,9 @@ All three have the actual receiver in ECX, two integer stack inputs and RET8.
 The inputs request item emission and respect for the nonzero protection word
 at+44C. If both protection conditions hold, the functions return zero without
 changing state or emitting anything. Otherwise they finish by writing state 1.
-The physical prefix exposes only observed fields; original nominal family names
-and constructor ownership are still unknown.
+The physical prefix exposes only observed fields. Native RTTI now establishes
+the LaserDataInf/LaserLineInf/LaserInfiniteInf/LaserCurveInf hierarchy;
+unreviewed member names, source ownership and production TUs remain unknown.
 
 The two line owners compute a pair with angle+68 and magnitude 8 through the
 actual 42E880 primitive. They start at position+50 plus that pair and sample every
@@ -211,9 +212,12 @@ adjacent 278-byte owners 42AA60/42C080/42E5B0; they are different slots.
 sums their EAX results. Its complete source and runtime gate remain open.
 
 These providers perform area-selected removal/splitting rather than the simple
-whole-object slot+14 transition. Two line owners call the unsupplied real
-428520/62 constructor, which first calls base 427EC0/123, then constructs two
-real VMs. The node owner calls the distinct rectangle predicate 42E820/93.
+whole-object slot+14 transition. Two line owners call real428520/62, which first
+calls base427EC0/123, then constructs two real VMs. Both constructors now have
+complete exact source, along with the actual21-entry base table's real methods;
+see [laser construction](LASER_CONSTRUCTION.md). Native RTTI proves all three
+families directly derive from LaserDataInf. The node owner calls the distinct
+rectangle predicate42E820/93.
 Follow those prerequisites before implementing the three area providers and
 their list caller; do not link fixture constructors, empty vtables or defaults.
 Decompiler return/signature/float-local suggestions remain hypotheses; review
@@ -227,8 +231,11 @@ with the canonical time scale and returns self. Do not infer a nominal tween
 type merely from the 34h stride. Derived428520 receives self in EAX, invokes
 that real base, clears its1E8h extension+454, installs vtable4A0654 and constructs
 two actual4B4h VMs at+63C/+AF0, ending at allocation sizeFA4. Preserve that order
-and full object extent; explicit private-register declarations or fake padding
-must not replace the natural constructor/production-context obligation.
+and full object extent. The selected actual-allocation context and real normal
+VM boundary now replay both complete constructors exactly, without explicit
+private-register declarations or fake padding. Actual4287C0 line initialization
+and the remaining concrete vtable entries still need integration before the
+full area split path can run; no inherited default closes that gate.
 
 `SessionObjectGeometry.cpp` now supplies the complete 42E820 predicate as
 `IsSessionObjectPositionOutside`. Cold normal-COFF complete 93-byte comparison

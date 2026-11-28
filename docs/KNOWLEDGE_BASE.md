@@ -10,12 +10,42 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Exact laser base/line construction and actual RTTI hierarchy
+
+Native Complete Object Locators, TypeDescriptors and hierarchy records now prove
+LaserDataInf and its direct LaserLineInf/LaserInfiniteInf/LaserCurveInf children.
+Vtables4A05FC/4A0654/4A0704/4A06AC contain21 entries through+50. Original member
+types, authorship and production TUs remain separate unknowns. The compiler's
+genuine base table binds all21 actual base methods in native order; these actual
+empty/zero/unlink entries all replay cold normal-COFF fully, with zero relocations.
+They are never used as substitutes for a missing concrete override.
+
+Base427EC0/123 is complete linked-PE exact with all3 fields and actual ESI this.
+Implicit timer construction precedes memset454h, which clears the vtable too;
+only timer+14 resets to frame-1/canonical scale/flags1. Line428520/62 is complete
+linked-PE exact with all5 fields and actual EAX allocation input. Its member
+extension clears1E8h before two actual VMs+63C/+AF0, giving the fullFA4 allocation.
+The required base123/all3 and normal ECX VM107/all1 relocation are independently
+exact in this selected line context. Entry/boundary/origin/raw-interior review
+found no interior candidate; origins remain indeterminate.
+
+Retained failed contexts: ordinary base126; outlined line extension51; expanded
+line62 with six private-register differences; normal VM plus /EHsc produced
+line121 with unwind handling. An actual new-expression caller, normal VM support
+and the selected line profile without /EHsc recover the observed boundaries.
+No fake register declarations or manufactured self returns are used. Actual-base
+CRT examples pass poisoned full storage/guards, cleared vtable, timer state and
+middle/tail unlink, preserving this node's links/state. Concrete family dispatch
+and original/reconstructed equivalence remain open. Next supply real4287C0 line
+initialization, nominal override integration and area providers before4286F0.
+See [full constructor contracts and recipes](LASER_CONSTRUCTION.md).
+
 ## Session area-provider prerequisites and duplicate geometry owner
 
 Raw vtable slots bind 4A0654/4A0704/4A06AC+1C to actual
 42A1F0/1537,42B750/1594,42DF00/1240. Adjacent278-byte functions are different
 slots. The first two actual area services split through real constructor428520/62
-and base427EC0/123; the node service uses42E820/93. This is the dependency order
+and base427EC0/123 (both now exact); the node service uses42E820/93. This is the dependency order
 before the actual dispatcher list caller4286F0/95, which sums slot+1C results.
 
 `SessionObjectGeometry.cpp` now supplies that distinct42E820 owner. Complete
