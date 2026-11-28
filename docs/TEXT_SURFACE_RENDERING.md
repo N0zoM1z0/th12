@@ -2,7 +2,7 @@
 
 These complete owners consume the [pixel helpers](TEXT_SURFACE_PIXELS.md),
 existing TextSurface/resources and real Win32/D3DX/COM interfaces. Their sole
-native consumer is sprite adapter4606B0/172; centered formatter460800/225 and
+native consumer is sprite adapter4606B0/172; right-aligned formatter460800/225 and
 start40E060/1400 follow it. No fabricated text service closes those consumers.
 
 | Native owner | Logical source | Private native inputs |

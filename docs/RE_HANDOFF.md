@@ -231,8 +231,14 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    width clamp, real pixels, saved font/metadata and teardown. Synthetic font/
    format data does not close canonical ownership or original runtime. See
    [GDI rendering contracts](TEXT_SURFACE_RENDERING.md).
-   Next sprite adapter4606B0/172 ->centered formatter460800/225
-   ->complete start40E060/1400. Formatter argument3 is font choice, not Y.
+   Completed sprite adapter4606B0/172: cold primary170/native172, all6 fields,
+   full152 differing/missing positions including2 missing bytes. Native frame/
+   incoming registers and lower outlined ABI remain frontiers. Actual GDI/D3D/
+   CRT adapter examples pass early heights1/8, default0/negative, height9,
+   fractional/negative RECT conversion and both paths. See [sprite text](SPRITE_TEXT.md).
+   Next right-aligned formatter460800/225 ->complete start40E060/1400.
+   The earlier centered label was wrong;4608F0 is the separate centered service.
+   Formatter argument3 is font choice, not Y.
    Reuse existing TextSurface/resources and actual Win32/D3DX/COM providers;
    no null sprite or fake text service closes start. See
    [session/distortion contracts](SESSION_DISTORTION.md), then reference-angle

@@ -1,4 +1,5 @@
 #include "TextSurfaceRendering.hpp"
+#include "SpriteText.hpp"
 #include "AnimationTexture.hpp"
 #include "MainRuntime.hpp"
 #include <assert.h>
@@ -46,6 +47,10 @@ extern "C" HRESULT WINAPI D3DXLoadSurfaceFromMemory(IDirect3DSurface9 *destinati
 
 int main()
 {
+    // Native heights1..8 return before touching sprite/texture/text inputs.
+    RenderSpriteText(1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0);
+    RenderSpriteText(8, NULL, 0, NULL, NULL, 0, 0, 0, 1, 0);
+    assert(!uploads);
     HMODULE module = LoadLibraryA("d3d9.dll"); assert(module);
     typedef IDirect3D9 *(WINAPI *CreateD3D)(UINT);
     CreateD3D create = reinterpret_cast<CreateD3D>(GetProcAddress(module, "Direct3DCreate9")); assert(create);
@@ -67,7 +72,7 @@ int main()
     InitializeTextResources();
     assert(g_TextSurface.dc && g_TextSurface.pixels && g_TextSurface.width == 1024 && g_TextSurface.height == 64);
     assert(g_LargeGothicFont && g_LargeMinchoFont && g_SmallGothicFont && g_SmallMinchoFont);
-    for (int scenario = 0; scenario < 7; ++scenario)
+    for (int scenario = 0; scenario < 10; ++scenario)
     {
         D3DLOCKED_RECT locked;
         assert(SUCCEEDED(texture->LockRect(0, &locked, NULL, 0)));
@@ -82,7 +87,20 @@ int main()
         RECT destination = {10, 5, 106, 25};
         if (scenario == 6) { destination.left = destination.top = 0; destination.right = 600; destination.bottom = 18; }
         int height = scenario == 0 ? 12 : scenario == 6 ? 20 : 17;
-        if (scenario == 4 || scenario == 5)
+        if (scenario >= 7)
+        {
+            if (scenario == 8)
+            { destination.left = destination.top = 0; destination.right = 96; destination.bottom = 20; }
+            AnimationSpriteView sprite; memset(&sprite, 0, sizeof(sprite));
+            sprite.left = scenario == 8 ? -0.875f : destination.left + 0.875f;
+            sprite.top = scenario == 8 ? -0.25f : destination.top + 0.25f;
+            sprite.right = destination.right + 0.125f; sprite.bottom = destination.bottom + 0.75f;
+            int requestedHeight = scenario == 7 ? 0 : scenario == 8 ? -9 : 9;
+            RenderSpriteText(requestedHeight, "ABCD", scenario == 8 ? 1 : 2,
+                texture, &sprite, 4, RGB(255, 255, 255), RGB(32, 32, 32),
+                scenario == 8 ? -7 : 0, scenario == 7 ? 10 : 0);
+        }
+        else if (scenario == 4 || scenario == 5)
             RenderSolidTextSurface(scenario == 4 ? 0 : 3, &destination, 2, height,
                 scenario == 4 ? RGB(255, 255, 255) : RGB(210, 40, 100), "TH12", texture);
         else

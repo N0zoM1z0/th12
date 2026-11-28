@@ -82,7 +82,7 @@ find no exterior interior candidate in either owner. Original authorship remains
 indeterminate, separately from behavior and source presence.
 
 The next direct dispatcher owner40E060/1400 creates/publishes the gate's start
-animations and writes formatted centered text through460800/225. That concrete
+animations and writes formatted right-aligned text through460800/225. That concrete
 missing text chain must precede start source:
 
 1. Existing TextSurface/resources feed the now supplied [pixel helpers](TEXT_SURFACE_PIXELS.md)
@@ -90,7 +90,7 @@ missing text chain must precede start source:
 2. Now supplied [outlined/solid GDI-to-texture owners](TEXT_SURFACE_RENDERING.md)
    44E660/631 and44E8E0/392 consume those helpers and actual D3DX/COM/Win32
    providers; both retain complete native frontiers.
-3. Sprite rectangle adapter4606B0/172 consumes both, then the variadic centered
+3. Sprite rectangle adapter4606B0/172 consumes both, then the variadic right-aligned
    formatter460800/225 consumes that adapter.
 4. Complete start40E060/1400, then reference-angle consumer40B5E0/136 with its
    actual factory40A250 before the complete17740-byte dispatcher.

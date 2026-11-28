@@ -4064,14 +4064,14 @@ A sole constant-sound caller removes its sound input; restore a dynamic actual
 service input and keep the remaining register frontier explicit. No End exact
 or native gate/product/runtime closure follows.
 
-Start40E060/1400 needs centered text460800/225 ->sprite adapter4606B0/172
+Start40E060/1400 needs right-aligned text460800/225 ->sprite adapter4606B0/172
 ->outlined/solid GDI upload44E660/631 and44E8E0/392 ->pixel helpers44DC20/165
 and44D8B0/872. Reconstruct those six in producer order using existing TextSurface
 and actual Win32/D3DX/COM, then complete start, reference-angle consumer/factory
 and the full dispatcher. Pending private text hypotheses support that next batch.
 
 
-## Text pixel producers before centered start text
+## Text pixel producers before right-aligned start text
 
 [Both actual pixel helpers](TEXT_SURFACE_PIXELS.md) now have complete source.
 Alpha44DC20/165 inverts32-bit alpha bytes, toggles16-bit alpha nibbles, or toggles
@@ -4127,3 +4127,26 @@ Synthetic Arial/Times/format rows are not canonical data or original glyph/runti
 proof. Completed output families/XDG caches are disposable; pending adapter/
 formatter/start hypotheses remain. Next4606B0 ->460800 ->40E060, then the actual
 reference-angle consumer/factory and whole instruction dispatcher.
+
+
+## Sprite text height gates, rectangle conversion and alignment correction
+
+[Actual adapter4606B0/172](SPRITE_TEXT.md) now has source through real GDI/
+pixel providers. Nonpositive height defaults17; positive1..8 return before input
+access, while9 proceeds to lower min17 clamping. Four float edges truncate to
+LONG through actual __ftol2_sse, and any nonzero solid chooses real solid GDI.
+Cold full primary170/native172 binds all six fields and retains152 differing/
+missing positions including two missing bytes. Aligned frame/private inputs/
+outlined callee ABI remain explicit; same-context full GDI support frontiers do
+not improve. No exact credit follows. Expanded actual-CRT/GDI/D3D examples pass
+height gates, default/negative/9, positive and negative fractional rectangles,
+negative solid and all ten real upload paths. Boundaries/origin/three native
+sites/raw interior review pass; construction/original runtime remain open.
+
+The old centered label for460800 was wrong. Native460800 uses unsigned half
+advance then int(width-halfAdvance), the right-aligned service; adjacent4608F0
+uses int(width)/2 minus quarter advance. Next reconstruct the complete225-byte
+460800 variadic owner with unsigned font byte/default17, actual sprite texture,
+post-format live fields and final flags1, then40E060. Source buffer capacity is
+not proved by Ghidra's132-byte stack hypothesis. Keep its full original frame/
+cookie/epilogue and all fields in comparison, without padding or fake ABI.

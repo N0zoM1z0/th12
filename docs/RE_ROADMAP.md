@@ -281,8 +281,9 @@ drop/filtered-cleanup package supplies412100/52 and414DC0/369; next follow actua
 session/distortion owners through their real lower services. Score40E730/41
 and End40E5E0/321 now have source; score is exact in its actual End caller context.
 The text pixel helpers44DC20/44D8B0 and GDI44E660/44E8E0 now have source, with
-full native frontiers and actual GDI/D3D source execution. Continue sprite4606B0
-->formatter460800 before start40E060/1400, then reference-angle consumer40B5E0/136 and factory40A250 before
+full native frontiers and actual GDI/D3D source execution. Sprite adapter4606B0 also has complete source with its own frame/register
+frontier and real-provider examples. Continue right-aligned formatter460800
+before start40E060/1400, then reference-angle consumer40B5E0/136 and factory40A250 before
 the full dispatcher. Use current ledger source mappings rather than historical
 missing-provider counts. Preserve native
 17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.

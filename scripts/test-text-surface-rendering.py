@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/text-surface-rendering'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/TextSurfaceRendering.cpp', 'src/TextSurfacePixels.cpp', 'src/TextSurface.cpp', 'src/TextResources.cpp', 'tests/text-surface-rendering.cpp']
+    sources = ['src/SpriteText.cpp', 'src/TextSurfaceRendering.cpp', 'src/TextSurfacePixels.cpp', 'src/TextSurface.cpp', 'src/TextResources.cpp', 'tests/text-surface-rendering.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
