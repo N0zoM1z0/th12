@@ -10,6 +10,26 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Instruction presentation and angle package
+
+The next five direct owners now have source, with full cold comparison results
+in [instruction notes](ACTOR_INSTRUCTIONS.md). Perspective selector 402410 is
+separate from existing 406550: the real callee is 430A70 rather than 430910.
+Its 62-byte candidate has eight receiver-register differences. Natural delete
+emits the exact 21-byte 402F20 scalar deleting destructor, including EAX self;
+the ordinary guarded void wrapper is a different contribution. Both angle
+constructor 4061B0/20 and double-normalizing motion setter 408910/32 are exact.
+Random angle 409310/63 is also exact with all six fields when its actual RNG
+provider retains generic input and AngleMath keeps its real normal-COFF ABI.
+Global-only RNG specialization instead yielded 54 bytes. The RNG result
+concatenates pre-rotation halves; confusing those with saved rotated seeds
+caused the first fixture expectation failure, corrected from native steps. Float-rounded double
+pi and both float-rounding points are required. A raw apparent interior pointer
+at 45328A is instruction encoding inside MOV 453289, not an exterior data entry.
+The new driver exercises actual providers and Wine SDK math, with no owned
+substitutes. Remaining pending animation/projection and drop/session/projectile
+rows still precede the complete dispatcher; source presence is not product closure.
+
 ## Instruction host and object helper package
 
 All seven follow-up helpers 4126F0/412720/4127B0/4128E0/412900/412960/41A680

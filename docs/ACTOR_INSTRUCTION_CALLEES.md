@@ -15,15 +15,15 @@ invented nominal classes or signatures.
 
 | Native entry | Bytes | Sites | First call | Maintained source / pending role |
 | --- | ---: | ---: | --- | --- |
-| 00402410 | 62 | 1 | 00415618 | Pending: review actual caller and owner |
-| 00402F20 | 21 | 1 | 004194E0 | Pending: review actual caller and owner |
+| 00402410 | 62 | 1 | 00415618 | [SelectActorInstructionCamera](../src/SecondaryInstructionPresentation.cpp) |
+| 00402F20 | 21 | 1 | 004194E0 | [DeleteActorInstructionMeshScalar](../src/SecondaryInstructionPresentation.cpp) |
 | 004055D0 | 113 | 1 | 00419597 | [SeekStageScriptMarker](../src/StageScriptSeek.cpp) |
-| 004061B0 | 20 | 2 | 00419524 | Pending: review actual caller and owner |
+| 004061B0 | 20 | 2 | 00419524 | [ConstructActorInstructionAngle](../src/SecondaryInstructionPresentation.cpp) |
 | 00406340 | 52 | 2 | 00416823 | [ResetAnimationVectorTweenTime](../src/AnimationVmTimers.cpp) |
 | 004067E0 | 59 | 3 | 00417B5E | [SetStageTimer](../src/StageTween.cpp) |
 | 004088C0 | 34 | 1 | 00419440 | [SecondaryScriptAtan2](../src/SecondaryScriptMath.cpp) |
-| 00408910 | 32 | 3 | 00416A7E | Pending: review actual caller and owner |
-| 00409310 | 63 | 4 | 004175E2 | Pending: review actual caller and owner |
+| 00408910 | 32 | 3 | 00416A7E | [SetActorInstructionMotionAngle](../src/SecondaryInstructionPresentation.cpp) |
+| 00409310 | 63 | 4 | 004175E2 | [ActorInstructionRandomAngle](../src/SecondaryInstructionPresentation.cpp) |
 | 0040B5E0 | 136 | 1 | 00417E6B | Pending: reference-angle consumer; factory40A250 follows |
 | 0040CAA0 | 312 | 4 | 0041908F | Pending: review actual caller and owner |
 | 0040CF60 | 717 | 2 | 004187B1 | Pending: review actual caller and owner |
@@ -59,14 +59,14 @@ invented nominal classes or signatures.
 | 0041C580 | 30 | 1 | 00417F55 | [ActorInstructionPair::SetPolar](../src/SecondaryActorInstructionSetup.cpp) |
 | 0041C5E0 | 23 | 1 | 004171BE | [SetSecondaryMotionTilt](../src/SecondaryActorInstructionSetup.cpp) |
 | 0041C6A0 | 181 | 6 | 00415B82 | [CreateActorAnimationVmId](../src/SecondaryActorAnimation.cpp) |
-| 0041FBE0 | 180 | 1 | 0041881E | Pending: review actual caller and owner |
-| 00421740 | 55 | 1 | 00415D0D | Pending: review actual caller and owner |
-| 00422C40 | 69 | 1 | 0041620D | Pending: review actual caller and owner |
+| 0041FBE0 | 180 | 1 | 0041881E | Pending: retained-animation replacement; constructor41F900/732 precedes it |
+| 00421740 | 55 | 1 | 00415D0D | Pending: guarded host-file animation script23 publication |
+| 00422C40 | 69 | 1 | 0041620D | Pending: global positional projection/cache+valid-bit |
 | 00428450 | 208 | 3 | 00418B56 | Pending: review actual caller and owner |
 | 00428670 | 121 | 1 | 00419387 | Pending: review actual caller and owner |
 | 004286F0 | 95 | 4 | 004190A0 | Pending: review actual caller and owner |
 | 00428750 | 47 | 2 | 004187BB | Pending: review actual caller and owner |
-| 0043E250 | 225 | 1 | 00415B01 | Pending: review actual caller and owner |
+| 0043E250 | 225 | 1 | 00415B01 | Pending: ten-slot decimal popup publication (session owner4524) |
 | 004529A0 | 85 | 1 | 00418809 | [CreateStageTransition](../src/SceneTransitionCreation.cpp) |
 | 00453E20 | 164 | 1 | 004187D5 | [QueuePositionedSound](../src/SoundEffectEnqueue.cpp) |
 | 00454D10 | 223 | 4 | 00415DF0 | [BindSceneAnimationScript](../src/SceneAnimationScriptBinding.cpp) |

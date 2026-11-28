@@ -336,6 +336,85 @@ release, and missing animation ID clearing. It supplies physical input storage a
 providers without owned substitutes. These bounded examples pass without
 claiming the later constructor/script/controller cycle or game equivalence.
 
+## Presentation and angle dependencies
+
+`SecondaryInstructionPresentation.cpp` now supplies the next five direct owners
+through the existing actual camera, angle, RNG and mesh-lifetime providers.
+
+| Entry | Maintained role | Cold complete result |
+| --- | --- | --- |
+| 402410/62 | `SelectActorInstructionCamera` | 62 bytes, eight private-register differences; sole callee bound |
+| 402F20/21 | `DeleteActorInstructionMeshScalar` | Exact compiler-emitted scalar deleting destructor; two real callees |
+| 4061B0/20 | `ConstructActorInstructionAngle` | Exact linked constructor; real NormalizeAngle |
+| 408910/32 | `SetActorInstructionMotionAngle` | Exact linked owner; both NormalizeAngle calls |
+| 409310/63 | `ActorInstructionRandomAngle` | Exact linked owner; all six linked fields |
+
+402410 selects runtime+204+index*118h, publishes activeCamera+54C, invokes
+**ApplyStagePerspectiveCamera 430A70**, reloads activeCamera and runtime device,
+sets its viewport through actual COM slot+BC, then publishes index+550. This is
+a separate native owner from the existing 406550 selector, which calls
+ApplyCamera 430910. Equal 62-byte native sizes do not make them interchangeable.
+The dispatcher passes global runtime in ESI and index zero in EBX before
+D3DXVec3Project. The bounded candidate keeps EBX index but swaps ESI/EDI for
+runtime/camera; all eight differences remain visible across the complete 62-byte
+owner. Its genuine perspective callee is bound at offset 23; it is not exact.
+
+402F20 is the **compiler-emitted scalar deleting destructor** of the existing
+mesh block. Natural `delete mesh` emits both the ordinary guarded void helper
+and a distinct 21-byte `??_GVmBindingBlockView` contribution. The latter exactly
+matches the native owner, including the real 402870 destructor and 46CA4F
+operator delete fields, and the implicit EAX self result. No handwritten return,
+new virtual destructor, fake ABI or manual free sequence is needed. The actual
+dispatcher checks nonnull before this native entry and ignores its result.
+The guarded void source wrapper is not claimed as that native owner.
+
+4061B0 receives a four-byte angle subobject in ESI and float on the stack. Its
+natural constructor calls NormalizeAngle once, stores the result and returns
+self implicitly, ending RET4. The dispatcher constructs state+1760/+1764 this
+way. 408910 takes the actual 34h motion pointer and float on the stack, normalizes
+twice and stores+1C, ending RET8. Its dispatcher consumers choose actual local/
+offset motion records; other raw callers 407DA3/43A634 confirm the same service.
+The two calls must remain distinct: the normalizer has a bounded correction
+budget, so repeated normalization of a very large angle can change it again.
+
+409310 consumes the canonical text RNG 4CE568 through actual RandomNext32,
+forms the signed unit with double 2^-31 and 1.0, rounds to float, multiplies by
+the **float-rounded pi represented as double**, then rounds/reloads the final
+float. It does not itself call NormalizeAngle. The returned 32-bit RNG word uses
+the two pre-rotation 16-bit values, while the saved seed is rotated after each
+half. Initial fixture expectations incorrectly concatenated the rotated seeds;
+independent native-step reconstruction corrected those expected bits and added
+a high-bit unsigned-conversion sample. All six fields are exhaustive:
+RNG global, actual RNG call, uint-conversion 2^32 float, scale double, one double
+and pi double. A context retaining only the fixed global call specialized away
+the RNG receiver and yielded 54 bytes. Retaining an independent actual RNG input
+keeps its genuine generic receiver ABI and recovers 63 bytes. Compiling the real
+AngleMath support as normal COFF preserves its stack ABI and prevents anonymous
+TU constants from absorbing the primary pi's public binding; no missing field
+is accepted. All four exact owners are complete primary PE/MAP/PDB contributions
+with current cold receipts and zero-difference full replay.
+
+Boundary/origin/caller review covers all five complete native scopes. No raw
+exterior E8/E9 interior candidate was found. An unaligned whole-file pointer
+scan finds 402444 at file+5268A, but those bytes are the ModR/M/SIB/displacement/
+immediate of the actual MOV at 453289 (`[esp+40]=8000h`), not a data pointer.
+Ghidra finds no exterior interior reference. Native origins remain indeterminate.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit select-actor-instruction-camera --unit delete-actor-instruction-mesh --unit construct-actor-instruction-angle --unit set-actor-instruction-motion-angle --unit actor-instruction-random-angle
+scripts/repo-python scripts/test-actor-instruction-presentation.py
+```
+
+The real-CRT driver uses actual perspective-camera application and render flush,
+actual angle/RNG services, actual mesh destructor and CRT allocation/deallocation.
+SDK math forwards through the existing Wine d3dx9_40 boundary, without owned
+provider replacements. Device COM methods are fixture observations. Checks
+cover perspective near/far planes, transform/viewport order, post-provider active
+camera reload, null/empty renderer, retained camera offsets, signed zero, repeated
+bounded normalization, fixed RNG output bits/state/call counts and mesh release
+of the actual animation/related IDs. These are bounded source checks, not original
+SDK numerical equivalence or execution of the complete actor cycle.
+
 ## Remaining dependency order
 
 Continue through actual service groups before supplying the complete dispatcher:

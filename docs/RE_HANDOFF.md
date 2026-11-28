@@ -2,8 +2,9 @@
 
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
 rows. The current dependency package continues below. Master actor-ID lookup is now
-supplied and exact; the seven host/object dependencies also have source. No
-compiler or analyzer job is left running at the checkpoint.
+supplied and exact. The seven host/object helpers and the subsequent presentation/
+angle package also have source. No compiler or analyzer job is left running at
+the checkpoint.
 
 ## Authoritative state
 
@@ -90,9 +91,14 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    scheduling-byte differences and threshold setup 26/native32 retains its
    private limit ABI. Receivers are actual host 43E4, distortion 43CC, list 44F4
    and master actor threshold slots. See the instruction topic for full results.
-3. Close actual animation/projection and drop/session/projectile dependencies
-   exposed by that same register. **412100/52 is an item/drop wrapper**, not the
-   existing counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
+3. Presentation/angle owners 402410,402F20,4061B0,408910,409310 now have complete
+   source. All but the perspective selector are exact; that selector has eight
+   private-register differences. Continue the remaining actual animation/
+   projection and drop/session/projectile dependencies in the same register.
+   The next bounded animation/UI group is 421740/55,422C40/69,43E250/225.
+   Retained-animation selection 41FBE0/180 needs its actual constructor 41F900/732
+   first; the existing 41CD90 destructor source is already supplied.
+   **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
 4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers
    in genuine callers and execute the real constructor/script/controller cycle.
@@ -120,7 +126,10 @@ The lookup/helper package passed complete selected native comparisons, full
 boundary/origin/caller review and the real-CRT `test-actor-instruction-hosts.py`
 driver through actual animation lookup/release providers. Exact additions are
 recorded only after full zero-difference replay. Distortion and threshold
-frontiers intentionally fail strict comparison. Earlier animation-factory and
+frontiers intentionally fail strict comparison. The subsequent presentation/angle
+package passed complete selected native comparisons and its actual-provider,
+Wine-SDK real-CRT driver; camera selector remains a full 62-byte/eight-difference
+frontier. Earlier animation-factory and
 argument fixture findings remain in the topic documents; no whole-game runtime
 claim follows from these bounded tests.
 
