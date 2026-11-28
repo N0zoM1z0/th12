@@ -3174,3 +3174,20 @@ actual15-point/62-step lifetimes at unit/half speed pass for both trail variants
 The original descriptor data supplier and other callback domains remain separate
 work. Completed green-trail and fixture families are removed. Next type0/type2,
 then the larger3/4 families and original table before controller integration.
+
+
+## Type 0 publishes the52-byte motion allocation before reading its input
+
+[The complete129-byte initializer](SECONDARY_EFFECTS.md) now supplies actual
+rows0/6's40FD40 entry with a reviewed gap boundary/origin. It publishes the new
+operator-new allocation before copying XYZ aggregates, six scalar floats and
+flags, then copies position into VM offset without changing layer or releasing
+old data. Actual generated-slot aliasing observes the new pointer, which a copied-
+temporary-first implementation would lose. Full-record/VM/old-data/NaN/signed-zero
+and both alias forms pass real-CRT checks.
+
+Cold primary129/native129 binds the sole new field, but full replay retains14
+instruction scheduling differences at+56..+69. This is source coverage only.
+Neighbor copy/update/private-register clone gaps remain separate. Completed
+families are removed. Next type2's full initializer/update/draw/callback set;
+its new-frame update creates type1 twice, then advances its actual timer.

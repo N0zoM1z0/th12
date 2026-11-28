@@ -390,3 +390,54 @@ scripts/repo-python scripts/test-secondary-trail-effect.py
 The selected comparison is exact. Completed green-trail comparison/test families
 and their receipts are removed after checkpointing; cold-build only this selector
 before its next replay.
+
+
+## Type 0 motion initializer preserves publication before copy
+
+`SecondaryMotionEffect.cpp` supplies40FD40/129, the initializer pointer in actual
+rows0/6 at4AF164/4AF1F4. The-1 mesh path does not invoke that row6 pointer. Complete
+canonical-byte review reaches44 instructions/129 bytes with one actual operator
+new call and one RET, followed by15 INT3 bytes. Preceding40FD30/3 and following
+40FDD0/1 are separate bodies. Full fixed-control/raw-pointer scans find no external
+interior references. This known inventory gap is now an explicitly reviewed
+candidate with conservative indeterminate origin; original nominal class/copy
+operator declarations remain unknown.
+
+The initializer allocates the existing52-byte motion footprint through actual
+operator new, publishes its address to VM+478 **before** copying input, copies
+both XYZ aggregates and all six scalar floats plus flags, then copies the new
+record's position to VM offset and returns zero. It leaves layer and every other
+VM byte intact and does not release the previous data slot. The source uses an
+ordinary field-copy assignment with a checked52-byte derived view, preserving the
+native aggregate-versus-scalar distinction. Constructing a fully copied temporary
+before publishing, or replacing the operation with a three-float position copy,
+would lose native behavior. Input may alias the VM offset or generated-data slot;
+the latter observes the newly published pointer as the first copied word.
+
+Cold complete primary PE/MAP/PDB ownership is129 bytes with one uniquely bound
+operator-new field at+9. Full replay retains14 differences at+56..+69: the same
+independent first-position preload, scalar float stores and caller stack cleanup
+are scheduled in a different order inside that region. All bytes are compared;
+no exact credit follows from the equal size or remaining matching regions.
+Natural source is retained without fake register declarations or inserted code.
+
+The real-CRT fixture passes complete52-byte copy, VM/surrounding-byte retention,
+finite/quiet-NaN/infinite/signed-zero data, unchanged prior data, VM-offset alias
+and generated-slot alias. It verifies early publication rather than weakening
+alias cases to fit the source. No owned provider is replaced; allocation failure,
+invalid pointers and original runtime are separate domains. Neighbor40FDE0/77
+copy,40FE30/51 motion update and40FE80/121 private-register clone remain separate
+unaccepted gaps; they are not included in this129-byte mapping.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-secondary-motion-effect
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-secondary-motion-effect
+scripts/repo-python scripts/test-secondary-motion-effect.py
+```
+
+The comparison remains a14-byte mismatch. Completed motion-effect families and
+receipts are removed after checkpointing. Next type2's410720/187 initializer,
+4107E0/87 update,410840/72 draw and real410890/3 plus4108A0/3 callbacks. That update
+calls the actual general creator **twice with type1** on a new integer frame; do
+not infer alternating1/5 from the adjacent green-trail descriptor. Then continue
+larger3/4 families and the original data provider before controller integration.

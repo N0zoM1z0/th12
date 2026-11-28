@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Type0 motion initialization](SECONDARY_EFFECTS.md) now supplies40FD40/129 with
+reviewed full gap boundary/origin and actual52-byte motion allocation/copy. The
+new data pointer is published before input reads; real-CRT full-record/VM/old-data/
+unordered/signed-zero/offset-alias/generated-slot-alias checks pass. Cold complete
+primary129/all1 binding retains14 scheduling differences at+56..+69; no exact
+credit. Neighbor copy/update/private-register clone bodies remain separate gaps.
+Completed comparison/test families and receipts are removed.
+**Next type2 initializer410720/187, update4107E0/87, draw410840/72 and actual
+410890/3 release plus4108A0/3 event. Update emits type1 twice on new frames, then
+advances time.** Continue larger3/4 and original descriptor data before concrete
+controller/state/creator/ending integration. See generated progress for counts;
+whole product and original runtime remain open.
+
+
 [Type5 green trail initialization](SECONDARY_EFFECTS.md) now supplies4105E0/308
 as cold complete linked-PE exact: primary PE/MAP/PDB ownership, current producer
 receipt, all9 canonical fields and zero byte differences after focused boundary/

@@ -549,3 +549,4 @@ ReleaseSecondaryTrailEffect,0x004105C0,function
 HandleSecondaryTrailEvent,0x004105D0,function
 CreateSecondaryRetainedEffect,0x0040FBE0,function
 InitializeSecondaryGreenTrailEffect,0x004105E0,function
+InitializeSecondaryMotionEffect,0x0040FD40,function

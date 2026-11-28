@@ -15349,3 +15349,21 @@ linkages = [
   { offset = 111, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x4a3cd8 },
   { offset = 164, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
 ]
+
+
+[units.initialize-secondary-motion-effect]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionEffect.cpp"
+inputs = ["src/SecondaryMotionEffect.hpp"]
+support_sources = ["probes/secondary-motion-effect-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionEffect"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionEffectProbe@16"
+functions = ["InitializeSecondaryMotionEffect"]
+symbol = "?InitializeSecondaryMotionEffect@@YIHPAUSceneAnimationVmView@@PBUSecondaryMotionView@@@Z"
+target_address = 0x40fd40
+size = 129
+linkages = [
+  { offset = 9, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea },
+]
