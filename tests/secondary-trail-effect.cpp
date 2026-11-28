@@ -1,4 +1,5 @@
 #include "SecondaryTrailEffect.hpp"
+#include "SecondaryGreenTrailEffect.hpp"
 #include "MainRuntime.hpp"
 #include "Random.hpp"
 #include <assert.h>
@@ -17,7 +18,7 @@ float FloatBits(unsigned int bits)
     float value;memcpy(&value,&bits,4);return value;
 }
 void Example(unsigned short seed,unsigned short finalSeed,unsigned int angleBits,
-    const CameraVector &input,bool alias)
+    const CameraVector &input,bool alias,bool green=false)
 {
     unsigned char storage[sizeof(SceneAnimationVmView)+16],before[sizeof(storage)];
     memset(storage,0xa5,sizeof(storage));
@@ -26,7 +27,7 @@ void Example(unsigned short seed,unsigned short finalSeed,unsigned int angleBits
     const CameraVector *position=alias?&vm->offset:&input;
     memcpy(before,storage,sizeof(storage));
     g_TextRandomState.seed=seed;g_TextRandomState.calls=11;
-    SecondaryEffectInitializer initialize=InitializeSecondaryTrailEffect;
+    SecondaryEffectInitializer initialize=green?InitializeSecondaryGreenTrailEffect:InitializeSecondaryTrailEffect;
     assert(initialize(vm,position)==0);
     assert(g_TextRandomState.seed==finalSeed && g_TextRandomState.calls==13);
     assert(g_TextRandomState.unknown02==0xbeef);
@@ -47,6 +48,12 @@ void Example(unsigned short seed,unsigned short finalSeed,unsigned int angleBits
         0xff0040ff,0xef0040ff,0xdf0040ff,0xcf0040ff,
         0xbf0040ff,0xaf0040ff,0x9f0040ff,0x8f0040ff};
     memcpy(expected.colors,colors,sizeof(colors));
+    const unsigned int greenColors[16]={
+        0xff40ffff,0xff40ffdf,0xff40ffbf,0xff40ff9f,
+        0xff40ff7f,0xff40ff5f,0xff40ff3f,0xff40ff1f,
+        0xff40ff00,0xef40ff00,0xdf40ff00,0xcf40ff00,
+        0xbf40ff00,0xaf40ff00,0x9f40ff00,0x8f40ff00};
+    if(green)memcpy(expected.colors,greenColors,sizeof(greenColors));
     assert(!memcmp(effect,&expected,sizeof(expected)));
     assert(!g_MainRuntime.criticalDepth[10]);
     free(effect);
@@ -108,14 +115,15 @@ void Updates()
     assert(UpdateSecondaryTrailEffect(vm)==1 && !memcmp(&effect,&expected,sizeof(effect)));
     assert(g_TextRandomState.calls==4);
 }
-void Lifetime(float scale,int expectedTicks)
+void Lifetime(float scale,int expectedTicks,bool green=false)
 {
     unsigned char vmStorage[sizeof(SceneAnimationVmView)];
     memset(vmStorage,0xa5,sizeof(vmStorage));
     SceneAnimationVmView *vm=reinterpret_cast<SceneAnimationVmView *>(vmStorage);
     CameraVector position={2,3,4};
     g_TextRandomState.seed=0x8000;g_TextRandomState.calls=0;g_AnimationTimeScale=scale;
-    assert(InitializeSecondaryTrailEffect(vm,&position)==0);
+    SecondaryEffectInitializer initialize=green?InitializeSecondaryGreenTrailEffect:InitializeSecondaryTrailEffect;
+    assert(initialize(vm,&position)==0);
     SecondaryTrailEffectView *effect=static_cast<SecondaryTrailEffectView *>(vm->generatedVertices);
     int ticks=0;
     while(UpdateSecondaryTrailEffect(vm)==0)assert(++ticks<=expectedTicks);
@@ -129,7 +137,8 @@ void Lifetime(float scale,int expectedTicks)
         double length=sqrt(dx*dx+dy*dy);
         assert(length>=7.99999 && length<=16.00001);
     }
-    assert(effect->colors[0].value==0x0fff40ff && effect->colors[15].value==0x8f0040ff);
+    assert(effect->colors[0].value==(green?0x0f40ffffu:0x0fff40ffu));
+    assert(effect->colors[15].value==(green?0x8f40ff00u:0x8f0040ffu));
     SecondaryTrailEffectView before=*effect;
     assert(UpdateSecondaryTrailEffect(vm)==1 && !memcmp(&before,effect,sizeof(before)));
     assert(g_TextRandomState.calls==62 && !g_MainRuntime.criticalDepth[10]);
@@ -145,10 +154,14 @@ int main()
         CameraVector position={13.25f,-8.5f,-0.0f};
         Example(0x5678,0x624a,0xbf68bbb4,position,false);
         Example(0x8000,0xbfcf,0x3f998521,position,true);
+        Example(0x5678,0x624a,0xbf68bbb4,position,false,true);
+        Example(0x8000,0xbfcf,0x3f998521,position,true,true);
         position.x=FloatBits(0x7fc12345);position.y=-0.0f;position.z=FloatBits(0x7f800000);
         Example(0x8000,0xbfcf,0x3f998521,position,false);
+        Example(0x8000,0xbfcf,0x3f998521,position,false,true);
         Updates();
         Lifetime(1.0f,15);Lifetime(0.5f,30);
+        Lifetime(1.0f,15,true);Lifetime(0.5f,30,true);
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[10]);
     return 0;

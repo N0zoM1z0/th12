@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Type5 green trail initialization](SECONDARY_EFFECTS.md) now supplies4105E0/308
+as cold complete linked-PE exact: primary PE/MAP/PDB ownership, current producer
+receipt, all9 canonical fields and zero byte differences after focused boundary/
+origin review. Both-lock real-CRT full-record/VM/RNG/color/alias/unordered checks
+and shared actual update lifetimes pass at unit/half speed, alongside type1.
+The old type1 cold310/all9/22-byte frontier is unchanged; its similar body gets
+no automatic exact credit. Completed green-trail/test families are removed.
+**Next type0 initializer40FD40 and type2 initializer410720 plus their real hooks,
+then larger3/4 families and the original descriptor table, before controller/
+state/creator/ending integration.** General creator source remains320/native324;
+whole product and original runtime are open.
+
+
 [General retained-effect creator](SECONDARY_EFFECTS.md) now supplies40FBE0/324
 with natural by-value hidden ID return and generic callback data. Actual ANM/
 lookup/type1/list/mesh providers pass both-lock60-TU real-CRT lifecycle/removal,

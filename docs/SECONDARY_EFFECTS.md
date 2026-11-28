@@ -349,3 +349,44 @@ scripts/repo-python scripts/test-secondary-effect-factory.py
 The comparison is an expected complete-size rejection. Completed creator
 comparison/test families and raw creator review are removed after checkpointing.
 Pending concrete controller evidence remains private until retained in source.
+
+
+## Type 5 green trail initializer is complete exact
+
+`SecondaryGreenTrailEffect.cpp` now supplies4105E0/308 with the same actual216-byte
+allocation/RNG/timer/XYZ/layer13 protocol as type1. Its base color is0xFF40FF00:
+first8 blue bytes are255-32*i; last8 alpha bytes are255-16*fade. It uses the already
+sourced actual update/draw/release/event owners from descriptor type5. No new data
+layout or owner allocation is invented, and type1's22-byte frontier is unchanged.
+
+Focused canonical-byte recursive review reaches all85 instructions/308 bytes,
+ending at RET before12 INT3 bytes. The raw pointer at4AF1DC is the only observed
+entry reference; a complete fixed-control scan finds no outside direct call or
+interior destination. Existing conservative boundary/origin classifications
+remain valid; actual callback role does not establish original authorship.
+
+The cold pinned VC9 /GL context produces one complete308-byte primary PE/MAP/PDB
+owner, a current receipt, exhaustive9 uniquely bound fields and **zero differences**
+across the entire target extent. These cover actual malloc/memset, RNG/global,
+float unsigned correction, unit/one/float-pi constants and timer scale. All fixed
+local branches, fastcall inputs and required callee bindings remain intact. This
+selected unit enters the exact ledger; no partial or masked comparison is used.
+
+The expanded real-CRT fixture passes both locking modes with exact full216-byte
+contents, the explicit16-color green ramp, complete VM-byte retention, low/high-
+bit RNG/angle bits, NaN payload/negative-zero/infinite-Z input, VM-offset input
+aliasing, and actual shared update through15 new points/62 RNG16 steps to inert
+completion at unit and half speed. The earlier type1 examples remain in that
+same fixture. This adds no reconstructed initial-table, bootstrap or original-
+runtime claim. Next fill type0/type2 families, then3/4 and the original descriptor
+initializer before controller/state integration.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-secondary-green-trail-effect
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-secondary-green-trail-effect
+scripts/repo-python scripts/test-secondary-trail-effect.py
+```
+
+The selected comparison is exact. Completed green-trail comparison/test families
+and their receipts are removed after checkpointing; cold-build only this selector
+before its next replay.

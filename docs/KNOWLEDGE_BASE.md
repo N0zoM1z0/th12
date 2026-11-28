@@ -3158,3 +3158,19 @@ trail lifecycle/removal, absent initializer/other negative, disabled/tail and fu
 original initial table; actual other families and bootstrap remain open. Next
 supply type5's alternate trail then type0/type2 and larger3/4 callback families.
 Completed creator comparison/test/raw families are removed.
+
+
+## The descriptor type 5 green trail initializer is cold complete exact
+
+[The actual308-byte owner](SECONDARY_EFFECTS.md) reuses the216-byte trail layout
+and real RNG/timer/shared-update graph, with baseARGB0xFF40FF00, first8 blue fade
+and last8 alpha fade. Cold complete primary PE/MAP/PDB ownership, all9 linked
+fields, current receipt and every target byte replay with zero differences after
+focused boundary/origin review. This unit enters the exact ledger; the similar
+type1 owner retains its22-byte frontier.
+
+Both-lock real-CRT full-record/VM/angle/color/alias/NaN/negative-zero checks and
+actual15-point/62-step lifetimes at unit/half speed pass for both trail variants.
+The original descriptor data supplier and other callback domains remain separate
+work. Completed green-trail and fixture families are removed. Next type0/type2,
+then the larger3/4 families and original table before controller integration.

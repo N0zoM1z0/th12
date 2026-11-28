@@ -15,7 +15,8 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/secondary-trail-effect'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SecondaryTrailEffect.cpp', 'src/SecondaryTrailUpdate.cpp',
+    sources = ['src/SecondaryTrailEffect.cpp', 'src/SecondaryGreenTrailEffect.cpp',
+               'src/SecondaryTrailUpdate.cpp',
                'src/SecondaryTrailPolar.cpp', 'src/Random.cpp', 'src/AngleMath.cpp',
                'src/StageTween.cpp', 'src/StageEasing.cpp',
                'tests/secondary-trail-effect.cpp']
