@@ -10,6 +10,29 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Session actor-record cleanup chain
+
+The actual retained-constructor chain 40D560/93 ->40C8B0/494 ->40D230/96 now has
+complete source. Boundary predicate 93 is cold normal-COFF exact with four double
+fields and ECX/two-float/RET8 ABI. Transition 291/native494 and sweep 95/native96
+are fully owned/decoded with all five/three candidate fields bound; complete
+comparison 478/53 differing positions includes 203/1 missing native bytes. Neither
+caller is exact. See [UI/cleanup contracts](ACTOR_INSTRUCTION_UI.md).
+
+This is the existing 9F8h actor-file record pool, not master actors or item drops.
+Inside transition writes state 3 before callback; outside writes it after callback,
+event and flags OR 8. Inside alone creates actual layer 23 ending animation and
+resets its first timer. The sweep's guard uses distortion+78 values 96..99 and
+flag mask 1, its filter treats any nonzero alike, and its range excludes the 2001st slot.
+Real-ANM/CRT checks exercise an active final slot so an accidental extra visit
+would be observable. Actual provider execution passes all bounded examples.
+
+Next 41F900 ->41FBE0 remains source work. The constructor's virtual+14 loop must
+also be traced through actual vtables 4A0654/4A0704/4A06AC and providers 42A800/
+42BD90/42E3E0 before mixed-list execution can close. Original names and nominal
+classes remain hypotheses; do not substitute base hooks or an empty-list result
+for that gate.
+
 ## Instruction UI and retained-animation prerequisites
 
 The [UI/cleanup package](ACTOR_INSTRUCTION_UI.md) supplies 421740,422C40,

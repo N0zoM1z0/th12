@@ -117,12 +117,88 @@ Use the linked comparator with each explicit unit. Only the coordinate cache is
 currently exact. These bounded examples do not execute the complete actor
 constructor/script/controller cycle or establish original-game equivalence.
 
+## Session actor-record cleanup chain
+
+The next constructor prerequisites now have complete source in
+`SessionActorRecordCleanup.cpp` and `SessionActorRecordTransition.cpp`.
+
+| Entry | Service | Cold complete result |
+| --- | --- | --- |
+| 40D560/93 | IsSessionActorPositionOutside | Normal-COFF exact; all four double fields |
+| 40C8B0/494 | BeginSessionActorRecordCleanup | 291 bytes; five bound fields; 478 differing/missing positions |
+| 40D230/96 | SweepSessionActorRecords | 95 bytes; three bound fields; 53 differing/missing positions |
+
+The boundary predicate receives a real vector in ECX and two stack floats,
+returns integer zero/one and ends RET8. It tests x+halfWidth<=-192,
+x-halfWidth>=192, y+halfHeight<=0 and y-halfHeight>=448, in that order.
+Touching an exterior boundary is outside. Ordered comparisons retain the native
+NaN behavior: an unordered comparison alone does not mark outside. Z is not read.
+Both the entry and actual record+4BC callers establish this physical contract;
+the analyzer's inferred nominal member is not an original class declaration.
+Every byte and all four canonical constant DIR32 fields compare exactly.
+
+The transition reuses the existing 9F8h SessionActorFileRecordView, its actual
+embedded VM+8 and timer+4E4. Only state532 values 1/2 transition; other values
+return 0 unchanged. The independent observed fields are flags+0, filter value+4,
+position+4BC and ending script+524. The position predicate receives 8.0f for both
+extents. No secondary record allocation or replacement VM is introduced.
+
+On the inside path it stores state 3 **before** invoking the actual VM event
+callback with event 1. It then writes VM event 1, reloads the ending script, and
+when nonnegative invokes the real actor-file general factory with layer 23,
+position+4BC and conversion flag 1. It resets the actual first timer to frame-1.
+A callback's subsequent state write remains in effect. On the outside path the
+callback sees the old state, VM event 1 follows the callback, flags OR 8 follows,
+and state 3 is stored last; the timer and factory are untouched. The source keeps
+these two callback sequences separate to preserve that observable order.
+
+The sweep captures host records at actual actor-file owner+64. If distortion
+flag 1 is set and its independent value+78 is in 96..99 inclusive, it returns
+before record reads. Otherwise it visits precisely the first 2000 records of
+the existing 2001-record allocation, skipping state 0/3. Any nonzero filter,
+including -1, additionally skips records whose+4 value is nonzero. It calls the
+actual transition; it does not clear records or create items by substitution.
+The final slot is excluded even if prepared with active state 1.
+
+The predicate is retained as an actual normal-COFF support producer in the
+linked caller context, preserving the observed ECX/two-float/RET8 ABI. The
+transition's 291-byte PE/MAP/PDB owner has exhaustive five uniquely bound fields,
+versus 18 native fields where the factory was inlined. The complete comparison
+includes all 203 missing native bytes. The sweep's 95-byte owner has all three
+canonical fields and differs in guard/register/loop scheduling, including its
+one missing native byte. Both actual-size strict ownership checks and exhaustive
+decoding pass; native-size comparisons reject them. No masked or size-only
+exactness is assigned.
+
+All three boundaries, RET exits, adjacency, actual callers and origins were
+reviewed. Ghidra finds no exterior interior references; full raw E8/E9 and
+unaligned whole-file pointer scans also find none. Original authorship remains
+indeterminate. The expanded actual-ANM/real-CRT driver checks all four rectangle
+edges, neighboring inside values, quiet-NaN comparisons, both locks, callback
+observations and writes, event ordering, real layer 23 ending animation positions,
+first-timer preservation/reset, nonzero filtering, both guard endpoints and an
+active excluded final slot. All corrected bounded examples pass without owned
+provider replacements or a claim of whole-game equivalence.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit session-actor-position-outside --unit begin-session-actor-record-cleanup --unit sweep-session-actor-records
+scripts/repo-python scripts/compare-coff-function.py --unit session-actor-position-outside
+scripts/repo-python scripts/test-animation-vm-execution.py
+```
+
 ## Next prerequisites
 
-The selected constructor 41F900/732 still needs the actual session-record cleanup
-chain: 40D560/93 boundary predicate ->40C8B0/494 single-record transition ->
-40D230/96 sweep. Reuse the existing 9F8h SessionActorFileRecordView and host storage;
-the sweep visits the first 2000 of 2001 records, preserving its final sentinel.
-Then supply 41F900 before 41FBE0/180. The existing 41CD90 destructor is already
-maintained. Its virtual session-object+14 callbacks remain actual providers,
-not defaults.
+The direct cleanup chain 40D560 ->40C8B0 ->40D230 and 414C60 now has source.
+Continue with the complete 41F900/732 retained-animation constructor, then
+41FBE0/180 replacement. Reuse the existing 41CD90 destructor. Native 41F900
+constructs four scripts 0..3/layer 23 VMs from runtime+588's actual file, retaining
+renderer snapshots for its lookup pairs and the unchecked lookup-tail writes.
+Do not restore the stale script/layer interpretation or add null fallbacks.
+
+Its session-object loop also calls actual virtual slot+14 when object+0C!=1,
+saving next+8 first and passing two zero words. Concrete factory constructors
+428520,428560,4285B0 install vtables 4A0654,4A0704,4A06AC; their+14 targets are
+42A800/604,42BD90/741,42E3E0/460 respectively. These virtual providers are still
+unsupplied and need actual type/caller review before a mixed-list execution gate
+can close. Empty-list examples cannot establish that branch. Never substitute
+base defaults, aborting owned callbacks or manual publication to close it.

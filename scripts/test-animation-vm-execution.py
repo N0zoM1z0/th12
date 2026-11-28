@@ -48,6 +48,8 @@ def main() -> None:
         'src/SecondaryInstructionUi.cpp',
         'src/SceneAnimationFactory.cpp',
         'src/SecondaryMasterCleanup.cpp',
+        'src/SessionActorRecordCleanup.cpp',
+        'src/SessionActorRecordTransition.cpp',
         'src/AnimationVmBindingOps.cpp',
         'src/AnimationVmLookup.cpp',
         'src/AnimationDrawState.cpp',

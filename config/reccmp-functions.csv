@@ -611,3 +611,6 @@ PublishActorInstructionHostAnimation,0x00421740,function
 CacheActorInstructionPosition,0x00422C40,function
 PublishActorInstructionPopup,0x0043E250,function
 RequestSecondaryMasterActorCleanup,0x00414C60,function
+BeginSessionActorRecordCleanup,0x0040C8B0,function
+SweepSessionActorRecords,0x0040D230,function
+IsSessionActorPositionOutside,0x0040D560,function

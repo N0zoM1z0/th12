@@ -59,7 +59,7 @@ invented nominal classes or signatures.
 | 0041C580 | 30 | 1 | 00417F55 | [ActorInstructionPair::SetPolar](../src/SecondaryActorInstructionSetup.cpp) |
 | 0041C5E0 | 23 | 1 | 004171BE | [SetSecondaryMotionTilt](../src/SecondaryActorInstructionSetup.cpp) |
 | 0041C6A0 | 181 | 6 | 00415B82 | [CreateActorAnimationVmId](../src/SecondaryActorAnimation.cpp) |
-| 0041FBE0 | 180 | 1 | 0041881E | Pending: retained-animation replacement; constructor41F900/732 and cleanup40D560->40C8B0->40D230 precede it |
+| 0041FBE0 | 180 | 1 | 0041881E | Pending: retained-animation replacement; constructor41F900/732 precedes it; direct cleanup chain now supplied |
 | 00421740 | 55 | 1 | 00415D0D | [PublishActorInstructionHostAnimation](../src/SecondaryInstructionUi.cpp) |
 | 00422C40 | 69 | 1 | 0041620D | [CacheActorInstructionPosition](../src/SecondaryInstructionUi.cpp) |
 | 00428450 | 208 | 3 | 00418B56 | Pending: review actual caller and owner |

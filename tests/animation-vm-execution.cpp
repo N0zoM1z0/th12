@@ -11,6 +11,9 @@
 #include "SecondaryMasterCleanup.hpp"
 #include "SecondaryActorEnding.hpp"
 #include "SecondaryMasterLifecycle.hpp"
+#include "SessionActorRecordCleanup.hpp"
+#include "SessionActorFilesLifetime.hpp"
+#include "StageSceneObjects.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <math.h>
@@ -29,6 +32,8 @@ void *g_SessionOwner43e4, *g_SessionOwner4524;
 unsigned int g_StageResourceFlags;
 ActorInstructionPositionCache g_ActorInstructionPositionCache;
 SecondaryMasterView *g_SecondaryMaster;
+SecondaryHostFilesView *g_SecondaryActorFiles;
+StageDistortionGateView *g_StageDistortionGate;
 
 // Only unexercised SDK math entrypoints are fixtures. Unexpected drawing fails
 // immediately; the interpreter and every owned provider use maintained source.
@@ -507,6 +512,112 @@ void MasterCleanupPublication()
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
     g_MainRuntime.flags = 0; free(actors); free(master); g_SecondaryMaster = NULL;
 }
+
+int recordCallbackCount, recordStateSeen, recordEventSeen;
+bool alterRecordState;
+void __fastcall ObserveRecordCleanup(AnimationEventVmView *vm, int event)
+{
+    assert(event == 1);
+    SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(
+        reinterpret_cast<unsigned char *>(vm) - 8);
+    ++recordCallbackCount; recordStateSeen = record->state532; recordEventSeen = vm->event;
+    if (alterRecordState) record->state532 = 7;
+}
+CameraVector &RecordPosition(SessionActorFileRecordView &record)
+{ return *reinterpret_cast<CameraVector *>(record.unknown4bc); }
+int &RecordEndingScript(SessionActorFileRecordView &record)
+{ return *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(&record) + 0x524); }
+unsigned int &RecordFlags(SessionActorFileRecordView &record)
+{ return *reinterpret_cast<unsigned int *>(record.unknown000); }
+
+void SessionRecordCleanup()
+{
+    CameraVector at = {0, 224, 0};
+    assert(!IsSessionActorPositionOutside(&at, 8, 8));
+    at.x = -200; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
+    at.x = -199.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
+    at.x = 200; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
+    at.x = 199.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
+    at.x = 0; at.y = -8; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
+    at.y = -7.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
+    at.y = 456; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
+    at.y = 455.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
+    unsigned int nan = 0x7fc12345; memcpy(&at.x, &nan, 4); at.y = 224;
+    assert(!IsSessionActorPositionOutside(&at, 8, 8));
+    at.x = 0; memcpy(&at.y, &nan, 4); assert(!IsSessionActorPositionOutside(&at, 8, 8));
+
+    SessionActorFilesStorageView *host = static_cast<SessionActorFilesStorageView *>(
+        calloc(1, sizeof(SessionActorFilesStorageView)));
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+    assert(host && g_RenderBatch);
+    g_SecondaryActorFiles = reinterpret_cast<SecondaryHostFilesView *>(host);
+    Program program;
+    Command &write = program.Add(6, 0, 1);
+    write.args[0].integer = 10000; write.args[1].integer = 97; program.Add(2);
+    unsigned char *scripts[2] = {NULL, reinterpret_cast<unsigned char *>(program.commands)};
+    SceneAnimationFileView file; memset(&file, 0, sizeof(file)); file.scripts = scripts;
+    host->file = reinterpret_cast<AnimationFileView *>(&file);
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    SessionActorFileRecordView &record = host->records[0];
+    for (int locked = 0; locked < 2; ++locked)
+    {
+        memset(&record, 0, sizeof(record)); record.state532 = 1;
+        RecordPosition(record).x = 10; RecordPosition(record).y = 200;
+        RecordEndingScript(record) = 1; RecordFlags(record) = 0x20;
+        record.vm.callback = ObserveRecordCleanup; record.vm.event = 17;
+        record.firstTime.flags = 0x80; recordCallbackCount = 0;
+        alterRecordState = locked != 0; g_MainRuntime.flags = locked ? 0x8000 : 0;
+        assert(BeginSessionActorRecordCleanup(&record) == 1);
+        assert(recordCallbackCount == 1 && recordStateSeen == 3 && recordEventSeen == 17);
+        assert(record.state532 == (alterRecordState ? 7 : 3) && record.vm.event == 1);
+        assert(RecordFlags(record) == 0x20 && record.firstTime.previous == -1);
+        assert(record.firstTime.flags == 0x81 && record.firstTime.scale == &g_AnimationTimeScale);
+        SceneAnimationVmView *published = registry->firstTail->vm;
+        assert(published->layer == 23 && published->offset.x == 234 && published->offset.y == 216);
+        assert(reinterpret_cast<Vm *>(published)->integers[0] == 97 && !g_MainRuntime.criticalDepth[9]);
+        unsigned int before = file.unknown130;
+        record.state532 = 2; record.vm.event = 19; RecordPosition(record).x = 300;
+        record.firstTime.previous = 77; record.firstTime.current = 55;
+        recordCallbackCount = 0;
+        assert(BeginSessionActorRecordCleanup(&record) == 1);
+        assert(recordStateSeen == 2 && recordEventSeen == 19 && recordCallbackCount == 1);
+        assert(record.state532 == 3 && record.vm.event == 1 && RecordFlags(record) == 0x28);
+        assert(record.firstTime.previous == 77 && record.firstTime.current == 55);
+        assert(file.unknown130 == before && !g_MainRuntime.criticalDepth[9]);
+        assert(BeginSessionActorRecordCleanup(&record) == 0 && recordCallbackCount == 1);
+    }
+    alterRecordState = false; g_MainRuntime.flags = 0;
+    memset(host->records, 0, sizeof(host->records));
+    for (int i = 0; i < 3; ++i)
+    {
+        SessionActorFileRecordView &r = host->records[i == 2 ? 1999 : i];
+        r.state532 = 1; RecordPosition(r).x = 300; RecordEndingScript(r) = -1;
+    }
+    *reinterpret_cast<int *>(host->records[1].unknown000 + 4) = 1;
+    memset(&host->records[2000], 0xa5, sizeof(host->records[2000]));
+    // Make even the excluded final slot active: an accidental 2001st visit
+    // would invoke its callback and change state, rather than silently skip state5.
+    host->records[2000].state532 = 1;
+    host->records[2000].vm.callback = ObserveRecordCleanup;
+    RecordPosition(host->records[2000]).x = 0; RecordPosition(host->records[2000]).y = 224;
+    RecordEndingScript(host->records[2000]) = -1;
+    unsigned int gate[0x80 / 4] = {0};
+    g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(gate);
+    gate[0x78 / 4] = 96; gate[0x7c / 4] = 1; SweepSessionActorRecords(0);
+    assert(host->records[0].state532 == 1 && host->records[1999].state532 == 1);
+    gate[0x78 / 4] = 99; SweepSessionActorRecords(0);
+    assert(host->records[0].state532 == 1);
+    gate[0x78 / 4] = 100; SweepSessionActorRecords(-1);
+    assert(host->records[0].state532 == 3 && host->records[1999].state532 == 3);
+    assert(host->records[1].state532 == 1 && host->records[2000].state532 == 1);
+    gate[0x78 / 4] = 96; gate[0x7c / 4] = 0; SweepSessionActorRecords(0);
+    assert(host->records[1].state532 == 3 && host->records[2000].state532 == 1);
+    assert(RecordFlags(host->records[2000]) == 0xa5a5a5a5);
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
+    free(host); free(g_RenderBatch); g_RenderBatch = NULL;
+    g_SecondaryActorFiles = NULL; g_StageDistortionGate = NULL;
+}
 }
 int main()
 {
@@ -515,5 +626,6 @@ int main()
     ActorFactoryPublication();
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();
+    SessionRecordCleanup();
     return 0;
 }
