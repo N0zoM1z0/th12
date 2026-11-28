@@ -1,4 +1,5 @@
 #include "SecondaryDropDistribution.hpp"
+#include "SecondaryDropEmission.hpp"
 #include "SecondaryItemFactory.hpp"
 #include "SecondaryProgramExtension.hpp"
 #include "AnimationVmExecutionState.hpp"
@@ -49,6 +50,27 @@ void NoDrops()
     assert(drops.primaryType==17 && drops.width==11 && drops.height==7);
     assert(g_TextRandomState.calls==2 && !pool->ringIssues && !registry->executedScripts);
     for(int i=0;i<2664;++i) assert(!pool->records[i].state);
+}
+void EmissionWrapper()
+{
+    Reset(); SecondaryDropDistributionView drops; memset(&drops, 0, sizeof(drops));
+    drops.primaryType = 9; drops.counts[8] = 1; drops.counts[18] = 88;
+    drops.width = 0; drops.height = 0; CameraVector at = {12, 34, 56};
+    EmitSecondaryDrops(&drops, &at); Cleared(drops);
+    assert(!drops.primaryType && drops.width == 0 && drops.height == 0);
+    assert(pool->ringIssues == 2 && pool->ringIndex == 2 && g_TextRandomState.calls == 6);
+    const SecondaryItemView &primary = pool->records[616], &distributed = pool->records[617];
+    assert(primary.type == 9 && distributed.type == 9);
+    assert(primary.position.x == 12 && primary.position.y == 34 && primary.position.z == 56);
+    assert(distributed.position.x == 12 && distributed.position.y == 34 && distributed.position.z == 56);
+    assert(primary.velocity.y == -2.2f && distributed.velocity.y == -2.2f);
+    // Even an empty descriptor still enters the real distributor's initial RNG.
+    EmitSecondaryDrops(&drops, 0); Cleared(drops);
+    assert(pool->ringIssues == 2 && g_TextRandomState.calls == 8);
+    Reset(); memset(&drops, 0, sizeof(drops)); drops.primaryType = 1;
+    for (int i = 0; i < 600; ++i) pool->records[i].state = 1;
+    EmitSecondaryDrops(&drops, &at); Cleared(drops);
+    assert(!drops.primaryType && !registry->executedScripts && g_TextRandomState.calls == 2);
 }
 void EveryType()
 {
@@ -123,7 +145,7 @@ int main()
     InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);InitializeCriticalSection(&g_MainRuntime.criticalSections[10]);
     for(int locking=0;locking<2;++locking)
     {
-        g_MainRuntime.flags=locking?0x8000:0;NoDrops();EveryType();GeometryAndConsumption();
+        g_MainRuntime.flags=locking?0x8000:0;NoDrops();EmissionWrapper();EveryType();GeometryAndConsumption();
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);DeleteCriticalSection(&g_MainRuntime.criticalSections[10]);
     free(pool);free(registry);free(g_SecondaryActorFiles);return 0;

@@ -274,11 +274,14 @@ The outstanding body is 4154D0/17740. Its full CFG, bounded opcode/difficulty
 maps and [74-target direct-service register](ACTOR_INSTRUCTION_CALLEES.md) are
 reviewed. Six argument bridges, six setup leaves and the actor animation factory
 now have complete source with their own exact/frontier states in
-[instruction contracts](ACTOR_INSTRUCTIONS.md). Next reconstruct actor-ID
-existence 412500/42 and pointer lookup 412530/39, then the actual host/selected
-helpers 4126F0,412720,4127B0,4128E0,412900,412960 and 41A680 before remaining
-animation/projection/drop/session/projectile services. Use current ledger source
-mappings rather than historical missing-provider counts. Preserve native
+[instruction contracts](ACTOR_INSTRUCTIONS.md). Actor-ID lookups, host/selected
+helpers, presentation/UI, record-area and laser prerequisite sources are now
+supplied with their individual exact/frontier states in the handoff. The
+drop/filtered-cleanup package supplies412100/52 and414DC0/369; next follow actual
+session/distortion owners40E730/41,40E5E0/321 and40E060/1400 through their real
+lower services, then reference-angle consumer40B5E0/136 and factory40A250 before
+the full dispatcher. Use current ledger source mappings rather than historical
+missing-provider counts. Preserve native
 17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.
 
 The initial nine missing state services, damage/shot/area graph, item/drop

@@ -198,8 +198,17 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    canonical color table ownership and native family construction remain open.
    See [record-area contracts](SESSION_ACTOR_RECORD_AREA.md).
    Continue remaining dispatcher direct-callee register consumers in roadmap
-   order, beginning actual item/drop wrapper412100/52, then its remaining
-   session/drop/reference-angle dependencies. Keep concrete
+   order. Actual item/drop wrapper412100/52 is now cold complete exact: all4
+   fields, natural ESI/EAX inputs and real lower ABI retained. Filtered actor
+   cleanup414DC0/369 has complete source; cold137/369 with all4 fields versus17
+   native, full357 differing/missing positions including232 missing bytes.
+   Ob2 inlines the timer instead of the factory and stays a discarded frontier.
+   Both reuse actual lower providers; bounded real-CRT examples cover drop
+   consumption, filtered marking/effects and timer advancement in both locks.
+   See [drop/filtered-cleanup contracts](ACTOR_INSTRUCTION_DROPS.md).
+   Next session/distortion chain40E730/41 ->40E5E0/321 ->40E060/1400, identifying
+   each actual lower dependency before its consumer, then reference-angle
+   consumer40B5E0/136 and factory40A250. Keep concrete
    laser virtual/data/native-family execution as the separate R06 gate. Do not execute diagnostic factory/area anchor images.
    See [construction/factory contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4

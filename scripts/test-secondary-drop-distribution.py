@@ -64,6 +64,7 @@ def main() -> None:
         'src/SceneAnimationFactory.cpp',
         'src/SecondaryItemFactory.cpp',
         'src/SecondaryDropDistribution.cpp',
+        'src/SecondaryDropEmission.cpp',
         'src/SecondaryDropMath.cpp',
         'src/SoundEffectEnqueue.cpp',
         'tests/stage-execution-sdk.cpp',

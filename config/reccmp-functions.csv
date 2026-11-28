@@ -662,3 +662,5 @@ LaserCurveInf::Slot04,0x0042C3F0,function
 DamageSecondaryActorsInCircle,0x00414F40,function
 CleanupSessionActorRecordsInCircle,0x0040CAA0,function
 MarkSessionActorRecordsInRectangle,0x0040CF60,function
+EmitSecondaryDrops,0x00412100,function
+RequestSecondaryActorsByScriptCleanup,0x00414DC0,function

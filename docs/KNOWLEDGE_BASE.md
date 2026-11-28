@@ -4011,3 +4011,27 @@ entry is added for the three new owners. Actual-provider real-CRT branch/order/
 NaN/color/item examples pass both locks; synthetic data does not close original
 runtime or native construction. Completed generated families are disposable.
 Next actual drop wrapper412100/52, then remaining direct dispatcher dependencies.
+
+
+## Dispatcher drop emission and script-base cleanup
+
+[Actual dispatcher consumers](ACTOR_INSTRUCTION_DROPS.md) now supply412100/52
+and414DC0/369. Opcode409 always runs the distributor after optional primary
+emission, then clears the primary type; allocation failure and empty counts do
+not bypass that clear or initial distributor RNG. The wrapper is cold complete
+primary PE/MAP/PDB exact: all four fields/every byte, native ESI descriptor/EAX
+position, real item four-stack-input and distributor EDI-position/RET4 contracts.
+Boundary/origin/sole actual caller/raw-interior review and real-CRT drop examples
+pass. Its464/native451 distributor remains independently nonexact.
+
+Opcode451 filters the established deferred cleanup eligibility by script base.
+It publishes layer4 ending effects before marking1000000h, including negative-
+script marking, and always advances/returns the entry master's timer. Files use
+the live global master. Source does not call EndSecondaryActor, emit drops or
+unlink. Cold full137/native369 has all four candidate fields bound versus17
+native,357 differing/missing positions including232 missing bytes. Directed Ob2
+inlines the timer while retaining factory215/native369 (352 differences); retain
+Ob1 until the actual dispatcher/TU supplies the native factory partition. Two
+raw interior pointer candidates are ASCII ENA language tags, not code entries.
+Next actual session/distortion score/end/start chain before the reference-angle
+consumer/factory and whole dispatcher. No product/runtime closure is claimed.

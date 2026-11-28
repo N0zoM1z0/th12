@@ -661,3 +661,5 @@ LaserCurveInf::Slot04
 DamageSecondaryActorsInCircle
 CleanupSessionActorRecordsInCircle
 MarkSessionActorRecordsInRectangle
+EmitSecondaryDrops
+RequestSecondaryActorsByScriptCleanup

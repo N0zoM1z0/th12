@@ -51,6 +51,7 @@ def main() -> None:
         'src/SecondaryInstructionUi.cpp',
         'src/SceneAnimationFactory.cpp',
         'src/SecondaryMasterCleanup.cpp',
+        'src/SecondaryScriptCleanup.cpp',
         'src/SessionActorRecordCleanup.cpp',
         'src/SessionActorRecordTransition.cpp',
         'src/SessionActorRecordArea.cpp',

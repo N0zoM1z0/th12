@@ -31,7 +31,7 @@ invented nominal classes or signatures.
 | 0040E5E0 | 321 | 1 | 00418975 | Pending: review actual caller and owner |
 | 0040E730 | 41 | 1 | 00415AF4 | Pending: review actual caller and owner |
 | 0040FF10 | 267 | 1 | 0041956F | [ConstructStageScriptMesh](../src/StageSceneMeshConstruction.cpp) |
-| 00412100 | 52 | 1 | 00417A2E | Pending: item/drop convenience wrapper (not counter reset) |
+| 00412100 | 52 | 1 | 00417A2E | [EmitSecondaryDrops](../src/SecondaryDropEmission.cpp) |
 | 004124E0 | 21 | 1 | 00417AF1 | [SetSecondaryHostFlag03C](../src/SecondaryMasterAccessors.cpp) |
 | 00412500 | 42 | 1 | 004195DF | [SecondaryActorIdExists](../src/SecondaryActorLookup.cpp) |
 | 00412530 | 39 | 1 | 004195FF | [FindSecondaryActorById](../src/SecondaryActorLookup.cpp) |
@@ -44,7 +44,7 @@ invented nominal classes or signatures.
 | 00412990 | 582 | 4 | 004156DC | [CreateSecondaryActor](../src/SecondaryActorFactory.cpp) |
 | 00413700 | 306 | 7 | 00416655 | [UpdateSecondaryActorPosition](../src/SecondaryActorPosition.cpp) |
 | 00414C60 | 350 | 1 | 00418833 | [RequestSecondaryMasterActorCleanup](../src/SecondaryMasterCleanup.cpp) |
-| 00414DC0 | 369 | 1 | 00417B8C | Pending: review actual caller and owner |
+| 00414DC0 | 369 | 1 | 00417B8C | [RequestSecondaryActorsByScriptCleanup](../src/SecondaryScriptCleanup.cpp) |
 | 0041A680 | 32 | 1 | 00418784 | [SetSecondaryActorThresholdScripts](../src/SecondaryInstructionRecords.cpp) |
 | 0041A900 | 16 | 117 | 004173AC | [ActorReadIntArgument](../src/SecondaryActorArguments.cpp) |
 | 0041A910 | 61 | 9 | 00417BAD | [ActorIntDestination](../src/SecondaryActorArguments.cpp) |

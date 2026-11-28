@@ -606,6 +606,25 @@ void MasterCleanupPublication()
         master->first = NULL;
         RequestSecondaryMasterActorCleanup();
         assert(master->time.current == 2 && file.unknown130 == 3);
+        // Filtered owner has the same eligibility and publication protocol,
+        // but compares scriptBase before any per-actor effect or marking.
+        master->first = nodes;
+        const bool filtered[6] = {true, false, true, false, false, true};
+        for (int i = 0; i < 6; ++i)
+        {
+            actors[i].state.flags = flags[i]; actors[i].state.scriptBase = i == 3 ? 24 : 23;
+            if (i == 5)
+                reinterpret_cast<SecondaryActorEndingSettings *>(actors[i].state.unknown1678)->script = -1;
+        }
+        assert(RequestSecondaryActorsByScriptCleanup(23) == 3);
+        for (int i = 0; i < 6; ++i)
+            assert(actors[i].state.flags == (flags[i] | (filtered[i] ? 0x1000000 : 0)));
+        assert(file.unknown130 == 5 && registry->executedScripts == 5 && !registry->second);
+        assert(registry->firstTail->vm->offset.x == 226 && !g_MainRuntime.criticalDepth[9]);
+        assert(master->first == nodes && master->count == 6 && master->time.previous == 2);
+        assert(RequestSecondaryActorsByScriptCleanup(-1) == 4 && file.unknown130 == 5);
+        master->first = NULL;
+        assert(RequestSecondaryActorsByScriptCleanup(23) == 5 && file.unknown130 == 5);
         free(g_RenderBatch); g_RenderBatch = NULL;
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
