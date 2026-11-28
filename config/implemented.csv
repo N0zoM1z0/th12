@@ -535,3 +535,4 @@ ComputeSecondarySpecialDamage
 CreateSecondaryCircularDamage
 InitializeSecondaryShotTracking
 SecondaryShotOffset::Set
+CreateSecondaryShot

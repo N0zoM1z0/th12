@@ -4,8 +4,9 @@ The completed item/distribution sources and the maintained ending body expose
 the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
 symbols or proof of authorship. Graze, contact transition/classification and the
-timer/position leaves and actual special-damage dispatch now have complete
-source; damage and the ending controller dependencies remain open.
+timer/position leaves, special-damage dispatch and retained-shot factory/support
+now have complete owner source. Hit burst/update, damage and ending controller
+dependencies remain open; configured callback domains are separate obligations.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
 | --- | ---: | --- |
@@ -18,6 +19,12 @@ source; damage and the ending controller dependencies remain open.
 | 004073B0 | 464 | SecondarySpecialDamageView::RectangleDamage; full476/native464 with all8 constants, accumulated30/20/20 boxes |
 | 004079D0 | 94 | SecondarySpecialDamageView::SweepDamage; full86/native94 with all3 constants, independent frame/fraction |
 | 00408C10 | 20 | SecondaryNonnegativeYDamage; complete cold linked-PE exact, zero fields |
+| 004390F0 | 194 | CreateSecondaryCircularDamage; complete cold linked-PE exact with all3 fields |
+| 00439630 | 928 | CreateSecondaryShot; full877/native928 source, all31 fields decoded and28 bindings resolved; three constants stay open |
+| 0043A470 | 11 | InitializeSecondaryShotTracking; complete cold normal-COFF exact with zero relocations |
+| 0043ACC0 | 30 | SecondaryShotOffset::Set; complete32/native30 geometry, zero fields, actual burst dependency |
+| 0043A950 | 243 | Actual six-shot hit burst through mutable4B3358 descriptor and real928 factory; next source |
+| 0043AA50 | 100 | Actual burst-shot update reaches194 area producer and animation event2; next source |
 | 00439ED0 | 1438 | Contact damage over 256 records then 128 timed areas; callbacks, VM events/release/replacement, timer predicate, translation,406DE0 dispatch and CRT trig |
 | 0040FBE0 | 324 | Additional actual lower creator called by the concrete ending controller; complete semantic/ABI review pending |
 | 0044AF00 | 1700 | Concrete ending controller reaches 412990,40FBE0, actual item/ANM/sound and CRT conversion; required by callback 44A890 |
@@ -480,6 +487,87 @@ using actual ANM/lookup/timer/RNG/angle/motion/sound owners and this real tracki
 callback. Preserve other descriptor callbacks as real indirect dependencies;
 passing prepared null-callback examples cannot close their product behavior.
 Then actual 43A950 hit burst/update 43AA50 and 1438 damage join the group.
+
+## Complete retained-shot factory source
+
+`CreateSecondaryShot` now supplies the entire 439630/928 owner, preserving the
+existing reference root and 78h retained records. Checked 34h descriptors retain
+signed damage/emitter/script/sound, the actual callback fields and native offsets.
+Emitter coordinates/angle use indexed E4h observations at owner+81D8/+8224, while
+beam-active words use owner+C430. These helpers are projections into prepared
+owner storage, not new globals or invented nominal array/allocation bounds.
+
+A type 2 already-active beam returns zero before looking for an unused record.
+The first state 0 record among 256 is selected; full capacity returns zero without
+geometry/RNG/ANM/callback/sound effects. The record is reused, not cleared.
+State/descriptor/damage/dimensions are written; timer resets to current 0/fraction 0/
+previous -1 while preserving initialized scale and other flags. Hit/signaled,
+tracking and unrelated motion words remain retained unless the real create
+callback changes them. Emitter 0 copies input XYZ; other emitters scale integer
+coordinates by double 1/128 and set Z 0. Type 2 marks that emitter's beam slot.
+
+Angles 995..999 use the emitter angle when emitter is nonzero. From 1000 onward,
+nonzero emitters consume two actual RNG32 values: unsigned-double conversion,
+float-rounded signed units, float-rounded angle offset by float-pi/12 and speed
+jitter. Emitter 0 always takes the ordinary angle path, including sentinel values.
+Each chosen angle is normalized twice. Retained radial flag 1 controls the actual
+motion branch: ordinary velocity comes from real 465390; radial motion preserves
+velocity, updates radius and normalizes angle+speed twice. Offsets subtract the
+resulting velocity before adding the captured input/emitter position.
+
+The captured file creates a layer 23/script+5 VM using actual allocation/binding/
+interpreter/publication. Actual lookup preserves first-match duplicate-ID behavior.
+A VM with mask 20000000 receives the descriptor angle and mask 4. Type 2 creates a
+second script 8 VM through the current file. Then the configured create callback
+runs with actual owner/shot/argument, optional signed sound queues with current
+shot X, and the captured looked-up primary VM receives translated XYZ. Missing
+VM paths retain the native clear-ID followed by dereference; no safe return is
+invented. Other descriptor callbacks stay stored as actual dependencies.
+
+```bash
+scripts/repo-python scripts/test-secondary-shot-factory.py
+scripts/repo-python scripts/build-match-unit.py --unit create-secondary-shot
+scripts/repo-python scripts/compare-linked-function.py --unit create-secondary-shot
+```
+
+The retained cold complete primary is 877/native 928. PE/MAP/PDB ownership and
+exhaustive decoding cover all 31 linked fields. Twenty-eight resolve uniquely
+through real source symbols to canonical native destinations. Two double 2^32
+corrections differ from native float operands, and one float-rounded pi constant
+has no unique public MAP symbol; these three fields remain explicitly unbound.
+The frontier recipe records the proven subset and cannot authorize exactness.
+Independent decoding also checks all 30 native external fields against these
+bindings, the one extra lookup call and the three open constants. Candidate
++339/+447 use double 2^32 versus native float 4A3E10; +383 has the same float-rounded
+pi value as native 4A3CD8 but lacks a unique public symbol. No wrong-width target
+binding is invented to normalize these fields. The strict complete-size comparator rejects it. No partial/prefix/masked credit
+or new exact row follows. Lookup remains an extra call versus native inline
+loops; register/save/frame/scheduling and ANM position/layer register choices
+also remain open codegen questions.
+
+The isolated context initially specialized fixed RNG/renderer/ANM arguments.
+Independent actual lower-service receivers/arguments now retain their general
+contracts. Only actual script binding and polar support TUs use ordinary COFF,
+restoring observed thiscall entries (including polar ECX) without fake signatures.
+The genuine hit burst is the next caller evidence, rather than arbitrary profile
+or source-form searches. Historical primary families remain deleted.
+
+The real-CRT graph passes both critical-section modes using actual interpreter,
+ANM, lookup, RNG, angle/polar, tracking initializer and sound owners. Cases cover
+first/final slots, full pool and active-beam early return/nonaccess, retained
+motion/timer fields and unrelated owner bytes, ordinary/emitter/sentinel/radial
+paths, both uint high-bit corrections, primary/auxiliary VMs, actual opcode82
+rotation flags, duplicate IDs, rejected script binding and optional sound.
+A new high-bit case rebuilds only the changed test TU before relinking the
+unchanged owned graph. No owned provider is replaced with a test return.
+
+The factory's bounded dependency gate passes for these prepared inputs and the
+known hit-burst descriptor's null-create path plus actual tracking initializer.
+Other configured create/update/hit callback bodies, loader/configuration domain,
+bootstrap, original runtime and full damage execution remain explicit product
+obligations. Next implement actual 43AA50 update using exact 194 producer, then
+43A950 hit burst with this real factory and mutable descriptor, then 1438 damage.
+Completed factory families and raw reviews are removed after retaining findings.
 
 ## Preserve the concrete cycle
 

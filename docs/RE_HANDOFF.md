@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete retained-shot factory](ACTOR_CROSS_SYSTEM.md) now supplies 439630/928
+with actual ANM/lookup/RNG/angle/polar/sound and tracking callback owners. Both-lock
+real-CRT capacity/beam/reuse/timer/angle/radial/RNG/VM/duplicate-ID/rejected-binding/
+callback/read-only cases pass. Cold complete primary 877/native 928 owns/decodes
+all 31 fields: 28 unique canonical bindings, two double 2^32 corrections and one
+unnamed pi remain open. Extra lookup call, frame/register/scheduling and ANM
+private-ABI choices remain nonexact; no exact row. Independent actual lower-call
+inputs preserve general contracts, ordinary binding/polar support restores their
+native thiscall entries. Other configured callbacks and bootstrap remain open.
+**Next 43AA50/100 actual update using exact 4390F0/194, then 43A950/243 hit burst
+through this real factory and mutable 4B3358 descriptor, then 439ED0/1438 damage.**
+Completed factory/test/raw review families are removed; cold-build selected unit.
+
+
 [Shot tracking and burst geometry](ACTOR_CROSS_SYSTEM.md) now have source.
 Tracking 43A470/11 is cold normal-COFF exact: full single-function COMDAT, current
 receipt, zero relocations and zero differences after individual boundary/origin

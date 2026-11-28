@@ -2959,3 +2959,29 @@ and private EAX versus native FSINCOS/ECX spill. Finite/signed-radius/signed-zer
 neighbor-memory examples pass with real CRT, without exact or original-runtime
 credit. The next actual 928 factory must preserve configured callbacks and use
 the existing ANM/motion/angle/RNG/timer/sound providers before hit burst/damage.
+
+## The retained-shot factory preserves reuse and real callback ordering
+
+[CreateSecondaryShot](ACTOR_CROSS_SYSTEM.md) now supplies full 439630/928 source
+with the existing reference root, 256 retained 78h records and checked 34h descriptor.
+Beam gate precedes capacity search; full capacity has no creation effects.
+The selected record is reused, preserving motion/hit/timer-scale/tracking words
+outside observed writes. Indexed emitter geometry and 995/1000 angle modes retain
+actual RNG rounding/consumption, double normalization and radial behavior.
+Actual ANM/lookup/auxiliary VM, configured create callback, signed sound and
+captured primary-VM offset updates follow native order. Duplicate lookup IDs
+therefore affect the old matching VM, not necessarily the newly allocated one.
+
+Both-lock real-CRT cases pass with real owned providers and the actual tracking
+callback, including uint high-bit conversion, last slot/full capacity, retained
+memory, beam, radial/sentinel, rotation opcode, duplicate-ID and rejected binding
+paths. The bounded dependency gate covers prepared data and the known burst's
+null-create path; other configured callbacks and bootstrap stay product work.
+
+Cold complete primary 877/native 928 owns/decodes all 31 fields: 28 unique canonical
+symbol bindings, two double 2^32 corrections and one unnamed pi binding stay open.
+Independent true lower-call inputs remove accidental fixed-global/argument
+specializations; ordinary binding/polar support preserves thiscall entries.
+Extra lookup call, stack/register/scheduling and ANM private-ABI frontiers remain
+nonexact, without masked credit. Next actual 43AA50 update and 43A950 hit burst
+using exact 194 area producer and real 928 factory before 1438 damage.
