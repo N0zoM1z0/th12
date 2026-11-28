@@ -547,3 +547,4 @@ SetSecondaryTrailPointPolar,0x004108E0,function
 DrawSecondaryTrailEffect,0x00410590,function
 ReleaseSecondaryTrailEffect,0x004105C0,function
 HandleSecondaryTrailEvent,0x004105D0,function
+CreateSecondaryRetainedEffect,0x0040FBE0,function

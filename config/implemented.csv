@@ -546,3 +546,4 @@ SetSecondaryTrailPointPolar
 DrawSecondaryTrailEffect
 ReleaseSecondaryTrailEffect
 HandleSecondaryTrailEvent
+CreateSecondaryRetainedEffect

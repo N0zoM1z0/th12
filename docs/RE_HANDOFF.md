@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[General retained-effect creator](SECONDARY_EFFECTS.md) now supplies40FBE0/324
+with natural by-value hidden ID return and generic callback data. Actual ANM/
+lookup/type1/list/mesh providers pass both-lock60-TU real-CRT lifecycle/removal,
+absent-initializer/negative/disabled mesh and enabled16x16/15-row cases. Final cold
+complete primary320/native324 binds all12 fields including own CIL EH static;
+ANM private result/registers and append node register remain nonexact. Strict
+size rejection adds no exact credit. The original descriptor data provider and
+other callback domains remain open; prepared fixture rows do not close them.
+**Next source type5's4105E0/308 alternate trail using the already sourced shared
+hooks, then type0/type2 and larger3/4 families, retain the actual descriptor table,
+and join44AF00 controller with state/creator/ending.** Creator families/receipts/
+raw review are removed; pending controller evidence remains private.
+
+
 [Actual trail drawing/callbacks](SECONDARY_EFFECTS.md) now supplies410590/42
 through real world-state/polyline/flush. CRT pending-quads/cache/capacity/zero-count
 and SDK mutation cases pass without owned stubs. Cold complete42/all3 bindings

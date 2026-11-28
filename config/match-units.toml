@@ -15293,3 +15293,34 @@ linkages = [
   { offset = 14, type = "REL32", symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@Z", target = 0x459a60 },
   { offset = 34, type = "REL32", symbol = "?DrawScenePolyline@@YGHPBUScenePrimitivePoint@@PBIH@Z", target = 0x45d5d0 },
 ]
+
+
+[units.create-secondary-retained-effect]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryEffectFactory.cpp"
+inputs = ["src/SecondaryEffectFactory.hpp"]
+support_sources = ["src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneMesh.cpp", "src/StageSceneScript.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/VmBindings.cpp", "probes/stage-mesh-construction-context.cpp", "src/SecondaryEffectList.cpp", "src/SecondaryTrailEffect.cpp", "src/SecondaryTrailUpdate.cpp", "src/SecondaryTrailPolar.cpp", "src/SecondaryTrailDrawing.cpp", "src/SecondaryTrailCallbacks.cpp", "src/Random.cpp", "src/SceneAnimationWorldState.cpp", "src/ScenePrimitivePolyline.cpp", "src/RenderBatch.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "probes/secondary-effect-factory-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SecondaryTrailPolar.cpp"]
+output_dir = "build/match-linked/SecondaryEffectFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryEffectFactoryProbe@56"
+functions = ["CreateSecondaryRetainedEffect"]
+symbol = "?CreateSecondaryRetainedEffect@@YG?AUAnimationVmId@@HPBX@Z"
+target_address = 0x40fbe0
+size = 324
+# Complete320/native324; all12 decoded fields uniquely bound, including own EH static.
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?CreateSecondaryRetainedEffect@@YG?AUAnimationVmId@@HPBX@Z", target = 0x49750b, eh_static = true },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x4ad138 },
+  { offset = 46, type = "DIR32", symbol = "?g_SessionOwner43d4@@3PAXA", target = 0x4b43d4 },
+  { offset = 57, type = "DIR32", symbol = "?g_SecondaryEffectDescriptors@@3PAUSecondaryEffectDescriptor@@A", target = 0x4af160 },
+  { offset = 64, type = "DIR32", symbol = "?g_SecondaryEffectDescriptors@@3PAUSecondaryEffectDescriptor@@A", target = 0x4af160 },
+  { offset = 99, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0 },
+  { offset = 107, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc },
+  { offset = 116, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x461920 },
+  { offset = 191, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea },
+  { offset = 239, type = "REL32", symbol = "?AppendSecondaryEffectNode@@YGXPAUSecondaryEffectNodeView@@0@Z", target = 0x4109f0 },
+  { offset = 246, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea },
+  { offset = 277, type = "REL32", symbol = "??0StageScriptMesh@@QAE@HH@Z", target = 0x40ff10 },
+]

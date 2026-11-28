@@ -278,3 +278,74 @@ families/receipts and raw drawing/callback reviews are removed after checkpointi
 The actual type1 initializer/update/draw/release/event bodies are now supplied.
 Next reconstruct the general324-byte creator, its canonical descriptor provider
 and remaining initializer/hook domains before closing controller/state recursion.
+
+
+## General retained-effect creator source
+
+`SecondaryEffectFactory.cpp` supplies40FBE0/324. The reconstruction returns the
+existing four-byte `AnimationVmId` by value: VC9 naturally emits the observed
+hidden output address/type/input stack layout, returns that address in EAX and
+uses RET12. This is an evidence-backed representation, not a claim about the
+original nominal C++ declaration. The input is generic `const void *`: type0's
+40FD40 initializer copies a52-byte payload, so a universal CameraVector contract
+would overstate the known type1/type5 position role.
+
+The source captures existing43D4 owner and the selected24-byte descriptor, reads
+script before zeroing the returned ID, and preserves unchecked indexing. Script
+>=0 calls actual ANM creation with layer23/null position/zero flags, reloads the
+global renderer for lookup, clears the result on missing lookup but still invokes
+any initializer and writes all four VM hooks. Descriptor fields are loaded after
+the actual initializer call. The source does not invent missing-VM protection.
+Script-1 value-initializes a32-byte node with actual operator new, appends to the
+existing owner+18 sentinel and constructs the actual16-by-16 stage mesh before
+copying update/draw pointers. Other negatives return zero without accessing file
+or input. Native allocation/EH sequencing follows the ordinary C++ expressions;
+allocation-failure and exception fault injection are not claimed by the fixture.
+
+The writable descriptor storage at canonical4AF160 is declared as an external
+unsized array. Its original seven-row data definition and other callbacks remain
+separate work. The fixture prepares a writable input prefix: row1 has the actual
+original type1 script and all five real callbacks; row0 is controlled branch input
+for absent initializer/other negative/mesh cases. These prepared values do not
+reconstruct or accept the original initial table. The typed callback views retain
+genuine VM/input/event roles; casts bridge already maintained i386 callback views
+without adding dummy register parameters or replacing owned behavior.
+
+
+The final generic-input cold context owns one complete **320/native324** primary
+PE/MAP/PDB contribution, with a current receipt and exhaustive **12** uniquely
+bound fields, including its own CIL static EH handler. Natural by-value return
+emits the observed hidden-result prologue, node value-initialization, allocation/
+constructor unwind structure and RET12. ANM private input/result materialization
+and append node ECX versus native EDX remain concrete frontiers; native324 is
+still the full acceptance target and the strict size guard rejects this context.
+No prefix, masked comparison or exact row is added. Initial typed-XYZ diagnostics
+were replaced by this final generic-input producer before checkpointing.
+
+The60-TU actual-CRT fixture passes both locking modes. Actual type1 creation
+selects script0, runs the real216-byte initializer, installs all five actual hooks,
+invokes the stored update pointer through15 generated points/62 RNG16 steps and
+then calls actual VM removal/release/data cleanup. ID/file/RNG/VM/position/owner/
+descriptor retention checks pass. Controlled descriptor inputs also cover absent
+initializer, script-2 without owner/input access, disabled mesh plus tail append/
+hook copying, and enabled16-by-16 mesh with all15 actual ANM rows (script81/layer28).
+The real binding-block destructor and VM removal clean up those resources.
+
+Every owned ANM/interpreter/pool/lookup/mesh/RNG/angle/drawing/lifecycle provider
+in that fixture is maintained source; external SDK math forwards through Wine.
+The fixture used the final generic-input COFF symbol and current source objects.
+It does not supply the original seven-row descriptor initializer, other callback
+domains, resource loading, original runtime or whole-product closure. Next fill
+those actual descriptor families, beginning with type5's alternate trail and
+shared already-sourced hooks, then type0/type2 before the larger3/4 families.
+The concrete controller can subsequently use that supplier with state/creator.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit create-secondary-retained-effect
+scripts/repo-python scripts/compare-linked-function.py --unit create-secondary-retained-effect
+scripts/repo-python scripts/test-secondary-effect-factory.py
+```
+
+The comparison is an expected complete-size rejection. Completed creator
+comparison/test families and raw creator review are removed after checkpointing.
+Pending concrete controller evidence remains private until retained in source.

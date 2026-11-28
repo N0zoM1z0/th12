@@ -3137,3 +3137,24 @@ zero differences and enter the exact ledger. They are real descriptor callbacks;
 actual VM removal owns allocation release. No larger callback/creator/runtime
 closure follows. The concrete type1 body graph is sourced; general creator,
 canonical descriptor provider and remaining callback domains are next.
+
+
+## General effect creation naturally retains a hidden by-value ID return
+
+[The complete324-byte creator](SECONDARY_EFFECTS.md) now supplies both ANM and
+mesh branches with actual providers. Returning the existing ID wrapper naturally
+emits the observed hidden-result/type/input stack, EAX output address and RET12.
+The generic input is void data: actual type0 copies52 bytes, while trail callbacks
+interpret XYZ. The descriptor script is captured before ID clear; actual hook
+fields reload after initialization. Missing lookup still reaches native callback/
+hook access. The-1 branch zeroes/appends a32-byte node and invokes real16x16 mesh
+construction. No allocation or error policy is invented.
+
+Final cold complete primary320/native324 uniquely binds all12 fields, including
+its own CIL EH static. ANM private result/registers and append node register remain
+nonexact; strict size rejection adds no exact credit. Both-lock60-TU actual-CRT
+trail lifecycle/removal, absent initializer/other negative, disabled/tail and full
+15-row mesh examples pass. The prepared writable descriptor inputs are not the
+original initial table; actual other families and bootstrap remain open. Next
+supply type5's alternate trail then type0/type2 and larger3/4 callback families.
+Completed creator comparison/test/raw families are removed.
