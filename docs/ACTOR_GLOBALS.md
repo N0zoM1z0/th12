@@ -66,8 +66,136 @@ scripts/repo-python scripts/compare-coff-function.py --unit secondary-actor-glob
 ```
 
 Completed selected object/receipt families are removed after the local checkpoint.
-The next package supplies the three geometry leaves and both complete value
-readers. Those readers have deliberately different RNG, clock, conversion and
-selected-actor fallback behavior; casting the float reader cannot reconstruct
-the integer reader. The actual 4154C0 adapter and 4154D0 instruction dispatcher
-remain required before the controller/state/creator/ending runtime gate.
+The following package supplies the three geometry leaves and both complete value
+readers. The actual 4154C0 adapter and 4154D0 instruction dispatcher remain required
+before the controller/state/creator/ending runtime gate.
+
+## Geometry and complete value readers
+
+`SecondaryActorGeometry.cpp` supplies XY distance at 41C4C0/52, world-motion
+velocity angle at 41C530/32 and reference angle at 4377A0/106.
+`SecondaryActorGlobals.cpp` supplies both actual value-reader overrides,
+419A20/1232 and 41A000/1364. Each reader owns a full 71-entry, 284-byte table for
+references -10000 through -9930, together with its default branch. Integer native
+code is 946 bytes plus two alignment bytes; float native code is 1079 bytes
+plus one alignment byte. The complete table remains part of each owner.
+
+XY distance subtracts position minus reference without rounding each difference
+to float. The squared sum rounds to float before the real CRT square root;
+the final result rounds again. In particular, a finite 1e20 coordinate produces
+an infinite distance through squared-sum overflow. It is not a stable hypot.
+Velocity angle uses the motion record's Y/X velocity and actual CRT atan2,
+preserving signed-zero quadrants. Reference angle first rounds both deltas to
+float. Coincident XY, including signed zero, returns +pi/2 rather than atan2(0,0).
+NaN does not take this ordered zero branch. Z is unused by all three operations.
+
+The readers intentionally differ:
+
+| Reference | Integer reader | Float reader |
+| --- | --- | --- |
+| -10000 | RNG word interpreted as signed int | Unsigned RNG word converted through x87 |
+| -9999 | Truncated RNG unit | RNG unit |
+| -9998 | Zero, with no RNG call | Signed RNG unit times the original double pi constant |
+| -9989/-9956/-9955 | Zero | Reference angle from world/local/offset position |
+| -9988 | Frame current | Frame fraction |
+| -9963/-9962 | Unchecked selected actor X/Y, truncated | Selected X/Y with null fallbacks 0/128 |
+| -9961 | Actual missing-ID lookup, then signed script ID | Zero without a lookup or ID mutation |
+
+Both readers retain the own/selected variable ranges, reference and motion
+aliases, counter, flag bit 23, four difficulty comparisons, master fields and
+settings. Integer conversions use the actual CRT truncation path. The weighted
+setting wraps its 32-bit addition/product before signed conversion. The master's
+previous-ID word converts as signed for float reading despite its storage's
+unsigned declaration. Unsupported references return zero, not a guessed alias.
+
+The nominal float ABI does not force every x87 return to single precision.
+The RNG-word arm performs FILD and unsigned correction without a float store;
+for seed 8000h it returns the exact integer 2967334899 in ST0. A float storage
+boundary rounds that to 2967334912. Signed integer-to-float arms similarly retain
+the unrounded integer until a consumer stores it. Do not force an extra rounding
+operation merely because a portable float expression suggests one.
+
+## Bounded real-CRT execution
+
+```bash
+scripts/repo-python scripts/test-actor-globals.py
+```
+
+The fixture links the actual geometry, four accessor bodies, shared RNG/ANM RNG
+helpers, VM lookup and missing-ID operations with the pinned VC9 real CRT. It
+uses explicitly prepared physical actor/master/reference/VM/settings storage and
+qualified calls. No actor constructor, virtual substitute, diagnostic address
+anchor, script fixture callback or manually registered actor is used.
+
+Checks pass both actual RNG lock modes, exact seed/call-count preservation,
+integer/default versus float/RNG behavior and both extended-return and stored
+float values. Raw fixed-offset variable writes are observed through the actual
+pointer/value accessors across own, selected and master cells. Geometry checks
+cover ignored Z, squared-sum overflow, NaN, signed-zero velocity quadrants,
+coincident reference vectors and delta-rounding at 2^24. Clock roles, CRT NaN
+conversion, selected fallbacks, signed previous ID, wrapped settings, difficulty,
+flag bits and the real negative script ID also pass. Float -9961 is exercised
+with a null renderer to verify that this default branch never performs lookup.
+
+These are owned-source semantics, not original-game runtime equivalence. The
+actual instruction dispatcher, constructor-to-script execution and recursive
+controller cycle remain separate obligations.
+
+## Native comparison and next caller context
+
+| Owner | Full native bytes | Cold complete candidate | Result |
+| --- | ---: | ---: | --- |
+| XY distance | 52 | 52 | Exact, sole actual CRT square-root field |
+| Velocity angle | 32 | 32 | Exact, sole actual CRT atan2 field |
+| Reference angle | 106 | 101 | Frontier, all three fields assigned |
+| Integer value reader | 1232 | 1216 | Frontier, all 138 fields assigned; native has 139 |
+| Float value reader | 1364 | 1564 | Frontier, all 122 fields assigned; native multiplicities agree |
+
+Each row uses current cold producer receipts, full primary PE/MAP/PDB ownership
+and complete decoding. Distance and velocity angle have zero differences across
+their full extents with actual CRT bindings after boundary/origin review. The
+distance's sole raw exterior opcode candidate at 41C552 is the 78h displacement
+inside the actual CMP instruction at 41C550. It is not a decoded branch. Neither
+exact leaf has an exterior interior pointer; the velocity leaf has no raw branch
+candidate. Existing indeterminate origins remain unchanged.
+
+The genuine integer and float callers supply the distance's actual position/
+reference inputs without register annotations. Float delta locals initially
+produced two premature stores and a 66-byte candidate. Double intermediates
+retain the original unrounded subtraction and naturally produce the exact
+52-byte owner. Velocity angle naturally needs its original aligned frame and
+float result store. No copied bytes, padding or artificial ABI is used.
+
+The retained contexts also include the existing actual ANM argument-reader body,
+which selects either primary or text RNG state. Without it, LTCG specializes
+the shared RNG-unit callees to the actor's single state, removing two/three state
+loads from the integer/float readers. Adding the real consumer restores those
+native field multiplicities. That producer does not claim new ANM exact credit.
+
+The integer reader still folds own and selected world-X conversion into one
+tail, where native has two physical conversion sites. Its complete table/local
+offsets and owner size remain strict rejections. The float reader retains an
+additional aligned EBP frame and repeated return sequences; all external field
+multiplicities agree, but full size and local destinations do not. Reference
+angle uses private EAX input and a different caller/callee stack-alignment split
+from native ECX/aligned callee. Full diagnostic replay includes all missing or
+additional bytes and never grants masked or equal-size-only credit.
+
+Reference angle has fifteen native direct call sites, of which three are these
+float-reader arms. Other incoming owners remain unsourced, including the
+40B5E0/136 consumer, whose direct factory dependency is 40A250. Preserve that
+concrete R06 caller question rather than imposing a fake ECX declaration or
+reconstructing an unrelated subsystem now. The next active actor owner remains
+the actual 4154C0 adapter and 17,740-byte 4154D0 state instruction dispatcher.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit secondary-actor-distance-xy --unit secondary-actor-velocity-angle --unit secondary-actor-reference-angle --unit secondary-actor-read-global-int --unit secondary-actor-read-global-float
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-distance-xy
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-velocity-angle
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-reference-angle
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-read-global-int
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-read-global-float
+```
+
+The first two comparisons pass; the remaining three reject complete owner size.
+Completed selected producer/test/review families are removed after checkpointing.

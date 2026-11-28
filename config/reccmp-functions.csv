@@ -574,3 +574,8 @@ UpdateSecondaryActorState,0x00413840,function
 CreateSecondaryActor,0x00412990,function
 SecondaryActorGlobalIntPointer,0x00419EF0,function
 SecondaryActorGlobalFloatPointer,0x0041A560,function
+SecondaryActorDistanceXY,0x0041C4C0,function
+SecondaryActorVelocityAngle,0x0041C530,function
+SecondaryActorReferenceAngle,0x004377A0,function
+SecondaryActorReadGlobalInt,0x00419A20,function
+SecondaryActorReadGlobalFloat,0x0041A000,function

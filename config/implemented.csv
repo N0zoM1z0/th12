@@ -573,3 +573,8 @@ UpdateSecondaryActorState
 CreateSecondaryActor
 SecondaryActorGlobalIntPointer
 SecondaryActorGlobalFloatPointer
+SecondaryActorDistanceXY
+SecondaryActorVelocityAngle
+SecondaryActorReferenceAngle
+SecondaryActorReadGlobalInt
+SecondaryActorReadGlobalFloat

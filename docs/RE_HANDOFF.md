@@ -49,6 +49,25 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Geometry and both value-global overrides](ACTOR_GLOBALS.md) now have complete
+source. 41C4C0/52 XY distance and 41C530/32 velocity angle are cold full primary
+exact, each with its actual sole CRT field/current receipt/zero differences.
+Reference angle is 101/native106, all three fields assigned. Integer reader is
+1216/native1232, all 138 fields assigned versus 139 native; own/selected world-X
+conversion tail folds. Float reader is 1564/native1364, all 122 fields assigned
+with matching native external multiplicities, but an extra aligned EBP frame
+and return sequences. Strict complete owner/local rejection remains. Existing
+real ANM caller preserves shared RNG input rather than single-state specialization.
+Actual eight-TU real-CRT checks pass geometry/NaN/signed-zero/overflow/delta
+rounding, both RNG locks, pointer/value/clock/settings/VM/default/fallback paths.
+Native unsigned-RNG float arm returns integer 2967334899 in ST0 before float
+storage rounds to 2967334912; preserve both observations. **Next actual
+4154C0/11 adapter plus 4154D0/17740 instruction dispatcher**, then the real
+controller cycle. The three reference-angle arms are only three of fifteen
+incoming calls; 40B5E0/136 ->40A250 is a concrete later R06 caller obligation.
+Completed selected producer/test/review families are removed; only the pending
+private state-instructions hypothesis remains for the next package.
+
 [Two actual pointer globals](ACTOR_GLOBALS.md), 419EF0/270 and 41A560/278, are
 cold complete normal-COFF exact. All 21/19 DIR32 fields and complete switch/map/
 alignment bytes have zero differences. Each local uses its actual COFF symbol

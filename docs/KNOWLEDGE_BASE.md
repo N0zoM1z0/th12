@@ -3507,3 +3507,40 @@ Next three actual geometry leaves and both complete value readers, whose native
 RNG/clock/conversion/fallback differences preclude a shared cast-based reader,
 then the actual adapter/large instruction dispatcher. Whole recursive runtime
 and native product remain open. Completed selected object families are removed.
+
+## Actor geometry, value globals and x87 return boundaries
+
+[Three geometry leaves and both value readers](ACTOR_GLOBALS.md) now have full
+source through real member methods and existing RNG/VM/CRT providers. XY distance
+41C4C0/52 and velocity angle 41C530/32 are cold complete primary PE/MAP/PDB exact,
+with current receipts, sole actual CRT fields and zero differences. Distance
+requires unrounded deltas followed by float-rounded squared sum/result; early
+float deltas were a genuine 66-byte/precision mismatch. Coincident reference
+angle returns +pi/2 after float delta rounding; NaN takes atan2. Its 101/native106
+private-input/alignment frontier remains, with all three fields assigned.
+
+The real value readers deliberately differ in RNG side effects, frame current/
+fraction, angle references, selected-actor null fallback and script-ID lookup.
+Unsigned RNG float conversion retains the exact integer in x87 ST0 until float
+storage: seed 8000h produces 2967334899 before storing 2967334912. Actual real-CRT
+checks separately validate both observations, both RNG lock modes and exact call/
+seed preservation. Raw variable/pointer/readback, signed-zero, overflow, NaN,
+2^24 delta rounding, CRT truncation, settings wrap, signed previous ID, difficulty,
+flags and the actual negative VM script ID pass without virtual substitutions.
+
+Retained cold integer reader is 1216/native1232 with all 138 fields versus 139;
+own and selected world-X conversion share a candidate tail. Float reader is
+1564/native1364 with all 122 fields and matching native external multiplicities,
+but a different aligned frame/return layout. Both full tables and all fixed local
+offsets remain strict acceptance obligations. The existing actual ANM consumer
+preserves the shared RNG helper's two possible state inputs; omitting it lets
+LTCG remove two/three native actor state loads through specialization.
+
+Native boundary/origin classifications stay separate. A raw opcode candidate
+into distance at 41C552 is inside CMP's displacement, not a control instruction.
+The next actual owner is the 4154C0 adapter plus 4154D0/17740 instruction dispatcher.
+Reference-angle alignment/private ABI also needs its other incoming R06 owners
+(three of fifteen native calls are now supplied; 40B5E0/136 calls factory40A250).
+No constructor-to-script or recursive controller runtime gate is claimed.
+Completed comparison/test/review families are removed; the pending private
+instruction hypothesis is retained for the next package.
