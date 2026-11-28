@@ -10,6 +10,26 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Exact session-object transition list services
+
+The complete actual 428670/121 and 428750/47 list services are now exact in
+`SessionObjectListServices.cpp`. Cold normal-COFF replays both reset-service
+DIR32 fields; primary linked-PE PE/MAP/PDB ownership and exhaustive sole DIR32
+replay accept the filtered service. Every byte matches, following native
+boundary/origin/caller and full raw interior-reference review. Origins stay
+indeterminate. No helper fixture or altered callee ABI supplies the virtual work.
+
+The reset includes state1, lazily binds or preserves timer+438 scale/flags,
+resets to frame -1, captures the virtual target, clears protection and calls
+(1,0); return0. Capturing the virtual target before protection assignment removes
+12 initial scheduling differences. Filtered transition skips state1 and returns1
+without adding callback results. Its ordinary COFF body is58, but a natural LTCG
+probe recovers exact47 with actual emitItems EBX/respectProtection EDI and RET.
+Dispatcher call sites 4187BB/41882E pass (1,0)/(0,0). Both save next+8 before calls.
+Actual-provider list/timer/item/effect examples pass in both lock branches.
+Next follow the distinct slot+1C providers required by 4286F0, then its caller
+and remaining session/factory owners. See [contracts](SESSION_RETAINED_ANIMATION.md).
+
 ## Actual session-object transitions before dispatcher list services
 
 The complete slot+14 owners 42A800/604,42BD90/741,42E3E0/460 now have source in
@@ -34,8 +54,8 @@ Actual ANM/real-CRT examples pass both locks, protection, sampling/clipping,
 signed script and node stride, item ring/velocity and mixed retained-constructor
 list execution through all three real bodies. Synthetic input vtables do not
 close native family construction or original/reconstructed runtime equivalence.
-Next supply actual dispatcher list callers 428670/428750, then the distinct
-slot+1C dependency for 4286F0 and remaining factory/session owners. See
+The following list-service package supplies exact 428670/428750; next follow the
+distinct slot+1C dependency for 4286F0 and remaining factory/session owners. See
 [complete transition contracts](SESSION_RETAINED_ANIMATION.md).
 
 ## Retained animation construction and actual virtual state

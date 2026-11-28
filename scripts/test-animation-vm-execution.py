@@ -52,6 +52,7 @@ def main() -> None:
         'src/SessionActorRecordTransition.cpp',
         'src/SessionRetainedAnimationConstruction.cpp',
         'src/SessionObjectTransition.cpp',
+        'src/SessionObjectListServices.cpp',
         'src/SessionObjectPolar.cpp',
         'src/SecondaryItemFactory.cpp',
         'src/SecondaryDropMath.cpp',

@@ -17275,3 +17275,34 @@ linkages = [
   { offset = 401, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
   { offset = 411, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
 ]
+
+[units.reset-transition-session-objects]
+artifact_kind = "coff"
+source = "src/SessionObjectListServices.cpp"
+inputs = ["src/SessionObjectListServices.hpp", "src/SessionLowerCleanup.hpp"]
+object = "build/match/SessionObjectListServices.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ResetAndTransitionSessionObjects"]
+symbol = "?ResetAndTransitionSessionObjects@@YAHXZ"
+target_address = 0x00428670
+size = 121
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 62, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+]
+
+[units.transition-session-objects]
+artifact_kind = "linked-pe"
+source = "src/SessionObjectListServices.cpp"
+inputs = ["src/SessionObjectListServices.hpp", "src/SessionLowerCleanup.hpp"]
+support_sources = ["probes/session-object-list-context.cpp"]
+output_dir = "build/match-linked/SessionObjectListServices"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionObjectListProbe@12"
+functions = ["TransitionSessionObjects"]
+symbol = "?TransitionSessionObjects@@YGHHH@Z"
+target_address = 0x00428750
+size = 47
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+]

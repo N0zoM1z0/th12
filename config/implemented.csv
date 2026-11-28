@@ -619,3 +619,5 @@ SessionObjectPolarPair::SetPolar
 SessionObjectTransitionView::TransitionLine
 SessionObjectTransitionView::TransitionClippedLine
 SessionObjectTransitionView::TransitionNodes
+ResetAndTransitionSessionObjects
+TransitionSessionObjects

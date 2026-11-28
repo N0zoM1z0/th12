@@ -122,8 +122,13 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Actual mixed-list source examples now pass all three bodies, a state1 skip,
    both lock branches and real effect publications. Synthetic input vtables do
    not close native family construction or original/reconstructed equivalence.
-   Next supply actual dispatcher list callers 428670/121 and 428750/47. Then
-   follow 4286F0's distinct slot+1C providers before that caller and the pending
+   Completed exact: actual list callers 428670/121 (normal-COFF, both DIR32)
+   and 428750/47 (linked-PE, sole DIR32, natural caller recovers EBX/EDI). Full
+   cold zero-difference owners, boundary/origin/caller review and actual-provider
+   list/timer examples pass. Reset includes state1 objects, binds/preserves the
+   timer scale as appropriate and clears protection before (1,0); filtered pass
+   skips state1 and forwards both inputs, ignoring callback results.
+   Next follow 4286F0's distinct slot+1C providers before that caller and pending
    factory/session dependencies. Preserve next+8 before every virtual call.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
@@ -166,6 +171,8 @@ all four scripts, timer/field defaults, old release, publication/index/settings
 order and real cleanup dependencies, in both lock branches. Its expanded mixed
 list executes all three real transition bodies and skips state1; separate source
 examples check protection, sample counts, clipping and actual item-ring effects.
+Both actual list services additionally pass empty/state1/protected lists, reset
+of transitioned objects, timer scale/flag preservation and real item/effect counts.
 Native family construction, original/reconstructed equivalence and full
 actor-cycle execution remain open. Earlier animation-factory and
 argument fixture findings remain in the topic documents; no whole-game runtime

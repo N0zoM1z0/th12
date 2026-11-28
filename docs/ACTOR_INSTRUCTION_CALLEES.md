@@ -63,9 +63,9 @@ invented nominal classes or signatures.
 | 00421740 | 55 | 1 | 00415D0D | [PublishActorInstructionHostAnimation](../src/SecondaryInstructionUi.cpp) |
 | 00422C40 | 69 | 1 | 0041620D | [CacheActorInstructionPosition](../src/SecondaryInstructionUi.cpp) |
 | 00428450 | 208 | 3 | 00418B56 | Pending: review actual caller and owner |
-| 00428670 | 121 | 1 | 00419387 | Pending: review actual caller and owner |
+| 00428670 | 121 | 1 | 00419387 | [ResetAndTransitionSessionObjects](../src/SessionObjectListServices.cpp) |
 | 004286F0 | 95 | 4 | 004190A0 | Pending: review actual caller and owner |
-| 00428750 | 47 | 2 | 004187BB | Pending: review actual caller and owner |
+| 00428750 | 47 | 2 | 004187BB | [TransitionSessionObjects](../src/SessionObjectListServices.cpp) |
 | 0043E250 | 225 | 1 | 00415B01 | [PublishActorInstructionPopup](../src/SecondaryInstructionUi.cpp) |
 | 004529A0 | 85 | 1 | 00418809 | [CreateStageTransition](../src/SceneTransitionCreation.cpp) |
 | 00453E20 | 164 | 1 | 004187D5 | [QueuePositionedSound](../src/SoundEffectEnqueue.cpp) |

@@ -210,6 +210,37 @@ clears+44C and calls slot+14 with (1,0). In contrast 4286F0/95 stores a manager
 vector+470, invokes **slot+1C**, and sums EAX results; it is not the same virtual
 service. Keep those dispatcher dependencies separate.
 
+`SessionObjectListServices.cpp` now supplies both slot+14 list callers. Complete
+cold 428670/121 normal-COFF matches with both DIR32 fields, and complete
+428750/47 linked-PE matches with its sole DIR32, primary PE/MAP/PDB ownership,
+exhaustive decoding and no byte differences. Both native boundaries/origins,
+actual dispatcher callers and full raw interior-reference scans were reviewed;
+no interior reference candidate was found. Origins remain indeterminate.
+
+The reset service captures next, resets timer+438 to frame -1 with the actual
+lazy scale/flags behavior, captures the virtual target, clears protection and
+calls (1,0) **even for state 1**. It returns zero. Capturing the virtual target
+before clearing protection removes the initial 12 scheduling-byte differences
+without fake declarations or padding. The filtered service captures next, skips
+state 1, passes its two inputs unchanged, ignores callback results and returns 1.
+An ordinary normal-COFF caller uses 58 bytes; the natural LTCG caller recovers
+the native private EBX/EDI inputs and RET without stack arguments in 47 bytes.
+The independent diagnostic probe loads its actual arguments into EBX/EDI before
+calling the complete owner; this PE is not executed as a game. Native dispatcher
+calls at 4187BB and 41882E pass (1,0) and (0,0), respectively.
+
+The actual-provider driver passes empty-list returns, all-state1 exclusion,
+mixed protection, reset of already-transitioned objects, preservation of an
+initialized custom timer scale, lazy canonical-scale binding, upper flag bits,
+state/protection updates and real item/effect counts under both lock branches.
+Full actor dispatch and original/reconstructed runtime equivalence remain open.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit reset-transition-session-objects --unit transition-session-objects
+scripts/repo-python scripts/compare-coff-function.py --unit reset-transition-session-objects
+scripts/repo-python scripts/compare-linked-function.py --unit transition-session-objects
+```
+
 Ghidra's 42A800 signature labels the second parameter float, but the native
 entry compares that word as an integer before it is reused as float scratch.
 At 42A803, after SUB ESP,2Ch, `[esp+34h]` is entry stack+8. After PUSH EBP and

@@ -19,6 +19,7 @@
 #include "SessionLowerCleanup.hpp"
 #include "SecondaryActorInstructionSetup.hpp"
 #include "SessionObjectTransition.hpp"
+#include "SessionObjectListServices.hpp"
 #include "SecondaryItemFactory.hpp"
 #include "SoundEffectEnqueue.hpp"
 #include <assert.h>
@@ -734,6 +735,33 @@ void SessionObjectTransitions()
         }
         assert(pool->records[616].position.x == 8 && pool->records[617].position.x == 24);
         assert(pool->records[620].position.x == 0 && pool->ringIndex == 5);
+        owner.first = &objects[0]; objects[0].next = &objects[1]; objects[1].next = &objects[2];
+        assert(TransitionSessionObjects(1, 0) == 1 && file.unknown130 == 9 && pool->ringIssues == 5);
+        objects[0].transitionState = objects[1].transitionState = 0;
+        objects[0].protection = 1; objects[1].protection = 0;
+        assert(TransitionSessionObjects(1, 1) == 1 && file.unknown130 == 11 && pool->ringIssues == 7);
+        assert(objects[0].transitionState == 0 && objects[1].transitionState == 1);
+        float retainedScale = 0.5f;
+        for (int family = 0; family < 3; ++family)
+        {
+            SceneVmTimer *time = reinterpret_cast<SceneVmTimer *>(
+                reinterpret_cast<unsigned char *>(&objects[family]) + 0x438);
+            time->flags = family == 1 ? 0x81 : 0x80;
+            time->scale = &retainedScale; time->current = 17; time->fraction = 0.75f;
+            objects[family].protection = 99;
+        }
+        assert(ResetAndTransitionSessionObjects() == 0 && file.unknown130 == 18 && pool->ringIssues == 12);
+        for (int family = 0; family < 3; ++family)
+        {
+            SceneVmTimer *time = reinterpret_cast<SceneVmTimer *>(
+                reinterpret_cast<unsigned char *>(&objects[family]) + 0x438);
+            assert(time->previous == -1 && time->current == 0 && time->fraction == 0 && time->flags == 0x81);
+            assert(time->scale == (family == 1 ? &retainedScale : &g_AnimationTimeScale));
+            assert(objects[family].transitionState == 1 && objects[family].protection == 0);
+        }
+        owner.first = NULL;
+        assert(ResetAndTransitionSessionObjects() == 0 && TransitionSessionObjects(1, 0) == 1);
+        assert(file.unknown130 == 18 && pool->ringIssues == 12 && !g_MainRuntime.criticalDepth[9]);
         free(g_RenderBatch); g_RenderBatch = NULL;
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]); g_MainRuntime.flags = 0;
