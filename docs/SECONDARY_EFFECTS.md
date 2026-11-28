@@ -90,17 +90,18 @@ state/creator/ending execution gate.
 ## Concrete controller arithmetic retained for implementation
 
 The item calls take angle then speed. Initial type16/17/18 uses float angle
--1.5707963705062866 and speed zero. Mode1's type4 and mode2's type14 use float
-2.200000047683716 for both angle and speed; mode3's type5 does likewise. The
-following mode1 type13/mode3 type15 use the negative-half-pi angle and speed2.2.
-Do not substitute the retained x87 default angle for the explicitly loaded2.2.
-Mode-1's selection-dependent13/14/15 also use2.2 for both inputs.
+-1.5707963705062866 and speed zero. All mode-dependent4/5/13/14/15 calls use
+the same negative-half-pi angle and float speed2.200000047683716. A fresh x87
+stack trace corrects the earlier both-inputs2.2 hypothesis: FLD2.2 followed by
+two FSTP instructions stores speed first, then the retained negative-half-pi
+angle. The integer conversion consumes its operand, retaining the lower angle
+on both SSE2 and x87 fallback paths. Mode-1 selection calls consume it too.
 
 A created retained item receives owner counters at+9CC/+9D0 and mode at+9C8.
 Mode1 writes factor1 when signed settings+8<settings+90, otherwise2. Mode2 uses
-factor8 for ordered input factor>=1, factor6 for ordered factor<=0.5, otherwise
+factor8 for ordered input factor>=1, factor6 for ordered0.5<=factor<1, otherwise
 `2 + factor*4*2` rounded to float. Mode3 uses factor2. Mode-1 uses4 for ordered
-factor>=1,3 for ordered factor<=0.5, otherwise `2 + factor*2`; unordered values
+factor>=1,3 for ordered0.5<=factor<1, otherwise `2 + factor*2`; unordered values
 select the arithmetic paths. It reloads the counters/mode and only snapshots
 notification state when its second counter is nonzero. Preserve NaN branches.
 
@@ -1084,3 +1085,106 @@ update, emitter update or six hooks. Original conservative boundary/origin
 classifications remain intact. Next concrete44AF00/1700 controller and the
 state/creator/ending cycle; TU/link/data/resource/product/runtime closure remains
 separate from these supplied descriptor consumers.
+
+## Complete controller source, exact ending callback and corrected x87 contracts
+
+`SecondaryEndingController.cpp` now supplies the complete44AF00/1700 behavior.
+It captures the canonical session owner once, clears the real80-byte creation
+block, reads actor X/Y with Z left zero, sets counter3000 and calls the actual
+412990 interface for `UFO_EtBreak2`. Sound6, script208/layer23 allocation/binding/
+publication, ten real type1 creations, retained item metadata, all five modes
+and notification calculations follow with the observed pointer/field reloads.
+`SecondaryActorFactory.hpp` supplies the checked50h creation-block contract and
+real name/block/RET8 declaration. It does not supply the creator body or waive
+its state update before node publication.
+
+The controller/notification/item/settings views project existing storage; they
+do not define new game objects or establish original nominal classes. Item fields
+map exactly onto the existing16-byte9C8 suffix. Settings+8/+14/+38/+90 remain in
+the existing canonical storage, whose old declaration is only an88h prefix.
+`g_SecondaryEndingBreakScript` supplies the actual immutable script-name bytes.
+
+Fresh byte review corrects two earlier hypotheses in the arithmetic notes above:
+
+- FCOMP(0.5,input), TEST AH,41 and JP reach the arithmetic branch below0.5 or
+  when unordered. Mode2 selects8 for input>=1,6 for0.5<=input<1, otherwise
+  float(2+input*4*2). Mode-1 analogously selects4/3/float(2+input*2). Values below0
+  are not clamped. Mode1 and mode3 retain their independently observed1/2 and2.
+- Every mode-dependent item4/5/13/14/15 uses angle negative-half-pi and speed2.2.
+  FLD2.2 followed by two FSTP instructions stores speed, then consumes the lower
+  retained angle. Both native __ftol2_sse conversion paths consume only their own
+  operand, retaining that lower angle. The earlier both-inputs2.2 reading was
+  incorrect; no source acceptance or runtime claim relied on that hypothesis.
+
+`SecondaryEndingControllerMath.hpp` retains these actual inline factor and
+notification parts. Notification keeps signed division toward zero, quotient
+minus its signed remainder, wrapped32-bit products and final addition, and
+unrounded product-times-float until the CRT integer conversion. Native has four
+copies of the notification logic; the helper explicitly inlines into those
+owner sites. It is not attributed as a separate native function. With ordinary
+inline hints VC9 outlined it and produced a1080-byte caller plus helper; that
+does not match native ownership and was not retained as an exact unit.
+
+The bounded real-CRT math driver executes the same production header, without
+owned creation/state/controller replacements or diagnostic address anchors.
+Golden cases cover both factors below/equal/above0.5 and1, negative values,
+adjacent floats, infinities and NaN arithmetic. Full notification images pass
+translated XYZ/factor/duration, signed positive/negative decimal division,
+truncation toward zero, INT_MAX product wrapping and final signed addition
+wrapping. Its physical actor/item inputs are prepared storage; it never calls
+their constructors or claims execution of the complete controller entry.
+
+The retained cold controlled producer is a complete1752/native1700-byte primary
+PE/MAP/PDB contribution with a current receipt. Its492 reachable instructions
+cover1730 code bytes, followed by2 alignment and20 table bytes, with no unknown
+owner bytes. All85 fields are accounted:
+79 external fields resolve uniquely through their actual symbols/addends and
+constant data, with exactly native multiplicities;6 are its own dispatch/table
+fields. Its five table entries and alignment remain part of the full owner,
+not a shortened code prefix. Complete native acceptance still rejects the size
+and changed local offsets; no controller exact credit is added.
+
+The controlled normal-COFF item TU retains the native four-stack-argument/RET16
+item contract, but its normal call sites also require the public stack sound ABI
+where native controller uses private EAX sound/stack float. An earlier complete
+LTCG context reached1700 with all85 fields but promoted item position to EAX and
+had a60h local frame. The retained source's actual zero-vector aggregate restores
+the native70h frame and preserves native case order1/2/3/-1/0. Neither context
+establishes original TU/inline/link profiles. Keep the ABI and scheduling frontier
+with the genuine incoming actor/state contexts. The candidate also strength-
+reduces the decimal quotient/remainder calculation, where native retains IDIV10.
+Do not force registers, pad code
+or relax fixed local destinations to accept equal size.
+
+The actual44A890/8 `SecondaryActorEndingCallback` now calls this controller and
+returns zero. Independent cold normal-COFF comparison covers all8 bytes, the
+complete COMDAT, current receipt and its sole REL32 bound to44AF00, with zero
+differences. It is accepted exact after review. Its unused actor arrives in ECX;
+the controller reads the canonical session actor instead. Original nominal
+callback declaration and authorship remain indeterminate.
+
+Fresh recursive review covers all474 instructions/1678 native code bytes,
+two alignment bytes and the full20-byte switch table. Raw scanning of every
+possible fixed control encoding across all617173 text bytes finds no exterior
+interior entry for controller or callback. The only absolute callback pointer
+is44A935, inside the44A92F actor+103C installation. Controller's other absolute
+references into its extent are its own dispatch pointer and five table fields.
+Existing conservative boundary/origin classifications stay intact.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit run-secondary-ending-controller --unit secondary-actor-ending-callback
+scripts/repo-python scripts/compare-linked-function.py --unit run-secondary-ending-controller
+scripts/repo-python scripts/compare-coff-function.py --unit secondary-actor-ending-callback
+scripts/repo-python scripts/test-secondary-ending-controller-math.py
+```
+
+Controller remains a strict rejection; callback is exact and inline math checks
+pass. Completed comparison/math/review families and receipts are removed after
+checkpointing. The complete controller/ending/creator/state runtime gate remains
+open: no actor creator/state stub, null hook or manual publication closes it.
+Fresh state call review confirms its34 direct game callees now have source,
+alongside actual CRT/SDK boundaries. Next supply413840/4773 using the existing
+`UpdateSecondaryActorState(SecondaryActorStateView *)` interface, then412990/582
+with its owned switch/map and state-before-publication order. Retain concrete
+actor virtual/global service obligations from R04 C/R06 before executing the
+real recursive cycle. Whole native product and original runtime remain open.

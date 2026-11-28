@@ -3394,3 +3394,41 @@ A full raw fixed-branch encoding scan over every617173 text bytes independently
 confirms no exterior interior entries for all supplied ribbon leaves/init/update/
 emitter and six hooks; recursive CFG and exhaustive raw pointer checks remain.
 Do not use a linear iterator's early stop as whole-text reference coverage.
+
+
+## Complete ending controller source and exact callback boundary
+
+[The full1700-byte controller](SECONDARY_EFFECTS.md) now has natural source,
+checked owner/item/settings projections and the real80-byte actor-creation block
+contract. It retains script208 publication, ten actual type1 effects, all item/
+notification modes and field reloads across calls. The actual8-byte callback is
+cold normal-COFF exact with its sole real REL32 binding to44AF00, complete receipt
+and zero differences. Provenance/nominal classes remain indeterminate.
+
+Fresh x87 review corrects earlier arithmetic hypotheses: factor plateau6/3 is
+for0.5<=input<1, with linear formulas below0.5 or unordered;>=1 selects8/4.
+Every mode-dependent drop uses angle-negative-half-pi and speed2.2. FLD2.2 plus
+two FSTP consumes speed then the retained lower angle; both native CRT conversion
+paths preserve that lower angle. The earlier both-arguments2.2 reading is rejected.
+Actual production inline math passes VC9 real-CRT threshold/adjacent/NaN/infinity,
+signed division, truncation, product/addition wrap and full notification-image
+checks. These never execute the controller entry or replace creator/state bodies.
+
+Retained cold complete primary1752/native1700 has current receipt and all85
+fields:79 unique canonical externals (matching native multiplicities) plus6
+owned dispatch/table fields. Normal item support preserves stack4/RET16 but
+requires stack sound, while native controller uses private EAX sound. An earlier
+LTCG1700 context had EAX item position and60h frame; retained source restores70h
+zero-vector aggregate and native case order. No exact credit follows either.
+Four native notification copies are explicitly inlined; an outlined1080-byte
+caller/helper context does not establish matching owner coverage. Complete474-
+instruction/1678-code-byte CFG plus2 alignment/20 table bytes and full raw control/
+pointer scanning find no exterior interior entry. Only44A935 stores the callback.
+
+Next actual4773-byte state updater (34 direct game callees now sourced), then
+582-byte creator with state-before-publication and owned table/map. Existing
+SecondaryActorStateView API and actual actor virtual/global services must remain
+in that graph; no stub, manual registration or null callback closes recursion.
+Controller runtime/product/original runtime remain open. Completed selected
+comparison/math/controller review families are removed; fresh pending state/
+creator hypotheses remain private for the next package.

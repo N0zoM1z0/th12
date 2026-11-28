@@ -49,6 +49,28 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete ending controller](SECONDARY_EFFECTS.md) now supplies44AF00/1700,
+checked owner/item/settings views, immutable script name and the real80-byte
+creation-block/412990 declaration. Actual44A890/8 callback is cold complete
+normal-COFF exact with its sole REL32/current receipt/zero differences.
+Controller retained cold primary1752/native1700 has85 fields fully accounted:
+79 canonical externals with native multiplicities,6 local table/dispatch fields.
+Strict size/local rejection remains. Normal item support restores stack4/RET16
+but changes sound ABI; a previous equal-size LTCG context had EAX item position.
+Retained source has native70h zero-vector frame and case order1/2/3/-1/0.
+Actual inline math real-CRT checks pass. x87 review corrects old notes: factor
+plateaus are0.5<=input<1 (not <=0.5); all mode drops use negative-half-pi angle
+and speed2.2, consuming the lower retained angle after speed's FSTP. No complete
+controller/creator/state runtime execution or source-gate closure is claimed.
+Completed selected comparison/math/controller-review families are removed.
+**Next413840/4773 state update, then412990/582 creator**, retaining its state
+call before publication and full switch/map extent. All34 direct game state
+callees have source. Reuse the existing UpdateSecondaryActorState(SecondaryActorStateView *)
+declaration; preserve actual actor virtual/global obligations from R04 C/R06.
+Fresh private actor-create-state.c and actor-create-state-callees.txt are pending
+hypotheses, not maintained source. Original product/runtime remain open.
+
+
 [Original effect descriptors](SECONDARY_EFFECTS.md) now have the actual writable
 168-byte seven-row initial provider in SecondaryEffectDescriptors.cpp/.hpp.
 Cold normal-COFF full `.data` ownership, all27 zero-addend DIR32 fields and full

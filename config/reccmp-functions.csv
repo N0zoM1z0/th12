@@ -568,3 +568,5 @@ DrawSecondaryRibbonEmitter,0x0046A470,function
 ReleaseSecondaryRibbonEmitter,0x0046A480,function
 HandleSecondaryRibbonEmitterEvent,0x0046A490,function
 UpdateSecondaryRibbonEmitter,0x0046A300,function
+RunSecondaryEndingController,0x0044AF00,function
+SecondaryActorEndingCallback,0x0044A890,function
