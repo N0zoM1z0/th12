@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual3/4 hooks](SECONDARY_EFFECTS.md) now supply six separately owned draw/
+release/event entries46A220/230/240 and46A470/480/490 as cold complete normal-COFF
+exact3-byte COMDATs: current receipt, zero relocations and zero differences.
+Each gap has reviewed full boundary, only its descriptor pointer and13 trailing
+INT3 bytes; origins stay indeterminate. COFF family/receipt are removed.
+**Next46A300/368 emitter update and actual creator/type3/4 hook/VM-removal
+integration**, using supplied ribbon init/update/math and actual sound/timer.
+Preserve sound28, signed current<300, new-frame modulo4, field reloads across
+calls, both real type3 creations and the second bounce's offset1 recheck.
+Existing ribbon lifetimes tested init/update, not this pending descriptor graph.
+Then retain the actual7-row descriptor initial provider before controller/state/
+creator/ending. Product and original-runtime comparison remain open.
+
+
 [Complete type3 ribbon update](SECONDARY_EFFECTS.md) now supplies469D40/1236 with
 actual motion/angle/XY/CRT atan2 and area/timer protocols. Real-CRT14-TU full
 vertices/history/attributes/VM, zero-turn/reflection/unordered, threshold/two

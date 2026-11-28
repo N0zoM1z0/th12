@@ -873,3 +873,50 @@ Both comparisons retain their documented rejection. Completed generated test/
 comparison/review families and receipts are removed after checkpointing. Next
 supply the actual3/4 draw/release/event owners and46A300/368 emission with real
 creator/type3 execution before retaining the original descriptor data provider.
+
+## Actual type 3/4 draw, release and event entries are exact
+
+`SecondaryRibbonCallbacks.cpp` now supplies the six separately owned native
+descriptor entries in `SecondaryRibbonCallbacks.hpp`:
+
+| Type | Role | Owner / complete extent | Descriptor pointer |
+| --- | --- | --- | --- |
+| 3 | DrawSecondaryRibbonEffect | 46A220 / 3 | 4AF1B4 |
+| 3 | ReleaseSecondaryRibbonEffect | 46A230 / 3 | 4AF1B8 |
+| 3 | HandleSecondaryRibbonEvent | 46A240 / 3 | 4AF1BC |
+| 4 | DrawSecondaryRibbonEmitter | 46A470 / 3 | 4AF1CC |
+| 4 | ReleaseSecondaryRibbonEmitter | 46A480 / 3 | 4AF1D0 |
+| 4 | HandleSecondaryRibbonEmitterEvent | 46A490 / 3 | 4AF1D4 |
+
+Each actual body is XOR EAX,EAX; RET followed by13 INT3 bytes. Full raw section
+pointer scanning finds only the corresponding entry pointer, and whole-text
+fixed-control scanning finds no exterior interior references. These previously
+untracked gaps are added with complete reviewed boundaries and conservative
+indeterminate origins. Callback roles come from the real descriptor slots;
+unused inputs do not establish original nominal signatures, classes or authorship.
+
+One cold pinned VC9 normal-COFF producer supplies six distinct complete3-byte
+COMDATs. Each independently passes its target-bound comparison, current source/
+tool/header receipt, exhaustive zero relocations and zero byte differences. All
+six enter the exact ledger. These are the actual empty hooks, not replacements
+for missing owned work: generated-data cleanup remains with actual VM removal,
+and the main geometry path is separate from the empty custom draw hook.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit draw-secondary-ribbon-effect --unit release-secondary-ribbon-effect --unit handle-secondary-ribbon-event --unit draw-secondary-ribbon-emitter --unit release-secondary-ribbon-emitter --unit handle-secondary-ribbon-emitter-event
+scripts/repo-python scripts/compare-coff-function.py --unit draw-secondary-ribbon-effect
+scripts/repo-python scripts/compare-coff-function.py --unit release-secondary-ribbon-effect
+scripts/repo-python scripts/compare-coff-function.py --unit handle-secondary-ribbon-event
+scripts/repo-python scripts/compare-coff-function.py --unit draw-secondary-ribbon-emitter
+scripts/repo-python scripts/compare-coff-function.py --unit release-secondary-ribbon-emitter
+scripts/repo-python scripts/compare-coff-function.py --unit handle-secondary-ribbon-emitter-event
+```
+
+Completed COFF family and receipt are removed after checkpointing. The preceding
+ribbon lifetime fixture proves actual initialization/update behavior; it does not
+claim integration of these six newly supplied hooks. Next source46A300/368
+emission and extend the real creator/VM-removal graph with type3/4 descriptors
+and all actual hooks. Preserve sound28, signed new-frame modulo4 gating, both
+real creations and the second bounce's repeated offset1 test. Retaining the
+original descriptor initial data follows that graph; prepared fixture rows do
+not close the original seven-row provider or product/runtime obligations.

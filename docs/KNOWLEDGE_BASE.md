@@ -3321,3 +3321,22 @@ is executed after that cursor change. Header-affected init stays1562/native1511,
 all14 fields assigned. Complete357-instruction review finds only4AF1B0 and no
 exterior interior references. Next actual3/4 hooks and368-byte emission before
 descriptor/controller closure. Completed selected families/receipts are removed.
+
+
+## Exact real ribbon and emitter callback entries
+
+[The six actual3/4 hooks](SECONDARY_EFFECTS.md) now have separate complete source
+owners at46A220/230/240 and46A470/480/490: draw/release/event each XOR EAX,EAX;
+RET, followed by13 INT3 bytes. Exhaustive raw pointer and whole-text fixed-control
+scans find only each real descriptor entry, no exterior interior references.
+The new gap candidates have reviewed boundaries and indeterminate provenance.
+Each cold complete normal-COFF3-byte COMDAT has current source/tool/header receipt,
+zero relocations and zero differences, so each is accepted exact. No original
+class/signature/authorship is inferred from unused inputs. Actual VM removal
+still owns generated storage; empty draw hooks are separate from main geometry.
+
+Next actual368-byte emitter update and real creator/type3/4 hook/removal
+integration, then original seven-row descriptor supplier/controller. Preserve
+signed new-frame modulo4, sound28, both real creations and repeated offset1
+bounce test. Prior ribbon lifetime tests do not claim these hooks were integrated;
+that belongs to the upcoming graph. Completed COFF family/receipt are removed.

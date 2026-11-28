@@ -1107,8 +1107,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00469700,unknown,ScriptSupport,indeterminate,unknown,th12-script-support-origin-2026-11-25
 0x00469750,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00469D40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0046A220,unknown,SecondaryRibbonCallbacks,indeterminate,unknown,th12-ribbon-callback-origin-2026-11-28
+0x0046A230,unknown,SecondaryRibbonCallbacks,indeterminate,unknown,th12-ribbon-callback-origin-2026-11-28
+0x0046A240,unknown,SecondaryRibbonCallbacks,indeterminate,unknown,th12-ribbon-callback-origin-2026-11-28
 0x0046A250,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0046A300,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0046A470,unknown,SecondaryRibbonCallbacks,indeterminate,unknown,th12-ribbon-callback-origin-2026-11-28
+0x0046A480,unknown,SecondaryRibbonCallbacks,indeterminate,unknown,th12-ribbon-callback-origin-2026-11-28
+0x0046A490,unknown,SecondaryRibbonCallbacks,indeterminate,unknown,th12-ribbon-callback-origin-2026-11-28
 0x0046A4A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0046A4E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0046A520,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
