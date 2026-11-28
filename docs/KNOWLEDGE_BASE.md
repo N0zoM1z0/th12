@@ -10,6 +10,32 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Instruction UI and retained-animation prerequisites
+
+The [UI/cleanup package](ACTOR_INSTRUCTION_UI.md) supplies 421740,422C40,
+43E250 and 414C60. The complete 69-byte coordinate cache is exact with all nine
+fields. Corrected host publication is 52/native55 with four bound fields and 35
+full differences; popup is 225/native225 with two bound fields and 119 differences;
+master cleanup is 125/native350 with four bound fields and 343 differences,
+including all 225 absent bytes. Equal lengths and complete source do not grant
+exact credit.
+
+Native 4615A0 uses EAX **layer**, ECX **position**, then stack file/hidden output/
+script/flags. The older 421740 label mistook EAX 23 for a script. Actual 421740 is
+script 0/layer 23, and 41F900 creates scripts 0..3/layer 23. The first draft and its
+mirrored expectation were corrected by tracing the actual callee; that draft's
+passing fixture did not prove native semantics. The general factory topic now
+retains this physical ABI. No fake register declaration was introduced.
+
+414C60 captures next before real animation interpretation, applies the native
+eligibility mask/override, emits actual ending animation when script>=0, marks
+bit01000000h without unlinking, and always advances the initialized master timer.
+It uses existing ending settings, real factory and timer providers. Retained
+constructor 41F900 still needs 40D560/93 ->40C8B0/494 ->40D230/96 first. Reuse the
+existing 9F8h session actor-file records: the sweep visits 2000 of 2001 entries,
+checks the distortion guard, and has no master-actor receiver. These are concrete
+prerequisites for 41F900 ->41FBE0, not an unrelated adjacent-function queue.
+
 ## Instruction presentation and angle package
 
 The next five direct owners now have source, with full cold comparison results
@@ -809,7 +835,7 @@ MainRuntime+1CC while preserving the adjacent threshold at+1DE. Item5 reloads
 current global bindings; item6 cancel takes priority over confirm. Only the first
 pressed button among0..30 is considered. Raw keyboard snapshot returns backend
 kinds0/1/2 independently of API success and reacquires on every nonzero DirectInput
-result, including S_FALSE. Native factory4615A0 has five actual source inputs plus
+result, including S_FALSE. Native factory 4615A0 has five actual source inputs plus
 a hidden ID result; do not reduce it to TH11's older three-input declaration.
 
 ## Joystick digit/highlight owners and sprite binding
@@ -2789,10 +2815,10 @@ using a checked projection of existing retained-pool storage and actual owned
 ANM/sound/timer/math providers. Both lock modes pass the48-provider real-CRT
 graph over prepared inputs: ordinary/special paths, full linear end pointers,
 busy-ring advancement, threshold variants, last-free selection and byte/timer
-retention. Types16..18 publish a separate layer23 ANM at null position; its ID
+retention. Types16..18 publish a separate layer 23 ANM at null position; its ID
 goes to+968 while embedded VM state survives except color. Types10..15 queue55
 and increment the captured cursor even at capacity. Ordinary4..7 create the
-actual script100/layer23 VM and queue50 before binding both embedded VMs.
+actual script100/layer 23 VM and queue50 before binding both embedded VMs.
 
 Cold complete primary1761/native1798 has exhaustive decoding and46 fields, all
 uniquely bound to native destination multiplicities. Register/timer/bind setup

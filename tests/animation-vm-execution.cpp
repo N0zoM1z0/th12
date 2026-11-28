@@ -5,6 +5,12 @@
 #include "ProjectedAnimation.hpp"
 #include "FoggedAnimation.hpp"
 #include "SecondaryActorAnimation.hpp"
+#include "SecondaryInstructionUi.hpp"
+#include "RuntimeSessionLifetime.hpp"
+#include "SessionRetention.hpp"
+#include "SecondaryMasterCleanup.hpp"
+#include "SecondaryActorEnding.hpp"
+#include "SecondaryMasterLifecycle.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <math.h>
@@ -19,6 +25,10 @@ RandomStateView g_TextRandomState = {0x5678, 0, 0};
 CameraVector g_AnimationExternalVector = {1.0f, 2.0f, 3.0f};
 float g_AnimationTimeScale = 1.0f;
 RenderVertex g_AnimationQuad[4];
+void *g_SessionOwner43e4, *g_SessionOwner4524;
+unsigned int g_StageResourceFlags;
+ActorInstructionPositionCache g_ActorInstructionPositionCache;
+SecondaryMasterView *g_SecondaryMaster;
 
 // Only unexercised SDK math entrypoints are fixtures. Unexpected drawing fails
 // immediately; the interpreter and every owned provider use maintained source.
@@ -355,11 +365,155 @@ void ActorFactoryPublication()
     g_MainRuntime.flags = 0;
     free(g_RenderBatch); g_RenderBatch = NULL;
 }
+
+void InstructionUiStorage()
+{
+    CameraVector input = {-224.0f, -16.0f, -0.0f};
+    g_ActorInstructionPositionCache.flags = 0x80000000;
+    CameraVector *result = CacheActorInstructionPosition(&input);
+    assert(result == &g_ActorInstructionPositionCache.position);
+    assert(result->x == 0 && result->y == 0 && (_copysign(1.0, result->z) < 0));
+    assert(g_ActorInstructionPositionCache.flags == 0x80000001);
+    CacheActorInstructionPosition(result);
+    assert(result->x == 224 && result->y == 16 && (_copysign(1.0, result->z) < 0));
+    assert(g_ActorInstructionPositionCache.flags == 0x80000001);
+
+    ActorInstructionPopupOwner *owner = static_cast<ActorInstructionPopupOwner *>(
+        calloc(1, sizeof(ActorInstructionPopupOwner)));
+    assert(owner); g_SessionOwner4524 = owner;
+    owner->nextPopup = 9;
+    ActorInstructionPopup &last = owner->popups[9];
+    memset(&last, 0xa4, sizeof(last));
+    CameraVector position = {1.5f, -2.5f, -0.0f};
+    PublishActorInstructionPopup(INT_MAX, &position, 0x11223344);
+    const unsigned char expected[] = {7, 4, 6, 3, 8, 4, 7, 4, 1, 2};
+    assert(owner->nextPopup == 10 && last.active == 1 && last.digitCount == 10);
+    assert(!memcmp(last.digits, expected, sizeof(expected)) && last.digits[10] == 0xa4);
+    assert(last.value018 == 0x11223344 && !memcmp(&last.position, &position, sizeof(position)));
+    assert(last.time.previous == -1 && last.time.current == 0 && last.time.fraction == 0);
+    assert(last.time.scale == &g_AnimationTimeScale && last.time.flags == 0xa4a4a4a5);
+    assert(last.unknown030[0] == 0xa4 && last.unknown03a[0] == 0xa4);
+    float alternateScale = 0.5f;
+    ActorInstructionPopup &first = owner->popups[0];
+    first.time.flags = 0x81; first.time.scale = &alternateScale;
+    PublishActorInstructionPopup(0, &position, 0xffffffffu);
+    assert(owner->nextPopup == 1 && first.digits[0] == 0 && first.digitCount == 1);
+    assert(first.time.flags == 0x81 && first.time.scale == &alternateScale);
+    PublishActorInstructionPopup(INT_MIN, &position, 7);
+    assert(owner->popups[1].digits[0] == 10 && owner->popups[1].digitCount == 1);
+    owner->nextPopup = 14;
+    PublishActorInstructionPopup(-1, &position, 9);
+    assert(owner->nextPopup == 1 && first.digits[0] == 10 && first.value018 == 9);
+    free(owner); g_SessionOwner4524 = NULL;
+}
+
+void InstructionHostAnimationPublication()
+{
+    SessionMainRuntimePrefixView &runtime =
+        *reinterpret_cast<SessionMainRuntimePrefixView *>(&g_MainRuntime);
+    runtime.mode = 8; g_SessionOwner43e4 = NULL;
+    PublishActorInstructionHostAnimation();
+    runtime.mode = 0; g_StageResourceFlags = 0x20;
+    PublishActorInstructionHostAnimation();
+    g_StageResourceFlags = 0;
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+    SessionRetainedHostPrefixView *host = static_cast<SessionRetainedHostPrefixView *>(
+        calloc(1, sizeof(SessionRetainedHostPrefixView)));
+    assert(g_RenderBatch && host); g_SessionOwner43e4 = host;
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    Program program;
+    Command &write = program.Add(6, 0, 1);
+    write.args[0].integer = 10000; write.args[1].integer = 93;
+    program.Add(2);
+    unsigned char *scripts[1] = {reinterpret_cast<unsigned char *>(program.commands)};
+    SceneAnimationFileView file;
+    memset(&file, 0, sizeof(file)); file.scripts = scripts;
+    host->retainedFile = reinterpret_cast<AnimationFileView *>(&file);
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    for (int locked = 0; locked < 2; ++locked)
+    {
+        g_MainRuntime.flags = locked ? 0x8000 : 0;
+        PublishActorInstructionHostAnimation();
+        SceneAnimationVmView *vm = registry->firstTail->vm;
+        assert(reinterpret_cast<Vm *>(vm)->integers[0] == 93 && vm->scriptId == 0);
+        assert(vm->layer == 23 && vm->offset.x == 0 && vm->offset.y == 0 && vm->offset.z == 0);
+        assert(file.unknown130 == static_cast<unsigned int>(locked + 1));
+        assert(registry->executedScripts == static_cast<unsigned int>(locked + 1));
+        assert(!registry->second && !g_MainRuntime.criticalDepth[9]);
+    }
+    assert(registry->first != registry->firstTail &&
+        registry->first->next == registry->firstTail && registry->firstTail->previous == registry->first);
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
+    g_MainRuntime.flags = 0; free(host); free(g_RenderBatch);
+    g_SessionOwner43e4 = NULL; g_RenderBatch = NULL;
+}
+
+void MasterCleanupPublication()
+{
+    const unsigned int flags[6] = {0, 0xa0, 0x600500, 0, 0x600400, 0x100};
+    const bool eligible[6] = {true, false, true, true, false, true};
+    SecondaryMasterView *master = static_cast<SecondaryMasterView *>(calloc(1, sizeof(*master)));
+    SecondaryActorConstructionView *actors = static_cast<SecondaryActorConstructionView *>(
+        calloc(6, sizeof(SecondaryActorConstructionView)));
+    assert(master && actors); g_SecondaryMaster = master;
+    SecondaryMasterActorNodeView nodes[6];
+    Program program;
+    Command &write = program.Add(6, 0, 1);
+    write.args[0].integer = 10000; write.args[1].integer = 96;
+    program.Add(2);
+    unsigned char *scripts[2] = {NULL, reinterpret_cast<unsigned char *>(program.commands)};
+    SceneAnimationFileView file;
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    for (int locked = 0; locked < 2; ++locked)
+    {
+        g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+        assert(g_RenderBatch);
+        memset(master, 0, sizeof(*master)); memset(&file, 0, sizeof(file)); file.scripts = scripts;
+        master->actorFile = reinterpret_cast<AnimationFileView *>(&file);
+        master->first = nodes; master->last = nodes + 5; master->count = 6;
+        master->time.scale = &g_AnimationTimeScale; master->time.flags = 1;
+        for (int i = 0; i < 6; ++i)
+        {
+            nodes[i].actor = reinterpret_cast<SecondaryActorDeleteView *>(&actors[i]);
+            nodes[i].next = i == 5 ? NULL : nodes + i + 1;
+            actors[i].state.flags = flags[i];
+            actors[i].state.world.position.x = static_cast<float>(i);
+            SecondaryActorEndingSettings &ending =
+                *reinterpret_cast<SecondaryActorEndingSettings *>(actors[i].state.unknown1678);
+            ending.script = i == 3 ? -1 : 1; ending.fileIndex = 0;
+        }
+        g_MainRuntime.flags = locked ? 0x8000 : 0;
+        RequestSecondaryMasterActorCleanup();
+        for (int i = 0; i < 6; ++i)
+            assert(actors[i].state.flags == (flags[i] | (eligible[i] ? 0x1000000 : 0)));
+        assert(master->first == nodes && master->last == nodes + 5 && master->count == 6);
+        assert(master->time.current == 1 && master->time.previous == 0);
+        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+        assert(file.unknown130 == 3 && registry->executedScripts == 3 && !registry->second);
+        SceneVmNodeView *node = registry->first;
+        for (int i = 0; i < 3; ++i)
+        {
+            assert(node && node->vm->layer == 4 && reinterpret_cast<Vm *>(node->vm)->integers[0] == 96);
+            assert(node->vm->offset.x == (i == 0 ? 224.0f : i == 1 ? 226.0f : 229.0f));
+            assert(node->vm->offset.y == 16.0f);
+            node = node->next;
+        }
+        assert(!node && !g_MainRuntime.criticalDepth[9]);
+        master->first = NULL;
+        RequestSecondaryMasterActorCleanup();
+        assert(master->time.current == 2 && file.unknown130 == 3);
+        free(g_RenderBatch); g_RenderBatch = NULL;
+    }
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
+    g_MainRuntime.flags = 0; free(actors); free(master); g_SecondaryMaster = NULL;
+}
 }
 int main()
 {
     EntryAndClock(); ArithmeticAndReferences(); OrderedComparisons();
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
     ActorFactoryPublication();
+    InstructionUiStorage(); InstructionHostAnimationPublication();
+    MasterCleanupPublication();
     return 0;
 }

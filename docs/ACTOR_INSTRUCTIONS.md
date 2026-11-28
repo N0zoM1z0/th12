@@ -415,6 +415,17 @@ bounded normalization, fixed RNG output bits/state/call counts and mesh release
 of the actual animation/related IDs. These are bounded source checks, not original
 SDK numerical equivalence or execution of the complete actor cycle.
 
+## UI and retained-animation cleanup prerequisites
+
+The [UI/cleanup package](ACTOR_INSTRUCTION_UI.md) supplies 421740,422C40,43E250
+and 414C60 through the actual lower providers. The coordinate cache 422C40/69 is
+complete exact; the other full owners retain their explicit codegen frontiers.
+The actual general factory takes layer in EAX, position in ECX and script on the
+stack: 421740 creates **script 0/layer 23**, correcting the earlier register label.
+The retained constructor 41F900 therefore creates scripts 0..3 at layer 23.
+Next close 40D560 ->40C8B0 ->40D230 before 41F900 ->41FBE0. The master cleanup
+prerequisite 414C60 now has source, while its factory-inline codegen remains open.
+
 ## Remaining dependency order
 
 Continue through actual service groups before supplying the complete dispatcher:

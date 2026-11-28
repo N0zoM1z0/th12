@@ -43,7 +43,7 @@ invented nominal classes or signatures.
 | 00412960 | 34 | 8 | 00418EC8 | [FindSessionInstructionObject](../src/SecondaryInstructionHosts.cpp) |
 | 00412990 | 582 | 4 | 004156DC | [CreateSecondaryActor](../src/SecondaryActorFactory.cpp) |
 | 00413700 | 306 | 7 | 00416655 | [UpdateSecondaryActorPosition](../src/SecondaryActorPosition.cpp) |
-| 00414C60 | 350 | 1 | 00418833 | Pending: review actual caller and owner |
+| 00414C60 | 350 | 1 | 00418833 | [RequestSecondaryMasterActorCleanup](../src/SecondaryMasterCleanup.cpp) |
 | 00414DC0 | 369 | 1 | 00417B8C | Pending: review actual caller and owner |
 | 0041A680 | 32 | 1 | 00418784 | [SetSecondaryActorThresholdScripts](../src/SecondaryInstructionRecords.cpp) |
 | 0041A900 | 16 | 117 | 004173AC | [ActorReadIntArgument](../src/SecondaryActorArguments.cpp) |
@@ -59,14 +59,14 @@ invented nominal classes or signatures.
 | 0041C580 | 30 | 1 | 00417F55 | [ActorInstructionPair::SetPolar](../src/SecondaryActorInstructionSetup.cpp) |
 | 0041C5E0 | 23 | 1 | 004171BE | [SetSecondaryMotionTilt](../src/SecondaryActorInstructionSetup.cpp) |
 | 0041C6A0 | 181 | 6 | 00415B82 | [CreateActorAnimationVmId](../src/SecondaryActorAnimation.cpp) |
-| 0041FBE0 | 180 | 1 | 0041881E | Pending: retained-animation replacement; constructor41F900/732 precedes it |
-| 00421740 | 55 | 1 | 00415D0D | Pending: guarded host-file animation script23 publication |
-| 00422C40 | 69 | 1 | 0041620D | Pending: global positional projection/cache+valid-bit |
+| 0041FBE0 | 180 | 1 | 0041881E | Pending: retained-animation replacement; constructor41F900/732 and cleanup40D560->40C8B0->40D230 precede it |
+| 00421740 | 55 | 1 | 00415D0D | [PublishActorInstructionHostAnimation](../src/SecondaryInstructionUi.cpp) |
+| 00422C40 | 69 | 1 | 0041620D | [CacheActorInstructionPosition](../src/SecondaryInstructionUi.cpp) |
 | 00428450 | 208 | 3 | 00418B56 | Pending: review actual caller and owner |
 | 00428670 | 121 | 1 | 00419387 | Pending: review actual caller and owner |
 | 004286F0 | 95 | 4 | 004190A0 | Pending: review actual caller and owner |
 | 00428750 | 47 | 2 | 004187BB | Pending: review actual caller and owner |
-| 0043E250 | 225 | 1 | 00415B01 | Pending: ten-slot decimal popup publication (session owner4524) |
+| 0043E250 | 225 | 1 | 00415B01 | [PublishActorInstructionPopup](../src/SecondaryInstructionUi.cpp) |
 | 004529A0 | 85 | 1 | 00418809 | [CreateStageTransition](../src/SceneTransitionCreation.cpp) |
 | 00453E20 | 164 | 1 | 004187D5 | [QueuePositionedSound](../src/SoundEffectEnqueue.cpp) |
 | 00454D10 | 223 | 4 | 00415DF0 | [BindSceneAnimationScript](../src/SceneAnimationScriptBinding.cpp) |

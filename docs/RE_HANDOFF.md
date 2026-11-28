@@ -3,7 +3,7 @@
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
 rows. The current dependency package continues below. Master actor-ID lookup is now
 supplied and exact. The seven host/object helpers and the subsequent presentation/
-angle package also have source. No compiler or analyzer job is left running at
+angle and UI/cleanup packages also have source. No compiler or analyzer job is left running at
 the checkpoint.
 
 ## Authoritative state
@@ -95,9 +95,15 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    source. All but the perspective selector are exact; that selector has eight
    private-register differences. Continue the remaining actual animation/
    projection and drop/session/projectile dependencies in the same register.
-   The next bounded animation/UI group is 421740/55,422C40/69,43E250/225.
-   Retained-animation selection 41FBE0/180 needs its actual constructor 41F900/732
-   first; the existing 41CD90 destructor source is already supplied.
+   The animation/UI group 421740/55,422C40/69,43E250/225 now has complete source,
+   as does master cleanup 414C60/350. Cache 422C40/69 is complete exact; the three
+   other owners retain full comparison frontiers. **421740 is script 0/layer 23**:
+   actual factory 4615A0 takes layer EAX, position ECX and script on the stack.
+   The previous script 23 label was incorrect. See [UI/cleanup contracts](ACTOR_INSTRUCTION_UI.md).
+   Next close boundary predicate 40D560/93 ->single-record transition 40C8B0/494
+   ->session-record sweep 40D230/96 before retained constructor 41F900/732 and
+   replacement 41FBE0/180. Reuse existing 9F8h/2001-record lifetime storage and the
+   maintained 41CD90 destructor. 414C60 is now supplied; it does not delete actors.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
 4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers
@@ -129,7 +135,10 @@ recorded only after full zero-difference replay. Distortion and threshold
 frontiers intentionally fail strict comparison. The subsequent presentation/angle
 package passed complete selected native comparisons and its actual-provider,
 Wine-SDK real-CRT driver; camera selector remains a full 62-byte/eight-difference
-frontier. Earlier animation-factory and
+frontier. The expanded actual-ANM driver also covers UI storage, guarded host
+script 0/layer 23 publication and master cleanup through actual factory/interpreter/
+timer providers. Source fixtures from the incorrect draft are not native evidence.
+Earlier animation-factory and
 argument fixture findings remain in the topic documents; no whole-game runtime
 claim follows from these bounded tests.
 

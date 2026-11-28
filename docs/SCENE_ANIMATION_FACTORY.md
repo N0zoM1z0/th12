@@ -73,6 +73,16 @@ preserved offset: flag 1 computes `(double(x) + 32.0) + 192.0` and
 Flags 2/4 choose front insertion and the secondary list. Invalid binding still
 publishes an ID and retains the incremented file counter.
 
+Native 4615A0 receives **layer in EAX and position in ECX**, with stack words
+file, hidden ID output, script and flags, ending RET16. The reviewed entry copies
+EAX to EBX before testing/storing VM layer+20, and ECX to EDI before the optional
+position branches; script is loaded later from entry stack+0C. A caller's EAX 23
+is therefore layer 23, not script 23. In particular 421740 supplies script 0/layer 23,
+and the retained-animation constructor 41F900 supplies scripts 0..3/layer 23.
+The instruction-UI package corrects the older direct-callee label which confused
+these physical inputs. Source declarations retain five logical inputs and leave
+private registers to the actual compiler context.
+
 MainRuntime flag 8000 controls critical section 9 and depth byte 9. The flag is
 read again after binding/execution/publication before unlock. A callback can
 clear it and cause the native unlock to be skipped; no cached lock flag or
