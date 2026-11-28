@@ -68,8 +68,9 @@ struct SecondaryConstructionSlot
     const char *lifeScript, *frameScript;
 };
 
-// Observed state-clear extent. Field names are reconstruction roles; original
-// member declarations and behavior outside construction remain open.
+// Physical state shared by construction, update and instruction owners.
+// Field names are reconstruction roles; original nominal declarations and
+// whole actor/runtime closure remain open. See the maintained owner ledgers.
 struct SecondaryActorConstructionState
 {
     typedef int (SecondaryActorConstructionState::*InstructionHook)();

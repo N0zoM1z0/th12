@@ -70,8 +70,10 @@ enable the real CRT count-format option; the initial default-disabled attempt
 was rejected by VC9's invalid-parameter path and is not gameplay evidence.
 
 These bounded source protocols do not establish original/reconstructed runtime,
-full Ascii startup/draw integration or the actual41B5F0 callback gate. Continue
-437A80 rotated contact and then the eight callback owners in
+full Ascii startup/draw integration or the complete actor-cycle gate. The
+437A80 prerequisite and all eight callbacks now have source;41B5F0 also passes
+bounded actual queue/score examples but remains nonexact. Continue the current
+[callback frontiers](ACTOR_INSTRUCTION_HOOKS.md) in
 [dispatcher dependency order](ACTOR_DISPATCHER.md).
 
 ```bash

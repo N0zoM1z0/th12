@@ -58,7 +58,9 @@ The native recipe remains all637 bytes and all seven canonical fields.
 Existing reviewed boundaries/indeterminate origin remain. A fresh whole-text raw
 E8/E9 scan and unaligned whole-file pointer scan find no exterior interior
 candidate. Actual contact-table selector1 at4AF124 points to the independently
-reviewed41B4D0/280 caller; the callback source still follows this prerequisite.
+reviewed41B4D0/280 caller. That callback now has complete source and combined
+actual damage/contact/graze examples; its full codegen frontier is retained in
+[callback contracts](ACTOR_INSTRUCTION_HOOKS.md).
 CRT math entry identities reuse the already maintained damage/Stage bindings;
 library provenance alone does not grant game-owner exact credit.
 

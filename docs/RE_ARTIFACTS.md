@@ -38,6 +38,13 @@ was checked against native calls and rejoined to current source mappings in
 output is retained as maintained source. Operational Java/runtime configuration,
 both Wine prefixes and analyzer database remain intact.
 
+The latest callback transfer also removes the complete contact diagnostic family
+(including the failed286/280 variant), its receipt, private frontier/diff scripts,
+JSON and disassembly dumps, Python bytecode and disposable analyzer logs. The
+uncommitted variant is restored to the validated source checkpoint; useful
+findings remain in [callback contracts](ACTOR_INSTRUCTION_HOOKS.md). No codegen
+acceptance, source mapping or Git checkpoint is removed by this cleanup.
+
 A generated comparison family may be deleted completely, together with its
 receipt. If a family is retained, all required members and its receipt must
 stay together. Never refresh a receipt by hand to hide stale or missing inputs.

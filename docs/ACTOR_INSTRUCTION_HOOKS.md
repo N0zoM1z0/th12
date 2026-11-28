@@ -1,8 +1,8 @@
 # Actor instruction state callbacks
 
 The eight observed callbacks now have complete first source bodies. Track
-41BF50/193 is cold complete exact; the other seven retain codegen frontiers. Source availability, complete native comparison, concrete
-family execution and original/reconstructed runtime parity remain separate.
+41BF50/193 is cold complete exact; the other seven retain codegen frontiers.
+Source availability, complete native comparison, concrete family execution and original/reconstructed runtime parity remain separate.
 The current source mappings and complete recipes are authoritative; generated
 progress remains the count authority.
 
@@ -90,14 +90,18 @@ semantic obligations; bounded XY examples cannot establish original parity.
 
 All native extents decode completely and are reachable from their entries.
 Pull/ring/contact/score/split/create/scatter/track have respectively
-90/112/80/75/265/119/140/61 instructions. All entries have CC neighbors. Fresh whole-text raw
-E8/E9 scans find no exterior interior branch. Whole-file pointer-window scans
+90/112/80/75/265/119/140/61 instructions. All entries have CC neighbors. Fresh
+whole-text raw E8/E9 scans find no exterior interior branch. Whole-file pointer-window scans
 have only instruction splices or unaligned numerical/data windows for split/
 track:443E86/45E9CD cross instructions,499223/4A41CD cross data words, and
-4A3E01/4B3365/4B3369 cross float24 constants. None is an established code pointer. Existing mapped-reference boundary review
-and indeterminate origin classifications are retained.
+4A3E01/4B3365/4B3369 cross float24 constants. None is an established code
+pointer. Existing mapped-reference boundary review and indeterminate origin
+classifications are retained.
 
-The retained cold O2/Ob1/GL contexts own every primary PE/MAP/PDB byte.
+The following retained cold O2/Ob1/GL results correspond to the committed
+source/recipe checkpoints. Output families and receipts are intentionally
+removed at transfer; cold-build a selected unit before comparing again. Each
+recorded comparison covers its complete primary PE/MAP/PDB contribution.
 All uniquely identified fields are replayed through actual symbols; the single
 anonymous folded pi address in scatter is left unchanged, never masked. Full
 differences include the complete longer extent, missing and extra bytes.
@@ -180,3 +184,22 @@ specialized the renderer input away. Equal size under that incomplete callee
 context granted no exact credit. Actual ring/contact source bodies and their
 passing combined runtime examples are unchanged. Continue native vector/local
 lifetime and incoming-context work before the concrete laser-family gate.
+
+
+## Rejected contact-local variant at transfer
+
+After `f90dd28`, one bounded experiment gave the world position an explicit
+reference and reloaded the VM angle into a float local immediately before the
+rotated call. This recovered the native position-reference addressing and angle
+materialization order, but the complete primary remained286/native280 with all11
+fields bound and268 differing/extra positions. The candidate kept an8-byte-
+aligned ESP and14h local frame; native has10h locals without that prologue.
+Six extra bytes describe the extent difference, not the number of mismatched
+bytes. The variant was not runtime-replayed or accepted and was reverted for
+handoff. The current retained source is still278/native280 from the table above.
+
+Do not repeat the same locals or sweep compiler flags without new evidence.
+Incoming stack-alignment/TU knowledge is a possible investigation direction,
+not an established explanation. No padding, forced alignment, invented vector Z
+or fake ABI is warranted. Raw variant dumps and private scripts are discarded;
+this finding and the validated source/recipes are retained in Git.

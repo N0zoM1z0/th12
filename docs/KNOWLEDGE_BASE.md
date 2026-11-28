@@ -10,6 +10,17 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Current actor-package navigation
+
+The complete dispatcher and all eight state callbacks now have source. Actor-ID
+412500/412530, ASCII4014F0/4015C0 and Track41BF50/193 are exact. The dispatcher,
+seven other callbacks and full actor/runtime cycle remain open. Read
+[the current callback results](ACTOR_INSTRUCTION_HOOKS.md),
+[the complete dispatcher comparison](ACTOR_DISPATCHER.md) and
+[the handoff](RE_HANDOFF.md) before following directions in older entries.
+Named raw outputs and producer receipts below describe historical checkpoints,
+not artifacts guaranteed to remain on disk.
+
 ## Complete laser line initialization before live concrete splitting
 
 Actual4287C0/758 now has complete nominal `LaserLineInf::Slot04` source. Cold
@@ -26,9 +37,9 @@ execution ordering, exact flag masks, protection time30, optional x=0 sound,
 other timer resets and live copied motion inputs. Second VM tail16 writes occur
 before reset binding and are cleared unless scripts set them; do not restore
 them afterward. Velocity z+64 and first base timer+14 stay untouched. Nominal
-initializer/concrete dispatch is still unexecuted. Next integrate the real line
-transition, then supply actual area owners ->4286F0. Other concrete virtual/data
-owners remain prerequisites for live split execution; see
+initializer/concrete dispatch is still unexecuted. The line transition and
+actual area owners are now supplied, and4286F0/95 is exact. Other concrete
+virtual/data owners remain prerequisites for live split execution; see
 [full initializer contracts](LASER_LINE_INITIALIZATION.md).
 
 ## Exact preserving binding and newly discovered laser sprite selector
@@ -3949,14 +3960,15 @@ forwarding source and cold full normal-COFF exact with its sole actual REL32 at
 +7/current receipt/zero differences. It adjusts ECX by the checked 1040h state
 offset and tail-jumps to 4154D0. Full raw text and pointer scans find no exterior
 interior entry, and only actual vtable49FC50 references its entry. Origin remains
-indeterminate. State::ExecuteInstruction denotes the real, still missing 17,740-
-byte dispatcher; no substitute body, fake return or runtime closure is supplied.
+indeterminate. At that checkpoint State::ExecuteInstruction was declaration-
+only. The complete17,740-byte native owner now has source and a full nonexact
+comparison; see [the dispatcher topic](ACTOR_DISPATCHER.md).
 
-Next invert its actual bounded dispatch maps into opcodes and identify direct
-services, starting with missing argument bridges. The private hypothesis uses
-compact case IDs and has unnormalized-switch/ABI warnings, so raw instructions
-and map bounds remain authoritative. Selected adapter outputs are removed;
-the pending state-instructions hypothesis remains private.
+The subsequent work inverted the bounded maps into opcodes and supplied the
+argument bridges and direct services. The discarded private hypothesis used
+compact case IDs and had unnormalized-switch/ABI warnings; native instructions
+and map bounds remain authoritative. Its useful contracts are maintained here
+and in the dispatcher topic; adapter outputs and private hypotheses are removed.
 
 ## Actual actor argument bridges and bounded dispatcher map
 
@@ -4323,12 +4335,14 @@ The full callback gate remains open. Nonzero table entries are update1..6 at
 All index0 entries are null; direct opcode534 adds no null guard. Contact41B4D0
 was a database code label outside the inventory. Its sole raw entry pointer is
 4AF124; independent80-instruction/280-byte CFG/RET, CC neighbors and mapped/raw
-interior review now admit an indeterminate-origin candidate, without source or
-exact credit. The denominator stays provisional.
+interior review admitted an indeterminate-origin candidate. Its complete source
+was supplied later; it remains nonexact. The denominator stays provisional.
 
-Next supply4014F0/207 (actual320 ASCII slots of138h at+97C, count+18F7C), then
+The next prerequisites at that checkpoint were4014F0/207 (actual320 ASCII
+slots of138h at+97C, count+18F7C), then
 4015C0/80 (real CRT variadic formatting/queue) and437A80/637 (rotated contact),
-then the eight actual callbacks. Their lower damage/graze/ANM/emission/line
+then the eight actual callbacks. Those bodies are now supplied, with Track193
+exact and the other seven nonexact. Their lower damage/graze/ANM/emission/line
 providers already have source. Keep native family construction, callback data
 ownership and actual dispatcher execution distinct from the existing passing
 ANM/emission fixture; that fixture never executes the new dispatcher. Full
@@ -4356,9 +4370,10 @@ identified and corrected in the test setup, not credited as gameplay behavior.
 
 Both reviewed extents/indeterminate origins remain. Raw exterior interior
 control scans are empty; apparent pointer windows4A9795..4A9855 are inside
-24-byte numerical triples, not code pointers. The actual callback41B5F0 and
-Ascii scene startup/draw/runtime remain open. Next supply437A80 rotated contact,
-then the eight state callbacks. See [ASCII contracts](ASCII_TEXT_QUEUE.md).
+24-byte numerical triples, not code pointers. Callback41B5F0 codegen and full
+Ascii scene/runtime integration remain open. The subsequent437A80 prerequisite
+and all eight state callbacks now have source; their current frontiers are in
+[callback contracts](ACTOR_INSTRUCTION_HOOKS.md). See [ASCII contracts](ASCII_TEXT_QUEUE.md).
 
 ## Complete rotated contact dependency437A80
 
@@ -4384,9 +4399,9 @@ edge/negative-width/extent/NaN cases, inner-only gates, positive/zero/negative
 signed grace and actual transition/ANM/sound effects in both lock modes. It
 links the real CRT math and all owned transition providers; no fixture callback
 or virtual service closes the actual hook. Fresh whole-text/file raw interior
-scans are empty; boundaries/origin remain reviewed/indeterminate. Continue the
-eight state table callbacks after the completed ASCII and rotated-contact
-prerequisites. See [rotated contact](ROTATED_CONTACT.md).
+scans are empty; boundaries/origin remain reviewed/indeterminate. The subsequent
+eight state callbacks now have source, with Track193 exact and the remaining
+codegen/data/runtime gates still open. See [rotated contact](ROTATED_CONTACT.md).
 
 ## Complete actor instruction callback source and thin state members
 
@@ -4402,10 +4417,11 @@ The affected state constructor126 remains cold exact; the updater's genuine
 callback context is4727/native4773, all132 candidate fields bound versus141
 native, full4469 differences. No historical header cohort was replayed.
 
-Pull291/291 and ring348/348 are still nonexact: full264/127 differences and
-exhaustive field layout reject both. Contact271/280, score289/325, split977/1018,
-create525/476, scatter498/550 and track371/193 also retain complete PDB-owner
-frontiers. The scatter's anonymous folded pi field stays raw, not masked; all
+At the initial eight-body checkpoint, Pull291/291 and ring348/348 were nonexact:
+full264/127 differences and exhaustive field layout rejected both. Contact271/280, score289/325, split977/1018,
+create525/476, scatter498/550 and track371/193 also retained complete PDB-owner
+frontiers. The later tracking/lookup section below supersedes the ring/contact/
+track results. The scatter's anonymous folded pi field stays raw, not masked; all
 other candidate fields bind uniquely. No exact addition follows from these
 source mappings. Native boundary/raw scans retain indeterminate origins and
 reject apparent interior pointer windows that splice instructions/data words.
@@ -4468,3 +4484,16 @@ Source/runtime checks, canonical data, other callbacks and whole actor-cycle
 closure remain separate. Continue their vector/local and genuine caller
 contracts, then concrete laser family construction. See
 [callback contracts](ACTOR_INSTRUCTION_HOOKS.md).
+
+
+## Contact experiment discarded for handoff
+
+The final uncommitted contact-local experiment changed origin references and
+captured the angle immediately before rotated classification. Full286/native280,
+all11 fields and268 differing/extra positions still rejected it. Its aligned
+ESP/14h locals differed from native10h locals without an explicit ESP-alignment
+prologue. It was not runtime-replayed
+or accepted. Transfer cleanup restored the validated278/280 source and retained
+only [the failed finding](ACTOR_INSTRUCTION_HOOKS.md), removing raw reports and
+private scripts. Stack/TU context remains a hypothesis; do not repeat the same
+local-only change or infer exactness from the six-byte extent difference.

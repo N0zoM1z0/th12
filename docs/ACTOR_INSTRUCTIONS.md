@@ -76,8 +76,9 @@ full 57-byte native owner without padding, volatile temporaries, register
 annotations or manufactured returns.
 
 All six retained primary PE/MAP/PDB contributions have complete decoding and
-current cold producer receipts. Each has its sole canonical generic-service
-field, except integer destination, whose virtual call has no link-resolved field.
+producer receipts verified at their recorded cold checkpoints. Caches are now
+removed; cold-build a selected unit before its next comparison. Each has its
+sole canonical generic-service field, except integer destination, whose virtual call has no link-resolved field.
 The two accepted units replay every byte and their sole REL32 with zero
 differences after boundary/origin review. The other four explicitly retain
 their full 3/2/2/2-byte mismatches. Equal sizes grant no exact credit and fixed
@@ -154,9 +155,10 @@ state.local (+68) or state.offset (+9C), then passes that actual motion record
 and angle on the stack. The helper normalizes first and stores tilt at +28;
 it neither recomposes motion nor changes its flags.
 
-All six candidates have current cold receipts, complete primary PE/MAP/PDB
-ownership and exhaustive decoding. The five accepted extents replay with zero
-differences, including the real callee's required stack ABI. Full raw text review
+All six candidates had verified cold receipts, complete primary PE/MAP/PDB
+ownership and exhaustive decoding at the recorded checkpoint. Those output
+families are disposable and are no longer retained. The five accepted extents
+replay with zero differences, including the real callee's required stack ABI. Full raw text review
 over 617,173 bytes and unaligned whole-file pointer scanning find no exterior
 interior candidate for these owners or the now-supplied41C6A0 factory. Existing
 reviewed boundaries and indeterminate origins are preserved. No new whole-state
@@ -393,7 +395,8 @@ keeps its genuine generic receiver ABI and recovers 63 bytes. Compiling the real
 AngleMath support as normal COFF preserves its stack ABI and prevents anonymous
 TU constants from absorbing the primary pi's public binding; no missing field
 is accepted. All four exact owners are complete primary PE/MAP/PDB contributions
-with current cold receipts and zero-difference full replay.
+with verified producer receipts and zero-difference full replay at that checkpoint.
+Cold-build the selected recipe to recreate removed outputs.
 
 Boundary/origin/caller review covers all five complete native scopes. No raw
 exterior E8/E9 interior candidate was found. An unaligned whole-file pointer
@@ -429,33 +432,35 @@ predicate exact and 291/native494,95/native96 caller frontiers. The complete
 41F900/41FBE0 construction/replacement source is now supplied; see
 [retained animation construction](SESSION_RETAINED_ANIMATION.md). Its full
 663/native732 and 162/native180 comparisons remain nonexact, and the actual
-session-object slot+14 gate remains open. The master cleanup
+session-object slot+14 source is also supplied; concrete-family execution remains
+open. The master cleanup
 prerequisite 414C60 now has source, while its factory-inline codegen remains open.
 
 ## Remaining dependency order
 
-Continue through actual service groups before supplying the complete dispatcher:
+The74-target direct-service register now has maintained game-provider source,
+and the complete4154D0 switch/default/difficulty source is supplied. Actor-ID
+412500/412530 and the required host/presentation/UI/drop/session/text/emission
+packages are not missing-body queues. Preserve each owner's actual exact or
+frontier classification in the ledgers.
 
-1. Master actor-ID queries and all seven host/object helpers now have complete
-   source. Preserve distortion, threshold, settings and factory codegen frontiers
-   for genuine dispatcher context; do not count them as exact dependencies.
-2. Close the selected animation/projection services, then actual drop/session/
-   projectile services exposed by this same register. In particular **412100/52
-   is a drop convenience wrapper**, calling the actual item factory and drop
-   distributor; it is not the existing counter reset at 4120A0. The real 40B5E0
-   consumer and its 40A250 factory now belong to this dependency chain.
-3. Reconstruct all main/difficulty opcode groups in the complete 4154D0 owner,
-   retain its allocation/EH/cookie protocols, then compare the complete extent
-   and execute the real constructor/script/controller cycle when its dependencies
-   are supplied. Revisit bridge private-register frontiers in that genuine caller.
+1. Continue the seven nonexact state callbacks through their real callee/vector/
+   local-lifetime contracts. All eight have source; Track41BF50/193 is exact.
+   See [callback results and rejected experiments](ACTOR_INSTRUCTION_HOOKS.md).
+2. Close concrete laser overrides and canonical data needed by live split/
+   create/scatter. Source-level fixture vtables or inherited defaults cannot
+   establish native family construction.
+3. Revisit dispatcher/updater private ABI, allocation/EH/cookie, switch/table
+   ownership and complete codegen in genuine callers. The entire dispatcher is
+   still nonexact; the complete retained comparison is in [its topic](ACTOR_DISPATCHER.md).
+4. Execute the actual constructor/script/controller cycle after its concrete
+   dependencies are available. Bounded lower-provider tests do not close that
+   cycle, the native product, or original-game runtime parity.
 
-This refines the active R04 C/R06 dependency package without opening unrelated
-adjacent functions. Source gates, exact acceptance, complete native product and
-original-game runtime remain separate. Completed selected bridge comparison/test
-families are removed. Historical private dispatcher hypotheses were also removed
-for transfer after preserving native contracts here and the live-source-joined
-[direct-callee register](ACTOR_INSTRUCTION_CALLEES.md). Recreate selected read-only
-analysis when needed; old JSON source-presence snapshots are not current evidence.
+This remains R04 C with concrete R06 dependencies. Use the
+[current handoff](RE_HANDOFF.md) rather than task directions in old checkpoint
+notes. Historical JSON/decompiler hypotheses and generated comparison families
+have been removed; regenerate only a selected read-only analysis or cold unit.
 
 ## Joint dispatcher data identity
 

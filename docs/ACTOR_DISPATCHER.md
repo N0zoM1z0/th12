@@ -116,9 +116,9 @@ without a null check, while529/530/531 install the selected entries for the real
 state updater. The remaining native source gate therefore includes these actual
 callbacks, rather than closing on the74 direct targets alone.
 
-Direct native review of this bounded callback set exposes the missing637-byte
-437A80 rotated-contact provider and80-byte4015C0 variadic ASCII formatter. The
-formatter in turn calls the missing207-byte4014F0 queue owner: actual320 slots
+The callback review identified637-byte437A80 rotated contact and80-byte4015C0
+variadic ASCII formatting, whose lower queue is207-byte4014F0. All three now
+have source: actual320 slots
 of138h bytes begin at Ascii+97C, followed by count+18F7C. Queue4014F0 and formatter4015C0 are now [cold complete exact](ASCII_TEXT_QUEUE.md),
 with actual-provider real-CRT source protocols. Contact437A80 now also has [complete source/full623/637 comparison](ROTATED_CONTACT.md)
 and passing actual-provider geometry/transition examples. All eight callbacks
@@ -128,102 +128,72 @@ record emitter and laser family owners; see [their complete contracts](ACTOR_INS
 The math tails/import identities require their own legitimate library bindings.
 No fixture callback or default base implementation closes this continuation.
 
-## Complete cold comparison
+## Retained complete cold comparison
 
-The selected50-provider VC9 O2/Ob1/GL context cold-builds successfully. PE/MAP/
-PDB prove the entire primary `source.ltcg.obj` contribution at14,120 bytes,
-versus the native17,740-byte owner. The native recipe declares all836 fields:
-486 REL32 calls and350 DIR32 fields, including all fixed local/table destinations.
+The latest retained dispatcher/table checkpoint is the actual callback integration
+at `ac2668b`. It includes all three callback source groups and real member-pointer
+tables. Its primary PE/MAP/PDB contribution is14,120 bytes versus native17,740.
+This is recorded evidence, not a promise of current cached artifacts; cold-build
+the selected unit before comparing again.
 
 | Scope | Native | Candidate |
 | --- | ---: | ---: |
-|Entry through finalRET|16,769 bytes|13,301 bytes|
-|Final alignment before table|3 bytes|3 bytes|
-|Main destination entries|143|115|
-|Main byte map|356 bytes|356 bytes|
-|Other difficulty table data|40 bytes|0 bytes|
-|Complete owner|17,740 bytes|14,120 bytes|
-|Decoded external/local linked fields|836|602 (238 DIR32,364 REL32)|
+| Entry through final RET |16,769 bytes|13,301 bytes|
+| Final alignment before table |3 bytes|3 bytes|
+| Main destination entries |143|115|
+| Main byte map |356 bytes|356 bytes|
+| Other difficulty table data |40 bytes|0 bytes|
+| Complete owner |17,740 bytes|14,120 bytes|
+| Linked fields |836 (350 DIR32,486 REL32)|602 (238 DIR32,364 REL32)|
 
-A bounded read-only candidate review independently verifies the unsigned355
-range guard, byte lookup,115 destination DWORDs and all356 map bytes ending
-exactly at the PDB boundary. All3,461 instructions throughRET are reachable
-from the real entry and table seeds; every local branch/table target is an
-instruction start. All PE relocations and real external control fields are
-included. The public generic decoder deliberately limits such maps to256
-indices and consequently does not normalize this356-entry candidate; it is
-unchanged. This private bounded analysis grants no Oracle acceptance.
+A bounded read-only review accounts for the candidate's unsigned355 guard,
+115 relocated destination DWORDs and all356 map bytes through the PDB boundary.
+Every local branch/table destination is an instruction start; the recorded CFG
+covers all3,461 instructions through RET. The generic decoder's256-index bound
+does not normalize the356-entry map. The diagnostic did not change the Oracle
+or earn partial/prefix acceptance.
 
-597 candidate fields bind uniquely to canonical native destinations or fixed
-candidate-local offsets. Five fields at3306/3330/3344/4239/4343 reference private
-folded constants with pi/two-pi values. Their addresses remain raw in the full
-comparison: matching values alone do not prove a canonical data binding.
-Across the whole maximum extent,16,953 positions differ or are missing, including
-all3,620 missing bytes. No field or missing suffix is masked. Strict comparison
-rejects the complete PDB size, and `config/matches.csv` receives no addition.
+597 candidate fields bind uniquely through actual symbols or fixed local
+positions. Five private pi/two-pi fields remain raw at candidate offsets
+3308/3332/3346/4241/4345. Matching constant values do not establish their original
+data ownership. Full comparison has16,964 differing/missing positions, including
+all3,620 missing bytes. The earlier pre-table context had16,953 differences;
+that historical number is superseded here. No field or missing suffix is masked.
 
-The candidate takes its real state on the stack and endsRET4, versus native
-ECX/RET; its aligned frame is4B8h versus native308h. Grouped natural cases reduce
-the table destinations/static call sites; difficulty branches do not emit the
-two native tables. Resolve original source/TU/private-ABI and local-lifetime
-questions with genuine caller/callback contexts. Do not force registers, add
-padding or copy table bytes to close the difference.
+Candidate stack state/RET4 and4B8h aligned frame differ from native ECX/RET and
+308h. The115 candidate destinations differ from143 native destinations, and the
+two native five-entry difficulty tables are not emitted. Strict complete-owner
+comparison rejects; no dispatcher exact row is accepted. Do not force registers,
+add padding, or copy native table bytes to remove these differences.
 
-The first diagnostic had an additional unbound call through the free mesh-delete
-wrapper. Native402F20 is the actual compiler-generated scalar deleting destructor.
-Using natural `delete mesh` in the dispatcher restores that required callee
-binding in a fresh cold replay, with the same whole-owner size/difference count.
-The five anonymous constant fields remain open. Existing independent exact
-units, including the11-byte adapter, are not promoted or revoked by this
-additional context.
+The natural `delete mesh` call binds actual402F20, the compiler-generated scalar
+deleting destructor. The older free mesh-delete wrapper introduced an extra
+unbound call and is not the retained dispatcher implementation. Vector/pair data
+identity and actual member-pointer table names are preserved in the current
+source and recipe.
 
-## Verification and next execution gate
-
-Cold-build only `execute-secondary-actor-instruction` before its next strict
-comparison. It intentionally rejects the retained complete-size frontier.
-Extend actual-provider
-source execution through this concrete adapter and dispatcher, preserving
-native argument pop/callback order, waits, recursive creation and publication.
-Address-anchor images are never executed as a game. Full source coverage,
-exact codegen, native startup/data, product linkage and original/reconstructed
-runtime equivalence remain separate gates.
-
+## Verification and continuation
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit execute-secondary-actor-instruction
 scripts/repo-python scripts/compare-linked-function.py --unit execute-secondary-actor-instruction
 ```
 
-The existing ANM actual-provider driver passes the pair/vector identity correction
-and emission recursion in both lock modes. It does not link or execute this new
-dispatcher. The ASCII4014F0/4015C0 package is now complete exact. The437A80
-prerequisite also has complete source and a retained full codegen frontier.
-The eight table callbacks now have complete first source and full comparisons.
-Their combined actual contact/damage/graze examples now pass both locks.
-Continue genuine lookup/caller ABI refinement and concrete laser virtual/data
-closure, then actual constructor/script/controller execution. The
-whole dispatcher/runtime and exact gates remain open.
+The strict comparison intentionally rejects the retained size frontier. Do not
+replay a historical cohort just because a header is shared. Diagnostic anchor
+executables are never games and are never used as runtime evidence.
 
+All eight callbacks now have source. Track41BF50/193 is independently complete
+exact with all four fields and same-context actual lookup79; the other seven
+retain the full results in [callback contracts](ACTOR_INSTRUCTION_HOOKS.md).
+Their query/score and combined damage/contact/graze source examples pass, the
+latter in both lock modes. These drivers do not execute the complete dispatcher
+or close concrete laser-family construction/data.
 
-## Actual thin-member tables and callback integration
-
-The real table definitions and all eight callback members now participate in
-the selected dispatcher context; [callback contracts](ACTOR_INSTRUCTION_HOOKS.md)
-retain their complete comparisons and open runtime/data gates. The four native
-table-address fields now name the compiler-checked member-pointer array symbols.
-The fresh complete primary owner remains14120/native17740: entry-through-RET
-13301,3 alignment bytes,115 relocated DWORD targets and356 map bytes. All602
-fields are accounted for;597 bind uniquely and five anonymous pi fields remain
-raw. Full16964 differing/missing positions, including3620 absent bytes,
-supersede the earlier16953 context. Counts include every owned table/map byte
-and do not use the generic decoder's256-index limit as a prefix comparison.
-Strict ownership intentionally rejects; no exact or whole-runtime credit.
-The updater separately retains4727/native4773, all132 fields bound, and the
-state constructor126 remains cold complete exact. No historical cohort replay.
-
-The independent callback continuation now accepts complete Track41BF50/193
-with all four fields, actual native-ABI lookup79 and repeated actual-CRT/SDK
-examples. The other seven callbacks remain nonexact. Callback probing retains
-independent real lookup renderer/ID inputs; no production ABI was annotated.
-These selected callback changes do not replay the historical dispatcher or
-state-updater cohort and do not close their codegen/runtime gates.
+The affected updater's retained context is4727/native4773, all132 candidate
+fields bound versus141 native, full4469 differences including46 missing bytes.
+The state constructor4123C0/126 remains complete exact after the thin-member
+field refinement. Callback-only refinements do not establish a new whole-
+dispatcher/updater comparison. Continue actual vector/local and incoming-context
+work, concrete laser overrides/data, then the real constructor/script/controller
+cycle. Native product linkage and original/reconstructed runtime remain open.

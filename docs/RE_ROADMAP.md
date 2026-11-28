@@ -266,7 +266,7 @@ interpreter manifest includes all 198 native fields; no new exact row follows.
 The complete [state updater](ACTOR_STATE_UPDATE.md),
 [creator](ACTOR_CONSTRUCTION.md), [all four global overrides and adapter](ACTOR_GLOBALS.md)
 and [ending controller/effect prerequisites](SECONDARY_EFFECTS.md) are supplied.
-State 4755/native 4773, creator 610/native 582 and controller 1752/native 1700 remain
+State4727/native4773, creator 610/native 582 and controller 1752/native 1700 remain
 complete native frontiers. The actual creator calls state before master-list
 publication; no test shortcut or null hook closes the recursive cycle.
 
@@ -277,8 +277,8 @@ now have complete source with their own exact/frontier states in
 [instruction contracts](ACTOR_INSTRUCTIONS.md). Actor-ID lookups, host/selected
 helpers, presentation/UI, record-area and laser prerequisite sources are now
 supplied with their individual exact/frontier states in the handoff. The
-drop/filtered-cleanup package supplies412100/52 and414DC0/369; next follow actual
-session/distortion owners through their real lower services. Score40E730/41
+drop/filtered-cleanup package supplies412100/52 and414DC0/369. The subsequent
+session/distortion owners also have source through their real lower services. Score40E730/41
 and End40E5E0/321 now have source; score is exact in its actual End caller context.
 The text pixel helpers44DC20/44D8B0 and GDI44E660/44E8E0 now have source, with
 full native frontiers and actual GDI/D3D source execution. Sprite adapter4606B0 also has complete source with its own frame/register
@@ -308,8 +308,7 @@ pass real providers; the latter cover both locks. Independent real lookup
 inputs and a natural first-match early return now close Track193, with a
 same-context complete exact79 lookup. Next refine remaining callback vector/
 local lifetime and caller contexts, close concrete laser virtual/data
-dependencies, then execute the
-actual actor constructor/script/controller cycle. See
+dependencies, then execute the actual actor constructor/script/controller cycle. See
 [callback contracts](ACTOR_INSTRUCTION_HOOKS.md) and [the dispatcher](ACTOR_DISPATCHER.md).
 Exact codegen, native pool initialization and original/reconstructed runtime
 remain separate. Use current ledger source mappings rather than historical

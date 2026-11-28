@@ -3,8 +3,8 @@
 R04 A/B installed-resource, generic interpreter, frame/thread and scheduler
 source gates pass. R04 C reuses those actual providers with actor construction,
 motion, position, animation and lifetime owners. The complete state updater and
-creator now have source; the outstanding instruction dispatcher and its direct
-services govern the next package. See [current handoff](RE_HANDOFF.md) and
+creator and instruction dispatcher now have complete source. Callback codegen,
+concrete laser providers and genuine actor-cycle execution govern the next package. See [current handoff](RE_HANDOFF.md) and
 [instruction dependency order](ACTOR_INSTRUCTIONS.md).
 
 ## Actual creation and state ownership
@@ -17,8 +17,8 @@ index map. Cold primary 610/native 582 remains a private-ABI/register frontier;
 manual test registration does not supply this production creation path.
 
 The complete 4773-byte [state updater](ACTOR_STATE_UPDATE.md) has maintained
-source through all 34 direct game providers. Its cold primary 4755/native 4773
-has all 133 candidate fields assigned against 141 native. Timer expansion, cached
+source through all 34 direct game providers. Its latest retained callback/table context is4727/native4773
+with all132 candidate fields assigned against141 native. Timer expansion, cached
 global loads, private return/register ABI and FP/store scheduling remain open.
 The earlier analyzer-only callee query and unmapped-provider queue are historical;
 use the complete native review and current source ledger instead.
@@ -67,10 +67,14 @@ The recursive runtime gate remains unexecuted.
 Actor vtable49FC50 supplies instruction wrapper4154C0, integer reader/pointer
 419A20/419EF0, float reader/pointer41A000/41A560 and deleting destructor4123A0.
 All four global overrides and the destructor have bodies. The11-byte instruction
-adapter is exact and tail-jumps to **4154D0/17740**, whose body remains
-declaration-only. Its argument/setup packages now have source; follow the
-[current direct-callee register](ACTOR_INSTRUCTION_CALLEES.md), starting with
-actor-ID existence412500 and pointer lookup412530, then host/selected services.
+adapter is exact and tail-jumps to **4154D0/17740**, whose complete source and
+14120/native17740 frontier are in [the dispatcher topic](ACTOR_DISPATCHER.md).
+Actor-ID existence412500 and pointer lookup412530 are exact; the direct game
+providers and all eight state callbacks have source. Track41BF50/193 is exact,
+while seven callbacks and the whole dispatcher retain their explicit frontiers.
+Use [callback contracts](ACTOR_INSTRUCTION_HOOKS.md) and the
+[current direct-callee register](ACTOR_INSTRUCTION_CALLEES.md); do not restart
+those completed source packages as missing.
 
 Keep the constructor's state clear after member construction, untouched tail/
 main bytes, borrowed program and original input-blob lifetime. Sixteen VM IDs
