@@ -217,7 +217,9 @@ nominal area bodies now have source and full cold comparison frontiers in
 [area contracts](LASER_AREA.md); none is exact. Do not substitute the
 adjacent 278-byte owners 42AA60/42C080/42E5B0; they are different slots.
 4286F0 writes manager+470/+474/+478, invokes these actual slot+1C owners and
-sums their EAX results. Its complete source and runtime gate remain open.
+sums their EAX results. Its complete source is now cold exact95/all1 field;
+see [area/list contracts](LASER_AREA.md). Empty/state1/raw-center source examples
+pass; concrete-family runtime closure remains open.
 
 These providers perform area-selected removal/splitting rather than the simple
 whole-object slot+14 transition. Two line owners call real428520/62, which first

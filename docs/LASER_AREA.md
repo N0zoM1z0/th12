@@ -118,7 +118,46 @@ items. Dispatcher4190A0/4190D9/419112/41914B passes flags1/0/1/0 with protection
 Controller436C9C/436CAD passes(0,1)/(0,0). All supply the center in ESI and radius,
 flags and protection as three stack words to4286F0/RET12.
 
-## Complete cold comparison
+## List service4286F0/95
+
+`SessionObjectAreaService.cpp` supplies `ApplyAreaToSessionObjects`. The actual
+native input is center ESI and three stack words radius/flags/protection, EAX
+integer sum and RET12. Capture manager44F4 and first+18, copy the full center
+bits to manager+470/+474/+478, then traverse. Save each node's next+8 before
+checking state+C and calling virtual+1C; skip only state1 and sum each called
+owner's result. Do not replace it with the slot+14 transition service, which
+has different arguments and return behavior.
+
+The natural aggregate center copy preserves signaling-NaN payloads and signed
+zero. An initial spelling with three float assignments generated FPU loads/
+stores instead of native raw word moves: full95/95 with15 differences. That
+spelling is discarded. Preserve each per-node next capture rather than taking
+a snapshot of the entire list: appended children can become reachable when a
+later node's successor is captured, while appending after capture does not
+change the current saved successor. The service never writes state or reloads
+the global manager after callbacks.
+
+The separate VC9 real-CRT driver passes empty and state1-only lists, full center
+bit preservation (signaling/quiet NaNs and negative zero), return0, unchanged
+node links/state and manager guards. It provides no callback or native-family
+constructor/vtable fixture. Nonempty concrete-family execution remains open.
+
+The final cold95-byte primary PE/MAP/PDB owner replays every byte with zero
+differences and its sole master DIR32 uniquely bound. The natural source caller
+retains the actual ESI center/RET12 ABI; no dummy argument/register declaration
+is introduced. Native entry/RET/adjacency, all nine native call sites and full
+raw pointer/exterior E8/E9 interior-reference scans were reviewed; no interior
+candidate was found. Origin remains indeterminate. This complete exact caller
+does not grant exact credit to its three nonexact area providers or close
+native-family execution.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit apply-area-to-session-objects
+scripts/repo-python scripts/compare-linked-function.py --unit apply-area-to-session-objects
+scripts/repo-python scripts/test-session-object-area-service.py
+```
+
+## Complete cold area comparisons
 
 | Nominal owner | Candidate/native bytes | Candidate/native fields | Full differing/missing positions |
 | --- | --- | --- | --- |

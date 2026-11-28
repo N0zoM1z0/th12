@@ -653,3 +653,5 @@ LaserInfiniteInf::ApplyArea
 LaserCurveInf::ApplyArea
 LaserInfiniteInf::LaserInfiniteInf
 LaserCurveInf::LaserCurveInf
+CreateSessionLaser
+ApplyAreaToSessionObjects

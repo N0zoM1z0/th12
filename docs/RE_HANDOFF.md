@@ -128,8 +128,9 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    list/timer examples pass. Reset includes state1 objects, binds/preserves the
    timer scale as appropriate and clears protection before (1,0); filtered pass
    skips state1 and forwards both inputs, ignoring callback results.
-   Next follow 4286F0's distinct slot+1C providers before that caller and pending
-   factory/session dependencies. Preserve next+8 before every virtual call.
+   The distinct slot+1C providers and exact4286F0 caller are now supplied below.
+   Continue actual factory/session dependencies; preserve next+8 before every
+   virtual call.
    Actual slot+1C providers are 42A1F0/1537,42B750/1594,42DF00/1240 (not adjacent
    278-byte owners). First prerequisite supplied/exact: 42E820/93 rectangle
    predicate, all four constant DIR32, separate from byte-identical40D560.
@@ -158,13 +159,26 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    [area contracts](LASER_AREA.md). Actual-provider real-CRT curve examples pass
    both locks, first-hole/record-copy/flags2/unordered paths using physical direct
    inputs; no family constructor/vtable fixture closes native split execution.
-   Next supply4286F0/95, then remaining factory/session dependencies. Other line virtual bodies and descriptor
-   data must close before live split construction; no fixture vtable or inherited
+   Completed exact4286F0/95 in SessionObjectAreaService.cpp: cold full primary
+   PE/MAP/PDB, sole master DIR32 and every byte zero-difference, natural ESI
+   center/RET12. Aggregate center copy preserves raw NaN/negative-zero bits;
+   three float assignments were a discarded95-byte/15-difference draft.
+   All9 actual call sites and boundary/origin/raw-interior review pass; separate
+   real-CRT empty/state1/raw-center examples pass without callbacks or vtable
+   fixtures. Actual mixed native-family execution remains open. Other line virtual
+   bodies and descriptor data must close before live split construction; no fixture vtable or inherited
    default closes a concrete override. Family constructors428560/73 and4285B0/62
    are now cold complete exact, all6/5 fields, with bound exact base123/VM107.
    Infinite writes extension+2C=8 before VM construction; preserve its untouched
-   +65C and curve+F9C/+FA0. Next use all three genuine constructors for428450/208;
-   see [construction contracts](LASER_CONSTRUCTION.md).
+   +65C and curve+F9C/+FA0. Actual428450/208 now has complete CreateSessionLaser
+   source: cold217/native208, all7 fields uniquely bound, full87 differences
+   including9 extra bytes. Candidate keeps settings stack/RET8 versus native
+   EDI/RET4 and reloads last; revisit in genuine dispatcher callers. Same-context
+   base123/line62/infinite73/curve62/VM107 all replay complete exact.
+   Next supply actual infinite Slot04 42AB80/543 and curve Slot04 42C3F0/815,
+   then required concrete virtual/data owners and remaining direct-callee
+   register dependencies. Do not execute diagnostic factory/area anchor images.
+   See [construction/factory contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4
    linked fields) and newly inventoried sprite callback428AC0/59 (both DIR32+4).
    Preserving binding does not Reset; capture one script pointer for start/PC.

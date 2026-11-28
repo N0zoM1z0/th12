@@ -159,12 +159,31 @@ interior reference candidate. Origins and original TU/flags remain unestablished
 These exact constructors still do not supply all concrete virtual overrides,
 canonical descriptor data or native-family runtime closure.
 
-Next supply the actual428450/208 factory using all three real constructors.
-It enforces signed count<256, increments/clamps serial before family selection,
+`SessionLaserFactory.cpp` now supplies the complete actual428450/208 factory
+using all three real constructors. It enforces signed count<256, increments/
+clamps serial before family selection,
 publishes the new node before virtual initialization and returns the captured
 manager's live serial after the callback. An unknown family still consumes a
 serial without creating a node; a full manager returns0 before incrementing.
 Its input is the actual family stack word plus private EDI settings pointer.
+
+The cold primary PE/MAP/PDB candidate is217/native208 bytes. All7 decoded fields
+resolve uniquely to the canonical global/new/constructor destinations; the full
+comparison retains87 differing/missing positions including9 extra bytes. Strict
+acceptance rejects it. The candidate retains settings on the stack/RET8 instead
+of native EDI/RET4 and reloads last after writing previous, while native caches
+that pointer once. Revisit these frontiers in genuine callers after dispatcher
+source; do not force registers with fake parameters. In this factory context,
+all complete required constructor owners independently replay exactly: base123/
+3 fields, line62/5, infinite73/6, curve62/5 and normal ECX VM107/1.
+
+Full208-byte entry/RET/adjacency and native dispatcher/family uses were reviewed;
+raw unaligned pointer and exterior E8/E9 scans find no interior candidate.
+The diagnostic image retains unresolved concrete virtual/data anchors and is
+never executed. Infinite Slot04 42AB80/543 and curve Slot04 42C3F0/815 still need
+source, followed by other actual concrete virtual/data owners before live
+factory/split construction. No inherited base default or fixture initializer
+closes those gates.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit construct-laser-data --unit construct-laser-line --unit laser-base-unlink
@@ -175,6 +194,8 @@ scripts/repo-python scripts/test-laser-data-construction.py
 scripts/repo-python scripts/build-match-unit.py --unit construct-laser-infinite --unit construct-laser-curve
 scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-infinite
 scripts/repo-python scripts/compare-linked-function.py --unit construct-laser-curve
+scripts/repo-python scripts/build-match-unit.py --unit create-session-laser
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-laser
 ```
 
 The remaining base virtual units use the explicit `laser-base-slotXX`,

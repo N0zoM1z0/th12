@@ -123,6 +123,37 @@ Actual-provider list/timer/item/effect examples pass in both lock branches.
 Next follow the distinct slot+1C providers required by 4286F0, then its caller
 and remaining session/factory owners. See [contracts](SESSION_RETAINED_ANIMATION.md).
 
+## Exact session area list caller
+
+`ApplyAreaToSessionObjects`4286F0/95 is cold complete linked-PE exact: full primary
+PE/MAP/PDB identity, sole master DIR32 and every byte zero-difference. The natural
+caller retains actual center ESI and radius/flags/protection stack words/RET12.
+Capture first, copy center raw bits to manager+470, save each next+8, skip only
+state1 and sum the real slot+1C result. Per-node saved next is not a snapshot of
+the entire list. An initial float-field assignment spelling produced95 bytes/
+15 differences with FPU loads/stores; aggregate copy restores the native raw
+moves. All9 actual call sites and full boundary/origin/raw-interior review
+pass. Actual real-CRT empty/state1/raw-center/guard examples pass without a
+callback or native-family vtable fixture; live native-family execution stays
+open. No exact credit transfers to the three area providers. See [area](LASER_AREA.md).
+
+## Actual session laser factory source and caller frontier
+
+`SessionLaserFactory.cpp` supplies the full428450/208 owner through all three
+real constructors and virtual initialization. Signed capacity<256 precedes
+serial increment/clamp; invalid family consumes a serial without allocating.
+The new node ID/previous/last->next/count/last are published before Slot04, and
+the captured manager live serial is returned after the callback. Cold complete
+primary217/native208 has all7 fields uniquely bound; full87 differing/missing
+positions include9 extra bytes. Settings remains stack/RET8 versus native EDI/
+RET4, and the candidate reloads last instead of native caching. No exact credit.
+All five actual bound constructors in this same context replay fully exact:
+base123, line62, infinite73, curve62 and normal ECX VM107 with all3/5/6/5/1 fields.
+The real infinite543/curve815-byte initializers remain source obligations; other
+concrete virtual/data owners still prevent family/runtime closure. Revisit the
+factory ABI in genuine callers after dispatcher source, without fake register
+parameters. See [construction/factory contracts](LASER_CONSTRUCTION.md).
+
 ## Remaining laser family constructors before the session factory
 
 Actual infinite428560/73 and curve4285B0/62 now have complete natural source

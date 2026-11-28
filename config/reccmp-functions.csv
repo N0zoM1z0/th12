@@ -654,3 +654,5 @@ LaserInfiniteInf::ApplyArea,0x0042B750,function
 LaserCurveInf::ApplyArea,0x0042DF00,function
 LaserInfiniteInf::LaserInfiniteInf,0x00428560,function
 LaserCurveInf::LaserCurveInf,0x004285B0,function
+CreateSessionLaser,0x00428450,function
+ApplyAreaToSessionObjects,0x004286F0,function
