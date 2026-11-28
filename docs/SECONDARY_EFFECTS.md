@@ -920,3 +920,90 @@ and all actual hooks. Preserve sound28, signed new-frame modulo4 gating, both
 real creations and the second bounce's repeated offset1 test. Retaining the
 original descriptor initial data follows that graph; prepared fixture rows do
 not close the original seven-row provider or product/runtime obligations.
+
+## Complete emitter update and joined type 3/4 creation
+
+`SecondaryRibbonEmitterUpdate.cpp` supplies46A300/368 through actual positioned
+sound28, the actual retained-effect creator twice/type3 and actual timer advance.
+Signed current<300 copies the current VM offset into the captured48-byte record.
+Only a new integer frame divisible by4 emits; negative multiples retain native
+signed remainder semantics. Every nonterminal call advances time, including
+equal/frozen frames. Terminal handling returns EAX1 before offset, sound, data
+or scale access. The decompiler's incidental EDX/high-word result is not a real
+64-bit return contract.
+
+Each emission reads position after sound, prepares six floats containing head
+X/Y/negative-half-pi and reference XYZ, uses old offset1 in the first head X,
+then stores offset1+=speed1 before testing its rounded absolute value against24.
+An ordered >=24 inverts speed1 by double-1. The first actual creation precedes
+fresh record reads for the second payload. That head uses old offset0, updates
+offset0 by speed0, then tests **offset1 again** before inverting speed0. There is
+no overshoot clamp or independent second-offset threshold. Aggregate copies keep
+the raw reference XYZ/Y bits; all arithmetic and writes remain in the reviewed
+order around actual calls.
+
+Cold pinned VC9 /GL full primary PE/MAP/PDB ownership and current receipt cover
+the complete365/native368-byte candidate. All10 fields are decoded and uniquely
+assigned to canonical source symbols, including constant-byte checks. Strict
+complete-size replay rejects the candidate. Native reloads current after the
+offset copy before comparing previous; the candidate reuses cached EAX, omitting
+one3-byte load. FP scheduling, payload copy registers and real hidden-result
+scratch registers also differ. No volatile field, padding, fake parameter or
+partial comparison suppresses those frontiers. The native10-field manifest is
+retained. Fresh read-only review accounts for all113 reachable instructions,
+fixed local branches, entry pointer4AF1C8 and no exterior interior references;
+the next byte belongs to the separately reviewed actual draw hook.
+
+The expanded actual-CRT creator fixture links78 TUs, retaining its actual ANM
+interpreter/binding, pool/publication/lookup, mesh, trail/pulse, sound, motion,
+area, timer and VM removal providers. The five prepared descriptor rows now
+include all actual type3/4 hooks and script selectors210/0. They remain prepared
+inputs, separate from the original seven-row static supplier. Only external SDK
+math is forwarded to Wine d3dx9_40; no owned creation/update/removal provider is
+replaced. The fixture schedules each retained child once after each emitter
+call, including children created during that call; this is a source example,
+not a claim about original-game frame scheduling.
+
+Both locking modes pass the complete joined creation/update/removal examples:
+
+| Time scale | Nonterminal emitter calls | Emissions | Actual child creations |
+| --- | ---: | ---: | ---: |
+| 1 | 300 | 75 | 150 |
+| 0.5 | 600 | 75 | 150 |
+| 2 | 150 | 75 | 150 |
+| 3 | 100 | 25 | 50 |
+| 0 | 86, still active | 1 | 2 |
+
+The skipped-frame example does not backfill missed modulo4 frames. A guarded
+no-area startup lifetime also passes. Every new ribbon is checked before its
+first update: actual script210/layer23, pointCount12, initial motion/clock,
+reference XYZ/head X and all installed hooks. Stored draw/event entries retain
+the complete data image, actual update retires the area, and actual VM removal
+invokes release then clears the allocation/pool-use slot. All children finish
+and all areas are inactive after draining, with no RNG consumption. File/ID
+counts, all sound28 pans500, enqueue metadata, exact eight-event +/-36 offset
+cycle and timer termination are checked. Sound is queued once per pair.
+
+Asymmetric witnesses distinguish the repeated offset1 check: offset0 advancing
+100->107 with offset1=0 retains speed0=7, while offset0 advancing0->7 with
+offset1=24 flips speed0 to-7. Negative divisible/nondivisible and equal-frame
+examples pass; nonemitting calls still capture fresh VM offset and advance the
+timer. A terminal call with null scale and changed VM offset leaves the complete
+emitter record and all creation/sound counts unchanged. Existing trail/pulse/
+mesh/no-initializer cases also pass in the expanded fixture.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-ribbon-emitter
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-ribbon-emitter
+scripts/repo-python scripts/test-secondary-effect-factory.py
+```
+
+The selected comparison is an expected complete-size rejection. Completed
+comparison/review families and receipts are removed after checkpointing. The
+complete active fixture family is retained for immediate supplier integration.
+The next original descriptor supplier is now fully specified by native data:
+scripts77/0/0/210/0/0/-1, all unknown002 words zero,27 nonnull callback fields.
+Types0/6 have only motion initialization, with four null hook slots each. Their
+adjacent copy/update/clone gaps are separate owners, not missing table providers.
+Retain the real seven-row initial definition and exercise its actual consumers
+before concrete controller/state/creator closure; product/runtime stay open.

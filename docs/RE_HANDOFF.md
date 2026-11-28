@@ -49,6 +49,24 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete emitter update](SECONDARY_EFFECTS.md) now supplies46A300/368 through
+actual sound28, two type3 creations, repeated offset1 second-bounce test and
+actual timer. Cold complete primary365/native368 owns/decodes all10 fields with
+unique canonical assignments; strict size rejects cached-current, payload/FP/
+hidden-result scheduling frontiers. Both-lock78-TU real-CRT ANM/creator/ribbon/
+hooks/area/VM-removal lifetimes pass unit/half/double/triple/frozen time and guarded
+startup. Sound/ID/no-RNG counts, exact offset cycle, asymmetric/negative/equal
+frames and inert null-scale termination pass. Completed comparison/review families
+and receipts are removed. The complete active fixture family is retained for
+the immediately following original-descriptor integration.
+**Next retain actual168-byte seven-row descriptor initial provider**, then concrete
+44AF00 controller and state/creator/ending. Raw data gives scripts77/0/0/210/0/0/-1,
+unknown002 allzero and27 nonnull fields. Types0/6 have only40FD40 initialization,
+four null hooks each; adjacent motion helper gaps do not block this table.
+Current fixture still prepares five rows. Original supplier/product/runtime stay
+open; candidate data source is being checked separately before the next checkpoint.
+
+
 [Actual3/4 hooks](SECONDARY_EFFECTS.md) now supply six separately owned draw/
 release/event entries46A220/230/240 and46A470/480/490 as cold complete normal-COFF
 exact3-byte COMDATs: current receipt, zero relocations and zero differences.

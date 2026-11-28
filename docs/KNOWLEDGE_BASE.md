@@ -3340,3 +3340,29 @@ integration, then original seven-row descriptor supplier/controller. Preserve
 signed new-frame modulo4, sound28, both real creations and repeated offset1
 bounce test. Prior ribbon lifetime tests do not claim these hooks were integrated;
 that belongs to the upcoming graph. Completed COFF family/receipt are removed.
+
+
+## Complete emitter and actual creator/ribbon/removal graph
+
+[The368-byte native update](SECONDARY_EFFECTS.md) now queues actual sound28,
+prepares two six-float type3 inputs, preserves updated-offset1 bounce testing
+for both speeds and calls actual timer advance. Cold complete primary365/native368
+has current receipt and all10 decoded fields uniquely assigned, including
+constant bytes. Strict size rejection remains: cached current omits native's
+post-copy three-byte reload, and payload/FP/hidden-result scheduling differs.
+Full113-instruction review finds only descriptor4AF1C8 and no exterior interior
+controls/pointers. No decompiler64-bit return, volatile, padding or fake ABI is
+adopted. Both-lock78-TU actual-CRT ANM/factory/ribbon/hook/area/VM removal cases
+pass at unit/half/double/triple/frozen time, plus guarded startup. They verify
+all child initial states/hooks, actual retirement/freeing, no RNG use, file/ID/
+sound/pan counts, offset cycles, asymmetric bounce witnesses, signed/equal frames
+and inert null-scale termination. Skipped frames are not backfilled. The fixture
+advances each child once after each emitter call; original scheduling/runtime
+is not claimed. Completed comparison/review families/receipts are removed; the
+complete active fixture family is retained for immediate descriptor integration.
+
+The real7-row descriptor data is now fully specified:77/0/0/210/0/0/-1 scripts,
+zero unknown002,27 nonnull fields. Types0/6 only initialize motion; their other
+slots are null. Neighbor motion copy/update/clone gaps are separate from table
+closure. Retain original168-byte writable initial supplier next, then actual
+controller/state/creator/ending. Prepared fixture rows did not close that supplier.

@@ -567,3 +567,4 @@ HandleSecondaryRibbonEvent,0x0046A240,function
 DrawSecondaryRibbonEmitter,0x0046A470,function
 ReleaseSecondaryRibbonEmitter,0x0046A480,function
 HandleSecondaryRibbonEmitterEvent,0x0046A490,function
+UpdateSecondaryRibbonEmitter,0x0046A300,function

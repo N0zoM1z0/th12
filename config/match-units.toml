@@ -15684,3 +15684,30 @@ symbol = "?HandleSecondaryRibbonEmitterEvent@@YIHPAUAnimationEventVmView@@H@Z"
 target_address = 0x0046A490
 size = 3
 relocations = []
+
+[units.update-secondary-ribbon-emitter]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRibbonEmitterUpdate.cpp"
+inputs = ["src/SecondaryRibbonEmitter.hpp", "src/SecondaryRibbonEffect.hpp", "src/SecondaryEffectFactory.hpp", "src/SoundEffectEnqueue.hpp"]
+support_sources = ["src/SecondaryEffectFactory.cpp", "src/StageSceneMeshConstruction.cpp", "src/StageSceneMeshRow.cpp", "src/StageSceneMeshPublication.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneMesh.cpp", "src/StageSceneScript.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/VmBindings.cpp", "probes/stage-mesh-construction-context.cpp", "src/SecondaryEffectList.cpp", "src/SecondaryTrailEffect.cpp", "src/SecondaryTrailUpdate.cpp", "src/SecondaryTrailPolar.cpp", "src/SecondaryTrailDrawing.cpp", "src/SecondaryTrailCallbacks.cpp", "src/Random.cpp", "src/SceneAnimationWorldState.cpp", "src/ScenePrimitivePolyline.cpp", "src/RenderBatch.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "probes/secondary-effect-factory-context.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-ribbon-emitter-update-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SecondaryTrailPolar.cpp"]
+output_dir = "build/match-linked/SecondaryRibbonEmitterUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRibbonEmitterUpdateProbe@32"
+functions = ["UpdateSecondaryRibbonEmitter"]
+symbol = "?UpdateSecondaryRibbonEmitter@@YIHPAUSceneAnimationVmView@@@Z"
+target_address = 0x0046A300
+size = 368
+frontier = true
+linkages = [
+  { offset = 101, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x00453E20 },
+  { offset = 142, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 187, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00 },
+  { offset = 203, type = "DIR32", symbol = "__real@bff0000000000000", target = 0x004A4168 },
+  { offset = 223, type = "REL32", symbol = "?CreateSecondaryRetainedEffect@@YG?AUAnimationVmId@@HPBX@Z", target = 0x0040FBE0 },
+  { offset = 264, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 304, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00 },
+  { offset = 320, type = "DIR32", symbol = "__real@bff0000000000000", target = 0x004A4168 },
+  { offset = 340, type = "REL32", symbol = "?CreateSecondaryRetainedEffect@@YG?AUAnimationVmId@@HPBX@Z", target = 0x0040FBE0 },
+  { offset = 345, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+]

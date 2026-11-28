@@ -1,5 +1,9 @@
 #include "SecondaryEffectFactory.hpp"
 #include "SecondaryPulseEffect.hpp"
+#include "SecondaryRibbonEffect.hpp"
+#include "SecondaryRibbonEmitter.hpp"
+#include "SecondaryRibbonCallbacks.hpp"
+#include "SoundEffectEnqueue.hpp"
 #include "AnimationVmExecutionState.hpp"
 #include "SceneAnimationRelations.hpp"
 #include "StageSceneMeshConstruction.hpp"
@@ -20,10 +24,13 @@ RandomStateView g_PrimaryRandomState={0x1234,0,0},g_TextRandomState={0x5678,0,0}
 CameraVector g_AnimationExternalVector={0,0,0};
 float g_AnimationTimeScale=1.0f;
 RenderVertex g_AnimationQuad[4];
+SecondaryActorReferencesView *g_SecondaryActorReferences;
+SoundManagerQueueView g_SoundManagerQueue;
+SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
 
 // Prepared writable descriptor inputs, not a reconstruction of the original
-// seven-row initial table. Rows 1/2 use the actual original type 1/2 callbacks.
-SecondaryEffectDescriptor g_SecondaryEffectDescriptors[3];
+// seven-row initial table. Rows1..4 use actual owned callback providers.
+SecondaryEffectDescriptor g_SecondaryEffectDescriptors[5];
 
 namespace
 {
@@ -35,6 +42,7 @@ SceneVmRegistryView *registry;
 SceneAnimationFileView file;
 AnimationVmInstruction halt={2,8,0,0};
 unsigned char *scripts[256];
+SecondaryDamageAreasView areas;
 
 void Reset()
 {
@@ -53,6 +61,21 @@ void Reset()
     pulse.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryPulseEffect);
     pulse.update=UpdateSecondaryPulseEffect;pulse.draw=DrawSecondaryPulseEffect;
     pulse.release=ReleaseSecondaryPulseEffect;pulse.event=HandleSecondaryPulseEvent;
+    SecondaryEffectDescriptor &ribbon=g_SecondaryEffectDescriptors[3];
+    ribbon.script=210;
+    ribbon.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryRibbonEffect);
+    ribbon.update=UpdateSecondaryRibbonEffect;ribbon.draw=DrawSecondaryRibbonEffect;
+    ribbon.release=ReleaseSecondaryRibbonEffect;ribbon.event=HandleSecondaryRibbonEvent;
+    SecondaryEffectDescriptor &emitter=g_SecondaryEffectDescriptors[4];
+    emitter.script=0;
+    emitter.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryRibbonEmitter);
+    emitter.update=UpdateSecondaryRibbonEmitter;emitter.draw=DrawSecondaryRibbonEmitter;
+    emitter.release=ReleaseSecondaryRibbonEmitter;emitter.event=HandleSecondaryRibbonEmitterEvent;
+    memset(&areas,0,sizeof(areas));g_SecondaryActorReferences=NULL;
+    memset(&g_SoundManagerQueue,0,sizeof(g_SoundManagerQueue));
+    memset(g_SoundEffectEnqueueDescriptors,0,sizeof(g_SoundEffectEnqueueDescriptors));
+    g_SoundEffectEnqueueDescriptors[28].enqueueValue=-317;
+    for(int sound=0;sound<12;++sound)g_SoundManagerQueue.effects.ids[sound]=-1;
     g_TextRandomState.seed=0x8000;g_TextRandomState.calls=0;
     g_AnimationTimeScale=1;
     StageMeshRuntime().enabled=0;StageMeshRuntime().animationFile=&file;
@@ -194,6 +217,145 @@ void FrozenPulse()
     assert(vm->updateCallback(vm)==1 && !memcmp(effect,&snapshot,sizeof(snapshot)));
     assert(file.unknown130==3 && g_TextRandomState.calls==4);RemoveAll();
 }
+SceneAnimationVmView *ById(unsigned int id)
+{
+    return reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch,AnimationVmId(id)));
+}
+void CheckRibbon(unsigned int id,float x,const CameraVector &reference)
+{
+    SceneAnimationVmView *vm=ById(id);assert(vm && vm->id==id);
+    assert(vm->layer==23 && vm->scriptId==210 && vm->generatedVertices);
+    assert(vm->updateCallback==reinterpret_cast<SceneVmUpdateCallback>(UpdateSecondaryRibbonEffect));
+    assert(vm->unknown48c==reinterpret_cast<unsigned int>(DrawSecondaryRibbonEffect));
+    assert(vm->releaseCallback==reinterpret_cast<SceneVmReleaseCallback>(ReleaseSecondaryRibbonEffect));
+    assert(vm->callback==reinterpret_cast<AnimationVmEventCallback>(HandleSecondaryRibbonEvent));
+    SecondaryRibbonEffectView *ribbon=static_cast<SecondaryRibbonEffectView *>(vm->generatedVertices);
+    assert(ribbon->motion.position.x==x && ribbon->motion.position.y==464 && ribbon->motion.position.z==0);
+    assert(ribbon->motion.angle==-1.57079637f && ribbon->motion.speed==32);
+    assert(!memcmp(&ribbon->reference,&reference,sizeof(reference)));
+    assert(ribbon->time.current==0 && ribbon->time.previous==-1);
+    assert(!memcmp(&vm->offset,&ribbon->motion.position,sizeof(vm->offset)));
+    assert(*reinterpret_cast<int *>(vm->unknown3fc)==12);
+    SecondaryRibbonEffectView before=*ribbon;
+    assert(reinterpret_cast<SecondaryEffectVmCallback>(vm->unknown48c)(vm)==0);
+    vm->callback(reinterpret_cast<AnimationEventVmView *>(vm),-7);
+    assert(!memcmp(ribbon,&before,sizeof(before)));
+}
+int UpdateRibbons(SceneAnimationVmView *emitter)
+{
+    int removed=0;
+    for(SceneVmNodeView *node=emitter->updateNode.next;node;)
+    {
+        SceneVmNodeView *next=node->next;SceneAnimationVmView *vm=node->vm;
+        assert(vm->updateCallback==reinterpret_cast<SceneVmUpdateCallback>(UpdateSecondaryRibbonEffect));
+        if(vm->updateCallback(vm))
+        {
+            assert(!static_cast<SecondaryRibbonEffectView *>(vm->generatedVertices)->area);
+            RemoveSceneAnimationVm(registry,vm);
+            SceneVmPoolView *pool=reinterpret_cast<SceneVmPoolView *>(registry);
+            assert(vm>=pool->vms && vm<pool->vms+4096);
+            assert(!pool->used[vm-pool->vms] && !vm->generatedVertices);++removed;
+        }
+        node=next;
+    }
+    return removed;
+}
+void Emitter(float scale,int calls,int expectedEvents,bool withAreas)
+{
+    Reset();g_AnimationTimeScale=scale;
+    g_SecondaryActorReferences=withAreas?&areas.references:NULL;
+    CameraVector input={96,30,7};
+    AnimationVmId result=CreateSecondaryRetainedEffect(4,&input);
+    SceneAnimationVmView *vm=ById(result.value);assert(result.value==1 && vm && vm->layer==23);
+    assert(vm->updateCallback==reinterpret_cast<SceneVmUpdateCallback>(UpdateSecondaryRibbonEmitter));
+    assert(vm->unknown48c==reinterpret_cast<unsigned int>(DrawSecondaryRibbonEmitter));
+    assert(vm->releaseCallback==reinterpret_cast<SceneVmReleaseCallback>(ReleaseSecondaryRibbonEmitter));
+    assert(vm->callback==reinterpret_cast<AnimationVmEventCallback>(HandleSecondaryRibbonEmitterEvent));
+    SecondaryRibbonEmitterView *effect=static_cast<SecondaryRibbonEmitterView *>(vm->generatedVertices);
+    assert(!(vm->flags.value&2));
+    const int beforeOffset[8]={0,18,36,18,0,-18,-36,-18};
+    const int afterSpeed[8]={18,-18,-18,-18,-18,18,18,18};
+    int events=0,removed=0;
+    for(int tick=0;tick<calls;++tick)
+    {
+        int frame=effect->time.current,previous=effect->time.previous;
+        bool emission=frame!=previous && frame%4==0;
+        unsigned int oldId=registry->nextId;
+        assert(vm->updateCallback(vm)==0);
+        assert(!memcmp(&effect->position,&vm->offset,sizeof(vm->offset)));
+        if(emission)
+        {
+            int offset=beforeOffset[events%8];
+            CheckRibbon(oldId+1,input.x-offset,input);
+            CheckRibbon(oldId+2,input.x+offset,input);
+            assert(effect->offsets[0]==beforeOffset[(events+1)%8]);
+            assert(effect->offsets[1]==-effect->offsets[0]);
+            assert(effect->speeds[0]==afterSpeed[events%8] && effect->speeds[1]==-effect->speeds[0]);
+            ++events;
+        }
+        assert(registry->nextId==oldId+(emission?2:0));
+        assert(file.unknown130==registry->nextId && !g_TextRandomState.calls);
+        assert(g_SoundManagerQueue.effects.ids[0]==28);
+        assert(g_SoundManagerQueue.effects.counts[0]==events);
+        for(int sound=1;sound<12;++sound)assert(g_SoundManagerQueue.effects.ids[sound]==-1);
+        removed+=UpdateRibbons(vm);
+    }
+    assert(events==expectedEvents && registry->nextId==1u+2*events);
+    for(int sound=0;sound<events;++sound)assert(g_SoundManagerQueue.effects.pans[0][sound]==500);
+    const SoundEffectRuntimeView *sounds=reinterpret_cast<const SoundEffectRuntimeView *>(g_SoundManagerQueue.unknown1988);
+    assert(sounds[28].unknown004==static_cast<unsigned int>(-317));
+    if(scale!=0)
+    {
+        assert(effect->time.current==300 && effect->time.fraction==300);
+        effect->time.scale=NULL;SecondaryRibbonEmitterView before=*effect;
+        vm->offset.x=-100;vm->offset.y=-200;vm->offset.z=-300;
+        assert(vm->updateCallback(vm)==1 && !memcmp(effect,&before,sizeof(before)));
+        assert(file.unknown130==1u+2*events && g_SoundManagerQueue.effects.counts[0]==events);
+    }
+    else assert(effect->time.current==0 && effect->time.previous==0);
+    for(int tail=0;vm->updateNode.next;++tail)
+    {
+        assert(tail<26);removed+=UpdateRibbons(vm);
+    }
+    assert(removed==2*events && registry->first==registry->firstTail);
+    for(int area=0;area<128;++area)assert(!(areas.records[area].flags&1));
+    SecondaryRibbonEmitterView before=*effect;
+    assert(reinterpret_cast<SecondaryEffectVmCallback>(vm->unknown48c)(vm)==0);
+    vm->callback(reinterpret_cast<AnimationEventVmView *>(vm),0x12345678);
+    assert(!memcmp(effect,&before,sizeof(before)));
+    RemoveAll();
+    assert(!reinterpret_cast<SceneVmPoolView *>(registry)->used[0]);
+}
+void EmitterBounce(bool crossCheck)
+{
+    Reset();CameraVector input={96,30,7};
+    CreateSecondaryRetainedEffect(4,&input);SceneAnimationVmView *vm=registry->first->vm;
+    SecondaryRibbonEmitterView *effect=static_cast<SecondaryRibbonEmitterView *>(vm->generatedVertices);
+    effect->offsets[0]=crossCheck?0.0f:100.0f;effect->speeds[0]=7;
+    effect->offsets[1]=crossCheck?24.0f:0.0f;effect->speeds[1]=0;
+    assert(vm->updateCallback(vm)==0);
+    assert(effect->offsets[0]==(crossCheck?7.0f:107.0f));
+    assert(effect->speeds[0]==(crossCheck?-7.0f:7.0f));
+    CheckRibbon(2,crossCheck?120.0f:96.0f,input);
+    CheckRibbon(3,crossCheck?96.0f:196.0f,input);
+    RemoveAll();
+}
+void EmitterFrame(int frame,int previous,bool emission)
+{
+    Reset();CameraVector input={0,0,0};
+    CreateSecondaryRetainedEffect(4,&input);SceneAnimationVmView *vm=registry->first->vm;
+    SecondaryRibbonEmitterView *effect=static_cast<SecondaryRibbonEmitterView *>(vm->generatedVertices);
+    effect->time.current=frame;effect->time.previous=previous;effect->time.fraction=static_cast<float>(frame);
+    vm->offset.x=48;vm->offset.y=-9;vm->offset.z=5;
+    assert(vm->updateCallback(vm)==0);
+    assert(!memcmp(&effect->position,&vm->offset,sizeof(vm->offset)));
+    assert(registry->nextId==(emission?3u:1u));
+    assert(g_SoundManagerQueue.effects.counts[0]==(emission?1:0));
+    assert(effect->time.current==frame+1 && effect->time.previous==frame);
+    if(emission){CheckRibbon(2,48,vm->offset);CheckRibbon(3,48,vm->offset);}
+    else assert(effect->offsets[0]==0 && effect->offsets[1]==0);
+    RemoveAll();
+}
 }
 int main()
 {
@@ -207,6 +369,10 @@ int main()
         g_MainRuntime.flags=locking?0x8000:0;
         Trail();NoInitializer();Mesh(false);Mesh(true);
         Pulse(1.0f,50,50);Pulse(0.5f,100,50);Pulse(2.0f,25,25);FrozenPulse();
+        Emitter(1,300,75,true);Emitter(0.5f,600,75,true);Emitter(2,150,75,true);
+        Emitter(3,100,25,true);Emitter(0,86,1,true);Emitter(1,300,75,false);
+        EmitterBounce(false);EmitterBounce(true);
+        EmitterFrame(-4,-5,true);EmitterFrame(-3,-4,false);EmitterFrame(0,0,false);
         assert(!g_MainRuntime.criticalDepth[9] && !g_MainRuntime.criticalDepth[10]);
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[10]);

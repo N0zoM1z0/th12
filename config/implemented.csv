@@ -566,3 +566,4 @@ HandleSecondaryRibbonEvent
 DrawSecondaryRibbonEmitter
 ReleaseSecondaryRibbonEmitter
 HandleSecondaryRibbonEmitterEvent
+UpdateSecondaryRibbonEmitter
