@@ -49,6 +49,25 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete type3 ribbon update](SECONDARY_EFFECTS.md) now supplies469D40/1236 with
+actual motion/angle/XY/CRT atan2 and area/timer protocols. Real-CRT14-TU full
+vertices/history/attributes/VM, zero-turn/reflection/unordered, threshold/two
+terminations, polar/negative-phase and unit/half/double/frozen lifetimes pass.
+Area retires call19, tail terminates call26; movement continues while time freezes.
+Cold primary1236/native1236 has37 decoded fields:36 unique assignments, unnamed
+pi+839 open. Strict field rejection and856 partial-binding diagnostic differences
+retain nonexact status. Native ECX/alignment/18h locals/EBP saves are restored;
+register allocation, motion-pair ABI and scheduling/branches remain open.
+Affected init header replay stays1562/native1511 with all14 fields assigned.
+Completed selected comparison/test/review families and receipts are removed.
+**Next actual3/4 draw/release/event hooks (46A220/230/240 and46A470/480/490), then
+46A300/368 emission through real creator/type3 providers.** Raw review finds each
+hook is3-byte XOR EAX,EAX;RET with13 INT3 bytes and only its descriptor pointer;
+no source or exact credit for those pending hooks yet. Preserve <=0 interior
+turn equality and separate time-limit versus tail-exit area cleanup. Original
+7-row descriptor supplier, controller/state/creator, product/runtime remain open.
+
+
 [Type3 ribbon initialization](SECONDARY_EFFECTS.md) now supplies469750/1511 with
 actual1048-byte state,24 vertices/12 history, normalization/area/timer providers.
 Real-CRT full data/VM/canary/pool retention, occupied-slot/guard, raw nonfinite/

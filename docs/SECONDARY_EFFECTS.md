@@ -791,3 +791,85 @@ checks pass. Completed generated families and receipts are removed after
 checkpointing. Next source469D40/1236 update using actual motion, ribbon angle/XY,
 area and CRT atan2 providers, then real type3/4 empty hooks and46A300/368 emission.
 The original descriptor provider and controller/state/creator cycle follow.
+
+## Complete type 3 update and real source lifetimes
+
+`SecondaryRibbonUpdate.cpp` supplies469D40/1236 through actual motion, all three
+angle owners, the real XY pair and CRT atan2. Signed current>=30000 clears the
+retained area's active bit, nulls it and returns1 before reading scale or shifting
+history. Otherwise history is shifted backward, motion advances in its Cartesian
+or polar mode, actual composition/quantization runs and the new head is captured.
+The horizontal difference from reference is rounded to float before fabs and
+reflection at ordered absolute>=40. Reflection changes angle, without clamping
+position. A tail Y<=0 returns1 before area/vertices/timer; this path does not
+clear an outstanding area. Do not merge these two termination protocols.
+
+The optional area receives history point2 and the float atan2 direction from
+head to point1. Its active bit is cleared and pointer nulled only below Y=-64;
+equality retains it. V phase starts at float(-current*speed/128), using native
+32-bit negation, then adds1 repeatedly while negative. No fmod replacement or
+global time-scale multiplication belongs in movement or texture phase.
+
+Point angles use separately float-rounded XY differences and float atan2 results.
+Endpoints use the actual angle-difference owner/half-pi rules. Interior points
+average normalized directions, then flip by pi when the normalized signed
+difference is ordered <=0, including equality. Unordered comparisons do not
+flip. Actual XY polar radius12 offsets the left/right pair around X+32+192 and
+Y+16. U, RHW and colors are retained. Each pair shares V; phase advances speed/128
+after each point. The inlined timer keeps previous/current/fraction separate,
+uses the strict float-rounded0.99/1.01 interval and stores float fraction before
+the slow conversion, as the native byte review requires.
+
+Final cold pinned VC9 /GL primary PE/MAP/PDB ownership and current receipt cover
+the complete1236-byte candidate. All37 linked fields are decoded:36 have unique
+canonical symbol assignments and constant-byte checks; double(float pi) at+839
+has matching data bytes but no unique MAP public and remains unbound. The native
+37-field manifest is retained. Strict replay rejects field disagreement; equal
+size grants no exact credit. A full diagnostic with only those36 bindings still
+has856 differing byte positions, including the unresolved field. Register
+allocation, the motion pair's private ESI versus native ECX input, instruction
+scheduling and local branch positions remain open.
+
+The first guard-form diagnostic allowed LTCG to use EAX for the callback and
+was1212 bytes. Exposing the actual address-taken callback role in the probe and
+using the native active-branch source restores ECX, aligned frame and terminal
+block ordering. Explicit float fabs retains the native float40 constant. Indexed
+vertex pairs then gave1233 bytes with a14h local frame. The retained independent
+left/right cursors restore the native18h local frame and extra EBP preservation,
+and yield1236 bytes; allocation/scheduling still differs. No fabricated callback
+parameters, padding, forced registers or target bytes are used.
+
+Fresh read-only review covers all357 reachable instructions and1236 native bytes,
+fixed local branches, trailing INT3 and the sole raw entry pointer4AF1B0. Whole-
+text fixed-control and exhaustive section-pointer scans find no exterior interior
+references. Existing reviewed boundary and conservative origins remain intact.
+
+The actual-CRT fixture links13 real owned provider TUs plus its test TU. It passes
+all24 straight-path vertices,12 shifted history points, U/RHW/color retention,
+VM+canary retention, independent timer fraction/current, a zero-difference turn
+that must flip, both40-pixel reflection signs and unordered-reference skipping.
+Area tests check exact-64 retention, below-64 retirement and full retained area
+bytes. Distinct terminal tests use a null scale pointer to prove short-circuit
+order. Polar motion and negative-frame phase examples also pass.
+
+Real initialization/update lifetimes at scales1,0.5,2 and0 all retire their area
+on update19 and terminate from the tail on update26; the guarded no-area startup
+path also passes. Movement continues at frozen time. Each shifted Y is checked,
+alongside V phase, all retained vertex attributes, VM image, area position/angle
+and the25 nonterminal timer advances. These calls do not execute the original
+game or its scheduler, and do not close original-runtime equivalence. Final
+retained source objects are recompiled/relinked and executed after the cursor
+change. The affected initializer header replay stays1562/native1511 with all14
+fields independently assigned; its existing frontier is unchanged.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-ribbon-effect --unit initialize-secondary-ribbon-effect
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-ribbon-effect
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-secondary-ribbon-effect
+scripts/repo-python scripts/test-secondary-ribbon-update.py
+```
+
+Both comparisons retain their documented rejection. Completed generated test/
+comparison/review families and receipts are removed after checkpointing. Next
+supply the actual3/4 draw/release/event owners and46A300/368 emission with real
+creator/type3 execution before retaining the original descriptor data provider.

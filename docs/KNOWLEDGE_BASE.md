@@ -3295,3 +3295,29 @@ finds only descriptor4AF1AC, no external interior controls/pointers and9 trailin
 INT3 bytes. Existing conservative origins stay intact. Next actual469D40/1236
 update, real3/4 hooks and46A300/368 emission precede descriptor/controller closure.
 Completed selected comparison/test/review families are removed after checkpoint.
+
+
+## Complete ribbon update and separate termination protocols
+
+[The actual1236-byte update](SECONDARY_EFFECTS.md) now uses real motion, ribbon
+angle/XY and CRT atan2 providers. It retains raw history shift, float fabs/40
+reflection, strict area Y<-64 retirement, float angle differences and ordered
+<=0 interior flipping (equality matters). Time>=30000 clears an outstanding area;
+tail Y<=0 exits before touching area/vertices/timer. Phase wraps by repeated+1,
+not fmod, and movement is independent of global time scale. The actual-CRT14-TU
+fixture passes all straight vertices/history/attributes/VM retention, zero-turn,
+reflection signs/unordered reference, threshold/short-circuit, polar/negative-
+frame and real initializer/update lifetimes. At unit/half/double/frozen scales,
+area retires on call19 and tail terminates on call26 with25 timer advances.
+
+Cold complete primary1236/native1236 owns/decodes37 fields:36 unique canonical
+assignments, unnamed double(float pi)+839 open despite equal constant bytes.
+Strict field rejection remains; a partial-binding full diagnostic still differs
+at856 byte positions and earns no exact credit. Actual callback address exposure,
+active branch and float fabs recover ECX/alignment/native40; independent pair
+cursors recover18h locals and EBP preservation. Register allocation, motion pair
+ESI/native ECX, scheduling and local branches remain open. Final retained source
+is executed after that cursor change. Header-affected init stays1562/native1511,
+all14 fields assigned. Complete357-instruction review finds only4AF1B0 and no
+exterior interior references. Next actual3/4 hooks and368-byte emission before
+descriptor/controller closure. Completed selected families/receipts are removed.

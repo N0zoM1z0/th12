@@ -560,3 +560,4 @@ SecondaryRibbonSegmentAngleDifference,0x0042E770,function
 SecondaryRibbonReflectionAngleDifference,0x0046A520,function
 SecondaryRibbonPair::SetPolar,0x0046A4A0,function
 InitializeSecondaryRibbonEffect,0x00469750,function
+UpdateSecondaryRibbonEffect,0x00469D40,function

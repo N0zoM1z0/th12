@@ -39,3 +39,4 @@ typedef char SecondaryRibbonEffectLayout[(sizeof(SecondaryRibbonEffectView) == 0
 
 int __fastcall InitializeSecondaryRibbonEffect(SceneAnimationVmView *vm,
     const SecondaryRibbonInput *input);
+int __fastcall UpdateSecondaryRibbonEffect(SceneAnimationVmView *vm);
