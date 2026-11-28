@@ -10,6 +10,27 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Complete laser line initialization before live concrete splitting
+
+Actual4287C0/758 now has complete nominal `LaserLineInf::Slot04` source. Cold
+primary PE/MAP/PDB candidate673 decodes completely, all16 fields uniquely bind
+with native target multiplicities, and full729 differing/missing positions include
+85 missing bytes. It is not exact. Same-context VM107/Reset315 and preserving
+bind185/selector59 providers independently replay fully exact; genuine Stage
+member arrays preserve the VM constructor's real address-escape ABI. Sound is
+168/native164 here. No whole-owner or runtime credit follows from lower matches.
+
+Copy the full1E8 input before VM work; retain descriptor snapshots+450/+452,
+first preserving bind, second reset bind, bind execution then callback/event2/
+execution ordering, exact flag masks, protection time30, optional x=0 sound,
+other timer resets and live copied motion inputs. Second VM tail16 writes occur
+before reset binding and are cleared unless scripts set them; do not restore
+them afterward. Velocity z+64 and first base timer+14 stay untouched. Nominal
+initializer/concrete dispatch is still unexecuted. Next integrate the real line
+transition, then supply actual area owners ->4286F0. Other concrete virtual/data
+owners remain prerequisites for live split execution; see
+[full initializer contracts](LASER_LINE_INITIALIZATION.md).
+
 ## Exact preserving binding and newly discovered laser sprite selector
 
 Actual4287C0 first requires454EE0 preserving binding and selector428AC0. Both
@@ -28,7 +49,8 @@ from reset-capable454D10. Selector uses signed descriptor/variant words+450/+452
 negative first mapping means identity, otherwise a17-by-3 sprite mapping within
 the0D0h descriptor row. Flattening51 values yielded52 bytes/one field; the actual
 triple layout yields full59/two fields. Canonical descriptor table extent/content
-and complete4287C0 initialization/nominal dispatch remain open. Actual ANM/CRT
+and nominal family dispatch remain open; complete4287C0 source is supplied above.
+Actual ANM/CRT
 examples pass preserved state, both timer branches, real selector/sprite binding,
 identity and complete null-script/busy-file clears using synthetic descriptor
 input rows; no canonical-data or concrete-family closure follows. See

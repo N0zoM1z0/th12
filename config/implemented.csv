@@ -647,3 +647,4 @@ LaserDataInf::Slot4c
 LaserDataInf::Slot50
 SelectLaserLineSprite
 BindSceneAnimationScriptPreservingVm
+LaserLineInf::Slot04

@@ -17649,3 +17649,36 @@ relocations = [
   { offset = 26, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 4 },
   { offset = 53, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 4 },
 ]
+
+[units.initialize-laser-line]
+artifact_kind = "linked-pe"
+source = "src/LaserLineInitialization.cpp"
+inputs = ["src/LaserLineInitialization.hpp"]
+support_sources = ["src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserLineConstruction.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/LaserLineSprite.cpp", "src/SessionObjectPolar.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "src/StageSceneStorage.cpp", "probes/laser-line-initialization-context.cpp"]
+normal_support_sources = ["src/SessionObjectPolar.cpp"]
+output_dir = "build/match-linked/LaserLineInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "LaserLineInitializationProbe@8"
+functions = ["LaserLineInf::Slot04"]
+symbol = "?Slot04@LaserLineInf@@UAEHPBX@Z"
+target_address = 0x004287C0
+size = 758
+frontier = true
+linkages = [
+  { offset = 120, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 0 },
+  { offset = 79, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 92, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 108, type = "DIR32", symbol = "?SelectLaserLineSprite@@YIHPAUAnimationVmExecutionView@@H@Z", target = 0x00428AC0, addend = 0 },
+  { offset = 133, type = "REL32", symbol = "?BindSceneAnimationScriptPreservingVm@@YGXPAUSceneAnimationFileView@@PAUSceneAnimationVmView@@H@Z", target = 0x00454EE0, addend = 0 },
+  { offset = 170, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 182, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 251, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520, addend = 0 },
+  { offset = 276, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 313, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 369, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 416, type = "DIR32", symbol = "__real@41f00000", target = 0x004A3E14, addend = 0 },
+  { offset = 461, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x00453E20, addend = 0 },
+  { offset = 615, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880, addend = 0 },
+  { offset = 716, type = "DIR32", symbol = "__real@3c23d70a", target = 0x004A4240, addend = 0 },
+  { offset = 743, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880, addend = 0 },
+]

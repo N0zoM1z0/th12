@@ -141,12 +141,17 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    table order matches the native21 entries. [Native RTTI](LASER_CONSTRUCTION.md)
    proves LaserLineInf/LaserInfiniteInf/LaserCurveInf directly derive LaserDataInf.
    Base actual-CRT poisoned-storage/timer/unlink examples pass; concrete family
-   dispatch remains open. Next supply actual line initializer4287C0/758 and
-   integrate nominal overrides with the already-supplied physical transition
-   owner before the real area split path. Then complete all three area providers
+   dispatch remains open. Actual line initializer4287C0/758 now has complete
+   nominal Slot04 source: cold primary673/native758, all16 fields uniquely bound,
+   full729 differing/missing positions including85 absent bytes; nonexact.
+   Its caller context independently preserves full exact VM107/Reset315 and
+   binding185/selector59 providers, but not the whole initializer/runtime gate.
+   Next integrate the nominal line transition with its existing physical owner,
+   then supply all three area owners in source dependency order
    ->4286F0/95, using actual item/ANM providers. Full native sample endpoint/
-   bitmask/return review remains needed; no fixture vtable or inherited default
-   closes a concrete override. Other family constructors428560/73 and4285B0/62
+   bitmask/return review remains needed. Other line virtual bodies and descriptor
+   data must close before live split construction; no fixture vtable or inherited
+   default closes a concrete override. Family constructors428560/73 and4285B0/62
    remain pending for the later428450 factory.
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4
    linked fields) and newly inventoried sprite callback428AC0/59 (both DIR32+4).
@@ -154,7 +159,7 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Sprite callback uses signed words+450/+452 and actual17-by-3 mappings in each
    D0h descriptor row; first negative mapping means identity. Canonical table
    extent/data remains open. See [initializer contracts](LASER_LINE_INITIALIZATION.md)
-   before continuing the complete758-byte Slot04 owner and concrete dispatch.
+   before revisiting Slot04 codegen and the still-open concrete dispatch path.
    Actual ANM/real-CRT preserving-bind/selector examples pass both timer states,
    retained VM fields, script/sprite effects, identity fallback and full failure
    clears. Synthetic descriptor rows do not supply the native data owner.

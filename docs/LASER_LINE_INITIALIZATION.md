@@ -71,7 +71,7 @@ rows and owner fields are explicitly synthetic inputs; these examples do not
 supply canonical table data, native family construction or original/rebuilt
 runtime equivalence. No owned game function is replaced.
 
-## Initializer contract still to supply
+## Complete initializer source and comparison frontier
 
 4287C0 copies the complete1E8h input to object+454 before resetting either VM.
 Observed input offsets are position+0, angle+C, length+14, value+1C, speed+20,
@@ -89,11 +89,57 @@ the two other timers reset to frame-1. It copies position, optionally offsets
 x/y using the actual polar primitive when offset distance !=0, stores the motion
 inputs, chooses0.01f for positive length and zero otherwise, and computes velocity
 with the actual angle/speed pair. The native method returns zero with RET4.
-Complete source/codegen and the live concrete split path remain open.
+`LaserLineInitialization.cpp` now supplies the complete nominal
+`LaserLineInf::Slot04` body, with full input-layout checks in its own header.
+It reuses the actual timer, sound, interpreter, binding and polar providers.
+The base class's remaining motion storage is accessed through observed physical
+fields; no unrelated source layout or constructor profile was changed.
+
+The cold candidate is a complete673-byte primary PE/MAP/PDB owner against the
+full native758. Every candidate byte decodes; all16 external fields uniquely
+bind, with the same native target-symbol multiplicities. Full normalized
+comparison retains fixed local destinations and includes all85 missing native
+bytes:729 differing/missing positions in total. Strict native-size comparison
+rejects it. This body is source-present and **not exact**; matching field counts
+or complete lower providers do not change that result.
+
+The diagnostic caller uses actual allocation/virtual initialization and the
+maintained Stage constructor's genuine member-array VM constructor addresses.
+That real address-escape context preserves the ordinary ECX VM constructor while
+Reset retains its native private receiver. Required caller-bound providers were
+independently replayed completely in this same image: VM construction107/all1
+relocation, VM Reset315/all1 field, preserving binding185/all4 fields and sprite
+selector59/all2 fields all match. Positioned sound in this context remains
+168/native164 and is not credited as an exact callee here. The image contains
+unresolved concrete-entry address anchors and is never executed as a game.
+
+Full entry/RET/adjacent boundary, actual vtable use and raw interior-reference
+review found no interior candidate for the initializer. Origin remains
+indeterminate. Its live concrete-family execution and original/rebuilt runtime
+comparison remain open. The provider driver above verifies the new lower
+services; it does not execute this nominal initializer or substitute a constructor
+or vtable for the missing concrete family bodies.
+
+Preserve two ordering cautions in further work. Settings after callbacks/sound
+come from the copied extension, not a cached copy of the original input. The
+second VM's+49C/+49D stores of16 precede the real reset-capable BindScript; that
+service clears them again unless script execution sets new values. Do not invent
+a post-binding restoration. Velocity z+64 and base first timer+14 are untouched.
+
+Next integrate the nominal line transition with its existing physical owner,
+then supply the three slot+1C area owners and4286F0 in source dependency order.
+The remaining real line virtual providers and canonical descriptor data must
+close before live split construction; source presence cannot pass that runtime
+gate. The other family constructors and whole-product closure also stay open;
+inherited defaults never stand in for a missing override.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit select-laser-line-sprite --unit bind-scene-animation-script-preserving-vm
 scripts/repo-python scripts/compare-coff-function.py --unit select-laser-line-sprite
 scripts/repo-python scripts/compare-linked-function.py --unit bind-scene-animation-script-preserving-vm
 scripts/repo-python scripts/test-animation-vm-execution.py
+scripts/repo-python scripts/build-match-unit.py --unit initialize-laser-line
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-laser-line
 ```
+
+The final strict initializer comparison intentionally rejects its complete frontier.
