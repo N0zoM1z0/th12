@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual type 1 trail initialization](SECONDARY_EFFECTS.md) now supplies4102B0/310
+with real216-byte malloc/zeroing, RNG, timer and ARGB ramp. Both-lock real-CRT
+full-record/VM-retention/high-bit/alias/unordered checks pass. Cold complete primary
+310/native310 binds all9 fields; full replay retains22 color-loop bytes different
+(red-address versus alpha-address cursor/branch/store layout). No exact credit.
+**Next review/source actual installed4103F0 update,410590 draw,4105C0 release,
+4105D0 event and4108E0 polar leaf; then join the real retained-effect creator and
+concrete controller with state/actor creation/ending.** Initializer families are
+removed; cold-build only its selected recipe for replay.
+
+
 [Retained-effect prerequisites](SECONDARY_EFFECTS.md) now identify the complete
 40FBE0 RET12 contract, its real descriptor callbacks and the controller's ten
 type 1 effects. The actual 4109F0/50 tail append is sourced and real-CRT retention/

@@ -85,3 +85,75 @@ are removed after checkpointing; the pending controller/callback review remains
 private until its useful findings and source are retained. Next supply the real
 type 1 initializer and its installed callbacks before the joined creator and
 state/creator/ending execution gate.
+
+
+## Concrete controller arithmetic retained for implementation
+
+The item calls take angle then speed. Initial type16/17/18 uses float angle
+-1.5707963705062866 and speed zero. Mode1's type4 and mode2's type14 use float
+2.200000047683716 for both angle and speed; mode3's type5 does likewise. The
+following mode1 type13/mode3 type15 use the negative-half-pi angle and speed2.2.
+Do not substitute the retained x87 default angle for the explicitly loaded2.2.
+Mode-1's selection-dependent13/14/15 also use2.2 for both inputs.
+
+A created retained item receives owner counters at+9CC/+9D0 and mode at+9C8.
+Mode1 writes factor1 when signed settings+8<settings+90, otherwise2. Mode2 uses
+factor8 for ordered input factor>=1, factor6 for ordered factor<=0.5, otherwise
+`2 + factor*4*2` rounded to float. Mode3 uses factor2. Mode-1 uses4 for ordered
+factor>=1,3 for ordered factor<=0.5, otherwise `2 + factor*2`; unordered values
+select the arithmetic paths. It reloads the counters/mode and only snapshots
+notification state when its second counter is nonzero. Preserve NaN branches.
+
+Notification snapshot uses translated actor XYZ, factor, duration120 and amount.
+For signed settings+38 let `q=value/100`, `r=q%10`, `base=q-r`, all signed division
+truncating toward zero. Mode1 amount is the CRT conversion of the wrapped first-
+counter times base, multiplied by the item's float factor, then adds the wrapped
+second-counter times base. Modes2/3/-1 convert the wrapped second-counter times
+base multiplied by the factor. The actual 4931E0 conversion is reached from x87;
+keep the store/multiply/conversion order, wrapping integer products, and setting/
+position reloads after calls. Do not silently add clamps or share an earlier
+snapshot across callbacks which can mutate the owner.
+
+
+## Actual type 1 initializer source
+
+`SecondaryTrailEffect.cpp` supplies the full 4102B0/310 initializer. It calls
+actual malloc for216 bytes, publishes the VM generated-data pointer before
+clearing the allocation, copies only initial XY to the first of16 points, takes
+one actual uint RNG32 sample, stores the signed-unit float and multiplies by
+double(float pi). The original float uint correction, float store and absence
+of angle normalization are retained. It initializes the real stage timer to1,
+fills16 base ARGB colors0xFF0040FF, changes red to255-32*i for the first8, then
+alpha to255-16*fade for the last8 with an independent fade counter. Other point
+and record bytes remain zero. It finally copies all XYZ into VM offset, sets
+layer13 and returns zero. There is no allocation-failure guard or extra release
+of the incoming VM data pointer in the native owner.
+
+The checked216-byte view reuses existing `AnimationQuadColor`, with points at0,
+colors80, angleC0 and timerC4. The first ordinary expression produced313 bytes;
+retaining the native float uint conversion and independent alpha counter gives
+one complete cold **310-byte** primary PE/MAP/PDB contribution. All **9** decoded
+fields uniquely bind to canonical malloc/memset, actual RNG/global, four constants
+and timer scale. Full replay differs at **22 bytes**, all in color-loop cursor/
+branch/store layout (first difference+206). Native cursor points at red while
+the current candidate points at alpha; branches and byte-store displacement
+lengths differ inside the same total extent. Every byte outside that region and
+all nine linked fields replay exactly. This is still nonexact: matching size and
+partial regions confer no accepted exact unit.
+
+Real-CRT tests pass both RNG locking modes, low/high-bit RNG samples and exact
+angle bits, full216-byte content/timer/color ramp, complete unchanged VM bytes
+outside data/offset/layer, preserved input/VM alias, NaN payloads, negative zero
+and infinite Z. The independent actual RNG/timer inputs and genuine initializer
+pointer publication in the cold probe preserve their general callback contracts.
+The actual timer/easing implementation is linked in the fixture; no owned stub
+replaces it. These checks do not cover update/draw/frame scheduling or original
+runtime. Next review/source installed4103F0/410590/4105C0/4105D0 and its polar leaf.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-secondary-trail-effect
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-secondary-trail-effect
+scripts/repo-python scripts/test-secondary-trail-effect.py
+```
+
+Completed initializer comparison/test families are removed after checkpointing.

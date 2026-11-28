@@ -3082,3 +3082,20 @@ real-CRT traversal/retention/self-insertion checks. Cold primary ownership is
 node EDX versus candidate ECX remain nonexact. Keep that frontier separate from
 creator/controller source and execution closure. The existing mesh constructor
 is the real -1-script provider; its list head is owner+18, not a second global.
+
+
+## Type 1 trail initialization retains the complete color and timer protocol
+
+[The actual310-byte initializer](SECONDARY_EFFECTS.md) now allocates/publishes/
+clears216 bytes, records initial XY, samples real uint RNG32, stores the signed
+unit float before float-pi multiplication, initializes the real timer to1 and
+builds the native red/alpha ramp before publishing full XYZ/layer13. The existing
+ARGB view is reused. Both-lock actual-CRT full-record/VM-retention/high-bit RNG/
+alias/NaN/negative-zero checks pass with actual timer/easing and no owned stubs.
+
+Cold primary310/native310 and all9 canonical field bindings are complete. Full
+replay retains22 color-loop cursor/branch/store differences; all other bytes
+replay, but no exact credit follows. Native red-address cursor versus candidate
+alpha-address cursor is a concrete later TU/compiler frontier. Continue through
+the actual installed update/draw/release/event owners, not a null callback path.
+Completed comparison/test families are removed.

@@ -540,3 +540,4 @@ UpdateSecondaryBurstShot
 EmitSecondaryShotHitBurst
 ComputeSecondaryDamage
 AppendSecondaryEffectNode
+InitializeSecondaryTrailEffect
