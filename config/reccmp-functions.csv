@@ -570,3 +570,4 @@ HandleSecondaryRibbonEmitterEvent,0x0046A490,function
 UpdateSecondaryRibbonEmitter,0x0046A300,function
 RunSecondaryEndingController,0x0044AF00,function
 SecondaryActorEndingCallback,0x0044A890,function
+UpdateSecondaryActorState,0x00413840,function

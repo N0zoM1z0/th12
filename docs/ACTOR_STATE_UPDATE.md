@@ -1,0 +1,101 @@
+# Complete secondary actor state update
+
+`SecondaryActorStateUpdate.cpp` supplies the complete behavior of `00413840`,
+whose reviewed native extent is 4,773 bytes. It preserves the existing
+`UpdateSecondaryActorState(SecondaryActorStateView *)` interface: the state is
+on the stack and the native return removes four bytes. Three optional hooks
+receive the state in ECX, rather than the enclosing actor. Original nominal
+types, authorship and production TU partition remain open.
+
+The checked projections reuse construction's state and opaque storage. They
+identify sixteen position offsets at +120, parent indices at +1E0, runtime
+translation at canonical MainRuntime+2F4, the master's animation file at +48,
+and the distortion owner's frame at +78 and full flag word at +7C. The older
+contact projection's elapsed frame at +28 is a different access. No new global
+storage, actor allocation or virtual implementation is introduced.
+
+## Native order and findings
+
+The reentry bit 20000h causes an immediate zero return; otherwise it is set and
+the full previous world motion is copied. Pair tweens run in order 0, 2, 1, 3.
+Local/offset vector tweens or motion advancement precede local composition,
+optional runtime translation, offset composition and actual world-position
+update. The updater leaves the reentry bit set, including early exits.
+
+The primary VM's height times scaleY supplies state +15EC, while width times
+scaleX supplies +15F0. Both products round to float before absolute value. The
+existing hitWidth/hitHeight role names must not silently reverse these writes.
+Ordered viewport comparisons use X [-192, 192] and Y [0, 448]. The 8000h entry
+flag and separate X/Y exemptions determine retirement after leaving the view.
+
+Selection-dependent rebinding precedes actual script scheduling and the optional
+update hook. The protected distortion interval is inclusive 103..112, requiring
+selection, state bit 400000h and clear reference bit 4. Its auxiliary animation
+uses ID slot 15, script 50, layer 10 and the master's +48 file. Leaving that
+interval signals event 1 and restores extents only when validation finds a VM.
+
+Damage retains both signed divisions by five: reference states 0/2, and the
+inclusive distortion interval 93..99 with the observed selection/status gate.
+The host's +6D30 pointer suppresses damage. Importantly, a nonzero actual
+`SecondaryActorDistortionStatus()` divides the remaining damage by **30**;
+the decompiler's unused-return appearance was incorrect. The 1690 timer and
+state bit 10h gate counter subtraction. Threshold selection can restart the
+main script immediately; the later unconditional threshold check resets it
+without immediately executing it. Both ending calls retain the real actor
+callback chain. Contact classification and every-third-frame graze follow.
+
+Directional animation retains the -0.03f/+0.03f thresholds and unordered-to-zero
+case, two actual missing-ID lookups, saved VM position/file, release, allocation,
+script binding and primary-back publication under lock 9. Fourteen IDs receive
+position updates. The ordinary branch clears missing own/parent IDs and still
+dereferences the native parent result; no speculative null guard is added. The
+runtime-translation branch skips missing VMs without clearing those IDs.
+Automatic tracking selects the actor with the larger absolute horizontal
+distance, as the original comparison specifies, and locks the captured reference
+owner. Flash suppression, color alternation and sounds 35/36 retain their
+independent counter thresholds and reloads.
+
+The mesh uses the **old** progress as its radius while alpha uses progress after
+the optional increment by two. Progress below 32 yields zero alpha, [32,64)
+uses truncation of `(progress-32)*255/32`, and the rest retains 255. Geometry
+reset includes the 20-unit margin and 40-unit diameter extension. Each point
+uses the float-rounded squared distance and remainder, the actual SDK normalizer,
+original RGB mixing, two sine waves and per-vertex phases. The negative/unordered
+remainder branch makes only alpha zero. Distortion frame 111 switches amplitude
+from 8 to 1 and radial displacement from 32 to 4, with radial alpha. Positive
+late timers decrement; the final frame increment preserves the near-unit scale
+window and float-rounding before the CRT integer conversion.
+
+## Complete comparison and remaining obligations
+
+The selected recipe links all 34 direct game providers and independent incoming
+inputs. Its pinned cold VC9 primary PE/MAP/PDB contribution is **4,755 bytes**
+against all **4,773 native bytes**, with a current producer receipt and complete
+decoded ownership. Native review enumerates **141 external linked fields**,
+including zero-filled virtual-data globals and absolute critical-section
+addresses. File-backed bytes alone do not enumerate BSS references.
+
+All **133 candidate fields** have unique canonical symbol/addend assignments.
+There are no unidentified fields. The compiler expands the two actual
+SetStageTimer(0) calls, introducing a TimeScale address, and caches five renderer,
+one selection-owner and one distortion-owner load. The remaining differences
+include private register/hidden-result ABI, frame/register allocation, store
+order and floating-point scheduling. Complete diagnostic replay includes the
+18 missing native bytes; it grants no exact credit. The strict comparator
+rejects the complete owner size. No target-size edit, masked comparison,
+padding, return fabrication or register-forcing declaration is used.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-actor-state
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-actor-state
+```
+
+The address-anchor image is never executed. No whole-state runtime, recursive
+controller gate, native product or original-game equivalence is claimed.
+Next supply the actual `00412990` creator, retaining its state call before node
+publication, then the genuine actor virtual services. Vtable 0049FC50 points to
+4154C0 (11 bytes), 419A20 (1,232), 419EF0 (270), 41A000 (1,364) and 41A560 (278),
+followed by the existing deleting destructor. Base defaults or test-only aborts
+cannot supply those overrides. The original 582-byte creator also owns its
+20-byte switch table and 58-byte index map. Completed comparison families and
+receipts may be removed after checkpointing under the artifact policy.

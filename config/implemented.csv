@@ -569,3 +569,4 @@ HandleSecondaryRibbonEmitterEvent
 UpdateSecondaryRibbonEmitter
 RunSecondaryEndingController
 SecondaryActorEndingCallback
+UpdateSecondaryActorState

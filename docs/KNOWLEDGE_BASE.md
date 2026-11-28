@@ -3432,3 +3432,27 @@ in that graph; no stub, manual registration or null callback closes recursion.
 Controller runtime/product/original runtime remain open. Completed selected
 comparison/math/controller review families are removed; fresh pending state/
 creator hypotheses remain private for the next package.
+
+## Complete actor state update and concrete virtual dependencies
+
+[The 4,773-byte updater](ACTOR_STATE_UPDATE.md) now has complete source using
+the existing scheduler interface, genuine direct providers and checked physical
+projections. Hooks receive state ECX. Fresh instructions establish the additional
+signed damage division by 30 when distortion status is nonzero, distinct +78
+distortion-frame access, swapped primary-VM size roles, fourteen-animation
+placement, larger-horizontal-distance tracking, and old-radius/new-progress
+mesh behavior. No actor virtual implementation or whole-state runtime is supplied.
+
+The cold primary PE/MAP/PDB contribution is 4,755 bytes, all decoded with current
+receipt. All 133 fields resolve through canonical source symbols/addends; native
+has 141. Two timer calls expand with a TimeScale address and seven global loads
+are cached. Complete replay includes 18 absent native bytes; strict acceptance
+rejects the size. Codegen and complete source remain separate. Native absolute
+fields must include virtual-data/BSS addresses, not only file-backed bytes.
+Selected comparison families are removed after the local checkpoint.
+
+Next actual creator 412990/582 must run state before publishing its node and own
+the full table/map. Actor vtable 49FC50 requires real 4154C0/11, 419A20/1232,
+419EF0/270, 41A000/1364 and 41A560/278 overrides before recursive controller
+runtime. Existing base defaults, aborting test overrides and manual registration
+do not satisfy those dependencies. Native product and original runtime stay open.

@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete state update](ACTOR_STATE_UPDATE.md) supplies 413840/4773 through its
+existing state-on-stack/RET4 interface and all 34 direct game providers. Cold
+complete primary ownership is 4755 bytes; all 133 decoded fields have canonical
+assignments against 141 native fields. Two timer calls expand and seven global
+loads are cached; register/hidden-result ABI, store and FP scheduling remain
+strict frontiers. Complete replay includes all 18 missing native bytes and the
+strict comparator rejects the size. No exact or whole-state runtime credit.
+Native review corrects the distortion-status damage division to 30, preserves
+old-radius/new-progress mesh alpha, and binds hooks to state ECX. **Next actual
+412990/582 creator**, preserving state-before-publication and the complete
+20-byte table/58-byte map, then actual virtual services 4154C0/419A20/419EF0/
+41A000/41A560 before the recursive runtime gate. Source/recipe checkpoints are
+local; completed selected output families are removed. See the topic for replay.
+
 [Complete ending controller](SECONDARY_EFFECTS.md) now supplies44AF00/1700,
 checked owner/item/settings views, immutable script name and the real80-byte
 creation-block/412990 declaration. Actual44A890/8 callback is cold complete
