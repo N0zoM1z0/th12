@@ -537,3 +537,4 @@ InitializeSecondaryShotTracking
 SecondaryShotOffset::Set
 CreateSecondaryShot
 UpdateSecondaryBurstShot
+EmitSecondaryShotHitBurst

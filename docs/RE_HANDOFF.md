@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual six-shot hit burst](ACTOR_CROSS_SYSTEM.md) now supplies 43A950/243 and typed
+writable 4B3358 descriptor with actual update pointer. Both-lock real-CRT six/partial/
+full capacity, uint high-bit/shared angle, ANM/sound/retained-memory and actual
+nonnull update-to-event-to-area checks pass. Final precise ordinary geometry
+support is verified. Cold complete primary 241/native 243 owns/decodes all 15 fields:
+13 unique canonical bindings, double 2^32 correction and unnamed pi stay open;
+stack/prologue/loop/Z-add order remain nonexact. Supported factory/update 877/100
+stay real; no exact row or original-runtime claim follows.
+**Next 439ED0/1438 damage with all 256 actual shots/callbacks, 116 special dispatch
+and 128 timed areas; then 413840 state/412990 creator and ending/controller.**
+Completed burst families/raw review are removed; cold-build selected recipe.
+
+
 [Actual burst-shot update](ACTOR_CROSS_SYSTEM.md) now supplies 43AA50/100 as cold
 linked-PE exact: complete primary PE/MAP/PDB owner, current receipt, all 6 linked
 fields and zero differences after boundary/origin review. Actual event/lookup/

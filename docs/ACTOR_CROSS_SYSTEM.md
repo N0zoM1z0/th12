@@ -5,8 +5,7 @@ the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
 symbols or proof of authorship. Graze, contact transition/classification and the
 timer/position leaves, special-damage dispatch and retained-shot factory/support
-now have complete owner source. Hit burst, damage and ending controller
-dependencies remain open; configured callback domains are separate obligations.
+now have complete owner source. Damage and ending controller dependencies remain open; configured callback domains are separate obligations.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
 | --- | ---: | --- |
@@ -23,7 +22,7 @@ dependencies remain open; configured callback domains are separate obligations.
 | 00439630 | 928 | CreateSecondaryShot; full877/native928 source, all31 fields decoded and28 bindings resolved; three constants stay open |
 | 0043A470 | 11 | InitializeSecondaryShotTracking; complete cold normal-COFF exact with zero relocations |
 | 0043ACC0 | 30 | SecondaryShotOffset::Set; complete32/native30 geometry, zero fields, actual burst dependency |
-| 0043A950 | 243 | Actual six-shot hit burst through mutable4B3358 descriptor and real928 factory; next source |
+| 0043A950 | 243 | EmitSecondaryShotHitBurst; complete241/native243 with all15 fields decoded, real six/partial/full capacity and update-to-area graph |
 | 0043AA50 | 100 | UpdateSecondaryBurstShot; complete cold linked-PE exact with all 6 fields and actual event/area source gate |
 | 00439ED0 | 1438 | Contact damage over 256 records then 128 timed areas; callbacks, VM events/release/replacement, timer predicate, translation,406DE0 dispatch and CRT trig |
 | 0040FBE0 | 324 | Additional actual lower creator called by the concrete ending controller; complete semantic/ABI review pending |
@@ -609,6 +608,69 @@ test families and raw review are removed after findings are retained.
 Next actual 43A950 hit burst through the real 928 factory and writable 4B3358
 static descriptor, then 1438 damage. The update and exact 194 area producer are
 now available for the descriptor's actual nonnull update callback.
+
+## Actual six-shot hit burst and writable descriptor
+
+`EmitSecondaryShotHitBurst` now supplies the entire 43A950/243 callback with the
+observed three-input fastcall contract. Incoming owner and target position are
+unused; current canonical 4B4514 is reloaded in each iteration, and shot XYZ is
+read after actual offset calculation on every pass. One actual RNG32 result is
+converted as unsigned double to a float-rounded signed unit, multiplied by double
+float-pi with another float store, then normalized. Six iterations publish the
+angle, construct a radius 12 offset, add current XYZ, invoke real 439630 and
+normalize float(angle+double(float pi/3)). The sixth post-call normalization is
+retained even though its result is not published. Full capacity does not shorten
+the loop, RNG protocol or shared angle publications. The callback returns zero.
+
+The actual writable descriptor 4B3358 is now a typed source definition with the
+reviewed field values: interval 30/damage 2, zero XY offsets, 24x24 dimensions,
+angle 0/speed 3, emitter 0/type 4, scripts 8/9, sound 40, null create/other/hit pointers
+and the actual UpdateSecondaryBurstShot pointer. Only angle is written by the
+burst. Every created record points to this same object. The 12-byte temporary's
+XY offset and XYZ position share their checked common prefix; Z is initialized
+zero and then added, preserving native negative-zero+positive-zero behavior.
+Typed initialization is source ownership, not full product/data exact acceptance.
+
+```bash
+scripts/repo-python scripts/test-secondary-shot-burst.py
+scripts/repo-python scripts/build-match-unit.py --unit emit-secondary-shot-hit-burst
+scripts/repo-python scripts/compare-linked-function.py --unit emit-secondary-shot-hit-burst
+```
+
+Complete cold primary PE/MAP/PDB ownership and exhaustive decoding cover 241/native 243
+and all 15 linked fields. Thirteen bind uniquely, including descriptor base and
+angle+14 references. The double 2^32 correction at candidate+38 differs from the
+native float operand; pi at+65 matches the native float-rounded value but lacks
+a unique public symbol. Both stay explicitly unbound. All fifteen native external
+destination multiplicities are checked against the thirteen bindings and these
+two open fields. The strict complete-size comparator rejects the owner. Aligned
+prologue/epilogue, stack slots, loop branch/alignment and commuted Z-add operands
+also differ. No forced register, copied bytes, padding or masked credit is used.
+The supported factory/update remain 877/100; canonical old contexts are preserved.
+
+Independent real lower-service inputs and genuine callback installation retain
+general callable contracts. Actual binding/polar/offset support TUs use ordinary
+COFF to preserve observed thiscall entries; primary remains /GL. Both the final
+comparison and real-CRT driver use precise ordinary offset support. The initial
+fast-math test helper was recompiled alone and the unchanged real graph relinked
+before final verification; no irrelevant historical cohort was rebuilt.
+
+Both-lock real-CRT checks pass positive/high-bit RNG samples, six/three/zero
+available slots, final angle after all six publications even at capacity, actual
+shared descriptor pointer/retained record fields, signed-zero Z, all ANMs/script 13/
+translated offsets/sound pans, unchanged original shot/target/prefix/neighbors
+and actual nonnull update invocation. For the prepared speed 3 shots, 31 decrement
+callbacks leave state 1; the 32nd activates state 2/event 2 and exact 194 circular
+area creation. A further callback adds no area. These are direct owned-callback
+examples, not reconstructed frame scheduling or original-game runtime.
+
+The bounded hit-burst dependency gate passes with actual factory, geometry,
+update, event and area providers. The known nonnull damage callback can now be
+used without a null/test replacement. Loader/configuration domain, other
+configured callbacks, bootstrap, FP exceptions and whole product remain open.
+Completed comparison/test families and raw hit review are discarded.
+Next 439ED0/1438 joins all 256 shots, special dispatch and 128 timed areas before
+the actor state/creator and concrete ending/controller group.
 
 ## Preserve the concrete cycle
 

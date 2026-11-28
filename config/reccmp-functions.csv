@@ -538,3 +538,4 @@ InitializeSecondaryShotTracking,0x0043A470,function
 SecondaryShotOffset::Set,0x0043ACC0,function
 CreateSecondaryShot,0x00439630,function
 UpdateSecondaryBurstShot,0x0043AA50,function
+EmitSecondaryShotHitBurst,0x0043A950,function

@@ -3003,3 +3003,27 @@ capacity, actual area/timer values and unchanged memory. The real interpreter
 graph satisfies the shared event TU's link dependency; no execution/boot/runtime
 claim follows for this nonexecuting event path. Next actual 43A950 hit burst with
 its writable descriptor and real 928 factory, then 1438 damage.
+
+## The real six-shot hit callback closes its bounded dependency gate
+
+[EmitSecondaryShotHitBurst](ACTOR_CROSS_SYSTEM.md) now supplies 43A950/243 with the
+real 928 retained factory, geometry, exact 100 update and exact 194 area producer.
+A typed writable 4B3358 descriptor owns the reviewed fields and actual update
+pointer. Six calls publish angles and share that descriptor; capacity exhaustion
+still runs all six iterations and the last normalization. Original XYZ is read
+each pass; Z adds initialized positive zero rather than copying the input sign.
+
+Both-lock real-CRT examples pass six/partial/full capacity, uint high-bit RNG,
+shared angle/descriptor identity, unchanged original/target/unrelated memory,
+real ANM/script13/offset/sound and the configured nonnull update through actual
+event and area creation. The prepared speed 3 direct callback example decays 31
+times, activates on 32 and suppresses repeat effects. Actual frame scheduling,
+original runtime and other configured callback domains remain product work.
+
+Complete cold primary 241/native 243 owns/decodes all 15 fields; 13 bind uniquely,
+while double 2^32 correction and unnamed float-pi remain open. All fifteen native
+external fields are accounted for. Stack/prologue/loop layout and Z-add operand
+order differ; strict size rejection grants no exact credit. Final ordinary
+geometry support and CRT checks use precise math, with only that test helper
+rebuilt for the final graph. Actual known hit-callback behavior is now supplied
+for 1438 damage, followed by state/creator/controller closure.
