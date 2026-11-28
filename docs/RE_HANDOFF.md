@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Retained-effect prerequisites](SECONDARY_EFFECTS.md) now identify the complete
+40FBE0 RET12 contract, its real descriptor callbacks and the controller's ten
+type 1 effects. The actual 4109F0/50 tail append is sourced and real-CRT retention/
+traversal/self-insertion checks pass. Cold primary38/native50 has zero fields;
+address cursor/alignment/node register remain nonexact, with strict size rejection.
+**Next source actual 4102B0/310 initializer and review its installed type 1
+callbacks, then the general retained-effect creator and concrete controller.**
+The controller's native1700 includes its switch table; the analyzer1678 is not
+an acceptance extent. List families are removed; pending callback evidence remains.
+
+
 [Complete damage owner](SECONDARY_DAMAGE.md) now supplies 439ED0/1438 through
 all actual hit-burst/ANM/timer/special/area services. Both-lock real-CRT live-slot
 mutation, VM replacement, geometry/rounding/modulo and score/counter wrapping pass;

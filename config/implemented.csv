@@ -539,3 +539,4 @@ CreateSecondaryShot
 UpdateSecondaryBurstShot
 EmitSecondaryShotHitBurst
 ComputeSecondaryDamage
+AppendSecondaryEffectNode

@@ -3064,3 +3064,21 @@ private register contracts remain nonexact. Strict full-owner size rejection is
 retained; this adds source coverage only, not exact or original-runtime credit.
 The remaining upper dependency is the concrete controller/lower creator before
 state/creator/ending closure. Completed families/raw review are removed.
+
+
+## Ending's ten effects expose a concrete descriptor callback graph
+
+[The retained-effect dependency review](SECONDARY_EFFECTS.md) distinguishes the
+324-byte creator from actor creation: actual RET12 inputs include callback data,
+then a 24-byte descriptor selects ANM initialization and installs four VM hooks.
+The controller's ten type 1 calls require the real 310-byte initializer and its
+update/draw/release owners, several in inventory gaps. Null hooks cannot close
+this graph. Native controller ownership includes the five-entry switch table and
+two alignment bytes beyond the analyzer's shorter body.
+
+The real 50-byte mesh-node tail append now has complete source and passing
+real-CRT traversal/retention/self-insertion checks. Cold primary ownership is
+38 bytes with exhaustive zero linked fields; native address cursor/alignment and
+node EDX versus candidate ECX remain nonexact. Keep that frontier separate from
+creator/controller source and execution closure. The existing mesh constructor
+is the real -1-script provider; its list head is owner+18, not a second global.

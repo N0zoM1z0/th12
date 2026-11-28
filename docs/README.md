@@ -121,6 +121,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Stage object culling and layer integration](STAGE_CULLING.md)
 - [Stage script interpreter](STAGE_SCRIPT.md)
 - [Stage mesh construction and VM rows](STAGE_MESH_CONSTRUCTION.md)
+- [Retained secondary effects and concrete ending controller](SECONDARY_EFFECTS.md)
 - [Stage vectors, fog and easing](STAGE_TWEENS.md)
 
 ## Input and menus

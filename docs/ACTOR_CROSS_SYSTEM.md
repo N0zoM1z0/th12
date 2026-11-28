@@ -5,7 +5,7 @@ the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
 symbols or proof of authorship. Graze, contact transition/classification and the
 timer/position leaves, special-damage dispatch and retained-shot factory/support
-now have complete owner source. Damage and ending controller dependencies remain open; configured callback domains are separate obligations.
+now have complete owner source. Damage now has complete owner source. Ending controller dependencies remain open; configured callback domains are separate obligations.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
 | --- | ---: | --- |
@@ -24,8 +24,9 @@ now have complete owner source. Damage and ending controller dependencies remain
 | 0043ACC0 | 30 | SecondaryShotOffset::Set; complete32/native30 geometry, zero fields, actual burst dependency |
 | 0043A950 | 243 | EmitSecondaryShotHitBurst; complete241/native243 with all15 fields decoded, real six/partial/full capacity and update-to-area graph |
 | 0043AA50 | 100 | UpdateSecondaryBurstShot; complete cold linked-PE exact with all 6 fields and actual event/area source gate |
-| 00439ED0 | 1438 | Contact damage over 256 records then 128 timed areas; callbacks, VM events/release/replacement, timer predicate, translation,406DE0 dispatch and CRT trig |
-| 0040FBE0 | 324 | Additional actual lower creator called by the concrete ending controller; complete semantic/ABI review pending |
+| 00439ED0 | 1438 | ComputeSecondaryDamage; complete1279/native1438 primary with all21 fields bound and passing actual joined graph |
+| 0040FBE0 | 324 | Retained-effect descriptor creator; reviewed output/type/callback-input RET12 contract; real initializer/installed-hook sources pending |
+| 004109F0 | 50 | AppendSecondaryEffectNode; complete38/native50 primary with zero fields and passing retained-link/traversal checks |
 | 0044AF00 | 1700 | Concrete ending controller reaches 412990,40FBE0, actual item/ANM/sound and CRT conversion; required by callback 44A890 |
 
 ## Reuse storage and existing owners
@@ -672,14 +673,14 @@ Completed comparison/test families and raw hit review are discarded.
 Next 439ED0/1438 joins all 256 shots, special dispatch and 128 timed areas before
 the actor state/creator and concrete ending/controller group.
 
-## Next complete damage integration
+## Complete damage integration
 
-The [1438-byte native integration contract](SECONDARY_DAMAGE.md) retains the
-selected owner's complete span/control/FP/callback/VM/area/score review. All lower
-sources are now present, including the concrete hit burst. Implement this owner
-as one joined service; retain the distinct shot/area rounding and modulo gates,
-actual callback side effects and same-pass array mutation before state/creator.
-This review itself changes no source mapping or exact acceptance.
+[The full damage owner](SECONDARY_DAMAGE.md) now joins all actual providers,
+including same-pass six-shot mutation and distinct shot/area FP/modulo protocols.
+Cold complete primary1279/native1438 has all21 fields bound; strict size rejection
+retains its nonexact frontier. Both-lock actual-graph CRT cases pass. The next
+[retained-effect package](SECONDARY_EFFECTS.md) supplies the concrete controller's
+prerequisites rather than substituting null descriptor callbacks.
 
 ## Preserve the concrete cycle
 
@@ -688,9 +689,9 @@ drop state. Its known callback 44A890 reaches 44AF00; that controller creates
 `UFO_EtBreak2` through 412990, reentering state 413840. A complete ending gate
 therefore needs this R04/R06 group, not a null hook or replacement callback.
 
-Next close the 116-byte dispatch with its actual 464/94/20-byte subowners before
-1438 damage. Review concrete record callbacks before claiming
-damage execution; base defaults or test returns cannot supply them. Close these
-with state/creator and the concrete 1700/324 controller dependencies as one
-mutually dependent execution package. Keep native frontiers, source gates,
-original runtime and whole-product closure separate.
+The dispatch, its actual subowners and the complete damage owner are now sourced.
+The controller's ten 40FBE0 type 1 calls expose a genuine 4102B0 initializer and
+installed update/draw/release owners. Supply these before the general retained-
+effect creator, then join state/creator/ending with the concrete1700 controller.
+Keep native frontiers, source gates, original runtime and whole-product closure
+separate.
