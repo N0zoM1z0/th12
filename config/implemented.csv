@@ -725,3 +725,27 @@ AdvanceSessionStageVariant
 HasSecondaryMasterSlot
 IsSessionActorRectangleOutsideExtended
 IsSessionActorRectangleOutside
+ReleaseAsciiTransition
+QueueSessionDummyMusic
+LaserCurveInf::Slot30
+LaserCurveInf::Slot50
+SetSecondaryContactGraceTime
+UpdateSessionOwner43c4Selection
+std::_Allocate<char>
+ResetSecondaryMasterSchedule
+HasStoredClearFlag10
+ResumeSessionSoundEffects
+ResetSessionRetainedPool
+LaserCurveInf::Unlink
+std::string::~basic_string
+std::string::assign(substring)
+std::string::assign(cstring)
+std::string::_Tidy
+std::string::assign(buffer)
+std::string::erase
+std::string::_Eos
+std::bad_alloc::bad_alloc(message)
+std::bad_alloc::bad_alloc(copy)
+std::bad_alloc::`scalar deleting destructor'
+std::char_traits<char>::_Copy_s
+std::char_traits<char>::_Move_s

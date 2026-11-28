@@ -726,3 +726,27 @@ AdvanceSessionStageVariant,0x004217E0,function
 HasSecondaryMasterSlot,0x00449F20,function
 IsSessionActorRectangleOutsideExtended,0x00409900,function
 IsSessionActorRectangleOutside,0x00409970,function
+ReleaseAsciiTransition,0x00411B00,function
+QueueSessionDummyMusic,0x00430240,function
+LaserCurveInf::Slot30,0x0042D800,function
+LaserCurveInf::Slot50,0x0042D980,function
+SetSecondaryContactGraceTime,0x00406F60,function
+UpdateSessionOwner43c4Selection,0x00406ED0,function
+std::_Allocate<char>,0x0044F0A0,function
+ResetSecondaryMasterSchedule,0x00421C60,function
+HasStoredClearFlag10,0x0043F180,function
+ResumeSessionSoundEffects,0x00435670,function
+ResetSessionRetainedPool,0x0040E8B0,function
+LaserCurveInf::Unlink,0x0042C720,function
+std::string::~basic_string,0x0044EA80,function
+std::string::assign(substring),0x0044EAF0,function
+std::string::assign(cstring),0x0044EBD0,function
+std::string::_Tidy,0x0044EC00,function
+std::string::assign(buffer),0x0044EC80,function
+std::string::erase,0x0044ED60,function
+std::string::_Eos,0x0044EDF0,function
+std::bad_alloc::bad_alloc(message),0x0044D280,function
+std::bad_alloc::bad_alloc(copy),0x0044F180,function
+std::bad_alloc::`scalar deleting destructor',0x0044D2B0,function
+std::char_traits<char>::_Copy_s,0x0044D310,function
+std::char_traits<char>::_Move_s,0x0044D340,function

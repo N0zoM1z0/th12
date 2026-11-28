@@ -94,6 +94,44 @@ The bounce context must link `AngleMath.cpp` as a normal object; under `/GL`
 LTCG stores the pi literal in AngleMath's internal `kPi`, leaving no public
 symbol to bind. Native shares that storage at 004A3CD8.
 
+## STL instantiations and second leaf batch
+
+The game's own COMDAT copies of VC9 `std::basic_string<char>` members
+(destructor, `_Tidy`, `_Eos`, `erase`, three `assign` overloads), `std::bad_alloc`
+(message and copy constructors, deleting destructor) and
+`char_traits<char>::_Copy_s/_Move_s` (0044D280-0044F180) are exact as normal
+COFF from a plain explicit instantiation `template class
+std::basic_string<char, ...>;` in `src/StlStringInstances.cpp`. No forcing
+helper is needed. The prebuilt library copies near 004916BF/0046C9CF remain
+distinct excluded owners. Two members remain open:
+
+- `std::_Allocate<char>` 0044F0A0 ends in `RET4`: LTCG dropped the unused
+  pointer parameter and made it callee-pop. A probe-only caller instead gets an
+  ECX count with constant-propagated range knowledge.
+- `_Copy` 0044EF10 is split by the provisional inventory into body, two catch
+  funclets and a continuation (0044EF91/0044EFBE/0044F027). A single COFF
+  symbol cannot be compared against those partial owners.
+
+Second leaf batch (all standard ABIs):
+
+- Loops whose index only addresses records (`records + i`) compile to the
+  native signed pointer bound (`cmp ptr, end; jl`) by strength reduction, as in
+  the exact `StopSessionSoundEffects`. The new resume loop 00435670 follows it.
+- Inline timer setters: the master frame reset 00421C60 is exact as COFF.
+  The contact grace setter 00406F60 loads its frame argument before the
+  initialization test only in LTCG codegen, so it is a linked unit.
+- Six explicit byte tests (0043F180) are not a loop: VC9 does not unroll the
+  loop form.
+- Curve laser controls: records at +84h+34h*n are timed controls (timer,
+  magnitude, angle, vector, duration, limit, count), consistent with the
+  constructor's timer clears; flags are at +430h. `Slot50` (0042D980) is exact
+  when the timer is re-read through the object; a local reference lets LTCG
+  reuse ESI after the call. `Slot30` (0042D800) is still open: native stores
+  the `AddAngles` result immediately and reloads it for `SetPolar`, while every
+  tried source form keeps it in a rounded temporary.
+- The 43C4 selection follow-up 00406ED0 keeps a native one-word frame and an
+  explicit `case 0` test that natural switch forms do not reproduce.
+
 ## Complete laser line initialization before live concrete splitting
 
 Actual4287C0/758 now has complete nominal `LaserLineInf::Slot04` source. Cold
