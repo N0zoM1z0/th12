@@ -586,3 +586,9 @@ ActorReadFloatArgument,0x0041A950,function
 ActorFloatDestination,0x0041A960,function
 ActorResolveIntArgument,0x0041A970,function
 ActorResolveFloatArgument,0x0041A9B0,function
+ResetActorPairControl1,0x0041C300,function
+ResetActorPairControl2,0x0041C320,function
+ResetActorPairTweenTime,0x0041C350,function
+SetActorInstructionSetting,0x0041C550,function
+ActorInstructionPair::SetPolar,0x0041C580,function
+SetSecondaryMotionTilt,0x0041C5E0,function

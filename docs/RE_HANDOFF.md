@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Six instruction setup leaves](ACTOR_INSTRUCTIONS.md) now supply 41C300/320/350/
+550/580/5E0. Both control copies, pair timer reset, polar pair and normalized tilt
+are cold complete primary exact at19/19/52/30/23 with all2/2/1/0/1 fields, current
+receipts and zero differences. Settings assignment remains21/native19: the saved
+old-value load is a strict register/size frontier. Its actual receiver is session
+settings4B0C40, not a state record. Full raw text/unaligned pointer review finds
+no exterior interior candidates. **Next actual41C6A0/181 scene animation creation**,
+preserving zero offset, optional layer, primary-front publication and ID output
+before unlocking; then master/selected helpers in the linked queue. Complete
+selected setup producer/receipt family is removed. Product/runtime remain open.
+
 [Six argument bridges and full dispatch register](ACTOR_INSTRUCTIONS.md) now
 prepare 205 actual instruction call sites. 41A970/49 integer supplied-value
 resolver and 41A9B0/57 float resolver are cold complete primary exact, each with

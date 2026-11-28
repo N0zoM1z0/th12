@@ -585,3 +585,9 @@ ActorReadFloatArgument
 ActorFloatDestination
 ActorResolveIntArgument
 ActorResolveFloatArgument
+ResetActorPairControl1
+ResetActorPairControl2
+ResetActorPairTweenTime
+SetActorInstructionSetting
+ActorInstructionPair::SetPolar
+SetSecondaryMotionTilt

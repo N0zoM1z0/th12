@@ -7,6 +7,19 @@ Current ledgers and recent complete reports govern exactness. Superseded
 compiled histories were pruned for handoff; see
 [artifact retention](RE_ARTIFACTS.md).
 
+## Actual actor instruction setup leaves
+
+Latest actor instruction setup findings are in
+[the dispatcher package](ACTOR_INSTRUCTIONS.md): both raw external-XY control
+copies, pair timer reset, paired x87 polar operation and normalized motion tilt
+are complete cold exact owners. Session settings+78/+80 assignment remains a
+21/native19 register frontier; a bool temporary had introduced SETNE/TEST and
+24 bytes. Preserve raw payload copies, pair timer+20, actual settings receiver,
+and tilt normalization before its +28 store. Pending41C6A0 must publish primary
+front and write the returned ID before releasing its runtime guard. Full raw
+text and unaligned pointer review finds no exterior interior candidate for this
+seven-owner packet. Completed selected setup output/receipt family is removed.
+
 ## Raw-artifact cleanup policy
 
 The operator requested discarding historical evidence and rebuildable comparison

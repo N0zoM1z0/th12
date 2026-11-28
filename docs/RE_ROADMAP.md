@@ -163,7 +163,8 @@ explicit list of game-specific services assigned to R06. Use
 
 The active actor instruction work now follows the concrete
 [dispatcher dependency order](ACTOR_INSTRUCTIONS.md): six actual argument bridges,
-direct record/setup helpers, master/selected-actor and animation/projection
+six supplied setup leaves and the pending primary-front animation creator,
+master/selected-actor and animation/projection
 services, then the remaining drop/session/projectile consumers before the full
 17,740-byte dispatcher and real constructor/script/controller cycle. The exact
 adapter and sourced globals do not close that instruction body. Preserve its

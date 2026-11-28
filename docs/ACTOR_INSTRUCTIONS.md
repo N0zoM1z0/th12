@@ -115,13 +115,67 @@ scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-ar
 scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-argument-resolve-float
 ```
 
+## Six actual instruction setup leaves
+
+`SecondaryActorInstructionSetup.cpp` supplies these complete owners:
+
+| Native entry | Bytes | Service | Cold complete result |
+| --- | ---: | --- | --- |
+| 41C300 | 19 | Copy external XY into pair control 1 | Exact, both DIR32 fields |
+| 41C320 | 19 | Copy external XY into pair control 2 | Exact, both DIR32 fields |
+| 41C350 | 52 | Reset pair tween timer | Exact, sole time-scale DIR32 |
+| 41C550 | 19 | Assign session value and conditionally clear progress | 21 bytes, previous-value register frontier |
+| 41C580 | 30 | Set pair from polar coordinates | Exact, no linked fields |
+| 41C5E0 | 23 | Normalize and store motion tilt | Exact, sole real NormalizeAngle REL32 |
+
+Both controls copy the first eight bytes of the canonical external vector at
+4CE8DC into tween+10/+18. The intrinsic raw copy preserves nonfinite payloads
+and signed zero without x87 conversion. Pair tween time is at +20; the existing
+`SecondaryConstructionTimer::ResetFrame(-1)` supplies exactly the observed lazy
+initialization, scale binding, flag preservation and final previous=-1 reset.
+Do not apply the vector tween's +30 timer projection to these pair records.
+
+The sole settings caller loads the canonical `g_SessionSettings` at 4B0C40.
+The helper always writes +78, clearing +80 only when the value changes; +7C is
+untouched. More specific gameplay names remain unproven. A bool comparison
+temporary produced 24 bytes with SETNE/TEST. Retaining the previous integer
+instead gives a natural 21-byte owner: a load then comparison against the saved
+value, versus native CMP/store/JE. Full comparison has twelve differing/missing
+byte positions, including both extra bytes; strict ownership rejects it. Equal
+behavior is not exact codegen, and this owner receives no exact credit.
+
+The polar member owns its separate physical pair type and uses the same genuine
+paired FSINCOS primitive as the maintained ribbon owner. It retains one argument
+reduction and both extended products before float stores. The tilt caller selects
+state.local (+68) or state.offset (+9C), then passes that actual motion record
+and angle on the stack. The helper normalizes first and stores tilt at +28;
+it neither recomposes motion nor changes its flags.
+
+All six candidates have current cold receipts, complete primary PE/MAP/PDB
+ownership and exhaustive decoding. The five accepted extents replay with zero
+differences, including the real callee's required stack ABI. Full raw text review
+over 617,173 bytes and unaligned whole-file pointer scanning find no exterior
+interior candidate for these owners or the pending 41C6A0 factory. Existing
+reviewed boundaries and indeterminate origins are preserved. No new whole-state
+runtime or product claim follows from these complete byte comparisons.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit reset-actor-pair-control-1 --unit reset-actor-pair-control-2 --unit reset-actor-pair-tween-time --unit set-actor-instruction-setting --unit actor-instruction-polar --unit set-secondary-motion-tilt
+scripts/repo-python scripts/compare-linked-function.py --unit reset-actor-pair-control-1
+scripts/repo-python scripts/compare-linked-function.py --unit reset-actor-pair-control-2
+scripts/repo-python scripts/compare-linked-function.py --unit reset-actor-pair-tween-time
+scripts/repo-python scripts/compare-linked-function.py --unit actor-instruction-polar
+scripts/repo-python scripts/compare-linked-function.py --unit set-secondary-motion-tilt
+```
+
 ## Remaining dependency order
 
 Continue through actual service groups before supplying the complete dispatcher:
 
-1. Inspect and supply the direct state/record setup helpers at 41C300, 41C320,
-   41C350, 41C550, 41C580, 41C5E0 and 41C6A0, reusing the established timer/tween
-   sources where native fields support it. Their exact roles require review.
+1. Supply 41C6A0/181: actual file allocation/binding, optional layer, zero offset,
+   primary-front publication and hidden ID write before unlock. The other six
+   setup owners are now supplied above. Keep the settings register frontier for
+   genuine dispatcher context rather than adding artificial register controls.
 2. Group the master/selected-actor helpers at 412500, 412530, 4126F0, 412720,
    4127B0, 4128E0, 412900, 412960 and 41A680 into bounded packages after tracing
    their real callers and storage. Do not infer ownership from adjacency alone.

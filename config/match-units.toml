@@ -16540,3 +16540,100 @@ size = 57
 linkages = [
   { offset = 42, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x00468FE0 },
 ]
+
+[units.reset-actor-pair-control-1]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorInstructionSetup.cpp"
+inputs = ["src/SecondaryActorInstructionSetup.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMotion.hpp", "src/AnimationVmExecutionState.hpp"]
+support_sources = ["probes/secondary-actor-setup-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorInstructionSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorSetupProbe@32"
+functions = ["ResetActorPairControl1"]
+symbol = "?ResetActorPairControl1@@YGXPAUSecondaryConstructionPairTween@@@Z"
+target_address = 0x0041C300
+size = 19
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC },
+  { offset = 11, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC, addend = 4 },
+]
+
+[units.reset-actor-pair-control-2]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorInstructionSetup.cpp"
+inputs = ["src/SecondaryActorInstructionSetup.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMotion.hpp", "src/AnimationVmExecutionState.hpp"]
+support_sources = ["probes/secondary-actor-setup-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorInstructionSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorSetupProbe@32"
+functions = ["ResetActorPairControl2"]
+symbol = "?ResetActorPairControl2@@YGXPAUSecondaryConstructionPairTween@@@Z"
+target_address = 0x0041C320
+size = 19
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC },
+  { offset = 11, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC, addend = 4 },
+]
+
+[units.reset-actor-pair-tween-time]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorInstructionSetup.cpp"
+inputs = ["src/SecondaryActorInstructionSetup.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMotion.hpp", "src/AnimationVmExecutionState.hpp"]
+support_sources = ["probes/secondary-actor-setup-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorInstructionSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorSetupProbe@32"
+functions = ["ResetActorPairTweenTime"]
+symbol = "?ResetActorPairTweenTime@@YGXPAUSecondaryConstructionPairTween@@@Z"
+target_address = 0x0041C350
+size = 52
+linkages = [
+  { offset = 31, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.set-actor-instruction-setting]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorInstructionSetup.cpp"
+inputs = ["src/SecondaryActorInstructionSetup.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMotion.hpp", "src/AnimationVmExecutionState.hpp"]
+support_sources = ["probes/secondary-actor-setup-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorInstructionSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorSetupProbe@32"
+functions = ["SetActorInstructionSetting"]
+symbol = "?SetActorInstructionSetting@@YGXPAUActorInstructionSettingsView@@H@Z"
+target_address = 0x0041C550
+size = 19
+frontier = true
+linkages = [
+]
+
+[units.actor-instruction-polar]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorInstructionSetup.cpp"
+inputs = ["src/SecondaryActorInstructionSetup.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMotion.hpp", "src/AnimationVmExecutionState.hpp"]
+support_sources = ["probes/secondary-actor-setup-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorInstructionSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorSetupProbe@32"
+functions = ["ActorInstructionPair::SetPolar"]
+symbol = "?SetPolar@ActorInstructionPair@@QAEXMM@Z"
+target_address = 0x0041C580
+size = 30
+linkages = [
+]
+
+[units.set-secondary-motion-tilt]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorInstructionSetup.cpp"
+inputs = ["src/SecondaryActorInstructionSetup.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMotion.hpp", "src/AnimationVmExecutionState.hpp"]
+support_sources = ["probes/secondary-actor-setup-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorInstructionSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorSetupProbe@32"
+functions = ["SetSecondaryMotionTilt"]
+symbol = "?SetSecondaryMotionTilt@@YGXPAUSecondaryMotionView@@M@Z"
+target_address = 0x0041C5E0
+size = 23
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+]
