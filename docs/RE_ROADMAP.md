@@ -263,48 +263,36 @@ selected cold native contexts. Interpreter 7202/7194, frame 588/614, thread star
 144/147 and scheduler 158/142 retain strict complete-size rejection. The corrected
 interpreter manifest includes all 198 native fields; no new exact row follows.
 
-R04 C starts with actual state update at 00413840 and its missing direct lower
-services, then the actual 00412990 creator. The creator calls state update before
-publishing its embedded node, so manual test registration is insufficient as
-production creation. Reuse existing constructor/member, motion/position,
-destruction/detach and binding cleanup source. Do not invent a factory shortcut
-that skips state update merely to reach list publication. Integrate installed
-program/lookup/frame services in that genuine ownership graph. Concrete actor
-virtual/global services remain explicit R04 C/R06 work; base defaults and aborting
-fixtures do not implement them. Preserve input-blob lifetime and the distinction
-between actor VM IDs and the separate +1E0 sentinel cells.
+The complete [state updater](ACTOR_STATE_UPDATE.md),
+[creator](ACTOR_CONSTRUCTION.md), [all four global overrides and adapter](ACTOR_GLOBALS.md)
+and [ending controller/effect prerequisites](SECONDARY_EFFECTS.md) are supplied.
+State 4755/native 4773, creator 610/native 582 and controller 1752/native 1700 remain
+complete native frontiers. The actual creator calls state before master-list
+publication; no test shortcut or null hook closes the recursive cycle.
 
-The entry register separates nine unmapped direct state services. First review
-00412780, 00461E30 and 00461F40 with the latter's missing 00454FA0 lower owner.
-Recover remaining actor/cross-system lower packages before claiming complete
-state-update/factory execution. Preserve the actual R06 cycles if confirmed.
+The outstanding body is 4154D0/17740. Its full CFG, bounded opcode/difficulty
+maps and [74-target direct-service register](ACTOR_INSTRUCTION_CALLEES.md) are
+reviewed. Six argument bridges, six setup leaves and the actor animation factory
+now have complete source with their own exact/frontier states in
+[instruction contracts](ACTOR_INSTRUCTIONS.md). Next reconstruct actor-ID
+existence 412500/42 and pointer lookup 412530/39, then the actual host/selected
+helpers 4126F0,412720,4127B0,4128E0,412900,412960 and 41A680 before remaining
+animation/projection/drop/session/projectile services. Use current ledger source
+mappings rather than historical missing-provider counts. Preserve native
+17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.
 
-The first lower package now passes with two exacts and complete rebind frontiers.
-[Threshold selection](ACTOR_THRESHOLDS.md) also has complete source, real-CRT
-protocols and a classified 506/525 frontier, leaving five direct services unmapped.
-Next reuse the existing pair tween implementation for physical actor copies
-0041C020/673 and 0041C3B0/39; preserve their separate native callee bindings and
-historical ANM producers. The ending service's missing distribution/item lower
-owners remain a separate required group before complete actor execution.
+The initial nine missing state services, damage/shot/area graph, item/drop
+services and retained-effect families are now supplied. Their native frontiers
+remain in [the current execution register](ACTOR_EXECUTION.md),
+[cross-system contracts](ACTOR_CROSS_SYSTEM.md), [damage](SECONDARY_DAMAGE.md)
+and [effects](SECONDARY_EFFECTS.md). Do not repeat completed lower reconstruction.
+The actual cycle 414AF0 ->44A890 ->44AF00 ->412990 ->413840 still requires the full
+concrete instruction dispatcher before runtime execution. Keep original input
+lifetime, actual virtual services and VM+E0 versus sentinel+1E0 cells distinct.
 
-[Drop dependency review](ACTOR_DROPS.md) supplies the math leaves, full item
-factory and distribution. The factory/distribution source gates pass in both
-lock modes with classified 1761/1798 and 463/451 frontiers. Ending 362 now also
-has complete source, a 344/362 cold frontier with all 20 fields, and passing
-50-provider direct-path examples. Its complete gate remains open for the real
-callback/controller cycle. Follow [cross-system prerequisites](ACTOR_CROSS_SYSTEM.md):
-Graze 304 now passes its 46-provider source gate; full 304/all 22 fields retain ten
-stack-byte differences without exact credit. Transition 561 also passes its
-47-provider source gate; full 508/native 561 has 18/17 fields and no exact credit.
-Contact244 now passes its48-provider source gate with cold238/native244/all5
-fields. Damage timer29 is now cold exact; translation35 replays all3 fields
-with six register bytes different. Next actual464/94/20 subowners and116-byte
-dispatch before1438 damage. The actual cycle is 44A890/8 ->44AF00/1700 ->creator 412990 ->state 413840
-->ending.
-The callback inventory gap now has reviewed boundary/origin records. Close this
-R04/R06 group with actual providers; null hooks cannot close full ending/state/
-actor-creator execution. Distribution still visits eighteen count words and
-clears nineteen, preserving its distinct signed-RNG rounding.
+The following paragraphs retain completed prerequisite gates and named producer
+findings. Their older next-context observations are historical evidence; current
+package selection comes from the queue above and [the handoff](RE_HANDOFF.md).
 
 R04 A passes its bounded dependency gate through 27 actual providers, recursive archive/ANM/
 SCPT acquisition, installed-data reference/stack examples and eight complete

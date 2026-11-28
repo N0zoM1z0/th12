@@ -95,12 +95,14 @@ store/register schedule differ; the strict full-extent guard rejects it. Native
 constructor/profile/subobject lifetime context remains open. No padding or fake
 register declarations relax that rejection.
 
-The later [pointer-global package](ACTOR_GLOBALS.md) supplies two real overrides;
-value and instruction services remain separate. Subsequent
+The later [global package](ACTOR_GLOBALS.md) supplies all four real overrides
+and the exact instruction adapter. The full state instruction dispatcher remains
+declaration-only. Subsequent
 [lifetime review](ACTOR_LIFETIME.md) supplies the actual actor destructor,
 detach and binding cleanup source, now included in the construction producer.
 Its address-anchor image is never executed. Private review, RTTI/allocation records,
-field manifests and cold reports are under `.analysis/actor-construction/`.
+field manifests and cold reports formerly under `.analysis/actor-construction/`
+were discarded under the artifact policy; source and replay recipes remain.
 
 ## Bounded source examples
 
@@ -181,11 +183,12 @@ removed after checkpointing. The real controller/state/creator/ending cycle
 still needs the game virtual services before runtime execution. Actual slot-zero
 adapter 4154C0/11 tail-jumps to state instruction dispatcher **4154D0/17,740**;
 the adapter alone cannot close it. Global accessors 419A20/1,232, 419EF0/270,
-41A000/1,364 and 41A560/278 follow. Their missing direct leaves are 41C4C0/52
+41A000/1,364 and 41A560/278 now have maintained source, as do leaves 41C4C0/52
 (XY distance), 41C530/32 (motion velocity angle) and 4377A0/106 (reference angle
 with float-rounded deltas and special coincident-vector result +pi/2). Reuse
-the existing random, VM and generic interpreter providers. Supply those leaves
-and accessors before the large instruction dispatcher, then revisit creator
+the existing random, VM and generic interpreter providers. Follow the
+[instruction dependency queue](ACTOR_INSTRUCTIONS.md) before the large
+instruction dispatcher, then revisit creator
 ABI in its genuine instruction/controller callers and execute the recursive
 gate. Base defaults, aborting virtuals and manual node publication do not close
 those dependencies.

@@ -690,8 +690,11 @@ drop state. Its known callback 44A890 reaches 44AF00; that controller creates
 therefore needs this R04/R06 group, not a null hook or replacement callback.
 
 The dispatch, its actual subowners and the complete damage owner are now sourced.
-The controller's ten 40FBE0 type 1 calls expose a genuine 4102B0 initializer and
-installed update/draw/release owners. Supply these before the general retained-
-effect creator, then join state/creator/ending with the concrete1700 controller.
+The controller's retained-effect dependencies, original seven-row descriptor
+provider and complete1700-byte controller are also supplied in
+[effects](SECONDARY_EFFECTS.md). State updater and actor creator now have complete
+source. The outstanding runtime dependency is the full actor instruction
+dispatcher; follow its [service queue](ACTOR_INSTRUCTIONS.md) before executing
+the recursive state/creator/ending/controller cycle.
 Keep native frontiers, source gates, original runtime and whole-product closure
 separate.

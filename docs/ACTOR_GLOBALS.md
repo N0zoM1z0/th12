@@ -185,8 +185,9 @@ Reference angle has fifteen native direct call sites, of which three are these
 float-reader arms. Other incoming owners remain unsourced, including the
 40B5E0/136 consumer, whose direct factory dependency is 40A250. Preserve that
 concrete R06 caller question rather than imposing a fake ECX declaration or
-reconstructing an unrelated subsystem now. The next active actor owner remains
-the actual 4154C0 adapter and 17,740-byte 4154D0 state instruction dispatcher.
+reconstructing an unrelated subsystem now. The actual4154C0 adapter is now exact;
+the outstanding17,740-byte4154D0 state instruction dispatcher follows its
+[concrete dependency queue](ACTOR_INSTRUCTIONS.md).
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit secondary-actor-distance-xy --unit secondary-actor-velocity-angle --unit secondary-actor-reference-angle --unit secondary-actor-read-global-int --unit secondary-actor-read-global-float
@@ -225,8 +226,9 @@ scripts/repo-python scripts/build-match-unit.py --unit secondary-actor-instructi
 scripts/repo-python scripts/compare-coff-function.py --unit secondary-actor-instruction-adapter
 ```
 
-The selected object/receipt family is removed after checkpointing. Next recover
-the complete state dispatch map and direct service register from the actual
-4154D0 owner, supply its missing argument/service dependencies in order, then
-write and compare the full owner. Its private decompiler hypothesis contains
-unnormalized switch/ABI warnings; native map bounds and instructions govern.
+The selected object/receipt family is removed after checkpointing. The complete
+dispatch map and direct-service register have since been reviewed; argument and
+setup helpers are supplied. Continue with the current
+[instruction dependency order](ACTOR_INSTRUCTIONS.md) before writing the full
+owner. Historical private decompiler hypotheses had unnormalized switch/ABI
+warnings and are now removed; native map bounds and instructions govern.

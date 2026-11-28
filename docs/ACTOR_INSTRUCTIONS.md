@@ -31,6 +31,8 @@ Keep the complete **17,740-byte owner** for every native comparison.
 The full code register identifies **74 distinct direct call targets at 486
 sites**, including the compiler cookie check. Main instruction/table boundaries
 remain the existing reviewed ones, and original authorship stays indeterminate.
+The [maintained direct-target register](ACTOR_INSTRUCTION_CALLEES.md) joins these
+entries to the current source ledger; it supersedes the stale private JSON.
 The private decompiler hypothesis has unnormalized-switch and ABI warnings;
 native bounded maps, field accesses and calls govern source reconstruction.
 
@@ -155,7 +157,7 @@ All six candidates have current cold receipts, complete primary PE/MAP/PDB
 ownership and exhaustive decoding. The five accepted extents replay with zero
 differences, including the real callee's required stack ABI. Full raw text review
 over 617,173 bytes and unaligned whole-file pointer scanning find no exterior
-interior candidate for these owners or the pending 41C6A0 factory. Existing
+interior candidate for these owners or the now-supplied41C6A0 factory. Existing
 reviewed boundaries and indeterminate origins are preserved. No new whole-state
 runtime or product claim follows from these complete byte comparisons.
 
@@ -234,4 +236,7 @@ Continue through actual service groups before supplying the complete dispatcher:
 This refines the active R04 C/R06 dependency package without opening unrelated
 adjacent functions. Source gates, exact acceptance, complete native product and
 original-game runtime remain separate. Completed selected bridge comparison/test
-families are removed; only pending dispatcher-map/callee hypotheses remain private.
+families are removed. Historical private dispatcher hypotheses were also removed
+for transfer after preserving native contracts here and the live-source-joined
+[direct-callee register](ACTOR_INSTRUCTION_CALLEES.md). Recreate selected read-only
+analysis when needed; old JSON source-presence snapshots are not current evidence.

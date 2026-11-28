@@ -118,8 +118,8 @@ struct SecondaryActorConstructionState
 struct SecondaryActorConstructionView : SecondaryManager
 {
     SecondaryActorConstructionView(const char *name);
-    // The destructor and pointer-global overrides have maintained owners;
-    // instruction and value-global services remain separate dependencies.
+    // The destructor, four global overrides and instruction adapter have owners.
+    // The complete state instruction dispatcher remains declaration-only.
     virtual ~SecondaryActorConstructionView();
     virtual int ExecuteInstruction();
     virtual int ReadGlobalInt(int reference);

@@ -92,10 +92,12 @@ scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-a
 
 The address-anchor image is never executed. No whole-state runtime, recursive
 controller gate, native product or original-game equivalence is claimed.
-Next supply the actual `00412990` creator, retaining its state call before node
-publication, then the genuine actor virtual services. Vtable 0049FC50 points to
+The actual [00412990 creator](ACTOR_CONSTRUCTION.md) now has complete source,
+retaining its state call before node publication. All four actor global overrides
+and the instruction adapter also have source. Vtable 0049FC50 points to
 4154C0 (11 bytes), 419A20 (1,232), 419EF0 (270), 41A000 (1,364) and 41A560 (278),
 followed by the existing deleting destructor. Base defaults or test-only aborts
-cannot supply those overrides. The original 582-byte creator also owns its
-20-byte switch table and 58-byte index map. Completed comparison families and
-receipts may be removed after checkpointing under the artifact policy.
+cannot supply the remaining full4154D0 dispatcher. The original582-byte creator's
+20-byte switch table and58-byte index map are included in its complete comparison.
+Continue with the [actual dispatcher dependencies](ACTOR_INSTRUCTIONS.md).
+Completed comparison families and receipts were removed under the artifact policy.

@@ -51,8 +51,9 @@ downloaded tools are private and never committed.
 ## Current status
 
 [PROGRESS.md](docs/PROGRESS.md) is generated from the ledgers and is the count
-authority. The candidate inventory remains provisional, and boundary and origin
-review remain incomplete. Exact function counts are not whole-game completion
+authority. Boundary and origin review is complete for the tracked candidates;
+the inventory remains provisional and many reviewed origins remain indeterminate.
+Exact function counts are not whole-game completion
 or byte coverage. The native game product is still open:
 `config/build.toml` is explicitly a skeleton, and diagnostic anchor executables
 are never runnable game replacements. Runtime semantics and portability remain

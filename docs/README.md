@@ -70,6 +70,11 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Actors and motion
 
 - [Actor execution entry register and dependency order — R04 C](ACTOR_EXECUTION.md)
+- [Complete actor state update and native frontier](ACTOR_STATE_UPDATE.md)
+- [Actor globals, geometry and exact instruction adapter](ACTOR_GLOBALS.md)
+- [Actor instruction contracts and remaining dependency order](ACTOR_INSTRUCTIONS.md)
+- [Actor instruction direct-callee register](ACTOR_INSTRUCTION_CALLEES.md)
+- [Actor cross-system dependencies and damage integration](ACTOR_CROSS_SYSTEM.md)
 - [Actor distortion and animation-ID lower services](ACTOR_SERVICES.md)
 - [Actor life/time thresholds and script selection](ACTOR_THRESHOLDS.md)
 - [Actor pair tween and its physical factor](ACTOR_PAIR_TWEEN.md)

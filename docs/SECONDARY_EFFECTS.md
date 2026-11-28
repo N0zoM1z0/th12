@@ -1183,8 +1183,9 @@ pass. Completed comparison/math/review families and receipts are removed after
 checkpointing. The complete controller/ending/creator/state runtime gate remains
 open: no actor creator/state stub, null hook or manual publication closes it.
 Fresh state call review confirms its34 direct game callees now have source,
-alongside actual CRT/SDK boundaries. Next supply413840/4773 using the existing
-`UpdateSecondaryActorState(SecondaryActorStateView *)` interface, then412990/582
-with its owned switch/map and state-before-publication order. Retain concrete
-actor virtual/global service obligations from R04 C/R06 before executing the
-real recursive cycle. Whole native product and original runtime remain open.
+alongside actual CRT/SDK boundaries. [State updater413840/4773](ACTOR_STATE_UPDATE.md)
+and [creator412990/582](ACTOR_CONSTRUCTION.md) now have complete source and native
+frontiers, including the owned switch/map and state-before-publication order.
+All four actor globals and the instruction adapter are supplied; the full4154D0
+dispatcher follows its [direct dependency queue](ACTOR_INSTRUCTIONS.md) before
+the real recursive cycle. Whole native product and original runtime remain open.

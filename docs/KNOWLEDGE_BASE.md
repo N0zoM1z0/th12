@@ -6,6 +6,9 @@ batch findings and failed hypotheses; source/recipe contexts can differ.
 Current ledgers and recent complete reports govern exactness. Superseded
 compiled histories were pruned for handoff; see
 [artifact retention](RE_ARTIFACTS.md).
+Task directions inside older entries describe their checkpoint, not the current
+queue. Use the handoff and roadmap for next work. References to retained private
+reports/hypotheses are historical: disposable outputs were removed at transfer.
 
 ## Actual actor instruction setup leaves
 
@@ -26,8 +29,8 @@ copies, pair timer reset, paired x87 polar operation and normalized motion tilt
 are complete cold exact owners. Session settings+78/+80 assignment remains a
 21/native19 register frontier; a bool temporary had introduced SETNE/TEST and
 24 bytes. Preserve raw payload copies, pair timer+20, actual settings receiver,
-and tilt normalization before its +28 store. Pending41C6A0 must publish primary
-front and write the returned ID before releasing its runtime guard. Full raw
+and tilt normalization before its +28 store. The now-supplied41C6A0 publishes
+primary front and writes the returned ID before releasing its runtime guard. Full raw
 text and unaligned pointer review finds no exterior interior candidate for this
 seven-owner packet. Completed selected setup output/receipt family is removed.
 

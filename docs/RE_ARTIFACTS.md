@@ -28,6 +28,16 @@ audits and copied version databases were removed. The former
 `.analysis/handoff-cleanup/` evidence was also discarded. No backup archive or
 per-file deletion ledger is retained. No `.build/` directory existed here.
 
+The transfer cleanup also removes the actor instruction decompiler hypothesis,
+dispatch JSON and stale source-presence snapshot from `.analysis/actor-virtual/`,
+the latest actor animation producer and real-CRT test families, and Python
+bytecode caches. Native dispatch contracts remain in
+[instruction notes](ACTOR_INSTRUCTIONS.md); the complete direct-target register
+was checked against native calls and rejoined to current source mappings in
+[the callee register](ACTOR_INSTRUCTION_CALLEES.md). No private dump or decompiler
+output is retained as maintained source. Operational Java/runtime configuration,
+both Wine prefixes and analyzer database remain intact.
+
 A generated comparison family may be deleted completely, together with its
 receipt. If a family is retained, all required members and its receipt must
 stay together. Never refresh a receipt by hand to hide stale or missing inputs.
