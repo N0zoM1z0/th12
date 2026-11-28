@@ -168,23 +168,65 @@ scripts/repo-python scripts/compare-linked-function.py --unit actor-instruction-
 scripts/repo-python scripts/compare-linked-function.py --unit set-secondary-motion-tilt
 ```
 
+## Actor animation factory
+
+`SecondaryActorAnimation.cpp` supplies the complete 41C6A0/181 service through
+the actual allocation, script binding and primary-front publication providers.
+Its logical inputs are file, script and layer, returning the existing by-value
+ID wrapper. There are no position or routing-flag inputs. A negative layer
+retains the allocator's existing layer, and the three-component offset is
+explicitly zeroed before binding. File+130 increments before allocation.
+
+The runtime guard uses critical section nine and its byte depth, reloading the
+runtime flag after binding/publication before deciding whether to unlock.
+The native result is copied from the publisher's local ID into the hidden caller
+destination before LeaveCriticalSection. The candidate also writes that output
+before unlocking, but passes it directly to the publisher and removes the local
+ID/copy. The relative timing of the flag test and result store consequently
+differs. Preserve that native observation when recovering genuine caller context.
+
+The cold primary candidate is **174/native181 bytes**, with complete PDB/MAP
+ownership and exhaustive decoding. All eleven fields have unique canonical
+bindings and native external multiplicities: six runtime references, two Win32
+IAT fields and three actual game services. Full replay has 160 differing/missing
+positions, including all seven absent native bytes. Native file EDI/layer EAX
+and two stack words differ from candidate file ECX/layer EAX at entry, although
+both end RET8. Script binding and publication also have different private
+register assignments in this bounded actual-provider context. Strict comparison
+rejects ownership size; this is a complete source frontier, not an exact unit.
+
+The existing real-CRT ANM execution fixture now includes this actual factory.
+It exercises valid scripts through the real interpreter and lower providers,
+both guard branches, retained/explicit layers, zero offset, primary-front node
+repair, untouched secondary list, unsigned ID/counter wrap, and missing/busy
+scripts which still allocate/count/publish a cleared VM. The fixture does not
+replace owned interpretation or factory functions; unexercised SDK math remains
+an aborting fixture. Hidden-result timing is checked in complete native/candidate
+code, not inferred from a local caller result. Whole actor execution remains open.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit create-actor-animation-vm-id
+scripts/repo-python scripts/compare-linked-function.py --unit create-actor-animation-vm-id
+scripts/repo-python scripts/test-animation-vm-execution.py
+```
+
+The strict comparison intentionally rejects this retained frontier. Completed
+selected factory producer/test families are removed with their receipts.
+
 ## Remaining dependency order
 
 Continue through actual service groups before supplying the complete dispatcher:
 
-1. Supply 41C6A0/181: actual file allocation/binding, optional layer, zero offset,
-   primary-front publication and hidden ID write before unlock. The other six
-   setup owners are now supplied above. Keep the settings register frontier for
-   genuine dispatcher context rather than adding artificial register controls.
-2. Group the master/selected-actor helpers at 412500, 412530, 4126F0, 412720,
+1. Group the master/selected-actor helpers at 412500, 412530, 4126F0, 412720,
    4127B0, 4128E0, 412900, 412960 and 41A680 into bounded packages after tracing
    their real callers and storage. Do not infer ownership from adjacency alone.
-3. Close the selected animation/projection services, then actual drop/session/
+   Preserve settings/factory codegen frontiers for genuine dispatcher context.
+2. Close the selected animation/projection services, then actual drop/session/
    projectile services exposed by this same register. In particular **412100/52
    is a drop convenience wrapper**, calling the actual item factory and drop
    distributor; it is not the existing counter reset at 4120A0. The real 40B5E0
    consumer and its 40A250 factory now belong to this dependency chain.
-4. Reconstruct all main/difficulty opcode groups in the complete 4154D0 owner,
+3. Reconstruct all main/difficulty opcode groups in the complete 4154D0 owner,
    retain its allocation/EH/cookie protocols, then compare the complete extent
    and execute the real constructor/script/controller cycle when its dependencies
    are supplied. Revisit bridge private-register frontiers in that genuine caller.

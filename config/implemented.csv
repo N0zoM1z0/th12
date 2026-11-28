@@ -591,3 +591,4 @@ ResetActorPairTweenTime
 SetActorInstructionSetting
 ActorInstructionPair::SetPolar
 SetSecondaryMotionTilt
+CreateActorAnimationVmId

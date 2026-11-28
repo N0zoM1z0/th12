@@ -9,6 +9,17 @@ compiled histories were pruned for handoff; see
 
 ## Actual actor instruction setup leaves
 
+The [actor animation factory](ACTOR_INSTRUCTIONS.md) now supplies41C6A0 with
+actual allocation, binding and primary-front publication. Its full cold174/
+native181 candidate has all11 uniquely bound fields with native multiplicities;
+private call registers and direct hidden-result publication remain frontiers.
+Native first captures the unlock flag, then copies its local ID to caller output;
+the candidate writes caller output directly before that test. Both do so before
+unlocking, but this scheduling difference must remain visible. Real ANM/CRT
+coverage includes both locks, negative layer retention, zero offset, list repair,
+ID/counter wrap and cleared missing/busy publication. The selected output/test/
+receipt families are removed after verification.
+
 Latest actor instruction setup findings are in
 [the dispatcher package](ACTOR_INSTRUCTIONS.md): both raw external-XY control
 copies, pair timer reset, paired x87 polar operation and normalized motion tilt

@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual actor animation factory](ACTOR_INSTRUCTIONS.md) now supplies41C6A0/181
+through the real allocation/binding/primary-front providers. Complete cold
+primary174/native181 has all11 fields uniquely assigned with native external
+multiplicities; strict size/private-register/hidden-result scheduling differences
+remain, including seven missing native bytes. Native copies local ID into hidden
+output before unlock; candidate publishes directly into it before the flag test.
+The real ANM execution fixture covers both locks, layer retention, offset zero,
+front-list repair, counter/ID wrap and missing/busy scripts without owned-provider
+substitutes. **Next master actor-ID existence/lookup412500/42 and412530/39**, then
+remaining host/selected helpers from the linked queue. Completed selected factory
+producer/test/receipt families are removed. Full actor/product/runtime stay open.
+
 [Six instruction setup leaves](ACTOR_INSTRUCTIONS.md) now supply 41C300/320/350/
 550/580/5E0. Both control copies, pair timer reset, polar pair and normalized tilt
 are cold complete primary exact at19/19/52/30/23 with all2/2/1/0/1 fields, current

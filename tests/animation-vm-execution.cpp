@@ -4,6 +4,7 @@
 #include "Random.hpp"
 #include "ProjectedAnimation.hpp"
 #include "FoggedAnimation.hpp"
+#include "SecondaryActorAnimation.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <math.h>
@@ -297,10 +298,68 @@ void GeometryAndTweenPhase()
     assert(Execute(vm) == 0 && vm.uvOffset.x == 0.25f && vm.uvVelocity.x == 0.5f);
     assert(Execute(vm) == 0 && vm.uvOffset.x == 0.75f && vm.uvVelocity.x == 0.75f);
 }
+void ActorFactoryPublication()
+{
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+    assert(g_RenderBatch);
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    SceneVmPoolView *pool = reinterpret_cast<SceneVmPoolView *>(g_RenderBatch);
+    Program program;
+    Command &write = program.Add(6, 0, 1);
+    write.args[0].integer = 10000; write.args[1].integer = 73;
+    program.Add(2);
+    unsigned char *scripts[2] = {NULL, reinterpret_cast<unsigned char *>(program.commands)};
+    SceneAnimationFileView file;
+    memset(&file, 0, sizeof(file)); file.scripts = scripts;
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    registry->nextId = 0xffffffffu; file.unknown130 = 0xffffffffu;
+    SceneAnimationVmView *oldHead = NULL;
+    for (int locked = 0; locked != 2; ++locked)
+    {
+        for (int explicitLayer = 0; explicitLayer != 2; ++explicitLayer)
+        {
+            SceneAnimationVmView *slot = &pool->vms[pool->cursor];
+            slot->layer = -13;
+            memset(&slot->offset, 0xa5, sizeof(slot->offset));
+            g_MainRuntime.flags = locked ? 0x8000 : 0;
+            AnimationVmId id = CreateActorAnimationVmId(&file, 1, explicitLayer ? 29 : -1);
+            assert(id.value && id.value == slot->id && registry->first == &slot->updateNode);
+            if (!oldHead) assert(id.value == 1 && file.unknown130 == 0);
+            else assert(slot->updateNode.next == &oldHead->updateNode &&
+                oldHead->updateNode.previous == &slot->updateNode);
+            assert(!slot->updateNode.previous && registry->firstTail == &pool->vms[0].updateNode);
+            assert(!registry->second && !registry->secondTail);
+            assert(slot->layer == (explicitLayer ? 29 : -13));
+            assert(slot->offset.x == 0 && slot->offset.y == 0 && slot->offset.z == 0);
+            Vm *full = reinterpret_cast<Vm *>(slot);
+            assert(full->integers[0] == 73 && !full->instruction && !full->flags2);
+            assert(registry->executedScripts == static_cast<unsigned int>(locked * 2 + explicitLayer + 1));
+            assert(!g_MainRuntime.criticalDepth[9]);
+            oldHead = slot;
+        }
+    }
+    // Missing and busy scripts still count allocation and publish the cleared VM.
+    for (int busy = 0; busy != 2; ++busy)
+    {
+        file.busy = busy;
+        SceneAnimationVmView *slot = &pool->vms[pool->cursor];
+        unsigned int before = file.unknown130;
+        AnimationVmId id = CreateActorAnimationVmId(&file, busy ? 1 : 0, 29);
+        assert(file.unknown130 == before + 1 && id.value == slot->id);
+        assert(registry->first == &slot->updateNode && slot->updateNode.next == &oldHead->updateNode);
+        assert(!slot->file && !slot->layer && !slot->flags2 && !slot->offset.x);
+        assert(registry->executedScripts == 4 && !g_MainRuntime.criticalDepth[9]);
+        oldHead = slot;
+    }
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
+    g_MainRuntime.flags = 0;
+    free(g_RenderBatch); g_RenderBatch = NULL;
+}
 }
 int main()
 {
     EntryAndClock(); ArithmeticAndReferences(); OrderedComparisons();
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
+    ActorFactoryPublication();
     return 0;
 }

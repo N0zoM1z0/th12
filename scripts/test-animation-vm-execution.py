@@ -44,6 +44,7 @@ def main() -> None:
         'src/SceneAnimationVm.cpp',
         'src/SceneAnimationScriptBinding.cpp',
         'src/SceneAnimationPublishing.cpp',
+        'src/SecondaryActorAnimation.cpp',
         'src/AnimationVmBindingOps.cpp',
         'src/AnimationVmLookup.cpp',
         'src/AnimationDrawState.cpp',

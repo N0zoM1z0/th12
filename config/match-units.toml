@@ -16637,3 +16637,30 @@ size = 23
 linkages = [
   { offset = 9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
 ]
+
+[units.create-actor-animation-vm-id]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorAnimation.cpp"
+inputs = ["src/SecondaryActorAnimation.hpp", "src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "probes/secondary-actor-animation-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorAnimation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorAnimationProbe@16"
+functions = ["CreateActorAnimationVmId"]
+symbol = "?CreateActorAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HH@Z"
+target_address = 0x0041C6A0
+size = 181
+frontier = true
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 34, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 40, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 51, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 120, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 129, type = "REL32", symbol = "?PublishSceneVmPrimaryFront@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x004612D0, addend = 0 },
+  { offset = 135, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 146, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 152, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 158, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+]
