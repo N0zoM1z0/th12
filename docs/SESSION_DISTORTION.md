@@ -87,8 +87,9 @@ missing text chain must precede start source:
 
 1. Existing TextSurface/resources feed the now supplied [pixel helpers](TEXT_SURFACE_PIXELS.md)
    44DC20/165 and44D8B0/872, with complete nonexact cold frontiers.
-2. Missing outlined/solid GDI-to-texture owners44E660/631 and44E8E0/392 consume
-   those helpers and actual D3DX/COM/Win32 providers.
+2. Now supplied [outlined/solid GDI-to-texture owners](TEXT_SURFACE_RENDERING.md)
+   44E660/631 and44E8E0/392 consume those helpers and actual D3DX/COM/Win32
+   providers; both retain complete native frontiers.
 3. Sprite rectangle adapter4606B0/172 consumes both, then the variadic centered
    formatter460800/225 consumes that adapter.
 4. Complete start40E060/1400, then reference-angle consumer40B5E0/136 with its

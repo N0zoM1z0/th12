@@ -667,3 +667,5 @@ AddSessionRawScore
 EndSessionDistortion
 InvertTextSurfaceAlpha
 FillTextSurfaceTransparentColors
+RenderOutlinedTextSurface
+RenderSolidTextSurface

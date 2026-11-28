@@ -222,8 +222,17 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    differences). Neither is exact. Actual-CRT pixel/format/neighbor/row examples
    pass;16-bit fill halves means while32-bit does not, and bottom uses full
    surface height. See [pixel contracts](TEXT_SURFACE_PIXELS.md).
-   Next GDI/texture44E660/631 and44E8E0/392 ->sprite adapter4606B0/172
-   ->centered formatter460800/225 ->complete start40E060/1400.
+   Completed GDI/texture source44E660/631 and44E8E0/392: cold primary637/631
+   and403/392, all24/18 fields versus25/19 native, full611/388 differing positions
+   including6/11 extra bytes. Neither is exact. Outlined text/x stack/RET32
+   versus native ECX/EDX/RET24, frames/output-slot/field/loop scheduling remain
+   frontiers. Actual Win32 GDI, Wine D3D9 COM/D3DX9_40 upload and real-CRT examples
+   pass seven paths under Xvfb, including empty/pair text, fonts, min height,
+   width clamp, real pixels, saved font/metadata and teardown. Synthetic font/
+   format data does not close canonical ownership or original runtime. See
+   [GDI rendering contracts](TEXT_SURFACE_RENDERING.md).
+   Next sprite adapter4606B0/172 ->centered formatter460800/225
+   ->complete start40E060/1400. Formatter argument3 is font choice, not Y.
    Reuse existing TextSurface/resources and actual Win32/D3DX/COM providers;
    no null sprite or fake text service closes start. See
    [session/distortion contracts](SESSION_DISTORTION.md), then reference-angle

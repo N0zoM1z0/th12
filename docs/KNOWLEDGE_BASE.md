@@ -4094,3 +4094,36 @@ GDI references, origin and raw exterior-interior candidates were reviewed.
 Next outlined/solid GDI-to-texture44E660/631 and44E8E0/392 using these leaves and
 existing TextSurface/Win32/D3DX/COM, then4606B0/172 ->460800/225 ->40E060/1400.
 Completed pixel outputs are disposable; pending consumer hypotheses remain.
+
+
+## Actual GDI outlined/solid upload owners before the sprite text adapter
+
+[Both real GDI owners](TEXT_SURFACE_RENDERING.md),44E660/631 and44E8E0/392,
+now consume actual surface/pixel/Win32/D3DX/COM providers. Font0/1/2/default
+selects large Gothic/large Mincho/small Gothic/small Mincho; minimum height17 is
+independent. Formatter argument3 is font choice, not Y. Outlined text draws four
+shadow positions then foreground, or ceil(byteLength/2) raw two-byte chunks with
+spacing*2. Solid prefill remains16-bit packed RGB nibbles regardless of surface
+format. Both restore the font before/after alpha-invert plus transparent fill,
+then upload source RECT width2*destinationWidth+22 capped1024 and height2*h+2
+through real surface level0, D3DX filter4/null palettes/key0, and release surface.
+Do not manufacture a surface fallback from the reused native height slot.
+
+Cold complete primary637/native631 and403/native392 uniquely bind all24/18
+fields versus25/19 native. Full611/388 differing positions include6/11 extra
+bytes; neither is exact. Outlined text/x remain stack/RET32 versus ECX/EDX/RET24;
+solid retains EAX font/RET24 but frame/output-slot/global scheduling differ.
+An ordered font-test refinement improves some control bytes but does not imply
+exactness or improve every full difference count. Actual4606B0 callers are the
+next context. Raw interior pointer candidates cross MOV/CALL at44DE05/07 and
+CRT AND/CALL at4940F0/F7; no actual interior entry is established.
+
+Seven actual-source real-CRT paths pass real Win32 fonts/DCs, Wine D3D9 device/
+COM texture/surface and D3DX9_40 under Xvfb. Device and all uploads return S_OK
+with format26; destination-only texture changes, empty/nonempty/pair text,
+font/metadata restoration, minimum height, width cap and teardown are checked.
+The SDK wrapper observes then calls the real DLL; no owned provider is replaced.
+Synthetic Arial/Times/format rows are not canonical data or original glyph/runtime
+proof. Completed output families/XDG caches are disposable; pending adapter/
+formatter/start hypotheses remain. Next4606B0 ->460800 ->40E060, then the actual
+reference-angle consumer/factory and whole instruction dispatcher.

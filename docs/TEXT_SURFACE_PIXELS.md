@@ -91,6 +91,7 @@ scripts/repo-python scripts/test-text-surface-pixels.py
 The strict comparisons intentionally fail. Completed object/test families and
 raw pixel reviews are removed after retaining source/recipes/findings. Pending
 GDI/sprite/formatter/start hypotheses remain for the same dependency package.
-Next complete44E660/631 and44E8E0/392 with actual Win32/D3DX/COM, followed by
-4606B0/172,460800/225, then40E060/1400. A fake text service or null sprite does
+Both [GDI owners44E660/631 and44E8E0/392](TEXT_SURFACE_RENDERING.md) now have
+complete source and actual Win32/D3DX/COM examples, with independent nonexact
+frontiers. Next4606B0/172,460800/225, then40E060/1400. A fake text service or null sprite does
 not close the start gate. See [session/distortion contracts](SESSION_DISTORTION.md).
