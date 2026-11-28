@@ -441,3 +441,63 @@ receipts are removed after checkpointing. Next type2's410720/187 initializer,
 calls the actual general creator **twice with type1** on a new integer frame; do
 not infer alternating1/5 from the adjacent green-trail descriptor. Then continue
 larger3/4 families and the original data provider before controller integration.
+
+
+## Type 2 pulse initializer is cold complete exact
+
+`SecondaryPulseEffect.cpp` supplies410720/187. The checked44-byte record is XYZ
+at0, stage timerC, radius20, center ARGB24 and edge ARGB28. The source publishes
+actual malloc storage before clearing it and reading input, stores float(X+32.0+
+192.0), float(Y+16.0) and Z, initializes actual stage timer to0 (previous-1), radius
+128, center0x40FF0000 and edge0x00FF00FF, then copies translated XYZ to VM offset,
+sets layer13 and returns zero. It does not add a null/allocation guard or release
+the old generated-data pointer.
+
+Cold pinned VC9 /GL produces one complete187-byte primary PE/MAP/PDB owner with
+a current receipt, exhaustive7 uniquely bound linked fields and zero differences
+across every target byte. Actual malloc/memset, the three double translation
+constants, timer scale and float128 are bound at canonical destinations. The
+existing boundary/origin review and focused52-instruction recursive span/neighbor/
+reference review agree. This selected unit enters the exact ledger; it does not
+accept the later update/draw providers or original nominal class/authorship.
+
+The actual-CRT fixture verifies all44 record bytes, exact timer/color state,
+complete VM/surrounding-byte retention outside data/offset/layer, translation,
+quiet NaN/infinite/signed-zero input, prior-data retention, input alias at VM
+offset and input alias at the generated-data slot. The last case starts with an
+old-slot float value distinct from the new pointer, so a stale prepublication
+read would fail. Actual timer/easing sources are linked, with no owned substitute.
+
+Focused canonical-byte recursive review also accounts for34 instructions/87
+bytes at4107E0,25/72 at410840 and2/3 each at410890/4108A0. Each reaches its own RET
+before INT3 padding. The five pointers4AF194..4AF1A4 target the initializer/update/
+draw/release/event entries respectively; full fixed-control/raw-pointer scans
+find no outside interior targets. The four callback inventory gaps are now
+explicit reviewed candidates, with conservative indeterminate origins and no
+source/exact credit until their bodies are supplied.
+
+The actual update captures record data and returns1 for signed current>=50 before
+reading scale or mutating anything. On current!=previous it calls the real general
+creator twice with type1 and the same captured XYZ. Every nonterminal call then
+stores float(radius-double1.5), wraps the edge alpha byte by+3, and calls actual
+`AdvanceStageTimer` on the record+C timer. Radius/alpha changes occur even on equal
+integer frames or frozen time; there is no radius lower clamp. It reloads record
+fields after both actual creation calls rather than snapshotting mutable data.
+
+The actual draw captures renderer/data before real world-state application,
+then reloads the global renderer and current XYZ/radius/colors to call actual
+`DrawScenePrimitive15` with angle0, count32 and the native center/edge order. No
+bounds, alpha or radius guard belongs in that wrapper. The3-byte release/event
+owners are the actual separate return-zero entries, not missing behavior to be
+replaced by fixture callbacks.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-secondary-pulse-effect
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-secondary-pulse-effect
+scripts/repo-python scripts/test-secondary-pulse-effect.py
+```
+
+The selected initializer comparison is exact. Completed initializer/fixture
+families and receipts are removed after checkpointing. Next source the real87/
+72/3/3 callback set and test through actual creator/trails/world-state/circle/
+flush providers before larger descriptor families or controller integration.

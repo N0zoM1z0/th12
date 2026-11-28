@@ -3191,3 +3191,20 @@ instruction scheduling differences at+56..+69. This is source coverage only.
 Neighbor copy/update/private-register clone gaps remain separate. Completed
 families are removed. Next type2's full initializer/update/draw/callback set;
 its new-frame update creates type1 twice, then advances its actual timer.
+
+
+## Type 2 pulse initialization is exact; its clock does not gate radius/alpha
+
+[The full187-byte initializer](SECONDARY_EFFECTS.md) now has cold complete primary
+PE/MAP/PDB ownership, current receipt, all7 canonical fields and zero differences
+after boundary/origin review. Its44-byte record stores translated XYZ, timer0,
+radius128 and the actual center/edge colors before VM offset/layer13. Actual-CRT
+full-data/VM/translation/unordered/old-data/alias examples pass with real timer.
+
+Four known type2 callback gaps now have full reviewed87/72/3/3 extents. The update
+creates type1 twice only on new integer frames, but radius-=1.5 and edge-alpha+3
+run on every nonterminal callback, including frozen/equal frames; terminal signed
+current>=50 is inert. Draw reloads global renderer after world state and submits
+actual circle15 with32 segments. Those bodies are still source prerequisites;
+initializer exact does not close the descriptor, scheduling or product. Completed
+initializer families are removed; next supply/test the concrete callback set.

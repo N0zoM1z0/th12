@@ -189,6 +189,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004105D0,unknown,SecondaryTrailEffect,indeterminate,unknown,th12-trail-callback-origin-2026-11-28
 0x004105E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00410720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004107E0,unknown,SecondaryPulseEffect,indeterminate,unknown,th12-pulse-callback-origin-2026-11-28
+0x00410840,unknown,SecondaryPulseEffect,indeterminate,unknown,th12-pulse-callback-origin-2026-11-28
+0x00410890,unknown,SecondaryPulseEffect,indeterminate,unknown,th12-pulse-callback-origin-2026-11-28
+0x004108A0,unknown,SecondaryPulseEffect,indeterminate,unknown,th12-pulse-callback-origin-2026-11-28
 0x004108E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00410920,unknown,AnimationMath,indeterminate,unknown,th12-animation-math-origin-2026-11-25
 0x004109F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

@@ -549,3 +549,4 @@ HandleSecondaryTrailEvent
 CreateSecondaryRetainedEffect
 InitializeSecondaryGreenTrailEffect
 InitializeSecondaryMotionEffect
+InitializeSecondaryPulseEffect

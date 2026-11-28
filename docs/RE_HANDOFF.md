@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Type2 pulse initialization](SECONDARY_EFFECTS.md) now supplies410720/187 as cold
+complete linked-PE exact: primary PE/MAP/PDB ownership, current receipt, all7 fields
+and zero differences after boundary/origin review. Actual-CRT44-byte data/VM/
+translation/unordered/old-data/offset-alias/generated-slot-alias checks pass.
+Four actual callback gaps are explicitly reviewed at87/72/3/3, without source or
+exact credit yet. Completed initializer/test families and receipts are removed.
+**Next source/update4107E0/87 through the real creator twice/type1 and actual timer,
+410840/72 through real world-state/circle15/flush, and real410890/3 release plus
+4108A0/3 event.** New frames gate creation only; radius-=1.5 and alpha+3 run on
+all nonterminal calls, including frozen time. Then larger3/4 and original data
+provider before controller/state/creator/ending. Whole product/runtime remain open.
+
+
 [Type0 motion initialization](SECONDARY_EFFECTS.md) now supplies40FD40/129 with
 reviewed full gap boundary/origin and actual52-byte motion allocation/copy. The
 new data pointer is published before input reads; real-CRT full-record/VM/old-data/
