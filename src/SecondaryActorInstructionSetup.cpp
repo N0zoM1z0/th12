@@ -4,12 +4,12 @@
 
 void __stdcall ResetActorPairControl1(SecondaryConstructionPairTween *self)
 {
-    memcpy(self->control1, &g_AnimationExternalVector, sizeof(self->control1));
+    memcpy(self->control1, &g_ActorInstructionExternalPair, sizeof(self->control1));
 }
 
 void __stdcall ResetActorPairControl2(SecondaryConstructionPairTween *self)
 {
-    memcpy(self->control2, &g_AnimationExternalVector, sizeof(self->control2));
+    memcpy(self->control2, &g_ActorInstructionExternalPair, sizeof(self->control2));
 }
 
 void __stdcall ResetActorPairTweenTime(SecondaryConstructionPairTween *self)

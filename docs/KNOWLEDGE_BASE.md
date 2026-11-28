@@ -4284,3 +4284,13 @@ and substitutes no owned body. Native host construction, canonical data and
 original runtime remain open. Completed raw reviews/caches are disposable.
 Next the full4154D0 dispatcher, then genuine-caller/private ABI and product/
 runtime closure; source presence is not exactness.
+
+## Separate pair/vector defaults in the actor dispatcher
+
+4154D0 loads vector defaults at4CE8D0..D8 and pair defaults at4CE8DC..E0.
+Isolated41C300/41C320 recipes had reused the vector symbol for the pair address.
+Use the distinct `g_ActorInstructionExternalPair` declaration before joining
+these contexts. Both19-byte reset owners cold-replay exactly with their two
+unchanged canonical DIR32 destinations; accepted-unit totals do not change.
+The source driver checks independently seeded pair7/8 and vector1/2/3.
+Canonical storage definitions and startup initialization remain product work.

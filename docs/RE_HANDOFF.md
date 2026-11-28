@@ -55,6 +55,8 @@ The [roadmap](RE_ROADMAP.md) is at **R04 C**, with concrete R06 prerequisites.
 R04 A installed resources/references and R04 B generic interpreter/frame/thread/
 scheduler source gates pass. Reuse them rather than replacing their bodies.
 The actor instruction dispatcher is the outstanding concrete virtual body.
+Its joint context distinguishes vector4CE8D0 from pair4CE8DC; the two selected
+19-byte pair resets remain cold exact after correcting the pair declaration.
 
 | Owner / topic | Current retained complete result |
 | --- | --- |

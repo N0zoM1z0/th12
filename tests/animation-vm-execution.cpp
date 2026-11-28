@@ -45,6 +45,7 @@ AsciiSceneView *g_AsciiScene;
 RandomStateView g_PrimaryRandomState = {0x1234, 0, 0};
 RandomStateView g_TextRandomState = {0x5678, 0, 0};
 CameraVector g_AnimationExternalVector = {1.0f, 2.0f, 3.0f};
+ActorInstructionPair g_ActorInstructionExternalPair = {7.0f, 8.0f};
 float g_AnimationTimeScale = 1.0f;
 RenderVertex g_AnimationQuad[4];
 void *g_SessionOwner43e4, *g_SessionOwner4524;
@@ -1362,6 +1363,12 @@ void SessionActorEmissionExamples();
 int main()
 {
     _set_abort_behavior(0, _CALL_REPORTFAULT);
+    SecondaryConstructionPairTween pair;
+    memset(&pair, 0xa5, sizeof(pair));
+    ResetActorPairControl1(&pair); ResetActorPairControl2(&pair);
+    assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
+    assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
+    assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
     EntryAndClock(); ArithmeticAndReferences(); OrderedComparisons();
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
     ActorFactoryPublication();

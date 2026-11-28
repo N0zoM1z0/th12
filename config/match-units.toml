@@ -16554,8 +16554,8 @@ symbol = "?ResetActorPairControl1@@YGXPAUSecondaryConstructionPairTween@@@Z"
 target_address = 0x0041C300
 size = 19
 linkages = [
-  { offset = 2, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC },
-  { offset = 11, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC, addend = 4 },
+  { offset = 2, type = "DIR32", symbol = "?g_ActorInstructionExternalPair@@3UActorInstructionPair@@A", target = 0x004CE8DC },
+  { offset = 11, type = "DIR32", symbol = "?g_ActorInstructionExternalPair@@3UActorInstructionPair@@A", target = 0x004CE8DC, addend = 4 },
 ]
 
 [units.reset-actor-pair-control-2]
@@ -16571,8 +16571,8 @@ symbol = "?ResetActorPairControl2@@YGXPAUSecondaryConstructionPairTween@@@Z"
 target_address = 0x0041C320
 size = 19
 linkages = [
-  { offset = 2, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC },
-  { offset = 11, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8DC, addend = 4 },
+  { offset = 2, type = "DIR32", symbol = "?g_ActorInstructionExternalPair@@3UActorInstructionPair@@A", target = 0x004CE8DC },
+  { offset = 11, type = "DIR32", symbol = "?g_ActorInstructionExternalPair@@3UActorInstructionPair@@A", target = 0x004CE8DC, addend = 4 },
 ]
 
 [units.reset-actor-pair-tween-time]

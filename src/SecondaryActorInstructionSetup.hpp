@@ -22,6 +22,7 @@ struct ActorInstructionPair
     float x, y;
     void SetPolar(float angle, float radius);
 };
+extern ActorInstructionPair g_ActorInstructionExternalPair;
 void __stdcall SetSecondaryMotionTilt(SecondaryMotionView *self, float angle);
 
 typedef char ActorInstructionSetupLayout[

@@ -130,7 +130,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-ar
 | 41C580 | 30 | Set pair from polar coordinates | Exact, no linked fields |
 | 41C5E0 | 23 | Normalize and store motion tilt | Exact, sole real NormalizeAngle REL32 |
 
-Both controls copy the first eight bytes of the canonical external vector at
+Both controls copy the first eight bytes of the canonical external pair at
 4CE8DC into tween+10/+18. The intrinsic raw copy preserves nonfinite payloads
 and signed zero without x87 conversion. Pair tween time is at +20; the existing
 `SecondaryConstructionTimer::ResetFrame(-1)` supplies exactly the observed lazy
@@ -455,3 +455,15 @@ families are removed. Historical private dispatcher hypotheses were also removed
 for transfer after preserving native contracts here and the live-source-joined
 [direct-callee register](ACTOR_INSTRUCTION_CALLEES.md). Recreate selected read-only
 analysis when needed; old JSON source-presence snapshots are not current evidence.
+
+## Joint dispatcher data identity
+
+The full dispatcher references both the vector at4CE8D0 and the separate pair
+at4CE8DC. The old isolated setup recipe used the vector symbol for the latter;
+that would conflate distinct storage when the contexts join. The pair reset
+providers now name `g_ActorInstructionExternalPair`, without changing their
+19-byte code or either required absolute destination. Selected cold full
+PE/MAP/PDB replay of41C300/41C320 remains zero-difference, both DIR32 fields
+in each owner included. The actual-provider source driver seeds the pair7/8
+and vector1/2/3 independently and checks both resets. No table/data initializer
+ownership or new exact unit follows from this declaration correction.
