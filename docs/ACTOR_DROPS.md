@@ -2,15 +2,15 @@
 
 R04 C's remaining ending service reaches a drop distributor and pooled item
 factory. Their lower geometry/motion helpers now have maintained natural C++
-source. Distribution, factory and ending bodies remain unmapped at this
-checkpoint. Their source/producer work follows in that dependency order after
-the helpers; this register does not claim completed actor execution.
+source. The complete item factory now has maintained source and passing actual-
+provider examples. Distribution and ending remain unmapped; implement them in
+that dependency order. This register does not claim completed actor execution.
 
 | Entry | Native bytes | Current operation/status |
 | --- | ---: | --- |
 | 0041C9D0 | 30 | SecondaryDropEllipse::Set, maintained source; cold 26-byte frontier |
 | 00427D00 | 30 | SecondaryItemVelocity::Set, maintained source; cold 32-byte frontier |
-| 004273F0 | 1798 | Pooled item factory; source next |
+| 004273F0 | 1798 | CreateSecondaryItem; complete source, cold 1761-byte frontier |
 | 00412140 | 451 | Drop distribution; depends on the actual factory |
 | 00414AF0 | 362 | Actor ending; depends on distribution/factory and existing sound/ANM services |
 
@@ -95,7 +95,7 @@ unsigned-index policy.
 A full linear group returns its end pointer instead of adding a null result.
 A busy ring entry can be returned while the issue/index cells still advance.
 The ordinary/special X bounds are -192/192, with actual unordered comparison
-behavior still to preserve in source. The special type groups differ in Y,
+behavior is preserved by ordered comparisons, retaining NaNs. The special type groups differ in Y,
 angle, speed, timer and VM publication. Types 4..7 additionally create a real
 layer 23/script 100 ANM and queue sound 50. Other script selections use type+A5/B9.
 Do not drop one path or leave optional pointers null to claim factory closure.
@@ -106,3 +106,54 @@ VM-ID creation and Win32 locking already have maintained providers. Preserve
 captured pool/file inputs and later global reloads across real ANM execution.
 Finalize every field/callback/return contract before source acceptance; static
 decompiler hypotheses alone do not prove original runtime behavior.
+
+## Complete item factory checkpoint
+
+`SecondaryItemFactory.hpp` projects the existing pool's opaque record ranges;
+static offset/size checks agree with both maintained lifetime views. It adds no
+storage/global and changes no existing accepted pool producer. The complete
+factory retains all four groups, both full-group end pointers and the busy-ring
+return/issue/index protocol. Variant selection uses the signed ring index with
+moduli 4/8/16/32 and offsets 0/4/8/16 at issue thresholds 256/512/1024.
+
+Types 10..15 increment the captured pool cursor and queue positioned sound 55
+before capacity search, alternate quarter/three-quarter-pi motion at speed 1.5,
+reset both timers and bind only the embedded primary VM. Types 16..18 clamp
+nonpositive Y to positive zero, initialize only the first timer, and create a
+separate layer-23 ANM with null position and flags zero. Its returned ID, not
+the decompiler's apparent float argument, goes to record +968. The embedded VM
+is only recolored on this path; its other bytes and the second VM/timer survive.
+
+Ordinary items reset only their first timer. Types 4..7 additionally execute the
+actual inlined allocation/bind/publication protocol for layer23/script100 and
+queue sound50. Captured file input, pre-bind offset/layer, critical-section9,
+post-execution runtime flag reload and subsequent actor-file reloads are retained.
+The two embedded VM resets and +49D/+49C byte writes precede their actual binds,
+even though binding may reset them again. No whole-record clearing substitutes
+for the branch-specific writes.
+
+```bash
+scripts/repo-python scripts/test-secondary-item-factory.py
+scripts/repo-python scripts/build-match-unit.py --unit create-secondary-item
+scripts/repo-python scripts/compare-linked-function.py --unit create-secondary-item
+```
+
+The cold complete primary MAP/PDB owner is 1761/native1798, with exhaustive
+decoding and 46 linked fields. All 46 uniquely resolve to the same native
+destination multiplicities, including both imports and every global/constant/
+callee; positions and code differ, so the strict full-size rejection grants no
+exact credit. The actual factory caller still leaves the supported velocity
+owner at 32/native30 bytes with separate FCOS/FSIN; this context does not close
+the math leaf's private ABI. Native register allocation, timer/store scheduling,
+embedded-bind setup and the nullable translated-position path remain codegen
+work. Original TU/flags/nominal types and origin attribution remain open.
+
+The real-CRT graph uses 48 maintained provider TUs, the actual ANM interpreter,
+reset/binding/allocation/publication, sound enqueue, timer and math owners, plus
+Wine SDK math forwarding. Prepared renderer/pool inputs are explicit and do not
+claim executed pool bootstrap or a reconstructed game. Both lock modes pass all
+ordinary/special numeric types, issue-threshold and ring-wrap/busy protocols,
+linear exhaustion/last-free selection, unrelated-byte/timer-scale retention,
+NaN X/Y preservation and nonpositive-Y signed-zero handling. This passes the
+bounded factory source-dependency gate; distribution and ending still require
+their actual source/producer work before full actor execution.

@@ -278,9 +278,11 @@ historical ANM producers. The ending service's missing distribution/item lower
 owners remain a separate required group before complete actor execution.
 
 [Drop dependency review](ACTOR_DROPS.md) supplies the two actual ellipse/velocity
-math leaves and their complete 26/32 versus 30/30 cold frontiers. Factory 1798 now
-has maintained direct callees. Reuse the actual retained pool and ANM services,
-then distribute drops 451 and close ending 362 before full state/factory execution.
+math leaves and their complete 26/32 versus 30/30 cold frontiers. Factory1798 now
+has complete maintained source and passes its 48-provider real-CRT source gate
+in both lock modes. Cold1761/native1798 has all46 fields/destination multiplicities
+classified without exact credit. Next distribute drops451 using this actual
+factory, then close ending362 before full state/actor-creator execution.
 The distributor visits eighteen count words but clears nineteen, and its signed
 RNG conversion has a different rounding point from the existing unit wrapper.
 

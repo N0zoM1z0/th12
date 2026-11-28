@@ -2704,3 +2704,23 @@ TU folded the -0 literal to FLDZ; precise test-input construction preserves its
 sign bit while owned math remains fast. The unchanged sign assertion then passes.
 Full distribution/factory/ending source and original-runtime FP behavior remain
 open; these actual callers provide the next codegen context.
+
+## Complete retained-pool item factory before drop distribution
+
+[CreateSecondaryItem](ACTOR_DROPS.md) reconstructs the complete1798-byte owner
+using a checked projection of existing retained-pool storage and actual owned
+ANM/sound/timer/math providers. Both lock modes pass the48-provider real-CRT
+graph over prepared inputs: ordinary/special paths, full linear end pointers,
+busy-ring advancement, threshold variants, last-free selection and byte/timer
+retention. Types16..18 publish a separate layer23 ANM at null position; its ID
+goes to+968 while embedded VM state survives except color. Types10..15 queue55
+and increment the captured cursor even at capacity. Ordinary4..7 create the
+actual script100/layer23 VM and queue50 before binding both embedded VMs.
+
+Cold complete primary1761/native1798 has exhaustive decoding and46 fields, all
+uniquely bound to native destination multiplicities. Register/timer/bind setup
+and nullable-position code remain different; no exact row is added. Actual
+factory context still emits velocity32/native30 with separate FCOS/FSIN. Do not
+force private registers or remove a native path to fix sizes. The bounded
+factory source gate passes, but pool bootstrap/product/runtime equivalence and
+distribution451/ending362 remain open. Continue with actual distribution next.

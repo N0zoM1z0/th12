@@ -521,3 +521,4 @@ StepSecondaryActorPairTween,0x0041C020,function
 SecondaryActorPairTweenFactor,0x0041C3B0,function
 SetSecondaryDropEllipse,0x0041C9D0,function
 SetSecondaryItemVelocity,0x00427D00,function
+CreateSecondaryItem,0x004273F0,function

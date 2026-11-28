@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete item factory](ACTOR_DROPS.md) now supplies 4273F0/1798 source using the
+existing retained pool, ANM interpreter, timers and sound providers. All four
+groups, end-pointer exhaustion, busy-ring/index/issue protocols and distinct
+embedded/separate VM paths pass the 48-provider real-CRT graph in both lock modes.
+Cold primary1761/native1798 completely decodes all46 fields, with matching native
+destination multiplicities; strict full-size rejection grants no exact credit.
+The actual caller retains velocity32/native30. The bounded factory source gate
+passes on prepared inputs, without pool-bootstrap/product/runtime equivalence.
+**Next implement actual drop distributor 412140/451, then ending414AF0/362.**
+Preserve eighteen visited/nineteen cleared counts and direct RNG rounding.
+
 [Ending/drop prerequisites](ACTOR_DROPS.md) now supply actual ellipse 41C9D0 and
 velocity 427D00 source. Full 30-byte native owners each have eleven reachable
 instructions and no external interior entry. Cold /GL /fp:fast candidates 26/32
