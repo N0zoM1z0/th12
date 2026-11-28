@@ -4179,3 +4179,39 @@ providers execute, with real successful D3DX upload HRESULTs. Canonical resource
 and original-game runtime remain separate. Completed artifacts are disposable.
 Next the full1400-byte40E060 start owner, then reference-angle factory40A250/
 consumer40B5E0 and the whole17740-byte dispatcher.
+
+
+## Complete distortion start through actual text and related ANM providers
+
+[Start40E060/1400](SESSION_DISTORTION.md) now has complete source. Private ECX is
+numeric index, EAX name and one stack duration, RET4; the false thiscall receiver
+must not become a fabricated object. All factories use layer23. Capture the gate,
+reset its actual timer, copy names/increment attempts outside replay mode1, set
+flags/state, publish1/74/2, format the supplied name, queue34, then create127,
+copy live actor world position and write duration to real125/126 draw-chain VMs.
+The draw-node search includes root+10. Keep the renderer captured for those
+lookups. Score wraps32 before an upper-only clamp; stage137 precedes the live
+seven-way stage switch. Outside1..7 retain the old primary ID.
+
+The full extent includes1370 bytes through RET4, two alignment bytes and seven
+owned DWORD entries. Cold complete primary1264/1400, all60 fields versus68,
+full1340 differing/missing positions including136 missing bytes: no exact credit.
+Frame/private-register/RET and stage/counter scheduling frontiers remain.
+Discarded constant position/flags probes specialize the general factory/sound;
+independent actual inputs restore their contracts. Full same-context factory365/
+369 (18 fields,289 differences), formatter227/225 (six,117), adapter170/172
+(six,152), GDI637/631 and403/392 (24/18,611/388), sound134/135 (nine,114) stay
+nonexact; lookup79 replays every byte/zero fields exactly. No ledger exact is
+added from source existence or support-only evidence.
+
+All22 bounded actual-interpreter/CRT/GDI/D3D cases pass: every stage pair, both
+5/7 thresholds, negative selection, outside stages, replay0/1/2, whole recording
+preservation, counters/timers/signed score wrap/cap, real125/126 child creation,
+negative/zero/positive duration, and actual successful uploads. Raw A%%B record
+names draw A%B, with complete pixels matching an independent literal-x adapter.
+One SDK callback replaces the global gate and changes actor/stage: the entry
+gate stays captured and later inputs are live. Owned providers are never replaced;
+SDK wrappers forward to actual D3DX9_40. Passive storage/synthetic data do not
+close native construction or original-game equivalence. Next the reference-angle
+factory40A250/consumer40B5E0 before the full dispatcher. Completed artifacts and
+raw hypotheses are disposable; source/recipes/findings remain in Git.

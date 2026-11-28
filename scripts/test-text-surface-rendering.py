@@ -11,17 +11,20 @@ from ltcg_link import ROOT, compile_source, run, tool_environment, windows_path
 from linked_image import PEImage
 
 
-def main() -> None:
+def main(*, source_names=None, test_name='text-surface-rendering') -> None:
     linker, environment = tool_environment()
-    directory = ROOT / 'build/tests/text-surface-rendering'
+    directory = ROOT / 'build/tests' / test_name
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SceneAnimationVmText.cpp', 'src/SceneAnimationVm.cpp', 'src/SpriteText.cpp', 'src/TextSurfaceRendering.cpp', 'src/TextSurfacePixels.cpp', 'src/TextSurface.cpp', 'src/TextResources.cpp', 'tests/text-surface-rendering.cpp']
+    sources = source_names or ['src/SceneAnimationVmText.cpp', 'src/SceneAnimationVm.cpp', 'src/SpriteText.cpp', 'src/TextSurfaceRendering.cpp', 'src/TextSurfacePixels.cpp', 'src/TextSurface.cpp', 'src/TextResources.cpp', 'tests/text-surface-rendering.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
-        compile_source(ROOT / source, output, ['/TP', '/O2', '/Ob1', '/MT', '/EHsc', '/Isrc'])
+        profile = ['/TP', '/O2', '/Ob1', '/MT', '/EHsc', '/Isrc']
+        if source_names is not None:
+            profile.append('/Gy')
+        compile_source(ROOT / source, output, profile)
         objects.append(output)
-    executable = directory / 'text-surface-rendering.exe'
+    executable = directory / (test_name + '.exe')
     executable.unlink(missing_ok=True)
     msvc = linker.parents[2]
     command = [str(ROOT / 'scripts/run-headless-wine.sh'), os.environ.get('WINE', 'wine'),
@@ -30,6 +33,8 @@ def main() -> None:
                '/libpath:' + windows_path(msvc / 'VC/lib', environment),
                '/libpath:' + windows_path(msvc / 'Microsoft SDKs/Windows/v6.0A/Lib', environment),
                *[windows_path(obj, environment) for obj in objects], 'kernel32.lib', 'gdi32.lib', 'user32.lib']
+    if source_names is not None:
+        command.append('/OPT:REF')
     linked = run(command, environment=environment)
     (directory / 'link.log').write_text(linked.stdout)
     if linked.returncode:
@@ -53,7 +58,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('text surface rendering source examples passed (VC9 i386, real CRT)')
+    print(test_name + ' source examples passed (VC9 i386, real CRT/GDI/D3D)')
 
 
 if __name__ == '__main__':

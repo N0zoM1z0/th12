@@ -36,3 +36,4 @@ typedef char SessionDistortionFieldLayout[(
     offsetof(SessionDistortionRecord, clears) == 0x80) ? 1 : -1];
 
 void __cdecl EndSessionDistortion();
+void __stdcall StartSessionDistortion(int index, const char *name, int duration);

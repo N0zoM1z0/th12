@@ -73,7 +73,7 @@ specialized QueueMenuSound's input away. A dynamic real sound input restores
 that parameter, but it is ECX versus native EDX and remains a frontier. No fake
 ABI forces it to match. No diagnostic anchor image is executed.
 
-## Boundaries and the next start prerequisite
+## Boundaries and the start prerequisites
 
 Both full entries/RETs and adjacent boundaries were reviewed against the mapped
 canonical target. Native End is89 instructions/321 bytes with19 external fields;
@@ -81,9 +81,9 @@ score is11/41 with none. Full raw executable E8/E9 and unaligned pointer scans
 find no exterior interior candidate in either owner. Original authorship remains
 indeterminate, separately from behavior and source presence.
 
-The next direct dispatcher owner40E060/1400 creates/publishes the gate's start
-animations and writes formatted right-aligned text through460800/225. That concrete
-missing text chain must precede start source:
+The direct dispatcher owner40E060/1400 creates/publishes the gate's start
+animations and writes formatted right-aligned text through460800/225. Its concrete
+text dependency chain now has complete source:
 
 1. Existing TextSurface/resources feed the now supplied [pixel helpers](TEXT_SURFACE_PIXELS.md)
    44DC20/165 and44D8B0/872, with complete nonexact cold frontiers.
@@ -93,8 +93,9 @@ missing text chain must precede start source:
 3. Now supplied [sprite adapter and right-aligned formatter](SPRITE_TEXT.md)
    4606B0/172 and460800/225 consume those owners, retaining full170/172 and
    227/225 native frontiers and real-provider source examples.
-4. Complete start40E060/1400, then reference-angle consumer40B5E0/136 with its
-   actual factory40A250 before the complete17740-byte dispatcher.
+4. Start40E060/1400 now has complete source through these actual providers,
+   retaining the full frontier below. Next its reference-angle factory40A250/
+   consumer40B5E0 package before the complete17740-byte dispatcher.
 
 Do not pass a fake text provider, null sprite or a replacement owned callback to
 close start's source gate. Native formatter uses VM character size+49C (zero
@@ -147,5 +148,133 @@ scripts/repo-python scripts/test-animation-vm-execution.py
 The normal-COFF score and complete End comparisons intentionally reject unequal
 extents; the linked score caller-context comparison passes. Completed generated comparison/test/experiment families and private
 review outputs are removed after retaining useful findings. Cold-build only the
-selected unit before its next comparison. Keep the pending text hypotheses until
-that concrete prerequisite package has been reconstructed and documented.
+selected unit before its next comparison. The text/start package now has maintained source, recipes and findings; its raw
+hypotheses and completed families are disposable.
+
+
+## Complete start40E060/1400 contract
+
+[StartSessionDistortion](../src/SessionDistortionStart.cpp) is a global service:
+private ECX is the signed record index, EAX the name pointer and the one stack
+input is duration, RET4. The decompiler's object receiver is a false type for
+that numeric index. The sole actual dispatcher call418942 loads precisely those
+inputs. Natural stdcall source keeps all three real inputs; it does not invent
+a this pointer or a fake private-register declaration.
+
+Capture the C0h gate once. Reset its actual SceneVmTimer+24 to frame-1, preserving
+an initialized scale pointer and binding the animation scale only on first use.
+Store index+78, copy the supplied name unbounded to+38 and set flags to
+(flags &~18h)|3. In replay mode1 skip recording entirely; otherwise capture the
+workspace, copy the name to selected and combined90h records, and increment
+attempts+84 only when signed<99999. The two record addresses are the same as
+End, which updates clears+80 instead. No new record capacity or safe-copy policy
+is inferred from the observed strides.
+
+Clear flag20h, set it if actual43C4 owner selectionGate+3C is nonzero, then clear
+flag40h and set state+90 to1. Create script1 from Ascii.transitionFile, script74
+from MainRuntime+588 and script2 from the live Ascii.transitionFile. Every
+factory call uses layer23, null position and flags0. Store their real IDs in
++14/+18/+1C. Find/clear the text ID, then call the actual right-aligned formatter
+with foregroundFFFFFF, shadow0, font0, spacing0 and the supplied name AS FORMAT.
+There is no literal %s wrapper or null-sprite/failed-script fallback. Queue menu
+sound34 only after formatting and actual GDI/D3D upload return.
+
+Create session-file script127 and store ID+20. Capture the current renderer,
+copy the selected actor's world position+1074 by aggregate assignment to gate+AC,
+then find that VM and add32+192 and16 to offset x/y, with z assigned as float.
+Find/clear the ID again separately for each script125/126 search. The search
+starts at the root's embedded drawNode+10, so it includes the root as well as
+its next+14 child chain. Write duration to integer2+404 on both results, then
+to gate+88. Missing roots/children are native failure conditions, not a reason
+to supply an invented default VM or silently skip a required write.
+
+Compute wrapping32 raw score=(signed difficulty+stage)*2000000, store+80 and+84,
+then clamp only signed values greater than99999999 at+84. Negative and wrapped
+results are retained. Create session-file script137 before reading the live
+stage switch. The final pair is:
+
+| Stage | Signed settings+78 | Master file slot | Primary script | Second script |
+| --- | --- | --- | --- | --- |
+| 1 | any | 2 (+48) | 14 | 21 |
+| 2 | any | 2 | 17 | 25 |
+| 3 | any | 2 | 11 | 18 |
+| 4 | any | 2 | 20 | 27 |
+| 5 | <24 | 3 (+4C) | 11 | 14 |
+| 5 | >=24 | 2 | 11 | 18 |
+| 6 | any | 2 | 13 | 20 |
+| 7 | <24 | 3 | 14 | 18 |
+| 7 | >=24 | 2 | 12 | 20 |
+
+Store only the first pair ID at+10; discard the second result. Reload actual
+master/file inputs across each factory callback. Outside stages1..7, return
+after script137 without clearing the old primary ID. Indexed file access does
+not establish an original array capacity.
+
+The maintained native extent is1400 bytes: executable entry through RET4 is1370,
+including11 internal alignment bytes, followed by two alignment bytes and seven
+DWORD table entries at40E5BC..40E5D7. Ghidra's1359 reachable code bytes exclude
+alignment and its body excludes the table. All seven reported exterior-to-body
+references originate in that owned table; full-extent raw pointer and E8/E9 scans
+find no exterior interior candidate. Both boundaries and indeterminate origin
+are retained. Never shorten this owner to a reachable-byte count or code prefix.
+
+The selected cold primary PE/MAP/PDB contribution is1264/native1400, with all60
+candidate fields uniquely bound versus68 native, including the switch reference
+and every one of seven table destinations. Complete unmasked comparison counts
+1340 differing/missing positions, including136 absent native bytes. Local branch
+and table destinations keep their candidate offsets; rebasing them does not
+move them onto native labels. Strict comparison rejects the whole owner size.
+Incoming index is EAX, name and duration remain stack inputs with RET8, and the
+candidate frame is1Ch versus native ECX index/EAX name/RET4 and8-byte frame.
+Counter copies, saves, argument setup and stage branch sharing also differ.
+No Start exact entry is added.
+
+The diagnostic entry retains independent factory position/flags/layer/file/script,
+formatter colors/font/spacing, renderer/ID and sound inputs. A discarded fixed-
+position/flags draft specialized the factory to190 bytes and the sound service
+to133; it does not preserve their general native contracts. The current full
+context instead yields factory365/native369 (all18 fields,289 differences),
+lookup79/79 (zero fields/every byte exact), formatter227/225 (six fields,117
+differences), adapter170/172 (six,152), outlined637/631 (24/25,611), solid403/392
+(18/19,388) and sound134/135 (all9,114). Missing/extra bytes are counted in each.
+Lookup's existing exactness is independently retained here; no new exact unit
+is inferred from support source presence or the shorter specialized draft.
+
+The bounded driver executes actual ANM binding/interpreter, pool/publication,
+related factory/lookup, formatter, GDI/pixel/texture providers and sound queue.
+All22 scenarios pass under both runtime lock modes: every stage pair and both
+5/7 thresholds, negative selection, stages0/8, replay modes0/1/2, negative and
+saturated attempt counts, untouched recording bytes, initialized/uninitialized
+timer scales, negative/wrapped/capped scores and negative/zero/positive duration.
+Script127 actually creates its125/126 children through opcode88; both receive
+integer2 and the root receives the translated actor position. Layer23, file IDs,
+publication counts, old-primary retention outside1..7 and balanced lock depth
+are checked. No fixture publishes or substitutes a child VM.
+
+The name A%%B is stored unchanged in records but draws A%B. Its complete scratch
+pixels equal a separate literal-x adapter draw, and the actual D3DX upload must
+succeed. A forwarding SDK observer verifies timer/IDs/records before upload and
+sound afterward, then in one case replaces the global gate and changes stage/
+actor position. The captured gate is updated, its replacement remains byte-for-
+byte untouched, and later stage/actor reads use the live values. The initial
+test incorrectly assumed sprite-binding opcode3 left visibility clear; the
+synthetic ANM now follows it with the real hide/terminate opcode1 before testing
+formatter visibility ordering. No product workaround was made for that fixture.
+
+Passive actor/Ascii/replay/host storage and synthetic ANM/font/format data remain
+input fixtures. They do not close native owner construction, canonical data,
+original-game runtime equivalence or the whole recursive actor cycle. SDK
+wrappers all forward to the real D3DX9_40 DLL; no owned provider is replaced.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit start-session-distortion
+scripts/repo-python scripts/compare-linked-function.py --unit start-session-distortion
+scripts/repo-python scripts/test-session-distortion-start.py
+```
+
+The comparison intentionally fails. The first full runtime graph was compiled,
+then only changed Start/test files were recompiled/relinked; the final replay/
+negative-selection refinement recompiled just the test. Completed generated
+families and raw reviews are removed after documenting results. Next reconstruct
+the actual reference-angle factory40A250 and consumer40B5E0, then the complete
+4154D0 dispatcher; private caller ABI frontiers remain for its genuine context.

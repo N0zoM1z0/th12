@@ -244,13 +244,21 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    texture equivalence, mixed varargs, solid/empty/skip, final flags1 and size
    capture before a valid %n write; successful upload HRESULTs are required.
    See [sprite/formatter contracts](SPRITE_TEXT.md).
-   Next complete start40E060/1400 through these actual providers.
+   Completed Start40E060/1400: cold primary1264/1400 including all seven
+   table entries, all60 fields versus68 native, full1340 differing/missing
+   positions including136 absent bytes. EAX index/stack name/RET8 and1Ch frame
+   versus native ECX/EAX/RET4 and8-byte frame remain frontiers. General factory/
+   text/sound inputs are retained; fixed-position drafts that specialize callees
+   are discarded. No exact addition. Actual-provider22-case CRT/ANM/GDI/D3D
+   examples pass both locks, all stage pairs/thresholds, replay0/1/2, real125/126
+   children, names as formats, timer/score/record/sound ordering and captured
+   gate/live actor-stage changes across upload. See the session topic below.
    The earlier centered label was wrong;4608F0 is the separate centered service.
    Formatter argument3 is font choice, not Y.
    Reuse existing TextSurface/resources and actual Win32/D3DX/COM providers;
-   no null sprite or fake text service closes start. See
+   no null sprite or fake text service closes native construction/runtime. See
    [session/distortion contracts](SESSION_DISTORTION.md), then reference-angle
-   consumer40B5E0/136 and factory40A250. Keep concrete
+   factory40A250 followed by consumer40B5E0/136. Keep concrete
    laser virtual/data/native-family execution as the separate R06 gate. Do not execute diagnostic factory/area anchor images.
    See [construction/factory contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4

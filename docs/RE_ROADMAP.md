@@ -284,7 +284,9 @@ The text pixel helpers44DC20/44D8B0 and GDI44E660/44E8E0 now have source, with
 full native frontiers and actual GDI/D3D source execution. Sprite adapter4606B0 also has complete source with its own frame/register
 frontier and real-provider examples. Right-aligned formatter460800 also has
 complete source and actual-vararg/GDI/D3D checks, retaining a227/native225
-frontier. Continue complete start40E060/1400, then reference-angle consumer40B5E0/136 and factory40A250 before
+frontier. Start40E060 now also has complete source through that chain, full
+1264/native1400 comparison including all owned table bytes, and actual-provider
+ANM/GDI/D3D checks. Continue reference-angle factory40A250 and consumer40B5E0/136 before
 the full dispatcher. Use current ledger source mappings rather than historical
 missing-provider counts. Preserve native
 17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.

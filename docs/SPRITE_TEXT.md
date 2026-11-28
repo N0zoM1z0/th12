@@ -2,8 +2,8 @@
 
 The actual start dependency path is4606B0/172, then460800/225. Reuse the
 [actual GDI owners](TEXT_SURFACE_RENDERING.md) and their pixel/resource providers.
-Both have complete source with separate native frontiers; start40E060 is the
-next selected consumer.
+Both have complete source with separate native frontiers. Start40E060 is now
+also supplied with its own complete native frontier.
 
 ## Adapter4606B0/172
 
@@ -80,8 +80,8 @@ A decompiler132-byte buffer hypothesis alone does not prove original capacity;
 the natural source/compiler frame below retains that distinction.
 
 Completed adapter comparison/test families and private raw reviews are
-rebuildable and removed after source/recipes/findings are retained. Pending
-formatter/start hypotheses support the same dependency package. Next40E060, then the reference-angle factory/consumer and full4154D0.
+rebuildable and removed after source/recipes/findings are retained. Their raw
+formatter/start hypotheses are disposable after the findings below are saved. Start40E060 now also has source; next the reference-angle factory/consumer and full4154D0.
 
 
 ## Complete right-aligned owner460800/225
@@ -154,5 +154,6 @@ scripts/repo-python scripts/compare-linked-function.py --unit format-right-align
 scripts/repo-python scripts/test-text-surface-rendering.py
 ```
 
-The strict comparison intentionally fails. Next complete start40E060/1400 using
-this real owner; its name is passed as the actual format, not rewritten to %s.
+The strict comparison intentionally fails. Start40E060/1400 now consumes this
+real owner; its name is passed as the actual format, not rewritten to %s. See
+[Start contracts and full comparison](SESSION_DISTORTION.md).

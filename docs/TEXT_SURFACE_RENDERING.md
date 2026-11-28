@@ -115,7 +115,7 @@ scripts/repo-python scripts/test-text-surface-rendering.py
 
 Both strict comparisons intentionally fail. Completed comparison/test/normal
 compile/review families, XDG caches and receipts are removed after recording
-these findings. Keep pending adapter/formatter/start hypotheses for the same
-package. The actual [adapter/formatter](SPRITE_TEXT.md) now have complete source with
-independent native frontiers and real-provider examples. Next40E060; preserve
+these findings. Adapter/formatter/start hypotheses are now disposable. The actual [adapter/formatter](SPRITE_TEXT.md) now have complete source with
+independent native frontiers and real-provider examples. The complete
+[Start consumer](SESSION_DISTORTION.md) now has source too; preserve
 unsigned half-advance, float-to-integer ordering and the full variadic owner.
