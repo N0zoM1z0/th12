@@ -752,3 +752,5 @@ std::char_traits<char>::_Move_s
 PlaySessionMusic
 StartSoundManager
 SpendSessionBomb
+ReleaseSecondaryOptions
+ClearKeyboardStateHighBits

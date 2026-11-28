@@ -20867,3 +20867,38 @@ linkages = [
   { offset = 47, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
   { offset = 53, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
 ]
+
+[units.clear-keyboard-state-high-bits]
+artifact_kind = "coff"
+source = "src/KeyboardStateReset.cpp"
+inputs = []
+object = "build/match/KeyboardStateReset.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ClearKeyboardStateHighBits"]
+symbol = "?ClearKeyboardStateHighBits@@YAXXZ"
+target_address = 0x00463980
+size = 75
+relocations = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 26, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x00498244 },
+  { offset = 50, type = "DIR32", symbol = "__imp__SetKeyboardState@4", target = 0x00498218 },
+  { offset = 64, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]
+
+[units.release-secondary-options]
+artifact_kind = "linked-pe"
+source = "src/SecondaryOptionRelease.cpp"
+inputs = ["src/SecondaryActorLifetime.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/secondary-option-release-context.cpp"]
+output_dir = "build/match-linked/SecondaryOptionRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryOptionReleaseProbe@16"
+functions = ["ReleaseSecondaryOptions"]
+symbol = "?ReleaseSecondaryOptions@@YAXXZ"
+target_address = 0x0041D020
+size = 76
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 42, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 50, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+]
