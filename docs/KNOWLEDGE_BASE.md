@@ -2923,3 +2923,21 @@ adjacent INT3 and absence of fixed external interior references now have separat
 reviewed/indeterminate ledger records; source/exact remain open. Full table length,
 other configuration callbacks and original runtime remain open. This focused
 review adds knowledge and ordering only, without source/exact acceptance.
+
+## The circular-area producer is complete native exact
+
+[CreateSecondaryCircularDamage](ACTOR_CROSS_SYSTEM.md) now reconstructs 4390F0/194
+with the actual 128-area table, shared 34h motion and real timer implementation.
+Its complete cold primary PE/MAP/PDB owner replays all three linked fields and
+every byte with zero differences after boundary/origin review. The native
+in-place motion reset is essential: a value-initialized temporary generates a
+different complete 217-byte owner. No extra local or padding forces the result.
+
+Full capacity returns one-past without dereferencing input. Selection tests only
+active bit0, clears the chosen 74h record and motion before reading XYZ, sets
+flags 3, initializes the timer and writes damage/limit999999/period4. Real-CRT
+examples pass capacity, bit/slot order, unchanged memory, signed integer frame
+endpoints, stored-float rounding, negative/unordered inputs and alias sequencing.
+Prepared data remain explicit; this exact owner does not close 1438 damage,
+shot callbacks or original runtime. Geometry 43ACC0 and real tracking initializer
+43A470 precede the required 439630 factory and 43A950 hit burst.

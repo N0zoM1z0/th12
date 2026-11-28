@@ -14963,3 +14963,22 @@ linkages = [
   { offset = 104, type = "DIR32", local = true, target = 0x406e27 },
   { offset = 108, type = "DIR32", local = true, target = 0x406e33 },
 ]
+
+
+[units.create-secondary-circular-damage]
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamageAreas.cpp"
+inputs = ["src/SecondaryDamageAreas.hpp"]
+support_sources = ["src/StageTween.cpp", "probes/secondary-damage-areas-context.cpp"]
+output_dir = "build/match-linked/SecondaryDamageAreas"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDamageAreasProbe@24"
+functions = ["CreateSecondaryCircularDamage"]
+symbol = "?CreateSecondaryCircularDamage@@YGPAUSecondaryDamageAreaView@@PAUSecondaryActorReferencesView@@PBUCameraVector@@MMHH@Z"
+target_address = 0x4390f0
+size = 194
+linkages = [
+  { offset = 47, type = "REL32", symbol = "_memset", target = 0x477420 },
+  { offset = 64, type = "REL32", symbol = "_memset", target = 0x477420 },
+  { offset = 134, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
+]

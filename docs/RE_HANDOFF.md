@@ -49,6 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual circular-area producer](ACTOR_CROSS_SYSTEM.md) now supplies 4390F0/194.
+Its complete cold primary PE/MAP/PDB contribution, all 3 linked fields and every
+byte match after current receipt and boundary/origin review; it enters exact.
+Actual timer/easing source and real-CRT capacity/first-free/clearing/alias/frame/
+float-bit/read-only checks pass. The 128x74h table begins 8988 in the existing
+reference owner; full capacity returns one-past, and motion resets in place.
+**Next 43ACC0/30 geometry and reviewed 43A470/11 tracking initializer, then actual
+439630/928 factory before 43A950/243 hit burst/update 43AA50/100 and 439ED0/1438.**
+Completed area artifacts are removed; cold-build only the selected unit to replay.
+
+
 [Concrete damage callback dependencies](ACTOR_CROSS_SYSTEM.md) are now traced:
 437680 resolves descriptor+30 through 4AEE10; actual 43A950/243 emits six shots via
 439630/928 and mutable descriptor 4B3358. Its update 43AA50/100 creates the same

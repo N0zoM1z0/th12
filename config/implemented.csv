@@ -532,3 +532,4 @@ SecondaryRectangleDamage
 SecondarySweepDamage
 SecondaryNonnegativeYDamage
 ComputeSecondarySpecialDamage
+CreateSecondaryCircularDamage

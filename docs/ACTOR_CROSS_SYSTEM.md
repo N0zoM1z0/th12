@@ -391,6 +391,53 @@ Damage's actual direct callers are413840 state and41ABA0. The bounded dispatch
 gate is already supplied. No source mapping, exact count or full damage gate is
 changed by this callback/producer review alone.
 
+## Circular damage-area producer closes exact
+
+`CreateSecondaryCircularDamage` now supplies actual 4390F0/194 using the existing
+reference-owner prefix, the maintained 34h `SecondaryMotionView` and actual
+`SetStageTimer` source. The checked 74h area layout matches damage's second loop:
+position at 18, timer4C, damage60, accumulation64, limit68, period6C and flags70.
+The 128-record table begins 8988 immediately after the existing reference view;
+its observed end C388 does not establish the complete original allocation.
+
+The producer selects the first record whose active bit0 is clear. Full capacity
+returns the one-past pointer without reading position or changing memory. A
+selected record is cleared, flags become 3, its embedded motion is reset in
+place, and only then is input XYZ copied. Radius/scalar retain incoming values,
+including negative and unordered values; no clamp is added. Timer stores current
+frame, previous(frame-1) with i386 wrapping, fraction(float(frame)), scale rooted
+at canonical animation time and init flag 1. Damage is copied, accumulated damage
+is 0, limit 999999 and period 4. Position may alias the chosen area, so the native
+clear-before-read order is observable and preserved.
+
+```bash
+scripts/repo-python scripts/test-secondary-damage-areas.py
+scripts/repo-python scripts/build-match-unit.py --unit create-secondary-circular-damage
+scripts/repo-python scripts/compare-linked-function.py --unit create-secondary-circular-damage
+```
+
+The complete cold primary PE/MAP/PDB owner is 194/native 194 and every byte matches
+after exhaustive three-field replay: both actual memset 477420 calls and the
+canonical 4B2ED0 timer scale. Current producer receipt, complete native CFG/return/
+neighbor and incoming-caller review are retained; no external interior entry is
+present. It enters the canonical exact ledger, with origin still indeterminate.
+No fake receiver, inert object or padding is used. An initial value-initialized
+motion temporary emitted a complete 217-byte diagnostic; the observed in-place
+reset removes that extra object and produces the native 194-byte owner.
+
+Real-CRT checks use actual area, timer and easing sources. They pass exhaustion,
+lowest/last free selection, other-bit inactive reuse, clearing of old data,
+unchanged prefix/neighbors/canary/input, signed frame endpoints, exact float
+representations at INT_MIN/INT_MAX, negative radius, signed-zero/NaN copies and
+clear-before-read aliasing. The initial test link exposed the timer TU's actual
+easing dependency; that real source is included. The float assertion compares
+stored representations rather than an expression susceptible to x87 excess
+precision; fixed endpoint bit patterns are also checked. The producer's bounded
+source gate passes, without original runtime or full damage execution claims.
+Completed producer comparison/test families and raw review are discarded.
+Next 43ACC0 geometry and the reviewed 43A470 tracking initializer, then actual
+439630 shot creation before the real hit burst/update and 1438 damage.
+
 ## Preserve the concrete cycle
 
 Ending 414AF0 dispatches the actor+103C callback after clearing primary/count
