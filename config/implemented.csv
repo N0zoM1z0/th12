@@ -678,3 +678,4 @@ SessionActorRecordPolarPair::SetPolar
 CreateSessionActorRecord
 UpdateSessionActorRecordControls
 EmitSessionActorRecords
+ExecuteSecondaryActorInstruction

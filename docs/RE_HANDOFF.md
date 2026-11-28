@@ -54,7 +54,8 @@ are never executed as games. Real-CRT source examples do not close game runtime.
 The [roadmap](RE_ROADMAP.md) is at **R04 C**, with concrete R06 prerequisites.
 R04 A installed resources/references and R04 B generic interpreter/frame/thread/
 scheduler source gates pass. Reuse them rather than replacing their bodies.
-The actor instruction dispatcher is the outstanding concrete virtual body.
+The actor instruction dispatcher now has a complete first source candidate;
+its exact codegen and concrete callback/runtime gate remain open.
 Its joint context distinguishes vector4CE8D0 from pair4CE8DC; the two selected
 19-byte pair resets remain cold exact after correcting the pair declaration.
 
@@ -64,7 +65,7 @@ Its joint context distinguishes vector4CE8D0 from pair4CE8DC; the two selected
 | [Actor creator 412990](ACTOR_CONSTRUCTION.md) | Complete source and owned switch/map; 610/native 582, all 14 fields assigned; state executes before master-list publication |
 | [Ending controller 44AF00](SECONDARY_EFFECTS.md) | Complete source; 1752/native 1700, all 85 fields assigned; actual 44A890/8 callback is exact |
 | [Actor globals / geometry](ACTOR_GLOBALS.md) | All four global overrides and three geometry leaves supplied; pointer overrides, distance and velocity angle exact; integer 1216/native 1232, float 1564/native 1364, reference angle 101/native 106 remain frontiers |
-| [Instruction adapter 4154C0](ACTOR_GLOBALS.md) | Complete 11-byte normal-COFF exact; forwards to real 4154D0, whose body is still declaration-only |
+| [Instruction adapter 4154C0](ACTOR_GLOBALS.md) | Complete 11-byte normal-COFF exact; forwards to real4154D0, now a complete14,120/native17,740 frontier |
 | [Argument bridges](ACTOR_INSTRUCTIONS.md) | All six supplied; 49/57-byte supplied-value resolvers exact; 16/61/14/14-byte indexed services retain 3/2/2/2-byte differences |
 | [Instruction setup leaves](ACTOR_INSTRUCTIONS.md) | Both pair controls, pair timer, polar pair and normalized tilt exact; settings assignment 21/native 19 remains a frontier |
 | [Actor animation factory 41C6A0](ACTOR_INSTRUCTIONS.md) | Complete 174/native 181, all 11 fields assigned; private-register/hidden-result scheduling frontier |
@@ -294,7 +295,23 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    clears. Synthetic descriptor rows do not supply the native data owner.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
-4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers
+4. Complete first source:4154D0/17740 now covers all163 handled opcodes and
+   default through its actual providers. Cold primary14,120/native17,740, complete
+   native836 fields versus602 candidate fields (597 uniquely bound; five private
+   pi/two-pi fields left raw), full16,953 differing/missing positions including
+   3,620 missing bytes. Native ECX/RET,308h frame and143 destinations differ from
+   stack/RET4,4B8h and115. Strict ownership rejects; no exact addition. The
+   generic decoder's256-index limit is also an explicit frontier; a read-only
+   bounded356-map/115-table/complete-code diagnostic accounts for the whole
+   candidate without changing the Oracle. See [complete dispatcher](ACTOR_DISPATCHER.md).
+   Its remaining dependency gate includes the actual callback tables: six update
+   owners41AA70/41B5F0/41B740/41BB40/41BD20/41BF50, damage41ABA0 and contact41B4D0.
+   Contact41B4D0/280 is newly inventoried after full80-instruction, table-entry,
+   boundary/raw-interior and indeterminate-origin review; it still has no source.
+   **Next:4014F0/207 ASCII queue ->4015C0/80 formatter and437A80/637 rotated
+   contact provider, then those eight callbacks.** Reuse actual emission/ANM/
+   damage/graze/laser families. No fake callback/vtable or null lower service
+   closes the gate. Then revisit private ABI/frontiers
    in genuine callers and execute the real constructor/script/controller cycle.
 
 Dispatch facts already established: actual opcodes 256..611 map through 356 bytes

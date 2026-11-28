@@ -4294,3 +4294,42 @@ these contexts. Both19-byte reset owners cold-replay exactly with their two
 unchanged canonical DIR32 destinations; accepted-unit totals do not change.
 The source driver checks independently seeded pair7/8 and vector1/2/3.
 Canonical storage definitions and startup initialization remain product work.
+
+## First complete4154D0 instruction source and callback continuation
+
+`SecondaryActorInstructions.cpp` supplies the complete natural state dispatcher:
+all163 handled opcodes plus default, using actual argument services and owned
+creation/ANM/session/emission/laser providers. Native419/420 return-1 on their
+wait gates; normal arms return0. 318/319 actually fall through into the polar
+setup arm and re-read arguments. The raw native opcode map, not decompiler
+compact indices or its void hypothesis, determines these contracts.
+
+Cold50-provider VC9/GL primary PE/MAP/PDB is14,120/native17,740. Complete bounded
+code/data review covers13,301 throughRET,3 alignment bytes,115 destination
+DWORDs and356 map bytes; all3,461 instructions are reachable. Native owns143
+main targets and two five-entry difficulty tables. Candidate stack/RET4 and4B8h
+frame differ from ECX/RET and308h. The complete836-field native recipe and602
+candidate fields are retained:597 bind uniquely; five private pi/two-pi fields
+remain raw, without value-based canonicalization. Whole maximum-extent replay
+has16,953 differing/missing positions including3,620 missing bytes. Strict size
+rejection is expected; no exact ledger row follows. The generic decoder's256-
+index limit also remains explicit; the bounded read-only356-map review does not
+change acceptance infrastructure. Natural `delete mesh` removes an extra free
+wrapper call and binds the actual scalar deleting destructor402F20 in a fresh
+cold replay, while retaining the same complete frontier.
+
+The full callback gate remains open. Nonzero table entries are update1..6 at
+41AA70/41B5F0/41B740/41BB40/41BD20/41BF50, damage1 at41ABA0 and contact1 at41B4D0.
+All index0 entries are null; direct opcode534 adds no null guard. Contact41B4D0
+was a database code label outside the inventory. Its sole raw entry pointer is
+4AF124; independent80-instruction/280-byte CFG/RET, CC neighbors and mapped/raw
+interior review now admit an indeterminate-origin candidate, without source or
+exact credit. The denominator stays provisional.
+
+Next supply4014F0/207 (actual320 ASCII slots of138h at+97C, count+18F7C), then
+4015C0/80 (real CRT variadic formatting/queue) and437A80/637 (rotated contact),
+then the eight actual callbacks. Their lower damage/graze/ANM/emission/line
+providers already have source. Keep native family construction, callback data
+ownership and actual dispatcher execution distinct from the existing passing
+ANM/emission fixture; that fixture never executes the new dispatcher. Full
+contracts and commands are in [the dispatcher topic](ACTOR_DISPATCHER.md).

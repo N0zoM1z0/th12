@@ -270,7 +270,7 @@ State 4755/native 4773, creator 610/native 582 and controller 1752/native 1700 r
 complete native frontiers. The actual creator calls state before master-list
 publication; no test shortcut or null hook closes the recursive cycle.
 
-The outstanding body is 4154D0/17740. Its full CFG, bounded opcode/difficulty
+The full4154D0/17740 body now has a first maintained source candidate. Its full CFG, bounded opcode/difficulty
 maps and [74-target direct-service register](ACTOR_INSTRUCTION_CALLEES.md) are
 reviewed. Six argument bridges, six setup leaves and the actor animation factory
 now have complete source with their own exact/frontier states in
@@ -292,8 +292,16 @@ newly inventoried record selector40D430/59 and polar40D640/30 prerequisites are
 now cold complete exact; see [emission contracts](SESSION_ACTOR_EMISSION.md).
 All three recursive owners now have complete source, full2060/2064,3320/2932
 and132/136 comparison frontiers, and actual-provider recursive ANM/source checks.
-Continue the full17740-byte dispatcher; exact codegen, native pool initialization
-and original/reconstructed runtime remain separate. Use current ledger source mappings rather than historical
+The dispatcher cold comparison now retains14,120/native17,740,602 candidate
+fields (597 bound; five anonymous constant fields left raw), and full16,953
+differing/missing positions. It is nonexact and has no actual runtime execution
+claim. Continue its actual table callbacks, not a new subsystem:4014F0/207
+ASCII queue ->4015C0/80 formatter and437A80/637 rotated contact first, then
+41AA70/41ABA0/41B4D0/41B5F0/41B740/41BB40/41BD20/41BF50. The newly inventoried
+41B4D0/280 contact owner has reviewed boundaries/indeterminate origin and no
+source yet. See [complete dispatcher and callback queue](ACTOR_DISPATCHER.md).
+Exact codegen, native pool initialization and original/reconstructed runtime
+remain separate. Use current ledger source mappings rather than historical
 missing-provider counts. Preserve native
 17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.
 

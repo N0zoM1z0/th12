@@ -679,3 +679,4 @@ SessionActorRecordPolarPair::SetPolar,0x0040D640,function
 CreateSessionActorRecord,0x0040A250,function
 UpdateSessionActorRecordControls,0x0040AA60,function
 EmitSessionActorRecords,0x0040B5E0,function
+ExecuteSecondaryActorInstruction,0x004154D0,function

@@ -67,4 +67,5 @@ inline SecondaryMasterView::SecondaryMasterView()
 }
 
 void __cdecl PauseSecondaryMasterChains();
+void __stdcall SetSecondaryHostFlag03C(unsigned int bit);
 int __stdcall InitializeSecondaryHost(SecondaryMasterView *self, const char *filename);
