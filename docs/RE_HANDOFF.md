@@ -2,7 +2,8 @@
 
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
 rows. The current dependency package continues below. Master actor-ID lookup is now
-supplied and exact; no compiler or analyzer job is left running at the checkpoint.
+supplied and exact; the seven host/object dependencies also have source. No
+compiler or analyzer job is left running at the checkpoint.
 
 ## Authoritative state
 
@@ -84,9 +85,11 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Cold normal-COFF full extents and each sole master DIR32 replay exactly.
    Both reject zero and traverse master+68, comparing actor+27B4. Native caller
    review binds actual dispatcher opcodes 455/456 and exterior consumers.
-2. Follow the remaining host/selected helpers 4126F0,412720,4127B0,4128E0,412900,
-   412960 and 41A680 as bounded groups. Establish physical receiver types from
-   actual callers; adjacency and decompiler parameter lists are insufficient.
+2. Completed source: host/object helpers 4126F0,412720,4127B0,4128E0,412900,
+   412960 and 41A680. Five are complete exact; distortion release retains seven
+   scheduling-byte differences and threshold setup 26/native32 retains its
+   private limit ABI. Receivers are actual host 43E4, distortion 43CC, list 44F4
+   and master actor threshold slots. See the instruction topic for full results.
 3. Close actual animation/projection and drop/session/projectile dependencies
    exposed by that same register. **412100/52 is an item/drop wrapper**, not the
    existing counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
@@ -113,18 +116,13 @@ linked topics and [knowledge base](KNOWLEDGE_BASE.md).
 
 ## Verification and cache recovery
 
-The latest actor animation change passed complete 174/native 181 ownership/field
-review, strict expected size rejection, the real-CRT ANM execution driver, fast
-CI and diff checks before its local source checkpoint. Its expanded driver
-uses actual interpretation/allocation/binding/publication and covers both lock
-modes, layer retention, offset zero, front-list repair, ID/counter wrap and
-missing/busy scripts. This does not establish whole-actor runtime equivalence.
-
-Cleanup changes are documentation/comment-only. Final checks verify target,
-runtime input/tool identities, generated progress, public checkout syntax and
-diffs. Read-only Ghidra project attestation also passes against the canonical
-target and complete mapped text. No historical cohort or full Oracle campaign
-is required for prose.
+The lookup/helper package passed complete selected native comparisons, full
+boundary/origin/caller review and the real-CRT `test-actor-instruction-hosts.py`
+driver through actual animation lookup/release providers. Exact additions are
+recorded only after full zero-difference replay. Distortion and threshold
+frontiers intentionally fail strict comparison. Earlier animation-factory and
+argument fixture findings remain in the topic documents; no whole-game runtime
+claim follows from these bounded tests.
 
 ```bash
 git status --short --branch
@@ -148,7 +146,8 @@ entire historical cohort. `ci.py --full` is for Oracle infrastructure changes.
 
 ## Storage at transfer
 
-Generated `build/` families, comparison/test binaries, receipts, private
+Completed selected `build/` families, comparison/test binaries and receipts are
+removed after verification. Earlier private
 `.analysis/actor-virtual/` hypotheses and Python caches have been removed. Their
 useful findings remain in maintained topics, the direct-callee register, source,
 recipes and Git. Cache absence neither removes historical exact acceptance nor

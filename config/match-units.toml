@@ -16692,3 +16692,109 @@ size = 39
 relocations = [
   { offset = 5, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
 ]
+
+[units.set-actor-instruction-host-pair]
+artifact_kind = "coff"
+source = "src/SecondaryInstructionHosts.cpp"
+inputs = ["src/SecondaryInstructionHosts.hpp", "src/SessionLowerCleanup.hpp", "src/SessionHostLifetime.hpp", "src/StageSceneObjects.hpp", "src/AnimationVmBindings.hpp"]
+object = "build/match/SecondaryInstructionHosts.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SetActorInstructionHostPair"]
+symbol = "?SetActorInstructionHostPair@@YIXHHM@Z"
+target_address = 0x004126F0
+size = 26
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+]
+
+[units.read-actor-instruction-retention-value]
+artifact_kind = "coff"
+source = "src/SecondaryInstructionHosts.cpp"
+inputs = ["src/SecondaryInstructionHosts.hpp", "src/SessionLowerCleanup.hpp", "src/SessionHostLifetime.hpp", "src/StageSceneObjects.hpp", "src/AnimationVmBindings.hpp"]
+object = "build/match/SecondaryInstructionHosts.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ReadActorInstructionRetentionValue"]
+symbol = "?ReadActorInstructionRetentionValue@@YAHXZ"
+target_address = 0x00412720
+size = 18
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+]
+
+[units.release-actor-instruction-distortion]
+artifact_kind = "coff"
+source = "src/SecondaryInstructionHosts.cpp"
+inputs = ["src/SecondaryInstructionHosts.hpp", "src/SessionLowerCleanup.hpp", "src/SessionHostLifetime.hpp", "src/StageSceneObjects.hpp", "src/AnimationVmBindings.hpp"]
+object = "build/match/SecondaryInstructionHosts.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ReleaseActorInstructionDistortion"]
+symbol = "?ReleaseActorInstructionDistortion@@YAXXZ"
+target_address = 0x004127B0
+size = 29
+frontier = true
+relocations = [
+  { offset = 3, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC },
+  { offset = 16, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
+]
+
+[units.find-session-instruction-object]
+artifact_kind = "coff"
+source = "src/SecondaryInstructionHosts.cpp"
+inputs = ["src/SecondaryInstructionHosts.hpp", "src/SessionLowerCleanup.hpp", "src/SessionHostLifetime.hpp", "src/StageSceneObjects.hpp", "src/AnimationVmBindings.hpp"]
+object = "build/match/SecondaryInstructionHosts.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["FindSessionInstructionObject"]
+symbol = "?FindSessionInstructionObject@@YIPAUSessionInstructionObjectView@@I@Z"
+target_address = 0x00412960
+size = 34
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4 },
+]
+
+[units.construct-actor-instruction-record-208]
+artifact_kind = "linked-pe"
+source = "src/SecondaryInstructionRecords.cpp"
+inputs = ["src/SecondaryInstructionRecords.hpp", "src/SecondaryInstructionHosts.hpp", "src/SecondaryActorConstruction.hpp"]
+support_sources = ["probes/secondary-instruction-records-context.cpp"]
+output_dir = "build/match-linked/SecondaryInstructionRecords"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryInstructionRecordsProbe@32"
+functions = ["ConstructActorInstructionRecord208"]
+symbol = "??0ActorInstructionRecord208@@QAE@XZ"
+target_address = 0x004128E0
+size = 28
+linkages = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 15, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54, addend = 0 },
+]
+
+[units.set-session-instruction-object-vector]
+artifact_kind = "linked-pe"
+source = "src/SecondaryInstructionRecords.cpp"
+inputs = ["src/SecondaryInstructionRecords.hpp", "src/SecondaryInstructionHosts.hpp", "src/SecondaryActorConstruction.hpp"]
+support_sources = ["probes/secondary-instruction-records-context.cpp"]
+output_dir = "build/match-linked/SecondaryInstructionRecords"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryInstructionRecordsProbe@32"
+functions = ["SetSessionInstructionObjectVector"]
+symbol = "?SetVector@SessionInstructionObjectView@@QAEXPBUCameraVector@@@Z"
+target_address = 0x00412900
+size = 27
+linkages = [
+]
+
+[units.set-secondary-actor-threshold-scripts]
+artifact_kind = "linked-pe"
+source = "src/SecondaryInstructionRecords.cpp"
+inputs = ["src/SecondaryInstructionRecords.hpp", "src/SecondaryInstructionHosts.hpp", "src/SecondaryActorConstruction.hpp"]
+support_sources = ["probes/secondary-instruction-records-context.cpp"]
+output_dir = "build/match-linked/SecondaryInstructionRecords"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryInstructionRecordsProbe@32"
+functions = ["SetSecondaryActorThresholdScripts"]
+symbol = "?SetSecondaryActorThresholdScripts@@YGXPAUSecondaryActorConstructionView@@HHPBD@Z"
+target_address = 0x0041A680
+size = 32
+frontier = true
+linkages = [
+]

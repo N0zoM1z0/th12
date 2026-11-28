@@ -10,6 +10,24 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Instruction host and object helper package
+
+All seven follow-up helpers 4126F0/412720/4127B0/4128E0/412900/412960/41A680
+now have complete natural source. Five have cold complete exact acceptance.
+The distinct receivers are session host 43E4, distortion gate 43CC and intrusive
+object-list owner 44F4, reusing existing lifetime projections. The 208h local
+record constructor's actual default is 8.0f at+2C; the selected vector member
+copies raw bytes at+460. Native threshold setup writes frameLimit and both
+script pointers after the caller's lifeThreshold store/nonnegative check.
+Distortion release remains 29 bytes with seven reordered byte positions;
+threshold setup remains 26/native32 with stack limit versus native EDI/RET.
+Neither receives exact credit. Natural direct indexed host writes recover 26
+bytes where a pair reference generated 24. Complete contracts, failed hypotheses,
+all fields and bounded real-CRT examples are in
+[instruction notes](ACTOR_INSTRUCTIONS.md). The next queue is the actual
+animation/projection, drop/session/projectile dependency register, then the
+complete dispatcher and its genuine private-ABI callers.
+
 ## Master actor-ID lookup package
 
 Both 412500/42 and 412530/39 now have natural complete source and cold exact
@@ -1577,7 +1595,7 @@ candidates, not recovered original TU/exception flags.
 
 Replay owner cleanup deletes exactly25 raw slots at204, reads later slots when
 reached, leaves their words untouched and clears its global unconditionally.
-Retention captures host43E4 without a guard, releases eight child IDs40..5C,
+Retention captures host 43E4 without a guard, releases eight child IDs40..5C,
 deletes captured child6D30 and then rereads resource flags. Bits0/3 retain
 renderer slot27, host retained-file pointer6CE4 and data6D34. Otherwise document callbacks can
 replace the captured slot allocation, renderer/global host and data; deletion

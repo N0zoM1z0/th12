@@ -252,14 +252,97 @@ scripts/repo-python scripts/compare-coff-function.py --unit secondary-actor-id-e
 scripts/repo-python scripts/compare-coff-function.py --unit find-secondary-actor-by-id
 ```
 
+## Instruction host and selected-object helpers
+
+The next seven complete owners are supplied by `SecondaryInstructionHosts.cpp`
+and `SecondaryInstructionRecords.cpp`. Native dispatcher inputs establish three
+independent receivers: session host 43E4, distortion gate 43CC, and session
+list owner 44F4. None is the master actor list. The existing lifetime projections
+and actual animation release service are reused; no replacement provider or
+virtual default closes these dependencies.
+
+| Entry | Service | Cold complete comparison |
+| --- | --- | --- |
+| 4126F0/26 | Host indexed float/integer pair assignment | Normal-COFF exact; sole host DIR32 |
+| 412720/18 | Retained animations+8C read | Normal-COFF exact; sole host DIR32 |
+| 4127B0/29 | Distortion flag/release/ID-clear | 29 bytes; seven scheduling differences; both fields bound |
+| 4128E0/28 | Local 208h record constructor | Linked exact; actual memset REL32 and 8.0f DIR32 |
+| 412900/27 | Session object vector+460 assignment | Linked exact; zero fields |
+| 412960/34 | Session object ID lookup | Normal-COFF exact; sole 44F4 DIR32 |
+| 41A680/32 | Actor threshold frame-limit/script setup | Fully owned 26/native32; private limit ABI frontier |
+
+4126F0 takes index ECX, integer EDX and float stack+4, ending RET4. It writes
+host+6CF8+index*8 and+6CFC+index*8 without bounds checks. The four reset call
+sites pass indices 0..3, float zero and integer zero; the existing host lifetime
+has precisely 32 opaque bytes before flags+6D18. Keeping a local reference to
+one pair encouraged LEA/common-address allocation and 24 bytes. Direct indexed
+member stores naturally recover the exact 26-byte owner. 412720 dereferences
+host+6D30 then+8C; its caller checks the animation pointer before calling.
+
+4127B0 has no logical parameter. It sets the full distortion+7C word's bit10h,
+passes animation ID+20 to the real 461A70 release service, then clears+20. It
+retains the same gate pointer across the call. Native OR precedes the ID load;
+the candidate loads the ID before OR. Both operations precede the release, but
+seven complete byte positions differ. The inferred decompiler parameter was
+spurious. No exact credit is assigned for equal size or source-level behavior.
+
+412960 first reads 44F4+18, then rejects zero ID. It follows each object's+8
+next link and compares its+80 ID. `SessionInstructionObjectView` extends the
+existing actual intrusive-node projection; creator 428450 assigns+80 and joins
+this list. The dispatcher checks missing objects and uses their own fields,
+including+50 position and the distinct+460 vector. 412900 copies all twelve
+vector bytes with integer loads/stores: signed zero and nonfinite payloads
+survive. The native private receiver is ECX and vector EAX; natural member
+assignment reproduces it in the bounded linked context.
+
+4128E0 is an actual constructor: it clears the complete 208h local record, then
+sets float+2C to 8.0f. The real caller passes the stack+84 record in ESI before
+populating projectile fields and copying the actor's selected record. The
+natural constructor reproduces its implicit EAX self result and full ESI ABI
+without an explicit return or register annotation.
+
+The 41A680 caller loads actor from state+174C. Before the call it stores integer
+argument 1 in actor+270C+index*16 (`lifeThreshold`) and calls only if nonnegative.
+The helper writes integer argument 2 to+2710 (`frameLimit`) and the inline
+instruction+20 script pointer to both+2714/+2718 (`lifeScript`/`frameScript`).
+No hidden extra parameter, range check or threshold reset is supplied. Native
+uses EAX index, EDX actor, EDI limit and ECX script with RET. The bounded natural
+stdcall candidate keeps the first, second and fourth private registers but
+passes limit on the stack and ends RET4. It owns 26 bytes with exhaustive zero
+linked fields; complete comparison has 32 differing/missing positions including
+all six absent native bytes. Strict expected-size comparison rejects it. Revisit
+this ABI in the genuine complete dispatcher instead of forcing registers.
+
+All seven full native scopes/RET exits, adjacency and original origin were
+reviewed. Ghidra read-only review, full raw-text E8/E9 scan and unaligned
+whole-file pointer scan find no exterior interior reference candidate. Origin
+remains indeterminate. The five exact additions have complete cold owners and
+exhaustive field replay; the two frontiers remain outside the exact ledger.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit set-actor-instruction-host-pair --unit read-actor-instruction-retention-value --unit release-actor-instruction-distortion --unit find-session-instruction-object
+scripts/repo-python scripts/build-match-unit.py --unit construct-actor-instruction-record-208 --unit set-session-instruction-object-vector --unit set-secondary-actor-threshold-scripts
+scripts/repo-python scripts/test-actor-instruction-hosts.py
+```
+
+Use the matching normal-COFF or linked comparator with each explicit unit. The
+distortion and threshold units intentionally reject exactness. The real-CRT
+fixture links all nine supplied queries/helpers and the actual animation lookup/
+release providers. It covers independent ID namespaces, duplicate precedence,
+high-bit and missing IDs, zero-ID master avoidance, retained value read, signed
+zero pair stores, payload-preserving vector copies, complete record clearing,
+last threshold slot and preserved neighboring fields, actual related-animation
+release, and missing animation ID clearing. It supplies physical input storage and executes the maintained constructor and
+providers without owned substitutes. These bounded examples pass without
+claiming the later constructor/script/controller cycle or game equivalence.
+
 ## Remaining dependency order
 
 Continue through actual service groups before supplying the complete dispatcher:
 
-1. Master actor-ID queries 412500/412530 are exact. Continue helpers 4126F0, 412720,
-   4127B0, 4128E0, 412900, 412960 and 41A680 into bounded packages after tracing
-   their real callers and storage. Do not infer ownership from adjacency alone.
-   Preserve settings/factory codegen frontiers for genuine dispatcher context.
+1. Master actor-ID queries and all seven host/object helpers now have complete
+   source. Preserve distortion, threshold, settings and factory codegen frontiers
+   for genuine dispatcher context; do not count them as exact dependencies.
 2. Close the selected animation/projection services, then actual drop/session/
    projectile services exposed by this same register. In particular **412100/52
    is a drop convenience wrapper**, calling the actual item factory and drop

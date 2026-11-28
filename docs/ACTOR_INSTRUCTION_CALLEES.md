@@ -35,17 +35,17 @@ invented nominal classes or signatures.
 | 004124E0 | 21 | 1 | 00417AF1 | [SetSecondaryHostFlag03C](../src/SecondaryMasterAccessors.cpp) |
 | 00412500 | 42 | 1 | 004195DF | [SecondaryActorIdExists](../src/SecondaryActorLookup.cpp) |
 | 00412530 | 39 | 1 | 004195FF | [FindSecondaryActorById](../src/SecondaryActorLookup.cpp) |
-| 004126F0 | 26 | 5 | 00417864 | Pending: host indexed float/integer pair assignment |
-| 00412720 | 18 | 1 | 0041884F | Pending: retained animations +8C read |
-| 004127B0 | 29 | 1 | 00418994 | Pending: selection flag/release/ID-clear service |
-| 004128E0 | 28 | 1 | 00418B67 | Pending: 208h record initialization |
-| 00412900 | 27 | 1 | 00418FAC | Pending: selected object +460 vector assignment |
-| 00412960 | 34 | 8 | 00418EC8 | Pending: selected-object ID search |
+| 004126F0 | 26 | 5 | 00417864 | [SetActorInstructionHostPair](../src/SecondaryInstructionHosts.cpp) |
+| 00412720 | 18 | 1 | 0041884F | [ReadActorInstructionRetentionValue](../src/SecondaryInstructionHosts.cpp) |
+| 004127B0 | 29 | 1 | 00418994 | [ReleaseActorInstructionDistortion](../src/SecondaryInstructionHosts.cpp) |
+| 004128E0 | 28 | 1 | 00418B67 | [ConstructActorInstructionRecord208](../src/SecondaryInstructionRecords.cpp) |
+| 00412900 | 27 | 1 | 00418FAC | [SetSessionInstructionObjectVector](../src/SecondaryInstructionRecords.cpp) |
+| 00412960 | 34 | 8 | 00418EC8 | [FindSessionInstructionObject](../src/SecondaryInstructionHosts.cpp) |
 | 00412990 | 582 | 4 | 004156DC | [CreateSecondaryActor](../src/SecondaryActorFactory.cpp) |
 | 00413700 | 306 | 7 | 00416655 | [UpdateSecondaryActorPosition](../src/SecondaryActorPosition.cpp) |
 | 00414C60 | 350 | 1 | 00418833 | Pending: review actual caller and owner |
 | 00414DC0 | 369 | 1 | 00417B8C | Pending: review actual caller and owner |
-| 0041A680 | 32 | 1 | 00418784 | Pending: actor threshold/script-slot setup |
+| 0041A680 | 32 | 1 | 00418784 | [SetSecondaryActorThresholdScripts](../src/SecondaryInstructionRecords.cpp) |
 | 0041A900 | 16 | 117 | 004173AC | [ActorReadIntArgument](../src/SecondaryActorArguments.cpp) |
 | 0041A910 | 61 | 9 | 00417BAD | [ActorIntDestination](../src/SecondaryActorArguments.cpp) |
 | 0041A950 | 14 | 42 | 0041823C | [ActorReadFloatArgument](../src/SecondaryActorArguments.cpp) |
