@@ -141,6 +141,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040CE20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040CF60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040D230,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040D430,unknown,SessionActorEmission,indeterminate,unknown,th12-record-sprite-selector-origin-2026-11-28
 0x0040D4D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040D4F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040D560,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

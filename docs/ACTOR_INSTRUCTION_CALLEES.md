@@ -24,7 +24,7 @@ invented nominal classes or signatures.
 | 004088C0 | 34 | 1 | 00419440 | [SecondaryScriptAtan2](../src/SecondaryScriptMath.cpp) |
 | 00408910 | 32 | 3 | 00416A7E | [SetActorInstructionMotionAngle](../src/SecondaryInstructionPresentation.cpp) |
 | 00409310 | 63 | 4 | 004175E2 | [ActorInstructionRandomAngle](../src/SecondaryInstructionPresentation.cpp) |
-| 0040B5E0 | 136 | 1 | 00417E6B | Pending: reference-angle consumer, after actual factory40A250 |
+| 0040B5E0 | 136 | 1 | 00417E6B | Pending: emission consumer; actual40A250/40AA60 cycle, see [emission](SESSION_ACTOR_EMISSION.md) |
 | 0040CAA0 | 312 | 4 | 0041908F | [CleanupSessionActorRecordsInCircle](../src/SessionActorRecordArea.cpp) |
 | 0040CF60 | 717 | 2 | 004187B1 | [MarkSessionActorRecordsInRectangle](../src/SessionActorRecordArea.cpp) |
 | 0040E060 | 1400 | 1 | 00418942 | Supplied: SessionDistortionStart.cpp; full1264/1400, nonexact |

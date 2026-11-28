@@ -286,8 +286,11 @@ frontier and real-provider examples. Right-aligned formatter460800 also has
 complete source and actual-vararg/GDI/D3D checks, retaining a227/native225
 frontier. Start40E060 now also has complete source through that chain, full
 1264/native1400 comparison including all owned table bytes, and actual-provider
-ANM/GDI/D3D checks. Continue reference-angle factory40A250 and consumer40B5E0/136 before
-the full dispatcher. Use current ledger source mappings rather than historical
+ANM/GDI/D3D checks. The reference-angle package is the actual record-emission
+cycle40A250/2064 ->40AA60/2932 ->40B5E0/136 ->40A250. Its request409400/33,
+newly inventoried record selector40D430/59 and polar40D640/30 prerequisites are
+now cold complete exact; see [emission contracts](SESSION_ACTOR_EMISSION.md).
+Continue all three complete recursive owners before the full dispatcher. Use current ledger source mappings rather than historical
 missing-provider counts. Preserve native
 17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.
 

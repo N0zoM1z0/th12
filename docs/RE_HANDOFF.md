@@ -258,7 +258,15 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Reuse existing TextSurface/resources and actual Win32/D3DX/COM providers;
    no null sprite or fake text service closes native construction/runtime. See
    [session/distortion contracts](SESSION_DISTORTION.md), then reference-angle
-   factory40A250 followed by consumer40B5E0/136. Keep concrete
+   factory40A250/update40AA60/consumer40B5E0 cycle. Its first three prerequisites
+   are now cold complete normal-COFF exact: request409400/33 (sole memset REL32),
+   newly inventoried actual record selector40D430/59 (both descriptor DIR32+4)
+   and paired polar40D640/30 (zero relocations). Full boundary/origin/caller/raw
+   scans and actual-CRT poisoned-storage/selector/polar leaf examples pass.
+   Selector uses record9F4/9F6 through VM+4B0; five actual installations are
+   reviewed. All three large owners remain missing: updater can recurse through
+   consumer/factory, so reconstruct their complete cycle through actual bodies.
+   See [emission contracts and recovery](SESSION_ACTOR_EMISSION.md). Keep concrete
    laser virtual/data/native-family execution as the separate R06 gate. Do not execute diagnostic factory/area anchor images.
    See [construction/factory contracts](LASER_CONSTRUCTION.md).
    New initializer prerequisites now exact: preserving binder454EE0/185 (all4

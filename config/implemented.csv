@@ -672,3 +672,6 @@ RenderSolidTextSurface
 RenderSpriteText
 FormatRightAlignedSpriteText
 StartSessionDistortion
+ConstructSessionActorEmissionRequest
+SelectSessionActorRecordSprite
+SessionActorRecordPolarPair::SetPolar

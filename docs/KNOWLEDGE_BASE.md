@@ -4215,3 +4215,32 @@ SDK wrappers forward to actual D3DX9_40. Passive storage/synthetic data do not
 close native construction or original-game equivalence. Next the reference-angle
 factory40A250/consumer40B5E0 before the full dispatcher. Completed artifacts and
 raw hypotheses are disposable; source/recipes/findings remain in Git.
+
+
+## Actual emission cycle and exact prerequisites after distortion start
+
+[Reference-angle emission](SESSION_ACTOR_EMISSION.md) is a recursive record
+package: consumer40B5E0 computes the reference angle and calls factory40A250,
+which runs updater40AA60; an updater control constructs another request and
+recurses through consumer/factory. Do not supply only an outer factory with a
+missing/replacement updater. Preserve full2064/2932/136-byte owners and table
+tails, actual preserving binder/ANM/pool providers and native return distinctions.
+
+Three prerequisites now replay cold complete normal-COFF exactly: request ctor
+409400/33 with sole real memset REL32, record selector40D430/59 with both shared
+descriptor DIR32+4, and paired polar40D640/30 with zero relocations. Request clear
+extent is214h and only+208 defaults-1; the220h updater frame is not its size.
+Selector uses signed record9F4/9F6 through VM+4B0 and five actual installations;
+line450/452 offsets do not apply. Ghidra had only a label for40D430, so independent
+read-only59-byte/16-instruction review, raw interior scans and all five pointer
+assignments precede its new candidate/boundary/indeterminate-origin rows. No
+inventory refresh or analyzer database mutation is needed.
+
+The D0h descriptor rows are shared with existing laser services. Factory reads
+C4/C8/CC as metadata; the physical17 raw triples do not prove17 logical variants.
+Canonical row counts/data ownership remain open. Actual-CRT poisoned placement
+constructor/guards, selector mappings/identity/extremes/full input preservation,
+and independent polar/signed-zero/control-word examples pass. Native pool,
+recursive execution and original-game runtime remain open. Next finish physical
+request/record/control review and reconstruct the complete recursive package;
+then the full4154D0 dispatcher and genuine-caller ABI frontiers.

@@ -18505,3 +18505,44 @@ linkages = [
   { offset = 1392, type = "DIR32", local = true, target = 0x0040E4F5 },
   { offset = 1396, type = "DIR32", local = true, target = 0x0040E52D },
 ]
+
+[units.construct-session-actor-emission-request]
+artifact_kind = "coff"
+source = "src/SessionActorEmissionRequest.cpp"
+inputs = ["src/SessionActorEmission.hpp"]
+object = "build/match/SessionActorEmissionRequest.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["ConstructSessionActorEmissionRequest"]
+symbol = "??0SessionActorEmissionRequest@@QAE@XZ"
+target_address = 0x00409400
+size = 33
+relocations = [
+  { offset = 12, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+]
+
+[units.session-actor-record-polar]
+artifact_kind = "coff"
+source = "src/SessionActorRecordPolar.cpp"
+inputs = ["src/SessionActorEmission.hpp"]
+object = "build/match/SessionActorRecordPolar.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SessionActorRecordPolarPair::SetPolar"]
+symbol = "?SetPolar@SessionActorRecordPolarPair@@QAEXMM@Z"
+target_address = 0x0040D640
+size = 30
+relocations = []
+
+[units.select-session-actor-record-sprite]
+artifact_kind = "coff"
+source = "src/SessionActorRecordSprite.cpp"
+inputs = ["src/SessionActorEmission.hpp", "src/SessionActorFilesLifetime.hpp", "src/LaserAnimationDescriptors.hpp"]
+object = "build/match/SessionActorRecordSprite.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SelectSessionActorRecordSprite"]
+symbol = "?SelectSessionActorRecordSprite@@YIHPAUAnimationVmExecutionView@@H@Z"
+target_address = 0x0040D430
+size = 59
+relocations = [
+  { offset = 26, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 4 },
+  { offset = 53, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 4 },
+]
