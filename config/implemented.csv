@@ -682,3 +682,11 @@ ExecuteSecondaryActorInstruction
 QueueAsciiText
 FormatAsciiText
 ClassifyRotatedSecondaryContact
+PullNearbySessionRecords
+ComputeActorRingDamage
+CheckActorHookContact
+PublishActorHookScore
+SplitActorHookLasers
+CreateActorHookLines
+ScatterActorHookLasers
+TrackActorHookRecordScale

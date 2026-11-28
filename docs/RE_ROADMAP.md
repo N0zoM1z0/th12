@@ -293,16 +293,20 @@ now cold complete exact; see [emission contracts](SESSION_ACTOR_EMISSION.md).
 All three recursive owners now have complete source, full2060/2064,3320/2932
 and132/136 comparison frontiers, and actual-provider recursive ANM/source checks.
 The dispatcher cold comparison now retains14,120/native17,740,602 candidate
-fields (597 bound; five anonymous constant fields left raw), and full16,953
+fields (597 bound; five anonymous constant fields left raw), and full16,964
 differing/missing positions. It is nonexact and has no actual runtime execution
 claim. Continue its actual table callbacks.4014F0/207 ASCII queue and4015C0/80
 formatter are now cold complete exact, with actual real-CRT source protocols
 passing. The437A80/637 prerequisite now has complete623/native637 source, all seven
 fields and actual-provider geometry/transition examples, with an open codegen
-frontier. Continue the actual callbacks41AA70/41ABA0/41B4D0/41B5F0/41B740/
-41BB40/41BD20/41BF50. The newly inventoried
-41B4D0/280 contact owner has reviewed boundaries/indeterminate origin and no
-source yet. See [complete dispatcher and callback queue](ACTOR_DISPATCHER.md).
+frontier. All eight actual callbacks41AA70/41ABA0/41B4D0/41B5F0/41B740/
+41BB40/41BD20/41BF50 now have complete first source and full native comparisons;
+none is exact. Thin state-member pointers recover the native ECX receiver and
+observed table payload. Query/score and combined contact/damage/graze examples
+pass real providers; the latter cover both locks. Next refine genuine lookup/
+caller ABI, close concrete laser virtual/data dependencies, then execute the
+actual actor constructor/script/controller cycle. See
+[callback contracts](ACTOR_INSTRUCTION_HOOKS.md) and [the dispatcher](ACTOR_DISPATCHER.md).
 Exact codegen, native pool initialization and original/reconstructed runtime
 remain separate. Use current ledger source mappings rather than historical
 missing-provider counts. Preserve native

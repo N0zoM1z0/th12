@@ -61,6 +61,12 @@ def main() -> None:
         'src/AnimationFoggedBillboard.cpp',
         'src/ProjectedAnimationTransform.cpp',
         'src/AnimationBillboardQuad.cpp',
+        'src/SecondaryActorContactHooks.cpp',
+        'src/SecondaryActorInstructionSetup.cpp',
+        'src/SecondaryContact.cpp',
+        'src/SecondaryContactClassification.cpp',
+        'src/SecondaryRotatedContact.cpp',
+        'src/SecondaryGraze.cpp',
         'src/SecondaryDamage.cpp',
         'src/SecondaryDamageHelpers.cpp',
         'src/SecondarySpecialDamage.cpp',
@@ -97,7 +103,7 @@ def main() -> None:
     tail = selected['_SecondaryDamageSettingsTail']
     if (base['section'] != score['section'] or base['section'] != tail['section']
             or score['value'] != base['value'] + 4 or tail['value'] != base['value'] + 8
-            or sections[base['section'] - 1]['size'] < base['value'] + 0x88):
+            or sections[base['section'] - 1]['size'] < base['value'] + 0xb8):
         raise RuntimeError('prepared canonical settings/score data alias layout differs')
     executable = directory / 'secondary-damage.exe'
     executable.unlink(missing_ok=True)
@@ -122,7 +128,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('secondary damage source examples passed (VC9 i386, real CRT)')
+    print('secondary damage and actor contact hook source examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':

@@ -683,3 +683,11 @@ ExecuteSecondaryActorInstruction,0x004154D0,function
 QueueAsciiText,0x004014F0,function
 FormatAsciiText,0x004015C0,function
 ClassifyRotatedSecondaryContact,0x00437A80,function
+PullNearbySessionRecords,0x0041AA70,function
+ComputeActorRingDamage,0x0041ABA0,function
+CheckActorHookContact,0x0041B4D0,function
+PublishActorHookScore,0x0041B5F0,function
+SplitActorHookLasers,0x0041B740,function
+CreateActorHookLines,0x0041BB40,function
+ScatterActorHookLasers,0x0041BD20,function
+TrackActorHookRecordScale,0x0041BF50,function

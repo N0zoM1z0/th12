@@ -61,7 +61,7 @@ Its joint context distinguishes vector4CE8D0 from pair4CE8DC; the two selected
 
 | Owner / topic | Current retained complete result |
 | --- | --- |
-| [State updater 413840](ACTOR_STATE_UPDATE.md) | Source through all 34 direct game providers; 4755/native 4773, all 133 candidate fields assigned versus 141 native; nonexact |
+| [State updater 413840](ACTOR_STATE_UPDATE.md) | Source through all 34 direct game providers; 4727/native 4773, all 132 candidate fields assigned versus 141 native; nonexact |
 | [Actor creator 412990](ACTOR_CONSTRUCTION.md) | Complete source and owned switch/map; 610/native 582, all 14 fields assigned; state executes before master-list publication |
 | [Ending controller 44AF00](SECONDARY_EFFECTS.md) | Complete source; 1752/native 1700, all 85 fields assigned; actual 44A890/8 callback is exact |
 | [Actor globals / geometry](ACTOR_GLOBALS.md) | All four global overrides and three geometry leaves supplied; pointer overrides, distance and velocity angle exact; integer 1216/native 1232, float 1564/native 1364, reference angle 101/native 106 remain frontiers |
@@ -298,7 +298,7 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
 4. Complete first source:4154D0/17740 now covers all163 handled opcodes and
    default through its actual providers. Cold primary14,120/native17,740, complete
    native836 fields versus602 candidate fields (597 uniquely bound; five private
-   pi/two-pi fields left raw), full16,953 differing/missing positions including
+   pi/two-pi fields left raw), full16,964 differing/missing positions including
    3,620 missing bytes. Native ECX/RET,308h frame and143 destinations differ from
    stack/RET4,4B8h and115. Strict ownership rejects; no exact addition. The
    generic decoder's256-index limit is also an explicit frontier; a read-only
@@ -307,7 +307,8 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Its remaining dependency gate includes the actual callback tables: six update
    owners41AA70/41B5F0/41B740/41BB40/41BD20/41BF50, damage41ABA0 and contact41B4D0.
    Contact41B4D0/280 is newly inventoried after full80-instruction, table-entry,
-   boundary/raw-interior and indeterminate-origin review; it still has no source.
+   boundary/raw-interior and indeterminate-origin review; its complete source is
+   now maintained with the other seven callbacks.
    Completed exact prerequisites:4014F0/207 ASCII queue and4015C0/80 formatter,
    cold primary PE/MAP/PDB full zero-difference replay, zero/four exhaustive
    fields and actual formatter/queue context. Explicit byte-loop207/25 is a
@@ -321,11 +322,24 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    examples pass equality, rotations, NaNs, signed/inner-only gates and both
    locks. Unlike the circle, rectangle returns1 only when calling the real
    transition. See [rotated contact](ROTATED_CONTACT.md).
-   **Next:the eight actual state callbacks above, starting with their complete
-   ECX state/return/callee contracts.** Reuse actual emission/ANM/
-   damage/graze/laser families. No fake callback/vtable or null lower service
-   closes the gate. Then revisit private ABI/frontiers
-   in genuine callers and execute the real constructor/script/controller cycle.
+   **Completed first source:all eight actual state callbacks**, split into
+   query/score, contact/damage and laser dependency groups. None is exact.
+   Native ECX/RET is modeled by compiler-checked four-byte state member pointers;
+   actual observed table runs now reference all eight maintained members.
+   Full native results, raw Z/stack-lifetime and data obligations are in
+   [callback contracts](ACTOR_INSTRUCTION_HOOKS.md). Query/score actual CRT/SDK
+   examples pass first-match/final-record/sentinel/NaN/score/format/options paths.
+   State construction126 remains cold exact; updater4727/native4773 has all132
+   candidate fields bound, full4469 differences including46 missing bytes.
+   Combined ring/contact actual damage/graze/ANM examples now pass both locks:
+   31 samples/compression/cap/negative damage, signed multiples of3, double
+   script144 graze publication and the actual inner transition.
+   **Next:preserve the real lookup renderer input and native early-return
+   search in the callback comparison contexts, then concrete laser virtual/data
+   closure for live split/create/scatter.** Reuse
+   actual providers. No fixture callback/vtable or null lower service closes
+   the gate. Revisit private ABI/frontiers in genuine callers and execute the
+   real constructor/script/controller cycle afterwards.
 
 Dispatch facts already established: actual opcodes 256..611 map through 356 bytes
 at 419890 into 143 destinations at 419654; two five-entry difficulty tables are

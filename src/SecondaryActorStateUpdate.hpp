@@ -3,9 +3,9 @@
 #include "SecondaryActorConstruction.hpp"
 
 // These callbacks receive the state in ECX, rather than the enclosing actor.
-typedef int (__thiscall *SecondaryStateUpdateHook)(SecondaryActorConstructionState *);
-typedef int (__thiscall *SecondaryStateDamageHook)(SecondaryActorConstructionState *);
-typedef void (__thiscall *SecondaryStateContactHook)(SecondaryActorConstructionState *);
+typedef SecondaryActorConstructionState::InstructionHook SecondaryStateUpdateHook;
+typedef SecondaryActorConstructionState::InstructionHook SecondaryStateDamageHook;
+typedef SecondaryActorConstructionState::InstructionHook SecondaryStateContactHook;
 
 // Additional roles in construction's opaque animation storage. The last two
 // IDs are not traversed by the fourteen-animation placement loop.

@@ -21,8 +21,9 @@ typedef char SecondaryInstructionFieldLayouts[(
     sizeof(SessionActorEmissionRequest) == sizeof(SecondaryConstructionRecord) &&
     offsetof(SecondaryInstructionSettings, rank) == 0x8c) ? 1 : -1];
 
-// Canonical callback tables at 4AF0FC/4AF118/4AF120. Definitions, complete
-// table bounds and callback implementation ownership remain product work.
+// Observed callback pointer runs at 4AF0FC/4AF118/4AF120. The maintained
+// definitions use actual member bodies; original complete bounds and canonical
+// data placement remain product work.
 extern SecondaryStateUpdateHook g_SecondaryInstructionUpdateHooks[];
 extern SecondaryStateDamageHook g_SecondaryInstructionDamageHooks[];
 extern SecondaryStateContactHook g_SecondaryInstructionContactHooks[];

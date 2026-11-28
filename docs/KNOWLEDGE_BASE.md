@@ -4387,3 +4387,59 @@ or virtual service closes the actual hook. Fresh whole-text/file raw interior
 scans are empty; boundaries/origin remain reviewed/indeterminate. Continue the
 eight state table callbacks after the completed ASCII and rotated-contact
 prerequisites. See [rotated contact](ROTATED_CONTACT.md).
+
+## Complete actor instruction callback source and thin state members
+
+All eight observed table callbacks now have maintained first source, divided
+into query/score, contact/damage and laser dependencies. The native receiver is
+the state in ECX; all return an integer with RET. The updater consumes update/
+damage results and ignores contact's zero. Four-byte member-function pointers
+express the actual interface naturally. Pinned VC9 normal COFF verifies state/
+actor sizes and44-byte table data at relative0/28/36, with real member relocations.
+This is a reconstruction model, not original nominal-type or data-ownership proof.
+The affected state constructor126 remains cold exact; the updater's genuine
+callback context is4727/native4773, all132 candidate fields bound versus141
+native, full4469 differences. No historical header cohort was replayed.
+
+Pull291/291 and ring348/348 are still nonexact: full264/127 differences and
+exhaustive field layout reject both. Contact271/280, score289/325, split977/1018,
+create525/476, scatter498/550 and track371/193 also retain complete PDB-owner
+frontiers. The scatter's anonymous folded pi field stays raw, not masked; all
+other candidate fields bind uniquely. No exact addition follows from these
+source mappings. Native boundary/raw scans retain indeterminate origins and
+reject apparent interior pointer windows that splice instructions/data words.
+
+Pull uses the actual Vec2 SDK export, an ordered128 radius and strength/4800;
+it changes only velocityXY/angle. Track stops at the first active/state1/value50C
+match, writes VM+58/flags8 and returns signed frame>=20 only when absent. Score
+uses the actual raw-score/formatter/queue providers, parent counter wrap15,
+projected XY, font5/scales2/options and a global Ascii reload before restoration.
+Actual-CRT/Wine-SDK leaf examples pass these paths, including NaNs, zero vector,
+sentinel/final record, raw Z and full capacity. Synthetic score values are input
+fixtures, not the canonical table owner.
+
+Ring retains31 actual damage calls, normalized angular steps, wrapped accumulation,
+two compression thresholds and cap80. Contact retains independent circle and
+rotated-near graze checks, including negative signed multiples of3; two grazes
+per call are possible. Split and scatter emit through the actual recursive
+record consumer, invoke real virtual Transition, then reload the global owner
+and follow its live cursor. Create-lines retains publication before Slot04 and
+serial reload after the virtual call. No saved-next substitute, invented null
+check, zero-step clamp, fixture vtable or base default closes the family gate.
+
+The polar helper writes only XY while these native callback frames also read/
+advance a third stack component without an established initializer. No zero Z
+is manufactured. Original vector/local lifetime and observable third-component
+semantics remain open, as do canonical score/table/descriptor data and concrete
+laser overrides. Combined actual ring/contact/graze examples now pass both
+lock modes:31 samples with negative/positive damage, two compression thresholds/
+cap80, signed frame multiples, double script144 graze and actual33-child inner
+transition. Retain independent lookup inputs and native search control flow,
+then concrete line-family closure before full actor-cycle execution. Full contracts,
+recipes and comparison limits are in [the callback topic](ACTOR_INSTRUCTION_HOOKS.md).
+
+The actual table/callback dispatcher context still owns14120/native17740,
+including all115 DWORD destinations and356 map bytes. All602 candidate fields
+are decoded;597 bind uniquely, five pi fields remain raw, and full16964
+differing/missing positions include3620 missing bytes. Earlier16953 was the
+pre-table context. This selected cold replay adds no exact/runtime credit.

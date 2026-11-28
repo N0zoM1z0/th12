@@ -166,7 +166,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
         }
     }
     if(UpdateSecondaryScripts(self->owner,*self->frame.scale)) return -1;
-    if(self->hook1768 && reinterpret_cast<SecondaryStateUpdateHook>(self->hook1768)(self)) return -1;
+    if(self->hook1768 && (self->*self->hook1768)()) return -1;
     if((self->flags&0x400000) && !(self->flags&0x20))
     {
         if((Distortion()->flags&1) && Distortion()->frame>=103 && Distortion()->frame<=112 &&
@@ -188,7 +188,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     self->flags&=~0x100000u;
     if(!(self->flags&0x21))
     {
-        int damage=self->hook176c ? reinterpret_cast<SecondaryStateDamageHook>(self->hook176c)(self) :
+        int damage=self->hook176c ? (self->*self->hook176c)() :
             ComputeSecondaryDamage(&self->world.position,reinterpret_cast<CameraVector *>(&self->extentX));
         if(Contact()->state==2 || Contact()->state==0) damage/=5;
         if(static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->animations) damage=0;
@@ -215,7 +215,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     if(name) SelectScript(self,name);
     if(!(self->flags&0x22) && self->timer16a4.current<=0 && !(self->flags&0x2000000))
     {
-        if(self->hook1770) reinterpret_cast<SecondaryStateContactHook>(self->hook1770)(self);
+        if(self->hook1770) (self->*self->hook1770)();
         else
         {
             float radius=static_cast<float>(self->extentZ*0.5);

@@ -101,3 +101,17 @@ cannot supply the remaining full4154D0 dispatcher. The original582-byte creator'
 20-byte switch table and58-byte index map are included in its complete comparison.
 Continue with the [actual dispatcher dependencies](ACTOR_INSTRUCTIONS.md).
 Completed comparison families and receipts were removed under the artifact policy.
+
+
+## Actual state-member callback context
+
+The eight actual callbacks now have complete source and thin four-byte member
+pointers; updater invokes each on the real state, consuming update/damage and
+ignoring the contact result. See [callback contracts](ACTOR_INSTRUCTION_HOOKS.md).
+The affected selected cold context includes the real tables and all three
+callback source groups. Complete primary PE/MAP/PDB is4727/native4773, all132
+candidate fields uniquely bound versus141 native, full4469 differing/missing
+positions including46 missing bytes. This supersedes the earlier4755/4773
+context; it does not add exact credit or execute the full actor cycle.
+The state constructor4123C0/126 independently remains full cold exact after
+the field-type refinement. No historical header cohort was replayed.

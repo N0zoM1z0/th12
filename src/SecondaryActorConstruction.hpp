@@ -72,6 +72,7 @@ struct SecondaryConstructionSlot
 // member declarations and behavior outside construction remain open.
 struct SecondaryActorConstructionState
 {
+    typedef int (SecondaryActorConstructionState::*InstructionHook)();
     SecondaryActorConstructionState();
     // Native 4154D0 owner; full source exists with an open exact/runtime gate.
     int ExecuteInstruction();
@@ -81,6 +82,14 @@ struct SecondaryActorConstructionState
     float *FloatDestination(int index);
     int ResolveIntArgument(int index,int value);
     float ResolveFloatArgument(int index,float value);
+    int PullNearbyRecords();
+    int ComputeRingDamage();
+    int CheckHookContact();
+    int PublishHookScore();
+    int SplitLaserRecords();
+    int CreateLinesFromRecords();
+    int ScatterLaserRecords();
+    int TrackRecordScale();
     SecondaryConstructionMotion snapshot, world, local, offset;
     float extentX, extentY, extentZ, unknown0dc;
     unsigned int animationIds[16];
@@ -112,7 +121,7 @@ struct SecondaryActorConstructionState
     float meshLimit, meshProgress;
     unsigned int meshColor;
     float meshPhaseX, meshPhaseY;
-    void *hook1768, *hook176c, *hook1770;
+    InstructionHook hook1768, hook176c, hook1770;
 };
 
 struct SecondaryActorConstructionView : SecondaryManager
@@ -135,6 +144,7 @@ typedef char ConstructionMotionSize[(sizeof(SecondaryConstructionMotion) == 0x34
 typedef char ConstructionRecordSize[(sizeof(SecondaryConstructionRecord) == 0x214) ? 1 : -1];
 typedef char ConstructionEffectSize[(sizeof(SecondaryConstructionEffect) == 0x58) ? 1 : -1];
 typedef char ConstructionStateSize[(sizeof(SecondaryActorConstructionState) == 0x1774) ? 1 : -1];
+typedef char ConstructionHookSize[(sizeof(SecondaryActorConstructionState::InstructionHook) == 4) ? 1 : -1];
 typedef char ConstructionActorSize[(sizeof(SecondaryActorConstructionView) == 0x27b8) ? 1 : -1];
 typedef char ConstructionStateOffset[(offsetof(SecondaryActorConstructionView, state) == 0x1040) ? 1 : -1];
 typedef char ConstructionFrameOffset[(offsetof(SecondaryActorConstructionState, frame) == 0x26c) ? 1 : -1];

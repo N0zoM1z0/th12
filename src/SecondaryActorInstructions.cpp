@@ -1003,10 +1003,10 @@ CreateActor:
         break;
     case 527: SeekStageScriptMarker(ReadIntArgument(0)); break;
     case 528: SetSecondaryHostFlag03C(ReadSecondaryIntArgument(owner->current, 0)); break;
-    case 529: hook1768 = reinterpret_cast<void *>(g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)]); break;
-    case 530: hook176c = reinterpret_cast<void *>(g_SecondaryInstructionDamageHooks[ReadIntArgument(0)]); break;
-    case 531: hook1770 = reinterpret_cast<void *>(g_SecondaryInstructionContactHooks[ReadIntArgument(0)]); break;
-    case 534: g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)](this); break;
+    case 529: hook1768 = g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)]; break;
+    case 530: hook176c = g_SecondaryInstructionDamageHooks[ReadIntArgument(0)]; break;
+    case 531: hook1770 = g_SecondaryInstructionContactHooks[ReadIntArgument(0)]; break;
+    case 534: (this->*g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)])(); break;
     case 535:
     {
         int amount = ReadSecondaryIntArgument(owner->current, 0);

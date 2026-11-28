@@ -70,8 +70,9 @@ fields across the two functions. This corrects a symbol conflation in isolated
 contexts and does not assert original nominal types or data initializer ownership.
 
 The three callback tables4AF0FC/4AF118/4AF120 are declared with the established
-state callback roles. Their full bounds, definitions and actual callback bodies
-remain explicit data/runtime obligations. Likewise settings+248 is the native
+state callback roles. The eight bodies and observed pointer-run definitions
+now have maintained source; full original table bounds, canonical data placement
+and concrete runtime closure remain explicit obligations. Likewise settings+248 is the native
 projection world matrix, while the selected camera0 supplies view/projection/
 viewport from the actual runtime owner. Physical field views do not manufacture
 new global storage or establish original C++ class declarations.
@@ -99,15 +100,16 @@ and the following string pointers do not prove declared C++ array capacities.
 
 | Role | Observed selectors and entries | Current source status |
 | --- | --- | --- |
-|update4AF0FC|1:41AA70/291,2:41B5F0/325,3:41B740/1018,4:41BB40/476,5:41BD20/550,6:41BF50/193|Six reviewed owners without maintained bodies |
-|damage4AF118|1:41ABA0/348|Reviewed owner without a maintained body; real damage provider already supplied |
-|contact4AF120|1:41B4D0/280|Newly inventoried reviewed entry; maintained body still missing |
+|update4AF0FC|1:41AA70/291,2:41B5F0/325,3:41B740/1018,4:41BB40/476,5:41BD20/550,6:41BF50/193|Six complete first source members; nonexact |
+|damage4AF118|1:41ABA0/348|Complete first source member through actual damage providers; nonexact |
+|contact4AF120|1:41B4D0/280|Complete first source member through actual geometry/graze providers; nonexact |
 
 41B4D0 was an untracked code label. Read-only explicit-span review and independent
 Capstone traversal cover all80 instructions/280 bytes, every branch start andRET.
 The sole raw literal entry is4AF124; mapped/raw interior scans are empty and both
 neighbors haveCC padding. It is now admitted as an indeterminate-origin candidate,
-with no source or exact credit. Inventory completeness remains provisional.
+and now has complete source with an open codegen frontier. Inventory completeness
+remains provisional; no exact credit follows from source presence.
 
 Each table's index0 is null. Opcode534 calls the selected update entry directly
 without a null check, while529/530/531 install the selected entries for the real
@@ -119,9 +121,9 @@ Direct native review of this bounded callback set exposes the missing637-byte
 formatter in turn calls the missing207-byte4014F0 queue owner: actual320 slots
 of138h bytes begin at Ascii+97C, followed by count+18F7C. Queue4014F0 and formatter4015C0 are now [cold complete exact](ASCII_TEXT_QUEUE.md),
 with actual-provider real-CRT source protocols. Contact437A80 now also has [complete source/full623/637 comparison](ROTATED_CONTACT.md)
-and passing actual-provider geometry/transition examples. Complete the eight callbacks
-through the already maintained damage, graze, ANM lookup, record emitter and
-laser family owners. 41B740 and41BD20 consume the now-supplied recursive emitter;
+and passing actual-provider geometry/transition examples. All eight callbacks
+now have complete first source through the maintained damage, graze, ANM lookup,
+record emitter and laser family owners; see [their complete contracts](ACTOR_INSTRUCTION_HOOKS.md). 41B740 and41BD20 consume the now-supplied recursive emitter;
 41BB40 constructs the genuine line class and calls its actual virtual initializer.
 The math tails/import identities require their own legitimate library bindings.
 No fixture callback or default base implementation closes this continuation.
@@ -196,5 +198,25 @@ The existing ANM actual-provider driver passes the pair/vector identity correcti
 and emission recursion in both lock modes. It does not link or execute this new
 dispatcher. The ASCII4014F0/4015C0 package is now complete exact. The437A80
 prerequisite also has complete source and a retained full codegen frontier.
-Next supply the eight table callbacks and actual concrete actor execution.
-Keep that gate open.
+The eight table callbacks now have complete first source and full comparisons.
+Their combined actual contact/damage/graze examples now pass both locks.
+Continue genuine lookup/caller ABI refinement and concrete laser virtual/data
+closure, then actual constructor/script/controller execution. The
+whole dispatcher/runtime and exact gates remain open.
+
+
+## Actual thin-member tables and callback integration
+
+The real table definitions and all eight callback members now participate in
+the selected dispatcher context; [callback contracts](ACTOR_INSTRUCTION_HOOKS.md)
+retain their complete comparisons and open runtime/data gates. The four native
+table-address fields now name the compiler-checked member-pointer array symbols.
+The fresh complete primary owner remains14120/native17740: entry-through-RET
+13301,3 alignment bytes,115 relocated DWORD targets and356 map bytes. All602
+fields are accounted for;597 bind uniquely and five anonymous pi fields remain
+raw. Full16964 differing/missing positions, including3620 absent bytes,
+supersede the earlier16953 context. Counts include every owned table/map byte
+and do not use the generic decoder's256-index limit as a prefix comparison.
+Strict ownership intentionally rejects; no exact or whole-runtime credit.
+The updater separately retains4727/native4773, all132 fields bound, and the
+state constructor126 remains cold complete exact. No historical cohort replay.

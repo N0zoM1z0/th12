@@ -1,4 +1,7 @@
 #include "SecondaryDamage.hpp"
+#include "SecondaryActorInstructionHooks.hpp"
+#include "SecondaryGraze.hpp"
+#include "SessionActorFilesLifetime.hpp"
 #include "SecondaryShotBurst.hpp"
 #include "SecondarySpecialDamageDispatch.hpp"
 #include "AnimationVmExecutionState.hpp"
@@ -19,7 +22,10 @@ RenderBatchView *g_RenderBatch;
 AsciiSceneView *g_AsciiScene;
 SecondaryHostFilesView *g_SecondaryActorFiles;
 SecondaryActorReferencesView *g_SecondaryActorReferences;
-void *g_SessionOwner43c4;
+void *g_SessionOwner43c4,*g_SessionOwner43e4;
+SecondaryDialogueSessionView *g_SecondaryDialogueSession;
+StageDistortionGateView *g_StageDistortionGate;
+ActorInstructionPair g_ActorInstructionExternalPair={0,0};
 SoundManagerQueueView g_SoundManagerQueue;
 SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
 RandomStateView g_PrimaryRandomState={0x1234,0,0},g_TextRandomState={0x5678,0,0};
@@ -32,7 +38,7 @@ RenderVertex g_AnimationQuad[4];
 #pragma data_seg(".dmgs")
 extern "C" int SecondaryDamageSettingsStart=0;
 int g_SecondaryActorScore=0;
-extern "C" unsigned char SecondaryDamageSettingsTail[0x80]={0};
+extern "C" unsigned char SecondaryDamageSettingsTail[0xb0]={0};
 #pragma data_seg()
 #pragma comment(linker,"/alternatename:?g_SessionSettings@@3USessionSettingsPrefixView@@A=_SecondaryDamageSettingsStart")
 
@@ -224,6 +230,76 @@ void Special()
     assert(ComputeSecondaryDamage(&target,&extent)==0);
     target.y=448;assert(ComputeSecondaryDamage(&target,&extent)==16);
 }
+
+void ActorRingHook()
+{
+    SecondaryActorConstructionState *state=static_cast<SecondaryActorConstructionState *>(calloc(1,sizeof(*state)));
+    assert(state);
+    const int amounts[]={0,1,2,4,8,20,100,-1};
+    const int expected[]={0,30,49,57,72,80,80,-31};
+    for(unsigned int i=0;i<sizeof(amounts)/sizeof(amounts[0]);++i)
+    {
+        Reset();state->world.position=target;state->counter.value=2;state->counter.unknown004=4;
+        state->animationIds[0]=CreateSceneAnimationVmId(&file,0,7,NULL,0).value;
+        SceneAnimationVmView *vm=registry->first->vm;vm->rotation.z=0.5f;
+        vm->scaleX=19;vm->scaleY=20;
+        SecondaryDamageAreaView &area=Area(3,amounts[i]);area.radius=1000;
+        assert(state->ComputeRingDamage()==expected[i]);
+        assert(area.accumulated==31*amounts[i] && vm->flags.value&4);
+        assert(vm->rotation.x==static_cast<float>((2*5.890486240386963)/4+0.39269909262657166));
+        assert(vm->scaleX==19 && vm->scaleY==20 && registry->nextId==1);
+    }
+    free(state);
+}
+void ActorContactHook()
+{
+    SecondaryActorConstructionState *state=static_cast<SecondaryActorConstructionState *>(calloc(1,sizeof(*state)));
+    SecondaryHostFilesView *files=static_cast<SecondaryHostFilesView *>(calloc(1,sizeof(*files)));
+    SecondaryContactConfigView config={0,3};SecondaryContactDistortionView gate={0};
+    assert(state && files);g_SecondaryActorFiles=files;
+    files->file=reinterpret_cast<AnimationFileView *>(&file);
+    g_StageDistortionGate=reinterpret_cast<StageDistortionGateView *>(&gate);
+    const int frames[]={0,3,-3,1,-1};
+    for(unsigned int i=0;i<sizeof(frames)/sizeof(frames[0]);++i)
+    {
+        Reset();SecondaryContactOwnerView &contact=*reinterpret_cast<SecondaryContactOwnerView *>(owner);
+        memset(&contact,0,sizeof(contact));contact.file=&file;contact.config=&config;
+        contact.state=1;contact.graceTime.current=1;
+        contact.position.x=0;contact.position.y=94;contact.position.z=12;
+        *reinterpret_cast<float *>(buffer+0x9e4)=3;*reinterpret_cast<float *>(buffer+0x9e8)=3;
+        state->world.position.x=0;state->world.position.y=50;state->world.position.z=99;
+        state->frame.current=frames[i];state->flags=0x200;
+        *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(state)+0x24c)=8;
+        *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(state)+0x250)=32;
+        state->animationIds[0]=CreateSceneAnimationVmId(&file,0,7,NULL,0).value;
+        SceneAnimationVmView *vm=registry->first->vm;vm->rotation.z=0;
+        SecondaryGrazeSettingsView &graze=*reinterpret_cast<SecondaryGrazeSettingsView *>(&g_SessionSettings);
+        graze.value=0;graze.count=0;graze.limit=1000;
+        assert(state->CheckHookContact()==0);
+        const int count=frames[i]%3==0?2:0;
+        assert(graze.count==count && graze.value==count*100);
+        assert(file.unknown130==1u+count && registry->nextId==1u+count && contact.state==1);
+        if(count)
+        {
+            assert(registry->firstTail->vm->scriptId==144 && registry->firstTail->vm->layer==23);
+            assert(registry->firstTail->vm->offset.x==224 && registry->firstTail->vm->offset.y==110);
+            assert(registry->firstTail->vm->offset.z==12 && g_SoundManagerQueue.effects.counts[0]==2);
+        }
+    }
+    // Real inner circle transition precedes the rectangle; its state4 suppresses
+    // another transition. The original third stack component is not asserted.
+    Reset();SecondaryContactOwnerView &contact=*reinterpret_cast<SecondaryContactOwnerView *>(owner);
+    memset(&contact,0,sizeof(contact));contact.file=&file;contact.config=&config;
+    contact.state=1;contact.position.x=24;contact.position.y=50;contact.position.z=12;
+    *reinterpret_cast<float *>(buffer+0x9e4)=3;*reinterpret_cast<float *>(buffer+0x9e8)=3;
+    state->flags=0;state->animationIds[0]=CreateSceneAnimationVmId(&file,0,7,NULL,0).value;
+    registry->first->vm->rotation.z=0;
+    assert(state->CheckHookContact()==0 && contact.state==4 && contact.graceTime.current==6);
+    assert(file.unknown130==34 && registry->nextId==34 && registry->executedScripts==35);
+    assert(!g_MainRuntime.criticalDepth[9] && !g_MainRuntime.criticalDepth[10]);
+    g_StageDistortionGate=0;g_SecondaryActorFiles=0;free(files);free(state);
+}
+
 }
 int main()
 {
@@ -245,7 +321,7 @@ int main()
         assert(ComputeSecondaryDamage(NULL,NULL)==0 && !memcmp(before,buffer,ownerBytes));
         g_SessionOwner43c4=session;
         Ordinary(0,0,5,5);Ordinary(3,0,5,5);Ordinary(3,1,5,6);Ordinary(3,1,-5,-6);
-        Sustained();Burst(true);Burst(false);AreaGeometry();AreaGatesAndScore();Special();
+        Sustained();Burst(true);Burst(false);AreaGeometry();AreaGatesAndScore();Special();ActorRingHook();ActorContactHook();
         assert(!g_MainRuntime.criticalDepth[9] && !g_MainRuntime.criticalDepth[10]);
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[10]);
