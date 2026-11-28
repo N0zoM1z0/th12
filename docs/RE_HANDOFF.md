@@ -104,11 +104,18 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    Completed source: boundary predicate 40D560/93 ->single-record transition
    40C8B0/494 ->session-record sweep 40D230/96. Predicate 93 is full normal-COFF
    exact; callers 291/native494 and 95/native96 remain explicit frontiers.
-   Next supply retained constructor 41F900/732, then replacement 41FBE0/180. Reuse
-   existing 9F8h/2001-record storage and maintained 41CD90 destructor. 414C60 is
-   supplied and marks actors without deleting them. Trace the constructor's real
-   session-object+14 providers 42A800/42BD90/42E3E0 before mixed-list execution;
-   actual vtables and caller obligations are retained in the UI/cleanup topic.
+   Completed source: retained constructor 41F900/732 and replacement 41FBE0/180,
+   reusing maintained 41CD90 destruction and real lower providers. Complete
+   cold 663/native732 and 162/native180 comparisons remain nonexact; all 24/eight
+   fields, EH/cookie and missing bytes were reviewed. See
+   [retained construction](SESSION_RETAINED_ANIMATION.md).
+   Next supply actual session-object+14 providers 42A800/604,42BD90/741,42E3E0/460.
+   Existing item/ANM callees are supplied, and their paired 42E880/30 leaf is now
+   exact. Object+0C is transition state (all three write 1), not a class selector.
+   Keep 42A800's full 604 bytes, including three alignment bytes. Its purported
+   float argument is reused integer stack+8 scratch; follow the documented
+   native stack lifetimes. 428670/428750 call slot+14;4286F0 uses slot+1C.
+   Mixed-list execution remains open; empty/state 1 fixtures do not close it.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
 4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers
@@ -145,7 +152,10 @@ script 0/layer 23 publication and master cleanup through actual factory/interpre
 timer providers. Source fixtures from the incorrect draft are not native evidence.
 The same driver now also passes the session-record rectangle/transition/sweep
 examples through actual providers, including callback ordering and active final
-slot exclusion. Earlier animation-factory and
+slot exclusion. The retained constructor/replacement driver additionally passes
+all four scripts, timer/field defaults, old release, publication/index/settings
+order and real cleanup dependencies, in both lock branches. Mixed-list and full
+actor-cycle execution remain open. Earlier animation-factory and
 argument fixture findings remain in the topic documents; no whole-game runtime
 claim follows from these bounded tests.
 

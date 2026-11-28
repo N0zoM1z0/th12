@@ -614,3 +614,6 @@ RequestSecondaryMasterActorCleanup,0x00414C60,function
 BeginSessionActorRecordCleanup,0x0040C8B0,function
 SweepSessionActorRecords,0x0040D230,function
 IsSessionActorPositionOutside,0x0040D560,function
+ConstructSessionRetainedAnimation,0x0041F900,function
+SelectSessionRetainedAnimation,0x0041FBE0,function
+SessionObjectPolarPair::SetPolar,0x0042E880,function

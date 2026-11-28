@@ -424,8 +424,11 @@ The actual general factory takes layer in EAX, position in ECX and script on the
 stack: 421740 creates **script 0/layer 23**, correcting the earlier register label.
 The retained constructor 41F900 therefore creates scripts 0..3 at layer 23.
 The cleanup chain 40D560 ->40C8B0 ->40D230 now has complete source, with 93-byte
-predicate exact and 291/native494,95/native96 caller frontiers. Continue 41F900
-->41FBE0 while preserving its concrete session-object slot+14 obligations. The master cleanup
+predicate exact and 291/native494,95/native96 caller frontiers. The complete
+41F900/41FBE0 construction/replacement source is now supplied; see
+[retained animation construction](SESSION_RETAINED_ANIMATION.md). Its full
+663/native732 and 162/native180 comparisons remain nonexact, and the actual
+session-object slot+14 gate remains open. The master cleanup
 prerequisite 414C60 now has source, while its factory-inline codegen remains open.
 
 ## Remaining dependency order

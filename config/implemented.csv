@@ -613,3 +613,6 @@ RequestSecondaryMasterActorCleanup
 BeginSessionActorRecordCleanup
 SweepSessionActorRecords
 IsSessionActorPositionOutside
+ConstructSessionRetainedAnimation
+SelectSessionRetainedAnimation
+SessionObjectPolarPair::SetPolar

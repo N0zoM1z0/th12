@@ -186,19 +186,28 @@ scripts/repo-python scripts/compare-coff-function.py --unit session-actor-positi
 scripts/repo-python scripts/test-animation-vm-execution.py
 ```
 
+## Retained construction checkpoint
+
+The complete 41F900/732 and 41FBE0/180 owners now have source in
+`SessionRetainedAnimationConstruction.cpp`; see
+[construction and replacement](SESSION_RETAINED_ANIMATION.md). Initial complete
+comparisons retain 663/native732 and 162/native180 frontiers, with all 24/eight
+fields assigned. Actual ANM/CRT execution covers construction, replacement,
+release/publication order, settings and transitive cleanup through real providers.
+No constructor prefix or settings-inlining diagnostic grants exact credit.
+
+The observed object+0C word is transition state, not a class selector. All three
+actual slot+14 bodies store 1 there on transition, and the constructor skips that
+state. Its prepared state 1/empty-list examples do not exercise those unsupplied
+virtual game bodies. The paired polar dependency 42E880/30 is now complete exact.
+
 ## Next prerequisites
 
-The direct cleanup chain 40D560 ->40C8B0 ->40D230 and 414C60 now has source.
-Continue with the complete 41F900/732 retained-animation constructor, then
-41FBE0/180 replacement. Reuse the existing 41CD90 destructor. Native 41F900
-constructs four scripts 0..3/layer 23 VMs from runtime+588's actual file, retaining
-renderer snapshots for its lookup pairs and the unchecked lookup-tail writes.
-Do not restore the stale script/layer interpretation or add null fallbacks.
-
-Its session-object loop also calls actual virtual slot+14 when object+0C!=1,
-saving next+8 first and passing two zero words. Concrete factory constructors
-428520,428560,4285B0 install vtables 4A0654,4A0704,4A06AC; their+14 targets are
-42A800/604,42BD90/741,42E3E0/460 respectively. These virtual providers are still
-unsupplied and need actual type/caller review before a mixed-list execution gate
-can close. Empty-list examples cannot establish that branch. Never substitute
-base defaults, aborting owned callbacks or manual publication to close it.
+Supply the real virtual transitions 42A800/604,42BD90/741,42E3E0/460 with their
+actual receiver, stack inputs, loops, return and publication behavior. Their
+existing item/ANM providers are supplied; 42E880 is now exact. Preserve all 604
+bytes of 42A800, including its three alignment bytes, instead of Ghidra's 601
+instruction bytes. Mixed-list execution stays open until actual providers and
+creation/publication contexts are present; do not substitute base defaults or
+prepared empty-list results for that gate. Continue the same dispatcher callee
+register afterward, before supplying the complete 4154D0 owner.

@@ -75,6 +75,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Actor instruction contracts and remaining dependency order](ACTOR_INSTRUCTIONS.md)
 - [Actor instruction direct-callee register](ACTOR_INSTRUCTION_CALLEES.md)
 - [Actor instruction UI and cleanup dependencies](ACTOR_INSTRUCTION_UI.md)
+- [Retained animation construction and replacement](SESSION_RETAINED_ANIMATION.md)
 - [Actor cross-system dependencies and damage integration](ACTOR_CROSS_SYSTEM.md)
 - [Actor distortion and animation-ID lower services](ACTOR_SERVICES.md)
 - [Actor life/time thresholds and script selection](ACTOR_THRESHOLDS.md)

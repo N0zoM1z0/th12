@@ -14,6 +14,10 @@
 #include "SessionActorRecordCleanup.hpp"
 #include "SessionActorFilesLifetime.hpp"
 #include "StageSceneObjects.hpp"
+#include "SessionRetainedAnimationConstruction.hpp"
+#include "StageSceneMeshConstruction.hpp"
+#include "SessionLowerCleanup.hpp"
+#include "SecondaryActorInstructionSetup.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <math.h>
@@ -29,6 +33,8 @@ CameraVector g_AnimationExternalVector = {1.0f, 2.0f, 3.0f};
 float g_AnimationTimeScale = 1.0f;
 RenderVertex g_AnimationQuad[4];
 void *g_SessionOwner43e4, *g_SessionOwner4524;
+void *g_SessionOwner44f4;
+SessionSettingsPrefixView g_SessionSettings;
 unsigned int g_StageResourceFlags;
 ActorInstructionPositionCache g_ActorInstructionPositionCache;
 SecondaryMasterView *g_SecondaryMaster;
@@ -618,6 +624,123 @@ void SessionRecordCleanup()
     free(host); free(g_RenderBatch); g_RenderBatch = NULL;
     g_SecondaryActorFiles = NULL; g_StageDistortionGate = NULL;
 }
+
+unsigned int retainedOldIds[4];
+int retainedObservations, retainedOldSetting;
+void __fastcall ObserveRetainedConstruction(AnimationEventVmView *, int event)
+{
+    assert(event == 1);
+    SessionRetainedHostPrefixView *host = static_cast<SessionRetainedHostPrefixView *>(g_SessionOwner43e4);
+    assert(!host->animations); // Publication follows the entire constructor.
+    assert(reinterpret_cast<ActorInstructionSettingsView *>(&g_SessionSettings)->value == retainedOldSetting);
+    for (int i = 0; i < 4; ++i)
+        if (retainedOldIds[i])
+        {
+            AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(retainedOldIds[i]));
+            assert(vm && (reinterpret_cast<SceneAnimationVmView *>(vm)->flags.value & 0x10000000));
+        }
+    ++retainedObservations;
+}
+void RetainedAnimationConstruction()
+{
+    struct TransitionedObject : SessionOwnedNodeView { int state; } transitioned;
+    memset(&transitioned, 0, sizeof(transitioned)); transitioned.state = 1;
+    SessionListOwner44f4PrefixView objects = {0};
+    g_SessionOwner44f4 = &objects;
+    SessionActorFilesStorageView *records = static_cast<SessionActorFilesStorageView *>(
+        calloc(1, sizeof(SessionActorFilesStorageView)));
+    SessionRetainedHostPrefixView *host = static_cast<SessionRetainedHostPrefixView *>(
+        calloc(1, sizeof(SessionRetainedHostPrefixView)));
+    SecondaryMasterView *master = static_cast<SecondaryMasterView *>(calloc(1, sizeof(SecondaryMasterView)));
+    SecondaryActorConstructionView *actor = static_cast<SecondaryActorConstructionView *>(
+        calloc(1, sizeof(SecondaryActorConstructionView)));
+    assert(records && host && master && actor);
+    g_SecondaryActorFiles = reinterpret_cast<SecondaryHostFilesView *>(records);
+    g_SessionOwner43e4 = host; g_SecondaryMaster = master;
+    unsigned int gate[0x80 / 4] = {0};
+    g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(gate);
+    SecondaryMasterActorNodeView actorNode = {reinterpret_cast<SecondaryActorDeleteView *>(actor), NULL};
+    master->first = master->last = &actorNode; master->count = 1;
+    master->time.flags = 1; master->time.scale = &g_AnimationTimeScale;
+    reinterpret_cast<SecondaryActorEndingSettings *>(actor->state.unknown1678)->script = -1;
+    unsigned char data[64] = {0};
+    SessionRetainedAnimationEntry *entries = reinterpret_cast<SessionRetainedAnimationEntry *>(data);
+    entries[0].offset = 32; entries[1].offset = 48; host->data = data;
+    Program programs[4]; unsigned char *scripts[4];
+    for (int i = 0; i < 4; ++i)
+    {
+        Command &write = programs[i].Add(6, 0, 1);
+        write.args[0].integer = 10000; write.args[1].integer = 100 + i; programs[i].Add(2);
+        scripts[i] = reinterpret_cast<unsigned char *>(programs[i].commands);
+    }
+    SceneAnimationFileView file;
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    for (int locked = 0; locked < 2; ++locked)
+    {
+        g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+        assert(g_RenderBatch);
+        memset(&file, 0, sizeof(file)); file.scripts = scripts;
+        StageMeshRuntime().animationFile = &file;
+        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+        ActorInstructionSettingsView &settings =
+            *reinterpret_cast<ActorInstructionSettingsView *>(&g_SessionSettings);
+        settings.value = 88; settings.unknown07c = 0x11223344;
+        memset(retainedOldIds, 0, sizeof(retainedOldIds)); retainedObservations = 0;
+        int beforeTime = master->time.current;
+        g_MainRuntime.flags = locked ? 0x8000 : 0;
+        for (int selection = 0; selection < 3; ++selection)
+        {
+            const int index = selection == 2 ? 1 : 0;
+            settings.progress = 7; retainedOldSetting = settings.value;
+            SessionActorFileRecordView &record = records->records[0];
+            memset(&record, 0, sizeof(record)); record.state532 = 1;
+            RecordPosition(record).x = 300; RecordEndingScript(record) = -1;
+            record.vm.callback = ObserveRetainedConstruction;
+            objects.first = selection == 2 ? &transitioned : NULL;
+            SelectSessionRetainedAnimation(index);
+            SessionRetainedAnimationStorageView *current =
+                reinterpret_cast<SessionRetainedAnimationStorageView *>(host->animations);
+            assert(current && current->index == index && current->entry == data + (index ? 48 : 32));
+            assert(retainedObservations == selection + 1 && record.state532 == 3);
+            assert(settings.value == index + 1 && settings.progress == (selection == 1 ? 7u : 0u));
+            assert(settings.unknown07c == 0x11223344 && !g_MainRuntime.criticalDepth[9]);
+            SceneVmTimer *timers[] = {&current->firstTime, &current->secondTime, &current->thirdTime};
+            for (int j = 0; j < 3; ++j)
+                assert(timers[j]->previous == -1 && timers[j]->current == 0 && timers[j]->fraction == 0 &&
+                    timers[j]->flags == 1 && timers[j]->scale == &g_AnimationTimeScale);
+            assert(current->animationIds[0] == 0 && current->animationIds[1] == 0 &&
+                current->animationIds[2] == 0 && current->animationIds[7] == 0);
+            for (int j = 0; j < 4; ++j)
+            {
+                unsigned int id = current->animationIds[j + 3]; assert(id);
+                SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(
+                    FindAnimationVmById(g_RenderBatch, AnimationVmId(id)));
+                assert(vm && vm->scriptId == j && vm->layer == 23);
+                assert(reinterpret_cast<Vm *>(vm)->integers[0] == 100 + j);
+                assert(!vm->offset.x && !vm->offset.y && !vm->offset.z);
+                unsigned char *bytes = reinterpret_cast<unsigned char *>(vm);
+                assert(bytes[0x49c] == 16 && bytes[0x49d] == 16);
+                retainedOldIds[j] = id;
+            }
+            for (int j = 0; j < 3; ++j)
+                assert(current->vectors[j].x == 8 && !current->vectors[j].y && !current->vectors[j].z);
+            assert(!current->value08c && !current->unknown090 && !current->unknown060);
+            assert(!current->unknown094 && !current->unknown098 && !current->unknown09c);
+            assert(current->colors[0] == 0xf8f08f && current->colors[1] == 0x8088ff && current->colors[2] == 0xd8d8d8);
+            assert(master->first == &actorNode && master->count == 1 && actor->state.flags == 0x1000000);
+            assert(master->time.current == beforeTime + selection + 1);
+            assert(file.unknown130 == static_cast<unsigned int>((selection + 1) * 4));
+            assert(registry->executedScripts == file.unknown130 && !registry->second);
+        }
+        DestroySessionRetentionAnimations(host->animations); operator delete(host->animations); host->animations = NULL;
+        free(g_RenderBatch); g_RenderBatch = NULL;
+    }
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]); g_MainRuntime.flags = 0;
+    StageMeshRuntime().animationFile = NULL;
+    free(actor); free(master); free(host); free(records);
+    g_SecondaryMaster = NULL; g_SessionOwner43e4 = g_SessionOwner44f4 = NULL;
+    g_SecondaryActorFiles = NULL; g_StageDistortionGate = NULL;
+}
 }
 int main()
 {
@@ -627,5 +750,6 @@ int main()
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();
     SessionRecordCleanup();
+    RetainedAnimationConstruction();
     return 0;
 }

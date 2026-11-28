@@ -10,6 +10,37 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Retained animation construction and actual virtual state
+
+Both 41F900/732 and 41FBE0/180 now have complete natural source, reusing actual
+ANM, lookup, record/master cleanup, destruction and settings owners. Complete
+cold initial 663/native732 and 162/native180 primary PE/MAP/PDB owners have all
+24/eight canonical fields; full 715/46 differing or missing positions include
+69/18 missing bytes. They are not exact. A settings-TU /Ob2 caller context gave
+182 bytes; changing to the earlier boolean-change spelling gave 192. Neither
+hypothesis is adopted. See [retained construction](SESSION_RETAINED_ANIMATION.md).
+
+Four creations are scripts 0..3 at layer 23 from runtime+588, not script 23.
+Renderer snapshots are per pair; two real lookups per ID write+49C/+49D=16,
+without a missing-ID fallback. Host publication and index/settings assignment
+follow the complete constructor. Relative table offsets are loaded as part of
+the new-expression arguments, after allocation. Actual ANM/CRT examples cover
+both locks, field defaults, old-ID release, publication timing, settings
+preservation/reset, real transitive cleanup, and only empty/already-transitioned
+object lists. They do not close the actual slot+14 or complete actor cycle.
+
+The+0C word is **transition state**, not the constructor's class-family selector:
+42A800 and 42E3E0 store 1 at their tails, and 42BD90 does so at 42BE61. The constructor
+skips state 1. Concrete vtables still lead to the real 604/741/460-byte providers.
+Their item/ANM callees already have source; the paired 42E880/30 polar leaf is now
+cold normal-COFF exact, zero relocations, after complete caller/boundary/origin
+review. Preserve 42A800's complete 604-byte extent, not Ghidra's 601 instruction
+bytes. This is the next scoped dependency package before remaining dispatcher
+services and the full 4154D0 owner. Actual 428670/428750 call slot+14;4286F0 calls
+slot+1C and sums results, so it is a separate service. Ghidra's float second input
+for 42A800 is not evidence: integer input stack+8 is overwritten by the FST at
+42A828 and reused as float scratch later. Native stack lifetimes govern types.
+
 ## Session actor-record cleanup chain
 
 The actual retained-constructor chain 40D560/93 ->40C8B0/494 ->40D230/96 now has
