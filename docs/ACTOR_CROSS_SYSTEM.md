@@ -3,14 +3,14 @@
 The completed item/distribution sources and the maintained ending body expose
 the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
-symbols or proof of authorship. Graze and the contact transition now have
-complete source; the other entries below still require source.
+symbols or proof of authorship. Graze, contact transition and classification now
+have complete source; the other entries below still require source.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
 | --- | ---: | --- |
 | 004391C0 | 304 | RegisterSecondaryGraze; complete source, all 22 fields replay at native positions; ten stack-byte differences remain |
 | 00438370 | 561 | EnterSecondaryContactState; complete source and passing 47-provider graph; full 508/561 frontier with 18/17 fields |
-| 00437980 | 244 | XY contact/near-contact test, session/state/flag gates; calls 438370 on an eligible contact |
+| 00437980 | 244 | ClassifySecondaryContact; complete source, cold238/244 with all5 fields; actual transition gate passes |
 | 00407700 | 29 | Timer current differs from previous and current modulo the supplied period is zero; no outbound calls |
 | 00422C10 | 35 | Actual XYZ translation: X+32+192 doubles, Y+16 double, Z copy; no outbound calls |
 | 00406DE0 | 116 | Six-entry bounded switch over two game-setting words; dispatches 4073B0/4079D0/408C10 under session-owner+3C gate |
@@ -133,7 +133,7 @@ Prepared owner/renderer/files/session/gate inputs do not claim bootstrap or
 original-game runtime; the bounded transition source gate passes, while full
 state/creator and the ending/controller cycle remain open.
 
-## Native classifier contract before source
+## Contact classifier source checkpoint
 
 The 244-byte incoming classifier uses the existing owner at 4B4514. It stores the
 squared XY distance to float, then compares with inputRadius²+configRadius².
@@ -144,12 +144,48 @@ inputRadius²+(configRadius+margin)², with the same ordered far test. Preserve 
 strict boundary and unordered behavior rather than substituting ordinary `<`
 hit predicates or a square of summed inner radii.
 
-Session-owner 43E4+6D30, states 2/4/3 and owner+C414 mask 2 gate only the inner contact
+Session-owner 43E4+6D30 is the existing `SessionHostStorageView::animations`
+pointer, so source uses that actual reviewed field. Its presence, states 2/4/3
+and owner+C414 mask 2 gate only the inner contact
 path; applying them before the near classification changes native behavior.
 An eligible inner contact returns 1, calling the actual 561 transition only when
 the existing grace timer's current at+C404 is nonpositive. A positive grace timer
-still returns 1 without the transition. Source and original FP exception/runtime
-equivalence for this classifier remain open; these are canonical branch findings.
+still returns 1 without the transition. The captured reference owner is passed
+to the actual transition. No early session/state check suppresses near results.
+
+```bash
+scripts/repo-python scripts/test-secondary-contact-classification.py
+scripts/repo-python scripts/build-match-unit.py --unit classify-secondary-contact
+scripts/repo-python scripts/compare-linked-function.py --unit classify-secondary-contact
+```
+
+The retained natural source has a complete 238-byte primary PE/MAP/PDB owner
+versus native 244, with exhaustive decoding and all five canonical destination
+bindings. The floating-point operation tree and distance/margin float stores
+follow the target; config-pointer caching uses ECX across FNSTSW instead of
+native EAX plus a reload, and the zero-result block moves to the tail. The
+six-byte size gap and shifted field/return layout remain a strict rejection.
+No volatile qualifier, fake receiver or unused local forces the native register
+or reload. Original declarations/TU/flags and FP exception parity remain open.
+The supported transition stays 508 in this genuine caller context; no historical
+cohort was replayed to repopulate removed caches.
+
+The 48-provider real-CRT graph passes both lock modes with the actual transition,
+ANM/lookup/interpreter and sound owners. Read-only cases check inner/outer
+equality, signed and large radii, the 2.5/40 margin split, NaN/infinity branches,
+ignored Z, masks, blocked/allowed states, null/retained-animation host inputs and
+unchanged input/owner memory. A nextafter-one bit-pattern case proves that squared
+distance is rounded to float before comparison. Zero/negative grace values
+execute actual 33 publications/34 scripts, timer reset, embedded binding,
+distortion and sound; a second contact is blocked by the resulting state 4.
+The bounded classifier source gate passes. Prepared data do not establish
+bootstrap, original-game runtime, full state/creator or the controller cycle.
+
+An initial test compile used the Windows `near`/`far` macros as variable names.
+Renaming those test variables resolves the compile error; only that test TU was
+rebuilt before relinking the unchanged owned providers. No source behavior or
+assertion was weakened. The complete native 84-instruction boundary and reviewed
+indeterminate origin remain intact; no exact row is added.
 
 ## Preserve the concrete cycle
 
@@ -158,8 +194,7 @@ drop state. Its known callback 44A890 reaches 44AF00; that controller creates
 `UFO_EtBreak2` through 412990, reentering state 413840. A complete ending gate
 therefore needs this R04/R06 group, not a null hook or replacement callback.
 
-Next implement contact244 using its actual561 transition and graze304 providers.
-Recover the timer/translation leaves and the real006DE0
+Next recover the29-byte timer/35-byte translation leaves and the real006DE0
 dispatch owners before 1438. Review concrete record callbacks before claiming
 damage execution; base defaults or test returns cannot supply them. Close these
 with state/creator and the concrete 1700/324 controller dependencies as one

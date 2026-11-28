@@ -2826,3 +2826,22 @@ No exact credit or fake parameter/padding/copy follows. The bounded transition
 source gate passes, making actual 244 contact classification the next package.
 Damage prerequisites and the concrete ending/controller/state/creator cycle
 remain required before full actor execution.
+
+## Contact classification preserves FP boundaries and uses the real transition
+
+[ClassifySecondaryContact](ACTOR_CROSS_SYSTEM.md) now supplies the full 244-byte
+protocol. Its ordered outside comparisons preserve unordered contact/near
+behavior, the squared distance and margin round to float, and the inner radius
+threshold is a sum of squares. The 6D30 host word is the already reviewed
+animations pointer. Session/state/flag gates apply only to the inner path;
+positive grace still reports 1, while nonpositive grace calls actual transition.
+
+The 48-provider real-CRT graph passes both lock modes, finite/equality/signed and
+NaN/infinity cases, float rounding at nextafter-one, read-only gates and actual
+33-VM/34-script transition effects. Prepared inputs do not close bootstrap or
+original-game/runtime/FP exceptions. Cold full 238/native 244 has five exhaustive
+canonical bindings; config pointer ECX caching avoids native EAX/reload, and the
+zero-return block moves. No fake volatile/ABI/local or exact credit follows.
+The supported transition remains 508; no historical cache cohort is rebuilt.
+Next actual 29-byte timer/35-byte position leaves and the real 116-byte dispatch
+subowners before 1438 damage and the concrete controller/state/creator group.

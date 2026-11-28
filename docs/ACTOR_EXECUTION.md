@@ -28,8 +28,8 @@ native owner review; no database changes or inventory refresh are needed.
 ## Lower services before the state consumer
 
 The initial query found nine direct targets without source. The first three,
-threshold selector, pair step, ending and graze now have maintained source;
-two remain unmapped.
+threshold selector, pair step, ending, graze and contact now have maintained
+source; only the damage service remains unmapped.
 Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 
 | Entry | Current bytes | Initial observation / next action |
@@ -40,7 +40,7 @@ Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 | 00414AF0 | 362 | [Ending body](ACTOR_DROPS.md), complete 344/362 frontier; direct-path examples pass, concrete callback/controller gate remains open |
 | 0041A6F0 | 525 | [Life/time threshold selector](ACTOR_THRESHOLDS.md), complete 506/525 frontier; source dependency gate passes |
 | 0041C020 | 673 | [Pair tween step](ACTOR_PAIR_TWEEN.md), complete 673/673 frontier; its 39-byte actor factor is exact |
-| 00437980 | 244 | Contact classifier next; actual438370/561 transition source and bounded dependency gate now pass |
+| 00437980 | 244 | [Contact classifier](ACTOR_CROSS_SYSTEM.md); full238/244 with all5 fields, actual48-provider source gate passes |
 | 004391C0 | 304 | [Graze source](ACTOR_CROSS_SYSTEM.md); full304/all22-field replay with ten stack bytes different; bounded source gate passes |
 | 00439ED0 | 1438 | Cross-system state-update service; full semantic/ABI review pending |
 

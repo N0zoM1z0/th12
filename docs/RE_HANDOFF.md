@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Contact classifier](ACTOR_CROSS_SYSTEM.md) now supplies 437980/244 and passes the
+48-provider real-CRT source gate in both lock modes, using the actual 561
+transition. Squared-distance float rounding, signed radii, unordered/equality
+branches, host animations pointer/state/flag gates and positive/zero/negative
+grace are covered, including actual 33-VM effects. Cold complete primary 238/native
+244 has all 5 canonical fields; ECX config caching versus native EAX/reload and
+zero-return layout remain frontiers. No fake qualifier/ABI/padding or exact
+credit. Supported transition stays 508. Only damage 439ED0 remains unmapped among
+the direct state services. **Next 29-byte 407700 timer predicate and 35-byte 422C10
+position translation, then real 406DE0 dispatch prerequisites before damage 1438.**
+Keep actual record callbacks and the ending/controller/state/creator cycle open.
+
 [Contact transition](ACTOR_CROSS_SYSTEM.md) now supplies 438370/561 before the
 incoming 244-byte classifier. The 47-provider real-CRT graph passes both lock
 modes, all 33 created VMs/34 executions, actual duplicate-ID first-match lookup,
