@@ -49,6 +49,13 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Ending callback inventory gap](ACTOR_DROPS.md) now has focused boundary/origin
+records for 44A890..44A897. All three instructions/eight bytes, adjacent INT3
+separation, the actor+103C pointer store and absence of fixed external interior
+references are reviewed. Origin remains indeterminate; no source/exact credit.
+The actual 44AF00 ->creator ->state ->ending cycle remains required R04/R06 work.
+**Next implement ending 414AF0/362 without skipping this callback obligation.**
+
 [Complete drop distribution](ACTOR_DROPS.md) now supplies 412140/451 source using
 the actual item factory and direct RNG/ellipse/normalization owners. Both lock
 modes pass the 49-provider real-CRT graph, including18 visited/19 cleared counts,
@@ -72,7 +79,7 @@ Cold primary1761/native1798 completely decodes all46 fields, with matching nativ
 destination multiplicities; strict full-size rejection grants no exact credit.
 The actual caller retains velocity32/native30. The bounded factory source gate
 passes on prepared inputs, without pool-bootstrap/product/runtime equivalence.
-**Next implement actual drop distributor 412140/451, then ending414AF0/362.**
+**Next implement actual drop distributor 412140/451, then ending 414AF0/362.**
 Preserve eighteen visited/nineteen cleared counts and direct RNG rounding.
 
 [Ending/drop prerequisites](ACTOR_DROPS.md) now supply actual ellipse 41C9D0 and

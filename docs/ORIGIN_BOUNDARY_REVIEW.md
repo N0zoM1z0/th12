@@ -1,5 +1,13 @@
 # Origin and boundary inventory review
 
+Focused follow-up (2026-11-28): the actor-ending producer revealed the previously
+untracked eight-byte callback 44A890..44A897. Its complete straight-line CFG, adjacent
+INT3 separation, actor+103C immediate-pointer binding and absence of fixed
+external interior references now have separate reviewed boundary/indeterminate
+origin records. See [the callback dependency review](ACTOR_DROPS.md). No source
+mapping or exact row follows from this inventory addition. The original review
+below remains a historical record of its cohort.
+
 This review closes the pending review states in the current candidate inventory.
 [Generated progress](PROGRESS.md) remains the authority for totals. Completion
 means each tracked candidate received a boundary decision and an origin decision;

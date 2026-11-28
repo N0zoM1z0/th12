@@ -224,9 +224,14 @@ eight INT3 bytes and the 44A8A0 owner. Controller44AF00 reloads global4B4534 and
 its actor pointer+34, then calls creator 412990 again. Therefore the concrete
 cycle is ending 414AF0 -> callback 44A890 -> controller 44AF00 -> creator 412990 ->
 state 413840 -> ending. The callback entry was absent from the candidate inventory
-when this focused producer review found it; it needs its own maintained boundary/
-origin record before acceptance. This is an inventory-gap finding, not source
-or exact credit.
+when this focused producer review found it. It now has its own reviewed boundary
+and indeterminate origin records. Its three instructions cover all eight bytes;
+the previous owner ends at 44A889 followed by six INT3 bytes, and the next begins
+at 44A8A0 after eight INT3 bytes. Full-PE absolute-pointer scanning finds only the
+44A92F entry store and no interior pointer; canonical candidate fixed-control
+decoding finds no entry/interior transfer. The indirect caller remains the actual
+ending service. This closes the discovered inventory gap without source or exact
+credit.
 
 Keep this actual R04/R06 group explicit. A null callback or substitute test hook
 cannot establish complete production ending/state/creator execution. Implement

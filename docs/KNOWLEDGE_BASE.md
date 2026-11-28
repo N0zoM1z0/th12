@@ -2752,3 +2752,15 @@ eight-byte wrapper calls 44AF00 and returns0; eight INT3 bytes separate it from
 412990. This creates an ending/callback/controller/creator/state cycle assigned
 to the R04/R06 package. The callback was an untracked inventory gap at discovery.
 A null callback or replacement test hook does not close this production path.
+
+## Review the newly found actor-ending callback independently
+
+The previously untracked 44A890..44A897 entry now has its own boundary and origin
+ledger decisions. Three native instructions cover eight bytes: call 44AF00,
+zero EAX, return. Previous owner 44A880 ends at 44A889 before six INT3 bytes; eight
+more INT3 bytes separate the callback from 44A8A0. The only full-PE absolute
+entry pointer is the immediate in 44A92F that stores actor+103C. Interior
+absolute-pointer and canonical fixed-control scans find no external references.
+Its actual indirect consumer is ending 414AF0. Reviewed origin stays indeterminate;
+callback role is not original-authorship proof. Source/exact ledgers are unchanged,
+and the real R04/R06 controller/creator/state/ending cycle remains open.
