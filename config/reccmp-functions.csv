@@ -593,3 +593,5 @@ SetActorInstructionSetting,0x0041C550,function
 ActorInstructionPair::SetPolar,0x0041C580,function
 SetSecondaryMotionTilt,0x0041C5E0,function
 CreateActorAnimationVmId,0x0041C6A0,function
+SecondaryActorIdExists,0x00412500,function
+FindSecondaryActorById,0x00412530,function

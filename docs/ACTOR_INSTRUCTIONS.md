@@ -215,11 +215,48 @@ scripts/repo-python scripts/test-animation-vm-execution.py
 The strict comparison intentionally rejects this retained frontier. Completed
 selected factory producer/test families are removed with their receipts.
 
+## Master actor-ID queries
+
+`SecondaryActorLookup.cpp` supplies 412500/42 (`SecondaryActorIdExists`) and
+412530/39 (`FindSecondaryActorById`). Both receive the unsigned ID in ECX,
+reject zero before accessing the master, and walk master+68 using node+4.
+They compare the actual actor+27B4 ID assigned by the existing actor factory.
+No null-master guard, indexing array or cached pointer validation is added.
+Existence returns integer zero/one; pointer lookup returns the first matching
+actor or null. Duplicate IDs therefore retain front-list precedence.
+
+Actual dispatcher opcodes **455** and **456** call these owners. Opcode 455
+reads integer argument 1 and writes existence through integer destination 0.
+Opcode 456 reads integer argument 2 and writes the found actor's +1074/+1078 XY
+through float destinations 0/1, without a missing-ID check. The other raw direct
+callers are 43A870 (validate its saved actor ID before keeping its cached pointer)
+and 44A743 (lookup followed by unchecked position reads). Analyzer caller counts
+omit the first of these; the native call instructions are authoritative.
+
+Both cold normal-COFF complete single-function COMDATs replay exactly: 42/42
+and 39/39 bytes, including each sole master DIR32 at offset 5 to 4B43DC. Both
+boundaries/RET exits, neighboring INT3 gaps, actual callers and origin were
+reviewed. Whole-file unaligned pointer and raw text E8/E9 scans find no exterior
+interior entry candidates; Ghidra read-only review also finds none. Original
+authorship remains indeterminate.
+
+Returning the pointer immediately from the comparison produced 36 bytes with
+EAX actor/EDX node; a bounded /GL context also retained 36 bytes and reassigned
+its input register. Breaking from the search and then returning the found
+node's actor naturally preserves EAX node/EDX actor and the complete 39-byte
+native sequence. No register annotations or inert code are needed.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit secondary-actor-id-exists --unit find-secondary-actor-by-id
+scripts/repo-python scripts/compare-coff-function.py --unit secondary-actor-id-exists
+scripts/repo-python scripts/compare-coff-function.py --unit find-secondary-actor-by-id
+```
+
 ## Remaining dependency order
 
 Continue through actual service groups before supplying the complete dispatcher:
 
-1. Group the master/selected-actor helpers at 412500, 412530, 4126F0, 412720,
+1. Master actor-ID queries 412500/412530 are exact. Continue helpers 4126F0, 412720,
    4127B0, 4128E0, 412900, 412960 and 41A680 into bounded packages after tracing
    their real callers and storage. Do not infer ownership from adjacency alone.
    Preserve settings/factory codegen frontiers for genuine dispatcher context.

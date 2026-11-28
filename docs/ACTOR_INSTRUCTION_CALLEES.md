@@ -33,8 +33,8 @@ invented nominal classes or signatures.
 | 0040FF10 | 267 | 1 | 0041956F | [ConstructStageScriptMesh](../src/StageSceneMeshConstruction.cpp) |
 | 00412100 | 52 | 1 | 00417A2E | Pending: item/drop convenience wrapper (not counter reset) |
 | 004124E0 | 21 | 1 | 00417AF1 | [SetSecondaryHostFlag03C](../src/SecondaryMasterAccessors.cpp) |
-| 00412500 | 42 | 1 | 004195DF | Pending: actor-ID existence search |
-| 00412530 | 39 | 1 | 004195FF | Pending: actor-ID pointer search |
+| 00412500 | 42 | 1 | 004195DF | [SecondaryActorIdExists](../src/SecondaryActorLookup.cpp) |
+| 00412530 | 39 | 1 | 004195FF | [FindSecondaryActorById](../src/SecondaryActorLookup.cpp) |
 | 004126F0 | 26 | 5 | 00417864 | Pending: host indexed float/integer pair assignment |
 | 00412720 | 18 | 1 | 0041884F | Pending: retained animations +8C read |
 | 004127B0 | 29 | 1 | 00418994 | Pending: selection flag/release/ID-clear service |

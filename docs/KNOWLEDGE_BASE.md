@@ -10,6 +10,18 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Master actor-ID lookup package
+
+Both 412500/42 and 412530/39 now have natural complete source and cold exact
+normal-COFF replay, including each master-global DIR32. Native caller and table
+review binds actual opcodes 455/456 and two exterior callers at 43A870/44A743.
+Zero ID returns before reading the master; missing pointer results remain
+unchecked in both position consumers. A post-search node return recovers the
+39-byte pointer owner; immediate return yields 36 bytes under normal COFF and
+bounded LTCG. See [instruction contracts](ACTOR_INSTRUCTIONS.md). The next
+412960 search belongs to session owner 44F4's intrusive object list, not this
+master's actor nodes. Source presence and full-project completion stay separate.
+
 ## Actual actor instruction setup leaves
 
 The [actor animation factory](ACTOR_INSTRUCTIONS.md) now supplies41C6A0 with

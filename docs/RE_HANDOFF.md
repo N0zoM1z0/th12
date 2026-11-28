@@ -1,9 +1,8 @@
 # TH12 reconstruction handoff — 2026-11-28
 
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
-rows. The operator requested this cleanup for transfer to another agent. No new
-reconstruction is scheduled as part of the cleanup. The next reconstruction
-package is specified below; no compiler or analyzer job is left running.
+rows. The current dependency package continues below. Master actor-ID lookup is now
+supplied and exact; no compiler or analyzer job is left running at the checkpoint.
 
 ## Authoritative state
 
@@ -79,11 +78,12 @@ cannot close this gate.
 Start with [instruction contracts](ACTOR_INSTRUCTIONS.md) and the
 [current direct-callee register](ACTOR_INSTRUCTION_CALLEES.md). Its source paths
 were rejoined to the live function ledger before deleting the stale private
-snapshot. No uncompiled actor-ID lookup draft remains in the checkout.
+snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryActorLookup.cpp`.
 
-1. Reconstruct master actor-ID existence 412500/42 and pointer lookup 412530/39.
-   Both reject zero and traverse master+68, comparing actor+27B4. Trace the real
-   callers, write natural source, compile early and compare both complete owners.
+1. Completed: master actor-ID existence 412500/42 and pointer lookup 412530/39.
+   Cold normal-COFF full extents and each sole master DIR32 replay exactly.
+   Both reject zero and traverse master+68, comparing actor+27B4. Native caller
+   review binds actual dispatcher opcodes 455/456 and exterior consumers.
 2. Follow the remaining host/selected helpers 4126F0,412720,4127B0,4128E0,412900,
    412960 and 41A680 as bounded groups. Establish physical receiver types from
    actual callers; adjacency and decompiler parameter lists are insufficient.
