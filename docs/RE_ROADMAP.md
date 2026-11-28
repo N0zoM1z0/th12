@@ -44,7 +44,7 @@ dependencies. A fixture result never closes the service it replaces.
 
 Every finished package leaves maintained source/mappings where warranted, a
 replayable selected recipe, complete comparison findings, updated knowledge and
-handoff, and a local `gpt-6.1-sol:` commit. Regenerate progress only when its
+handoff, and a local commit with the operator-assigned prefix. Regenerate progress only when its
 ledgers change. Preserve findings in Git and discard rebuildable private outputs
 under [the artifact policy](RE_ARTIFACTS.md). Do not replay unrelated historical
 cohorts or push commits without a new operator request.

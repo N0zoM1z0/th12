@@ -103,7 +103,7 @@ are archive-relative positions. Memory reset adjusts cursor/size directly.
 File opening uses the observed sharing/sequential-read flags and retains the
 native return/error behavior. Trace strings were checked including terminators:
 `Streaming File Open %s\r\n` at `004A3AD8`, and `%s %d %d\n` at `004A3AF4`.
-Their target trace callee `00466E90` is a single RET and remains a separate owner.
+Their target trace callee `00466E90` is a single RET and a separate exact owner (`TraceMusicStream`, `src/DebugTraces.cpp`).
 
 ## Acceptance and remaining graph
 

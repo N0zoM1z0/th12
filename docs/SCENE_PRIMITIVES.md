@@ -126,11 +126,8 @@ Rectangle and polar candidates still call CRT trigonometric services instead
 of the native single FSINCOS pairs. Preserve those profile/TU/math-codegen
 frontiers without inserting native instructions or inert operations.
 
-One bounded standalone normal-COFF polar probe with `/fp:fast` removes the CRT
-calls but produces 32 bytes, with separate FCOS/FSIN and a different receiver
-sequence. Native is still 30 bytes with a single FSINCOS. This diagnostic is
-not an accepted producer or a reason to change the canonical profile; its
-inputs/output remain private as `polar-fast.obj` and `polar-fast.log`.
+The polar point 0045D890 is now exact as the shared inline-asm FSINCOS
+primitive; the earlier `/fp:fast` C probe is superseded. See [the knowledge base](KNOWLEDGE_BASE.md#duplicate-body-owners-trace-hooks-and-standard-abi-leaves).
 
 All fourteen existing affected owners were also rebuilt cold, including the
 indirect header dependency of fog enable. Full replay retains exact world

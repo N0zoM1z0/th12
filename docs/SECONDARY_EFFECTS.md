@@ -195,12 +195,8 @@ confers no exact credit. The checked header's method declaration also triggered
 an explicit affected initializer cold replay: complete310, all9 fields and the
 same22 color-loop differences. No historical header cohort was rebuilt.
 
-4108E0/30 is byte-identical to separately owned43ACC0 but remains its own original
-function. `SecondaryTrailPolar.cpp` provides the real XY cos/sin operation; the
-standalone fast-math /GL complete32-byte primary has zero linked fields, separate
-FCOS/FSIN and EAX destination versus native FSINCOS and an ECX spill. Its complete
-size rejection remains nonexact. Ordinary precise polar support in the update
-context preserves the observed thiscall entry; a fake register ABI is not used.
+4108E0/30 is byte-identical to separately owned 43ACC0 but remains its own
+original function. Both are exact as the inline-asm FSINCOS primitive; see [the knowledge base](KNOWLEDGE_BASE.md#duplicate-body-owners-trace-hooks-and-standard-abi-leaves).
 
 The real-CRT fixture joins actual initialization through all15 generated points
 to completion at unit and half speed, in both lock modes. It verifies exactly62

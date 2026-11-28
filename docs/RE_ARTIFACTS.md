@@ -13,6 +13,8 @@ sake. This policy supersedes the earlier conservative handoff retention policy.
 - `ghidra-project/`: TH12's private analyzer project/database.
 - `.analysis/factory-runtime/`: operational Java/runtime state, including Java
   selection, preferences and configuration; generated log files are disposable.
+- `.analysis/helpers/`: small private diagnostic/ledger helper scripts listed
+  in the handoff (conveniences, not acceptance authority).
 - Maintained source, probes, tests, scripts, documentation, ledgers and recipes
   in Git. These retain useful findings and source/recipe checkpoints.
 

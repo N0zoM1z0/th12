@@ -132,6 +132,33 @@ Second leaf batch (all standard ABIs):
 - The 43C4 selection follow-up 00406ED0 keeps a native one-word frame and an
   explicit `case 0` test that natural switch forms do not reproduce.
 
+## Laser family vtable slots
+
+Native vtables: line 004A0654, infinite 004A0704, curve 004A06AC. Base
+defaults are exact in `LaserDataDefaults.cpp`. "Open" marks overrides that are
+still unsourced or nonexact.
+
+| Slot | Line | Infinite | Curve |
+| --- | --- | --- | --- |
+| 00 | 428B00/1604 open | 42C1A0/179 open | 42D030/1712 open |
+| 04 init | 4287C0/758 source | 42AB80/543 source | 42C3F0/815 source |
+| 08 | 429610/1233 open | 42ADA0/852 open | 42C770/1327 open |
+| 0C | 429AF0/182 open | 42B100/182 open | 42CCA0/911 open |
+| 10 Unlink | 429BB0 exact | 42B1C0 exact | 42C720 exact |
+| 14 Transition | 42A800 source | 42BD90 source | 42E3E0 source |
+| 18 | 429BC0/1583 open | 42B1D0/1395 open | 42D9C0/1336 open |
+| 1C ApplyArea | 42A1F0 source | 42B750 source | 42DF00 source |
+| 24 | 42AA60/278 open | 42C080/278 open | 42E5B0/278 open |
+| 2C | 429520/231 open | base | 42D890/231 open |
+| 30 | base | base | 42D800/137 open |
+| 34 | 429400/279 open | base | 42D6E0/279 open |
+| 40 | 429150/677 open | base | base |
+| 50 | base | base | 42D980 exact |
+
+The 182-, 278-, 231- and 279-byte rows are sibling candidates for shared
+source shapes. Control slots follow the timed-control layout described in
+[STL instantiations and second leaf batch](#stl-instantiations-and-second-leaf-batch).
+
 ## Complete laser line initialization before live concrete splitting
 
 Actual4287C0/758 now has complete nominal `LaserLineInf::Slot04` source. Cold

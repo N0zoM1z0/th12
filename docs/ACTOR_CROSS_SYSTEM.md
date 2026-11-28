@@ -463,15 +463,12 @@ individual table/neighbor/interior-entry review supports canonical exact entry;
 origin remains indeterminate. A real-CRT call through that callback type checks
 both writes, zero result, repeat use and every retained record byte.
 
-Burst-offset 43ACC0/30 has natural cos/sin double math with final float stores,
-checked XY-only output and no invented Z write. Its sole direct caller is the
-actual 43A950 burst. The cold /GL /fp:fast complete primary is 32/native 30, with
-exhaustive zero fields. Separate FCOS/FSIN and private EAX input differ from
-native FSINCOS plus ECX stack spill. The strict full-size comparison rejects it;
-no inline bytes, forced ABI or padding closes the frontier. The real-CRT owned
-TU retains fast math while precise test inputs verify finite geometry, signed
-radii, signed-zero angle/radius and neighboring-byte retention. Huge-angle/FP
-exception parity and original runtime remain open.
+Burst-offset 43ACC0/30 is exact. Like every physical polar-pair owner it is the
+inline `__asm` FSINCOS primitive already exact at 0040D640 (ECX spill, one
+reduction, extended products, two float stores); C `cos`/`sin` forms compiled to
+separate FCOS/FSIN and an EAX receiver. Its sole direct caller is the actual
+43A950 burst. Huge-angle/FP exception parity and original runtime remain open.
+See [the knowledge base](KNOWLEDGE_BASE.md#duplicate-body-owners-trace-hooks-and-standard-abi-leaves).
 
 ```bash
 scripts/repo-python scripts/test-secondary-shot-support.py

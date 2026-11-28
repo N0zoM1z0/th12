@@ -31,13 +31,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit secondary-drop-ell
 scripts/repo-python scripts/compare-linked-function.py --unit secondary-item-velocity
 ```
 
-The retained VC9 /GL /fp:fast context emits complete 26/32-byte primary PE/MAP/PDB
-owners, both with zero decoded address fields. It uses separate FCOS/FSIN and an
-EAX receiver rather than the native FSINCOS/ECX contract. Strict complete-size
-rejection grants no exact credit. The hardware-trig profile is explicit evidence
-for this context; original flags and source form remain open. No copied x87
-instruction sequence, forced receiver, dummy argument or inert local obtains a
-match. Genuine distribution/factory callers are the next producer evidence.
+Both owners are exact as the inline `__asm` FSINCOS primitive (the ellipse
+multiplies width and height separately and returns RET12). The earlier C
+`cos`/`sin` forms emitted separate FCOS/FSIN and an EAX receiver. See [the knowledge base](KNOWLEDGE_BASE.md#duplicate-body-owners-trace-hooks-and-standard-abi-leaves).
 
 Real-CRT examples execute the maintained helpers with /fp:fast over actual
 nonuniform ellipse/velocity inputs, negative magnitude, quarter-turn and
@@ -142,9 +138,7 @@ The cold complete primary MAP/PDB owner is 1761/native1798, with exhaustive
 decoding and 46 linked fields. All 46 uniquely resolve to the same native
 destination multiplicities, including both imports and every global/constant/
 callee; positions and code differ, so the strict full-size rejection grants no
-exact credit. The actual factory caller still leaves the supported velocity
-owner at 32/native30 bytes with separate FCOS/FSIN; this context does not close
-the math leaf's private ABI. Native register allocation, timer/store scheduling,
+exact credit. The velocity leaf itself is now exact as the inline-asm FSINCOS primitive. Native register allocation, timer/store scheduling,
 embedded-bind setup and the nullable translated-position path remain codegen
 work. Original TU/flags/nominal types and origin attribution remain open.
 

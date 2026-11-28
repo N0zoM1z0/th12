@@ -86,8 +86,7 @@ callee is RET-only. No output behavior is invented.
 The sine, cosine, square-root and atan2 wrappers preserve their native aligned
 float return locals. The signed-angle helper is a distinct physical owner from
 the already recovered motion copy at 00465280. Its three double constants replay
-independently. The polar member uses double trig values before final float stores;
-its native FSINCOS selection remains unresolved.
+independently. The polar member 00469270 is exact as the shared inline-asm FSINCOS primitive.
 
 The four CRT identities were cross-checked against symbol-bearing code sections
 from the pinned VC9 libcmt archive: _sin_, _cos_, _sqrt_ and _87ctriga_ objects.

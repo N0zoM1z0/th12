@@ -57,8 +57,9 @@ The inline constructor preserves native worker/VM construction followed by a
 whole-object memset, flags OR2 and global publication. The factory allocates
 that owner, calls startup 42EB10, deletes the captured allocation on any nonzero
 status and returns null, otherwise returning that same allocation. Native
-allocation-null flow still reaches startup; no new guard is added. Startup's
-complete 238-byte body remains a declared boundary, not a fabricated success.
+allocation-null flow still reaches startup; no new guard is added. Startup 0042EB10 and its
+two chain thunks are now exact in `src/GameplaySceneStartup.cpp`; see
+[the knowledge base](KNOWLEDGE_BASE.md#gameplay-scene-startup-and-record-wall-bounce).
 
 ## ASCII teardown
 
