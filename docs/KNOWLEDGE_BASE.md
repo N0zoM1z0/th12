@@ -2788,3 +2788,21 @@ then 29-byte timer predicate/35-byte translation and the real 116-byte dispatch
 subowners before 1438 damage. Reuse existing 4B4514 reference storage and existing
 session/settings declarations. These close with the concrete controller/state/
 creator group; optional null callbacks cannot close production execution.
+
+## Graze reconstruction isolates a real stack frontier
+
+[RegisterSecondaryGraze](ACTOR_CROSS_SYSTEM.md) now supplies the full 304-byte
+counter/ANM/sound owner. It reuses canonical settings 4B0C40 via a checkedB8h
+projection without changing the old prefix or accepted sources. A real input
+data alias supplies that complete storage in the 46-provider CRT test. Both lock
+modes pass signed saturation/wrapping, unchanged settings bytes, actual ANM
+publication/sound, repeated capped values and missing/busy script behavior.
+
+The initial 303/all 22-field /GL context uses a different BindScript entry ABI.
+A normal-COFF boundary for only actual script binding restores native thiscall
+without changing the source or other direct callee protocols. Complete primary
+304/all 22 fields replay, but ten bytes retain 0Ch versus 10h frame/displacement
+allocation. No inert local, padding or normalization is added and no exact is
+credited. Keep this precise frontier for actual state/contact callers; the TU
+partition and original nominal types remain open. Next 561 transition before 244
+contact, then the damage prerequisites and actual ending/controller cycle.

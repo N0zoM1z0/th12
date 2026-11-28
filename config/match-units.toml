@@ -14742,3 +14742,43 @@ linkages = [
   { offset = 320, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x4273f0 },
   { offset = 326, type = "REL32", symbol = "?DistributeSecondaryDrops@@YGXPAUSecondaryDropDistributionView@@PBUCameraVector@@@Z", target = 0x412140 },
 ]
+
+
+[units.register-secondary-graze]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryGraze.cpp"
+inputs = ["src/SecondaryGraze.hpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-graze-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/SecondaryGraze"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryGrazeProbe@20"
+functions = ["RegisterSecondaryGraze"]
+symbol = "?RegisterSecondaryGraze@@YGXPBUCameraVector@@@Z"
+target_address = 0x4391c0
+size = 304
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 156 },
+  { offset = 30, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 156 },
+  { offset = 35, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 56 },
+  { offset = 41, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 180 },
+  { offset = 51, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 56 },
+  { offset = 59, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 56 },
+  { offset = 65, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 74, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x4b43c8 },
+  { offset = 87, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2280 },
+  { offset = 93, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x498088 },
+  { offset = 99, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2361 },
+  { offset = 110, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x4621c0 },
+  { offset = 184, type = "DIR32", symbol = "__real@4040000000000000", target = 0x4a3d70 },
+  { offset = 190, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a3d28 },
+  { offset = 205, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
+  { offset = 233, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x454d10 },
+  { offset = 244, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x461250 },
+  { offset = 250, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 261, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2280 },
+  { offset = 267, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49808c },
+  { offset = 273, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2361 },
+  { offset = 290, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x453e20 },
+]

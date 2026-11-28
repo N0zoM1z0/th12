@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Graze source](ACTOR_CROSS_SYSTEM.md) now supplies 4391C0/304 with the actual
+settings/ANM/interpreter/sound providers. The 46-provider real-CRT graph passes
+both lock modes, signed/wrapping/capped values, unrelated-byte retention,
+translated publication, sound and rejected-script protocols. Initial all-/GL303
+has a private BindScript ABI; ordinary COFF for only that actual support TU
+restores native thiscall entry and complete 304/all 22 field replay. Ten remaining
+stack bytes differ (+2,+18,+138,+142,+146,+150,+154,+158,+242,+300); no padding or
+masked credit is used. No exact row. Original settings/global declarations and
+historical accepted producers stay intact. Two direct state services remain
+unmapped. **Next 438370/561 contact transition before 437980/244**, using actual
+layer 0/script 79 +32 script 80 ANMs, lookup, timers, optional sound 2, embedded binding
+and distortion flags. Keep the concrete ending/controller cycle open.
+
 [Ending body](ACTOR_DROPS.md) now supplies 414AF0/362 source, including actual
 sound/ANM, primary/distributed drops, clearing and conditional actor callback.
 The 50-provider real-CRT graph passes both lock modes over prepared direct inputs;
