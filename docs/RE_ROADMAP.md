@@ -161,6 +161,15 @@ explicit list of game-specific services assigned to R06. Use
 [interpreter](SCRIPT_INTERPRETER.md), [construction](ACTOR_CONSTRUCTION.md) and
 [lifetime](ACTOR_LIFETIME.md).
 
+The active actor instruction work now follows the concrete
+[dispatcher dependency order](ACTOR_INSTRUCTIONS.md): six actual argument bridges,
+direct record/setup helpers, master/selected-actor and animation/projection
+services, then the remaining drop/session/projectile consumers before the full
+17,740-byte dispatcher and real constructor/script/controller cycle. The exact
+adapter and sourced globals do not close that instruction body. Preserve its
+actual 356-opcode map and both difficulty tables rather than using decompiler
+compact case IDs as opcode numbers.
+
 R05 proceeds through references construction/startup and host callbacks, then
 resource/retained-pool consumers and event notifications. The concrete event
 caller package is `00420E70`, `00422CE0`, `0040E5E0`, followed by comparisons of

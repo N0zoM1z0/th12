@@ -49,6 +49,23 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Six argument bridges and full dispatch register](ACTOR_INSTRUCTIONS.md) now
+prepare 205 actual instruction call sites. 41A970/49 integer supplied-value
+resolver and 41A9B0/57 float resolver are cold complete primary exact, each with
+its sole real reference-service REL32/current receipt/zero differences. Other
+full candidates are 16/61/14/14 versus the same native extents, with strict
+3/2/2/2-byte register/ADD-order mismatches. Real-CRT immediate/relative/destination/
+typed-pop/current-VM examples pass without virtual substitutes; global dispatch
+and the actual constructor/controller gate remain open. Empty-pop argument-index
+seeds differ from supplied -1 reference seeds; preserve the float index bit pattern.
+The full17740 dispatcher has 74 direct targets/486 sites, main opcodes256..611
+through143 compact destinations, and two actual five-entry difficulty tables.
+Its16758 code bytes are not a contiguous prefix: actual entry-through-RET span
+is16769, followed by3 alignment+968 data bytes. **Next inspect seven actual
+record/setup helpers 41C300/320/350/550/580/5E0/6A0**, following the linked queue.
+412100/52 is a drop wrapper, not counter reset4120A0. Completed bridge output/
+receipt/test families are removed; pending dispatcher hypotheses remain private.
+
 [Actual instruction adapter](ACTOR_GLOBALS.md), 4154C0/11, is cold complete
 normal-COFF exact with its sole REL32/current receipt/zero differences. Natural
 member forwarding adjusts ECX by state offset1040h and tail-jumps to4154D0;

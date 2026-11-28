@@ -3560,3 +3560,32 @@ services, starting with missing argument bridges. The private hypothesis uses
 compact case IDs and has unnormalized-switch/ABI warnings, so raw instructions
 and map bounds remain authoritative. Selected adapter outputs are removed;
 the pending state-instructions hypothesis remains private.
+
+## Actual actor argument bridges and bounded dispatcher map
+
+[Six state argument bridges](ACTOR_INSTRUCTIONS.md) now have complete source over
+the real current VM and existing generic value services. Supplied integer and
+float resolvers 41A970/49 and 41A9B0/57 are cold complete primary exact with their
+sole actual reference-service fields/current receipts/zero differences. The other
+16/61/14/14-byte owners retain full 3/2/2/2-byte register or ADD-order mismatches;
+matching extent alone earns no exact credit. Float resolution needs its common
+float store after both branches, naturally reproduced by a conditional result.
+
+Actual real-CRT bridge/value sources pass prepared immediate/relative/destination,
+typed-pop, signed-zero, index-32 shift and current-VM replacement checks. Empty
+indexed reads preserve index seeds (float raw bits 00000003h for index three),
+while supplied -1/-1.0 references preserve those literal seeds. No concrete actor
+virtual substitute or instruction stub is supplied; global/cycle execution awaits
+the genuine dispatcher. Two raw opcode candidates are inside actual threshold
+CMP/MOV operands, with no decoded exterior interior entry or raw pointer.
+
+Independent complete CFG/map review of4154D0 confirms4263 instructions/16758 code
+bytes,14 alignment bytes and968 table/map bytes. Actual code prefix through RET
+is16769 bytes: using code-byte count as prefix length misses the cookie check/
+epilogue. The bounded main map covers opcodes256..611 via143 compact destinations;
+two additional tables each select five difficulty arms. The full register has74
+direct targets at486 sites. Next actual record/setup helpers, then master/selected
+and projection/animation services followed by drop/session/projectile dependencies
+before complete dispatcher source. 412100/52 calls item/drop services and is not
+counter reset4120A0. Completed bridge comparison/test families are removed;
+pending dispatcher hypotheses remain private.

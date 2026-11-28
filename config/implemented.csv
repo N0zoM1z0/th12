@@ -579,3 +579,9 @@ SecondaryActorReferenceAngle
 SecondaryActorReadGlobalInt
 SecondaryActorReadGlobalFloat
 SecondaryActorInstructionAdapter
+ActorReadIntArgument
+ActorIntDestination
+ActorReadFloatArgument
+ActorFloatDestination
+ActorResolveIntArgument
+ActorResolveFloatArgument

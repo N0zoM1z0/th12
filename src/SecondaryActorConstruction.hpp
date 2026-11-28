@@ -75,6 +75,12 @@ struct SecondaryActorConstructionState
     SecondaryActorConstructionState();
     // Native 4154D0 instruction owner; its full dispatcher is a separate task.
     int ExecuteInstruction();
+    int ReadIntArgument(int index);
+    int *IntDestination();
+    float ReadFloatArgument(int index);
+    float *FloatDestination(int index);
+    int ResolveIntArgument(int index,int value);
+    float ResolveFloatArgument(int index,float value);
     SecondaryConstructionMotion snapshot, world, local, offset;
     float extentX, extentY, extentZ, unknown0dc;
     unsigned int animationIds[16];

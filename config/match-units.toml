@@ -16440,3 +16440,103 @@ size = 11
 relocations = [
   { offset = 7, type = "REL32", symbol = "?ExecuteInstruction@SecondaryActorConstructionState@@QAEHXZ", target = 0x004154D0 },
 ]
+
+[units.secondary-actor-argument-read-int]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorArguments.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp"]
+support_sources = ["src/SecondaryScriptValues.cpp", "probes/secondary-actor-arguments-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorArgumentsProbe@28"
+functions = ["ActorReadIntArgument"]
+symbol = "?ReadIntArgument@SecondaryActorConstructionState@@QAEHH@Z"
+target_address = 0x0041A900
+size = 16
+frontier = true
+linkages = [
+  { offset = 11, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
+]
+
+[units.secondary-actor-argument-int-destination]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorArguments.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp"]
+support_sources = ["src/SecondaryScriptValues.cpp", "probes/secondary-actor-arguments-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorArgumentsProbe@28"
+functions = ["ActorIntDestination"]
+symbol = "?IntDestination@SecondaryActorConstructionState@@QAEPAHXZ"
+target_address = 0x0041A910
+size = 61
+frontier = true
+linkages = [
+
+]
+
+[units.secondary-actor-argument-read-float]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorArguments.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp"]
+support_sources = ["src/SecondaryScriptValues.cpp", "probes/secondary-actor-arguments-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorArgumentsProbe@28"
+functions = ["ActorReadFloatArgument"]
+symbol = "?ReadFloatArgument@SecondaryActorConstructionState@@QAEMH@Z"
+target_address = 0x0041A950
+size = 14
+frontier = true
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
+]
+
+[units.secondary-actor-argument-float-destination]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorArguments.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp"]
+support_sources = ["src/SecondaryScriptValues.cpp", "probes/secondary-actor-arguments-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorArgumentsProbe@28"
+functions = ["ActorFloatDestination"]
+symbol = "?FloatDestination@SecondaryActorConstructionState@@QAEPAMH@Z"
+target_address = 0x0041A960
+size = 14
+frontier = true
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
+]
+
+[units.secondary-actor-argument-resolve-int]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorArguments.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp"]
+support_sources = ["src/SecondaryScriptValues.cpp", "probes/secondary-actor-arguments-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorArgumentsProbe@28"
+functions = ["ActorResolveIntArgument"]
+symbol = "?ResolveIntArgument@SecondaryActorConstructionState@@QAEHHH@Z"
+target_address = 0x0041A970
+size = 49
+linkages = [
+  { offset = 42, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x00468F70 },
+]
+
+[units.secondary-actor-argument-resolve-float]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorArguments.cpp"
+inputs = ["src/SecondaryActorConstruction.hpp"]
+support_sources = ["src/SecondaryScriptValues.cpp", "probes/secondary-actor-arguments-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorArguments"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorArgumentsProbe@28"
+functions = ["ActorResolveFloatArgument"]
+symbol = "?ResolveFloatArgument@SecondaryActorConstructionState@@QAEMHM@Z"
+target_address = 0x0041A9B0
+size = 57
+linkages = [
+  { offset = 42, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x00468FE0 },
+]
