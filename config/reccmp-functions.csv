@@ -551,3 +551,7 @@ CreateSecondaryRetainedEffect,0x0040FBE0,function
 InitializeSecondaryGreenTrailEffect,0x004105E0,function
 InitializeSecondaryMotionEffect,0x0040FD40,function
 InitializeSecondaryPulseEffect,0x00410720,function
+DrawSecondaryPulseEffect,0x00410840,function
+ReleaseSecondaryPulseEffect,0x00410890,function
+HandleSecondaryPulseEvent,0x004108A0,function
+UpdateSecondaryPulseEffect,0x004107E0,function

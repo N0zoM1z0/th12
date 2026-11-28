@@ -1,4 +1,5 @@
 #include "SecondaryEffectFactory.hpp"
+#include "SecondaryPulseEffect.hpp"
 #include "AnimationVmExecutionState.hpp"
 #include "SceneAnimationRelations.hpp"
 #include "StageSceneMeshConstruction.hpp"
@@ -21,8 +22,8 @@ float g_AnimationTimeScale=1.0f;
 RenderVertex g_AnimationQuad[4];
 
 // Prepared writable descriptor inputs, not a reconstruction of the original
-// seven-row initial table. Row 1 uses all actual original type 1 callbacks.
-SecondaryEffectDescriptor g_SecondaryEffectDescriptors[2];
+// seven-row initial table. Rows 1/2 use the actual original type 1/2 callbacks.
+SecondaryEffectDescriptor g_SecondaryEffectDescriptors[3];
 
 namespace
 {
@@ -47,7 +48,13 @@ void Reset()
     d.script=0;d.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryTrailEffect);
     d.update=UpdateSecondaryTrailEffect;
     d.draw=DrawSecondaryTrailEffect;d.release=ReleaseSecondaryTrailEffect;d.event=HandleSecondaryTrailEvent;
+    SecondaryEffectDescriptor &pulse=g_SecondaryEffectDescriptors[2];
+    pulse.script=0;
+    pulse.initialize=reinterpret_cast<SecondaryEffectInitializationCallback>(InitializeSecondaryPulseEffect);
+    pulse.update=UpdateSecondaryPulseEffect;pulse.draw=DrawSecondaryPulseEffect;
+    pulse.release=ReleaseSecondaryPulseEffect;pulse.event=HandleSecondaryPulseEvent;
     g_TextRandomState.seed=0x8000;g_TextRandomState.calls=0;
+    g_AnimationTimeScale=1;
     StageMeshRuntime().enabled=0;StageMeshRuntime().animationFile=&file;
 }
 void RemoveAll()
@@ -134,6 +141,59 @@ void Mesh(bool enabled)
     reinterpret_cast<VmBindingBlockView *>(mesh)->~VmBindingBlockView();
     delete mesh;delete node;Head()->next=0;RemoveAll();
 }
+void Pulse(float scale,int expectedTicks,int expectedEmissions)
+{
+    Reset();g_AnimationTimeScale=scale;CameraVector input={5,30,7},before=input;
+    AnimationVmId result=CreateSecondaryRetainedEffect(2,&input);
+    SceneAnimationVmView *vm=registry->first->vm;
+    assert(result.value==1 && vm->layer==13 && file.unknown130==1);
+    assert(vm->updateCallback==reinterpret_cast<SceneVmUpdateCallback>(UpdateSecondaryPulseEffect));
+    assert(vm->unknown48c==reinterpret_cast<unsigned int>(DrawSecondaryPulseEffect));
+    assert(vm->releaseCallback==reinterpret_cast<SceneVmReleaseCallback>(ReleaseSecondaryPulseEffect));
+    assert(vm->callback==reinterpret_cast<AnimationVmEventCallback>(HandleSecondaryPulseEvent));
+    SecondaryPulseEffectView *effect=static_cast<SecondaryPulseEffectView *>(vm->generatedVertices);
+    assert(effect->position.x==229 && effect->position.y==46 && effect->position.z==7);
+    assert(effect->radius==128 && effect->time.current==0 && effect->time.previous==-1);
+    int ticks=0;
+    while(vm->updateCallback(vm)==0)assert(++ticks<=expectedTicks);
+    assert(ticks==expectedTicks && effect->time.current==50);
+    assert(registry->nextId==static_cast<unsigned int>(1+2*expectedEmissions));
+    assert(file.unknown130==registry->nextId && g_TextRandomState.calls==4u*expectedEmissions);
+    assert(effect->radius==128.0-1.5*expectedTicks);
+    assert(effect->center.value==0x40ff0000 && effect->edge.bytes.alpha==static_cast<unsigned char>(3*expectedTicks));
+    int children=0;
+    for(SceneVmNodeView *node=vm->updateNode.next;node;node=node->next)
+    {
+        SceneAnimationVmView *child=node->vm;
+        assert(child->layer==13 && child->scriptId==0 && child->generatedVertices);
+        assert(!memcmp(&child->offset,&effect->position,sizeof(child->offset)));
+        SecondaryTrailEffectView *trail=static_cast<SecondaryTrailEffectView *>(child->generatedVertices);
+        assert(trail->time.current==1 && trail->time.previous==0 && trail->colors[0].value==0xffff40ffu);
+        assert(child->updateCallback==reinterpret_cast<SceneVmUpdateCallback>(UpdateSecondaryTrailEffect));
+        ++children;
+    }
+    assert(children==2*expectedEmissions && !memcmp(&input,&before,sizeof(input)));
+    effect->time.scale=0;SecondaryPulseEffectView snapshot=*effect;
+    unsigned int calls=g_TextRandomState.calls,requests=file.unknown130;
+    assert(vm->updateCallback(vm)==1 && !memcmp(effect,&snapshot,sizeof(snapshot)));
+    vm->callback(reinterpret_cast<AnimationEventVmView *>(vm),-7);
+    assert(!memcmp(effect,&snapshot,sizeof(snapshot)) && g_TextRandomState.calls==calls && file.unknown130==requests);
+    RemoveAll();
+}
+void FrozenPulse()
+{
+    Reset();g_AnimationTimeScale=0;CameraVector position={0,0,0};
+    CreateSecondaryRetainedEffect(2,&position);
+    SceneAnimationVmView *vm=registry->first->vm;
+    SecondaryPulseEffectView *effect=static_cast<SecondaryPulseEffectView *>(vm->generatedVertices);
+    for(int tick=0;tick<86;++tick)assert(vm->updateCallback(vm)==0);
+    assert(effect->time.current==0 && effect->time.previous==0 && effect->time.fraction==0);
+    assert(effect->radius==-1 && effect->edge.value==0x02ff00ff);
+    assert(registry->nextId==3 && file.unknown130==3 && g_TextRandomState.calls==4);
+    effect->time.current=50;effect->time.scale=0;SecondaryPulseEffectView snapshot=*effect;
+    assert(vm->updateCallback(vm)==1 && !memcmp(effect,&snapshot,sizeof(snapshot)));
+    assert(file.unknown130==3 && g_TextRandomState.calls==4);RemoveAll();
+}
 }
 int main()
 {
@@ -146,6 +206,7 @@ int main()
     {
         g_MainRuntime.flags=locking?0x8000:0;
         Trail();NoInitializer();Mesh(false);Mesh(true);
+        Pulse(1.0f,50,50);Pulse(0.5f,100,50);Pulse(2.0f,25,25);FrozenPulse();
         assert(!g_MainRuntime.criticalDepth[9] && !g_MainRuntime.criticalDepth[10]);
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[10]);

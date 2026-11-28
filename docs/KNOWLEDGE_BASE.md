@@ -3208,3 +3208,23 @@ current>=50 is inert. Draw reloads global renderer after world state and submits
 actual circle15 with32 segments. Those bodies are still source prerequisites;
 initializer exact does not close the descriptor, scheduling or product. Completed
 initializer families are removed; next supply/test the concrete callback set.
+
+
+## Type 2 pulse timing is per callback; drawing is complete exact
+
+[The complete callback package](SECONDARY_EFFECTS.md) now calls the real creator
+twice/type1 on new integer frames, but shrinks radius and wraps alpha on every
+nonterminal call. Actual64-TU both-lock creation/removal tests pass unit/half/
+double/frozen clocks, exact child/file/RNG/position state, negative radius,
+alpha wrap, skipped-frame behavior and inert completion with null scale. Final
+current source objects are used. Cold update86/native87 binds all4 fields but
+retains duplicate-current-load and hidden-result register frontiers; no exact.
+
+The actual72-byte draw is cold complete linked-PE exact with all4 fields. Real
+world-state/circle/flush packet tests pass full34 vertices/32 segments, colors,
+queued quads, signed radius and SDK mutation/capture/reload ordering, without
+owned stubs. Actual release/event3-byte owners also pass cold full normal-COFF
+zero-relocation zero-difference checks and enter the exact ledger. These close
+type2 body prerequisites, not the lower-provider frontiers or original runtime.
+Completed families are removed. Next original descriptor3/4 and full data supplier
+before controller/state integration; no historical cohort replay is needed.

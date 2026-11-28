@@ -49,6 +49,23 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Complete type2 callback source](SECONDARY_EFFECTS.md) now supplies update87,
+draw72 and release/event3/3 through actual creator/trail/timer/world/circle/flush.
+Both-lock actual64-TU unit/half/double/frozen creation/removal cases pass child/
+ID/file/RNG/position state, negative radius/alpha wrap and inert termination.
+SDK packet tests pass full34-vertex fan, caches, signed radius and mutation order.
+Cold complete draw72/all4 fields is exact; both3-byte normal-COFF callbacks are
+also exact after boundary/origin review. Update86/native87 decodes/binds all4
+fields but caches current and uses different hidden-result scratch registers;
+strict size rejection keeps that frontier. Final retained source objects were
+executed. Completed comparison/test families and receipts are removed.
+**Next source actual descriptor3/4 families:469750/1511 initialization and its
+469D40/1236 hooks, then46A250/170 and46A300/368 with their actual draw/release/event
+entries; retain the full original descriptor provider before44AF00 controller
+and state/creator/ending integration.** Types0/1/2/5/6 body prerequisites now
+have source; original data/bootstrap/product/runtime remain open.
+
+
 [Type2 pulse initialization](SECONDARY_EFFECTS.md) now supplies410720/187 as cold
 complete linked-PE exact: primary PE/MAP/PDB ownership, current receipt, all7 fields
 and zero differences after boundary/origin review. Actual-CRT44-byte data/VM/

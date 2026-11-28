@@ -501,3 +501,79 @@ The selected initializer comparison is exact. Completed initializer/fixture
 families and receipts are removed after checkpointing. Next source the real87/
 72/3/3 callback set and test through actual creator/trails/world-state/circle/
 flush providers before larger descriptor families or controller integration.
+
+
+## Complete type 2 callback source and exact drawing
+
+`SecondaryPulseUpdate.cpp` now supplies the full87-byte native behavior through
+two actual `CreateSecondaryRetainedEffect(1,position)` calls and actual timer
+advance. The active branch remains signed current<50; terminal returns1 before
+reading scale or changing data. The first guard-form candidate placed terminal
+handling first. The retained natural active-branch form follows native block
+order, but its cold primary is still **86/native87**, with exhaustive **4** uniquely
+bound fields. The compiler caches current for both comparisons; native compares
+memory then loads current again. Hidden-result scratch registers also differ.
+The strict complete-size check rejects it. No volatile qualifier, fake ABI,
+padding or partial comparison is used to suppress that frontier.
+
+The expanded actual-CRT creator fixture installs all five real type2 callbacks,
+then exercises the real pulse -> creator -> type1 trail -> VM removal graph in
+both locking modes. The timing examples produce these final values:
+
+| Scale | Nonterminal calls | New-frame emissions | Child trails | Radius | Edge alpha |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 50 | 50 | 100 | 53 | 150 |
+| 0.5 | 100 | 50 | 100 | -22 | 44 |
+| 2 | 25 | 25 | 50 | 90.5 | 75 |
+| 0 | 86, still active | 1 | 2 | -1 | 2 |
+
+Each emission creates type1 twice; every child has the translated pulse XYZ,
+actual blue-trail initializer data, script0/layer13 and actual update pointer.
+File/ID/RNG counts agree (two RNG16 steps per child initialization). Half speed
+changes radius/alpha twice per integer frame, double speed does not backfill
+skipped frames, and a frozen clock still shrinks/wraps after its first emission.
+Terminal checks pass with a null scale pointer and unchanged complete data,
+requests and RNG. Actual release/removal cleans the pulse and all children.
+The executed update/test objects are newer than the final retained sources;
+no stale guard-form executable is substituted for this validation.
+
+`SecondaryPulseDrawing.cpp` supplies410840/72 through actual world-state, circle15
+and flush. Cold complete primary PE/MAP/PDB ownership, current receipt and all
+**4** canonical fields replay with **zero differences** across the complete72
+bytes after boundary/origin review. Both renderer loads, captured data, field
+reloads and native circle calling convention remain exact. This selected unit
+enters the exact ledger; lower world/circle implementation frontiers remain open.
+
+Its independent actual-CRT drawing fixture links all owned providers, with only
+the external D3D device interface prepared by the test. It verifies real queued-
+quad flush followed by all34 fan vertices/32 segments, center/edge order, cardinal
+points/seam, Z/RHW, caches/counters, zero/negative radius and SDK-time mutation of
+global renderer, generated-data slot and captured old data. The packet observes
+the changed old record and new renderer, proving capture/reload order. No owned
+world-state, primitive or flush stub is used, and no real GPU/runtime equivalence
+is claimed by those SDK packet checks.
+
+The real410890/3 release and4108A0/3 event bodies in `SecondaryPulseCallbacks.cpp`
+each pass cold normal-COFF full COMDAT, current receipt, zero relocations and zero
+differences. These actual type2 descriptor entries are accepted exact after the
+prior review. Their read-only/nonaccess/null-input examples pass, and the creator
+fixture invokes the installed event and release roles through actual VM cleanup.
+They do not replace any missing owned behavior; VM removal owns generated memory.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-pulse-effect --unit draw-secondary-pulse-effect --unit release-secondary-pulse-effect --unit handle-secondary-pulse-event
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-pulse-effect
+scripts/repo-python scripts/compare-linked-function.py --unit draw-secondary-pulse-effect
+scripts/repo-python scripts/compare-coff-function.py --unit release-secondary-pulse-effect
+scripts/repo-python scripts/compare-coff-function.py --unit handle-secondary-pulse-event
+scripts/repo-python scripts/test-secondary-effect-factory.py
+scripts/repo-python scripts/test-secondary-pulse-drawing.py
+```
+
+Only update is an expected strict-size rejection; draw and both empty callback
+comparisons are exact. Completed comparison/test families and receipts are removed
+after checkpointing. Descriptor types0/1/2/5/6 now have their actual initializer/
+hook bodies supplied; their original initial data definition remains open. Next
+review/source actual3/4 families, retain the complete original descriptor provider,
+then join the concrete controller with state/creator/ending. Bootstrap, original
+runtime, native product and unrelated exact frontiers remain separate obligations.
