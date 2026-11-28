@@ -17149,8 +17149,8 @@ support_profiles = { "src/SecondaryDropMath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy",
 output_dir = "build/match-linked/SessionObjectTransition"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SessionObjectTransitionProbe@16"
-functions = ["SessionObjectTransitionView::TransitionLine"]
-symbol = "?TransitionLine@SessionObjectTransitionView@@QAEHHH@Z"
+functions = ["LaserLineInf::Transition"]
+symbol = "?Transition@LaserLineInf@@UAEHHH@Z"
 target_address = 0x0042A800
 size = 604
 frontier = true

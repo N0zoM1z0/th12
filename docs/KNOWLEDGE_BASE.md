@@ -126,9 +126,11 @@ and remaining session/factory owners. See [contracts](SESSION_RETAINED_ANIMATION
 ## Actual session-object transitions before dispatcher list services
 
 The complete slot+14 owners 42A800/604,42BD90/741,42E3E0/460 now have source in
-`SessionObjectTransition.cpp`. Cold complete candidate extents 579/689/450 have
-29/32/24 uniquely bound fields versus native 28/31/24. Full 562/721/418 differing
-or missing positions include 25/52/10 missing bytes; none is exact. The extra
+`SessionObjectTransition.cpp`. The line body now belongs to nominal
+`LaserLineInf::Transition`; the physical-view method only forwards and has no
+native mapping. Cold complete candidate extents 583/689/450 have
+29/32/24 uniquely bound fields versus native 28/31/24. Full 579/721/418 differing
+or missing positions include 21/52/10 missing bytes; none is exact. The extra
 line-owner field is canonical float 16 versus native retained double 16. Ordinary
 inline and /Ob2 both left outlined helpers at 404/518/282; explicit expansion
 restores actual lower-call boundaries. Original headers/TU/flags remain unknown.

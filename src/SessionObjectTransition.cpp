@@ -1,4 +1,5 @@
 #include "SessionObjectTransition.hpp"
+#include "LaserDataConstruction.hpp"
 #include "SessionObjectPolar.hpp"
 #include "SecondaryItemFactory.hpp"
 #include "SceneAnimationFactory.hpp"
@@ -53,30 +54,39 @@ __forceinline void EmitTransitionItem(const CameraVector &at)
 
 int SessionObjectTransitionView::TransitionLine(int emitItems, int respectProtection)
 {
-    if (respectProtection && protection) return 0;
+    // Physical-input adapter for existing probes/examples. The native owner is
+    // the complete nominal virtual body below, not this forwarding method.
+    return reinterpret_cast<LaserLineInf *>(this)->LaserLineInf::Transition(
+        emitItems, respectProtection);
+}
+
+int LaserLineInf::Transition(int emitItems, int respectProtection)
+{
+    SessionObjectTransitionView &object = *reinterpret_cast<SessionObjectTransitionView *>(this);
+    if (respectProtection && object.protection) return 0;
     SessionObjectPolarPair pair;
-    pair.SetPolar(angle, 8.0f);
+    pair.SetPolar(object.angle, 8.0f);
     CameraVector step = {pair.x, pair.y, 0.0f};
-    CameraVector at = {position.x + step.x, position.y + step.y, position.z + step.z};
+    CameraVector at = {object.position.x + step.x, object.position.y + step.y, object.position.z + step.z};
     step.x += step.x;
     step.y += step.y;
     step.z += step.z;
     int count = 0;
     float distance = 8.0f;
-    if (length > 16.0)
+    if (object.length > 16.0)
     {
         do
         {
             ++count;
-            EmitTransitionEffect(at, lineScript * 2 + 4);
+            EmitTransitionEffect(at, object.lineScript * 2 + 4);
             if (emitItems && !OutsideTransitionRectangle(at, 32.0)) EmitTransitionItem(at);
             at.x += step.x;
             at.y += step.y;
             at.z += step.z;
             distance += 16.0;
-        } while (length > distance + 8.0);
+        } while (object.length > distance + 8.0);
     }
-    transitionState = 1;
+    object.transitionState = 1;
     return count;
 }
 

@@ -164,9 +164,15 @@ invented as a native callee. Original production headers and flags remain unknow
 
 | Owner | Complete candidate/native | Candidate/native fields | Full differing/missing positions |
 | --- | --- | --- | --- |
-| TransitionLine | 579/604 | 29/28 | 562, including 25 missing bytes |
+| LaserLineInf::Transition | 583/604 | 29/28 | 579, including 21 missing bytes |
 | TransitionClippedLine | 689/741 | 32/31 | 721, including 52 missing bytes |
 | TransitionNodes | 450/460 | 24/24 | 418, including 10 missing bytes |
+
+The line body now belongs to the actual nominal `LaserLineInf::Transition`
+virtual. Its former physical-view entry is a forwarding source adapter without
+a native mapping. Cold replay of all three affected owners retains the clipped
+line/node results above; the nominal line context changes code generation from
+579 to 583 bytes without exact credit.
 
 Cold pinned VC9 builds have complete primary PE/MAP/PDB ownership, exhaustive
 decoded candidate fields and unique source-symbol bindings. The two line

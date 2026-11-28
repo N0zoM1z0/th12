@@ -110,8 +110,8 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    fields, EH/cookie and missing bytes were reviewed. See
    [retained construction](SESSION_RETAINED_ANIMATION.md).
    Completed source: actual session-object+14 providers 42A800/604,42BD90/741,
-   42E3E0/460. Cold full 579/604,689/741,450/460 comparisons remain nonexact:
-   29/32/24 uniquely bound fields, full562/721/418 differing/missing positions.
+   42E3E0/460. Cold full 583/604,689/741,450/460 comparisons remain nonexact:
+   29/32/24 uniquely bound fields, full579/721/418 differing/missing positions.
    Both line owners count samples; only 42BD90 clips effects (radius16). The node
    owner processes every third 14h-stride node and returns0; all use actual item/
    ANM providers and paired exact 42E880 where needed. Object+0C is transition
@@ -146,8 +146,10 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    full729 differing/missing positions including85 absent bytes; nonexact.
    Its caller context independently preserves full exact VM107/Reset315 and
    binding185/selector59 providers, but not the whole initializer/runtime gate.
-   Next integrate the nominal line transition with its existing physical owner,
-   then supply all three area owners in source dependency order
+   The nominal LaserLineInf::Transition now owns the complete line body; its
+   physical-view adapter has no native mapping. All three affected cold owners
+   were compared completely and actual-provider source examples pass.
+   Next supply all three area owners in source dependency order
    ->4286F0/95, using actual item/ANM providers. Full native sample endpoint/
    bitmask/return review remains needed. Other line virtual bodies and descriptor
    data must close before live split construction; no fixture vtable or inherited

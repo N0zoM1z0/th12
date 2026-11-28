@@ -616,7 +616,7 @@ IsSessionActorPositionOutside
 ConstructSessionRetainedAnimation
 SelectSessionRetainedAnimation
 SessionObjectPolarPair::SetPolar
-SessionObjectTransitionView::TransitionLine
+LaserLineInf::Transition
 SessionObjectTransitionView::TransitionClippedLine
 SessionObjectTransitionView::TransitionNodes
 ResetAndTransitionSessionObjects

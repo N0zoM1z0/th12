@@ -617,7 +617,7 @@ IsSessionActorPositionOutside,0x0040D560,function
 ConstructSessionRetainedAnimation,0x0041F900,function
 SelectSessionRetainedAnimation,0x0041FBE0,function
 SessionObjectPolarPair::SetPolar,0x0042E880,function
-SessionObjectTransitionView::TransitionLine,0x0042A800,function
+LaserLineInf::Transition,0x0042A800,function
 SessionObjectTransitionView::TransitionClippedLine,0x0042BD90,function
 SessionObjectTransitionView::TransitionNodes,0x0042E3E0,function
 ResetAndTransitionSessionObjects,0x00428670,function
