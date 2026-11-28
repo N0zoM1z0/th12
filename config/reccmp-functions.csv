@@ -542,3 +542,5 @@ EmitSecondaryShotHitBurst,0x0043A950,function
 ComputeSecondaryDamage,0x00439ED0,function
 AppendSecondaryEffectNode,0x004109F0,function
 InitializeSecondaryTrailEffect,0x004102B0,function
+UpdateSecondaryTrailEffect,0x004103F0,function
+SetSecondaryTrailPointPolar,0x004108E0,function

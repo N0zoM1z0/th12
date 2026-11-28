@@ -182,6 +182,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00410020,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
 0x004101F0,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-publication-origin-2026-11-26
 0x004102B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004103F0,unknown,SecondaryTrailEffect,indeterminate,unknown,th12-trail-callback-origin-2026-11-28
+0x00410590,unknown,SecondaryTrailEffect,indeterminate,unknown,th12-trail-callback-origin-2026-11-28
+0x004105C0,unknown,SecondaryTrailEffect,indeterminate,unknown,th12-trail-callback-origin-2026-11-28
+0x004105D0,unknown,SecondaryTrailEffect,indeterminate,unknown,th12-trail-callback-origin-2026-11-28
 0x004105E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00410720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004108E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

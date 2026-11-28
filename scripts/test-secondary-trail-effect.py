@@ -15,7 +15,10 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/secondary-trail-effect'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SecondaryTrailEffect.cpp', 'src/Random.cpp', 'src/StageTween.cpp', 'src/StageEasing.cpp', 'tests/secondary-trail-effect.cpp']
+    sources = ['src/SecondaryTrailEffect.cpp', 'src/SecondaryTrailUpdate.cpp',
+               'src/SecondaryTrailPolar.cpp', 'src/Random.cpp', 'src/AngleMath.cpp',
+               'src/StageTween.cpp', 'src/StageEasing.cpp',
+               'tests/secondary-trail-effect.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

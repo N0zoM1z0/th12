@@ -49,6 +49,20 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual trail update and callback review](SECONDARY_EFFECTS.md) now supplies
+4103F0/407 and4108E0/30 polar source. The four known type1/5 callback gaps are
+explicit reviewed candidates with conservative origins and complete extents.
+Both-lock real init/update lifetimes at unit/half speed pass all15 points/62 RNG16
+steps, alpha saturation, frozen/equal-frame timing and inert completion. Cold
+update401/native407 decodes18 fields,17 canonical bindings and unnamed pi+232
+open; standalone polar32/native30 has zero fields. Strict sizes reject both.
+Affected initializer cold replay retains310/all9 bindings and22 differences.
+**Next source410590/42 drawing with actual world-state/polyline providers and
+actual4105C0/3 release plus4105D0/3 event, then the real general creator.**
+Completed comparison/test families and update/polar/initializer raw reviews are
+removed; pending drawing/controller/creator evidence remains private.
+
+
 [Actual type 1 trail initialization](SECONDARY_EFFECTS.md) now supplies4102B0/310
 with real216-byte malloc/zeroing, RNG, timer and ARGB ramp. Both-lock real-CRT
 full-record/VM-retention/high-bit/alias/unordered checks pass. Cold complete primary

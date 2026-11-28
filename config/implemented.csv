@@ -541,3 +541,5 @@ EmitSecondaryShotHitBurst
 ComputeSecondaryDamage
 AppendSecondaryEffectNode
 InitializeSecondaryTrailEffect
+UpdateSecondaryTrailEffect
+SetSecondaryTrailPointPolar

@@ -6,6 +6,7 @@
 struct SecondaryTrailPoint
 {
     float x,y;
+    void Set(float angle,float radius);
 };
 struct SecondaryTrailEffectView
 {
@@ -24,3 +25,4 @@ typedef char SecondaryTrailEffectLayout[(
 
 typedef int (__fastcall *SecondaryEffectInitializer)(SceneAnimationVmView *,const CameraVector *);
 int __fastcall InitializeSecondaryTrailEffect(SceneAnimationVmView *vm,const CameraVector *position);
+int __fastcall UpdateSecondaryTrailEffect(SceneAnimationVmView *vm);

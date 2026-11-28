@@ -157,3 +157,67 @@ scripts/repo-python scripts/test-secondary-trail-effect.py
 ```
 
 Completed initializer comparison/test families are removed after checkpointing.
+
+
+## Installed callback boundaries and trail update
+
+The original descriptor types1/5 contain the only observed raw pointers to
+4103F0 (at4AF180/4AF1E0),410590 (184/1E4),4105C0 (188/1E8) and4105D0 (18C/1EC).
+Canonical-byte recursive review reaches all117 instructions/407 bytes of update,
+all13/42 of draw and both instructions/3 bytes of each last callback. Each ends
+at its actual RET before INT3 padding; there are no unknown/interior bytes. A
+complete text fixed-control scan and raw pointer scan of all PE sections find
+no external interior destinations. These four inventory gaps are now explicit
+reviewed candidates, with conservative indeterminate origins. That records these
+known gaps; it does not prove exhaustive executable or original-author coverage.
+
+4103F0 returns1 immediately for signed current>=16 before reading scale or
+modifying data. Otherwise, a new integer frame fades alpha of points[0,current)
+by16 with saturation at zero, obtains an actual RNG32 unit float, stores
+radius=float(unit*8.0+8.0), and calls the actual XY polar owner for points[current].
+It adds the previous point XY with float stores, then obtains a second actual
+signed-unit float, stores float-pi multiplication, divides that stored float by
+double10 and adds the resulting float through actual `AddAngles`. It does not
+sample/interpolate skipped frames. The inlined timer protocol always records
+previous=current; strictly0.99f<scale<1.01f increments current with i386 wrapping
+and fraction by double1 independently, otherwise stores float(scale+fraction)
+before CRT integer conversion. Equal-frame calls still advance time but do not
+fade, sample RNG or create a point. Zero time scale generates once on an initially
+new frame, then remains frozen. Negative/out-of-domain indices are not repaired.
+
+`SecondaryTrailUpdate.cpp` supplies the full owner. Cold primary ownership is
+**401/native407** with complete decoding of **18** fields:17 unique canonical
+bindings, and unnamed float-pi at+232 explicitly unbound. All actual RNG/angle/
+polar/conversion services remain linked; native register/frame/point cursor/FP
+scheduling and the unnamed field remain nonexact. Strict complete-size rejection
+confers no exact credit. The checked header's method declaration also triggered
+an explicit affected initializer cold replay: complete310, all9 fields and the
+same22 color-loop differences. No historical header cohort was rebuilt.
+
+4108E0/30 is byte-identical to separately owned43ACC0 but remains its own original
+function. `SecondaryTrailPolar.cpp` provides the real XY cos/sin operation; the
+standalone fast-math /GL complete32-byte primary has zero linked fields, separate
+FCOS/FSIN and EAX destination versus native FSINCOS and an ECX spill. Its complete
+size rejection remains nonexact. Ordinary precise polar support in the update
+context preserves the observed thiscall entry; a fake register ABI is not used.
+
+The real-CRT fixture joins actual initialization through all15 generated points
+to completion at unit and half speed, in both lock modes. It verifies exactly62
+RNG16 steps, point lengths, retained origin, full timer/record contents, final
+colors and inert repeated completion. Targeted checks also pass exact initial
+point/angle/seed, alpha below/equal16 saturation, equal-frame suppression, frozen
+clock and independent current/fraction advancement. The final test source list
+was relinked without an unnecessary VM-construction object; all owned providers
+remain real. Only the changed test TU was rebuilt for the final lifetime cases.
+These are bounded owned-graph checks, not original-game frame/runtime equivalence.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-trail-effect --unit secondary-trail-point-polar
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-trail-effect
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-trail-point-polar
+scripts/repo-python scripts/test-secondary-trail-effect.py
+```
+
+Completed families and raw update/polar/initializer reviews are removed after
+checkpointing. Next source actual draw410590 through existing real world-state/
+polyline providers and the two actual3-byte callback owners, then general creator.

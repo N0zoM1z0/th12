@@ -3099,3 +3099,23 @@ replay, but no exact credit follows. Native red-address cursor versus candidate
 alpha-address cursor is a concrete later TU/compiler frontier. Continue through
 the actual installed update/draw/release/event owners, not a null callback path.
 Completed comparison/test families are removed.
+
+
+## Actual trail updates generate on new integer frames, then always advance time
+
+[The complete installed callback review](SECONDARY_EFFECTS.md) adds the four
+known descriptor type1/5 gaps with full recursive extents and no external
+interior references. Update407 now has actual source: fade old alpha, store an
+8..16 radius from one uint sample, create/add a point, store float-pi then /10
+from a second sample and call actual angle addition. Equal frames still advance
+the timer. Zero scale generates once, then freezes; signed current>=16 completes
+without touching scale or data. This preserves the actual two-stage FP stores.
+
+Actual init/update lifetimes pass both lock modes at unit/half speed through15
+points and62 RNG16 steps, including retained bytes/colors, alpha saturation,
+frozen/equal frames and inert completion. Cold complete update401/native407 owns/
+decodes18 fields,17 unique canonical bindings with unnamed pi open. The real
+polar leaf32/native30 has zero fields; native FSINCOS/ECX spill remains open.
+Affected initializer cold replay retains310/all9 fields and22 differences. No
+exact acceptance or original-runtime claim is added; completed families are
+removed. Actual drawing and the two actual3-byte callback owners are next.

@@ -15197,3 +15197,55 @@ linkages = [
   { offset = 111, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x4a3cd8 },
   { offset = 164, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
 ]
+
+
+[units.update-secondary-trail-effect]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryTrailUpdate.cpp"
+inputs = ["src/SecondaryTrailEffect.hpp"]
+support_sources = ["src/SecondaryTrailEffect.cpp", "src/SecondaryTrailPolar.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/StageTween.cpp", "probes/secondary-trail-update-context.cpp"]
+normal_support_sources = ["src/SecondaryTrailPolar.cpp"]
+output_dir = "build/match-linked/SecondaryTrailUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryTrailUpdateProbe@32"
+functions = ["UpdateSecondaryTrailEffect"]
+symbol = "?UpdateSecondaryTrailEffect@@YIHPAUSceneAnimationVmView@@@Z"
+target_address = 0x4103f0
+size = 407
+# Complete401/native407; all18 fields decoded, unnamed pi at+232 remains open.
+# This17-field frontier subset cannot authorize exact acceptance.
+linkages = [
+  { offset = 78, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x4ce568 },
+  { offset = 83, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x464440 },
+  { offset = 101, type = "DIR32", symbol = "__real@4f800000", target = 0x4a3e10 },
+  { offset = 107, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x4a3eb0 },
+  { offset = 129, type = "DIR32", symbol = "__real@4020000000000000", target = 0x4a4078 },
+  { offset = 159, type = "REL32", symbol = "?Set@SecondaryTrailPoint@@QAEXMM@Z", target = 0x4108e0 },
+  { offset = 180, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x4ce568 },
+  { offset = 185, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x464440 },
+  { offset = 203, type = "DIR32", symbol = "__real@4f800000", target = 0x4a3e10 },
+  { offset = 209, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x4a3ea8 },
+  { offset = 218, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a3ce0 },
+  { offset = 246, type = "DIR32", symbol = "__real@4024000000000000", target = 0x4a3e40 },
+  { offset = 272, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x464640 },
+  { offset = 305, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x4a3db0 },
+  { offset = 318, type = "DIR32", symbol = "__real@3f8147ae", target = 0x4a3dac },
+  { offset = 340, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a3ce0 },
+  { offset = 385, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0 },
+]
+
+[units.secondary-trail-point-polar]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryTrailPolar.cpp"
+inputs = ["src/SecondaryTrailEffect.hpp"]
+support_sources = ["probes/secondary-trail-polar-context.cpp"]
+output_dir = "build/match-linked/SecondaryTrailPolar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/fp:fast"]
+entry = "SecondaryTrailPolarProbe@12"
+functions = ["SetSecondaryTrailPointPolar"]
+symbol = "?Set@SecondaryTrailPoint@@QAEXMM@Z"
+target_address = 0x4108e0
+size = 30
+linkages = []
