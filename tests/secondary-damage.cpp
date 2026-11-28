@@ -1,0 +1,254 @@
+#include "SecondaryDamage.hpp"
+#include "SecondaryShotBurst.hpp"
+#include "SecondarySpecialDamageDispatch.hpp"
+#include "AnimationVmExecutionState.hpp"
+#include "SceneAnimationFactory.hpp"
+#include "SessionHostState.hpp"
+#include "StageSceneObjects.hpp"
+#include "MainRuntime.hpp"
+#include "AsciiSceneLifetime.hpp"
+#include "SoundEffectEnqueue.hpp"
+#include <assert.h>
+#include <limits.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+MainRuntimeView g_MainRuntime={0};
+RenderBatchView *g_RenderBatch;
+AsciiSceneView *g_AsciiScene;
+SecondaryHostFilesView *g_SecondaryActorFiles;
+SecondaryActorReferencesView *g_SecondaryActorReferences;
+void *g_SessionOwner43c4;
+SoundManagerQueueView g_SoundManagerQueue;
+SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
+RandomStateView g_PrimaryRandomState={0x1234,0,0},g_TextRandomState={0x5678,0,0};
+CameraVector g_AnimationExternalVector={0,0,0};
+float g_AnimationTimeScale=1.0f;
+RenderVertex g_AnimationQuad[4];
+
+// One prepared data contribution models canonical settings+4 score aliasing.
+// The driver checks COFF offsets before linking; main checks runtime addresses.
+#pragma data_seg(".dmgs")
+extern "C" int SecondaryDamageSettingsStart=0;
+int g_SecondaryActorScore=0;
+extern "C" unsigned char SecondaryDamageSettingsTail[0x80]={0};
+#pragma data_seg()
+#pragma comment(linker,"/alternatename:?g_SessionSettings@@3USessionSettingsPrefixView@@A=_SecondaryDamageSettingsStart")
+
+namespace
+{
+const unsigned int ownerBytes=0xc440+16;
+unsigned char *buffer,*before;
+SecondaryDamageOwnerView *owner;
+SessionVmOwner43c4View *session;
+SceneVmRegistryView *registry;
+SceneAnimationFileView file;
+SecondaryShotDescriptor descriptor;
+AnimationVmInstruction halt={2,8,0,0};
+unsigned char *scripts[256];
+CameraVector target={0,50,99},extent={32,32,-99};
+
+float FloatBits(unsigned int bits)
+{
+    float value;memcpy(&value,&bits,4);return value;
+}
+void Reset()
+{
+    memset(buffer,0xa5,ownerBytes);memset(registry,0,sizeof(*registry));
+    memset(session,0,sizeof(*session));owner->file=&file;
+    owner->frame.previous=0;owner->frame.current=1;
+    for(int i=0;i<256;++i)owner->shots[i].state=2;
+    for(int j=0;j<128;++j)owner->areas[j].flags=0;
+    SecondaryShotBeamActive(g_SecondaryActorReferences,0)=0;
+    SecondaryShotBeamActive(g_SecondaryActorReferences,1)=0;
+    memset(&g_SessionSettings,0,sizeof(g_SessionSettings));g_SecondaryActorScore=10;
+    file.index=7;file.unknown130=0;file.busy=0;file.scripts=scripts;
+    memset(&descriptor,0,sizeof(descriptor));descriptor.damage=5;
+    descriptor.width=descriptor.height=24;descriptor.speed=8;
+    descriptor.script=2;descriptor.hitScript=9;descriptor.sound=-1;
+    memset(&g_SoundManagerQueue,0,sizeof(g_SoundManagerQueue));
+    for(int k=0;k<12;++k)g_SoundManagerQueue.effects.ids[k]=-1;
+    g_TextRandomState.seed=0x5678;g_TextRandomState.calls=0;
+    target.x=0;target.y=50;target.z=99;extent.x=extent.y=32;extent.z=-99;
+}
+SecondaryShotView &Shot(int type,int amount)
+{
+    descriptor.type=static_cast<unsigned char>(type);descriptor.damage=static_cast<short>(amount);
+    memset(&owner->shots[0],0,sizeof(owner->shots[0]));
+    CameraVector position={0,50,3.5f};
+    assert(CreateSecondaryShot(g_SecondaryActorReferences,&position,&descriptor,0)==0);
+    SecondaryShotView &shot=owner->shots[0];
+    SceneAnimationVmView *vm=registry->first->vm;vm->rotation.z=1.25f;
+    assert(shot.animationId==1 && vm->id==1);return shot;
+}
+SecondaryDamageAreaView &Area(unsigned int flags,int amount)
+{
+    SecondaryDamageAreaView &area=owner->areas[0];memset(&area,0,sizeof(area));
+    area.flags=flags;area.damage=amount;area.limit=999999;area.period=4;
+    area.time.previous=0;area.time.current=1;
+    area.motion.position.x=0;area.motion.position.y=50;
+    area.radius=1;area.width=area.height=2;return area;
+}
+void Ordinary(int type,int gate,int amount,int expectedDamage)
+{
+    Reset();SecondaryShotView &shot=Shot(type,amount);session->selectionGate=gate;
+    // Keep dispatch at its native zero index while independently testing gate.
+    SecondaryShotView expected=shot;CameraVector velocity=shot.motion.velocity;
+    SceneAnimationVmView *oldVm=registry->first->vm;
+    assert(ComputeSecondaryDamage(&target,&extent)==expectedDamage);
+    assert(shot.state==2 && shot.hit==1 && shot.animationId==2 && shot.descriptor==&descriptor);
+    assert(shot.motion.speed==1 && shot.motion.position.z==0.1f);
+    assert(!memcmp(&shot.motion.velocity,&velocity,sizeof(velocity)));
+    assert(shot.motion.position.x==expected.motion.position.x && shot.motion.position.y==expected.motion.position.y);
+    assert(oldVm->flags.value&0x10000000u);
+    SceneAnimationVmView *vm=registry->firstTail->vm;
+    assert(vm->id==2 && vm->scriptId==(type==3 && gate?15:14) && vm->layer==23);
+    assert((vm->flags.value&4) && vm->rotation.z==1.25f);
+    assert(vm->offset.x==shot.motion.position.x+224.0 && vm->offset.y==66 && vm->offset.z==0.1f);
+    assert(g_SecondaryActorScore==10+(expectedDamage/10+10)/10);
+    unsigned int requests=file.unknown130;
+    assert(ComputeSecondaryDamage(&target,&extent)==0 && file.unknown130==requests);
+}
+void Sustained()
+{
+    Reset();SecondaryShotView &beam=Shot(2,5);beam.time.previous=2;beam.time.current=3;
+    SceneAnimationVmView *vm=registry->first->vm;vm->event=-9;
+    assert(ComputeSecondaryDamage(&target,&extent)==0);
+    assert(beam.hit==1 && beam.signaled==1 && vm->event==2 && beam.state==1);
+    assert(g_SecondaryActorScore==10 && file.unknown130==2); // beam auxiliary VM
+    vm->event=-7;beam.time.previous=3;beam.time.current=4;
+    assert(ComputeSecondaryDamage(&target,&extent)==5 && vm->event==-7 && beam.state==1);
+    beam.time.previous=4;assert(ComputeSecondaryDamage(&target,&extent)==0);
+    Reset();SecondaryShotView &shot=Shot(4,5);vm=registry->first->vm;vm->event=-9;
+    assert(ComputeSecondaryDamage(&target,&extent)==5 && shot.state==1 && shot.hit==1 && vm->event==-9);
+    shot.time.current=3;shot.time.previous=2;assert(ComputeSecondaryDamage(&target,&extent)==0);
+    // Type2's second rounded Y shift makes a point above the ordinary top hit.
+    Reset();Shot(2,5);target.y=30;extent.x=extent.y=0;
+    assert(ComputeSecondaryDamage(&target,&extent)==5);
+    Reset();Shot(4,5);target.y=30;extent.x=extent.y=0;
+    assert(ComputeSecondaryDamage(&target,&extent)==0);
+}
+void Burst(bool capacity)
+{
+    Reset();descriptor.hit=EmitSecondaryShotHitBurst;
+    SecondaryShotView &original=Shot(0,3);
+    if(capacity)
+        for(int i=1;i<=6;++i)memset(&owner->shots[i],0,sizeof(owner->shots[i]));
+    assert(ComputeSecondaryDamage(&target,&extent)==(capacity?15:3));
+    assert(original.state==2 && original.hit==1 && original.motion.speed==1);
+    assert(g_TextRandomState.calls==2 && g_SecondaryActorScore==11);
+    assert(registry->nextId==(capacity?8u:2u));
+    for(int j=1;j<=6 && capacity;++j)
+    {
+        const SecondaryShotView &shot=owner->shots[j];
+        assert(shot.state==1 && shot.hit==1 && shot.damage==2);
+        assert(shot.descriptor==&g_SecondaryBurstShotDescriptor);
+    }
+    assert(g_SoundManagerQueue.effects.ids[0]==(capacity?40:-1));
+    if(capacity)assert(g_SoundManagerQueue.effects.counts[0]==6);
+}
+void AreaGeometry()
+{
+    Reset();extent.x=extent.y=0;Area(1,5);target.x=1;
+    assert(ComputeSecondaryDamage(&target,&extent)==5 && owner->areas[0].accumulated==5);
+    Reset();extent.x=extent.y=0;Area(1,5);target.x=FloatBits(0x3f800001);
+    assert(ComputeSecondaryDamage(&target,&extent)==0);
+    // Area bounds retain precision, unlike the rounded shot box below.
+    Reset();extent.x=extent.y=0;SecondaryDamageAreaView &area=Area(1,5);
+    area.motion.position.x=16777218;area.width=3;target.x=16777216;
+    assert(ComputeSecondaryDamage(&target,&extent)==0);
+    Reset();extent.x=extent.y=0;SecondaryShotView &shot=Shot(4,5);
+    shot.motion.position.x=16777218;shot.width=3;target.x=16777216;
+    assert(ComputeSecondaryDamage(&target,&extent)==5);
+    Reset();extent.x=extent.y=0;Area(3,5);target.x=1;target.y=50.0001f;
+    assert(ComputeSecondaryDamage(&target,&extent)==5); // float-rounded squared distance
+    Reset();extent.x=extent.y=0;Area(3,5);target.x=FloatBits(0x3f800001);
+    assert(ComputeSecondaryDamage(&target,&extent)==0);
+    Reset();extent.x=extent.y=0;Area(3,5).radius=-1;target.x=1;
+    assert(ComputeSecondaryDamage(&target,&extent)==5);
+    Reset();extent.x=extent.y=0;SecondaryDamageAreaView &rot=Area(1,5);
+    rot.width=4;rot.height=2;rot.angle=1.5707963705062866f;target.x=0.9f;target.y=51.5f;
+    assert(ComputeSecondaryDamage(&target,&extent)==5);
+    target.x=1.1f;assert(ComputeSecondaryDamage(&target,&extent)==0);
+    Reset();Area(1,5).angle=0.7853981852531433f;extent.x=2;extent.y=0;target.x=2.2f;
+    assert(ComputeSecondaryDamage(&target,&extent)==0); // target dimensions are not rotated
+    Reset();Area(1,5).angle=FloatBits(0x7fc12345);
+    assert(ComputeSecondaryDamage(&target,&extent)==5);
+    Reset();Area(3,5).radius=FloatBits(0x7fc12345);
+    assert(ComputeSecondaryDamage(&target,&extent)==5);
+    Reset();Shot(4,5);target.y=FloatBits(0x7fc12345);
+    assert(ComputeSecondaryDamage(&target,&extent)==5); // unordered target bottom passes
+    Reset();Shot(4,5).motion.position.y=-50;target.y=-50;
+    assert(ComputeSecondaryDamage(&target,&extent)==0);
+}
+void AreaGatesAndScore()
+{
+    const struct { int previous,current,period,result; } cases[]={
+        {3,4,4,0},{4,4,4,5},{4,5,4,5},{0,0,0,5},{-5,-4,4,0},{-4,-3,4,5}};
+    for(unsigned int i=0;i<sizeof(cases)/sizeof(cases[0]);++i)
+    {
+        Reset();SecondaryDamageAreaView &a=Area(3,5);
+        a.time.previous=cases[i].previous;a.time.current=cases[i].current;a.period=cases[i].period;
+        assert(ComputeSecondaryDamage(&target,&extent)==cases[i].result);
+    }
+    Reset();SecondaryDamageAreaView &a=Area(3,5);a.accumulated=8;a.limit=10;
+    assert(ComputeSecondaryDamage(&target,&extent)==5 && a.accumulated==13 && !a.damage && a.flags==3);
+    assert(ComputeSecondaryDamage(&target,&extent)==0 && a.accumulated==13 && a.flags==3);
+    Reset();Area(3,100);
+    assert(ComputeSecondaryDamage(&target,&extent)==80 && owner->areas[0].accumulated==100);
+    Reset();Area(3,-200);assert(ComputeSecondaryDamage(&target,&extent)==-200 && g_SecondaryActorScore==9);
+    Reset();Area(3,-1);assert(ComputeSecondaryDamage(&target,&extent)==-1 && g_SecondaryActorScore==11);
+    Reset();Area(3,1).accumulated=INT_MAX;g_SecondaryActorScore=INT_MAX;
+    assert(ComputeSecondaryDamage(&target,&extent)==1 && owner->areas[0].accumulated==INT_MIN);
+    assert(owner->areas[0].damage==1 && g_SecondaryActorScore==INT_MIN);
+    Reset();Area(3,1);g_SecondaryActorScore=999999999;
+    assert(ComputeSecondaryDamage(&target,&extent)==1 && g_SecondaryActorScore==999999999);
+    Reset();g_SecondaryActorScore=1000000005;
+    assert(ComputeSecondaryDamage(&target,&extent)==0 && g_SecondaryActorScore==1000000005);
+}
+void Special()
+{
+    Reset();session->selectionGate=1;
+    SecondarySpecialDamageSettingsView &settings=
+        *reinterpret_cast<SecondarySpecialDamageSettingsView *>(&g_SessionSettings);
+    settings.primary=2;settings.secondary=0;Area(3,5);Shot(4,3);
+    assert(ComputeSecondaryDamage(&target,&extent)==22);
+    Reset();session->selectionGate=1;
+    settings.primary=1;settings.secondary=0;session->firstTime.previous=3;session->firstTime.current=4;
+    SecondarySpecialDamageView *special=reinterpret_cast<SecondarySpecialDamageView *>(session);
+    special->x=0;special->y=50;target.y=-50;extent.x=extent.y=0;
+    assert(ComputeSecondaryDamage(&target,&extent)==70);
+    Reset();session->selectionGate=1;settings.primary=1;settings.secondary=1;
+    session->firstTime.current=30;session->firstTime.fraction=30;target.y=447;
+    assert(ComputeSecondaryDamage(&target,&extent)==0);
+    target.y=448;assert(ComputeSecondaryDamage(&target,&extent)==16);
+}
+}
+int main()
+{
+    assert(reinterpret_cast<unsigned char *>(&g_SecondaryActorScore)==
+        reinterpret_cast<unsigned char *>(&g_SessionSettings)+4);
+    buffer=static_cast<unsigned char *>(malloc(ownerBytes));before=static_cast<unsigned char *>(malloc(ownerBytes));
+    registry=static_cast<SceneVmRegistryView *>(calloc(1,sizeof(*registry)));
+    session=static_cast<SessionVmOwner43c4View *>(calloc(1,sizeof(*session)));
+    assert(buffer && before && registry && session);owner=reinterpret_cast<SecondaryDamageOwnerView *>(buffer);
+    g_SecondaryActorReferences=reinterpret_cast<SecondaryActorReferencesView *>(buffer);
+    g_RenderBatch=reinterpret_cast<RenderBatchView *>(registry);g_SessionOwner43c4=session;
+    for(int i=0;i<256;++i)scripts[i]=reinterpret_cast<unsigned char *>(&halt);
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[9]);
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[10]);
+    for(int locking=0;locking<2;++locking)
+    {
+        g_MainRuntime.flags=locking?0x8000:0;Reset();owner->frame.current=owner->frame.previous;
+        memcpy(before,buffer,ownerBytes);g_SessionOwner43c4=NULL;
+        assert(ComputeSecondaryDamage(NULL,NULL)==0 && !memcmp(before,buffer,ownerBytes));
+        g_SessionOwner43c4=session;
+        Ordinary(0,0,5,5);Ordinary(3,0,5,5);Ordinary(3,1,5,6);Ordinary(3,1,-5,-6);
+        Sustained();Burst(true);Burst(false);AreaGeometry();AreaGatesAndScore();Special();
+        assert(!g_MainRuntime.criticalDepth[9] && !g_MainRuntime.criticalDepth[10]);
+    }
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[10]);
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);
+    free(session);free(registry);free(before);free(buffer);return 0;
+}

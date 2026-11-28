@@ -49,15 +49,17 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
-[Damage integration contract](SECONDARY_DAMAGE.md) now records the full 1438-byte
-native span, all local control flow, current canonical fields and source/provider
-order. It is a source prerequisite review, not a source or exact claim. Preserve
-rounded shot/beam boxes versus unrounded area-axis bounds, circle/rotated float
-stores, unordered outside tests and inverted area modulo eligibility. Ordinary
-hit conversion multiplies **speed+2C** by 0.125 and writes position.Z+1C=float 0.1.
-**Next implement 439ED0/1438 with all actual providers and the real hit burst,**
-including same-pass slot mutation, event/descriptor reloads, VM replacement and
-result/score wrapping. Then continue state/creator and the concrete controller.
+[Complete damage owner](SECONDARY_DAMAGE.md) now supplies 439ED0/1438 through
+all actual hit-burst/ANM/timer/special/area services. Both-lock real-CRT live-slot
+mutation, VM replacement, geometry/rounding/modulo and score/counter wrapping pass;
+settings/score aliasing is checked in COFF and at runtime. Cold complete primary
+1279/native1438 owns and decodes all 21 uniquely bound fields. Aligned frame,
+cursors/FP scheduling, three versus one ANM call sites and private provider register
+contracts remain nonexact; strict full-size rejection grants no exact credit.
+**Next inspect/reconstruct concrete 44AF00/1700 controller and 40FBE0/324 lower
+creator, then close 413840 state / 412990 creator / 414AF0 ending cycle.**
+Damage families and completed raw review are removed; cold-build only the selected
+recipe for another comparison. Native product/original runtime remain open.
 
 
 [Actual six-shot hit burst](ACTOR_CROSS_SYSTEM.md) now supplies 43A950/243 and typed

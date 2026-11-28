@@ -3046,3 +3046,21 @@ not velocity: EDI is shot+18, so EDI+14 resolves record+2C. Preserve callback/
 event/reload ordering, same-pass new-shot scanning, capped result and wrapping
 score arithmetic. All required lower sources are now available; next reconstruct
 this actual owner with those interfaces before actor state/creator/controller.
+
+
+## Complete damage owner joins the actual mutable shot graph
+
+[Damage source and reproducible checks](SECONDARY_DAMAGE.md) now supply the
+full 1438-byte native owner. The real six-shot callback's newly created slots
+are processed in the same damage scan; callback/event descriptor reloads, VM
+replacement, different shot/area rounding and opposite modulo gates are retained.
+Both-lock real-CRT examples pass with actual providers, including canonical
+settings/score alias identity, area accumulation and score signed wrapping.
+
+Cold VC9 complete primary ownership is 1279/native1438; all 21 decoded fields
+bind uniquely to supported canonical roots/constants/callees. Native aligned
+frame/cursors/FP scheduling, three versus one ANM creation calls and provider
+private register contracts remain nonexact. Strict full-owner size rejection is
+retained; this adds source coverage only, not exact or original-runtime credit.
+The remaining upper dependency is the concrete controller/lower creator before
+state/creator/ending closure. Completed families/raw review are removed.

@@ -117,3 +117,50 @@ RNG/ANM effects. Known callback behavior does not authorize a fabricated nonzero
 veto provider; retain the native branch structurally and keep the wider loader/
 callback domain explicit. Prepared owned-graph results do not close actor/player
 bootstrap, the state/creator/controller cycle or original-game runtime.
+
+
+## Complete damage source checkpoint
+
+`SecondaryDamage.cpp` now supplies the complete 439ED0/1438 owner, with a
+checked view of the existing file, frame, 256 shots and 128 areas. It joins the
+actual hit burst, retained-shot factory, ANM creation/lookup/release/event,
+new-multiple predicate, translation and special dispatch. No new owner allocation
+or original nominal type is inferred. Descriptor reloads and the originally
+captured owner remain distinct from the burst callback's per-iteration global
+reloads. All native local paths and external reads/calls have source counterparts.
+
+The first cold VC9 `/GL` context produces one complete **1279-byte** primary
+PE/MAP/PDB contribution. Its receipt is current and all **21** decoded linked
+fields have unique supported canonical bindings: reference/session/score roots,
+half/0.1/one-eighth constants and every direct provider including CRT sine/cosine.
+The recipe records every field. Complete ownership review succeeds at the actual
+1279-byte size; the strict native 1438-byte comparator correctly rejects the size.
+No prefix or masked comparison grants exact credit. The native aligned frame,
+shot/area cursor registers, FP scheduling/cleanup, three ANM call sites versus one
+shared source call and VM creation/translation/special private register contracts
+remain codegen frontiers. The full original extent remains the acceptance target.
+
+`scripts/test-secondary-damage.py` builds a real CRT-linked VC9 i386 executable
+with the complete actual provider graph. It verifies canonical settings/score
+aliasing at COFF offsets and runtime addresses. Both locking modes pass equal-frame
+early return before nullable inputs, ordinary/type3 bonus/negative damage, one-shot
+beam signaling, actual timer polarity, preserved velocity and VM rotation, script/
+layer/Z/speed/offset conversion, live same-pass six-shot burst and full capacity,
+all three area geometries, touching/next-float/unordered bounds, distinct rounded
+shot versus unrounded area bounds, signed modulo, accumulation/score wrap, damage
+cap, score upper clamp and actual special dispatch. No owned provider is replaced;
+the known real callback covers mutation, while a fabricated veto callback is not
+introduced. This proves bounded owned-graph behavior, not original-game runtime.
+
+Reproduce only this selected family after cleanup:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit compute-secondary-damage
+scripts/repo-python scripts/compare-linked-function.py --unit compute-secondary-damage
+scripts/repo-python scripts/test-secondary-damage.py
+```
+
+The comparison remains an expected strict size rejection. Complete generated
+families and the completed damage raw review are removed after the checkpoint.
+Next reconstruct the concrete ending controller/lower creator and then close the
+state/creator/ending cycle with these actual damage services.

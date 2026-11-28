@@ -538,3 +538,4 @@ SecondaryShotOffset::Set
 CreateSecondaryShot
 UpdateSecondaryBurstShot
 EmitSecondaryShotHitBurst
+ComputeSecondaryDamage
