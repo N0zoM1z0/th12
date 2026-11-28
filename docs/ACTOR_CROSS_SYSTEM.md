@@ -3,13 +3,13 @@
 The completed item/distribution sources and the maintained ending body expose
 the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
-symbols or proof of authorship. Graze now has complete source; the other entries
-below still require source.
+symbols or proof of authorship. Graze and the contact transition now have
+complete source; the other entries below still require source.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
 | --- | ---: | --- |
-| 004391C0 | 304 | RegisterSecondaryGraze; complete source, all22 fields replay at native positions; ten stack-byte differences remain |
-| 00438370 | 561 | Contact transition: state 4, script 79 plus 32 script 80 ANMs, actual lookup/positioning, timers, optional sound 2, embedded binding and distortion flags |
+| 004391C0 | 304 | RegisterSecondaryGraze; complete source, all 22 fields replay at native positions; ten stack-byte differences remain |
+| 00438370 | 561 | EnterSecondaryContactState; complete source and passing 47-provider graph; full 508/561 frontier with 18/17 fields |
 | 00437980 | 244 | XY contact/near-contact test, session/state/flag gates; calls 438370 on an eligible contact |
 | 00407700 | 29 | Timer current differs from previous and current modulo the supplied period is zero; no outbound calls |
 | 00422C10 | 35 | Actual XYZ translation: X+32+192 doubles, Y+16 double, Z copy; no outbound calls |
@@ -85,6 +85,72 @@ creation, lookup, VM binding and timers. Its embedded VM pointer and flag/sessio
 reloads require complete review before source. Distortion storage is the existing
 4B43CC global and session owners already have canonical declarations.
 
+## Contact transition source checkpoint
+
+`EnterSecondaryContactState` now reconstructs all 151 native instructions and
+the complete 561-byte owner. Its checked physical projection shares the existing
+4B4514 reference-owner declaration. It names only the observed file/VM, position,
+config, state, timers and flags; it does not establish the original nominal
+player class or complete allocation. Distortion/dialogue views likewise reuse
+existing globals rather than adding storage. Existing source/accepted producers
+and their declarations are unchanged.
+
+The transition writes state 4, captures translated XYZ once, creates script 79 at
+layer 0/null position, then uses actual VM-ID lookup to apply that position. It
+repeats creation/lookup for 32 script 80 VMs, reloading the actor file each time.
+The first timer resets current/fraction to 0 and previous to-1; the second later
+receives current/fraction 6 and previous 5. Their initialization flags and retained
+scale pointers follow the native protocols. Dialogue+0x60 mask 0x200 controls optional
+sound 2. Actual embedded VM script 0 binding follows, then fresh distortion/session
+reads. Active distortion at elapsed 60 or later clears mask 0x22 and word+0x80;
+before 60, a nonzero session selection sets mask 0x20. A zero selection preserves
+an existing 0x20 flag rather than clearing it.
+
+```bash
+scripts/repo-python scripts/test-secondary-contact.py
+scripts/repo-python scripts/build-match-unit.py --unit enter-secondary-contact-state
+scripts/repo-python scripts/compare-linked-function.py --unit enter-secondary-contact-state
+```
+
+Cold primary 508/native 561 has complete MAP/PDB ownership and exhaustive 18-field
+decoding. Every candidate field binds uniquely to a native destination; none is
+missing, but an additional FindAnimationVmById call replaces the native hot-loop
+inline lookup, giving 18 versus 17 fields. Native loop lookup, ID-result/file
+argument layout, zero/position register allocation, sound input register and
+restore scheduling remain different. Ordinary script-binding support retains
+the actual native embedded-BindScript entry contract. Complete-size rejection
+grants no exact credit; no copied lookup bytes, fake sound parameter or padding
+is used. The actual 244-byte incoming classifier is the next useful context.
+
+The 47-provider real-CRT graph passes both lock modes with actual generic ANM
+creation, reset/binding/publication, lookup, interpreter and sound code. It
+checks all 33 created VMs and 34 script executions, duplicate-ID first-match lookup,
+embedded VM offset/layer retention, new/initialized timers and retained scale,
+dialogue absence/suppression/sound, distortion thresholds and unrelated owner
+bytes. A duplicate-ID input confirms the native behavior of positioning the
+earlier matching VM instead of bypassing lookup to edit the new allocation.
+Prepared owner/renderer/files/session/gate inputs do not claim bootstrap or
+original-game runtime; the bounded transition source gate passes, while full
+state/creator and the ending/controller cycle remain open.
+
+## Native classifier contract before source
+
+The 244-byte incoming classifier uses the existing owner at 4B4514. It stores the
+squared XY distance to float, then compares with inputRadius²+configRadius².
+Its outside/near path is selected by the ordered distance>=sum test; unordered
+comparisons instead enter the contact path. Near margin is float(inputRadius/2.5),
+raised to 40 only by an ordered lower comparison. The outer squared threshold is
+inputRadius²+(configRadius+margin)², with the same ordered far test. Preserve the
+strict boundary and unordered behavior rather than substituting ordinary `<`
+hit predicates or a square of summed inner radii.
+
+Session-owner 43E4+6D30, states 2/4/3 and owner+C414 mask 2 gate only the inner contact
+path; applying them before the near classification changes native behavior.
+An eligible inner contact returns 1, calling the actual 561 transition only when
+the existing grace timer's current at+C404 is nonpositive. A positive grace timer
+still returns 1 without the transition. Source and original FP exception/runtime
+equivalence for this classifier remain open; these are canonical branch findings.
+
 ## Preserve the concrete cycle
 
 Ending 414AF0 dispatches the actor+103C callback after clearing primary/count
@@ -92,8 +158,8 @@ drop state. Its known callback 44A890 reaches 44AF00; that controller creates
 `UFO_EtBreak2` through 412990, reentering state 413840. A complete ending gate
 therefore needs this R04/R06 group, not a null hook or replacement callback.
 
-Next implement the561 transition before244 using actual ANM/timer/sound and
-distortion providers. Recover the timer/translation leaves and the real006DE0
+Next implement contact244 using its actual561 transition and graze304 providers.
+Recover the timer/translation leaves and the real006DE0
 dispatch owners before 1438. Review concrete record callbacks before claiming
 damage execution; base defaults or test returns cannot supply them. Close these
 with state/creator and the concrete 1700/324 controller dependencies as one

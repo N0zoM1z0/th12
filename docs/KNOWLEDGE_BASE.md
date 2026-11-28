@@ -2806,3 +2806,23 @@ allocation. No inert local, padding or normalization is added and no exact is
 credited. Keep this precise frontier for actual state/contact callers; the TU
 partition and original nominal types remain open. Next 561 transition before 244
 contact, then the damage prerequisites and actual ending/controller cycle.
+
+## Contact transition supplies the actual classifier prerequisite
+
+[EnterSecondaryContactState](ACTOR_CROSS_SYSTEM.md) reconstructs the complete 561
+owner through the canonical 4B4514 physical view and existing global declarations.
+It captures translated position, creates/looks up one layer 0/script 79 and 32
+script 80 VMs, resets two timers with different value protocols, conditionally
+queues sound 2, binds the embedded VM and applies distortion/session flags.
+The 47-provider real-CRT graph passes both lock modes, all 33 publications/34
+executions, actual duplicate-ID first-match semantics, retained scale/owner data,
+embedded offsets and dialogue/distortion branches. Prepared inputs do not claim
+player/reference/resource bootstrap or original-game equivalence.
+
+Cold complete primary 508/native 561 has 18 fields versus 17 native, all candidate
+destinations uniquely identified. The extra actual Find call replaces native
+inlined hot-loop lookup; register/argument/result/restore choices remain open.
+No exact credit or fake parameter/padding/copy follows. The bounded transition
+source gate passes, making actual 244 contact classification the next package.
+Damage prerequisites and the concrete ending/controller/state/creator cycle
+remain required before full actor execution.

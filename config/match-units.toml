@@ -14782,3 +14782,38 @@ linkages = [
   { offset = 273, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 2361 },
   { offset = 290, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x453e20 },
 ]
+
+
+[units.enter-secondary-contact-state]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryContact.cpp"
+inputs = ["src/SecondaryContact.hpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-contact-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/SecondaryContact"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryContactProbe@36"
+functions = ["EnterSecondaryContactState"]
+symbol = "?EnterSecondaryContactState@@YGXPAUSecondaryActorReferencesView@@@Z"
+target_address = 0x438370
+size = 561
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x4b43c8 },
+  { offset = 27, type = "DIR32", symbol = "__real@4040000000000000", target = 0x4a3d70 },
+  { offset = 41, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a3d28 },
+  { offset = 67, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
+  { offset = 92, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0 },
+  { offset = 102, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc },
+  { offset = 108, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x461920 },
+  { offset = 162, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x4b43c8 },
+  { offset = 186, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0 },
+  { offset = 200, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc },
+  { offset = 316, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
+  { offset = 358, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x4b44e8 },
+  { offset = 403, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x453d90 },
+  { offset = 456, type = "DIR32", symbol = "__real@40c00000", target = 0x4a4250 },
+  { offset = 495, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x454d10 },
+  { offset = 501, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x4b43cc },
+  { offset = 539, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x4b43c4 },
+]

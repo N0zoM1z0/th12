@@ -49,6 +49,19 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Contact transition](ACTOR_CROSS_SYSTEM.md) now supplies 438370/561 before the
+incoming 244-byte classifier. The 47-provider real-CRT graph passes both lock
+modes, all 33 created VMs/34 executions, actual duplicate-ID first-match lookup,
+embedded binding, distinct timer resets/retained scales, dialogue/sound and
+distortion thresholds. Cold complete primary 508/native 561 has 18 fields, all
+uniquely bound to native destinations versus 17 native fields; extra hot-loop
+Find call, actual lower ABI/register/save choices remain frontiers. No exact
+credit. Existing global declarations/accepted producers are intact. **Next
+437980/244 contact classifier with actual 561 transition**, retaining squared-radius
+sum, ordered/unordered x87 behavior, session/state/flag gates and the grace timer.
+Then timer/translation and real 406DE0 dispatch before damage 439ED0/1438. Full
+ending/controller/state/creator execution stays open.
+
 [Graze source](ACTOR_CROSS_SYSTEM.md) now supplies 4391C0/304 with the actual
 settings/ANM/interpreter/sound providers. The 46-provider real-CRT graph passes
 both lock modes, signed/wrapping/capped values, unrelated-byte retention,

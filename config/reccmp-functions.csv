@@ -525,3 +525,4 @@ CreateSecondaryItem,0x004273F0,function
 DistributeSecondaryDrops,0x00412140,function
 EndSecondaryActor,0x00414AF0,function
 RegisterSecondaryGraze,0x004391C0,function
+EnterSecondaryContactState,0x00438370,function

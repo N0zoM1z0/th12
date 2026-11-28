@@ -40,7 +40,7 @@ Their reviewed inventory sizes guide bounded packages, not acceptance by size:
 | 00414AF0 | 362 | [Ending body](ACTOR_DROPS.md), complete 344/362 frontier; direct-path examples pass, concrete callback/controller gate remains open |
 | 0041A6F0 | 525 | [Life/time threshold selector](ACTOR_THRESHOLDS.md), complete 506/525 frontier; source dependency gate passes |
 | 0041C020 | 673 | [Pair tween step](ACTOR_PAIR_TWEEN.md), complete 673/673 frontier; its 39-byte actor factor is exact |
-| 00437980 | 244 | Cross-system state-update service; full semantic/ABI review pending |
+| 00437980 | 244 | Contact classifier next; actual438370/561 transition source and bounded dependency gate now pass |
 | 004391C0 | 304 | [Graze source](ACTOR_CROSS_SYSTEM.md); full304/all22-field replay with ten stack bytes different; bounded source gate passes |
 | 00439ED0 | 1438 | Cross-system state-update service; full semantic/ABI review pending |
 

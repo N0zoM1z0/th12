@@ -283,10 +283,12 @@ lock modes with classified 1761/1798 and 463/451 frontiers. Ending 362 now also
 has complete source, a 344/362 cold frontier with all 20 fields, and passing
 50-provider direct-path examples. Its complete gate remains open for the real
 callback/controller cycle. Follow [cross-system prerequisites](ACTOR_CROSS_SYSTEM.md):
-Graze304 now passes its46-provider source gate; full304/all22 fields retain ten
-stack-byte differences without exact credit. Next561 before244, then timer/
-translation/real006DE0 dispatch before1438. The
-actual cycle is 44A890/8 ->44AF00/1700 ->creator 412990 ->state 413840 ->ending.
+Graze 304 now passes its 46-provider source gate; full 304/all 22 fields retain ten
+stack-byte differences without exact credit. Transition 561 also passes its
+47-provider source gate; full 508/native 561 has 18/17 fields and no exact credit.
+Next 244 with that actual transition, then timer/translation/real 006DE0 dispatch
+before 1438. The actual cycle is 44A890/8 ->44AF00/1700 ->creator 412990 ->state 413840
+->ending.
 The callback inventory gap now has reviewed boundary/origin records. Close this
 R04/R06 group with actual providers; null hooks cannot close full ending/state/
 actor-creator execution. Distribution still visits eighteen count words and
