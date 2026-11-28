@@ -117,8 +117,9 @@ callbacks, rather than closing on the74 direct targets alone.
 Direct native review of this bounded callback set exposes the missing637-byte
 437A80 rotated-contact provider and80-byte4015C0 variadic ASCII formatter. The
 formatter in turn calls the missing207-byte4014F0 queue owner: actual320 slots
-of138h bytes begin at Ascii+97C, followed by count+18F7C. Supply queue4014F0,
-formatter4015C0 and contact437A80 first, then complete the eight callbacks
+of138h bytes begin at Ascii+97C, followed by count+18F7C. Queue4014F0 and formatter4015C0 are now [cold complete exact](ASCII_TEXT_QUEUE.md),
+with actual-provider real-CRT source protocols. Supply contact437A80 next,
+then complete the eight callbacks
 through the already maintained damage, graze, ANM lookup, record emitter and
 laser family owners. 41B740 and41BD20 consume the now-supplied recursive emitter;
 41BB40 constructs the genuine line class and calls its actual virtual initializer.
@@ -193,5 +194,5 @@ scripts/repo-python scripts/compare-linked-function.py --unit execute-secondary-
 
 The existing ANM actual-provider driver passes the pair/vector identity correction
 and emission recursion in both lock modes. It does not link or execute this new
-dispatcher. The next dependency package is4014F0 ->4015C0 and437A80, followed by
-the eight table callbacks and actual concrete actor execution. Keep that gate open.
+dispatcher. The ASCII4014F0/4015C0 package is now complete exact. Next supply437A80,
+followed by the eight table callbacks and actual concrete actor execution. Keep that gate open.

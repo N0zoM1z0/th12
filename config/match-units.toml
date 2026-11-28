@@ -19578,3 +19578,37 @@ linkages = [
   { offset = 17732, type = "DIR32", local = true, target = 0x00417C68 },
   { offset = 17736, type = "DIR32", local = true, target = 0x00417C68 },
 ]
+
+[units.queue-ascii-text]
+artifact_kind = "linked-pe"
+source = "src/AsciiTextQueue.cpp"
+inputs = ["src/AsciiTextQueue.hpp", "src/AsciiSceneLifetime.hpp"]
+support_sources = ["probes/ascii-text-queue-context.cpp"]
+output_dir = "build/match-linked/AsciiTextQueue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AsciiTextQueueProbe@32"
+functions = ["QueueAsciiText"]
+symbol = "?QueueText@AsciiSceneView@@QAEXPBUCameraVector@@PBD@Z"
+target_address = 0x004014F0
+size = 207
+linkages = [
+]
+
+[units.format-ascii-text]
+artifact_kind = "linked-pe"
+source = "src/AsciiTextQueue.cpp"
+inputs = ["src/AsciiTextQueue.hpp", "src/AsciiSceneLifetime.hpp"]
+support_sources = ["probes/ascii-text-queue-context.cpp"]
+output_dir = "build/match-linked/AsciiTextQueue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AsciiTextQueueProbe@32"
+functions = ["FormatAsciiText"]
+symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ"
+target_address = 0x004015C0
+size = 80
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 42, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8 },
+  { offset = 55, type = "REL32", symbol = "?QueueText@AsciiSceneView@@QAEXPBUCameraVector@@PBD@Z", target = 0x004014F0 },
+  { offset = 69, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]

@@ -295,8 +295,9 @@ and132/136 comparison frontiers, and actual-provider recursive ANM/source checks
 The dispatcher cold comparison now retains14,120/native17,740,602 candidate
 fields (597 bound; five anonymous constant fields left raw), and full16,953
 differing/missing positions. It is nonexact and has no actual runtime execution
-claim. Continue its actual table callbacks, not a new subsystem:4014F0/207
-ASCII queue ->4015C0/80 formatter and437A80/637 rotated contact first, then
+claim. Continue its actual table callbacks, not a new subsystem.4014F0/207 ASCII queue and4015C0/80 formatter are now
+cold complete exact, with actual real-CRT source protocols passing. Continue
+437A80/637 rotated contact first, then
 41AA70/41ABA0/41B4D0/41B5F0/41B740/41BB40/41BD20/41BF50. The newly inventoried
 41B4D0/280 contact owner has reviewed boundaries/indeterminate origin and no
 source yet. See [complete dispatcher and callback queue](ACTOR_DISPATCHER.md).

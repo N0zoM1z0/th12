@@ -679,3 +679,5 @@ CreateSessionActorRecord
 UpdateSessionActorRecordControls
 EmitSessionActorRecords
 ExecuteSecondaryActorInstruction
+QueueAsciiText
+FormatAsciiText

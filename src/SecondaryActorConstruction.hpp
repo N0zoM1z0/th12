@@ -73,7 +73,7 @@ struct SecondaryConstructionSlot
 struct SecondaryActorConstructionState
 {
     SecondaryActorConstructionState();
-    // Native 4154D0 instruction owner; its full dispatcher is a separate task.
+    // Native 4154D0 owner; full source exists with an open exact/runtime gate.
     int ExecuteInstruction();
     int ReadIntArgument(int index);
     int *IntDestination();
@@ -119,7 +119,7 @@ struct SecondaryActorConstructionView : SecondaryManager
 {
     SecondaryActorConstructionView(const char *name);
     // The destructor, four global overrides and instruction adapter have owners.
-    // The complete state instruction dispatcher remains declaration-only.
+    // The complete state instruction dispatcher retains codegen/runtime frontiers.
     virtual ~SecondaryActorConstructionView();
     virtual int ExecuteInstruction();
     virtual int ReadGlobalInt(int reference);

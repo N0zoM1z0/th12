@@ -4333,3 +4333,29 @@ providers already have source. Keep native family construction, callback data
 ownership and actual dispatcher execution distinct from the existing passing
 ANM/emission fixture; that fixture never executes the new dispatcher. Full
 contracts and commands are in [the dispatcher topic](ACTOR_DISPATCHER.md).
+
+## Exact ASCII queue and formatter prerequisites for41B5F0
+
+The actual queue4014F0/207 and formatter4015C0/80 now have natural Ascii owner
+members and complete cold PE/MAP/PDB zero-difference replay. Queue has no linked
+fields; formatter has all four real cookie/CRT_vsprintf/queue/check fields.
+The actual independent formatter/queue caller context naturally recovers ECX/
+EAX/EBX queue inputs and ESI/EBX/stack-varargs formatter inputs. First normal
+217/99 and explicit-loop207/25 drafts remain discarded; natural strcpy emits
+the native single advancing source-pointer loop. No register annotation,
+padding, ABI invention or target-byte copy was needed.
+
+Ascii+97C holds320 records of138h bytes, count+18F7C. Queue increments count
+before the unchecked byte copy, copies raw position/current options afterwards,
+and preserves record+118. Formatter runs real vsprintf before queue capacity
+and option reads. Actual real-CRT examples pass signed-zero/NaN positions,
+Shift-JIS/whitespace, mixed/empty varargs,255-byte/final-slot boundaries, full
+queue rejection and count/option side effects. The `%n` examples explicitly
+enable VC9 count output; its default-disabled invalid-parameter failure was
+identified and corrected in the test setup, not credited as gameplay behavior.
+
+Both reviewed extents/indeterminate origins remain. Raw exterior interior
+control scans are empty; apparent pointer windows4A9795..4A9855 are inside
+24-byte numerical triples, not code pointers. The actual callback41B5F0 and
+Ascii scene startup/draw/runtime remain open. Next supply437A80 rotated contact,
+then the eight state callbacks. See [ASCII contracts](ASCII_TEXT_QUEUE.md).

@@ -308,8 +308,13 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    owners41AA70/41B5F0/41B740/41BB40/41BD20/41BF50, damage41ABA0 and contact41B4D0.
    Contact41B4D0/280 is newly inventoried after full80-instruction, table-entry,
    boundary/raw-interior and indeterminate-origin review; it still has no source.
-   **Next:4014F0/207 ASCII queue ->4015C0/80 formatter and437A80/637 rotated
-   contact provider, then those eight callbacks.** Reuse actual emission/ANM/
+   Completed exact prerequisites:4014F0/207 ASCII queue and4015C0/80 formatter,
+   cold primary PE/MAP/PDB full zero-difference replay, zero/four exhaustive
+   fields and actual formatter/queue context. Explicit byte-loop207/25 is a
+   discarded draft; natural strcpy reproduces the full queue. Real-CRT raw bits,
+  320-slot/255-byte boundary, varargs, empty and live count/options/full-capacity
+   ordering examples pass. See [ASCII queue](ASCII_TEXT_QUEUE.md).
+   **Next:437A80/637 rotated contact provider, then those eight callbacks.** Reuse actual emission/ANM/
    damage/graze/laser families. No fake callback/vtable or null lower service
    closes the gate. Then revisit private ABI/frontiers
    in genuine callers and execute the real constructor/script/controller cycle.
