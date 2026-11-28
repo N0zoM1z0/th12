@@ -10,6 +10,23 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Session area-provider prerequisites and duplicate geometry owner
+
+Raw vtable slots bind 4A0654/4A0704/4A06AC+1C to actual
+42A1F0/1537,42B750/1594,42DF00/1240. Adjacent278-byte functions are different
+slots. The first two actual area services split through real constructor428520/62
+and base427EC0/123; the node service uses42E820/93. This is the dependency order
+before the actual dispatcher list caller4286F0/95, which sums slot+1C results.
+
+`SessionObjectGeometry.cpp` now supplies that distinct42E820 owner. Complete
+cold normal-COFF93, all four canonical constant DIR32 and all bytes are exact,
+following full boundary/origin/caller/raw-interior review. Its actual ECX/two
+float stack words/RET8 body is identical to separate40D560, but this does not
+establish an original shared TU or authored origin. Native node-area callers use
+half extents32. Real-CRT edge/interior and x/y-NaN examples pass both actual source
+predicates. Preserve origin indeterminate, pending real split construction and
+full area-provider/actor execution. See [contracts](SESSION_RETAINED_ANIMATION.md).
+
 ## Exact session-object transition list services
 
 The complete actual 428670/121 and 428750/47 list services are now exact in

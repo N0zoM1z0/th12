@@ -622,3 +622,4 @@ SessionObjectTransitionView::TransitionClippedLine,0x0042BD90,function
 SessionObjectTransitionView::TransitionNodes,0x0042E3E0,function
 ResetAndTransitionSessionObjects,0x00428670,function
 TransitionSessionObjects,0x00428750,function
+IsSessionObjectPositionOutside,0x0042E820,function

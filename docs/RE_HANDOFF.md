@@ -130,6 +130,15 @@ snapshot. The complete actor-ID lookup owners are now maintained in `SecondaryAc
    skips state1 and forwards both inputs, ignoring callback results.
    Next follow 4286F0's distinct slot+1C providers before that caller and pending
    factory/session dependencies. Preserve next+8 before every virtual call.
+   Actual slot+1C providers are 42A1F0/1537,42B750/1594,42DF00/1240 (not adjacent
+   278-byte owners). First prerequisite supplied/exact: 42E820/93 rectangle
+   predicate, all four constant DIR32, separate from byte-identical40D560.
+   Actual node-area calls pass radius32; ordered edges/NaNs pass real-CRT examples.
+   Next reconstruct base427EC0/123 ->line constructor428520/62 used for actual
+   area splitting, then complete all three area providers ->4286F0/95. Reuse real
+   4027E0 VM constructors and actual item/ANM providers; no fixture vtable/default
+   or fake split-object constructor closes that dependency. Full native sample
+   endpoint/bitmask/return review is still needed for the area providers.
    **412100/52 is an item/drop wrapper**, not counter reset 4120A0. Reference-angle consumer 40B5E0/136 and its
    factory 40A250 are concrete later caller-context obligations.
 4. Supply the complete 4154D0/17740 dispatcher, then revisit private ABI/frontiers

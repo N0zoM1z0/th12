@@ -20,6 +20,7 @@
 #include "SecondaryActorInstructionSetup.hpp"
 #include "SessionObjectTransition.hpp"
 #include "SessionObjectListServices.hpp"
+#include "SessionObjectGeometry.hpp"
 #include "SecondaryItemFactory.hpp"
 #include "SoundEffectEnqueue.hpp"
 #include <assert.h>
@@ -545,19 +546,25 @@ unsigned int &RecordFlags(SessionActorFileRecordView &record)
 
 void SessionRecordCleanup()
 {
-    CameraVector at = {0, 224, 0};
-    assert(!IsSessionActorPositionOutside(&at, 8, 8));
-    at.x = -200; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
-    at.x = -199.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
-    at.x = 200; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
-    at.x = 199.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
-    at.x = 0; at.y = -8; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
-    at.y = -7.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
-    at.y = 456; assert(IsSessionActorPositionOutside(&at, 8, 8) == 1);
-    at.y = 455.5f; assert(!IsSessionActorPositionOutside(&at, 8, 8));
-    unsigned int nan = 0x7fc12345; memcpy(&at.x, &nan, 4); at.y = 224;
-    assert(!IsSessionActorPositionOutside(&at, 8, 8));
-    at.x = 0; memcpy(&at.y, &nan, 4); assert(!IsSessionActorPositionOutside(&at, 8, 8));
+    typedef int (__fastcall *ScreenPredicate)(const CameraVector *, float, float);
+    ScreenPredicate predicates[] = {IsSessionActorPositionOutside, IsSessionObjectPositionOutside};
+    for (int predicate = 0; predicate < 2; ++predicate)
+    {
+        ScreenPredicate outside = predicates[predicate];
+        CameraVector at = {0, 224, 0};
+        assert(!outside(&at, 8, 8));
+        at.x = -200; assert(outside(&at, 8, 8) == 1);
+        at.x = -199.5f; assert(!outside(&at, 8, 8));
+        at.x = 200; assert(outside(&at, 8, 8) == 1);
+        at.x = 199.5f; assert(!outside(&at, 8, 8));
+        at.x = 0; at.y = -8; assert(outside(&at, 8, 8) == 1);
+        at.y = -7.5f; assert(!outside(&at, 8, 8));
+        at.y = 456; assert(outside(&at, 8, 8) == 1);
+        at.y = 455.5f; assert(!outside(&at, 8, 8));
+        unsigned int nan = 0x7fc12345; memcpy(&at.x, &nan, 4); at.y = 224;
+        assert(!outside(&at, 8, 8));
+        at.x = 0; memcpy(&at.y, &nan, 4); assert(!outside(&at, 8, 8));
+    }
 
     SessionActorFilesStorageView *host = static_cast<SessionActorFilesStorageView *>(
         calloc(1, sizeof(SessionActorFilesStorageView)));

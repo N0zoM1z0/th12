@@ -202,6 +202,51 @@ scripts/repo-python scripts/test-animation-vm-execution.py
 
 The three strict comparisons intentionally reject the retained frontiers.
 
+## Actual slot+1C dependency order
+
+The actual family vtables 4A0654/4A0704/4A06AC resolve slot+1C to
+**42A1F0/1537,42B750/1594,42DF00/1240**, respectively. Do not substitute the
+adjacent 278-byte owners 42AA60/42C080/42E5B0; they are different slots.
+4286F0 writes manager+470/+474/+478, invokes these actual slot+1C owners and
+sums their EAX results. Its complete source and runtime gate remain open.
+
+These providers perform area-selected removal/splitting rather than the simple
+whole-object slot+14 transition. Two line owners call the unsupplied real
+428520/62 constructor, which first calls base 427EC0/123, then constructs two
+real VMs. The node owner calls the distinct rectangle predicate 42E820/93.
+Follow those prerequisites before implementing the three area providers and
+their list caller; do not link fixture constructors, empty vtables or defaults.
+Decompiler return/signature/float-local suggestions remain hypotheses; review
+complete native instructions, including sample endpoint and bit-flag behavior.
+
+Observed constructor layout for the next package: base427EC0 uses private ESI
+as this, initially installs vtable4A05FC, clears initialization bits at
++24/+38/+4C, at 18 fields+94+n*34h, and at+448, then clears its full454h extent.
+That memset also clears the initial vtable word. It resets timer+14 to frame-1
+with the canonical time scale and returns self. Do not infer a nominal tween
+type merely from the 34h stride. Derived428520 receives self in EAX, invokes
+that real base, clears its1E8h extension+454, installs vtable4A0654 and constructs
+two actual4B4h VMs at+63C/+AF0, ending at allocation sizeFA4. Preserve that order
+and full object extent; explicit private-register declarations or fake padding
+must not replace the natural constructor/production-context obligation.
+
+`SessionObjectGeometry.cpp` now supplies the complete 42E820 predicate as
+`IsSessionObjectPositionOutside`. Cold normal-COFF complete 93-byte comparison
+with all four canonical constant DIR32 fields is exact. It is byte-identical
+to the separate native actor-record predicate 40D560, but has its own source,
+recipe and ledger entry; duplicate bytes establish neither authorship nor a
+shared original TU. Native receiver ECX, two float stack words and RET8 remain
+bound. The x/y ordered rectangle rejects equality; NaNs do not satisfy an ordered
+outside comparison, and z is ignored. Actual node-area calls 42E003/42E256 use
+half extents 32. Full boundary/origin/caller and raw interior-reference review
+find no interior entry candidate; origin stays indeterminate. Real-CRT examples
+pass all four edges/adjacent interiors and x/y NaNs through both real predicates.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit session-object-position-outside
+scripts/repo-python scripts/compare-coff-function.py --unit session-object-position-outside
+```
+
 ## Virtual-caller and stack-lifetime cautions
 
 Actual 428750/47 walks the same state-filtered list and passes EBX/EDI as the
