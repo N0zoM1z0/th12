@@ -2985,3 +2985,21 @@ specializations; ordinary binding/polar support preserves thiscall entries.
 Extra lookup call, stack/register/scheduling and ANM private-ABI frontiers remain
 nonexact, without masked credit. Next actual 43AA50 update and 43A950 hit burst
 using exact 194 area producer and real 928 factory before 1438 damage.
+
+## Burst-shot update is complete native exact
+
+[UpdateSecondaryBurstShot](ACTOR_CROSS_SYSTEM.md) now reconstructs 43AA50/100.
+Its complete cold primary PE/MAP/PDB contribution replays all six linked fields
+and every byte with zero differences after boundary/origin review. The real
+fastcall callback inputs and canonical owner reload after animation event 2 are
+preserved, using actual event/lookup/circular-area/timer providers.
+
+State 2 suppresses further effects. Positive speed loses double(float 0.1), even
+when that crosses zero; activation is on the next callback. Nonpositive or NaN
+speed changes state, signals event 2 and creates radius 12/frame 15/damage 4 circular
+damage. Full area capacity still receives the state/event effects. Real-CRT
+cases pass float/state boundaries, propagation/duplicate/missing-ID behavior,
+capacity, actual area/timer values and unchanged memory. The real interpreter
+graph satisfies the shared event TU's link dependency; no execution/boot/runtime
+claim follows for this nonexecuting event path. Next actual 43A950 hit burst with
+its writable descriptor and real 928 factory, then 1438 damage.

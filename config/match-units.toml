@@ -15059,3 +15059,25 @@ linkages = [
   { offset = 835, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a3d28 },
   { offset = 850, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
 ]
+
+
+[units.update-secondary-burst-shot]
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotBurstUpdate.cpp"
+inputs = ["src/SecondaryShotBurstUpdate.hpp"]
+support_sources = ["src/SecondaryDamageAreas.cpp", "src/StageTween.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/secondary-shot-burst-update-context.cpp"]
+output_dir = "build/match-linked/SecondaryShotBurstUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryShotBurstUpdateProbe@48"
+functions = ["UpdateSecondaryBurstShot"]
+symbol = "?UpdateSecondaryBurstShot@@YIHPAUSecondaryActorReferencesView@@PAUSecondaryShotView@@@Z"
+target_address = 0x43aa50
+size = 100
+linkages = [
+  { offset = 33, type = "DIR32", symbol = "__real@3fb99999a0000000", target = 0x4a3e28 },
+  { offset = 51, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970 },
+  { offset = 57, type = "DIR32", symbol = "__real@3fb33333", target = 0x4a4138 },
+  { offset = 62, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x4b4514 },
+  { offset = 82, type = "DIR32", symbol = "__real@41400000", target = 0x4a404c },
+  { offset = 91, type = "REL32", symbol = "?CreateSecondaryCircularDamage@@YGPAUSecondaryDamageAreaView@@PAUSecondaryActorReferencesView@@PBUCameraVector@@MMHH@Z", target = 0x4390f0 },
+]

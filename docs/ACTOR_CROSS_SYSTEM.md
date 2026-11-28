@@ -5,7 +5,7 @@ the next required group before full actor state/creation. This register follows
 actual native calls; role names are reconstruction interpretations, not original
 symbols or proof of authorship. Graze, contact transition/classification and the
 timer/position leaves, special-damage dispatch and retained-shot factory/support
-now have complete owner source. Hit burst/update, damage and ending controller
+now have complete owner source. Hit burst, damage and ending controller
 dependencies remain open; configured callback domains are separate obligations.
 
 | Entry | Bytes | Reviewed behavior / immediate prerequisites |
@@ -24,7 +24,7 @@ dependencies remain open; configured callback domains are separate obligations.
 | 0043A470 | 11 | InitializeSecondaryShotTracking; complete cold normal-COFF exact with zero relocations |
 | 0043ACC0 | 30 | SecondaryShotOffset::Set; complete32/native30 geometry, zero fields, actual burst dependency |
 | 0043A950 | 243 | Actual six-shot hit burst through mutable4B3358 descriptor and real928 factory; next source |
-| 0043AA50 | 100 | Actual burst-shot update reaches194 area producer and animation event2; next source |
+| 0043AA50 | 100 | UpdateSecondaryBurstShot; complete cold linked-PE exact with all 6 fields and actual event/area source gate |
 | 00439ED0 | 1438 | Contact damage over 256 records then 128 timed areas; callbacks, VM events/release/replacement, timer predicate, translation,406DE0 dispatch and CRT trig |
 | 0040FBE0 | 324 | Additional actual lower creator called by the concrete ending controller; complete semantic/ABI review pending |
 | 0044AF00 | 1700 | Concrete ending controller reaches 412990,40FBE0, actual item/ANM/sound and CRT conversion; required by callback 44A890 |
@@ -568,6 +568,47 @@ bootstrap, original runtime and full damage execution remain explicit product
 obligations. Next implement actual 43AA50 update using exact 194 producer, then
 43A950 hit burst with this real factory and mutable descriptor, then 1438 damage.
 Completed factory families and raw reviews are removed after retaining findings.
+
+## Actual burst-shot update closes exact
+
+`UpdateSecondaryBurstShot` supplies 43AA50/100 with the real two-input fastcall
+callback contract. State 2 returns immediately. Ordered positive speed decreases
+by double(float 0.1), with final float storage; it is not clamped, and crossing
+zero does not activate the effect until the next callback. Nonpositive/unordered
+speed sets state 2, signals animation event 2, then reloads canonical 4B4514 and
+creates actual circular damage (radius 12/scalar 1.4/frame 15/damage 4) at the current
+shot position. The callback's incoming owner is a real but unused input; it does
+not replace the canonical owner read after the event. All paths return zero.
+
+```bash
+scripts/repo-python scripts/test-secondary-shot-burst-update.py
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-burst-shot
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-burst-shot
+```
+
+Complete cold primary PE/MAP/PDB ownership, current producer receipt, exhaustive
+six linked fields and every byte replay with zero differences across the entire
+100-byte native boundary. Native returns, callback-table reference, neighboring
+separation and absence of external interior entries are reviewed. It enters the
+canonical exact ledger; origin remains indeterminate. Actual area/event/lookup/
+timer sources and independent lower inputs preserve their contracts. A genuine
+descriptor callback installation keeps the observed fastcall entry, without a
+fake receiver or parameter. Historical accepted contexts are not replayed.
+
+The real-CRT graph passes state 2 nonaccess, positive/overshooting/infinite speed,
+next-call activation, negative/signed-zero/NaN speed, first/last/full area slots,
+zero/missing animation IDs, first-list duplicate precedence, child propagation/
+marker suppression, unchanged record/prefix/neighbor data, actual timer/area
+values and repeated-call suppression. Full capacity still receives the event
+and state transition. Event's shared TU also references ExecuteAnimationVm, so
+the real interpreter graph is linked after the initial missing-dependency error;
+no owned body is replaced. These checks exercise the nonexecuting event path,
+not a reconstructed player bootstrap or original-game runtime. Completed producer/
+test families and raw review are removed after findings are retained.
+
+Next actual 43A950 hit burst through the real 928 factory and writable 4B3358
+static descriptor, then 1438 damage. The update and exact 194 area producer are
+now available for the descriptor's actual nonnull update callback.
 
 ## Preserve the concrete cycle
 

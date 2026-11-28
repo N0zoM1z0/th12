@@ -536,3 +536,4 @@ CreateSecondaryCircularDamage
 InitializeSecondaryShotTracking
 SecondaryShotOffset::Set
 CreateSecondaryShot
+UpdateSecondaryBurstShot

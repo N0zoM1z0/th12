@@ -49,6 +49,18 @@ Real-CRT fixture tests verify owned source behavior, not original-game equivalen
 
 ## Latest completed work
 
+[Actual burst-shot update](ACTOR_CROSS_SYSTEM.md) now supplies 43AA50/100 as cold
+linked-PE exact: complete primary PE/MAP/PDB owner, current receipt, all 6 linked
+fields and zero differences after boundary/origin review. Actual event/lookup/
+area/timer and the real linked interpreter graph pass state/speed/unordered/
+propagation/ID/capacity/read-only CRT cases. Crossing zero waits until the next
+callback; full area capacity still receives state 2/event 2. Canonical 4B4514 is
+reloaded after event; incoming owner is not substituted. No bootstrap/runtime
+claim. **Next 43A950/243 real hit burst through 928 factory and writable 4B3358
+descriptor with this actual update, then 439ED0/1438 damage.** Completed families
+are removed; cold-build only the selected update before its next replay.
+
+
 [Complete retained-shot factory](ACTOR_CROSS_SYSTEM.md) now supplies 439630/928
 with actual ANM/lookup/RNG/angle/polar/sound and tracking callback owners. Both-lock
 real-CRT capacity/beam/reuse/timer/angle/radial/RNG/VM/duplicate-ID/rejected-binding/
