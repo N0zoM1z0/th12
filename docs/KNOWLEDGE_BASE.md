@@ -613,7 +613,9 @@ binds the previously unmapped CreateFileMusicStream4657A0/713 to its existing
 C++ owner. Target-attested read-only review reconfirmed both complete boundaries
 and no external interior entry. Reviewed/indeterminate origin stays separate.
 The creator is accepted complete primary PE/MAP/PDB exact713/all15, including
-its actual owner-qualified EH static and ten compiler alignment bytes.
+its actual owner-qualified EH static and ten compiler alignment bytes. The
+initializer is now likewise complete exact214/all11 with its real private EAX
+manager input and fixed creator binding.
 
 The caller copies archive path before disabled checks, closes the passed
 manager's existing music, caches its first track/format, computes wrapped
@@ -634,9 +636,10 @@ VC9 for this POD array; guessed array-symbol bindings were rejected, not aliased
 
 Initialization initially gave233/214/all11/full224 including19 extra. A direct
 receiver expression defers owner capture to the native call window and recovers
-222/214/all11/full29 including8 extra. Entry failure-block placement and final
-status/epilogue order remain; no initialization exact credit yet. Native and
-TH10's analogous initializer have separate owner/device guards to inspect next.
+222/214/all11/full29 including8 extra. Separate ordinary owner/device guards,
+as observed natively and in TH10's analogous initializer, recover early failure
+placement and final status/epilogue order. Both complete owners now pass cold
+strict comparison; no padding, fake formal or manual instruction is involved.
 
 Both producers preserve complete zero-difference decoder-open164/all5,
 close154/all4, streaming-thread177/all7 and stream-stop129/all1 support. The
@@ -645,6 +648,15 @@ EDX self/EAX decoder/ECX bytes from actual465A0F. Base-constructor116/119/all3 a
 refill569/570/all8 remain separate frontiers. Select initialization and creator
 units for this shared actual context; do not replay a historical music cohort
 merely because the source/header is shared. Runtime/product closure stays open.
+
+The48-byte constructor's next read boundary is immediately after the base call:
+native loads notification stride into ECX before zeroing+60/+64/+68/+6C, then
+writes the derived vtable and stride+70. Candidate loads that stack word later
+into EAX and stores stride before vtable. Investigate a real early/post-base
+stride snapshot; do not change register declarations or input labels to force
+it. Select `music-controller-constructor` plus the two actual file producer
+units after that shared-source change. Base119 and refill570 remain separate
+closure obligations, not accepted because their file parent now matches.
 
 ## Exact sound-manager resource release
 

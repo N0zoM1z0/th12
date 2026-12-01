@@ -116,8 +116,8 @@ all exact support preserved. Both were discarded; final source/probe/recipe
 bytes are exactly the cold-verified worker checkpoint. See setup trial notes;
 do not repeat them or rebuild unrelated caches.
 
-File-music initialization4537B0/214 now has complete source and an
-`initialize-file-music-stream` frontier:222/214/all11/full29 including8 extra.
+File-music initialization4537B0/214 is now complete exact with all11 fields
+in `initialize-file-music-stream`.
 The actual CreateFileMusicStream4657A0/713 is now complete primary PE/MAP/PDB
 exact with all15 fields including its real owner-qualified EH static. An
 ordinary local16-notification count and captured buffer length across COM calls
@@ -127,10 +127,12 @@ POD-array lowering; do not substitute array-symbol aliases. Both native
 boundaries were rechecked read-only and indeterminate origin is preserved.
 
 The caller's direct receiver expression removes the earlier owner spill
-(233/214/all11/full224). Remaining entry guard/shared failure layout and final
-status epilogue are next; inspect separate owner/device checks as in the native
-and analogous TH10 owner. Select only `initialize-file-music-stream` and
-`create-file-music-stream` for edits to this actual caller/creator graph.
+(233/214/all11/full224 ->222/214/all11/full29). Separate owner/device guards,
+as observed natively and in TH10, then restore early failure and the final
+status epilogue, recovering complete214/all11 exactness. Both new canonical
+owners pass selected cold strict comparisons with fixed private conventions.
+Select `initialize-file-music-stream` and `create-file-music-stream` after edits
+to this actual caller/creator graph.
 Decoder-open164/all5, close154/all4, streaming-thread177/all7 and stream-stop129/
 all1 support remain complete zero-difference. Constructor48/all2 still has27
 full differences; its native input labels are corrected to EDX self/EAX decoder/
@@ -138,6 +140,13 @@ ECX bytes from actual465A0F. Base constructor116/119 and refill569/570 remain
 open. See [full file-music lifetimes and results](FILE_MUSIC_STREAM.md).
 The actual parent loader thread42E9B0 remains untracked and whole-game playback
 is not closed; preserve these native failure/publication contracts first.
+The next concrete constructor48 read boundary is post-base-call: native
+captures stack stride into ECX before zeroing four state fields, then publishes
+vtable and stride. Candidate reads stride later into EAX and publishes stride
+before vtable. Inspect an ordinary early stride snapshot in that constructor;
+select its `music-controller-constructor` unit plus both file producer units
+after shared MusicStream.cpp edits. Keep all48 bytes and corrected actual input
+roles; do not force a register or count equal sizes as acceptance.
 
 ## Current score/compression checkpoint
 

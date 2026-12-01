@@ -22277,7 +22277,6 @@ linkages = [
 ]
 
 [units.initialize-file-music-stream]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/FileMusicSetup.cpp"
 inputs = ["src/MusicStream.hpp", "src/SoundQueue.hpp", "src/SoundDevice.hpp", "src/MainRuntime.hpp"]

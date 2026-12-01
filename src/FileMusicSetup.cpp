@@ -9,8 +9,9 @@ extern const GUID g_PreparedMusicStreamAlgorithm;
 int __stdcall InitializeFileMusicStream(SoundManagerQueueView *manager)
 {
     strcpy(manager->archiveFilename, g_MusicArchiveFilename);
-    if (!manager->enabled ||
-        !reinterpret_cast<SoundDeviceOwnerView *>(manager)->device)
+    if (!manager->enabled)
+        return -1;
+    if (!reinterpret_cast<SoundDeviceOwnerView *>(manager)->device)
         return -1;
     ClosePreparedMusic(manager);
     SoundTrackRecord *record = manager->records;

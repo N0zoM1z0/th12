@@ -122,5 +122,19 @@ aliasing a missing symbol or weakening comparison.
 The initialization source initially gave233/214/all11/full224 including19
 extra bytes. Preparing the actual owner receiver at the call expression removes
 its premature snapshot/spill and gives222/214/all11/full29 including8 extra.
-The remaining difference is the combined entry guard's distant shared failure
-exit and final status/epilogue order. No exact credit is assigned to that owner.
+The remaining difference was the combined entry guard's distant shared failure
+exit and final status/epilogue order. Separate ordinary owner/device guards,
+as observed natively and in TH10's analogous initializer, recover the early
+failure return and native final scheduling. Initialization now passes its
+complete214-byte primary PE/MAP/PDB comparison with all11 fields and zero
+differences, and is accepted exact. The creator713/all15 and four exact support
+owners remain completely zero-difference after this selected cold replay.
+
+The next constructor finding is a read boundary, separate from these accepted
+parents. Immediately after its base call, native captures the stack notification
+stride in ECX before zeroing fields+60/+64/+68/+6C, then writes the derived vtable
+and stride+70. The current candidate reads that stack word later into EAX,
+after those zero stores, and writes stride before the derived vtable. Inspect a
+real post-base/early stride snapshot before changing interfaces or introducing
+register controls. Keep the constructor's48-byte extent and actual EAX decoder/
+ECX bytes input labels separate from this internal stride temporary.
