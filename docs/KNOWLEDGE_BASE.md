@@ -606,39 +606,45 @@ discarded; all source/probe/recipe bytes are restored to the verified worker
 checkpoint, and their artifact families are deleted rather than given new
 receipts. Do not repeat those interface/encapsulation forms without new evidence.
 
-## File-music construction path to reconstruct next
+## File-music stream construction and buffer-length lifetimes
 
-The complete214-byte4537B0 owner is still unsupplied. Its actual caller is
-the untracked loader thread at42EAC1, reached only after the archive-presence
-test and when main-runtime byte+200 bit10h is clear. It receives the passed
-manager in EAX and plain RET. This is the file-stream controller construction
-path, distinct from the exact69-byte StartPreparedMusicFile that reopens an
-existing controller's decoder. The214-byte boundary is already reviewed;
-original origin/nominal interface remains indeterminate.
+[File music](FILE_MUSIC_STREAM.md) now supplies initialization4537B0/214 and
+binds the previously unmapped CreateFileMusicStream4657A0/713 to its existing
+C++ owner. Target-attested read-only review reconfirmed both complete boundaries
+and no external interior entry. Reviewed/indeterminate origin stays separate.
+The creator is accepted complete primary PE/MAP/PDB exact713/all15, including
+its actual owner-qualified EH static and ten compiler alignment bytes.
 
-It first copies the constant pathname at4A07E8 into passed manager+516C,
-including before disabled/device checks. Require both owner+10 and borrowed
-device+0, then call actual ClosePreparedMusic with the passed manager in ESI.
-Re-read the first soundtrack record pointer from+1984 after close. Cache that
-record, its unsigned WORD block alignment+2C and sample rate+24. The notification
-length uses native low32-bit product/doubling twice before unsigned shift4,
-equivalent to `((samples * blockAlign) & 0x3fffffffU) >> 2`, then subtracts
-its remainder modulo blockAlign. Do not add a zero-divisor or format guard.
+The caller copies archive path before disabled checks, closes the passed
+manager's existing music, caches its first track/format, computes wrapped
+notification bytes, publishes an event/thread, then creates the file controller.
+Preserve manager+516C/+1984/+5270/+18/+526C, the main-runtime+58 thread context,
+unsigned notification rounding, late owner+10 read, and partial publication on
+failure. This is distinct from the exact69-byte existing-decoder file starter.
 
-CreateEventA with four zero arguments and publish+5270. Create the actual
-MusicStreamingThread with main-runtime+58 as context and passed-manager+14 as
-thread-ID output, then publish its handle at+18. Pass owner+10, controller
-output+526C, the16-byte algorithm at49C11C, rounded notification bytes, current
-event and cached first track to the real4657A0/713-byte provider. Map nonnegative
-HRESULT to0 and negative to-1, retaining the event/thread and any partial
-publication on failure. There are no new handle checks or uniform cleanup.
+Creator failure/decoder/buffer/interface/array/constructor lifetimes are fully
+reviewed in the topic note. Retain an ordinary local16-notification count for
+buffer length, allocation, fill and SetNotificationPositions. Capture computed
+buffer bytes before COM calls and pass that snapshot to the constructor rather
+than re-reading the address-exposed description.bytes. Those natural quantities
+restore native checked array allocation and all713 bytes from the initial
+675/713/all15/full636 including38 missing. No extra formal is needed. Strict
+comparison also required the actual scalar allocation/deletion symbols used by
+VC9 for this POD array; guessed array-symbol bindings were rejected, not aliased.
 
-The existing `SoundDeviceOwnerView::CreateFileMusicStream` body in MusicStream.cpp
-has no713-byte inventory source mapping or exact unit yet. Review its complete
-native extent and actual private ABI before mapping/comparing it with this
-caller; source presence in a shared TU alone is not proof of that owner or
-behavior. Preserve the existing music decoder/controller/close owners and use
-selected producer graphs rather than replaying the historical music cohort.
+Initialization initially gave233/214/all11/full224 including19 extra. A direct
+receiver expression defers owner capture to the native call window and recovers
+222/214/all11/full29 including8 extra. Entry failure-block placement and final
+status/epilogue order remain; no initialization exact credit yet. Native and
+TH10's analogous initializer have separate owner/device guards to inspect next.
+
+Both producers preserve complete zero-difference decoder-open164/all5,
+close154/all4, streaming-thread177/all7 and stream-stop129/all1 support. The
+controller48/all2 still has27 differences; its native labels are corrected to
+EDX self/EAX decoder/ECX bytes from actual465A0F. Base-constructor116/119/all3 and
+refill569/570/all8 remain separate frontiers. Select initialization and creator
+units for this shared actual context; do not replay a historical music cohort
+merely because the source/header is shared. Runtime/product closure stays open.
 
 ## Exact sound-manager resource release
 

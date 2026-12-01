@@ -88,6 +88,11 @@ delete can share that native address, but the source field must resolve through
 the actual scalar-delete symbol. The full owner passes canonical comparison;
 no RTTI or virtual-table data-owner credit is inferred.
 
+The later [file-stream creator review](FILE_MUSIC_STREAM.md) corrects the
+constructor's native input labels: EDX self, EAX decoder and ECX buffer bytes,
+with buffer/notification stride on the stack and RET8. Its four logical source
+arguments are unchanged; physical labels do not grant constructor exactness.
+
 ## Reviewed playback source and retained frontiers
 
 Refill restores and locks a buffer, resets the decoder, reads into the locked

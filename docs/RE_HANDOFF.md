@@ -116,17 +116,28 @@ all exact support preserved. Both were discarded; final source/probe/recipe
 bytes are exactly the cold-verified worker checkpoint. See setup trial notes;
 do not repeat them or rebuild unrelated caches.
 
-The next concrete sound path is file-music construction4537B0/214, called at
-42EAC1 from the still-untracked loader thread. It creates the event/stream
-thread and invokes4657A0/713, for which MusicStream.cpp already contains an
-unmapped CreateFileMusicStream member body. Review all713 native bytes and its
-actual private ABI before supplying the214-byte caller and source mapping.
-Path copy/disabled checks, passed-manager storage, notification-byte wrap/round
-and failure publication contracts are retained in
-[the file-music lead](KNOWLEDGE_BASE.md#file-music-construction-path-to-reconstruct-next).
-These are missing initialization owners, distinct from the exact
-69-byte existing-decoder file starter. Preserve the accepted support bodies and
-use selected units rather than replaying the historical music cohort.
+File-music initialization4537B0/214 now has complete source and an
+`initialize-file-music-stream` frontier:222/214/all11/full29 including8 extra.
+The actual CreateFileMusicStream4657A0/713 is now complete primary PE/MAP/PDB
+exact with all15 fields including its real owner-qualified EH static. An
+ordinary local16-notification count and captured buffer length across COM calls
+recover the native checked allocation and full713 bytes from675/713/all15/
+full636 including38 missing. Bind VC9's actual scalar operator symbols for its
+POD-array lowering; do not substitute array-symbol aliases. Both native
+boundaries were rechecked read-only and indeterminate origin is preserved.
+
+The caller's direct receiver expression removes the earlier owner spill
+(233/214/all11/full224). Remaining entry guard/shared failure layout and final
+status epilogue are next; inspect separate owner/device checks as in the native
+and analogous TH10 owner. Select only `initialize-file-music-stream` and
+`create-file-music-stream` for edits to this actual caller/creator graph.
+Decoder-open164/all5, close154/all4, streaming-thread177/all7 and stream-stop129/
+all1 support remain complete zero-difference. Constructor48/all2 still has27
+full differences; its native input labels are corrected to EDX self/EAX decoder/
+ECX bytes from actual465A0F. Base constructor116/119 and refill569/570 remain
+open. See [full file-music lifetimes and results](FILE_MUSIC_STREAM.md).
+The actual parent loader thread42E9B0 remains untracked and whole-game playback
+is not closed; preserve these native failure/publication contracts first.
 
 ## Current score/compression checkpoint
 
