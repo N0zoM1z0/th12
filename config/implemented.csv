@@ -754,3 +754,9 @@ StartSoundManager
 SpendSessionBomb
 ReleaseSecondaryOptions
 ClearKeyboardStateHighBits
+LaserLineInf::Slot2c
+LaserCurveInf::Slot2c
+AdvanceAsciiTextQueue
+InitializeFrameClockAndPowerSettings
+AsciiTextQueueUpdateCallback
+IsPositionOutsideCenteredRectangle

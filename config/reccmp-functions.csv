@@ -755,3 +755,9 @@ StartSoundManager,0x00452FD0,function
 SpendSessionBomb,0x00422F20,function
 ReleaseSecondaryOptions,0x0041D020,function
 ClearKeyboardStateHighBits,0x00463980,function
+LaserLineInf::Slot2c,0x00429520,function
+LaserCurveInf::Slot2c,0x0042D890,function
+AdvanceAsciiTextQueue,0x004022A0,function
+InitializeFrameClockAndPowerSettings,0x0044FFB0,function
+AsciiTextQueueUpdateCallback,0x004014B0,function
+IsPositionOutsideCenteredRectangle,0x004086B0,function

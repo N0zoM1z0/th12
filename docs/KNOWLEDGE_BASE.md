@@ -21,6 +21,55 @@ seven other callbacks and full actor/runtime cycle remain open. Read
 Named raw outputs and producer receipts below describe historical checkpoints,
 not artifacts guaranteed to remain on disk.
 
+## Frame-clock startup, ASCII queue aging and laser vector controls
+
+`InitializeFrameClockAndPowerSettings` (0044FFB0) is cold normal-COFF exact
+across all 100 bytes and eight relocations. It saves the screen-saver,
+low-power and power-off active settings, disables each with `SPIF_SENDCHANGE`,
+then initializes the existing performance-frequency and counter-base cells.
+The three saved BOOLs are distinct cells at 4CF41C/420/424. No startup setting
+changes were executed during reconstruction; their storage and product wiring
+remain separate obligations.
+
+The actual ASCII update callback 004014B0 is cold normal-COFF exact across
+22 bytes and its one fixed call to 004022A0. It ages the text queue before
+incrementing +18FB0 and returning 1. Its source is separate from the aging TU,
+preserving the out-of-line callee contract. The callee now has complete source:
+decrement each record's +12C word with native wrap, retain signed nonnegative
+lifetimes, stably compact complete 138h-byte records and publish the new count.
+Direct assignment and memcpy both give 100/native124 normal COFF; the retained
+memcpy source has zero relocations and 117 differing/missing positions across
+the full 124-byte comparison, including 24 missing bytes. A pointer-loop variant
+gave 96 bytes, or 94 with a private EBX receiver in a sole-callback LTCG context;
+that context does not reproduce the native stack receiver. Aging remains a
+frontier even though its callback is exact.
+
+`IsPositionOutsideCenteredRectangle` (004086B0) is cold normal-COFF exact across
+123 bytes and its sole canonical double-0.5 relocation. The ECX position and
+four stack floats describe a centered width/height rectangle. Strict ordered
+outside tests preserve boundary inclusion and unordered comparisons; this is
+distinct from the extent-aware playfield tests.
+
+The line/curve virtual `Slot2c` owners 00429520/0042D890 now have complete
+source and separate native recipes. Control 1 at +B8 supplies the timer,
+acceleration magnitude/vector and duration. Expiry clears flag 4 and returns 1;
+otherwise update speed and all XYZ velocity components, recompute angle only
+when either absolute XY component exceeds double-promoted `0.0001f`, then
+advance the timer. No speed recomputation or zero-vector angle is invented.
+
+Scalar component updates retain excess floating temporaries and duplicated
+timer calls (257-byte COFF, 255-byte LTCG). Natural vector multiplication and
+`operator+=` recover the native stores/reloads and single timer call. Both
+retained primary PE/MAP/PDB owners are 225/native231, with all five native and
+candidate fields decoded and uniquely bound; full-extent diagnostic replay has
+211 differing/missing positions, including six missing bytes. The native
+eight-byte aligned EBP frame and first X-add operand order remain open. Direct
+`atan2f`, the float overload and moving the body out of a shared inline wrapper
+did not close that gap. Strict comparisons reject both; neither enters the
+exact ledger. Their vtable entry references are 4A0680/4A06D8 and their reviewed
+boundaries/indeterminate origins remain unchanged. Product and runtime closure
+are not established by these static comparisons.
+
 ## Duplicate-body owners, trace hooks and standard-ABI leaves
 
 A masked byte-signature scan (relative calls and absolute data/immediate

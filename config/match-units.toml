@@ -20902,3 +20902,107 @@ linkages = [
   { offset = 42, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
   { offset = 50, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
 ]
+
+[units.laser-line-vector-control]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserVectorControls.cpp"
+inputs = ["src/LaserDataConstruction.hpp", "src/SessionActorEmissionFields.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "probes/laser-vector-controls-context.cpp"]
+output_dir = "build/match-linked/LaserVectorControls"
+entry = "LaserVectorControlsProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["LaserLineInf::Slot2c"]
+symbol = "?Slot2c@LaserLineInf@@UAEHXZ"
+target_address = 0x00429520
+size = 231
+linkages = [
+  { offset = 51, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 69, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 150, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A3FF0 },
+  { offset = 198, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+  { offset = 220, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+]
+
+[units.laser-curve-vector-control]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserVectorControls.cpp"
+inputs = ["src/LaserDataConstruction.hpp", "src/SessionActorEmissionFields.hpp"]
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "probes/laser-vector-controls-context.cpp"]
+output_dir = "build/match-linked/LaserVectorControls"
+entry = "LaserVectorControlsProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["LaserCurveInf::Slot2c"]
+symbol = "?Slot2c@LaserCurveInf@@UAEHXZ"
+target_address = 0x0042D890
+size = 231
+linkages = [
+  { offset = 51, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 69, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 150, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A3FF0 },
+  { offset = 198, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+  { offset = 220, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+]
+
+[units.ascii-text-queue-update]
+frontier = true
+artifact_kind = "coff"
+source = "src/AsciiTextQueueUpdate.cpp"
+inputs = ["src/AsciiTextQueue.hpp", "src/AsciiSceneLifetime.hpp"]
+object = "build/match/AsciiTextQueueUpdate.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["AdvanceAsciiTextQueue"]
+symbol = "?AdvanceAsciiTextQueue@@YGXPAUAsciiSceneView@@@Z"
+target_address = 0x004022A0
+size = 124
+relocations = []
+
+[units.frame-clock-startup]
+artifact_kind = "coff"
+source = "src/FrameClockStartup.cpp"
+inputs = ["src/FrameClock.hpp"]
+object = "build/match/FrameClockStartup.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["InitializeFrameClockAndPowerSettings"]
+symbol = "?InitializeFrameClockAndPowerSettings@@YAXXZ"
+target_address = 0x0044FFB0
+size = 100
+relocations = [
+  { offset = 3, type = "DIR32", symbol = "__imp__SystemParametersInfoA@16", target = 0x00498274 },
+  { offset = 10, type = "DIR32", symbol = "?g_SavedScreenSaverActive@@3HA", target = 0x004CF41C },
+  { offset = 23, type = "DIR32", symbol = "?g_SavedLowPowerActive@@3HA", target = 0x004CF420 },
+  { offset = 36, type = "DIR32", symbol = "?g_SavedPowerOffActive@@3HA", target = 0x004CF424 },
+  { offset = 77, type = "DIR32", symbol = "?g_FrameClockFrequency@@3_JA", target = 0x004CF408 },
+  { offset = 83, type = "DIR32", symbol = "__imp__QueryPerformanceFrequency@4", target = 0x004980EC },
+  { offset = 88, type = "DIR32", symbol = "?g_FrameClockCounterBase@@3_JA", target = 0x004CF410 },
+  { offset = 94, type = "DIR32", symbol = "__imp__QueryPerformanceCounter@4", target = 0x004980D4 },
+]
+
+[units.ascii-text-queue-callback]
+artifact_kind = "coff"
+source = "src/AsciiTextQueueCallback.cpp"
+inputs = ["src/AsciiSceneLifetime.hpp"]
+object = "build/match/AsciiTextQueueCallback.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["AsciiTextQueueUpdateCallback"]
+symbol = "?AsciiTextQueueUpdateCallback@@YIHPAX@Z"
+target_address = 0x004014B0
+size = 22
+relocations = [
+  { offset = 5, type = "REL32", symbol = "?AdvanceAsciiTextQueue@@YGXPAUAsciiSceneView@@@Z", target = 0x004022A0 },
+]
+
+[units.session-centered-rectangle]
+artifact_kind = "coff"
+source = "src/SessionCenteredRectangle.cpp"
+inputs = ["src/CameraVector.hpp"]
+object = "build/match/SessionCenteredRectangle.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["IsPositionOutsideCenteredRectangle"]
+symbol = "?IsPositionOutsideCenteredRectangle@@YIHPBUCameraVector@@MMMM@Z"
+target_address = 0x004086B0
+size = 123
+relocations = [
+  { offset = 6, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]
