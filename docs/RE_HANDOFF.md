@@ -406,14 +406,35 @@ were independently reviewed. Do not replace it with the distinct file binder392.
 The actual complete request graph preserves overlay101/all11/full0 and text
 pass340/all23/full6. See [full glyph/request contracts](ASCII_TEXT_REQUEST.md).
 
-Next recover actual geometry dispatcher/caller ownership/context. In this graph
+Geometry dispatcher/caller ownership/context remains open. In this graph
 BuildAnimationVmQuad is1100/native1141 and receives its third corner on the stack
 with RET12, instead of native EBX/RET8. Submission support remains1335/native1320.
 Request retains EBX owner/EBP request versus native EBP owner/EDI request and a
 different scratch frame. Its canonical geometry graph also has real
 AnimationVmRotation.cpp, AnimationGeometryMode.cpp and
 probes/animation-geometry-dispatch-context.cpp, absent from the request graph.
-Use actual source context before an ABI/formal-order workaround. Preserve the
+A bounded genuine dispatcher/rotation addition now leaves the complete request
+1840/all63/full1588, geometry1100/RET12 and submission1335 unchanged. Only the
+request primary completed; the remaining planned producers were stopped once
+this hypothesis failed, and all probe/recipe edits were restored. All five raw
+native call sites agree on ESI VM/EBX third/EDI fourth/two stack corners. Do not
+repeat that caller addition alone. The non-inline floor adapter calls remain
+a separate source/optimization-context gap.
+Canonical /Ob2 and independent SDK-floorf/Ob1 controls both recover geometry
+1104/1141/all3/full1094 with native ESI/EBX/EDI/two-stack/RET8, but no native
+aligned frame. /fp:strict does not recover it: floor29/full39, rounded1114/
+full1037 and unrounded1017/full947 all reject. Geometry-only /Ob2 in the old
+request graph gives1110/RET12 and leaves request1840/all63/full1588. A combined
+control replacing the old four-unrelated-corner drawing root with
+the real array/quad dispatcher also leaves geometry1110/RET12 and complete
+request1840/all63/full1588. Thus that extra edge alone is not the cause. All
+trial probes/profiles/recipes are discarded; maintained source is unchanged.
+Do not repeat the isolated or combined controls. Next reconstruct the actual
+immediate variadic caller4020A0/254 (stack request plus256-byte formatting
+buffer, live option stamping, direct4018F0 call). The unsourced43DEC0/872 is
+also a genuine remaining direct geometry caller. Use source evidence before
+any further compiler/TU hypothesis; no ABI/formal-order/alignment workaround.
+Preserve the
 full1848-byte request extent, including its one alignment byte and15 DWORD
 switch targets; do not shrink to the analyzer's1787-byte instruction body.
 

@@ -165,6 +165,33 @@ compiler diagnostics and canonical reports live under `.analysis/animation-draw/
 No Oracle implementation changed. The probe images are non-runnable; whole-game
 linkage and rendered-runtime comparisons remain open.
 
+## Bounded floor-inlining controls
+
+The handwritten FloorAnimationCoordinate helper is not inline. With /Ob1 the
+rounded builder therefore retains two calls to that float adapter, whereas
+native geometry calls double floor493290 directly. A bounded canonical /Ob2
+producer recovers those direct calls and the complete native input protocol:
+ESI VM, EBX third corner, EDI fourth corner and two stack corners/RET8. Its
+complete1104/native1141 primary has all three fields role-bound but1094 full
+differing/missing positions, including37 missing; strict size acceptance rejects
+it. The aligned native frame remains absent. Floor itself remains29/40,
+unrounded1013/1041, selector124/108 and rotation700/672 in this control.
+
+An independent private source copy keeps /Ob1 and replaces only the two float
+adapter calls with the pinned SDK's inline floorf(float). It yields the same
+1104/all3/full1094 metrics and native input protocol. Both controls preserve the
+explicit input float rounding and double-floor-result float rounding. Neither
+is an exact result or a reason to force registers, add alignment/padding, or
+change the historical accepted-source ledger. The canonical maintained source/
+profile is restored after these controls. Request-graph follow-up is documented
+in [ASCII_TEXT_REQUEST.md](ASCII_TEXT_REQUEST.md).
+
+Adding /fp:strict to the /Ob2 control does not recover alignment: complete
+floor29/40/all1/full39, rounded1114/1141/all3/full1037 (27 missing) and
+unrounded1017/1041/all1/full947 (24 missing) all fail strict size acceptance.
+Their complete extents were compared from one shared cold primary family;
+no historical cohort was replayed. That profile hypothesis is discarded.
+
 ## Handoff receipt refresh, 2026-11-26
 
 A read-only artifact audit found twelve recipes with stale shared-header

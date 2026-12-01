@@ -5864,3 +5864,51 @@ overlay101/all11/full0 remains exact with the actual complete request provider.
 Only the four connected units were cold-built; unchanged fixture-backed text/
 overlay source drivers and historical renderer/camera cohorts were not replayed.
 See [complete contracts, source examples and scope](ASCII_TEXT_REQUEST.md).
+
+
+## Geometry caller context exclusion
+
+Adding the actual rotation/mode/dispatch providers and a genuine independent
+corner-array root input to the ASCII request graph does not recover the native
+geometry protocol. One complete cold request primary remains1840/native1848,
+all63 fields role-bound and1588 full differing/missing positions. Its geometry
+support remains1100/1141, with third corner on the stack/RET12 and two calls to
+the non-inline floor adapter; submission stays1335/1320. Strict size acceptance
+rejects the request. The remaining planned producers were stopped after this
+negative result; the probe/recipes were restored to the previous checkpoint.
+All five native call sites agree on ESI VM/EBX third/EDI fourth/two stack corners,
+including the unsourced43DEC0 owner. Do not repeat the dispatcher addition alone.
+See [the bounded context result](ASCII_TEXT_REQUEST.md).
+
+The floor call boundary is a separate, verified cause of geometry's private
+input allocation. Canonical /Ob2 inlines the real small float adapter; a private
+source control with /Ob1 and the SDK inline floorf(float) does the same. Each
+complete primary becomes1104/native1141, all3 fields role-bound/full1094,
+including37 missing. Both recover native ESI VM/EBX third/EDI fourth and two
+stack corners/RET8, but lack the native aligned frame. Strict size acceptance
+rejects both. The canonical source/profile is restored; these are bounded
+controls, not exact admissions. See [floor inlining](ANIMATION_DRAWING.md#bounded-floor-inlining-controls).
+
+An isolated geometry-TU /Ob2 override in the unchanged request graph does not
+transfer that protocol: geometry1110/1141 remains third-corner stack/RET12,
+and request1840/all63/full1588 is unchanged. The old four-unrelated-corner
+probe edge distinguishes it from the real array/quad graph; merely adding the
+array dispatcher retains that extra edge. A separate /Ob2+/fp:strict canonical
+control also fails to recover alignment: floor29/full39, rounded1114/full1037,
+unrounded1017/full947, with all expected fields role-bound and all strict sizes
+rejected. Those profile edits are discarded. Do not repeat either isolated
+profile/caller addition or add an alignment/register workaround.
+
+The combined real-layout control is negative as well: remove the older drawing
+root/four unrelated corner inputs, use the actual array/quad dispatcher and
+geometry-only /Ob2. One complete cold request primary still gives1840/all63/
+full1588, with geometry1110/1141 and third corner stacked/RET12. Therefore that
+extra edge alone is not the cause. Every trial source/profile/recipe is
+restored; no exact entry or source mapping changes. Do not repeat the isolated
+or combined controls. The next actual source owner is immediate variadic
+4020A0/254: format into256 bytes, copy the string into a stack138h request,
+then stamp live position/color/scales/options and call4018F0 directly. Its
+native receiver/position use ESI/EDI with stack format/varargs and caller cleanup;
+original nominal spelling and authorship remain unknown. The other unsourced
+direct geometry caller is43DEC0/872. These are source-recovery priorities,
+not proof that either addition will recover the remaining codegen.

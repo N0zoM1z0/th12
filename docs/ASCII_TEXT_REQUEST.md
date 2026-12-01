@@ -122,6 +122,42 @@ logical argument order or adding a register/ABI workaround. Its canonical graph
 also includes AnimationVmRotation.cpp, AnimationGeometryMode.cpp and the genuine
 animation-geometry-dispatch context; these are not yet in this new request graph.
 
+A bounded addition of those three providers and a genuine independent corner-
+array dispatch input does not close the protocol. Its complete cold request
+primary remains1840/native1848, all63 fields role-bound and1588 full differing/
+missing positions. Geometry remains1100/native1141 with third corner stacked/
+RET12 and two calls to the non-inline floor adapter; submission remains1335/
+1320. Strict request size acceptance rejects it. This trial completed only the
+request primary; the remaining three planned producers were stopped after the
+hypothesis was disproven. The probe/recipes were restored to the prior source
+checkpoint. Do not repeat this caller addition alone or infer exactness from
+unchanged sizes. Raw native review confirms the same ESI VM, EBX third, EDI
+fourth and two-stack-corner protocol at all five direct call sites, including
+43E1C4 in the still-unsourced43DEC0 owner.
+
+A separate /Ob2 override for only the geometry support TU in the unchanged
+request graph does inline the two floor adapters, but geometry becomes1110/
+1141 and still has a stack third corner/RET12. Request remains1840/all63/
+full1588 and is rejected. This differs from the canonical array/quad geometry
+graph's1104/1141 and native three-register/two-stack inputs after inlining;
+see [the independent floor controls](ANIMATION_DRAWING.md#bounded-floor-inlining-controls).
+The request probe still introduces four unrelated corner pointers through the
+older drawing root. Adding the array dispatcher alone leaves that extra call
+edge present. The combined control below separates that extra edge from the
+floor-inlining result without changing the logical builder signature.
+
+The combined control has also completed: replace the old drawing root entirely
+with the real array/quad dispatcher, remove all four unrelated corner inputs,
+and retain the geometry-only /Ob2 override. Its twelve meaningful root inputs
+use no inert words or register declarations. The complete request still gives
+1840/all63/full1588, geometry1110/1141 with a stacked third corner/RET12, and
+strict size rejection. Thus the extra probe edge alone is not the cause; do not
+repeat this replacement or claim that removing it repairs the protocol. All
+trial source/profile/recipe changes are discarded. The retained checkpoint is
+unchanged. Recover more actual source context: immediate variadic drawing
+4020A0/254 directly assembles a stack request, while43DEC0/872 is the remaining
+unsourced direct geometry caller.
+
 ## Rebuild and source examples
 
 The two new owners and the two direct consumers share the actual glyph/text/
