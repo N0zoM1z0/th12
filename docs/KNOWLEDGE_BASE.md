@@ -528,6 +528,24 @@ size-optimization check gives 108 bytes and an incorrect EAX input. Both profile
 experiments are discarded and `/O2` restored. No volatile access, fake ABI or
 masked field replay grants exact credit.
 
+## Bomb-stock reset and counter caller boundary
+
+`ResetSessionBombStock` (00422F60/37) now has complete source and a cold exact
+primary PE/MAP/PDB comparison with all four linked fields. The ordinary pointer
+argument is assigned native EAX by LTCG; no private-register declaration is
+used. Its actual caller in00436BA0 loads the settings singleton before the call
+at00436F0F. The independent probe preserves a variable pointer input rather
+than specializing the body to that singleton.
+
+Write2 to the **passed** settings' bomb stock at+60, leave fragments+64 alone,
+and refresh the host only when the host singleton is nonnull. The refresh
+reads both stock and fragments from the **global** settings owner, which is a
+separate source obligation even though the identified caller passes that same
+global. It calls the actual now-exact213-byte host bomb display provider with
+three stack arguments; neither the provider nor the singleton check is replaced
+with an invented return. Full37-byte boundary review and indeterminate origin
+are retained; this result adds no runtime or whole-product claim.
+
 ## Complete memory-file seek source
 
 `PbgMemoryFileView::Seek` (0044CE10/109) now has its missing definition in a

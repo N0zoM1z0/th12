@@ -794,3 +794,4 @@ CreateScoreRecordingWorkspace,0x0043D050,function
 ReadScoreRecordingWorkspace,0x0043D140,function
 SaveReplayRecording,0x0043D2E0,function
 CompressReplayData,0x0044C3F0,function
+ResetSessionBombStock,0x00422F60,function

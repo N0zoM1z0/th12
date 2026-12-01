@@ -32,7 +32,11 @@ exhaustive empty linked-field lists. Capture the fragment VM before calculating
 the short event, then callback, advance index and publish the event. Both units
 are accepted in the ledgers. No shared header or historical cohort changed.
 See [the counter finding](KNOWLEDGE_BASE.md#host-counters-and-quantized-reference-input).
-The adjacent bomb-stock reset00422F60 is the next selected source owner.
+The adjacent `ResetSessionBombStock`00422F60/37 is also now complete exact,
+with all four actual linked fields. Its variable settings input naturally uses
+EAX; it resets passed storage but refreshes using global stock/fragment fields.
+Replay `reset-session-bomb-stock` after edits to its separate TU. Remaining
+stock acquisition/fragment updates00422CE0/00422D30/00422DD0/00422E10 are unsupplied.
 
 ## Current score/compression checkpoint
 
