@@ -110,6 +110,13 @@ struct SceneAnimationVmView
         generatedVertices = NULL;
     }
     void Reset();
+    // Notify-only dispatch. Execution of the script is a separate operation.
+    void Notify(short eventValue)
+    {
+        if (callback)
+            callback(reinterpret_cast<AnimationEventVmView *>(this), eventValue);
+        event = eventValue;
+    }
     void __cdecl FormatRightAlignedText(COLORREF foreground, COLORREF shadow,
         int font, unsigned int spacing, const char *format, ...);
 };

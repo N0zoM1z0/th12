@@ -768,3 +768,8 @@ LaserLineInf::Slot24,0x0042AA60,function
 LaserInfiniteInf::Slot24,0x0042C080,function
 LaserCurveInf::Slot24,0x0042E5B0,function
 PbgMemoryFileView::Seek,0x0044CE10,function
+SetQuantizedSecondaryReferencePosition,0x0043ADD0,function
+InitializeReplayStoredFlags,0x0043F1E0,function
+UpdateSessionHostLives,0x0041CE60,function
+UpdateSessionHostBombs,0x0041CF40,function
+ReleaseEndingScene,0x004110E0,function

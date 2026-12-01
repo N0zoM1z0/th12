@@ -21,6 +21,28 @@ seven other callbacks and full actor/runtime cycle remain open. Read
 Named raw outputs and producer receipts below describe historical checkpoints,
 not artifacts guaranteed to remain on disk.
 
+## Stored flags and ending singleton release
+
+`InitializeReplayStoredFlags` (0043F1E0) is cold normal-COFF exact across all
+99 bytes, including the seven compiler-generated alignment bytes, and its sole
+global relocation. A byte-array `memset(..., 0x11, 16)` naturally produces the
+four unaligned DWORD stores at workspace+1E9CA..1E9D9. The existing six clear
+bytes at +1E9D0 are only a subset of that written span. Six records of 45F4h
+bytes contain a 4-by-6 array of eight-byte cells at +5B0; set each cell's byte
++1 to 1. The three nested loops reproduce both native countdown loops and their
+alignment without padding or manual instructions. These are field projections
+of the existing global, not a canonical allocation/data-definition claim.
+
+`ReleaseEndingScene` (004110E0) is cold complete 27-byte primary PE/MAP/PDB
+exact with all three linked fields: load the ending singleton, null-test, real
+destructor call and `operator delete`. The actual 405-byte destructor is linked
+in this context, not replaced with an anchor. A separate read-only review binds
+its complete MAP/PDB owner to support-00-EndingSceneLifetime, decodes/replays all
+36 fields and confirms every byte with zero differences. Only the new release
+enters the ledger; the destructor's existing accepted primary-unit recipe is
+unchanged. Native callers at 4312E2/4312FE remain part of the unsupplied scene
+transition owner. Original-game runtime and native-product closure remain open.
+
 ## Frame-clock startup, ASCII queue aging and laser vector controls
 
 `InitializeFrameClockAndPowerSettings` (0044FFB0) is cold normal-COFF exact
@@ -160,6 +182,53 @@ Operand commutation, product-promotion changes and free/member rotation helper
 forms did not close these four bytes; a coefficient-object variant gave 29
 differences and was discarded. No masked or numerical-equivalence acceptance
 is granted. Product/runtime closure remains separate.
+
+A later local-declaration-order review retains the same four differences.
+One targeted `/fp:strict` check instead gives 308 bytes and a 64-byte-aligned
+frame, rejecting that profile hypothesis. The original `/O2` recipe/source
+remain restored; no algebraic equivalence or forced spill is accepted.
+
+## Host counters and quantized reference input
+
+`UpdateSessionHostLives` (0041CE60/210) and `UpdateSessionHostBombs`
+(0041CF40/213) now have complete natural source over the existing host's first
+and second arrays of eight VMs (+10/+25B0, stride4B4). Notify the first `active`
+entries with 2; if an array slot remains, notify it with the signed low word of
+`fragments + 7`, then notify the rest with 3. Negative active counts skip the
+first loop but still select slot0; counts beyond eight are not clamped before
+the first loop. Call the current VM callback before overwriting its event word.
+The callback receives the sign-extended short in EDX and VM in ECX; it is not
+an interpreter-execution request.
+
+The new inline `SceneAnimationVmView::Notify` expresses that actual operation
+without adding storage or a vtable. The separate physical 25-byte private copy
+0040D6E0 still needs its real record-update caller context; the inline source
+alone does not claim that owner's codegen. Native counter boundaries/origins
+remain reviewed/indeterminate. Complete primary PE/MAP/PDB owners are 210/210
+and 213/213 with exhaustive empty field lists and 21/24 differing bytes, all in
+the fragment-slot address/event scheduling block. Normal COFF and a linked
+context with the genuine `SpendSessionBomb` caller give the same frontier.
+Named event temporaries, direct argument expressions, signed addition and
+free/member Notify forms did not close it. Updating the fragment parameter
+itself gave a 209-byte life owner and was discarded. No fake callback or callee
+binding is substituted; the older bomb-spend recipe is unchanged.
+
+`SetQuantizedSecondaryReferencePosition` (0043ADD0/110) now has complete source
+for the inverse input path: copy two signed integer words to +988/+98C, restore
+float XY at +97C/+980 with double 1/128, and assign the eight refresh cells to 1.
+The sole identified caller at 43C6DD supplies a pair at record+30 and reloads
+the global after the call, rather than consuming a return value. Z is untouched.
+The natural stdcall source acquires the observed private ECX input in LTCG.
+
+The full retained owner is 110/110; both fields bind uniquely in the full
+diagnostic and 52 bytes differ. The coefficient is at native offset30, candidate
+24; the strict linked field-layout gate rejects it. Integer/float/refresh store
+scheduling is the same open issue as the earlier 133-byte quantizer at412570.
+Moving refresh or restoration to inline helpers does not fix it; pair aggregate
+copies give 130 bytes. Strict floating mode leaves the same schedule; one
+size-optimization check gives 108 bytes and an incorrect EAX input. Both profile
+experiments are discarded and `/O2` restored. No volatile access, fake ABI or
+masked field replay grants exact credit.
 
 ## Complete memory-file seek source
 

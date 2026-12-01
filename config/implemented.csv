@@ -767,3 +767,8 @@ LaserLineInf::Slot24
 LaserInfiniteInf::Slot24
 LaserCurveInf::Slot24
 PbgMemoryFileView::Seek
+SetQuantizedSecondaryReferencePosition
+InitializeReplayStoredFlags
+UpdateSessionHostLives
+UpdateSessionHostBombs
+ReleaseEndingScene

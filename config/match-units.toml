@@ -21141,3 +21141,84 @@ symbol = "?Seek@PbgMemoryFileView@@QAEEHI@Z"
 target_address = 0x0044CE10
 size = 109
 linkages = []
+
+[units.set-quantized-secondary-reference-position]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryQuantizedReferencePosition.cpp"
+inputs = ["src/SecondaryQuantizedReferencePosition.hpp", "src/SecondaryReferenceState.hpp"]
+support_sources = ["probes/secondary-quantized-reference-position-context.cpp"]
+output_dir = "build/match-linked/SecondaryQuantizedReferencePosition"
+entry = "QuantizedReferencePositionProbe@8"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["SetQuantizedSecondaryReferencePosition"]
+symbol = "?SetQuantizedSecondaryReferencePosition@@YGXPBUSecondaryQuantizedReferencePosition@@@Z"
+target_address = 0x0043ADD0
+size = 110
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 30, type = "DIR32", symbol = "__real@3f80000000000000", target = 0x004A3D40, addend = 0 },
+]
+
+[units.initialize-replay-stored-flags]
+artifact_kind = "coff"
+source = "src/ReplayStoredFlagInitialization.cpp"
+inputs = ["src/GameplaySceneLifetime.hpp"]
+object = "build/match/ReplayStoredFlagInitialization.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["InitializeReplayStoredFlags"]
+symbol = "?InitializeReplayStoredFlags@@YAXXZ"
+target_address = 0x0043F1E0
+size = 99
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C },
+]
+
+[units.update-session-host-lives]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionHostCounters.cpp"
+inputs = ["src/SessionHostLifetime.hpp"]
+support_sources = ["src/SessionStateLeaves2.cpp", "probes/session-host-counters-context.cpp"]
+output_dir = "build/match-linked/SessionHostCounters"
+entry = "SessionHostCountersProbe@16"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["UpdateSessionHostLives"]
+symbol = "?UpdateSessionHostLives@@YGXPAXHH@Z"
+target_address = 0x0041CE60
+size = 210
+linkages = []
+
+[units.update-session-host-bombs]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionHostCounters.cpp"
+inputs = ["src/SessionHostLifetime.hpp"]
+support_sources = ["src/SessionStateLeaves2.cpp", "probes/session-host-counters-context.cpp"]
+output_dir = "build/match-linked/SessionHostCounters"
+entry = "SessionHostCountersProbe@16"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["UpdateSessionHostBombs"]
+symbol = "?UpdateSessionHostBombs@@YGXPAXHH@Z"
+target_address = 0x0041CF40
+size = 213
+linkages = []
+
+[units.release-ending-scene]
+artifact_kind = "linked-pe"
+source = "src/EndingSceneRelease.cpp"
+inputs = ["src/EndingSceneLifetime.hpp"]
+support_sources = ["src/EndingSceneLifetime.cpp", "src/StageSceneStorage.cpp", "src/AsciiSceneLifetime.cpp", "src/GameplaySceneLifetime.cpp", "src/SceneAnimationVm.cpp", "probes/gameplay-scene-lifetime-context.cpp", "src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "probes/ending-scene-lifetime-context.cpp", "src/TitleSceneLifetime.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp"]
+support_profiles = { "src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AsciiSceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/GameplaySceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/EndingSceneRelease"
+entry = "?ReleaseEndingScene@@YAXXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["ReleaseEndingScene"]
+symbol = "?ReleaseEndingScene@@YAXXZ"
+target_address = 0x004110E0
+size = 27
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_EndingScene@@3PAUEndingSceneView@@A", target = 0x004B43D8 },
+  { offset = 12, type = "REL32", symbol = "??1EndingSceneView@@QAE@XZ", target = 0x00410EA0 },
+  { offset = 18, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
