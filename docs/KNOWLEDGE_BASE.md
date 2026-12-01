@@ -412,6 +412,17 @@ and no pointer LFTR. These are bounded negative results, not disproof of the
 original nominal interface. No unused parameter, fake register ABI, flag sweep
 or retained production-source mutation follows from them.
 
+A later isolated shared-body check uses a private queue operation with three
+meaningful inputs: sound, actual pan and the descriptor value read before pan
+conversion. Both zero-pan and positioned wrappers call it; production source
+and historical contexts are unchanged. Ordinary `inline` leaves a29-byte
+zero-pan wrapper calling the shared operation. A forced-inline diagnostic
+removes that extra call, as required by the native complete owner, but still
+gives134/135 with ECX sound,
+all9 role-bound fields and114 full differing/missing positions. A common queue
+implementation does not by itself restore native pointer LFTR or the EDX input.
+Both private variants are discarded; do not repeat this as a source fix.
+
 ## Typed laser rectangle-contact overrides
 
 The three 278-byte `Slot24` owners (line 0042AA60, infinite 0042C080, curve
@@ -564,6 +575,7 @@ and dispatches the actual host event4/value0 before refreshing the life display.
 Bomb acquisition increments and caps at9, queues sound48 only when not clamped,
 and refreshes the bomb display. Neither acquisition adds a null-host guard.
 Life fragments accept a variable amount; the actual bomb-fragment owner adds2.
+Negative amounts and stored counters are not normalized.
 When starting stock is at least9, either fragment owner clears its fragment
 word and returns **without** a display refresh. Otherwise reaching5 fragments
 clears the entire word and awards exactly one stock, discarding excess instead

@@ -133,8 +133,11 @@ close/unlock and unchecked native parsing. See
    [the knowledge base](KNOWLEDGE_BASE.md); do not invent volatile spills or ABI.
 4. **Sound:** QueueMenuSound00453D90 takes native EDX, current ECX, and is
    134/native135 with its own loop/address differences. It is the remaining
-   callee gap in both279-byte deceleration slots and the bounce driver. Do not
-   repeat discarded loop/signature variants. See the knowledge-base sound audit.
+   callee gap in both279-byte deceleration slots, the bounce driver and the new
+   bomb acquisition/fragment owners. A private shared queue body for zero and
+   variable pan still gives134/135/all9/full114 after inlining; it was discarded.
+   Do not repeat discarded loop/signature/shared-body variants. See the
+   knowledge-base sound audit.
 5. **Record update:**004099E0/1586 dispatches0040B670–0040C480 with private
    EDX/EAX/EDI inputs. Recover them in the actual caller with409350,40D6E0,
    exact409900, source-only437810 (`SecondaryContactRectangle.cpp`, no unit)
