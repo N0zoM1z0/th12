@@ -190,6 +190,16 @@ remain restored; no algebraic equivalence or forced spill is accepted.
 
 ## Host counters and quantized reference input
 
+`ResetSessionHostTimedAnimations` (00421430) is cold complete 126-byte primary
+PE/MAP/PDB exact with all four fields. Snapshot the host singleton, signal
+event1 to the IDs at +6CAC/+6CB0, clear flag200h at +6D18, then use the existing
+lazy `SceneVmTimer::SetFrame(-1)` operation at +6D1C. Its conditional timer
+initialization and scale binding are part of the exact comparison. The genuine
+event service/lookup context naturally retains the native BX event argument;
+no register-forcing declaration is used. The identified caller is 4227F7 in
+the still-unsourced 989-byte owner 004227C0. Original nominal ID roles and
+authorship remain open; boundary/origin review is retained.
+
 `UpdateSessionHostLives` (0041CE60/210) and `UpdateSessionHostBombs`
 (0041CF40/213) now have complete natural source over the existing host's first
 and second arrays of eight VMs (+10/+25B0, stride4B4). Notify the first `active`
@@ -212,6 +222,14 @@ Named event temporaries, direct argument expressions, signed addition and
 free/member Notify forms did not close it. Updating the fragment parameter
 itself gave a 209-byte life owner and was discarded. No fake callback or callee
 binding is substituted; the older bomb-spend recipe is unchanged.
+
+A later indexed postincrement spelling reproduces the native fragment address
+and event-value allocation, but advances the index before the callback rather
+than after it: the complete life owner remains 210 bytes with 12 differences.
+An inline helper returning the next slot retains the original 21 differences.
+Both experiments were discarded; the original source cold-compares again with
+21/24 differences. The movement narrows the issue to evaluation order and local
+liveness rather than a different VM layout or event contract.
 
 `SetQuantizedSecondaryReferencePosition` (0043ADD0/110) now has complete source
 for the inverse input path: copy two signed integer words to +988/+98C, restore

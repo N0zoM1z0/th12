@@ -773,3 +773,4 @@ InitializeReplayStoredFlags,0x0043F1E0,function
 UpdateSessionHostLives,0x0041CE60,function
 UpdateSessionHostBombs,0x0041CF40,function
 ReleaseEndingScene,0x004110E0,function
+ResetSessionHostTimedAnimations,0x00421430,function
