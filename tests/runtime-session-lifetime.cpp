@@ -238,7 +238,7 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *queue,int command,int 
 // The following owner/service bodies are deliberately bounded fixtures. Their
 // private native calling conventions are not asserted by this CRT executable.
 void __stdcall DispatchSessionHostEvent(SessionHostStorageView *,int,int) { assert(false); }
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int,const char *) { assert(false); return 0; }
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int,const char *) { assert(false); return 0; }
 int __stdcall LoadSessionHostState(SessionHostStorageView *) { assert(false); return -1; }
 int __fastcall SessionHostUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall SessionHostDrawCallback(void *) { assert(false); return 0; }
@@ -279,6 +279,7 @@ int __fastcall StageSceneUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall StageSceneDrawCallback(void *) { assert(false); return 0; }
 int __fastcall StageSceneOverlayCallback(void *) { assert(false); return 0; }
 int __stdcall LoadStageSceneStorage(StageSceneStorageView *,const char *) { assert(false); return -1; }
+const char *__cdecl AppendLog(LogBufferView *,const char *,...) { assert(false); return 0; }
 const char *__cdecl AppendErrorLog(ErrorLogBufferView *,const char *,...) { assert(false); return 0; }
 SecondaryInstruction *__stdcall FindSecondarySubroutine(SecondaryProgramView *,const char *) { assert(false); return 0; }
 extern "C" void WINAPI EnterCriticalSection(LPCRITICAL_SECTION critical)

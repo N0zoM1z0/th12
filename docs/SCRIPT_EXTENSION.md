@@ -15,7 +15,7 @@ indeterminate.
 | --- | ---: | --- | --- |
 | `00412C60` | 318 | InitializeSecondaryHost | Exact |
 | `00412DA0` | 38 | ConstructSecondaryDerivedProgram | Exact |
-| `00412DD0` | 238 | ProcessSecondaryProgramExtension | 238 bytes, one difference |
+| `00412DD0` | 238 | ProcessSecondaryProgramExtension | Complete exact |
 | `00412EE0` | 35 | PauseSecondaryMasterChains | Exact |
 
 ## One complete extension owner
@@ -48,20 +48,19 @@ header, extra count limit, cleanup rollback or new error policy is introduced.
 The source preserves header-count reloads, global reloads and actual byte/name
 cursor advances.
 
-The full candidate replays all five reviewed fields: AcquireAnimationDocument,
-master root, error text, runtime log and AppendLog. Every native byte except
-ModRM at offset 49 agrees. Native supplies the acquisition slot in ECX; the
-current real acquisition producer chooses EAX. Source declarations remain
-ordinary two-argument stdcall. The existing acquisition owner remains a separate
-128/124-byte frontier; no register-forcing declaration or extra argument is added
-to make this caller pass. Full comparison rejects the extension owner.
+The current cold primary replays all five reviewed fields and all238 bytes with
+zero differences. Recovering AcquireAnimationDocument as a meaningful renderer
+member restores its native ECX slot protocol without changing this caller's
+behavior. That124-byte/eight-field primary and gameplay89/title275 callers also
+pass complete comparisons. The source's global entry is an inline delegation
+to the real receiver; original nominal types and TU partition remain unproved.
+See [renderer ownership](ANIMATION_ACQUISITION_OWNER.md).
 
-The later native-shaped ordinary do/while follow-up cold-preserves this actual
-renderer-input extension primary at238/all5/full1. Acquisition now has complete
-124-byte/eight-field shape with69 full entry/register differences; BeginLoad
-stays450/454/all20/full281. A filename-first trial is discarded. See
-[the real gameplay caller and ownership evidence](GAMEPLAY_DOCUMENT_LOADING.md)
-before repeating free-function interface permutations.
+The earlier free-function checkpoint had one ModRM difference at+49. The
+filename-first acquisition/gameplay trial did not recover its inputs and was
+discarded. BeginLoad remains
+450/454/all20/full281 in the retained independent-renderer graph. Its support
+frontier is separate from the extension's complete primary exact evidence.
 
 ## Derived construction and host fields
 

@@ -62,15 +62,15 @@ AnimationDocumentView *__stdcall BeginLoadAnimationDocument(RenderBatchView *ren
     return 0;
 }
 
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int index, const char *filename)
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int index, const char *filename)
 {
-    AnimationDocumentSlotsView *slots = reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch);
+    AnimationDocumentSlotsView *slots = reinterpret_cast<AnimationDocumentSlotsView *>(this);
     if (slots->files[index])
     {
         TraceAnimationLoad(g_AnimationCachedTraceFormat, filename);
         return slots->files[index];
     }
-    AnimationDocumentView *file = BeginLoadAnimationDocument(g_RenderBatch, filename, index);
+    AnimationDocumentView *file = BeginLoadAnimationDocument(this, filename, index);
     if (!file)
         return 0;
     file->busy = 1;

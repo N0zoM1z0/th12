@@ -85,7 +85,7 @@ int __stdcall InitializeSessionHost(SessionHostStorageView *self)
     self->attachedFile = AcquireAnimationDocument(5, g_SessionHostAnimationFilename);
     if (!self->attachedFile)
     {
-        AppendErrorLog(&g_RuntimeLog, g_SessionHostAnimationError);
+        AppendLog(&g_RuntimeLog.buffer, g_SessionHostAnimationError);
         return -1;
     }
     if (LoadSessionHostState(self)) return -1;

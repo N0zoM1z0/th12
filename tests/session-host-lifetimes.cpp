@@ -125,15 +125,15 @@ extern "C" void __cdecl FixtureFree(void *pointer)
     }
     free(pointer);
 }
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int index,const char *filename)
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int index,const char *filename)
 {
     assert(index==5 && !strcmp(filename,"front.anm") && g_SessionOwner43e4);
     return acquireMode==0 ? 0 : &file5;
 }
 int __stdcall LoadSessionHostState(SessionHostStorageView *self)
 { ++loadCount; assert(self==g_SessionOwner43e4 && self->attachedFile==&file5); return acquireMode==1 ? 7 : 0; }
-const char *__cdecl AppendErrorLog(ErrorLogBufferView *log,const char *format,...)
-{ ++logCount; assert(log==&g_RuntimeLog && format==g_SessionHostAnimationError); return format; }
+const char *__cdecl AppendLog(LogBufferView *log,const char *format,...)
+{ ++logCount; assert(log==&g_RuntimeLog.buffer && format==g_SessionHostAnimationError); return format; }
 int __fastcall SessionHostUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall SessionHostDrawCallback(void *) { assert(false); return 0; }
 int __fastcall SessionHostOverlayCallback(void *) { assert(false); return 0; }

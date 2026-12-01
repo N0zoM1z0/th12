@@ -161,14 +161,16 @@ not the next evidence. Original construction/TU/loop context remains an R09
 question, with actual interpreter/call-frame consumers providing the next R04
 dependency context.
 
-Later gameplay-caller follow-up preserves this actual renderer-input graph and
-changes only the acquisition wait to the native-shaped ordinary do/while,
-following TH10's analogous member source. Canonical acquisition now gives
-124/124/all8/full69, with entry renderer/index registers still reversed and
-strict field-position rejection. BeginLoad remains450/454/all20/full281. A
-filename-first real-parameter trial after the loop change leaves that acquisition
-frontier and worsens the new89-byte caller; it was discarded completely. See
-[the actual caller and ownership evidence](GAMEPLAY_DOCUMENT_LOADING.md).
+The later meaningful renderer-member recovery closes acquisition124/all8 and
+actual extension238/all5 with complete cold primary zero-difference results.
+The global inline entry delegates to the receiver that reads slots and calls
+BeginLoad. Bounded owned-source examples check cached and miss acquisitions on
+an independent renderer and preserve global slots. BeginLoad remains450/454/
+all20/full281. See [the actual receiver and evidence](ANIMATION_ACQUISITION_OWNER.md).
+
+Earlier129-byte,124/full69 and extension238/full1 diagnostics describe the
+free-function/loop checkpoints. Filename-first trials were discarded. Exact
+credit comes from the new complete primaries, not those historical sizes.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit process-secondary-program-extension-renderer-input --unit animation-document-load-script-resources --unit animation-document-acquire-script-resources

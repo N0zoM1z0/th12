@@ -204,25 +204,38 @@ and specialized runtime32/37/all1/full25; preserve the independent generic lock
 operation in the505-byte canonical context. Do not confuse those support views
 with its accepted primary or regressions of startup277/memory665/thread177.
 
-Gameplay document load42E8F0/89 now has complete source and a frontier recipe:
-89/all10/full2, both actual Acquire slot EAX versus native ECX opcodes at+6/+48.
-Preserve slot5/front.anm and slot6/bullet.anm, distinct failure logs, no rollback
-and plain return0/-1. Independent log inputs preserve the actual211/all12/full0
-provider. Its new real acquisition/script/resource context retains independent
-BeginLoad renderer inputs. No exact credit follows from89 matching size.
+The meaningful renderer-owned acquisition member is now complete exact:
+Acquire45FE60/124/all8, gameplay loader42E8F0/89/all10, actual script extension
+412DD0/238/all5 and title initializer43F3D0/275/all15 all pass independent cold
+primary PE/MAP/PDB comparisons. The receiver reads its own document slots and
+is forwarded to BeginLoad; the global inline entry delegates to it. LTCG
+naturally recovers EAX renderer/ECX slot/EBX filename, with no unused formal,
+register forcing or layout change. Bounded actual-source examples also check
+cached and miss acquisition through a second renderer while preserving global
+slots. See [receiver ownership](ANIMATION_ACQUISITION_OWNER.md).
 
-Ordinary do/while, following TH10's corresponding source and TH12's native CFG,
-recovers Acquire124/124/all8/full69 from129/nine fields. BeginLoad stays450/454/
-all20/full281; entry renderer/index registers remain reversed. A real filename-
-first parameter trial after that loop change leaves124/full69 and worsens the
-caller to89/full16; it is completely discarded. Original index-first source,
-probes and recipes are restored, with only the native-shaped wait retained.
-Final selected cold primaries: caller89/all10/full2, Acquire124/all8/full69,
-BeginLoad450/454/all20/full281, extension238/all5/full1, host startup339/all15/
-full2, accepted host factory150/all7/full0. Five strict rejections remain;
-the existing exact factory is preserved. Four contexts only, no full cohort.
-TH10's counterpart is a renderer member: recover meaningful renderer ownership/
-TU context next, rather than adding an unused self formal or forcing ECX.
+The retained do/while preserves native wait ordering. Earlier free-function
+124/full69, gameplay89/full2 and filename-first89/full16 trials are historical.
+BeginLoad remains450/454/all20/full281 and receives no exact credit. Before
+the separate logger correction, the stage resource context was replayed once:
+297/297/all11/full165 and strict field-position rejection; do not rebuild its96-support-TU graph merely to fill caches.
+
+A targeted native logger audit finds four frontier bindings across host startup,
+host-state and two actor-file initialization contexts incorrectly naming
+AppendErrorLog207/464300 at the actual plain AppendLog211/464220 destination.
+Both failure paths in host-state share that plain log. Actual source and fixed
+binding are corrected together; no accepted recipe contained that mismatch.
+Keep semantic callee identity separate from a fixed-address manifest. Host
+startup339/all15 and actor-file startup248/all11 in the host context now pass
+complete cold exact comparisons. State loading restores334/334/all21 but keeps
+36 full differing positions and strict field-position rejection. Its remaining
+cache/index/workspace/score scheduling is documented in
+[the state topic](SESSION_HOST_STATE.md). Selected source examples and preserved
+existing exact owners are recorded in the receiver finding. All eight affected
+real-CRT source drivers pass, including independent-renderer cached/miss cases
+and both state-failure error-flag sentinels. The six new canonical units are
+accepted; generated progress is current. Rebuild only the selected context when
+its disposable artifacts have been removed.
 
 Loader thread42E9B0..42EB03 is now separately inventoried/reviewed340 bytes with
 indeterminate origin and no source mapping. Attested read-only span plus canonical
@@ -304,6 +317,18 @@ close/unlock and unchecked native parsing. See
 
 ## Suggested next work after transfer
 
+Continue the actual loading path with missing ASCII initialization401090/391,
+using the existing exact drawing thunks and the new exact acquisition member.
+Review its boundary/origin separately before sourcing it. TH10's natural
+AsciiManagerView::Initialize is a source-shape reference, but TH12 acquires
+only slot2 and registers update4/draw69/overlay45, not TH10's extra text/capture
+files or draw priorities. Native402520 resets VM fields14/4C8, then454B80 binds
+sprites0/62h after storing each file pointer at VM+3F8; both actual providers
+already have exact source. A bounded alternative
+is state-loader334's remaining36 scheduling differences; preserve the actual
+plain logger and receiver protocol. Do not repeat the rejected free-function
+parameter permutations or rebuild old resource cohorts for missing caches.
+
 1. **Score/compression:** recover the remaining real source/context scheduling,
    then compare complete owners. Compressor source changes select
    `compress-replay-data` and `save-score-workspace`; reader or common
@@ -311,9 +336,9 @@ close/unlock and unchecked native parsing. See
    to replay the historical tree-helper cohort just because the new graph uses
    those sources. Preserve the three exact workspace owners when changing
    their shared TU.
-2. **Title acquisition/drawing:** initializer275 has the acquisition provider's
-   EAX-versus-native-ECX slot gap; acquire0045FE60 takes filename in EBX.
-   Filename-first/cdecl trials failed. Read [resource contexts](SCRIPT_RESOURCES.md).
+2. **Title drawing:** acquisition124 and initializer275 are now complete exact
+   after meaningful renderer ownership recovery. Read
+   [receiver evidence](ANIMATION_ACQUISITION_OWNER.md).
    Current drawing frontiers: dispatch140/all14/full60 (missing score stack
    argument); score644/native673/all30/full643; replay1212/native1180/all51/
    full1096; stage411/all19/six operand differences at127/133/139/246/252/258;

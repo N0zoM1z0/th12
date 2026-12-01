@@ -5664,3 +5664,28 @@ or accepted. Transfer cleanup restored the validated278/280 source and retained
 only [the failed finding](ACTOR_INSTRUCTION_HOOKS.md), removing raw reports and
 private scripts. Stack/TU context remains a hypothesis; do not repeat the same
 local-only change or infer exactness from the six-byte extent difference.
+
+
+## Exact acquisition through meaningful renderer ownership
+
+Recovering AcquireAnimationDocument as a nonvirtual RenderBatchView member
+restores the actual native renderer/slot protocol. The receiver reads its own
+slots and is forwarded to the real BeginLoad provider; global callers use an
+inline delegation. No data layout changes, unused self formal, register
+constraint or manual padding are involved. Complete cold primary comparisons
+are acquisition124/all8, gameplay loader89/all10, actual script extension238/
+all5 and title initialization275/all15, each zero differences. Original nominal
+class identity and TU partition remain hypotheses. BeginLoad450/454/all20/
+full281 remains a separate frontier. The member-recovery checkpoint before
+logger corrections gave stage297/all11/full165, also nonexact. Bounded owned-
+source cases exercise cached/miss acquisition on an independent renderer;
+whole-game runtime behavior and native product closure remain open.
+
+The actual callee audit also finds three owners/four frontier recipes naming
+AppendErrorLog207/464300 at the plain AppendLog211/464220 destination. Fix the
+actual source operation and binding together; host-state's two failure paths
+share that plain log and preserve hasError. No accepted owner used the wrong
+binding. Corrected host startup339/all15 and actor-file startup248/all11 in
+the host context are now complete cold exact; state334/all21/full36 remains
+nonexact. A fixed native destination alone does not prove semantic callee
+identity. See [the full finding and selected scope](ANIMATION_ACQUISITION_OWNER.md).

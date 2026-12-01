@@ -11,6 +11,8 @@ SecondaryMasterView *g_SecondaryMaster;
 SecondaryHostFilesView *g_SecondaryActorFiles;
 ChainManagerView *g_ChainManager;
 MainRuntimeView g_MainRuntime;
+static RenderBatchView acquisitionRenderer;
+RenderBatchView *g_RenderBatch = &acquisitionRenderer;
 ErrorLogBufferView g_RuntimeLog;
 float g_AnimationTimeScale = 1.0f;
 char g_SecondaryProgramFilename[260];
@@ -24,7 +26,7 @@ static unsigned char resourceData[0x24];
 
 // Explicit service fixtures: the real parser, program, file wrapper, chain
 // registration and logger run below; original resource/acquisition code does not.
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int index, const char *name)
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int index, const char *name)
 {
     assert(index == acquired + 8 && acquired < 2);
     acquiredNames[acquired++] = name;

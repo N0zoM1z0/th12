@@ -142,7 +142,7 @@ unsigned char *__stdcall LoadResourceFile(const char *filename,unsigned int *siz
     if(resourceFailure)return 0;
     *size=sizeof(blob);unsigned char *copy=static_cast<unsigned char *>(malloc(sizeof(blob)));memcpy(copy,blob,sizeof(blob));return copy;
 }
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int slot,const char *filename)
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int slot,const char *filename)
 {
     assert(static_cast<unsigned int>(slot)==expectedSlot && strcmp(filename,"synthetic.anm")==0);++acquireCalls;
     if(animationFailure)return 0;

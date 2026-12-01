@@ -10,7 +10,7 @@ TU partition and product linkage remain open.
 | Complete native owner | Native bytes | Candidate in this context | Linked fields | Result |
 | --- | ---: | ---: | ---: | --- |
 | Host constructor `41D150` | 242 | 242 | 17 | Exact |
-| Host startup `41D250` | 339 | 339 | 15 | Two operand differences |
+| Host startup `41D250` | 339 | 339 | 15 | Exact |
 | Host precleanup `41D9C0` | 468 | 468 | 15 | Nonexact, 16 candidate fields |
 | Host destructor `41DC50` | 742 | 775 | 46 | Complete-size rejection |
 | Host factory `41DF40` | 150 | 150 | 7 | Exact |
@@ -19,10 +19,11 @@ TU partition and product linkage remain open.
 | References global release `4364D0` | 28 | 28 | 3 | Exact |
 
 All eight complete boundaries, decoded instructions, returns, CC neighbors and
-external interior entries were reviewed individually. Four cold target-bound
-primary PE/MAP/PDB contributions total 448 exact bytes with all 30 linked fields.
-The other owners are fully sourced without exact credit. Full field inventories
-bind every candidate field, including uniquely qualified compiler EH statics;
+external interior entries were reviewed individually. The initial constructor,
+factory and two release owners pass complete cold primary PE/MAP/PDB
+comparisons; startup is now also exact. Generated progress is the count
+authority. Other owners are fully sourced without exact credit. Full field
+inventories bind every candidate field, including qualified compiler EH statics;
 they do not relax the canonical size, field-offset or calling-convention guards.
 
 ## Host allocation and actual member lifetimes
@@ -48,7 +49,7 @@ supply these constructor/EH/vector-destructor operations; no copied bytes or
 manual register shims are used.
 
 Host startup acquires slot5 `front.anm` and stores its result at6D44. Failure
-logs the native error and returns-1. It then calls the still-unreconstructed
+logs the native error and returns-1. It then calls the separately sourced
 state loader41D3B0/334; nonzero status becomes-1. Only success allocates actual
 24h chain records and registers update25, draw59 and overlay44. The factory
 preserves the captured allocation across startup and failure cleanup, including
@@ -56,9 +57,13 @@ the native allocation-null flow. Its real callers include startup421CD0 and
 40ED80. The global release captures the current pointer and frees that original
 allocation; it does not clear a replacement published during member cleanup.
 
-The startup339 owner differs only at offsets12/39: actual acquisition and log
-providers currently choose EAX where native uses ECX. Fixed callee bindings and
-all15 fields still replay. These private-ABI operands receive no exact credit.
+The current startup339 primary is complete cold exact with all15 fields. The
+meaningful acquisition renderer member restores the ECX slot input; correcting
+the actual plain AppendLog call restores the final logger operand. Native calls
+211-byte464220 without writing hasError, not the distinct207-byte error logger
+464300. Source and all fixed recipe bindings agree. The150-byte/seven-field
+factory also passes the affected cold replay. See
+[receiver and logger identity](ANIMATION_ACQUISITION_OWNER.md).
 
 ## Retained-file pointer correction
 

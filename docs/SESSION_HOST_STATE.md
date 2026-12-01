@@ -43,16 +43,22 @@ An ordinary empty variadic C++ body represents the observed behavior. The loader
 context compiles this body as a separate normal-COFF support TU, retaining the
 native call. This is a compiler-context hypothesis, not recovered original flags.
 
-The first dynamic-receiver context produces a complete 334-byte candidate,
-but call-register placement, branch layout and global-load scheduling differ.
-The final cold context uses actual host startup, acquisition, resource loading
-and error-log bodies, plus both dynamic direct/startup paths. Its primary
-PE/MAP/PDB owner is 333/334 bytes with all 21 candidate address fields
-source-bound. The canonical complete-size check rejects it. Acquisition chooses
-EAX rather than native ECX; logging chooses EDI rather than ECX, moving EDI
-preservation into the function prologue. Table-index load order, workspace-copy
-scheduling and score/timer stores also differ. No size or field guard is relaxed,
-and the loader receives no exact credit.
+The current cold context uses the meaningful acquisition renderer member and
+correct plain AppendLog provider. Native calls464220/211 and preserves hasError
+on both failure paths; the distinct464300/207 error logger is not an alias.
+Source and all fixed bindings are corrected together. The complete primary is
+now334/334 with all21 fields role-bound, but36 full differing positions remain.
+Strict exhaustive field-position comparison rejects it; matching size grants no
+exact credit. See [callee identity](ANIMATION_ACQUISITION_OWNER.md).
+
+Remaining native scheduling is explicit: cached data stores before selection
+loads (secondary then primary), the uncached path loads the selected filename
+before clearing the workspace, and score loads after timer reset and before the
+two index stores. Current code hoists primary/secondary reads, clears workspace
+before the selected-pointer read and loads score during timer reset. These are
+real scheduling/source-context frontiers; do not hide them with masks, volatile
+spills or a relaxed field manifest. Earlier333/334/full303 and acquisition/log
+ABI differences describe the superseded incorrectly bound checkpoint.
 
 The independent normal-COFF trace owner is exact: one byte, zero relocations,
 current cold receipt and complete zero-difference comparison. Original origin
@@ -63,18 +69,14 @@ contexts are not silently enlarged by this source addition.
 ## Verification
 
 The real VC9 i386 CRT driver executes the actual loader and trace with explicit
-acquisition, resource-load and error-log fixtures. It checks acquisition failure,
+acquisition, resource-load and plain-log fixtures. It checks acquisition failure,
 cache consumption, load failure and success, late table/index/score publication,
 a cache published during loading, workspace reuse, preserved failure state and
 fresh/already-initialized timers. The input is a physical storage fixture for
 an existing owner; it does not substitute for the original constructor.
 The final driver, lightweight CI, generated-progress and diff checks pass.
-Every configured artifact receipt is current, with none missing or stale;
-this provenance audit is independent of codegen acceptance. Superseded support
-objects and reproducible CRT binaries were removed after retaining the findings
-and passing logs; all current comparison families and receipts are preserved.
-
-Current attested review, cold comparisons, complete candidate decoding and
-receipt audit are retained under `.analysis/session-host-state/`. The diagnostic
+Generated comparison families, raw reports and source-test binaries are
+disposable under [artifact retention](RE_ARTIFACTS.md); retained findings and
+source/recipe checkpoints remain in Git. The diagnostic
 anchor PE is never executed. These source examples and per-owner comparisons
 do not prove whole-game runtime equivalence or native product closure.

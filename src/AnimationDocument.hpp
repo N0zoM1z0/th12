@@ -1,7 +1,6 @@
 #pragma once
 
-struct RenderBatchView;
-extern RenderBatchView *g_RenderBatch;
+#include "RenderBatch.hpp"
 #include <d3d9.h>
 #include <stddef.h>
 
@@ -104,7 +103,11 @@ int __stdcall CreateAnimationEmptyTexture(AnimationDocumentTextureView *texture,
 int __stdcall CreateAnimationRenderTarget(AnimationDocumentTextureView *texture);
 AnimationDocumentView *__stdcall BeginLoadAnimationDocument(RenderBatchView *renderer,
     const char *filename, int index);
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int index, const char *filename);
+__forceinline AnimationDocumentView *__stdcall AcquireAnimationDocument(int index,
+    const char *filename)
+{
+    return g_RenderBatch->AcquireAnimationDocument(index, filename);
+}
 
 void __stdcall DestroyAnimationDocument(AnimationDocumentView *file);
 struct AnimationFileView;

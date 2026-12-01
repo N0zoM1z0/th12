@@ -235,8 +235,16 @@ void Examples(bool locking)
     AnimationDocumentSlotsView *otherSlots=reinterpret_cast<AnimationDocumentSlotsView *>(other);
     assert(direct && direct==otherSlots->files[9] && direct->index==9 && !direct->busy && direct->data);
     assert(g_RenderBatch==global && !Slots().files[9] && reads==before+1 && !direct->textures[0].texture && creates==1);
+    RenderBatchView *otherRenderer=reinterpret_cast<RenderBatchView *>(other);
+    before=reads;
+    assert(otherRenderer->AcquireAnimationDocument(9,"still-absent.anm")==direct);
+    assert(reads==before && g_RenderBatch==global && !Slots().files[9]);
+    AnimationDocumentView *acquired=otherRenderer->AcquireAnimationDocument(10,"synthetic.anm");
+    assert(acquired && acquired==otherSlots->files[10] && acquired->index==10 && acquired->busy==1 && acquired->data);
+    assert(reads==before+1 && g_RenderBatch==global && !Slots().files[10] && !acquired->textures[0].texture && creates==1);
     FreeAnimationDocumentSlot(reinterpret_cast<RenderBatchView *>(other),9);
-    assert(!otherSlots->files[9] && g_RenderBatch==global && releases==1);free(other);
+    FreeAnimationDocumentSlot(otherRenderer,10);
+    assert(!otherSlots->files[9] && !otherSlots->files[10] && g_RenderBatch==global && releases==1);free(other);
 #ifdef TH12_SCRIPT_EXECUTION_EXAMPLES
     before=reads;RunInstalledScriptExecution();assert(reads==before+1);
 #endif

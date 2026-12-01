@@ -1,20 +1,17 @@
 # Animation document lifecycle
 
-Latest actual gameplay-caller follow-up: ordinary do/while now recovers the
-native acquisition loop and complete124-byte/eight-field shape. The canonical
-SCPT-context primary is124/124/all8/full69, still rejected by strict field
-positions because its entry renderer/index registers remain reversed. BeginLoad
-stays450/454/all20/full281. The new gameplay caller is89/all10/full2. See
-[the source and interface exclusions](GAMEPLAY_DOCUMENT_LOADING.md); historical
-129-byte results below describe the earlier loop, not the current selected
-primary. No new acquisition exact credit follows from matching size.
+The renderer-owned acquisition member now passes its complete cold primary
+124-byte/eight-field comparison. Its real gameplay caller89/all10, script
+extension238/all5 and title initializer275/all15 are also complete exact.
+The receiver reads its own slots and is forwarded to BeginLoad; the global
+inline entry delegates to that actual member. See
+[receiver ownership and evidence](ANIMATION_ACQUISITION_OWNER.md).
+BeginLoad remains450/454/all20/full281 and receives no exact credit.
 
-The later [actual SCPT resource graph](SCRIPT_RESOURCES.md#independent-acquisition-receiver)
-retains an independent BeginLoad renderer input and verifies its separate slot
-publication at runtime. Its complete cold owners are BeginLoad 450/454 and
-Acquire 129/124 with twenty/nine candidate fields. Receiver retention resolves
-that diagnostic specialization without closing construction/loop/register
-frontiers. Historical contexts below remain separate.
+Historical free-function and earlier loop results below describe separate
+checkpoints. The independent renderer input remains necessary: bounded source
+examples exercise cached and miss acquisition on a second renderer while
+preserving the global renderer and its slots.
 
 This extends the reviewed [chunk and texture family](ANIMATION_RESOURCES.md)
 with TH12's document allocation, cache acquisition, teardown, slot scan and VM
@@ -25,7 +22,7 @@ The compile-only producers are not a runnable resource manager.
 | Entry | Complete extent | Owner | Status |
 | --- | ---: | --- | --- |
 | `0045FC90` | 454 | BeginLoadAnimationDocument | Frontier |
-| `0045FE60` | 124 | AcquireAnimationDocument | Frontier |
+| `0045FE60` | 124 | AcquireAnimationDocument | Exact |
 | `004603D0` | 135 | UpdateAnimationDocumentSlots | Exact |
 | `004604A0` | 51 | FreeAnimationDocumentSlot | Exact |
 | `004604E0` | 243 | DestroyAnimationDocument | Exact |

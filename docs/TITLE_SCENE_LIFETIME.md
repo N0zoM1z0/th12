@@ -14,7 +14,7 @@ declarations and production TU organization remain open.
 | Global release `0043F720..0043F73B` | 28 | 3 | Exact |
 | Creation / worker start `0043F6B0..0043F719` | 106 | 7 | Exact |
 | Loader thread `0043F320..0043F3C4` | 165 | 12 | Exact |
-| Initialization `0043F3D0..0043F4E2` | 275 | 15 | Two byte differences |
+| Initialization `0043F3D0..0043F4E2` | 275 | 15 | Complete exact |
 | Drawing dispatch `0043FC00..0043FC8B` | 140 | 14 | 60 diagnostic byte differences |
 | Update chain thunk `0043FC90..0043FC96` | 7 | 1 | Exact, normal COFF |
 | Draw chain thunk `0043FCA0..0043FCA6` | 7 | 1 | Exact, linked PE |
@@ -136,14 +136,14 @@ not `AppendErrorLog`, and returns -1. No rollback or error-flag write is added.
 Success sets the first selection's wrap flag and clears the shared +4CE55C word.
 The filename/error strings remain bound external data, not supplied definitions.
 
-The complete cold primary owner is 275/275 with all 15 fields and only two
-differences at +184/+235: native acquisition slot in ECX versus candidate EAX.
-The actual registration, acquisition and log bodies are co-visible. This is
-the existing acquisition-provider ABI gap, not a missing initializer path.
-A private filename-first interface check gives 273 bytes, all15 fields and
-91 full differing/missing positions, including two missing bytes, while
-retaining EAX slot input. An ordinary cdecl hypothesis retains 275/two. Both
-are discarded; the maintained document interface is unchanged.
+The current complete cold primary is275/275 with all15 fields and zero
+differences. The real acquisition renderer member restores the native ECX slot
+protocol at+184/+235; registration and the actual plain logger remain co-visible.
+See [receiver ownership and complete comparisons](ANIMATION_ACQUISITION_OWNER.md).
+
+The earlier free-function checkpoint had two differing slot opcodes. A private
+filename-first trial gave273 bytes/all15/full91, and cdecl retained275/two;
+both were discarded. No extra formal, forced register or padding is retained.
 
 Three additional missing inventory owners are now explicitly reviewed:
 drawing dispatch140 consists of 107 reachable code bytes/45 instructions,

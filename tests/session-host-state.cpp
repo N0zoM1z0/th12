@@ -12,6 +12,8 @@ int g_SecondaryActorScore;
 float g_AnimationTimeScale;
 char g_SecondaryProgramFilename[256];
 ErrorLogBufferView g_RuntimeLog;
+static RenderBatchView acquisitionRenderer;
+RenderBatchView *g_RenderBatch = &acquisitionRenderer;
 extern const char g_SessionHostAnimationError[] = "fixture host load error";
 extern const char g_SessionHostCachedStateTrace[] = "fixture cached %s";
 
@@ -38,6 +40,7 @@ void Reset()
     g_SecondaryActorScore=7;
     strcpy(g_SecondaryProgramFilename,"old workspace value");
     acquireCalls=loadCalls=logCalls=0;
+    g_RuntimeLog.hasError=0x5a;
     host->transitionTime.flags=0x40;
     host->transitionTime.scale=&priorScale;
 }
@@ -51,7 +54,7 @@ void CheckSuccess()
 }
 }
 
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int index,const char *filename)
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int index,const char *filename)
 {
     ++acquireCalls;
     assert(index==27 && filename==firstTable[12]);
@@ -76,10 +79,10 @@ unsigned char *__stdcall LoadResourceFile(const char *filename,unsigned int *siz
     g_SecondaryActorScore=29;
     return mode==2 ? 0 : loadedData;
 }
-const char *__cdecl AppendErrorLog(ErrorLogBufferView *log,const char *format,...)
+const char *__cdecl AppendLog(LogBufferView *log,const char *format,...)
 {
     ++logCalls;
-    assert(log==&g_RuntimeLog && format==g_SessionHostAnimationError);
+    assert(log==&g_RuntimeLog.buffer && format==g_SessionHostAnimationError);
     return format;
 }
 
@@ -92,6 +95,7 @@ int main()
     void *oldData=host->data;
     assert(LoadSessionHostState(host)==-1);
     assert(acquireCalls==1 && !loadCalls && logCalls==1);
+    assert(g_RuntimeLog.hasError==0x5a);
     assert(!host->retainedFile && host->data==oldData);
     assert(g_SessionRetainedHostData==retainedData && host->transitionTime.flags==0x40);
     assert(state->score==static_cast<int>(0xa5a5a5a5u));
@@ -108,6 +112,7 @@ int main()
     mode=2; Reset();
     assert(LoadSessionHostState(host)==-1);
     assert(acquireCalls==1 && loadCalls==1 && logCalls==1);
+    assert(g_RuntimeLog.hasError==0x5a);
     assert(!host->data && host->retainedFile==reinterpret_cast<AnimationFileView *>(&document));
     assert(g_SessionRetainedHostData==lateCache && host->transitionTime.flags==0x40);
     assert(state->stateIndex0==static_cast<int>(0xa5a5a5a5u));

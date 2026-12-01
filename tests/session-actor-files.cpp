@@ -42,13 +42,13 @@ void Setup()
     reinterpret_cast<SceneVmRegistryView *>(secondRenderer)->first=&node;
 }
 }
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int index,const char *filename)
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int index,const char *filename)
 {
     assert(index==6 && filename==g_SessionActorAnimationFilename && g_SecondaryActorFiles);
     return acquireMode ? &file : 0;
 }
-const char *__cdecl AppendErrorLog(ErrorLogBufferView *log,const char *format,...)
-{ ++logCount;assert(log==&g_RuntimeLog && format==g_SessionActorAnimationError);return format; }
+const char *__cdecl AppendLog(LogBufferView *log,const char *format,...)
+{ ++logCount;assert(log==&g_RuntimeLog.buffer && format==g_SessionActorAnimationError);return format; }
 int __fastcall SessionActorFilesUpdateCallback(void *) { assert(false);return 0; }
 int __fastcall SessionActorFilesDrawCallback(void *) { assert(false);return 0; }
 extern "C" void WINAPI EnterCriticalSection(LPCRITICAL_SECTION critical)

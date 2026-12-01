@@ -19,7 +19,7 @@ const char g_SecondaryAnimationLoadError[] = "fixture animation failure";
 
 // These are explicit service/actor fixtures, not original implementations.
 SecondaryActorDeleteView::~SecondaryActorDeleteView() {}
-AnimationDocumentView *__stdcall AcquireAnimationDocument(int, const char *)
+AnimationDocumentView *RenderBatchView::AcquireAnimationDocument(int, const char *)
 { assert(false); return 0; }
 int __fastcall SecondaryMasterUpdateCallback(void *) { assert(false); return 0; }
 int __fastcall SecondaryMasterDrawCallback(void *) { assert(false); return 0; }

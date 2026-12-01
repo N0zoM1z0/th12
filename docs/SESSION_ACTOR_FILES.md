@@ -11,10 +11,10 @@ unknown. Boundaries and origin are reviewed separately from exact codegen.
 | Parent constructor `409470` | 54 | 54 | 5 | Exact |
 | Record constructor `4094B0` | 59 | 59 | 1 | Exact in subsequent host context |
 | Record destructor `4094F0` | 34 | 34 | 1 | Exact |
-| Startup `409530` | 248 | 253 | 11 | Complete-size rejection |
+| Startup `409530` | 248 | 248 | 11 | Exact in host context |
 | Reset `409630` | 62 | 62 | 4 | Exact |
 | Parent destructor `4096D0` | 287 | 287 | 26 | Exact |
-| Factory `4097F0` | 199 | 152 | 11 | Complete-size rejection |
+| Factory `4097F0` | 199 | 153 | 11 | Complete-size rejection |
 | Global release `4098E0` | 28 | 28 | 3 | Exact |
 
 The original producer has five target-bound cold primary PE/MAP/PDB owners
@@ -22,10 +22,21 @@ matching completely, with465 bytes and all39 linked fields. The subsequent
 [retained-pool VM-context work](SESSION_RETAINED_POOL.md) recovers the complete
 59-byte record constructor and its call field using actual host construction's
 VM address use. The old61-byte context retains the private ESI/ECX difference
-and receives no exact credit. Startup retains private acquisition/log ABI
-differences, including253/248 in the new context. The factory calls its
-separately emitted54-byte constructor where native inlines that construction;
-its current candidate has seven fields. Startup and factory receive no exact credit.
+and receives no exact credit. Startup is now complete cold exact248/all11 in
+that host context. The real acquisition renderer member restores the native
+slot protocol. Correct plain AppendLog211/464220 replaces the wrongly attributed207-byte error logger;
+the actual native failure path does not set hasError. Source and fixed binding
+are corrected together. The accepted59-byte record constructor remains exact
+in the same new cold family. See
+[receiver and callee evidence](ANIMATION_ACQUISITION_OWNER.md).
+
+The factory calls its separately emitted54-byte constructor where native
+inlines that construction; its current153-byte candidate has seven fields, including generated EH lowering.
+The factory receives no exact credit. The original lifetime context also now
+passes startup248/all11/full0; the host graph remains its selected canonical
+recipe. All affected previously accepted primary owners pass their complete
+cold comparisons: parent constructor54, record destructor34, reset62, destructor
+287, release28 and the host-context record constructor59.
 
 Each record contains an actual VM at `8`, two timers at `4E4/4F8`, thirteen
 timer partitions at `700` with stride `34`, and a timer at `9D8`.
@@ -49,9 +60,9 @@ the historical inventory.
 
 Startup `409530` acquires slot6 `bullet.anm`. This establishes projectile asset
 use without recovering the original class name or usable record capacity.
-Failure logs the observed error and
-returns -1; success points `10` at the first record, sets the last record's word
-`532` to5 and registers update21/draw31. Reset `409630` captures the current owner,
+Failure appends the observed message through the plain logger without an
+error-flag write and returns -1; success points `10` at the first record, sets
+the last record's word `532` to5 and registers update21/draw31. Reset `409630` captures the current owner,
 marks its file's VMs, then raw-clears all records without running their destructors,
 restores the first-record pointer and sets the last word to5 again.
 

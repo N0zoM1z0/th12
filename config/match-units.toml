@@ -3619,7 +3619,7 @@ linkages = [
 
 [units.animation-document-acquire]
 artifact_kind = "linked-pe"
-symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z"
+symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z"
 functions = ["AcquireAnimationDocument"]
 source = "src/AnimationDocument.cpp"
 inputs = ["src/AnimationDocument.hpp"]
@@ -4382,7 +4382,7 @@ support_sources = ["src/SecondaryHostInitialization.cpp", "src/SecondaryProgramF
 output_dir = "build/match-linked/SecondaryProgramExtension"
 entry = "SecondaryProgramExtensionProbe@36"
 linkages = [
-  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
   { offset = 58, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
   { offset = 156, type = "DIR32", symbol = "?g_SecondaryAnimationLoadError@@3QBDB", target = 0x0049F434 },
   { offset = 161, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
@@ -6958,7 +6958,7 @@ linkages = [
   { offset = 85, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10, addend = 0 },
   { offset = 110, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
   { offset = 133, type = "REL32", symbol = "_memcpy", target = 0x0047A330, addend = 0 },
-  { offset = 159, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
+  { offset = 159, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
   { offset = 175, type = "DIR32", symbol = "?g_StageAnimationLoadError@@3QBDB", target = 0x0049F588, addend = 0 },
   { offset = 180, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
   { offset = 185, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
@@ -10194,14 +10194,13 @@ functions = ["InitializeSessionHost"]
 symbol = "?InitializeSessionHost@@YGHPAUSessionHostStorageView@@@Z"
 target_address = 4313680
 size = 339
-frontier = true
 support_profiles = { "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 linkages = [
   { offset = 8, type = "DIR32", symbol = "?g_SessionHostAnimationFilename@@3QBDB", target = 4848868, addend = 0 },
-  { offset = 18, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 4587104, addend = 0 },
+  { offset = 18, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 4587104, addend = 0 },
   { offset = 35, type = "DIR32", symbol = "?g_SessionHostAnimationError@@3QBDB", target = 4846644, addend = 0 },
   { offset = 40, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 4918984, addend = 0 },
-  { offset = 45, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 4604448, addend = 0 },
+  { offset = 45, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 4604448, addend = 0 },
   { offset = 63, type = "REL32", symbol = "?LoadSessionHostState@@YGHPAUSessionHostStorageView@@@Z", target = 4314032, addend = 0 },
   { offset = 75, type = "REL32", symbol = "??2@YAPAXI@Z", target = 4639210, addend = 0 },
   { offset = 133, type = "DIR32", symbol = "?SessionHostUpdateCallback@@YIHPAX@Z", target = 4323536, addend = 0 },
@@ -10438,10 +10437,10 @@ size = 334
 frontier = true
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SessionHostAssetTable@@3PAPBDA", target = 0x004B452C },
-  { offset = 20, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 20, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
   { offset = 37, type = "DIR32", symbol = "?g_SessionHostAnimationError@@3QBDB", target = 0x0049F434 },
   { offset = 42, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
-  { offset = 47, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x00464220 },
+  { offset = 47, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
   { offset = 63, type = "DIR32", symbol = "?g_SessionRetainedHostData@@3PAXA", target = 0x004CE8A0 },
   { offset = 79, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x004B0C94 },
   { offset = 85, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90 },
@@ -10531,10 +10530,10 @@ size = 248
 frontier = true
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_SessionActorAnimationFilename@@3QBDB", target = 0x49f69c, addend = 0 },
-  { offset = 13, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x45fe60, addend = 0 },
+  { offset = 13, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x45fe60, addend = 0 },
   { offset = 30, type = "DIR32", symbol = "?g_SessionActorAnimationError@@3QBDB", target = 0x49f6a8, addend = 0 },
   { offset = 35, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4b0ec8, addend = 0 },
-  { offset = 40, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x464220, addend = 0 },
+  { offset = 40, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x464220, addend = 0 },
   { offset = 75, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
   { offset = 133, type = "DIR32", symbol = "?SessionActorFilesUpdateCallback@@YIHPAX@Z", target = 0x40a1f0, addend = 0 },
   { offset = 150, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x462380, addend = 0 },
@@ -10935,13 +10934,12 @@ functions = ["InitializeSessionActorFiles"]
 symbol = "?InitializeSessionActorFiles@@YGHPAUSessionActorFilesStorageView@@@Z"
 target_address = 0x409530
 size = 248
-frontier = true
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_SessionActorAnimationFilename@@3QBDB", target = 0x49f69c, addend = 0 },
-  { offset = 13, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x45fe60, addend = 0 },
+  { offset = 13, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x45fe60, addend = 0 },
   { offset = 30, type = "DIR32", symbol = "?g_SessionActorAnimationError@@3QBDB", target = 0x49f6a8, addend = 0 },
   { offset = 35, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4b0ec8, addend = 0 },
-  { offset = 40, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x464220, addend = 0 },
+  { offset = 40, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x464220, addend = 0 },
   { offset = 75, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
   { offset = 133, type = "DIR32", symbol = "?SessionActorFilesUpdateCallback@@YIHPAX@Z", target = 0x40a1f0, addend = 0 },
   { offset = 150, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x462380, addend = 0 },
@@ -13820,7 +13818,7 @@ linkages = [
   { offset = 85, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10, addend = 0 },
   { offset = 110, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
   { offset = 133, type = "REL32", symbol = "_memcpy", target = 0x0047A330, addend = 0 },
-  { offset = 159, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
+  { offset = 159, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
   { offset = 175, type = "DIR32", symbol = "?g_StageAnimationLoadError@@3QBDB", target = 0x0049F588, addend = 0 },
   { offset = 180, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
   { offset = 185, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
@@ -14049,7 +14047,7 @@ support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "
 output_dir = "build/match-linked/SecondaryProgramExtensionResources"
 entry = "ScriptResourcesProbe@40"
 linkages = [
-  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
   { offset = 58, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
   { offset = 156, type = "DIR32", symbol = "?g_SecondaryAnimationLoadError@@3QBDB", target = 0x0049F434 },
   { offset = 161, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
@@ -14058,7 +14056,6 @@ linkages = [
 
 
 [units.process-secondary-program-extension-renderer-input]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryProgramExtension.cpp"
 inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
@@ -14071,7 +14068,7 @@ support_sources = ["src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "
 output_dir = "build/match-linked/SecondaryProgramExtensionScriptAcquisition"
 entry = "ScriptResourceAcquisitionProbe@44"
 linkages = [
-  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 52, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
   { offset = 58, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
   { offset = 156, type = "DIR32", symbol = "?g_SecondaryAnimationLoadError@@3QBDB", target = 0x0049F434 },
   { offset = 161, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
@@ -14117,9 +14114,8 @@ linkages = [
 
 
 [units.animation-document-acquire-script-resources]
-frontier = true
 artifact_kind = "linked-pe"
-symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z"
+symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z"
 functions = ["AcquireAnimationDocument"]
 source = "src/AnimationDocument.cpp"
 inputs = ["src/AnimationDocument.hpp"]
@@ -21348,7 +21344,6 @@ linkages = [
 ]
 
 [units.initialize-title-scene]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleSceneInitialization.cpp"
 inputs = ["src/TitleSceneLifetime.hpp", "src/ChainRegistration.hpp", "src/AnimationDocument.hpp", "src/ErrorLog.hpp"]
@@ -21369,12 +21364,12 @@ linkages = [
   { offset = 158, type = "DIR32", symbol = "?TitleSceneDrawCallback@@YIHPAX@Z", target = 0x0043FCA0 },
   { offset = 175, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420 },
   { offset = 180, type = "DIR32", symbol = "?g_TitleAnimationFilename@@3QBDB", target = 0x004A1EF8 },
-  { offset = 193, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 193, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
   { offset = 205, type = "DIR32", symbol = "?g_TitleAnimationLoadError@@3QBDB", target = 0x0049F434 },
   { offset = 210, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8 },
   { offset = 215, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220 },
   { offset = 231, type = "DIR32", symbol = "?g_TitleVerticalAnimationFilename@@3QBDB", target = 0x004A1F04 },
-  { offset = 241, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
+  { offset = 241, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60 },
   { offset = 266, type = "DIR32", symbol = "?g_EndingAuxiliary@@3IA", target = 0x004CE55C },
 ]
 
@@ -22468,7 +22463,6 @@ linkages = [
 ]
 
 [units.load-gameplay-documents]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/GameplaySceneDocuments.cpp"
 inputs = ["src/AnimationDocument.hpp", "src/ErrorLog.hpp"]
@@ -22482,12 +22476,12 @@ target_address = 0x0042E8F0
 size = 89
 linkages = [
   { offset = 2, type = "DIR32", symbol = "?g_GameplayFrontAnimationFile@@3QBDB", target = 0x0049FCE4, addend = 0 },
-  { offset = 12, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
+  { offset = 12, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
   { offset = 21, type = "DIR32", symbol = "?g_SecondaryAnimationLoadError@@3QBDB", target = 0x0049F434, addend = 0 },
   { offset = 26, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
   { offset = 31, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
   { offset = 44, type = "DIR32", symbol = "?g_GameplayBulletAnimationFile@@3QBDB", target = 0x0049F69C, addend = 0 },
-  { offset = 54, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
+  { offset = 54, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
   { offset = 63, type = "DIR32", symbol = "?g_GameplayBulletAnimationError@@3QBDB", target = 0x0049F6A8, addend = 0 },
   { offset = 68, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
   { offset = 73, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },

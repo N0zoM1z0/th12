@@ -3,6 +3,7 @@
 #include <stddef.h>
 
 struct AnimationVmView;
+struct AnimationDocumentView;
 
 struct RenderVertex
 {
@@ -26,6 +27,7 @@ struct RenderBatchView
     RenderVertex *nextVertex;
     RenderVertex *batchStart;
     void ApplyAnimationVmWorldState(AnimationVmView *vm);
+    AnimationDocumentView *AcquireAnimationDocument(int index, const char *filename);
 };
 
 typedef char RenderVertexSize[(sizeof(RenderVertex) == 28) ? 1 : -1];

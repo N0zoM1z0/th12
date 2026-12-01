@@ -53,7 +53,7 @@ int __stdcall InitializeSessionActorFiles(SessionActorFilesStorageView *self)
         AcquireAnimationDocument(6,g_SessionActorAnimationFilename));
     if (!self->file)
     {
-        AppendErrorLog(&g_RuntimeLog,g_SessionActorAnimationError);
+        AppendLog(&g_RuntimeLog.buffer,g_SessionActorAnimationError);
         return -1;
     }
     self->nextRecord=self->records;

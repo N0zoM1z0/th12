@@ -1,5 +1,12 @@
 # Gameplay document loading and worker boundaries
 
+Current checkpoint: the complete89-byte/ten-field primary is exact after
+recovering the meaningful renderer-owned acquisition member. Acquisition124/8,
+script extension238/5 and title initialization275/15 independently pass their
+complete cold primary comparisons. BeginLoad remains450/454/all20/full281.
+See [the receiver and fixed bindings](ANIMATION_ACQUISITION_OWNER.md). Earlier
+free-function results below are retained as historical diagnostics.
+
 LoadGameplayDocuments0042E8F0 owns89 bytes through42E948. Read-only target-attested
 review confirms its complete boundary, no external interior entry and seven
 following INT3 bytes before ReleaseGameplayDocuments. Its actual caller is the
@@ -58,7 +65,7 @@ TH10's counterpart is a renderer member. Actual renderer ownership/TU context,
 rather than more free-function parameter permutations, is the next ABI evidence
 to recover. Original nominal classes remain hypotheses.
 
-Final selected cold primary results preserve all affected reviewed extents:
+The preceding free-function checkpoint gave these complete primary results:
 document loader89/all10/full2, acquisition124/all8/full69, BeginLoad450/454/all20/
 full281, actual script extension238/all5/full1, host initialization339/all15/
 full2 and existing exact host factory150/all7/full0. Strict comparison continues
