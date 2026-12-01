@@ -791,3 +791,4 @@ InitializeStoredCharacterRecord,0x0043CE00,function
 InitializeStoredScoreMetadata,0x0043CEB0,function
 ConstructScoreRecordingWorkspace,0x0043CF90,function
 CreateScoreRecordingWorkspace,0x0043D050,function
+ReadScoreRecordingWorkspace,0x0043D140,function

@@ -13,10 +13,9 @@ Its sole direct caller is0042EAF8 in gameplay startup. The physical layout is:
 
 The constructor clears the entire allocation, calls the real resource loader
 00463C10 with the external filename004A14B0 and `fromDisk=1`, initializes the
-metadata, initializes **seven** records, then invokes0043D140. The latter is
-still declaration-only: it receives a stack pointer, returns with RET4 and
-returns zero on the reviewed paths. File validation, decoding/decompression,
-fallback allocation and full runtime closure remain open.
+metadata, initializes **seven** records, then invokes0043D140. The latter now
+has complete source in `ScoreRecordingReader.cpp`; its current nonexact result
+is described below. Whole-product/data and runtime closure remain open.
 
 The earlier flag initializer explicitly visits six records. That loop bound
 does not establish the allocation count. Seven records are independently bound
@@ -69,6 +68,7 @@ unchanged. The workspace TU uses pinned VC9 RTM `/O2 /Ob1 /Gy /MT /EHsc /GL`.
 | Workspace constructor0043CF90 | 132 | 6 | Zero differences |
 | Factory0043D050 | 96 | 5 | Zero differences, including owning EH handler |
 | Record initialization0043CE00 | 169 | 5 | 169 candidate bytes,18 differences |
+| File reader0043D140 | 405 | 8 | 388 candidate bytes,286 differences |
 
 The three exact units have primary PE/MAP/PDB ownership and complete native
 comparisons. Existing reviewed boundaries and indeterminate origins remain.
@@ -89,6 +89,12 @@ and changed the initializer receiver ESI to EDI, causing seven constructor
 differences. Indexed access restores the actual constructor's register choices.
 Changing the observed name view from ten to nine bytes or using a fixed-nine
 aggregate copy does not resolve the remaining18; retain ordinary `memcpy`.
+A literal ten-row loop bound instead of the decreasing-score guard lets VC9
+fully unroll the ten entries:704/native169 bytes,32 decoded external fields,
+695 full differing/extra positions including535 extra bytes. Its initializer
+changes to stack/RET4 and the constructor grows to133/native132 with49 full
+differences including one extra byte. This discarded trial confirms that the
+score-value loop condition is part of the retained source contract.
 
 `TitleNameEntryDrawing.cpp` now consumes this complete physical view. Its932-byte
 replay-name owner remains strict exact; score-name retains848/native847,
@@ -98,6 +104,77 @@ the loop latch and shortening score-pointer lifetimes worsened that result to
 Other title projections remain valid root-relative views: their18h entry base
 includes the eight-byte workspace prefix plus the record's10h prefix.
 
+## File reader and native validation order
+
+Reader0043D140/405 takes a stack workspace pointer and returns zero with RET4
+on every reviewed path. The file header is24 bytes: DWORD signature+0,
+unknown DWORD+4, WORD version+8, unknown WORD+A, unknown DWORD+C, signed packed
+length+10h and signed decoded length+14h. Missing or rejected headers are
+replaced by an unchecked24-byte allocation, cleared in full, with signature
+31324854h, version2 and unknown+C set100h. This fallback leaves any payload
+alone. A nonnull rejected header is freed and cleared before allocation.
+
+A signature/version match applies real `ScatterXorBlocks` to header+18h with
+key ACh, step35h, block size16 and limit equal to packed length. The reader
+allocates **four times** the decoded length, stores that pointer at root+4,
+and invokes the real archive decompressor with the original decoded length.
+Preserve this allocation factor and the native absence of allocation/result
+checks. No file-level checksum or packed-length bounds check is performed.
+
+Chunk parsing starts at the decoded payload. The common12-byte prefix is
+WORD signature, WORD version, DWORD checksum and DWORD chunk byte size.
+Recognized records (`CR`) are processed in this exact order: version2,
+`SumPayloadBytes(45F4h)` equals checksum, then declared byte size45F4h. A
+passing record copies45F4h bytes into the record index stored at chunk+C;
+there is no index range check. Metadata (`ST`) follows the same check order
+using448h, then copies the complete448-byte aggregate. The genuine checksum
+sums bytes8 through length-1; it does not sum the first eight header bytes.
+The writer0043D2E0 independently publishes each record's index at+C and
+includes all seven records. Its body remains unsupplied.
+
+A recognized but rejected chunk is skipped using its declared size. Subtract
+that size from signed remaining bytes, return zero on a negative result, then
+advance the pointer and continue while remaining is positive. An unknown
+signature returns zero immediately, preserving earlier accepted chunks. A zero
+size can fail to advance; no extra guard is added. These are native validation
+contracts, not a claim of safe malformed-input handling or runtime parity.
+
+The focused boundary review retains all405 bytes:395 decoded code bytes and
+ten skipped alignment bytes, three RET4 exits, eight INT3 bytes before the
+entry and eleven after it. Raw external E8/E9 and full-file DWORD-window scans
+find only the constructor's entry call0043D009 and no interior references.
+Origin remains indeterminate. The new recipe roots the real factory/constructor
+with actual reader, checksum, resource, cipher, decompressor and RNG bodies;
+no private register ABI or synthetic parser provider is supplied. TH10's real
+caller/per-TU profile lessons apply, without transplanting its VC7.1 flags.
+
+The retained first reader source has388/native405 bytes, all eight calls bound
+by genuine symbol roles and286 full differing/missing positions, including17
+missing bytes. Strict size/PDB ownership rejects it. It recovers the native
+stack/RET4 receiver, split register saves and separate fallback path.
+Remaining differences include decompressor-argument scheduling, ECX/EDX/EAX
+allocation and the native early/shared-exit loop layout. An explicit initial
+remaining-length guard with a do/while loop and allocation inside the final
+decompressor argument gave387 bytes/292 differences; the allocation schedule
+was unchanged. Removing only the reader TU's `/EHsc` retained388/286. Both
+trials are discarded; preserve the original profile and ordinary while loop.
+An additional switch-dispatch trial, in that unrolled-record support context,
+gave386/native405, eight fields and288 differences. It reverses the physical
+record/metadata arms and still merges the returns; it is also discarded. Final
+comparisons use the restored record and if/else reader sources together.
+In the actual reader context, supporting metadata215/all16, constructor132/all6,
+factory96/all5, resource loader466/all36, cipher284/all3, decompressor472/all4
+and checksum79/no fields also compare fully with zero differences. These are
+read-only supporting-owner checks, without replacing their primary recipes.
+
+Raw cleanup-shaped entries0043D020/45,0043D0B0/76 and0043D100/56 have no direct
+E8/E9 or full-file address references in the canonical target. Their shapes
+alone do not justify new source mappings, native callback relationships or
+exact credit. The gameplay destructor's already sourced inline cleanup remains
+the observed consumer; no caller has been invented for these gaps.
+
 Replay only explicitly affected units. All four workspace recipes share one
 producer; both name handlers share another. Rebuilding the historical Random
 or Resource cohort is unnecessary when their source and recipes are unchanged.
+The reader has its own complete producer with the real constructor as support;
+the historical workspace recipes retain their declared-reader boundary.

@@ -37,8 +37,9 @@ Metadata215/all16, constructor132/all6 and factory96/all5 are complete cold
 primary PE/MAP/PDB exact, including the factory's actual owning EH static.
 The metadata uses the genuine text RNG inlined from actual `Random.cpp` under
 support-only `/Ob2`; all accepted Random/Resource recipes are preserved.
-The constructor clears/loads/initializes then calls the still-unsupplied
-405-byte stack/RET4 file reader0043D140. No native-product/runtime credit.
+The constructor clears/loads/initializes then calls the405-byte stack/RET4
+file reader0043D140, now supplied by the reader checkpoint below.
+No native-product/runtime credit.
 
 Record initialization0043CE00 has169/169 bytes and18 complete differences:
 native induction uses the stage field, candidate uses the name field. Strict
@@ -50,6 +51,36 @@ The shared full view preserves replay-name932/all49 exact and score-name
 848/847/all40/full628. Row-latch advancement and branch-local pointer lifetimes
 worsened score-name to709; the final drawing bodies remain unchanged.
 See [full workspace contracts and focused review](SCORE_RECORDING_WORKSPACE.md).
+
+## Complete stored-score reader source
+
+`ScoreRecordingReader.cpp` now supplies the complete405-byte native operation.
+It validates the24-byte file header's31324854h signature/version2, applies the
+genuine scatter cipher (ACh/35h/16/packed-length limit), allocates four times
+decoded length and invokes the real decompressor. It processes `CR`/`ST` chunks
+in native version/checksum/fixed-size order, copies records by their unchecked
+index at+C and copies the metadata aggregate. Rejected recognized chunks still
+advance by their declared size; unknown signatures return zero. Preserve the
+missing bounds/allocation guards, partial updates and signed remaining-length
+behavior. Invalid/missing file headers receive a cleared24-byte fallback with
+signature/version and+C=100h; no existing payload is freed there.
+
+The first cold complete primary is388/native405, all8 fields and286 full
+differing/missing positions including17 missing bytes. Stack/RET4 and split
+register-save paths are recovered. The remaining frontier is the native
+duplicated early/shared exits plus decompressor-argument/register scheduling.
+An explicit guard/do-while plus embedded allocation gives387/full292; reader
+TU without `/EHsc` keeps388/full286. Discard both and retain the first while
+source/profile. Actual support metadata215, ctor132, factory96, resource466,
+cipher284, decompressor472 and checksum79 all compare fully zero-difference in
+this graph. Their primary recipes remain unchanged. Raw cleanup45/76/56-byte
+shapes at43D020/43D0B0/43D100 have no direct or address references; do not invent
+callers to grant them codegen credit. A literal ten-row record bound fully
+unrolls initialization to704/169,32 fields/full695 (535 extra), changes it to
+stack/RET4 and grows the ctor to133/132/full49. Retain the score-value guard.
+A switch reader in that discarded support context gives386/405/all8/full288
+and reverses the arms without recovering early exits. Both are discarded.
+See [native parser contracts](SCORE_RECORDING_WORKSPACE.md#file-reader-and-native-validation-order).
 
 ## Title creation and newly inventoried loader
 

@@ -790,3 +790,4 @@ InitializeStoredCharacterRecord
 InitializeStoredScoreMetadata
 ConstructScoreRecordingWorkspace
 CreateScoreRecordingWorkspace
+ReadScoreRecordingWorkspace
