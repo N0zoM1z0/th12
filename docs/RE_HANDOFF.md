@@ -63,8 +63,14 @@ The wave-chunk finder453620/71 is also complete exact with its actual strncmp
 field and native ECX/EAX/EDI/stack inputs from four meaningful source arguments.
 Select `find-sound-wave-chunk` after TU edits. It preserves unchecked chunk
 stepping, output-before-compare and the real caller window (header length-12).
-Next actual sound dependency: effect loader454580/796. Setup453120/791 and
-worker4530E0 remain unsupplied. The worker's
+The effect loader454580 now has complete source and a `load-sound-effect`
+frontier:796/796, all39 fixed fields,12 differences in the two chunk calls'
+EAX/EDI preparation at323..328/388..393. Parser71 and log211 support remain
+completely exact in this producer. Preserve the single captured data pointer
+and the fresh descriptor/index after free. See [loader contracts](SOUND_EFFECT_LOADING.md).
+Select the new loader only after its TU edits, and also the parser unit after
+parser source edits. Setup453120/791 remains the next actual caller to supply;
+worker4530E0 also remains unsupplied. The worker's
 plain RET differs from the existing startup declaration's logical WINAPI ABI;
 review its full boundary/return contract before implementing it.
 

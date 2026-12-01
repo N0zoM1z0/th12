@@ -507,6 +507,30 @@ reconstructing the loader rather than substituting a conventional RIFF length
 calculation. This owner supplies no audio data, format validation or DirectSound
 resource lifetime. Select only `find-sound-wave-chunk` after TU edits.
 
+## Complete sound-effect loader and read-lifetime frontier
+
+[Sound-effect loading](SOUND_EFFECT_LOADING.md) now supplies the complete
+796-byte454580 owner, including signed earlier-record reuse, ignored duplicate
+HRESULT, lazy raw-data wait/cancel2, unchecked RIFF/WAVE/fmt/data parsing,
+18-byte format copy, two-region buffer copy and both cleanup paths. Disabled,
+duplicate and cancellation paths return0; parse/Create/Lock failures retain
+native cleanup and-1. The field views reuse existing manager/record storage.
+Actual data/descriptor/device lifetimes and audio runtime remain separate.
+
+The cold complete primary PE/MAP/PDB owner is796/796 with all39 fixed fields.
+Strict replay retains12 differences, two EAX-remaining/EDI-output-address setup
+swaps at323..328/388..393. Parser71/all1 and log211/all12 support owners are
+completely zero-difference in this producer; the real RET-only trace stays a
+normal support object. No near-match or masked acceptance is added.
+
+A physical shared cleanup call originally gave767 bytes and incoming ECX.
+Inlining the native free/null operation recovers ESI and808 bytes; capturing
+the actual raw-data pointer once before testing/freeing it removes two extra
+six-byte table reads and recovers796. Re-read the descriptor/index after free
+when selecting the slot to clear. This is a real read-lifetime obligation, not
+an alias barrier or fake ABI. Only `load-sound-effect` needs replay for this new
+TU; parser edits additionally select `find-sound-wave-chunk`.
+
 ## Typed laser rectangle-contact overrides
 
 The three 278-byte `Slot24` owners (line 0042AA60, infinite 0042C080, curve

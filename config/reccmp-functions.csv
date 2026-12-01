@@ -802,3 +802,4 @@ AddSessionBombFragments,0x00422E10,function
 StopSoundManager,0x00453030,function
 ResetSoundManagerEffects,0x00453CD0,function
 FindSoundWaveChunk,0x00453620,function
+LoadSoundEffect,0x00454580,function
