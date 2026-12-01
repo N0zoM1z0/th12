@@ -73,8 +73,17 @@ the callee exact but left12 caller bytes; a saved-length decrement trial gave
 descriptor/index after free. See [loader contracts](SOUND_EFFECT_LOADING.md).
 Select `load-sound-effect` after its TU edits, and also `find-sound-wave-chunk`
 after parser source edits. Both selected canonical owners passed fresh cold
-comparisons after the source-order correction. Setup453120/791 remains the next
-actual caller to supply; worker4530E0 also remains unsupplied. The worker's
+comparisons after the source-order correction. Setup453120/791 now has complete
+source and a `setup-sound-manager` frontier:787/791, all28 fields bound,284 full
+differing/missing positions including4 missing. Actual loader796/all39,
+finder71/all1, logger211/all12 and normal primary-format272/all3 support owners
+remain completely zero-difference in this graph. Passed/global storage and
+the distinct failure cleanup paths are preserved. Initialization scheduling,
+filename temporaries and cold-block order remain open. Failed descriptor,
+loop, real-formal-order and TH10 device-helper trials are recorded in
+[setup contracts and comparisons](SOUND_MANAGER_SETUP.md); retain VC9 profiles.
+Only the new setup unit needs replay after its TU edits. Worker4530E0 remains
+unsupplied. The worker's
 plain RET differs from the existing startup declaration's logical WINAPI ABI;
 review its full boundary/return contract before implementing it.
 

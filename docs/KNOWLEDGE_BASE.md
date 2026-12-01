@@ -486,7 +486,7 @@ The retained logical source order is data pointer, output-size pointer,
 unsigned remaining bytes and tag. Ordinary stdcall source naturally yields native ECX data,
 EAX remaining, EDI output and one stack tag/RET4; no fake parameter, forced
 register or padding is needed. Keep the existing34-instruction/71-byte boundary
-review and indeterminate origin. Calls at4546CB/45470C in the still-unsupplied
+review and indeterminate origin. Calls at4546CB/45470C in the supplied
 effect loader454580 request the real `fmt ` and `data` chunks.
 
 Each nonempty iteration reads the eight-byte chunk header and publishes its
@@ -540,6 +540,36 @@ six-byte table reads and recovers796. Re-read the descriptor/index after free
 when selecting the slot to clear. This is a real read-lifetime obligation, not
 an alias barrier or fake ABI. Only `load-sound-effect` needs replay for this new
 TU; parser edits additionally select `find-sound-wave-chunk`.
+
+## Sound-manager setup and initialization failure scopes
+
+[SetupSoundManager](SOUND_MANAGER_SETUP.md) now supplies all791 native bytes'
+behavior at00453120, with source presence separated from exactness. Its cold
+contribution is787/791, all28 linked fields bound,284 complete differing/missing
+positions including4 missing. The strict comparator rejects it; no accepted
+ledger entry was added. Real loader796/all39, parser71/all1, log211/all12 and
+normal primary-format272/all3 support remain completely zero-difference.
+
+Initialize sixty records and twelve IDs in the passed manager, allocate and
+publish the four-byte device owner, configure DirectSound, create/lock/clear
+the fixed8000h silence buffer, then set percentages and timer/window. The later
+sixty-load loop uses global manager records and stop state, with descriptor+4
+filename indices. Device-creation/cooperative-level failures log and delete the
+freshly reloaded owner. Buffer/lock/cancellation/load failures retain earlier
+resources. Preserve the fresh filename lookup on the load-error path and ignore
+the same HRESULTs/timer return as native; adding a universal cleanup changes
+behavior. These are static native contracts, not a runnable game/audio claim.
+
+The best retained descriptor/error-label source still differs in stack
+initialization scheduling, filename temporaries and error-block placement.
+Native has the load-error block after device cleanup/general failure; candidate
+has it before them, shortening that branch by4 bytes. The loader's two-argument
+source-order trial kept its body exact but left setup unchanged, so it was
+reverted and the canonical loader cold-verified. TH10's natural device-success
+helper and descriptor-first aggregate lead did not transfer to this VC9 owner;
+see the topic note for all complete trial results. Do not change bindings or add
+padding/register controls to hide those differences. Select only
+`setup-sound-manager` after its separate TU changes.
 
 ## Typed laser rectangle-contact overrides
 
