@@ -140,3 +140,16 @@ decoded and 11 factory sites, matching the native site's count. It retains ESI
 host/EAX code/stack value/RET4. The independent 828-byte/nine-site producer is
 unchanged. Full extent acceptance fails; local offsets, bounds/frame and
 scheduling remain frontiers. Matching call/field counts grant no exact credit.
+
+
+## File-owned sprite binding follow-up
+
+The meaningful file member preserves canonical binding392 and recovers ASCII
+initialization391, but neither dispatcher context becomes exact. Selected cold
+primary extents remain828/960 with40/native42 fields and884/960 with42/native42
+fields; both strict complete-size guards reject them. Basic dispatcher support
+binding is392/all1/full0. The real execution graph retains399/392/all1/full359,
+with stack file input and RET4. A separate bounded cold old-interface VM replay
+produces exactly the same399-byte binding body; this is a pre-existing context
+frontier, not a new member-interface regression. See
+[full ownership, baseline and validation](SPRITE_BINDING_OWNER.md).

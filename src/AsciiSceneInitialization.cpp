@@ -53,14 +53,14 @@ int AsciiSceneView::Initialize()
         SceneAnimationVmView *vm = &primaryVm;
         vm->Reset();
         vm->file = file;
-        BindAnimationSprite(file, 0, reinterpret_cast<AnimationVmView *>(vm));
+        file->BindSprite(reinterpret_cast<AnimationVmView *>(vm), 0);
     }
     {
         SceneAnimationVmView *vm = &secondaryVm;
         AnimationDocumentView *file = static_cast<AnimationDocumentView *>(transitionFile);
         vm->Reset();
         vm->file = file;
-        BindAnimationSprite(file, 0x62, reinterpret_cast<AnimationVmView *>(vm));
+        file->BindSprite(reinterpret_cast<AnimationVmView *>(vm), 0x62);
     }
     return 0;
 }

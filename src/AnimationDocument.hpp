@@ -61,6 +61,7 @@ struct AnimationDocumentView
     int pendingDestroy;
     unsigned int textureBytes, unknown130;
     void *extraStorage;
+    int BindSprite(AnimationVmView *vm, int index);
 };
 
 struct AnimationDocumentSlotsView

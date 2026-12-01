@@ -245,9 +245,12 @@ fixed-control and neighbor-control review find no external interior entry.
 Startup pointer fields42EBD3/42EBDC reference entry. It reaches file-music
 initialization at42EAC1. ASCII initialization401090/391 now has a meaningful
 member source: slot2, plain-log failure, three chains4/69/45 and actual VM reset/
-sprite0/62h binding. Complete cold391/all18/full10 remains nonexact, confined
-to index/VM preparation order before two sprite calls. All actual reset315,
-binding392, acquisition124 and log211 support extents are zero-difference.
+sprite0/62h binding. A meaningful AnimationDocumentView::BindSprite(VM,index)
+now closes the complete391/all18 primary with zero differences and exact acceptance. It uses
+its own data/busy/sprites and changes no layout. The legacy global entry
+delegates inline. Both native index-before-VM preparations recover naturally;
+canonical binding392/all1 and factory69/all5 remain complete exact. Preserve
+TH12's lack of a VM-file write. See [binding ownership](SPRITE_BINDING_OWNER.md).
 
 A raw entry scan finds another real caller: omitted factory401400..401444,
 now independently reviewed/inventoried69 bytes/28 instructions with five calls,
@@ -329,16 +332,34 @@ close/unlock and unchecked native parsing. See
 
 ## Suggested next work after transfer
 
-Continue the real sprite-binding interface/owner review behind ASCII391's
-remaining ten preparation bytes. TH10's AnmLoadedView::SetSprite has a real
-file receiver and VM/index inputs; TH12's free helper uses file/index/VM.
-Preserve the exact392-byte TH12 operation and its lack of a VM-file pointer
-write. No register forcing or fake formals. The direct existing consumer units
-are `apply-menu-joystick-bindings`, `dispatch-session-host-event`,
-`dispatch-session-host-event-execution-context` and `execute-animation-vm`;
-all are frontiers. Interface changes select those actual contexts,
-`bind-animation-sprite`, `initialize-ascii-scene` and `create-ascii-scene`.
-Do not expand to a historical rendering cohort merely for shared headers.
+The file-owned binding recovery is complete in the selected canonical scopes:
+ASCII391/all18, binding392/all1 and factory69/all5 all pass complete cold primary
+comparisons. The four direct caller frontiers remain menu2399/2439/all61,
+host event828/960/40-vs42 fields, host execution884/960/all42 and VM13744/12992/
+421-vs435 fields; all strict complete-size guards reject them. Basic menu/event
+binding support remains392/full0; real execution graphs retain399/392/all1/
+full359 with stack-file/RET4. One bounded cold exact prior-source VM replay
+produces the same399-byte binding body, zero old/new body differences, and the
+same VM size/field counts. This is an existing context frontier; do not label
+it a member-interface regression or give it exact credit. All four direct
+consumer real-CRT drivers pass, including actual member/facade file preservation,
+UV/matrix, script/callback and lifetime assertions. Lightweight CI and generated
+progress checks pass. Generated families may be absent after cleanup; cold-build
+only the selected affected context before its next comparison.
+
+Continue the actual loading path: GameplaySceneLoadThread42E9B0/340 still lacks
+source, but its actual ASCII constructor/initializer and file binding providers
+are now present/exact. Preserve its captured global scene, ignored load results,
+explicit failure cleanup and actual thread input/result evidence. Its borrowed
+void-pointer prototype remains unproved. Drawing owners401790/340 and402030/101
+also still lack source. Review the chosen owner before changing its declaration.
+
+A binding interface edit selects canonical bind-animation-sprite, the two ASCII
+units and only its direct consumer contexts: apply-menu-joystick-bindings,
+dispatch-session-host-event, dispatch-session-host-event-execution-context and
+execute-animation-vm. Their source drivers are the corresponding four direct
+consumer examples; do not replay a historical rendering cohort for a member
+declaration or refill missing comparison caches.
 
 For changes only to the separate new ASCII TU/root, select its two units:
 

@@ -23,4 +23,8 @@ typedef char SpriteBindingVmOffsets[(offsetof(AnimationSpriteBindingVmView, corn
     offsetof(AnimationSpriteBindingVmView, spriteId) == 0x3e4 &&
     offsetof(AnimationSpriteBindingVmView, sprite) == 0x3f4 &&
     offsetof(AnimationSpriteBindingVmView, file) == 0x3f8) ? 1 : -1];
-int __stdcall BindAnimationSprite(AnimationDocumentView *file, int sprite, AnimationVmView *vm);
+__forceinline int __stdcall BindAnimationSprite(AnimationDocumentView *file, int sprite,
+    AnimationVmView *vm)
+{
+    return file->BindSprite(vm, sprite);
+}

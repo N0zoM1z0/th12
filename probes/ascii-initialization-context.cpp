@@ -19,7 +19,7 @@ extern "C" int __stdcall AsciiInitializationProbe(int operation, AsciiSceneView 
     case 2: return reinterpret_cast<int>(AcquireAnimationDocument(index, name));
     case 3: return reinterpret_cast<int>(BeginLoadAnimationDocument(renderer, name, index));
     case 4: vm->Reset(); break;
-    case 5: return BindAnimationSprite(file, index, reinterpret_cast<AnimationVmView *>(vm));
+    case 5: return file->BindSprite(reinterpret_cast<AnimationVmView *>(vm), index);
     case 6: return AppendLog(log, name, index) != 0;
     case 7: return AddToUpdateChain(element, index);
     case 8: return AddToDrawChain(element, index);

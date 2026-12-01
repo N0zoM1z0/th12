@@ -143,7 +143,7 @@ int main()
     assert(BindAnimationSprite(&file,3,reinterpret_cast<AnimationVmView *>(&standalone))==-1 && memcmp(&standalone,&before,sizeof(before))==0);
     file.data=&header;file.busy=1;
     assert(BindAnimationSprite(&file,3,reinterpret_cast<AnimationVmView *>(&standalone))==-1 && memcmp(&standalone,&before,sizeof(before))==0);
-    file.busy=0;assert(BindAnimationSprite(&file,3,reinterpret_cast<AnimationVmView *>(&standalone))==0);
+    file.busy=0;assert(file.BindSprite(reinterpret_cast<AnimationVmView *>(&standalone),3)==0);
     assert(standalone.binding.sprite==&sprites[3] && standalone.binding.spriteId==3 && standalone.binding.file==&otherFile);
     assert(standalone.binding.width==64 && standalone.binding.height==32);
     for(int i=0;i<4;++i)

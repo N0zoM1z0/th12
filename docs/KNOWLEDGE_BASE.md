@@ -5718,3 +5718,29 @@ constructor clearing overwrites VM defaults; it is preserved, not normalized.
 Next recover the binding source interface/ownership: TH10's actual file member
 uses VM/index while TH12's free helper uses file/index/VM. Keep TH12's lack of
 an internal VM-file publication. See [contracts, proof and scope](ASCII_INITIALIZATION.md).
+
+
+## Exact ASCII initialization through the meaningful file binding member
+
+AnimationDocumentView::BindSprite(VM,index) reads its actual data/busy/sprites,
+changes no physical layout and preserves TH12's VM-file pointer. The global
+file/index/VM entry delegates inline. TH10's file member supplies a natural
+source-shape reference, but its VM-file write is absent in TH12 and remains
+excluded. Complete cold canonical binding392/all1 stays zero-difference; the
+two real ASCII calls now restore index-before-VM preparation, closing the
+complete391/all18 primary. Its exact factory69/all5 also remains zero-difference.
+Only initialization is newly accepted; original nominal names/TU/origin remain
+separate hypotheses. No fake ABI, extra formal, padding or mask is introduced.
+
+All four direct consumer contexts are cold-compared without widening to a
+historical cohort: menu2399/2439/all61, event828/960/40-vs42 fields, event actual
+execution884/960/all42 and VM13744/12992/421-vs435 fields. All remain strictly
+rejected complete frontiers. Binding support is392/full0 in the basic menu/
+event graphs,399/392/all1/full359 with stack file/RET4 in real execution graphs.
+One bounded cold pre-change VM replay gives exactly the same399-byte binding
+body after its sole actual field replay, zero old/new byte differences, and
+the same outer VM size/field counts. That old ABI context is not a new member
+regression; no equality or exact credit is asserted for the outer VM primary.
+All four direct consumer real-CRT source drivers pass, retaining actual
+member/facade file preservation, UV/matrix, scripts/callbacks and lifetimes.
+See [proof, real receiver and scope](SPRITE_BINDING_OWNER.md).

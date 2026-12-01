@@ -37,8 +37,8 @@ stack arguments described by the declarations in AsciiSceneCallbacks.hpp.
 
 The callbacks forward each real target's EAX result with plain RET. Source does
 not manufacture a constant result, call a stub or supply a byte payload. The
-complete drawing bodies and initialization's remaining ten-byte scheduling
-frontier remain separate semantic/codegen/product obligations. Declarations
+complete drawing bodies remain separate semantic/product obligations;
+initialization391 is now complete exact. Declarations
 for the unsourced drawing callees do not count as source owners.
 
 ## Cold exact comparison

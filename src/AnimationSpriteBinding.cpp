@@ -10,12 +10,12 @@ __forceinline void Identity(D3DMATRIX &m)
 }
 }
 
-int __stdcall BindAnimationSprite(AnimationDocumentView *file, int index, AnimationVmView *vm)
+int AnimationDocumentView::BindSprite(AnimationVmView *vm, int index)
 {
-    if (!file->data || file->busy) return -1;
+    if (!data || busy) return -1;
     AnimationSpriteBindingVmView *self = reinterpret_cast<AnimationSpriteBindingVmView *>(vm);
     self->spriteId = static_cast<short>(index);
-    self->sprite = &file->sprites[index];
+    self->sprite = &sprites[index];
     AnimationSpriteView *sprite = self->sprite;
     self->corners[0].u = self->corners[2].u = self->sprite->u0;
     self->corners[1].u = self->corners[3].u = sprite->u1;

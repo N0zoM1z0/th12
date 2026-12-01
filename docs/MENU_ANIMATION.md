@@ -77,6 +77,13 @@ root ID or renderer from a callback/execution affects later child lookups.
 
 ## Sprite binding
 
+The source is now a meaningful AnimationDocumentView::BindSprite(VM,index)
+member, with an inline global entry for existing callers. Its complete392-byte
+canonical primary remains exact. The actual joystick-page graph also retains
+complete392/all1/full0 binding support, while digit refresh remains2399/2439
+with61/native61 decoded fields and strict size rejection. See
+[receiver ownership and affected scope](SPRITE_BINDING_OWNER.md).
+
 The file must have nonnull data at+108 and busy==0 at+124. Either failure returns
 -1 without modifying the VM. Success stores the truncated sprite ID at+3E4 and
 the indexed sprite pointer at+3F4, copies its four UV pairs and dimensions, and

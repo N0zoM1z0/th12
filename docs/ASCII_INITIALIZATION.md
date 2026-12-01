@@ -3,7 +3,10 @@
 The actual loading path now has maintained source for initialization401090/391
 and the previously omitted factory401400/69. Both use natural C++ owners;
 original nominal names, authorship and TU partition remain hypotheses. The
-diagnostic address-anchor images are never run as games.
+diagnostic address-anchor images are never run as games. The later
+[file-owned binding recovery](SPRITE_BINDING_OWNER.md) closes initialization
+391/all18/full0 while retaining factory69/all5/full0 and canonical binding392
+exact. Earlier free-helper results below are historical checkpoints.
 
 ## Complete boundaries and actual callers
 
@@ -105,12 +108,13 @@ differences. Reset315/all1, BindAnimationSprite392/all1, acquisition124/all8 and
 plain logger211/all12 support also independently compare every byte with zero
 differences. These are support diagnostics, not new primary acceptance.
 
-The factory primary now passes69/69, all five actual linked call fields and
-every byte with zero differences, and is accepted in the exact ledger. Its
-first71-byte graph remains a historical rejected context. Initialization stays
-391/all18/full10: +330..333, +364..367 and +369..370. Both native sprite calls
-use the correct EAX VM, EDX file and ECX index; only the index-before-VM move
-order remains different. No field, callee binding or extent guard is relaxed.
+The factory primary passes69/69, all five actual linked call fields and every
+byte with zero differences. Its first71-byte graph remains a historical
+rejected context. The following free-helper checkpoint had initialization
+391/all18/full10 at+330..333,+364..367,+369..370. A meaningful file member with
+VM/index source inputs now recovers index-before-VM preparation at both calls.
+The complete391-byte/eighteen-field primary is exact and accepted; binding392
+and factory69 remain exact. No field, callee binding or extent guard is relaxed.
 
 The bounded VC9 i386 real-CRT driver executes the actual factory, initializer,
 constructor, reset, sprite binding, chain registration/removal and teardown.
@@ -127,22 +131,19 @@ uses an explicit independent-owner sentinel and retains that native behavior.
 After correcting that test expectation, only the fixture object was rebuilt;
 the other ten freshly compiled source objects and all quoted-header times
 were checked before relinking/running. Native exact acceptance remains the
-separate complete cold primary69-byte comparison.
+separate complete cold primary comparisons. After meaningful binding
+recovery the complete ASCII source driver is cold-built and passes again.
 
 ```bash
 scripts/repo-python scripts/test-ascii-initialization.py
 ```
 
-The remaining binding-call source interface is a useful next owner review.
-TH10's AnmLoadedView::SetSprite takes a real file receiver, VM and index. TH12's
-current free helper uses file/index/VM. Recover actual ownership or logical
-input order from those consumers before trying more local register scheduling.
-Preserve TH12's exact392-byte binding behavior, including its lack of a VM-file
-pointer write; TH10 does write that pointer. The direct maintained consumers
-are this initializer, MenuJoystickDisplay, SessionHostEvents and
-AnimationVmExecution. Their existing configured callers are frontiers; select
-those actual contexts plus canonical bind-animation-sprite and these two new
-owners after an interface change, rather than a historical rendering cohort.
+The binding interface is now a meaningful file member with VM/index inputs.
+The global file/index/VM entry delegates inline. TH12's exact392-byte behavior,
+including its lack of a VM-file pointer write, is preserved. Its four direct
+other consumer contexts remain their complete frontiers; one bounded old/new
+VM-context replay proves the399-byte stack-file support protocol predates this
+interface recovery. See [ownership, exact results and actual scope](SPRITE_BINDING_OWNER.md).
 
 The game remains a product skeleton. These source examples, boundary review,
 indeterminate origin and per-owner exact codegen do not prove original-game

@@ -148,3 +148,17 @@ R02 C now integrates real interpretation into relevant binding/update/event/host
 consumer drivers. Existing narrow fixture tests remain useful only as boundary
 protocol evidence until replaced or supplemented with actual execution. Source
 examples do not establish original-game equivalence or whole-product closure.
+
+
+## Meaningful file-member binding and bounded baseline
+
+Binding now has a real file receiver and VM/index inputs, retaining TH12's
+lack of a VM-file write. Its canonical392-byte primary and ASCII391 are complete
+exact, but this interpreter primary remains13744/12992 with421/native435 decoded
+fields and strict complete-size rejection. Its binding support is399/392/all1/
+full359, using EAX VM, ECX index and stack file/RET4. One bounded cold replay of
+the exact prior source/recipe checkpoint gives the same399-byte binding body;
+complete role-replayed old/new binding bytes have zero differences. The two
+interpreter extents/field counts also agree, without claiming full byte equality
+or exactness for the interpreter. No float/table/callee guard is relaxed.
+See [file ownership, native ABI and baseline](SPRITE_BINDING_OWNER.md).
