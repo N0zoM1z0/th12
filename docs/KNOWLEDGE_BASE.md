@@ -546,6 +546,72 @@ three stack arguments; neither the provider nor the singleton check is replaced
 with an invented return. Full37-byte boundary review and indeterminate origin
 are retained; this result adds no runtime or whole-product claim.
 
+## Stock acquisition and fragment exchange owners
+
+`SessionStockAcquisition.cpp` supplies the complete four adjacent owners:
+`GrantSessionLife`00422CE0/76, `AddSessionLifeFragments`00422D30/64,
+`GrantSessionBomb`00422DD0/56 and `AddSessionBombFragments`00422E10/112.
+Their existing settings fields are signed stock/fragments at+58/+5C and+60/+64.
+Native inputs are EAX settings for each owner, plus ECX amount for life
+fragments; all return without stack arguments. Ordinary meaningful pointer/
+amount declarations retain those logical inputs rather than inventing register
+parameters. The sole identified pickup caller00425C20 supplies those real
+inputs at426BC5/426BDE/426BF7/426C10. Boundary reviews and indeterminate origin
+classifications remain unchanged.
+
+Life acquisition increments and caps at8. The non-clamped path queues sound18
+and dispatches the actual host event4/value0 before refreshing the life display.
+Bomb acquisition increments and caps at9, queues sound48 only when not clamped,
+and refreshes the bomb display. Neither acquisition adds a null-host guard.
+Life fragments accept a variable amount; the actual bomb-fragment owner adds2.
+When starting stock is at least9, either fragment owner clears its fragment
+word and returns **without** a display refresh. Otherwise reaching5 fragments
+clears the entire word and awards exactly one stock, discarding excess instead
+of looping or preserving a remainder. The successful exchange refreshes inside
+the award operation and then again at the fragment owner's common exit.
+
+Like the exact bomb reset, these owners modify the **passed** settings but
+read stock/fragments from the **global** settings at each display call. Do not
+cache the global fields across sound/event/award calls, collapse the two
+refreshes, replace signed thresholds with unsigned clamps, or infer a portable
+arithmetic contract from VC9/i386 codegen. No canonical data, product or runtime
+parity is established by source presence.
+
+The retained producer includes the real event dispatcher and its independent
+VM/factory inputs, plus the unmodified sound producer and an independent sound
+input. Without the real dispatcher, life acquisition was71/76; supplying it
+recovers native ESI host/EAX event and76/76, but shrink-wraps ESI around the
+success arm instead of the native common save/restore. Life fragments remain
+61/64 with the native four-byte scratch slot's push/pop absent. Do not invent
+padding, a volatile local or a fake argument to fill either frame gap.
+
+Current complete cold results, with every candidate field role-bound:
+
+| Owner | Candidate / native | Fields | Full differences |
+| --- | --- | --- | --- |
+| GrantSessionLife | 76 / 76 | 7 / 7 | 36; fixed field layout rejected |
+| AddSessionLifeFragments | 61 / 64 | 5 / 5 | 58, including3 missing |
+| GrantSessionBomb | 56 / 56 | 5 / 5 | 1 at+20; strict full comparison |
+| AddSessionBombFragments | 112 / 112 | 9 / 9 | 1 at+51; strict full comparison |
+
+Both bomb owners differ only in B9/BA: the actual sound provider receives ECX
+instead of native EDX. Both are still rejected, without masks or exact credit.
+The sound support itself remains134/135 with all9 fields and114 full differing/
+missing positions. The new actual callers alone do not repair its ABI or loop.
+
+Preserve the bomb stock snapshot read on entry to the fragment owner. Its
+exchange body increments and publishes that snapshot before the sound request;
+re-reading the stock in a shared award call does not recover the native cache.
+With ordinary `/Ob1`, that call stays out of line. A private shared inline award
+operation and a main-TU-only `/Ob2` check both recover the two display calls but
+give the same109/112 owner with108 full differences: ECX holds9 rather than the
+entry stock, and the code increments the memory field instead of the cached
+value. Both forms are discarded. The retained source expresses the observed
+snapshot and exchange directly under the unchanged `/Ob1` profile; it needs no
+new shared header or register convention. Select all four acquisition units
+when changing their TU; do not replay the historical sound/VM cohort merely
+because this graph uses those unchanged providers.
+
 ## Complete memory-file seek source
 
 `PbgMemoryFileView::Seek` (0044CE10/109) now has its missing definition in a

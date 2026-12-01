@@ -36,7 +36,18 @@ The adjacent `ResetSessionBombStock`00422F60/37 is also now complete exact,
 with all four actual linked fields. Its variable settings input naturally uses
 EAX; it resets passed storage but refreshes using global stock/fragment fields.
 Replay `reset-session-bomb-stock` after edits to its separate TU. Remaining
-stock acquisition/fragment updates00422CE0/00422D30/00422DD0/00422E10 are unsupplied.
+stock acquisition/fragment updates now have complete source in
+`SessionStockAcquisition.cpp`, with four frontier units. Current complete results:
+life76/76/all7/full36, life fragments61/64/all5/full58 (3 missing), bomb56/56/all5/
+one byte at+20, bomb fragments112/112/all9/one byte at+51. Both bomb gaps are the
+actual sound provider's ECX-versus-native-EDX input; neither is accepted exact.
+The fragment owner must use the entry stock snapshot. `/Ob2` and shared inline
+award variants gave109/112 and were discarded; `/Ob1` is retained. The real
+event/VM/factory graph restores the life owner size and private event inputs,
+but its ESI shrink-wrap and the life-fragment scratch frame remain open.
+Select all four `grant-session-life`, `add-session-life-fragments`,
+`grant-session-bomb`, `add-session-bomb-fragments` units after TU edits. See
+[stock contracts and complete results](KNOWLEDGE_BASE.md#stock-acquisition-and-fragment-exchange-owners).
 
 ## Current score/compression checkpoint
 

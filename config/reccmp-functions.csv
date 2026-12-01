@@ -795,3 +795,7 @@ ReadScoreRecordingWorkspace,0x0043D140,function
 SaveReplayRecording,0x0043D2E0,function
 CompressReplayData,0x0044C3F0,function
 ResetSessionBombStock,0x00422F60,function
+GrantSessionLife,0x00422CE0,function
+AddSessionLifeFragments,0x00422D30,function
+GrantSessionBomb,0x00422DD0,function
+AddSessionBombFragments,0x00422E10,function

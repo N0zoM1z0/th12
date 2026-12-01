@@ -794,3 +794,7 @@ ReadScoreRecordingWorkspace
 SaveReplayRecording
 CompressReplayData
 ResetSessionBombStock
+GrantSessionLife
+AddSessionLifeFragments
+GrantSessionBomb
+AddSessionBombFragments
