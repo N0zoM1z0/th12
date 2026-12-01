@@ -21399,7 +21399,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleSceneDispatch.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp"]
+support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp"]
+support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
 output_dir = "build/match-linked/TitleSceneDispatch"
 entry = "?InitializeTitleScene@@YAHXZ"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -21409,7 +21410,7 @@ target_address = 0x0043FC00
 size = 140
 linkages = [
   { offset = 24, type = "DIR32", local = true, target = 0x0043FC6C },
-  { offset = 29, type = "REL32", symbol = "?DrawTitleState11@@YAXPAUTitleSceneView@@@Z", target = 0x00446C20 },
+  { offset = 29, type = "REL32", symbol = "?DrawTitleState11@@YGHPAUTitleSceneView@@@Z", target = 0x00446C20 },
   { offset = 45, type = "REL32", symbol = "?DrawTitleState10@@YGXPAUTitleSceneView@@@Z", target = 0x00447E10 },
   { offset = 61, type = "REL32", symbol = "?DrawTitleState14@@YGXPAUTitleSceneView@@@Z", target = 0x00448690 },
   { offset = 77, type = "REL32", symbol = "?DrawTitleState15@@YGXPAUTitleSceneView@@@Z", target = 0x00448FB0 },
@@ -21428,7 +21429,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/TitleSceneDispatch.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp"]
+support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp"]
+support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
 output_dir = "build/match-linked/TitleSceneDispatch"
 entry = "?InitializeTitleScene@@YAHXZ"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -21474,4 +21476,72 @@ linkages = [
   { offset = 339, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
   { offset = 352, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
   { offset = 358, type = "DIR32", symbol = "__real@4032000000000000", target = 0x004A3F08, addend = 0 },
+]
+
+[units.draw-title-replay-selection]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TitleReplaySelectionDrawing.cpp"
+inputs = ["src/TitleSceneLifetime.hpp", "src/ReplaySessionLifetime.hpp", "src/AsciiTextQueue.hpp"]
+support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp"]
+support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
+output_dir = "build/match-linked/TitleReplaySelectionDrawing"
+entry = "?InitializeTitleScene@@YAHXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["DrawTitleState11"]
+symbol = "?DrawTitleState11@@YGHPAUTitleSceneView@@@Z"
+target_address = 0x00446C20
+size = 1180
+linkages = [
+  { offset = 29, type = "DIR32", symbol = "__real@42680000", target = 0x004A3F30, addend = 0 },
+  { offset = 52, type = "DIR32", symbol = "__real@42a00000", target = 0x004A3F00, addend = 0 },
+  { offset = 100, type = "DIR32", symbol = "__real@4024000000000000", target = 0x004A3E40, addend = 0 },
+  { offset = 131, type = "DIR32", symbol = "__real@4054000000000000", target = 0x004A3F68, addend = 0 },
+  { offset = 141, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 160, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4, addend = 0 },
+  { offset = 188, type = "DIR32", symbol = "?g_TitleReplayStageNames@@3QBQBDB", target = 0x004AEE88, addend = 0 },
+  { offset = 202, type = "DIR32", symbol = "?g_TitleReplayDifficultyNames@@3QBQBDB", target = 0x004AEE38, addend = 0 },
+  { offset = 219, type = "DIR32", symbol = "?g_TitleReplayPlayerNames@@3QBQBDB", target = 0x004AEE20, addend = 0 },
+  { offset = 253, type = "DIR32", symbol = "?g_TitleReplayFormats@@3PAPBDA", target = 0x004B33B0, addend = 0 },
+  { offset = 291, type = "DIR32", symbol = "?g_TitleReplayUserName@@3PADA", target = 0x004D4F30, addend = 0 },
+  { offset = 297, type = "DIR32", symbol = "?g_TitleReplayUserName@@3PADA", target = 0x004D4F30, addend = 4 },
+  { offset = 314, type = "DIR32", symbol = "?g_TitleReplayStageNames@@3QBQBDB", target = 0x004AEE88, addend = 0 },
+  { offset = 325, type = "DIR32", symbol = "?g_TitleReplayDifficultyNames@@3QBQBDB", target = 0x004AEE38, addend = 0 },
+  { offset = 342, type = "DIR32", symbol = "?g_TitleReplayPlayerNames@@3QBQBDB", target = 0x004AEE20, addend = 0 },
+  { offset = 378, type = "DIR32", symbol = "?g_TitleReplayFormats@@3PAPBDA", target = 0x004B33B0, addend = 8 },
+  { offset = 384, type = "DIR32", symbol = "?g_TitleReplayUserName@@3PADA", target = 0x004D4F30, addend = 0 },
+  { offset = 391, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 400, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 421, type = "DIR32", symbol = "__real@435c0000", target = 0x004A3F64, addend = 0 },
+  { offset = 444, type = "DIR32", symbol = "__real@43000000", target = 0x004A3DB8, addend = 0 },
+  { offset = 457, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 519, type = "DIR32", symbol = "?g_TitleStageNames@@3QBQBDB", target = 0x004AEE60, addend = 0 },
+  { offset = 525, type = "DIR32", symbol = "?g_TitleStageUnavailableFormat@@3QBDB", target = 0x004A1F58, addend = 0 },
+  { offset = 534, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 579, type = "DIR32", symbol = "?g_TitleStageNames@@3QBQBDB", target = 0x004AEE60, addend = 0 },
+  { offset = 587, type = "DIR32", symbol = "?g_TitleReplayStageValueFormat@@3QBDB", target = 0x004A1F88, addend = 0 },
+  { offset = 596, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 614, type = "DIR32", symbol = "__real@4032000000000000", target = 0x004A3F08, addend = 0 },
+  { offset = 633, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 671, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 677, type = "DIR32", symbol = "__real@42680000", target = 0x004A3F30, addend = 0 },
+  { offset = 703, type = "DIR32", symbol = "__real@42a00000", target = 0x004A3F00, addend = 0 },
+  { offset = 825, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4, addend = 0 },
+  { offset = 853, type = "DIR32", symbol = "?g_TitleReplayStageNames@@3QBQBDB", target = 0x004AEE88, addend = 0 },
+  { offset = 867, type = "DIR32", symbol = "?g_TitleReplayDifficultyNames@@3QBQBDB", target = 0x004AEE38, addend = 0 },
+  { offset = 884, type = "DIR32", symbol = "?g_TitleReplayPlayerNames@@3QBQBDB", target = 0x004AEE20, addend = 0 },
+  { offset = 918, type = "DIR32", symbol = "?g_TitleReplayFormats@@3PAPBDA", target = 0x004B33B0, addend = 0 },
+  { offset = 942, type = "DIR32", symbol = "?g_TitleReplayUserName@@3PADA", target = 0x004D4F30, addend = 0 },
+  { offset = 948, type = "DIR32", symbol = "?g_TitleReplayUserName@@3PADA", target = 0x004D4F30, addend = 4 },
+  { offset = 965, type = "DIR32", symbol = "?g_TitleReplayStageNames@@3QBQBDB", target = 0x004AEE88, addend = 0 },
+  { offset = 976, type = "DIR32", symbol = "?g_TitleReplayDifficultyNames@@3QBQBDB", target = 0x004AEE38, addend = 0 },
+  { offset = 993, type = "DIR32", symbol = "?g_TitleReplayPlayerNames@@3QBQBDB", target = 0x004AEE20, addend = 0 },
+  { offset = 1029, type = "DIR32", symbol = "?g_TitleReplayFormats@@3PAPBDA", target = 0x004B33B0, addend = 8 },
+  { offset = 1035, type = "DIR32", symbol = "?g_TitleReplayUserName@@3PADA", target = 0x004D4F30, addend = 0 },
+  { offset = 1042, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 1051, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 1087, type = "DIR32", symbol = "?g_TitleReplayFormats@@3PAPBDA", target = 0x004B33B0, addend = 0 },
+  { offset = 1093, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 1112, type = "DIR32", symbol = "__real@402e000000000000", target = 0x004A3EF8, addend = 0 },
+  { offset = 1127, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
 ]

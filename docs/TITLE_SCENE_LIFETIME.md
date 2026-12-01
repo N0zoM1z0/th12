@@ -15,10 +15,11 @@ declarations and production TU organization remain open.
 | Creation / worker start `0043F6B0..0043F719` | 106 | 7 | Exact |
 | Loader thread `0043F320..0043F3C4` | 165 | 12 | Exact |
 | Initialization `0043F3D0..0043F4E2` | 275 | 15 | Two byte differences |
-| Drawing dispatch `0043FC00..0043FC8B` | 140 | 14 | 116-byte complete candidate |
+| Drawing dispatch `0043FC00..0043FC8B` | 140 | 14 | 120-byte complete candidate |
 | Update chain thunk `0043FC90..0043FC96` | 7 | 1 | Exact, normal COFF |
 | Draw chain thunk `0043FCA0..0043FCA6` | 7 | 1 | Exact, linked PE |
 | Stage-list drawing `004463C0..0044655A` | 411 | 19 | Six diagnostic byte differences |
+| Replay-selection drawing `00446C20..004470BB` | 1180 | 51 | 1237-byte complete candidate |
 
 The accepted linked owners were verified across complete cold primary
 PE/MAP/PDB contributions, source/tool/producer receipts and exhaustive linked
@@ -159,13 +160,63 @@ register declaration is substituted. The 1184-byte updater remains unsupplied.
 
 `TitleSceneDispatch.cpp` also supplies the complete drawing switch: states
 8/10/11/14/15 invoke their handlers, and every path returns1. The retained
-candidate is116/native140, with all14 decoded fields bound in the complete
-diagnostic and 123 differing/missing positions including 24 missing bytes.
+candidate is120/native140, with all14 decoded fields bound in the complete
+diagnostic and 112 differing/missing positions including 20 missing bytes.
 Candidate-local destinations are rebased while preserving their own relative
-offsets; they are never remapped to the native layout. The native saved EDI
-receiver and aligned frame are absent. State11's1180-byte private-EDI provider
-is still declaration-only; recovering its real context is the next dependency
-to investigate, rather than inserting an unused aligned local or fake ABI.
+offsets; they are never remapped to the native layout. Supplying the actual
+state11 body recovers its private EDI receiver and the dispatcher's saved EDI,
+superseding the declaration-only116-byte result. The dispatcher's native
+eight-byte-aligned frame is still absent. Thus the real provider explains the
+register requirement but does not by itself explain the frame. Actual source,
+TU and compiler context remain open; no unused aligned local or fake ABI is
+introduced.
+
+## Replay-selection drawing and time identity
+
+`TitleReplaySelectionDrawing.cpp` supplies the complete state11 handler.
+Physical phase2 draws the current25-entry page at (58,80,0), advancing Y by15
+with double intermediate arithmetic. Page bounds, selection and the ASCII
+owner retain native reloads around the actual formatter. Missing entries use
+the normal/user empty format. Present entries format metadata and calendar
+fields, character/shot, difficulty, stage and the promoted metric. User entries
+copy four bytes from replay+1E7 to the separate five-byte name buffer and
+terminate it; source adds no availability or length check.
+
+Phase4 captures the selected metadata, animates its header Y during the first
+ten ticks using double subtraction/division, then draws stage rows1..7 from
+(220,128,0), advancing Y by18. For an available row, stages below6 use the
+next stage's nonnull snapshot values at+C/+38; otherwise use the originally
+captured metadata values at+14/+6C. Slot/selection reloads remain independent
+of that metadata snapshot. Both drawing phases restore the latest ASCII
+owner's white color and style0; other phases return1 without those writes.
+Formats and name tables remain external bindings, not copied game data.
+
+Metadata has an **eight-byte timestamp at+C**, requiring four-byte structure
+packing. The call at46D8E4 is `_localtime64`, not `_localtime32`: its native
+fields+7/+22 call477735 (`___getgmtimebuf`) and46D62C (`__localtime64_s`).
+The696-byte secure callee reads both timestamp DWORDs at46D697/46D69C and
+checks the high/low64-bit range. Selected read-only VC9 archive inspection
+finds39-byte wrappers in both `libcmt.lib:localtim.obj` (`__localtime32`) and
+`loctim64.obj` (`__localtime64`). Their unrelocated code bytes are identical,
+but their second REL32 binds different secure functions. The earlier masked
+`localtim.obj` fingerprint establishes library family only; it cannot choose
+the time width. The origin note is corrected without granting CRT exact credit.
+
+The retained cold complete owner is1237/native1180. All51 decoded fields bind
+by actual symbols/member roles; full diagnostic comparison retains1198
+differing/extra positions, including57 extra bytes. Strict size comparison
+rejects it. The EDI receiver is recovered naturally, but the candidate uses a
+64-byte-aligned frame and a multiply-based remainder in the header path where
+native has a plain18h local frame and signed division. An ordinary cdecl
+declaration yields the same1237-byte body as the retained logical stdcall.
+
+Two bounded private profile checks are rejected. `/fp:fast` retains1237 bytes
+and64-byte alignment but changes native division by10 into multiplication by
+0.1. `/Os` gives1113/native1180, all51 fields and1136 full differing/missing
+positions including67 missing bytes; its aligned20h locals and branch-chain
+dispatch also differ. Applying `/Os` to the supporting dispatcher yields68
+bytes instead of140. Neither profile is retained. These complete source and
+dependency findings grant no exact, runtime or whole-product credit.
 
 ## Stage-list drawing and settings ownership
 

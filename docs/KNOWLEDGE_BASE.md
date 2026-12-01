@@ -48,9 +48,9 @@ The newly inventoried chain thunks 0043FC90/0043FCA0 are full cold seven-byte
 exact owners with one bound callee each. Actual callback-address publication
 is essential for the draw thunk's fastcall boundary: direct calls alone let
 LTCG remove its native ECX-to-EAX transfer. Also newly inventoried/sourced is
-drawing dispatch0043FC00/140, whose retained116-byte candidate has all14 fields
-and 123 full differing/missing positions. Its state11 provider remains private
-EDI and unsupplied.
+drawing dispatch0043FC00/140. Supplying its real replay provider now yields120
+bytes, all14 fields and112 full differing/missing positions including20 missing
+bytes. Saved EDI is recovered; native stack alignment remains unexplained.
 
 Stage-list drawing004463C0 is now complete411/411 source over the actual ASCII
 formatter/queue and stored stage cells. The session-settings owner projection,
@@ -60,6 +60,33 @@ two primary/secondary load pairs and their LEA operands. Strict field bindings
 reject it, so source presence grants no exact credit. See
 [initialization and callbacks](TITLE_SCENE_LIFETIME.md#initialization-and-callback-dispatch)
 and [stage-list contracts](TITLE_SCENE_LIFETIME.md#stage-list-drawing-and-settings-ownership).
+
+## Complete replay-selection source and ambiguous CRT wrappers
+
+State11 drawing00446C20/1180 now has complete source for the25-entry list and
+animated selected-replay/stage detail. Retain repeated page/slot/ASCII reads,
+the captured metadata across CRT calls, next-stage snapshots only below stage6,
+and the four-byte user name copy plus terminator. The actual formatter/queue
+graph naturally recovers the private EDI input. Cold complete primary1237/1180
+binds all51 fields but retains1198 differing/extra positions including57 extra
+bytes. Its64-byte-aligned frame and header constant-remainder code differ from
+native. Strict comparison rejects; no exact credit follows from source presence.
+
+The metadata timestamp at+C is64-bit with four-byte packing. Native46D8E4
+calls the secure64-bit body46D62C, which reads both DWORDs. The selected VC9
+archive's39-byte `localtim.obj`/`loctim64.obj` wrappers have identical raw code
+but different second relocations. Correct the old masked32-bit candidate's
+note using the actual dependency; retain library exclusion and no exact credit.
+This is a concrete example of why masked library fingerprints cannot establish
+callee identity. See [time identity and full source contracts](TITLE_SCENE_LIFETIME.md#replay-selection-drawing-and-time-identity).
+
+Ordinary cdecl and stdcall declarations yield the same1237-byte body. A bounded
+`/fp:fast` check retains the frame but substitutes reciprocal multiplication
+for native division; `/Os` gives1113 bytes and a different aligned frame/branch
+chain. Both are discarded. Actual replay source restores the caller's EDI
+save but leaves its frame open: earlier116 becomes120/native140, not exact.
+Do not repeat the declaration/profile checks, force registers or add inert
+aligned locals to hide this gap.
 
 ## Stored flags and ending singleton release
 

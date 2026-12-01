@@ -782,3 +782,4 @@ TitleSceneUpdateCallback
 DrawTitleScene
 TitleSceneDrawCallback
 DrawTitleState8
+DrawTitleState11

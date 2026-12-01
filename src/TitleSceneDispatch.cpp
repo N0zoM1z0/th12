@@ -3,7 +3,7 @@
 int __stdcall UpdateTitleScene(TitleSceneView *);
 int __stdcall DrawTitleState8(TitleSceneView *);
 void __stdcall DrawTitleState10(TitleSceneView *);
-void DrawTitleState11(TitleSceneView *);
+int __stdcall DrawTitleState11(TitleSceneView *);
 void __stdcall DrawTitleState14(TitleSceneView *);
 void __stdcall DrawTitleState15(TitleSceneView *);
 
