@@ -30,6 +30,49 @@ open.
 
 ## Latest checkpoint
 
+New cold complete primary PE/MAP/PDB exact owner: replay-save/name drawing
+00448FB0, **932 bytes, all49 linked fields**, source `TitleNameEntryDrawing.cpp`.
+Native stack/RET4, full raw interior scans and the existing925-code/seven-align
+boundary are reviewed; origin remains indeterminate. No data/runtime credit.
+
+- The header and editor need separate position lifetimes, with one physical
+  stack slot. ASCII reads belong at loop heads. The final keyboard owner is
+  captured once and reused for white, style0 and white stores. Re-fetching the
+  global between those stores gives930 bytes and290 complete differences;
+  the single owner snapshot recovers every byte and all register choices.
+- Score-name drawing00448690 now has complete **848/native847, all40 fields,
+  628 full differing/extra positions including1 extra byte** source. Native
+  stack/RET4 and10h locals are recovered. Score-entry addressing, row-offset
+  advancement across formatter calls and register allocation remain open.
+- All five drawing switch targets now have source. In the new exact producer,
+  complete dispatch140/all14/full60, score644/673/all30/full643,
+  replay1212/1180/all51/full1096 and stage411/all19/six remain their frontiers.
+  Source return declarations for states14/15 are now correctly integer.
+
+Preserve the native asymmetry: score-name leaves ASCII style1, and its committed
+list also keeps the last gradient color. Replay-save phase3 does not enable
+style1; its common reset clears style before white. The editable string's
+physical span does not establish its logical capacity. Tables/formats remain
+extern-only. Read [name-entry contracts and exactness](TITLE_SCENE_LIFETIME.md#name-entry-and-replay-save-drawing).
+
+The initial826/847 (38 fields)/917/932 (47 fields) sources lose native owner
+reloads. Loop-head reloads recover all40/49 fields. The slot iterator and
+loop-latch row forms retain the same930-byte intermediate; neither annotation
+nor compiler profile changes are needed. Keep the captured reset owner and
+separate positions; do not repeat the failed forms. The masked duplicate scan
+still yields only40A20E's ten-byte thunk shape with its unsupplied real provider.
+
+Cold comparisons cover both new primary owners and all affected dispatch,
+score, replay and stage extents. The update/draw callbacks remain seven-byte
+exact in fresh selected producers. The actual formatter80/all4 and queue207/
+zero-field support owners also compare completely with zero differences in
+the new exact image; their primary recipes are unchanged. Only related units
+were rebuilt, serially on one CPU at low priority. Lightweight CI, generated
+progress and diff checks passed. No compiler/analyzer/test job remains live.
+Source/recipe checkpoint `243471a` is committed and pushed.
+
+## Previous checkpoint (score source and shared title frames)
+
 Complete first source for score-list/statistics drawing00447E10/673:
 
 - Packed1Ch entries, five difficulty lists of ten entries, signed stage/rank,
@@ -305,13 +348,15 @@ is drafted source without a unit; it belongs to the record-update package below.
    secondary-first/primary-second load pairs and LEA operands. Trace field-load
    liveness before further algebraic variations; const field references do not
    fix it. Score drawing644/native673 needs native stack/RET4 rather than its
-   current EDI input, and native row/address allocation. Dispatch140/140 has
-   its frame but still lacks the score stack argument; fixed fields reject60
-   differences. Replay1212/native1180 has the native frame and EDI receiver,
-   leaving header remainder/register scheduling and layout. The remaining
-   state14/15 drawing bodies at448690/847 and448FB0/932 are unsupplied, as is
-   the main updater1184 (typed stack/RET4). Reconstruct these genuine owners
-   before more graph guesses; keep ABI and codegen frontiers separate.
+   current EDI input, and native row/address allocation. Score-name848/native847
+   has all40 fields but still needs native record addressing/row advancement
+   and register choices. Replay-name932/all49 is exact; it shares that source
+   TU, so changes there must explicitly cold-replay both name units. Dispatch
+   140/140 has its frame but still lacks the score stack argument; fixed fields
+   reject60 differences. Replay1212/native1180 has the native frame and EDI
+   receiver, leaving header remainder/register scheduling and layout. All five
+   drawing handlers now have source. Main updater1184 (typed stack/RET4) remains
+   unsupplied; keep source, ABI and codegen frontiers separate.
 3. **Finish the new standard-ABI frontiers.** The three complete rectangle
    contact slots have only four operand-load differences. Basic commutation,
    product promotion, free/member rotation helpers and coefficient-object
@@ -454,6 +499,10 @@ scripts/repo-python scripts/compare-linked-function.py --unit draw-title-replay-
 scripts/repo-python scripts/build-match-unit.py --unit draw-title-score
 # Score remains644/native673 with all30 fields bound in the complete diagnostic.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-score
+# Both name owners share one producer; select both after this TU changes.
+scripts/repo-python scripts/build-match-unit.py --unit draw-title-score-name --unit draw-title-replay-name
+scripts/repo-python scripts/compare-linked-function.py --unit draw-title-score-name
+scripts/repo-python scripts/compare-linked-function.py --unit draw-title-replay-name
 ```
 
 ## Storage at transfer
@@ -463,10 +512,10 @@ diagnostic logs) were deleted. Private decompiler dumps, logs, staged recipes an
 Python caches under `.analysis/` were also deleted. Missing caches are
 intentional: cold-build an explicit `--unit` before comparing. Accepted ledger
 entries remain verified results; no receipts were refreshed by hand.
-This includes the combined graph, shared-position, const-field-reference and
-same-TU experiment families, the initial score guard backup, their receipts,
-private scripts and native/CRT disassemblies. Earlier replay `/fp:fast` and
-`/Os` families remain absent; findings are kept in the title topic/knowledge base.
+This includes the name-entry lifetime/iterator/reset experiments, complete
+successful and failed comparison families, their receipts, source backups,
+private scripts and raw native/CRT disassemblies. Earlier profile/same-TU
+families remain absent; findings are kept in the title topic/knowledge base.
 
 Preserved:
 
