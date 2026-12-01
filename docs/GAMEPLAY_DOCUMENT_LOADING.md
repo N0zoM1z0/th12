@@ -128,7 +128,9 @@ now has complete exact source with all11 fields. The340-byte text pass now has
 complete source/all23 fields with six real stack-displacement differences; its
 request renderer1848 now has complete source/all63 fields and a1840-byte
 frontier, with exact90-byte sprite binding. Both0/1 selectors are actual native
-uses. See [request contracts and selected scope](ASCII_TEXT_REQUEST.md).
+uses. See [request contracts and selected scope](ASCII_TEXT_REQUEST.md). The actual
+immediate formatter4020A0/254 is also complete exact; its live stamping and
+queue-independent drawing are documented in [immediate contracts](ASCII_IMMEDIATE_TEXT.md).
 
 ## Loader source and bounded cold follow-up
 

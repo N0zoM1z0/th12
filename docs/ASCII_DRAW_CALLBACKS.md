@@ -115,7 +115,7 @@ callback inputs were unchanged; their actual object was compiled as support with
 historical canonical callback units. Select the overlay after separate TU/root
 edits, and providers' actual canonical/consumer contexts after provider edits.
 
-After linking actual request/glyph sources, select the four connected units
+After linking actual immediate/request/glyph sources, select the five connected units
 listed in [the request workflow](ASCII_TEXT_REQUEST.md#rebuild-and-source-examples)
 for shared source/root changes. The separate overlay TU occurs in each context. Do not rerun only the old declaration-backed
 context after changing either actual body. The normal callback source/header

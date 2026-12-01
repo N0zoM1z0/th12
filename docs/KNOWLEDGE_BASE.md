@@ -5905,10 +5905,43 @@ geometry-only /Ob2. One complete cold request primary still gives1840/all63/
 full1588, with geometry1110/1141 and third corner stacked/RET12. Therefore that
 extra edge alone is not the cause. Every trial source/profile/recipe is
 restored; no exact entry or source mapping changes. Do not repeat the isolated
-or combined controls. The next actual source owner is immediate variadic
-4020A0/254: format into256 bytes, copy the string into a stack138h request,
+or combined controls. At that checkpoint the next source owner was immediate
+variadic4020A0/254 (now exact in the following section): format into256 bytes,
+copy the string into a stack138h request,
 then stamp live position/color/scales/options and call4018F0 directly. Its
 native receiver/position use ESI/EDI with stack format/varargs and caller cleanup;
 original nominal spelling and authorship remain unknown. The other unsourced
 direct geometry caller is43DEC0/872. These are source-recovery priorities,
 not proof that either addition will recover the remaining codegen.
+
+
+## Exact immediate ASCII formatter and genuine request frame context
+
+FormatAndDrawAsciiText4020A0/254 now has natural source as
+AsciiSceneView::DrawTextFormat in AsciiImmediateText.cpp. The first complete
+cold primary matches all254 bytes and all4 fixed linked fields. The genuine
+independent position/format caller naturally gives native ESI owner/EDI position,
+caller-cleaned format/varargs, aligned240h stack storage and the cookie. No
+register convention, padding, local-order pragma or fabricated result is used.
+All57 native instructions, eleven preceding/two following INT3 bytes, six actual
+call sites and indeterminate origin are independently reviewed; both analyzer
+and raw direct scans find no exterior interior entry.
+
+Format into the maintained256-byte temporary, copy to a stack138h request,
+then read the current position/color/scales/options and directly call4018F0.
+Request118 remains untouched. No queue count/capacity, append or camera update
+is involved. Exact physical offsets do not uniquely identify the original
+nominal buffer capacity or names. TH10's512-byte queued formatter and VC7.1
+profile are not transplanted. The real-CRT driver passes mixed varargs, Shift-JIS,
+raw position bits, empty/255-byte strings, all initialized options, full/negative
+queue bypass, late %n changes and nested stack-request independence. It uses an
+explicit request fixture, not a lower-renderer or original-game runtime claim.
+
+The actual immediate source restores request4018F0's native0Ch local frame and
+changes its complete frontier from1840/all63/full1588 to1840/all63/full1351,
+including8 missing. Owner/request still use EBX/EBP instead of native EBP/EDI;
+geometry remains1100/1141 with third corner stacked/RET12, submission1335/1320.
+Strict request size acceptance rejects it. Preserve this actual source context
+instead of repeating the failed geometry profile/probe controls. The next actual
+immediate caller is4021A0/245;43DEC0/872 remains a genuine unsourced geometry
+caller. See [immediate contracts and scoped commands](ASCII_IMMEDIATE_TEXT.md).

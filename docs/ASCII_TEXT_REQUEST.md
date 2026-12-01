@@ -95,7 +95,7 @@ Original names, class spelling, authorship and production TU remain unknown.
 | Selected primary | Complete result |
 | --- | --- |
 | Glyph setter90 | Exhaustive empty field list; complete zero differences |
-| Request1848 | Candidate1840, all63 fields role-bound,1588 full differing/missing positions including8 missing; strict size rejection |
+| Request1848 | Current immediate-caller graph: candidate1840, all63 fields role-bound,1351 full differing/missing positions including8 missing; strict size rejection |
 | Text pass340 | All23 fixed fields, same6 stack-home differences |
 | Overlay101 | All11 fixed fields, complete zero differences |
 
@@ -104,7 +104,10 @@ fifteen table entries),20 direct calls and25 other external fields. The private
 nonexact diagnostic preserves candidate-relative local destinations; it grants
 no exact credit and does not change the strict comparator.
 
-The initial early VM-pointer source gives1836/all63/full1719 (12 missing).
+## Historical source and geometry controls
+
+Before immediate-caller integration, the early VM-pointer source gives1836/
+all63/full1719 (12 missing).
 Direct owner field expressions with late method-receiver capture give1836/
 all63/full1554; the retained character reread gives1840/all63/full1588 (8 missing).
 Do not discard a correct read boundary merely for a smaller byte-difference
@@ -154,26 +157,29 @@ use no inert words or register declarations. The complete request still gives
 strict size rejection. Thus the extra probe edge alone is not the cause; do not
 repeat this replacement or claim that removing it repairs the protocol. All
 trial source/profile/recipe changes are discarded. The retained checkpoint is
-unchanged. Recover more actual source context: immediate variadic drawing
-4020A0/254 directly assembles a stack request, while43DEC0/872 is the remaining
-unsourced direct geometry caller.
+unchanged at that checkpoint. Its next source owner was immediate variadic
+drawing4020A0/254; that owner is now exact, as described below. The43DEC0/872
+direct geometry caller remains unsourced.
 
 ## Rebuild and source examples
 
-The two new owners and the two direct consumers share the actual glyph/text/
-geometry/submission graph with independent meaningful inputs. Select all four
-after shared request/glyph/probe changes; do not rebuild unrelated historical
+The immediate formatter, request, glyph, pass and overlay share the actual
+glyph/text/geometry/submission graph with independent meaningful inputs. Select
+all five after shared source/probe changes; do not rebuild unrelated historical
 renderer/camera primaries merely because their providers compile here.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit draw-ascii-text-request \
+scripts/repo-python scripts/build-match-unit.py --unit format-and-draw-ascii-text \
+  --unit draw-ascii-text-request \
   --unit bind-ascii-glyph-sprite --unit draw-ascii-text-pass \
   --unit draw-ascii-text-overlay
+scripts/repo-python scripts/compare-linked-function.py --unit format-and-draw-ascii-text
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-request
 scripts/repo-python scripts/compare-linked-function.py --unit bind-ascii-glyph-sprite
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-pass
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-overlay
 scripts/repo-python scripts/test-ascii-text-request.py
+scripts/repo-python scripts/test-ascii-immediate-text.py
 ```
 
 The three-source real-CRT driver executes maintained request/setter code with
@@ -186,3 +192,19 @@ character read. The fixture-backed text/overlay drivers' source inputs were
 unchanged and their earlier passing results were not repeated. These source
 examples do not establish lower-renderer exactness, original-game runtime
 comparability or portability. Diagnostic anchor images are never executed.
+
+## Current immediate-caller integration
+
+The other direct caller4020A0/254 now has complete exact source in
+AsciiImmediateText.cpp. Its real variadic member formats, copies/stamps a stack
+request and invokes this owner directly. See [the immediate drawing contract](ASCII_IMMEDIATE_TEXT.md).
+Its bounded real-CRT driver separately verifies late option reads and bypass of
+the queue. The lower request/pass/overlay fixture sources are unchanged.
+
+The retained complete immediate-caller graph changes the request frontier to
+1840/native1848, all63 fields role-bound and1351 full differing/missing positions
+including8 missing. Its native0Ch local frame is now restored, while EBX owner/
+EBP request still differ from native EBP owner/EDI request. Geometry remains
+1100/1141 with stacked third corner/RET12; submission remains1335/1320. This is
+an actual source-dependency improvement over the older1588-difference context,
+not an exact admission or reason to manufacture a frame/register assignment.

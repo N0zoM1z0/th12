@@ -820,3 +820,4 @@ DrawAsciiTextOverlay
 DrawAsciiTextPass
 DrawAsciiTextRequest
 BindAsciiGlyphSprite
+FormatAndDrawAsciiText

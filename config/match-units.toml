@@ -22638,11 +22638,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AsciiTextOverlay.cpp"
 inputs = ["src/AsciiSceneCallbacks.hpp", "src/StageSceneDrawing.hpp"]
-support_sources = ["src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
+support_sources = ["src/AsciiImmediateText.cpp", "src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
 normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
 output_dir = "build/match-linked/AsciiTextOverlay"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AsciiTextRequestProbe@60"
+entry = "AsciiTextRequestProbe@68"
 functions = ["DrawAsciiTextOverlay"]
 symbol = "?DrawAsciiTextOverlay@@YGHPAUAsciiSceneView@@@Z"
 target_address = 0x00402030
@@ -22666,11 +22666,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/AsciiTextDrawing.cpp"
 inputs = ["src/AsciiTextDrawing.hpp"]
-support_sources = ["src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
+support_sources = ["src/AsciiImmediateText.cpp", "src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
 normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
 output_dir = "build/match-linked/AsciiTextDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AsciiTextRequestProbe@60"
+entry = "AsciiTextRequestProbe@68"
 functions = ["DrawAsciiTextPass"]
 symbol = "?DrawAsciiTextPass@@YGHPAUAsciiSceneView@@H@Z"
 target_address = 0x00401790
@@ -22706,11 +22706,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/AsciiTextRequest.cpp"
 inputs = ["src/AsciiTextDrawing.hpp", "src/AsciiGlyphSprite.hpp"]
-support_sources = ["src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
+support_sources = ["src/AsciiImmediateText.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
 normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
 output_dir = "build/match-linked/AsciiTextRequest"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AsciiTextRequestProbe@60"
+entry = "AsciiTextRequestProbe@68"
 functions = ["DrawAsciiTextRequest"]
 symbol = "?DrawAsciiTextRequest@@YGXPAUAsciiSceneView@@PAUAsciiQueuedText@@@Z"
 target_address = 0x004018F0
@@ -22785,15 +22785,35 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AsciiGlyphSprite.cpp"
 inputs = ["src/AsciiTextDrawing.hpp", "src/AsciiGlyphSprite.hpp"]
-support_sources = ["src/AsciiTextRequest.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
+support_sources = ["src/AsciiImmediateText.cpp", "src/AsciiTextRequest.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
 normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
 output_dir = "build/match-linked/AsciiGlyphSprite"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AsciiTextRequestProbe@60"
+entry = "AsciiTextRequestProbe@68"
 functions = ["BindAsciiGlyphSprite"]
 symbol = "?BindAsciiGlyphSprite@@YGXPAUSceneAnimationVmView@@PAUAnimationSpriteView@@@Z"
 target_address = 0x00402390
 size = 90
 linkages = [
 
+]
+
+[units.format-and-draw-ascii-text]
+artifact_kind = "linked-pe"
+source = "src/AsciiImmediateText.cpp"
+inputs = ["src/AsciiTextDrawing.hpp"]
+support_sources = ["src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp"]
+normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
+output_dir = "build/match-linked/AsciiImmediateText"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiTextRequestProbe@68"
+functions = ["FormatAndDrawAsciiText"]
+symbol = "?DrawTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ"
+target_address = 0x004020A0
+size = 254
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 43, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8 },
+  { offset = 232, type = "REL32", symbol = "?DrawAsciiTextRequest@@YGXPAUAsciiSceneView@@PAUAsciiQueuedText@@@Z", target = 0x004018F0 },
+  { offset = 246, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]

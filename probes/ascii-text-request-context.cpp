@@ -13,10 +13,12 @@ extern "C" int __stdcall AsciiTextRequestProbe(AsciiSceneView *scene, AsciiQueue
     int pass, StagePerspectiveCameraView *camera, int kind, RenderBatchView *renderer,
     AnimationVmView *vm, CameraVector *first, CameraVector *second, CameraVector *third,
     CameraVector *fourth, unsigned int flags, const RenderVertex *quad,
-    AnimationFloatPair *uv, AnimationSpriteView *sprite)
+    AnimationFloatPair *uv, AnimationSpriteView *sprite, const CameraVector *position,
+    const char *format)
 {
     BindAsciiGlyphSprite(reinterpret_cast<SceneAnimationVmView *>(vm), sprite);
     ApplyStagePerspectiveCamera(camera);
+    scene->DrawTextFormat(position, format, pass, kind);
     DrawAsciiTextRequest(scene, request);
     DrawAsciiTextPass(scene, pass);
     if (pass) return DrawAsciiTextOverlay(scene);

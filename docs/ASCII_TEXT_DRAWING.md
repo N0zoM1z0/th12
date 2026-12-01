@@ -79,16 +79,18 @@ frontier. See [current results and the next geometry context](ASCII_TEXT_REQUEST
 
 ## Scoped validation
 
-Source edits now affect the four connected request/glyph/pass/overlay recipes,
+Source edits now affect the five connected immediate/request/glyph/pass/overlay recipes,
 because each uses the actual provider graph. Use the selectors in
 [the request workflow](ASCII_TEXT_REQUEST.md#rebuild-and-source-examples). Existing
 normal-COFF callback declarations and sources are unchanged, so their original
 canonical units need no historical replay just because they compile as support.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit draw-ascii-text-request \
+scripts/repo-python scripts/build-match-unit.py --unit format-and-draw-ascii-text \
+  --unit draw-ascii-text-request \
   --unit bind-ascii-glyph-sprite --unit draw-ascii-text-pass \
   --unit draw-ascii-text-overlay
+scripts/repo-python scripts/compare-linked-function.py --unit format-and-draw-ascii-text
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-request
 scripts/repo-python scripts/compare-linked-function.py --unit bind-ascii-glyph-sprite
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-pass

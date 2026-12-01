@@ -821,3 +821,4 @@ DrawAsciiTextOverlay,0x00402030,function
 DrawAsciiTextPass,0x00401790,function
 DrawAsciiTextRequest,0x004018F0,function
 BindAsciiGlyphSprite,0x00402390,function
+FormatAndDrawAsciiText,0x004020A0,function
