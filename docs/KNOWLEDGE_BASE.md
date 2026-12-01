@@ -423,6 +423,61 @@ all9 role-bound fields and114 full differing/missing positions. A common queue
 implementation does not by itself restore native pointer LFTR or the EDX input.
 Both private variants are discarded; do not repeat this as a source fix.
 
+Two private iterator-bound checks preserve the scan semantics but do not
+recover pointer LFTR. An independent three-way request caller reproduces the
+baseline134/168/131-byte owners. Replacing the twelve-slot loop bound with the
+signed distance from its start gives146/172/138; distance from the end with
+pointer-first advancement gives148/170/136. Complete role-bound diagnostics
+reject all three owners in both cases; the compiler keeps additional scaled/
+aligned induction arithmetic rather than the native direct pointer-end test.
+These variants are discarded and production source is unchanged. A signed
+source distance alone does not establish the native LFTR transformation.
+
+## Exact sound-manager worker stop and effects reset
+
+`StopSoundManager`00453030 now cold-compares its complete173-byte normal COFF
+owner with all13 relocations and zero differences. The target uses no input
+arguments and returns zero. Its two real callers include runtime shutdown at
+44FBA4 and the effects reset at453CF8. Existing51-instruction/173-byte boundary
+review and indeterminate origin are retained; no library/authorship inference
+is added.
+
+The manager's worker pair is at+527C/+5280, outside the existing public queue
+projection. If the first handle is null, return without touching the second
+handle or stop flag. Otherwise set+5288 to1 only when it was zero, wait for the
+first handle and then the second using100ms timeouts, and sleep1ms/reload each
+handle while the result is exactly WAIT_TIMEOUT. Failed/abandoned waits are
+not retried here. Close both handles, ignore close results and clear both slots.
+Do not copy the prepared-music closer's different wait predicate, add a second
+null guard, normalize an already-nonzero stop flag or clear thread IDs/window/
+completion state. This owner does not release DirectSound or prepared music.
+
+`ResetSoundManagerEffects`00453CD0 now cold-compares its complete187-byte
+primary PE/MAP/PDB owner with all6 linked fields and zero differences. The
+ordinary meaningful receiver pointer naturally acquires native ESI. Its
+actual normal-COFF stop provider also compares all173 bytes/all13 bound fields
+inside this linked image. The callback-free71-byte wave-chunk finder453620 and
+the actual796-byte effect loader454580 remain unsupplied prerequisites for the
+remaining sound initialization graph.
+
+Reset all twelve passed-manager request IDs to-1, leaving counts/pans alone,
+then stop the **global** manager worker pair. A zero passed-manager+10 returns
+-1; a null device at+0 returns0 while leaving volume fields unchanged. Only
+with both present, sign-extend main-runtime bytes+1E8/+1E9 into manager+5294/
++5298. Disabled effects store-10000 at+529C. Otherwise divide volume by double
+100, round to float, then separately float-round `1-x`, its square, its square
+again and `1-x`. Publish `-5000 - int(double(x) * -5000.0)` with native truncation.
+Do not collapse the quartic into one double expression, clamp signed config
+bytes or replace these five observed float storage boundaries. The field
+projection allocates no global data; canonical52A0h storage and original-game
+runtime remain separate obligations.
+
+The unmapped setup worker4530E0 ends with plain RET, despite the existing
+startup source's logical WINAPI callback declaration. Do not infer a RET4 or
+manufacture a DWORD result when reconstructing that entry. Recover its full
+boundary, actual callback contract and initialization provider453120 before
+supplying its body; caller codegen exactness alone does not close runtime ABI.
+
 ## Typed laser rectangle-contact overrides
 
 The three 278-byte `Slot24` owners (line 0042AA60, infinite 0042C080, curve

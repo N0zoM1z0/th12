@@ -799,3 +799,5 @@ GrantSessionLife,0x00422CE0,function
 AddSessionLifeFragments,0x00422D30,function
 GrantSessionBomb,0x00422DD0,function
 AddSessionBombFragments,0x00422E10,function
+StopSoundManager,0x00453030,function
+ResetSoundManagerEffects,0x00453CD0,function

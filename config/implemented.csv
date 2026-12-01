@@ -798,3 +798,5 @@ GrantSessionLife
 AddSessionLifeFragments
 GrantSessionBomb
 AddSessionBombFragments
+StopSoundManager
+ResetSoundManagerEffects

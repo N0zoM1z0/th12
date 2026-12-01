@@ -49,6 +49,21 @@ Select all four `grant-session-life`, `add-session-life-fragments`,
 `grant-session-bomb`, `add-session-bomb-fragments` units after TU edits. See
 [stock contracts and complete results](KNOWLEDGE_BASE.md#stock-acquisition-and-fragment-exchange-owners).
 
+## Current sound-manager checkpoint
+
+`StopSoundManager`00453030/173 is complete normal-COFF exact with all13
+relocations. `ResetSoundManagerEffects`00453CD0/187 is complete primary
+PE/MAP/PDB exact with all6 fields and the real normal-COFF stop provider. Worker
+wait predicates, global-versus-passed manager storage, signed setting bytes and
+all float rounding points are preserved. Select only `stop-sound-manager` or
+`reset-sound-manager-effects` after changes to their separate TUs; when the
+stop provider changes select both. No historical sound/VM cohort was rebuilt.
+See [the exact contracts](KNOWLEDGE_BASE.md#exact-sound-manager-worker-stop-and-effects-reset).
+Next actual sound dependencies: wave-chunk finder453620/71 and effect loader
+454580/796. Setup453120/791 and worker4530E0 remain unsupplied. The worker's
+plain RET differs from the existing startup declaration's logical WINAPI ABI;
+review its full boundary/return contract before implementing it.
+
 ## Current score/compression checkpoint
 
 The complete compressor0044C3F0 now has maintained source in

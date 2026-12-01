@@ -106,10 +106,10 @@ declared for future comparison; close sizes grant no exact credit.
 Existing menu, assignment, display/highlight and sprite-binding contexts now
 include the actual queue source. Their ten affected linked units are explicitly
 replayed, including the three previously accepted owners. Other sound-dispatch
-contexts and raw keyboard snapshot are unchanged. Private CFG/field reviews,
-current compiler receipts and comparisons are under `.analysis/sound-enqueue/`.
-Superseded menu producer binaries were pruned during handoff cleanup; current
-recipes and retained analysis reports remain available. See
+contexts and raw keyboard snapshot are unchanged. Maintained findings and
+recipes survive cleanup; generated private CFG/field reviews, receipts and
+comparison families are intentionally removed after terminal verification.
+Cold-build selected units before comparing them again. See
 [artifact retention](RE_ARTIFACTS.md).
 
 ```bash
