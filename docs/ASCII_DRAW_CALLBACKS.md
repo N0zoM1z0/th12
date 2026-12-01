@@ -37,9 +37,9 @@ stack arguments described by the declarations in AsciiSceneCallbacks.hpp.
 
 The callbacks forward each real target's EAX result with plain RET. Source does
 not manufacture a constant result, call a stub or supply a byte payload. The
-complete drawing bodies remain separate semantic/product obligations;
-initialization391 is now complete exact. Declarations
-for the unsourced drawing callees do not count as source owners.
+text-pass body remains a separate semantic/product obligation; the overlay now
+has complete exact source below. Initialization391 is complete exact. A
+declaration of the unsourced text pass does not count as a source owner.
 
 ## Cold exact comparison
 
@@ -59,3 +59,52 @@ Select only these two after their shared source/header changes. The previously
 accepted22-byte update callback uses its unchanged source and headers and was
 not rebuilt merely because the new header also declares it. Native game runtime
 and drawing semantics remain open beyond these complete static comparisons.
+
+
+## Exact overlay owner
+
+DrawAsciiTextOverlay402030..402094 now has complete natural source in
+AsciiTextOverlay.cpp. Target-attested read-only review and canonical decoding
+cover all26 instructions/101 bytes and RET4. Eight preceding and11 following
+INT3 bytes separate neighbors; its actual entry reference is the seven-byte
+callback's CALL at4014E1. The analyzer reports no external interior reference.
+Its inferred float argument is not adopted: the real callback forwards context,
+and the body forwards that stack word as the text-pass owner. Original nominal
+names, types, authorship and production TU remain indeterminate.
+
+Flush the current renderer, draw text pass1, then reload and flush the current
+renderer again. Select runtime camera1 at+31C and publish activeCamera+54C before
+ApplyStagePerspectiveCamera430A70. Reload activeCamera and the current device
+after that call, pass the live viewport+CC to SetViewport, then publish index1
+at+550 and return1. The text-pass result and SDK HRESULT are ignored. Do not
+replace the perspective service with the distinct ApplyCamera430910, cache
+the first renderer/device, retain a stale viewport pointer, or move index
+publication before the SDK call.
+
+The six-support-source diagnostic uses actual RenderBatch, perspective camera,
+base camera/math and normal-COFF callbacks with independent renderer/camera
+inputs. Complete cold primary PE/MAP/PDB comparison is101/101 with all11 linked
+fields and zero differences, now accepted. Actual flush support remains213/
+all8/full0; perspective support is361/all12/full15, separate from this primary's
+acceptance. ESI renderer and EDI camera inputs arise naturally. The actual
+text-pass declaration binds401790/RET8 with two real stack words; its missing
+340-byte implementation remains open. No diagnostic image was executed.
+
+The four-source real-CRT driver executes maintained overlay/callback/flush code
+with explicit text-pass and camera fixtures. Direct and callback cases check
+selector1, ignored positive/negative drawing returns and failing SDK results,
+current-renderer replacement during text drawing, camera/device replacement
+during apply, live viewport forwarding, exact vertex stride and post-SDK index
+publication. Both pass. These bounded source protocols do not render game text,
+prove the original game's runtime or close the remaining text/request owners.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit draw-ascii-text-overlay
+scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-overlay
+scripts/repo-python scripts/test-ascii-text-overlay.py
+```
+
+Only the new owner was cold-built. Existing normal-COFF callback inputs were
+unchanged; their actual object was compiled as support without replaying the
+historical canonical callback units. Select the overlay after separate TU/root
+edits, and providers' actual canonical/consumer contexts after provider edits.

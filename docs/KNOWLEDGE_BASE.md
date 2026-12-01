@@ -5775,3 +5775,24 @@ not replayed. Final six real-CRT source examples pass, covering partial failure,
 late settings/chain mutation, preserved log flag and ignored audio/document
 failures. These do not prove original-game runtime equivalence. See
 [full contracts, diagnostics and scoped commands](GAMEPLAY_DOCUMENT_LOADING.md).
+
+
+## Exact ASCII overlay and surface-receiver exclusion
+
+DrawAsciiTextOverlay402030/101 now has complete natural source and strict cold
+primary PE/MAP/PDB zero differences with all11 native linked fields. It flushes
+current renderer, draws text selector1, reloads/flushes renderer, selects camera1,
+applies actual perspective430A70, reloads current device/active viewport and
+publishes index1 only after SetViewport. Its stack owner/RET4 and explicit1 result
+are native. Actual flush213/all8/full0 and perspective361/all12/full15 support
+remain separate. Both direct/callback real-CRT cases pass with renderer/camera/
+device mutation and ignored drawing/SDK errors. Text pass340 and request1848
+still lack source. See [contracts and scope](ASCII_DRAW_CALLBACKS.md).
+
+A natural runtime capture member plus inline legacy facade does not recover
+its EAX receiver: complete198/194/all3/full181 with4 extra, unchanged startup
+update83/all6/full50 and draw99/109/all4/full89. Startup238/all10 and both10-byte
+callbacks remain strict exact during the trial. The spelling was discarded and
+all affected capture source/header/recipe bytes restored. No retained capture
+change or extra exact entry follows; do not repeat it. See
+[the bounded exclusion](RUNTIME_SURFACE_CAPTURE.md#meaningful-receiver-member-exclusion).

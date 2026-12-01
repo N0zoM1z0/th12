@@ -268,8 +268,9 @@ sprite defaults. See [ASCII contracts and evidence](ASCII_INITIALIZATION.md).
 The drawing callbacks4014D0/9 and4014E0/7 remain complete normal-COFF exact;
 only the new caller graph compiled them as actual support, without replaying
 historical canonical owners. Select their two canonical units only after actual
-shared source/header changes. Drawing owners401790/340 and402030/101 still
-lack source. See [callback contracts](ASCII_DRAW_CALLBACKS.md).
+shared source/header changes. Overlay402030/101 now has complete exact source
+with all11 linked fields. Text pass401790/340 remains unsupplied. See
+[drawing contracts](ASCII_DRAW_CALLBACKS.md).
 The thread now has complete natural source and all35 native linked fields.
 Its retained shared conditional failure block gives337/native340, all35 fields
 role-bound,323 full differing/missing positions including3 missing. Native
@@ -368,8 +369,21 @@ solely for those bytes, or repeat the rejected early-return/shared-label forms.
 The affected startup update83/full50 still needs its actual surface receiver
 protocol and native loading-state publication order. CaptureRuntimeSurfaces has
 meaningful receiver fields and five real callers; use that evidence instead of
-register declarations. Drawing owners401790/340 and402030/101 still lack source
-and are bounded alternatives. Review the chosen owner before source edits.
+register declarations. A bounded natural runtime capture member with an inline
+facade has now been excluded:198/194/all3/full181 (4 extra), unchanged startup
+update83/all6/full50 and draw99/109/all4/full89, with all three existing exact
+startup/callback owners preserved. It was discarded and the prior source/
+header/recipe bytes restored. Do not repeat that spelling alone.
+
+Overlay402030/101 is now complete exact with all11 fields. The actual renderer
+and camera graph naturally retains ESI/EDI inputs. It selects camera1, reloads
+the renderer after text pass1 and reloads active viewport/device after camera
+apply, then publishes index1 after SetViewport. Both focused direct/callback
+real-CRT source cases pass. Text pass401790/340 and request4018F0/1848 still lack
+source and are the next actual drawing owners. Review their complete fields/
+source before extending the overlay producer. Select draw-ascii-text-overlay
+and scripts/test-ascii-text-overlay.py after separate TU/root edits; do not
+replay unchanged historical callback/camera owners merely to fill caches.
 
 Worker-only changes select gameplay-scene-load-thread and its focused
 scripts/test-gameplay-loader.py. The shared loading header or startup TU selects

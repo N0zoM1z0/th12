@@ -22633,3 +22633,30 @@ linkages = [
   { offset = 317, type = "REL32", symbol = "?LoadGameplayDocuments@@YAHXZ", target = 0x0042E8F0, addend = 0 },
   { offset = 329, type = "REL32", symbol = "?CreateScoreRecordingWorkspace@@YAXXZ", target = 0x0043D050, addend = 0 },
 ]
+
+[units.draw-ascii-text-overlay]
+artifact_kind = "linked-pe"
+source = "src/AsciiTextOverlay.cpp"
+inputs = ["src/AsciiSceneCallbacks.hpp", "src/StageSceneDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/ascii-text-overlay-context.cpp"]
+normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
+output_dir = "build/match-linked/AsciiTextOverlay"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiTextOverlayProbe@12"
+functions = ["DrawAsciiTextOverlay"]
+symbol = "?DrawAsciiTextOverlay@@YGHPAUAsciiSceneView@@@Z"
+target_address = 0x00402030
+size = 101
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 9, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 21, type = "REL32", symbol = "?DrawAsciiTextPass@@YGHPAUAsciiSceneView@@H@Z", target = 0x00401790, addend = 0 },
+  { offset = 27, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 32, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 37, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 796 },
+  { offset = 43, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 48, type = "REL32", symbol = "?ApplyStagePerspectiveCamera@@YGXPAUStagePerspectiveCameraView@@@Z", target = 0x00430A70, addend = 0 },
+  { offset = 54, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 59, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 84, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+]

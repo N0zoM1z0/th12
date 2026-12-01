@@ -75,3 +75,21 @@ The strict comparison returns nonzero. C1's scoped resource/pipeline/capture
 source gate passes; exact combined codegen, full device reset/presentation,
 native-product and runtime gates remain open. Next prepare Stage execution's
 actual missing dependencies before integrating its update/draw/lifecycle graph.
+
+
+## Meaningful receiver-member exclusion
+
+A bounded natural RuntimeSurfaceCaptureView::CaptureSurfaces member with the
+legacy entry forwarding inline leaves the complete primary198/native194,
+all3 fields and181 full differing/extra positions including4 extra. Receiver
+is still stack/RET4; EDI remains saved only around the camera copy. Both
+actual support providers and the independent dynamic receiver were retained.
+The real startup context also remains update83/all6/full50 and draw99/109/all4/
+full89, while startup238/all10 and both10-byte/one-field callbacks still pass
+complete strict comparison. This does not recover native EAX input or early
+register saves. The trial was discarded; source/header/recipe bytes are restored
+to the preceding free-function checkpoint. Do not repeat that member spelling
+alone. Read-only attested review reconfirmed the full194-byte owner, three fixed
+script destinations, five real EAX/global-runtime caller windows, no analyzer
+interior reference and14 following INT3 bytes. Source examples were not rerun
+for the discarded spelling; no changed capture source is retained.
