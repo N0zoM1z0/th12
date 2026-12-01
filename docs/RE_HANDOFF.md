@@ -30,6 +30,34 @@ open.
 
 ## Latest checkpoint
 
+Four new complete source owners, all still explicitly nonexact:
+
+- Line/infinite/curve rectangle contacts 0042AA60/0042C080/0042E5B0:
+  **278/278 bytes each, three bound fields, four differences** at
+  +88/+94/+102/+108. These are cosine/X and sine/Y operand-load order, not
+  missing paths or unbound calls. The native aligned 24h frame is recovered.
+- Memory-file Seek 0044CE10: 113/native109, zero linked fields, 17 complete
+  differing/extra positions including four extra bytes. The ESI save is
+  shrink-wrapped and the case-0 failure exit duplicated instead of shared.
+
+The laser `Slot24` declarations now take a position pointer and float radius,
+replacing two opaque integers. All 21 accepted base-default owners from the
+affected TU cold-compare exactly. Other historical header cohorts were not
+replayed. No new exact ledger rows were added. All four new owners had complete
+native comparisons; lightweight CI and diff checks passed. See
+[typed rectangle contacts](KNOWLEDGE_BASE.md#typed-laser-rectangle-contact-overrides)
+and [memory-file seek](KNOWLEDGE_BASE.md#complete-memory-file-seek-source).
+
+A fresh cold sound-provider audit establishes 134/native135 with all nine
+fields, 114 full diagnostic differences including one missing byte. The
+candidate's integer-index loop bound and folded counts address differ from
+native pointer LFTR, in addition to its ECX-versus-EDX sound input. Real-pan,
+global-member and TH10-style while/active-ID private hypotheses did not close
+the tested contexts and were discarded; the production sound source is
+unchanged. See [the audit](KNOWLEDGE_BASE.md#sound-queue-cold-context-audit).
+
+## Previous checkpoint (startup, ASCII and laser controls)
+
 Four new complete cold normal-COFF exact owners:
 
 - Frame-clock/power-settings startup 0044FFB0/100, eight relocations.
@@ -54,7 +82,7 @@ were discarded. Existing exact source contexts were not modified or replayed.
 All new owners had complete affected comparisons; lightweight CI and diff
 checks passed. These static results add no native-product/runtime closure.
 
-## Previous checkpoint (64 new exact owners)
+## Earlier checkpoint (64 new exact owners)
 
 Findings are in the knowledge base sections
 [duplicate bodies, trace hooks and leaves](KNOWLEDGE_BASE.md#duplicate-body-owners-trace-hooks-and-standard-abi-leaves),
@@ -84,29 +112,36 @@ is drafted source without a unit; it belongs to the record-update package below.
 
 ## Next work
 
-1. **Close the shared sound ABI.** `QueueMenuSound` 00453D90 takes native EDX,
+1. **Finish the new standard-ABI frontiers.** The three complete rectangle
+   contact slots have only four operand-load differences. Basic commutation,
+   product promotion, free/member rotation helpers and coefficient-object
+   forms are already recorded; do not repeat them or mask the four bytes.
+   Seek's complete source still needs its native save/shared-exit layout.
+2. **Close the shared sound ABI and body.** `QueueMenuSound` 00453D90 takes native EDX,
    current ECX. It is the only remaining difference in both 279-byte laser
-   deceleration slots and the record bounce driver. Do not repeat the discarded
-   loop variants above or force a register declaration. A real source/context
-   change must replay its affected accepted contexts with explicit selectors.
-2. **Cheap independent owners.** These need no private callee ABI:
+   deceleration slots and the record bounce driver. The provider itself is
+   134/native135 and has loop/address-shape differences too. Do not repeat the
+   discarded loop/signature variants above or force a register declaration.
+   A real source/context change must replay its affected accepted contexts with
+   explicit selectors.
+3. **Cheap independent owners.** These need no private callee ABI:
    - Rerun the masked duplicate scan after every batch.
    - Run the CFG standard-ABI scan for unsourced functions whose callees are all
      exact or CRT.
    - Check vtable/table slots: virtual and table callbacks keep standard ABIs.
-     Remaining laser family slots are listed by vtable in the knowledge base;
-     the 182/278/231/279-byte siblings repeat across the line, infinite and
-     curve families.
+     Remaining laser family slots are listed by vtable in the knowledge base.
+     The 182-byte drawing siblings remain unsourced; rectangle278/vector231/
+     deceleration279 siblings now have complete source and explicit frontiers.
    - Several size-matched frontiers are one register or schedule away. They are
      listed with their exact difference in the knowledge base.
-3. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
+4. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
    0040B670-0040C480. Each handler takes the record in a different register
    (EDX/EAX/EDI), so they can only match inside the real caller. It also needs
    409350, 40D6E0 (out-of-line VM `Notify` copy), 409900 (exact), the rectangle
    contact classifier 437810 and an inlined `CreateSceneAnimationVmId` path.
    Fixing `QueueMenuSound` (native EDX; signed `jl` loop bound from LFTR) also
    closes the bounce driver.
-4. **Actor package (previous queue).** Seven nonexact instruction callbacks:
+5. **Actor package (previous queue).** Seven nonexact instruction callbacks:
    see [the callback topic](ACTOR_INSTRUCTION_HOOKS.md). Then the laser
    override/data dependencies and the dispatcher/updater private-ABI contexts:
    see [construction](LASER_CONSTRUCTION.md) and [the roadmap](RE_ROADMAP.md),
@@ -142,6 +177,7 @@ Optional private helpers (ignored, not maintained tools) are kept in
 | `abi2.py` | CFG standard-ABI scan |
 | `vtables.py` | Table and vtable slot scan |
 | `lnkdis.py UNIT` | Linked candidate disassembly, decoded fields, raw diff |
+| `frontier.py UNIT` | Complete diagnostics for simple nonexact linked owners; not acceptance |
 | `objdis.py`, `objcmp.py`, `expdis.py` | COFF candidate views |
 | `setsource.py`, `setlinks.py`, `setrelocs.py`, `accept.py` | Ledger and recipe editing; run `accept.py` only after a zero-difference compare |
 | `batch.sh UNIT...` | Build and compare, logging to `build/diag-*` |
@@ -193,8 +229,13 @@ scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 # Recreate only the selected owner(s) before comparing:
 scripts/repo-python scripts/replay-exact-units.py --unit initialize-gameplay-scene
-# Or the latest small accepted owners, only when those sources change:
-scripts/repo-python scripts/replay-exact-units.py --unit frame-clock-startup --unit ascii-text-queue-callback --unit session-centered-rectangle --unit sound-manager-initialization
+# Updated signature, only when this source changes again:
+scripts/repo-python scripts/replay-exact-units.py --unit laser-base-slot24
+# New frontiers: strict comparisons are expected to reject their known gaps.
+scripts/repo-python scripts/build-match-unit.py --unit laser-line-rectangle-contact
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-rectangle-contact
+scripts/repo-python scripts/build-match-unit.py --unit pbg-memory-file-seek
+scripts/repo-python scripts/compare-linked-function.py --unit pbg-memory-file-seek
 ```
 
 ## Storage at transfer
