@@ -10,6 +10,38 @@ Task directions inside older entries describe their checkpoint, not the current
 queue. Use the handoff and roadmap for next work. References to retained private
 reports/hypotheses are historical: disposable outputs were removed at transfer.
 
+## Complete replay/score compression source and transfer checkpoint
+
+`ReplayCompression.cpp` now supplies the complete0044C3F0 operation in the
+real score-saving graph. Final cold primary:793/native795, all27 decoded fields
+bound,435 full differing/missing positions including two missing bytes. Strict
+size comparison rejects; `matches.csv` is unchanged. The actual saver remains
+637/native639,36/native37 fields/full224; reader388/native405/all8/full286.
+All six complete tree support extents compare with zero differences in the
+new graph: reset52/4fields, search416/19, delete79/7, splice80/8, replace134/15
+and predecessor49/3. These support diagnostics add no new primary acceptance.
+
+Search has two meaningful source arguments (`__stdcall` position/output),
+physical EDX plus one stack pointer and RET4. Incoming ECX is not a third
+formal: the caller merely uses ECX to push the output address. Splice/replace
+also have ordinary two-argument source signatures; their private linked
+register choices are recorded separately in the ledger.
+
+Retain the explicit hot-loop first-level deletion, genuine recursive delete
+and replacement calls, independent emitted-byte count and early input cursor.
+Calling deletion directly produced940/795/full855 or602/795/full706 depending
+on inlining context. Discarded forceinline variants reached795/795/full393
+without exactness; no forceinline helper remains. Separate copy count/index,
+shared unsigned bit counter and tree-before-match initialization retain the
+natural793/795/full435 source. Do not repeat these profile/type/loop trials or
+invent ABI parameters to select registers. Detailed bitstream, boundary/gap
+review and context commands are in [compression notes](REPLAY_COMPRESSION.md).
+
+The transfer request stops new reconstruction trials. Repeated checkpoint
+narrative was removed from the handoff; useful history remains here, in topic
+notes and Git. Disposable build families and compression experiments are
+removed after verification; tools, private inputs and operational state stay.
+
 ## Current actor-package navigation
 
 The complete dispatcher and all eight state callbacks now have source. Actor-ID
@@ -63,8 +95,9 @@ and cleanup. The plain metadata byte loop naturally produces the native four
 accumulators and272 four-byte groups. `ScoreRecordingFile.hpp` shares the
 24-byte file header/12-byte chunk prefix with the reader. Header+4 is declared
 total file length, written as packed bytes+18h; the reader does not validate it.
-Compressor0044C3F0/795 remains declaration-only, with three stack arguments,
-allocated-output/null EAX and RET12. No source/whole-product/runtime credit for it.
+At that checkpoint compressor0044C3F0/795 was declaration-only. The subsequent
+compression checkpoint above supersedes that source status; its three stack
+arguments, allocated-output/null EAX and RET12 remain valid.
 
 The first637/native639,36/native37-field writer has309 full differences. Only
 its fixed-length checksum caller was visible, so LTCG deleted the native length

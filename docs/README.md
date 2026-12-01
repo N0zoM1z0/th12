@@ -31,6 +31,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Shared VC9 linked owners](LINKED_SHARED_CORE.md)
 - [Chain execution and callback control flow — R03 A1](CHAIN_EXECUTION.md)
 - [Shared archive and replay codecs](ARCHIVE_CODECS.md)
+- [Replay/score compressor source and codegen frontier](REPLAY_COMPRESSION.md)
 - [Pbg session opening and directory construction](PBG_DIRECTORY.md)
 - [Pbg sessions and disk opening](PBG_SUPPORT.md)
 

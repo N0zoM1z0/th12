@@ -34,6 +34,15 @@ accepted independently. Unimplemented declarations do not create extra owners.
 
 ## Native conventions and state
 
+Compression match search has two meaningful source arguments:
+`int __stdcall FindReplayCompressionMatch(int position, int *matchPosition)`.
+LTCG assigns position to EDX and leaves the output pointer on the stack (RET4);
+incoming ECX is not a third formal. Splice/replace use ordinary two-argument
+`__stdcall` source signatures but private ESI/EDX and EAX/EDX linked inputs.
+The complete compressor0044C3F0 is now maintained source with a nonexact
+793/native795-byte primary. See [compression notes](REPLAY_COMPRESSION.md).
+Existing helper acceptance and original TU/authorship remain separate.
+
 The random functions keep their real receiver in ESI. An ordinary
 `RandomStateView *` parameter and the two-input `random-context.cpp` call graph
 let VC9 select this convention naturally. The 16-bit recurrence computes
@@ -67,10 +76,11 @@ can be the immediately adjacent owner's start, as at the compression search/dele
 boundary; a boundary does not require CC padding. The predecessor helper's
 six-byte internal alignment gap is included in its complete 49-byte owner.
 
-The retained private reviews are `.analysis/borrow-linked/initial-review.txt`,
-`runtime-review.txt`, `chain-review.txt` and `bindings.json`. Real compiler/linker
-families live in `build/match-linked/`; canonical per-unit replay reports are
-`.analysis/borrow-linked/*.canonical.json`.
+Historical reviews and canonical reports under `.analysis/borrow-linked/`
+were pruned. Generated PE/MAP/PDB families and their receipts under
+`build/match-linked/` are disposable caches, not guaranteed live evidence.
+Cold-build a selected recipe before its next comparison; see
+[artifact retention](RE_ARTIFACTS.md).
 
 The borrowed encoder, screenshot worker and chain dispatch sources under
 `probes/` are non-runnable producer-context hypotheses. They preserve useful
@@ -96,11 +106,13 @@ The lookup compares names case-insensitively with `_stricmp`.
 Ordinary C++ parameters and the resource/read call graphs let VC9 assign the
 lookup receiver to EAX, lookup name to EBX, and the archive-reader filename to
 ECX. These recovered linked conventions remain distinct from the public source
-signatures. The byte-cipher, archive-decompressor and runtime-critical source
-files under `probes/` are producer hypotheses only; they are not extra accepted
-owners or proof of the final decompression/data graph.
+signatures. `src/ByteCipher.cpp`, `src/ArchiveDecompress.cpp` and
+`src/RuntimeCritical.cpp` now supply maintained physical owners; consult
+the ledgers for their exact status. Remaining `probes/` callers establish
+compile context only and receive no source mapping or exactness credit.
+Complete canonical data/native linkage and runtime closure remain open.
 
-The source graph and target layout were reviewed in
+The source graph and target layout were reviewed historically in the now-pruned
 `.analysis/borrow-linked/resource-review.txt`; target error/trace literals were
 checked against their C++ spelling along with the runtime aliases and IAT rows.
 The canonical comparison retains every declared resolved field and all owned

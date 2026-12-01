@@ -1,4 +1,5 @@
 #pragma once
+#include "ReplayCompression.hpp"
 #include <stddef.h>
 
 struct StoredScoreFileHeaderView
@@ -19,7 +20,3 @@ typedef char StoredScoreFileLayout[(
     offsetof(StoredScoreFileHeaderView, packedBytes) == 0x10 &&
     offsetof(StoredScoreFileHeaderView, decodedBytes) == 0x14 &&
     sizeof(StoredScoreChunkHeaderView) == 0x0c) ? 1 : -1];
-
-// Native compressor boundary: input, signed byte count and output-size cell;
-// EAX allocated output/null, RET12. The body is not supplied here.
-unsigned char *__stdcall CompressReplayData(const unsigned char *, int, int *);

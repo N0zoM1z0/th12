@@ -208,7 +208,9 @@ The stored decoded length is append offset+430h, equivalent to appended
 records plus448h metadata excluding the scratch header. Compressor0044C3F0/795
 takes input=scratch+18h, signed length and the header's packed-length cell,
 returns allocated output/null in EAX and uses RET12 on both observed exits.
-Only its ordinary declaration is supplied; the body remains open. Set total
+The complete body is now supplied by `ReplayCompression.cpp`, but remains
+793/native795 bytes with all27 fields and435 full differences. See
+[compression contracts and failed hypotheses](REPLAY_COMPRESSION.md). Set total
 file bytes at header+4 to packed length+18h, then invoke genuine gather cipher
 with ACh/35h/16 and packed-length limit. `ScoreRecordingFile.hpp` now shares
 the observed24-byte header and12-byte chunk prefix with the reader; the
@@ -248,4 +250,4 @@ scans find only the two expected entry calls and no interior destinations.
 Full-file DWORD-window scanning finds only an unaligned window in float424 at
 004A3E9C; its actual consumer is culling0040427E, not an interior code pointer.
 Boundary review and indeterminate origin remain separate from codegen and
-runtime closure. The compressor body and final native product remain open.
+runtime closure. Compressor exact codegen and the final native product remain open.
