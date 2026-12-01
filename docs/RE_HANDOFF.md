@@ -30,6 +30,51 @@ open.
 
 ## Latest checkpoint
 
+Complete first source for saving0043D2E0/639 in `ScoreRecordingWriter.cpp`,
+retaining the historical `SaveReplayRecording` name for score-record
+serialization. Its full cold primary is **637/native639,36/native37 fields,
+224 full differing/missing positions including two missing bytes**. First411
+bytes agree in the complete role-bound diagnostic; strict size/PDB rejects.
+No prefix or exact credit. `ScoreRecordingFile.hpp` shares the real24-byte file
+header and12-byte chunk prefix with the reader. Header+4 is declared total
+file bytes, published as packed length+18h; the reader does not validate it.
+
+The actual reader in this producer preserves both genuine checksum lengths.
+Without it, constant propagation deletes the writer's45F4h argument and the
+first candidate gives637/639,36 fields/full309. With it, serialization,
+four-accumulator metadata checksum, compression/cipher and open-failure cleanup
+all recover the complete native first411 bytes. Remaining I/O code caches the
+WriteFile IAT in ESI and puts payload length in EBX; native uses two direct IAT
+fields and ESI length. Explicit first-header/both write blocks retain637/full224;
+keep ordinary shared-file calls. Do not force registers, cache barriers or fields.
+
+The writer iterates seven signature-selected records, publishes indices and
+checksums, appends metadata, compresses and encrypts, then writes header/payload.
+It preserves ignored short-write returns and repeated close/unlock operations.
+Compressor0044C3F0/795 remains a three-stack-argument RET12 declaration; its
+actual body is the next meaningful dependency. Read [saving contracts](SCORE_RECORDING_WORKSPACE.md#saving-compression-boundary-and-file-writes).
+
+Actual writer support checksum79/no fields, gather284/all3, scatter284/all3,
+decompressor472/all4, open180/all17, write88/all8 and error-log207/all11 compare
+completely with zero differences. SharedFile.cpp `/Ob2` is support-only for
+this producer; historical shared-file profiles/recipes remain unchanged.
+Reader primary and writer-support copies retain388/405/all8/full286. Its
+actual supporting metadata215, constructor132, factory96 and resource466 also
+remain fully zero-difference. No title source/header changes were needed.
+
+Top-level invalid-header guard gives reader390/405/all8/full288; a shared
+failure label at the nonpositive-length guard retains388/full286. TH10's
+shared-label experience does not close these TH12 exits. Stage-before-score
+assignment retains record169/all5/full18 at the same differing positions.
+All three bounded checks are discarded. Related final cold builds ran serially
+on one CPU at low priority. Lightweight CI, generated progress and diff checks
+passed; masked duplicate scanning still finds only40A20E's ten-byte shape.
+Source/recipe checkpoint `f0e22d2` is committed and pushed. Build families,
+receipts and private experiments were removed after terminal jobs. No compiler,
+analyzer or test job remains live; operational tools/state are preserved.
+
+## Previous checkpoint (stored-score reader)
+
 Complete first source for stored-score file reader0043D140/405 in
 `ScoreRecordingReader.cpp`, rooted at its actual factory/constructor with real
 cipher, decompressor, checksum, resource and RNG bodies. The retained complete
@@ -434,7 +479,15 @@ is drafted source without a unit; it belongs to the record-update package below.
 
 ## Next work
 
-0. **Close stored-score reader and record initialization.** Reader388/native405
+0. **Close score serialization and its real compression dependency.** Saving
+   637/639 matches bytes0..410 in the full diagnostic but needs two direct WriteFile IAT
+   calls and native register choices; there is no partial exact credit. Keep
+   actual reader support so the checksum's length stays dynamic. Explicit I/O
+   blocks already retain637/full224. Compressor0044C3F0/795 has only a verified
+   declaration, with actual callers at43BF72 and43D408. Recover its real body
+   and genuine compression-tree inputs; never supply a stand-in ABI. Reader
+   changes and shared file-format changes must select both reader and saver.
+   **Reader and record initialization:** Reader388/native405
    has17 missing bytes and286 full differences, with all8 calls accounted for.
    Follow the native early/shared exits and argument scheduling; guard/do-while
    and reader-only EH removal are already discarded. The actual supporting
@@ -442,8 +495,8 @@ is drafted source without a unit; it belongs to the record-update package below.
    cleanup shapes. **Stored-record initialization:** The169-byte initializer has18
    differences from stage-versus-name induction. Preserve indexed entries and
    the three exact owners sharing its producer. The reader has complete source
-   in a separate producer; the writer0043D2E0/639 remains unsupplied. Metadata
-   geometry is complete; the seventh record's semantic role is not established.
+   in a separate producer and as saving support. Metadata geometry is complete;
+   the seventh record's semantic role is not established.
    Do not change real RNG/Resource bodies or their historical profiles to tune
    this caller. See [the workspace topic](SCORE_RECORDING_WORKSPACE.md).
 1. **Close the shared acquisition input.** The complete
@@ -607,8 +660,10 @@ scripts/repo-python scripts/compare-linked-function.py --unit draw-title-replay-
 scripts/repo-python scripts/build-match-unit.py --unit draw-title-score
 # Score remains644/native673 with all30 fields bound in the complete diagnostic.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-score
-# New reader producer includes the actual constructor and real providers.
-scripts/repo-python scripts/build-match-unit.py --unit read-score-workspace
+# Saving also includes the actual reader. Select both after reader/format changes.
+scripts/repo-python scripts/build-match-unit.py --unit read-score-workspace --unit save-score-workspace
+# Strict size comparison rejects637/native639; all37 native fields stay required.
+scripts/repo-python scripts/compare-linked-function.py --unit save-score-workspace
 # Strict size comparison rejects388/native405; compare the entire diagnostic extent.
 scripts/repo-python scripts/compare-linked-function.py --unit read-score-workspace
 # Workspace owners share one producer; select the affected family explicitly.
@@ -631,7 +686,7 @@ diagnostic logs) were deleted. Private decompiler dumps, logs, staged recipes an
 Python caches under `.analysis/` were also deleted. Missing caches are
 intentional: cold-build an explicit `--unit` before comparing. Accepted ledger
 entries remain verified results; no receipts were refreshed by hand.
-This includes the reader/record-index/workspace/name-entry experiments, complete
+This includes the save/read/record-index/workspace/name-entry experiments, complete
 successful and failed comparison families, their receipts, source backups,
 private scripts and raw native/CRT disassemblies. Earlier profile/same-TU
 families remain absent; findings are kept in the title topic/knowledge base.

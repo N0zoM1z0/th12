@@ -187,6 +187,9 @@ producer; both name handlers share another. Rebuilding the historical Random
 or Resource cohort is unnecessary when their source and recipes are unchanged.
 The reader has its own complete producer with the real constructor as support;
 the historical workspace recipes retain their declared-reader boundary.
+Saving includes the real reader as support; changes to the reader or shared
+file format require both explicit `read-score-workspace` and
+`save-score-workspace` selectors.
 
 ## Saving, compression boundary and file writes
 
