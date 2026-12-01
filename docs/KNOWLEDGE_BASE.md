@@ -52,6 +52,44 @@ The shared full view preserves replay-name932/all49 exact and score-name
 worsened score-name to709; the final drawing bodies remain unchanged.
 See [full workspace contracts and focused review](SCORE_RECORDING_WORKSPACE.md).
 
+## Complete stored-score saving source
+
+`ScoreRecordingWriter.cpp` now supplies native639-byte saving owner0043D2E0,
+keeping its historical `SaveReplayRecording` name. It serializes stored score
+records: unchecked2MiB scratch, copied24-byte header, seven signature-selected
+records with published slot+C and real checksums, unconditional448-byte metadata,
+compressed length/file length publication, gather cipher, shared-file writes
+and cleanup. The plain metadata byte loop naturally produces the native four
+accumulators and272 four-byte groups. `ScoreRecordingFile.hpp` shares the
+24-byte file header/12-byte chunk prefix with the reader. Header+4 is declared
+total file length, written as packed bytes+18h; the reader does not validate it.
+Compressor0044C3F0/795 remains declaration-only, with three stack arguments,
+allocated-output/null EAX and RET12. No source/whole-product/runtime credit for it.
+
+The first637/native639,36/native37-field writer has309 full differences. Only
+its fixed-length checksum caller was visible, so LTCG deleted the native length
+argument. Including the **actual reader** preserves both real checksum lengths
+and restores all first411 bytes in the complete role-bound diagnostic. The
+retained writer remains637/639/all36/full224 including two missing bytes. Native
+has two direct WriteFile IAT fields and ESI payload length; candidate caches the
+IAT in ESI and uses EBX for length. Strict PDB/size comparison rejects it; no
+prefix or exact credit. Explicit first-header or both write blocks do not
+change637/full224; retain ordinary shared-file calls. SharedFile.cpp support-only
+`/Ob2` supplies real inline writes; historical accepted recipes are unchanged.
+
+Shared-file short-write returns are ignored by the native saver. A header short
+write can therefore be followed by payload write and repeated close/unlock
+operations on the unchanged handle. Open failure logs through actual error-log
+source, frees packed output then scratch and returns-1. Preserve these behaviors.
+Actual checksum79, gather284, scatter284, decompressor472, open180, write88 and
+error-log207 compare completely with zero differences in the new writer graph.
+
+Reader-only top-level invalid-header guards give390/405/all8/full288. A common
+failure label at the initial nonpositive-length guard retains388/full286;
+TH10's common-label lesson does not close this TH12 reader. Stage-before-score
+assignment also retains record169/all5/full18 at the same positions. These
+bounded checks are discarded. See [saving contracts and frontier](SCORE_RECORDING_WORKSPACE.md#saving-compression-boundary-and-file-writes).
+
 ## Complete stored-score reader source
 
 `ScoreRecordingReader.cpp` now supplies the complete405-byte native operation.

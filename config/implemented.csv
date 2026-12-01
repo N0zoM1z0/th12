@@ -791,3 +791,4 @@ InitializeStoredScoreMetadata
 ConstructScoreRecordingWorkspace
 CreateScoreRecordingWorkspace
 ReadScoreRecordingWorkspace
+SaveReplayRecording

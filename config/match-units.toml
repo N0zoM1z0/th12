@@ -21816,7 +21816,7 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/ScoreRecordingReader.cpp"
-inputs = ["src/ScoreRecordingWorkspace.hpp", "src/ReplayPayloadChecksum.hpp", "src/ByteCipher.hpp", "src/Archive.hpp"]
+inputs = ["src/ScoreRecordingFile.hpp", "src/ScoreRecordingWorkspace.hpp", "src/ReplayPayloadChecksum.hpp", "src/ByteCipher.hpp", "src/Archive.hpp"]
 support_sources = ["src/ScoreRecordingWorkspace.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/Random.cpp", "probes/random-context.cpp", "src/ReplayPayloadChecksum.cpp"]
 support_profiles = { "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Archive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveDecompress.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/runtime-critical-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/resource-file-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/archive-read-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/GL"], "probes/random-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ScoreRecordingWorkspace.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayPayloadChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/ScoreRecordingReader"
@@ -21835,4 +21835,58 @@ linkages = [
   { offset = 248, type = "REL32", symbol = "?SumPayloadBytes@ReplayPayloadChecksumView@@QAEIH@Z", target = 0x0043CDB0 },
   { offset = 321, type = "REL32", symbol = "_free", target = 0x0046C941 },
   { offset = 338, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+]
+
+[units.save-score-workspace]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ScoreRecordingWriter.cpp"
+inputs = ["src/ScoreRecordingWorkspace.hpp", "src/ScoreRecordingFile.hpp"]
+support_sources = ["src/ScoreRecordingReader.cpp", "src/SharedFile.cpp", "probes/shared-file-worker-context.cpp", "probes/shared-file-context.cpp", "src/ErrorLog.cpp", "probes/error-log-context.cpp", "src/ReplayPayloadChecksum.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "probes/archive-read-context.cpp", "probes/byte-cipher-context.cpp"]
+support_profiles = { "src/SharedFile.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/GL"], "probes/shared-file-worker-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/shared-file-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ErrorLog.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/error-log-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayPayloadChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ArchiveDecompress.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Archive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ArchiveLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/archive-read-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/byte-cipher-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/ScoreRecordingWriter"
+entry = "?SaveReplayRecording@@YAHXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["SaveReplayRecording"]
+symbol = "?SaveReplayRecording@@YAHXZ"
+target_address = 0x0043D2E0
+size = 639
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 32, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 117, type = "REL32", symbol = "?SumPayloadBytes@ReplayPayloadChecksumView@@QAEIH@Z", target = 0x0043CDB0, addend = 0 },
+  { offset = 138, type = "REL32", symbol = "_memcpy", target = 0x0047A330, addend = 0 },
+  { offset = 297, type = "REL32", symbol = "?CompressReplayData@@YGPAEPBEHPAH@Z", target = 0x0044C3F0, addend = 0 },
+  { offset = 333, type = "REL32", symbol = "?GatherXorBlocks@@YGPAEPAEHEEHH@Z", target = 0x00463AF0, addend = 0 },
+  { offset = 338, type = "DIR32", symbol = "?g_StoredScoreFilename@@3QBDB", target = 0x004A14B0, addend = 0 },
+  { offset = 343, type = "REL32", symbol = "?OpenSharedFileForWrite@@YGHPBD@Z", target = 0x00463FB0, addend = 0 },
+  { offset = 352, type = "DIR32", symbol = "?g_StoredScoreWriteError@@3QBDB", target = 0x004A15A4, addend = 0 },
+  { offset = 357, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 362, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x00464300, addend = 0 },
+  { offset = 379, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 388, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 407, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x004AE590, addend = 0 },
+  { offset = 431, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x004980AC, addend = 0 },
+  { offset = 443, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x004AE590, addend = 0 },
+  { offset = 450, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4, addend = 0 },
+  { offset = 456, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 467, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2112 },
+  { offset = 473, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 479, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2354 },
+  { offset = 484, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x004AE590, addend = 0 },
+  { offset = 510, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x004980AC, addend = 0 },
+  { offset = 521, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x004AE590, addend = 0 },
+  { offset = 528, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4, addend = 0 },
+  { offset = 534, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 545, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2112 },
+  { offset = 551, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 557, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2354 },
+  { offset = 562, type = "DIR32", symbol = "?g_SharedFile@@3PAXA", target = 0x004AE590, addend = 0 },
+  { offset = 574, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4, addend = 0 },
+  { offset = 580, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 591, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2112 },
+  { offset = 597, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 603, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2354 },
+  { offset = 613, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 622, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
 ]

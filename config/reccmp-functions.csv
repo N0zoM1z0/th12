@@ -792,3 +792,4 @@ InitializeStoredScoreMetadata,0x0043CEB0,function
 ConstructScoreRecordingWorkspace,0x0043CF90,function
 CreateScoreRecordingWorkspace,0x0043D050,function
 ReadScoreRecordingWorkspace,0x0043D140,function
+SaveReplayRecording,0x0043D2E0,function

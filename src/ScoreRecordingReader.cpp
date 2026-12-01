@@ -1,31 +1,10 @@
 #include "ScoreRecordingWorkspace.hpp"
+#include "ScoreRecordingFile.hpp"
 #include "ReplayPayloadChecksum.hpp"
 #include "ByteCipher.hpp"
 #include "Archive.hpp"
 #include <stdlib.h>
 #include <string.h>
-
-namespace
-{
-struct StoredScoreFileHeaderView
-{
-    unsigned int signature, unknown004;
-    unsigned short version, unknown00a;
-    unsigned int unknown00c;
-    int packedBytes, decodedBytes;
-};
-struct StoredScoreChunkHeaderView
-{
-    unsigned short signature, version;
-    unsigned int checksum, bytes;
-};
-typedef char StoredScoreReaderLayout[(
-    sizeof(StoredScoreFileHeaderView) == 0x18 &&
-    offsetof(StoredScoreFileHeaderView, version) == 8 &&
-    offsetof(StoredScoreFileHeaderView, packedBytes) == 0x10 &&
-    offsetof(StoredScoreFileHeaderView, decodedBytes) == 0x14 &&
-    sizeof(StoredScoreChunkHeaderView) == 0x0c) ? 1 : -1];
-}
 
 int __stdcall ReadScoreRecordingWorkspace(ScoreRecordingWorkspaceView *self)
 {

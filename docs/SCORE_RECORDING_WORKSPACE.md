@@ -108,7 +108,7 @@ includes the eight-byte workspace prefix plus the record's10h prefix.
 
 Reader0043D140/405 takes a stack workspace pointer and returns zero with RET4
 on every reviewed path. The file header is24 bytes: DWORD signature+0,
-unknown DWORD+4, WORD version+8, unknown WORD+A, unknown DWORD+C, signed packed
+declared file byte count+4, WORD version+8, unknown WORD+A, unknown DWORD+C, signed packed
 length+10h and signed decoded length+14h. Missing or rejected headers are
 replaced by an unchecked24-byte allocation, cleared in full, with signature
 31324854h, version2 and unknown+C set100h. This fallback leaves any payload
@@ -119,7 +119,7 @@ key ACh, step35h, block size16 and limit equal to packed length. The reader
 allocates **four times** the decoded length, stores that pointer at root+4,
 and invokes the real archive decompressor with the original decoded length.
 Preserve this allocation factor and the native absence of allocation/result
-checks. No file-level checksum or packed-length bounds check is performed.
+checks. Declared total file length and packed-length bounds are not validated.
 
 Chunk parsing starts at the decoded payload. The common12-byte prefix is
 WORD signature, WORD version, DWORD checksum and DWORD chunk byte size.
@@ -130,7 +130,7 @@ there is no index range check. Metadata (`ST`) follows the same check order
 using448h, then copies the complete448-byte aggregate. The genuine checksum
 sums bytes8 through length-1; it does not sum the first eight header bytes.
 The writer0043D2E0 independently publishes each record's index at+C and
-includes all seven records. Its body remains unsupplied.
+visits all seven records. Its complete source is now described below.
 
 A recognized but rejected chunk is skipped using its declared size. Subtract
 that size from signed remaining bytes, return zero on a negative result, then
@@ -162,6 +162,15 @@ An additional switch-dispatch trial, in that unrolled-record support context,
 gave386/native405, eight fields and288 differences. It reverses the physical
 record/metadata arms and still merges the returns; it is also discarded. Final
 comparisons use the restored record and if/else reader sources together.
+Later bounded source checks retain these frontiers: a combined invalid-header
+guard and early fallback gives390/native405, eight fields/full288 including15
+missing bytes. A shared parser-failure label inside an initial nonpositive-length
+guard still produces388/full286. Unlike TH10's resource opener,
+that common label does not recover TH12's duplicated exits. Stage-before-score
+assignment in the record initializer likewise retains169/all5/full18 at the
+same differing positions.
+All three checks are discarded; the original drawing/workspace bodies and
+reader control flow are retained.
 In the actual reader context, supporting metadata215/all16, constructor132/all6,
 factory96/all5, resource loader466/all36, cipher284/all3, decompressor472/all4
 and checksum79/no fields also compare fully with zero differences. These are
@@ -178,3 +187,62 @@ producer; both name handlers share another. Rebuilding the historical Random
 or Resource cohort is unnecessary when their source and recipes are unchanged.
 The reader has its own complete producer with the real constructor as support;
 the historical workspace recipes retain their declared-reader boundary.
+
+## Saving, compression boundary and file writes
+
+`ScoreRecordingWriter.cpp` supplies639-byte native owner0043D2E0, reached by
+runtime-session destruction00422294 and gameplay destruction0042ED51. It
+assumes a valid global workspace, returns-1 for a null header, allocates an
+unchecked2MiB scratch block and copies the complete24-byte header into it.
+It visits seven records in order and serializes each with signature5243h,
+without a version check. Publish its zero-based slot at record+C, compute the
+genuine45F4h checksum excluding bytes0..7, store it at+4, copy the full record
+to the append offset and advance that offset. The final448-byte metadata is
+checksummed/copied unconditionally. The ordinary source byte loop naturally
+generates the native four independent accumulators and272 groups of four.
+
+The stored decoded length is append offset+430h, equivalent to appended
+records plus448h metadata excluding the scratch header. Compressor0044C3F0/795
+takes input=scratch+18h, signed length and the header's packed-length cell,
+returns allocated output/null in EAX and uses RET12 on both observed exits.
+Only its ordinary declaration is supplied; the body remains open. Set total
+file bytes at header+4 to packed length+18h, then invoke genuine gather cipher
+with ACh/35h/16 and packed-length limit. `ScoreRecordingFile.hpp` now shares
+the observed24-byte header and12-byte chunk prefix with the reader; the
+reader's total-length field was previously left unnamed.
+
+Open the external filename through actual `OpenSharedFileForWrite`. Failure
+uses the external error string with real `AppendErrorLog`, frees a nonnull
+packed block then scratch, and returns-1. Success writes24 header bytes then
+the packed payload, closes the shared handle, frees both temporary blocks and
+returns zero. The existing helpers do not invalidate the handle after short
+writes. Their return statuses are ignored here, so a header short write can
+be followed by payload write and repeated close/unlock attempts. Preserve
+those actual operations, conditional runtime flag reloads and depth decrements;
+no improved error policy or allocation checks are introduced.
+
+The writer recipe uses actual SharedFile/ErrorLog/codec/checksum bodies and
+their independent contexts. Only this producer's SharedFile.cpp support uses
+`/Ob2` to inline the two writes; historical shared-file recipes are unchanged.
+Including the actual reader supplies both checksum lengths and prevents LTCG
+from deleting the writer's45F4h argument. With a sole fixed-length caller the
+first candidate was637/native639,36/native37 fields and309 full differences,
+including two missing bytes. The real reader restores the native argument
+and the first411 bytes become fully equal in the complete role-bound
+diagnostic. The remaining candidate is still637/native639,36/native37 fields
+and224 full differing/missing positions: it caches the WriteFile IAT address
+in ESI for two register calls, while native has two direct IAT fields and uses
+ESI for payload length. This is not an accepted prefix or exact unit.
+Writing the first header block explicitly, or both blocks explicitly, produces
+the same637/full224 result in the real-reader context. Those source trials are
+discarded; retain the two ordinary `WriteSharedFile` calls. Adding declarations,
+volatile accesses or padding to prevent IAT caching would not establish an
+original source owner.
+
+The complete boundary review retains636 code bytes and three skipped alignment
+bytes, eleven INT3 bytes before the entry and one after it. Raw external E8/E9
+scans find only the two expected entry calls and no interior destinations.
+Full-file DWORD-window scanning finds only an unaligned window in float424 at
+004A3E9C; its actual consumer is culling0040427E, not an interior code pointer.
+Boundary review and indeterminate origin remain separate from codegen and
+runtime closure. The compressor body and final native product remain open.
