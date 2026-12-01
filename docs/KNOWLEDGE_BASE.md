@@ -592,8 +592,53 @@ source-order trial kept its body exact but left setup unchanged, so it was
 reverted and the canonical loader cold-verified. TH10's natural device-success
 helper and descriptor-first aggregate lead did not transfer to this VC9 owner;
 see the topic note for all complete trial results. Do not change bindings or add
-padding/register controls to hide those differences. Select only
-`setup-sound-manager` after its separate TU changes.
+padding/register controls to hide those differences. Setup and worker now
+supply one another's actual context: select `setup-sound-manager` and
+`sound-manager-thread` after either TU changes; include `start-sound-manager`
+when its source or callback declaration changes.
+
+Follow-up with the actual worker/startup graph: setup stays787/791/all28/full284.
+Making it a natural nonvirtual manager member also leaves the complete result
+unchanged, as does a separate inline owner-delete operation on device failure.
+Worker57/all7, startup66/all8, loader796/all39, finder71/all1, log211/all12 and
+primary-format272/all3 support stay zero-difference. Both variants were
+discarded; all source/probe/recipe bytes are restored to the verified worker
+checkpoint, and their artifact families are deleted rather than given new
+receipts. Do not repeat those interface/encapsulation forms without new evidence.
+
+## File-music construction path to reconstruct next
+
+The complete214-byte4537B0 owner is still unsupplied. Its actual caller is
+the untracked loader thread at42EAC1, reached only after the archive-presence
+test and when main-runtime byte+200 bit10h is clear. It receives the passed
+manager in EAX and plain RET. This is the file-stream controller construction
+path, distinct from the exact69-byte StartPreparedMusicFile that reopens an
+existing controller's decoder. The214-byte boundary is already reviewed;
+original origin/nominal interface remains indeterminate.
+
+It first copies the constant pathname at4A07E8 into passed manager+516C,
+including before disabled/device checks. Require both owner+10 and borrowed
+device+0, then call actual ClosePreparedMusic with the passed manager in ESI.
+Re-read the first soundtrack record pointer from+1984 after close. Cache that
+record, its unsigned WORD block alignment+2C and sample rate+24. The notification
+length uses native low32-bit product/doubling twice before unsigned shift4,
+equivalent to `((samples * blockAlign) & 0x3fffffffU) >> 2`, then subtracts
+its remainder modulo blockAlign. Do not add a zero-divisor or format guard.
+
+CreateEventA with four zero arguments and publish+5270. Create the actual
+MusicStreamingThread with main-runtime+58 as context and passed-manager+14 as
+thread-ID output, then publish its handle at+18. Pass owner+10, controller
+output+526C, the16-byte algorithm at49C11C, rounded notification bytes, current
+event and cached first track to the real4657A0/713-byte provider. Map nonnegative
+HRESULT to0 and negative to-1, retaining the event/thread and any partial
+publication on failure. There are no new handle checks or uniform cleanup.
+
+The existing `SoundDeviceOwnerView::CreateFileMusicStream` body in MusicStream.cpp
+has no713-byte inventory source mapping or exact unit yet. Review its complete
+native extent and actual private ABI before mapping/comparing it with this
+caller; source presence in a shared TU alone is not proof of that owner or
+behavior. Preserve the existing music decoder/controller/close owners and use
+selected producer graphs rather than replaying the historical music cohort.
 
 ## Exact sound-manager resource release
 

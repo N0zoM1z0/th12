@@ -110,6 +110,23 @@ Actual worker context leaves Setup787/791/all28/full284 unchanged. Keep callback
 execution/thread-exit status separate from these static results. The provisional
 inventory was extended for this real previously omitted owner; use generated
 progress for totals. Do not manufacture a DWORD result or unused argument.
+Natural manager-member Setup and inline failure-delete follow-ups both gave
+the identical complete787/791/all28/full284 frontier with the actual worker and
+all exact support preserved. Both were discarded; final source/probe/recipe
+bytes are exactly the cold-verified worker checkpoint. See setup trial notes;
+do not repeat them or rebuild unrelated caches.
+
+The next concrete sound path is file-music construction4537B0/214, called at
+42EAC1 from the still-untracked loader thread. It creates the event/stream
+thread and invokes4657A0/713, for which MusicStream.cpp already contains an
+unmapped CreateFileMusicStream member body. Review all713 native bytes and its
+actual private ABI before supplying the214-byte caller and source mapping.
+Path copy/disabled checks, passed-manager storage, notification-byte wrap/round
+and failure publication contracts are retained in
+[the file-music lead](KNOWLEDGE_BASE.md#file-music-construction-path-to-reconstruct-next).
+These are missing initialization owners, distinct from the exact
+69-byte existing-decoder file starter. Preserve the accepted support bodies and
+use selected units rather than replaying the historical music cohort.
 
 ## Current score/compression checkpoint
 

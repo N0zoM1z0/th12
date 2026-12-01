@@ -107,6 +107,18 @@ arguments preserved its complete796-byte exact body but changed none of the
 setup frontier's284 differences, so the canonical loader interface was
 restored and cold-verified. Do not repeat those trials without new evidence.
 
+The real57-byte worker/address-taking startup context also leaves the complete
+787/791/all28/full284 result unchanged. A natural nonvirtual manager-member
+form with one HWND input likewise gives that same complete result, while
+worker57/all7, startup66/all8 and the four parser/load/log/format support owners
+remain zero-difference. A separate ordinary inline deletion operation in the
+device-failure path also leaves787/791/all28/full284 unchanged; the release
+owner's successful inline-delete lifetime finding does not explain this setup
+gap. Both trials were discarded, restoring all maintained source, probe and
+recipe bytes exactly to the already cold-verified worker checkpoint. No new
+exact credit or nominal class-ownership claim follows. The variant artifact
+families are removed, not relabeled with restored-source receipts.
+
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit setup-sound-manager --unit sound-manager-thread
 scripts/repo-python scripts/compare-linked-function.py --unit setup-sound-manager
