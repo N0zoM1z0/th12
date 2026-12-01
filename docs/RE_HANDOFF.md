@@ -147,6 +147,19 @@ before vtable. Inspect an ordinary early stride snapshot in that constructor;
 select its `music-controller-constructor` unit plus both file producer units
 after shared MusicStream.cpp edits. Keep all48 bytes and corrected actual input
 roles; do not force a register or count equal sizes as acceptance.
+Constructor stride snapshot and a full natural member-initializer list both
+leave48/all2/full27 unchanged. Natural refill/reader member forms and unsigned
+parenthesized/byte-pointer clamp variants likewise leave the complete playback
+frontiers unchanged. They were discarded and all source/probe/recipe bytes
+restored exactly to the verified file-path checkpoint. See
+[register/caller exclusions](MUSIC_PLAYBACK.md#receiver-and-reader-register-follow-up).
+Native base119's three extra bytes are its EBX save/move/restore protocol for
+refill, versus candidate116's pushed stack receiver. Native reader192 uses
+ESI decoder/EAX count and two stack pointers/RET8; candidate160 additionally
+uses EDX destination/EBX output and RET. Recover that actual frame/protocol
+without fake ABI declarations or volatile spills; do not repeat the above
+forms. The new memory-stream construction path is the next missing real owner
+to review alongside its existing source and caller.
 
 ## Current score/compression checkpoint
 

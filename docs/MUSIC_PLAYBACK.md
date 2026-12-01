@@ -134,6 +134,50 @@ controller constructor independently establishes extension fields +60/+64/+68/
 store. Likewise, the first-buffer helper has no linked fields, so its thirteen
 differences cannot be explained by address rebinding or accepted as a slice.
 
+## Receiver and reader register follow-up
+
+The file-construction graph exposes an upstream dependency behind the smaller
+constructor gaps. An ordinary post-base stride snapshot is optimized away:
+controller48/all2/full27 is unchanged. A natural refill member likewise leaves
+the complete canonical results unchanged: refill569/570/all8/full536,
+base116/119/all3/full94, controller48/all2/full27, play132/133/all5/full18,
+update544/543/all6/full444 and reset220/223/all4/full174. These are diagnostics,
+not exact acceptance. The interface trial is discarded when it provides no
+code-generation improvement; do not force a receiver register.
+
+Native base119 saves EBX, moves its ESI receiver into EBX before refill and
+restores EBX. Candidate base116 instead pushes that receiver as a third stack
+argument. The complete three-byte size gap is this actual calling protocol,
+not missing allocation padding or a guessed shorter constructor boundary.
+
+The native192-byte reader takes ESI decoder and EAX requested bytes, with
+destination/read-output pointers on the stack and RET8. The canonical160-byte
+candidate instead takes those pointers in EDX/EBX and uses RET. Its output
+pointer occupies the register the native refill uses for its persistent
+receiver. Native reader needs EBX/EBP scratch values in its memory-range check,
+then reloads the output pointer after memcpy. The candidate reuses its computed
+end address and holds that output in EBX. Recover the reader's complete code
+and actual protocol before changing caller bindings or accepting equal sizes.
+
+The reader's natural member form also leaves all these complete results
+unchanged, including reader160/192/all2/full185. Separate trials of TH10's
+parenthesized `size - (cursor - start)` unsigned clamp and ordinary byte-pointer
+range/difference expressions canonicalize to that same complete result.
+Replacing all five derived field assignments with a normal member initializer
+list likewise leaves controller48/all2/full27 unchanged. These interface,
+expression and initialization variants were discarded; source/probe/recipe
+bytes are restored exactly to the verified file-path checkpoint. Accepted
+thread177/file-init214/file-create713 owners were preserved in the interface
+trial graphs. No new exact credit follows from these exclusions.
+
+The concrete open issue is the reader's two extra register parameters and its
+frame/register allocation, with the resulting refill receiver and caller
+protocols. Do not repeat the discarded forms, infer a new compiler profile from
+matching sizes, or force the desired registers. Keep unsigned32-bit wrap,
+both native callers and complete source/producer comparisons separate from
+original nominal source/type hypotheses. Fake formals, volatile spills and
+hand-written stack/register controls remain disallowed.
+
 ## Comparison scope
 
 Every exact owner passes cold complete primary-source public PDB ownership,

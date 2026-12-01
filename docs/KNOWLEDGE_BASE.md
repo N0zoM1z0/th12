@@ -658,6 +658,24 @@ it. Select `music-controller-constructor` plus the two actual file producer
 units after that shared-source change. Base119 and refill570 remain separate
 closure obligations, not accepted because their file parent now matches.
 
+The constructor's post-base stride snapshot is optimized away, as is replacing
+its assignments with a full member-initializer list:48/all2/full27 stays.
+Refill and reader natural member forms also leave the canonical playback
+results unchanged. Parenthesized unsigned and ordinary byte-pointer clamp
+forms retain reader160/192/all2/full185 and the same caller frontiers. All
+variants were discarded; maintained source/probe/recipe bytes return exactly
+to the verified file-path checkpoint. See [full exclusions and register
+evidence](MUSIC_PLAYBACK.md#receiver-and-reader-register-follow-up).
+
+The base constructor's116/native119 gap is specifically EBX save/move/restore
+for the native refill receiver versus a pushed stack receiver. Reader's
+native ESI decoder/EAX count plus two stack pointers/RET8 instead of candidate
+EDX destination/EBX output/RET exposes an upstream protocol difference: the
+candidate output pointer occupies the native refill receiver register. Do not
+assume a clamp rewrite or class spelling fixes it, or hide it with fake formals,
+padding or volatile spills. Native bounds, actual parameter uses, frame layout
+and per-TU optimization context remain the next evidence to recover.
+
 ## Exact sound-manager resource release
 
 [ReleaseSoundManager](SOUND_MANAGER_RELEASE.md)00453500 now cold-compares its
