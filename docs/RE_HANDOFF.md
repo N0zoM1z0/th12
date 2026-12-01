@@ -30,6 +30,45 @@ open.
 
 ## Latest checkpoint
 
+Two new complete cold exact owners:
+
+- Stored-flag initialization 0043F1E0: normal COFF, all 99 bytes and its sole
+  relocation. Six records contain four groups of six eight-byte flag cells;
+  the separate 16-byte initialization spans workspace+1E9CA..1E9D9.
+- Ending singleton release 004110E0: complete 27-byte primary PE/MAP/PDB owner,
+  all three linked fields. Its real 405-byte destructor is present in the same
+  context; a separate complete owner/field review confirms all 36 fields and
+  every byte with zero differences. The older destructor recipe is unchanged.
+
+Three new complete source frontiers:
+
+- Host life/bomb icon updates 0041CE60/0041CF40: **210/210 and 213/213 bytes,
+  exhaustive zero linked fields, 21/24 differences**, confined to fragment-slot
+  address/event scheduling. Filled and empty loops match. The genuine
+  `SpendSessionBomb` caller is included; its older accepted recipe is unchanged.
+- Quantized reference input 0043ADD0: **110/110 bytes, two uniquely bound fields,
+  52 full diagnostic differences**. Native coefficient field +30 versus
+  candidate +24 fails the strict field-layout gate. Natural stdcall source
+  acquires the native private ECX input through LTCG.
+
+The new inline `SceneAnimationVmView::Notify` calls the callback before storing
+the event, with no interpreter execution or layout change. Its separate private
+25-byte owner 0040D6E0 still needs the actual record-update caller context.
+Only selected affected comparisons ran; historical header cohorts were not
+replayed. Lightweight CI and diff checks passed. Read
+[stored flags and release](KNOWLEDGE_BASE.md#stored-flags-and-ending-singleton-release)
+and [counter/setter contracts](KNOWLEDGE_BASE.md#host-counters-and-quantized-reference-input).
+
+The rectangle contacts still have four differences after a declaration-order
+check; `/fp:strict` produces 308 bytes and is rejected. Setter inline helpers,
+aggregate copies and strict floating mode do not close its scheduling gap;
+`/O1` gives 108 bytes with the wrong input register. The retained profiles are
+restored to `/O2`. Counter event temporaries and free/member Notify variants do
+not close the fragment block; modifying the fragment formal parameter gives
+209 bytes and was discarded. Do not repeat these variants or mask their gaps.
+
+## Previous checkpoint (rectangle contacts and memory seek)
+
 Four new complete source owners, all still explicitly nonexact:
 
 - Line/infinite/curve rectangle contacts 0042AA60/0042C080/0042E5B0:
@@ -117,6 +156,10 @@ is drafted source without a unit; it belongs to the record-update package below.
    product promotion, free/member rotation helpers and coefficient-object
    forms are already recorded; do not repeat them or mask the four bytes.
    Seek's complete source still needs its native save/shared-exit layout.
+   The life/bomb counters need only their fragment-block schedule. The new
+   quantized input setter and the earlier 00412570 quantizer share an unresolved
+   integer/FPU/refresh-store schedule; recover real callers rather than forcing
+   spills, volatile access or a register ABI.
 2. **Close the shared sound ABI and body.** `QueueMenuSound` 00453D90 takes native EDX,
    current ECX. It is the only remaining difference in both 279-byte laser
    deceleration slots and the record bounce driver. The provider itself is
@@ -137,7 +180,8 @@ is drafted source without a unit; it belongs to the record-update package below.
 4. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
    0040B670-0040C480. Each handler takes the record in a different register
    (EDX/EAX/EDI), so they can only match inside the real caller. It also needs
-   409350, 40D6E0 (out-of-line VM `Notify` copy), 409900 (exact), the rectangle
+   409350, 40D6E0 (out-of-line VM `Notify` copy; inline operation now in
+   `SceneAnimationVm.hpp`), 409900 (exact), the rectangle
    contact classifier 437810 and an inlined `CreateSceneAnimationVmId` path.
    Fixing `QueueMenuSound` (native EDX; signed `jl` loop bound from LFTR) also
    closes the bounce driver.
@@ -182,7 +226,10 @@ Optional private helpers (ignored, not maintained tools) are kept in
 | `setsource.py`, `setlinks.py`, `setrelocs.py`, `accept.py` | Ledger and recipe editing; run `accept.py` only after a zero-difference compare |
 | `batch.sh UNIT...` | Build and compare, logging to `build/diag-*` |
 
-They are conveniences, not acceptance authority.
+They are conveniences, not acceptance authority. Linkage-edit helpers infer
+targets at offsets and are unsafe when instruction layouts differ. Review native
+and candidate instructions before saving fields; equal sizes do not establish
+matching field offsets.
 
 ## Important retained contracts
 
@@ -228,14 +275,15 @@ scripts/repo-python scripts/verify-toolchain.py --check
 scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 # Recreate only the selected owner(s) before comparing:
-scripts/repo-python scripts/replay-exact-units.py --unit initialize-gameplay-scene
-# Updated signature, only when this source changes again:
-scripts/repo-python scripts/replay-exact-units.py --unit laser-base-slot24
+scripts/repo-python scripts/replay-exact-units.py --unit initialize-replay-stored-flags
+scripts/repo-python scripts/replay-exact-units.py --unit release-ending-scene
 # New frontiers: strict comparisons are expected to reject their known gaps.
-scripts/repo-python scripts/build-match-unit.py --unit laser-line-rectangle-contact
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-rectangle-contact
-scripts/repo-python scripts/build-match-unit.py --unit pbg-memory-file-seek
-scripts/repo-python scripts/compare-linked-function.py --unit pbg-memory-file-seek
+scripts/repo-python scripts/build-match-unit.py --unit update-session-host-lives
+# The bomb unit shares this producer; compare both without rebuilding twice.
+scripts/repo-python scripts/compare-linked-function.py --unit update-session-host-lives
+scripts/repo-python scripts/compare-linked-function.py --unit update-session-host-bombs
+scripts/repo-python scripts/build-match-unit.py --unit set-quantized-secondary-reference-position
+scripts/repo-python scripts/compare-linked-function.py --unit set-quantized-secondary-reference-position
 ```
 
 ## Storage at transfer
