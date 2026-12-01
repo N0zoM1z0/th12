@@ -250,10 +250,12 @@ fixture results from actual game observations, and keep original/candidate
 settings and score state isolated. Retain the native baseline and scenario
 commands before beginning R11 portability work.
 
-## Current execution queue
+## Open execution queue
 
-The active package is **R04 C**: actor construction, state/motion/position and
-lifetime with genuine incoming contexts. Reuse [installed SCPT execution](SCRIPT_EXECUTION.md),
+The roadmap package **R04 C** remains open: actor construction, state/motion/
+position and lifetime with genuine incoming contexts. Read [the handoff](RE_HANDOFF.md)
+for the latest verified checkpoint and next selected source owner; this backlog
+is not a separately active reconstruction goal. Reuse [installed SCPT execution](SCRIPT_EXECUTION.md),
 [construction](ACTOR_CONSTRUCTION.md), [motion](ACTOR_MOTION.md),
 [position](ACTOR_POSITION.md), [lifetime](ACTOR_LIFETIME.md) and the
 [actor execution entry register](ACTOR_EXECUTION.md).

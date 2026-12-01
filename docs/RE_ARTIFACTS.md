@@ -48,6 +48,22 @@ Those paths are not promises that raw output files still exist. Preserve useful
 knowledge in maintained prose and source recipes rather than recreating raw
 archives. Do not rebuild the whole historical cohort merely to refill caches.
 
+## 2026-12-02 transfer
+
+The current transfer retains source/recipe checkpoints for the exact immediate
+ASCII formatter and its five selected native contexts. Their complete generated
+families, the real-CRT source-test family and private ASCII analysis reports are
+disposable after terminal verification. The current states and next source owner
+are at the top of [the handoff](RE_HANDOFF.md); older subsystem checkpoints moved
+to [a reference document](RE_CHECKPOINTS.md). Historical raw paths are not a
+request to rebuild old cohorts.
+
+The obsolete ascii-text-overlay-context.cpp root was unreferenced by recipes,
+product/test drivers and documentation commands and was removed. Current text
+recipes use ascii-text-request-context.cpp. Git object packing is local storage
+maintenance; it must preserve refs/reflogs and does not authorize history
+rewriting, pruning private inputs or changing either Wine prefix.
+
 ## Recreate only what is needed
 
 ```bash

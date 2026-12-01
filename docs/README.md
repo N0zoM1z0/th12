@@ -13,6 +13,7 @@ runtime validation, and diagnostic anchor executables are never run.
 ## Start and evidence
 
 - [TH12 current reconstruction handoff](RE_HANDOFF.md)
+- [Retained subsystem checkpoint reference](RE_CHECKPOINTS.md)
 - [Reconstruction roadmap and batch order](RE_ROADMAP.md)
 - [TH12 reconstruction progress](PROGRESS.md)
 - [Origin and boundary inventory review](ORIGIN_BOUNDARY_REVIEW.md)
@@ -79,6 +80,10 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Actor state callbacks, exact tracking and remaining frontiers](ACTOR_INSTRUCTION_HOOKS.md)
 - [Actor instruction direct-callee register](ACTOR_INSTRUCTION_CALLEES.md)
 - [ASCII text queue and formatter](ASCII_TEXT_QUEUE.md)
+- [ASCII draw callbacks and overlay](ASCII_DRAW_CALLBACKS.md)
+- [ASCII text pass and request extent](ASCII_TEXT_DRAWING.md)
+- [ASCII glyph requests and exact sprite binding](ASCII_TEXT_REQUEST.md)
+- [Exact immediate ASCII formatter](ASCII_IMMEDIATE_TEXT.md)
 - [Rotated actor contact](ROTATED_CONTACT.md)
 - [Recursive session actor-record emission](SESSION_ACTOR_EMISSION.md)
 - [Actor instruction UI and cleanup dependencies](ACTOR_INSTRUCTION_UI.md)
