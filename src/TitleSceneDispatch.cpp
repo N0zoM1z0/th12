@@ -4,8 +4,8 @@ int __stdcall UpdateTitleScene(TitleSceneView *);
 int __stdcall DrawTitleState8(TitleSceneView *);
 int __stdcall DrawTitleState10(TitleSceneView *);
 int __stdcall DrawTitleState11(TitleSceneView *);
-void __stdcall DrawTitleState14(TitleSceneView *);
-void __stdcall DrawTitleState15(TitleSceneView *);
+int __stdcall DrawTitleState14(TitleSceneView *);
+int __stdcall DrawTitleState15(TitleSceneView *);
 
 namespace
 {

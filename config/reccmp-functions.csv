@@ -785,3 +785,5 @@ TitleSceneDrawCallback,0x0043FCA0,function
 DrawTitleState8,0x004463C0,function
 DrawTitleState11,0x00446C20,function
 DrawTitleState10,0x00447E10,function
+DrawTitleState14,0x00448690,function
+DrawTitleState15,0x00448FB0,function

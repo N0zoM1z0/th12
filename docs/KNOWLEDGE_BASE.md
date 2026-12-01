@@ -124,6 +124,33 @@ failed strict bindings. These bounded hypotheses are discarded. The masked
 duplicate scan still finds only40A20E's10-byte chain-thunk shape; its actual
 265-byte provider40A020 is unsupplied and the mask grants no exact credit.
 
+## Exact replay-save/name drawing and final owner snapshots
+
+00448FB0 now cold-compares the entire932-byte primary PE/MAP/PDB owner with
+all49 fields and zero differences. Its native stack/RET4 boundary, existing
+925-code/seven-align ownership and indeterminate origin are retained; focused
+raw exterior E8/E9 and whole-file interior DWORD scans are empty. The title
+drawing switch now has source for all five handlers. Source/codegen data,
+canonical tables and original-game runtime remain separate gates.
+
+The real source needs separate header/editor position objects even though
+C2 later shares their stack slot. Reload ASCII at each loop head. After the
+keyboard, capture one ASCII owner and use it for the white reset and common
+style0/white stores. Re-fetching the global between those writes retains
+930/932/all49 fields and290 full differences. Capturing it once also fixes
+register allocation in the other phase, recovering every byte without an ABI
+annotation, padding or compiler-profile change. A row-loop/explicit-slot
+variant alone retains930; do not repeat it as a register fix.
+
+Source `TitleNameEntryDrawing.cpp` also supplies full score-name00448690:
+848/native847, all40 fields and628 differing/extra positions including one
+extra byte. Its stack input and10h locals match; score-record addressing and
+row-offset advancement/register choices remain open. No exact credit follows.
+It deliberately leaves style1 set, including the committed gradient's final
+color; replay-name phase3 does not set style1 and finally clears it before
+white. Preserve those native side effects. See
+[name-entry contracts](TITLE_SCENE_LIFETIME.md#name-entry-and-replay-save-drawing).
+
 ## Stored flags and ending singleton release
 
 `InitializeReplayStoredFlags` (0043F1E0) is cold normal-COFF exact across all

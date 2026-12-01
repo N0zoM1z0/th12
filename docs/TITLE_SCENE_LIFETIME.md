@@ -21,6 +21,8 @@ declarations and production TU organization remain open.
 | Stage-list drawing `004463C0..0044655A` | 411 | 19 | Six diagnostic byte differences |
 | Replay-selection drawing `00446C20..004470BB` | 1180 | 51 | 1212-byte complete candidate |
 | Score-list drawing `00447E10..004480B0` | 673 | 30 | 644-byte complete candidate |
+| Score-name drawing `00448690..004489DE` | 847 | 40 | 848-byte complete candidate |
+| Replay-save/name drawing `00448FB0..00449353` | 932 | 49 | Exact |
 
 The accepted linked owners were verified across complete cold primary
 PE/MAP/PDB contributions, source/tool/producer receipts and exhaustive linked
@@ -337,6 +339,94 @@ fixed local targets reject it despite equal size. Complete replay is now
 extra bytes. The native frame is recovered; header constant-remainder/register
 scheduling and full layout remain open. Source presence, frame recovery and
 equal sizes grant no exact or runtime credit.
+
+## Name entry and replay-save drawing
+
+`TitleNameEntryDrawing.cpp` supplies the remaining two drawing handlers:
+state14 at00448690/847 and state15 at00448FB0/932. Their native title receivers
+are stack parameters with RET4 and integer result1. Local review decodes the
+complete234/256-instruction extents, including internal alignment/skipped code,
+and all40/49 linked fields. Each has four preceding INT3 bytes, followed by
+one/twelve INT3 bytes respectively. Their only raw direct callers are the
+dispatcher's43FC3C/43FC4C calls; no raw address literals were found. Existing
+reviewed boundaries and indeterminate origins remain. Original nominal types,
+authorship and production TU partition are still open.
+
+State14 acts only in physical phase2. Capture difficulty once from the shared
+settings+68, then draw ten score rows from(48,160,0), advancing Y by double18.
+Reload character/shot and workspace for each row, and again after localtime,
+while keeping that difficulty and row. The score fields/date formatting are
+those of the existing1Ch entry view. When scene+5988 is nonzero, use the
+255..111 red/green shade gradient. Otherwise the selected row is white and
+other rows are404040 grey; draw the editable name at X84 and Y160+18*selection,
+then its yellow cursor and the keyboard.
+
+The editable string starts at title+5978; cursor+5984 and the committed flag
++5988 follow. The projected12-byte span to the cursor does not establish the
+original logical string capacity or termination policy. Cursor X is84+9*index,
+subtracting9 again for index8. No new bounds or termination writes are added.
+State14 deliberately leaves ASCII style1 set. A committed row list also keeps
+its last row's gradient color; the editable-name path restores white after the
+keyboard. Other phases return1 without changing style/color.
+
+State15 phase2 lists the first25 replay slots from(58,80,0), advancing Y by
+double15. Capture each payload across the64-bit localtime call, use its name,
+year modulo100, character/difficulty/stage and promoted metric, or the distinct
+empty-slot format. The slot iterator advances after formatting, independently
+of the row number incremented before the variadic call. These are not the
+paged/user-replay reads of state11.
+
+In phase3, capture the selected slot number, animate the header from its list
+Y=80+15*index toward240 over the first ten ticks, and format the current global
+replay's payload. The name argument is the fixed external pending-name string,
+and the stage label is the fixed element8; neither comes from the editable
+name or metadata stage. Once the timer reaches10, draw the name at(112,240,0),
+its cursor at112+9*index (again subtract9 at index8), then the keyboard. Header
+and editor positions have separate source lifetimes. Phase3 does not set
+style1 before drawing. Both drawing phases finally clear style before restoring
+white; other phases return1 without those writes.
+
+Both keyboards contain91 cells in13 columns, starting at(212,360,0), with X
+steps of double18 and Y steps of double16 at row wraps. Cells0..87 sign-extend
+bytes from the external character table;88/89/90 use codes81h/7Fh/80h. The
+selection at title+5990 controls yellow versus808080 grey. Reload the ASCII
+owner at each iteration, and use its latest value for the final white reset.
+Character tables, formats and literal strings remain external bindings.
+
+Replay-save/name drawing is now cold complete primary PE/MAP/PDB exact across
+all932 bytes and49 exhaustive linked fields. Full raw text E8/E9 and whole-file
+DWORD-window scans find no exterior interior reference. The reviewed boundary
+accounts for925 reachable code bytes and seven internal alignment bytes;
+no part is masked or omitted. This acceptance grants codegen credit only.
+Separate complete support-owner reviews in this same cold image also confirm
+the actual formatter80/all4 fields and queue207/zero fields with zero byte
+differences; their accepted primary recipes are unchanged.
+
+Three real source lifetimes close it: reload ASCII at the loop head, keep
+header/editor position objects separate, and capture the final ASCII owner
+once after the keyboard's last call. That same owner receives the initial
+white reset and the common style0/white reset. Reloading the global between
+those writes gives930/932/all49 fields with290 full differing/missing positions,
+including two missing bytes. It also changes unrelated list-phase register
+allocation. The single captured owner recovers the native EAX/EDX choices and
+every byte without annotations, padding, dummy calls or profile changes.
+
+The initial source was826/847 with38 fields and737 full differing/missing
+positions for score-name, and917/932 with47 fields and666 full differences for
+replay-name. Moving the ASCII reads to their native loop-head positions
+recovers all40/49 fields; separate editor/header objects and independent
+slot traversal then isolate the final snapshot gap. A loop-latch row increment
+and explicit slot iterator produce the same930-byte intermediate. The retained
+source uses the ordinary row loop. No such intermediate earned exact credit.
+
+Score-name remains848/native847, all40 fields bound by actual role and628 full
+differing/extra positions including one extra byte. Its native stack/RET4 and
+10h frame are recovered, but score-record address materialization, advancement
+of the derived row offset before formatter calls, and register allocation
+differ. Strict size comparison rejects it. Its complete source supplies the
+last missing drawing dependency, while dispatcher140/all14/full60, score644/673,
+replay1212/1180 and stage411/six retain their prior nonexact frontiers. All five
+title drawing handlers now have source; only replay-name gains new exact credit.
 
 ## Destruction and publication timing
 
