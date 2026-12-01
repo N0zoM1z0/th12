@@ -778,3 +778,8 @@ LaserLineInf::Slot0c,0x00429AF0,function
 LaserInfiniteInf::Slot0c,0x0042B100,function
 CreateTitleScene,0x0043F6B0,function
 TitleSceneLoadThread,0x0043F320,function
+InitializeTitleScene,0x0043F3D0,function
+TitleSceneUpdateCallback,0x0043FC90,function
+DrawTitleScene,0x0043FC00,function
+TitleSceneDrawCallback,0x0043FCA0,function
+DrawTitleState8,0x004463C0,function

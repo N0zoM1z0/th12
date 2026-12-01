@@ -14,10 +14,16 @@ declarations and production TU organization remain open.
 | Global release `0043F720..0043F73B` | 28 | 3 | Exact |
 | Creation / worker start `0043F6B0..0043F719` | 106 | 7 | Exact |
 | Loader thread `0043F320..0043F3C4` | 165 | 12 | Exact |
+| Initialization `0043F3D0..0043F4E2` | 275 | 15 | Two byte differences |
+| Drawing dispatch `0043FC00..0043FC8B` | 140 | 14 | 116-byte complete candidate |
+| Update chain thunk `0043FC90..0043FC96` | 7 | 1 | Exact, normal COFF |
+| Draw chain thunk `0043FCA0..0043FCA6` | 7 | 1 | Exact, linked PE |
+| Stage-list drawing `004463C0..0044655A` | 411 | 19 | Six diagnostic byte differences |
 
-The accepted owners have complete cold primary PE/MAP/PDB contributions,
-current source/tool/producer receipts, exhaustive linked fields and zero
-replay differences. The destructor's complete canonical replay finds only
+The accepted linked owners were verified across complete cold primary
+PE/MAP/PDB contributions, source/tool/producer receipts and exhaustive linked
+fields with zero replay differences. The update thunk separately passes full
+normal-COFF relocation comparison. The destructor's complete replay finds only
 register operand bytes 358 and 363 different: candidate loads/pushes the exit
 ID through EAX, while native uses EDX. Its complete 440-byte extent and all 36
 fields agree; it receives no exact credit and no register-forcing ABI or local
@@ -111,9 +117,96 @@ The loader's producer includes its real creation caller and the full existing
 title/document context. Separate read-only complete MAP/PDB/field reviews also
 confirm creation106/all7 and the actual constructor201/all4 with zero byte
 differences in this combined context; their accepted primary recipes remain
-unchanged. `InitializeTitleScene` at0043F3D0/275 remains a fixed unsupplied callee
-and is the next source owner to close. These static results do not prove a
+unchanged. `InitializeTitleScene` at0043F3D0/275 now has the complete source
+described below. These static results do not prove a
 runnable title system or original-game thread behavior.
+
+## Initialization and callback dispatch
+
+`TitleSceneInitialization.cpp` supplies the complete two-chain/two-document
+initializer. It captures the title global, constructs update/draw elements,
+sets callback/context/flags, registers priorities6/56 and publishes each chain
+after registration returns. Then acquire document24 followed by document25,
+storing the results at +14/+18. Either null result calls ordinary `AppendLog`,
+not `AppendErrorLog`, and returns -1. No rollback or error-flag write is added.
+Success sets the first selection's wrap flag and clears the shared +4CE55C word.
+The filename/error strings remain bound external data, not supplied definitions.
+
+The complete cold primary owner is 275/275 with all 15 fields and only two
+differences at +184/+235: native acquisition slot in ECX versus candidate EAX.
+The actual registration, acquisition and log bodies are co-visible. This is
+the existing acquisition-provider ABI gap, not a missing initializer path.
+A private filename-first interface check gives 273 bytes, all15 fields and
+91 full differing/missing positions, including two missing bytes, while
+retaining EAX slot input. An ordinary cdecl hypothesis retains 275/two. Both
+are discarded; the maintained document interface is unchanged.
+
+Three additional missing inventory owners are now explicitly reviewed:
+drawing dispatch140 consists of 107 reachable code bytes/45 instructions,
+one alignment NOP and eight local DWORD destinations; its two chain thunks
+are seven bytes each, with three/two instructions. Adjacent boundaries and
+all absolute interior references were reviewed. The initializer's address
+fields at43F419/43F46E bind the actual chain callbacks. Origin remains
+indeterminate; these physical owners do not establish nominal original types
+or authorship.
+
+The update thunk pushes ECX to the updater's genuine stack/RET4 boundary and
+is full normal-COFF exact. The draw thunk is full linked-PE exact only after
+including the real initializer's callback-address stores: a direct-call-only
+probe allows LTCG to re-ABI it to an EAX-input five-byte jump. Real address
+escape retains ECX and the native MOV EAX,ECX/tail-jump sequence. No private
+register declaration is substituted. The 1184-byte updater remains unsupplied.
+
+`TitleSceneDispatch.cpp` also supplies the complete drawing switch: states
+8/10/11/14/15 invoke their handlers, and every path returns1. The retained
+candidate is116/native140, with all14 decoded fields bound in the complete
+diagnostic and 123 differing/missing positions including 24 missing bytes.
+Candidate-local destinations are rebased while preserving their own relative
+offsets; they are never remapped to the native layout. The native saved EDI
+receiver and aligned frame are absent. State11's1180-byte private-EDI provider
+is still declaration-only; recovering its real context is the next dependency
+to investigate, rather than inserting an unused aligned local or fake ABI.
+
+## Stage-list drawing and settings ownership
+
+`TitleStageSelectionDrawing.cpp` supplies the complete state8 handler. Phases
+2/3 set the ASCII style word +18F94 to1. Once the title timer reaches10, or
+immediately in phase3, queue six stage rows at (296,216,0), advancing Y by18
+using the native double addition. Selection colors are grey for an unselected
+row, light grey for an unavailable selected row, and yellow for an available
+selection; phase3 blinks that last row to black when signed `frame % 4 >= 2`.
+The handler restores white and style0 even when the phase2 drawing delay has
+not expired. Other phases return1 without these writes. Reload the ASCII
+global after each formatter call; the final reset uses that latest owner.
+The existing `selectedIndex` source member at+18F80 is the ARGB value copied
+by the actual text queue, despite its historical field name.
+
+The stored-data projection has six 45F4h records, selected by character/shot,
+and four groups of six eight-byte stage cells at record+5AC. A cell's value
+is at+0 and availability byte at+5. Thus the availability addresses coincide
+with the already exact flag initializer's shifted +5B0/+1 projection; this
+does not establish a canonical complete stored-data allocation. Unavailable
+and available rows use separately bound formats and the native stage-name
+pointer table. No table/string definitions are supplied by this code.
+
+The title reader uses fields of the existing session-settings storage rooted
+at004B0C40: primary selection+50, secondary+54 and difficulty+68. Replacing
+independent scalar aliases with that field view restores the native settings
+reloads after the color store, eliminates the extra receiver spill and recovers
+the full411-byte size. A switch over phases2/3 recovers the native unsigned
+range guard; direct field access for the formatted value avoids folding5A4
+into the cell pointer. These are ordinary data/control-flow owners, not added
+barriers or register declarations.
+
+The retained cold complete primary PE/MAP/PDB owner is411/411 with all19 fields
+bound by actual member/symbol role in a full diagnostic. Six bytes remain at
++127/+133/+139/+246/+252/+258: twice, the candidate loads primary then secondary
+instead of native secondary then primary, with the corresponding LEA operands
+reversed. The strict field-binding gate rejects four member-read positions;
+there is no exact credit. Commuting the sum, a two-dimensional shot-pair view
+and explicit selection snapshots retain these six differences. The first
+scalar-alias/branch-chain source was406 bytes. The producer includes the real
+dispatcher/initializer and the actual independent ASCII formatter/queue graph.
 
 ## Destruction and publication timing
 

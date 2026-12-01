@@ -32,8 +32,34 @@ thread entry, cancellable loading wait, captured document slot with a late
 delete reload, and title-chain/loading publication. Creation106 and the actual
 constructor201 also fully compare with all seven/four fields in the loader's
 combined context. See [creation and loader contracts](TITLE_SCENE_LIFETIME.md#creation-and-loader-entry).
-The fixed 275-byte initializer at0043F3D0 remains unsourced; runtime closure and
-other inventory gaps remain open.
+The 275-byte initializer at0043F3D0 now has complete source with two acquisition
+ABI differences; runtime closure and other inventory gaps remain open.
+
+## Title initialization, chain callbacks and stage-list source
+
+The initializer is complete275/275, all15 fields, with only +184/+235 different:
+EAX acquisition slot versus native ECX. Real registration/acquisition/log source
+is included. It registers both chains before document loading, and failures use
+ordinary `AppendLog` without rollback or an error-flag write. Filename-first
+and ordinary cdecl interface hypotheses do not close the acquisition input;
+the maintained document interface is unchanged.
+
+The newly inventoried chain thunks 0043FC90/0043FCA0 are full cold seven-byte
+exact owners with one bound callee each. Actual callback-address publication
+is essential for the draw thunk's fastcall boundary: direct calls alone let
+LTCG remove its native ECX-to-EAX transfer. Also newly inventoried/sourced is
+drawing dispatch0043FC00/140, whose retained116-byte candidate has all14 fields
+and 123 full differing/missing positions. Its state11 provider remains private
+EDI and unsupplied.
+
+Stage-list drawing004463C0 is now complete411/411 source over the actual ASCII
+formatter/queue and stored stage cells. The session-settings owner projection,
+phase switch and direct field access restore the native size, reloads and
+address shape. All19 fields bind in the full diagnostic; six bytes remain in
+two primary/secondary load pairs and their LEA operands. Strict field bindings
+reject it, so source presence grants no exact credit. See
+[initialization and callbacks](TITLE_SCENE_LIFETIME.md#initialization-and-callback-dispatch)
+and [stage-list contracts](TITLE_SCENE_LIFETIME.md#stage-list-drawing-and-settings-ownership).
 
 ## Stored flags and ending singleton release
 

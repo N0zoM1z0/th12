@@ -777,3 +777,8 @@ LaserLineInf::Slot0c
 LaserInfiniteInf::Slot0c
 CreateTitleScene
 TitleSceneLoadThread
+InitializeTitleScene
+TitleSceneUpdateCallback
+DrawTitleScene
+TitleSceneDrawCallback
+DrawTitleState8
