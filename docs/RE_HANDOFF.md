@@ -30,6 +30,39 @@ open.
 
 ## Latest checkpoint
 
+Complete first source for replay-selection drawing00446C20/1180:
+
+- Retained cold primary **1237/native1180, all51 fields, 1198 full diagnostic
+  differing/extra positions including57 extra bytes**. Strict size comparison
+  rejects; no exact ledger addition. The full25-entry list, animated header,
+  stage values, metadata snapshots and global reloads are present.
+- Actual source naturally recovers its EDI receiver and the caller's EDI save.
+  Drawing dispatch is now **120/native140, all14 fields, 112 full differing/
+  missing positions including20 missing bytes**, superseding116/123/24 below.
+  The native aligned caller frame remains open; real provider visibility
+  explains the register but not the frame.
+- Metadata time at+C is **64-bit, packed to four-byte alignment**. Native
+  wrapper46D8E4 calls secure body46D62C, which reads both DWORDs. VC9's39-byte
+  localtim.obj/loctim64.obj wrappers have identical unrelocated code and different
+  secure-call relocations. The old masked32-bit fingerprint note is corrected;
+  library exclusion remains, without CRT exact credit.
+
+The affected update/draw callbacks cold-compare seven-byte exact again. The
+stage-list owner remains411/all19 fields/six differences. Only these affected
+contexts and the new replay/dispatch producers were rebuilt. No historical
+cohort replay. Lightweight CI, generated-progress and diff checks passed.
+Source/recipe checkpoint `3f3a08c` is committed and pushed. See
+[complete replay contracts and failed profiles](TITLE_SCENE_LIFETIME.md#replay-selection-drawing-and-time-identity).
+
+Private cdecl/stdcall declarations give the same1237-byte body. `/fp:fast`
+retains its64-byte-aligned frame and introduces reciprocal multiplication;
+`/Os` gives1113/native1180, all51 fields and1136 full differences including67
+missing bytes, plus a68-byte support dispatcher. These are discarded. Keep
+the retained `/O2` profile and actual graph. TH10's graph-completeness and
+per-TU-profile lessons remain useful; its VC7.1 profiles are not transplanted.
+
+## Previous checkpoint (initializer, callbacks and stage list)
+
 Two new complete cold exact owners:
 
 - Title update chain thunk0043FC90: **seven-byte normal COFF, one relocation**,
@@ -230,10 +263,11 @@ is drafted source without a unit; it belongs to the record-update package below.
    compare affected owners with explicit selectors.
 2. **Finish title drawing ownership.** Stage-list411 needs the two native
    secondary-first/primary-second load pairs and LEA operands. Trace field-load
-   liveness before further algebraic variations. Drawing dispatch140 still
-   needs the state11 private-EDI1180-byte provider to investigate its receiver
-   and aligned-frame context. The main updater1184 is now typed stack/RET4 but
-   remains unsupplied. These are separate source/codegen dependencies.
+   liveness before further algebraic variations. Replay drawing1180 now has
+   complete1237-byte source and native EDI input; investigate its local/frame
+   ownership and genuine caller/TU context. Drawing dispatch120/native140 has
+   the saved EDI but still lacks the native aligned frame. The main updater1184
+   is typed stack/RET4 but remains unsupplied. These are separate dependencies.
 3. **Finish the new standard-ABI frontiers.** The three complete rectangle
    contact slots have only four operand-load differences. Basic commutation,
    product promotion, free/member rotation helpers and coefficient-object
@@ -370,6 +404,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit initialize-title-s
 scripts/repo-python scripts/build-match-unit.py --unit draw-title-stage-selection
 # Strict member-field binding rejects the known stage-list transpose.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-stage-selection
+scripts/repo-python scripts/build-match-unit.py --unit draw-title-replay-selection
+# Strict size comparison rejects the complete1237/native1180 frontier.
+scripts/repo-python scripts/compare-linked-function.py --unit draw-title-replay-selection
 ```
 
 ## Storage at transfer
@@ -379,6 +416,9 @@ diagnostic logs) were deleted. Private decompiler dumps, logs, staged recipes an
 Python caches under `.analysis/` were also deleted. Missing caches are
 intentional: cold-build an explicit `--unit` before comparing. Accepted ledger
 entries remain verified results; no receipts were refreshed by hand.
+This includes the replay-selection `/fp:fast` and `/Os` experiment families,
+their receipts, private scripts and native/CRT disassemblies; the findings
+remain in the title topic and knowledge base.
 
 Preserved:
 
