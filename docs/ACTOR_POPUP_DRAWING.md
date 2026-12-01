@@ -1,0 +1,113 @@
+# Actor instruction popup drawing
+
+DrawActorInstructionPopups43DEC0..43E227 has complete source in
+ActorPopupDrawing.cpp. The physical80Ch owner has a file pointer at10, ring
+index at14, embedded4B4h VM at18 and thirteen40h slots at4CC. The existing
+43E250 publisher's10-slot ring is a prefix of this drawing storage, not the
+complete draw traversal. The new view preserves both without enlarging the
+publisher's old prefix or changing its source.
+
+## State and per-popup operations
+
+If runtime200 mask4 is clear and runtime990 is nonzero, flush the actual
+renderer, read the current D3D device, clear runtime990, then call
+SetRenderState(FOGENABLE,FALSE). These fields extend the partial runtime view;
+the complete native runtime data owner is still open. Do not reorder the flag
+clear past the device call or replace the device with a nominal renderer ABI.
+
+Capture the reference owner4B4514 before traversing slots. Skip inactive slots.
+For active slots, spacing is float(8.0 / timer.fraction) when timer.current<8,
+otherwise8.0f. Preserve division by the fractional field, including the native
+zero/nonfinite hazards; do not substitute the integer frame or clamp it.
+Initialize VM offsetX to x-count*spacing*0.5+32.0+192.0 and offsetY to y+16.0.
+OffsetZ stays untouched. Copy the popup color, calculate float XY deltas from
+the captured reference, then truncate their squared length to a signed integer.
+Alpha is48 at distance<=4096,208 above16384 and
+`(distance-4096)*160/12288+48` between those thresholds. Keep squared distance,
+signed division and store narrowing, rather than introduce square roots.
+
+Traverse digits in reverse, from count-1 through0. Each character rereads the
+timer. Below52, or for marker10 at any age, use sprite digit+196. Ages52..55 use
+digit+207; ages>=56 use digit+217. Read the current file/sprite array and bind
+sprite plus all four UV pairs. Replace only the color's high alpha byte, read
+width from the bound sprite, set VM flag8, build the actual shared global quad,
+then call the real renderer with flag1. Ignore that call's result and advance
+VM offsetX by spacing. Preserve VM height, position, offsetZ and unrelated flags.
+
+Reload4B4514 after each active nonempty popup has rendered, for subsequent
+slots. Alpha is calculated once per popup and remains unchanged across its
+characters. Active empty slots still prepare offsets/color/distance but perform
+no geometry, flag update or reference reload. There is no native digit/count
+validation, slot deactivation or timer update here. Return1 after traversal.
+
+## Boundary and callback recovery
+
+The complete872-byte/216-instruction boundary is already reviewed. Fourteen
+preceding and eight following INT3 bytes separate neighboring code. Independent
+raw scanning's apparent43CA27->43DF48 interior jump is an E9 byte inside the
+actual43CA26 SUB-immediate instruction, not an exterior entry. The only actual
+direct caller is43E241, in an adapter missing from the provisional inventory.
+
+43E240..43E246 is a complete three-instruction callback: push the ECX context,
+call the stdcall drawing owner, return its EAX. Nine INT3 bytes on each side
+separate it from43E230's update adapter and43E250's publisher. Constructor/
+initializer43DB40 stores its address into the draw chain at43DBE8, supplies the
+owner context at chain+20 and registers drawing priority43. Canonical recursive
+decoding and direct/absolute-reference scans find no interior entry. It is now
+added to the function, boundary and origin ledgers; executable inventory closure
+remains provisional. Source is the ordinary fastcall facade in
+ActorPopupDrawingCallback.cpp. Original nominal class/member identity,
+authorship and TU remain indeterminate for both owners.
+
+## Verification scope
+
+The popup unit has a separate TU/root and independent real geometry/submission
+providers. Its escaped stdcall callback models address-taking and preserves the
+stack input; no fake register declaration is used. Popup-only changes select
+`draw-actor-instruction-popups`; callback-only changes select
+`actor-popup-drawing-callback`. Shared popup declarations select both. None of
+the earlier ASCII source inputs or recipes was changed by this addition.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit draw-actor-instruction-popups \
+  --unit actor-popup-drawing-callback
+scripts/repo-python scripts/compare-linked-function.py --unit draw-actor-instruction-popups
+scripts/repo-python scripts/compare-coff-function.py --unit actor-popup-drawing-callback --json
+scripts/repo-python scripts/test-actor-popup-drawing.py
+```
+
+The real-CRT driver uses the actual popup source and explicit geometry/renderer
+fixtures. It checks slots10/11/12, reverse digits, fractional spacing, marker10,
+52/56 sprite thresholds, alpha thresholds/interpolation, width/UV/color/flag
+publication, quad pointer order, ignored renderer result, reference changes
+between popups, unchanged popup records, offsetZ and empty/inactive behavior.
+Runtime mask4 skips fog state in this bounded fixture; the D3D/fog path and
+lower renderer are not executed. These examples are not original-game frame
+comparisons, complete numeric-domain safety or portability claims.
+
+
+## Complete codegen checkpoint
+
+The seven-byte callback's complete cold normal COFF comparison is exact: every
+byte and its sole relocation to the genuine stack/RET4 drawing owner agree.
+This adds the independently reviewed executable gap to the provisional function
+inventory; it does not close the surrounding unsupplied update adapter/body or
+the game's inventory. Callback exactness does not grant its drawing provider
+exact or runtime credit.
+
+The drawing primary is854/native872, with all21 candidate fields genuinely
+bound against22 native fields. Complete diagnostic comparison has777 differing/
+missing positions including18 missing; strict complete-size acceptance rejects
+it. The candidate retains a frame pointer and places the reference load inside
+the active path, whereas native has18h locals without a frame pointer, an entry
+reference load and another after rendering each nonempty slot. Real geometry/
+submission providers are present. The selected sources contain no reference-state writer. Whether the production
+writer/caller context explains this placement remains open; inspect that
+context before register/stack spelling changes. The native geometry call also uses two stack
+corner arguments and EBX/EDI corner inputs; preserve its genuine bindings.
+
+The first source read the reference per active slot and produced843/native872/
+all21/full791 with29 missing. Explicitly recovering the native entry snapshot
+and nonempty-slot reload protocol yields the current854/all21/full777. The
+source examples cover a provider changing the reference pointer between slots.
+No stack padding, unused local, forced registers or target-code bytes are used.

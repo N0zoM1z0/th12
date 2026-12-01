@@ -822,3 +822,5 @@ DrawAsciiTextRequest
 BindAsciiGlyphSprite
 FormatAndDrawAsciiText
 DrawGroupedAsciiNumber
+DrawActorInstructionPopups
+ActorPopupDrawingCallback

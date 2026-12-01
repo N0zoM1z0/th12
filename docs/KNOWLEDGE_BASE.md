@@ -5967,3 +5967,34 @@ unchanged. The isolated260-byte buffer hypothesis gives108h locals without
 fixing the saves; discarded. No exact ledger credit, padding or ABI workaround.
 The real-CRT source examples pass through the actual grouped/immediate sources
 with a request fixture. See [contracts and scoped replay](ASCII_IMMEDIATE_TEXT.md#grouped-number-caller).
+
+
+## Popup drawing and recovered callback gap, 2026-12-02
+
+43DEC0/872 now has complete source in ActorPopupDrawing.cpp. The80Ch owner has
+file10/index14/VM18 and13 physical40h popup slots at4CC; the existing publisher
+cycles only10. Drawing binds reversed digits, keeps marker10 in base196,
+selects bases207/217 at frames52/56, computes alpha48..208 from signed truncated
+squared XY distance, and preserves fractional spacing, live sprite width,
+quad/submission order, untouched offsetZ and empty-slot behavior. Fog disable
+flushes before device acquisition and clears runtime990 before SetRenderState.
+Reference4B4514 is captured before traversal and reloaded after nonempty draws.
+The bounded source driver uses real CRT and explicit lower fixtures; it skips
+the D3D/fog branch and proves neither lower rendering nor original-game frames.
+
+Full cold drawing primary854/native872/all21-vs22/full777 (18 missing) remains
+nonexact and is rejected on size. The prior per-active reference spelling was
+843/all21/full791 (29 missing). Current source recovers the actual capture/
+reload protocol, but its linked candidate still combines the two native
+reference-load sites. The selected sources contain no reference writer; whether
+the real writer/owner context explains that placement remains open.
+Native geometry's two-stack-corner/EBX/EDI contract remains a useful direct
+caller constraint. See [popup contracts](ACTOR_POPUP_DRAWING.md).
+
+The real draw caller43E240/7 was outside the provisional inventory. Constructor
+43DB40 registers it at43DBE8; all3 instructions and nine INT3 bytes on either
+side were independently checked, with no interior entry. Its natural fastcall
+facade now passes complete cold normal COFF comparison with its sole relocation
+bound to actual stdcall43DEC0/RET4. Add it to the inventory/boundary/origin and
+exact ledgers while retaining indeterminate authorship and open inventory
+closure. This is one complete exact adapter, separate from its nonexact callee.

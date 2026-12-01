@@ -823,3 +823,5 @@ DrawAsciiTextRequest,0x004018F0,function
 BindAsciiGlyphSprite,0x00402390,function
 FormatAndDrawAsciiText,0x004020A0,function
 DrawGroupedAsciiNumber,0x004021A0,function
+DrawActorInstructionPopups,0x0043DEC0,function
+ActorPopupDrawingCallback,0x0043E240,function

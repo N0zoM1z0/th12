@@ -41,8 +41,8 @@ checkpoint, superseding the earlier1588-difference request context.
 | DrawAsciiTextPass401790/340 | All23 fields; six differences at24/34/89/221/225/242 |
 | DrawAsciiTextRequest4018F0/1848 | Candidate1840, all63 fields (18 local),1351 differing/missing positions including8 missing; strict size rejection |
 
-The five selected cold producers completed. The new two-source real-CRT
-formatter driver passed; unchanged request/pass/overlay fixture sources were
+The earlier five selected cold producers completed. Their formatter driver
+passed; the current three-source grouped/immediate real-CRT driver also passes; unchanged request/pass/overlay fixture sources were
 not rerun. Source presence, lower rendering and original-game runtime remain
 separate. See [immediate contracts](ASCII_IMMEDIATE_TEXT.md) and
 [request details](ASCII_TEXT_REQUEST.md). No profile or ABI workaround was kept.
@@ -55,9 +55,18 @@ not change its body; isolated260-byte buffer spelling only gives108h locals and
 was discarded. Real-CRT grouped/immediate source examples pass. Preserve signed
 thresholds, exact formats and the native>=1e9 uninitialized-buffer path. See
 [grouped contracts](ASCII_IMMEDIATE_TEXT.md#grouped-number-caller).
-The unsourced43DEC0/872 popup drawing owner is the next genuine direct geometry
-caller. Its draw traversal visits13 slots, although43E250 publishes through a
-10-slot ring; preserve that distinction when recovering the full80Ch owner.
+43DEC0/872 now has complete popup drawing source: cold primary854/native872,
+all21 candidate fields bound against22 native, full777 including18 missing;
+strict size guard rejects it. The actual13-slot/80Ch owner preserves the10-slot
+publisher distinction, fractional spacing, age/marker glyph selection, signed
+squared-distance alpha and reference snapshot/reload. The real reference writer/
+caller context is the next question; this graph reads but does not write4B4514.
+The previously untracked draw callback43E240/7 is now reviewed and complete exact
+normal COFF with its sole actual43DEC0/RET4 relocation. See
+[popup contracts and selective replay](ACTOR_POPUP_DRAWING.md). Popup-only changes
+select draw-actor-instruction-popups; callback-only changes select
+actor-popup-drawing-callback. Shared popup declarations select both. Original
+ASCII contexts were not modified or replayed for these separate TUs.
 Preserve the request's full1848-byte code/alignment/table extent. Avoid further
 profile/probe permutations already excluded in the topic documents.
 
@@ -69,12 +78,14 @@ pass comparisons reject their documented frontiers.
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit format-and-draw-ascii-text \
   --unit draw-ascii-text-request --unit bind-ascii-glyph-sprite \
-  --unit draw-ascii-text-pass --unit draw-ascii-text-overlay
+  --unit draw-ascii-text-pass --unit draw-ascii-text-overlay \
+  --unit draw-grouped-ascii-number
 scripts/repo-python scripts/compare-linked-function.py --unit format-and-draw-ascii-text
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-request
 scripts/repo-python scripts/compare-linked-function.py --unit bind-ascii-glyph-sprite
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-pass
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-overlay
+scripts/repo-python scripts/compare-linked-function.py --unit draw-grouped-ascii-number
 scripts/repo-python scripts/test-ascii-immediate-text.py
 ```
 
