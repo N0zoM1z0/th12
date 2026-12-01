@@ -86,6 +86,25 @@ Only the new setup unit needs replay after its TU edits. Worker4530E0 remains
 unsupplied. The worker's
 plain RET differs from the existing startup declaration's logical WINAPI ABI;
 review its full boundary/return contract before implementing it.
+The next resource owner, `ReleaseSoundManager`453500/275, is now complete exact
+with all25 fields. Ordinary inline release/delete of the captured owner restores
+the native capture-after-null-test boundary; direct manual forms gave274/275/
+all25/full81 with1 missing. Actual close-prepared154/all4 and stream-stop129/
+all1 support remain completely zero-difference. Preserve the unconditional
+record/60-buffer/49-data phases, owner-conditional16 loaded-music slots at+18C0,
+unguarded silence Stop, stale playback aliases and timer1 argument. Select only
+`release-sound-manager` after its separate TU edits. See
+[release order, ownership and comparison](SOUND_MANAGER_RELEASE.md).
+
+The next worker audit lead is4530E0..453118:14 decoded instructions/57 bytes,
+followed by7 CC bytes up to Setup453120. Its sole observed address reference is
+StartSoundManager's CreateThread argument at452FF5. It calls Setup with global
+manager/startup HWND, sleeps1 while global stop state is0, then publishes
+finished1 and returns with plain RET. This is a raw-byte lead, not a new reviewed
+inventory entry or exact acceptance. Use target-attested read-only boundary/
+reference review before adding it; correct the callback declaration/cast using
+only its actual inputs and return contract, then replay affected startup and
+worker/setup units. Do not manufacture a DWORD result or unused stack argument.
 
 ## Current score/compression checkpoint
 

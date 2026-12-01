@@ -803,3 +803,4 @@ ResetSoundManagerEffects
 FindSoundWaveChunk
 LoadSoundEffect
 SetupSoundManager
+ReleaseSoundManager

@@ -571,6 +571,33 @@ see the topic note for all complete trial results. Do not change bindings or add
 padding/register controls to hide those differences. Select only
 `setup-sound-manager` after its separate TU changes.
 
+## Exact sound-manager resource release
+
+[ReleaseSoundManager](SOUND_MANAGER_RELEASE.md)00453500 now cold-compares its
+complete275-byte primary PE/MAP/PDB contribution with all25 linked fields and
+zero differences. Its reviewed94-instruction boundary and indeterminate origin
+remain unchanged. The actual close-prepared154/all4 and stream-stop129/all1
+support owners also remain completely zero-difference in this producer.
+
+Free/null the global soundtrack records, release/null sixty effect buffers,
+then free/null forty-nine raw effect slots. Only if the global device owner
+exists, kill timer1 on HWND+C, close prepared music, clear the borrowed device,
+Stop the unguarded silence buffer and release/null it, re-check/delete the music
+controller, re-check/release/delete the device owner, and free/null sixteen
+loaded-music allocations at+18C0. Leave playback aliases at+1900 and other cache
+metadata alone. The actual caller writes stop state2, waits through
+StopSoundManager and only then calls release; this owner does not join those
+workers itself. Preserve Setup's timer0 versus Release's timer1 arguments.
+
+The direct manual owner-release/delete source gave274/275/all25/full81 with1
+missing byte. Moving the capture into the null-test block changed nothing.
+Ordinary inline `DeleteDeviceOwner` naturally begins the saved object's lifetime
+after the parent null test and recovers the exact native EAX-test/ESI-snapshot
+sequence. Keep the fresh owner reload after virtual controller deletion and
+the same object across its device release and scalar delete. Select only
+`release-sound-manager` after its separate TU edits; no unrelated historical
+cohort was replayed and no runtime equivalence is claimed.
+
 ## Typed laser rectangle-contact overrides
 
 The three 278-byte `Slot24` owners (line 0042AA60, infinite 0042C080, curve
