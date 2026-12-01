@@ -37,9 +37,9 @@ stack arguments described by the declarations in AsciiSceneCallbacks.hpp.
 
 The callbacks forward each real target's EAX result with plain RET. Source does
 not manufacture a constant result, call a stub or supply a byte payload. The
-text-pass body remains a separate semantic/product obligation; the overlay now
-has complete exact source below. Initialization391 is complete exact. A
-declaration of the unsourced text pass does not count as a source owner.
+text-pass body now has complete source and a340-byte/six-difference frontier;
+the overlay has complete exact source below. Initialization391 is complete
+exact. See [pass traversal and source scope](ASCII_TEXT_DRAWING.md).
 
 ## Cold exact comparison
 
@@ -87,8 +87,10 @@ inputs. Complete cold primary PE/MAP/PDB comparison is101/101 with all11 linked
 fields and zero differences, now accepted. Actual flush support remains213/
 all8/full0; perspective support is361/all12/full15, separate from this primary's
 acceptance. ESI renderer and EDI camera inputs arise naturally. The actual
-text-pass declaration binds401790/RET8 with two real stack words; its missing
-340-byte implementation remains open. No diagnostic image was executed.
+text-pass declaration binds401790/RET8 with two real stack words. Its new actual
+340-byte source is now linked in both contexts and still has six complete byte
+differences, while the overlay retains101/all11/full0. Request rendering1848
+remains missing. No diagnostic image was executed.
 
 The four-source real-CRT driver executes maintained overlay/callback/flush code
 with explicit text-pass and camera fixtures. Direct and callback cases check
@@ -97,6 +99,8 @@ current-renderer replacement during text drawing, camera/device replacement
 during apply, live viewport forwarding, exact vertex stride and post-SDK index
 publication. Both pass. These bounded source protocols do not render game text,
 prove the original game's runtime or close the remaining text/request owners.
+The new actual text-pass integration has its own
+[focused source driver](ASCII_TEXT_DRAWING.md#scoped-validation).
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit draw-ascii-text-overlay
@@ -104,7 +108,13 @@ scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-ov
 scripts/repo-python scripts/test-ascii-text-overlay.py
 ```
 
-Only the new owner was cold-built. Existing normal-COFF callback inputs were
-unchanged; their actual object was compiled as support without replaying the
+At initial acceptance only the new owner was cold-built. Existing normal-COFF
+callback inputs were unchanged; their actual object was compiled as support without replaying the
 historical canonical callback units. Select the overlay after separate TU/root
 edits, and providers' actual canonical/consumer contexts after provider edits.
+
+After linking the actual text pass, select both draw-ascii-text-pass and
+draw-ascii-text-overlay for text source/root changes. The separate overlay TU
+also occurs in both contexts. Do not rerun only the old declaration-backed
+context after changing either actual body. The normal callback source/header
+inputs remain unchanged; no historical canonical callback replay is needed.

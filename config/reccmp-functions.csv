@@ -818,3 +818,4 @@ InitializeAsciiScene,0x00401090,function
 CreateAsciiScene,0x00401400,function
 GameplaySceneLoadThread,0x0042E9B0,function
 DrawAsciiTextOverlay,0x00402030,function
+DrawAsciiTextPass,0x00401790,function

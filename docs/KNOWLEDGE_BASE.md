@@ -5796,3 +5796,33 @@ callbacks remain strict exact during the trial. The spelling was discarded and
 all affected capture source/header/recipe bytes restored. No retained capture
 change or extra exact entry follows; do not repeat it. See
 [the bounded exclusion](RUNTIME_SURFACE_CAPTURE.md#meaningful-receiver-member-exclusion).
+
+
+## ASCII pass source and remaining cache/counter home ordering
+
+DrawAsciiTextPass401790/340 now has complete natural source and all23 native
+linked fields at their actual positions. Complete final cold strict replay has
+six real byte differences at24/34/89/221/225/242: native counter is in the local
+frame and camera mode in the dead owner-argument home; candidate swaps them.
+No exact credit is added. A function-scope counter initialized early gives344/
+340/all23/full67 with4 extra; for initialization and signed-cache variants give
+340/all23/full6. Both are discarded; do not repeat declaration/type permutations.
+Retain the unsigned-cache/for-local-counter source and recover actual request
+rendering context next. Both native contexts link actual pass/overlay sources;
+overlay101/all11 remains completely zero-difference throughout.
+
+The cache compares the full request+11C word, captured before Flush: zero selects
+camera1, nonzero camera0. Distinct nonzero values still transition. Selector
+filter+128 precedes camera work; count+18F7C is freshly read after each request.
+Cached zero skips final restoration/flush, while empty/negative count restores
+camera1. All six five-source real-CRT examples pass with actual pass/overlay/
+callbacks/flush and explicit request/camera fixtures, including live count
+publication, mode mutation during flush and renderer/device/viewport replacement.
+The previous fixture-backed overlay driver's inputs are unchanged.
+
+The real request owner4018F0 is named/declaration-reviewed but has no source
+implementation. Preserve its full1848-byte inventory:1787 instruction bytes,
+one alignment byte and three five/four/six-entry switch tables (60 bytes).
+Analyzer interior references from those owned table cells are not external
+code entries. Both actual callers pass owner/request stack words and RET8;
+this pass ignores its result. See [full contracts and scoped commands](ASCII_TEXT_DRAWING.md).

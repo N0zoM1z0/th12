@@ -269,8 +269,9 @@ The drawing callbacks4014D0/9 and4014E0/7 remain complete normal-COFF exact;
 only the new caller graph compiled them as actual support, without replaying
 historical canonical owners. Select their two canonical units only after actual
 shared source/header changes. Overlay402030/101 now has complete exact source
-with all11 linked fields. Text pass401790/340 remains unsupplied. See
-[drawing contracts](ASCII_DRAW_CALLBACKS.md).
+with all11 linked fields. Text pass401790/340 now has complete source/all23
+fields and six real counter/cache stack-home differences; no exact credit. See
+[pass contracts](ASCII_TEXT_DRAWING.md) and [overlay proof](ASCII_DRAW_CALLBACKS.md).
 The thread now has complete natural source and all35 native linked fields.
 Its retained shared conditional failure block gives337/native340, all35 fields
 role-bound,323 full differing/missing positions including3 missing. Native
@@ -379,11 +380,27 @@ Overlay402030/101 is now complete exact with all11 fields. The actual renderer
 and camera graph naturally retains ESI/EDI inputs. It selects camera1, reloads
 the renderer after text pass1 and reloads active viewport/device after camera
 apply, then publishes index1 after SetViewport. Both focused direct/callback
-real-CRT source cases pass. Text pass401790/340 and request4018F0/1848 still lack
-source and are the next actual drawing owners. Review their complete fields/
-source before extending the overlay producer. Select draw-ascii-text-overlay
-and scripts/test-ascii-text-overlay.py after separate TU/root edits; do not
-replay unchanged historical callback/camera owners merely to fill caches.
+real-CRT source cases pass. Text pass401790/340 now has complete natural source:
+340/all23 with six strict byte differences at24/34/89/221/225/242, from actual
+counter/cache stack homes. Six new real-CRT examples pass with actual text pass,
+overlay, callbacks and flush. The final cold source keeps the first simple
+unsigned-cache/for-local-counter form; early function-scope initialization gives
+344/340/full67 (4 extra), separate for initialization and signed cache both
+leave340/full6. Do not repeat those forms or invent a slot to conceal differences.
+
+The next source owner is DrawAsciiTextRequest4018F0/1848. Its declaration now
+records two real stack inputs/RET8, with no implementation credit. Preserve
+1787 instruction bytes, one alignment byte and three five/four/six-entry switch
+tables through402027. The analyzer's15 interior references come from those owned
+table cells; do not shrink to its1787-byte instruction body. Both actual callers
+are401865/402187. See [pass/request contracts](ASCII_TEXT_DRAWING.md).
+
+Select draw-ascii-text-pass and draw-ascii-text-overlay after edits to either
+actual TU/root; they now link one another's source. Run the new focused
+scripts/test-ascii-text-drawing.py for text integration, and the separate
+scripts/test-ascii-text-overlay.py after actual overlay changes. The latter's
+inputs were unchanged during the text follow-up and its earlier passing result
+was not repeated. No historical callback/camera cohort replay is required.
 
 Worker-only changes select gameplay-scene-load-thread and its focused
 scripts/test-gameplay-loader.py. The shared loading header or startup TU selects

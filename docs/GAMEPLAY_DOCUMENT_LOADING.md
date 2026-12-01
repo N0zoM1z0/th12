@@ -124,9 +124,10 @@ complete normal-COFF exact:4014D0/9 forwards context and selector0 to401790/RET8
 4014E0/7 forwards context to402030/RET4. Each binds its actual sole REL32 and
 forwards EAX without manufacturing a result. See
 [their boundary and ABI contracts](ASCII_DRAW_CALLBACKS.md). The101-byte overlay
-now has complete exact source with all11 fields; the340-byte text pass remains
-a source obligation. Both0/1 selectors are actual native uses. Callback and
-overlay exactness do not close that larger text/request drawing path.
+now has complete exact source with all11 fields. The340-byte text pass now has
+complete source/all23 fields with six real stack-displacement differences; its
+request renderer1848 remains unsupplied. Both0/1 selectors are actual native
+uses. See [pass contracts and selected scope](ASCII_TEXT_DRAWING.md).
 
 ## Loader source and bounded cold follow-up
 

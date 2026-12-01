@@ -22638,7 +22638,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AsciiTextOverlay.cpp"
 inputs = ["src/AsciiSceneCallbacks.hpp", "src/StageSceneDrawing.hpp"]
-support_sources = ["src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/ascii-text-overlay-context.cpp"]
+support_sources = ["src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/ascii-text-overlay-context.cpp", "src/AsciiTextDrawing.cpp"]
 normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
 output_dir = "build/match-linked/AsciiTextOverlay"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -22659,4 +22659,44 @@ linkages = [
   { offset = 54, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
   { offset = 59, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
   { offset = 84, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+]
+
+[units.draw-ascii-text-pass]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AsciiTextDrawing.cpp"
+inputs = ["src/AsciiTextDrawing.hpp"]
+support_sources = ["src/AsciiTextOverlay.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/ascii-text-overlay-context.cpp"]
+normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
+output_dir = "build/match-linked/AsciiTextDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiTextOverlayProbe@12"
+functions = ["DrawAsciiTextPass"]
+symbol = "?DrawAsciiTextPass@@YGHPAUAsciiSceneView@@H@Z"
+target_address = 0x00401790
+size = 340
+linkages = [
+  { offset = 80, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 91, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 100, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 516 },
+  { offset = 106, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 111, type = "REL32", symbol = "?ApplyStagePerspectiveCamera@@YGXPAUStagePerspectiveCameraView@@@Z", target = 0x00430A70, addend = 0 },
+  { offset = 117, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 122, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 146, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+  { offset = 157, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 796 },
+  { offset = 163, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 168, type = "REL32", symbol = "?ApplyStagePerspectiveCamera@@YGXPAUStagePerspectiveCameraView@@@Z", target = 0x00430A70, addend = 0 },
+  { offset = 174, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 179, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 203, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
+  { offset = 214, type = "REL32", symbol = "?DrawAsciiTextRequest@@YGXPAUAsciiSceneView@@PAUAsciiQueuedText@@@Z", target = 0x004018F0, addend = 0 },
+  { offset = 255, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 260, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 265, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 796 },
+  { offset = 271, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 276, type = "REL32", symbol = "?ApplyStagePerspectiveCamera@@YGXPAUStagePerspectiveCameraView@@@Z", target = 0x00430A70, addend = 0 },
+  { offset = 282, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1356 },
+  { offset = 287, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 318, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1360 },
 ]

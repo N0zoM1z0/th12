@@ -817,3 +817,4 @@ InitializeAsciiScene
 CreateAsciiScene
 GameplaySceneLoadThread
 DrawAsciiTextOverlay
+DrawAsciiTextPass
