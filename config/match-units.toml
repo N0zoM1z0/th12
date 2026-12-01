@@ -22103,7 +22103,7 @@ output_dir = "build/match-linked/SoundWaveChunk"
 entry = "SoundWaveChunkProbe@16"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 functions = ["FindSoundWaveChunk"]
-symbol = "?FindSoundWaveChunk@@YGPBEPBXIPBDPAI@Z"
+symbol = "?FindSoundWaveChunk@@YGPBEPBXPAIIPBD@Z"
 target_address = 0x00453620
 size = 71
 linkages = [
@@ -22111,7 +22111,6 @@ linkages = [
 ]
 
 [units.load-sound-effect]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SoundEffectLoad.cpp"
 inputs = ["src/SoundQueue.hpp", "src/SoundBuffer.hpp", "src/SoundDevice.hpp", "src/ErrorLog.hpp"]
@@ -22146,9 +22145,9 @@ linkages = [
   { offset = 292, type = "DIR32", symbol = "?g_SoundWaveTag@@3QBDB", target = 0x004A3158, addend = 0 },
   { offset = 298, type = "REL32", symbol = "_strncmp", target = 0x0046DC03, addend = 0 },
   { offset = 319, type = "DIR32", symbol = "?g_SoundFormatChunkTag@@3QBDB", target = 0x004A317C, addend = 0 },
-  { offset = 332, type = "REL32", symbol = "?FindSoundWaveChunk@@YGPBEPBXIPBDPAI@Z", target = 0x00453620, addend = 0 },
+  { offset = 332, type = "REL32", symbol = "?FindSoundWaveChunk@@YGPBEPBXPAIIPBD@Z", target = 0x00453620, addend = 0 },
   { offset = 384, type = "DIR32", symbol = "?g_SoundDataChunkTag@@3QBDB", target = 0x004A3184, addend = 0 },
-  { offset = 397, type = "REL32", symbol = "?FindSoundWaveChunk@@YGPBEPBXIPBDPAI@Z", target = 0x00453620, addend = 0 },
+  { offset = 397, type = "REL32", symbol = "?FindSoundWaveChunk@@YGPBEPBXPAIIPBD@Z", target = 0x00453620, addend = 0 },
   { offset = 413, type = "DIR32", symbol = "?g_SoundMissingChunkFormat@@3QBDB", target = 0x004A3160, addend = 0 },
   { offset = 418, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
   { offset = 423, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },

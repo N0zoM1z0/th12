@@ -11,7 +11,7 @@ typedef char SoundWaveChunkHeaderSize[(sizeof(SoundWaveChunkHeader) == 8) ? 1 : 
 }
 
 const unsigned char *__stdcall FindSoundWaveChunk(const void *data,
-    unsigned int remaining, const char *tag, unsigned int *chunkBytes)
+    unsigned int *chunkBytes, unsigned int remaining, const char *tag)
 {
     const unsigned char *cursor = static_cast<const unsigned char *>(data);
     while (remaining > 0)

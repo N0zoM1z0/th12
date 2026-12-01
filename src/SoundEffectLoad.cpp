@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-const unsigned char *__stdcall FindSoundWaveChunk(const void *, unsigned int,
-    const char *, unsigned int *);
+const unsigned char *__stdcall FindSoundWaveChunk(const void *, unsigned int *,
+    unsigned int, const char *);
 void __cdecl TraceSoundQueue(const char *format, ...);
 extern const char g_SoundRiffTag[], g_SoundWaveTag[];
 extern const char g_SoundFormatChunkTag[], g_SoundDataChunkTag[];
@@ -93,16 +93,16 @@ int __stdcall LoadSoundEffect(SoundEffectRuntimeView *record, const char *filena
         }
         cursor += 4;
         unsigned int chunkBytes;
-        const unsigned char *chunk = FindSoundWaveChunk(cursor, containerBytes - 12,
-            g_SoundFormatChunkTag, &chunkBytes);
+        const unsigned char *chunk = FindSoundWaveChunk(cursor, &chunkBytes,
+            containerBytes - 12, g_SoundFormatChunkTag);
         if (!chunk)
         {
             AppendLog(&g_RuntimeLog.buffer, g_SoundMissingChunkFormat, filename);
             goto Failed;
         }
         SoundWaveFormatView format = *reinterpret_cast<const SoundWaveFormatView *>(chunk);
-        const unsigned char *samples = FindSoundWaveChunk(cursor, containerBytes - 12,
-            g_SoundDataChunkTag, &chunkBytes);
+        const unsigned char *samples = FindSoundWaveChunk(cursor, &chunkBytes,
+            containerBytes - 12, g_SoundDataChunkTag);
         if (!samples)
         {
             AppendLog(&g_RuntimeLog.buffer, g_SoundMissingChunkFormat, filename);

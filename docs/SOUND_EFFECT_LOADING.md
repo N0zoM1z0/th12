@@ -1,4 +1,4 @@
-# Sound-effect buffer loading
+# Exact sound-effect buffer loading
 
 `LoadSoundEffect` at00454580 has complete source in `SoundEffectLoad.cpp`.
 Its reviewed owner spans796 bytes, including three native alignment bytes;
@@ -74,13 +74,25 @@ reuse and cancellation paths do not emit that trace.
 
 ## Complete comparison checkpoint
 
-The retained primary PE/MAP/PDB owner is796/796 with all39 fixed linked fields.
-Strict replay currently rejects twelve positions at323..328 and388..393: the
-two chunk calls prepare EAX remaining and EDI output-address in opposite order.
-All other bytes, including local destinations, agree; no mask or exact credit
-is granted. Parser71/all1 and AppendLog211/all12 also compare completely with
-zero differences in this actual producer. The trace body is supplied as a
-normal support object so LTCG does not erase the native call.
+The retained primary PE/MAP/PDB owner now cold-compares all796 bytes and
+all39 fixed linked fields with zero differences. The parser's retained logical
+source argument order is data/output-size/remaining/tag. These are the same four
+meaningful inputs; the native callee ABI remains ECX data/EAX remaining/EDI
+output plus one stack tag. Its complete71-byte owner remains zero-difference,
+and the two real loader call sites now prepare their EAX/EDI values in the
+native order. Original nominal names/interface remain hypotheses; exact callee
+code alone did not establish the source parameter order needed by its caller.
+
+The earlier data/remaining/tag/output source order retained an exact71-byte
+callee but left the complete loader with12 differing positions at323..328 and
+388..393. Explicitly decrementing a saved RIFF length changed the loader to
+777/796 with748 complete differing/missing positions, including19 missing;
+that local-lifetime variant is discarded. The retained source keeps the real
+RIFF length snapshot and passes its observed minus12 window at each call.
+
+Parser71/all1 and AppendLog211/all12 also compare completely with zero
+differences in this actual producer. The trace body is supplied as a normal
+support object so LTCG does not erase the native call.
 
 Ordinary inline cleanup initially remained a physical call, giving767 bytes
 and an ECX receiver. The native inlined operation recovers ESI and808 bytes;
@@ -93,8 +105,8 @@ scripts/repo-python scripts/build-match-unit.py --unit load-sound-effect
 scripts/repo-python scripts/compare-linked-function.py --unit load-sound-effect
 ```
 
-The current strict comparison is expected to reject that frontier. After
-editing the parser source, select both `find-sound-wave-chunk` and
+Both current canonical owners pass strict comparison. After editing the
+parser source, select both `find-sound-wave-chunk` and
 `load-sound-effect`; unchanged historical sound/VM contexts need no replay.
 Generated families are removed after terminal verification. Static source and
 codegen comparisons do not establish original-game audio/runtime parity.

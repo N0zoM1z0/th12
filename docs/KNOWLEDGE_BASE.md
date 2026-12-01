@@ -482,8 +482,8 @@ supplying its body; caller codegen exactness alone does not close runtime ABI.
 
 `FindSoundWaveChunk`00453620 now cold-compares the complete71-byte primary
 PE/MAP/PDB owner with its one actual `_strncmp` field and zero differences.
-The four logical inputs are data pointer, unsigned remaining bytes, tag and
-output-size pointer. Ordinary stdcall source naturally yields native ECX data,
+The retained logical source order is data pointer, output-size pointer,
+unsigned remaining bytes and tag. Ordinary stdcall source naturally yields native ECX data,
 EAX remaining, EDI output and one stack tag/RET4; no fake parameter, forced
 register or padding is needed. Keep the existing34-instruction/71-byte boundary
 review and indeterminate origin. Calls at4546CB/45470C in the still-unsupplied
@@ -507,7 +507,7 @@ reconstructing the loader rather than substituting a conventional RIFF length
 calculation. This owner supplies no audio data, format validation or DirectSound
 resource lifetime. Select only `find-sound-wave-chunk` after TU edits.
 
-## Complete sound-effect loader and read-lifetime frontier
+## Exact sound-effect loader and read lifetimes
 
 [Sound-effect loading](SOUND_EFFECT_LOADING.md) now supplies the complete
 796-byte454580 owner, including signed earlier-record reuse, ignored duplicate
@@ -517,11 +517,21 @@ duplicate and cancellation paths return0; parse/Create/Lock failures retain
 native cleanup and-1. The field views reuse existing manager/record storage.
 Actual data/descriptor/device lifetimes and audio runtime remain separate.
 
-The cold complete primary PE/MAP/PDB owner is796/796 with all39 fixed fields.
-Strict replay retains12 differences, two EAX-remaining/EDI-output-address setup
-swaps at323..328/388..393. Parser71/all1 and log211/all12 support owners are
-completely zero-difference in this producer; the real RET-only trace stays a
-normal support object. No near-match or masked acceptance is added.
+The cold complete primary PE/MAP/PDB owner now compares796/796 and all39
+fixed fields with zero differences. The actual parser's meaningful source
+order data/output-size/remaining/tag preserves its complete exact71-byte body
+and closes both EAX/EDI preparation sites in the actual loader. The previous
+data/remaining/tag/output order left12 caller differences despite an exact
+callee. This follows TH10's real-formal-order experience, without a fake ABI,
+unused argument or modified native binding. Original nominal interface remains
+unproved. Explicitly decrementing the saved length instead gave777/796 with748
+full differing/missing positions and was discarded; the real snapshot and
+minus12 call expressions remain.
+
+Parser71/all1 and log211/all12 support owners are completely zero-difference
+in this producer; the real RET-only trace stays a normal support object. Both
+canonical parser and loader passed selected fresh cold comparisons after the
+source-order change; no historical sound/VM cohort was replayed.
 
 A physical shared cleanup call originally gave767 bytes and incoming ECX.
 Inlining the native free/null operation recovers ESI and808 bytes; capturing
