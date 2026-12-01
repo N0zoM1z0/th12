@@ -30,6 +30,45 @@ open.
 
 ## Latest checkpoint
 
+Two new complete cold exact owners:
+
+- Title update chain thunk0043FC90: **seven-byte normal COFF, one relocation**,
+  ECX context pushed to the updater's reviewed stack/RET4 boundary.
+- Title draw chain thunk0043FCA0: **seven-byte primary PE/MAP/PDB, one field**,
+  native ECX-to-EAX transfer and tail jump. Its address must escape through the
+  actual initializer; a direct-call-only probe lets LTCG shorten it to5 bytes.
+
+Three new complete source frontiers:
+
+- Title initializer0043F3D0: **275/275, all15 fields, two differences at184/235**.
+  Actual registration/acquisition/log graph; EAX acquisition slot versus native
+  ECX is the only gap. Failure uses ordinary AppendLog and preserves published
+  chains; the maintained acquisition interface is unchanged.
+- Drawing dispatch0043FC00: **116/native140, all14 fields, 123 full diagnostic
+  differing/missing positions including24 missing bytes**. Candidate-local
+  destinations retain their relative offsets; strict size comparison rejects.
+- Stage-list drawing004463C0: **411/411, all19 fields, six diagnostic differences
+  at127/133/139/246/252/258**. Strict bindings reject four transposed settings
+  reads; two associated LEA operands differ. Session-settings ownership,
+  phase switch and direct value access recover the native reloads, size and
+  address shape. Final source keeps the normal character/shot record view and
+  explicit selection snapshots; neither these nor sum commutation closes6.
+
+Drawing dispatch and both callback entries were missing from the provisional
+inventory and now have explicit boundary/origin reviews. All five affected
+source owners received complete native comparisons. New shared-TU callback
+changes were replayed explicitly; historical header cohorts were not replayed.
+Pre-existing recipes and document interfaces are unchanged. Lightweight CI
+and diff checks passed. Read [title contracts](TITLE_SCENE_LIFETIME.md#initialization-and-callback-dispatch)
+and [stage-list ownership](TITLE_SCENE_LIFETIME.md#stage-list-drawing-and-settings-ownership).
+
+Private acquisition hypotheses are discarded: filename-first gives273 bytes,
+all15 fields and91 full differing/missing positions, retaining EAX slot;
+ordinary cdecl gives275/two. The first scalar-alias stage reader gave406 bytes.
+Do not repeat those variants, swap native field bindings or mask the six bytes.
+
+## Previous checkpoint (laser drawing, title creation and loader)
+
 Five new complete cold primary PE/MAP/PDB exact owners:
 
 - Host timed-animation reset 00421430: **126 bytes, four fields**. Real event
@@ -183,12 +222,19 @@ is drafted source without a unit; it belongs to the record-update package below.
 
 ## Next work
 
-1. **Close the title loading initializer.** The newly exact thread calls the
-   still-unsourced 0043F3D0/275 owner. Inspect its actual chain creation and
-   registration context next; preserve the creation/loader's native global
-   reloads, thread-entry boundary and per-TU profiles. Use a new selected
-   producer for integration, then compare complete affected owners.
-2. **Finish the new standard-ABI frontiers.** The three complete rectangle
+1. **Close the shared acquisition input.** The complete
+   title initializer has only the provider's slot EAX-versus-native-ECX gap.
+   Acquire0045FE60 still takes filename in EBX. Read the actual provider and
+   [resource-context results](SCRIPT_RESOURCES.md); filename-first/cdecl private
+   variants did not fix it. Recover a real provider/source-context change and
+   compare affected owners with explicit selectors.
+2. **Finish title drawing ownership.** Stage-list411 needs the two native
+   secondary-first/primary-second load pairs and LEA operands. Trace field-load
+   liveness before further algebraic variations. Drawing dispatch140 still
+   needs the state11 private-EDI1180-byte provider to investigate its receiver
+   and aligned-frame context. The main updater1184 is now typed stack/RET4 but
+   remains unsupplied. These are separate source/codegen dependencies.
+3. **Finish the new standard-ABI frontiers.** The three complete rectangle
    contact slots have only four operand-load differences. Basic commutation,
    product promotion, free/member rotation helpers and coefficient-object
    forms are already recorded; do not repeat them or mask the four bytes.
@@ -197,14 +243,14 @@ is drafted source without a unit; it belongs to the record-update package below.
    quantized input setter and the earlier 00412570 quantizer share an unresolved
    integer/FPU/refresh-store schedule; recover real callers rather than forcing
    spills, volatile access or a register ABI.
-3. **Close the shared sound ABI and body.** `QueueMenuSound` 00453D90 takes native EDX,
+4. **Close the shared sound ABI and body.** `QueueMenuSound` 00453D90 takes native EDX,
    current ECX. It is the only remaining difference in both 279-byte laser
    deceleration slots and the record bounce driver. The provider itself is
    134/native135 and has loop/address-shape differences too. Do not repeat the
    discarded loop/signature variants above or force a register declaration.
    A real source/context change must replay its affected accepted contexts with
    explicit selectors.
-4. **Cheap independent owners.** These need no private callee ABI:
+5. **Cheap independent owners.** These need no private callee ABI:
    - Rerun the masked duplicate scan after every batch.
    - Run the CFG standard-ABI scan for unsourced functions whose callees are all
      exact or CRT.
@@ -215,7 +261,7 @@ is drafted source without a unit; it belongs to the record-update package below.
      complete source and explicit frontiers.
    - Several size-matched frontiers are one register or schedule away. They are
      listed with their exact difference in the knowledge base.
-5. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
+6. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
    0040B670-0040C480. Each handler takes the record in a different register
    (EDX/EAX/EDI), so they can only match inside the real caller. It also needs
    409350, 40D6E0 (out-of-line VM `Notify` copy; inline operation now in
@@ -223,7 +269,7 @@ is drafted source without a unit; it belongs to the record-update package below.
    contact classifier 437810 and an inlined `CreateSceneAnimationVmId` path.
    Fixing `QueueMenuSound` (native EDX; signed `jl` loop bound from LFTR) also
    closes the bounce driver.
-6. **Actor package (previous queue).** Seven nonexact instruction callbacks:
+7. **Actor package (previous queue).** Seven nonexact instruction callbacks:
    see [the callback topic](ACTOR_INSTRUCTION_HOOKS.md). Then the laser
    override/data dependencies and the dispatcher/updater private-ABI contexts:
    see [construction](LASER_CONSTRUCTION.md) and [the roadmap](RE_ROADMAP.md),
@@ -315,13 +361,15 @@ scripts/repo-python scripts/verify-toolchain.py --check
 scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 # Recreate only the selected owner(s) before comparing:
-scripts/repo-python scripts/replay-exact-units.py --unit reset-session-host-timed-animations
-scripts/repo-python scripts/build-match-unit.py --unit laser-line-drawing
-# Both drawing owners share this producer; compare without rebuilding twice.
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-drawing
-scripts/repo-python scripts/compare-linked-function.py --unit laser-infinite-drawing
-scripts/repo-python scripts/replay-exact-units.py --unit create-title-scene
-scripts/repo-python scripts/replay-exact-units.py --unit title-scene-load-thread
+scripts/repo-python scripts/replay-exact-units.py --unit title-scene-update-callback
+scripts/repo-python scripts/replay-exact-units.py --unit title-scene-draw-callback
+# Dispatch shares the latter producer; strict size comparison rejects its gap.
+scripts/repo-python scripts/compare-linked-function.py --unit draw-title-scene
+scripts/repo-python scripts/build-match-unit.py --unit initialize-title-scene
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-title-scene
+scripts/repo-python scripts/build-match-unit.py --unit draw-title-stage-selection
+# Strict member-field binding rejects the known stage-list transpose.
+scripts/repo-python scripts/compare-linked-function.py --unit draw-title-stage-selection
 ```
 
 ## Storage at transfer
