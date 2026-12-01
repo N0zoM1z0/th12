@@ -32,6 +32,10 @@ __forceinline DWORD &CachedBytes(SoundManagerQueueView *self, int index)
     return reinterpret_cast<DWORD *>(
         reinterpret_cast<unsigned char *>(self) + 0x1940)[index];
 }
+__forceinline DWORD PreparedTrackBytes(SoundManagerQueueView *self, int track)
+{
+    return self->records[track].storedBytes;
+}
 __forceinline const char *WaveArchivePath(SoundManagerQueueView *self)
 {
     // The original opens the distinct +0x516c archive pathname, rather
@@ -89,9 +93,8 @@ int __stdcall LoadPreparedMusic(int index, const char *name)
     }
 
     int track = FindSoundTrack(name, self);
-    SoundTrackRecord *record = self->records + track;
-    SetFilePointer(file, record->dataOffset, 0, FILE_BEGIN);
-    unsigned char *data = static_cast<unsigned char *>(malloc(record->storedBytes));
+    SetFilePointer(file, self->records[track].dataOffset, 0, FILE_BEGIN);
+    unsigned char *data = static_cast<unsigned char *>(malloc(PreparedTrackBytes(self, track)));
     if (!data)
     {
         CloseHandle(file);
@@ -100,10 +103,10 @@ int __stdcall LoadPreparedMusic(int index, const char *name)
         return -1;
     }
     DWORD read;
-    ReadFile(file, data, record->storedBytes, &read, 0);
+    ReadFile(file, data, PreparedTrackBytes(self, track), &read, 0);
     CloseHandle(file);
     LeaveRuntimeCriticalSection(&g_MainRuntime, 2);
-    CachedTrack(self, index) = record;
+    CachedTrack(self, index) = self->records + track;
     LoadedBuffer(self, index) = data;
     PlaybackBuffer(self, index) = data;
     CachedBytes(self, index) = CachedTrack(self, index)->storedBytes;

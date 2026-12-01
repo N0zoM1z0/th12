@@ -710,6 +710,32 @@ providers after shared changes. Fixed native callees remain mandatory even
 while constructor48, base119, refill570 and reader192 are open dependencies;
 exact parent bytes do not close whole-game playback or runtime behavior.
 
+## Prepared-music preload and fresh record-table reads
+
+[Preload](PREPARED_MUSIC_PRELOAD.md)4538E0/505 now has a complete native-bound
+source mapping and45-field recipe. Read-only target-attested review reconfirms
+its complete boundary and no external interior entry; origin stays indeterminate.
+Native uses EAX filename, stack index and RET4. Preserve filename copy before
+disabled checks, loaded-cache reuse/free, distinct archive path+516C, unchecked
+I/O/short reads, two different lock-release paths and final cache publication.
+
+Existing source retained one record pointer across external calls and gave
+467/505,42/native45 fields,341 full differences including38 missing. A generic
+runtime/index probe operation prevents slot2-only specialization of the real
+RuntimeCritical.cpp provider; this gives481/505 and201 full differences including
+24 missing, with all bytes before+302 exact. Keep this meaningful generic call
+path separate from fake ABI formals. The runtime helper is37/all1 with one
+commuted scale-one SIB byte at+31, not exact.
+
+Retain the selected track index, reloading manager+1984 for the offset, malloc
+length, ReadFile length and cached-record publication after runtime leave.
+Those fresh reads restore505/all45 but leave54 full differences. An ordinary
+PreparedTrackBytes accessor for the two independent length reads restores the
+native temporary schedule and complete505/all45 zero differences in strict cold
+primary PE/MAP/PDB comparison. TH10 provides the analogous fresh-index/size
+accessor clue, while TH12's VC9 profile, offsets, trace and lock contracts remain
+independent. The helper's SIB byte and playback/product closure remain separate.
+
 ## Exact sound-manager resource release
 
 [ReleaseSoundManager](SOUND_MANAGER_RELEASE.md)00453500 now cold-compares its

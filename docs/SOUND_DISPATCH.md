@@ -10,6 +10,7 @@ exact credit; original authorship and production TU partition remain unknown.
 | --- | ---: | --- |
 | `0x00453670` | 215 | `FindSoundTrack` |
 | `0x00453890` | 69 | `StartPreparedMusicFile` |
+| `0x004538E0` | 505 | `LoadPreparedMusic` |
 | `0x00453C30` | 154 | `ClosePreparedMusic` |
 | `0x00453FA0` | 1292 | `ProcessSoundQueue` |
 | `0x004544B0` | 200 | `PlayQueuedSoundEffect` |
@@ -107,6 +108,12 @@ Four complete owners pass canonical zero-difference comparison: track lookup,
 file-backed prepared start, prepared cleanup and the streaming worker. The
 storage correction moves the worker from the earlier 167-byte candidate to the
 complete native 177-byte body, with all seven decoded linked fields bound.
+
+Subsequent selected work also closes the complete505-byte prepared preload,
+with all45 fields and its fresh record-table read windows. See
+[preload lifetimes](PREPARED_MUSIC_PRELOAD.md) and
+[memory startup/construction](MEMORY_MUSIC_STREAM.md) for their separate
+canonical results and the still-open runtime-helper/playback dependencies.
 
 The dispatcher remains a source-present frontier: the frozen producer owns
 1408 bytes versus the complete 1292-byte TH12 target. Callee argument placement,

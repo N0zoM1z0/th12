@@ -809,3 +809,4 @@ InitializeFileMusicStream
 CreateFileMusicStream
 CreateMemoryMusicStream
 StartPreparedMusic
+LoadPreparedMusic

@@ -810,3 +810,4 @@ InitializeFileMusicStream,0x004537B0,function
 CreateFileMusicStream,0x004657A0,function
 CreateMemoryMusicStream,0x00465AA0,function
 StartPreparedMusic,0x00453AE0,function
+LoadPreparedMusic,0x004538E0,function

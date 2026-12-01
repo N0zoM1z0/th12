@@ -176,15 +176,45 @@ decoder initialization and native failure lifetimes. Source reuse does not add
 the file path's close-on-stop setup. See [the full memory contracts and selected
 replay scope](MEMORY_MUSIC_STREAM.md). Select both new units after this context
 changes, plus the binding/file/thread providers actually affected by an edit.
-Do not repeat unrelated historical cohorts. The preload owner4538E0/505 is the
-next existing-source/unmapped owner to review; constructor/base/refill/reader
+Do not repeat unrelated historical cohorts. Constructor/base/refill/reader
 private-protocol gaps remain separate.
-For preload, native receives EAX name plus stack index/RET4. It retains the
-track index but reloads the global record-table pointer after SetFilePointer,
-before ReadFile and after the runtime-section leave. Existing source instead
-captures a record pointer across these calls. TH10's analogous PreloadBgm uses
-fresh indexed table expressions too; use that ownership clue, not its older
-compiler profile, and compare the full505-byte TH12 owner before accepting it.
+
+Preload4538E0/505 now has a complete source mapping and45-field recipe, with
+strict complete cold zero differences. Native receives EAX name plus stack
+index/RET4. Preserve distinct archive/filename storage, copy-before-disable,
+unchecked I/O, partial cache states and inline-open-failure versus generic
+allocation/success unlock paths. Retain track index and reload global record
+table+1984 at offset, allocation length, read length and final publication reads.
+The small ordinary PreparedTrackBytes accessor, independently called before
+malloc and ReadFile, restores the final native temporary schedule, following
+TH10's analogous source clue while retaining TH12's own VC9 profile.
+
+Initial467/505/42fields/full341 -> generic lock inputs481/505/42/full201 with
+all bytes before+302 exact -> fresh table expressions505/505/all45/full54 ->
+size accessor505/all45/full0. The new probe keeps meaningful independent runtime
+and index inputs to maintained RuntimeCritical.cpp, preventing slot2 pruning;
+no unused formal or register directive is involved. Runtime leave431800/37
+still has one commuted scale-one SIB byte at+31 and receives no exact credit.
+See [preload contracts and selected scope](PREPARED_MUSIC_PRELOAD.md). Select
+`load-prepared-music`, `start-prepared-music`, `create-memory-music-stream` and
+`music-streaming-thread` after this actual preload/context change.
+All four selected canonical comparisons pass, and preload505/all45 is accepted.
+Historical startup/memory roots still give preload support491/505/all45/full269
+and specialized runtime32/37/all1/full25; preserve the independent generic lock
+operation in the505-byte canonical context. Do not confuse those support views
+with its accepted primary or regressions of startup277/memory665/thread177.
+
+Next larger closure: loader thread42E9B0 is still untracked. Bounded byte review
+locates its RET at42EB03 followed by twelve INT3 bytes (candidate340-byte extent;
+requires attested boundary/origin review before inventory addition). It reaches
+this file-music path at42EAC1. Existing-source dependencies include document
+acquisition124, resource loader466, file-exists141, sound reset187 and workspace
+factory96. Two missing source owners on that actual path are gameplay document
+load42E8F0/89 (slots5/6 with separate error exits) and ASCII initialization401090/
+391 (three chain registrations, VM reset/bind at0/62h). Recover those real owners
+rather than adding stubs. The thread uses the global gameplay scene and has no
+observed argument read; its current borrowed void-pointer prototype needs actual
+callback/worker evidence before changing it.
 
 ## Current score/compression checkpoint
 

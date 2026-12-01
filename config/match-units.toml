@@ -22405,3 +22405,64 @@ linkages = [
   { offset = 254, type = "REL32", symbol = "?CreateMemoryMusicStream@SoundDeviceOwnerView@@QAEJPAPAUMusicControllerView@@PBEKPAUSoundTrackRecord@@U_GUID@@KPAX@Z", target = 0x00465AA0, addend = 0 },
   { offset = 269, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6528 },
 ]
+
+[units.load-prepared-music]
+artifact_kind = "linked-pe"
+source = "src/PreparedMusicLoad.cpp"
+inputs = ["src/MusicStream.hpp", "src/SoundQueue.hpp", "src/SoundDevice.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/prepared-music-load-context.cpp", "src/MusicStream.cpp", "probes/memory-music-context.cpp", "src/FileMusicSetup.cpp", "probes/file-music-setup-context.cpp", "src/PreparedMusicClose.cpp", "src/SoundQueue.cpp", "src/PreparedMusicFile.cpp", "src/PreparedMusicStart.cpp", "src/SoundTrackLookup.cpp", "src/RuntimeCritical.cpp", "probes/sound-dispatch-context.cpp", "probes/music-stream-context.cpp", "src/DebugTraces.cpp"]
+normal_support_sources = ["src/DebugTraces.cpp"]
+output_dir = "build/match-linked/PreparedMusicLoad"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PreparedMusicLoadProbe@52"
+functions = ["LoadPreparedMusic"]
+symbol = "?LoadPreparedMusic@@YGHHPBD@Z"
+target_address = 0x004538E0
+size = 505
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6336 },
+  { offset = 25, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 16748 },
+  { offset = 88, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 16748 },
+  { offset = 108, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 512 },
+  { offset = 117, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 16 },
+  { offset = 127, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6336 },
+  { offset = 137, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 147, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6336 },
+  { offset = 158, type = "DIR32", symbol = "?g_PreparedMusicPreloadTrace@@3QBDB", target = 0x004A2F10, addend = 0 },
+  { offset = 163, type = "REL32", symbol = "?TraceSoundQueue@@YAXPBDZZ", target = 0x00454B00, addend = 0 },
+  { offset = 177, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 184, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2112 },
+  { offset = 190, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 196, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2354 },
+  { offset = 219, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 20844 },
+  { offset = 225, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x0049809C, addend = 0 },
+  { offset = 237, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 20844 },
+  { offset = 242, type = "DIR32", symbol = "?g_PreparedMusicMissingFileTrace@@3QBDB", target = 0x004A2F2C, addend = 0 },
+  { offset = 247, type = "REL32", symbol = "?TraceSoundQueue@@YAXPBDZZ", target = 0x00454B00, addend = 0 },
+  { offset = 256, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 263, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2112 },
+  { offset = 269, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 275, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2354 },
+  { offset = 291, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 298, type = "REL32", symbol = "?FindSoundTrack@@YGHPBDPAUSoundManagerQueueView@@@Z", target = 0x00453670, addend = 0 },
+  { offset = 304, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6532 },
+  { offset = 325, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x004980A0, addend = 0 },
+  { offset = 331, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6532 },
+  { offset = 341, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 357, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4, addend = 0 },
+  { offset = 362, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 20844 },
+  { offset = 367, type = "DIR32", symbol = "?g_PreparedMusicMissingFileTrace@@3QBDB", target = 0x004A2F2C, addend = 0 },
+  { offset = 372, type = "REL32", symbol = "?TraceSoundQueue@@YAXPBDZZ", target = 0x00454B00, addend = 0 },
+  { offset = 383, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 0 },
+  { offset = 388, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x00431800, addend = 0 },
+  { offset = 404, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6532 },
+  { offset = 424, type = "DIR32", symbol = "__imp__ReadFile@20", target = 0x004980A8, addend = 0 },
+  { offset = 431, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4, addend = 0 },
+  { offset = 441, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 0 },
+  { offset = 446, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x00431800, addend = 0 },
+  { offset = 452, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6532 },
+  { offset = 465, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6336 },
+  { offset = 472, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6400 },
+  { offset = 480, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6272 },
+  { offset = 494, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6464 },
+]
