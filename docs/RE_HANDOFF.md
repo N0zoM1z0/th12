@@ -1,16 +1,16 @@
-# TH12 reconstruction handoff — 2026-11-28
+# TH12 reconstruction handoff — 2026-12-01
 
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
-rows. This is a local checkpoint. Do not push without a new request. No
-compiler, analyzer or test job is running and no uncommitted source experiment is
-pending. Use the commit prefix the operator assigns to you. The last session used
-`claude-opus-5.5:` with no trailer, and replayed affected units only, not the
-whole historical cohort.
+rows. The current operator explicitly requests progress commits and pushes with
+the prefix `gpt-6.1-sol:`. This supersedes the previous checkpoint's local-only
+publication instruction for this work. Compare affected units only. No compiler,
+analyzer or test job is left running at transfer, and no uncommitted source
+experiment is retained.
 
 ## State and authority
 
-[Generated progress](PROGRESS.md) is the count authority (510 canonical exact
-functions at this checkpoint, up from 446 at the start of the last session).
+[Generated progress](PROGRESS.md) is the count authority; regenerate it from
+the ledgers rather than copying totals into this handoff.
 Source presence, exact codegen, dependency gates, native-product closure, runtime
 semantics and portability are separate. `config/build.toml` is still a skeleton:
 the reconstructed game is not runnable. Diagnostic address-anchor images must
@@ -28,7 +28,33 @@ open.
 | Compiler profiles, sources and bindings | `config/match-units.toml` |
 | Native product status | `config/build.toml` |
 
-## Last session (64 new exact owners)
+## Latest checkpoint
+
+Four new complete cold normal-COFF exact owners:
+
+- Frame-clock/power-settings startup 0044FFB0/100, eight relocations.
+- ASCII update callback 004014B0/22, one fixed aging-callee relocation.
+- Centered rectangle outside test 004086B0/123, one half-width constant.
+- Sound-manager initialization 00454B30/80, six relocations. The full owner is
+  52A0h bytes; the public queue view still ends at 5274h. Canonical storage must
+  cover the full extent before product execution.
+
+New source frontiers: ASCII queue aging 004022A0/124 (100-byte COFF, no fields,
+117 full differing/missing positions); line/curve vector controls
+00429520/0042D890 (225/native231 each, all five fields, 211 full differences);
+line/curve deceleration controls 00429400/0042D6E0 (**279/279 each, all five
+fields, only two differences at +27/+33**). The latter are entirely the
+`QueueMenuSound` ECX-versus-native-EDX input. Read the knowledge base sections
+[startup and vector controls](KNOWLEDGE_BASE.md#frame-clock-startup-ascii-queue-aging-and-laser-vector-controls)
+and [deceleration and sound initialization](KNOWLEDGE_BASE.md#laser-deceleration-slots-and-sound-manager-initialization).
+
+The sound-provider source is unchanged. Two private loop variants (local slot
+inside an indexed loop and direct array indexing) retained the same ABI gap and
+were discarded. Existing exact source contexts were not modified or replayed.
+All new owners had complete affected comparisons; lightweight CI and diff
+checks passed. These static results add no native-product/runtime closure.
+
+## Previous checkpoint (64 new exact owners)
 
 Findings are in the knowledge base sections
 [duplicate bodies, trace hooks and leaves](KNOWLEDGE_BASE.md#duplicate-body-owners-trace-hooks-and-standard-abi-leaves),
@@ -58,7 +84,12 @@ is drafted source without a unit; it belongs to the record-update package below.
 
 ## Next work
 
-1. **Cheap independent owners first.** These need no private callee ABI:
+1. **Close the shared sound ABI.** `QueueMenuSound` 00453D90 takes native EDX,
+   current ECX. It is the only remaining difference in both 279-byte laser
+   deceleration slots and the record bounce driver. Do not repeat the discarded
+   loop variants above or force a register declaration. A real source/context
+   change must replay its affected accepted contexts with explicit selectors.
+2. **Cheap independent owners.** These need no private callee ABI:
    - Rerun the masked duplicate scan after every batch.
    - Run the CFG standard-ABI scan for unsourced functions whose callees are all
      exact or CRT.
@@ -68,14 +99,14 @@ is drafted source without a unit; it belongs to the record-update package below.
      curve families.
    - Several size-matched frontiers are one register or schedule away. They are
      listed with their exact difference in the knowledge base.
-2. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
+3. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
    0040B670-0040C480. Each handler takes the record in a different register
    (EDX/EAX/EDI), so they can only match inside the real caller. It also needs
    409350, 40D6E0 (out-of-line VM `Notify` copy), 409900 (exact), the rectangle
    contact classifier 437810 and an inlined `CreateSceneAnimationVmId` path.
    Fixing `QueueMenuSound` (native EDX; signed `jl` loop bound from LFTR) also
    closes the bounce driver.
-3. **Actor package (previous queue).** Seven nonexact instruction callbacks:
+4. **Actor package (previous queue).** Seven nonexact instruction callbacks:
    see [the callback topic](ACTOR_INSTRUCTION_HOOKS.md). Then the laser
    override/data dependencies and the dispatcher/updater private-ABI contexts:
    see [construction](LASER_CONSTRUCTION.md) and [the roadmap](RE_ROADMAP.md),
@@ -162,6 +193,8 @@ scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 # Recreate only the selected owner(s) before comparing:
 scripts/repo-python scripts/replay-exact-units.py --unit initialize-gameplay-scene
+# Or the latest small accepted owners, only when those sources change:
+scripts/repo-python scripts/replay-exact-units.py --unit frame-clock-startup --unit ascii-text-queue-callback --unit session-centered-rectangle --unit sound-manager-initialization
 ```
 
 ## Storage at transfer
