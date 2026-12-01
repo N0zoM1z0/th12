@@ -21241,3 +21241,110 @@ linkages = [
   { offset = 33, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
   { offset = 91, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
 ]
+
+[units.laser-line-drawing]
+artifact_kind = "linked-pe"
+source = "src/LaserDrawing.cpp"
+inputs = ["src/LaserDataConstruction.hpp", "src/StageSceneDrawing.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp", "probes/laser-drawing-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/LaserDrawing"
+entry = "LaserDrawingProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["LaserLineInf::Slot0c"]
+symbol = "?Slot0c@LaserLineInf@@UAEHXZ"
+target_address = 0x00429AF0
+size = 182
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 24, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 39, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 60, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A3E08 },
+  { offset = 75, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00464640 },
+  { offset = 80, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 98, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+  { offset = 119, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 125, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 138, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 153, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 173, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+]
+
+[units.laser-infinite-drawing]
+artifact_kind = "linked-pe"
+source = "src/LaserDrawing.cpp"
+inputs = ["src/LaserDataConstruction.hpp", "src/StageSceneDrawing.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp", "probes/laser-drawing-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/LaserDrawing"
+entry = "LaserDrawingProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["LaserInfiniteInf::Slot0c"]
+symbol = "?Slot0c@LaserInfiniteInf@@UAEHXZ"
+target_address = 0x0042B100
+size = 182
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 24, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 39, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 60, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A3E08 },
+  { offset = 75, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00464640 },
+  { offset = 80, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 98, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+  { offset = 119, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 125, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 138, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 153, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 173, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+]
+
+[units.create-title-scene]
+artifact_kind = "linked-pe"
+source = "src/TitleSceneCreation.cpp"
+inputs = ["src/TitleSceneLifetime.hpp"]
+support_sources = ["src/TitleSceneLifetime.cpp", "src/StageSceneStorage.cpp", "src/AsciiSceneLifetime.cpp", "src/GameplaySceneLifetime.cpp", "src/SceneAnimationVm.cpp", "probes/gameplay-scene-lifetime-context.cpp", "src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+support_profiles = { "src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AsciiSceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/GameplaySceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/TitleSceneCreation"
+entry = "?CreateTitleScene@@YAPAUTitleSceneView@@XZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+functions = ["CreateTitleScene"]
+symbol = "?CreateTitleScene@@YAPAUTitleSceneView@@XZ"
+target_address = 0x0043F6B0
+size = 106
+linkages = [
+  { offset = 8, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 22, type = "REL32", symbol = "??0TitleSceneView@@QAE@XZ", target = 0x0043F250 },
+  { offset = 40, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468 },
+  { offset = 49, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40 },
+  { offset = 61, type = "DIR32", symbol = "?TitleSceneLoadThread@@YAIXZ", target = 0x0043F320 },
+  { offset = 72, type = "DIR32", symbol = "?TitleSceneLoadThread@@YAIXZ", target = 0x0043F320 },
+  { offset = 91, type = "REL32", symbol = "__beginthreadex", target = 0x0046E54B },
+]
+
+[units.title-scene-load-thread]
+artifact_kind = "linked-pe"
+source = "src/TitleSceneLoadThread.cpp"
+inputs = ["src/TitleSceneLifetime.hpp", "src/GameplaySceneLifetime.hpp", "src/RuntimeSessionLifetime.hpp", "src/MainRuntime.hpp", "src/AnimationDocument.hpp"]
+support_sources = ["src/TitleSceneCreation.cpp", "src/TitleSceneLifetime.cpp", "src/StageSceneStorage.cpp", "src/AsciiSceneLifetime.cpp", "src/GameplaySceneLifetime.cpp", "src/SceneAnimationVm.cpp", "probes/gameplay-scene-lifetime-context.cpp", "src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-session-lifetime-context.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
+support_profiles = { "src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AsciiSceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/GameplaySceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplaySessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/TitleSceneLoadThread"
+entry = "?CreateTitleScene@@YAPAUTitleSceneView@@XZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+functions = ["TitleSceneLoadThread"]
+symbol = "?TitleSceneLoadThread@@YAIXZ"
+target_address = 0x0043F320
+size = 165
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?InitializeTitleScene@@YAHXZ", target = 0x0043F3D0, addend = 0 },
+  { offset = 10, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 26, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
+  { offset = 34, type = "DIR32", symbol = "?g_GameplayScene@@3PAUGameplaySceneView@@A", target = 0x004B44F8, addend = 0 },
+  { offset = 59, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x00498084, addend = 0 },
+  { offset = 66, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 82, type = "DIR32", symbol = "?g_GameplayScene@@3PAUGameplaySceneView@@A", target = 0x004B44F8, addend = 0 },
+  { offset = 96, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 117, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004604E0, addend = 0 },
+  { offset = 125, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+  { offset = 141, type = "DIR32", symbol = "?g_TitleScene@@3PAUTitleSceneView@@A", target = 0x004B4530, addend = 0 },
+  { offset = 154, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+]

@@ -12,6 +12,8 @@ declarations and production TU organization remain open.
 | Destructor `0043F4F0..0043F6A7` | 440 | 36 | Two byte differences |
 | Allocation size `0043EED0..0043EED5` | 6 | 0 | Exact |
 | Global release `0043F720..0043F73B` | 28 | 3 | Exact |
+| Creation / worker start `0043F6B0..0043F719` | 106 | 7 | Exact |
+| Loader thread `0043F320..0043F3C4` | 165 | 12 | Exact |
 
 The accepted owners have complete cold primary PE/MAP/PDB contributions,
 current source/tool/producer receipts, exhaustive linked fields and zero
@@ -68,6 +70,50 @@ The destructor includes the genuine worker member and C++ exception cleanup.
 Its EH field binds the owning compiler-emitted static handler to `004974AE`;
 ordinary absolute member displacements remain fixed, including renderer file
 slot address adjustments that numerically resemble image addresses.
+
+## Creation and loader entry
+
+`CreateTitleScene` is now cold complete 106-byte primary PE/MAP/PDB exact,
+including all seven linked fields. Allocate/construct the full 5C38h title,
+clear the shared loading word, stop its embedded worker, publish its entry and
+active/stop fields, then start `_beginthreadex` with the title context and the
+worker's thread-ID destination. Native construction failure still flows into
+worker access; source does not add a null recovery path. The context contains
+the genuine title constructor and worker bodies with their existing per-TU
+profiles. The scene-dispatch caller at 4312AC remains unsourced.
+
+The entry value 0043F320 was absent from the provisional inventory. Independent
+canonical review finds a complete 165-byte owner ending at 43F3C4: all 47
+instructions, including one reachable NOP, belong to the recursive CFG; both
+returns and the neighboring seven/eleven-byte INT3 gaps are accounted for.
+There are no absolute interior references or external branch patterns into
+the extent. Both entry-address fields are in creation at 43F6ED/43F6F8. The
+inventory, boundary and origin ledgers now include this owner; reviewed
+behavior does not establish original authorship.
+
+This loader reads global state, consumes no context and returns with plain
+RET. Its supplied declaration is an ordinary no-argument cdecl function; the
+creation source explicitly casts its address to the thread API's callback
+type. Keep that native boundary separate from a portable thread interface.
+
+`TitleSceneLoadThread` is cold complete 165-byte primary PE/MAP/PDB exact,
+all 12 fields. Failure of `InitializeTitleScene` selects runtime mode2/3 from
+flag2000h and returns zero without setting the loading-complete word. Success
+with a gameplay scene waits for its current frame to reach180, unless runtime
+flags180h cancel the wait; each 16ms sleep is followed by a fresh gameplay-global
+read. Then capture renderer document slot1, invoke the real destructor on its
+captured value, reload that slot for delete and clear it. A null initial gameplay
+global skips both waiting and slot cleanup. Finally set the current title update
+chain's flag2 and publish loading-complete1. These snapshots/reloads are native
+behavior, not repaired concurrency semantics.
+
+The loader's producer includes its real creation caller and the full existing
+title/document context. Separate read-only complete MAP/PDB/field reviews also
+confirm creation106/all7 and the actual constructor201/all4 with zero byte
+differences in this combined context; their accepted primary recipes remain
+unchanged. `InitializeTitleScene` at0043F3D0/275 remains a fixed unsupplied callee
+and is the next source owner to close. These static results do not prove a
+runnable title system or original-game thread behavior.
 
 ## Destruction and publication timing
 

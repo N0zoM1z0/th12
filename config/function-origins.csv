@@ -639,6 +639,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043F180,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043F1E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043F250,unknown,TitleSceneLifetime,indeterminate,unknown,th12-title-scene-lifetime-origin-2026-11-26
+0x0043F320,unknown,TitleSceneLoading,indeterminate,unknown,th12-title-loader-origin-2026-12-01
 0x0043F3D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043F4F0,unknown,TitleSceneLifetime,indeterminate,unknown,th12-title-scene-lifetime-origin-2026-11-26
 0x0043F6B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

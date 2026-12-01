@@ -21,6 +21,20 @@ seven other callbacks and full actor/runtime cycle remain open. Read
 Named raw outputs and producer receipts below describe historical checkpoints,
 not artifacts guaranteed to remain on disk.
 
+## Title creation and newly inventoried loader
+
+`CreateTitleScene` (0043F6B0/106) and `TitleSceneLoadThread` (0043F320/165) are
+cold complete primary PE/MAP/PDB exact with all seven/twelve fields. The latter
+was missing from the provisional inventory, which now includes its reviewed
+47-instruction CFG and indeterminate origin. The denominator remains provisional.
+Its source preserves the global-state/no-context
+thread entry, cancellable loading wait, captured document slot with a late
+delete reload, and title-chain/loading publication. Creation106 and the actual
+constructor201 also fully compare with all seven/four fields in the loader's
+combined context. See [creation and loader contracts](TITLE_SCENE_LIFETIME.md#creation-and-loader-entry).
+The fixed 275-byte initializer at0043F3D0 remains unsourced; runtime closure and
+other inventory gaps remain open.
+
 ## Stored flags and ending singleton release
 
 `InitializeReplayStoredFlags` (0043F1E0) is cold normal-COFF exact across all
@@ -386,6 +400,23 @@ Second leaf batch (all standard ABIs):
 
 ## Laser family vtable slots
 
+Line/infinite drawing slots `LaserLineInf::Slot0c` (00429AF0) and
+`LaserInfiniteInf::Slot0c` (0042B100) are now cold complete 182-byte primary
+PE/MAP/PDB exact, all 12 fields each. `LaserDrawing.cpp` adds 32 then 192 in
+double precision to X, 16 in double to Y, and copies Z. The first VM receives
+`AddAngles(angle, float(pi/2))` in rotation Z and flag4 before drawing. Draw the
+second VM only when physical float +78 equals zero; NaNs skip it. Both VM bases
+and the constants/calls/global accesses remain independently bound.
+
+The first direct-member source already had 182 bytes but did not retain the
+first VM base across `AddAngles`, shifting the instruction/field layout. A
+normal local VM pointer, used for rotation, flags and drawing, recovers EDI's
+real liveness and the complete native schedules. The context includes the
+actual drawing service and its existing fogged/world/primitive graph, plus
+normal non-GL AngleMath/SecondaryScriptMath support; no private ABI declaration
+is substituted. Drawing-service exactness and full product/runtime parity
+remain open. Curve slot0C (911 bytes) remains unsourced.
+
 Native vtables: line 004A0654, infinite 004A0704, curve 004A06AC. Base
 defaults are exact in `LaserDataDefaults.cpp`. "Open" marks overrides that are
 still unsourced or nonexact.
@@ -395,7 +426,7 @@ still unsourced or nonexact.
 | 00 | 428B00/1604 open | 42C1A0/179 open | 42D030/1712 open |
 | 04 init | 4287C0/758 source | 42AB80/543 source | 42C3F0/815 source |
 | 08 | 429610/1233 open | 42ADA0/852 open | 42C770/1327 open |
-| 0C | 429AF0/182 open | 42B100/182 open | 42CCA0/911 open |
+| 0C | 429AF0 exact | 42B100 exact | 42CCA0/911 open |
 | 10 Unlink | 429BB0 exact | 42B1C0 exact | 42C720 exact |
 | 14 Transition | 42A800 source | 42BD90 source | 42E3E0 source |
 | 18 | 429BC0/1583 open | 42B1D0/1395 open | 42D9C0/1336 open |
@@ -407,8 +438,8 @@ still unsourced or nonexact.
 | 40 | 429150/677 open | base | base |
 | 50 | base | base | 42D980 exact |
 
-The 182-, 278-, 231- and 279-byte rows are sibling candidates for shared
-source shapes. Control slots follow the timed-control layout described in
+The 182-byte drawing siblings are exact; the 278-, 231- and 279-byte rows
+remain sibling frontiers. Control slots follow the timed-control layout in
 [STL instantiations and second leaf batch](#stl-instantiations-and-second-leaf-batch).
 
 ## Complete laser line initialization before live concrete splitting

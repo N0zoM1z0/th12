@@ -774,3 +774,7 @@ UpdateSessionHostLives,0x0041CE60,function
 UpdateSessionHostBombs,0x0041CF40,function
 ReleaseEndingScene,0x004110E0,function
 ResetSessionHostTimedAnimations,0x00421430,function
+LaserLineInf::Slot0c,0x00429AF0,function
+LaserInfiniteInf::Slot0c,0x0042B100,function
+CreateTitleScene,0x0043F6B0,function
+TitleSceneLoadThread,0x0043F320,function

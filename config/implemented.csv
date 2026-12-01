@@ -773,3 +773,7 @@ UpdateSessionHostLives
 UpdateSessionHostBombs
 ReleaseEndingScene
 ResetSessionHostTimedAnimations
+LaserLineInf::Slot0c
+LaserInfiniteInf::Slot0c
+CreateTitleScene
+TitleSceneLoadThread
