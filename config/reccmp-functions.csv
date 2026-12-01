@@ -811,3 +811,4 @@ CreateFileMusicStream,0x004657A0,function
 CreateMemoryMusicStream,0x00465AA0,function
 StartPreparedMusic,0x00453AE0,function
 LoadPreparedMusic,0x004538E0,function
+LoadGameplayDocuments,0x0042E8F0,function

@@ -56,6 +56,13 @@ ordinary two-argument stdcall. The existing acquisition owner remains a separate
 128/124-byte frontier; no register-forcing declaration or extra argument is added
 to make this caller pass. Full comparison rejects the extension owner.
 
+The later native-shaped ordinary do/while follow-up cold-preserves this actual
+renderer-input extension primary at238/all5/full1. Acquisition now has complete
+124-byte/eight-field shape with69 full entry/register differences; BeginLoad
+stays450/454/all20/full281. A filename-first trial is discarded. See
+[the real gameplay caller and ownership evidence](GAMEPLAY_DOCUMENT_LOADING.md)
+before repeating free-function interface permutations.
+
 ## Derived construction and host fields
 
 The derived program's observed allocation is 1098h bytes. Its base constructor

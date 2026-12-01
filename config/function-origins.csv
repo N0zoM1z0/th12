@@ -477,6 +477,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042E880,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042E8F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042E950,unknown,GameplaySceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
+0x0042E9B0,unknown,GameplaySceneLoadThread,indeterminate,unknown,th12-gameplay-loader-origin-2026-12-01
 0x0042EB10,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042EC00,unknown,GameplaySceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26
 0x0042EDE0,unknown,GameplaySceneLifetime,indeterminate,unknown,th12-gameplay-ascii-lifetime-origin-2026-11-26

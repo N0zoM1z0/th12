@@ -74,12 +74,12 @@ AnimationDocumentView *__stdcall AcquireAnimationDocument(int index, const char 
     if (!file)
         return 0;
     file->busy = 1;
-    while (!(g_MainRuntime.flags & 0x180))
+    do
     {
-        Sleep(1);
-        if (!file->busy)
+        if (g_MainRuntime.flags & 0x180)
             break;
-    }
+        Sleep(1);
+    } while (file->busy);
     TraceAnimationLoad(g_AnimationReadyTraceFormat, filename);
     return file;
 }

@@ -810,3 +810,4 @@ CreateFileMusicStream
 CreateMemoryMusicStream
 StartPreparedMusic
 LoadPreparedMusic
+LoadGameplayDocuments

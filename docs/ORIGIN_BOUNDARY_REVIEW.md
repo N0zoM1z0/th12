@@ -1,5 +1,14 @@
 # Origin and boundary inventory review
 
+Focused gameplay-loader follow-up (2026-12-01): the actual worker pointer fields
+42EBD3/42EBDC reach the previously omitted42E9B0..42EB03 entry. Target-attested
+read-only explicit-span review and independent canonical recursive CFG cover
+97 instructions/340 bytes and two RETs. Five preceding/twelve following INT3
+bytes, full-PE pointer and fixed-control scans, and neighboring canonical control
+review find no external interior entry. A reviewed boundary and indeterminate
+origin are added separately, without source mapping or exact acceptance. See
+[the complete loader contract](GAMEPLAY_DOCUMENT_LOADING.md).
+
 Focused sound follow-up (2026-12-01): StartSoundManager's callback pointer at
 452FF4/field452FF5 reaches the previously untracked4530E0..453118 worker.
 Target-attested read-only span review and independent canonical recursive CFG

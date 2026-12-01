@@ -161,6 +161,15 @@ not the next evidence. Original construction/TU/loop context remains an R09
 question, with actual interpreter/call-frame consumers providing the next R04
 dependency context.
 
+Later gameplay-caller follow-up preserves this actual renderer-input graph and
+changes only the acquisition wait to the native-shaped ordinary do/while,
+following TH10's analogous member source. Canonical acquisition now gives
+124/124/all8/full69, with entry renderer/index registers still reversed and
+strict field-position rejection. BeginLoad remains450/454/all20/full281. A
+filename-first real-parameter trial after the loop change leaves that acquisition
+frontier and worsens the new89-byte caller; it was discarded completely. See
+[the actual caller and ownership evidence](GAMEPLAY_DOCUMENT_LOADING.md).
+
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit process-secondary-program-extension-renderer-input --unit animation-document-load-script-resources --unit animation-document-acquire-script-resources
 scripts/repo-python scripts/compare-linked-function.py --unit process-secondary-program-extension-renderer-input

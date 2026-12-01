@@ -1,5 +1,14 @@
 # Animation document lifecycle
 
+Latest actual gameplay-caller follow-up: ordinary do/while now recovers the
+native acquisition loop and complete124-byte/eight-field shape. The canonical
+SCPT-context primary is124/124/all8/full69, still rejected by strict field
+positions because its entry renderer/index registers remain reversed. BeginLoad
+stays450/454/all20/full281. The new gameplay caller is89/all10/full2. See
+[the source and interface exclusions](GAMEPLAY_DOCUMENT_LOADING.md); historical
+129-byte results below describe the earlier loop, not the current selected
+primary. No new acquisition exact credit follows from matching size.
+
 The later [actual SCPT resource graph](SCRIPT_RESOURCES.md#independent-acquisition-receiver)
 retains an independent BeginLoad renderer input and verifies its separate slot
 publication at runtime. Its complete cold owners are BeginLoad 450/454 and

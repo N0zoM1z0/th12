@@ -736,6 +736,39 @@ primary PE/MAP/PDB comparison. TH10 provides the analogous fresh-index/size
 accessor clue, while TH12's VC9 profile, offsets, trace and lock contracts remain
 independent. The helper's SIB byte and playback/product closure remain separate.
 
+## Gameplay loader boundary and document dependency
+
+[Gameplay loading](GAMEPLAY_DOCUMENT_LOADING.md) adds the actual previously
+unmapped document owner42E8F0/89: acquire front.anm in slot5, return-1 after its
+shared broken-data log if absent; otherwise acquire bullet.anm in slot6, return-1
+after its distinct error log if absent, else return0. Do not undo slot5 when
+slot6 fails. The actual logger is AppendLog, without an ErrorLog flag write.
+The complete cold primary has89 bytes/all10 fields and two differences at+6/+48,
+both Acquire's EAX-versus-native-ECX slot inputs. Its first graph had a129/native
+124-byte provider and450/native454-byte BeginLoad. No exact
+credit follows from equal size or87 matching bytes.
+
+TH10's corresponding wait uses ordinary do/while, also matching TH12's native
+stop-before-Sleep/busy-afterward CFG. This recovers canonical acquisition124/
+124/all8/full69; BeginLoad remains450/454/all20/full281 and the caller89/all10/
+full2. Entry renderer/index registers stay reversed. A filename-first meaningful
+parameter-order trial leaves124/full69 and worsens the caller to89/full16; all
+source/probe/recipe bytes are restored to index-first. Actual renderer-member
+ownership/TU context is the next evidence, without unused self formals or
+register constraints. The retained loop improvement grants no exact credit.
+
+The actual loader thread42E9B0..42EB03 is newly tracked as a reviewed340-byte
+owner, with indeterminate origin and no source mapping. Attested read-only span
+and independent canonical recursive CFG cover97 reachable instructions, fifteen
+calls, thirteen local branches and two RETs. Five preceding/twelve following
+INT3 bytes, full-PE pointer/fixed-control and neighboring canonical-control
+review find no external interior entry. Startup pointer fields42EBD3/42EBDC
+reference its entry. Preserve its global scene snapshot, separate ASCII failure
+cleanup, mode3/update-chain failure tail, continuing null-format error path,
+file/memory archive split and ignored document/workspace results. Its current
+borrowed callback prototype remains a source obligation. ASCII initialization
+401090/391 is the next missing real dependency, not a stub to add.
+
 ## Exact sound-manager resource release
 
 [ReleaseSoundManager](SOUND_MANAGER_RELEASE.md)00453500 now cold-compares its

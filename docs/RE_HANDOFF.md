@@ -138,8 +138,8 @@ all1 support remain complete zero-difference. Constructor48/all2 still has27
 full differences; its native input labels are corrected to EDX self/EAX decoder/
 ECX bytes from actual465A0F. Base constructor116/119 and refill569/570 remain
 open. See [full file-music lifetimes and results](FILE_MUSIC_STREAM.md).
-The actual parent loader thread42E9B0 remains untracked and whole-game playback
-is not closed; preserve these native failure/publication contracts first.
+The actual parent loader thread42E9B0 now has a reviewed340-byte inventory
+boundary, but no reconstructed source; whole-game playback remains open.
 The next concrete constructor48 read boundary is post-base-call: native
 captures stack stride into ECX before zeroing four state fields, then publishes
 vtable and stride. Candidate reads stride later into EAX and publishes stride
@@ -204,17 +204,38 @@ and specialized runtime32/37/all1/full25; preserve the independent generic lock
 operation in the505-byte canonical context. Do not confuse those support views
 with its accepted primary or regressions of startup277/memory665/thread177.
 
-Next larger closure: loader thread42E9B0 is still untracked. Bounded byte review
-locates its RET at42EB03 followed by twelve INT3 bytes (candidate340-byte extent;
-requires attested boundary/origin review before inventory addition). It reaches
-this file-music path at42EAC1. Existing-source dependencies include document
-acquisition124, resource loader466, file-exists141, sound reset187 and workspace
-factory96. Two missing source owners on that actual path are gameplay document
-load42E8F0/89 (slots5/6 with separate error exits) and ASCII initialization401090/
-391 (three chain registrations, VM reset/bind at0/62h). Recover those real owners
-rather than adding stubs. The thread uses the global gameplay scene and has no
-observed argument read; its current borrowed void-pointer prototype needs actual
-callback/worker evidence before changing it.
+Gameplay document load42E8F0/89 now has complete source and a frontier recipe:
+89/all10/full2, both actual Acquire slot EAX versus native ECX opcodes at+6/+48.
+Preserve slot5/front.anm and slot6/bullet.anm, distinct failure logs, no rollback
+and plain return0/-1. Independent log inputs preserve the actual211/all12/full0
+provider. Its new real acquisition/script/resource context retains independent
+BeginLoad renderer inputs. No exact credit follows from89 matching size.
+
+Ordinary do/while, following TH10's corresponding source and TH12's native CFG,
+recovers Acquire124/124/all8/full69 from129/nine fields. BeginLoad stays450/454/
+all20/full281; entry renderer/index registers remain reversed. A real filename-
+first parameter trial after that loop change leaves124/full69 and worsens the
+caller to89/full16; it is completely discarded. Original index-first source,
+probes and recipes are restored, with only the native-shaped wait retained.
+Final selected cold primaries: caller89/all10/full2, Acquire124/all8/full69,
+BeginLoad450/454/all20/full281, extension238/all5/full1, host startup339/all15/
+full2, accepted host factory150/all7/full0. Five strict rejections remain;
+the existing exact factory is preserved. Four contexts only, no full cohort.
+TH10's counterpart is a renderer member: recover meaningful renderer ownership/
+TU context next, rather than adding an unused self formal or forcing ECX.
+
+Loader thread42E9B0..42EB03 is now separately inventoried/reviewed340 bytes with
+indeterminate origin and no source mapping. Attested read-only span plus canonical
+recursive CFG cover97 instructions/340 code bytes, fifteen calls, thirteen local
+branches and two RETs. Five preceding/twelve following INT3 bytes; full-PE pointer,
+fixed-control and neighbor-control review find no external interior entry.
+Startup pointer fields42EBD3/42EBDC reference entry. It reaches file-music
+initialization at42EAC1. The remaining missing initialization source is ASCII
+401090/391 (three chain registrations, VM reset/bind0/62h); two drawing callback
+destinations4014D0/9 and4014E0/7 also need separate attested span/source review.
+The thread captures the global gameplay scene and reads no formal input; its
+borrowed void-pointer prototype remains open. See
+[full loader/document contracts](GAMEPLAY_DOCUMENT_LOADING.md).
 
 ## Current score/compression checkpoint
 
@@ -378,7 +399,6 @@ matching field offsets.
 - RTTI names the runtime worker `ThreadInf` (`RuntimeWorkerView` in source); the
   worker start is inlined in the gameplay startup and out of line at 00464CB0.
 - Several referenced code addresses lie outside the provisional inventory:
-  - loader thread 0042E9B0
   - shot table entry 0043A810
   - `bad_alloc` destructor 0044D2A0
   - unreferenced accessor-shaped0044C3E0/4 immediately before the compressor;

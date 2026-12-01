@@ -9,7 +9,8 @@ authorship and TU partition remain indeterminate. The713-byte extent includes
 
 ## Initialization and publication
 
-The actual call at42EAC1 belongs to the still-untracked loader thread. After
+The actual call at42EAC1 belongs to the separately reviewed340-byte loader
+thread, whose source remains open. After
 FileExists succeeds, main-runtime byte+200 bit10h clear selects this file path.
 Native receives the passed manager in EAX and returns0/-1 with plain RET.
 
