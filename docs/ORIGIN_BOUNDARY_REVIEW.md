@@ -1,5 +1,16 @@
 # Origin and boundary inventory review
 
+Focused sound follow-up (2026-12-01): StartSoundManager's callback pointer at
+452FF4/field452FF5 reaches the previously untracked4530E0..453118 worker.
+Target-attested read-only span review and independent canonical recursive CFG
+cover14 instructions/57 code bytes, both loop edges and plain RET. Three
+preceding/seven following INT3 bytes separate it from StopSoundManager and
+SetupSoundManager. Incoming reference/control/pointer review found no external
+interior entry. A separate reviewed boundary and indeterminate origin are
+added; source and exact comparison are recorded separately in
+[the worker contract](SOUND_MANAGER_THREAD.md). Its ignored thread argument
+and lack of a return status must not be replaced with invented ABI formals.
+
 Focused follow-up (2026-11-28): the actor-ending producer revealed the previously
 untracked eight-byte callback 44A890..44A897. Its complete straight-line CFG, adjacent
 INT3 separation, actor+103C immediate-pointer binding and absence of fixed

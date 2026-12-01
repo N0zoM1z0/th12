@@ -456,9 +456,8 @@ completion state. This owner does not release DirectSound or prepared music.
 primary PE/MAP/PDB owner with all6 linked fields and zero differences. The
 ordinary meaningful receiver pointer naturally acquires native ESI. Its
 actual normal-COFF stop provider also compares all173 bytes/all13 bound fields
-inside this linked image. The actual796-byte effect loader454580 remains an
-unsupplied prerequisite for the remaining sound initialization graph; its
-wave-chunk finder is now exact as described below.
+inside this linked image. The actual796-byte effect loader454580 and its
+wave-chunk finder are now exact as described below; setup remains a frontier.
 
 Reset all twelve passed-manager request IDs to-1, leaving counts/pans alone,
 then stop the **global** manager worker pair. A zero passed-manager+10 returns
@@ -472,11 +471,36 @@ bytes or replace these five observed float storage boundaries. The field
 projection allocates no global data; canonical52A0h storage and original-game
 runtime remain separate obligations.
 
-The unmapped setup worker4530E0 ends with plain RET, despite the existing
-startup source's logical WINAPI callback declaration. Do not infer a RET4 or
-manufacture a DWORD result when reconstructing that entry. Recover its full
-boundary, actual callback contract and initialization provider453120 before
-supplying its body; caller codegen exactness alone does not close runtime ABI.
+## Sound-manager setup worker and callback boundary
+
+[SoundManagerThread](SOUND_MANAGER_THREAD.md) supplies the previously omitted
+4530E0..453118 entry. Target-attested read-only span review and independent
+canonical CFG cover14 instructions/57 bytes, with3 preceding/7 following INT3
+bytes, both local loop edges and no external interior entry. Its separate
+reviewed boundary and indeterminate origin extend the provisional inventory;
+there is no original-symbol or authorship claim.
+
+The worker takes no actual input, ignores Setup's result, waits with Sleep(1)
+while global stop state is0, publishes finished1 and returns with plain RET.
+The HWND comes from global+528C; Setup receives global manager/ECX and HWND/EDX.
+Both stop1 and cancellation2 end the wait. ESI is saved only on that wait path.
+Do not invent a DWORD result or unused formal from the Win32 callback type.
+The maintained no-argument/void declaration is explicitly cast at CreateThread;
+zero-argument WINAPI versus cdecl spelling is not established by plain RET.
+This follows the local TH10 worker/cast precedent using TH12's own native review
+and VC9 profile. Callback execution and thread-exit status remain runtime work.
+
+The new graph includes the real address-taking startup as normal support and
+independent setup/loader/parser/log inputs. The root's new operations use
+negative selectors so the parser's existing independent positive selector
+remains reachable. Actual setup/provider bodies and native bindings are checked
+over their complete extents; synthetic roots are never run as games.
+The worker is now accepted complete exact57/all7. Startup's corrected cast
+retains complete canonical normal-COFF66/all8 exactness and its full normal
+linked support body. Both producer graphs also retain loader796/all39,
+finder71/all1, log211/all12 and primary-format272/all3 complete zero-difference.
+Adding the actual worker context leaves Setup's787/791/all28/full284 frontier
+unchanged. Keep startup/worker/setup comparisons separate from callback runtime.
 
 ## Exact sound wave-chunk finder
 

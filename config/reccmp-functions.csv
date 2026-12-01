@@ -805,3 +805,4 @@ FindSoundWaveChunk,0x00453620,function
 LoadSoundEffect,0x00454580,function
 SetupSoundManager,0x00453120,function
 ReleaseSoundManager,0x00453500,function
+SoundManagerThread,0x004530E0,function

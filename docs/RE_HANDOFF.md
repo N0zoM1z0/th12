@@ -82,10 +82,10 @@ the distinct failure cleanup paths are preserved. Initialization scheduling,
 filename temporaries and cold-block order remain open. Failed descriptor,
 loop, real-formal-order and TH10 device-helper trials are recorded in
 [setup contracts and comparisons](SOUND_MANAGER_SETUP.md); retain VC9 profiles.
-Only the new setup unit needs replay after its TU edits. Worker4530E0 remains
-unsupplied. The worker's
-plain RET differs from the existing startup declaration's logical WINAPI ABI;
-review its full boundary/return contract before implementing it.
+Setup and worker now supply one another's actual context: select both
+`setup-sound-manager` and `sound-manager-thread` after edits to either TU or
+`probes/sound-manager-thread-context.cpp`; also select `start-sound-manager`
+after startup/callback declaration edits. See [worker contracts](SOUND_MANAGER_THREAD.md).
 The next resource owner, `ReleaseSoundManager`453500/275, is now complete exact
 with all25 fields. Ordinary inline release/delete of the captured owner restores
 the native capture-after-null-test boundary; direct manual forms gave274/275/
@@ -96,15 +96,20 @@ unguarded silence Stop, stale playback aliases and timer1 argument. Select only
 `release-sound-manager` after its separate TU edits. See
 [release order, ownership and comparison](SOUND_MANAGER_RELEASE.md).
 
-The next worker audit lead is4530E0..453118:14 decoded instructions/57 bytes,
-followed by7 CC bytes up to Setup453120. Its sole observed address reference is
-StartSoundManager's CreateThread argument at452FF5. It calls Setup with global
-manager/startup HWND, sleeps1 while global stop state is0, then publishes
-finished1 and returns with plain RET. This is a raw-byte lead, not a new reviewed
-inventory entry or exact acceptance. Use target-attested read-only boundary/
-reference review before adding it; correct the callback declaration/cast using
-only its actual inputs and return contract, then replay affected startup and
-worker/setup units. Do not manufacture a DWORD result or unused stack argument.
+`SoundManagerThread`4530E0..453118 is now a reviewed57-byte/14-instruction
+inventory/source owner and complete primary PE/MAP/PDB exact with all7 fields.
+Three preceding/seven following INT3 bytes, both loop edges, actual CreateThread
+address reference and no external interior entry were independently reviewed;
+origin remains indeterminate. The worker consumes no formal/result, ignores
+Setup's result, waits Sleep(1) while global stop state is0, then writes finished1
+and plain RET. Startup now explicitly casts this no-argument/void callback;
+its canonical normal-COFF66/all8 and full linked support body remain exact.
+Both selected graphs retain worker57/all7, loader796/all39, finder71/all1,
+log211/all12 and normal primary-format272/all3 complete zero-difference.
+Actual worker context leaves Setup787/791/all28/full284 unchanged. Keep callback
+execution/thread-exit status separate from these static results. The provisional
+inventory was extended for this real previously omitted owner; use generated
+progress for totals. Do not manufacture a DWORD result or unused argument.
 
 ## Current score/compression checkpoint
 
@@ -269,7 +274,6 @@ matching field offsets.
   worker start is inlined in the gameplay startup and out of line at 00464CB0.
 - Several referenced code addresses lie outside the provisional inventory:
   - loader thread 0042E9B0
-  - sound manager thread 004530E0
   - shot table entry 0043A810
   - `bad_alloc` destructor 0044D2A0
   - unreferenced accessor-shaped0044C3E0/4 immediately before the compressor;

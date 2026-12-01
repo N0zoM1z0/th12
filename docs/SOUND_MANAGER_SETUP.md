@@ -1,7 +1,7 @@
 # Sound-manager setup
 
 `SetupSoundManager` supplies the complete791-byte owner at00453120. Its actual
-caller is the still-unmapped setup worker at4530EB. The logical inputs are a
+caller is the now-supplied setup worker's call at4530EB. The logical inputs are a
 manager and HWND; native receives them in ECX/EDX and returns EAX with RET.
 The existing249-instruction boundary review and indeterminate origin remain
 unchanged. Source presence does not establish original nominal class names.
@@ -74,6 +74,9 @@ object, preserving its native standard stack boundary. The trace hooks are
 also normal support so native calls to their RET-only entries remain present.
 The setup worker's callback ABI and original-game DirectSound behavior remain
 separate from these static comparisons.
+The graph now includes the real57-byte worker and its address-taking startup,
+with the latter kept normal; see [the worker contract](SOUND_MANAGER_THREAD.md).
+Independent setup/provider inputs remain reachable through the diagnostic root.
 
 ## Complete comparison frontier
 
@@ -105,12 +108,15 @@ setup frontier's284 differences, so the canonical loader interface was
 restored and cold-verified. Do not repeat those trials without new evidence.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit setup-sound-manager
+scripts/repo-python scripts/build-match-unit.py --unit setup-sound-manager --unit sound-manager-thread
 scripts/repo-python scripts/compare-linked-function.py --unit setup-sound-manager
+scripts/repo-python scripts/compare-linked-function.py --unit sound-manager-thread
 ```
 
-Only the setup unit is needed after edits to its new TU. If a provider source
-changes, also replay that provider's selected canonical unit and compare its
-complete extent in this graph. Generated families are removed after terminal
-verification; never repopulate unrelated historical caches merely for these
-shared headers.
+Setup and worker now supply one another's real context. Select both
+`setup-sound-manager` and `sound-manager-thread` after edits to either TU or the
+new shared diagnostic root; include `start-sound-manager` when its source or
+callback declaration changes. If another provider source changes, also replay
+that provider's selected canonical unit and compare its complete extent in this
+graph. Generated families are removed after terminal verification; never
+repopulate unrelated historical caches merely for shared headers.

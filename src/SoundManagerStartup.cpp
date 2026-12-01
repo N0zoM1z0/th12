@@ -1,4 +1,5 @@
 #include "SoundQueue.hpp"
+#include "SoundManagerThread.hpp"
 #include <string.h>
 
 // Complete 52A0h manager beyond the observed queue prefix.
@@ -15,16 +16,14 @@ struct SoundManagerStartupFieldsView
 typedef char SoundManagerStartupLayout[(sizeof(SoundManagerStartupFieldsView) == 0x52a0 &&
     offsetof(SoundManagerStartupFieldsView, window) == 0x528c) ? 1 : -1];
 
-// Manager thread procedure at 004530E0 (outside the provisional inventory).
-DWORD WINAPI SoundManagerThread(void *manager);
-
 int __stdcall StartSoundManager(HWND window)
 {
     SoundManagerStartupFieldsView *fields =
         reinterpret_cast<SoundManagerStartupFieldsView *>(&g_SoundManagerQueue);
     memset(fields, 0, sizeof(*fields));
     fields->window = window;
-    fields->thread = CreateThread(NULL, 0, SoundManagerThread, &g_SoundManagerQueue, 0,
-        &fields->threadId);
+    fields->thread = CreateThread(NULL, 0,
+        reinterpret_cast<LPTHREAD_START_ROUTINE>(SoundManagerThread),
+        &g_SoundManagerQueue, 0, &fields->threadId);
     return 0;
 }

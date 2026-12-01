@@ -804,3 +804,4 @@ FindSoundWaveChunk
 LoadSoundEffect
 SetupSoundManager
 ReleaseSoundManager
+SoundManagerThread

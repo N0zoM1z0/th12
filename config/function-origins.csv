@@ -821,6 +821,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00452F00,unknown,SceneTransition,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00452FD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00453030,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004530E0,unknown,SoundManagerThread,indeterminate,unknown,th12-sound-manager-thread-origin-2026-12-01
 0x00453120,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00453500,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00453620,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
