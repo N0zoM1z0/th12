@@ -59,8 +59,12 @@ all float rounding points are preserved. Select only `stop-sound-manager` or
 `reset-sound-manager-effects` after changes to their separate TUs; when the
 stop provider changes select both. No historical sound/VM cohort was rebuilt.
 See [the exact contracts](KNOWLEDGE_BASE.md#exact-sound-manager-worker-stop-and-effects-reset).
-Next actual sound dependencies: wave-chunk finder453620/71 and effect loader
-454580/796. Setup453120/791 and worker4530E0 remain unsupplied. The worker's
+The wave-chunk finder453620/71 is also complete exact with its actual strncmp
+field and native ECX/EAX/EDI/stack inputs from four meaningful source arguments.
+Select `find-sound-wave-chunk` after TU edits. It preserves unchecked chunk
+stepping, output-before-compare and the real caller window (header length-12).
+Next actual sound dependency: effect loader454580/796. Setup453120/791 and
+worker4530E0 remain unsupplied. The worker's
 plain RET differs from the existing startup declaration's logical WINAPI ABI;
 review its full boundary/return contract before implementing it.
 

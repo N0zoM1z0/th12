@@ -456,9 +456,9 @@ completion state. This owner does not release DirectSound or prepared music.
 primary PE/MAP/PDB owner with all6 linked fields and zero differences. The
 ordinary meaningful receiver pointer naturally acquires native ESI. Its
 actual normal-COFF stop provider also compares all173 bytes/all13 bound fields
-inside this linked image. The callback-free71-byte wave-chunk finder453620 and
-the actual796-byte effect loader454580 remain unsupplied prerequisites for the
-remaining sound initialization graph.
+inside this linked image. The actual796-byte effect loader454580 remains an
+unsupplied prerequisite for the remaining sound initialization graph; its
+wave-chunk finder is now exact as described below.
 
 Reset all twelve passed-manager request IDs to-1, leaving counts/pans alone,
 then stop the **global** manager worker pair. A zero passed-manager+10 returns
@@ -477,6 +477,35 @@ startup source's logical WINAPI callback declaration. Do not infer a RET4 or
 manufacture a DWORD result when reconstructing that entry. Recover its full
 boundary, actual callback contract and initialization provider453120 before
 supplying its body; caller codegen exactness alone does not close runtime ABI.
+
+## Exact sound wave-chunk finder
+
+`FindSoundWaveChunk`00453620 now cold-compares the complete71-byte primary
+PE/MAP/PDB owner with its one actual `_strncmp` field and zero differences.
+The four logical inputs are data pointer, unsigned remaining bytes, tag and
+output-size pointer. Ordinary stdcall source naturally yields native ECX data,
+EAX remaining, EDI output and one stack tag/RET4; no fake parameter, forced
+register or padding is needed. Keep the existing34-instruction/71-byte boundary
+review and indeterminate origin. Calls at4546CB/45470C in the still-unsupplied
+effect loader454580 request the real `fmt ` and `data` chunks.
+
+Each nonempty iteration reads the eight-byte chunk header and publishes its
+unsigned payload size **before** comparing the tag. The actual bound callee at
+46DC03 has the four-byte `strncmp` protocol, including NUL termination; do not
+replace it with a DWORD equality or memcmp. A match returns header+8 without
+validating that payload size. A miss re-reads the output-size word after the
+call, subtracts payload+8 from the unsigned remaining count and advances by that
+same unpadded amount. It does not round odd chunks to RIFF word alignment or
+add an eight-byte minimum/header/payload bounds guard. Zero initial remaining
+bytes leave the output word untouched; exhaustion keeps the last published
+size. Malformed lengths retain native wrap/unchecked access, separately from
+future portable parsing.
+
+The real caller starts after the RIFF/WAVE prefix and supplies the header's
+length field minus12 at4546B8. Preserve that observed caller window when
+reconstructing the loader rather than substituting a conventional RIFF length
+calculation. This owner supplies no audio data, format validation or DirectSound
+resource lifetime. Select only `find-sound-wave-chunk` after TU edits.
 
 ## Typed laser rectangle-contact overrides
 

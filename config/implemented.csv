@@ -800,3 +800,4 @@ GrantSessionBomb
 AddSessionBombFragments
 StopSoundManager
 ResetSoundManagerEffects
+FindSoundWaveChunk
