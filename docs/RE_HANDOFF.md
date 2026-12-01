@@ -30,6 +30,46 @@ open.
 
 ## Latest checkpoint
 
+Complete first source for score-list/statistics drawing00447E10/673:
+
+- Packed1Ch entries, five difficulty lists of ten entries, signed stage/rank,
+  ten name bytes,64-bit timestamp and float metric. Rows end at record+590;
+  count/frames/five difficulty counts end at5A8, before stage cells+5AC.
+- Cold score primary **644/native673, all30 fields, 643 full diagnostic
+  differing/missing positions including29 missing bytes**. Native stack/RET4
+  versus candidate EDI/RET is open; native reuses its incoming slot for the row number.
+- The actual score dependency recovers the drawing dispatcher's native aligned
+  EBP frame and replay's native plain18h frame/EBP loop counter. Native case
+  order11/10/14/15/8 now gives dispatch **140/140/all14 fields, 60 differences**.
+  Fixed fields/local targets reject it: the score call lacks its native PUSH.
+  Replay is **1212/native1180/all51 fields, 1096 full differences including32
+  extra bytes**, superseding the previous120/140 and1237/1180 contexts.
+
+All three actual stage/replay/score drawing sources are included in the
+selected title producers, preserving the ASCII support's own `/Oi` profile.
+The score return is correctly declared integer; no ABI-forcing wrapper,
+register annotation, padding or target edit is added. Read
+[score contracts and complete frontiers](TITLE_SCENE_LIFETIME.md#score-list-drawing-and-stored-record-layout).
+
+The selected score/update-callback/draw-callback/stage/replay producers were
+cold-built serially on one CPU at low priority. Both callbacks remain complete
+seven-byte exact; stage-list remains411/all19 fields/six differences. All four
+nonexact drawing extents received full native comparisons with complete
+primary PE/MAP/PDB ownership, source receipts and every decoded field. No new
+exact ledger entry or historical-cohort replay. Lightweight CI, generated
+progress and diff checks passed.
+Source/recipe checkpoint `0482e15` is committed and pushed.
+
+Before score integration, combining stage8/state11 in a real graph or one TU
+retained every previous result. A shared replay position local retained1237;
+const settings references retained stage-list411/six. These bounded private
+checks are discarded, as is the initial score if-guard644/full640 variant;
+retained switch source gives644/full643. Do not repeat these hypotheses.
+The masked duplicate scan still finds40A20E/10 versus an existing chain thunk,
+but its real265-byte provider40A020 is unsupplied; masking gives no exact credit.
+
+## Previous checkpoint (replay source and CRT time identity)
+
 Complete first source for replay-selection drawing00446C20/1180:
 
 - Retained cold primary **1237/native1180, all51 fields, 1198 full diagnostic
@@ -263,11 +303,15 @@ is drafted source without a unit; it belongs to the record-update package below.
    compare affected owners with explicit selectors.
 2. **Finish title drawing ownership.** Stage-list411 needs the two native
    secondary-first/primary-second load pairs and LEA operands. Trace field-load
-   liveness before further algebraic variations. Replay drawing1180 now has
-   complete1237-byte source and native EDI input; investigate its local/frame
-   ownership and genuine caller/TU context. Drawing dispatch120/native140 has
-   the saved EDI but still lacks the native aligned frame. The main updater1184
-   is typed stack/RET4 but remains unsupplied. These are separate dependencies.
+   liveness before further algebraic variations; const field references do not
+   fix it. Score drawing644/native673 needs native stack/RET4 rather than its
+   current EDI input, and native row/address allocation. Dispatch140/140 has
+   its frame but still lacks the score stack argument; fixed fields reject60
+   differences. Replay1212/native1180 has the native frame and EDI receiver,
+   leaving header remainder/register scheduling and layout. The remaining
+   state14/15 drawing bodies at448690/847 and448FB0/932 are unsupplied, as is
+   the main updater1184 (typed stack/RET4). Reconstruct these genuine owners
+   before more graph guesses; keep ABI and codegen frontiers separate.
 3. **Finish the new standard-ABI frontiers.** The three complete rectangle
    contact slots have only four operand-load differences. Basic commutation,
    product promotion, free/member rotation helpers and coefficient-object
@@ -397,7 +441,7 @@ scripts/repo-python scripts/ci.py
 # Recreate only the selected owner(s) before comparing:
 scripts/repo-python scripts/replay-exact-units.py --unit title-scene-update-callback
 scripts/repo-python scripts/replay-exact-units.py --unit title-scene-draw-callback
-# Dispatch shares the latter producer; strict size comparison rejects its gap.
+# Dispatch shares the latter producer; strict fields reject the score-argument gap.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-scene
 scripts/repo-python scripts/build-match-unit.py --unit initialize-title-scene
 scripts/repo-python scripts/compare-linked-function.py --unit initialize-title-scene
@@ -405,8 +449,11 @@ scripts/repo-python scripts/build-match-unit.py --unit draw-title-stage-selectio
 # Strict member-field binding rejects the known stage-list transpose.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-stage-selection
 scripts/repo-python scripts/build-match-unit.py --unit draw-title-replay-selection
-# Strict size comparison rejects the complete1237/native1180 frontier.
+# Strict size comparison rejects the complete1212/native1180 frontier.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-replay-selection
+scripts/repo-python scripts/build-match-unit.py --unit draw-title-score
+# Score remains644/native673 with all30 fields bound in the complete diagnostic.
+scripts/repo-python scripts/compare-linked-function.py --unit draw-title-score
 ```
 
 ## Storage at transfer
@@ -416,9 +463,10 @@ diagnostic logs) were deleted. Private decompiler dumps, logs, staged recipes an
 Python caches under `.analysis/` were also deleted. Missing caches are
 intentional: cold-build an explicit `--unit` before comparing. Accepted ledger
 entries remain verified results; no receipts were refreshed by hand.
-This includes the replay-selection `/fp:fast` and `/Os` experiment families,
-their receipts, private scripts and native/CRT disassemblies; the findings
-remain in the title topic and knowledge base.
+This includes the combined graph, shared-position, const-field-reference and
+same-TU experiment families, the initial score guard backup, their receipts,
+private scripts and native/CRT disassemblies. Earlier replay `/fp:fast` and
+`/Os` families remain absent; findings are kept in the title topic/knowledge base.
 
 Preserved:
 
