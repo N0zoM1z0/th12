@@ -811,3 +811,5 @@ CreateMemoryMusicStream
 StartPreparedMusic
 LoadPreparedMusic
 LoadGameplayDocuments
+AsciiTextDrawCallback
+AsciiTextOverlayDrawCallback

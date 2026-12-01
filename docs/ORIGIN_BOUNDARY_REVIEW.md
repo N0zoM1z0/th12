@@ -1,5 +1,15 @@
 # Origin and boundary inventory review
 
+Focused ASCII draw follow-up (2026-12-01): actual initialization pointer fields
+40115C/4011B1 reach the previously omitted4014D0..4014D8 and4014E0..4014E6
+callbacks. Attested read-only spans and independent canonical straight-line CFGs
+cover four instructions/nine bytes and three instructions/seven bytes. Neighboring
+INT3 bytes, full-PE interior-pointer/fixed-control and canonical neighbor-control
+review find no external interior entry. Separate reviewed boundaries and
+indeterminate origins are added. The unaligned rdata4A977D entry-value pattern
+is not established as a pointer. See [callback contracts](ASCII_DRAW_CALLBACKS.md)
+for separate complete cold source/exact acceptance.
+
 Focused gameplay-loader follow-up (2026-12-01): the actual worker pointer fields
 42EBD3/42EBDC reach the previously omitted42E9B0..42EB03 entry. Target-attested
 read-only explicit-span review and independent canonical recursive CFG cover

@@ -769,6 +769,17 @@ file/memory archive split and ignored document/workspace results. Its current
 borrowed callback prototype remains a source obligation. ASCII initialization
 401090/391 is the next missing real dependency, not a stub to add.
 
+Its two draw-chain callbacks are now complete normal-COFF exact:4014D0/9 and
+4014E0/7, each with its actual sole REL32 and current cold source/tool/target
+receipt. Ordinary one-input fastcall forwards context, selector0 where present
+and each actual callee's EAX result. The observed draw targets consume two stack
+arguments/RET8 and one/RET4; no unused register formal or constant return is
+introduced. Separate attested spans and independent straight-line/control/
+pointer review add reviewed boundaries and indeterminate origins. An unaligned
+rdata4A977D entry-value pattern is not established as a pointer. See
+[full callback contracts](ASCII_DRAW_CALLBACKS.md). The340/101-byte drawing
+bodies and391-byte initialization remain separate source obligations.
+
 ## Exact sound-manager resource release
 
 [ReleaseSoundManager](SOUND_MANAGER_RELEASE.md)00453500 now cold-compares its

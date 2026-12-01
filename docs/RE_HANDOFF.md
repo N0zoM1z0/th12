@@ -231,8 +231,15 @@ branches and two RETs. Five preceding/twelve following INT3 bytes; full-PE point
 fixed-control and neighbor-control review find no external interior entry.
 Startup pointer fields42EBD3/42EBDC reference entry. It reaches file-music
 initialization at42EAC1. The remaining missing initialization source is ASCII
-401090/391 (three chain registrations, VM reset/bind0/62h); two drawing callback
-destinations4014D0/9 and4014E0/7 also need separate attested span/source review.
+401090/391 (three chain registrations, VM reset/bind0/62h). Its two drawing
+callbacks4014D0/9 and4014E0/7 are now separately reviewed/inventoried and complete
+normal-COFF exact with each actual REL32. Ordinary one-input fastcall wrappers
+forward context and actual EAX results to the observed stack-input/RET8 and
+RET4 drawing callees, without fake formals, stubs or manufactured results.
+Select `ascii-text-draw-callback` and `ascii-text-overlay-draw-callback` after
+their shared source/header changes. The unchanged22-byte update callback was
+not replayed just for a declaration in the new header. Drawing owners401790/340
+and402030/101 still lack source. See [callback contracts](ASCII_DRAW_CALLBACKS.md).
 The thread captures the global gameplay scene and reads no formal input; its
 borrowed void-pointer prototype remains open. See
 [full loader/document contracts](GAMEPLAY_DOCUMENT_LOADING.md).

@@ -108,12 +108,10 @@ using scripts0 and62h. Source reconstruction, codegen acceptance and runnable
 native-game closure remain separate from these complete boundary contracts.
 
 ASCII startup's update callback4014B0/22 already has an exact source owner.
-Two drawing pointer destinations still fall outside the inventory:4014D0 has
-a nine-byte PUSH0/PUSH ECX/CALL401790/RET sequence, followed by seven INT3 bytes;
-4014E0 has seven-byte PUSH ECX/CALL402030/RET, followed by nine INT3 bytes.
-These are bounded byte hypotheses requiring separate attested span/reference
-review before adding owners. Their actual callees use two stack arguments/RET8
-and one stack argument/RET4 respectively, and return EAX; the wrappers forward
-that result. The340-byte text pass consumes owner and pass selector (both0 and1
-are real callers), while the101-byte overlay calls it with1. Recover the small
-real callback owners without inventing unused register formals or draw stubs.
+Its two drawing destinations are now separately inventoried/reviewed and
+complete normal-COFF exact:4014D0/9 forwards context and selector0 to401790/RET8;
+4014E0/7 forwards context to402030/RET4. Each binds its actual sole REL32 and
+forwards EAX without manufacturing a result. See
+[their boundary and ABI contracts](ASCII_DRAW_CALLBACKS.md). The340-byte text
+pass and101-byte overlay remain source obligations; both0/1 selectors are actual
+native uses. Callback exactness does not close those larger drawing owners.
