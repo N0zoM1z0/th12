@@ -15,11 +15,12 @@ declarations and production TU organization remain open.
 | Creation / worker start `0043F6B0..0043F719` | 106 | 7 | Exact |
 | Loader thread `0043F320..0043F3C4` | 165 | 12 | Exact |
 | Initialization `0043F3D0..0043F4E2` | 275 | 15 | Two byte differences |
-| Drawing dispatch `0043FC00..0043FC8B` | 140 | 14 | 120-byte complete candidate |
+| Drawing dispatch `0043FC00..0043FC8B` | 140 | 14 | 60 diagnostic byte differences |
 | Update chain thunk `0043FC90..0043FC96` | 7 | 1 | Exact, normal COFF |
 | Draw chain thunk `0043FCA0..0043FCA6` | 7 | 1 | Exact, linked PE |
 | Stage-list drawing `004463C0..0044655A` | 411 | 19 | Six diagnostic byte differences |
-| Replay-selection drawing `00446C20..004470BB` | 1180 | 51 | 1237-byte complete candidate |
+| Replay-selection drawing `00446C20..004470BB` | 1180 | 51 | 1212-byte complete candidate |
+| Score-list drawing `00447E10..004480B0` | 673 | 30 | 644-byte complete candidate |
 
 The accepted linked owners were verified across complete cold primary
 PE/MAP/PDB contributions, source/tool/producer receipts and exhaustive linked
@@ -159,17 +160,17 @@ escape retains ECX and the native MOV EAX,ECX/tail-jump sequence. No private
 register declaration is substituted. The 1184-byte updater remains unsupplied.
 
 `TitleSceneDispatch.cpp` also supplies the complete drawing switch: states
-8/10/11/14/15 invoke their handlers, and every path returns1. The retained
-candidate is120/native140, with all14 decoded fields bound in the complete
+8/10/11/14/15 invoke their handlers, and every path returns1. Before score
+integration, its candidate was120/native140, with all14 fields bound in the complete
 diagnostic and 112 differing/missing positions including 20 missing bytes.
 Candidate-local destinations are rebased while preserving their own relative
 offsets; they are never remapped to the native layout. Supplying the actual
 state11 body recovers its private EDI receiver and the dispatcher's saved EDI,
 superseding the declaration-only116-byte result. The dispatcher's native
-eight-byte-aligned frame is still absent. Thus the real provider explains the
-register requirement but does not by itself explain the frame. Actual source,
-TU and compiler context remain open; no unused aligned local or fake ABI is
-introduced.
+eight-byte-aligned frame was still absent. State11 alone explains the register
+requirement but not the frame. The subsequent actual score provider recovers
+that frame; its current complete results are described below. No unused aligned
+local or fake ABI is introduced.
 
 ## Replay-selection drawing and time identity
 
@@ -202,7 +203,7 @@ but their second REL32 binds different secure functions. The earlier masked
 `localtim.obj` fingerprint establishes library family only; it cannot choose
 the time width. The origin note is corrected without granting CRT exact credit.
 
-The retained cold complete owner is1237/native1180. All51 decoded fields bind
+Before score integration, the cold complete owner was1237/native1180. All51 decoded fields bind
 by actual symbols/member roles; full diagnostic comparison retains1198
 differing/extra positions, including57 extra bytes. Strict size comparison
 rejects it. The EDI receiver is recovered naturally, but the candidate uses a
@@ -217,6 +218,18 @@ positions including67 missing bytes; its aligned20h locals and branch-chain
 dispatch also differ. Applying `/Os` to the supporting dispatcher yields68
 bytes instead of140. Neither profile is retained. These complete source and
 dependency findings grant no exact, runtime or whole-product credit.
+
+A later bounded combined-graph check supplies both actual stage8 and state11
+to the same drawing dispatcher. Complete comparisons retain dispatch120/140,
+stage-list411/411 with six differences, replay1237/1180 and the exact7-byte
+draw callback. Missing visibility of the other supplied drawing handler does
+not explain these gaps. Giving both replay phases a single shared position
+local also retains the complete1237-byte body and its64-byte alignment; do not
+repeat that scope-only hypothesis.
+Combining the actual dispatcher, stage-list and replay bodies in one private
+TU likewise retains all four complete results. Same-TU visibility alone does
+not repair the frame or the six settings operands; the maintained source
+partition is unchanged by that discarded check.
 
 ## Stage-list drawing and settings ownership
 
@@ -258,6 +271,72 @@ there is no exact credit. Commuting the sum, a two-dimensional shot-pair view
 and explicit selection snapshots retain these six differences. The first
 scalar-alias/branch-chain source was406 bytes. The producer includes the real
 dispatcher/initializer and the actual independent ASCII formatter/queue graph.
+Replacing the two selection snapshots with const field references, following
+the field-liveness lead from TH10/TH09, still gives411 bytes and the same six
+differences. Strict member bindings reject it. That private check is discarded;
+neither references nor textual read order establishes the native allocation.
+
+## Score-list drawing and stored-record layout
+
+`TitleScoreDrawing.cpp` supplies state10 at00447E10/673. Only physical phase2
+changes drawing state. Capture the difficulty from selection+100, initialize
+position(48,160,0) and style1. When selection+1D8 is zero, draw ten ranked
+entries, starting shade255 and reducing it by16 per row. The packed ARGB color
+has alpha/blue255 and matching red/green shade; Y advances by double18.
+The bounded native review covers all186 instructions through RET4, all30
+linked fields and the neighboring two/fifteen INT3 bytes. Existing reviewed
+boundary and indeterminate-origin classifications remain; this does not prove
+original nominal types, authorship or production TU partition.
+
+Each45F4h character/shot record has a18h prefix followed by five difficulty
+lists of ten1Ch-byte score entries. Entry fields are score DWORD+0, signed
+stage/rank bytes+4/+5, ten name bytes+6, packed64-bit timestamp+10 and float
+metric+18. The lists end exactly at record+590: count+590, signed frame total
++594 and five difficulty counts+598..5A8 precede the already reviewed stage
+cells at+5AC. These are compatible local physical views of the existing
+workspace, not a new allocation or canonical data-definition claim.
+
+A nonzero timestamp uses the genuine64-bit local-time wrapper, then freshly
+reloads the workspace pointer and selected record before formatting. Preserve
+the captured difficulty/row while reloading those owners. Date fields use the
+full year+1900, unlike replay selection's year modulo100. A zero timestamp
+uses the separate undated format. Stage and rank are sign-extended; no bounds,
+name-length, date-success or missing-record guards are added.
+
+Regardless of the list gate, draw count at(328,378,0), elapsed time at Y396
+and the captured difficulty's count at Y414. Time arguments are signed
+frames/216000, frames/3600 modulo60 and frames/60 modulo60. These accesses
+reload the selected record between real formatter calls. Finally restore the
+latest ASCII owner to white/style0. Formats and stage names remain external
+bindings. The genuine dispatcher declares this handler's integer return and
+stack/RET4 boundary; the old void declaration is superseded.
+
+The real score body changes its consumers even before its own codegen is
+exact: the drawing dispatcher acquires the native eight-byte-aligned EBP
+frame, and replay drawing loses its separate64-byte-alignment prologue and
+recovers the native18h locals with EBP available as a loop counter. This
+supersedes the earlier120-byte dispatcher/1237-byte replay context. The
+dispatcher cases are now written in native physical order11/10/14/15/8;
+the jump-table destinations remain fixed comparison obligations. No stack
+alignment annotation, padding or register declaration is added.
+
+Current complete score primary is644/native673 with all30 fields bound by
+actual role and643 full differing/missing positions, including29 missing bytes.
+Strict size comparison rejects it. Native uses a stack title argument/RET4
+and reuses that incoming slot for the row number. The candidate uses private
+EDI/RET and1Ch locals rather than18h; entry-address materialization also differs.
+Changing the initial phase guard to the family's natural switch preserves644
+bytes (the earlier if-guard diagnostic had640 differing/missing positions).
+No ABI-forcing wrapper or dummy argument is introduced.
+
+With native case order, complete dispatch is140/140/all14 fields but retains60
+full differences: the score call has no native PUSH argument, shifting later
+code destinations and changing alignment bytes. Strict exhaustive fields and
+fixed local targets reject it despite equal size. Complete replay is now
+1212/native1180/all51 fields, with1096 full differing/extra positions including32
+extra bytes. The native frame is recovered; header constant-remainder/register
+scheduling and full layout remain open. Source presence, frame recovery and
+equal sizes grant no exact or runtime credit.
 
 ## Destruction and publication timing
 

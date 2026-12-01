@@ -21399,7 +21399,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleSceneDispatch.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp"]
+support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp"]
 support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
 output_dir = "build/match-linked/TitleSceneDispatch"
 entry = "?InitializeTitleScene@@YAHXZ"
@@ -21411,7 +21411,7 @@ size = 140
 linkages = [
   { offset = 24, type = "DIR32", local = true, target = 0x0043FC6C },
   { offset = 29, type = "REL32", symbol = "?DrawTitleState11@@YGHPAUTitleSceneView@@@Z", target = 0x00446C20 },
-  { offset = 45, type = "REL32", symbol = "?DrawTitleState10@@YGXPAUTitleSceneView@@@Z", target = 0x00447E10 },
+  { offset = 45, type = "REL32", symbol = "?DrawTitleState10@@YGHPAUTitleSceneView@@@Z", target = 0x00447E10 },
   { offset = 61, type = "REL32", symbol = "?DrawTitleState14@@YGXPAUTitleSceneView@@@Z", target = 0x00448690 },
   { offset = 77, type = "REL32", symbol = "?DrawTitleState15@@YGXPAUTitleSceneView@@@Z", target = 0x00448FB0 },
   { offset = 93, type = "REL32", symbol = "?DrawTitleState8@@YGHPAUTitleSceneView@@@Z", target = 0x004463C0 },
@@ -21429,7 +21429,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/TitleSceneDispatch.cpp"
 inputs = ["src/TitleSceneLifetime.hpp"]
-support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp"]
+support_sources = ["src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp"]
 support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
 output_dir = "build/match-linked/TitleSceneDispatch"
 entry = "?InitializeTitleScene@@YAHXZ"
@@ -21447,7 +21447,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleStageSelectionDrawing.cpp"
 inputs = ["src/TitleSceneLifetime.hpp", "src/AsciiTextQueue.hpp", "src/GameplaySceneLifetime.hpp", "src/RuntimeSessionLifetime.hpp"]
-support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp"]
+support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/TitleScoreDrawing.cpp"]
 support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
 output_dir = "build/match-linked/TitleStageSelectionDrawing"
 entry = "?InitializeTitleScene@@YAHXZ"
@@ -21483,7 +21483,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleReplaySelectionDrawing.cpp"
 inputs = ["src/TitleSceneLifetime.hpp", "src/ReplaySessionLifetime.hpp", "src/AsciiTextQueue.hpp"]
-support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp"]
+support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp"]
 support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
 output_dir = "build/match-linked/TitleReplaySelectionDrawing"
 entry = "?InitializeTitleScene@@YAHXZ"
@@ -21544,4 +21544,51 @@ linkages = [
   { offset = 1093, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
   { offset = 1112, type = "DIR32", symbol = "__real@402e000000000000", target = 0x004A3EF8, addend = 0 },
   { offset = 1127, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+]
+
+[units.draw-title-score]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TitleScoreDrawing.cpp"
+inputs = ["src/TitleSceneLifetime.hpp", "src/AsciiTextQueue.hpp", "src/GameplaySceneLifetime.hpp"]
+support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleReplaySelectionDrawing.cpp"]
+support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
+output_dir = "build/match-linked/TitleScoreDrawing"
+entry = "?InitializeTitleScene@@YAHXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["DrawTitleState10"]
+symbol = "?DrawTitleState10@@YGHPAUTitleSceneView@@@Z"
+target_address = 0x00447E10
+size = 673
+linkages = [
+  { offset = 30, type = "DIR32", symbol = "__real@42400000", target = 0x004A3F50 },
+  { offset = 42, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
+  { offset = 52, type = "DIR32", symbol = "__real@43200000", target = 0x004A3F4C },
+  { offset = 149, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C },
+  { offset = 182, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4 },
+  { offset = 191, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C },
+  { offset = 215, type = "DIR32", symbol = "?g_TitleStageNames@@3QBQBDB", target = 0x004AEE60 },
+  { offset = 222, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
+  { offset = 275, type = "DIR32", symbol = "?g_TitleScoreDatedFormat@@3QBDB", target = 0x004A2014 },
+  { offset = 284, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0 },
+  { offset = 339, type = "DIR32", symbol = "?g_TitleScoreUndatedFormat@@3QBDB", target = 0x004A204C },
+  { offset = 344, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0 },
+  { offset = 362, type = "DIR32", symbol = "__real@4032000000000000", target = 0x004A3F08 },
+  { offset = 368, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
+  { offset = 400, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C },
+  { offset = 406, type = "DIR32", symbol = "__real@43a40000", target = 0x004A3F60 },
+  { offset = 419, type = "DIR32", symbol = "__real@43bd0000", target = 0x004A3F5C },
+  { offset = 451, type = "DIR32", symbol = "?g_TitleScoreCountFormat@@3QBDB", target = 0x004A2080 },
+  { offset = 460, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0 },
+  { offset = 469, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C },
+  { offset = 481, type = "DIR32", symbol = "__real@43c60000", target = 0x004A3F58 },
+  { offset = 548, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
+  { offset = 574, type = "DIR32", symbol = "?g_TitleScoreTimeFormat@@3QBDB", target = 0x004A2088 },
+  { offset = 579, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0 },
+  { offset = 588, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C },
+  { offset = 594, type = "DIR32", symbol = "__real@43cf0000", target = 0x004A3F54 },
+  { offset = 614, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
+  { offset = 627, type = "DIR32", symbol = "?g_TitleScoreCountFormat@@3QBDB", target = 0x004A2080 },
+  { offset = 632, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0 },
+  { offset = 637, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
 ]

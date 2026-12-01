@@ -48,9 +48,10 @@ The newly inventoried chain thunks 0043FC90/0043FCA0 are full cold seven-byte
 exact owners with one bound callee each. Actual callback-address publication
 is essential for the draw thunk's fastcall boundary: direct calls alone let
 LTCG remove its native ECX-to-EAX transfer. Also newly inventoried/sourced is
-drawing dispatch0043FC00/140. Supplying its real replay provider now yields120
+drawing dispatch0043FC00/140. Initially supplying its real replay provider yields120
 bytes, all14 fields and112 full differing/missing positions including20 missing
-bytes. Saved EDI is recovered; native stack alignment remains unexplained.
+bytes. Saved EDI is recovered. Score-source integration below supersedes the
+unexplained stack alignment in this earlier context.
 
 Stage-list drawing004463C0 is now complete411/411 source over the actual ASCII
 formatter/queue and stored stage cells. The session-settings owner projection,
@@ -67,7 +68,7 @@ State11 drawing00446C20/1180 now has complete source for the25-entry list and
 animated selected-replay/stage detail. Retain repeated page/slot/ASCII reads,
 the captured metadata across CRT calls, next-stage snapshots only below stage6,
 and the four-byte user name copy plus terminator. The actual formatter/queue
-graph naturally recovers the private EDI input. Cold complete primary1237/1180
+graph naturally recovers the private EDI input. Initial cold primary1237/1180
 binds all51 fields but retains1198 differing/extra positions including57 extra
 bytes. Its64-byte-aligned frame and header constant-remainder code differ from
 native. Strict comparison rejects; no exact credit follows from source presence.
@@ -83,10 +84,45 @@ callee identity. See [time identity and full source contracts](TITLE_SCENE_LIFET
 Ordinary cdecl and stdcall declarations yield the same1237-byte body. A bounded
 `/fp:fast` check retains the frame but substitutes reciprocal multiplication
 for native division; `/Os` gives1113 bytes and a different aligned frame/branch
-chain. Both are discarded. Actual replay source restores the caller's EDI
-save but leaves its frame open: earlier116 becomes120/native140, not exact.
+chain. Both are discarded. Before score integration, actual replay source
+restores the caller's EDI save but leaves its frame open:116 becomes120/native140.
 Do not repeat the declaration/profile checks, force registers or add inert
 aligned locals to hide this gap.
+
+## Actual score drawing restores the shared title frame
+
+State10 at00447E10/673 now has complete score-list/statistics source. Its
+packed1Ch entry stores signed stage/rank, ten name bytes,64-bit time and a
+float metric. Five difficulty lists of ten entries span record+18..58F,
+followed by count+590, signed frames+594 and five counts+598..5A8. The already
+reviewed stage cells begin immediately afterward at+5AC, within the same45F4h
+record. Retain captured difficulty, fresh workspace/selected-record reads after
+localtime and formatter calls, full calendar year and the distinct undated
+format. These source views do not supply canonical data or establish runtime.
+
+The actual score provider recovers the drawing dispatcher's eight-byte-aligned
+frame and removes replay drawing's own64-byte-alignment prologue. Its native18h
+local frame and EBP loop counter are now recovered. This changes the earlier
+120/140 and1237/1180 frontiers even though score drawing itself remains
+nonexact. The real dependency, rather than an alignment annotation, is the
+useful finding. See [score-list contracts and complete results](TITLE_SCENE_LIFETIME.md#score-list-drawing-and-stored-record-layout).
+
+Score primary644/673 binds all30 fields but retains643 full differing/missing
+positions including29 missing bytes. Its private EDI input differs from native
+stack/RET4; native reuses the incoming argument slot for the row number. The
+dispatcher's native case order11/10/14/15/8 gives140/140/all14 fields and60
+differences, still rejected by fixed field/local destinations. Replay becomes
+1212/1180/all51 fields with1096 full differences including32 extra bytes.
+Header remainder/register scheduling and the score ABI remain open. Equal
+sizes and recovered frames grant no exact credit.
+
+Before score integration, supplying only the two existing stage/replay bodies
+together or placing all three drawing sources in one private TU left their
+complete results unchanged. A shared replay position local also retained1237
+bytes. Const references to the two stage settings fields retained411/six and
+failed strict bindings. These bounded hypotheses are discarded. The masked
+duplicate scan still finds only40A20E's10-byte chain-thunk shape; its actual
+265-byte provider40A020 is unsupplied and the mask grants no exact credit.
 
 ## Stored flags and ending singleton release
 

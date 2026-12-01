@@ -2,7 +2,7 @@
 
 int __stdcall UpdateTitleScene(TitleSceneView *);
 int __stdcall DrawTitleState8(TitleSceneView *);
-void __stdcall DrawTitleState10(TitleSceneView *);
+int __stdcall DrawTitleState10(TitleSceneView *);
 int __stdcall DrawTitleState11(TitleSceneView *);
 void __stdcall DrawTitleState14(TitleSceneView *);
 void __stdcall DrawTitleState15(TitleSceneView *);
@@ -22,11 +22,11 @@ int __stdcall DrawTitleScene(TitleSceneView *scene)
 {
     switch (reinterpret_cast<TitleSceneDispatchFields *>(scene)->state)
     {
-    case 8: DrawTitleState8(scene); break;
-    case 10: DrawTitleState10(scene); break;
     case 11: DrawTitleState11(scene); break;
+    case 10: DrawTitleState10(scene); break;
     case 14: DrawTitleState14(scene); break;
     case 15: DrawTitleState15(scene); break;
+    case 8: DrawTitleState8(scene); break;
     }
     return 1;
 }
