@@ -36,7 +36,8 @@ counts also start with cached1 and therefore perform the final restoration.
 DrawAsciiTextRequest4018F0 receives the captured owner and current request as
 its two actual stack inputs. This caller does not consume its result. The
 maintained void declaration models that use; it is not a fabricated body or
-claim about original nominal return type. Its implementation is still missing.
+claim about original nominal return type. Its complete implementation is now in AsciiTextRequest.cpp, with a1840/native1848
+frontier; see [glyph request contracts](ASCII_TEXT_REQUEST.md).
 The text and overlay diagnostic graphs now include one another's real source,
 actual renderer/camera/math providers, the normal callbacks and independent
 renderer/camera inputs. Their anchor images are never executed as games.
@@ -56,12 +57,12 @@ initialization back into the for statement restores340/all23/full6. A signed
 camera cache, following TH10's logical viewport role, also leaves340/all23/full6.
 Both forms were discarded, retaining the simplest unsigned-cache/for-local
 counter source. Do not repeat those declaration/signedness trials or add a
-volatile/inert slot. The actual request renderer is the next meaningful source
-context to recover. Final selected cold replay of the retained source reconfirms
+volatile/inert slot. The actual request renderer now supplies that source context; it leaves these
+six byte differences unchanged. Final selected cold replay of the retained source reconfirms
 340/all23/full6. The overlay remains complete101/all11/full0 in every tested
 actual-text graph; its original fixed callee bindings are preserved.
 
-## Request owner to reconstruct next
+## Request owner and full extent
 
 Do not replace the reviewed1848-byte4018F0..402027 inventory extent by the
 analyzer's1787-byte instruction body4018F0..401FEA. Native RET8 ends at401FEA;
@@ -71,31 +72,39 @@ external-interior references originate in those owned table bytes and point
 into the instruction body. They are not15 independent external code entries.
 Actual direct callers are401865 in this pass and402187 in the adjacent254-byte
 owner. Recover and compare complete code/data ownership before accepting this
-larger request renderer. Its strlen scan, VM updates and glyph drawing remain
-separate from the pass owner's queue/camera traversal.
+larger request renderer. Its now-sourced strlen scan, VM updates and glyph
+drawing remain separate from the pass owner's queue/camera traversal. The
+90-byte direct sprite setter is complete exact; the full request remains a
+frontier. See [current results and the next geometry context](ASCII_TEXT_REQUEST.md).
 
 ## Scoped validation
 
-Source edits to the text pass affect both explicit recipes below, because the
-overlay now links its actual body. Rebuild only these two contexts. Existing
+Source edits now affect the four connected request/glyph/pass/overlay recipes,
+because each uses the actual provider graph. Use the selectors in
+[the request workflow](ASCII_TEXT_REQUEST.md#rebuild-and-source-examples). Existing
 normal-COFF callback declarations and sources are unchanged, so their original
 canonical units need no historical replay just because they compile as support.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit draw-ascii-text-pass \
+scripts/repo-python scripts/build-match-unit.py --unit draw-ascii-text-request \
+  --unit bind-ascii-glyph-sprite --unit draw-ascii-text-pass \
   --unit draw-ascii-text-overlay
+scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-request
+scripts/repo-python scripts/compare-linked-function.py --unit bind-ascii-glyph-sprite
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-pass
 scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-overlay
-scripts/repo-python scripts/test-ascii-text-drawing.py
+scripts/repo-python scripts/test-ascii-text-request.py
 ```
 
-Run scripts/test-ascii-text-overlay.py as well after actual overlay TU/root
-changes. Its separate fixture-backed source inputs were unchanged during the
-text-pass follow-up and its earlier passing result was not rerun merely for a
-new dependency in the native comparison graph.
+Run scripts/test-ascii-text-drawing.py after actual pass changes and
+scripts/test-ascii-text-overlay.py after actual overlay changes. Those separate
+fixture-backed source inputs were unchanged during the request follow-up;
+their earlier passing results were not rerun merely for a new dependency in
+the native comparison graph.
 
 The new five-source real-CRT driver passes all six bounded examples using
-maintained pass/overlay/callback/flush code with explicit request/camera fixtures. It covers empty/negative
+maintained pass/overlay/callback/flush code with explicit request/camera fixtures.
+It covers empty/negative
 counts, selector filtering, full-word mode changes2->1, count growth/shrinkage
 inside a request, mode mutation during flush, current-renderer replacement,
 late camera/device/viewport reads and the actual overlay callback chain. It

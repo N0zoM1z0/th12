@@ -5826,3 +5826,41 @@ one alignment byte and three five/four/six-entry switch tables (60 bytes).
 Analyzer interior references from those owned table cells are not external
 code entries. Both actual callers pass owner/request stack words and RET8;
 this pass ignores its result. See [full contracts and scoped commands](ASCII_TEXT_DRAWING.md).
+
+
+## Exact glyph sprite setter and complete ASCII request source
+
+BindAsciiGlyphSprite402390/90 now passes complete cold primary PE/MAP/PDB replay
+with an exhaustive empty field list and zero differences. The real two inputs
+naturally use EAX VM/ECX sprite; four ordinary chained UV assignments reproduce
+all four float temporary store/reload sequences. Boundary90/24 instructions,
+three preceding/six following INT3 bytes and indeterminate origin are reviewed.
+It publishes sprite/UVs and changes no VM file, script, flags or size. This is
+a distinct owner from file binding392, not a shortcut through that operation.
+
+DrawAsciiTextRequest4018F0 now has complete natural source with all three switch
+tables and63 native fields (18 local). Retained cold primary1840/native1848,
+full1588 differing/missing positions including8 missing, is rejected by strict
+size acceptance. Early VM-pointer source gives1836/all63/full1719; owner field
+expressions and late method receiver give1836/all63/full1554. Native font3/4
+reload the current character after writing pen Y; preserving that real read
+boundary gives the retained1840 result. A precise overlapping-physical-view
+negative control fails the cached byte form; the reread form and all source
+examples pass. Keep semantic correctness independent of the full-byte count.
+
+Font5 period centering intentionally differs from right alignment; font3/4 reset
+Y for each nonblank glyph and comma adds unscaled3.0. Space retains the current
+advance, and newline uses scaled line height but unadjusted X. Shadow adds/
+subtracts2.0 from live coordinates, halves alpha and reloads foreground color.
+File, text and renderer inputs stay fresh across drawing calls. Unknown fonts
+reuse the existing sprite. Native required checks/cleanup/returns are preserved.
+
+Actual geometry support is1100/1141 with its third corner stacked/RET12 instead
+of native EBX/RET8; submission is1335/1320. Neither gains exact credit. The real
+geometry dispatcher/caller ownership context is the next useful ABI evidence,
+including canonical rotation/mode/dispatch providers absent from this new graph.
+Do not force registers or invent formals. Text pass340/all23/full6 remains open;
+overlay101/all11/full0 remains exact with the actual complete request provider.
+Only the four connected units were cold-built; unchanged fixture-backed text/
+overlay source drivers and historical renderer/camera cohorts were not replayed.
+See [complete contracts, source examples and scope](ASCII_TEXT_REQUEST.md).

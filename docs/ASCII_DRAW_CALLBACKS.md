@@ -90,7 +90,9 @@ acceptance. ESI renderer and EDI camera inputs arise naturally. The actual
 text-pass declaration binds401790/RET8 with two real stack words. Its new actual
 340-byte source is now linked in both contexts and still has six complete byte
 differences, while the overlay retains101/all11/full0. Request rendering1848
-remains missing. No diagnostic image was executed.
+now has complete source and a1840-byte/63-field frontier; its90-byte direct
+sprite setter is complete exact. See [the actual request graph](ASCII_TEXT_REQUEST.md).
+No diagnostic image was executed.
 
 The four-source real-CRT driver executes maintained overlay/callback/flush code
 with explicit text-pass and camera fixtures. Direct and callback cases check
@@ -113,8 +115,8 @@ callback inputs were unchanged; their actual object was compiled as support with
 historical canonical callback units. Select the overlay after separate TU/root
 edits, and providers' actual canonical/consumer contexts after provider edits.
 
-After linking the actual text pass, select both draw-ascii-text-pass and
-draw-ascii-text-overlay for text source/root changes. The separate overlay TU
-also occurs in both contexts. Do not rerun only the old declaration-backed
+After linking actual request/glyph sources, select the four connected units
+listed in [the request workflow](ASCII_TEXT_REQUEST.md#rebuild-and-source-examples)
+for shared source/root changes. The separate overlay TU occurs in each context. Do not rerun only the old declaration-backed
 context after changing either actual body. The normal callback source/header
 inputs remain unchanged; no historical canonical callback replay is needed.

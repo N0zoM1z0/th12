@@ -388,19 +388,44 @@ unsigned-cache/for-local-counter form; early function-scope initialization gives
 344/340/full67 (4 extra), separate for initialization and signed cache both
 leave340/full6. Do not repeat those forms or invent a slot to conceal differences.
 
-The next source owner is DrawAsciiTextRequest4018F0/1848. Its declaration now
-records two real stack inputs/RET8, with no implementation credit. Preserve
-1787 instruction bytes, one alignment byte and three five/four/six-entry switch
-tables through402027. The analyzer's15 interior references come from those owned
-table cells; do not shrink to its1787-byte instruction body. Both actual callers
-are401865/402187. See [pass/request contracts](ASCII_TEXT_DRAWING.md).
+DrawAsciiTextRequest4018F0/1848 now has complete natural source in its own TU.
+Retained complete cold primary1840/native1848 binds all63 fields (18 local),
+with1588 full differing/missing positions including8 missing; strict size
+acceptance rejects it. Early VM-pointer source gives1836/all63/full1719, direct
+owner fields/late VM method receiver give1836/all63/full1554. Native font3/4
+reread the character after writing pen Y: a targeted overlapping-view control
+fails the cached form and passes the retained reread. All focused three-source
+real-CRT examples pass, including fonts0..5, high bytes, font5 centering asymmetry,
+newline/space advance, NaN filtering, transparent/odd shadow alpha and live
+file/text/color/renderer/pen changes. No original-game runtime claim follows.
 
-Select draw-ascii-text-pass and draw-ascii-text-overlay after edits to either
-actual TU/root; they now link one another's source. Run the new focused
-scripts/test-ascii-text-drawing.py for text integration, and the separate
-scripts/test-ascii-text-overlay.py after actual overlay changes. The latter's
-inputs were unchanged during the text follow-up and its earlier passing result
-was not repeated. No historical callback/camera cohort replay is required.
+The real direct sprite setter402390/90 is now complete cold exact with zero
+fields and native EAX VM/ECX sprite. Natural chained assignments reproduce four
+float temporaries; it changes no file, flags or size. Both boundaries/origin
+were independently reviewed. Do not replace it with the distinct file binder392.
+The actual complete request graph preserves overlay101/all11/full0 and text
+pass340/all23/full6. See [full glyph/request contracts](ASCII_TEXT_REQUEST.md).
+
+Next recover actual geometry dispatcher/caller ownership/context. In this graph
+BuildAnimationVmQuad is1100/native1141 and receives its third corner on the stack
+with RET12, instead of native EBX/RET8. Submission support remains1335/native1320.
+Request retains EBX owner/EBP request versus native EBP owner/EDI request and a
+different scratch frame. Its canonical geometry graph also has real
+AnimationVmRotation.cpp, AnimationGeometryMode.cpp and
+probes/animation-geometry-dispatch-context.cpp, absent from the request graph.
+Use actual source context before an ABI/formal-order workaround. Preserve the
+full1848-byte request extent, including its one alignment byte and15 DWORD
+switch targets; do not shrink to the analyzer's1787-byte instruction body.
+
+Select draw-ascii-text-request, bind-ascii-glyph-sprite, draw-ascii-text-pass
+and draw-ascii-text-overlay after shared request/glyph/probe edits; they all
+use the actual provider graph. Run scripts/test-ascii-text-request.py for new
+request semantics. The older fixture-backed drawing/overlay drivers' source
+inputs were unchanged and their earlier passing results were not repeated.
+No historical callback/camera/renderer cohort replay is required. The preserved
+private frontier helper now retains candidate-relative owner-local pointer
+fields; bounded existing-image controls give glyph/overlay0, pass6 and request
+1588 differences. Maintained Oracle/admission scripts are unchanged.
 
 Worker-only changes select gameplay-scene-load-thread and its focused
 scripts/test-gameplay-loader.py. The shared loading header or startup TU selects
@@ -505,7 +530,7 @@ Optional private helpers (ignored, not maintained tools) are kept in
 | `abi2.py` | CFG standard-ABI scan |
 | `vtables.py` | Table and vtable slot scan |
 | `lnkdis.py UNIT` | Linked candidate disassembly, decoded fields, raw diff |
-| `frontier.py UNIT` | Complete diagnostics for simple nonexact linked owners; not acceptance |
+| `frontier.py UNIT` | Complete diagnostics preserving candidate-relative owner-local fields; not acceptance |
 | `objdis.py`, `objcmp.py`, `expdis.py` | COFF candidate views |
 | `setsource.py`, `setlinks.py`, `setrelocs.py`, `accept.py` | Ledger and recipe editing; run `accept.py` only after a zero-difference compare |
 | `batch.sh UNIT...` | Build and compare, logging to `build/diag-*` |

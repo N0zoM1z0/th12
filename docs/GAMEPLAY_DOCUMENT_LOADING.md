@@ -126,8 +126,9 @@ forwards EAX without manufacturing a result. See
 [their boundary and ABI contracts](ASCII_DRAW_CALLBACKS.md). The101-byte overlay
 now has complete exact source with all11 fields. The340-byte text pass now has
 complete source/all23 fields with six real stack-displacement differences; its
-request renderer1848 remains unsupplied. Both0/1 selectors are actual native
-uses. See [pass contracts and selected scope](ASCII_TEXT_DRAWING.md).
+request renderer1848 now has complete source/all63 fields and a1840-byte
+frontier, with exact90-byte sprite binding. Both0/1 selectors are actual native
+uses. See [request contracts and selected scope](ASCII_TEXT_REQUEST.md).
 
 ## Loader source and bounded cold follow-up
 

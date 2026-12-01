@@ -818,3 +818,5 @@ CreateAsciiScene
 GameplaySceneLoadThread
 DrawAsciiTextOverlay
 DrawAsciiTextPass
+DrawAsciiTextRequest
+BindAsciiGlyphSprite
