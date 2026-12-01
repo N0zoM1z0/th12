@@ -30,6 +30,38 @@ open.
 
 ## Latest checkpoint
 
+Five new complete cold primary PE/MAP/PDB exact owners:
+
+- Host timed-animation reset 00421430: **126 bytes, four fields**. Real event
+  service context, two event1 signals, flag200h clear and lazy timer reset.
+- Line/infinite laser drawing 00429AF0/0042B100: **182 bytes, twelve fields
+  each**. A normal first-VM pointer retains its lifetime across AddAngles and
+  recovers the native EDI base and full schedule. The actual drawing service
+  graph is present; that provider remains a separate nonexact owner.
+- Title creation/worker start 0043F6B0: **106 bytes, seven fields**. Real title
+  constructor and worker bodies, preserved per-TU profiles.
+- Title loader thread 0043F320: **165 bytes, twelve fields**. This owner was
+  missing from the provisional inventory. All 47 instructions, both returns,
+  the reachable NOP, neighboring INT3 gaps and external references are now
+  reviewed. It consumes no context and uses plain RET; the creation source
+  explicitly casts its no-argument cdecl entry to the thread API callback type.
+
+In the loader's combined producer, separate read-only full owner/field reviews
+also confirm actual creation106/all7 and constructor201/all4 with zero byte
+differences. Their accepted primary recipes remain unchanged. See
+[title creation/loading](TITLE_SCENE_LIFETIME.md#creation-and-loader-entry),
+[laser drawing](KNOWLEDGE_BASE.md#laser-family-vtable-slots) and
+[host reset](KNOWLEDGE_BASE.md#host-counters-and-quantized-reference-input).
+
+The counter indexed-postincrement experiment fixes fragment address/event
+allocation but moves the increment before the callback: life210 retains twelve
+differences. An inline next-slot helper retains the original21. Both were
+discarded; unchanged source cold-compares again at21/24 differences. No
+historical header cohort was replayed. All five new owners passed complete
+strict comparisons, lightweight CI and diff checks.
+
+## Previous checkpoint (stored flags, ending release and host frontiers)
+
 Two new complete cold exact owners:
 
 - Stored-flag initialization 0043F1E0: normal COFF, all 99 bytes and its sole
@@ -151,7 +183,12 @@ is drafted source without a unit; it belongs to the record-update package below.
 
 ## Next work
 
-1. **Finish the new standard-ABI frontiers.** The three complete rectangle
+1. **Close the title loading initializer.** The newly exact thread calls the
+   still-unsourced 0043F3D0/275 owner. Inspect its actual chain creation and
+   registration context next; preserve the creation/loader's native global
+   reloads, thread-entry boundary and per-TU profiles. Use a new selected
+   producer for integration, then compare complete affected owners.
+2. **Finish the new standard-ABI frontiers.** The three complete rectangle
    contact slots have only four operand-load differences. Basic commutation,
    product promotion, free/member rotation helpers and coefficient-object
    forms are already recorded; do not repeat them or mask the four bytes.
@@ -160,24 +197,25 @@ is drafted source without a unit; it belongs to the record-update package below.
    quantized input setter and the earlier 00412570 quantizer share an unresolved
    integer/FPU/refresh-store schedule; recover real callers rather than forcing
    spills, volatile access or a register ABI.
-2. **Close the shared sound ABI and body.** `QueueMenuSound` 00453D90 takes native EDX,
+3. **Close the shared sound ABI and body.** `QueueMenuSound` 00453D90 takes native EDX,
    current ECX. It is the only remaining difference in both 279-byte laser
    deceleration slots and the record bounce driver. The provider itself is
    134/native135 and has loop/address-shape differences too. Do not repeat the
    discarded loop/signature variants above or force a register declaration.
    A real source/context change must replay its affected accepted contexts with
    explicit selectors.
-3. **Cheap independent owners.** These need no private callee ABI:
+4. **Cheap independent owners.** These need no private callee ABI:
    - Rerun the masked duplicate scan after every batch.
    - Run the CFG standard-ABI scan for unsourced functions whose callees are all
      exact or CRT.
    - Check vtable/table slots: virtual and table callbacks keep standard ABIs.
      Remaining laser family slots are listed by vtable in the knowledge base.
-     The 182-byte drawing siblings remain unsourced; rectangle278/vector231/
-     deceleration279 siblings now have complete source and explicit frontiers.
+     The line/infinite182 drawing siblings are now exact. Curve drawing911
+     remains unsourced; rectangle278/vector231/deceleration279 siblings have
+     complete source and explicit frontiers.
    - Several size-matched frontiers are one register or schedule away. They are
      listed with their exact difference in the knowledge base.
-4. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
+5. **Record update package.** 004099E0 (1586 bytes) dispatches control handlers
    0040B670-0040C480. Each handler takes the record in a different register
    (EDX/EAX/EDI), so they can only match inside the real caller. It also needs
    409350, 40D6E0 (out-of-line VM `Notify` copy; inline operation now in
@@ -185,7 +223,7 @@ is drafted source without a unit; it belongs to the record-update package below.
    contact classifier 437810 and an inlined `CreateSceneAnimationVmId` path.
    Fixing `QueueMenuSound` (native EDX; signed `jl` loop bound from LFTR) also
    closes the bounce driver.
-5. **Actor package (previous queue).** Seven nonexact instruction callbacks:
+6. **Actor package (previous queue).** Seven nonexact instruction callbacks:
    see [the callback topic](ACTOR_INSTRUCTION_HOOKS.md). Then the laser
    override/data dependencies and the dispatcher/updater private-ABI contexts:
    see [construction](LASER_CONSTRUCTION.md) and [the roadmap](RE_ROADMAP.md),
@@ -206,6 +244,8 @@ is drafted source without a unit; it belongs to the record-update package below.
 - Private callee ABIs (EAX/ECX/EDX/ESI/EBX arguments, constant-propagated
   priorities) come from the callee's real link context. Include its real callers
   or independent probe callers; a sole probe caller invites constant propagation.
+- If CPU0 is saturated, restrict the parent launch to another single allowed
+  CPU; the wrapper inherits that affinity. Keep nice10 and serialized builds.
 - Link `AngleMath.cpp` as a normal (non-`/GL`) support object when a unit binds
   `__real` pi constants; under `/GL` LTCG reuses AngleMath's internal `kPi`.
 
@@ -275,15 +315,13 @@ scripts/repo-python scripts/verify-toolchain.py --check
 scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 # Recreate only the selected owner(s) before comparing:
-scripts/repo-python scripts/replay-exact-units.py --unit initialize-replay-stored-flags
-scripts/repo-python scripts/replay-exact-units.py --unit release-ending-scene
-# New frontiers: strict comparisons are expected to reject their known gaps.
-scripts/repo-python scripts/build-match-unit.py --unit update-session-host-lives
-# The bomb unit shares this producer; compare both without rebuilding twice.
-scripts/repo-python scripts/compare-linked-function.py --unit update-session-host-lives
-scripts/repo-python scripts/compare-linked-function.py --unit update-session-host-bombs
-scripts/repo-python scripts/build-match-unit.py --unit set-quantized-secondary-reference-position
-scripts/repo-python scripts/compare-linked-function.py --unit set-quantized-secondary-reference-position
+scripts/repo-python scripts/replay-exact-units.py --unit reset-session-host-timed-animations
+scripts/repo-python scripts/build-match-unit.py --unit laser-line-drawing
+# Both drawing owners share this producer; compare without rebuilding twice.
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-drawing
+scripts/repo-python scripts/compare-linked-function.py --unit laser-infinite-drawing
+scripts/repo-python scripts/replay-exact-units.py --unit create-title-scene
+scripts/repo-python scripts/replay-exact-units.py --unit title-scene-load-thread
 ```
 
 ## Storage at transfer
