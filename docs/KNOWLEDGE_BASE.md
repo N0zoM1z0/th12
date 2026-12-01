@@ -5689,3 +5689,32 @@ binding. Corrected host startup339/all15 and actor-file startup248/all11 in
 the host context are now complete cold exact; state334/all21/full36 remains
 nonexact. A fixed native destination alone does not prove semantic callee
 identity. See [the full finding and selected scope](ANIMATION_ACQUISITION_OWNER.md).
+
+
+## ASCII initialization and the omitted real factory
+
+401090/391 now has a meaningful ASCII member source with slot2, plain-log
+failure, update4/draw69/overlay45 chains and two actual VM reset/sprite0/62h
+bindings. The complete cold primary has all18 actual fields and10 differing
+parameter-preparation bytes; no exact credit is granted. Sprite binding392,
+reset315, acquisition124 and log211 support bodies are independently complete
+zero-difference, so do not treat this as a wrong fixed callee binding.
+
+Independent raw scan also finds a real factory at401400..401444, absent from
+the function inventory and analyzer's caller summary. Attested read-only span,
+recursive CFG28 instructions/69 bytes, CC neighbors, raw/control review and a
+bounded canonical neighbor window establish a separate owner; origin remains
+indeterminate. Numeric rdata patterns spanning double constants are not entry
+pointers. The factory now has actual new/constructor/initialize/failure-delete
+source and complete cold primary69/all5/full0 acceptance. Actual host automatic
+VM arrays restore standard VM constructor107 and ASCII constructor115 support,
+removing the first graph's extra EDI save/restore and factory71/69 rejection.
+
+The real-CRT initialization example passes failure preservation, plain error-
+flag semantics, independent owner with another current global, actual sprite
+binding and layer/offset preservation, chain order/teardown and both factory
+outcomes. Busy sprite-binding results are ignored as in native. Whole-owner
+constructor clearing overwrites VM defaults; it is preserved, not normalized.
+Next recover the binding source interface/ownership: TH10's actual file member
+uses VM/index while TH12's free helper uses file/index/VM. Keep TH12's lack of
+an internal VM-file publication. See [contracts, proof and scope](ASCII_INITIALIZATION.md).

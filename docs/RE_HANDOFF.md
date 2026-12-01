@@ -243,16 +243,28 @@ recursive CFG cover97 instructions/340 code bytes, fifteen calls, thirteen local
 branches and two RETs. Five preceding/twelve following INT3 bytes; full-PE pointer,
 fixed-control and neighbor-control review find no external interior entry.
 Startup pointer fields42EBD3/42EBDC reference entry. It reaches file-music
-initialization at42EAC1. The remaining missing initialization source is ASCII
-401090/391 (three chain registrations, VM reset/bind0/62h). Its two drawing
-callbacks4014D0/9 and4014E0/7 are now separately reviewed/inventoried and complete
-normal-COFF exact with each actual REL32. Ordinary one-input fastcall wrappers
-forward context and actual EAX results to the observed stack-input/RET8 and
-RET4 drawing callees, without fake formals, stubs or manufactured results.
-Select `ascii-text-draw-callback` and `ascii-text-overlay-draw-callback` after
-their shared source/header changes. The unchanged22-byte update callback was
-not replayed just for a declaration in the new header. Drawing owners401790/340
-and402030/101 still lack source. See [callback contracts](ASCII_DRAW_CALLBACKS.md).
+initialization at42EAC1. ASCII initialization401090/391 now has a meaningful
+member source: slot2, plain-log failure, three chains4/69/45 and actual VM reset/
+sprite0/62h binding. Complete cold391/all18/full10 remains nonexact, confined
+to index/VM preparation order before two sprite calls. All actual reset315,
+binding392, acquisition124 and log211 support extents are zero-difference.
+
+A raw entry scan finds another real caller: omitted factory401400..401444,
+now independently reviewed/inventoried69 bytes/28 instructions with five calls,
+two RETs and indeterminate origin. Its complete cold primary69/all5/full0 is
+accepted. Actual host automatic VM arrays retain standard VM constructor107
+and ASCII constructor115 support, removing the first graph's factory71/69
+and extra EDI save/restore. The new bounded real-CRT source driver passes
+failure preservation, independent owner/current-global separation, actual
+reset/bind/chain behavior, busy binding failures ignored, and both factory
+outcomes/owned cleanup. Whole-owner constructor clearing still overwrites VM
+sprite defaults. See [ASCII contracts and evidence](ASCII_INITIALIZATION.md).
+
+The drawing callbacks4014D0/9 and4014E0/7 remain complete normal-COFF exact;
+only the new caller graph compiled them as actual support, without replaying
+historical canonical owners. Select their two canonical units only after actual
+shared source/header changes. Drawing owners401790/340 and402030/101 still
+lack source. See [callback contracts](ASCII_DRAW_CALLBACKS.md).
 The thread captures the global gameplay scene and reads no formal input; its
 borrowed void-pointer prototype remains open. See
 [full loader/document contracts](GAMEPLAY_DOCUMENT_LOADING.md).
@@ -317,17 +329,30 @@ close/unlock and unchecked native parsing. See
 
 ## Suggested next work after transfer
 
-Continue the actual loading path with missing ASCII initialization401090/391,
-using the existing exact drawing thunks and the new exact acquisition member.
-Review its boundary/origin separately before sourcing it. TH10's natural
-AsciiManagerView::Initialize is a source-shape reference, but TH12 acquires
-only slot2 and registers update4/draw69/overlay45, not TH10's extra text/capture
-files or draw priorities. Native402520 resets VM fields14/4C8, then454B80 binds
-sprites0/62h after storing each file pointer at VM+3F8; both actual providers
-already have exact source. A bounded alternative
-is state-loader334's remaining36 scheduling differences; preserve the actual
-plain logger and receiver protocol. Do not repeat the rejected free-function
-parameter permutations or rebuild old resource cohorts for missing caches.
+Continue the real sprite-binding interface/owner review behind ASCII391's
+remaining ten preparation bytes. TH10's AnmLoadedView::SetSprite has a real
+file receiver and VM/index inputs; TH12's free helper uses file/index/VM.
+Preserve the exact392-byte TH12 operation and its lack of a VM-file pointer
+write. No register forcing or fake formals. The direct existing consumer units
+are `apply-menu-joystick-bindings`, `dispatch-session-host-event`,
+`dispatch-session-host-event-execution-context` and `execute-animation-vm`;
+all are frontiers. Interface changes select those actual contexts,
+`bind-animation-sprite`, `initialize-ascii-scene` and `create-ascii-scene`.
+Do not expand to a historical rendering cohort merely for shared headers.
+
+For changes only to the separate new ASCII TU/root, select its two units:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit initialize-ascii-scene \
+  --unit create-ascii-scene
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-ascii-scene
+scripts/repo-python scripts/compare-linked-function.py --unit create-ascii-scene
+scripts/repo-python scripts/test-ascii-initialization.py
+```
+
+State-loader334's36 scheduling differences are a bounded alternative. Retain
+its actual plain logger and receiver protocol. Do not repeat rejected free-
+acquisition parameter permutations or refill missing comparison caches.
 
 1. **Score/compression:** recover the remaining real source/context scheduling,
    then compare complete owners. Compressor source changes select

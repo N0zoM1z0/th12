@@ -19,6 +19,7 @@ struct AsciiSceneView : RuntimeTaskView
     ChainElement *overlayChain;
     AsciiSceneView();
     ~AsciiSceneView();
+    int Initialize();
     virtual unsigned int AllocationSize();
     void QueueText(const CameraVector *position, const char *text);
     void QueueTextFormat(const CameraVector *position, const char *format, ...);
@@ -30,3 +31,4 @@ typedef char AsciiSceneLayout[(sizeof(AsciiSceneView) == 0x18fc4 &&
     offsetof(AsciiSceneView, mode) == 0x18fa4 &&
     offsetof(AsciiSceneView, overlayChain) == 0x18fc0) ? 1 : -1];
 extern AsciiSceneView *g_AsciiScene;
+AsciiSceneView *CreateAsciiScene();

@@ -1,7 +1,7 @@
 # ASCII drawing callbacks
 
-The actual ASCII initializer401090/391 stores two previously untracked callback
-addresses in separate draw-chain nodes. They are distinct native owners:
+The now-sourced [ASCII initializer](ASCII_INITIALIZATION.md)401090/391 stores
+two previously untracked callback addresses in separate draw-chain nodes. They are distinct native owners:
 
 | Entry / end | Complete bytes | Reachable instructions | Source operation |
 | --- | ---: | ---: | --- |
@@ -37,8 +37,9 @@ stack arguments described by the declarations in AsciiSceneCallbacks.hpp.
 
 The callbacks forward each real target's EAX result with plain RET. Source does
 not manufacture a constant result, call a stub or supply a byte payload. The
-complete drawing bodies and ASCII initialization remain separate source/
-semantic/product obligations; their declarations do not count as source owners.
+complete drawing bodies and initialization's remaining ten-byte scheduling
+frontier remain separate semantic/codegen/product obligations. Declarations
+for the unsourced drawing callees do not count as source owners.
 
 ## Cold exact comparison
 
