@@ -16,7 +16,7 @@ int LaserDataInf::Transition(int, int) { return 0; }
 int LaserDataInf::Slot18(const CameraVector *, float, unsigned int, int) { return 0; }
 int LaserDataInf::ApplyArea(const CameraVector *, float, unsigned int, int) { return 0; }
 int LaserDataInf::Slot20(unsigned int, unsigned int, unsigned int, unsigned int) { return 0; }
-int LaserDataInf::Slot24(unsigned int, unsigned int) { return 0; }
+int LaserDataInf::Slot24(const CameraVector *, float) { return 0; }
 int LaserDataInf::Slot28() { return 0; }
 int LaserDataInf::Slot2c() { return 0; }
 int LaserDataInf::Slot30() { return 0; }

@@ -764,3 +764,7 @@ IsPositionOutsideCenteredRectangle,0x004086B0,function
 LaserLineInf::Slot34,0x00429400,function
 LaserCurveInf::Slot34,0x0042D6E0,function
 InitializeSoundManagerQueue,0x00454B30,function
+LaserLineInf::Slot24,0x0042AA60,function
+LaserInfiniteInf::Slot24,0x0042C080,function
+LaserCurveInf::Slot24,0x0042E5B0,function
+PbgMemoryFileView::Seek,0x0044CE10,function

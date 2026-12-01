@@ -17471,7 +17471,7 @@ inputs = ["src/LaserDataConstruction.hpp"]
 object = "build/match/LaserDataDefaults.obj"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
 functions = ["LaserDataInf::Slot24"]
-symbol = "?Slot24@LaserDataInf@@UAEHII@Z"
+symbol = "?Slot24@LaserDataInf@@UAEHPBUCameraVector@@M@Z"
 target_address = 0x00427E00
 size = 5
 relocations = []
@@ -21069,3 +21069,75 @@ relocations = [
   { offset = 68, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8 },
   { offset = 75, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8 },
 ]
+
+[units.laser-line-rectangle-contact]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserRectangleContact.cpp"
+inputs = ["src/LaserDataConstruction.hpp"]
+support_sources = ["probes/laser-rectangle-contact-context.cpp"]
+output_dir = "build/match-linked/LaserRectangleContact"
+entry = "LaserRectangleContactProbe@24"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["LaserLineInf::Slot24"]
+symbol = "?Slot24@LaserLineInf@@UAEHPBUCameraVector@@M@Z"
+target_address = 0x0042AA60
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", symbol = "__CIsin", target = 0x004938C0 },
+  { offset = 69, type = "REL32", symbol = "__CIcos", target = 0x004939F0 },
+  { offset = 205, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]
+
+[units.laser-infinite-rectangle-contact]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserRectangleContact.cpp"
+inputs = ["src/LaserDataConstruction.hpp"]
+support_sources = ["probes/laser-rectangle-contact-context.cpp"]
+output_dir = "build/match-linked/LaserRectangleContact"
+entry = "LaserRectangleContactProbe@24"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["LaserInfiniteInf::Slot24"]
+symbol = "?Slot24@LaserInfiniteInf@@UAEHPBUCameraVector@@M@Z"
+target_address = 0x0042C080
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", symbol = "__CIsin", target = 0x004938C0 },
+  { offset = 69, type = "REL32", symbol = "__CIcos", target = 0x004939F0 },
+  { offset = 205, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]
+
+[units.laser-curve-rectangle-contact]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserRectangleContact.cpp"
+inputs = ["src/LaserDataConstruction.hpp"]
+support_sources = ["probes/laser-rectangle-contact-context.cpp"]
+output_dir = "build/match-linked/LaserRectangleContact"
+entry = "LaserRectangleContactProbe@24"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["LaserCurveInf::Slot24"]
+symbol = "?Slot24@LaserCurveInf@@UAEHPBUCameraVector@@M@Z"
+target_address = 0x0042E5B0
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", symbol = "__CIsin", target = 0x004938C0 },
+  { offset = 69, type = "REL32", symbol = "__CIcos", target = 0x004939F0 },
+  { offset = 205, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]
+
+[units.pbg-memory-file-seek]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PbgMemoryFileSeek.cpp"
+inputs = ["src/PbgMemoryFile.hpp"]
+support_sources = ["probes/pbg-memory-file-seek-context.cpp"]
+output_dir = "build/match-linked/PbgMemoryFileSeek"
+entry = "PbgMemorySeekAddress@0"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["PbgMemoryFileView::Seek"]
+symbol = "?Seek@PbgMemoryFileView@@QAEEHI@Z"
+target_address = 0x0044CE10
+size = 109
+linkages = []

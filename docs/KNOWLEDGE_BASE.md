@@ -108,6 +108,84 @@ or invented sentinel bound. The new initializer uses a separate complete
 owner before executing this initializer. No runtime-parity claim follows from
 the exact codegen.
 
+## Sound-queue cold context audit
+
+A fresh cold `queue-menu-sound` build gives a complete 134/native135-byte
+primary PE/MAP/PDB owner. All nine native and candidate fields bind uniquely;
+full diagnostic replay has 114 differing/missing positions, including one
+missing byte. The candidate uses ECX sound/EDX slot, an integer-index bound and
+a folded counts address; native uses EDX sound/ECX slot and signed pointer LFTR.
+Thus fixing the two caller register bytes is not by itself full provider
+acceptance. The existing source and accepted contexts remain unchanged.
+
+TH10's real `QueueSoundSample(int sound, int sample)` member motivated two
+private, meaningful source hypotheses: a real pan parameter used by both queue
+writes, with all probe callers passing zero, and a member receiver specialized
+to the global owner. In minimal two-call contexts they produced 134- and
+132-byte owners respectively, both still ECX sound. A TH10-style while loop
+with a named active ID in the actual joystick graph gave 129 bytes, also ECX,
+and no pointer LFTR. These are bounded negative results, not disproof of the
+original nominal interface. No unused parameter, fake register ABI, flag sweep
+or retained production-source mutation follows from them.
+
+## Typed laser rectangle-contact overrides
+
+The three 278-byte `Slot24` owners (line 0042AA60, infinite 0042C080, curve
+0042E5B0) now have complete source. Their actual interface is ECX receiver,
+stack position pointer and float radius, RET8. This replaces the two opaque
+integer words in the base and all three derived declarations. The base method
+keeps its physical five-byte return-zero owner. All 21 accepted base-default
+owners from its affected TU cold-compare exactly; unrelated header cohorts
+were not rebuilt. Concrete vtable references are 4A0678/4A0728/4A06D0 and their
+reviewed boundaries/indeterminate origins remain unchanged.
+
+Subtract the laser position, rotate XY by negative angle with independently
+float-rounded sine/cosine, then form lower/upper bounds by subtracting/adding
+the radius. Reject ordered lower-X > length, lower-Y > half width, upper-X < 0,
+or upper-Y < negative half width; otherwise return 2. Width/length are +70/+6C.
+There is no corner-distance refinement, state transition, negative-size clamp
+or extra NaN rejection. The radius-expanded rectangle accepts its boundary.
+Z follows the source vector projection rather than an invented zero; the
+generated machine owners eliminate all Z reads/writes. Native observations
+establish XY consumption, not a new third-coordinate caller obligation.
+
+Scalar bounds initially gave 292-byte COFF. Vector operators recover the
+separate stored bounds and native float precision boundaries. Three-component
+vector storage plus the double negative-angle local narrowed through the float
+math entry points recover the native 24h aligned frame. The retained complete
+primary PE/MAP/PDB owners are **278/278, all three linked fields bound, four
+byte differences each** (+88/+94/+102/+108). All 100 instruction boundaries and
+mnemonics agree; only the ordering of cosine/X and sine/Y input loads differs.
+Operand commutation, product-promotion changes and free/member rotation helper
+forms did not close these four bytes; a coefficient-object variant gave 29
+differences and was discarded. No masked or numerical-equivalence acceptance
+is granted. Product/runtime closure remains separate.
+
+## Complete memory-file seek source
+
+`PbgMemoryFileView::Seek` (0044CE10/109) now has its missing definition in a
+separate TU. The two real table references are 4A23EC/4A2434. It uses the normal
+ECX receiver, stack signed offset/unsigned origin, AL result and RET8.
+
+Origin 0 accepts only nonnegative offsets strictly below length; origin 1
+requires signed `(buffer + length - cursor) > offset`, without a lower-bound
+check; origin 2 accepts nonpositive offsets whose unsigned absolute magnitude
+is strictly below length. Thus set-from-start rejects EOF while seek-from-end
+accepts EOF for a nonempty file. Negative current-relative offsets are not
+clamped. The explicit unsigned subtraction preserves the native INT_MIN NEG
+bits without relying on signed overflow. Failure leaves the cursor unchanged.
+
+The retained complete primary PE/MAP/PDB owner is 113/native109, has no linked
+fields and 17 full differing/extra positions including four extra bytes. The
+actual member address is exposed by the probe because native tables publish
+it; no sole-caller private receiver is substituted. Native saves ESI before
+the first switch branch and shares one failure return; candidate shrink-wraps
+the save and duplicates the case-0 failure exit. Positive/break-only and common
+goto forms gave 120 bytes; the CRT `abs` form gave 134. All are nonexact; the
+retained guarded source is 113 bytes in both normal COFF and LTCG. No source
+semantics or original-runtime parity is claimed from matching size or a partial
+comparison; the strict native-size gate remains closed.
+
 ## Duplicate-body owners, trace hooks and standard-ABI leaves
 
 A masked byte-signature scan (relative calls and absolute data/immediate
@@ -235,7 +313,7 @@ still unsourced or nonexact.
 | 14 Transition | 42A800 source | 42BD90 source | 42E3E0 source |
 | 18 | 429BC0/1583 open | 42B1D0/1395 open | 42D9C0/1336 open |
 | 1C ApplyArea | 42A1F0 source | 42B750 source | 42DF00 source |
-| 24 | 42AA60/278 open | 42C080/278 open | 42E5B0/278 open |
+| 24 | 42AA60/278 source | 42C080/278 source | 42E5B0/278 source |
 | 2C | 429520/231 source | base | 42D890/231 source |
 | 30 | base | base | 42D800/137 open |
 | 34 | 429400/279 source | base | 42D6E0/279 source |

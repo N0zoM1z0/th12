@@ -23,7 +23,7 @@ public:
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
     // Only the four incoming words are currently established for this default.
     virtual int Slot20(unsigned int, unsigned int, unsigned int, unsigned int);
-    virtual int Slot24(unsigned int, unsigned int);
+    virtual int Slot24(const CameraVector *, float);
     virtual int Slot28();
     virtual int Slot2c();
     virtual int Slot30();
@@ -70,7 +70,7 @@ public:
     virtual int Transition(int, int);
     virtual int Slot18(const CameraVector *, float, unsigned int, int);
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
-    virtual int Slot24(unsigned int, unsigned int);
+    virtual int Slot24(const CameraVector *, float);
     virtual int Slot2c();
     virtual int Slot34();
     virtual int Slot40();
@@ -92,7 +92,7 @@ public:
     virtual int Transition(int, int);
     virtual int Slot18(const CameraVector *, float, unsigned int, int);
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
-    virtual int Slot24(unsigned int, unsigned int);
+    virtual int Slot24(const CameraVector *, float);
 
     LaserExtensionStorageView<0x208> extension;
     unsigned int unknown65c;
@@ -113,7 +113,7 @@ public:
     virtual int Transition(int, int);
     virtual int Slot18(const CameraVector *, float, unsigned int, int);
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
-    virtual int Slot24(unsigned int, unsigned int);
+    virtual int Slot24(const CameraVector *, float);
     virtual int Slot2c();
     virtual int Slot30();
     virtual int Slot34();

@@ -763,3 +763,7 @@ IsPositionOutsideCenteredRectangle
 LaserLineInf::Slot34
 LaserCurveInf::Slot34
 InitializeSoundManagerQueue
+LaserLineInf::Slot24
+LaserInfiniteInf::Slot24
+LaserCurveInf::Slot24
+PbgMemoryFileView::Seek
