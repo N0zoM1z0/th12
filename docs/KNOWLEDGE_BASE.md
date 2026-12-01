@@ -43,8 +43,8 @@ The constructor clears/loads/initializes then calls the still-unsupplied
 Record initialization0043CE00 has169/169 bytes and18 complete differences:
 native induction uses the stage field, candidate uses the name field. Strict
 field-layout binding rejects it. Indexed entries recover its native ESI
-receiver and thereby the exact constructor; pointer walking across the two-dimensional
-array instead gave122 differences and seven constructor register differences.
+receiver and thereby the exact constructor; pointer walking across the
+two-dimensional array instead gave122 differences and seven constructor register differences.
 Nine-versus-ten name view and a fixed-nine aggregate copy do not close18.
 The shared full view preserves replay-name932/all49 exact and score-name
 848/847/all40/full628. Row-latch advancement and branch-local pointer lifetimes

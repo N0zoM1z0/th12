@@ -30,6 +30,54 @@ open.
 
 ## Latest checkpoint
 
+Three new complete cold primary PE/MAP/PDB exact owners in
+`ScoreRecordingWorkspace.cpp`:
+
+- Stored-score metadata initialization0043CEB0:215 bytes, all16 linked fields.
+- Workspace construction0043CF90:132 bytes, all6 fields.
+- Workspace creation0043D050:96 bytes, all5 fields including its owning EH static.
+
+The actual allocation is1EDFCh: eight-byte header/payload prefix, **seven**
+45F4h records and448h metadata at1E9B4h. Earlier flag initialization visits
+six records only; the seventh role remains unproved. Concrete records contain
+five ten-entry score lists at10h, count588h, frames58Ch, counts590h, stage cells
+5A4h and113 card/stat slots of90h bytes at664h. Earlier drawing projections include
+the root's eight-byte prefix. Nine bytes are copied into names, leaving an
+alignment byte before the64-bit timestamp; logical capacity remains unproved.
+Read [workspace contracts and codegen](SCORE_RECORDING_WORKSPACE.md).
+
+The record initializer0043CE00 remains169/169 with all5 fields bound in the
+complete diagnostic and18 differences. Native induction uses the stage field;
+candidate uses the name field. Indexed access fixes the actual ESI receiver
+and closes the constructor. Pointer walking gave122 differences and seven
+constructor differences; nine-byte views and fixed-nine aggregate copies do
+not close18. Strict field-layout binding rejects this frontier.
+
+The constructor includes the real resource-loader graph and actual RNG body,
+with preserved Resource support profiles and support-only Random.cpp `/Ob2`.
+Accepted Resource/Random recipes remain unchanged. Reader0043D140/405 is only
+a stack/RET4 declaration; decoding, data and runtime closure remain open.
+The full workspace view is shared by the two name handlers. Replay-name932/
+all49 remains strict exact; score-name848/native847/all40/full628 remains its
+frontier. Row-latch and branch-local score-pointer variants gave709 and are
+discarded. Other affected title frontiers retain their measured results below.
+
+Only affected producers were cold-built, serially on one CPU at low priority.
+The normal-COFF update callback source is unaffected and was not rebuilt.
+The linked draw callback remains7/all1 exact. Complete current dispatch140/
+all14/full60, score644/native673/all30/full643, replay1212/native1180/all51/
+full1096 and stage411/all19/six retain their frontiers. The actual resource
+loader in the new workspace context also compares466/all36 with zero differences;
+its accepted primary recipe is unchanged. The masked duplicate scan still
+finds only40A20E's ten-byte callback shape with its unsupplied real provider.
+Lightweight CI, generated progress and diff checks passed. Source/recipe
+checkpoint `a43ef87` is committed and pushed. Complete successful/failed build
+families, receipts and private experiments were removed after terminal jobs.
+No compiler/analyzer/test job remains live; preserved operational state is
+listed below.
+
+## Previous checkpoint (replay-name drawing)
+
 New cold complete primary PE/MAP/PDB exact owner: replay-save/name drawing
 00448FB0, **932 bytes, all49 linked fields**, source `TitleNameEntryDrawing.cpp`.
 Native stack/RET4, full raw interior scans and the existing925-code/seven-align
@@ -76,7 +124,8 @@ Source/recipe checkpoint `243471a` is committed and pushed.
 Complete first source for score-list/statistics drawing00447E10/673:
 
 - Packed1Ch entries, five difficulty lists of ten entries, signed stage/rank,
-  ten name bytes,64-bit timestamp and float metric. Rows end at record+590;
+  an earlier ten-byte name projection (the initializer copies nine),64-bit
+  timestamp and float metric. Root-relative rows end at+590;
   count/frames/five difficulty counts end at5A8, before stage cells+5AC.
 - Cold score primary **644/native673, all30 fields, 643 full diagnostic
   differing/missing positions including29 missing bytes**. Native stack/RET4
@@ -338,6 +387,13 @@ is drafted source without a unit; it belongs to the record-update package below.
 
 ## Next work
 
+0. **Close stored-record initialization.** The169-byte initializer has18
+   differences from stage-versus-name induction. Preserve indexed entries and
+   the three exact owners sharing its producer. File reader0043D140/405 and
+   cleanup0043D020/0043D0B0/0043D100 are useful next actual owners. Metadata
+   geometry is complete; the seventh record's semantic role is not established.
+   Do not change real RNG/Resource bodies or their historical profiles to tune
+   this caller. See [the workspace topic](SCORE_RECORDING_WORKSPACE.md).
 1. **Close the shared acquisition input.** The complete
    title initializer has only the provider's slot EAX-versus-native-ECX gap.
    Acquire0045FE60 still takes filename in EBX. Read the actual provider and
@@ -499,6 +555,13 @@ scripts/repo-python scripts/compare-linked-function.py --unit draw-title-replay-
 scripts/repo-python scripts/build-match-unit.py --unit draw-title-score
 # Score remains644/native673 with all30 fields bound in the complete diagnostic.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-score
+# Workspace owners share one producer; select the affected family explicitly.
+scripts/repo-python scripts/build-match-unit.py --unit initialize-stored-character --unit initialize-stored-score-metadata --unit construct-score-workspace --unit create-score-workspace
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-stored-score-metadata
+scripts/repo-python scripts/compare-linked-function.py --unit construct-score-workspace
+scripts/repo-python scripts/compare-linked-function.py --unit create-score-workspace
+# Strict field layout rejects the169-byte/18-difference record frontier.
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-stored-character
 # Both name owners share one producer; select both after this TU changes.
 scripts/repo-python scripts/build-match-unit.py --unit draw-title-score-name --unit draw-title-replay-name
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-score-name
@@ -512,7 +575,7 @@ diagnostic logs) were deleted. Private decompiler dumps, logs, staged recipes an
 Python caches under `.analysis/` were also deleted. Missing caches are
 intentional: cold-build an explicit `--unit` before comparing. Accepted ledger
 entries remain verified results; no receipts were refreshed by hand.
-This includes the name-entry lifetime/iterator/reset experiments, complete
+This includes the workspace/name-entry index/copy/lifetime experiments, complete
 successful and failed comparison families, their receipts, source backups,
 private scripts and raw native/CRT disassemblies. Earlier profile/same-TU
 families remain absent; findings are kept in the title topic/knowledge base.
