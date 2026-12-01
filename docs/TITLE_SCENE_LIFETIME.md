@@ -247,11 +247,13 @@ global after each formatter call; the final reset uses that latest owner.
 The existing `selectedIndex` source member at+18F80 is the ARGB value copied
 by the actual text queue, despite its historical field name.
 
-The stored-data projection has six 45F4h records, selected by character/shot,
-and four groups of six eight-byte stage cells at record+5AC. A cell's value
-is at+0 and availability byte at+5. Thus the availability addresses coincide
-with the already exact flag initializer's shifted +5B0/+1 projection; this
-does not establish a canonical complete stored-data allocation. Unavailable
+The drawing projection selects the six character/shot combinations with45F4h
+stride. Its root-relative stage-cell base+5AC includes the eight-byte workspace
+prefix; the concrete record's base is+5A4. Each record has four groups of six
+eight-byte cells, with value+0 and availability byte+5. These addresses also
+coincide with the exact flag initializer's shifted+5B0/+1 projection. The actual
+constructor initializes **seven** records; the seventh role remains unproved.
+See [the complete allocation](SCORE_RECORDING_WORKSPACE.md). Unavailable
 and available rows use separately bound formats and the native stage-name
 pointer table. No table/string definitions are supplied by this code.
 
@@ -290,13 +292,16 @@ linked fields and the neighboring two/fifteen INT3 bytes. Existing reviewed
 boundary and indeterminate-origin classifications remain; this does not prove
 original nominal types, authorship or production TU partition.
 
-Each45F4h character/shot record has a18h prefix followed by five difficulty
-lists of ten1Ch-byte score entries. Entry fields are score DWORD+0, signed
-stage/rank bytes+4/+5, ten name bytes+6, packed64-bit timestamp+10 and float
-metric+18. The lists end exactly at record+590: count+590, signed frame total
-+594 and five difficulty counts+598..5A8 precede the already reviewed stage
-cells at+5AC. These are compatible local physical views of the existing
-workspace, not a new allocation or canonical data-definition claim.
+The original drawing projection uses root-relative entry base18h followed by
+five difficulty lists of ten1Ch-byte score entries. Its count+590, signed frame
+total+594, difficulty counts+598..5A8 and stage base+5AC all include the eight-byte
+workspace prefix. The actual45F4h record starts at root+8: entries+10h,
+count+588h, frames+58Ch, counts+590h and stages+5A4h. Entry fields are score
+DWORD+0, signed stage/rank bytes+4/+5, nine copied name bytes+6, packed64-bit
+timestamp+10 and float metric+18. The observed copy span leaves one alignment
+byte; the old ten-byte projection did not establish logical name capacity.
+[The workspace owner](SCORE_RECORDING_WORKSPACE.md) now binds the full seven-record
+allocation and trailing metadata; original data definitions remain open.
 
 A nonzero timestamp uses the genuine64-bit local-time wrapper, then freshly
 reloads the workspace pointer and selected record before formatting. Preserve

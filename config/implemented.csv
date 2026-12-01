@@ -786,3 +786,7 @@ DrawTitleState11
 DrawTitleState10
 DrawTitleState14
 DrawTitleState15
+InitializeStoredCharacterRecord
+InitializeStoredScoreMetadata
+ConstructScoreRecordingWorkspace
+CreateScoreRecordingWorkspace

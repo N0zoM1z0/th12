@@ -21714,3 +21714,100 @@ linkages = [
   { offset = 878, type = "DIR32", symbol = "__real@402e000000000000", target = 0x004A3EF8, addend = 0 },
   { offset = 893, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
 ]
+
+[units.initialize-stored-character]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ScoreRecordingWorkspace.cpp"
+inputs = ["src/ScoreRecordingWorkspace.hpp"]
+support_sources = ["src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
+support_profiles = { "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Archive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveDecompress.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/runtime-critical-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/resource-file-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/archive-read-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/GL"], "probes/random-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ScoreRecordingWorkspace"
+entry = "?CreateScoreRecordingWorkspace@@YAXXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["InitializeStoredCharacterRecord"]
+symbol = "?Initialize@StoredCharacterRecordView@@QAEXXZ"
+target_address = 0x0043CE00
+size = 169
+linkages = [
+  { offset = 12, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 72, type = "DIR32", symbol = "?g_StoredScoreDefaultName@@3QBDB", target = 0x004A14A4, addend = 0 },
+  { offset = 81, type = "DIR32", symbol = "?g_StoredScoreDefaultName@@3QBDB", target = 0x004A14A4, addend = 4 },
+  { offset = 90, type = "DIR32", symbol = "?g_StoredScoreDefaultName@@3QBDB", target = 0x004A14A4, addend = 8 },
+  { offset = 150, type = "DIR32", symbol = "?g_StoredCardCategories@@3QBDB", target = 0x004AF208, addend = 0 },
+]
+
+[units.initialize-stored-score-metadata]
+artifact_kind = "linked-pe"
+source = "src/ScoreRecordingWorkspace.cpp"
+inputs = ["src/ScoreRecordingWorkspace.hpp"]
+support_sources = ["src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
+support_profiles = { "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Archive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveDecompress.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/runtime-critical-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/resource-file-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/archive-read-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/GL"], "probes/random-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ScoreRecordingWorkspace"
+entry = "?CreateScoreRecordingWorkspace@@YAXXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["InitializeStoredScoreMetadata"]
+symbol = "?Initialize@StoredScoreMetadataView@@QAEXXZ"
+target_address = 0x0043CEB0
+size = 215
+linkages = [
+  { offset = 15, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 21, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 27, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 57, type = "DIR32", symbol = "?g_TitleReplayPendingName@@3QBDB", target = 0x004A0EE4, addend = 0 },
+  { offset = 65, type = "DIR32", symbol = "?g_TitleReplayPendingName@@3QBDB", target = 0x004A0EE4, addend = 4 },
+  { offset = 74, type = "DIR32", symbol = "?g_TitleReplayPendingName@@3QBDB", target = 0x004A0EE4, addend = 8 },
+  { offset = 98, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 109, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2304 },
+  { offset = 117, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2362 },
+  { offset = 123, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+  { offset = 129, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 4 },
+  { offset = 164, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 174, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+  { offset = 181, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2304 },
+  { offset = 189, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2362 },
+  { offset = 195, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004CE568, addend = 0 },
+]
+
+[units.construct-score-workspace]
+artifact_kind = "linked-pe"
+source = "src/ScoreRecordingWorkspace.cpp"
+inputs = ["src/ScoreRecordingWorkspace.hpp"]
+support_sources = ["src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
+support_profiles = { "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Archive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveDecompress.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/runtime-critical-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/resource-file-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/archive-read-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/GL"], "probes/random-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ScoreRecordingWorkspace"
+entry = "?CreateScoreRecordingWorkspace@@YAXXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["ConstructScoreRecordingWorkspace"]
+symbol = "??0ScoreRecordingWorkspaceView@@QAE@XZ"
+target_address = 0x0043CF90
+size = 132
+linkages = [
+  { offset = 12, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 27, type = "DIR32", symbol = "?g_StoredScoreFilename@@3QBDB", target = 0x004A14B0, addend = 0 },
+  { offset = 32, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10, addend = 0 },
+  { offset = 45, type = "REL32", symbol = "?Initialize@StoredScoreMetadataView@@QAEXXZ", target = 0x0043CEB0, addend = 0 },
+  { offset = 82, type = "REL32", symbol = "?Initialize@StoredCharacterRecordView@@QAEXXZ", target = 0x0043CE00, addend = 0 },
+  { offset = 122, type = "REL32", symbol = "?ReadScoreRecordingWorkspace@@YGHPAUScoreRecordingWorkspaceView@@@Z", target = 0x0043D140, addend = 0 },
+]
+
+[units.create-score-workspace]
+artifact_kind = "linked-pe"
+source = "src/ScoreRecordingWorkspace.cpp"
+inputs = ["src/ScoreRecordingWorkspace.hpp"]
+support_sources = ["src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
+support_profiles = { "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Archive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveDecompress.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ArchiveLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/ByteCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/runtime-critical-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/resource-file-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/archive-read-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/GL"], "probes/random-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ScoreRecordingWorkspace"
+entry = "?CreateScoreRecordingWorkspace@@YAXXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["CreateScoreRecordingWorkspace"]
+symbol = "?CreateScoreRecordingWorkspace@@YAXXZ"
+target_address = 0x0043D050
+size = 96
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?CreateScoreRecordingWorkspace@@YAXXZ", target = 0x0049703B, eh_static = true },
+  { offset = 17, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 40, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 66, type = "REL32", symbol = "??0ScoreRecordingWorkspaceView@@QAE@XZ", target = 0x0043CF90, addend = 0 },
+  { offset = 75, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+]

@@ -21,6 +21,36 @@ seven other callbacks and full actor/runtime cycle remain open. Read
 Named raw outputs and producer receipts below describe historical checkpoints,
 not artifacts guaranteed to remain on disk.
 
+## Stored-score allocation and initializer owners
+
+The sole nonzero writer to workspace004B451C is the96-byte factory0043D050.
+Its actual132-byte constructor0043CF90 proves an eight-byte pointer prefix,
+**seven**45F4h records and448h trailing metadata at1E9B4h, total1EDFCh.
+The earlier flag initializer's six iterations do not establish allocation
+count; the seventh record's role remains unknown. Concrete record offsets are
+entries10h, count588h, frames58Ch, counts590h, stages5A4h and113 card/stat slots
+at664h. Earlier18h/590h/5ACh drawing projections include the root's eight-byte
+prefix. Name initialization copies nine bytes; old ten-byte views did not prove
+logical capacity. External default strings/categories remain unsupplied data.
+
+Metadata215/all16, constructor132/all6 and factory96/all5 are complete cold
+primary PE/MAP/PDB exact, including the factory's actual owning EH static.
+The metadata uses the genuine text RNG inlined from actual `Random.cpp` under
+support-only `/Ob2`; all accepted Random/Resource recipes are preserved.
+The constructor clears/loads/initializes then calls the still-unsupplied
+405-byte stack/RET4 file reader0043D140. No native-product/runtime credit.
+
+Record initialization0043CE00 has169/169 bytes and18 complete differences:
+native induction uses the stage field, candidate uses the name field. Strict
+field-layout binding rejects it. Indexed entries recover its native ESI
+receiver and thereby the exact constructor; pointer walking across the two-dimensional
+array instead gave122 differences and seven constructor register differences.
+Nine-versus-ten name view and a fixed-nine aggregate copy do not close18.
+The shared full view preserves replay-name932/all49 exact and score-name
+848/847/all40/full628. Row-latch advancement and branch-local pointer lifetimes
+worsened score-name to709; the final drawing bodies remain unchanged.
+See [full workspace contracts and focused review](SCORE_RECORDING_WORKSPACE.md).
+
 ## Title creation and newly inventoried loader
 
 `CreateTitleScene` (0043F6B0/106) and `TitleSceneLoadThread` (0043F320/165) are

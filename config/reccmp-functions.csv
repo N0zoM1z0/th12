@@ -787,3 +787,7 @@ DrawTitleState11,0x00446C20,function
 DrawTitleState10,0x00447E10,function
 DrawTitleState14,0x00448690,function
 DrawTitleState15,0x00448FB0,function
+InitializeStoredCharacterRecord,0x0043CE00,function
+InitializeStoredScoreMetadata,0x0043CEB0,function
+ConstructScoreRecordingWorkspace,0x0043CF90,function
+CreateScoreRecordingWorkspace,0x0043D050,function

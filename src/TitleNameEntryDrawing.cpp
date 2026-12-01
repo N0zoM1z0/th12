@@ -3,6 +3,7 @@
 #include "ReplaySessionLifetime.hpp"
 #include "GameplaySceneLifetime.hpp"
 #include "RuntimeSessionLifetime.hpp"
+#include "ScoreRecordingWorkspace.hpp"
 #include <time.h>
 
 extern const char *const g_TitleStageNames[];
@@ -17,14 +18,6 @@ extern const char g_TitleReplayPendingName[];
 namespace
 {
 #pragma pack(push, 4)
-struct NameEntryScore
-{
-    unsigned int score;
-    signed char stage, rank;
-    char name[10];
-    __time64_t timestamp;
-    float metric;
-};
 struct NameEntryReplayMetadata
 {
     char name[12];
@@ -35,12 +28,7 @@ struct NameEntryReplayMetadata
     int primarySelection, secondarySelection, difficulty, stage;
 };
 #pragma pack(pop)
-struct NameEntryScoreRecord
-{
-    unsigned char unknown000[0x18];
-    NameEntryScore entries[5][10];
-    unsigned char unknown590[0x45f4 - 0x590];
-};
+typedef StoredScoreEntryView NameEntryScore;
 struct NameEntrySettings
 {
     unsigned char unknown000[0x50];
@@ -67,8 +55,8 @@ typedef char NameEntryDrawingLayout[(
     sizeof(__time64_t) == 8 && sizeof(NameEntryScore) == 0x1c &&
     offsetof(NameEntryScore, timestamp) == 0x10 &&
     offsetof(NameEntryScore, metric) == 0x18 &&
-    sizeof(NameEntryScoreRecord) == 0x45f4 &&
-    offsetof(NameEntryScoreRecord, entries) == 0x18 &&
+    offsetof(ScoreRecordingWorkspaceView, records) +
+        offsetof(StoredCharacterRecordView, entries) == 0x18 &&
     offsetof(NameEntryReplayMetadata, timestamp) == 0x0c &&
     offsetof(NameEntryReplayMetadata, metric) == 0x54 &&
     offsetof(NameEntryReplayMetadata, primarySelection) == 0x5c &&
@@ -89,9 +77,9 @@ inline NameEntryAsciiStyle &NameStyle(AsciiSceneView *ascii)
 { return *reinterpret_cast<NameEntryAsciiStyle *>(ascii); }
 inline NameEntryScore *CurrentScore(int difficulty, int row)
 {
-    NameEntryScoreRecord *records =
-        reinterpret_cast<NameEntryScoreRecord *>(g_ReplayRecordingWorkspace);
-    return &records[Settings().primarySelection * 2 + Settings().secondarySelection]
+    ScoreRecordingWorkspaceView *workspace =
+        static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);
+    return &workspace->records[Settings().primarySelection * 2 + Settings().secondarySelection]
         .entries[difficulty][row];
 }
 
