@@ -761,3 +761,6 @@ AdvanceAsciiTextQueue,0x004022A0,function
 InitializeFrameClockAndPowerSettings,0x0044FFB0,function
 AsciiTextQueueUpdateCallback,0x004014B0,function
 IsPositionOutsideCenteredRectangle,0x004086B0,function
+LaserLineInf::Slot34,0x00429400,function
+LaserCurveInf::Slot34,0x0042D6E0,function
+InitializeSoundManagerQueue,0x00454B30,function

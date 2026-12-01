@@ -70,6 +70,44 @@ exact ledger. Their vtable entry references are 4A0680/4A06D8 and their reviewed
 boundaries/indeterminate origins remain unchanged. Product and runtime closure
 are not established by these static comparisons.
 
+## Laser deceleration slots and sound-manager initialization
+
+Line/curve virtual `Slot34` (00429400/0042D6E0) now have complete natural
+member source. Control 3 at +120 supplies a duration, reset speed, angle
+increment, repetition limit and count. Before expiry, polar speed is
+`speed - speed * fraction / duration`; expiry requests the nonnegative follow-up
+sound (+638 line, +630 curve), increments the repetition count, adds the angle,
+restores speed and resets the timer with `SetFrame(-1)`. Reaching the limit
+publishes final XY velocity, clears flag 10h and returns 1 without advancing
+the timer. Otherwise publish XY velocity and advance once. Negative durations,
+counts and speed are not clamped; angle is not normalized here.
+
+A local reference to the control record gives a 235-byte owner with a separate
+saved ESI timer. Re-reading the control through the object instead reproduces
+the complete native 279-byte layout, the inline timer initialization and both
+polar calls. In the actual provider context both primary PE/MAP/PDB owners
+decode all five fields and replay with only two differing bytes (+27/+33):
+sound argument ECX versus native EDX. All other bytes and fixed destinations
+agree. These are nonexact frontiers, like the existing record bounce driver;
+no register mask or fake ABI grants credit. Their vtable references are
+4A0688/4A06E0; reviewed boundaries and indeterminate origins remain unchanged.
+Private sound-source experiments moved the slot pointer inside an indexed loop,
+then removed it in favor of direct array indexing. Both retained exactly the
+same two slot-owner differences and ECX sound input. The canonical sound source
+is unchanged; no historical sound-provider cohort needs replay for these
+discarded experiments.
+
+`InitializeSoundManagerQueue` (00454B30) is cold normal-COFF exact across its
+complete 80 bytes and all six relocations. It clears 52A0h bytes, then initializes
+60 runtime records at +1988 with 18h stride: +4 becomes -1, +C the record index,
+and +8 the matching 14h-stride descriptor. The native descriptor search tests
+the first integer and advances while the pointer is nonnull; it has no count
+or invented sentinel bound. The new initializer uses a separate complete
+52A0h-byte field projection. The existing public queue view still ends at
+5274h; canonical global allocation and product integration must cover the full
+owner before executing this initializer. No runtime-parity claim follows from
+the exact codegen.
+
 ## Duplicate-body owners, trace hooks and standard-ABI leaves
 
 A masked byte-signature scan (relative calls and absolute data/immediate
@@ -198,9 +236,9 @@ still unsourced or nonexact.
 | 18 | 429BC0/1583 open | 42B1D0/1395 open | 42D9C0/1336 open |
 | 1C ApplyArea | 42A1F0 source | 42B750 source | 42DF00 source |
 | 24 | 42AA60/278 open | 42C080/278 open | 42E5B0/278 open |
-| 2C | 429520/231 open | base | 42D890/231 open |
+| 2C | 429520/231 source | base | 42D890/231 source |
 | 30 | base | base | 42D800/137 open |
-| 34 | 429400/279 open | base | 42D6E0/279 open |
+| 34 | 429400/279 source | base | 42D6E0/279 source |
 | 40 | 429150/677 open | base | base |
 | 50 | base | base | 42D980 exact |
 

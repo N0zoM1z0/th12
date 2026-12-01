@@ -760,3 +760,6 @@ AdvanceAsciiTextQueue
 InitializeFrameClockAndPowerSettings
 AsciiTextQueueUpdateCallback
 IsPositionOutsideCenteredRectangle
+LaserLineInf::Slot34
+LaserCurveInf::Slot34
+InitializeSoundManagerQueue
