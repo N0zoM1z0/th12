@@ -1,12 +1,9 @@
 # TH12 reconstruction handoff — 2026-12-01
 
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
-rows. The operator stopped the automatic reconstruction goal and requested a
-cleanup for transfer. No new reconstruction experiments are queued. This
-session's commit prefix is `gpt-6.1-sol:` and its explicit progress-commit/push
-authorization applies to this transfer; a successor must follow the operator's
-current publication instructions. Do not infer ongoing push permission from
-past commits.
+rows. Reconstruction resumed under the operator's current goal, including
+explicit progress commit/push authorization and the `gpt-6.1-sol:` prefix.
+Keep compiler work serialized at nice10 on one CPU and replay selected units.
 
 ## State and authority
 
@@ -26,6 +23,16 @@ the provisional denominator and indeterminate authorship remain open.
 | Accepted complete exact units | `config/matches.csv` |
 | Compiler profiles, sources and bindings | `config/match-units.toml` |
 | Native product status | `config/build.toml` |
+
+## Current counter checkpoint
+
+`UpdateSessionHostLives` and `UpdateSessionHostBombs` now cold-compare their
+complete210/213-byte primary PE/MAP/PDB owners with zero differences and
+exhaustive empty linked-field lists. Capture the fragment VM before calculating
+the short event, then callback, advance index and publish the event. Both units
+are accepted in the ledgers. No shared header or historical cohort changed.
+See [the counter finding](KNOWLEDGE_BASE.md#host-counters-and-quantized-reference-input).
+The adjacent bomb-stock reset00422F60 is the next selected source owner.
 
 ## Current score/compression checkpoint
 
@@ -105,9 +112,9 @@ close/unlock and unchecked native parsing. See
    select both after edits. Main updater43F760/1184 is unsupplied. See
    [title lifetime](TITLE_SCENE_LIFETIME.md).
 3. **Small standard-ABI frontiers:** rectangle contact has four operand-load
-   differences; memory Seek needs native save/shared-exit layout; life/bomb
-   counters need block scheduling. Quantized setters/00412570 need the real
-   integer/FPU/refresh-store context. Failed algebra/helper forms are in
+   differences; memory Seek needs native save/shared-exit layout. Life/bomb
+   counter displays are now exact; adjacent stock updates remain open. Quantized
+   setters/00412570 need the real integer/FPU/refresh-store context. Failed algebra/helper forms are in
    [the knowledge base](KNOWLEDGE_BASE.md); do not invent volatile spills or ABI.
 4. **Sound:** QueueMenuSound00453D90 takes native EDX, current ECX, and is
    134/native135 with its own loop/address differences. It is the remaining

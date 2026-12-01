@@ -493,6 +493,24 @@ Both experiments were discarded; the original source cold-compares again with
 21/24 differences. The movement narrows the issue to evaluation order and local
 liveness rather than a different VM layout or event contract.
 
+The counter frontier is now closed: both complete primary PE/MAP/PDB owners
+cold-compare with zero differences and exhaustive empty linked-field lists.
+Capture the fragment VM reference **before** computing the short event value;
+then invoke its live callback, advance the local index and publish the event
+word through the captured VM. Capturing the VM after conversion, even with the
+callback/index/store sequence expanded explicitly, retains the original21/24
+operand/scheduling differences. Capturing first recovers native EAX fragment,
+EDX host, ECX offset and the full instruction stream without changing the ABI,
+header, compiler profile or other callback users. The first/full-slot loops
+still use the shared inline Notify operation. Existing boundary review and
+indeterminate origin attribution remain unchanged; product/runtime gates are
+separate. Replay only `update-session-host-lives` and
+`update-session-host-bombs` after edits to this TU.
+
+The rectangle-contact rotation's by-value input variant also retains the same
+four operand differences as the const-reference source. It was discarded;
+the maintained rectangle source is unchanged.
+
 `SetQuantizedSecondaryReferencePosition` (0043ADD0/110) now has complete source
 for the inverse input path: copy two signed integer words to +988/+98C, restore
 float XY at +97C/+980 with double 1/128, and assign the eight refresh cells to 1.

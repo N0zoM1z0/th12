@@ -21175,7 +21175,6 @@ relocations = [
 ]
 
 [units.update-session-host-lives]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionHostCounters.cpp"
 inputs = ["src/SessionHostLifetime.hpp"]
@@ -21190,7 +21189,6 @@ size = 210
 linkages = []
 
 [units.update-session-host-bombs]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionHostCounters.cpp"
 inputs = ["src/SessionHostLifetime.hpp"]
