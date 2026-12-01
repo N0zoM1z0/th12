@@ -158,8 +158,33 @@ refill, versus candidate116's pushed stack receiver. Native reader192 uses
 ESI decoder/EAX count and two stack pointers/RET8; candidate160 additionally
 uses EDX destination/EBX output and RET. Recover that actual frame/protocol
 without fake ABI declarations or volatile spills; do not repeat the above
-forms. The new memory-stream construction path is the next missing real owner
-to review alongside its existing source and caller.
+forms.
+
+Memory startup453AE0/277 and its actual CreateMemoryMusicStream465AA0/665 now
+have complete native-bound recipes and source mappings. Startup is complete
+exact277/all29, including its external file-mode tail jump. Typed cache fields
+at+1880/+18C0/+1900/+1940/+1980 restore the native late byte-count read and remove
+the getter version's EBP save/restore (280/277/all29/full269 ->277/all29/full0).
+Preserve the fresh cached-record argument after CreateThread, wrapped duration
+calculation, late owner receiver and partial event/thread publication on failure.
+
+Memory creation is complete exact665/all11 including its actual owner-qualified
+EH static. Share the ordinary inline memory-bind operation with the standalone
+43-byte entry; the original wrapper call gave649/665 plus an extra unmatched
+field. Preserve local count16, the buffer-length snapshot across COM, partial
+decoder initialization and native failure lifetimes. Source reuse does not add
+the file path's close-on-stop setup. See [the full memory contracts and selected
+replay scope](MEMORY_MUSIC_STREAM.md). Select both new units after this context
+changes, plus the binding/file/thread providers actually affected by an edit.
+Do not repeat unrelated historical cohorts. The preload owner4538E0/505 is the
+next existing-source/unmapped owner to review; constructor/base/refill/reader
+private-protocol gaps remain separate.
+For preload, native receives EAX name plus stack index/RET4. It retains the
+track index but reloads the global record-table pointer after SetFilePointer,
+before ReadFile and after the runtime-section leave. Existing source instead
+captures a record pointer across these calls. TH10's analogous PreloadBgm uses
+fresh indexed table expressions too; use that ownership clue, not its older
+compiler profile, and compare the full505-byte TH12 owner before accepting it.
 
 ## Current score/compression checkpoint
 

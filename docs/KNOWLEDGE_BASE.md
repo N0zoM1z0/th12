@@ -676,6 +676,40 @@ assume a clamp rewrite or class spelling fixes it, or hide it with fake formals,
 padding or volatile spills. Native bounds, actual parameter uses, frame layout
 and per-TU optimization context remain the next evidence to recover.
 
+## Memory-music cache reads and shared inline binding
+
+[Memory music](MEMORY_MUSIC_STREAM.md) supplies complete source mappings and
+native-bound recipes for StartPreparedMusic453AE0/277 and
+CreateMemoryMusicStream465AA0/665. Target-attested read-only review reconfirms
+both boundaries with no external interior entry; indeterminate origin remains.
+Complete cold primary PE/MAP/PDB comparison gives277/all29 and665/all11 zero
+differences, including the startup's external file-mode tail jump and creator's
+actual owner-qualified EH static. Full lengths include all internal alignment.
+
+Startup checks three separate guards and observes loaded-cache state before
+trace. Cache arrays are record+1880, loaded+18C0, playback+1900 and bytes+1940,
+then playing index+1980. Preserve wrapped `(rate * alignment * 4U) / 16U`,
+event/thread publication and unsigned remainder rounding without a zero guard.
+After those API calls the creator argument reloads cached record, unlike the
+file initializer's earlier snapshot. Typed fields with offset assertions remove
+the getter version's premature byte-count capture/EBP save and recover complete
+277 bytes from280/277/all29/full269 including three extra bytes. This records a
+real field/read-lifetime finding without artificial register declarations.
+
+The memory creator shares ordinary inline binding with its standalone43-byte
+entry. Calling that wrapper produced649/665 and an additional field absent from
+native; sharing the existing operation restores the original inlined writes
+while preserving the independent binding entry. Keep local16-notification count,
+captured computed buffer length and actual scalar operator symbols, as in the
+file creator. Ignore the binding operation's E_NOTIMPL result and do not add file
+or close-on-stop initialization to this memory path. Retain partial failures,
+notification release/delete and controller publication as documented.
+
+Select only the two new contexts and actually affected binding/file/thread
+providers after shared changes. Fixed native callees remain mandatory even
+while constructor48, base119, refill570 and reader192 are open dependencies;
+exact parent bytes do not close whole-game playback or runtime behavior.
+
 ## Exact sound-manager resource release
 
 [ReleaseSoundManager](SOUND_MANAGER_RELEASE.md)00453500 now cold-compares its

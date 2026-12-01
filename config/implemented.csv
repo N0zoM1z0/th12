@@ -807,3 +807,5 @@ ReleaseSoundManager
 SoundManagerThread
 InitializeFileMusicStream
 CreateFileMusicStream
+CreateMemoryMusicStream
+StartPreparedMusic

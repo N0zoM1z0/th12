@@ -808,3 +808,5 @@ ReleaseSoundManager,0x00453500,function
 SoundManagerThread,0x004530E0,function
 InitializeFileMusicStream,0x004537B0,function
 CreateFileMusicStream,0x004657A0,function
+CreateMemoryMusicStream,0x00465AA0,function
+StartPreparedMusic,0x00453AE0,function

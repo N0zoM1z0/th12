@@ -13,55 +13,53 @@ __forceinline unsigned char PreparedRuntimeByte(unsigned int offset)
 {
     return reinterpret_cast<const unsigned char *>(&g_MainRuntime)[offset];
 }
-__forceinline SoundTrackRecord *PreparedRecord(SoundManagerQueueView *self, int index)
+struct PreparedMusicCacheView
 {
-    return reinterpret_cast<SoundTrackRecord **>(
-        reinterpret_cast<unsigned char *>(self) + 0x1880)[index];
-}
-__forceinline unsigned char *PreparedAudioBytes(SoundManagerQueueView *self, int index)
-{
-    return reinterpret_cast<unsigned char **>(
-        reinterpret_cast<unsigned char *>(self) + 0x1900)[index];
-}
-__forceinline DWORD PreparedAudioSize(SoundManagerQueueView *self, int index)
-{
-    return reinterpret_cast<DWORD *>(
-        reinterpret_cast<unsigned char *>(self) + 0x1940)[index];
-}
-__forceinline int &PreparedPlayingIndex(SoundManagerQueueView *self)
-{
-    return *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(self) + 0x1980);
-}
+    unsigned char unknown000[0x1880];
+    SoundTrackRecord *records[16];
+    unsigned char *loaded[16];
+    unsigned char *playback[16];
+    DWORD bytes[16];
+    int playing;
+};
+typedef char PreparedMusicCacheLayout[(
+    offsetof(PreparedMusicCacheView, records) == 0x1880 &&
+    offsetof(PreparedMusicCacheView, loaded) == 0x18c0 &&
+    offsetof(PreparedMusicCacheView, playback) == 0x1900 &&
+    offsetof(PreparedMusicCacheView, bytes) == 0x1940 &&
+    offsetof(PreparedMusicCacheView, playing) == 0x1980) ? 1 : -1];
 }
 
 int __stdcall StartPreparedMusic(int index)
 {
     SoundManagerQueueView *self = &g_SoundManagerQueue;
-    if (!self->enabled || !PreparedRuntimeByte(0x1e3) ||
-        !reinterpret_cast<SoundDeviceOwnerView *>(self)->device)
+    PreparedMusicCacheView &cache = *reinterpret_cast<PreparedMusicCacheView *>(self);
+    if (!self->enabled)
+        return -1;
+    if (!PreparedRuntimeByte(0x1e3))
+        return -1;
+    if (!reinterpret_cast<SoundDeviceOwnerView *>(self)->device)
         return -1;
 
     if (!(PreparedRuntimeByte(0x200) & 0x10))
         return StartPreparedMusicFile(self->filenames[index]);
 
-    if (!reinterpret_cast<unsigned char **>(
-        reinterpret_cast<unsigned char *>(self) + 0x18c0)[index])
+    if (!cache.loaded[index])
         return -1;
 
     TraceSoundQueue(g_PreparedMusicStartTrace, index);
-    SoundTrackRecord *record = PreparedRecord(self, index);
+    SoundTrackRecord *record = cache.records[index];
     unsigned int blockAlign = record->blockAlign;
-    unsigned int durationBytes = (record->samplesPerSecond * blockAlign & 0x3fffffffu) >> 2;
+    unsigned int durationBytes = record->samplesPerSecond * blockAlign * 4U / 16U;
     g_SoundManagerQueue.musicEvent = CreateEventA(0, FALSE, FALSE, 0);
     self->thread = CreateThread(0, 0, MusicStreamingThread,
         *reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x58),
         0, &self->threadId);
     durationBytes -= durationBytes % blockAlign;
-    SoundDeviceOwnerView *owner = reinterpret_cast<SoundDeviceOwnerView *>(self->enabled);
-    HRESULT result = owner->CreateMemoryMusicStream(&g_SoundManagerQueue.musicController,
-        PreparedAudioBytes(self, index), PreparedAudioSize(self, index), record,
+    HRESULT result = reinterpret_cast<SoundDeviceOwnerView *>(self->enabled)->CreateMemoryMusicStream(&g_SoundManagerQueue.musicController,
+        cache.playback[index], cache.bytes[index], cache.records[index],
         g_PreparedMusicStreamAlgorithm, durationBytes, g_SoundManagerQueue.musicEvent);
     if (result < 0) return -1;
-    PreparedPlayingIndex(self) = index;
+    cache.playing = index;
     return 0;
 }

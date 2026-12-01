@@ -138,3 +138,11 @@ after those zero stores, and writes stride before the derived vtable. Inspect a
 real post-base/early stride snapshot before changing interfaces or introducing
 register controls. Keep the constructor's48-byte extent and actual EAX decoder/
 ECX bytes input labels separate from this internal stride temporary.
+
+The subsequent early-stride snapshot and full member-initializer trials both
+leave48/all2/full27 unchanged and were discarded. See the retained
+[playback exclusions](MUSIC_PLAYBACK.md#receiver-and-reader-register-follow-up)
+before repeating them. The neighboring memory startup277/all29 and creator
+665/all11 are now complete exact; their shared-source follow-up also cold
+preserves both canonical file owners and the43-byte binding/177-byte streaming
+thread. See [memory cache and construction contracts](MEMORY_MUSIC_STREAM.md).
