@@ -30,6 +30,53 @@ open.
 
 ## Latest checkpoint
 
+Complete first source for stored-score file reader0043D140/405 in
+`ScoreRecordingReader.cpp`, rooted at its actual factory/constructor with real
+cipher, decompressor, checksum, resource and RNG bodies. The retained complete
+primary is **388/native405, all8 fields,286 full differing/missing positions
+including17 missing bytes**. Strict PDB/size comparison rejects; no exact credit.
+Native stack/RET4, split saves, full parsing and fallback paths are recovered.
+
+The native reader allocates four times decoded length; checks recognized chunks
+in version/checksum/fixed-size order; copies record index+C without bounds;
+and advances rejected known chunks by their declared size. Unknown signatures
+return zero, retaining prior updates. No allocation/result/range guards are
+invented. Missing/rejected headers get a cleared24-byte fallback with signature
+31324854h, version2 and+C=100h. Whole-product/data/runtime closure stays open.
+Read [native reader contracts](SCORE_RECORDING_WORKSPACE.md#file-reader-and-native-validation-order).
+
+The actual supporting metadata215/all16, constructor132/all6, factory96/all5,
+resource466/all36, cipher284/all3, decompressor472/all4 and checksum79/no fields
+also compare completely with zero differences in the new graph. Their primary
+recipes are unchanged. No title drawing source/header changes were needed.
+
+Guard/do-while plus embedded allocation gives387/full292; removing only the
+reader TU's EH option leaves388/full286. Retain the first while/profile. The
+remaining reader frontier is the native early/shared-exit loop layout and
+argument/register scheduling. Raw cleanup-shaped45/76/56-byte entries at
+43D020/43D0B0/43D100 have no direct/address references; no callers are fabricated.
+
+A literal ten-row bound fully unrolls record initialization to704/native169,
+32 external fields and695 full differences including535 extra bytes. It also
+changes the initializer to stack/RET4 and the constructor to133/native132,
+full49 including one extra byte. Retain the decreasing-score condition.
+A reader switch in that discarded support context gives386/405/all8/full288,
+reverses record/metadata arm order and still merges exits. Both sources are
+restored before final selected cold comparisons; do not repeat these trials.
+
+Final selected cold comparisons confirm the retained reader388/405/all8/full286,
+record169/169/all5/full18, and strict zero-difference metadata215, constructor132
+and factory96. The actual seven supporting provider extents above also compare
+completely. Only the reader and related workspace contexts were rebuilt,
+serially on one CPU at low priority; no historical cohort replay. Lightweight
+CI, generated progress and diff checks passed. The masked duplicate scan still
+finds only40A20E's ten-byte shape with its unsupplied real provider.
+Source/recipe checkpoint `05f1b72` is committed and pushed. Complete successful
+and failed comparison families, receipts, raw views and private experiments
+were removed after terminal jobs. No compiler/analyzer/test job remains live.
+
+## Previous checkpoint (workspace geometry and creation)
+
 Three new complete cold primary PE/MAP/PDB exact owners in
 `ScoreRecordingWorkspace.cpp`:
 
@@ -387,10 +434,15 @@ is drafted source without a unit; it belongs to the record-update package below.
 
 ## Next work
 
-0. **Close stored-record initialization.** The169-byte initializer has18
+0. **Close stored-score reader and record initialization.** Reader388/native405
+   has17 missing bytes and286 full differences, with all8 calls accounted for.
+   Follow the native early/shared exits and argument scheduling; guard/do-while
+   and reader-only EH removal are already discarded. The actual supporting
+   providers remain exact. Avoid fabricating callers for the three unreferenced
+   cleanup shapes. **Stored-record initialization:** The169-byte initializer has18
    differences from stage-versus-name induction. Preserve indexed entries and
-   the three exact owners sharing its producer. File reader0043D140/405 and
-   cleanup0043D020/0043D0B0/0043D100 are useful next actual owners. Metadata
+   the three exact owners sharing its producer. The reader has complete source
+   in a separate producer; the writer0043D2E0/639 remains unsupplied. Metadata
    geometry is complete; the seventh record's semantic role is not established.
    Do not change real RNG/Resource bodies or their historical profiles to tune
    this caller. See [the workspace topic](SCORE_RECORDING_WORKSPACE.md).
@@ -555,6 +607,10 @@ scripts/repo-python scripts/compare-linked-function.py --unit draw-title-replay-
 scripts/repo-python scripts/build-match-unit.py --unit draw-title-score
 # Score remains644/native673 with all30 fields bound in the complete diagnostic.
 scripts/repo-python scripts/compare-linked-function.py --unit draw-title-score
+# New reader producer includes the actual constructor and real providers.
+scripts/repo-python scripts/build-match-unit.py --unit read-score-workspace
+# Strict size comparison rejects388/native405; compare the entire diagnostic extent.
+scripts/repo-python scripts/compare-linked-function.py --unit read-score-workspace
 # Workspace owners share one producer; select the affected family explicitly.
 scripts/repo-python scripts/build-match-unit.py --unit initialize-stored-character --unit initialize-stored-score-metadata --unit construct-score-workspace --unit create-score-workspace
 scripts/repo-python scripts/compare-linked-function.py --unit initialize-stored-score-metadata
@@ -575,7 +631,7 @@ diagnostic logs) were deleted. Private decompiler dumps, logs, staged recipes an
 Python caches under `.analysis/` were also deleted. Missing caches are
 intentional: cold-build an explicit `--unit` before comparing. Accepted ledger
 entries remain verified results; no receipts were refreshed by hand.
-This includes the workspace/name-entry index/copy/lifetime experiments, complete
+This includes the reader/record-index/workspace/name-entry experiments, complete
 successful and failed comparison families, their receipts, source backups,
 private scripts and raw native/CRT disassemblies. Earlier profile/same-TU
 families remain absent; findings are kept in the title topic/knowledge base.
