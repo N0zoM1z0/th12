@@ -15,7 +15,8 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/ascii-immediate-text'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/AsciiImmediateText.cpp', 'tests/ascii-immediate-text.cpp']
+    sources = ['src/AsciiImmediateText.cpp', 'src/AsciiGroupedNumber.cpp',
+               'tests/ascii-immediate-text.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
@@ -44,7 +45,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('ASCII immediate formatter source examples passed (VC9 i386, real CRT)')
+    print('ASCII immediate formatter and grouped-number source examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':

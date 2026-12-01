@@ -1,10 +1,9 @@
 # TH12 reconstruction handoff — 2026-12-02
 
 Read [AGENTS.md](../AGENTS.md), this handoff, then the selected topic and ledger
-rows. The operator cleared the reconstruction goal and requested this transfer
-cleanup. No background reconstruction work remains active. This session's
-progress commits/pushes were explicitly authorized; later work follows the next
-operator's authorization and AGENTS.md. The assigned commit prefix was
+rows. The operator resumed the100% exact reconstruction goal and explicitly
+requested progress commits and pushes. Keep comparisons scoped to affected
+units and follow AGENTS.md for identity, acceptance and resources. The commit prefix is
 `gpt-6.1-sol:` with no trailer. Keep compiler work serialized at nice10 on one
 CPU and replay selected units.
 
@@ -48,15 +47,23 @@ not rerun. Source presence, lower rendering and original-game runtime remain
 separate. See [immediate contracts](ASCII_IMMEDIATE_TEXT.md) and
 [request details](ASCII_TEXT_REQUEST.md). No profile or ABI workaround was kept.
 
-The next source owner is the actual grouped-number caller4021A0/245. Recover
-signed thresholds, formats/division and its native >=1e9 path without inventing
-a fallback. The unsourced43DEC0/872 is another genuine direct geometry caller.
-These are priorities for the next assignment, not a request to restart a goal.
+The grouped-number caller4021A0/245 now has complete source and its own scoped
+recipe. Cold245/native245/all10/full148 remains nonexact: strict field offsets
+reject candidate104h locals and million-branch-only EBX save versus native110h
+locals and entry/exit EBX save. The real immediate/request/geometry graph does
+not change its body; isolated260-byte buffer spelling only gives108h locals and
+was discarded. Real-CRT grouped/immediate source examples pass. Preserve signed
+thresholds, exact formats and the native>=1e9 uninitialized-buffer path. See
+[grouped contracts](ASCII_IMMEDIATE_TEXT.md#grouped-number-caller).
+The unsourced43DEC0/872 popup drawing owner is the next genuine direct geometry
+caller. Its draw traversal visits13 slots, although43E250 publishes through a
+10-slot ring; preserve that distinction when recovering the full80Ch owner.
 Preserve the request's full1848-byte code/alignment/table extent. Avoid further
 profile/probe permutations already excluded in the topic documents.
 
-After shared immediate/request/glyph/probe changes select exactly these five
-contexts; do not replay unrelated historical header cohorts. The request and
+After shared immediate/request/glyph/probe changes select these five contexts
+and draw-grouped-ascii-number. Grouped-only changes select only the new unit;
+do not replay unrelated historical header cohorts. The request and
 pass comparisons reject their documented frontiers.
 
 ```bash

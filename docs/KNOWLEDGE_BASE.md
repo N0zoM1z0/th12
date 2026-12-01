@@ -5945,3 +5945,25 @@ Strict request size acceptance rejects it. Preserve this actual source context
 instead of repeating the failed geometry profile/probe controls. The next actual
 immediate caller is4021A0/245;43DEC0/872 remains a genuine unsourced geometry
 caller. See [immediate contracts and scoped commands](ASCII_IMMEDIATE_TEXT.md).
+
+## Grouped immediate ASCII numbers, 2026-12-02
+
+4021A0/245 now has complete natural source in AsciiGroupedNumber.cpp. The one
+actual caller44A6A9 supplies a signed ECX value and EDX position; LTCG obtains
+these without a private ABI declaration. The source captures4B43B8 before the
+three signed formatting branches and calls the saved scene's real immediate
+formatter. Negative values take `%d`; thousands/millions use the exact comma/
+precision formats and signed quotient/remainder operations. At>=1e9 native
+performs no formatting write before passing the automatic buffer onward. Retain
+this input-domain hazard; do not manufacture a fallback or run that path in the
+source tests. Boundary81 instructions/245 bytes, adjacent INT3 separation and
+actual call/reference review are complete; origin stays indeterminate.
+
+The cold full primary is245/native245/all10/full148 and the strict field-offset
+guard rejects it. Native110h locals/entry EBX save versus candidate104h locals/
+million-branch-only EBX save are the remaining structural frontier. Adding the
+real immediate/request/geometry providers leaves every normalized grouped byte
+unchanged. The isolated260-byte buffer hypothesis gives108h locals without
+fixing the saves; discarded. No exact ledger credit, padding or ABI workaround.
+The real-CRT source examples pass through the actual grouped/immediate sources
+with a request fixture. See [contracts and scoped replay](ASCII_IMMEDIATE_TEXT.md#grouped-number-caller).

@@ -22817,3 +22817,30 @@ linkages = [
   { offset = 232, type = "REL32", symbol = "?DrawAsciiTextRequest@@YGXPAUAsciiSceneView@@PAUAsciiQueuedText@@@Z", target = 0x004018F0 },
   { offset = 246, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]
+
+[units.draw-grouped-ascii-number]
+artifact_kind = "linked-pe"
+frontier = true
+source = "src/AsciiGroupedNumber.cpp"
+inputs = ["src/AsciiGroupedNumber.hpp"]
+support_sources = ["src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp", "src/AsciiImmediateText.cpp", "probes/ascii-grouped-number-context.cpp"]
+normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp"]
+output_dir = "build/match-linked/AsciiGroupedNumber"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiGroupedNumberProbe@68"
+functions = ["DrawGroupedAsciiNumber"]
+symbol = "?DrawGroupedAsciiNumber@@YAXHPBUCameraVector@@@Z"
+target_address = 0x004021A0
+size = 245
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 30, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
+  { offset = 45, type = "DIR32", symbol = "?g_AsciiNumberFormat@@3QBDB", target = 0x0049F484 },
+  { offset = 51, type = "REL32", symbol = "_sprintf", target = 0x0046CBBB },
+  { offset = 105, type = "DIR32", symbol = "?g_AsciiThousandsFormat@@3QBDB", target = 0x0049F488 },
+  { offset = 111, type = "REL32", symbol = "_sprintf", target = 0x0046CBBB },
+  { offset = 195, type = "DIR32", symbol = "?g_AsciiMillionsFormat@@3QBDB", target = 0x0049F490 },
+  { offset = 201, type = "REL32", symbol = "_sprintf", target = 0x0046CBBB },
+  { offset = 214, type = "REL32", symbol = "?DrawTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004020A0 },
+  { offset = 234, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]

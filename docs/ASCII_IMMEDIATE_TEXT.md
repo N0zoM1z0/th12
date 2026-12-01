@@ -82,7 +82,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit draw-ascii-text-ov
 scripts/repo-python scripts/test-ascii-immediate-text.py
 ```
 
-The two-source real-CRT driver executes the actual new formatter with an
+The real-CRT driver executes the actual formatter with an
 explicit request-boundary fixture. It passes mixed integer/string/double
 formatting, Shift-JIS bytes, signed-zero/NaN position bits, empty and255-byte
 strings, every initialized option, full/negative queue counts without queue
@@ -92,3 +92,64 @@ only in this test process. The fixture never reads untouched request118 or
 uses a dangling request pointer. These examples do not execute the lower
 renderer, a constructor, a diagnostic anchor image or original-game frames.
 The existing request/pass/overlay fixture-backed sources are unchanged.
+
+## Grouped-number caller
+
+DrawGroupedAsciiNumber4021A0..402294 is a separate free-function owner. Its
+only recovered direct caller is44A6A9 in44A5D0: the value comes from caller+68,
+is tested positive there, and enters ECX; EDX holds the address of the caller's
+local position. The maintained declaration leaves register assignment to LTCG.
+The function itself accepts signed values, snapshots g_AsciiScene before any
+formatting, and always calls that saved owner's immediate formatter with the
+same position and its local text as the format argument.
+
+| Signed value | Native formatting |
+| --- | --- |
+| Below1000, including negatives | `%d` |
+| 1000..999999 | `%d,%.3d`, quotient and remainder by1000 |
+| 1000000..999999999 | `%d,%.3d,%.3d`, `(value/1000000)%1000`, `(value/1000)%1000`, `value%1000` |
+| At least1000000000 | No formatting write before the immediate call |
+
+The last path passes uninitialized automatic storage onward. Preserve it as an
+unresolved native input-domain contract; do not invent a fallback, clamp or
+empty-string initializer, and do not execute it in the source examples. The
+actual caller's positivity guard does not prove a billion-value upper bound.
+The format strings at49F484/49F488/49F490 and scene pointer at4B43B8 remain
+symbolic data bindings, separate from complete product data ownership.
+
+Canonical decoding covers all81 instructions/245 bytes. Two preceding and
+eleven following INT3 bytes delimit the neighbors. The maintained boundary
+review and the read-only target-attested decompiler agree on this extent;
+independent raw direct-reference scanning finds the single call above and no
+exterior interior entry. Original name, nominal buffer capacity, TU and origin
+remain indeterminate. TH10's queue-formatting owners confirm the distinction
+between formatting and queue insertion; their512-byte buffers and VC7.1 profile
+are not imported.
+
+The complete cold primary is245/native245 with all10 fields bound by genuine
+symbol roles, but148 full-extent byte positions differ. The strict comparator
+rejects the shifted field offsets. Candidate104h locals and million-branch-only
+EBX push/pop differ from native110h locals and entry/exit EBX save. Both the
+isolated formatter context and the real request/geometry graph produce this
+same body. A bounded260-byte buffer spelling in the isolated context changed
+only the frame to108h and did not fix register-save placement; it was discarded.
+The maintained256-byte buffer is a source hypothesis, not a nominal-type proof.
+Do not add an inert local, padding or forced register convention for these bytes.
+
+The new unit has its own root and TU; it does not edit the original five text
+recipes or their source inputs. Replay only this new context after grouped
+source/root changes. Shared immediate/request changes still select the original
+five contexts above and this direct caller.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit draw-grouped-ascii-number
+scripts/repo-python scripts/compare-linked-function.py --unit draw-grouped-ascii-number
+scripts/repo-python scripts/test-ascii-immediate-text.py
+```
+
+The three-source real-CRT driver passes the grouped owner through the actual
+immediate formatter and the explicit request fixture. Cases cover INT_MIN,
+negative values, zero,999/1000/1001,999999/1000000/1001001,123456789 and999999999,
+position/options and unchanged scene/queue storage. These source examples
+neither execute the uninitialized upper branch nor prove original-game runtime
+equivalence or lower rendering.

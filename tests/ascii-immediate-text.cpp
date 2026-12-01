@@ -1,8 +1,14 @@
 #include "AsciiTextDrawing.hpp"
+#include "AsciiGroupedNumber.hpp"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+AsciiSceneView *g_AsciiScene;
+extern const char g_AsciiNumberFormat[] = "%d";
+extern const char g_AsciiThousandsFormat[] = "%d,%.3d";
+extern const char g_AsciiMillionsFormat[] = "%d,%.3d,%.3d";
 
 namespace
 {
@@ -115,9 +121,26 @@ int main()
     assert(snapshots[1].font == 5 && snapshots[1].color == 29);
     assert(snapshots[1].position.x == 7 && snapshots[1].position.y == 8 && snapshots[1].position.z == 9);
     CheckOptions(snapshots[0]);
+
+    // The grouped owner uses signed thresholds, then the actual immediate
+    // formatter. The native >=1e9 path has no initialized text: do not run it.
+    const int numbers[] = {-2147483647 - 1, -1000, -1, 0, 999, 1000,
+        1001, 999999, 1000000, 1001001, 123456789, 999999999};
+    const char *expected[] = {"-2147483648", "-1000", "-1", "0", "999", "1,000",
+        "1,001", "999,999", "1,000,000", "1,001,001", "123,456,789", "999,999,999"};
+    g_AsciiScene = scene;
+    for (unsigned int n = 0; n != sizeof(numbers) / sizeof(numbers[0]); ++n)
+    {
+        Defaults(); memcpy(saved, scene, sizeof(*scene));
+        DrawGroupedAsciiNumber(numbers[n], &position);
+        assert(draws == 1 && !strcmp(snapshots[0].text, expected[n]));
+        assert(!memcmp(&snapshots[0].position, &position, sizeof(position)));
+        CheckOptions(snapshots[0]);
+        assert(!memcmp(saved, scene, sizeof(*scene)));
+    }
     for (int i = 0; i != 16; ++i)
         assert(storage[i] == 0xa5 && storage[16 + sizeof(AsciiSceneView) + i] == 0xa5);
     free(saved); free(storage);
-    puts("ASCII immediate formatter source examples passed");
+    puts("ASCII immediate formatter and grouped-number source examples passed");
     return 0;
 }
