@@ -816,3 +816,4 @@ AsciiTextDrawCallback,0x004014D0,function
 AsciiTextOverlayDrawCallback,0x004014E0,function
 InitializeAsciiScene,0x00401090,function
 CreateAsciiScene,0x00401400,function
+GameplaySceneLoadThread,0x0042E9B0,function

@@ -138,8 +138,10 @@ all1 support remain complete zero-difference. Constructor48/all2 still has27
 full differences; its native input labels are corrected to EDX self/EAX decoder/
 ECX bytes from actual465A0F. Base constructor116/119 and refill569/570 remain
 open. See [full file-music lifetimes and results](FILE_MUSIC_STREAM.md).
-The actual parent loader thread42E9B0 now has a reviewed340-byte inventory
-boundary, but no reconstructed source; whole-game playback remains open.
+The actual parent loader thread42E9B0 now has complete source and a
+337/native340/all35 frontier; its three stack-home instructions remain open.
+See [loader contracts and scoped comparisons](GAMEPLAY_DOCUMENT_LOADING.md).
+Whole-game playback remains open.
 The next concrete constructor48 read boundary is post-base-call: native
 captures stack stride into ECX before zeroing four state fields, then publishes
 vtable and stride. Candidate reads stride later into EAX and publishes stride
@@ -238,8 +240,8 @@ accepted; generated progress is current. Rebuild only the selected context when
 its disposable artifacts have been removed.
 
 Loader thread42E9B0..42EB03 is now separately inventoried/reviewed340 bytes with
-indeterminate origin and no source mapping. Attested read-only span plus canonical
-recursive CFG cover97 instructions/340 code bytes, fifteen calls, thirteen local
+indeterminate origin and a maintained source mapping. Attested read-only span
+plus canonical recursive CFG cover97 instructions/340 code bytes, fifteen calls, thirteen local
 branches and two RETs. Five preceding/twelve following INT3 bytes; full-PE pointer,
 fixed-control and neighbor-control review find no external interior entry.
 Startup pointer fields42EBD3/42EBDC reference entry. It reaches file-music
@@ -268,9 +270,20 @@ only the new caller graph compiled them as actual support, without replaying
 historical canonical owners. Select their two canonical units only after actual
 shared source/header changes. Drawing owners401790/340 and402030/101 still
 lack source. See [callback contracts](ASCII_DRAW_CALLBACKS.md).
-The thread captures the global gameplay scene and reads no formal input; its
-borrowed void-pointer prototype remains open. See
-[full loader/document contracts](GAMEPLAY_DOCUMENT_LOADING.md).
+The thread now has complete natural source and all35 native linked fields.
+Its retained shared conditional failure block gives337/native340, all35 fields
+role-bound,323 full differing/missing positions including3 missing. Native
+PUSH ECX+0 and POP ECX+195/+338 are absent; all94 remaining instruction/operand
+records align in a separate structural diagnostic. Strict size acceptance
+rejects it, with no exact entry added. Source declares the observed no-formal/
+status0 body; startup explicitly converts its address to the CRT callback type.
+The original nominal type and thread runtime behavior remain unproved. Final
+six real-CRT source examples pass. Startup238/all10 and both10-byte/one-field
+callbacks retain complete cold exactness. Update/draw manifests now exhaustively
+bind all6/all4 fields; their complete frontiers are83/83/full50 and99/109/full89
+(10 missing). The independent117-byte creator context was not replayed because
+its producer inputs did not change. See
+[full loader/document contracts and trials](GAMEPLAY_DOCUMENT_LOADING.md).
 
 ## Current score/compression checkpoint
 
@@ -347,12 +360,23 @@ UV/matrix, script/callback and lifetime assertions. Lightweight CI and generated
 progress checks pass. Generated families may be absent after cleanup; cold-build
 only the selected affected context before its next comparison.
 
-Continue the actual loading path: GameplaySceneLoadThread42E9B0/340 still lacks
-source, but its actual ASCII constructor/initializer and file binding providers
-are now present/exact. Preserve its captured global scene, ignored load results,
-explicit failure cleanup and actual thread input/result evidence. Its borrowed
-void-pointer prototype remains unproved. Drawing owners401790/340 and402030/101
-also still lack source. Review the chosen owner before changing its declaration.
+GameplaySceneLoadThread now has a337/340/all35 source frontier isolated to its
+three native stack-home instructions. Recover real original caller/member/TU
+context before changing the no-formal declaration; TH10's finalizer-owner stack
+home is only an analogy. Do not add an unused parameter, inert local or padding
+solely for those bytes, or repeat the rejected early-return/shared-label forms.
+The affected startup update83/full50 still needs its actual surface receiver
+protocol and native loading-state publication order. CaptureRuntimeSurfaces has
+meaningful receiver fields and five real callers; use that evidence instead of
+register declarations. Drawing owners401790/340 and402030/101 still lack source
+and are bounded alternatives. Review the chosen owner before source edits.
+
+Worker-only changes select gameplay-scene-load-thread and its focused
+scripts/test-gameplay-loader.py. The shared loading header or startup TU selects
+initialize-gameplay-scene, gameplay-scene-update-callback,
+gameplay-scene-draw-callback, update-gameplay-scene-loading and
+draw-gameplay-scene-loading. Their recipes share one startup context. Do not
+select the separate creator117 recipe unless its own inputs change.
 
 A binding interface edit selects canonical bind-animation-sprite, the two ASCII
 units and only its direct consumer contexts: apply-menu-joystick-bindings,

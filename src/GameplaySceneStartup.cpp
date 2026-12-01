@@ -1,4 +1,5 @@
 #include "GameplaySceneLifetime.hpp"
+#include "GameplaySceneLoading.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "ChainRegistration.hpp"
 #include "MainRuntime.hpp"
@@ -8,21 +9,7 @@
 #include <new>
 #include <process.h>
 
-// Loading-state tail of the 4F8h gameplay scene, written by the loader thread
-// (0042E9B0) and consumed by the draw callback.
-struct GameplaySceneLoadFieldsView
-{
-    unsigned char unknown000[0x4e4];
-    AnimationVmId signVm;
-    void *signFile;
-    int signStage;
-    int textStage;
-    int frame;
-};
-typedef char GameplaySceneLoadLayout[(sizeof(GameplaySceneLoadFieldsView) == sizeof(GameplaySceneView)) ? 1 : -1];
-
 extern unsigned int g_RuntimeSceneLoading;
-unsigned __stdcall GameplaySceneLoadThread(void *scene);
 
 namespace
 {
@@ -112,6 +99,7 @@ int __stdcall InitializeGameplayScene(GameplaySceneView *scene)
     element = MakeGameplayChain(GameplaySceneDrawCallback, scene);
     AddToDrawChain(element, 0x37);
     scene->drawChain = element;
-    StartGameplayWorker(&scene->worker, GameplaySceneLoadThread, scene);
+    StartGameplayWorker(&scene->worker,
+        reinterpret_cast<unsigned (__stdcall *)(void *)>(GameplaySceneLoadThread), scene);
     return 0;
 }

@@ -20194,8 +20194,8 @@ linkages = [
   { offset = 156, type = "DIR32", symbol = "?GameplaySceneDrawCallback@@YIHPAX@Z", target = 0x0042EF80, addend = 0 },
   { offset = 173, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
   { offset = 184, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40, addend = 0 },
-  { offset = 195, type = "DIR32", symbol = "?GameplaySceneLoadThread@@YGIPAX@Z", target = 0x0042E9B0, addend = 0 },
-  { offset = 204, type = "DIR32", symbol = "?GameplaySceneLoadThread@@YGIPAX@Z", target = 0x0042E9B0, addend = 0 },
+  { offset = 195, type = "DIR32", symbol = "?GameplaySceneLoadThread@@YGIXZ", target = 0x0042E9B0, addend = 0 },
+  { offset = 204, type = "DIR32", symbol = "?GameplaySceneLoadThread@@YGIXZ", target = 0x0042E9B0, addend = 0 },
   { offset = 219, type = "REL32", symbol = "__beginthreadex", target = 0x0046E54B, addend = 0 },
 ]
 
@@ -20244,7 +20244,14 @@ functions = ["UpdateGameplaySceneLoading"]
 symbol = "?UpdateGameplaySceneLoading@@YAHPAUGameplaySceneView@@@Z"
 target_address = 0x0042EEA0
 size = 83
-linkages = []
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 0 },
+  { offset = 11, type = "REL32", symbol = "?CaptureRuntimeSurfaces@@YGXPAURuntimeSurfaceCaptureView@@@Z", target = 0x00431630, addend = 0 },
+  { offset = 16, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 22, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+  { offset = 56, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 66, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
+]
 
 [units.draw-gameplay-scene-loading]
 frontier = true
@@ -20259,7 +20266,12 @@ functions = ["DrawGameplaySceneLoading"]
 symbol = "?DrawGameplaySceneLoading@@YAHPAUGameplaySceneView@@@Z"
 target_address = 0x0042EF00
 size = 109
-linkages = []
+linkages = [
+  { offset = 37, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 67, type = "DIR32", symbol = "__real@43c40000", target = 0x004A4260, addend = 0 },
+  { offset = 80, type = "DIR32", symbol = "__real@43f00000", target = 0x004A3EC0, addend = 0 },
+  { offset = 88, type = "REL32", symbol = "?ShowSessionTransitionOverlay@@YGXMM@Z", target = 0x00411B80, addend = 0 },
+]
 
 [units.session-actor-rectangle-outside-extended]
 artifact_kind = "coff"
@@ -22568,4 +22580,56 @@ linkages = [
   { offset = 34, type = "REL32", symbol = "?Initialize@AsciiSceneView@@QAEHXZ", target = 0x00401090 },
   { offset = 48, type = "REL32", symbol = "??1AsciiSceneView@@QAE@XZ", target = 0x00401220 },
   { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.gameplay-scene-load-thread]
+artifact_kind = "linked-pe"
+source = "src/GameplaySceneLoading.cpp"
+inputs = ["src/GameplaySceneLoading.hpp"]
+support_sources = ["src/AsciiSceneInitialization.cpp", "src/SessionHostLifetime.cpp", "src/AsciiSceneLifetime.cpp", "src/SceneAnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/AnimationChunk.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ResourceFile.cpp", "src/AsciiTextQueueCallback.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/ascii-initialization-context.cpp", "probes/animation-document-trace-context.cpp", "src/GameplaySceneDocuments.cpp", "src/SoundManagerEffects.cpp", "src/SoundManagerShutdown.cpp", "probes/sound-manager-effects-context.cpp", "src/FileSystem.cpp", "src/FileMusicSetup.cpp", "src/MusicStream.cpp", "probes/file-music-setup-context.cpp", "src/PreparedMusicClose.cpp", "src/SoundQueue.cpp", "src/PreparedMusicFile.cpp", "src/PreparedMusicLoad.cpp", "src/PreparedMusicStart.cpp", "src/SoundTrackLookup.cpp", "probes/sound-dispatch-context.cpp", "probes/music-stream-context.cpp", "src/DebugTraces.cpp", "src/ScoreRecordingWorkspace.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/Random.cpp", "probes/random-context.cpp", "src/RuntimeCritical.cpp"]
+normal_support_sources = ["src/AsciiTextQueueCallback.cpp", "src/AsciiTextDrawCallbacks.cpp", "src/SoundManagerShutdown.cpp", "src/FileSystem.cpp", "src/DebugTraces.cpp"]
+output_dir = "build/match-linked/GameplaySceneLoading"
+entry = "?GameplaySceneLoadThread@@YGIXZ"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+functions = ["GameplaySceneLoadThread"]
+symbol = "?GameplaySceneLoadThread@@YGIXZ"
+target_address = 0x0042E9B0
+size = 340
+frontier = true
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_GameplayScene@@3PAUGameplaySceneView@@A", target = 0x004B44F8, addend = 0 },
+  { offset = 11, type = "DIR32", symbol = "?g_GameplaySignAnimationFilename@@3QBDB", target = 0x004A0770, addend = 0 },
+  { offset = 21, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
+  { offset = 62, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 76, type = "REL32", symbol = "??0AsciiSceneView@@QAE@XZ", target = 0x00401000, addend = 0 },
+  { offset = 89, type = "REL32", symbol = "?Initialize@AsciiSceneView@@QAEHXZ", target = 0x00401090, addend = 0 },
+  { offset = 103, type = "REL32", symbol = "??1AsciiSceneView@@QAE@XZ", target = 0x00401220, addend = 0 },
+  { offset = 109, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+  { offset = 123, type = "DIR32", symbol = "?g_GameplayAsciiLoadError@@3QBDB", target = 0x004A0778, addend = 0 },
+  { offset = 128, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 133, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
+  { offset = 143, type = "DIR32", symbol = "?g_GameplayTextAnimationFilename@@3QBDB", target = 0x004A07A0, addend = 0 },
+  { offset = 160, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x0045FE60, addend = 0 },
+  { offset = 165, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
+  { offset = 175, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
+  { offset = 202, type = "DIR32", symbol = "?g_GameplayMusicMetadataFilename@@3QBDB", target = 0x004A07AC, addend = 0 },
+  { offset = 207, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10, addend = 0 },
+  { offset = 212, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6532 },
+  { offset = 221, type = "DIR32", symbol = "?g_GameplayMusicLoadError@@3QBDB", target = 0x004A07C0, addend = 0 },
+  { offset = 226, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 231, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
+  { offset = 239, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 244, type = "REL32", symbol = "?ResetSoundManagerEffects@@YGHPAUSoundManagerQueueView@@@Z", target = 0x00453CD0, addend = 0 },
+  { offset = 249, type = "DIR32", symbol = "?g_MusicArchiveFilename@@3QBDB", target = 0x004A07E8, addend = 0 },
+  { offset = 254, type = "REL32", symbol = "?FileExists@@YGHPBD@Z", target = 0x00463DF0, addend = 0 },
+  { offset = 264, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 512 },
+  { offset = 274, type = "REL32", symbol = "?InitializeFileMusicStream@@YGHPAUSoundManagerQueueView@@@Z", target = 0x004537B0, addend = 0 },
+  { offset = 281, type = "DIR32", symbol = "?g_MusicArchiveFilename@@3QBDB", target = 0x004A07E8, addend = 0 },
+  { offset = 287, type = "DIR32", symbol = "?g_MusicArchiveFilename@@3QBDB", target = 0x004A07E8, addend = 4 },
+  { offset = 294, type = "DIR32", symbol = "?g_MusicArchiveFilename@@3QBDB", target = 0x004A07E8, addend = 8 },
+  { offset = 299, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 20844 },
+  { offset = 305, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 20848 },
+  { offset = 312, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 20852 },
+  { offset = 317, type = "REL32", symbol = "?LoadGameplayDocuments@@YAHXZ", target = 0x0042E8F0, addend = 0 },
+  { offset = 329, type = "REL32", symbol = "?CreateScoreRecordingWorkspace@@YAXXZ", target = 0x0043D050, addend = 0 },
 ]

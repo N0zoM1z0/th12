@@ -83,8 +83,8 @@ local branches and two plain RETs, with no skipped code. Five preceding and
 twelve following INT3 bytes separate its neighbors. Full-PE absolute-pointer,
 fixed REL32 and bounded canonical neighbor-control scans find no external
 interior entry. Actual initialization fields42EBD3 and42EBDC both reference its
-entry. This inventory/boundary finding grants no source mapping or exact credit.
-Origin remains indeterminate.
+entry. This inventory/boundary finding grants no exact credit; the new source
+mapping is recorded separately below. Origin remains indeterminate.
 
 The worker captures global gameplay scene4B44F8. Acquire slot1 `sig.anm`, store
 the file at scene+4E8, set mask2 in the draw-chain flags and sign stage+4EC to1.
@@ -99,20 +99,24 @@ and publish it at runtime+588. Load `../../bgm/thbgm.fmt` with null size output
 and archive mode0 into sound manager+1984. A null result logs the distinct BGM
 initialization failure but continues. ResetSoundManagerEffects receives the
 actual manager. If `thbgm.dat` exists, bit10h clear selects exact file-music
-initialization4537B0; memory mode instead copies the ten-byte pathname including
+initialization4537B0. The bit is settings+200, not ordinary flags+590.
+Memory mode instead copies the ten-byte pathname including
 its terminator into manager+516C. If absent, both operations are skipped.
 
 Finally call this89-byte document loader and ignore its result, set mask2 in the
-update-chain flags, call the exact workspace factory43D050 and ignore its result,
+update-chain flags, call the exact void workspace factory43D050,
 then return0. No cleanup policy or failure return is inferred from those ignored
-results. The native thread reads no formal argument and uses RET, while the
-current borrowed callback declaration takes a void pointer. Recover actual
-worker/callback source evidence before changing that declaration.
+results. The native thread reads no formal argument and uses RET. Maintained
+source now declares a no-argument unsigned-stdcall worker with explicit status0; startup
+converts its address explicitly to the CRT callback type. This models observed
+input/result instructions, not the original nominal callback declaration or
+proof of thread-exit/runtime portability.
 
-The remaining missing source owner on this path is ASCII initialization401090/
-391: slot2 acquisition, three chain registrations and two VM reset/bind pairs
-using scripts0 and62h. Source reconstruction, codegen acceptance and runnable
-native-game closure remain separate from these complete boundary contracts.
+ASCII initialization401090/391 is now complete exact with all18 fields through
+the meaningful file-owned sprite binding member. It acquires slot2, registers
+three chains and resets/binds the two VMs with indices0 and62h. See
+[the ASCII checkpoint](ASCII_INITIALIZATION.md). Source reconstruction, codegen
+acceptance and runnable native-game closure remain separate.
 
 ASCII startup's update callback4014B0/22 already has an exact source owner.
 Its two drawing destinations are now separately inventoried/reviewed and
@@ -122,3 +126,81 @@ forwards EAX without manufacturing a result. See
 [their boundary and ABI contracts](ASCII_DRAW_CALLBACKS.md). The340-byte text
 pass and101-byte overlay remain source obligations; both0/1 selectors are actual
 native uses. Callback exactness does not close those larger drawing owners.
+
+## Loader source and bounded cold follow-up
+
+`GameplaySceneLoading.cpp` now reconstructs the complete worker. The shared
+loading-tail view moved into `GameplaySceneLoading.hpp` without changing its
+layout. A separate runtime prefix identifies settings+200, mode+558 and text
+file+588. The worker captures the global scene once, but rereads its chain
+pointers after resource/document calls; it does not reacquire the global scene.
+ASCII initialization failure deletes the allocated owner before logging, while
+later text failure retains it. No additional cleanup or status propagation is
+introduced for music reset, file-music initialization or front/bullet loading.
+The final update-chain pause precedes the score-workspace factory.
+
+The `gameplay-scene-load-thread` recipe uses actual ASCII/VM/animation/log,
+resource/archive, effects-reset/file-music and score-workspace providers with
+independent existing context inputs. The complete native manifest binds all35
+fields, including fifteen calls and the three loads/three stores of the
+fixed10-byte pathname copy. Its48 support sources are a diagnostic compilation
+context, not an original TU claim or runnable product.
+
+The first natural early-return helper duplicated failure epilogues and produced
+375/native340 bytes,37/native35 decoded fields and367 full differing/extra byte
+positions, including35 extra. A shared failure label reduced this to331/340,
+all35 fields role-bound,330 differing/missing positions including9 missing; its
+text-load block was scheduled after the failure return. Neither trial was exact.
+The retained source places that shared return inside the text-failure condition.
+Its complete cold primary is337/native340, all35 decoded fields role-bound,
+323 full differing/missing byte positions including3 missing. Strict acceptance
+rejects the size. Native has PUSH ECX at+0 and POP ECX at+195/+338; candidate
+has none. A separate diagnostic removes exactly those three native stack
+instructions and compares all94 remaining instruction/operand records, using
+actual external targets and local branch instruction identities. They align
+without any remaining structural mismatch. This is a structural diagnosis,
+not byte-exact acceptance or evidence for an unused source parameter.
+
+TH10's analogous StartupThread has a real owner argument used only for its
+resource-finalizer member; that compiler retains a stack home after dropping
+the argument. This suggests a question about TH12's original caller/member/TU
+context, not permission to transplant TH10's VC7.1 profile or invent an argument
+solely to create the missing stack slot. Recover actual ownership/protocol
+before another native trial.
+
+The startup callback declaration change was cold-replayed in its actual context:
+InitializeGameplayScene238/all10 and both10-byte/one-field callbacks remain
+complete zero-difference. Its existing update/draw frontiers now have their
+previously absent exhaustive native manifests: six and four fields respectively. Update is83/83/all6/full50;
+its surface provider uses stack/RET4 instead of EAX/RET, and the independent
+loading-state publication sinks to the end. Draw is99/109/all4/full89, including
+10 missing bytes. Strict field-position/size guards reject both. No startup
+source semantics changed beyond the shared view/declaration refactor.
+The independent117-byte creator recipe does not contain the edited startup TU
+or loading header, so it was not replayed. A mistakenly queued extra selector
+was stopped only after the two affected producer families had sealed; no
+unfinished artifact was used as a comparison result.
+
+The focused real-CRT source driver uses the actual worker, ASCII constructor/
+destructor and VM lifetime with explicit acquisition, initialization, log,
+resource, audio and workspace fixtures. Its six examples cover sign/ASCII/text
+failure, missing archive, metadata failure with file mode and memory mode
+published during FileExists. They check partial-state preservation, plain-log
+error-flag preservation, settings+200 versus flags+590, the10-byte copy and its
+following canary, ignored negative results, captured-scene versus current-global
+writes, fresh chain reads and pause-before-workspace ordering. These are source
+examples; they do not execute an original game thread or prove native-game
+runtime equivalence, allocation-failure behavior or portability.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit gameplay-scene-load-thread
+scripts/repo-python scripts/compare-linked-function.py --unit gameplay-scene-load-thread
+scripts/repo-python scripts/test-gameplay-loader.py
+```
+
+Select the worker after edits only to its separate TU. Startup TU/shared loading
+header changes select its five existing owners: initialize-gameplay-scene,
+gameplay-scene-update-callback, gameplay-scene-draw-callback,
+update-gameplay-scene-loading and draw-gameplay-scene-loading. Shared provider
+changes also require their actual affected canonical/consumer contexts. Do not
+replay a historical cohort just because the worker uses those providers.

@@ -5744,3 +5744,34 @@ regression; no equality or exact credit is asserted for the outer VM primary.
 All four direct consumer real-CRT source drivers pass, retaining actual
 member/facade file preservation, UV/matrix, scripts/callbacks and lifetimes.
 See [proof, real receiver and scope](SPRITE_BINDING_OWNER.md).
+
+
+## Gameplay loader source and isolated native stack-home frontier
+
+GameplaySceneLoadThread42E9B0 now has complete source in GameplaySceneLoading.cpp
+and a target-bound35-field recipe with actual ASCII/resource/music/workspace
+providers. Captured global scene, fresh chain reads, partial sign/ASCII/text
+failure state, plain-log error behavior, settings+200 memory-mode bit, fixed10-
+byte pathname copy, ignored negative results and pause-before-workspace order
+are preserved. The no-formal/status0/RET body is declared accordingly; startup
+explicitly converts the callback address. Original nominal type and runtime
+thread cleanup remain unproved.
+
+Early-return helpers gave375/340,37-vs35 fields/full367 with35 extra. A shared
+label gave331/340/all35/full330 with9 missing and wrong text-block placement.
+The retained conditional failure block gives337/340/all35/full323 with3 missing.
+Native PUSH ECX+0 and POP ECX+195/+338 are absent. A separate structural check
+omitting just those three stack instructions aligns all94 remaining native/
+candidate instruction records and branch identities. Strict complete-size
+acceptance still rejects the worker; no exact entry is added. TH10's owner-
+argument stack-home explanation is a hypothesis to investigate in TH12's real
+caller/member context, not a dummy-formal or forced-save recipe.
+
+The affected startup context retains complete exact Initialize238/all10 and
+both10-byte/one-field callbacks. Previously empty update/draw manifests now bind
+all6/all4 native fields:83/83/full50 and99/109/full89 (10 missing), still strict
+frontiers. The separate117-byte creator context has no edited input and was
+not replayed. Final six real-CRT source examples pass, covering partial failure,
+late settings/chain mutation, preserved log flag and ignored audio/document
+failures. These do not prove original-game runtime equivalence. See
+[full contracts, diagnostics and scoped commands](GAMEPLAY_DOCUMENT_LOADING.md).
