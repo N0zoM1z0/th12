@@ -7,6 +7,21 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+4385B0/1968 now has complete ordinary RefreshSecondaryReferenceEmitters source;
+it is the recurring refresh service, not435AE0 reference allocation initialization.
+All33 six-TU real-CRT protocols pass. Preserve entry-captured selector row and
+signed power/step level, the full-power auxiliary rebuild before cached-level
+equality, fresh later selection/data/file reads, both128-quantized offset sets,
+retained notification IDs and final cache/refresh publication after callbacks.
+The selected14-TU actual-provider graph gives primary1764/all60 versus native
+1968/all65, full1721 differing/missing bytes including204 missing. Strict size
+rejection; no exact credit. General creation tail-folds six native calls to one
+and private layer/position inputs differ. Actual normal-COFF suspension caller
+preserves stack/RET4; normal AngleMath retains fresh cache reads. Initial external
+release1556 and inline1772/all59/full1881 are retained controls, not selected
+acceptance. [Full contract and codegen frontier](REFERENCE_EMITTER_REFRESH.md).
+Next source the complete outer421CD0 and its real worker-entry context.
+
 4534 initializer 449FA0/314/all10 and factory 44A230/90/all6 now replay complete
 cold exact in one eight-TU actual registration/removal/animation context. The
 6Ch allocation contains a real timer at 10; its member flags clear precedes the

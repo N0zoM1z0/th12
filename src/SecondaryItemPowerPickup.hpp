@@ -15,5 +15,5 @@ typedef char SecondaryItemPowerSettingsLayout[(
     offsetof(SecondaryItemPowerSettingsView,powerLimit)==0x90 &&
     offsetof(SecondaryItemPowerSettingsView,step)==0x94) ? 1 : -1];
 
-// Actual stack/RET4 service at 4385B0; its complete body remains unsourced.
+// Actual stack/RET4 service at4385B0; complete owner in ReferenceEmitterRefresh.cpp.
 void __stdcall RefreshSecondaryReferenceEmitters(SecondaryActorReferencesView *);

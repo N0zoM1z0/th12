@@ -29,6 +29,19 @@ accepted-source ledger entries. Detailed results and rejected controls remain
 in [the knowledge base](KNOWLEDGE_BASE.md), [topic index](README.md) and
 [earlier subsystem checkpoints](RE_CHECKPOINTS.md).
 
+## Latest source checkpoint
+
+[Reference emitter refresh4385B0](REFERENCE_EMITTER_REFRESH.md) now has complete
+1968-byte source and33 passing six-TU CRT protocols. This recurring service is
+distinct from allocation initializer435AE0. The selected14-TU actual-provider
+producer has primary1764/all60 versus native1968/all65, full1721 differing/missing
+bytes including204 missing. It remains nonexact: six native general-creation
+calls tail-fold to one and private layer/position input allocation differs.
+The actual normal-COFF suspension caller preserves the stack/RET4 interface;
+normal AngleMath preserves fresh cache reads. Do not repeat unchanged contexts.
+Preserve full-power auxiliary creation before level equality, captured row/level,
+fresh callback-dependent selection/data/file reads and final publication order.
+
 ## Latest verified checkpoint
 
 [4534 three-chain creation](SESSION_OWNER_4534_CREATION.md) is complete cold exact
@@ -70,12 +83,11 @@ Resume the reviewed outer-startup dependency chain, one complete family at a
 time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
 The outer owner421CD0 itself remains unsourced.
 
-1. Close reference initializer4385B0/1968, reusing actual sourced dependencies.
-   Inspect its full native owner and caller contexts before implementation.
-2. Reconstruct the complete outer owner and its genuine worker-entry context.
+1. Reconstruct the complete outer421CD0/1452 owner with its now-sourced refresh
+   and factory dependencies, and its genuine worker-entry context.
    Preserve both wait loops, fresh VM after notification, captured session,
    exact factory order and no-rollback failures.
-3. Independently review and reconstruct the omitted44F4/4534 callback/helper
+2. Independently review and reconstruct the omitted44F4/4534 callback/helper
    owners above as part of the remaining runtime obligations. Their addresses
    are bound in the exact initializers; their bodies receive no credit yet.
 
@@ -93,6 +105,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 
 | Owner / topic | Selected complete comparison |
 | --- | --- |
+| RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |
 | Queue422E80, rotation421A60 / [startup dependencies](REPLAY_STARTUP_DEPENDENCIES.md) |147/native153/full134;229/native219/full202 |
@@ -127,13 +140,13 @@ scripts/repo-python scripts/ci.py
 ```
 
 For a changed owner, inspect its recipe and topic, cold-build its selected unit,
-then compare the complete affected extents. The latest family shares one producer:
+then compare the complete affected extent. The latest source frontier is a strict
+size rejection, not exact credit:
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit initialize-session-owner-4534
-scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-owner-4534
-scripts/repo-python scripts/compare-linked-function.py --unit create-session-owner-4534
-scripts/repo-python scripts/test-session-owner-4534.py
+scripts/repo-python scripts/build-match-unit.py --unit refresh-secondary-reference-emitters
+scripts/repo-python scripts/compare-linked-function.py --unit refresh-secondary-reference-emitters
+scripts/repo-python scripts/test-reference-emitter-refresh.py
 ```
 
 These are recovery commands, not a request to rebuild an unchanged checkpoint.

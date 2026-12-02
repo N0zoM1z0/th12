@@ -47,9 +47,9 @@ lives become2 unless resource10 is set, when settingAC selects9 for zero or N-1.
 
 CreateSessionReferences436410 must return nonnull. Power defaults to0 for signed
 stage<=1 or stage7; otherwise it starts at200, or400 under resource8. It is
-published before the ordered upper90/lower94 clamp. Then the unsourced complete
-reference initializer4385B0/1968 runs on the reference singleton. Resource bit4
-clears afterward. If captured session74 is zero, the current character's590
+published before the ordered upper90/lower94 clamp. Then the complete
+[emitter refresh4385B0/1968](REFERENCE_EMITTER_REFRESH.md) runs on the reference
+singleton. Resource bit4 clears afterward. If captured session74 is zero, the current character's590
 counter increments only below signed99999. Fresh resource bit8 selects
 adjustment=-512 versus0; extendIndex clears.
 
@@ -104,9 +104,10 @@ The [43D4 creation family](SESSION_OWNER_43D4_CREATION.md) now has complete cold
 exact source, including its initializer and two actual callbacks. The
 [44F4 initializer/factory](SESSION_OWNER_44F4_CREATION.md) now also have complete
 cold exact source. The [4534 initializer/factory](SESSION_OWNER_4534_CREATION.md)
-also now have complete cold exact source. The1968-byte reference initializer
-remains unsourced. The44F4/4534 registered callbacks remain separate inventory
-gaps.
+also now have complete cold exact source. The1968-byte emitter refresh now has
+complete source and33 passing CRT cases, with a selected14-TU1764/native1968/
+all60/native65/full1721 frontier. The44F4/4534 registered callbacks remain
+separate inventory gaps.
 
 ## Failure and successful release
 

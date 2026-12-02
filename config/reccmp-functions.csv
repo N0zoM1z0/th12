@@ -908,3 +908,4 @@ InitializeSessionOwner44f4,0x00427FD0,function
 CreateSessionOwner44f4,0x004281C0,function
 InitializeSessionOwner4534,0x00449FA0,function
 CreateSessionOwner4534,0x0044A230,function
+RefreshSecondaryReferenceEmitters,0x004385B0,function
