@@ -826,3 +826,4 @@ DrawActorInstructionPopups
 ActorPopupDrawingCallback
 UpdateActorInstructionPopups
 ActorPopupUpdateCallback
+InitializeActorInstructionPopups

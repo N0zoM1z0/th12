@@ -827,3 +827,4 @@ DrawActorInstructionPopups,0x0043DEC0,function
 ActorPopupDrawingCallback,0x0043E240,function
 UpdateActorInstructionPopups,0x0043DE10,function
 ActorPopupUpdateCallback,0x0043E230,function
+InitializeActorInstructionPopups,0x0043DB40,function

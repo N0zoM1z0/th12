@@ -78,9 +78,22 @@ on destruction. The actual registered drawing edge now exposes/calls fastcall
 callback7/all1 are unchanged. One bounded /GL callback-provider control also
 produces identical complete drawing bytes and a zero-difference7/all1 support
 facade. The maintained normal recipe/family were restored and verified. Do not
-repeat the partition switch alone. Next recover actual popup initializer43DB40
-or the reference constructor's true member/array ownership; no per-frame writer
-has been established by this lifecycle evidence.
+repeat the partition switch alone. Popup initializer43DB40/230 is now complete
+exact: first cold primary/all9 and every byte agree. Real callbacks/priorities
+15/43, ASCII file publication, VM Reset and explicit VM-file/sprite196 binding
+are preserved. Its source driver passes using real chain/VM/binding sources and
+explicit allocation/callback fixtures, including busy binding failure. Both
+support callbacks stay7/all1/full0; the update support still has its two104/106
+differences. Select only initialize-actor-instruction-popups after initializer/
+root edits. See [initializer contracts](ACTOR_POPUP_INITIALIZATION.md).
+
+Next source owner is creator43DD50/117: native VM constructor plus13 timer flag
+initializers,80Ch clear, flag2 and singleton4B4524 publication before Initialize.
+Recover actual parent/member/lifetime ownership and preserve its native failure/
+delete branch despite Initialize returning0. Do not add inert stores or invent
+a failing initializer return. The reference constructor4359A0 member/array
+ownership remains another substantive context question; no per-frame writer has
+been established by its lifecycle publication.
 
 The previously untracked draw callback43E240/7 is now reviewed and complete exact
 normal COFF with its sole actual43DEC0/RET4 relocation. See

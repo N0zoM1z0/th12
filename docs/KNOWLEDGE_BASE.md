@@ -6053,3 +6053,31 @@ by hand or old cohort rebuilt. Do not repeat that switch alone. Next inspect
 actual popup initializer43DB40 or reference-constructor member/array ownership,
 not a synthetic writer/parameter for register pressure. See
 [registered-edge evidence](ACTOR_POPUP_DRAWING.md#actual-registered-drawing-edge).
+
+
+## Complete exact popup initialization, 2026-12-02
+
+43DB40/230 now has complete natural source. The first cold primary PE/MAP/PDB
+comparison passes every byte and all9 fixed fields. Native EAX owner, ESI
+chain/VM, EBX priority and EDX-file/ECX-index/EAX-VM binding emerge from genuine
+providers and independent dynamic inputs. The canonical77-instruction extent,
+9/10 INT3 boundaries, actual43DDA1 caller and indeterminate origin are reviewed.
+A raw unaligned4A4369 coincidence crosses float440.0 and zero, not a decoded
+interior code reference.
+
+Copy the current ASCII transition file to popup+10, allocate/register update15
+and draw43 chains with actual fastcall callbacks, publish owner+8/+C after each
+registration, capture the current file, Reset VM18, explicitly stamp VM.file
+and bind sprite196. Ignore binding failure and return0. Unrelated flags and
+all13 popup records/ring index are preserved; this is not the parent constructor.
+Real-CRT examples execute actual initialization/registration/Reset/Bind sources
+with seeded allocation and unexecuted callback fixtures, including busy-file
+failure, link/context/flag preservation, UV/matrices, raw storage and redzones.
+
+Both actual callback support bodies remain7/all1/full0. Update support remains
+162/all5/two differences104/106 even in this real initializer context. No
+lower owner or whole-game runtime credit follows from the exact initializer.
+Next creator43DD50/117 constructs VM plus13 timers, clears80Ch storage, sets
+flag2, publishes4B4524 and calls initialization; preserve its native failure/
+delete branch without inventing an initializer error or inert writes. See
+[initializer contracts and selectors](ACTOR_POPUP_INITIALIZATION.md).

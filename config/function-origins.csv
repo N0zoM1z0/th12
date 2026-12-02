@@ -620,7 +620,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D2E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043D6D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043D9F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x0043DB40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043DB40,unknown,ActorPopupInitialization,indeterminate,unknown,th12-popup-initialization-origin-2026-12-02
 0x0043DC30,unknown,SessionLowerCleanup,indeterminate,unknown,th12-session-lower-cleanup-origin-2026-11-26
 0x0043DD50,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043DDF0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
