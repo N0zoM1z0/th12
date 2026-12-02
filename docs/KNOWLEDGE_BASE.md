@@ -1,5 +1,21 @@
 # TH12 knowledge base
 
+Runtime score420E70/276 now has complete ordinary source: signed displayed-score
+pursuit with retained step, high-score0/84-to88 publication and native flag4/test,
+then one normal/Extra threshold grant and a fresh post-grant index increment.
+All22 four-TU real-CRT score/stock/UI cases pass, including host/index replacement,
+callback-before-event writes and native word edges. Independent cold source is
+268/native276/all19/full258 and remains rejected. Full data bounds for indexed
+bases4AEEB4/4AF0F8 remain open; synthetic CRT thresholds are not game data.
+See [score contracts and selected contexts](RUNTIME_SESSION_SCORE.md).
+The actual33-TU runtime caller graph gives identical normalized268-byte score
+code; adding that caller alone is excluded as a save/copy solution. Actual
+node68/all2 and callback10/all1 still agree in that image, but life76/all7/full36,
+dispatcher828/native960/all40/full901 and sound134/native135/all9/full114 remain
+nonexact. An outer0..6 event-domain probe assumption also leaves the score and
+dispatcher bounds check unchanged and is discarded. Both cold fingerprints
+verify after restoring it; no receipt refresh or duplicate credit follows.
+
 Runtime session Update4227C0/989 now has complete source and strict whole-body
 comparison. Node clearing421BF0/68/all2 and registered callback422BD0/10/all1
 are complete cold exact; the callback fills a separately reviewed inventory gap.

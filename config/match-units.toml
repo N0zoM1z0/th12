@@ -24413,3 +24413,123 @@ linkages = [
 "src/SessionStateLeaves2.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/session-host-counters-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/session-references-reset-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+
+[units.update-runtime-session-score]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionScore.cpp"
+inputs = ["src/RuntimeSessionScore.hpp"]
+support_sources = ["src/SessionStockAcquisition.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "probes/runtime-session-score-context.cpp"]
+output_dir = "build/match-linked/RuntimeSessionScore"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "RuntimeSessionScoreProbe@32"
+functions = ["UpdateRuntimeSessionScore"]
+symbol = "?UpdateRuntimeSessionScore@@YAXXZ"
+target_address = 0x420e70
+size = 276
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 4 },
+  { offset = 10, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x4b43e4, addend = 0 },
+  { offset = 79, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 4 },
+  { offset = 121, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 4 },
+  { offset = 145, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 0 },
+  { offset = 153, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 132 },
+  { offset = 158, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 0 },
+  { offset = 163, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x4b0ce0, addend = 0 },
+  { offset = 172, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 136 },
+  { offset = 177, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x4b0ce0, addend = 0 },
+  { offset = 193, type = "REL32", symbol = "?DispatchSessionHostEvent@@YGXPAUSessionHostStorageView@@HH@Z", target = 0x420f90, addend = 0 },
+  { offset = 208, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 104 },
+  { offset = 222, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 152 },
+  { offset = 229, type = "DIR32", symbol = "?g_SessionExtendThresholds@@3QBHB", target = 0x4aeeb4, addend = 0 },
+  { offset = 243, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 152 },
+  { offset = 250, type = "DIR32", symbol = "?g_SessionExtraExtendThresholds@@3QBHB", target = 0x4af0f8, addend = 0 },
+  { offset = 257, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 0 },
+  { offset = 262, type = "REL32", symbol = "?GrantSessionLife@@YAXPAUSessionSettingsPrefixView@@@Z", target = 0x422ce0, addend = 0 },
+  { offset = 268, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 152 },
+]
+[units.update-runtime-session-score.support_profiles]
+"src/SessionStockAcquisition.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SoundEffectEnqueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"probes/session-stock-acquisition-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SessionHostEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"probes/session-host-events-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SessionSettingValue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationVmFlagBit.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationVmBindingOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationPublishing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationScriptBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+
+
+[units.update-runtime-session-score-caller-context]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionScore.cpp"
+inputs = ["src/RuntimeSessionScore.hpp"]
+support_sources = ["src/SessionStockAcquisition.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "probes/runtime-session-score-context.cpp", "src/RuntimeSessionUpdate.cpp", "src/SessionReferencesReset.cpp", "src/AnimationVmEvents.cpp", "probes/animation-vm-events-context.cpp", "src/AnimationVmPosition.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionHostCounters.cpp", "src/SessionStateLeaves2.cpp", "probes/session-host-counters-context.cpp", "probes/session-references-reset-context.cpp", "src/ScriptViewerUpdateServices.cpp", "src/MainRuntimeMode.cpp", "src/RuntimeWorker.cpp", "src/StageTween.cpp", "probes/runtime-session-update-context.cpp", "probes/runtime-session-score-caller-context.cpp"]
+output_dir = "build/match-linked/RuntimeSessionScoreCaller"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "RuntimeSessionScoreCallerProbe@88"
+functions = ["UpdateRuntimeSessionScore"]
+symbol = "?UpdateRuntimeSessionScore@@YAXXZ"
+target_address = 0x420e70
+size = 276
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 4 },
+  { offset = 10, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x4b43e4, addend = 0 },
+  { offset = 79, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 4 },
+  { offset = 121, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 4 },
+  { offset = 145, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 0 },
+  { offset = 153, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 132 },
+  { offset = 158, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 0 },
+  { offset = 163, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x4b0ce0, addend = 0 },
+  { offset = 172, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 136 },
+  { offset = 177, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x4b0ce0, addend = 0 },
+  { offset = 193, type = "REL32", symbol = "?DispatchSessionHostEvent@@YGXPAUSessionHostStorageView@@HH@Z", target = 0x420f90, addend = 0 },
+  { offset = 208, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 104 },
+  { offset = 222, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 152 },
+  { offset = 229, type = "DIR32", symbol = "?g_SessionExtendThresholds@@3QBHB", target = 0x4aeeb4, addend = 0 },
+  { offset = 243, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 152 },
+  { offset = 250, type = "DIR32", symbol = "?g_SessionExtraExtendThresholds@@3QBHB", target = 0x4af0f8, addend = 0 },
+  { offset = 257, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 0 },
+  { offset = 262, type = "REL32", symbol = "?GrantSessionLife@@YAXPAUSessionSettingsPrefixView@@@Z", target = 0x422ce0, addend = 0 },
+  { offset = 268, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 152 },
+]
+[units.update-runtime-session-score-caller-context.support_profiles]
+"src/SessionStockAcquisition.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SoundEffectEnqueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"probes/session-stock-acquisition-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SessionHostEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"probes/session-host-events-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SessionSettingValue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationVmFlagBit.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationVmBindingOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationPublishing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SceneAnimationScriptBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"probes/runtime-session-score-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/RuntimeSessionUpdate.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SessionReferencesReset.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-vm-events-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmPosition.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-vm-bindings-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionHostCounters.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionStateLeaves2.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/session-host-counters-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/session-references-reset-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ScriptViewerUpdateServices.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/MainRuntimeMode.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/StageTween.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"probes/runtime-session-update-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]

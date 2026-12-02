@@ -28,6 +28,31 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Runtime score/extend420E70/276 now has complete ordinary source and two scoped
+cold contexts: independent17-TU and actual-caller33-TU. Both give268/native276/
+all19/full258, eight missing bytes and strict size rejection; their normalized
+candidate bytes are identical. Source preserves equal-score step, signed pursuit,
+high-score0/84-to88 publication and native flag4/test, then one threshold grant
+and a fresh index increment after callbacks. All22 four-TU real-CRT score/stock/UI
+cases pass, with full settings/three-host shadows and redzones. See
+[contracts, data obligations and commands](RUNTIME_SESSION_SCORE.md).
+Select only update-runtime-session-score and update-runtime-session-score-caller-context
+after score/probe changes. The canonical runtime Update17-TU recipe is not replayed
+for this separate caller control.
+
+The first262/276/all18 source is excluded; ordinary += and branch-specific index
+reads restore all19 fields, but cached-score accumulation and register-save/copy
+differences remain. Outer event-domain probe control changes neither score268
+nor dispatcher828/bounds check; it is discarded with original cold provenance
+verified, not refreshed. Same-image caller remains989/all101/full528, exact
+node68/all2/callback10/all1, life76/all7/full36, dispatcher828/960/all40/full901,
+sound134/135/all9/full114 and host lives210/all0 zero. Actual VM execution context
+can instead restore dispatcher884/960/all42/eleven factory sites; provider/TU
+ownership remains open. Both indexed bases begin1000000000, but complete data
+bounds/valid index domains are unaccepted. No score exact credit is granted.
+Next independent source closure is replay preparation43C590/415, followed by
+host suspension41D560/1108 and emitter refresh4385B0/1968.
+
 Runtime session Update4227C0/989 now has complete ordinary source, plus exact
 node clearing421BF0/68/all2 and registered callback422BD0/10/all1. The callback
 fills an independently reviewed inventory gap, with actual startup publication
@@ -46,8 +71,8 @@ The actual caller does not close ECX preservation: same-image reset322/324/all10
 full264, emitter cleanup78/all2/full2 and reference suspension29/31/all2/full29
 remain unchanged. Actual owner suspension30, mode30, worker Stop101/all3,
 event102/all2, release66/all2, host lives210 and timer Set59/all1 fully agree;
-Advance83/all4 retains12 differences. Next source closure can follow score/extend
-420E70/276 or replay preparation43C590/415, then host suspension41D560/1108 and
+Advance83/all4 retains12 differences. Score/extend420E70/276 is now supplied above;
+next source closure can follow replay preparation43C590/415, then host suspension41D560/1108 and
 emitter refresh4385B0/1968. Native frame differences remain open; do not insert
 an inert stack word or force private registers.
 

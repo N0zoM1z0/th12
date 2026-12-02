@@ -21,7 +21,7 @@ typedef char RuntimeSessionUpdateLayout[(
 int __fastcall RuntimeSessionUpdateCallback(void *context);
 void __cdecl ClearSessionOwnedNodes();
 
-// Complete independent owners still to reconstruct: replay preparation43C590,
-// host suspension41D560 and score/extend update420E70. No substitute bodies.
+// Replay preparation43C590 and host suspension41D560 remain independent obligations.
+// Score/extend420E70 is sourced in RuntimeSessionScore.cpp and compared separately.
 void __cdecl PrepareRuntimeSessionReplay();
 void __cdecl UpdateRuntimeSessionScore();

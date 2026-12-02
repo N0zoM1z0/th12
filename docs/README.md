@@ -59,6 +59,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Script viewer update and native services](SCRIPT_VIEWER_UPDATE.md)
 - [Reference reset and emitter animation cleanup](SESSION_REFERENCES_RESET.md)
 - [Runtime session update and owned-node clearing](RUNTIME_SESSION_UPDATE.md)
+- [Runtime score pursuit and extend checks](RUNTIME_SESSION_SCORE.md)
 - [Script viewer drawing and registered callback](SCRIPT_VIEWER_DRAWING.md)
 - [Script viewer construction, registration and factory](SCRIPT_VIEWER_CREATION.md)
 - [Script viewer name-table and parent cleanup](SCRIPT_VIEWER_LIFETIME.md)

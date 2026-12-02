@@ -95,6 +95,10 @@ mode, worker Stop and timer Set/Advance sources, with their independent provider
 inputs. The callback address escapes through an actual ChainElement operation.
 Other Stage/manager/music/actor/score bodies are fixed native boundaries in this
 selected context; full source elsewhere is not silently treated as linked here.
+The score/extend owner now has [complete source and its own contexts](RUNTIME_SESSION_SCORE.md),
+including a separate33-TU graph that links this actual Update/callback. The
+canonical17-TU update recipe and its historical accepted node/callback units
+are unchanged; adding that new score context does not replay the old cohort.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-runtime-session \
