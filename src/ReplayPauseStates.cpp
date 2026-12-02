@@ -1,0 +1,324 @@
+#include "ReplayPauseStates.hpp"
+#include "AnimationVmScriptLookup.hpp"
+#include "AnimationVmFlagBit.hpp"
+#include "InputBackend.hpp"
+#include "RuntimeSessionUpdate.hpp"
+#include "MainRuntimeMode.hpp"
+#include "SoundEffectEnqueue.hpp"
+#include "StageTween.hpp"
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+
+namespace
+{
+struct ReplayMenuSessionFields
+{
+    unsigned char unknown000[0x74];
+    int selector;
+};
+#pragma pack(push,4)
+struct ReplayMenuHeaderFields
+{
+    unsigned char unknown000[0x0c];
+    __time64_t timestamp;
+    unsigned char unknown014[0x68-0x14];
+    int variant;
+};
+#pragma pack(pop)
+struct ReplayMenuWorkspaceFields
+{
+    unsigned char unknown000[0x1e9c0];
+    char lastName[9];
+};
+typedef char ReplayMenuAuxiliaryLayout[(
+    offsetof(ReplayMenuSessionFields,selector)==0x74 &&
+    offsetof(ReplayMenuHeaderFields,timestamp)==0x0c &&
+    offsetof(ReplayMenuHeaderFields,variant)==0x68 &&
+    offsetof(ReplayMenuWorkspaceFields,lastName)==0x1e9c0)?1:-1];
+__forceinline bool Input(unsigned int bit)
+{return (g_InputState.pressed&bit) || (g_InputState.repeat&bit);}
+__forceinline int Select(MenuSelectionView &selection,int value)
+{
+    if(selection.position.count)
+        selection.position.current=value>=selection.position.count?selection.position.count-1:value<0?0:value;
+    else selection.position.current=value;
+    return selection.position.current;
+}
+}
+
+void __stdcall UpdateReplayMenuModes1To11(SessionReplayOwnerView *self)
+{
+    ReplayPauseStateFieldsView &fields=*reinterpret_cast<ReplayPauseStateFieldsView *>(self);
+    char filename[64];
+    switch(fields.mode)
+    {
+    case 1:
+        if(fields.firstTime.current<10)break;
+        fields.mode=3;fields.first.position.count=4;
+        if(reinterpret_cast<ReplayMenuSessionFields *>(g_SecondaryDialogueSession)->selector)
+            fields.first.excluded[fields.first.excludedCount++]=2;
+        fields.first.wrapEnabled=1;Select(fields.first,0);
+        SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+        fields.endMenu=0;
+        break;
+    case 2:
+        if(fields.firstTime.current<10)break;
+        fields.mode=3;fields.first.position.count=4;
+        fields.first.excluded[fields.first.excludedCount++]=2;
+        fields.first.excluded[fields.first.excludedCount++]=0;
+        fields.first.wrapEnabled=1;Select(fields.first,1);
+        SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+        fields.endMenu=1;
+        break;
+    case 3:
+        fields.first.position.previous=fields.first.position.current;
+        if(Input(0x10))MoveMenuSelection(&fields.first,-1);
+        if(Input(0x20))MoveMenuSelection(&fields.first,1);
+        if(fields.first.position.previous!=fields.first.position.current)
+        {
+            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+            QueueMenuSound(10);
+        }
+        if(g_InputState.pressed&0x80001u)
+        {
+            QueueMenuSound(7);
+            switch(fields.first.position.current)
+            {
+            case 0:
+                SignalSecondaryAnimationEvent(fields.backgroundId,1);
+                SignalSecondaryAnimationEvent(fields.menuId,1);fields.mode=4;
+                break;
+            case 1:
+                SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x5b),6);
+                fields.mode=reinterpret_cast<ReplayMenuSessionFields *>(g_SecondaryDialogueSession)->selector?4:5;
+                break;
+            case 2:
+                SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x5c),6);
+                fields.mode=7;
+                break;
+            case 3:
+                SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x5d),6);
+                fields.mode=5;
+                fields.mode=reinterpret_cast<ReplayMenuSessionFields *>(g_SecondaryDialogueSession)->selector?4:5;
+                break;
+            }
+            SetStageTimer(&fields.firstTime,0);
+        }
+        if(!fields.endMenu && (g_InputState.pressed&0x200000u))
+        {
+            QueueMenuSound(7);
+            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x5d),6);
+            fields.mode=4;SetStageTimer(&fields.firstTime,0);Select(fields.first,3);
+            SignalSecondaryAnimationEvent(fields.backgroundId,1);
+        }
+        if(g_InputState.pressed&0x10000u)
+        {
+            QueueMenuSound(7);
+            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x5b),6);
+            fields.mode=4;SetStageTimer(&fields.firstTime,0);Select(fields.first,1);
+        }
+        if(fields.endMenu)break;
+        goto EscapePause;
+    case 5:case 7:
+        if(fields.firstTime.current<20)break;
+        if(fields.firstTime.current==20)
+        {
+            PushMenuSelection(&fields.first);
+            fields.first.position.count=2;fields.first.wrapEnabled=1;Select(fields.first,1);
+            SignalSecondaryAnimationEvent(fields.menuId,14);
+        }
+        if(fields.firstTime.current<30)break;
+        if(fields.firstTime.current==30)
+            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+15));
+        fields.first.position.previous=fields.first.position.current;
+        if(Input(0x10))MoveMenuSelection(&fields.first,-1);
+        if(Input(0x20))MoveMenuSelection(&fields.first,1);
+        if(fields.first.position.previous!=fields.first.position.current)
+        {
+            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+15));
+            QueueMenuSound(10);
+        }
+        if(g_InputState.pressed&0x80001u)
+        {
+            switch(fields.first.position.current)
+            {
+            case 0:
+                SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x64),6);
+                fields.mode=fields.mode==7?8:6;QueueMenuSound(7);
+                break;
+            case 1:
+                SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x65),6);
+                fields.mode=6;QueueMenuSound(9);
+                break;
+            }
+            SetStageTimer(&fields.firstTime,0);
+        }
+        if(g_InputState.pressed&0x102u)
+        {
+            QueueMenuSound(9);
+            switch(fields.first.position.current)
+            {
+            case 0:
+                Select(fields.first,1);
+                SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+15));
+                break;
+            case 1:
+                SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,0x65),6);
+                fields.mode=6;SetStageTimer(&fields.firstTime,0);
+                break;
+            }
+        }
+    EscapePause:
+        if(g_InputState.pressed&0x100u)
+        {
+            Select(fields.first,0);
+            SignalSecondaryAnimationEvent(fields.backgroundId,1);
+            SignalSecondaryAnimationEvent(fields.menuId,1);
+            fields.mode=4;SetStageTimer(&fields.firstTime,0);
+        }
+        break;
+    case 6:
+        if(fields.firstTime.current<20)break;
+        switch(fields.first.position.current)
+        {
+        case 0:
+            SignalSecondaryAnimationEvent(fields.menuId,1);fields.mode=4;
+            PopMenuSelection(&fields.first);
+            break;
+        case 1:
+            PopMenuSelection(&fields.first);
+            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+            fields.mode=3;SetStageTimer(&fields.firstTime,0);
+            return;
+        }
+        SetStageTimer(&fields.firstTime,0);
+        break;
+    case 8:
+        if(fields.firstTime.current<20)break;
+        fields.mode=9;SetStageTimer(&fields.firstTime,0);
+        ClearSecondaryAnimationFlagBit1(&fields.menuId.value);
+        PushMenuSelection(&fields.first);
+        fields.first.position.count=25;fields.first.wrapEnabled=1;Select(fields.first,0);
+        for(int i=0;i<25;++i)
+        {
+            sprintf(filename,g_ReplayMenuSlotFilename,i+1);
+            fields.replays[i]=LoadReplayMenuSlot(filename);
+        }
+        break;
+    case 9:
+        if(fields.firstTime.current<10)break;
+        fields.first.position.previous=fields.first.position.current;
+        if(Input(0x10))MoveMenuSelection(&fields.first,-1);
+        if(Input(0x20))MoveMenuSelection(&fields.first,1);
+        if(fields.first.position.previous!=fields.first.position.current)QueueMenuSound(10);
+        if(g_InputState.pressed&0x80001u)
+        {
+            fields.mode=10;SetStageTimer(&fields.firstTime,0);
+            Select(fields.second,0);fields.second.position.count=91;fields.second.wrapEnabled=1;
+            if(fields.recordingCompleted && !(g_StageResourceFlags&0x10u))
+            {
+                void *&header=g_ReplaySession->payload;
+                _time64(&reinterpret_cast<ReplayMenuHeaderFields *>(header)->timestamp);
+                reinterpret_cast<ReplayMenuHeaderFields *>(header)->variant=8;
+            }
+            else
+            {
+                void *&header=g_ReplaySession->payload;
+                _time64(&reinterpret_cast<ReplayMenuHeaderFields *>(header)->timestamp);
+                reinterpret_cast<ReplayMenuHeaderFields *>(header)->variant=g_StageVariant;
+            }
+            strcpy(fields.name,reinterpret_cast<ReplayMenuWorkspaceFields *>(g_ReplayRecordingWorkspace)->lastName);
+            fields.nameLength=0;
+            if(strcmp(fields.name,g_ReplayMenuDefaultName))MoveMenuSelection(&fields.second,-1);
+            int length=8;
+            for(;length>0;--length)if(fields.name[length-1]!=' ')break;
+            fields.nameLength=length;QueueMenuSound(7);
+            return;
+        }
+        if(g_InputState.pressed&0x102u)
+        {
+            fields.mode=14;SetStageTimer(&fields.firstTime,0);
+            PopMenuSelection(&fields.first);fields.first.wrapEnabled=1;fields.first.position.count=4;
+            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+            for(int i=0;i<25;++i){DeleteReplayMenuSlot(fields.replays[i]);fields.replays[i]=0;}
+            fields.mode=4;Select(fields.first,1);SetStageTimer(&fields.firstTime,0);QueueMenuSound(9);
+            return;
+        }
+        break;
+    case 10:
+        if(fields.firstTime.current<10)break;
+        fields.second.position.previous=fields.second.position.current;
+        if(Input(0x10))MoveMenuSelection(&fields.second,-13);
+        if(Input(0x20))MoveMenuSelection(&fields.second,13);
+        if(Input(0x40))MoveMenuSelection(&fields.second,fields.second.position.current%13==0?12:-1);
+        if(Input(0x80))MoveMenuSelection(&fields.second,fields.second.position.current%13==12?-12:1);
+        if(fields.second.position.previous!=fields.second.position.current)QueueMenuSound(10);
+        if(g_InputState.pressed&0x80001u)
+        {
+            int character=fields.second.position.current;
+            if(character<88)
+            {
+                if(fields.nameLength<8)
+                {
+                    fields.name[fields.nameLength]=g_ReplayMenuCharacters[character];++fields.nameLength;
+                    if(fields.nameLength>=8)SelectMenuItem(90,&fields.second.position);
+                }
+                else fields.name[fields.nameLength-1]=g_ReplayMenuCharacters[character];
+            }
+            else if(character==88)
+            {
+                if(fields.nameLength<8)
+                {
+                    fields.name[fields.nameLength]=' ';++fields.nameLength;
+                    if(fields.nameLength>=8)SelectMenuItem(90,&fields.second.position);
+                }
+                else fields.name[fields.nameLength-1]=' ';
+            }
+            else if(character==89)
+            {
+                if(fields.nameLength){--fields.nameLength;fields.name[fields.nameLength]=' ';QueueMenuSound(9);}
+                return;
+            }
+            else if(character==90)
+            {
+                QueueMenuSound(18);
+                sprintf(filename,g_ReplayMenuSlotFilename,fields.first.position.current+1);
+                DeleteReplayMenuSlot(fields.replays[fields.first.position.current]);
+                SaveReplayMenuSlot(filename,fields.name,1);
+                int slot=fields.first.position.current;
+                fields.replays[slot]=LoadReplayMenuSlot(filename);
+                fields.mode=9;SetStageTimer(&fields.firstTime,0);
+                strcpy(reinterpret_cast<ReplayMenuWorkspaceFields *>(g_ReplayRecordingWorkspace)->lastName,fields.name);
+                return;
+            }
+            QueueMenuSound(7);
+        }
+        if(g_InputState.pressed&0x102u)
+        {
+            QueueMenuSound(9);
+            if(!fields.nameLength){fields.mode=9;SetStageTimer(&fields.firstTime,0);return;}
+            --fields.nameLength;fields.name[fields.nameLength]=' ';
+        }
+        break;
+    case 4:
+        if(fields.firstTime.current<12)break;
+        fields.mode=0;
+        switch(fields.first.position.current)
+        {
+        case 0:self->RestorePausedSession();break;
+        case 1:
+            SignalSecondaryAnimationEvent(fields.backgroundId,1);
+            SignalSecondaryAnimationEvent(fields.menuId,1);
+            SetNextRuntimeMode(&g_MainRuntime,4);
+            break;
+        case 3:
+            SignalSecondaryAnimationEvent(fields.backgroundId,1);
+            SignalSecondaryAnimationEvent(fields.menuId,1);
+            reinterpret_cast<SessionMainRuntimePrefixView *>(&g_MainRuntime)->mode=
+                reinterpret_cast<ReplayMenuSessionFields *>(g_SecondaryDialogueSession)->selector?11:10;
+            break;
+        }
+        break;
+    }
+}

@@ -3,7 +3,8 @@
 The first state handler4329A0/3428 calls these two owners. Its outer switch
 accepts modes1..10; dispatcher mode11 reaches the handler's default return.
 The complete native extent has3365 code bytes,56 destination-table bytes and
-7 alignment bytes. This review does not supply the large handler's source yet.
+7 alignment bytes. The later [state-handler checkpoint](REPLAY_PAUSE_STATES.md)
+supplies its complete source and retains the open3384/native3428 comparison.
 
 ## Restoring a paused session
 
@@ -51,7 +52,8 @@ first67 bytes agree. Native success copies the selected VM pointer ECX to EAX
 before reading its ID through ECX; VC9 directly loads the ID into EAX here.
 An ordinary ID-wrapper copy control produced the same73-byte result and was
 reverted. No fake register argument or padding is introduced. Exact credit is
-withheld pending the actual state-handler context or better type evidence.
+withheld. The actual state-handler context also retains73/native75; better
+type/TU evidence is still needed.
 
 The reviewed native75-byte extent has27 instructions,11 preceding/five
 following INT3 bytes and both return paths. The first handler has eight real

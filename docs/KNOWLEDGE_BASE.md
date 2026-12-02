@@ -8,6 +8,17 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+First replay state handler4329A0 now has complete source for modes1..10,11/default
+no-op. Final22-TU candidate3384/native3428/all171 native/all164 candidate fields/
+full2966 remains strict size rejection. All68 eight-TU real-CRT mode/input/
+selection/slot/name/reload/exception examples pass. Keep simultaneous checks,
+transient mode14, per-slot prefix writes, captured replay payload-pointer cell
+across time64, fresh selected slot after save, captured index before load and
+fresh last-name workspace after timer reset. Actual slot deletion43B7C0/18/all2
+is independently complete cold exact. See [contracts and commands](REPLAY_PAUSE_STATES.md).
+Actual handler context leaves script lookup73/75 and selection push63/61 open;
+the slot load198/save1856 boundaries and two later state bands remain unsourced.
+
 Pause restoration432960/59/all7 is complete cold exact, with actual normal-COFF
 sound resume and queue/music providers. Clear current session flag10, resume
 effects, enqueue opcode7/value0/`UnPause`, then restore captured receiver2D8/200
@@ -16,7 +27,7 @@ node10 traversal, signed script3EA/-1 wildcard, valid-ID exhaustion returns0.
 Missing root clears the input ID then dereferences null+10; do not invent a guard.
 Final73/native75/all2/full8 differs only in success return scheduling67..74;
 ordinary wrapper-copy control is excluded. All18 four-TU CRT examples pass.
-The complete4329A0 switch accepts1..10, with11 default; its body remains unsourced.
+The complete4329A0 switch accepts1..10, with11 default; its later source is above.
 See [dependency contracts and commands](REPLAY_MENU_DEPENDENCIES.md).
 
 Replay dispatcher432040/171/all17 and registered callback432700/10/all1 are
@@ -30,7 +41,7 @@ The actual19-TU graph preserves capture103/query27 while factory176/full11,
 preparation99/101/full92, end-menu259/full20, timer83/full12 and sound134/135/
 full114 remain unchanged. This actual caller alone does not resolve those prior
 frontiers. The two unused method declarations leave the old lifetime layout
-unchanged; no historical cohort replay. The three large state bands4329A0/3428,
+unchanged; no historical cohort replay. First band4329A0 now has source above;
 433BB0/3284 and434900/3240 remain concrete source obligations.
 
 Render capture request4356D0/103/all0 is complete cold exact in its first and

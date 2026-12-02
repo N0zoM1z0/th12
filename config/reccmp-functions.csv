@@ -879,3 +879,5 @@ UpdateReplayMenu,0x00432040,function
 SessionReplayOwnerUpdateCallback,0x00432700,function
 RestorePausedSession,0x00432960,function
 FindSecondaryAnimationByScript,0x00462060,function
+UpdateReplayMenuModes1To11,0x004329A0,function
+DeleteReplayMenuSlot,0x0043B7C0,function

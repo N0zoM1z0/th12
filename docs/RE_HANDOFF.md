@@ -34,8 +34,11 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 [Replay state-handler dependencies](REPLAY_MENU_DEPENDENCIES.md) now supply
 RestorePausedSession432960/59/all7 complete cold exact and script lookup462060/
 73/native75/all2/full8 nonexact. All18 four-TU real-CRT restore/lookup cases pass.
-The entire first handler has been inspected: its switch accepts1..10; mode11
-reaches default. Its complete3428-byte source remains the next obligation.
+[The first state handler](REPLAY_PAUSE_STATES.md) now has complete source:
+its switch accepts1..10; mode11 reaches default. Final3384/native3428/all171
+native/all164 candidate fields/full2966 remains nonexact. All68 eight-TU CRT
+state/input/slot/name/reload/exception examples pass. Slot deletion43B7C0/18/all2
+is complete cold exact in its independent primary-source context.
 
 [Replay pause/dispatch contracts](REPLAY_PAUSE_MENU.md) describe the final19-TU
 producer and all52 passing six-TU real-CRT examples. No historical lifetime/header
@@ -62,15 +65,20 @@ binder boundary; do not change it to uniform /GL without new evidence.
 
 ## Suggested next package
 
-Follow the required state-handler edge from the exact dispatcher:
+Close the first handler's actual file services, then advance the later bands:
 
 | Owner | Role / current state |
 | --- | --- |
-|4329A0/3428 | Modes1..10,11 default; inspected, unsourced first state-handler candidate |
+|4329A0/3428 | Modes1..10,11 default; sourced3384/native3428, open codegen |
+|43B6F0/198 | Actual slot load factory; unsourced dependency of the first handler |
+|43BC10/1856 | Actual filename/name/flag save service; unsourced dependency |
 |433BB0/3284 | Modes12..19; unsourced |
 |434900/3240 | Modes20..26; unsourced |
 
 Inspect the complete selected owner before coding and reuse existing providers.
+The slot load/save boundaries are concrete next closures in this menu path;
+their observed ABIs are retained without production return stubs. Providing the
+actual handler leaves script lookup73/75 and PushMenuSelection63/61 open.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open
 closures, not requests to start three unrelated batches. Adjacent435740/10 is
 an unaccepted texture-index getter hypothesis, not padding or exact credit.
@@ -109,7 +117,20 @@ scripts/repo-python scripts/compare-linked-function.py --unit find-secondary-ani
 scripts/repo-python scripts/test-replay-menu-dependencies.py
 ```
 
-After edits to the latest shared source/probe, select only its three units:
+For the first state-handler source/header and slot deletion:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-replay-menu-modes1-to11 \
+  --unit delete-replay-menu-slot
+scripts/repo-python scripts/compare-linked-function.py --unit update-replay-menu-modes1-to11
+scripts/repo-python scripts/compare-linked-function.py --unit delete-replay-menu-slot
+scripts/repo-python scripts/test-replay-pause-states.py
+```
+
+The large handler intentionally rejects its recorded size frontier. Each selected
+unit has a22-TU context with itself as primary; historical cohorts are not rebuilt.
+
+After edits to ReplayPauseMenu.cpp or its probe, select only those three units:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit open-replay-pause-menu \
@@ -139,6 +160,9 @@ cold zero-difference comparison plus boundary/origin review.
 
 All complete successful/failed build/test families, receipts and temporary private
 reports are disposable after terminal verification. Missing caches are intentional.
+The resumed run's six selected dependency/state/slot/test families and private
+reports were removed after final verification; no compiler/analyzer/test job remains
+running for this checkpoint. Cold-build only the selected unit before comparison.
 Preserve private inputs/game/manuals, both Wine prefixes, immutable tool selections,
 `ghidra-project/`, operational `.analysis/factory-runtime/` configuration and
 `.analysis/helpers/`. See [artifact retention](RE_ARTIFACTS.md) for exact boundaries.

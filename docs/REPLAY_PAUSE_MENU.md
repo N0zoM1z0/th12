@@ -11,9 +11,10 @@ menu owner; original nominal types, authorship and production TUs remain open.
 The dispatcher switches on unsigned mode4. Mode0 can enter pause; modes1..11,
 12..19 and20..26 call three separate native stdcall owner boundaries at4329A0,
 433BB0 and434900. Other words, including27 andFFFFFFFF, skip handlers. These
-are the actual byte-map ranges, not assumed equal-sized bands. The three large
-state-handler bodies remain unsourced; their fixed addresses and stack-owner/
-RET4 protocols are kept, without optional callbacks or production return stubs.
+are the actual byte-map ranges, not assumed equal-sized bands. The first handler
+now has [complete source](REPLAY_PAUSE_STATES.md); its own switch accepts1..10,
+with11 default. The later two bodies remain unsourced. Their fixed addresses and
+stack-owner/RET4 protocols are kept without optional callbacks or return stubs.
 
 Mode0 tests StageResourceFlags4B0CE0 bit20 first. If clear, input pressed4D48C4
 bit100 or MainRuntime flag590 bit10 can request pause. Actual query4358C0 must
