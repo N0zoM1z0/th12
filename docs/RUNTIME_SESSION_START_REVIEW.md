@@ -88,7 +88,7 @@ With resource2 clear, factories run in this order, each requiring nonnull:
 6. CreateSessionOwner44f4 at4281C0/106 (complete cold exact).
 7. CreateSessionReplayOwner431FB0.
 8. CreateActorInstructionPopups43DD50.
-9. The unsourced4534 factory44A230/90.
+9. CreateSessionOwner4534 at44A230/90 (complete cold exact).
 
 With resource2 set, ReuseReplaySessionStage43C730 restores its narrower stage
 state, LoadSessionHostState41D3B0 runs on host43E4 with ignored result, then the
@@ -103,9 +103,10 @@ CreateSessionDistortionGate40DAA0 must each succeed. Preserve short-circuit orde
 The [43D4 creation family](SESSION_OWNER_43D4_CREATION.md) now has complete cold
 exact source, including its initializer and two actual callbacks. The
 [44F4 initializer/factory](SESSION_OWNER_44F4_CREATION.md) now also have complete
-cold exact source. The4534 factory and initializer retain reviewed
-extents but remain unsourced. The1968-byte reference initializer is also still
-unsourced. The44F4 registered callback bodies remain separate inventory gaps.
+cold exact source. The [4534 initializer/factory](SESSION_OWNER_4534_CREATION.md)
+also now have complete cold exact source. The1968-byte reference initializer
+remains unsourced. The44F4/4534 registered callbacks remain separate inventory
+gaps.
 
 ## Failure and successful release
 

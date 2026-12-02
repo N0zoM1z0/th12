@@ -7,6 +7,21 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+4534 initializer 449FA0/314/all10 and factory 44A230/90/all6 now replay complete
+cold exact in one eight-TU actual registration/removal/animation context. The
+6Ch allocation contains a real timer at 10; its member flags clear precedes the
+whole-owner clear, stateFlags mask 2 and singleton publication. Update/draw/
+auxiliary register at 19/60/22 with owner pointers published afterward. Only
+then does timer.SetFrame(-1) run, retaining initialized scale pointers. Native
+initialization completes with 0, but ordinary source/context naturally retains
+the factory's complete nonzero cleanup branch; no artificial failure or ABI
+input was needed. All26 seven-TU CRT cases pass with actual animation cleanup,
+both timer-scale states, all allocation prefixes and chain locking paths.
+Callback addresses 44A860/44A870/44A880 remain external owners
+and omitted inventory obligations without source/exact credit.
+[Source, contracts and selected commands](SESSION_OWNER_4534_CREATION.md).
+Next close reference initializer 4385B0 before outer startup 421CD0.
+
 44F4 initializer 427FD0/250/all11 and factory 4281C0/106/all7 now replay
 complete cold exact in one 36-TU actual-provider context. The 490h allocation
 contains a real LaserDataInf sentinel at 10; its member constructor runs before
@@ -20,7 +35,8 @@ initialization and cleanup bindings survive the complete comparison. All 32
 eight-TU CRT protocols pass, including chain and logger critical sections. The external
 callbacks 4283D0/92 and 428430/25 plus helper 4283A0/45 remain inventory gaps with
 no source/exact credit. [Source, contracts and selected commands](SESSION_OWNER_44F4_CREATION.md).
-Next close 4534 creation and reference initialization before the outer owner.
+The subsequent4534 checkpoint is above; reference initialization still precedes
+the outer owner.
 
 43D4 initialization40F940/238/all11, creation40FB00/95/all5 and both registered
 callbacks40FBC0/6/all0 and40FBD0/6/all0 now replay complete cold exact. The two
@@ -59,8 +75,8 @@ changes survive. [Complete dependency contracts](SESSION_START_DEPENDENCIES.md).
 The [outer review](RUNTIME_SESSION_START_REVIEW.md) distinguishes renderer wait
 from sound-command wait4D14D4=queue+1FEC, whole runtime564 from resource2, float
 rounding in settings38, captured notify VM from fresh execute VM, and failure
-without rollback. After the44F4 checkpoint above, the4534 direct factory/initializer
-family and reference initializer4385B0/1968 remain source obligations.
+without rollback. After the44F4/4534 checkpoints above, reference initializer4385B0/1968
+remains a direct source obligation before the outer owner.
 Wrapper422280/5 is still an unreviewed inventory gap; its tail reaches421CD0 and fields430532/430540 publish it.
 
 Startup43AE80/1487 and its actual factory43B600/199 now have complete ordinary

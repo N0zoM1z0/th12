@@ -26240,3 +26240,49 @@ linkages = [
   { offset = 84, type = "REL32", symbol = "?DestroySessionOwner44f4@@YAXPAX@Z", target = 0x4280d0, addend = 0 },
   { offset = 90, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46ca4f, addend = 0 },
 ]
+
+[units.initialize-session-owner-4534]
+artifact_kind = "linked-pe"
+source = "src/SessionOwner4534Initialization.cpp"
+inputs = []
+support_sources = ["src/SessionLowerCleanup.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "probes/chain-registration-context.cpp", "probes/session-owner-4534-context.cpp"]
+output_dir = "build/match-linked/SessionOwner4534"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionOwner4534Probe@8"
+functions = ["InitializeSessionOwner4534"]
+symbol = "?InitializeSessionOwner4534@@YGHPAUSessionThreeChainOwner4534View@@@Z"
+target_address = 0x449fa0
+size = 314
+linkages = [
+  { offset = 5, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 66, type = "DIR32", symbol = "?SessionOwner4534UpdateCallback@@YIHPAX@Z", target = 0x44a860, addend = 0 },
+  { offset = 83, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x462380, addend = 0 },
+  { offset = 93, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 151, type = "DIR32", symbol = "?SessionOwner4534DrawCallback@@YIHPAX@Z", target = 0x44a870, addend = 0 },
+  { offset = 168, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x462420, addend = 0 },
+  { offset = 178, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 236, type = "DIR32", symbol = "?SessionOwner4534AuxiliaryCallback@@YIHPAX@Z", target = 0x44a880, addend = 0 },
+  { offset = 253, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x462420, addend = 0 },
+  { offset = 289, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+]
+
+[units.create-session-owner-4534]
+artifact_kind = "linked-pe"
+source = "src/SessionOwner4534Initialization.cpp"
+inputs = []
+support_sources = ["src/SessionLowerCleanup.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "probes/chain-registration-context.cpp", "probes/session-owner-4534-context.cpp"]
+output_dir = "build/match-linked/SessionOwner4534"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionOwner4534Probe@8"
+functions = ["CreateSessionOwner4534"]
+symbol = "?CreateSessionOwner4534@@YAPAUSessionThreeChainOwner4534View@@XZ"
+target_address = 0x44a230
+size = 90
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 27, type = "REL32", symbol = "_memset", target = 0x477420, addend = 0 },
+  { offset = 39, type = "DIR32", symbol = "?g_SessionOwner4534@@3PAXA", target = 0x4b4534, addend = 0 },
+  { offset = 51, type = "REL32", symbol = "?InitializeSessionOwner4534@@YGHPAUSessionThreeChainOwner4534View@@@Z", target = 0x449fa0, addend = 0 },
+  { offset = 68, type = "REL32", symbol = "?DestroySessionOwner4534@@YAXPAX@Z", target = 0x44a120, addend = 0 },
+  { offset = 74, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46ca4f, addend = 0 },
+]

@@ -906,3 +906,5 @@ SessionOwner43d4UpdateCallback,0x0040FBC0,function
 SessionOwner43d4DrawCallback,0x0040FBD0,function
 InitializeSessionOwner44f4,0x00427FD0,function
 CreateSessionOwner44f4,0x004281C0,function
+InitializeSessionOwner4534,0x00449FA0,function
+CreateSessionOwner4534,0x0044A230,function

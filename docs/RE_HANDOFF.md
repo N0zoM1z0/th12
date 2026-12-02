@@ -31,25 +31,33 @@ in [the knowledge base](KNOWLEDGE_BASE.md), [topic index](README.md) and
 
 ## Latest verified checkpoint
 
-[44F4 list-owner creation](SESSION_OWNER_44F4_CREATION.md) is complete cold exact
-in one 36-TU actual-provider producer:
+[4534 three-chain creation](SESSION_OWNER_4534_CREATION.md) is complete cold exact
+in one eight-TU actual-provider producer:
 
 | Owner | Native bytes | Exhaustive linked fields | Result |
 | --- | ---: | ---: | --- |
-| InitializeSessionOwner44f4 /427FD0 | 250 | 11 | 0 differences |
-| CreateSessionOwner44f4 /4281C0 | 106 | 7 | 0 differences |
+| InitializeSessionOwner4534 /449FA0 | 314 | 10 | 0 differences |
+| CreateSessionOwner4534 /44A230 | 90 | 6 | 0 differences |
 
-The real LaserDataInf member constructor runs before clearing the entire 490h
-allocation, including its freshly constructed sentinel vtable/timers. Serial
-becomes10000h; no stateFlags mask2 is set. Preserve singleton publication before
-initialization, ordinary slot6/bullet.anm acquisition/logging, callback/context
-before flags, chain publication after registration and tail publication after
-both chains. All32 eight-TU CRT cases pass. Actual cleanup clears the singleton
-even after replacement.
-Callback4283D0/92, draw428430/25 and helper4283A0/45 remain omitted inventory
-owners requiring independent review, source and eventual exact credit.
+The6Ch allocation's timer member flags clear precedes the whole-owner clear,
+stateFlags mask2 and singleton publication. Register update/draw/auxiliary at
+19/60/22 and publish each pointer afterward; only then SetFrame(-1), retaining
+preinitialized scale pointers. The initializer completes with0, yet ordinary
+source/context naturally retains the factory's entire nonzero cleanup branch.
+All26 seven-TU CRT protocols pass, including initialized/uninitialized timer
+scales, allocation prefixes and actual animation cleanup.
+Do not introduce synthetic failures or ABI inputs. Callback44A860/44A870/44A880
+remain omitted inventory owners requiring independent review/source/credit.
 
-The preceding [43D4 creation](SESSION_OWNER_43D4_CREATION.md) and
+The preceding [44F4 list-owner family](SESSION_OWNER_44F4_CREATION.md) is also
+complete cold exact: initializer427FD0/250/all11 and factory4281C0/106/all7 in
+one36-TU actual-provider producer, with32 eight-TU CRT cases. Its real LaserDataInf
+member construction precedes clearing the whole490h allocation, including the
+new sentinel vtable/timers. Serial becomes10000h without stateFlags mask2.
+Preserve singleton/chain publication and tail464 publication after both chains.
+Callback4283D0/92, draw428430/25 and helper4283A0/45 remain inventory gaps.
+
+Earlier [43D4 creation](SESSION_OWNER_43D4_CREATION.md) and
 [draw/loading services](SESSION_START_DEPENDENCIES.md) remain exact and need no
 unchanged replay. ReuseReplaySessionStage43C730/396 retains complete source and
 31 passing CRT cases, but its32-TU candidate380/all32 versus native396/all35
@@ -62,16 +70,14 @@ Resume the reviewed outer-startup dependency chain, one complete family at a
 time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
 The outer owner421CD0 itself remains unsourced.
 
-1. Reconstruct4534 factory44A230/90 and initializer449FA0/314, reusing the actual
-   exact267-byte cleanup44A120. The initializer registers three chains at19/60/22,
-   then sets its timer10 to-1; its complete native body returns0. Preserve the
-   factory's actual nonzero cleanup branch while investigating genuine compiler
-   context; do not manufacture failures or inputs.
-2. Close reference initializer4385B0/1968, then the complete outer owner and its
-   genuine worker-entry context. Preserve both wait loops, fresh VM after
-   notification, captured session, exact factory order and no-rollback failures.
-3. Independently review and reconstruct the omitted44F4 callback/helper owners
-   described above as part of the remaining laser runtime obligations.
+1. Close reference initializer4385B0/1968, reusing actual sourced dependencies.
+   Inspect its full native owner and caller contexts before implementation.
+2. Reconstruct the complete outer owner and its genuine worker-entry context.
+   Preserve both wait loops, fresh VM after notification, captured session,
+   exact factory order and no-rollback failures.
+3. Independently review and reconstruct the omitted44F4/4534 callback/helper
+   owners above as part of the remaining runtime obligations. Their addresses
+   are bound in the exact initializers; their bodies receive no credit yet.
 
 Worker wrapper422280/5, published at430532/430540, is an unreviewed inventory
 gap. Review its boundary and origin independently before adding source/credit.
@@ -124,10 +130,10 @@ For a changed owner, inspect its recipe and topic, cold-build its selected unit,
 then compare the complete affected extents. The latest family shares one producer:
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit initialize-session-owner-44f4
-scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-owner-44f4
-scripts/repo-python scripts/compare-linked-function.py --unit create-session-owner-44f4
-scripts/repo-python scripts/test-session-owner-44f4.py
+scripts/repo-python scripts/build-match-unit.py --unit initialize-session-owner-4534
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-owner-4534
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-owner-4534
+scripts/repo-python scripts/test-session-owner-4534.py
 ```
 
 These are recovery commands, not a request to rebuild an unchanged checkpoint.
