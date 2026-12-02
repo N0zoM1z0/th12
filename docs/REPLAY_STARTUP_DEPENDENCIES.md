@@ -28,6 +28,11 @@ codegen, with origin and original nominal declaration still indeterminate.
 Startup's outer payload constructor calls this member before zeroing the
 whole70h payload.
 
+The original initializer consumes its receiver in ESI and has plain RET, as
+confirmed by both its full body and startup43AF0C/43AF0F. Ordinary C++ member
+syntax must not be mistaken for a native ECX receiver. The source-level calling
+convention is subject to the observed LTCG transformation.
+
 ## Value queue422E80/153
 
 SessionValueQueueView has three signed values, count0C, phase10, reset14 and
@@ -42,6 +47,12 @@ value1 into value0, clear value2, set count2/phase4 and store the incoming value
 in value1. Return0 does not mean no state change. lastMatch is retained in that
 rotation path, including a callback's replacement. No three-field direct restore
 can replace startup's three Push calls to the same queue.
+
+The original queue entry consumes ESI receiver and EDI value and has plain RET;
+startup loads those registers before43B2D2/43B2DA/43B2E2. A previous calling-
+convention ledger annotation incorrectly described the ordinary source thiscall
+ECX/stack-value/RET4 boundary as native; it is corrected without changing source
+or prior comparison evidence. No register input is manufactured in the source.
 
 ## Animation rotation421A60/219
 

@@ -31,6 +31,18 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Replay startup and its actual factory](REPLAY_STARTUP.md) now have complete
+source. CreateReplaySession43B600/199/all11 is complete cold exact, including EH,
+actual cursor construction/destruction and actual startup binding. The same
+selected60-TU producer yields Start43AE80 candidate1414/all83 versus native1487/
+all85, full1402 differing/missing bytes, nonexact. Two native stage references
+are folded and actual input allocation has a different private owner input.
+All41 four-TU real-CRT publication/restoration/queue/failure/factory cases pass.
+Preserve construction before whole-body clear, captured receiver/header, ordered
+signed clamps, fresh stage after queue calls and publication after registration.
+Next review the complete actual outer caller421CD0/1452 (factory call4220AA)
+and its dependencies; retain the startup/queue frontiers without fake ABI inputs.
+
 [Replay auxiliary update and FPS presentation](REPLAY_PRESENTATION.md) now
 replay complete cold exact:43C530/59/all2,43C570/26/all2 and43BB20/188/all9.
 The two callbacks were previously omitted; their independent boundary/origin
@@ -39,7 +51,7 @@ actual-ASCII-queue CRT cases pass. Preserve signed frame%6/current-input200,
 callback-only runtime flag4, explicit mode0 exit, floating30/50 thresholds and
 captured draw receiver followed by fresh global color reset. The probe publishes
 real chain callbacks; a direct-only call permitted a different private ABI.
-Next implement the complete startup owner with these actual dependencies.
+The complete startup source and comparison are now retained above.
 
 [Replay startup dependencies](REPLAY_STARTUP_DEPENDENCIES.md) now supply the
 complete3Ch settings snapshot, three-value queue and host animation rotation.
@@ -47,9 +59,9 @@ The snapshot initializer423250/137 is complete cold exact, all6 fields. All31
 three-TU CRT protocol cases pass. The queue and rotation retain independent
 nonexact status; their final producer details are in the topic and ledgers.
 [The full1487-byte startup review](REPLAY_STARTUP_REVIEW.md) retains allocation,
-publication, restoration and callback ordering. The main owner remains
-unsourced. Its registered auxiliary/draw callback package is now exact above;
-implement startup with actual providers and retain independent queue frontiers.
+publication, restoration and callback ordering. The main owner now has source
+and a complete selected comparison above. Its registered auxiliary/draw package
+is exact; retain the independent startup and queue frontiers.
 
 [Actual all-band dispatcher integration](REPLAY_MENU_ALL_BANDS.md) is now the
 canonical72-TU context for dispatcher432040/171/all17 and callback432700/10/all1.
@@ -176,6 +188,8 @@ Advance replay startup while retaining the independent caller/handler evidence:
 |423250/137 | Settings snapshot initializer; complete cold exact, all6 fields |
 |421A60/219,422E80/153 | Complete rotation/queue source; independent frontiers |
 |43C530/59,43C570/26,43BB20/188 | Complete cold exact auxiliary/draw package |
+|43AE80/1487 | Complete source1414/all83 versus native/all85; full1402, nonexact |
+|43B600/199 | Actual startup factory; complete cold exact, all11 fields including EH |
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not
@@ -184,12 +198,16 @@ exit dependencies now have source and the canonical dispatcher binds them to
 actual definitions. Retain their independent acceptance status above; the new
 primary caller comparison does not accept support functions. First3412 versus
 its prior3384 and native3428 is diagnostic only. Startup43AE80/1487 now has a
-complete native review and source for its settings/value dependencies. Its
+complete source and selected native comparison, with actual settings/value
+dependencies. Its
 registered callbacks43C530/59 and43C570/26 and drawing43BB20/188 now have
 complete cold exact acceptance after independent boundary/origin review. Preserve
 signed frame%6, current-input200, captured ASCII draw receiver and fresh global
-color reset. Implement startup's mode-dependent file/preparation path and
-chain publication. Reuse actual file, codec, input and lifetime providers.
+color reset. Startup's mode-dependent file/preparation path and chain publication
+now have source; its actual199-byte factory is exact. The next source package
+is the complete actual caller421CD0/1452 at factory call4220AA. Review every
+branch/dependency before coding; preserve its native waiting/callback behavior.
+Reuse actual file, codec, input and lifetime providers.
 Cold-build only selected affected units;
 do not replay any historical header/provider cohort or rebuild removed caches.
 [Mode12..19 source and native review](REPLAY_PAUSE_MIDDLE.md) retains both table
@@ -200,8 +218,8 @@ retains captured receiver, timer advancement after handlers and exception
 prefixes with multi-update examples; lower observation fixtures are explicit.
 Preserve the codec storage finding for
 native product closure, separate from the still-open original nominal types/TUs.
-Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open
-closures, not requests to start three unrelated batches. Adjacent435740/10 is
+Startup43AE80's codegen, caller421CD0/1452, host41D560/1108 and emitter4385B0/1968
+remain separate open closures, not requests to start unrelated batches. Adjacent435740/10 is
 an unaccepted texture-index getter hypothesis, not padding or exact credit.
 The broad [roadmap](RE_ROADMAP.md) remains guidance, not a claim that R04 C or
 all earlier dependency/product gates are complete.

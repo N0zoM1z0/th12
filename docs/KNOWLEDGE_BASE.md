@@ -8,6 +8,24 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Startup43AE80/1487 and its actual factory43B600/199 now have complete ordinary
+source. The factory replays complete cold exact, all11 fields including EH,
+actual cursor constructors/destructor and Start binding. A selected60-TU graph
+with actual reader/input/interpreter/chain/ASCII providers yields Start1414/
+all83 versus native1487/all85, full1402 differing/missing bytes, nonexact. The
+candidate folds two native stage references and changes the allocator's private
+owner input; no fabricated register declaration or volatile stage was added.
+All41 four-TU real-CRT cases pass: full successful allocations and replay state,
+publication prefixes, actual queue rotation, signed/inverted clamps, fresh
+stage after allocation/registration/queue execution, singleton replacement,
+reader failures, every allocation/registration exception and factory ownership.
+Its actual outer caller is421CD0/1452 at4220AA; complete review is next.
+[Full source, native comparison and runtime scope](REPLAY_STARTUP.md).
+Native queue422E80 consumes ESI/EDI with RET and snapshot423250 consumes ESI
+with RET; prior ECX/stack calling-convention annotations confused source syntax
+with native LTCG inputs and are corrected. Existing byte-comparison evidence
+is unchanged. [Dependency contracts](REPLAY_STARTUP_DEPENDENCIES.md).
+
 Replay auxiliary update43C530/59/all2, draw callback43C570/26/all2 and FPS
 drawing43BB20/188/all9 now replay complete cold exact in one three-TU producer
 with actual AsciiTextQueue. The two previously omitted callback boundaries are
@@ -22,7 +40,7 @@ All39 formatter-fixture and38 actual-queue CRT cases pass, including capacity,
 root replacement, throwing prefixes, thresholds and signed extrema.
 [Complete review, controls and commands](REPLAY_PRESENTATION.md).
 
-Startup43AE80/1487 has a complete native review but no maintained body yet.
+Startup43AE80/1487 has a complete native review and now has source above.
 Its settings snapshot423250/137 now replays complete cold exact, all6 linked
 fields. Preserve the single DWORD00=120001h, dependent thresholds16/18, full18
 byte binding memcpy and void initializer contract; an equal-size implicit-copy

@@ -894,3 +894,5 @@ InitializeReplaySettingsSnapshot,0x00423250,function
 ReplayAuxiliaryUpdateCallback,0x0043C530,function
 ReplayFpsDrawCallback,0x0043C570,function
 DrawReplayFps,0x0043BB20,function
+StartReplaySession,0x0043AE80,function
+CreateReplaySession,0x0043B600,function

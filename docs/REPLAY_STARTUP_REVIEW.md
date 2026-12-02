@@ -5,8 +5,9 @@ no internal alignment or external interior references in the maintained
 boundary review. Its logical inputs are replay owner, mode and filename;
 native inputs are a stack owner/RET4, EAX mode and ECX filename. Original
 nominal declaration, authorship and production TU remain unknown. This owner
-is still unsourced; its source mapping must not be inferred from its newly
-reconstructed dependencies.
+now has [ordinary source and its actual factory](REPLAY_STARTUP.md). Its source
+mapping and selected primary comparison are separate from exact acceptance of
+its dependencies.
 
 ## Shared ordering and recording mode0
 
@@ -112,5 +113,8 @@ and actual formatter binding are all retained by the exact source.
 
 The [settings/value dependencies](REPLAY_STARTUP_DEPENDENCIES.md) now supply
 ordinary sources needed by startup. The callback/draw package is now exact.
-Next implement and compare this whole1487-byte owner with actual
-reader, input allocation/lifetime, settings, queue and registration providers.
+The whole1487-byte owner and199-byte factory now have source with actual reader,
+input allocation/lifetime, settings, queue and registration providers in a
+selected60-TU producer. Their complete affected comparisons are retained in
+the [startup source package](REPLAY_STARTUP.md); do not infer exact credit from
+the previously accepted dependencies.

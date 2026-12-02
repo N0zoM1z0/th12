@@ -893,3 +893,5 @@ InitializeReplaySettingsSnapshot
 ReplayAuxiliaryUpdateCallback
 ReplayFpsDrawCallback
 DrawReplayFps
+StartReplaySession
+CreateReplaySession
