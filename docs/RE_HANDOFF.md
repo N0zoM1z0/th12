@@ -28,6 +28,17 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Configuration loader437680/162 is now complete exact on its first scoped cold
+build: all5 fields/every byte, including14 internal alignment bytes. Ordinary
+source with the actual resource loader naturally gives ESI owner/EAX filename.
+The real-CRT driver passes failure/empty/two-group/signed-sentinel/four-table
+fixup and byte-preservation examples. TH10's typed fixup pattern was consulted;
+TH12 retains its own268h group location and behavior. See
+[configuration contracts](SECONDARY_SHOT_CONFIGURATION.md). Select only
+load-secondary-shot-configuration after loader/header/root changes. The next
+owner remains initializer435AE0 and factory436410; their actual configuration
+dependency now has source and complete exact codegen.
+
 The immediate ASCII formatter now has complete exact source. Its real caller
 graph restores the request renderer's native0Ch local frame and reduces its
 full diagnostic differences; the request remains nonexact. This is the current

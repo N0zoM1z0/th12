@@ -1,5 +1,13 @@
 # TH12 knowledge base
 
+Configuration437680/162 now has complete exact ordinary source; all5 fields and
+every byte agree in its first scoped cold image. Its group table is268h/stride8,
+count unsigned16 at+2, records34h with signed-negative terminators, and callback
+indexes24/28/2C/30 resolve through4AEDF0/4AEBD4/4CE8AC/4AEE10. Publication at
+owner+A2C precedes null failure; the actual resource provider naturally yields
+ESI owner/EAX filename. TH10's related loader is only a source pattern, not a
+TH12 profile/layout authority. See [contracts and tests](SECONDARY_SHOT_CONFIGURATION.md).
+
 Read [the handoff](RE_HANDOFF.md) for current state and the
 [documentation index](README.md) for subsystem owners. Entries below retain
 batch findings and failed hypotheses; source/recipe contexts can differ.
