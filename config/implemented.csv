@@ -855,3 +855,5 @@ SuspendScriptViewerOwner
 SuspendScriptViewerReferences
 SetNextRuntimeMode
 StartRuntimeWorker
+ResetScriptViewerReferences
+ClearSessionReferenceEmitterAnimations

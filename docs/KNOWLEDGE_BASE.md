@@ -6370,3 +6370,38 @@ destructor EH stores, but leaves the417/native415/all32/full143 slot-address
 frontier. Destructor-TU-only visibility and pointer/helper spellings do not close
 it. These bounded warm diagnostics grant no exact credit and retain no source
 or profile changes. See [reference startup](SESSION_REFERENCES_INITIALIZATION.md).
+
+## Reference reset and actual actor-factory context, 2026-12-02
+
+Reset436100/324 and cleanup435900/78 now have complete ordinary source. Reset
+captures the original reference owner across release/global replacement, uses
+StageTimer Set(-1) atC420 but SceneVmTimer SetFrame(-1) atA30/A44, zeroes the
+released8258 ID, reloads host/settings for actual life-display update, signals
+all sixteen emitter IDs, refreshes the captured owner and only then writes825C=1.
+The seven-case three-TU real-CRT protocols cover timer states, zero/mutated IDs,
+host/settings/reference replacement, callback writes, negative counters and
+refresh exceptions, with full owner-byte/redzone checks. Actual event102/all2,
+release66/all2 and host-counter210/all0 supports agree completely in the selected
+image. Reset's missing native ECX save/restore and UI argument scheduling remain
+separate from source behavior; no stack word or private ABI is manufactured.
+Cleanup's increasing-index/pointer loop restores the native latch and initial
+pointer scheduling. See [complete comparisons and commands](SESSION_REFERENCES_RESET.md).
+
+Adding the actual CreateSecondaryActor graph to viewer Update was independently
+cold-tested with79 TUs. Complete Update1228/all78/full304 is rejected; actual
+factory610/native582 is a real PDB contribution, and callback5/all1 still agrees.
+This control does not close the36-difference canonical spawn frontier. The
+unchanged47-TU recipes retain their prior evidence. The79-TU graph is separately
+preserved as update-script-viewer-with-factory, with a new output path requiring
+its own future cold producer, not a relabeled/refreshed receipt. See
+[factory context control](SCRIPT_VIEWER_UPDATE.md#actual-actor-factory-context-control).
+
+The cleanup/constructor gap also contains four further executable entry
+hypotheses absent from the provisional inventory:435950/11 returns global
+references+988 (the existing quantized-position fields),435960/11 returns+9A0,
+435970/11 returns+9AC, and435980/19 updates flagsC414 bit1 from the low bit of its
+native ECX input with an EAX owner. Straight-line native bytes and intervening
+INT3 establish this follow-up, not complete boundary/origin acceptance. Current
+direct-reference helper finds no entry callers. Return types/field bounds for
+9A0/9AC, exterior interior references and original ownership still need review;
+do not silently count the gap as constructor padding or add a fake EAX/ECX ABI.

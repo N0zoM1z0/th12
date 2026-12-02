@@ -45,9 +45,32 @@ producer; the four new services have their own three small producers. No old
 header cohort is replayed for the new member declaration. The20-case CRT driver
 covers enumeration discrepancies and table replacement, physical input overlay,
 selection/global reloads, spawn/release order, captured pool and worker states.
-Next integrate the already-sourced CreateSecondaryActor412990 factory graph at
-the remaining spawn block. Reset436100/324, host suspension41D560/1108,
+The actual79-TU CreateSecondaryActor412990 graph has now been cold-tested:
+Update1228/all78/full304, strict field-layout rejection; actual factory610/native582,
+callback5/all1 zero. It does not close the spawn block. Keep the unchanged canonical
+47-TU recipes and their historical results; the alternate graph is separately
+retained as update-script-viewer-with-factory and needs its own future cold build
+before comparison. No new receipt is claimed for the separated path. Reset436100/324
+and cleanup435900/78 now have complete source and a separate selected context;
+see [reference reset](SESSION_REFERENCES_RESET.md). Host suspension41D560/1108,
 emitter refresh4385B0/1968 and4227C0 remain concrete unsourced dependencies.
+
+Reference reset's final selected11-TU cold context gives cleanup78/all2/full2
+(only47/48: EAX versus native ECX second-ID load/push) and reset322/native324/
+all10/full264 including two missing bytes. Reset lacks native ECX entry/exit
+preservation and differs in UI argument scheduling. Actual same-image event102/
+all2, release66/all2 and life counter210/all0 fully agree. Increasing-index plus
+pointer progression closes cleanup's latch and initialization order; using its
+existing second-ID member leaves the final two bytes unchanged. Do not force
+registers or insert a stack word. Select only reset-session-references and
+clear-session-reference-emitter-animations after edits, then run their three-TU
+CRT driver. The actual989-byte caller4227C0 is the next smaller shared context
+for reset and suspension; host41D560 and emitter4385B0 are larger open owners.
+An additional bounded inventory follow-up is the cleanup/constructor gap:
+435950/11,435960/11 and435970/11 return references+988/+9A0/+9AC;435980/19
+updates flag2 using native EAX owner/ECX input. These are unaccepted entry
+hypotheses, not constructor padding. See the knowledge-base gap note before
+boundary/origin/source work; direct entry callers are not yet found.
 
 ScriptViewer Draw40F350/768 now has complete source; its registered callback
 40F660/10 is complete exact, all1 field and every byte. Actual chain-element

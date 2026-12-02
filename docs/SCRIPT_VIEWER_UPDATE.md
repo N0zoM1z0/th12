@@ -56,8 +56,9 @@ SuspendScriptViewerOwner40E810 guards each chain independently and ORs bit2.
 SuspendScriptViewerReferences40EA10 intentionally dereferences both chains
 without guards and calls existing stack/RET4 RefreshSecondaryReferenceEmitters
 4385B0 on the captured reference owner. That1968-byte emitter body is unsourced.
-Reset references436100/324 and host suspension41D560/1108 also remain explicit
-no-argument native service obligations, with no substitute implementations.
+Reset references436100/324 now has complete source in a separate selected
+context; see [reference reset](SESSION_REFERENCES_RESET.md). It remains a fixed
+boundary in this update producer. Host suspension41D560/1108 remains unsourced.
 
 SetNextRuntimeMode40F720 reads existing MainRuntime flags590: bit2000 forces
 mode558=2; otherwise it stores the requested mode. StartRuntimeWorker464CB0
@@ -222,8 +223,8 @@ For the remaining36-byte-difference spawn block, the real CreateSecondaryActor
 412990 source already exists but is currently a fixed ordinary stack/RET8 boundary
 in this producer. Its actual factory/construction/update graph is the next
 available interprocedural source context before any new profile or register
-control. Reset436100, host41D560, emitter4385B0 and caller4227C0 remain independent
-unsourced owner obligations; reconstructing them advances product closure too.
+control. Reset436100 now has source and a separate complete comparison;
+host41D560, emitter4385B0 and caller4227C0 remain unsourced owner obligations.
 
 ## Final cold results
 
@@ -246,3 +247,36 @@ image and fails strict size comparison. Its only normalized instruction-sequence
 difference is absent native entry PUSH ECX/exit POP ECX, not inert padding. Source
 presence, complete body comparisons, exact service codegen, tests and whole-game
 closure remain separate. No compiler-profile change implements these results.
+
+## Actual actor-factory context control
+
+A selected cold79-TU graph added the actual actor factory412990 and its existing
+construction/update/support graph to the47-TU update context. The new independent
+entry takes a dynamic name, parameters and actor state through the actual factory
+probe, while retaining all existing update operations. AngleMath remains normal
+COFF, with provider-specific profiles preserved. No private-register declaration,
+unused ABI argument or Update source/profile change was introduced.
+
+Full PE/MAP/PDB ownership locates the real factory in its support contribution:
+610/native582 bytes, rather than an address anchor. Complete Update remains1228,
+all78 decoded fields bind by role, and full diagnostics find304 differing
+positions; strict field-layout comparison rejects it. Callback5/all1 still agrees.
+Adding this real graph alone does not close the spawn scheduling frontier.
+
+The canonical47-TU update/callback recipes are restored exactly to their prior
+checkpoint. Their historical36/zero results remain historical acceptance evidence;
+no fresh canonical replay or receipt refresh is claimed. The79-TU graph is retained
+separately as `update-script-viewer-with-factory`, output
+`build/match-linked/ScriptViewerUpdateWithFactory`. Its diagnostic was produced
+before separation at the old output path; its new path has no producer receipt.
+Cold-build this selector before any future comparison:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-script-viewer-with-factory
+scripts/repo-python scripts/compare-linked-function.py --unit update-script-viewer-with-factory
+```
+
+The temporary79-TU comparison family is removed as a whole after recording the
+finding. Source behavior is unchanged, so the existing20-case Update CRT evidence
+is retained without recompiling that unrelated driver. The new reference reset
+driver tests its own actual source independently.

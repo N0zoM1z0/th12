@@ -23961,7 +23961,6 @@ linkages = [
 "probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/ScriptViewerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 
-
 [units.suspend-script-viewer-owner]
 artifact_kind = "linked-pe"
 source = "src/ScriptViewerUpdateServices.cpp"
@@ -24026,3 +24025,204 @@ linkages = [
   { offset = 4, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x464c40 },
   { offset = 42, type = "REL32", symbol = "__beginthreadex", target = 0x46e54b },
 ]
+
+
+[units.reset-session-references]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionReferencesReset.cpp"
+inputs = ["src/SessionReferencesReset.hpp"]
+support_sources = ["src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmPosition.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionHostCounters.cpp", "src/SessionStateLeaves2.cpp", "probes/session-host-counters-context.cpp", "probes/session-references-reset-context.cpp"]
+output_dir = "build/match-linked/SessionReferencesReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionReferencesResetProbe@48"
+functions = ["ResetScriptViewerReferences"]
+symbol = "?ResetScriptViewerReferences@@YAXXZ"
+target_address = 0x436100
+size = 324
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x4b4514, addend = 0 },
+  { offset = 35, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+  { offset = 78, type = "DIR32", symbol = "__real@bf800000", target = 0x4a3da8, addend = 0 },
+  { offset = 265, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70, addend = 0 },
+  { offset = 270, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x4b43e4, addend = 0 },
+  { offset = 282, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 92 },
+  { offset = 288, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 88 },
+  { offset = 296, type = "REL32", symbol = "?UpdateSessionHostLives@@YGXPAXHH@Z", target = 0x41ce60, addend = 0 },
+  { offset = 302, type = "REL32", symbol = "?ClearSessionReferenceEmitterAnimations@@YGXPAUSessionReferencesLifetimePrefixView@@@Z", target = 0x435900, addend = 0 },
+  { offset = 308, type = "REL32", symbol = "?RefreshSecondaryReferenceEmitters@@YGXPAUSecondaryActorReferencesView@@@Z", target = 0x4385b0, addend = 0 },
+]
+
+[units.clear-session-reference-emitter-animations]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionReferencesReset.cpp"
+inputs = ["src/SessionReferencesReset.hpp"]
+support_sources = ["src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmPosition.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionHostCounters.cpp", "src/SessionStateLeaves2.cpp", "probes/session-host-counters-context.cpp", "probes/session-references-reset-context.cpp"]
+output_dir = "build/match-linked/SessionReferencesReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionReferencesResetProbe@48"
+functions = ["ClearSessionReferenceEmitterAnimations"]
+symbol = "?ClearSessionReferenceEmitterAnimations@@YGXPAUSessionReferencesLifetimePrefixView@@@Z"
+target_address = 0x435900
+size = 78
+linkages = [
+  { offset = 42, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970, addend = 0 },
+  { offset = 50, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970, addend = 0 },
+]
+
+[units.update-script-viewer-with-factory]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ScriptViewerUpdate.cpp"
+inputs = ["src/ScriptViewerUpdate.hpp"]
+support_sources = ["src/ScriptViewerLifetime.cpp", "src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/script-viewer-creation-context.cpp", "src/RuntimeWorkerStart.cpp", "src/MainRuntimeMode.cpp", "src/ScriptViewerUpdateServices.cpp", "src/ReplayInputRepeat.cpp", "src/MenuSelection.cpp", "src/SessionStateLeaves2.cpp", "src/SecondaryMasterPause.cpp", "src/SessionOwnerRelease.cpp", "src/SecondaryMasterLifecycle.cpp", "probes/script-viewer-update-context.cpp", "src/SecondaryActorFactory.cpp", "src/SecondaryActorStateUpdate.cpp", "src/StageTween.cpp", "src/StageSceneMesh.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryCounter.cpp", "src/SecondaryReferenceAccessors.cpp", "src/SecondaryActorDistortionStatus.cpp", "src/SecondaryActorPosition.cpp", "src/SecondaryActorEnding.cpp", "src/SecondaryActorThresholds.cpp", "src/SecondaryActorTween.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryGraze.cpp", "src/SecondaryDamage.cpp", "src/SoundEffectEnqueue.cpp", "src/AnimationVmEvents.cpp", "src/AngleMath.cpp", "src/SecondaryMotion.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryAnimationPosition.cpp", "src/SecondaryAnimationScript.cpp", "src/StageTimerOffset.cpp", "src/SecondaryActorConstruction.cpp", "src/SecondaryActorStateConstruction.cpp", "src/SecondaryManagerLifecycle.cpp", "probes/secondary-actor-construction-context.cpp", "src/SecondaryActorDetach.cpp", "src/SecondaryActorDestruction.cpp", "probes/secondary-actor-factory-context.cpp", "probes/script-viewer-update-factory-context.cpp"]
+normal_support_sources = ["src/SecondaryMasterPrecleanup.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/ScriptViewerUpdateWithFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ScriptViewerUpdateFactoryProbe@60"
+functions = ["UpdateScriptViewer"]
+symbol = "?Update@ScriptViewerLifetimeView@@QAEHXZ"
+target_address = 0x40ee80
+size = 1228
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x4ad138, addend = 0 },
+  { offset = 63, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 0 },
+  { offset = 68, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 280 },
+  { offset = 74, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 280 },
+  { offset = 79, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 0 },
+  { offset = 84, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 284 },
+  { offset = 89, type = "REL32", symbol = "?UpdateReplayInputRepeatState@@YIXPAUReplayInputRepeatView@@@Z", target = 0x40f690, addend = 0 },
+  { offset = 94, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 99, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 292 },
+  { offset = 115, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x4b4514, addend = 0 },
+  { offset = 149, type = "REL32", symbol = "?ResetScriptViewerReferences@@YAXXZ", target = 0x436100, addend = 0 },
+  { offset = 154, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x4b43c8, addend = 0 },
+  { offset = 183, type = "REL32", symbol = "?ResetSessionActorFiles@@YAXXZ", target = 0x409630, addend = 0 },
+  { offset = 188, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc, addend = 0 },
+  { offset = 218, type = "REL32", symbol = "?PrepareSecondaryMasterDestruction@@YGXPAUSecondaryMasterView@@@Z", target = 0x40e940, addend = 0 },
+  { offset = 224, type = "DIR32", symbol = "?g_SessionRetainedPool@@3PAUSessionRetainedPoolPrefixView@@A", target = 0x4b44f0, addend = 0 },
+  { offset = 260, type = "REL32", symbol = "_memset", target = 0x477420, addend = 0 },
+  { offset = 306, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 314, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 8 },
+  { offset = 325, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
+  { offset = 333, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 341, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 8 },
+  { offset = 352, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
+  { offset = 383, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 401, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 0 },
+  { offset = 406, type = "REL32", symbol = "?SetNextRuntimeMode@@YGXPAUMainRuntimeView@@H@Z", target = 0x40f720, addend = 0 },
+  { offset = 417, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc, addend = 0 },
+  { offset = 447, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 455, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 8 },
+  { offset = 466, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
+  { offset = 474, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 482, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 8 },
+  { offset = 493, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
+  { offset = 499, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 16 },
+  { offset = 514, type = "REL32", symbol = "?SuspendScriptViewerReferences@@YAXXZ", target = 0x40ea10, addend = 0 },
+  { offset = 519, type = "REL32", symbol = "?ResetScriptViewerReferences@@YAXXZ", target = 0x436100, addend = 0 },
+  { offset = 524, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x4b43c8, addend = 0 },
+  { offset = 529, type = "REL32", symbol = "?SuspendScriptViewerOwner@@YGXPAUSessionTaskChainsPrefixView@@@Z", target = 0x40e810, addend = 0 },
+  { offset = 534, type = "REL32", symbol = "?ResetSessionActorFiles@@YAXXZ", target = 0x409630, addend = 0 },
+  { offset = 539, type = "REL32", symbol = "?PauseSecondaryMasterChains@@YAXXZ", target = 0x412ee0, addend = 0 },
+  { offset = 545, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc, addend = 0 },
+  { offset = 551, type = "REL32", symbol = "?PrepareSecondaryMasterDestruction@@YGXPAUSecondaryMasterView@@@Z", target = 0x40e940, addend = 0 },
+  { offset = 556, type = "REL32", symbol = "?SuspendScriptViewerHost@@YAXXZ", target = 0x41d560, addend = 0 },
+  { offset = 561, type = "DIR32", symbol = "?g_SessionRetainedPool@@3PAUSessionRetainedPoolPrefixView@@A", target = 0x4b44f0, addend = 0 },
+  { offset = 566, type = "REL32", symbol = "?SuspendScriptViewerOwner@@YGXPAUSessionTaskChainsPrefixView@@@Z", target = 0x40e810, addend = 0 },
+  { offset = 571, type = "REL32", symbol = "?ResetSessionRetainedPool@@YAXXZ", target = 0x40e8b0, addend = 0 },
+  { offset = 585, type = "REL32", symbol = "_memset", target = 0x477420, addend = 0 },
+  { offset = 593, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc, addend = 0 },
+  { offset = 641, type = "REL32", symbol = "?CreateSecondaryActor@@YGPAUSecondaryActorConstructionView@@PBDPBUSecondaryActorCreationParameters@@@Z", target = 0x412990, addend = 0 },
+  { offset = 676, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 684, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 8 },
+  { offset = 695, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
+  { offset = 703, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 711, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 8 },
+  { offset = 722, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
+  { offset = 728, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 743, type = "REL32", symbol = "?ReleaseSessionHost@@YAXXZ", target = 0x41e000, addend = 0 },
+  { offset = 748, type = "REL32", symbol = "?ReleaseSessionReferences@@YAXXZ", target = 0x4364d0, addend = 0 },
+  { offset = 753, type = "REL32", symbol = "?ReleaseSessionActorFiles@@YAXXZ", target = 0x4098e0, addend = 0 },
+  { offset = 758, type = "REL32", symbol = "?ReleaseSessionOwner43c4@@YAXXZ", target = 0x406bd0, addend = 0 },
+  { offset = 763, type = "REL32", symbol = "?ReleaseSessionRetainedPool@@YAXXZ", target = 0x425c00, addend = 0 },
+  { offset = 768, type = "REL32", symbol = "?ReleaseSessionOwner4524@@YAXXZ", target = 0x43ddf0, addend = 0 },
+  { offset = 773, type = "REL32", symbol = "?DeleteSecondaryMaster@@YAXXZ", target = 0x413170, addend = 0 },
+  { offset = 789, type = "DIR32", symbol = "?LoadScriptViewerManagers@@YAHXZ", target = 0x40ed70, addend = 0 },
+  { offset = 794, type = "REL32", symbol = "?StartRuntimeWorker@@YGXPAURuntimeWorkerView@@P6GIPAX@Z1@Z", target = 0x464cb0, addend = 0 },
+  { offset = 811, type = "REL32", symbol = "?ClearScriptNames@ScriptViewerLifetimeView@@QAEXXZ", target = 0x40e850, addend = 0 },
+  { offset = 821, type = "DIR32", symbol = "?g_ScriptViewerFilePattern@@3QBDB", target = 0x49f7d8, addend = 0 },
+  { offset = 829, type = "DIR32", symbol = "__imp__FindFirstFileA@8", target = 0x498078, addend = 0 },
+  { offset = 849, type = "DIR32", symbol = "__imp__FindNextFileA@8", target = 0x49807c, addend = 0 },
+  { offset = 860, type = "DIR32", symbol = "__imp__FindClose@4", target = 0x498080, addend = 0 },
+  { offset = 886, type = "REL32", symbol = "_malloc", target = 0x46d04a, addend = 0 },
+  { offset = 899, type = "DIR32", symbol = "?g_ScriptViewerFilePattern@@3QBDB", target = 0x49f7d8, addend = 0 },
+  { offset = 908, type = "DIR32", symbol = "__imp__FindFirstFileA@8", target = 0x498078, addend = 0 },
+  { offset = 956, type = "REL32", symbol = "_malloc", target = 0x46d04a, addend = 0 },
+  { offset = 1004, type = "DIR32", symbol = "__imp__FindNextFileA@8", target = 0x49807c, addend = 0 },
+  { offset = 1024, type = "DIR32", symbol = "__imp__FindClose@4", target = 0x498080, addend = 0 },
+  { offset = 1186, type = "DIR32", symbol = "__real@42000000", target = 0x4a3d78, addend = 0 },
+  { offset = 1220, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46c932, addend = 0 },
+]
+[units.update-script-viewer-with-factory.support_profiles]
+"src/SessionReferencesLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetainedPoolRecord.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentMark.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmBindingOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/VmBindings.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionHostEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmFlagBit.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPublishing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationScriptBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetention.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-remove-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-dispatch-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-vm-bindings-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-registration-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ScriptViewerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/SecondaryActorFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorStateUpdate.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/StageTween.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/StageSceneMesh.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryThreadLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryCounter.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryReferenceAccessors.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorDistortionStatus.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorPosition.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorEnding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorThresholds.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorTween.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryContactClassification.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryGraze.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryDamage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SoundEffectEnqueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/AnimationVmEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryMotion.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryScriptScheduling.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryScriptSupport.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryAnimationPosition.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryAnimationScript.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/StageTimerOffset.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorStateConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryManagerLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"probes/secondary-actor-construction-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorDetach.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SecondaryActorDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"probes/secondary-actor-factory-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]

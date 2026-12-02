@@ -57,6 +57,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Session owner43c4 construction and chain registration](SESSION_OWNER_43C4_CREATION.md)
 - [Script viewer manager startup and loader facade](SCRIPT_VIEWER_STARTUP.md)
 - [Script viewer update and native services](SCRIPT_VIEWER_UPDATE.md)
+- [Reference reset and emitter animation cleanup](SESSION_REFERENCES_RESET.md)
 - [Script viewer drawing and registered callback](SCRIPT_VIEWER_DRAWING.md)
 - [Script viewer construction, registration and factory](SCRIPT_VIEWER_CREATION.md)
 - [Script viewer name-table and parent cleanup](SCRIPT_VIEWER_LIFETIME.md)

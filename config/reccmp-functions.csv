@@ -856,3 +856,5 @@ SuspendScriptViewerOwner,0x0040E810,function
 SuspendScriptViewerReferences,0x0040EA10,function
 SetNextRuntimeMode,0x0040F720,function
 StartRuntimeWorker,0x00464CB0,function
+ResetScriptViewerReferences,0x00436100,function
+ClearSessionReferenceEmitterAnimations,0x00435900,function
