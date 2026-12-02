@@ -60,6 +60,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Replay menu score insertion and name initialization](REPLAY_MENU_SCORE.md)
 - [Exact replay menu animation exit helper](REPLAY_MENU_EXIT.md)
 - [Replay menu modes12..19 and native comparison](REPLAY_PAUSE_MIDDLE.md)
+- [Replay menu modes20..26 and signed stage normalization](REPLAY_PAUSE_FINAL.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
 - [Runtime session exit, retention, transition overlay and sound stop](RUNTIME_SESSION_LIFETIME.md)
 - [Session child owners, replay slots and retention](SESSION_CHILD_LIFETIMES.md)

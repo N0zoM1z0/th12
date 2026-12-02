@@ -31,13 +31,23 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Modes20..26 at434900/3240](REPLAY_PAUSE_FINAL.md) now have complete source.
+Selected65-TU actual-provider contribution3192/all162 versus native3240/all162
+retains2900 differing/missing bytes across full extents, nonexact. All111
+eight-TU real-CRT state/callback/slot/name/exception/stage cases pass. Preserve
+mode21 failure->14/script6F/count3, resource script74/75 by completed gate,
+mode22 cancel-select0, mode25 fixed script74, and mode26's signed stage>=7
+asset/stage/next-stage writes followed by direct runtime10. All three state
+bands now have source; the next package should bind them into their dispatcher.
+
 [Modes12..19 at433BB0/3284](REPLAY_PAUSE_MIDDLE.md) now have complete source.
 The selected65-TU actual-provider context yields3248/all165 versus native3284/
 all165; strict size rejection and complete normalized2649 differing/missing
 bytes retain nonexact status. All104 eight-TU real-CRT state/callback/slot/name/
 exception examples pass. Preserve independent confirm/cancel in14, inline
 delete/clear in16, save flag0 and return16 in17, alternate-input editing in18,
-and27 publication plus fresh selection/completed dispatch in19. Resume434900.
+and27 publication plus fresh selection/completed dispatch in19. The final band
+now has source above.
 
 [Animation exit helper4339C0/101](REPLAY_MENU_EXIT.md) is complete cold exact,
 all4 fields, with actual event/lookup providers. All6 four-TU CRT examples pass.
@@ -119,7 +129,7 @@ binder boundary; do not change it to uniform /GL without new evidence.
 
 ## Suggested next package
 
-Advance the later state bands while retaining the integrated file-services evidence:
+Bind the full menu call graph while retaining the independent handler evidence:
 
 | Owner | Role / current state |
 | --- | --- |
@@ -130,15 +140,25 @@ Advance the later state bands while retaining the integrated file-services evide
 |433A30/380 | Score/name initialization; complete source380/all17/full2, nonexact |
 |4339C0/101 | Animation exit helper; complete cold exact, all4 fields |
 |433BB0/3284 | Modes12..19; complete source3248/all165/full2649, nonexact |
-|434900/3240 | Modes20..26; unsourced |
+|434900/3240 | Modes20..26; complete source3192/all162/full2900, nonexact |
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not
-resolve its codegen or script lookup73/75. The next concrete source owner is
-434900/3240, modes20..26. Both earlier handlers and their score/name/exit
-dependencies now have source; retain their independent acceptance status above.
+resolve its codegen or script lookup73/75. The next concrete package is the
+UpdateReplayMenu432040/171 dispatcher with all three actual state bands and
+their actual providers, followed by startup43AE80/1487. Its old accepted recipe
+still uses unresolved boundaries for the state bands. Cold-build only that
+selected new caller context; do not replay any historical header/provider cohort.
+Keep the old acceptance evidence unless the new primary-source comparison is
+complete zero-difference. All handlers and their score/name/exit dependencies
+now have source; retain their independent acceptance status above.
 [Mode12..19 source and native review](REPLAY_PAUSE_MIDDLE.md) retains both table
 bounds, per-mode ordering, selected comparison and runtime evidence.
+[Final-band contracts](REPLAY_PAUSE_FINAL.md) retain the distinct three-choice,
+cross-band failure and signed-stage behavior. A dispatcher integration must
+preserve captured receiver, timer advancement after handlers, and exception
+prefixes. Add focused multi-update examples across actual bands rather than
+substituting band fixtures for that integration claim.
 Preserve the codec storage finding for
 native product closure, separate from the still-open original nominal types/TUs.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open

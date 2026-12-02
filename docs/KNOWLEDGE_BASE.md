@@ -8,6 +8,17 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Modes20..26 at434900 now have complete source. Selected65-TU primary3192/all162
+versus native3240/all162 retains2900 differing/missing bytes, nonexact. All111
+eight-TU real-CRT protocol cases pass. Preserve completed-gated scripts74/75 in
+resource mode21, failure script6F/count3/**mode14**, mode22's slot choice1 and
+cancel choice0, mode25's fixed script74, and mode26's fresh selection dispatch.
+Choice2 uses signed stage>=7 for asset row7/stage7/next7 before direct runtime10;
+guarded choices0/1 retain SetNextRuntimeMode(4). Both signed extrema and flag2000
+routes are covered. All three bands now have source; next bind actual bands
+into their dispatcher rather than claiming closure from its old anchor context.
+[Final-band source/native contract and selected commands](REPLAY_PAUSE_FINAL.md).
+
 Modes12..19 at433BB0 now have complete source. The selected65-TU actual-provider
 primary contribution3248/all165 versus native3284/all165 retains2649 differing/
 missing bytes across both full extents, nonexact. All104 eight-TU real-CRT
@@ -47,7 +58,8 @@ decompression and replay lifetime, including repeat save,900-record rollover and
 to nodes+18010; PE/MAP plus runtime checks precede codec use. Production storage
 ownership remains open. [Integrated proof and scope](REPLAY_MENU_FILES.md).
 No support-function size observation grants exact credit or refreshes its ledger.
-The second band now has source above; advance434900/3240 rather than replaying this unchanged graph.
+All state bands now have source above; bind the actual dispatcher graph rather
+than replaying this unchanged first-band context.
 
 Replay slot save43BC10/1856 now has complete source. Final22-TU candidate1855/
 all93/native1856/all93/full1390 remains strict size rejection; no exact credit.
@@ -57,8 +69,8 @@ counters, all records then all samples per stage, first-stage0 sentinel behavior
 two float roundings of timing24/2C, inverse transform order, fresh handle/lock
 checks and both USER blocks even after file failure. Final saved bit/return0 do
 not imply successful writes. [Contracts and commands](REPLAY_MENU_SLOT_SAVE.md).
-The actual file services and second band now have source above; the final band
-and startup remain unsourced, and codegen/runtime/product gates remain separate.
+The actual file services and all state bands now have source above; startup
+remains unsourced, and codegen/runtime/product gates remain separate.
 
 Replay slot reader43C350 now has complete source. Final20-TU cold441/all18/full6
 differs only in allocation/header-reload register choices192/194/201/213/236/239;
@@ -89,7 +101,7 @@ across time64, fresh selected slot after save, captured index before load and
 fresh last-name workspace after timer reset. Actual slot deletion43B7C0/18/all2
 is independently complete cold exact. See [contracts and commands](REPLAY_PAUSE_STATES.md).
 Actual handler context leaves script lookup73/75 and selection push63/61 open;
-slot reader441/save1856 and the second band now have source above; the final band remains unsourced.
+slot reader441/save1856 and both later bands now have source above.
 
 Pause restoration432960/59/all7 is complete cold exact, with actual normal-COFF
 sound resume and queue/music providers. Clear current session flag10, resume
@@ -114,7 +126,8 @@ preparation99/101/full92, end-menu259/full20, timer83/full12 and sound134/135/
 full114 remain unchanged. This actual caller alone does not resolve those prior
 frontiers. The two unused method declarations leave the old lifetime layout
 unchanged; no historical cohort replay. First band4329A0 and second band433BB0
-now have source above;434900/3240 remains the next concrete source obligation.
+and final band434900 now have source above. Bind their actual caller graph next;
+startup43AE80/1487 remains a concrete source obligation.
 
 Render capture request4356D0/103/all0 is complete cold exact in its first and
 final selected three-TU images. Four28h packets begin the existing renderer;
