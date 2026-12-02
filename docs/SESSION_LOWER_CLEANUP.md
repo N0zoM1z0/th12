@@ -13,7 +13,7 @@ remain separate work.
 | VM owner43DC30 | 273 | 273 | 23 | Exact, including EH cleanup closure |
 | Three-chain cleanup44A120 | 267 | 267 | 30 | Exact |
 | File cleanup40FA30 | 193 | 193 | 22 | Exact |
-| VM/binding owner406930 | 482 | 482 | 45 | 29 full differences; strict field rejection |
+| VM/binding owner406930 | 482 | 482 | 45 | 27 full differences; strict field rejection |
 | Settings adjustment422D70 | 90 | 86 | 2 | ABI/context frontier |
 
 The four exact rows have complete target-bound cold primary PE/MAP/PDB owners.
@@ -184,3 +184,28 @@ scripts/repo-python scripts/compare-linked-function.py --unit adjust-session-set
 scripts/repo-python scripts/test-session-lower-cleanup.py
 scripts/repo-python scripts/test-runtime-session-lifetime.py
 ```
+
+
+## Isolated real settings/event caller graph
+
+The current406930 recipe has its own SessionVmOwner43c4 output family. It links
+existing actual host-event, flag-bit, factory, pool, publication, script and
+sprite sources alongside the lower ownership graph. Independent service inputs
+keep the complete event/settings/factory operations visible. No maintained body
+or public interface changes, and the four exact lower recipes retain their
+separate producer. This is a diagnostic source graph, never a runnable game.
+
+Cold482/native482/all45/full27 restores the native settings-call EAX receiver
+and EBX amount (the earlier generic graph had29 differences). Remaining offsets
+96/98 and104..139 concern ID argument loads/clears and the first manager load;
+manager field133 still differs from native130. Strict field comparison rejects.
+The actual settings support is still86/native90: its early-return saves and
+extra native entry ECX push remain open. Its source, bindings and native input
+roles are separate from complete codegen acceptance.
+
+A bounded native direct-call scan finds settings calls at40698A,4269EA,426AC2
+and42703F. The latter belongs to the complete189-byte item pickup426FF0; the
+middle two lie inside the unsourced5072-byte425C20 owner. Recover these real
+callers rather than adding unused diagnostic arguments to obtain the extra
+register save. The existing1968-byte reference emitter refresh4385B0 is another
+unsourced service used by those item callers.

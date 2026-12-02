@@ -6154,3 +6154,20 @@ creation, lower-cleanup and session real-CRT source drivers pass. The five lower
 owners, two release adapters and session teardown were replayed only for their
 actual affected sources; no historical header cohort was rebuilt. See
 [creation evidence and controls](ACTOR_POPUP_CREATION.md).
+
+
+## Real lower cleanup settings/event context, 2026-12-02
+
+The isolated406930 graph links the already recovered real host-event and VM
+factory/pool/publication/script/flag/sprite sources with independent dynamic
+service inputs. Its cold482/native482/all45/full27 restores the native EAX-
+settings/EBX-amount inputs, reducing the generic graph's29 differences. Native
+ID load/clear scheduling and manager field130 versus candidate133 remain open;
+strict full-field rejection and nonexact status are retained. The four exact
+lower recipes and their producer are unchanged, and no maintained source body
+or public ABI was edited. Settings support remains86/native90, with entry-save
+and early-return differences. Native settings direct callers include complete
+item pickup426FF0/189 and two edges inside425C20/5072, beyond406930 itself.
+These actual callers are the next context evidence; adding diagnostic parameter
+permutations or forced register saves would not recover their source.
+See [isolated context](SESSION_LOWER_CLEANUP.md#isolated-real-settingsevent-caller-graph).

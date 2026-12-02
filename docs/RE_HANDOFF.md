@@ -104,7 +104,9 @@ The real CRT free nonthrowing contract removes the extra EH-state store;
 actual Stage8+3 VM arrays preserve the required destructor address escape.
 The old PrefixView spelling now owns the complete80Ch allocation; temporary
 derived storage is removed. All three exact siblings remain zero-difference.
-Other owner406930 is482/native482/all45/full29, still strict field rejection.
+Other owner406930 now has an isolated real settings/event graph:482/native482/
+all45/full27, still strict field rejection. Its native EAX-settings/EBX-amount
+inputs are restored; ID/manager scheduling remains open.
 Both release adapters remain28/all3/full0; session teardown remains1140/1135/
 all116/full1078 with5 extra. Shared lower-source changes select its five owners,
 both releases, creation and destroy-runtime-session, rather than historical
@@ -114,7 +116,9 @@ Keeping the actual registration/runtime callers under/EHs, alongside the
 lower TU's true free contract and Stage array address escapes, restores that
 frame and closes the creator117/all7. The creator itself remains/EHsc; this
 does not prove the original TU partition. The next substantive owners are
-406930's real settings-call context and the4359A0/C59Ch reference constructor.
+the actual189-byte item pickup426FF0, its5072-byte425C20 caller, and the
+4359A0/C59Ch reference constructor. The first two supply the other native
+settings calls at42703F/4269EA/426AC2; no fake ECX-save declaration is needed.
 For the latter, AAC is a shifted actor-pointer lookup projection; actual
 78h timer-bearing records start atA58. Preserve that distinction when recovering
 members; see [reference construction observations](ACTOR_POPUP_DRAWING.md).
