@@ -862,3 +862,7 @@ UpdateRuntimeSession,0x004227C0,function
 ClearSessionOwnedNodes,0x00421BF0,function
 RuntimeSessionUpdateCallback,0x00422BD0,function
 UpdateRuntimeSessionScore,0x00420E70,function
+PrepareRuntimeSessionReplay,0x0043C590,function
+AllocateReplayInputChunk,0x0043CBB0,function
+AppendReplayInputRecord,0x0043C9B0,function
+AppendReplayInputSample,0x0043CA10,function

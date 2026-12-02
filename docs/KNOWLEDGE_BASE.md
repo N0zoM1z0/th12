@@ -1,5 +1,20 @@
 # TH12 knowledge base
 
+Replay preparation43C590/415, input allocation43CBB0/150 and two input append
+owners now have complete ordinary source. Final selected four-TU cold record
+append43C9B0/83/all0 and independently reviewed sample gap43CA10/37/all0 are
+complete exact. Preparation411/415/all25/full378 and allocation150/all2/full9
+remain rejected. Allocation differs only in stack-cleanup/cursor-store ordering;
+the ordinary field-pointer initialization narrows it without forcing registers.
+Playback header is cursor+10, not link.value+18; runtime gate is Main+564,
+not55C. Preserve captured owner/header before clearing, fresh global stage reads
+across allocation, low16 snapshot fields and reference wordC598. All source
+protocols and commands are in [replay preparation](REPLAY_SESSION_PREPARATION.md).
+Actual same-image clear93/all1 and cursor51/37 agree; quantized setter110/all2
+retains52 differences. Next actual recorder43B7E0/368 calls the sourced record
+append/allocation; other larger allocation callers43AE80/1487 and43BC10/1856
+remain unsourced. Outlined initializer43CB70/63 is an unaccepted entry hypothesis.
+
 Runtime score420E70/276 now has complete ordinary source: signed displayed-score
 pursuit with retained step, high-score0/84-to88 publication and native flag4/test,
 then one normal/Extra threshold grant and a fresh post-grant index increment.
@@ -23,8 +38,8 @@ Update989/all101/full528 remains rejected despite natural native frame/EDI conte
 All22 real-CRT update and empty/mutable node-list cases pass. Actual reset and
 reference suspension retain their missing ECX preservation in this real caller
 context. See [contracts, observations and commands](RUNTIME_SESSION_UPDATE.md).
-Next source dependencies are score/extend420E70/276, replay preparation43C590/415,
-host suspension41D560/1108 and emitter refresh4385B0/1968.
+Score/extend420E70/276 and replay preparation43C590/415 now have source above;
+host suspension41D560/1108 and emitter refresh4385B0/1968 remain unsourced.
 
 Viewer Update40EE80/1228 now has complete ordinary source. Selection-pointer
 snapshots and a typed16-byte tail reduce its full differences493 to36; all78

@@ -7,6 +7,11 @@ template<class T> struct ReplayLinkView
 {
     T *value;
     ReplayLinkView *next, *previous;
+    void Insert(ReplayLinkView *node)
+    {
+        if(next){node->next=next;next->previous=node;}
+        next=node;node->previous=this;
+    }
 };
 template<class T> struct ReplayOwnedLinkView : ReplayLinkView<T>
 {
@@ -18,12 +23,30 @@ template<class T> struct ReplayOwnedLinkView : ReplayLinkView<T>
     }
 };
 
-// Native allocation is 0x18B0; only its final intrusive link is needed here.
+// Complete18B0h input block. Allocation43CBB0 clears it and establishes its
+// two internal pointers plus the final intrusive link. Append43C9B0 establishes
+//900 six-byte records; individual input-word meanings remain provisional.
+struct ReplayInputRecordView
+{
+    unsigned short input,word2,word4;
+};
 struct ReplayInputChunkView
 {
-    unsigned char unknown000[0x18a4];
+    ReplayInputRecordView records[900];
+    ReplayInputRecordView *recordEnd;
+    unsigned char storage151c[0x18a0-0x151c];
+    unsigned char *cursor18a0;
     ReplayOwnedLinkView<ReplayInputChunkView> link;
+    ReplayInputChunkView()
+    {
+        memset(this,0,sizeof(*this));
+        ReplayInputRecordView **cursor=&recordEnd;
+        *cursor=records;cursor18a0=storage151c;
+        link.value=this;link.next=0;link.previous=0;
+    }
     ~ReplayInputChunkView() {}
+    int Append(unsigned short input,unsigned short word2,unsigned short word4);
+    int AppendSample(unsigned char sample);
 };
 
 struct ReplayFrameCursorView
@@ -53,8 +76,14 @@ struct ReplaySessionView
     ReplaySessionView() { memset(this, 0, sizeof(*this)); }
     ~ReplaySessionView();
     void ClearInputChannel(int index);
+    ReplayLinkView<ReplayInputChunkView> *AllocateInputChunk(int index);
 };
 typedef char ReplaySessionLayout[(sizeof(ReplayInputChunkView) == 0x18b0 &&
+    sizeof(ReplayInputRecordView)==6 &&
+    offsetof(ReplayInputChunkView,records)==0 &&
+    offsetof(ReplayInputChunkView,recordEnd)==0x1518 &&
+    offsetof(ReplayInputChunkView,storage151c)==0x151c &&
+    offsetof(ReplayInputChunkView,cursor18a0)==0x18a0 &&
     offsetof(ReplayInputChunkView, link) == 0x18a4 &&
     sizeof(ReplayFrameCursorView) == 0x24 &&
     offsetof(ReplayFrameCursorView, link) == 0x18 &&

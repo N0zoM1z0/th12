@@ -28,6 +28,28 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Replay preparation43C590/415, input allocation43CBB0/150 and both append owners
+now have complete ordinary source. The selected four-TU cold producer proves
+record43C9B0/83/all0 and independently boundary/origin-reviewed sample43CA10/37/
+all0 exact. Preparation411/native415/all25/full378 and allocation150/all2/full9
+remain strict rejections. Allocation now preserves native EBX owner/EDI stage/
+RET; only stack cleanup versus cursor-store ordering at45..53 differs. The
+ordinary record-end field-pointer spelling is retained; /EHs primary control
+does not change results and is discarded. No fabricated ABI/frame fix follows.
+See [preparation contracts, source protocols and commands](REPLAY_SESSION_PREPARATION.md).
+Select only prepare-runtime-session-replay, allocate-replay-input-chunk,
+append-replay-input-record and append-replay-input-sample for their shared
+producer. Do not replay historical shared-header cohorts. Same-image actual
+channel93/all1 and cursor51/37 still agree; quantized setter110/all2 retains52
+differences. Playback reads cursor+10, runtime gate is Main+564, and snapshot
+ownership/global reloads remain distinct. Next bounded source owner is actual
+recorder43B7E0/368, using record append and block allocation; larger allocator
+callers43AE80/1487 and43BC10/1856 remain unsourced. Host suspension41D560/1108
+and emitter refresh4385B0/1968 are still independent source dependencies.
+All14 recording/playback/global-reload/exception and append real-CRT cases pass;
+the existing small four-TU replay lifetime driver also passes with the shared
+chunk-layout change. Historical replay cohorts are not rebuilt.
+
 Runtime score/extend420E70/276 now has complete ordinary source and two scoped
 cold contexts: independent17-TU and actual-caller33-TU. Both give268/native276/
 all19/full258, eight missing bytes and strict size rejection; their normalized
@@ -50,8 +72,8 @@ sound134/135/all9/full114 and host lives210/all0 zero. Actual VM execution conte
 can instead restore dispatcher884/960/all42/eleven factory sites; provider/TU
 ownership remains open. Both indexed bases begin1000000000, but complete data
 bounds/valid index domains are unaccepted. No score exact credit is granted.
-Next independent source closure is replay preparation43C590/415, followed by
-host suspension41D560/1108 and emitter refresh4385B0/1968.
+Replay preparation43C590/415 now has source above; host suspension41D560/1108
+and emitter refresh4385B0/1968 remain independent source closures.
 
 Runtime session Update4227C0/989 now has complete ordinary source, plus exact
 node clearing421BF0/68/all2 and registered callback422BD0/10/all1. The callback
@@ -72,8 +94,8 @@ full264, emitter cleanup78/all2/full2 and reference suspension29/31/all2/full29
 remain unchanged. Actual owner suspension30, mode30, worker Stop101/all3,
 event102/all2, release66/all2, host lives210 and timer Set59/all1 fully agree;
 Advance83/all4 retains12 differences. Score/extend420E70/276 is now supplied above;
-next source closure can follow replay preparation43C590/415, then host suspension41D560/1108 and
-emitter refresh4385B0/1968. Native frame differences remain open; do not insert
+replay preparation43C590/415 now also has source. Host suspension41D560/1108 and
+emitter refresh4385B0/1968 remain open. Native frame differences remain open; do not insert
 an inert stack word or force private registers.
 
 ScriptViewer update40EE80/1228 now has complete ordinary source and full native

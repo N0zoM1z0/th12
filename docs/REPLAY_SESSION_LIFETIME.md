@@ -43,9 +43,13 @@ does not reconstruct or claim exactness for either complete factory.
 | A8 | Eight 0x24-byte cursor objects |
 | 1D4 | Auxiliary chain element |
 
-Allocation/append owner 43CBB0 independently establishes 0x18B0 input chunks
-whose final 12-byte link begins at 18A4. Only that link is modeled; record
-contents and the earlier internal self-pointers remain opaque. Cursor words
+Allocation owner43CBB0 now has complete source with the recovered18B0 input
+layout:900 six-byte records, recordEnd1518, byte storage151C and cursor18A0,
+then the final12-byte link18A4. Record83 and byte-sample37 appends are exact;
+allocation retains nine scheduling differences. See
+[preparation and input ownership](REPLAY_SESSION_PREPARATION.md). The small
+real-CRT lifetime driver is rerun for this shared-header change, rather than
+rebuilding historical source cohorts. Cursor words
 at 0/4 and 8/C are initialized by clearing the object then copying current
 frame/offset to saved frame/offset. Its intrusive link at 18 receives self as
 value and null next/previous. These field names are behavioral hypotheses.

@@ -99,6 +99,9 @@ The score/extend owner now has [complete source and its own contexts](RUNTIME_SE
 including a separate33-TU graph that links this actual Update/callback. The
 canonical17-TU update recipe and its historical accepted node/callback units
 are unchanged; adding that new score context does not replay the old cohort.
+Replay preparation also now has [complete source and a separate four-TU
+context](REPLAY_SESSION_PREPARATION.md). It remains a fixed boundary in this
+canonical17-TU image; no existing result claims integration of that later source.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-runtime-session \

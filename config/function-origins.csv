@@ -617,6 +617,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043C590,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043C730,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043C9B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043CA10,unknown,ReplaySessionPreparation,indeterminate,unknown,th12-replay-preparation-origin-2026-12-02
 0x0043CBB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043CCD0,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26
 0x0043CD40,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26

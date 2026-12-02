@@ -861,3 +861,7 @@ UpdateRuntimeSession
 ClearSessionOwnedNodes
 RuntimeSessionUpdateCallback
 UpdateRuntimeSessionScore
+PrepareRuntimeSessionReplay
+AllocateReplayInputChunk
+AppendReplayInputRecord
+AppendReplayInputSample
