@@ -1,8 +1,7 @@
 # Documentation index
 
 Read [agent rules](../AGENTS.md) and [the compact handoff](RE_HANDOFF.md) first.
-Reconstruction was stopped for the 2026-12-02 transfer; suggested next work is
-for the next operator to authorize. [Checkpoint history](RE_CHECKPOINTS.md)
+Reconstruction resumed after the 2026-12-02 transfer. [Checkpoint history](RE_CHECKPOINTS.md)
 provides context rather than an active task queue.
 [Progress](PROGRESS.md) is generated from the ledgers. Topic documents retain
 batch evidence and failed hypotheses; their historical codegen results must
@@ -52,6 +51,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Replay end menu and dedicated secondary animation creation](REPLAY_END_MENU.md)
 - [Exact render-capture requests and replay menu preparation](REPLAY_MENU_CAPTURE.md)
 - [Exact replay menu dispatch, callback and pause entry](REPLAY_PAUSE_MENU.md)
+- [Replay menu restoration and animation script lookup](REPLAY_MENU_DEPENDENCIES.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
 - [Runtime session exit, retention, transition overlay and sound stop](RUNTIME_SESSION_LIFETIME.md)
 - [Session child owners, replay slots and retention](SESSION_CHILD_LIFETIMES.md)

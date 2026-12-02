@@ -877,3 +877,5 @@ PrepareReplayMenuAnimation,0x00435750,function
 OpenReplayPauseMenu,0x00432720,function
 UpdateReplayMenu,0x00432040,function
 SessionReplayOwnerUpdateCallback,0x00432700,function
+RestorePausedSession,0x00432960,function
+FindSecondaryAnimationByScript,0x00462060,function

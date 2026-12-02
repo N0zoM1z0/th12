@@ -876,3 +876,5 @@ PrepareReplayMenuAnimation
 OpenReplayPauseMenu
 UpdateReplayMenu
 SessionReplayOwnerUpdateCallback
+RestorePausedSession
+FindSecondaryAnimationByScript

@@ -24923,3 +24923,44 @@ size = 10
 linkages = [
   { offset = 4, type = "REL32", symbol = "?UpdateReplayMenu@SessionReplayOwnerView@@QAEHXZ", target = 0x432040, addend = 0 },
 ]
+
+[units.restore-paused-session]
+artifact_kind = "linked-pe"
+source = "src/ReplayPauseRestore.cpp"
+inputs = ["src/ReplayEndMenu.hpp"]
+support_sources = ["src/SessionStateLeaves2.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "probes/replay-pause-restore-context.cpp"]
+normal_support_sources = ["src/SessionStateLeaves2.cpp"]
+output_dir = "build/match-linked/ReplayPauseRestore"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayPauseRestoreProbe@24"
+functions = ["RestorePausedSession"]
+symbol = "?RestorePausedSession@SessionReplayOwnerView@@QAEXXZ"
+target_address = 0x432960
+size = 59
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8, addend = 0 },
+  { offset = 11, type = "REL32", symbol = "?ResumeSessionSoundEffects@@YAXXZ", target = 0x00435670, addend = 0 },
+  { offset = 20, type = "DIR32", symbol = "?g_ReplayMenuResumeCommand@@3QBDB", target = 0x004A104C, addend = 0 },
+  { offset = 25, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 30, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
+  { offset = 42, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 53, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+]
+
+[units.find-secondary-animation-by-script]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationVmScriptLookup.cpp"
+inputs = ["src/AnimationVmScriptLookup.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "probes/animation-vm-script-lookup-context.cpp"]
+output_dir = "build/match-linked/AnimationVmScriptLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmScriptLookupProbe@16"
+functions = ["FindSecondaryAnimationByScript"]
+symbol = "?FindSecondaryAnimationByScript@@YG?AUAnimationVmId@@PAIH@Z"
+target_address = 0x462060
+size = 75
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+]

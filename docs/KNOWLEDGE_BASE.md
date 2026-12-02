@@ -1,12 +1,23 @@
 # TH12 knowledge base
 
-This file retains findings from successive producer contexts. The operator stopped
-reconstruction for transfer; [the handoff](RE_HANDOFF.md) is the concise resume
+This file retains findings from successive producer contexts. Reconstruction has
+resumed; [the handoff](RE_HANDOFF.md) is the concise resume
 entry, and ledgers/recipes plus [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older checkpoint sections describe that checkpoint,
 not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
+
+Pause restoration432960/59/all7 is complete cold exact, with actual normal-COFF
+sound resume and queue/music providers. Clear current session flag10, resume
+effects, enqueue opcode7/value0/`UnPause`, then restore captured receiver2D8/200
+to time scale/loading. Script lookup462060 now has source: root-inclusive draw
+node10 traversal, signed script3EA/-1 wildcard, valid-ID exhaustion returns0.
+Missing root clears the input ID then dereferences null+10; do not invent a guard.
+Final73/native75/all2/full8 differs only in success return scheduling67..74;
+ordinary wrapper-copy control is excluded. All18 four-TU CRT examples pass.
+The complete4329A0 switch accepts1..10, with11 default; its body remains unsourced.
+See [dependency contracts and commands](REPLAY_MENU_DEPENDENCIES.md).
 
 Replay dispatcher432040/171/all17 and registered callback432700/10/all1 are
 complete cold exact. Dispatcher includes128 code bytes,16 destination bytes and

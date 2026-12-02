@@ -1,14 +1,13 @@
 # TH12 reconstruction handoff — 2026-12-02
 
-The operator stopped reconstruction for agent transfer and requested documentation
-and storage cleanup. No reconstruction goal or compiler/analyzer/test job is left
-running. Next work below is a recommendation for the next operator to authorize,
-not an instruction to resume automatically.
+Reconstruction resumed under the operator's instruction to keep advancing exact
+source recovery and save progress with commits and pushes. Work remains scoped
+to this repository's canonical Japanese TH12 1.00b target. Compiler/analyzer work
+is serialized at nice10 on one CPU; only affected units are cold-built.
 
 Read [AGENTS.md](../AGENTS.md), this file, then the selected topic and ledger rows.
-The last reconstruction checkpoint is `bd75099`. This agent used the assigned
-`gpt-6.1-sol:` commit prefix without a trailer. Follow the next operator's prefix
-and publication instructions; this handoff does not authorize future pushes.
+The assigned commit prefix is `gpt-6.1-sol:` without a trailer. The operator
+explicitly requested pushes for this resumed run.
 
 ## Authority and scope
 
@@ -31,6 +30,12 @@ Only a fresh, target-bound complete zero-difference comparison can add exact cre
 Deleting build caches does not invalidate a historical accepted-source ledger entry.
 
 ## Latest verified work
+
+[Replay state-handler dependencies](REPLAY_MENU_DEPENDENCIES.md) now supply
+RestorePausedSession432960/59/all7 complete cold exact and script lookup462060/
+73/native75/all2/full8 nonexact. All18 four-TU real-CRT restore/lookup cases pass.
+The entire first handler has been inspected: its switch accepts1..10; mode11
+reaches default. Its complete3428-byte source remains the next obligation.
 
 [Replay pause/dispatch contracts](REPLAY_PAUSE_MENU.md) describe the final19-TU
 producer and all52 passing six-TU real-CRT examples. No historical lifetime/header
@@ -61,7 +66,7 @@ Follow the required state-handler edge from the exact dispatcher:
 
 | Owner | Role / current state |
 | --- | --- |
-|4329A0/3428 | Modes1..11; unsourced, first large state-handler candidate |
+|4329A0/3428 | Modes1..10,11 default; inspected, unsourced first state-handler candidate |
 |433BB0/3284 | Modes12..19; unsourced |
 |434900/3240 | Modes20..26; unsourced |
 
@@ -92,6 +97,16 @@ scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-toolchain.py --check
 scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
+```
+
+For the new dependency sources, select their two units only:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit restore-paused-session \
+  --unit find-secondary-animation-by-script
+scripts/repo-python scripts/compare-linked-function.py --unit restore-paused-session
+scripts/repo-python scripts/compare-linked-function.py --unit find-secondary-animation-by-script
+scripts/repo-python scripts/test-replay-menu-dependencies.py
 ```
 
 After edits to the latest shared source/probe, select only its three units:
