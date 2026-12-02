@@ -6850,3 +6850,43 @@ native's memory `cmp [index+590h],1869Fh; lea; jge; inc [mem]` counter pattern.
 The failure/reuse ordering resisted source-order, `goto success` and `if/else`
 spellings of the same CFG; no manufactured cold block or fake branch was added to
 force it. See [outer startup review](RUNTIME_SESSION_START_REVIEW.md).
+
+## Small-owner register frontiers, 2026-12-02
+
+Four bounded near-misses were re-examined while looking for the next exact
+normal-COFF win. Each is recorded so the same spellings are not retried:
+
+* `LeaveRuntimeCriticalSection`431800/37 is byte-identical except one SIB byte:
+  native encodes `dec byte [esi+edi+930h]` (index register as base) where the
+  candidate encodes `[edi+esi+930h]`. The two forms are semantically identical.
+  Rewriting the subscript as `index[array]`, as `*(index+ptr+930h)`,
+  `ptr[930h+index]` and as a compound assignment all canonicalize to the same
+  address node and keep the candidate order. The frame-less EDI/ESI convention
+  itself already matches, so this is an encoder/valuator ordering frontier, not a
+  missing source construct.
+* `RebindSecondaryAnimation`461F40/36 differs in two bytes: both sides load
+  `*id` for the by-value `AnimationVmId` argument and push it, but native loads
+  into ECX before the push while the candidate overwrites the incoming EAX
+  pointer. Introducing a named `AnimationVmId` local changes nothing. The callee
+  `FindAnimationVmById`461920 already reads the id from the stack and the
+  renderer from EDX in both builds, so only the scratch choice differs.
+* `SecondaryIntDestination`469080/48 differs in two `add` positions: native
+  computes `(frame+reference)+data`, the shared inline
+  `SecondaryStack::RelativeAddress` yields `(data+frame)+reference`. Writing the
+  additions directly in one call site changes the primary function's LTCG
+  register assignment (self moves from EAX to ECX) and makes the extent worse, so
+  the shared helper was left untouched. The helper is used by 37 units including
+  exact43D4/44F4 owners, so it must not be edited for a layout experiment.
+* `TranslateSecondaryDamagePosition`422C10/35 is semantically inverted rather
+  than merely encoded differently: the one native caller43A1C8 passes the
+  destination in EAX and the source vector in ECX, while the selected probe graph
+  assigns the destination to ECX. Swapping the declared parameter order would
+  flip the roles but changes the mangled name and every call site (including the
+  compute-secondary-damage graph); it was not applied because the native evidence
+  shows the *call* convention, not the original parameter order.
+
+Most remaining uninventoried owners take arguments in EAX/EBX/EDI/ESI through
+LTCG own-register conventions, so a normal-COFF unit cannot reproduce them at all:
+a taint scan over every unreviewed owner smaller than160 bytes finds no
+stack-argument or no-input owner except four one-byte library stubs. Those owners
+need real linked providers, not new COFF recipes.
