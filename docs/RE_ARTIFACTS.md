@@ -50,19 +50,29 @@ archives. Do not rebuild the whole historical cohort merely to refill caches.
 
 ## 2026-12-02 transfer
 
-The current transfer retains source/recipe checkpoints for the exact immediate
-ASCII formatter and its five selected native contexts. Their complete generated
-families, the real-CRT source-test family and private ASCII analysis reports are
-disposable after terminal verification. The current states and next source owner
-are at the top of [the handoff](RE_HANDOFF.md); older subsystem checkpoints moved
-to [a reference document](RE_CHECKPOINTS.md). Historical raw paths are not a
-request to rebuild old cohorts.
+The latest reconstruction checkpoint is replay pause entry299, exact dispatcher171
+(including all43 table/map bytes) and exact registered callback10. Source, recipes,
+ledgers and52 passing source-protocol examples are retained in Git; their complete
+generated families/receipts and private support audits are removed after terminal
+verification. The current state and suggested next package are in
+[the handoff](RE_HANDOFF.md); detailed historical subsystem checkpoints are in
+[the reference archive](RE_CHECKPOINTS.md). The earlier ASCII transfer is history,
+not the current work queue. Historical raw paths never request a cohort rebuild.
 
 The obsolete ascii-text-overlay-context.cpp root was unreferenced by recipes,
 product/test drivers and documentation commands and was removed. Current text
 recipes use ascii-text-request-context.cpp. Git object packing is local storage
 maintenance; it must preserve refs/reflogs and does not authorize history
 rewriting, pruning private inputs or changing either Wine prefix.
+
+The final transfer cleanup removed all complete build/test families, legacy
+read-only analyzer reports, temporary support audits, operational log files and
+Python bytecode caches. Local object repacking reduced allocated `.git` storage
+from about36.2MiB to13.4MiB and preserved every existing object, ref and reflog;
+there was no history rewrite or expiry. About25.7MiB was released across the
+measured disposable/cache/object directories. No raw deletion audit or backup
+archive is retained. Both Wine prefixes and private game data account for most
+remaining storage and were left intact, along with project/configuration/helpers.
 
 ## Recreate only what is needed
 

@@ -1,5 +1,13 @@
 # TH12 knowledge base
 
+This file retains findings from successive producer contexts. The operator stopped
+reconstruction for transfer; [the handoff](RE_HANDOFF.md) is the concise resume
+entry, and ledgers/recipes plus [generated progress](PROGRESS.md) are authoritative.
+"Next" and "current" in older checkpoint sections describe that checkpoint,
+not an instruction to resume obsolete work. Raw reports/caches may be absent.
+
+## Latest replay and runtime-session checkpoints
+
 Replay dispatcher432040/171/all17 and registered callback432700/10/all1 are
 complete cold exact. Dispatcher includes128 code bytes,16 destination bytes and
 all27 byte-map entries, with fixed local targets. Actual modes are0,1..11,
@@ -3560,10 +3568,13 @@ compiler results remain tied to their named producer contexts.
 
 Setup now recommends `ghidra.py initialize` for a missing private project;
 `import`/inventory export are unreviewed bootstrap operations, not resume steps.
-Cleanup retains every configured family/receipt, all private inputs, both Wine
-prefixes, the analyzer database and Java configuration. Superseded support
-objects, unconfigured scratch/test outputs and rebuildable caches were removed.
-Current audit and storage evidence live under `.analysis/handoff-cleanup/`.
+That earlier conservative cleanup retained configured families/receipts while
+removing superseded support objects and scratch outputs. The operator later
+superseded that retention rule: all rebuildable families and receipts are now
+disposable after verification. The former `.analysis/handoff-cleanup/` audit was
+removed; no current report or backup archive is promised at that path. Private
+inputs, both Wine prefixes, the analyzer database and operational configuration
+remain protected under [the current artifact policy](RE_ARTIFACTS.md).
 
 ## Operator-requested removal of historical evidence
 
@@ -3571,7 +3582,8 @@ The earlier conservative cleanup retained every configured comparison family
 and compact raw reports. The operator subsequently clarified that historical
 evidence was unnecessary. All generated `build/` comparison caches, including
 receipts, and historical `.analysis/` reports/experiments were then removed.
-Only operational state under `.analysis/factory-runtime/` remains. The earlier
+Operational state under `.analysis/factory-runtime/` and the small ignored
+`.analysis/helpers/` conveniences remain. The earlier
 `.analysis/handoff-cleanup/` audit and storage files were discarded as well;
 there is no secondary archive. The prior acceptance events remain recorded in
 source/recipes and ledgers, while fresh validation requires rebuilding a

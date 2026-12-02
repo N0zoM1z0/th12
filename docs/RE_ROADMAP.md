@@ -1,12 +1,13 @@
 # TH12 reconstruction roadmap
 
 Reconstruct complete dependency groups in a stable order so each batch supplies
-the code, interfaces and ownership evidence needed by the next. The active
-package is R04 C: actor construction, state/motion/position and lifetime with
-genuine incoming contexts. R04 A resource/program/reference/stack and R04 B
-installed-program interpreter/frame/thread/scheduler dependency gates pass
-after R03 C2.
-Keep remaining native codegen frontiers separate from these scoped source gates.
+the code, interfaces and ownership evidence needed by the next. The operator
+stopped work for the 2026-12-02 transfer; no batch is currently running. The latest
+completed work is replay menu dispatch/pause, spanning R07/R08 dependencies; see
+[the handoff](RE_HANDOFF.md) before selecting a new package. R04 C actor
+construction/state/lifetime remains an open roadmap package, not the current
+execution queue. The earlier R04 A/B scoped dependency gates passed after R03 C2;
+that does not close their native codegen, complete product or runtime gates.
 
 This is the execution order for future reconstruction. Current totals and
 acceptance states come from [progress](PROGRESS.md) and the existing ledgers;
@@ -47,7 +48,7 @@ replayable selected recipe, complete comparison findings, updated knowledge and
 handoff, and a local commit with the operator-assigned prefix. Regenerate progress only when its
 ledgers change. Preserve findings in Git and discard rebuildable private outputs
 under [the artifact policy](RE_ARTIFACTS.md). Do not replay unrelated historical
-cohorts or push commits without a new operator request.
+cohorts. Publication follows the operator's explicit authorization, not this roadmap.
 
 ## Dependency order
 

@@ -1,6 +1,9 @@
 # Documentation index
 
-Read [agent rules](../AGENTS.md) and [the handoff](RE_HANDOFF.md) first.
+Read [agent rules](../AGENTS.md) and [the compact handoff](RE_HANDOFF.md) first.
+Reconstruction was stopped for the 2026-12-02 transfer; suggested next work is
+for the next operator to authorize. [Checkpoint history](RE_CHECKPOINTS.md)
+provides context rather than an active task queue.
 [Progress](PROGRESS.md) is generated from the ledgers. Topic documents retain
 batch evidence and failed hypotheses; their historical codegen results must
 be read with the named producer context. The handoff identifies the latest
