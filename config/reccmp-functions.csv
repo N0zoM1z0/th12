@@ -832,3 +832,6 @@ CreateActorInstructionPopups,0x0043DD50,function
 ApplySecondaryItemPowerPickup,0x00426FF0,function
 ConstructSessionReferences,0x004359A0,function
 LoadSecondaryShotConfiguration,0x00437680,function
+DrawSessionReferences,0x00437600,function
+SessionReferencesUpdateCallback,0x00437660,function
+SessionReferencesDrawCallback,0x00437670,function

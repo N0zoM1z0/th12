@@ -8,6 +8,21 @@ owner+A2C precedes null failure; the actual resource provider naturally yields
 ESI owner/EAX filename. TH10's related loader is only a source pattern, not a
 TH12 profile/layout authority. See [contracts and tests](SECONDARY_SHOT_CONFIGURATION.md).
 
+Reference draw437600 uses primary VM14's offset430/434/438, returns1 even when
+state2 skips the call, ignores45C900's status, and captures renderer4CE8CC before
+the coordinate stores. X uses two double additions32/192 before float rounding;
+Y adds double16 and Z copies the owner position. Registered update facade437660/7
+is complete exact with actual stack/RET4 service436BA0; both callback inventory
+gaps have independent boundary/origin review. See
+[drawing contracts](SESSION_REFERENCES_DRAWING.md). Native initializer435AE0
+uses128 quantization, Z half extent5, cache consumption and existing power-limit
+cells; [owner observations](SESSION_REFERENCES_INITIALIZATION.md) retain the next
+source obligations without granting initializer/factory exact credit.
+Actual drawing providers restore the EAX VM/stack renderer edge, but drawing
+stays84/native84/all5/full50 and its facade5/native10/all1/full10. Early source
+capture is byte-identical; no volatile/ABI forcing is justified. Current CRT
+examples pass, and one observed late-read source control fails with exit42.
+
 Read [the handoff](RE_HANDOFF.md) for current state and the
 [documentation index](README.md) for subsystem owners. Entries below retain
 batch findings and failed hypotheses; source/recipe contexts can differ.

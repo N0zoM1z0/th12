@@ -23085,3 +23085,57 @@ linkages = [
   { offset = 112, type = "DIR32", symbol = "?g_SecondaryShotOtherCallbacks@@3PAPAXA", target = 0x004CE8AC },
   { offset = 125, type = "DIR32", symbol = "?g_SecondaryShotHitCallbacks@@3PAP6IHPAUSecondaryActorReferencesView@@PAUSecondaryShotView@@PBUCameraVector@@@ZA", target = 0x004AEE10 },
 ]
+
+[units.draw-session-references]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionReferencesDrawing.cpp"
+inputs = ["src/SessionReferencesDrawing.hpp"]
+support_sources = ["src/SessionReferencesUpdateCallback.cpp", "src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp", "probes/session-references-drawing-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionReferencesDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionReferencesDrawingProbe@12"
+functions = ["DrawSessionReferences"]
+symbol = "?DrawSessionReferences@@YAHPAUSessionReferencesLifetimePrefixView@@@Z"
+target_address = 0x00437600
+size = 84
+linkages = [
+  { offset = 17, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 23, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 33, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 51, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 74, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+]
+
+[units.session-references-update-callback]
+artifact_kind = "coff"
+source = "src/SessionReferencesUpdateCallback.cpp"
+inputs = ["src/SessionReferencesDrawing.hpp"]
+object = "build/match/SessionReferencesUpdateCallback.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SessionReferencesUpdateCallback"]
+symbol = "?SessionReferencesUpdateCallback@@YIHPAX@Z"
+target_address = 0x00437660
+size = 7
+relocations = [
+  { offset = 2, type = "REL32", symbol = "?UpdateSessionReferences@@YGHPAUSessionReferencesLifetimePrefixView@@@Z", target = 0x00436BA0 },
+]
+
+[units.session-references-draw-callback]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionReferencesDrawing.cpp"
+inputs = ["src/SessionReferencesDrawing.hpp"]
+support_sources = ["src/SessionReferencesUpdateCallback.cpp", "src/SceneAnimationVmDrawing.cpp", "src/RuntimeFogEnable.cpp", "src/RuntimeFog.cpp", "src/AnimationDrawState.cpp", "src/AnimationVmDraw.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationDrawingMath.cpp", "src/RenderBatch.cpp", "src/SceneAnimationLayerDrawing.cpp", "src/StageSceneLayer.cpp", "probes/scene-vm-drawing-context.cpp", "src/SceneAnimationWorldState.cpp", "src/SceneAnimationWorldDraw.cpp", "src/SceneAnimationDrawWrappers.cpp", "probes/world-vm-drawing-context.cpp", "src/AnimationBillboardQuad.cpp", "src/ProjectedAnimationTransform.cpp", "src/SecondaryScriptMath.cpp", "probes/projected-vm-drawing-context.cpp", "src/ScenePrimitiveRectangles.cpp", "src/ScenePrimitiveCircles.cpp", "src/ScenePrimitivePolyline.cpp", "src/ScenePrimitivePolar.cpp", "src/AngleMath.cpp", "src/AnimationFoggedBillboard.cpp", "src/AnimationFoggedProjected.cpp", "probes/session-references-drawing-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionReferencesDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionReferencesDrawingProbe@12"
+functions = ["SessionReferencesDrawCallback"]
+symbol = "?SessionReferencesDrawCallback@@YIHPAX@Z"
+target_address = 0x00437670
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawSessionReferences@@YAHPAUSessionReferencesLifetimePrefixView@@@Z", target = 0x00437600 },
+]

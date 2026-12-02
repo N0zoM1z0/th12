@@ -39,6 +39,29 @@ load-secondary-shot-configuration after loader/header/root changes. The next
 owner remains initializer435AE0 and factory436410; their actual configuration
 dependency now has source and complete exact codegen.
 
+Reference drawing437600/84 and registered callbacks437660/7,437670/10 now have
+complete source. Update facade7/all1 is complete exact normal COFF; its actual
+stack/RET4 service436BA0/2652 remains unsourced. Both callback inventory gaps
+have full canonical boundary/reference and indeterminate-origin review. The
+drawing graph supplies the actual VM drawing providers and preserves the
+renderer snapshot before VM offset writes. Drawing and its callback share one
+primary source/image, so select both for one cold producer; update-only changes
+select session-references-update-callback. See
+[drawing contracts](SESSION_REFERENCES_DRAWING.md) and the retained
+[initializer/factory observations](SESSION_REFERENCES_INITIALIZATION.md).
+Current drawing84/native84/all5/full50 is strict field rejection; callback5/
+native10/all1/full10 is strict size rejection. Source-level early renderer
+capture is byte-identical under VC9; no volatile/register forcing was added.
+The full actual drawing providers restore the correct EAX VM/stack renderer
+service edge, but the owner remains ECX rather than native EAX. Source the
+actual initializer/chain graph next; do not repeat the small provider controls
+or capture hoist alone.
+The current three-source CRT drawing/callback driver passes, including the
+explicit renderer-read observation; one old late-read source control fails
+with expected exit42. These bounded source protocols do not close the remaining
+codegen or original-game runtime gates. Generated families are removed after
+terminal verification; cold-build only the next selected owner.
+
 The immediate ASCII formatter now has complete exact source. Its real caller
 graph restores the request renderer's native0Ch local frame and reduces its
 full diagnostic differences; the request remains nonexact. This is the current

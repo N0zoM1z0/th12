@@ -557,6 +557,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004364F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00436BA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00437600,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00437660,unknown,SessionReferencesUpdateCallback,indeterminate,unknown,th12-reference-drawing-origin-2026-12-02
+0x00437670,unknown,SessionReferencesDrawCallback,indeterminate,unknown,th12-reference-drawing-origin-2026-12-02
 0x00437680,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00437730,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004377A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
