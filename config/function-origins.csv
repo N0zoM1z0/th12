@@ -187,6 +187,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040F940,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040FA30,unknown,SessionLowerCleanup,indeterminate,unknown,th12-session-lower-cleanup-origin-2026-11-26
 0x0040FB00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040FBC0,unknown,SessionOwner43d4Initialization,indeterminate,unknown,th12-owner43d4-callback-origin-2026-12-02
+0x0040FBD0,unknown,SessionOwner43d4Initialization,indeterminate,unknown,th12-owner43d4-callback-origin-2026-12-02
 0x0040FBE0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040FD40,unknown,SecondaryMotionEffect,indeterminate,unknown,th12-motion-effect-origin-2026-11-28
 0x0040FF00,unknown,StageMeshConstruction,indeterminate,unknown,th12-stage-mesh-construction-origin-2026-11-26

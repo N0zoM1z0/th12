@@ -1,5 +1,14 @@
 # Origin and boundary inventory review
 
+Focused43D4 initializer follow-up (2026-12-02): actual fields40F9B8/40FA0D
+publish previously omitted40FBC0..40FBC5 and40FBD0..40FBD5 callbacks. Attested
+read-only spans and independent straight-line CFGs cover two instructions/six
+bytes each, between ten preceding/ten following INT3 bytes. Whole-PE pointer/
+interior and fixed REL32 scans plus12 canonical neighbors/552 instructions
+find no external interior entry. Separate reviewed boundaries and indeterminate
+origins are added without attributing original authorship. Source and complete
+cold acceptance are separate in [the creation package](SESSION_OWNER_43D4_CREATION.md).
+
 Focused outer-session-start follow-up (2026-12-02): actual startup draw-chain
 field422067 reaches the previously omitted422BE0..422C0A callback. Target-attested
 read-only span and independent recursive CFG cover10 instructions/43 bytes,

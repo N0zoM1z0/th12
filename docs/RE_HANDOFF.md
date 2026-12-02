@@ -31,6 +31,20 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[43D4 resource-owner creation](SESSION_OWNER_43D4_CREATION.md) now replays complete
+cold exact: initializer40F940/238/all11, factory40FB00/95/all5 and registered
+callbacks40FBC0/6/all0 plus40FBD0/6/all0. The two omitted callback boundaries/
+indeterminate origins are independently reviewed. The selected33-TU producer
+binds actual resource/ANM/logging/registration/cleanup providers and independent
+variable-priority registration calls. An initial constant-only context elided
+priorities; after restoring them, callback/context-before-flags spelling closes
+the remaining29 differences without ABI/register tricks. All39 seven-TU real-CRT
+resource/failure/partial publication/actual teardown cases pass, including both
+critical-section paths and replacement globals. /OPT:NOICF preserves the two
+actual callback identities. Use ordinary AppendLog without setting hasError.
+Next complete44F4 factory4281C0/106 with initializer427FD0/250, reusing its
+actual123-byte LaserData member constructor and231-byte cleanup.
+
 [Outer-session startup dependencies](SESSION_START_DEPENDENCIES.md) now supply
 the omitted draw callback422BE0/43/all1 and loading Finish4306C0/93/all11 plus
 Cancel430840/92/all11, all complete cold exact in one four-TU actual event/lookup
@@ -46,10 +60,10 @@ phase, reset/lastMatch retention and extendIndex restoration before queue calls.
 retains both waiting loops, fresh VM pointer after notification, creation/reuse
 selection, exact factory order, chain publication and failure/success prefixes.
 The main owner421CD0 is still unsourced. Remaining direct source dependencies:
-43D4 factory40FB00/95 with initializer40F940/238;44F4 factory4281C0/106 with
-initializer427FD0/250;4534 factory44A230/90 with initializer449FA0/314; and
-reference initializer4385B0/1968. Start with one complete factory/initializer
-family, using its already-sourced destructor. Do not replay unchanged startup
+44F4 factory4281C0/106 with initializer427FD0/250;4534 factory44A230/90 with
+initializer449FA0/314; and reference initializer4385B0/1968. The43D4 family is
+now complete cold exact above. Continue one complete factory/initializer family
+using its already-sourced destructor. Do not replay unchanged startup
 dependencies. Wrapper422280/5 remains an unreviewed inventory obligation.
 
 [Replay startup and its actual factory](REPLAY_STARTUP.md) now have complete
@@ -213,6 +227,7 @@ Advance replay startup while retaining the independent caller/handler evidence:
 |43B600/199 | Actual startup factory; complete cold exact, all11 fields including EH |
 |422BE0/43,4306C0/93,430840/92 | Complete cold exact startup draw/loading services |
 |43C730/396 | Complete reuse source380/all32 versus native/all35; full326, nonexact |
+|40F940/238,40FB00/95,40FBC0/6,40FBD0/6 | Complete cold exact43D4 creation family |
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not

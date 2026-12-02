@@ -66,6 +66,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Replay startup, actual factory and ordered publication protocols](REPLAY_STARTUP.md)
 - [Complete outer runtime-session startup branch and dependency review](RUNTIME_SESSION_START_REVIEW.md)
 - [Exact startup draw/loading services and replay stage reuse](SESSION_START_DEPENDENCIES.md)
+- [Exact43D4 resource-owner initialization, factory and callbacks](SESSION_OWNER_43D4_CREATION.md)
 - [Exact replay settings initializer and value/animation dependencies](REPLAY_STARTUP_DEPENDENCIES.md)
 - [Exact replay auxiliary callback, draw gate and FPS presentation](REPLAY_PRESENTATION.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)

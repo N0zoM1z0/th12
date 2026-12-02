@@ -8,6 +8,26 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+43D4 initialization40F940/238/all11, creation40FB00/95/all5 and both registered
+callbacks40FBC0/6/all0 and40FBD0/6/all0 now replay complete cold exact. The two
+omitted callback extents have independent reviewed boundaries/indeterminate
+origins. One33-TU primary producer binds actual ANM/resource acquisition,
+ordinary logging, registration and193-byte cleanup. The initial constant-only
+registration graph elided priorities and emitted231/native238/full168; real
+independent priorities restore238 with29 differences. Callback/context-before-
+flags source order closes the complete body without fake inputs or padding.
+All39 seven-TU real-CRT cases pass with actual logger, lists, invalidation and
+cleanup, both critical-section paths, replacement globals and exception prefixes.
+Runtime ICF initially folded the equal callbacks; /OPT:NOICF retains distinct
+native identities. Keep the slot6 cached acquisition, distinct49F8B8 ordinary
+log error without setting hasError, constructor singleton publication and
+post-registration chain publication. Failure invokes actual cleanup, which
+clears the singleton unconditionally even after replacement. The24h allocation's
+tail includes the retained-effect list-head prefix18/1C/20, not frame padding.
+[Complete source, controls and selected commands](SESSION_OWNER_43D4_CREATION.md).
+Next44F4/4281C0/106 and initializer427FD0/250; outer421CD0 and reference
+initializer4385B0/1968 remain separate source closures.
+
 Outer startup421CD0/1452 has a complete native branch/dependency review but no
 maintained body yet. Its omitted draw callback422BE0/43/all1, loading finish
 4306C0/93/all11 and cancellation430840/92/all11 now replay complete cold exact

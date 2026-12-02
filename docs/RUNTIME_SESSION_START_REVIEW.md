@@ -97,12 +97,14 @@ session identity remains stable across all these calls/global replacements.
 
 Resource flags9 select ResetSecondaryMasterSchedule421C60; when both bits are
 clear, CreateSecondaryMaster4130E0 receives asset row0C and must succeed. Then
-the unsourced43D4 factory40FB00/95, CreateSessionOwner43C4406B20 and
+the now-exact43D4 factory40FB00/95, CreateSessionOwner43C4406B20 and
 CreateSessionDistortionGate40DAA0 must each succeed. Preserve short-circuit order.
 
-The three remaining small factories have reviewed native extents but unsourced
-initializers/creation paths. They are real owner obligations, not substitute
-nonnull returns. The1968-byte reference initializer is also still unsourced.
+The [43D4 creation family](SESSION_OWNER_43D4_CREATION.md) now has complete cold
+exact source, including its initializer and two actual callbacks. The44F4/4534
+factories retain reviewed extents but unsourced initializers/creation paths.
+They remain real owner obligations. The1968-byte reference initializer is also
+still unsourced.
 
 ## Failure and successful release
 

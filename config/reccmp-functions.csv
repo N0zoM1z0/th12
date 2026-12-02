@@ -900,3 +900,7 @@ RuntimeSessionDrawCallback,0x00422BE0,function
 FinishRuntimeLoadingPresentation,0x004306C0,function
 CancelRuntimeLoadingPresentation,0x00430840,function
 ReuseReplaySessionStage,0x0043C730,function
+InitializeSessionOwner43d4,0x0040F940,function
+CreateSessionOwner43d4,0x0040FB00,function
+SessionOwner43d4UpdateCallback,0x0040FBC0,function
+SessionOwner43d4DrawCallback,0x0040FBD0,function
