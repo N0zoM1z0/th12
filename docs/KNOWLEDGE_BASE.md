@@ -8,6 +8,16 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Score/name initializer433A30 now has complete source with actual insertion and
+selection providers. Cold380/native380/all17 retains2 bytes at74/77 (LEA/push
+ECX versus EAX), nonexact. Twelve actual insertion/CRT cases compare the complete
+menu/workspace and six separate boundary cases check post-call mutation and
+exception effects. Stage7 completion publishes8 before insertion; the second
+condition still tests fresh stage==7, so normal calls retain8. Select second0
+before count91, reload the last-name workspace afterward, retain exclusions,
+and publish1F8 only after the successful/failed path completes.
+[Detailed contract and selected commands](REPLAY_MENU_SCORE.md).
+
 The first menu's actual file services now form a53-TU native context. Complete
 3384/native3428/all171 native/all164 candidate/full2969 remains nonexact; supplying
 save/load/read bodies does not close it. Six25-TU real-CRT menu/file/codec cases

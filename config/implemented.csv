@@ -883,3 +883,4 @@ DeleteReplayMenuSlot
 LoadReplayMenuSlot
 ReadReplayMenuSlot
 SaveReplayMenuSlot
+InitializeReplayMenuScore

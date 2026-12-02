@@ -25339,3 +25339,37 @@ linkages = [
   { offset = 1816, type = "DIR32", symbol = "?g_FileCriticalDepth@@3EA", target = 0x4cf21a },
   { offset = 1843, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46c932 },
 ]
+
+[units.initialize-replay-menu-score]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayMenuScore.cpp"
+inputs = ["src/ReplayMenuScore.hpp", "src/ReplayPauseStates.hpp", "src/SessionHostState.hpp"]
+support_sources = ["src/PauseRecordInsertion.cpp", "src/MenuSelection.cpp", "probes/replay-menu-score-context.cpp"]
+normal_support_sources = ["src/PauseRecordInsertion.cpp"]
+output_dir = "build/match-linked/ReplayMenuScore"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReplayMenuScoreProbe@16"
+functions = ["InitializeReplayMenuScore"]
+symbol = "?InitializeReplayMenuScore@@YGXPAUSessionReplayOwnerView@@@Z"
+target_address = 0x00433A30
+size = 380
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x4b0cb0, addend = 0 },
+  { offset = 30, type = "DIR32", symbol = "?g_SessionHostAssetTable@@3PAPBDA", target = 0x4b452c, addend = 0 },
+  { offset = 34, type = "DIR32", symbol = "?g_SessionHostAssetTables@@3PAY0BA@PBDA", target = 0x4aebf0, addend = 512 },
+  { offset = 39, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x4b0cb0, addend = 0 },
+  { offset = 44, type = "DIR32", symbol = "?g_NextStageVariant@@3IA", target = 0x4b0cb4, addend = 0 },
+  { offset = 49, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x4b0c90, addend = 0 },
+  { offset = 55, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x4b0c94, addend = 0 },
+  { offset = 63, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x4b451c, addend = 0 },
+  { offset = 79, type = "REL32", symbol = "?InsertPauseContinueScore@@YGHPAE@Z", target = 0x431b90, addend = 0 },
+  { offset = 85, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x4b0cb0, addend = 0 },
+  { offset = 102, type = "DIR32", symbol = "?g_SessionHostAssetTable@@3PAPBDA", target = 0x4b452c, addend = 0 },
+  { offset = 106, type = "DIR32", symbol = "?g_SessionHostAssetTables@@3PAY0BA@PBDA", target = 0x4aebf0, addend = 448 },
+  { offset = 112, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x4b0cb0, addend = 0 },
+  { offset = 118, type = "DIR32", symbol = "?g_NextStageVariant@@3IA", target = 0x4b0cb4, addend = 0 },
+  { offset = 203, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x4b451c, addend = 0 },
+  { offset = 261, type = "DIR32", symbol = "?g_ReplayMenuDefaultName@@3QBDB", target = 0x4a0ee4, addend = 0 },
+  { offset = 318, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
+]

@@ -31,6 +31,14 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Score/name initialization433A30/380](REPLAY_MENU_SCORE.md) now has complete
+source with actual insertion/selection providers. Selected cold primary
+PE/MAP/PDB380/native380/all17 retains only2 register bytes at74/77, nonexact.
+Twelve actual-insertion/CRT cases and six observation-boundary cases pass.
+Preserve stage7->8 before insertion, the post-call test of fresh stage==7,
+failure-only word1F8, selection using the old second count and fresh last-name
+workspace. Ordinary completed stage7 calls retain stage8 even on rejection.
+
 [Actual menu/file/codec integration](REPLAY_MENU_FILES.md) now has a53-TU selected
 native producer and six passing25-TU real-CRT round trips. Actual save/compression/
 cipher/file/load/reader/decompression/lifetime code runs, including repeat save,
@@ -105,13 +113,15 @@ Advance the later state bands while retaining the integrated file-services evide
 |43B6F0/198 | Actual slot load factory; complete cold exact, all10 fields |
 |43C350/441 | Actual slot reader; complete source441/all18/full6, nonexact |
 |43BC10/1856 | Actual save service; complete source1855/native1856/all93/full1390 |
+|433A30/380 | Score/name initialization; complete source380/all17/full2, nonexact |
+|4339C0/101 | Reviewed menu exit helper; unsourced |
 |433BB0/3284 | Modes12..19; unsourced |
 |434900/3240 | Modes20..26; unsourced |
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not
 resolve its codegen or script lookup73/75. The next concrete source owner is
-433BB0/3284, followed by434900/3240. Preserve the new codec storage finding for
+4339C0/101, then its caller433BB0/3284, followed by434900/3240. Preserve the new codec storage finding for
 native product closure, separate from the still-open original nominal types/TUs.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open
 closures, not requests to start three unrelated batches. Adjacent435740/10 is
