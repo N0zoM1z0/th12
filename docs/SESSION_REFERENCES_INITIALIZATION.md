@@ -151,9 +151,8 @@ owners in this same cold image; acquisition's complete instructions agree, so
 its immediate ABI is not the source of the new initializer receiver difference.
 The coupled references destructor is430/native415/all32/full160 with15 extra;
 its normal member cleanup includes extra EH-state stores. Its standalone recipe
-and frontier remain separate. Investigate the real CRT free nonthrowing contract
-before treating those stores as required native work; do not invent a no-op
-destructor or a throwing/free wrapper to shape the frame.
+and frontier remain separate. The constructor-TU CRT contract control below
+isolates these extra stores; do not invent a no-op destructor or a throwing/free wrapper to shape the frame.
 
 The current nine-source CRT driver passes all six cases. No inherited timer,
 rendering, session or historical header cohort was replayed. The only shared
@@ -178,8 +177,26 @@ byte-identical. The final whole-context cold build reproduces that last result.
 Do not repeat these source/entry switches alone as a proposed exact solution.
 
 TH10's PlayerFloat3 keeps aggregate storage and a derived arithmetic value type
-with a three-float constructor. TH12 currently uses aggregate CameraVector return
-values. The native extra scalar scratch slot and value-copy scheduling make this
-a concrete next type/lifetime question; it is not permission to force registers,
-pad frames, add volatile or transplant VC7.1 profiles. The factory's true callers
+with a three-float constructor. A bounded TH12 control used the same value-type
+pattern with unchanged attested support objects. Initializer1568/all43/full1502
+and factory150/all7/full122 remain unchanged as metrics. Full normalized code
+comparison finds only two initializer bytes changed, at848/854: the two operands
+of one x87 addition exchange loads. Factory normalized code is identical. This
+simple value-type change does not resolve the receiver or scratch-frame frontier;
+no source or compiler-profile change was retained.
+
+A separate destructor control exposes the true nonthrowing CRT free declaration
+before parsing the inline VM member destructor. In the destructor TU alone it
+leaves430/all32/full160 unchanged. Exposing it in the/EHs constructor TU restores
+the standalone417/all32/full143 frontier, removing the mixed-context extra EH
+state writes. This diagnostic does not establish that control's constructor or
+full EH closure as exact. Explicit slot pointers and an equivalent local inline
+slot helper leave the417-byte destructor metrics unchanged. A single/Os control
+outlines the VM destructor, introducing a nonnative call field, and was discarded.
+
+Under that constructor-TU control, the destructor first differs at251 because
+of a branch displacement across the remaining two-byte excess. Native code
+materializes renderer slot7's address in ESI and reloads through that pointer
+after destruction; source keeps the renderer base and repeats its displacement.
+Do not force the address addition, registers or frame. The factory's true callers
 40ED80/111 and421CD0/1452 remain further source-context obligations.

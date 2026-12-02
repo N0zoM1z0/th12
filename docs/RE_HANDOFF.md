@@ -45,8 +45,13 @@ binding, both timer states and new failure. See
 Select only initialize-session-references and create-session-references for one
 shared producer; run the scoped CRT driver. No historical header cohort is
 replayed for the declaration-only owning-header change. TH10's derived vector
-arithmetic value type is the next concrete scratch-frame/lifetime question;
-private ABI/profile forcing remains excluded.
+arithmetic value-type control exchanges two x87 operand loads only; factory
+normalized code is identical and the receiver/frame frontier remains. The real
+40ED80/111 startup caller and its406B20/105 factory remain source obligations.
+Constructor-TU free nonthrowing visibility removes mixed-context destructor EH
+stores, returning417/native415/all32/full143; slot-pointer/helper controls do not
+close the two-byte address-materialization difference. No control is retained.
+Private ABI/profile forcing remains excluded.
 
 Configuration loader437680/162 is now complete exact on its first scoped cold
 build: all5 fields/every byte, including14 internal alignment bytes. Ordinary

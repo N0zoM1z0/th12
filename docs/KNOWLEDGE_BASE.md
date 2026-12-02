@@ -6287,3 +6287,11 @@ parameter was changed. Keep the real graph, but do not repeat the constructor-
 writer addition alone as a load/frame solution. Startup435AE0/1557, factory
 436410/151 and actual renderer/caller context remain open.
 See [drawing context](ACTOR_POPUP_DRAWING.md#complete-source-publisher-context).
+
+Reference initialization follow-up: TH10-style derived vector values change only
+two x87 operand-load bytes; factory normalized bytes are unchanged. Constructor-TU
+visibility of the real CRT free nonthrowing contract removes mixed-context extra
+destructor EH stores, but leaves the417/native415/all32/full143 slot-address
+frontier. Destructor-TU-only visibility and pointer/helper spellings do not close
+it. These bounded warm diagnostics grant no exact credit and retain no source
+or profile changes. See [reference startup](SESSION_REFERENCES_INITIALIZATION.md).
