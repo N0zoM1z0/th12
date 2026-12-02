@@ -28,6 +28,22 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+ScriptViewer Draw40F350/768 now has complete source; its registered callback
+40F660/10 is complete exact, all1 field and every byte. Actual chain-element
+address/context publication restores EDI preservation; direct-only callers give8/
+10 and are excluded. Final Draw768/all59/full408 is strict field-layout rejection:
+separate4+4 cursor-argument cleanup shifts later blocks by3, with different return
+scheduling, despite equal total extent. The final void/int preview helper controls
+have the same diagnostics; do not repeat them alone. All thirteen real-CRT state,
+ASCII/master/selection reload, color, rounding and renderer protocols pass. The
+late-renderer source control fails at the expected exit42. Final same-image actual
+small formatter103/all4, ordinary formatter80/all4 and queue207/all0 fully agree.
+See [drawing contracts and scoped commands](SCRIPT_VIEWER_DRAWING.md). Select
+only draw-script-viewer and script-viewer-draw-callback for one shared producer.
+Next recover actual main update40EE80/1228 and callback40F650/5. Its real caller
+graph can inform the remaining draw scheduling frontier. Startup's separate frame
+frontier remains open; its historical producer need not replay for this new TU.
+
 Small-font formatter401720/103 is now complete exact, all4 fields/every byte,
 in its first selected cold context. Same-image actual queue207/all0 and ordinary
 formatter80/all4 agree. Preserve unconditional requests[count-1].font=1 after
@@ -35,9 +51,9 @@ QueueText: full-capacity rejection still stamps the last existing slot. The thre
 real-CRT mixed-varargs/count/option/capacity protocols pass. See
 [queue contracts and scoped commands](ASCII_TEXT_QUEUE.md#small-font-formatter401720).
 Select only format-small-ascii-text for this new TU. The actual Draw40F350/768
-caller remains next, with four-case position/color/global reloads, VM2C8 and
-40F660/10's native EDI receiver. Update callback40F650 is5 bytes (tail40EE80),
-not7. No historical header cohort needs replay for the new member declaration.
+caller and callback now have source as above; its full native EDI receiver is
+preserved, with the remaining draw scheduling frontier explicitly rejected.
+Update callback40F650 is5 bytes (tail40EE80), not7. No historical header cohort needs replay for the new member declaration.
 
 
 Viewer construction40EA30/155, registration40EAD0/195 and factory40EDF0/68
@@ -54,9 +70,9 @@ worker16/all2, VM34/all1, Stop101/all3 and VM constructor107/all1 agree.
 See [creation proof and scoped commands](SCRIPT_VIEWER_CREATION.md) and
 [lifetime proof](SCRIPT_VIEWER_LIFETIME.md). Select only these five units for one
 shared producer after its primary/header changes; no historical cohort replay.
-Next source the registered callbacks40F650/5 and40F660/10 with their actual
-main update40EE80/1228 and drawing40F350/768 owners. Startup's separate frame
-frontier below remains open; these callbacks are currently fixed typed boundaries.
+The drawing owner and callback now have source as above; the callback is exact.
+Next source main update40EE80/1228 and its tail40F650/5. Startup's separate frame
+frontier below remains open; the update callback is still a fixed typed boundary.
 
 Script-viewer startup40ED80/111 and its loader40ED70/10 now have complete
 ordinary source and a shared selected cold context with all seven actual

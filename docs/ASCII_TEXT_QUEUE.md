@@ -126,7 +126,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit format-small-ascii
 scripts/repo-python scripts/test-ascii-small-text.py
 ```
 
-The script viewer Draw40F350/768 is the next actual caller. Its four-case
-switch, position/color/renderer reloads and VM2C8 draw need full reconstruction;
-the callback40F660/10 requires the actual EDI receiver context. No private-ABI
-annotation is justified by this dependency's exact result alone.
+The script viewer Draw40F350/768 now has complete source and its callback40F660/10
+is exact with the actual EDI receiver context. The drawing owner retains its
+strictly rejected scheduling frontier; see [drawing contracts](SCRIPT_VIEWER_DRAWING.md).
+No private-ABI annotation is justified by this dependency's exact result alone.

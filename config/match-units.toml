@@ -23694,3 +23694,94 @@ linkages = [
   { offset = 55, type = "REL32", symbol = "?QueueText@AsciiSceneView@@QAEXPBUCameraVector@@PBD@Z", target = 0x004014F0 },
   { offset = 92, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]
+
+[units.draw-script-viewer]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ScriptViewerDrawing.cpp"
+inputs = ["src/ScriptViewerDrawing.hpp"]
+support_sources = ["src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "probes/ascii-small-text-context.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp", "probes/script-viewer-drawing-context.cpp"]
+output_dir = "build/match-linked/ScriptViewerDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ScriptViewerDrawingProbe@76"
+functions = ["DrawScriptViewer"]
+symbol = "?Draw@ScriptViewerLifetimeView@@QAEHXZ"
+target_address = 0x40f350
+size = 768
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 22, type = "DIR32", symbol = "?g_ScriptViewerHeading@@3QBDB", target = 0x49f838 },
+  { offset = 35, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 58, type = "DIR32", local = true, target = 0x40f640 },
+  { offset = 64, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 70, type = "DIR32", symbol = "__real@42000000", target = 0x4a3d78 },
+  { offset = 96, type = "DIR32", symbol = "__real@41800000", target = 0x4a3e68 },
+  { offset = 118, type = "DIR32", symbol = "?g_ScriptViewerLoading@@3QBDB", target = 0x49f844 },
+  { offset = 127, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 132, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 166, type = "DIR32", symbol = "__real@42280000", target = 0x4a3f80 },
+  { offset = 172, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 182, type = "DIR32", symbol = "__real@41800000", target = 0x4a3e68 },
+  { offset = 216, type = "DIR32", symbol = "?g_ScriptViewerFile@@3QBDB", target = 0x49f850 },
+  { offset = 221, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 231, type = "DIR32", symbol = "?g_ScriptViewerMissingFile@@3QBDB", target = 0x49f858 },
+  { offset = 236, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 244, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc },
+  { offset = 250, type = "DIR32", symbol = "__real@41d00000", target = 0x4a3f7c },
+  { offset = 266, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 292, type = "DIR32", symbol = "?g_ScriptViewerEntryName@@3QBDB", target = 0x49f868 },
+  { offset = 300, type = "DIR32", symbol = "?g_ScriptViewerEntryIndex@@3QBDB", target = 0x49f870 },
+  { offset = 305, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 311, type = "DIR32", symbol = "__real@42100000", target = 0x4a3f78 },
+  { offset = 317, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 329, type = "DIR32", symbol = "?g_ScriptViewerQuit@@3QBDB", target = 0x49f878 },
+  { offset = 338, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 344, type = "DIR32", symbol = "__real@42000000", target = 0x4a3d78 },
+  { offset = 350, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 362, type = "DIR32", symbol = "?g_ScriptViewerCursor@@3QBDB", target = 0x49f880 },
+  { offset = 368, type = "DIR32", symbol = "__real@4024000000000000", target = 0x4a3e40 },
+  { offset = 374, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a3d68 },
+  { offset = 383, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 388, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 420, type = "DIR32", symbol = "__real@43a00000", target = 0x4a3ef0 },
+  { offset = 434, type = "DIR32", symbol = "__real@43700000", target = 0x4a3f2c },
+  { offset = 446, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc },
+  { offset = 488, type = "DIR32", symbol = "__real@43fa0000", target = 0x4a40d8 },
+  { offset = 494, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x4b43dc },
+  { offset = 507, type = "DIR32", symbol = "__real@43700000", target = 0x4a3f2c },
+  { offset = 513, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 525, type = "DIR32", symbol = "?g_ScriptViewerEnemyCount@@3QBDB", target = 0x49f884 },
+  { offset = 538, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 558, type = "DIR32", symbol = "__real@42000000", target = 0x4a3d78 },
+  { offset = 564, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 584, type = "DIR32", symbol = "__real@41800000", target = 0x4a3e68 },
+  { offset = 605, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0 },
+  { offset = 617, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0 },
+  { offset = 623, type = "DIR32", symbol = "?g_ScriptViewerPosition@@3QBDB", target = 0x49f890 },
+  { offset = 632, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x401720 },
+  { offset = 638, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x4b43b8 },
+  { offset = 666, type = "DIR32", symbol = "__real@43a00000", target = 0x4a3ef0 },
+  { offset = 680, type = "DIR32", symbol = "__real@43700000", target = 0x4a3f2c },
+  { offset = 692, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc },
+  { offset = 734, type = "REL32", symbol = "?DrawUnrotatedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z", target = 0x45a9f0 },
+  { offset = 752, type = "DIR32", local = true, target = 0x40f3f0 },
+  { offset = 756, type = "DIR32", local = true, target = 0x40f38e },
+  { offset = 760, type = "DIR32", local = true, target = 0x40f57c },
+  { offset = 764, type = "DIR32", local = true, target = 0x40f536 },
+]
+
+[units.script-viewer-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/ScriptViewerDrawing.cpp"
+inputs = ["src/ScriptViewerDrawing.hpp"]
+support_sources = ["src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "probes/ascii-small-text-context.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "probes/animation-drawing-context.cpp", "probes/script-viewer-drawing-context.cpp"]
+output_dir = "build/match-linked/ScriptViewerDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ScriptViewerDrawingProbe@76"
+functions = ["ScriptViewerDrawCallback"]
+symbol = "?ScriptViewerDrawCallback@@YIHPAX@Z"
+target_address = 0x40f660
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?Draw@ScriptViewerLifetimeView@@QAEHXZ", target = 0x40f350 },
+]

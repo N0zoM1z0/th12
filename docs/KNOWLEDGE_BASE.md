@@ -1,10 +1,21 @@
 # TH12 knowledge base
 
+Viewer Draw40F350/768 now has complete ordinary source and callback40F660/10
+is exact, all1 field/every byte. Real callback-address/context publication through
+a ChainElement restores EDI preservation. Final Draw768/all59/full408 remains
+strictly rejected: separate4+4 cursor cleanup shifts later blocks3 bytes and
+return scheduling differs. Per-state preview recovers the two actual VM paths;
+void/int helper controls leave the same final diagnostics. All thirteen real-CRT
+state/reload/color/precision/renderer protocols pass; the late-renderer control
+fails with expected exit42. Same-image actual queue/format providers still agree.
+Next source update40EE80/1228 and its5-byte tail callback before further tuning.
+See [drawing contracts](SCRIPT_VIEWER_DRAWING.md).
+
 Small-font formatter401720/103 now has complete exact ordinary source, all4
 fields/every byte. It stamps requests[count-1].font=1 after actual QueueText;
 full-capacity rejection still changes the final existing slot. The new cold
 context also preserves actual queue207/all0 and normal formatter80/all4. The
-actual viewer Draw40F350/768 is the next caller. See
+actual viewer Draw40F350/768 now has source with the frontier recorded above. See
 [queue contracts](ASCII_TEXT_QUEUE.md#small-font-formatter401720).
 
 Viewer constructor40EA30/155, registration40EAD0/195 and factory40EDF0/68
