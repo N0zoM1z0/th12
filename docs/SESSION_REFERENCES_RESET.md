@@ -112,7 +112,8 @@ The final complete selected cold11-TU producer confirms cleanup78/all2/full2,
 strict mismatch only at47/48. Reset remains322/native324/all10/full264 including
 two missing bytes, a strict size rejection. Full same-image actual signal102/all2,
 release66/all2 and host210/all0 still agree. Neither reset owner enters the exact
-ledger. Next recover the real989-byte caller4227C0 (also calls the nonexact
-reference suspension helper), or the missing host/emitter owners, before another
-register/frame control. Ordinary index-versus-countdown spelling and the separate
+ledger. The real989-byte caller4227C0 now has complete source and a separate
+[selected17-TU comparison](RUNTIME_SESSION_UPDATE.md); same-image reset, cleanup
+and reference suspension remain unchanged. Follow missing host/emitter or actual
+score/replay owners before another register/frame control. Ordinary index-versus-countdown spelling and the separate
 first-ID projection are recorded above rather than repeatedly retried.

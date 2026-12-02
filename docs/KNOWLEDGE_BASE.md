@@ -1,15 +1,25 @@
 # TH12 knowledge base
 
+Runtime session Update4227C0/989 now has complete source and strict whole-body
+comparison. Node clearing421BF0/68/all2 and registered callback422BD0/10/all1
+are complete cold exact; the callback fills a separately reviewed inventory gap.
+Update989/all101/full528 remains rejected despite natural native frame/EDI context.
+All22 real-CRT update and empty/mutable node-list cases pass. Actual reset and
+reference suspension retain their missing ECX preservation in this real caller
+context. See [contracts, observations and commands](RUNTIME_SESSION_UPDATE.md).
+Next source dependencies are score/extend420E70/276, replay preparation43C590/415,
+host suspension41D560/1108 and emitter refresh4385B0/1968.
+
 Viewer Update40EE80/1228 now has complete ordinary source. Selection-pointer
 snapshots and a typed16-byte tail reduce its full differences493 to36; all78
 fields bind and every byte outside spawn offsets601..639 agrees. It remains
 nonexact. Its5-byte tail callback, owner suspension40E810/30, mode40F720/30 and
 worker start464CB0/56 each have complete independent cold zero-difference proof.
 Reference suspension40EA10 remains29/31 with missing ECX preservation; its
-other actual callers are in unsourced4227C0. See
-[update contracts and bounded controls](SCRIPT_VIEWER_UPDATE.md). Next integrate
-the actual412990 factory graph at the spawn block; no fake register/frame fix
-is retained. The source protocols cover two-pass file enumeration discrepancies,
+other actual callers are in now-sourced4227C0 above. See
+[update contracts and bounded controls](SCRIPT_VIEWER_UPDATE.md). The actual
+412990 factory graph control is now recorded separately below and leaves the
+spawn frontier open; no fake register/frame fix is retained. The source protocols cover two-pass file enumeration discrepancies,
 allocation-time table replacement, input overlay, manager/global reloads and
 worker sequencing separately from native-product closure.
 

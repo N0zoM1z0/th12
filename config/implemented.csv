@@ -857,3 +857,6 @@ SetNextRuntimeMode
 StartRuntimeWorker
 ResetScriptViewerReferences
 ClearSessionReferenceEmitterAnimations
+UpdateRuntimeSession
+ClearSessionOwnedNodes
+RuntimeSessionUpdateCallback

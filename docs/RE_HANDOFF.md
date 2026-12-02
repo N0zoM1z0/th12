@@ -28,6 +28,29 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Runtime session Update4227C0/989 now has complete ordinary source, plus exact
+node clearing421BF0/68/all2 and registered callback422BD0/10/all1. The callback
+fills an independently reviewed inventory gap, with actual startup publication
+422012. A separate78h physical projection preserves the existing lifetime owner.
+The selected17-TU cold Update is989/all101/full528 and fails strict field-layout
+comparison; natural EBP/aligned50h frame, private EDI receiver and first145 bytes
+agree. Required-chain ordinary member993/989/all101/full774 is excluded, and
+retained source provenance verifies against its original cold producer without
+receipt refresh. All22 update and empty/mutable node-list real-CRT cases pass.
+See [complete contracts and scoped commands](RUNTIME_SESSION_UPDATE.md).
+Select only update-runtime-session, clear-session-owned-nodes and
+runtime-session-update-callback for their one shared producer after primary
+changes. No historical runtime-session/lifetime cohort replay is needed.
+
+The actual caller does not close ECX preservation: same-image reset322/324/all10/
+full264, emitter cleanup78/all2/full2 and reference suspension29/31/all2/full29
+remain unchanged. Actual owner suspension30, mode30, worker Stop101/all3,
+event102/all2, release66/all2, host lives210 and timer Set59/all1 fully agree;
+Advance83/all4 retains12 differences. Next source closure can follow score/extend
+420E70/276 or replay preparation43C590/415, then host suspension41D560/1108 and
+emitter refresh4385B0/1968. Native frame differences remain open; do not insert
+an inert stack word or force private registers.
+
 ScriptViewer update40EE80/1228 now has complete ordinary source and full native
 comparison. The selected cold body binds all78 fields and differs only at36
 positions601..639 in spawn-parameter/name scheduling; no exact credit. Selection
@@ -38,7 +61,7 @@ Independent cold owner suspension40E810/30/all0, runtime mode40F720/30/all0 and
 worker start464CB0/56/all2 are also complete exact. Actual Stop101/all3 agrees;
 name cleanup83/all2 remains zero in the update image. Reference suspension
 40EA10 stays29/native31/all2/full29, missing native ECX save/restore. The other
-calls are in unsourced4227C0; do not manufacture the stack word. See
+calls are in now-sourced4227C0 above, whose real context leaves it unchanged. See
 [update contracts, source protocols and selected commands](SCRIPT_VIEWER_UPDATE.md).
 Only update-script-viewer and script-viewer-update-callback share the47-TU
 producer; the four new services have their own three small producers. No old
@@ -52,8 +75,8 @@ callback5/all1 zero. It does not close the spawn block. Keep the unchanged canon
 retained as update-script-viewer-with-factory and needs its own future cold build
 before comparison. No new receipt is claimed for the separated path. Reset436100/324
 and cleanup435900/78 now have complete source and a separate selected context;
-see [reference reset](SESSION_REFERENCES_RESET.md). Host suspension41D560/1108,
-emitter refresh4385B0/1968 and4227C0 remain concrete unsourced dependencies.
+see [reference reset](SESSION_REFERENCES_RESET.md). Host suspension41D560/1108
+and emitter refresh4385B0/1968 remain concrete unsourced dependencies.
 
 Reference reset's final selected11-TU cold context gives cleanup78/all2/full2
 (only47/48: EAX versus native ECX second-ID load/push) and reset322/native324/
@@ -64,8 +87,8 @@ pointer progression closes cleanup's latch and initialization order; using its
 existing second-ID member leaves the final two bytes unchanged. Do not force
 registers or insert a stack word. Select only reset-session-references and
 clear-session-reference-emitter-animations after edits, then run their three-TU
-CRT driver. The actual989-byte caller4227C0 is the next smaller shared context
-for reset and suspension; host41D560 and emitter4385B0 are larger open owners.
+CRT driver. The actual989-byte caller4227C0 is now supplied above and leaves
+these frontiers unchanged; host41D560 and emitter4385B0 remain larger open owners.
 An additional bounded inventory follow-up is the cleanup/constructor gap:
 435950/11,435960/11 and435970/11 return references+988/+9A0/+9AC;435980/19
 updates flag2 using native EAX owner/ECX input. These are unaccepted entry

@@ -213,9 +213,10 @@ These independent-input roots retain ordinary signatures and actual worker Stop;
 they do not force private registers or add unused ABI arguments. Their complete
 cold primary results must be accepted separately from same-image support checks.
 
-The other two direct40EA10 calls occur at4228C8/4229DC within the still-unsourced
-4227C0 owner. Its real register-liveness context is another concrete dependency
-for the missing ECX preservation. Other worker-start callers411420/43E8D0/
+The other two direct40EA10 calls occur at4228C8/4229DC within the now-sourced
+4227C0 [runtime session update](RUNTIME_SESSION_UPDATE.md). Its actual17-TU cold
+context leaves reference suspension29/31/full29 and reset322/324/full264 unchanged;
+adding this caller alone does not recover ECX preservation. Other worker-start callers411420/43E8D0/
 4466A0 are likewise unsourced. These native callers are recorded rather than
 simulated with fictitious ABI arguments or a manually retained stack word.
 
@@ -224,7 +225,8 @@ For the remaining36-byte-difference spawn block, the real CreateSecondaryActor
 in this producer. Its actual factory/construction/update graph is the next
 available interprocedural source context before any new profile or register
 control. Reset436100 now has source and a separate complete comparison;
-host41D560, emitter4385B0 and caller4227C0 remain unsourced owner obligations.
+host41D560 and emitter4385B0 remain unsourced owner obligations. Caller4227C0
+now has complete source and its own rejected989/all101/full528 comparison.
 
 ## Final cold results
 
