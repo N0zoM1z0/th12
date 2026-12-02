@@ -91,8 +91,9 @@ comparisons, complete numeric-domain safety or portability claims.
 The seven-byte callback's complete cold normal COFF comparison is exact: every
 byte and its sole relocation to the genuine stack/RET4 drawing owner agree.
 This adds the independently reviewed executable gap to the provisional function
-inventory; it does not close the surrounding unsupplied update adapter/body or
-the game's inventory. Callback exactness does not grant its drawing provider
+inventory; the neighboring update adapter/body are now supplied separately in
+[the update checkpoint](ACTOR_POPUP_UPDATE.md), whose body remains nonexact.
+The game's inventory remains open. Callback exactness does not grant its drawing provider
 exact or runtime credit.
 
 The drawing primary is854/native872, with all21 candidate fields genuinely

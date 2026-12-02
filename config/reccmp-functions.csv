@@ -825,3 +825,5 @@ FormatAndDrawAsciiText,0x004020A0,function
 DrawGroupedAsciiNumber,0x004021A0,function
 DrawActorInstructionPopups,0x0043DEC0,function
 ActorPopupDrawingCallback,0x0043E240,function
+UpdateActorInstructionPopups,0x0043DE10,function
+ActorPopupUpdateCallback,0x0043E230,function

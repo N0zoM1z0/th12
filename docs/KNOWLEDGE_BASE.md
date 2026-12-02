@@ -5998,3 +5998,38 @@ facade now passes complete cold normal COFF comparison with its sole relocation
 bound to actual stdcall43DEC0/RET4. Add it to the inventory/boundary/origin and
 exact ledgers while retaining indeterminate authorship and open inventory
 closure. This is one complete exact adapter, separate from its nonexact callee.
+
+
+## Popup update gaps and near-one clocks, 2026-12-02
+
+Recovered43DE10/162 and43E230/7 from executable gaps. Recursive canonical CFG
+covers all61 and2 instructions with no internal unknown/alignment bytes;
+adjacent INT3 runs are4/14 and8/9, and direct/absolute scans find no interior
+entry. The attested analyzer has no functions there; actual43DB40 registration
+at43DB93 and ECX-to-EAX tail bytes establish the callback/provider relationship.
+Origin remains indeterminate and inventory closure stays provisional.
+
+ActorPopupUpdate.cpp owns the complete13-slot update: global motion scale moves
+Y first, each active timer copies previous and uses its own scale, strict
+(double(0.99f),1.01f) clocks increment integer/fraction independently, other
+scales round float addition before truncation, and current>60 clears active.
+No implicit initialization, scale guard, digit or renderer operation. Whole
+owner-byte source examples cover13 slots, flags and inactive preservation,
+independent/aliased scales, threshold neighbors, expiry and native integer wrap.
+
+Cold primary162/native162/all5 differs only at104/106: candidate's scale-first
+load/add versus native fraction-first. Plain source operand exchange and +=
+both produce identical complete code; excluded. Native standalone464A80 itself
+uses scale-first loads, unlike this inlined owner; the original shared timer
+API/member and inlining context remain open. The independent callback
+primary is exact7/all1 with its actual EAX43DE10 binding. Only that callback
+enters matches.csv; the updater and standalone464A80 timer remain frontiers.
+See [popup update contracts and selectors](ACTOR_POPUP_UPDATE.md).
+
+A bounded write-access scan over tracked function extents finds4B4514 stores
+only in4359A0/266 and436270's maintained destructor. The native constructor
+builds nested state, clears the entireC59Ch object at435A84, then publishes EDI
+at435A8C. This identifies a lifecycle writer, not a per-frame update. Untracked
+code is outside that scan's claim. Whether recovering the true constructor/TU
+context changes popup drawing's reference-load placement remains open; do not
+synthesize a per-frame global writer in a probe for register pressure.

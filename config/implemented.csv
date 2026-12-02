@@ -824,3 +824,5 @@ FormatAndDrawAsciiText
 DrawGroupedAsciiNumber
 DrawActorInstructionPopups
 ActorPopupDrawingCallback
+UpdateActorInstructionPopups
+ActorPopupUpdateCallback

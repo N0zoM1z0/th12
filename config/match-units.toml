@@ -22896,3 +22896,40 @@ size = 7
 relocations = [
   { offset = 2, type = "REL32", symbol = "?DrawActorInstructionPopups@@YGHPAUActorPopupDrawingOwner@@@Z", target = 0x0043DEC0, addend = 0 },
 ]
+
+[units.update-actor-instruction-popups]
+artifact_kind = "linked-pe"
+frontier = true
+source = "src/ActorPopupUpdate.cpp"
+inputs = ["src/ActorPopupUpdate.hpp"]
+support_sources = ["src/ActorPopupUpdateCallback.cpp", "probes/actor-popup-update-context.cpp"]
+output_dir = "build/match-linked/ActorPopupUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ActorPopupUpdateProbe@12"
+functions = ["UpdateActorInstructionPopups"]
+symbol = "?UpdateActorInstructionPopups@@YAHPAUActorPopupDrawingOwner@@@Z"
+target_address = 0x0043DE10
+size = 162
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 10, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x004A3DB0 },
+  { offset = 18, type = "DIR32", symbol = "__real@3f8147ae", target = 0x004A3DAC },
+  { offset = 47, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 118, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+]
+
+[units.actor-popup-update-callback]
+artifact_kind = "linked-pe"
+source = "src/ActorPopupUpdateCallback.cpp"
+inputs = ["src/ActorPopupUpdate.hpp"]
+support_sources = ["src/ActorPopupUpdate.cpp", "probes/actor-popup-update-context.cpp"]
+output_dir = "build/match-linked/ActorPopupUpdateCallback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ActorPopupUpdateProbe@12"
+functions = ["ActorPopupUpdateCallback"]
+symbol = "?ActorPopupUpdateCallback@@YIHPAX@Z"
+target_address = 0x0043E230
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?UpdateActorInstructionPopups@@YAHPAUActorPopupDrawingOwner@@@Z", target = 0x0043DE10 },
+]

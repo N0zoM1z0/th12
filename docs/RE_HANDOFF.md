@@ -61,6 +61,23 @@ strict size guard rejects it. The actual13-slot/80Ch owner preserves the10-slot
 publisher distinction, fractional spacing, age/marker glyph selection, signed
 squared-distance alpha and reference snapshot/reload. The real reference writer/
 caller context is the next question; this graph reads but does not write4B4514.
+The update body43DE10/162 and its callback43E230/7 are also recovered inventory
+gaps. Updater cold162/all5 differs only at104/106 (slow-clock FPU operand loads);
+ordinary operand exchange and += are byte-identical and excluded. Callback cold7/
+all1 is complete exact, with genuine ECX-to-EAX43DE10 tail binding. The new
+real-CRT source driver covers all13 slots, independent/aliased scales, strict
+near-one thresholds, signed truncation,60/61 expiry and integer wrap. See
+[update contracts](ACTOR_POPUP_UPDATE.md). Update/helper/root changes select only
+update-actor-instruction-popups and actor-popup-update-callback. No historical
+timer or ASCII cohort was replayed.
+
+A bounded tracked-extent write scan identifies the real4B4514 writer at435A8C:
+constructor4359A0 clearsC59Ch storage before publication;436270 clears the pointer
+on destruction. The drawing load-placement question is therefore about actual
+lifecycle/TU context, not an evidenced per-frame writer. Next recover the real
+registered drawing callback context, then the popup initializer43DB40 or the
+reference constructor's true member/array ownership as appropriate.
+
 The previously untracked draw callback43E240/7 is now reviewed and complete exact
 normal COFF with its sole actual43DEC0/RET4 relocation. See
 [popup contracts and selective replay](ACTOR_POPUP_DRAWING.md). Popup-only changes
