@@ -62,8 +62,11 @@ authorship and TU remain indeterminate for both owners.
 ## Verification scope
 
 The popup unit has a separate TU/root and independent real geometry/submission
-providers. Its escaped stdcall callback models address-taking and preserves the
-stack input; no fake register declaration is used. Popup-only changes select
+providers. The root now exposes the actual fastcall43E240 facade from
+ActorPopupDrawingCallback.hpp and invokes it. The complete exact normal-COFF
+callback source is a real provider, retaining its stack/RET4 call to43DEC0. The
+drawing function itself no longer escapes as a synthetic registered callback;
+no private register declaration is used. Popup-only changes select
 `draw-actor-instruction-popups`; callback-only changes select
 `actor-popup-drawing-callback`. Shared popup declarations select both. None of
 the earlier ASCII source inputs or recipes was changed by this addition.
@@ -112,3 +115,35 @@ all21/full791 with29 missing. Explicitly recovering the native entry snapshot
 and nonempty-slot reload protocol yields the current854/all21/full777. The
 source examples cover a provider changing the reference pointer between slots.
 No stack padding, unused local, forced registers or target-code bytes are used.
+
+
+## Actual registered drawing edge
+
+The old root took the drawing owner's stdcall address directly, although the
+initializer registers43E240's fastcall facade. The maintained root now exposes
+and calls that actual facade, linking its exact normal-COFF source. Both selected
+cold producers completed: callback7/all1 remains complete exact; drawing854/
+native872/all21-vs22/full777 (18 missing) is byte-identical to the previous
+primary. The real-CRT drawing/callback driver passes using the maintained
+callback header. Keep this genuine registered edge; the former direct-address
+probe is not an additional codegen solution.
+
+A bounded write-access scan over tracked function extents locates4B4514 stores
+at435A8C (constructor4359A0) and43634B (maintained destructor436270). The
+constructor builds nested members, clearsC59Ch storage and then publishes its
+receiver; the destructor clears the global pointer. Untracked code is outside
+the scan's coverage. This identifies lifecycle publication, not a per-frame
+writer to insert into a drawing probe. Whether the actual constructor/member/TU
+context explains the remaining reference loads is still an open question.
+
+
+A bounded callback-partition control linked this same facade under/GL instead
+of as normal COFF, with the same source/profile/root and separate producer
+family. The complete drawing body is again byte-identical854/all21/full777,
+including its frame alignment and reference-load placement. Its full7-byte
+support callback and sole actual drawing binding also compare with zero
+differences as a diagnostic; canonical callback acceptance remains the separate
+normal-COFF unit. This does not establish the original TU partition. The
+maintained normal-callback recipe and its intact producer family were restored
+and rechecked without rebuilding or refreshing receipts. Do not repeat that
+partition switch alone; recover initializer/member/renderer ownership instead.

@@ -1,4 +1,5 @@
 #include "ActorPopupDrawing.hpp"
+#include "ActorPopupDrawingCallback.hpp"
 #include "AnimationDrawingViews.hpp"
 #include "SecondaryReferenceState.hpp"
 #include "MainRuntime.hpp"
@@ -6,8 +7,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-
-int __fastcall ActorPopupDrawingCallback(void *context);
 
 MainRuntimeView g_MainRuntime;
 RenderBatchView *g_RenderBatch;

@@ -6033,3 +6033,23 @@ at435A8C. This identifies a lifecycle writer, not a per-frame update. Untracked
 code is outside that scan's claim. Whether recovering the true constructor/TU
 context changes popup drawing's reference-load placement remains open; do not
 synthesize a per-frame global writer in a probe for register pressure.
+
+
+## Genuine registered popup drawing context, 2026-12-02
+
+The popup drawing root now takes and calls actual fastcall43E240 via the new
+ActorPopupDrawingCallback.hpp, rather than escaping43DEC0's stack-owner entry
+as a synthetic callback. Its real exact normal-COFF source supplies the genuine
+stack/RET4 edge. Cold callback7/all1 stays exact; full drawing854/native872/
+all21-vs22/full777 (18 missing) is byte-identical. The real-CRT driver passes
+with the maintained header and actual callback source.
+
+One bounded /GL callback-provider control, keeping the same actual caller graph
+and drawing profile, produces identical complete drawing bytes and a full7/all1
+zero-difference support facade. It neither fixes alignment/reference loads nor
+proves the production TU partition. The maintained normal recipe and its full
+original producer family were restored and verified; no receipt was refreshed
+by hand or old cohort rebuilt. Do not repeat that switch alone. Next inspect
+actual popup initializer43DB40 or reference-constructor member/array ownership,
+not a synthetic writer/parameter for register pressure. See
+[registered-edge evidence](ACTOR_POPUP_DRAWING.md#actual-registered-drawing-edge).

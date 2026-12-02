@@ -73,10 +73,14 @@ timer or ASCII cohort was replayed.
 
 A bounded tracked-extent write scan identifies the real4B4514 writer at435A8C:
 constructor4359A0 clearsC59Ch storage before publication;436270 clears the pointer
-on destruction. The drawing load-placement question is therefore about actual
-lifecycle/TU context, not an evidenced per-frame writer. Next recover the real
-registered drawing callback context, then the popup initializer43DB40 or the
-reference constructor's true member/array ownership as appropriate.
+on destruction. The actual registered drawing edge now exposes/calls fastcall
+43E240 and links its exact normal-COFF source; drawing854/all21/full777 and
+callback7/all1 are unchanged. One bounded /GL callback-provider control also
+produces identical complete drawing bytes and a zero-difference7/all1 support
+facade. The maintained normal recipe/family were restored and verified. Do not
+repeat the partition switch alone. Next recover actual popup initializer43DB40
+or the reference constructor's true member/array ownership; no per-frame writer
+has been established by this lifecycle evidence.
 
 The previously untracked draw callback43E240/7 is now reviewed and complete exact
 normal COFF with its sole actual43DEC0/RET4 relocation. See
