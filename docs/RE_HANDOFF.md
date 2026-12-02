@@ -87,7 +87,7 @@ support callbacks stay7/all1/full0; the update support still has its two104/106
 differences. Select only initialize-actor-instruction-popups after initializer/
 root edits. See [initializer contracts](ACTOR_POPUP_INITIALIZATION.md).
 
-Creator43DD50/117 now has complete source: real lifetime-prefix/13-member
+Creator43DD50/117 now has complete source: the actual80Ch owner with VM/13-member
 construction,80Ch clear, flag2 and publication before unchanged Initialize,
 with ordinary native failure/delete semantics. Cold120/native117/all7/full28
 (3 extra) remains nonexact: parent destruction takes EBX with save/move/restore
@@ -95,11 +95,28 @@ instead of native stack/RET4. Source examples pass with explicit initializer/
 parent boundaries and actual VM member cleanup. The actual Stage8+3 VM arrays
 restore constructor ECX under/GL; the ordinary-COFF constructor control instead
 adds EH cleanup and204 bytes and was discarded. Real session teardown is also
-in the current graph. Next investigate the established native parent cleanup
-boundary rather than manufacture a failing initializer, unused parameter or
-padding. Creation-only changes select create-actor-instruction-popups; see
+in the current graph. The parent EH/input boundary in this graph remains open,
+separate from the exact lower context below. Creation-only changes select
+create-actor-instruction-popups; see
 [creation details](ACTOR_POPUP_CREATION.md). The4359A0 reference constructor's
 true member/array ownership remains another substantive context question.
+
+Parent43DC30/273 is now complete exact in its scoped lower ownership graph:
+all23 fields/every byte, stack receiver/RET4, full handler27/all3, FuncInfo36,
+unwind map8, ECX member18 cleanup11/all1 and actual VM destructor34/all1 agree.
+The real CRT free nonthrowing contract removes the extra EH-state store;
+actual Stage8+3 VM arrays preserve the required destructor address escape.
+The old PrefixView spelling now owns the complete80Ch allocation; temporary
+derived storage is removed. All three exact siblings remain zero-difference.
+Other owner406930 is482/native482/all45/full29, still strict field rejection.
+Both release adapters remain28/all3/full0; session teardown remains1140/1135/
+all116/full1078 with5 extra. Shared lower-source changes select its five owners,
+both releases, creation and destroy-runtime-session, rather than historical
+header cohorts. See [lower contracts and EH closure](SESSION_LOWER_CLEANUP.md).
+In the creation graph, also inspect the actual EH frame: the209-byte private-
+EBX support parent differs from native273 before considering its call site.
+The relevant remaining contract is Win32 C-import exception visibility across
+the actual registration/runtime callers, not another receiver declaration.
 
 The previously untracked draw callback43E240/7 is now reviewed and complete exact
 normal COFF with its sole actual43DEC0/RET4 relocation. See

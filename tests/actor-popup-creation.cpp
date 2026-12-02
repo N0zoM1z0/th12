@@ -38,7 +38,7 @@ void Example(bool fail)
         assert(owner == allocation && g_SessionOwner4524 == owner);
         assert(!destructions && !deletions);
         // The caller owns the successful allocation. The popup array has no
-        // destruction work; this fixture closes the existing lifetime prefix.
+        // destruction work; this fixture closes the actual complete owner.
         reinterpret_cast<SessionVmOwner4524PrefixView *>(owner)->~SessionVmOwner4524PrefixView();
         ::operator delete(owner);
         assert(!g_SessionOwner4524 && destructions == 1 && deletions == 1);

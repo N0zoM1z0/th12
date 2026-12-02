@@ -457,7 +457,7 @@ int main()
     settings.RegisterContinue(); assert(settings.continueCount==9);
     settings.continueCount=-3; settings.RegisterContinue(); assert(settings.continueCount==-2);
     // All five actual lower bodies execute through the real session parent.
-    // These are physical-view fixtures, not original parent constructors.
+    // Physical-view fixtures; the popup owner's constructor is now recovered.
     Reset(8);
     reinterpret_cast<AnimationBindingListsView *>(g_RenderBatch)->first=0;
     reinterpret_cast<AnimationBindingListsView *>(g_RenderBatch)->second=0;

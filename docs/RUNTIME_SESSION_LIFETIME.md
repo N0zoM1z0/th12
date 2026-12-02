@@ -18,6 +18,12 @@ support. Its original VM interpreter and other incoming callers remain open.
 Current integrated results are in the handoff and latest frozen reports; older
 batch results below describe their named producer contexts.
 
+The scoped cold replay after completing the popup80Ch owner and refining the
+lower-cleanup CRT exception contract remains1140/native1135, all116 decoded
+candidate fields source-bound, full1078 differing/extra positions including5
+extra. Strict complete-size comparison rejects it. This is still a frontier,
+separate from exact lower services or successful real-CRT source examples.
+
 ## Reviewed owners and comparison
 
 | Source owner | Native address / complete bytes | Native linked fields |

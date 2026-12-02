@@ -10,17 +10,17 @@ remain separate work.
 | Complete owner | Native bytes | Candidate bytes | Linked fields | Result |
 | --- | ---: | ---: | ---: | --- |
 | List cleanup4280D0 | 231 | 231 | 21 | Exact |
-| VM owner43DC30 | 273 | 281 | 23 | Size frontier |
+| VM owner43DC30 | 273 | 273 | 23 | Exact, including EH cleanup closure |
 | Three-chain cleanup44A120 | 267 | 267 | 30 | Exact |
 | File cleanup40FA30 | 193 | 193 | 22 | Exact |
-| VM/binding owner406930 | 482 | 490 | 45 | Size frontier |
+| VM/binding owner406930 | 482 | 482 | 45 | 29 full differences; strict field rejection |
 | Settings adjustment422D70 | 90 | 86 | 2 | ABI/context frontier |
 
-Three complete target-bound cold primary PE/MAP/PDB owners match with691 bytes
-and all73 linked fields. Every boundary and origin was reviewed independently:
+The four exact rows have complete target-bound cold primary PE/MAP/PDB owners.
+Every boundary and origin was reviewed independently:
 all65/70/64/52/125/40 decoded native instructions are reachable, each returned
 extent ends before CC bytes, and Ghidra reports no external interior entries.
-Nonexact candidates have full decoded field inventories with all23/45/2 fields
+Nonexact candidates have full decoded field inventories with all45/2 fields
 source-bound; this grants no exact credit and relaxes no size, offset or ABI
 checks. The logical declarations are ordinary C++; the exact EBX/EAX receivers
 arise from actual LTCG body/caller context.
@@ -49,8 +49,12 @@ incorrectly omitted this marker operation.
 
 Owner43DC30 removes chains8/C and clears4B4524 before its actual VM member at18
 releases generated storage490. The VM clears its pointer unconditionally after
-free. The physical source view covers the lifetime prefix; the original80Ch
-constructor/allocation is not claimed as reconstructed.
+free. The physical owner now covers the complete80Ch popup allocation: named
+flags, file10, next slot14, VM18 and13 popup records at4CC. Its ordinary member
+construction, whole-owner clear, flag2 and publication are recovered through
+[creation43DD50](ACTOR_POPUP_CREATION.md). The historical type spelling retains
+`PrefixView` for established mappings; a temporary derived storage type has
+been removed. Original nominal class/name remains unknown.
 
 Owner406930 has a complete524h physical allocation, with VM4C, data500,
 bindings504 and auxiliary chain520. Nonzero gate3C and
@@ -63,10 +67,10 @@ The binding pointer504 is captured before4B43C4 is cleared. Actual C++ deletion
 runs the binding destructor and frees that captured allocation;504 is then
 cleared unconditionally. Data500 is read after those callbacks and conditionally
 freed/cleared. The final automatic VM destructor frees/clears generated storage4C4.
-The original constructors remain unsourced; fixture default construction of
-these physical views is not mapped as native parent construction.
+The406930 constructor remains unsourced; fixture default construction of
+that physical view is not mapped as native parent construction.
 
-Both VM owners retain native EH frames, but the candidate emits an additional
+The initial VM-owner candidates retain native EH frames, but emit an additional
 eight-byte EH-state store before final member destruction. Owner406930 also retains different register
 choices around settings adjustment and ID loads. Complete comparison
 rejects281/273 and490/482. Original declaration/TU/compiler context remains
@@ -80,6 +84,37 @@ register and scheduling differences remain. The strict full Oracle rejects it.
 The experiment's recipes, receipt, complete decoding and report are retained
 compactly in `.analysis/session-lower-cleanup/`; its disposable producer is
 removed. The configured `/EHs` contexts remain the maintained candidates.
+
+The later popup-creation review applies TH10's exception-contract lesson to
+the actual VC9 source: a TU-local `__declspec(nothrow)` declaration for CRT
+`free`, before parsing the inline VM destructor, removes the extra state
+store under `/EHs`. This does not change the allocator ABI or VM cleanup body.
+The first cold result is273/all23/full0 for43DC30 and482/all45/full29 for406930;
+the three exact sibling bodies remain zero-difference. The latter still has
+settings-call input registers and ID/manager scheduling differences, including
+manager field133 versus native130; no exact credit follows from equal sizes.
+
+The first273-byte parent result was insufficient on its own: its emitted EH
+cleanup passes VM18 in ESI to a private30-byte VM destructor, whereas the native
+cleanup uses ECX and the actual34-byte destructor4026E0. Native handler49700B
+references a36-byte FuncInfo at4AB83C with one state; unwind map4AB834 transitions
+to -1 through497000, loads saved owner at EBP+4, adds18 and tails to4026E0.
+Review that full metadata/cleanup path as well as all23 parent-body fields.
+The real Stage constructor's8+3 VM arrays supply the observed constructor and
+destructor address escapes at402970. The ownership context preserves those
+source edges with an independent Stage receiver; it does not force a register
+or invent a destructor function type.
+
+The maintained cold ownership graph now closes that obligation. Parent273/all23
+and every byte agree with the native stack receiver and RET4. The full27-byte
+EH handler and its3 decoded fields,36-byte FuncInfo,8-byte unwind map,11-byte
+ECX/member18 cleanup with its sole tail field, and actual34-byte VM destructor
+with its sole free field also agree after exhaustive role-bound normalization.
+The VM destructor is emitted by real selected source with full PDB ownership;
+the Stage array address escapes preserve its public ECX interface. All three
+existing exact siblings replay with zero differences in this same cold family.
+406930 remains482/all45/full29 and strict field rejection. No metadata bytes
+were copied into C++ and no ABI declaration was fabricated.
 
 ## Settings and the former incomplete dispatcher boundary
 
@@ -126,18 +161,16 @@ The expanded session executable also runs all five bodies through the actual
 parent and checks captured deletion after replacement publication. These are
 owned-source semantics checks, not original-game runtime equivalence.
 
-Cold native/candidate decodings, full Oracle reports, field inventories and
-passing CRT logs are retained under `.analysis/session-lower-cleanup/`.
-The complete session/helper, dispatcher and outer-shutdown families are rebuilt
-with the actual sources. Their complete candidates are1140/1135,138/141 and
-439/431; all116/16/35 candidate fields are source-bound, without exact credit.
-Independently controlled exact-owner contexts keep
-their existing lower boundaries; sharing a header does not authorize broad
-historical replay. The existing continue26 and sound-stop77 helpers retain complete zero-difference
-comparisons; overlay stays83/88. Every configured artifact receipt is current,
-with none missing or stale. Both CRT drivers, lightweight CI, generated progress
-and staged/working diff checks pass. Reproducible CRT binaries are pruned after
-retaining passing logs; current comparison families and receipts stay together.
+The current owner change selects the five lower owners, both singleton release
+adapters, popup creation and actual session teardown. The adapters remain28/
+all3/full0 each; session remains1140/native1135/all116/full1078 with5 extra and
+strict size rejection. Unchanged continue/sound/overlay/outer-shutdown contexts
+are not replayed merely because they share declarations. Older named reports
+and receipt claims describe historical checkpoints, not intact caches. Source
+and recipe checkpoints remain in Git; disposable families and their receipts
+are removed together after terminal verification under [artifact policy](RE_ARTIFACTS.md).
+The current creation, lower-cleanup and runtime-session real-CRT source drivers
+all pass with the complete popup owner. Lightweight CI and diff checks pass.
 The LTCG anchor executables are never run as games.
 
 ```bash

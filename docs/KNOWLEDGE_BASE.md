@@ -6106,3 +6106,29 @@ publication/initialization and differs in the parent EBX save/move/restore versu
 native stack/RET4. Strict size guard rejects; no exact credit. Source, profile
 and actual callee input roles remain separate. See
 [creation contract and selectors](ACTOR_POPUP_CREATION.md).
+
+## Popup owning type, CRT exception contract and EH closure, 2026-12-02
+
+The actual80Ch owner now contains VM18 and13 popup records at4CC directly,
+with its recovered clear/flag2/publication constructor. The historical
+SessionVmOwner4524PrefixView spelling remains for existing mappings; the
+temporary derived storage projection is removed. That structural refinement
+alone leaves creator120/native117/all7/full28 unchanged.
+
+TH10's useful exception-contract lesson applies with TH12's pinned VC9: expose
+the real CRT free no-C++-throw contract locally before parsing the inline VM
+destructor under/EHs. This removes the extra eight-byte state store and gives
+parent43DC30 a complete273/all23/full0 body. A first body-only check is still
+insufficient: the initial EH thunk passes ESI to a private30-byte VM destructor,
+whereas native saved-owner EBP+4/member18 cleanup needs ECX and34 bytes.
+
+The real Stage8+3 VM arrays supply the observed destructor/constructor address
+escapes. In the maintained cold lower ownership graph, parent273/all23 and
+every byte agree; full EH handler27/all3, FuncInfo36, unwind map8, ECX cleanup11/
+all1 and real VM destructor34/all1 also agree with fixed roles and complete
+source/PDB ownership. Native metadata has one unwind state transitioning to -1.
+All three existing exact sibling owners retain zero-difference comparisons;
+406930 becomes482/native482/all45/full29 with its manager field at133 instead
+of130 and settings/register scheduling differences, so remains nonexact.
+No metadata bytes, fake destructor ABI or forced registers entered the source.
+See [lower cleanup details](SESSION_LOWER_CLEANUP.md).

@@ -1,10 +1,13 @@
 # Actor instruction popup creation
 
 CreateActorInstructionPopups43DD50..43DDC4 now has complete source in
-ActorPopupCreation.cpp. The private concrete storage derives from the existing
-4524 lifetime prefix and appends13 actual ActorInstructionPopup members. Its
+ActorPopupCreation.cpp. The existing4524 lifetime type now owns the actual VM
+and13 ActorInstructionPopup members in one complete allocation. Its
 size80Ch, VM18 and slot4CCh offsets are compiler-checked. This is a recovered
-physical composition, not proof of the original nominal inheritance/name.
+physical composition, not proof of the original nominal class/name. The
+historical `SessionVmOwner4524PrefixView` spelling is retained for the established
+lifetime mappings, although this allocation is now complete. The temporary
+derived-storage projection has been removed.
 
 ## Construction and publication
 
@@ -24,10 +27,10 @@ return 0; }` semantics, using actual parent cleanup and operator delete, and
 return the same allocated owner on success. No initializer return was altered
 to manufacture this branch.
 
-The derived storage's implicit destructor has no extra popup destruction work.
-Its base lifetime destructor removes both chains, clears the singleton and
+The popup records have no extra destruction work.
+The owning destructor removes both chains, clears the singleton and
 then automatically destroys the VM exactly once. Do not duplicate VM cleanup
-by explicitly calling the prefix destructor from a second owning member body.
+by explicitly calling that destructor from a second owning member body.
 Allocation, constructed storage and published singleton are distinct phases.
 
 ## Boundary and origin
@@ -70,11 +73,25 @@ source edges and independent logical inputs, not fake register declarations,
 unused parameters, padding or forced returns. They reduce the creator to the
 current120-byte frontier; the parent input-role question remains open.
 
+A further bounded control added the existing dynamic lower-cleanup root and
+settings source with independent cleanup operation/receiver/amount inputs.
+The complete result stayed120/native117/all7/full28; those diagnostic-only
+edges were removed. Separately, VC9 still emits a QAE thiscall destructor when
+the source destructor is written `__stdcall`, both in a tiny member control
+and the actual release source. This syntax does not supply the native stack
+boundary. No calling-convention attribute was added to the maintained type.
+Completing the same owning class instead of deriving from its lifetime prefix
+also leaves the complete creator120/native117/all7/full28 unchanged before the
+separate CRT exception-contract refinement. Member ownership is retained for
+source fidelity, without claiming it alone closes the codegen frontier.
+
 ## Scoped replay and source examples
 
-Creation source/root changes select only the new creation unit. No maintained
-initializer, update/draw, VM or lower-cleanup source was modified to add it.
-Do not replay historical cohorts merely to refill removed caches.
+Creation-only source/root changes select the creation unit. Completing the
+shared owner or changing lower cleanup also selects its five lower owners,
+both singleton releases and actual runtime-session teardown. Unchanged
+initializer, update/draw and historical header cohorts are not replayed merely
+to refill removed caches.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit create-actor-instruction-popups
@@ -85,7 +102,7 @@ scripts/repo-python scripts/test-actor-popup-creation.py
 The bounded real-CRT source driver passes through actual creation and VM
 construction. A seeded allocation fixture observes precisely80Ch allocation,
 whole-owner clear/flag2 before initialization, overwriting prior singleton
-publication, success identity, failure deletion, redzones and exactly one base
+publication, success identity, failure deletion, redzones and exactly one owner
 cleanup. Initializer and parent-body boundaries are explicit runtime fixtures;
 the real VM member destructor still frees/clears generated storage automatically.
 The fixture's nonzero initializer status is never used by the native producer,

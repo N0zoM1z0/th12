@@ -1,3 +1,7 @@
+#include <stdlib.h>
+// The CRT deallocator does not throw C++ exceptions. Make that contract
+// visible before the inline VM member destructor is parsed under /EHs.
+extern "C" __declspec(nothrow) void __cdecl free(void *);
 #include "SessionLowerCleanup.hpp"
 #include "MainRuntime.hpp"
 #include <new>

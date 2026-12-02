@@ -136,6 +136,20 @@ the scan's coverage. This identifies lifecycle publication, not a per-frame
 writer to insert into a drawing probe. Whether the actual constructor/member/TU
 context explains the remaining reference loads is still an open question.
 
+The266-byte constructor first constructs VMs14/4C8, then clears timer flag bits
+atA40/A54 and256 addresses fromA68 with78h stride. Its following eight groups
+haveE4h stride, two vector-constructor calls per group (seven elements,8-byte
+stride), and a timer flag at8328 plus the group displacement. Another loop
+clears129 flag locations from89E4 with74h stride; C410/C430 are also cleared
+before the whole-owner memset/publication. These are observed construction
+operations, not a complete nominal member declaration. In particular, the
+existing actor-reference projection starts its actor pointers atAAC; the timer-
+bearing record starts atA58 and the actor pointer is54h into it. Do not turn
+that shifted lookup projection into an owning array beginning atAAC when
+recovering the full constructor. The two vector constructors402710/4395C0
+both return their ECX receiver in EAX, but their distinct original types remain
+unknown. No constructor source or exact credit is claimed by this inspection.
+
 
 A bounded callback-partition control linked this same facade under/GL instead
 of as normal COFF, with the same source/profile/root and separate producer

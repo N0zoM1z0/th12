@@ -1,7 +1,9 @@
 #pragma once
 #include "RuntimeSessionLifetime.hpp"
 #include "SceneAnimationVm.hpp"
+#include "SecondaryInstructionUi.hpp"
 #include "VmBindings.hpp"
+#include <string.h>
 
 struct SessionOwnedNodeView;
 struct SessionOwnedNodeVtableView
@@ -21,14 +23,22 @@ struct SessionListOwner44f4PrefixView
     unsigned char unknown010[8];
     SessionOwnedNodeView *first;
 };
-// Observed lifetime prefix only; original construction/80Ch allocation extend
-// beyond the actual VM. Default construction is not mapped as the original.
+// Full 80Ch popup allocation recovered at 43DD50. Keep the established type
+// name for existing lifetime mappings; original nominal class remains unknown.
 struct SessionVmOwner4524PrefixView
 {
-    unsigned char unknown000[8];
+    unsigned int stateFlags, unknown004;
     ChainElement *updateChain,*drawChain;
-    unsigned char unknown010[8];
+    AnimationDocumentView *file;
+    int nextPopup;
     SceneAnimationVmView vm;
+    ActorInstructionPopup popups[13];
+    SessionVmOwner4524PrefixView()
+    {
+        memset(this, 0, sizeof(*this));
+        stateFlags |= 2u;
+        g_SessionOwner4524 = this;
+    }
     ~SessionVmOwner4524PrefixView();
 };
 struct SessionThreeChainOwner4534PrefixView
@@ -73,6 +83,10 @@ typedef char SessionLowerCleanupLayout[(
     offsetof(SessionOwnedNodeView,next)==8 &&
     offsetof(SessionListOwner44f4PrefixView,first)==0x18 &&
     offsetof(SessionVmOwner4524PrefixView,vm)==0x18 &&
+    offsetof(SessionVmOwner4524PrefixView,file)==0x10 &&
+    offsetof(SessionVmOwner4524PrefixView,nextPopup)==0x14 &&
+    offsetof(SessionVmOwner4524PrefixView,popups)==0x4cc &&
+    sizeof(SessionVmOwner4524PrefixView)==0x80c &&
     offsetof(SessionThreeChainOwner4534PrefixView,auxiliaryChain)==0x24 &&
     offsetof(SessionThreeChainOwner4534PrefixView,animationId)==0x3c &&
     offsetof(SessionFileOwner43d4PrefixView,file)==0x10 &&
