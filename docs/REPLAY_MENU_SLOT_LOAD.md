@@ -63,4 +63,5 @@ reader exceptions and allocation exceptions are covered. This does not prove
 file parsing, original-game runtime equivalence, product closure or portability.
 Historical menu/deletion/lifetime cohorts were not replayed: no existing source
 or header changed. Their canonical recipes remain separate. The reader now has
-source above; its register frontier and save writer43BC10/1856 remain open.
+source above; its register frontier remains open. The [save writer now has
+source](REPLAY_MENU_SLOT_SAVE.md) with its own complete nonexact comparison.

@@ -31,6 +31,14 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Save writer43BC10/1856](REPLAY_MENU_SLOT_SAVE.md) now has complete source.
+Final22-TU candidate1855/all93 versus native1856/all93 retains1390 differing/
+missing bytes across the complete extents; strict size rejection, no exact credit.
+All10 three-TU CRT serialization/USER/repeat/finish/open-failure cases pass.
+Preserve captured replay owner, conditional sentinel, two-pass per-stage streams,
+counter updates only before saved bit0, first-stage0 sentinel behavior, fresh file
+handles/lock flags, both USER writes and unconditional final saved-bit/return0.
+
 [Slot reader43C350/441/all18](REPLAY_MENU_SLOT_READ.md) now has complete source.
 Final20-TU cold strict replay retains6 register-byte differences at192/194/201/
 213/236/239, around malloc and metadata reloads. All14 two-TU real-CRT disk/
@@ -42,7 +50,7 @@ caller contexts remain open; no register-forcing declarations are added.
 [Slot load factory43B6F0/198/all10](REPLAY_MENU_SLOT_LOAD.md) is complete cold
 exact, including EH49760B and actual replay/input lifetime bindings. All8
 four-TU CRT allocation/ownership/reader-result/exception cases pass. The reader
-now has source above; save writer43BC10/1856 remains unsourced. No existing cohort was
+and save writer now have source above. No existing cohort was
 replayed for this separate source/recipe.
 
 [Replay state-handler dependencies](REPLAY_MENU_DEPENDENCIES.md) now supply
@@ -86,12 +94,12 @@ Close the first handler's actual file services, then advance the later bands:
 |4329A0/3428 | Modes1..10,11 default; sourced3384/native3428, open codegen |
 |43B6F0/198 | Actual slot load factory; complete cold exact, all10 fields |
 |43C350/441 | Actual slot reader; complete source441/all18/full6, nonexact |
-|43BC10/1856 | Actual filename/name/flag save service; unsourced dependency |
+|43BC10/1856 | Actual save service; complete source1855/native1856/all93/full1390 |
 |433BB0/3284 | Modes12..19; unsourced |
 |434900/3240 | Modes20..26; unsourced |
 
 Inspect the complete selected owner before coding and reuse existing providers.
-The save writer and actual caller contexts are concrete next closures in this path;
+Integrating actual file services with the first menu caller is the next closure;
 their observed ABIs are retained without production return stubs. Providing the
 actual handler leaves script lookup73/75 and PushMenuSelection63/61 open.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open
@@ -122,7 +130,16 @@ scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 ```
 
-For the new reader source, select its own context only:
+For the new save source, select its own context only:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot
+scripts/repo-python scripts/compare-linked-function.py --unit save-replay-menu-slot
+scripts/repo-python scripts/test-replay-menu-slot-save.py
+```
+
+The save comparison currently rejects its documented size frontier. For the
+earlier reader source, select its own context only:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit read-replay-menu-slot
@@ -196,6 +213,8 @@ The earlier six dependency/state/slot/test families and the new slot-load compar
 test families, with their private reports, were removed after final verification.
 The new slot-reader comparison/test families and their private reports were also
 removed after its terminal441/all18/full6 and14-case verification.
+The save comparison/test families and private reports were removed after its
+terminal1855/native1856/all93/full1390 comparison and10 passing source cases.
 No compiler/analyzer/test job remains
 running for this checkpoint. Cold-build only the selected unit before comparison.
 Preserve private inputs/game/manuals, both Wine prefixes, immutable tool selections,

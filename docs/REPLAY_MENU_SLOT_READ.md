@@ -101,4 +101,6 @@ The initial combined signature/version guard produced the same441 bytes with
 failure checks recover the native block order and all18 field locations. The
 combined-guard control is excluded. No volatile fields, forced registers,
 synthetic ABI arguments or inert stack words are added to close the remaining6.
-The actual save/startup caller contexts and original nominal types remain open.
+The actual integrated caller contexts and original nominal types remain open.
+The [save writer now has separate source](REPLAY_MENU_SLOT_SAVE.md); startup
+remains unsourced.

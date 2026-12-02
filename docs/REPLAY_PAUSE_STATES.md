@@ -92,7 +92,8 @@ cleared before save. After mode9/timer reset, the current workspace singleton
 receives the captured receiver's name. A writer return-1 still reaches load and
 publication. The [load198 factory now has exact source](REPLAY_MENU_SLOT_LOAD.md);
 its [reader441 now has source](REPLAY_MENU_SLOT_READ.md), retaining6 register
-differences. The save1856 body remains unsourced.
+differences. The [save1856 body now has source](REPLAY_MENU_SLOT_SAVE.md), with
+its separate1855/native1856 nonexact comparison.
 
 The reviewed load factory43B6F0 constructs a2E0h replay owner with eight cursor
 members, sets word10 to2, then calls file reader43C350/441 with stack owner and

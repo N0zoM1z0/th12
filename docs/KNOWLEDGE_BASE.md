@@ -8,6 +8,17 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Replay slot save43BC10/1856 now has complete source. Final22-TU candidate1855/
+all93/native1856/all93/full1390 remains strict size rejection; no exact credit.
+All10 three-TU CRT save serialization, USER alignment/summary, repeat/finish and
+open-failure examples pass. Keep captured replay owner, saved-bit-gated terminator/
+counters, all records then all samples per stage, first-stage0 sentinel behavior,
+two float roundings of timing24/2C, inverse transform order, fresh handle/lock
+checks and both USER blocks even after file failure. Final saved bit/return0 do
+not imply successful writes. [Contracts and commands](REPLAY_MENU_SLOT_SAVE.md).
+Next integrate the actual file services into the first menu caller; later bands
+and startup remain unsourced, and codegen/runtime/product gates remain separate.
+
 Replay slot reader43C350 now has complete source. Final20-TU cold441/all18/full6
 differs only in allocation/header-reload register choices192/194/201/213/236/239;
 strict comparison rejects it. Separate signature/version checks recover the native
@@ -17,7 +28,7 @@ the original filename and skips validation. Preserve two transform passes, fresh
 header sizes, ignored decompressor result, count>=8 selecting6, count7 selecting7,
 three cursor writes per signed stage index and fresh final resource cleanup flag.
 See [reader contracts and commands](REPLAY_MENU_SLOT_READ.md). Actual save1856
-and startup1487 callers remain unsourced. No historical provider cohort replay.
+now has source above; startup1487 remains unsourced. No historical provider cohort replay.
 
 Replay slot load factory43B6F0/198/all10 is complete cold exact in its five-TU
 context, including EH49760B and actual cursor/replay lifetime providers. Preserve
@@ -25,7 +36,7 @@ full2E0h zeroing after eight cursor constructors, mode2 before reader, same-poin
 success, every-nonzero-result deletion, no singleton publication, and no deletion
 guard around a throwing reader. All8 four-TU real-CRT allocation/ownership/result/
 exception examples pass. [Contracts and commands](REPLAY_MENU_SLOT_LOAD.md).
-Actual reader43C350 now has source above; save43BC10/1856 remains unsourced. Menu and lifetime
+Actual reader43C350 and save43BC10 now have source above. Menu and lifetime
 historical cohorts were not replayed for this independent source/recipe.
 
 First replay state handler4329A0 now has complete source for modes1..10,11/default
@@ -37,7 +48,7 @@ across time64, fresh selected slot after save, captured index before load and
 fresh last-name workspace after timer reset. Actual slot deletion43B7C0/18/all2
 is independently complete cold exact. See [contracts and commands](REPLAY_PAUSE_STATES.md).
 Actual handler context leaves script lookup73/75 and selection push63/61 open;
-the slot reader441 now has source above; save1856 and two later state bands remain unsourced.
+slot reader441/save1856 now have source above; two later state bands remain unsourced.
 
 Pause restoration432960/59/all7 is complete cold exact, with actual normal-COFF
 sound resume and queue/music providers. Clear current session flag10, resume
