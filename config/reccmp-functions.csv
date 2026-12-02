@@ -840,3 +840,5 @@ CreateSessionReferences,0x00436410,function
 InitializeSessionOwner43c4,0x00406880,function
 CreateSessionOwner43c4,0x00406B20,function
 ConstructSessionOwner43c4,0x00406850,function
+InitializeScriptViewerManagers,0x0040ED80,function
+LoadScriptViewerManagers,0x0040ED70,function

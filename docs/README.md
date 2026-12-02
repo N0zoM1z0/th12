@@ -55,6 +55,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Retained-pool records, paired VM lifetimes and caller context](SESSION_RETAINED_POOL.md)
 - [Lower session cleanup and settings notification](SESSION_LOWER_CLEANUP.md)
 - [Session owner43c4 construction and chain registration](SESSION_OWNER_43C4_CREATION.md)
+- [Script viewer manager startup and loader facade](SCRIPT_VIEWER_STARTUP.md)
 - [Host event dispatch and animation flag bits](SESSION_HOST_EVENTS.md)
 - [Secondary master ownership and teardown](MASTER_LIFETIME.md)
 - [Secondary master scheduling and physical accessors](MASTER_SCHEDULING.md)

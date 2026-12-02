@@ -29,6 +29,24 @@ the provisional denominator and indeterminate authorship remain open.
 ## Latest verified checkpoint and next source owner
 
 
+Script-viewer startup40ED80/111 and its loader40ED70/10 now have complete
+ordinary source and a shared selected cold context with all seven actual
+factory/selection graphs. Startup109/111/all11/full102 and loader8/10/all1/full8
+are strict size rejections. Full normalized instruction sequences differ only
+by absent entry PUSH ECX/exit POP ECX in each. Native preserves incoming ECX;
+the cause must not be assumed to be inert padding. No exact credit. All nine real-CRT
+order/reload/selection/failure-return/exception cases pass. Removing seven factory
+probe callers, actual _beginthreadex callback escape and ordinary member form
+leave the frontier unchanged; member normalized code is identical. Reference
+initializer1568/1557/all43/full1502 and factory150/151/all7/full122 also remain
+unchanged. See [startup contracts and scoped commands](SCRIPT_VIEWER_STARTUP.md).
+Select only initialize-script-viewer-managers and load-script-viewer-managers
+for its shared producer. Next source the790h viewer lifetime: names34/count38,
+selectors3C/114/1EC, worker10 and VM2C8; destructor40EBA0/462 and name cleanup
+40E850/83 retain real captured/fresh-read ownership. Constructor40EA30/155,
+registration40EAD0 and factory40EDF0 remain source obligations. Investigate
+those real owners before any frame/profile tuning; no inert stack slot is valid.
+
 Owner43c4 construction406850/47, registration406880/173 and factory406B20/105
 are now complete exact, all3/6/7 exhaustive fields and every byte, in one cold
 primary ownership TU. The constructor fills a recovered inventory gap after
@@ -38,10 +56,10 @@ owners. Same-image actual VM107/all1 agrees; the full destructor stays482/all45/
 full27. See [creation contracts](SESSION_OWNER_43C4_CREATION.md). Select only
 construct-session-owner-43c4, initialize-session-owner-43c4 and
 create-session-owner-43c4 for the single shared producer, then its CRT driver.
-The next real caller40ED80/111 is the script-viewer manager startup, corroborated
+The now-sourced caller40ED80/111 is the script-viewer manager startup, corroborated
 by TH10's ScriptViewer::InitializeManagers: selected filename34/114, program
-subroutine count into selection1EC, moves1/-1 and state30=1. Source that caller
-and its ownership context next; callback406BB0/7, draw facade406BC0/6 and
+subroutine count into selection1EC, moves1/-1 and state30=1. Its complete cold
+result is above; callback406BB0/7, draw facade406BC0/6 and
 update406CE0/232 remain next-work candidates rather than accepted units.
 
 Reference startup435AE0/1557 and factory436410/151 now have complete source.
@@ -62,8 +80,8 @@ shared producer; run the scoped CRT driver. No historical header cohort is
 replayed for the declaration-only owning-header change. TH10's derived vector
 arithmetic value-type control exchanges two x87 operand loads only; factory
 normalized code is identical and the receiver/frame frontier remains. The real
-40ED80/111 startup caller remains a source obligation; its406B20/105 factory
-is now exact as described above.
+40ED80/111 startup caller now has source but leaves this frontier unchanged;
+its406B20/105 factory is exact as described above.
 Constructor-TU free nonthrowing visibility removes mixed-context destructor EH
 stores, returning417/native415/all32/full143; slot-pointer/helper controls do not
 close the two-byte address-materialization difference. No control is retained.

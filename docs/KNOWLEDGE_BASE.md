@@ -1,5 +1,17 @@
 # TH12 knowledge base
 
+Script-viewer manager startup40ED80 and loader40ED70 now have complete source.
+Their selected cold results109/111/all11/full102 and8/10/all1/full8 remain strict
+size rejections: normalized instruction sequences only lack native entry PUSH
+ECX/exit POP ECX. All nine real-CRT order/reload/selection/exception cases pass.
+Removing seven factory probe callers, the real CRT callback-address escape and
+ordinary-member spelling do not close the difference; member normalized code
+is identical. The real new caller also leaves reference initialization/factory
+frontiers unchanged. Preserve the actual reads and proceed through the790h
+viewer lifetime instead of manufacturing a stack slot. See
+[startup evidence](SCRIPT_VIEWER_STARTUP.md).
+
+
 Owner43c4 now has complete exact ordinary constructor406850/47, registration
 406880/173 and factory406B20/105, all3/6/7 fields and every byte in one cold
 primary ownership TU. The recovered constructor gap has independent boundary/
