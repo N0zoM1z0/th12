@@ -850,3 +850,9 @@ CreateScriptViewer,0x0040EDF0,function
 FormatSmallAsciiText,0x00401720,function
 DrawScriptViewer,0x0040F350,function
 ScriptViewerDrawCallback,0x0040F660,function
+UpdateScriptViewer,0x0040EE80,function
+ScriptViewerUpdateCallback,0x0040F650,function
+SuspendScriptViewerOwner,0x0040E810,function
+SuspendScriptViewerReferences,0x0040EA10,function
+SetNextRuntimeMode,0x0040F720,function
+StartRuntimeWorker,0x00464CB0,function

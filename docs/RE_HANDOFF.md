@@ -28,6 +28,27 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+ScriptViewer update40EE80/1228 now has complete ordinary source and full native
+comparison. The selected cold body binds all78 fields and differs only at36
+positions601..639 in spawn-parameter/name scheduling; no exact credit. Selection
+pointer helpers and a typed16-byte tail restore all other bytes. Capture-name
+54-difference, inline initialization36-difference and vector1244/1228 controls
+are excluded. Its registered callback40F650/5 is complete exact, all1 field.
+Independent cold owner suspension40E810/30/all0, runtime mode40F720/30/all0 and
+worker start464CB0/56/all2 are also complete exact. Actual Stop101/all3 agrees;
+name cleanup83/all2 remains zero in the update image. Reference suspension
+40EA10 stays29/native31/all2/full29, missing native ECX save/restore. The other
+calls are in unsourced4227C0; do not manufacture the stack word. See
+[update contracts, source protocols and selected commands](SCRIPT_VIEWER_UPDATE.md).
+Only update-script-viewer and script-viewer-update-callback share the47-TU
+producer; the four new services have their own three small producers. No old
+header cohort is replayed for the new member declaration. The20-case CRT driver
+covers enumeration discrepancies and table replacement, physical input overlay,
+selection/global reloads, spawn/release order, captured pool and worker states.
+Next integrate the already-sourced CreateSecondaryActor412990 factory graph at
+the remaining spawn block. Reset436100/324, host suspension41D560/1108,
+emitter refresh4385B0/1968 and4227C0 remain concrete unsourced dependencies.
+
 ScriptViewer Draw40F350/768 now has complete source; its registered callback
 40F660/10 is complete exact, all1 field and every byte. Actual chain-element
 address/context publication restores EDI preservation; direct-only callers give8/
@@ -40,8 +61,8 @@ late-renderer source control fails at the expected exit42. Final same-image actu
 small formatter103/all4, ordinary formatter80/all4 and queue207/all0 fully agree.
 See [drawing contracts and scoped commands](SCRIPT_VIEWER_DRAWING.md). Select
 only draw-script-viewer and script-viewer-draw-callback for one shared producer.
-Next recover actual main update40EE80/1228 and callback40F650/5. Its real caller
-graph can inform the remaining draw scheduling frontier. Startup's separate frame
+Update40EE80/1228 and callback40F650/5 now have source as above; the callback
+is exact. Their real caller graph can inform the remaining draw frontier. Startup's separate frame
 frontier remains open; its historical producer need not replay for this new TU.
 
 Small-font formatter401720/103 is now complete exact, all4 fields/every byte,
@@ -71,8 +92,8 @@ See [creation proof and scoped commands](SCRIPT_VIEWER_CREATION.md) and
 [lifetime proof](SCRIPT_VIEWER_LIFETIME.md). Select only these five units for one
 shared producer after its primary/header changes; no historical cohort replay.
 The drawing owner and callback now have source as above; the callback is exact.
-Next source main update40EE80/1228 and its tail40F650/5. Startup's separate frame
-frontier below remains open; the update callback is still a fixed typed boundary.
+The update and its tail40F650/5 now have source as above; the tail is exact.
+Startup's separate frame frontier below remains open.
 
 Script-viewer startup40ED80/111 and its loader40ED70/10 now have complete
 ordinary source and a shared selected cold context with all seven actual

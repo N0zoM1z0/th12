@@ -849,3 +849,9 @@ CreateScriptViewer
 FormatSmallAsciiText
 DrawScriptViewer
 ScriptViewerDrawCallback
+UpdateScriptViewer
+ScriptViewerUpdateCallback
+SuspendScriptViewerOwner
+SuspendScriptViewerReferences
+SetNextRuntimeMode
+StartRuntimeWorker

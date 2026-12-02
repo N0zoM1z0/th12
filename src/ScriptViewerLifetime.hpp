@@ -27,6 +27,7 @@ struct ScriptViewerLifetimeView
     void ClearScriptNames();
     int RegisterTasks();
     int Draw();
+    int Update();
 };
 typedef char ScriptViewerLifetimeLayout[(
     offsetof(ScriptViewerLifetimeView,worker)==0x10 &&

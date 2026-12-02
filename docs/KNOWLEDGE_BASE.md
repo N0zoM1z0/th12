@@ -1,5 +1,18 @@
 # TH12 knowledge base
 
+Viewer Update40EE80/1228 now has complete ordinary source. Selection-pointer
+snapshots and a typed16-byte tail reduce its full differences493 to36; all78
+fields bind and every byte outside spawn offsets601..639 agrees. It remains
+nonexact. Its5-byte tail callback, owner suspension40E810/30, mode40F720/30 and
+worker start464CB0/56 each have complete independent cold zero-difference proof.
+Reference suspension40EA10 remains29/31 with missing ECX preservation; its
+other actual callers are in unsourced4227C0. See
+[update contracts and bounded controls](SCRIPT_VIEWER_UPDATE.md). Next integrate
+the actual412990 factory graph at the spawn block; no fake register/frame fix
+is retained. The source protocols cover two-pass file enumeration discrepancies,
+allocation-time table replacement, input overlay, manager/global reloads and
+worker sequencing separately from native-product closure.
+
 Viewer Draw40F350/768 now has complete ordinary source and callback40F660/10
 is exact, all1 field/every byte. Real callback-address/context publication through
 a ChainElement restores EDI preservation. Final Draw768/all59/full408 remains
@@ -8,7 +21,7 @@ return scheduling differs. Per-state preview recovers the two actual VM paths;
 void/int helper controls leave the same final diagnostics. All thirteen real-CRT
 state/reload/color/precision/renderer protocols pass; the late-renderer control
 fails with expected exit42. Same-image actual queue/format providers still agree.
-Next source update40EE80/1228 and its5-byte tail callback before further tuning.
+The update and its5-byte tail now have source and independent results above.
 See [drawing contracts](SCRIPT_VIEWER_DRAWING.md).
 
 Small-font formatter401720/103 now has complete exact ordinary source, all4

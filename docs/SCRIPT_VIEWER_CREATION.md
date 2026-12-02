@@ -33,7 +33,8 @@ context assignment. The update chain uses callback40F650 and priority5; the
 draw chain uses40F660 and priority46. The owner publishes each element only
 after real chain registration. Those callbacks are typed fixed boundaries
 in this creation checkpoint. The later [drawing checkpoint](SCRIPT_VIEWER_DRAWING.md)
-supplies40F660/10 as exact source; the update body remains a separate obligation.
+supplies40F660/10 as exact source. The later [update checkpoint](SCRIPT_VIEWER_UPDATE.md)
+supplies40EE80/1228 with an open spawn frontier and exact tail40F650/5.
 
 CreateScriptViewer allocates790h, invokes the actual constructor, and calls
 RegisterTasks. A nonzero result destroys/deallocates the captured owner and

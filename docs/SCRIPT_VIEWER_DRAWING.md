@@ -144,5 +144,5 @@ stays768/all59/full408 and callback10/all1/full0; this control does not improve
 codegen. Do not repeat a void/int helper change alone. The final actual small
 formatter103/all4, normal formatter80/all4 and queue207/all0 still replay fully
 with zero differences in this image. Only callback40F660 enters matches.csv.
-The remaining41-call update40EE80/1228 and its tail callback40F650/5 are the next
-real owner graph to reconstruct before more scheduling/profile controls.
+The later [update checkpoint](SCRIPT_VIEWER_UPDATE.md) supplies40EE80/1228 and
+its exact tail40F650/5. Its spawn block retains a separate scheduling frontier.

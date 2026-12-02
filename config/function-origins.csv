@@ -179,6 +179,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040EDF0,unknown,ScriptViewerLifetime,indeterminate,unknown,th12-script-viewer-creation-origin-2026-12-02
 0x0040EE80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040F350,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040F650,unknown,ScriptViewerUpdate,indeterminate,unknown,th12-script-viewer-update-origin-2026-12-02
 0x0040F660,unknown,ScriptViewerDrawing,indeterminate,unknown,th12-script-viewer-drawing-origin-2026-12-02
 0x0040F690,unknown,ReplayInput,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x0040F720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
