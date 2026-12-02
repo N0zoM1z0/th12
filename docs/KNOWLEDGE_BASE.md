@@ -6203,3 +6203,35 @@ with flagC3E4, endingC3FC before grace timerC400. Whether that is an array129 or
 pool128 plus separate member remains unknown. These observations refine the
 full owning declaration without overlapping timer arrays or source/exact credit.
 See [member observations](ACTOR_POPUP_DRAWING.md).
+
+
+## Exact full reference construction and real member ownership, 2026-12-02
+
+4359A0/266 now has complete natural constructor source and fullC59Ch owning
+layout. Keep the historical SessionReferencesLifetimePrefixView spelling for
+existing lifetime mappings, but its two actual VMs, prefix timers,256 shots,
+eight emitter groups,129 constructed area-sized positions and late timers are
+now real members. Existing lookup/damage views keep their shifted bases and
+128-slot allocator domain. Array129 versus array128 plus a separate record is
+still a nominal-declaration hypothesis, not proven original source identity.
+
+The body only clears the complete allocation and publishes4B4514, without flag2.
+All pre-clear timer masks and pair-array calls come from real C++ construction.
+First normal COFF258/all10 validates the layout/roles; first cold linked primary
+266/native266/all10/full0 agrees in full PDB/MAP ownership with stack receiver,
+RET4 and EAX owner. Distinct no-op pair constructors3/3 and the actual generated
+vector iterator33/all0 also agree with402710/4395C0/402790; no returns, registers,
+raw bytes or frame padding were manufactured. Stage8+3 VM arrays preserve the
+actual ECX VM interfaces. Full handler27/all3, FuncInfo36, unwind map16, saved-
+owner EBP+4 thunks for VM14/4C8 (11/14 bytes), VM constructor107/all1 and VM
+destructor34/all1 agree. Only the266-byte primary adds canonical credit.
+
+Independent native CFG covers71 instructions/266 bytes including the executed
+loop alignment. The actual factory calls at436452, preceding return/INT3 and
+following six INT3/helper bytes are reviewed; no exterior interior references
+were found. Origin stays indeterminate. Generic references destructor417/415/
+all32/full143 and release28/all3/full0 survive the expanded owning type; actual
+session remains1140/1135/all116/full1078. The unchanged dispatcher/outer/header
+cohorts are not replayed. Constructor source now supplies a real publisher for
+the popup drawing-context question; startup435AE0 and factory436410 remain open.
+See [constructor contracts and verification](SESSION_REFERENCES_CONSTRUCTION.md).

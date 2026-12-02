@@ -23031,3 +23031,32 @@ linkages = [
 "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/SoundEffectEnqueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/SecondaryInstructionUi.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+[units.construct-session-references]
+artifact_kind = "linked-pe"
+source = "src/SessionReferencesConstruction.cpp"
+inputs = ["src/SessionReferencesLifetime.hpp", "src/SessionReferencesMembers.hpp"]
+support_sources = ["src/SessionReferencesLifetime.cpp", "probes/session-references-lifetime-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/StageSceneStorage.cpp", "probes/session-references-construction-context.cpp"]
+output_dir = "build/match-linked/SessionReferencesConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SessionReferencesConstructionProbe@12"
+functions = ["ConstructSessionReferences"]
+symbol = "??0SessionReferencesLifetimePrefixView@@QAE@XZ"
+target_address = 0x004359A0
+size = 266
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??0SessionReferencesLifetimePrefixView@@QAE@XZ", target = 0x4970f9, addend = 0, eh_static = true },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x4ad138, addend = 0 },
+  { offset = 44, type = "REL32", symbol = "??0SceneAnimationVmView@@QAE@XZ", target = 0x4027e0, addend = 0 },
+  { offset = 63, type = "REL32", symbol = "??0SceneAnimationVmView@@QAE@XZ", target = 0x4027e0, addend = 0 },
+  { offset = 130, type = "DIR32", symbol = "??0AnimationFloatPair@@QAE@XZ", target = 0x402710, addend = 0 },
+  { offset = 140, type = "REL32", symbol = "??_H@YGXPAXIHP6EPAX0@Z@Z", target = 0x402790, addend = 0 },
+  { offset = 150, type = "DIR32", symbol = "??0SessionReferenceQuantizedPair@@QAE@XZ", target = 0x4395c0, addend = 0 },
+  { offset = 160, type = "REL32", symbol = "??_H@YGXPAXIHP6EPAX0@Z@Z", target = 0x402790, addend = 0 },
+  { offset = 229, type = "REL32", symbol = "_memset", target = 0x477420, addend = 0 },
+  { offset = 238, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x4b4514, addend = 0 },
+]
+[units.construct-session-references.support_profiles]
+"src/SessionReferencesLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]

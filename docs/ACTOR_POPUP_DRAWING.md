@@ -148,7 +148,9 @@ bearing record starts atA58 and the actor pointer is54h into it. Do not turn
 that shifted lookup projection into an owning array beginning atAAC when
 recovering the full constructor. The two vector constructors402710/4395C0
 both return their ECX receiver in EAX, but their distinct original types remain
-unknown. No constructor source or exact credit is claimed by this inspection.
+unknown. The complete physical owner now supplies exact266/all10 constructor
+source, with full EH/member/helper closure; see
+[reference construction](SESSION_REFERENCES_CONSTRUCTION.md).
 
 Existing shot/damage owners refine those observations. SecondaryShotView already
 describes the full78h record atA58, with trackedActor54; its256-slot prefix ends

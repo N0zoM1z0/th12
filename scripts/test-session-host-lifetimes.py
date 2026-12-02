@@ -14,7 +14,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/session-host-lifetimes'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SessionHostLifetime.cpp', 'src/SessionReferencesLifetime.cpp', 'src/SessionRetention.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/session-host-lifetimes.cpp']
+    sources = ['src/SessionHostLifetime.cpp', 'src/SessionReferencesLifetime.cpp', 'src/SessionReferencesConstruction.cpp', 'src/SessionRetention.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'tests/session-host-lifetimes.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

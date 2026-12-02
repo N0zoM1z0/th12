@@ -109,13 +109,13 @@ cold lookup block. The source precleanup has only its genuine destructor caller
 in the probe; retaining/removing an unnecessary diagnostic direct caller did not
 resolve the private-ABI frontier. No fake stack/register declaration is added.
 
-## References lifetime prefix
+## References owner lifetime
 
-The references factory proves C59Ch, and its unreconstructed constructor4359A0
-includes two VMs plus many timer/interpolator partitions. This work deliberately
-provides only the independently observed lifetime prefix throughA2C, not a
-simplified substitute for that constructor. Existing actor-table views remain
-unchanged.
+The references owner now covers the completeC59Ch allocation and its recovered
+4359A0 constructor: cold266/all10/full0, including complete EH/member/helper
+closure. The historical PrefixView type spelling remains for lifetime mappings.
+See [construction and member identities](SESSION_REFERENCES_CONSTRUCTION.md).
+The distinct partial actor-table views keep their existing storage identity.
 
 Actual VMs are at14/4C8, file10 and dataA2C. Destruction freshly removes both
 chains, captures the renderer and clears4B4514 before the resource branch.
@@ -128,7 +128,8 @@ frees its original captured owner and does not retest the global.
 
 The /EHs context initially emitted extra member EH-state stores and430 bytes.
 The /EHsc candidate removes those stores while retaining the native EH frame,
-reducing the complete owner to417/415. Slot-address handling and scheduling
+reducing the complete owner to417/415. The scoped replay with the complete
+owning type remains417/native415/all32/full143 with2 extra. Slot-address handling and scheduling
 remain nonexact. This is evidence about a compiler candidate, not recovered
 original flags. The retained global-release28 owner has full zero-difference
 comparison with fixed destructor/operator-delete bindings.
@@ -145,22 +146,21 @@ session driver now uses both real destructors in place of old cleanup fixtures.
 Both drivers pass with VC9 i386 and the real CRT. Neither test executes an anchor PE or proves original/reconstructed game
 runtime equivalence.
 
-Evidence is retained under `.analysis/session-host-lifetimes/`: attested review,
-full candidate decoding, complete comparisons and nonacceptance field inventories.
-The session/dispatcher/outer and independent helper/retention producers are
-cold-replayed for their actual changed inputs. The integrated session,
-dispatcher and outer candidates remain 1139/1135, 138/141 and 439/431 bytes;
-all 116/16/35 candidate fields are source-bound, without exact credit.
-Independent continue26, sound-stop77 and retention129 retain full exact
-comparisons. Lightweight CI and diff review pass. The final receipt audit finds
-every configured artifact current, with none missing or stale.
-Controlled earlier exact-owner
-contexts are not enlarged merely because new class views exist. Keep current
-comparison families/receipts and preserve the two unresolved large owners.
+Earlier attested reviews, full candidate comparisons and CRT logs were generated
+under `.analysis/session-host-lifetimes/`; they were later removed under the
+operator's artifact policy. Their named historical session/dispatcher/outer
+results do not promise intact caches or current receipts. This complete-owner
+change selects constructor, references destructor/release and actual session
+teardown only. Unchanged helper/dispatcher/outer contexts are not replayed merely
+for the expanded class declaration. Preserve source/recipe checkpoints and
+findings in Git; discard complete generated families with their receipts after
+terminal verification. The anchor images are never executed as games.
 The state loader and all seven then-remaining cleanup services have since been
 sourced in [state loading](SESSION_HOST_STATE.md), [actor files](SESSION_ACTOR_FILES.md),
 [pool](SESSION_RETAINED_POOL.md) and [lower cleanup](SESSION_LOWER_CLEANUP.md).
-The references constructor/startup and original compiler context remain open.
+The references startup435AE0 and factory436410 remain unsourced; original
+compiler context and the nonexact destructor remain open. Its constructor is
+now independently complete exact.
 
 A bounded follow-up of state loader41D3B0/334 confirms that6CE4 receives slot27
 from `AcquireAnimationDocument`, using filename pointer `4B452C+30`. It consumes

@@ -115,8 +115,8 @@ The earlier creation graph's209-byte private-EBX parent had no EH frame.
 Keeping the actual registration/runtime callers under/EHs, alongside the
 lower TU's true free contract and Stage array address escapes, restores that
 frame and closes the creator117/all7. The creator itself remains/EHsc; this
-does not prove the original TU partition. The next substantive owners are
-the5072-byte425C20 caller and4359A0/C59Ch reference constructor. Item power
+does not prove the original TU partition. The next substantive owners include
+the5072-byte425C20 caller. Item power
 pickup426FF0/189 now has complete ordinary member source: cold185/native189/
 all16/full149 with4 missing; strict size rejection. Its real settings return use,
 score/power alias identity, wrap/caps, popup/emitter/sound ordering and late
@@ -126,9 +126,28 @@ share this frontier; do not repeat that
 switch alone. Native pickup/settings both preserve ECX and share425C20's actual
 calls; source that caller before inventing a spill. See
 [item pickup contracts](SECONDARY_ITEM_POWER_PICKUP.md).
-For the latter, AAC is a shifted actor-pointer lookup projection; actual
+For the reference object, AAC is a shifted actor-pointer lookup projection; actual
 78h timer-bearing records start atA58. Preserve that distinction when recovering
 members; see [reference construction observations](ACTOR_POPUP_DRAWING.md).
+
+Reference constructor4359A0/266 is now complete exact, all10 fields/every byte.
+Its existing lifetime type owns the fullC59Ch allocation: two VMs,256 shots,
+eight emitter groups and129 constructed area-sized positions. The allocator's
+128-slot domain is preserved separately. Real member constructors generate the
+pre-clear operations; the body only clears/publishes. Complete EH handler27/
+all3, FuncInfo36, two-state map16, ECX VM14/4C8 thunks11/14, VM107/all1, VM34/
+all1, separate pair constructors3/3 and vector iterator33/all0 also agree.
+The actual Stage arrays retain the address-taken VM interfaces. The generic
+references destructor remains417/native415/all32/full143 with2 extra; its
+release remains28/all3/full0. Session remains1140/1135/all116/full1078 with5
+extra. Scoped changes select constructor, references destructor/release and
+destroy-runtime-session; no historical header cohort is replayed. See
+[full owner and commands](SESSION_REFERENCES_CONSTRUCTION.md). Initializer435AE0
+and factory436410 remain unsourced. The next drawing-context check can now use
+this actual source publisher instead of a guessed global write.
+The focused construction, existing host/references and session real-CRT drivers
+all pass. Raw generated families remain disposable; rebuild only the next
+selected unit when its cache has been removed.
 
 The previously untracked draw callback43E240/7 is now reviewed and complete exact
 normal COFF with its sole actual43DEC0/RET4 relocation. See

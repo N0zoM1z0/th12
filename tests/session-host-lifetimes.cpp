@@ -66,9 +66,10 @@ void Reset()
 }
 SessionReferencesLifetimePrefixView *NewReferences()
 {
-    // This is a physical lifetime-prefix fixture, not native constructor4359A0.
+    // Use the actual recovered complete constructor and singleton publication.
     SessionReferencesLifetimePrefixView *self=new SessionReferencesLifetimePrefixView;
-    memset(self,0,sizeof(*self)); return self;
+    assert(g_SecondaryActorReferences==reinterpret_cast<SecondaryActorReferencesView *>(self));
+    return self;
 }
 void Expect(void *pointer) { expectedFree[expectedCount++]=pointer; }
 }

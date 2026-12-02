@@ -829,3 +829,4 @@ ActorPopupUpdateCallback
 InitializeActorInstructionPopups
 CreateActorInstructionPopups
 ApplySecondaryItemPowerPickup
+ConstructSessionReferences
