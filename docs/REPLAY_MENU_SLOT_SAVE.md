@@ -99,6 +99,6 @@ still sets the saved bit and returns0. Short writes, rollover execution, actual
 codec round trips, malformed inputs and original-game runtime equivalence are
 not established by these examples. Historical cohorts were not cold-replayed.
 
-The next closure is integrating the sourced file services with the actual menu
-caller, selecting only its affected units. Startup43AE80 and later state bands
+The [sourced file services are now integrated](REPLAY_MENU_FILES.md) with the
+actual menu caller, including real codec/file round trips. Startup43AE80 and later state bands
 remain source obligations. Whole-product runtime and portability remain open.

@@ -31,6 +31,16 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Actual menu/file/codec integration](REPLAY_MENU_FILES.md) now has a53-TU selected
+native producer and six passing25-TU real-CRT round trips. Actual save/compression/
+cipher/file/load/reader/decompression/lifetime code runs, including repeat save,
+900-record rollover and mode8's25-slot load. A data-only COFF fixture supplies
+the native codec root/node alias; PE/MAP relationships are checked before execution.
+This fixture does not close production storage ownership or original-game runtime.
+The complete menu comparison remains3384/native3428/all171 native/all164 candidate/
+full2969, nonexact. Actual file services alone do not close this frontier; do not
+repeat the53-TU context without changed source or new native evidence.
+
 [Save writer43BC10/1856](REPLAY_MENU_SLOT_SAVE.md) now has complete source.
 Final22-TU candidate1855/all93 versus native1856/all93 retains1390 differing/
 missing bytes across the complete extents; strict size rejection, no exact credit.
@@ -57,8 +67,8 @@ replayed for this separate source/recipe.
 RestorePausedSession432960/59/all7 complete cold exact and script lookup462060/
 73/native75/all2/full8 nonexact. All18 four-TU real-CRT restore/lookup cases pass.
 [The first state handler](REPLAY_PAUSE_STATES.md) now has complete source:
-its switch accepts1..10; mode11 reaches default. Final3384/native3428/all171
-native/all164 candidate fields/full2966 remains nonexact. All68 eight-TU CRT
+its switch accepts1..10; mode11 reaches default. Its earlier22-TU3384/native3428/
+all171 native/all164 candidate/full2966 checkpoint remains nonexact. All68 eight-TU CRT
 state/input/slot/name/reload/exception examples pass. Slot deletion43B7C0/18/all2
 is complete cold exact in its independent primary-source context.
 
@@ -87,11 +97,11 @@ binder boundary; do not change it to uniform /GL without new evidence.
 
 ## Suggested next package
 
-Close the first handler's actual file services, then advance the later bands:
+Advance the later state bands while retaining the integrated file-services evidence:
 
 | Owner | Role / current state |
 | --- | --- |
-|4329A0/3428 | Modes1..10,11 default; sourced3384/native3428, open codegen |
+|4329A0/3428 | Integrated53-TU3384/native3428/all171/all164/full2969, nonexact |
 |43B6F0/198 | Actual slot load factory; complete cold exact, all10 fields |
 |43C350/441 | Actual slot reader; complete source441/all18/full6, nonexact |
 |43BC10/1856 | Actual save service; complete source1855/native1856/all93/full1390 |
@@ -99,9 +109,10 @@ Close the first handler's actual file services, then advance the later bands:
 |434900/3240 | Modes20..26; unsourced |
 
 Inspect the complete selected owner before coding and reuse existing providers.
-Integrating actual file services with the first menu caller is the next closure;
-their observed ABIs are retained without production return stubs. Providing the
-actual handler leaves script lookup73/75 and PushMenuSelection63/61 open.
+Actual file services are now integrated with the first caller; this does not
+resolve its codegen or script lookup73/75. The next concrete source owner is
+433BB0/3284, followed by434900/3240. Preserve the new codec storage finding for
+native product closure, separate from the still-open original nominal types/TUs.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open
 closures, not requests to start three unrelated batches. Adjacent435740/10 is
 an unaccepted texture-index getter hypothesis, not padding or exact credit.
@@ -130,7 +141,16 @@ scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 ```
 
-For the new save source, select its own context only:
+For the integrated menu context and actual file/codec examples:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-replay-menu-modes1-to11
+scripts/repo-python scripts/compare-linked-function.py --unit update-replay-menu-modes1-to11
+scripts/repo-python scripts/test-replay-menu-files.py
+```
+
+The comparison intentionally rejects the known frontier. For the earlier save
+source, select its own context only:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot
@@ -176,8 +196,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit delete-replay-menu
 scripts/repo-python scripts/test-replay-pause-states.py
 ```
 
-The large handler intentionally rejects its recorded size frontier. Each selected
-unit has a22-TU context with itself as primary; historical cohorts are not rebuilt.
+The large handler intentionally rejects its recorded size frontier. Its selected
+context now has53 TUs; independent slot deletion retains its22-TU primary context.
+Historical cohorts are not rebuilt.
 
 After edits to ReplayPauseMenu.cpp or its probe, select only those three units:
 
@@ -215,6 +236,9 @@ The new slot-reader comparison/test families and their private reports were also
 removed after its terminal441/all18/full6 and14-case verification.
 The save comparison/test families and private reports were removed after its
 terminal1855/native1856/all93/full1390 comparison and10 passing source cases.
+The integrated menu comparison and real file/codec test families, including the
+generated codec data fixture, were removed after terminal53-TU comparison,
+six full-content round trips and lightweight CI. Source/recipes retain the proof.
 No compiler/analyzer/test job remains
 running for this checkpoint. Cold-build only the selected unit before comparison.
 Preserve private inputs/game/manuals, both Wine prefixes, immutable tool selections,

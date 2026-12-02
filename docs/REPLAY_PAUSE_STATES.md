@@ -103,6 +103,11 @@ five-TU producer is complete cold exact; the later reader source is linked above
 
 ## Complete native comparison
 
+The following22-TU result is the isolated file-boundary checkpoint. The later
+[integrated53-TU recipe](REPLAY_MENU_FILES.md) supersedes its current producer
+and retains3384/native3428/all171/all164/full2969, with six actual file/codec
+round trips. The earlier source-protocol cases below remain a separate proof.
+
 The final22-TU cold producer includes actual selection, animation lookup/events/
 flag, menu sound/queue/music/resume, pause restore, timer, runtime-mode and replay
 lifetime sources, plus independent probes. Sound resume and SelectMenuItem use

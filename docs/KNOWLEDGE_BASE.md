@@ -8,6 +8,17 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+The first menu's actual file services now form a53-TU native context. Complete
+3384/native3428/all171 native/all164 candidate/full2969 remains nonexact; supplying
+save/load/read bodies does not close it. Six25-TU real-CRT menu/file/codec cases
+pass with actual compression, both transforms, Windows file access, reader,
+decompression and replay lifetime, including repeat save,900-record rollover and
+25-slot load. Data-only fixture labels bind root to node8192.right and dictionary
+to nodes+18010; PE/MAP plus runtime checks precede codec use. Production storage
+ownership remains open. [Integrated proof and scope](REPLAY_MENU_FILES.md).
+No support-function size observation grants exact credit or refreshes its ledger.
+Next source433BB0/3284 rather than another unchanged replay of this graph.
+
 Replay slot save43BC10/1856 now has complete source. Final22-TU candidate1855/
 all93/native1856/all93/full1390 remains strict size rejection; no exact credit.
 All10 three-TU CRT save serialization, USER alignment/summary, repeat/finish and
@@ -16,7 +27,7 @@ counters, all records then all samples per stage, first-stage0 sentinel behavior
 two float roundings of timing24/2C, inverse transform order, fresh handle/lock
 checks and both USER blocks even after file failure. Final saved bit/return0 do
 not imply successful writes. [Contracts and commands](REPLAY_MENU_SLOT_SAVE.md).
-Next integrate the actual file services into the first menu caller; later bands
+The actual file services are now integrated above; later bands
 and startup remain unsourced, and codegen/runtime/product gates remain separate.
 
 Replay slot reader43C350 now has complete source. Final20-TU cold441/all18/full6
