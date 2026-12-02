@@ -28,6 +28,26 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+
+Reference startup435AE0/1557 and factory436410/151 now have complete source.
+Initialize is an ordinary member of the actual C59Ch owner. Selector50/54 and
+power90/94 fields project the same existing settings object, with a shared error
+exit and actual factory-only initializer edge. Current cold initializer1568/
+1557/all43/full1502 (11 extra) and factory150/151/all7/full122 (1 missing) are
+strict size rejections. Native EDI/RET versus stack/RET4 remains the initializer
+frontier; factory cookie-frame/receiver layout also differs. No exact credit.
+The full same-image constructor266/all10 and its EH/member/helper closure agree.
+Factory FuncInfo36/map8/cleanup11 agree, but handler27 differs at6/9 after all3
+fields bind. The nine-source real-CRT driver passes cache/load/failure/delete,
+selector mutation, fixed-point truncation/wrap, all boxes, pre-bind bytes, busy
+binding, both timer states and new failure. See
+[startup contracts and bounded controls](SESSION_REFERENCES_INITIALIZATION.md).
+Select only initialize-session-references and create-session-references for one
+shared producer; run the scoped CRT driver. No historical header cohort is
+replayed for the declaration-only owning-header change. TH10's derived vector
+arithmetic value type is the next concrete scratch-frame/lifetime question;
+private ABI/profile forcing remains excluded.
+
 Configuration loader437680/162 is now complete exact on its first scoped cold
 build: all5 fields/every byte, including14 internal alignment bytes. Ordinary
 source with the actual resource loader naturally gives ESI owner/EAX filename.
@@ -177,7 +197,7 @@ release remains28/all3/full0. Session remains1140/1135/all116/full1078 with5
 extra. Scoped changes select constructor, references destructor/release and
 destroy-runtime-session; no historical header cohort is replayed. See
 [full owner and commands](SESSION_REFERENCES_CONSTRUCTION.md). Initializer435AE0
-and factory436410 remain unsourced. Drawing now includes this actual source
+and factory436410 now have source with open codegen frontiers. Drawing includes this actual source
 publisher and Stage address escapes, without a guessed global write: cold854/
 native872/all21-vs22/full777 with18 missing remains nonexact. Same-image support
 constructor266/all10, full EH/member/helper closure and callback7/all1 are all

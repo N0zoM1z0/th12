@@ -835,3 +835,5 @@ LoadSecondaryShotConfiguration,0x00437680,function
 DrawSessionReferences,0x00437600,function
 SessionReferencesUpdateCallback,0x00437660,function
 SessionReferencesDrawCallback,0x00437670,function
+InitializeSessionReferences,0x00435AE0,function
+CreateSessionReferences,0x00436410,function

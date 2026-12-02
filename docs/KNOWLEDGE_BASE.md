@@ -1,5 +1,17 @@
 # TH12 knowledge base
 
+Reference startup435AE0 and factory436410 now have complete ordinary source.
+Settings selectors50/54 and power90/94 share4B0C40 storage; separate externs
+conceal this identity and coalesce required selector reloads. Ordinary owner
+membership plus one common error exit restores the complete43-field inventory,
+but cold initializer1568/1557/full1502 and factory150/151/full122 stay nonexact.
+Constructor266/all10 and full EH/member/helper closure agree in the same image;
+factory FI36/map8/delete cleanup11 agree while its cookie handler differs at6/9.
+The nine-source CRT protocols pass. See [startup evidence](SESSION_REFERENCES_INITIALIZATION.md)
+for retained controls, actual callers, scoped commands and the next vector-value
+scratch-slot question. No volatile/register forcing or masked credit is used.
+
+
 Configuration437680/162 now has complete exact ordinary source; all5 fields and
 every byte agree in its first scoped cold image. Its group table is268h/stride8,
 count unsigned16 at+2, records34h with signed-negative terminators, and callback

@@ -33,6 +33,7 @@ struct SessionReferencesLifetimePrefixView
     unsigned char unknownc434[0xc59c-0xc434];
     SessionReferencesLifetimePrefixView();
     ~SessionReferencesLifetimePrefixView();
+    int Initialize();
 };
 typedef char SessionReferencesLayout[(offsetof(SessionReferencesLifetimePrefixView,primaryVm)==0x14 &&
     offsetof(SessionReferencesLifetimePrefixView,secondaryVm)==0x4c8 &&

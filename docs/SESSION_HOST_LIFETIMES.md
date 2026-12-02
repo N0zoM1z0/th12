@@ -158,7 +158,8 @@ terminal verification. The anchor images are never executed as games.
 The state loader and all seven then-remaining cleanup services have since been
 sourced in [state loading](SESSION_HOST_STATE.md), [actor files](SESSION_ACTOR_FILES.md),
 [pool](SESSION_RETAINED_POOL.md) and [lower cleanup](SESSION_LOWER_CLEANUP.md).
-The references startup435AE0 and factory436410 remain unsourced; original
+The references startup435AE0 and factory436410 now have source and scoped
+nonexact comparisons; see [startup contracts](SESSION_REFERENCES_INITIALIZATION.md). Original
 compiler context and the nonexact destructor remain open. Its constructor is
 now independently complete exact.
 

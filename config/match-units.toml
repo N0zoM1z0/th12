@@ -23139,3 +23139,89 @@ size = 10
 linkages = [
   { offset = 4, type = "REL32", symbol = "?DrawSessionReferences@@YAHPAUSessionReferencesLifetimePrefixView@@@Z", target = 0x00437600 },
 ]
+
+[units.initialize-session-references]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionReferencesInitialization.cpp"
+inputs = ["src/SessionReferencesInitialization.hpp"]
+support_sources = ["src/SessionReferencesConstruction.cpp", "src/SessionReferencesLifetime.cpp", "probes/session-references-lifetime-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/StageSceneStorage.cpp", "probes/session-references-construction-context.cpp", "src/SecondaryShotConfiguration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SessionReferencesDrawing.cpp", "src/SessionReferencesUpdateCallback.cpp", "probes/session-references-initialization-context.cpp"]
+output_dir = "build/match-linked/SessionReferencesInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionReferencesInitializationProbe@12"
+functions = ["InitializeSessionReferences"]
+symbol = "?Initialize@SessionReferencesLifetimePrefixView@@QAEHXZ"
+target_address = 0x435ae0
+size = 1557
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 80 },
+  { offset = 12, type = "DIR32", symbol = "?g_SessionReferenceAnimationFiles@@3PAPBDA", target = 0x4b3184, addend = 0 },
+  { offset = 24, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x45fe60, addend = 0 },
+  { offset = 38, type = "DIR32", symbol = "?g_SessionReferenceLoadError@@3QBDB", target = 0x4a10d8, addend = 0 },
+  { offset = 43, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4b0ec8, addend = 0 },
+  { offset = 48, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x464220, addend = 0 },
+  { offset = 66, type = "DIR32", symbol = "?g_SessionRetainedReferencesData@@3PAXA", target = 0x4ce8a8, addend = 0 },
+  { offset = 82, type = "DIR32", symbol = "?g_SessionRetainedReferencesData@@3PAXA", target = 0x4ce8a8, addend = 0 },
+  { offset = 90, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 80 },
+  { offset = 96, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 84 },
+  { offset = 106, type = "DIR32", symbol = "?g_SessionReferenceConfigurationFiles@@3PAPBDA", target = 0x4b3190, addend = 0 },
+  { offset = 113, type = "REL32", symbol = "?LoadSecondaryShotConfiguration@@YGHPAUSecondaryShotConfigurationOwner@@PBD@Z", target = 0x437680, addend = 0 },
+  { offset = 124, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 182, type = "DIR32", symbol = "?SessionReferencesUpdateCallback@@YIHPAX@Z", target = 0x437660, addend = 0 },
+  { offset = 199, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x462380, addend = 0 },
+  { offset = 209, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 267, type = "DIR32", symbol = "?SessionReferencesDrawCallback@@YIHPAX@Z", target = 0x437670, addend = 0 },
+  { offset = 284, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x462420, addend = 0 },
+  { offset = 298, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x402520, addend = 0 },
+  { offset = 321, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x454d10, addend = 0 },
+  { offset = 341, type = "DIR32", symbol = "__real@43c80000", target = 0x4a43dc, addend = 0 },
+  { offset = 372, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a3d48, addend = 0 },
+  { offset = 381, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 397, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 413, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 427, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
+  { offset = 459, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 144 },
+  { offset = 473, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 148 },
+  { offset = 489, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+  { offset = 542, type = "DIR32", symbol = "__real@bf800000", target = 0x4a3da8, addend = 0 },
+  { offset = 563, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 80 },
+  { offset = 570, type = "DIR32", symbol = "?g_SessionReferenceValue04@@3PAMA", target = 0x4b31a8, addend = 0 },
+  { offset = 585, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 80 },
+  { offset = 592, type = "DIR32", symbol = "?g_SessionReferenceValue0c@@3PAMA", target = 0x4b31b4, addend = 0 },
+  { offset = 607, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 80 },
+  { offset = 614, type = "DIR32", symbol = "?g_SessionReferenceValue08@@3PAMA", target = 0x4b31cc, addend = 0 },
+  { offset = 638, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8, addend = 0 },
+  { offset = 668, type = "DIR32", symbol = "__real@40a00000", target = 0x4a3e38, addend = 0 },
+  { offset = 679, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 80 },
+  { offset = 686, type = "DIR32", symbol = "?g_SessionReferenceValue0c@@3PAMA", target = 0x4b31b4, addend = 0 },
+  { offset = 719, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x4b0c40, addend = 80 },
+  { offset = 726, type = "DIR32", symbol = "?g_SessionReferenceExtent2@@3PAMA", target = 0x4b31c0, addend = 0 },
+  { offset = 1494, type = "DIR32", symbol = "__real@42f00000", target = 0x4a43d8, addend = 0 },
+]
+[units.initialize-session-references.support_profiles]
+"src/SessionReferencesConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+
+[units.create-session-references]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionReferencesInitialization.cpp"
+inputs = ["src/SessionReferencesInitialization.hpp"]
+support_sources = ["src/SessionReferencesConstruction.cpp", "src/SessionReferencesLifetime.cpp", "probes/session-references-lifetime-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/StageSceneStorage.cpp", "probes/session-references-construction-context.cpp", "src/SecondaryShotConfiguration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SessionReferencesDrawing.cpp", "src/SessionReferencesUpdateCallback.cpp", "probes/session-references-initialization-context.cpp"]
+output_dir = "build/match-linked/SessionReferencesInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionReferencesInitializationProbe@12"
+functions = ["CreateSessionReferences"]
+symbol = "?CreateSessionReferences@@YAPAUSessionReferencesLifetimePrefixView@@XZ"
+target_address = 0x436410
+size = 151
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?CreateSessionReferences@@YAPAUSessionReferencesLifetimePrefixView@@XZ", target = 0x49773b, addend = 0, eh_static = true },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x4ad138, addend = 0 },
+  { offset = 42, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 67, type = "REL32", symbol = "??0SessionReferencesLifetimePrefixView@@QAE@XZ", target = 0x4359a0, addend = 0 },
+  { offset = 86, type = "REL32", symbol = "?Initialize@SessionReferencesLifetimePrefixView@@QAEHXZ", target = 0x435ae0, addend = 0 },
+  { offset = 100, type = "REL32", symbol = "??1SessionReferencesLifetimePrefixView@@QAE@XZ", target = 0x436270, addend = 0 },
+  { offset = 106, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46ca4f, addend = 0 },
+]
+[units.create-session-references.support_profiles]
+"src/SessionReferencesConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]

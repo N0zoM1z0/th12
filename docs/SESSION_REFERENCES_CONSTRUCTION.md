@@ -79,9 +79,10 @@ interior entry. The preceding return/INT3 boundary and six following INT3 bytes
 before the next small constructor are separate. Origin stays indeterminate;
 matching bytes do not recover original author or nominal symbol provenance.
 
-The actual151-byte factory and initializer435AE0 remain unsourced. The
-placement-construction diagnostic supplies the real member operations with an
-independent receiver, not a substitute failing initializer or runnable game.
+The actual151-byte factory and initializer435AE0 now have complete source and
+scoped nonexact comparisons; see [startup contracts](SESSION_REFERENCES_INITIALIZATION.md).
+The standalone placement-construction diagnostic retains the real member
+operations and remains separate from original-game runtime.
 
 ## Scoped verification
 
