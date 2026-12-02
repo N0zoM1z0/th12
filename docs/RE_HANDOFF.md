@@ -28,6 +28,20 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Render-capture queue4356D0/103/all0 is complete cold exact, with retained native
+boundary/origin review and full primary PE/MAP/PDB proof. Preparation435750/101
+now has complete source but remains99/native101/all7/full92, native EBP save/
+restore and texture-index scheduling open. Explicit index capture plus independent
+lookup probe do not resolve that. Same-image actual lookup79/all0 agrees; all14
+three-TU real-CRT slot/packet/full-queue/truncation/FPU-control/alias cases pass.
+See [contracts and commands](REPLAY_MENU_CAPTURE.md). Select only enqueue-render-capture
+and prepare-replay-menu-animation for their shared three-TU producer. Do not
+replay historical renderer/menu/binding cohorts. Existing14-TU end-menu results
+still use a fixed preparation boundary, not this later source. Next concrete
+caller closure is432720/299, which uses preparation and dedicated VM creation;
+startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 remain independent.
+The adjacent435740/10 texture-index getter is an unaccepted boundary hypothesis.
+
 Replay end menu432850/259 and factory4357C0/176 now have complete source.
 Final14-TU cold menu259/all17/full20 remains strict field-layout rejection at
 222..254, snapshot scheduling. Actual normal-COFF ScriptBinding restores native
@@ -45,8 +59,9 @@ in this context. Actual playback391/395/all19/full367 and callback5/8/all1/full7
 are unchanged: that provider alone does not restore their ECX frame. Independent
 general-factory and file-member controls are excluded and original cold source
 fingerprints verified after restoration, without receipt refresh. Next source
-closure is PrepareReplayMenuAnimation435750/101, then its4356D0 texture-region
-provider; startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 remain open.
+closure can follow their actual432720/299 caller: PrepareReplayMenuAnimation435750/
+101 and4356D0 now have source above. Startup43AE80/1487, host41D560/1108 and
+emitter4385B0/1968 remain open.
 
 Playback43B950/395 and its actual callback43C520/8 now have complete ordinary
 source. Final two-TU cold reader391/native395/all19/full367 and callback5/native8/

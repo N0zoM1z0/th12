@@ -1,5 +1,18 @@
 # TH12 knowledge base
 
+Render capture request4356D0/103/all0 is complete cold exact in its first and
+final selected three-TU images. Four28h packets begin the existing renderer;
+the first signed-negative texture word is available, null is occupied, source
+words are32/16/384/448 and both success/exhaustion return0. Preparation435750/
+101 now has source but remains99/native101/all7/full92, missing native EBP save/
+restore with different texture-index scheduling. Explicit index capture and an
+independent lookup probe leave that result unchanged. Actual lookup79/all0 still
+agrees; all14 real-CRT slot/rectangle/truncation/FPU-control/alias protocols pass.
+See [capture contracts and selected commands](REPLAY_MENU_CAPTURE.md). The14-TU
+end-menu recipe still has a fixed preparation boundary; no integration is claimed
+for its historical result. Next actual caller is432720/299. Adjacent getter
+435740/10 remains an unaccepted entry hypothesis, not padding or exact credit.
+
 Replay end menu432850/259 and its dedicated animation factory4357C0/176 now
 have complete ordinary source. Final selected14-TU cold menu259/all17/full20
 remains strict field-layout rejection at222..254, final snapshot scheduling.
@@ -15,9 +28,8 @@ event, old owner after callbacks, then fresh time-scale/loading snapshots. Actua
 event102, lookup79, sound stop77 and enqueue151 still agree in this image; reader
 391/395 and callback5/8 remain unchanged despite actual menu source. General
 factory and ordinary file-member controls do not restore the frame by themselves.
-Next concrete source closure is PrepareReplayMenuAnimation435750/101 and its
-4356D0 texture-region provider; startup43AE80/1487 and independent host/emitter
-closures remain open.
+PrepareReplayMenuAnimation435750/101 and its4356D0 request provider now have
+source above; startup43AE80/1487 and independent host/emitter closures remain open.
 
 Replay playback43B950/395 and callback43C520/8 now have complete ordinary source.
 Selected two-TU cold reader391/native395/all19/full367 and callback5/8/all1/full7

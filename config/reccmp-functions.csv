@@ -872,3 +872,5 @@ ReadReplayInputFrame,0x0043B950,function
 ReplayInputPlaybackCallback,0x0043C520,function
 ShowReplayEndMenu,0x00432850,function
 CreateReplayMenuAnimation,0x004357C0,function
+EnqueueRenderCapture,0x004356D0,function
+PrepareReplayMenuAnimation,0x00435750,function

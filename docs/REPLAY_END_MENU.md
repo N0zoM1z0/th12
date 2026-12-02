@@ -18,9 +18,10 @@ their lifetime declarations or replaying historical header cohorts.
 
 First the service reads the animation file at MainRuntime+588 and creates
 script4B. It publishes the returned ID at captured owner1EC before calling
-PrepareReplayMenuAnimation435750/101. That provider remains an explicit native
-stdcall ID boundary; its sprite/texture-region work is not replaced by a source
-return stub. After that call it reloads owner43E4 and reads its file pointer6D44.
+PrepareReplayMenuAnimation435750/101. That provider now has [complete separate
+source and an exact request-queue dependency](REPLAY_MENU_CAPTURE.md), but remains
+a fixed native stdcall ID boundary in this14-TU producer. After that call the
+menu reloads owner43E4 and reads its file pointer6D44.
 This different file is saved at captured menu2DC and passed to script68 creation;
 the second creation does not reuse the MainRuntime file. ID1E8 is published
 before actual SignalSecondaryAnimationEvent(id,3).
