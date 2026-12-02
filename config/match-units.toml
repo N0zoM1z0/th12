@@ -26192,3 +26192,51 @@ target_address = 0x40fbd0
 size = 6
 linkages = [
 ]
+
+[units.initialize-session-owner-44f4]
+artifact_kind = "linked-pe"
+source = "src/SessionOwner44f4Initialization.cpp"
+inputs = []
+support_sources = ["src/AnimationDocument.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SessionLowerCleanup.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/chain-registration-context.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/SceneAnimationVm.cpp", "probes/session-owner-44f4-context.cpp"]
+output_dir = "build/match-linked/SessionOwner44f4"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionOwner44f4Probe@8"
+functions = ["InitializeSessionOwner44f4"]
+symbol = "?InitializeSessionOwner44f4@@YGHPAUSessionListOwner44f4View@@@Z"
+target_address = 0x427fd0
+size = 250
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_GameplayBulletAnimationFile@@3QBDB", target = 0x49f69c, addend = 0 },
+  { offset = 18, type = "REL32", symbol = "?AcquireAnimationDocument@RenderBatchView@@QAEPAUAnimationDocumentView@@HPBD@Z", target = 0x45fe60, addend = 0 },
+  { offset = 35, type = "DIR32", symbol = "?g_SessionOwner44f4LoadError@@3QBDB", target = 0x49f6a8, addend = 0 },
+  { offset = 40, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4b0ec8, addend = 0 },
+  { offset = 45, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x464220, addend = 0 },
+  { offset = 65, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 123, type = "DIR32", symbol = "?SessionOwner44f4UpdateCallback@@YIHPAX@Z", target = 0x4283d0, addend = 0 },
+  { offset = 140, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x462380, addend = 0 },
+  { offset = 150, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 208, type = "DIR32", symbol = "?SessionOwner44f4DrawCallback@@YIHPAX@Z", target = 0x428430, addend = 0 },
+  { offset = 225, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x462420, addend = 0 },
+]
+
+[units.create-session-owner-44f4]
+artifact_kind = "linked-pe"
+source = "src/SessionOwner44f4Initialization.cpp"
+inputs = []
+support_sources = ["src/AnimationDocument.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramFile.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "src/RuntimeCritical.cpp", "src/ResourceTrace.cpp", "src/JoystickAcquireHook.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "src/PbgLowLevelFileIO.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "src/AnimationTexture.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationDocumentSlots.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SessionLowerCleanup.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/chain-registration-context.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/SceneAnimationVm.cpp", "probes/session-owner-44f4-context.cpp"]
+output_dir = "build/match-linked/SessionOwner44f4"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionOwner44f4Probe@8"
+functions = ["CreateSessionOwner44f4"]
+symbol = "?CreateSessionOwner44f4@@YAPAUSessionListOwner44f4View@@XZ"
+target_address = 0x4281c0
+size = 106
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x46c9ea, addend = 0 },
+  { offset = 25, type = "REL32", symbol = "??0LaserDataInf@@QAE@XZ", target = 0x427ec0, addend = 0 },
+  { offset = 38, type = "REL32", symbol = "_memset", target = 0x477420, addend = 0 },
+  { offset = 57, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x4b44f4, addend = 0 },
+  { offset = 68, type = "REL32", symbol = "?InitializeSessionOwner44f4@@YGHPAUSessionListOwner44f4View@@@Z", target = 0x427fd0, addend = 0 },
+  { offset = 84, type = "REL32", symbol = "?DestroySessionOwner44f4@@YAXPAX@Z", target = 0x4280d0, addend = 0 },
+  { offset = 90, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x46ca4f, addend = 0 },
+]

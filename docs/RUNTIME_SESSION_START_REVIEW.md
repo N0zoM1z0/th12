@@ -85,7 +85,7 @@ With resource2 clear, factories run in this order, each requiring nonnull:
 3. CreateSessionHost41DF40.
 4. CreateSessionActorFiles4097F0.
 5. CreateSessionRetainedPool425B10.
-6. The unsourced44F4 factory4281C0/106.
+6. CreateSessionOwner44f4 at4281C0/106 (complete cold exact).
 7. CreateSessionReplayOwner431FB0.
 8. CreateActorInstructionPopups43DD50.
 9. The unsourced4534 factory44A230/90.
@@ -101,10 +101,11 @@ the now-exact43D4 factory40FB00/95, CreateSessionOwner43C4406B20 and
 CreateSessionDistortionGate40DAA0 must each succeed. Preserve short-circuit order.
 
 The [43D4 creation family](SESSION_OWNER_43D4_CREATION.md) now has complete cold
-exact source, including its initializer and two actual callbacks. The44F4/4534
-factories retain reviewed extents but unsourced initializers/creation paths.
-They remain real owner obligations. The1968-byte reference initializer is also
-still unsourced.
+exact source, including its initializer and two actual callbacks. The
+[44F4 initializer/factory](SESSION_OWNER_44F4_CREATION.md) now also have complete
+cold exact source. The4534 factory and initializer retain reviewed
+extents but remain unsourced. The1968-byte reference initializer is also still
+unsourced. The44F4 registered callback bodies remain separate inventory gaps.
 
 ## Failure and successful release
 

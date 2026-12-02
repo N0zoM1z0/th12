@@ -1,11 +1,9 @@
 # TH12 reconstruction handoff — 2026-12-02
 
-The operator stopped new reconstruction for documentation/storage cleanup and
-transfer to another agent. No reconstruction batch is running. Start with
-[AGENTS.md](../AGENTS.md), this file, then the selected topic, source and ledger
-rows. The last assigned commit prefix is `gpt-6.1-sol:` without a trailer.
-Commits and pushes were explicitly requested for the completed run; a new run
-must follow its operator's publication instructions.
+Reconstruction resumed after the transfer cleanup. The current run explicitly
+requests commits and pushes with `gpt-6.1-sol:` and no trailer. Read
+[AGENTS.md](../AGENTS.md), this file, then the selected topic/source/ledger rows.
+No batch remains running at a completed checkpoint.
 
 ## Authority and current state
 
@@ -33,31 +31,30 @@ in [the knowledge base](KNOWLEDGE_BASE.md), [topic index](README.md) and
 
 ## Latest verified checkpoint
 
-[43D4 resource-owner creation](SESSION_OWNER_43D4_CREATION.md) is complete cold
-exact in one33-TU actual-provider producer:
+[44F4 list-owner creation](SESSION_OWNER_44F4_CREATION.md) is complete cold exact
+in one 36-TU actual-provider producer:
 
 | Owner | Native bytes | Exhaustive linked fields | Result |
-| --- | --- | --- | --- |
-| InitializeSessionOwner43d4 /40F940 |238 |11 |0 differences |
-| CreateSessionOwner43d4 /40FB00 |95 |5 |0 differences |
-| Update callback /40FBC0 |6 |0 |0 differences |
-| Draw callback /40FBD0 |6 |0 |0 differences |
+| --- | ---: | ---: | --- |
+| InitializeSessionOwner44f4 /427FD0 | 250 | 11 | 0 differences |
+| CreateSessionOwner44f4 /4281C0 | 106 | 7 | 0 differences |
 
-Both omitted callbacks have independent boundary/origin reviews. All39 seven-TU
-real-CRT resource/failure/publication/actual-cleanup cases pass, including both
-critical-section paths and replacement globals. Runtime /OPT:NOICF preserves
-the distinct callback identities. Use ordinary AppendLog without setting
-hasError; preserve singleton publication before initialization, callback/context
-before flags, and chain publication after registration. Cleanup clears the
-singleton unconditionally. Independent variable-priority calls retain the real
-registration interface; constant-only contexts incorrectly elided its inputs.
+The real LaserDataInf member constructor runs before clearing the entire 490h
+allocation, including its freshly constructed sentinel vtable/timers. Serial
+becomes10000h; no stateFlags mask2 is set. Preserve singleton publication before
+initialization, ordinary slot6/bullet.anm acquisition/logging, callback/context
+before flags, chain publication after registration and tail publication after
+both chains. All32 eight-TU CRT cases pass. Actual cleanup clears the singleton
+even after replacement.
+Callback4283D0/92, draw428430/25 and helper4283A0/45 remain omitted inventory
+owners requiring independent review, source and eventual exact credit.
 
-The immediately preceding [outer startup dependencies](SESSION_START_DEPENDENCIES.md)
-supply exact draw422BE0/43, loading Finish4306C0/93 and Cancel430840/92 with30
-passing CRT cases. ReuseReplaySessionStage43C730/396 has complete source and31
-passing CRT cases, but its selected32-TU candidate380/all32 versus native396/
-all35 retains326 differing/missing bytes. Three stage reads were folded.
-Preserve queue reset scope and extendIndex restoration before Push calls.
+The preceding [43D4 creation](SESSION_OWNER_43D4_CREATION.md) and
+[draw/loading services](SESSION_START_DEPENDENCIES.md) remain exact and need no
+unchanged replay. ReuseReplaySessionStage43C730/396 retains complete source and
+31 passing CRT cases, but its32-TU candidate380/all32 versus native396/all35
+retains326 differing/missing bytes. Preserve queue reset scope and extendIndex
+restoration before Push calls.
 
 ## Next source package
 
@@ -65,13 +62,16 @@ Resume the reviewed outer-startup dependency chain, one complete family at a
 time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
 The outer owner421CD0 itself remains unsourced.
 
-1. Reconstruct44F4 factory4281C0/106 and initializer427FD0/250. Reuse the actual
-   exact123-byte LaserData member constructor427EC0 and231-byte cleanup4280D0.
-2. Reconstruct4534 factory44A230/90 and initializer449FA0/314, reusing the actual
-   exact267-byte cleanup44A120.
-3. Close reference initializer4385B0/1968, then the complete outer owner and its
+1. Reconstruct4534 factory44A230/90 and initializer449FA0/314, reusing the actual
+   exact267-byte cleanup44A120. The initializer registers three chains at19/60/22,
+   then sets its timer10 to-1; its complete native body returns0. Preserve the
+   factory's actual nonzero cleanup branch while investigating genuine compiler
+   context; do not manufacture failures or inputs.
+2. Close reference initializer4385B0/1968, then the complete outer owner and its
    genuine worker-entry context. Preserve both wait loops, fresh VM after
    notification, captured session, exact factory order and no-rollback failures.
+3. Independently review and reconstruct the omitted44F4 callback/helper owners
+   described above as part of the remaining laser runtime obligations.
 
 Worker wrapper422280/5, published at430532/430540, is an unreviewed inventory
 gap. Review its boundary and origin independently before adding source/credit.
@@ -124,12 +124,10 @@ For a changed owner, inspect its recipe and topic, cold-build its selected unit,
 then compare the complete affected extents. The latest family shares one producer:
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit initialize-session-owner-43d4
-scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-owner-43d4
-scripts/repo-python scripts/compare-linked-function.py --unit create-session-owner-43d4
-scripts/repo-python scripts/compare-linked-function.py --unit session-owner-43d4-update-callback
-scripts/repo-python scripts/compare-linked-function.py --unit session-owner-43d4-draw-callback
-scripts/repo-python scripts/test-session-owner-43d4.py
+scripts/repo-python scripts/build-match-unit.py --unit initialize-session-owner-44f4
+scripts/repo-python scripts/compare-linked-function.py --unit initialize-session-owner-44f4
+scripts/repo-python scripts/compare-linked-function.py --unit create-session-owner-44f4
+scripts/repo-python scripts/test-session-owner-44f4.py
 ```
 
 These are recovery commands, not a request to rebuild an unchanged checkpoint.
