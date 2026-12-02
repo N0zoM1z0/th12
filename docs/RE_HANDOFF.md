@@ -31,6 +31,16 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Replay startup dependencies](REPLAY_STARTUP_DEPENDENCIES.md) now supply the
+complete3Ch settings snapshot, three-value queue and host animation rotation.
+The snapshot initializer423250/137 is complete cold exact, all6 fields. All31
+three-TU CRT protocol cases pass. The queue and rotation retain independent
+nonexact status; their final producer details are in the topic and ledgers.
+[The full1487-byte startup review](REPLAY_STARTUP_REVIEW.md) retains allocation,
+publication, restoration and callback ordering. The main owner remains
+unsourced. Complete the registered auxiliary/draw callback package next, then
+implement startup with actual providers; do not repeat the unchanged dispatcher.
+
 [Actual all-band dispatcher integration](REPLAY_MENU_ALL_BANDS.md) is now the
 canonical72-TU context for dispatcher432040/171/all17 and callback432700/10/all1.
 Both complete cold comparisons remain zero, with actual owned definitions for
@@ -40,7 +50,7 @@ final-band111-case fixture pass. Preserve cross-band21->14, post-handler timer
 advancement, restored fractional scale, fresh exit fields and exception prefixes.
 Query eligibility is chain flags at *(session+8)+4, distinct from flags60.
 First-band support3412 is only a size observation, not a primary comparison.
-The next source owner is startup43AE80/1487; do not repeat this unchanged graph.
+Startup43AE80/1487 and its remaining callback dependencies are now reviewed above.
 
 [Modes20..26 at434900/3240](REPLAY_PAUSE_FINAL.md) now have complete source.
 Selected65-TU actual-provider contribution3192/all162 versus native3240/all162
@@ -153,6 +163,8 @@ Advance replay startup while retaining the independent caller/handler evidence:
 |4339C0/101 | Animation exit helper; complete cold exact, all4 fields |
 |433BB0/3284 | Modes12..19; complete source3248/all165/full2649, nonexact |
 |434900/3240 | Modes20..26; complete source3192/all162/full2900, nonexact |
+|423250/137 | Settings snapshot initializer; complete cold exact, all6 fields |
+|421A60/219,422E80/153 | Complete rotation/queue source; independent frontiers |
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not
@@ -160,10 +172,14 @@ resolve its codegen or script lookup73/75. All handlers and their score/name/
 exit dependencies now have source and the canonical dispatcher binds them to
 actual definitions. Retain their independent acceptance status above; the new
 primary caller comparison does not accept support functions. First3412 versus
-its prior3384 and native3428 is diagnostic only. The next source owner is
-startup43AE80/1487: review the full owner, native callbacks, mode-dependent
-file/preparation path and cleanup before writing source. Reuse actual file,
-codec, input and lifetime providers. Cold-build only selected affected units;
+its prior3384 and native3428 is diagnostic only. Startup43AE80/1487 now has a
+complete native review and source for its settings/value dependencies. Review
+the full interior/origin boundaries of omitted registered callbacks43C530/59
+and43C570/26, then source them with the reviewed draw body43BB20/188. Preserve
+signed frame%6, current-input200, captured ASCII draw receiver and fresh global
+color reset. Then implement startup's mode-dependent file/preparation path and
+chain publication. Reuse actual file, codec, input and lifetime providers.
+Cold-build only selected affected units;
 do not replay any historical header/provider cohort or rebuild removed caches.
 [Mode12..19 source and native review](REPLAY_PAUSE_MIDDLE.md) retains both table
 bounds, per-mode ordering, selected comparison and runtime evidence.

@@ -8,6 +8,21 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Startup43AE80/1487 has a complete native review but no maintained body yet.
+Its settings snapshot423250/137 now replays complete cold exact, all6 linked
+fields. Preserve the single DWORD00=120001h, dependent thresholds16/18, full18
+byte binding memcpy and void initializer contract; an equal-size implicit-copy
+control retained105 differences. Actual queue422E80 and rotation421A60 also
+have source and selected primary comparisons, with independent nonexact status.
+All31 three-TU CRT protocol cases pass, including callbacks/exceptions, fresh
+queue reload, captured host versus replaced global, signed cursor and complete
+snapshot/guard bytes. [Dependencies and comparison scope](REPLAY_STARTUP_DEPENDENCIES.md).
+The [startup review](REPLAY_STARTUP_REVIEW.md) retains publication before clear/
+read, payload member construction before whole-body zero, ordered signed power
+clamps, three calls to the same value queue, stage reload afterward, and chain
+publication after registration. Registered auxiliary/draw callbacks43C530/59
+and43C570/26 remain inventory obligations; draw43BB20/188 is reviewed/unsourced.
+
 The canonical dispatcher/callback now share a72-TU actual-band producer.
 Complete cold171/all17/27-map and10/all1 replay zero with all three actual
 state bands, pause entry, chain-flag query and timers. These strengthen two
@@ -19,7 +34,7 @@ timer calls after pause/exit callbacks. Query follows session+8 to flags+4;
 session flags60 bit2 is insufficient when the chain is null or lacks bit2.
 Support first3412 is diagnostic only; its prior primary3384/native3428 ledger
 is unchanged. [Expanded ownership and runtime scope](REPLAY_MENU_ALL_BANDS.md).
-Next source43AE80/1487 rather than repeating this unchanged graph.
+Startup43AE80/1487 and its remaining dependencies are reviewed above.
 
 Modes20..26 at434900 now have complete source. Selected65-TU primary3192/all162
 versus native3240/all162 retains2900 differing/missing bytes, nonexact. All111

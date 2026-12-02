@@ -62,6 +62,8 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Replay menu modes12..19 and native comparison](REPLAY_PAUSE_MIDDLE.md)
 - [Replay menu modes20..26 and signed stage normalization](REPLAY_PAUSE_FINAL.md)
 - [Exact dispatcher with all actual bands and multi-update runtime examples](REPLAY_MENU_ALL_BANDS.md)
+- [Complete native replay startup review and callback obligations](REPLAY_STARTUP_REVIEW.md)
+- [Exact replay settings initializer and value/animation dependencies](REPLAY_STARTUP_DEPENDENCIES.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
 - [Runtime session exit, retention, transition overlay and sound stop](RUNTIME_SESSION_LIFETIME.md)
 - [Session child owners, replay slots and retention](SESSION_CHILD_LIFETIMES.md)

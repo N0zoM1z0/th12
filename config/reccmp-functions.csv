@@ -888,3 +888,6 @@ InitializeReplayMenuScore,0x00433A30,function
 CloseReplayMenuAnimations,0x004339C0,function
 UpdateReplayMenuModes12To19,0x00433BB0,function
 UpdateReplayMenuModes20To26,0x00434900,function
+RotateSessionValueAnimations,0x00421A60,function
+PushSessionValue,0x00422E80,function
+InitializeReplaySettingsSnapshot,0x00423250,function
