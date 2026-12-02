@@ -124,3 +124,8 @@ See the [middle band](REPLAY_PAUSE_MIDDLE.md), [score/name initializer](REPLAY_M
 and [exit helper](REPLAY_MENU_EXIT.md) for their separate acceptance and runtime
 scope. Missing historical comparison caches are intentional; rebuild only a
 selected affected unit when new evidence or changed source requires comparison.
+
+The [canonical dispatcher integration](REPLAY_MENU_ALL_BANDS.md) now binds all
+three actual bands and preserves dispatcher171/callback10 complete cold exact.
+This final handler's independent3192/native3240/full2900 result is unchanged;
+its support contribution in another image grants no exact credit.

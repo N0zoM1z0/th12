@@ -31,6 +31,17 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Actual all-band dispatcher integration](REPLAY_MENU_ALL_BANDS.md) is now the
+canonical72-TU context for dispatcher432040/171/all17 and callback432700/10/all1.
+Both complete cold comparisons remain zero, with actual owned definitions for
+all three bands, pause entry, chain-flag query and timers. Existing exact counts
+are unchanged. All15 fourteen-TU CRT scenarios/38 updates and the refactored
+final-band111-case fixture pass. Preserve cross-band21->14, post-handler timer
+advancement, restored fractional scale, fresh exit fields and exception prefixes.
+Query eligibility is chain flags at *(session+8)+4, distinct from flags60.
+First-band support3412 is only a size observation, not a primary comparison.
+The next source owner is startup43AE80/1487; do not repeat this unchanged graph.
+
 [Modes20..26 at434900/3240](REPLAY_PAUSE_FINAL.md) now have complete source.
 Selected65-TU actual-provider contribution3192/all162 versus native3240/all162
 retains2900 differing/missing bytes across full extents, nonexact. All111
@@ -38,7 +49,7 @@ eight-TU real-CRT state/callback/slot/name/exception/stage cases pass. Preserve
 mode21 failure->14/script6F/count3, resource script74/75 by completed gate,
 mode22 cancel-select0, mode25 fixed script74, and mode26's signed stage>=7
 asset/stage/next-stage writes followed by direct runtime10. All three state
-bands now have source; the next package should bind them into their dispatcher.
+bands now have source and the actual dispatcher integration is above.
 
 [Modes12..19 at433BB0/3284](REPLAY_PAUSE_MIDDLE.md) now have complete source.
 The selected65-TU actual-provider context yields3248/all165 versus native3284/
@@ -129,10 +140,11 @@ binder boundary; do not change it to uniform /GL without new evidence.
 
 ## Suggested next package
 
-Bind the full menu call graph while retaining the independent handler evidence:
+Advance replay startup while retaining the independent caller/handler evidence:
 
 | Owner | Role / current state |
 | --- | --- |
+|432040/171,432700/10 | Canonical72-TU actual-band context; complete cold exact |
 |4329A0/3428 | Integrated53-TU3384/native3428/all171/all164/full2969, nonexact |
 |43B6F0/198 | Actual slot load factory; complete cold exact, all10 fields |
 |43C350/441 | Actual slot reader; complete source441/all18/full6, nonexact |
@@ -144,21 +156,21 @@ Bind the full menu call graph while retaining the independent handler evidence:
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not
-resolve its codegen or script lookup73/75. The next concrete package is the
-UpdateReplayMenu432040/171 dispatcher with all three actual state bands and
-their actual providers, followed by startup43AE80/1487. Its old accepted recipe
-still uses unresolved boundaries for the state bands. Cold-build only that
-selected new caller context; do not replay any historical header/provider cohort.
-Keep the old acceptance evidence unless the new primary-source comparison is
-complete zero-difference. All handlers and their score/name/exit dependencies
-now have source; retain their independent acceptance status above.
+resolve its codegen or script lookup73/75. All handlers and their score/name/
+exit dependencies now have source and the canonical dispatcher binds them to
+actual definitions. Retain their independent acceptance status above; the new
+primary caller comparison does not accept support functions. First3412 versus
+its prior3384 and native3428 is diagnostic only. The next source owner is
+startup43AE80/1487: review the full owner, native callbacks, mode-dependent
+file/preparation path and cleanup before writing source. Reuse actual file,
+codec, input and lifetime providers. Cold-build only selected affected units;
+do not replay any historical header/provider cohort or rebuild removed caches.
 [Mode12..19 source and native review](REPLAY_PAUSE_MIDDLE.md) retains both table
 bounds, per-mode ordering, selected comparison and runtime evidence.
 [Final-band contracts](REPLAY_PAUSE_FINAL.md) retain the distinct three-choice,
-cross-band failure and signed-stage behavior. A dispatcher integration must
-preserve captured receiver, timer advancement after handlers, and exception
-prefixes. Add focused multi-update examples across actual bands rather than
-substituting band fixtures for that integration claim.
+cross-band failure and signed-stage behavior. The [actual-band integration](REPLAY_MENU_ALL_BANDS.md)
+retains captured receiver, timer advancement after handlers and exception
+prefixes with multi-update examples; lower observation fixtures are explicit.
 Preserve the codec storage finding for
 native product closure, separate from the still-open original nominal types/TUs.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open

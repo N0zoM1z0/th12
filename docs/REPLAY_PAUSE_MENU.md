@@ -1,5 +1,10 @@
 # Replay menu dispatch and pause entry
 
+The [expanded canonical producer](REPLAY_MENU_ALL_BANDS.md) now binds all three
+actual state bands and retains zero differences for the dispatcher/callback.
+The earlier context and independent boundary examples below remain historical
+evidence; their band fixtures do not describe the new integration executable.
+
 UpdateReplayMenu432040/171 and its registered callback432700/10 are complete
 cold exact. The dispatcher proof includes128 code bytes, a16-byte destination
 table and the complete27-byte index map. OpenPauseMenu432720/299 now has complete

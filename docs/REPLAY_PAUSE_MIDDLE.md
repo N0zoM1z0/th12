@@ -133,5 +133,5 @@ scripts/repo-python scripts/test-replay-pause-middle.py
 
 Missing historical build caches are intentional; replay only selected affected
 units. The [final band434900/3240](REPLAY_PAUSE_FINAL.md) now has complete source
-and its own nonexact comparison. The next caller package should bind all three
-actual bands into the dispatcher while preserving their independent evidence.
+and its own nonexact comparison. The [canonical dispatcher now binds all three
+actual bands](REPLAY_MENU_ALL_BANDS.md) while preserving their independent evidence.

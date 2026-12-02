@@ -8,6 +8,19 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+The canonical dispatcher/callback now share a72-TU actual-band producer.
+Complete cold171/all17/27-map and10/all1 replay zero with all three actual
+state bands, pause entry, chain-flag query and timers. These strengthen two
+existing exact entries without adding exact credit. All15 fourteen-TU CRT
+scenarios/38 updates and the extracted final-band111-case fixture pass. Actual
+bands cross21->14, preserve same-update dispatch boundaries and skip both timer
+calls after a handler exception. Restored scale0.5 is consumed by both actual
+timer calls after pause/exit callbacks. Query follows session+8 to flags+4;
+session flags60 bit2 is insufficient when the chain is null or lacks bit2.
+Support first3412 is diagnostic only; its prior primary3384/native3428 ledger
+is unchanged. [Expanded ownership and runtime scope](REPLAY_MENU_ALL_BANDS.md).
+Next source43AE80/1487 rather than repeating this unchanged graph.
+
 Modes20..26 at434900 now have complete source. Selected65-TU primary3192/all162
 versus native3240/all162 retains2900 differing/missing bytes, nonexact. All111
 eight-TU real-CRT protocol cases pass. Preserve completed-gated scripts74/75 in
@@ -15,8 +28,8 @@ resource mode21, failure script6F/count3/**mode14**, mode22's slot choice1 and
 cancel choice0, mode25's fixed script74, and mode26's fresh selection dispatch.
 Choice2 uses signed stage>=7 for asset row7/stage7/next7 before direct runtime10;
 guarded choices0/1 retain SetNextRuntimeMode(4). Both signed extrema and flag2000
-routes are covered. All three bands now have source; next bind actual bands
-into their dispatcher rather than claiming closure from its old anchor context.
+routes are covered. All three bands now have source and the dispatcher now
+binds their actual definitions above; each handler remains independently nonexact.
 [Final-band source/native contract and selected commands](REPLAY_PAUSE_FINAL.md).
 
 Modes12..19 at433BB0 now have complete source. The selected65-TU actual-provider
@@ -58,8 +71,8 @@ decompression and replay lifetime, including repeat save,900-record rollover and
 to nodes+18010; PE/MAP plus runtime checks precede codec use. Production storage
 ownership remains open. [Integrated proof and scope](REPLAY_MENU_FILES.md).
 No support-function size observation grants exact credit or refreshes its ledger.
-All state bands now have source above; bind the actual dispatcher graph rather
-than replaying this unchanged first-band context.
+All state bands and the actual dispatcher graph now have evidence above;
+do not replay this unchanged first-band context.
 
 Replay slot save43BC10/1856 now has complete source. Final22-TU candidate1855/
 all93/native1856/all93/full1390 remains strict size rejection; no exact credit.
@@ -126,8 +139,8 @@ preparation99/101/full92, end-menu259/full20, timer83/full12 and sound134/135/
 full114 remain unchanged. This actual caller alone does not resolve those prior
 frontiers. The two unused method declarations leave the old lifetime layout
 unchanged; no historical cohort replay. First band4329A0 and second band433BB0
-and final band434900 now have source above. Bind their actual caller graph next;
-startup43AE80/1487 remains a concrete source obligation.
+and final band434900 now have source above. Their actual caller graph is bound
+above; startup43AE80/1487 remains the next concrete source obligation.
 
 Render capture request4356D0/103/all0 is complete cold exact in its first and
 final selected three-TU images. Four28h packets begin the existing renderer;
