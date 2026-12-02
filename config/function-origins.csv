@@ -59,6 +59,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406550,unknown,StageDrawing,indeterminate,unknown,th12-stage-drawing-origin-2026-11-26
 0x00406680,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x004067E0,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
+0x00406850,unknown,,indeterminate,unknown,th12-owner43c4-construction-origin-2026-12-02
 0x00406880,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00406930,unknown,SessionLowerCleanup,indeterminate,unknown,th12-session-lower-cleanup-origin-2026-11-26
 0x00406B20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

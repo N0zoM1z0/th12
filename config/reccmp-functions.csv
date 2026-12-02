@@ -837,3 +837,6 @@ SessionReferencesUpdateCallback,0x00437660,function
 SessionReferencesDrawCallback,0x00437670,function
 InitializeSessionReferences,0x00435AE0,function
 CreateSessionReferences,0x00436410,function
+InitializeSessionOwner43c4,0x00406880,function
+CreateSessionOwner43c4,0x00406B20,function
+ConstructSessionOwner43c4,0x00406850,function

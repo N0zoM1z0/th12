@@ -836,3 +836,6 @@ SessionReferencesUpdateCallback
 SessionReferencesDrawCallback
 InitializeSessionReferences
 CreateSessionReferences
+InitializeSessionOwner43c4
+CreateSessionOwner43c4
+ConstructSessionOwner43c4

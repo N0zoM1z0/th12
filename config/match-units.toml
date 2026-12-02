@@ -23225,3 +23225,85 @@ linkages = [
 ]
 [units.create-session-references.support_profiles]
 "src/SessionReferencesConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+
+
+[units.initialize-session-owner-43c4]
+artifact_kind = "linked-pe"
+source = "src/SessionOwner43c4Initialization.cpp"
+inputs = []
+support_sources = ["src/SessionLowerCleanup.cpp", "probes/session-lower-cleanup-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/chain-registration-context.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "src/VmBindings.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionSettingValue.cpp", "src/StageSceneStorage.cpp", "probes/session-lower-cleanup-ownership-context.cpp", "probes/session-host-events-context.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-cleanup-events-context.cpp", "src/SecondaryItemPowerPickup.cpp", "src/SecondaryInstructionUi.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-owner-43c4-creation-context.cpp"]
+output_dir = "build/match-linked/SessionOwner43c4Creation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionOwner43c4CreationProbe@52"
+functions = ["InitializeSessionOwner43c4"]
+symbol = "?InitializeSessionOwner43c4@@YGHPAUSessionVmOwner43c4View@@@Z"
+target_address = 0x00406880
+size = 173
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046c9ea, addend = 0 },
+  { offset = 66, type = "DIR32", symbol = "?SessionOwner43c4UpdateCallback@@YIHPAX@Z", target = 0x00406bb0, addend = 0 },
+  { offset = 80, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00462380, addend = 0 },
+  { offset = 90, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046c9ea, addend = 0 },
+  { offset = 143, type = "DIR32", symbol = "?SessionOwner43c4DrawCallback@@YIHPAX@Z", target = 0x00406bc0, addend = 0 },
+  { offset = 157, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
+]
+[units.initialize-session-owner-43c4.support_profiles]
+"src/SoundEffectEnqueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryInstructionUi.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionLowerCleanup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+
+
+[units.create-session-owner-43c4]
+artifact_kind = "linked-pe"
+source = "src/SessionOwner43c4Initialization.cpp"
+inputs = []
+support_sources = ["src/SessionLowerCleanup.cpp", "probes/session-lower-cleanup-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/chain-registration-context.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "src/VmBindings.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionSettingValue.cpp", "src/StageSceneStorage.cpp", "probes/session-lower-cleanup-ownership-context.cpp", "probes/session-host-events-context.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-cleanup-events-context.cpp", "src/SecondaryItemPowerPickup.cpp", "src/SecondaryInstructionUi.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-owner-43c4-creation-context.cpp"]
+output_dir = "build/match-linked/SessionOwner43c4Creation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionOwner43c4CreationProbe@52"
+functions = ["CreateSessionOwner43c4"]
+symbol = "?CreateSessionOwner43c4@@YAPAUSessionVmOwner43c4View@@XZ"
+target_address = 0x00406b20
+size = 105
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046c9ea, addend = 0 },
+  { offset = 35, type = "REL32", symbol = "??0SceneAnimationVmView@@QAE@XZ", target = 0x004027e0, addend = 0 },
+  { offset = 48, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 60, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x004b43c4, addend = 0 },
+  { offset = 70, type = "REL32", symbol = "?InitializeSessionOwner43c4@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x00406880, addend = 0 },
+  { offset = 84, type = "REL32", symbol = "??1SessionVmOwner43c4View@@QAE@XZ", target = 0x00406930, addend = 0 },
+  { offset = 90, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046ca4f, addend = 0 },
+]
+[units.create-session-owner-43c4.support_profiles]
+"src/SoundEffectEnqueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryInstructionUi.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionLowerCleanup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+
+
+[units.construct-session-owner-43c4]
+artifact_kind = "linked-pe"
+source = "src/SessionOwner43c4Initialization.cpp"
+inputs = []
+support_sources = ["src/SessionLowerCleanup.cpp", "probes/session-lower-cleanup-context.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/chain-registration-context.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmPosition.cpp", "src/VmBindings.cpp", "probes/animation-vm-bindings-context.cpp", "src/SessionSettingValue.cpp", "src/StageSceneStorage.cpp", "probes/session-lower-cleanup-ownership-context.cpp", "probes/session-host-events-context.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "probes/session-cleanup-events-context.cpp", "src/SecondaryItemPowerPickup.cpp", "src/SecondaryInstructionUi.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-owner-43c4-creation-context.cpp"]
+output_dir = "build/match-linked/SessionOwner43c4Creation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionOwner43c4CreationProbe@52"
+functions = ["ConstructSessionOwner43c4"]
+symbol = "??0SessionVmOwner43c4View@@QAE@XZ"
+target_address = 0x00406850
+size = 47
+linkages = [
+  { offset = 15, type = "REL32", symbol = "??0SceneAnimationVmView@@QAE@XZ", target = 0x004027e0, addend = 0 },
+  { offset = 28, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 40, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x004b43c4, addend = 0 },
+]
+[units.construct-session-owner-43c4.support_profiles]
+"src/SoundEffectEnqueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryInstructionUi.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionLowerCleanup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]

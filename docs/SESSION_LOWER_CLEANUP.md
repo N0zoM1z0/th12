@@ -67,8 +67,11 @@ The binding pointer504 is captured before4B43C4 is cleared. Actual C++ deletion
 runs the binding destructor and frees that captured allocation;504 is then
 cleared unconditionally. Data500 is read after those callbacks and conditionally
 freed/cleared. The final automatic VM destructor frees/clears generated storage4C4.
-The406930 constructor remains unsourced; fixture default construction of
-that physical view is not mapped as native parent construction.
+The actual constructor and406880 registration/406B20 factory now have
+[maintained creation source](SESSION_OWNER_43C4_CREATION.md). Both timers and
+VM4C construct before the whole524h clear, state flag2 and publication. Native
+standalone constructor406850/47 was recovered from an inventory gap with its
+own boundary/origin review and selected comparison.
 
 The initial VM-owner candidates retain native EH frames, but emit an additional
 eight-byte EH-state store before final member destruction. Owner406930 also retains different register

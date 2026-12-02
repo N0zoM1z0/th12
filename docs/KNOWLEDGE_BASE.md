@@ -1,5 +1,15 @@
 # TH12 knowledge base
 
+Owner43c4 now has complete exact ordinary constructor406850/47, registration
+406880/173 and factory406B20/105, all3/6/7 fields and every byte in one cold
+primary ownership TU. The recovered constructor gap has independent boundary/
+origin review. Preserve complete524h clear after both timer/VM constructors,
+flag2/publication, OR3 chain flags and17/35 priorities. Same-image VM107/all1
+agrees; full destructor482/all45/full27 remains nonexact. TH10's related
+ScriptViewer startup identifies the next40ED80/111 caller without supplying
+TH12 layouts or flags. See [creation proof](SESSION_OWNER_43C4_CREATION.md).
+
+
 Reference startup435AE0 and factory436410 now have complete ordinary source.
 Settings selectors50/54 and power90/94 share4B0C40 storage; separate externs
 conceal this identity and coalesce required selector reloads. Ordinary owner
@@ -8,8 +18,8 @@ but cold initializer1568/1557/full1502 and factory150/151/full122 stay nonexact.
 Constructor266/all10 and full EH/member/helper closure agree in the same image;
 factory FI36/map8/delete cleanup11 agree while its cookie handler differs at6/9.
 The nine-source CRT protocols pass. See [startup evidence](SESSION_REFERENCES_INITIALIZATION.md)
-for retained controls, actual callers, scoped commands and the next vector-value
-scratch-slot question. No volatile/register forcing or masked credit is used.
+for retained controls, actual callers, scoped commands and the excluded simple
+vector-value scratch-slot hypothesis. No volatile/register forcing or masked credit is used.
 
 
 Configuration437680/162 now has complete exact ordinary source; all5 fields and

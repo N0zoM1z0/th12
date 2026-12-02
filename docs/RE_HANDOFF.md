@@ -29,6 +29,21 @@ the provisional denominator and indeterminate authorship remain open.
 ## Latest verified checkpoint and next source owner
 
 
+Owner43c4 construction406850/47, registration406880/173 and factory406B20/105
+are now complete exact, all3/6/7 exhaustive fields and every byte, in one cold
+primary ownership TU. The constructor fills a recovered inventory gap after
+independent boundary/origin review. Real timers and VM4C precede the524h clear,
+flag2 and publication. OR3 chain flags and priorities17/35 differ from nearby
+owners. Same-image actual VM107/all1 agrees; the full destructor stays482/all45/
+full27. See [creation contracts](SESSION_OWNER_43C4_CREATION.md). Select only
+construct-session-owner-43c4, initialize-session-owner-43c4 and
+create-session-owner-43c4 for the single shared producer, then its CRT driver.
+The next real caller40ED80/111 is the script-viewer manager startup, corroborated
+by TH10's ScriptViewer::InitializeManagers: selected filename34/114, program
+subroutine count into selection1EC, moves1/-1 and state30=1. Source that caller
+and its ownership context next; callback406BB0/7, draw facade406BC0/6 and
+update406CE0/232 remain next-work candidates rather than accepted units.
+
 Reference startup435AE0/1557 and factory436410/151 now have complete source.
 Initialize is an ordinary member of the actual C59Ch owner. Selector50/54 and
 power90/94 fields project the same existing settings object, with a shared error
@@ -47,7 +62,8 @@ shared producer; run the scoped CRT driver. No historical header cohort is
 replayed for the declaration-only owning-header change. TH10's derived vector
 arithmetic value-type control exchanges two x87 operand loads only; factory
 normalized code is identical and the receiver/frame frontier remains. The real
-40ED80/111 startup caller and its406B20/105 factory remain source obligations.
+40ED80/111 startup caller remains a source obligation; its406B20/105 factory
+is now exact as described above.
 Constructor-TU free nonthrowing visibility removes mixed-context destructor EH
 stores, returning417/native415/all32/full143; slot-pointer/helper controls do not
 close the two-byte address-materialization difference. No control is retained.

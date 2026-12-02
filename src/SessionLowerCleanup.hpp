@@ -69,6 +69,12 @@ struct SessionVmOwner43c4View
     VmBindingBlockView *bindings;
     unsigned char unknown508[0x18];
     ChainElement *auxiliaryChain;
+    SessionVmOwner43c4View()
+    {
+        memset(this,0,sizeof(*this));
+        stateFlags |= 2u;
+        g_SessionOwner43c4=this;
+    }
     ~SessionVmOwner43c4View();
 };
 struct SessionSettingValueFieldsView
