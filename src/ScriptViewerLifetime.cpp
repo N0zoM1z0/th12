@@ -1,17 +1,36 @@
 #include <stdlib.h>
 // Real CRT contract, visible before the automatic VM destructor is parsed.
 extern "C" __declspec(nothrow) void __cdecl free(void *);
-#include "ScriptViewerLifetime.hpp"
+#include "ScriptViewerCreation.hpp"
 #include "SessionHostLifetime.hpp"
 #include "SessionReferencesLifetime.hpp"
 #include "SessionActorFilesLifetime.hpp"
 #include "SessionRetainedPoolLifetime.hpp"
 #include "SessionLowerCleanup.hpp"
 #include "MainRuntime.hpp"
+#include "ChainRegistration.hpp"
 #include <new>
+#include <string.h>
 
 namespace
 {
+struct ViewerChainElement : ChainElement
+{
+    ViewerChainElement()
+    {
+        flags &= ~1u;
+        callback=0; unknown0c=0; auxiliaryCallback=0;
+        priority=0; link.element=this; link.next=0; link.previous=0;
+    }
+};
+__forceinline ChainElement *MakeViewerChain(ChainCallback callback,void *context)
+{
+    ChainElement *element=new ViewerChainElement;
+    element->flags |= 3u;
+    element->SetCallback(callback);
+    element->context=context;
+    return element;
+}
 __forceinline void RemoveViewerChain(ChainElement *element)
 {
     ChainManagerView *manager=g_ChainManager;
@@ -37,6 +56,38 @@ template<class T,class Prefix> __forceinline void DeleteViewerOwner(Prefix *cons
         ::operator delete(owner);
     }
 }
+}
+
+ScriptViewerLifetimeView::ScriptViewerLifetimeView()
+{
+    memset(this,0,sizeof(*this));
+    stateFlags |= 2u;
+    g_ScriptViewer=reinterpret_cast<ScriptViewerStartupView *>(this);
+}
+
+int ScriptViewerLifetimeView::RegisterTasks()
+{
+    g_SessionHostAssetTable=g_SessionHostAssetTables[0];
+    g_StageVariant=0;
+    g_NextStageVariant=0;
+    ChainElement *element=MakeViewerChain(ScriptViewerUpdateCallback,this);
+    AddToUpdateChain(element,5);
+    updateChain=element;
+    element=MakeViewerChain(ScriptViewerDrawCallback,this);
+    AddToDrawChain(element,46);
+    drawChain=element;
+    return 0;
+}
+
+ScriptViewerLifetimeView *__cdecl CreateScriptViewer()
+{
+    ScriptViewerLifetimeView *viewer=new ScriptViewerLifetimeView;
+    if (viewer->RegisterTasks())
+    {
+        delete viewer;
+        return 0;
+    }
+    return viewer;
 }
 
 void ScriptViewerLifetimeView::ClearScriptNames()

@@ -29,22 +29,23 @@ the provisional denominator and indeterminate authorship remain open.
 ## Latest verified checkpoint and next source owner
 
 
-Viewer name cleanup40E850/83 and parent40EBA0/462 are now complete exact,
-all2/47 fields and every byte in one selected cold primary image. The790h
-owner uses real VM2C8 and worker10 automatic destruction. Published-slot const
-references capture each typed child before explicit destruction/deallocation;
-value-parameter helpers leave six extra copies and are excluded. Full handler27/
-all3, FuncInfo36, map16, worker/VM thunks11/14, actual worker16/all2, VM34/all1 and
-Stop101/all3 agree. All seven real-CRT name/reload/chain/child/member/exception
-cases pass with explicit child boundaries. See [lifetime proof](SCRIPT_VIEWER_LIFETIME.md).
-Select only clear-script-viewer-names and destroy-script-viewer for the shared
-producer and scoped CRT driver. Existing startup source/header data are unchanged.
-Next source constructor40EA30/155, registration40EAD0 and factory40EDF0. The
-constructor must use real selector construction at3C/114/1EC before its790h
-clear; the current selection view has no constructor. Preserve worker/VM member
-lifetimes instead of inserting overwritten field stores. The original flags/TU
-are still unknown; no historical header cohort needs replay for an unrelated
-new owner. Main update40EE80/1228 and drawing40F350/768 remain unsourced.
+Viewer construction40EA30/155, registration40EAD0/195 and factory40EDF0/68
+are now complete exact, all4/10/5 fields and every byte. The same selected cold
+primary image preserves name cleanup40E850/83/all2 and parent40EBA0/462/all47.
+Real worker, selector3C/114/1EC and VM2C8 construction precede the790h clear,
+flag2 and publication. Registration shares the existing table4AEBF0/slot4B452C,
+resets stage globals, preserves OR3 flags and priorities5/46, and publishes chains
+after actual registration. Allocation exceptions preserve the native partially
+published owner. All five new real-CRT creation protocols pass; the seven
+cleanup/reload/member/unwind protocols pass with actual parent construction.
+Full parent handler27/all3, FuncInfo36, map16, worker/VM thunks11/14 and actual
+worker16/all2, VM34/all1, Stop101/all3 and VM constructor107/all1 agree.
+See [creation proof and scoped commands](SCRIPT_VIEWER_CREATION.md) and
+[lifetime proof](SCRIPT_VIEWER_LIFETIME.md). Select only these five units for one
+shared producer after its primary/header changes; no historical cohort replay.
+Next source the registered callbacks40F650/5 and40F660/10 with their actual
+main update40EE80/1228 and drawing40F350/768 owners. Startup's separate frame
+frontier below remains open; these callbacks are currently fixed typed boundaries.
 
 Script-viewer startup40ED80/111 and its loader40ED70/10 now have complete
 ordinary source and a shared selected cold context with all seven actual
@@ -60,9 +61,9 @@ unchanged. See [startup contracts and scoped commands](SCRIPT_VIEWER_STARTUP.md)
 Select only initialize-script-viewer-managers and load-script-viewer-managers
 for its shared producer. The790h name cleanup and destruction are now exact
 as described above.
-Constructor40EA30/155, registration40EAD0 and factory40EDF0 remain source
-obligations. Investigate those real owners before frame/profile tuning;
-no inert stack slot is valid.
+The actual constructor, registration and factory are now exact in the separate
+shared lifetime context above. Investigate the real update/draw owners before
+frame/profile tuning; no inert stack slot is valid.
 
 Owner43c4 construction406850/47, registration406880/173 and factory406B20/105
 are now complete exact, all3/6/7 exhaustive fields and every byte, in one cold

@@ -843,3 +843,6 @@ InitializeScriptViewerManagers
 LoadScriptViewerManagers
 ClearScriptViewerNames
 DestroyScriptViewer
+ConstructScriptViewer
+InitializeScriptViewer
+CreateScriptViewer

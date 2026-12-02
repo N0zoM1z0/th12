@@ -1,4 +1,5 @@
 #include "ScriptViewerLifetime.hpp"
+#include "ScriptViewerCreation.hpp"
 #include "SessionHostLifetime.hpp"
 #include "SessionReferencesLifetime.hpp"
 #include "SessionActorFilesLifetime.hpp"
@@ -22,6 +23,9 @@ SecondaryMasterView *g_SecondaryMaster;
 SessionRetainedPoolPrefixView *g_SessionRetainedPool;
 void *g_SessionOwner43e4,*g_SessionOwner43c4,*g_SessionOwner4524;
 float g_AnimationTimeScale=1.0f;
+unsigned int g_StageVariant,g_NextStageVariant;
+const char *g_SessionHostAssetTables[8][16];
+const char **g_SessionHostAssetTable;
 
 namespace
 {
@@ -168,11 +172,9 @@ void ExceptionParent()
 }
 }
 
-// Explicit parent/child construction and destruction boundaries. Their actual
-// embedded VM constructors/destructors still execute; no fixture body is used
-// for the canonical linked comparison.
-ScriptViewerLifetimeView::ScriptViewerLifetimeView()
-{memset(this,0,sizeof(*this));stateFlags=2;g_ScriptViewer=reinterpret_cast<ScriptViewerStartupView *>(this);}
+// Child construction/destruction boundaries. Parent construction now uses its
+// maintained source. Actual embedded VM lifetimes still execute; no fixture
+// body is used for the canonical linked comparison.
 SessionHostStorageView::SessionHostStorageView() {memset(this,0,sizeof(*this));}
 SessionHostStorageView::~SessionHostStorageView() {ObserveChild(1,this);}
 SessionReferencesLifetimePrefixView::SessionReferencesLifetimePrefixView() {memset(this,0,sizeof(*this));}
@@ -185,6 +187,8 @@ void __stdcall DestroySecondaryMaster(SecondaryMasterView *p) {ObserveChild(4,p)
 SessionVmOwner43c4View::~SessionVmOwner43c4View() {ObserveChild(5,this);}
 SessionRetainedPoolStorageView::~SessionRetainedPoolStorageView() {ObserveChild(6,this);}
 SessionVmOwner4524PrefixView::~SessionVmOwner4524PrefixView() {ObserveChild(7,this);}
+int __fastcall ScriptViewerUpdateCallback(void *) {assert(false);return 1;}
+int __fastcall ScriptViewerDrawCallback(void *) {assert(false);return 1;}
 
 void __cdecl operator delete(void *pointer)
 {

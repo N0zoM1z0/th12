@@ -4,7 +4,7 @@ The full790h physical owner now supplies ClearScriptViewerNames40E850/83 and
 DestroyScriptViewer40EBA0/462 as complete exact ordinary source. Its existing startup projection remains unchanged.
 The recovered layout is chains8/C, worker10, state30, names34/count38, selectors
 3C/114/1EC, VM2C8 and flags78C. VM generated storage is owner740. The constructor
-is declared but remains unsourced; a layout view is not constructor acceptance.
+now has complete exact source; see [creation proof](SCRIPT_VIEWER_CREATION.md).
 
 ## Name-table ownership
 
@@ -66,7 +66,9 @@ all absolute MEM globals/imports and the parent EH/vtable immediates. Native
 fields are reviewed from operands rather than inferred from a symbol-free
 decoder that omits BSS destinations.
 
-The two selected units share one cold primary TU and33-source image. Actual
+The two cleanup units now share one cold primary TU and36-source image with
+the three exact creation owners. See [creation scope](SCRIPT_VIEWER_CREATION.md)
+for the five selected units and full command. Actual
 providers include all seven child destructors, lower settings/host events,
 VM, Stage address escapes, worker, chain removal and document marking/cleanup.
 Precleanup retains its established normal-COFF boundary. Ordinary/EHs parent
@@ -83,8 +85,9 @@ cleanup thunks, full support contributions and runtime protocols are separate
 checks; matching body size alone cannot close the parent.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit clear-script-viewer-names \
-  --unit destroy-script-viewer
+scripts/repo-python scripts/build-match-unit.py --unit construct-script-viewer \
+  --unit initialize-script-viewer --unit create-script-viewer \
+  --unit clear-script-viewer-names --unit destroy-script-viewer
 scripts/repo-python scripts/compare-linked-function.py --unit clear-script-viewer-names
 scripts/repo-python scripts/compare-linked-function.py --unit destroy-script-viewer
 scripts/repo-python scripts/test-script-viewer-lifetime.py
@@ -108,16 +111,18 @@ The full handler27/all3, FuncInfo36, two-state map16 and worker10/VM2C8 thunks
 11/14 each agree after exhaustive role binding. The actual support worker
 16/all2, VM34/all1 and worker Stop101/all3 also have full zero-difference
 contributions. These support observations add no secondary canonical credit.
-No constructor, registration, startup, game linkage or original runtime gate
-is implied by these two exact cleanup units.
+The later creation checkpoint additionally verifies the actual VM constructor
+107/all1 and preserves this entire EH/member closure. Its three exact creation
+units are independent acceptance; startup, game linkage and original runtime
+remain open.
 
 ## Bounded source protocols
 
-The seven-source real-CRT driver uses actual parent/name source, VM construction/
+The eight-source real-CRT driver uses actual parent construction/name source, VM construction/
 destruction, worker construction/Stop, chain removal and retained-record members.
-Parent construction and the seven child destruction services are explicit
-fixtures; they are never used for canonical native comparison. Their automatic
-embedded VM lifetimes still execute on valid allocated physical objects.
+The seven child destruction services are explicit fixtures; they are never used
+for canonical native comparison. Actual parent construction and automatic
+embedded VM lifetimes execute on valid allocated physical objects.
 Win32 waits/critical sections and free/deallocation observation are fixtures.
 
 Four name cases cover a null table, signed negative count, replacement of the
@@ -138,5 +143,5 @@ normal global clearing are skipped, VM and worker still clean up, and the
 throwing child's allocation is not automatically deallocated by this parent.
 The explicit caller releases retained raw allocations afterward. These seven
 cases are source protocols, not original-game runtime or asynchronous-fault
-equivalence. All seven cases pass in the final seven-source VC9 CRT driver; the complete
+equivalence. All seven cases pass in the updated eight-source VC9 CRT driver; the complete
 native EH/support closure is separately verified above.

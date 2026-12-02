@@ -16,7 +16,7 @@ def main() -> None:
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/ScriptViewerLifetime.cpp', 'src/SceneAnimationVm.cpp',
                'src/RuntimeWorkerLifetime.cpp', 'src/RuntimeWorker.cpp',
-               'src/ChainRemove.cpp', 'src/SessionRetainedPoolRecord.cpp',
+               'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'src/SessionRetainedPoolRecord.cpp',
                'tests/script-viewer-lifetime.cpp']
     objects = []
     for source in sources:

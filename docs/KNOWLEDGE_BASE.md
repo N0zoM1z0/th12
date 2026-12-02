@@ -1,5 +1,15 @@
 # TH12 knowledge base
 
+Viewer constructor40EA30/155, registration40EAD0/195 and factory40EDF0/68
+are complete exact, all4/10/5 fields and every byte. Real worker, three selector
+storages and VM construct before the790h clear, flag2 and publication. Reuse the
+existing asset-table slot and stage globals; preserve OR3 and priorities5/46,
+chain publication after registration, and partially published owners on allocation
+exceptions. The same five-unit cold image preserves both exact cleanup owners
+and their full EH/member closure, plus actual VM constructor107/all1. Five new
+creation protocols and seven updated cleanup protocols pass with real VC9 CRT.
+See [creation contracts and scoped commands](SCRIPT_VIEWER_CREATION.md).
+
 Viewer cleanup40E850/83 and40EBA0/462 are now complete exact, all2/47 fields and
 every byte, with full handler27/all3, FuncInfo36, map16 and actual worker10/VM2C8
 unwind/member closure. Passing published pointer slots by const reference,
@@ -8,8 +18,8 @@ six redundant EAX-to-EDI copies; value parameters retain468/native462. Preserve
 name-table/count/slot reloads, fresh later child globals and captured deallocation
 pointers. Actual VM/worker members supply normal and exceptional cleanup; the
 seven real-CRT protocols pass across explicit child boundaries. See
-[lifetime contracts](SCRIPT_VIEWER_LIFETIME.md). Construction/registration/factory
-and the previous startup ECX-preservation frontier remain separate work.
+[lifetime contracts](SCRIPT_VIEWER_LIFETIME.md). The later creation checkpoint above adds three exact units; the previous
+startup ECX-preservation frontier remains open.
 
 
 Script-viewer manager startup40ED80 and loader40ED70 now have complete source.

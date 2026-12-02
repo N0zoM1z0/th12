@@ -171,9 +171,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040E8B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040E940,unknown,ScriptSupport,indeterminate,unknown,th12-master-lifetime-origin-2026-11-25
 0x0040EA10,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040EA30,unknown,ScriptViewerLifetime,indeterminate,unknown,th12-script-viewer-creation-origin-2026-12-02
+0x0040EAD0,unknown,ScriptViewerLifetime,indeterminate,unknown,th12-script-viewer-creation-origin-2026-12-02
 0x0040EBA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040ED70,unknown,ScriptViewerStartup,indeterminate,unknown,th12-script-viewer-loader-origin-2026-12-02
 0x0040ED80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040EDF0,unknown,ScriptViewerLifetime,indeterminate,unknown,th12-script-viewer-creation-origin-2026-12-02
 0x0040EE80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040F350,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040F690,unknown,ReplayInput,indeterminate,unknown,th12-borrowed-core-review-2026-11-25

@@ -23379,11 +23379,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/ScriptViewerLifetime.cpp"
 inputs = []
-support_sources = ["src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp"]
+support_sources = ["src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/script-viewer-creation-context.cpp"]
 normal_support_sources = ["src/SecondaryMasterPrecleanup.cpp"]
 output_dir = "build/match-linked/ScriptViewerLifetime"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
-entry = "ScriptViewerLifetimeProbe@16"
+entry = "ScriptViewerCreationProbe@16"
 functions = ["ClearScriptViewerNames"]
 symbol = "?ClearScriptNames@ScriptViewerLifetimeView@@QAEXXZ"
 target_address = 0x0040e850
@@ -23397,7 +23397,7 @@ linkages = [
 "src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/SessionRetainedPoolRecord.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -23419,17 +23419,19 @@ linkages = [
 "probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/animation-vm-bindings-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/script-viewer-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-registration-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 
 [units.destroy-script-viewer]
 artifact_kind = "linked-pe"
 source = "src/ScriptViewerLifetime.cpp"
 inputs = []
-support_sources = ["src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp"]
+support_sources = ["src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/script-viewer-creation-context.cpp"]
 normal_support_sources = ["src/SecondaryMasterPrecleanup.cpp"]
 output_dir = "build/match-linked/ScriptViewerLifetime"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
-entry = "ScriptViewerLifetimeProbe@16"
+entry = "ScriptViewerCreationProbe@16"
 functions = ["DestroyScriptViewer"]
 symbol = "??1ScriptViewerLifetimeView@@QAE@XZ"
 target_address = 0x0040eba0
@@ -23488,7 +23490,7 @@ linkages = [
 "src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/SessionRetainedPoolRecord.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -23510,3 +23512,166 @@ linkages = [
 "probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/animation-vm-bindings-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/script-viewer-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-registration-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+
+[units.construct-script-viewer]
+artifact_kind = "linked-pe"
+source = "src/ScriptViewerLifetime.cpp"
+inputs = []
+support_sources = ["src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/script-viewer-creation-context.cpp"]
+normal_support_sources = ["src/SecondaryMasterPrecleanup.cpp"]
+output_dir = "build/match-linked/ScriptViewerLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "ScriptViewerCreationProbe@16"
+functions = ["ConstructScriptViewer"]
+symbol = "??0ScriptViewerLifetimeView@@QAE@XZ"
+target_address = 0x0040ea30
+size = 155
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "??_7RuntimeWorkerView@@6B@", target = 0x004a3738, addend = 0 },
+  { offset = 123, type = "REL32", symbol = "??0SceneAnimationVmView@@QAE@XZ", target = 0x004027e0, addend = 0 },
+  { offset = 135, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 147, type = "DIR32", symbol = "?g_ScriptViewer@@3PAUScriptViewerStartupView@@A", target = 0x004b43d0, addend = 0 },
+]
+[units.construct-script-viewer.support_profiles]
+"src/SessionReferencesLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetainedPoolRecord.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentMark.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmBindingOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/VmBindings.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionHostEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmFlagBit.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPublishing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationScriptBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetention.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-remove-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-dispatch-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-vm-bindings-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-registration-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+
+[units.initialize-script-viewer]
+artifact_kind = "linked-pe"
+source = "src/ScriptViewerLifetime.cpp"
+inputs = []
+support_sources = ["src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/script-viewer-creation-context.cpp"]
+normal_support_sources = ["src/SecondaryMasterPrecleanup.cpp"]
+output_dir = "build/match-linked/ScriptViewerLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "ScriptViewerCreationProbe@16"
+functions = ["InitializeScriptViewer"]
+symbol = "?RegisterTasks@ScriptViewerLifetimeView@@QAEHXZ"
+target_address = 0x0040ead0
+size = 195
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_SessionHostAssetTable@@3PAPBDA", target = 0x004b452c, addend = 0 },
+  { offset = 18, type = "DIR32", symbol = "?g_SessionHostAssetTables@@3PAY0BA@PBDA", target = 0x004aebf0, addend = 0 },
+  { offset = 24, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004b0cb0, addend = 0 },
+  { offset = 30, type = "DIR32", symbol = "?g_NextStageVariant@@3IA", target = 0x004b0cb4, addend = 0 },
+  { offset = 35, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046c9ea, addend = 0 },
+  { offset = 88, type = "DIR32", symbol = "?ScriptViewerUpdateCallback@@YIHPAX@Z", target = 0x0040f650, addend = 0 },
+  { offset = 102, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00462380, addend = 0 },
+  { offset = 112, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046c9ea, addend = 0 },
+  { offset = 165, type = "DIR32", symbol = "?ScriptViewerDrawCallback@@YIHPAX@Z", target = 0x0040f660, addend = 0 },
+  { offset = 179, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
+]
+[units.initialize-script-viewer.support_profiles]
+"src/SessionReferencesLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetainedPoolRecord.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentMark.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmBindingOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/VmBindings.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionHostEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmFlagBit.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPublishing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationScriptBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetention.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-remove-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-dispatch-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-vm-bindings-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-registration-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+
+[units.create-script-viewer]
+artifact_kind = "linked-pe"
+source = "src/ScriptViewerLifetime.cpp"
+inputs = []
+support_sources = ["src/SessionHostLifetime.cpp", "src/SessionReferencesLifetime.cpp", "src/SessionActorFilesLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SessionLowerCleanup.cpp", "src/SessionRetainedPoolLifetime.cpp", "src/SessionRetainedPoolRecord.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/SceneAnimationVm.cpp", "src/StageSceneStorage.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp", "src/VmBindings.cpp", "src/SessionSettingValue.cpp", "src/SessionHostEvents.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionRetention.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-vm-bindings-context.cpp", "probes/script-viewer-lifetime-context.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/script-viewer-creation-context.cpp"]
+normal_support_sources = ["src/SecondaryMasterPrecleanup.cpp"]
+output_dir = "build/match-linked/ScriptViewerLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "ScriptViewerCreationProbe@16"
+functions = ["CreateScriptViewer"]
+symbol = "?CreateScriptViewer@@YAPAUScriptViewerLifetimeView@@XZ"
+target_address = 0x0040edf0
+size = 68
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046c9ea, addend = 0 },
+  { offset = 21, type = "REL32", symbol = "??0ScriptViewerLifetimeView@@QAE@XZ", target = 0x0040ea30, addend = 0 },
+  { offset = 33, type = "REL32", symbol = "?RegisterTasks@ScriptViewerLifetimeView@@QAEHXZ", target = 0x0040ead0, addend = 0 },
+  { offset = 47, type = "REL32", symbol = "??1ScriptViewerLifetimeView@@QAE@XZ", target = 0x0040eba0, addend = 0 },
+  { offset = 53, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046ca4f, addend = 0 },
+]
+[units.create-script-viewer.support_profiles]
+"src/SessionReferencesLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetainedPoolRecord.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationDocumentMark.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmBindingOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/VmBindings.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionHostEvents.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmFlagBit.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationPublishing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SceneAnimationScriptBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SessionRetention.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-remove-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-dispatch-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/animation-vm-bindings-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/chain-registration-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]

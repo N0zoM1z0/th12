@@ -1,11 +1,12 @@
 #pragma once
 #include "ScriptViewerStartup.hpp"
+#include "ScriptViewerSelectionStorage.hpp"
 #include "Chain.hpp"
 #include "RuntimeWorker.hpp"
 #include "SceneAnimationVm.hpp"
 
-// Complete790h physical owner. Original nominal class and construction remain
-// open; startup continues to use its established independent prefix projection.
+// Complete790h physical owner. Original nominal class remains open; startup
+// continues to use its established independent prefix projection.
 struct ScriptViewerLifetimeView
 {
     unsigned int stateFlags,unknown004;
@@ -15,7 +16,7 @@ struct ScriptViewerLifetimeView
     int state;
     char **scriptNames;
     int scriptNameCount;
-    MenuSelectionView folders,files,entries;
+    ScriptViewerSelectionStorage folders,files,entries;
     unsigned int unknown2c4;
     SceneAnimationVmView vm;
     unsigned char unknown77c[0x10];
@@ -24,6 +25,7 @@ struct ScriptViewerLifetimeView
     ScriptViewerLifetimeView();
     ~ScriptViewerLifetimeView();
     void ClearScriptNames();
+    int RegisterTasks();
 };
 typedef char ScriptViewerLifetimeLayout[(
     offsetof(ScriptViewerLifetimeView,worker)==0x10 &&
