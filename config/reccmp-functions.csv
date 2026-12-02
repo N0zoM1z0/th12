@@ -847,3 +847,4 @@ DestroyScriptViewer,0x0040EBA0,function
 ConstructScriptViewer,0x0040EA30,function
 InitializeScriptViewer,0x0040EAD0,function
 CreateScriptViewer,0x0040EDF0,function
+FormatSmallAsciiText,0x00401720,function

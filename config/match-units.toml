@@ -23675,3 +23675,22 @@ linkages = [
 "src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/chain-registration-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/script-viewer-creation-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+[units.format-small-ascii-text]
+artifact_kind = "linked-pe"
+source = "src/AsciiSmallText.cpp"
+inputs = ["src/AsciiTextQueue.hpp", "src/AsciiSceneLifetime.hpp"]
+support_sources = ["src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "probes/ascii-small-text-context.cpp"]
+output_dir = "build/match-linked/AsciiSmallText"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AsciiSmallTextProbe@32"
+functions = ["FormatSmallAsciiText"]
+symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ"
+target_address = 0x00401720
+size = 103
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 42, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8 },
+  { offset = 55, type = "REL32", symbol = "?QueueText@AsciiSceneView@@QAEXPBUCameraVector@@PBD@Z", target = 0x004014F0 },
+  { offset = 92, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]

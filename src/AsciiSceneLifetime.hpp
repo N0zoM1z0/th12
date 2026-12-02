@@ -23,6 +23,7 @@ struct AsciiSceneView : RuntimeTaskView
     virtual unsigned int AllocationSize();
     void QueueText(const CameraVector *position, const char *text);
     void QueueTextFormat(const CameraVector *position, const char *format, ...);
+    void QueueSmallTextFormat(const CameraVector *position, const char *format, ...);
     void DrawTextFormat(const CameraVector *position, const char *format, ...);
 };
 typedef char AsciiSceneLayout[(sizeof(AsciiSceneView) == 0x18fc4 &&

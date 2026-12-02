@@ -28,6 +28,17 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Small-font formatter401720/103 is now complete exact, all4 fields/every byte,
+in its first selected cold context. Same-image actual queue207/all0 and ordinary
+formatter80/all4 agree. Preserve unconditional requests[count-1].font=1 after
+QueueText: full-capacity rejection still stamps the last existing slot. The three-source
+real-CRT mixed-varargs/count/option/capacity protocols pass. See
+[queue contracts and scoped commands](ASCII_TEXT_QUEUE.md#small-font-formatter401720).
+Select only format-small-ascii-text for this new TU. The actual Draw40F350/768
+caller remains next, with four-case position/color/global reloads, VM2C8 and
+40F660/10's native EDI receiver. Update callback40F650 is5 bytes (tail40EE80),
+not7. No historical header cohort needs replay for the new member declaration.
+
 
 Viewer construction40EA30/155, registration40EAD0/195 and factory40EDF0/68
 are now complete exact, all4/10/5 fields and every byte. The same selected cold

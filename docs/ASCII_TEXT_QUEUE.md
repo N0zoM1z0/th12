@@ -82,3 +82,51 @@ scripts/repo-python scripts/compare-linked-function.py --unit queue-ascii-text
 scripts/repo-python scripts/compare-linked-function.py --unit format-ascii-text
 scripts/repo-python scripts/test-ascii-text-queue.py
 ```
+
+## Small-font formatter401720
+
+QueueSmallTextFormat401720/103 is now complete exact ordinary source in the
+separate `AsciiSmallText.cpp` TU. It performs the same256-byte real-vsprintf
+formatting and actual QueueText call, then unconditionally writes font1 to
+`requests[count-1]`. The native address expression uses count*138h+964h;
+97Ch-138h+120h explains this field without a second queue layout. Count is
+freshly loaded after QueueText. This is a post-enqueue record stamp, not a scene
+option change. A full queue still formats and overwrites the last existing
+record's font even though QueueText rejects the new text. No capacity guard,
+truncation or invalid-count repair was added.
+
+The native owner has23 instructions/103 code bytes,12 preceding and9 following
+INT3 bytes, no internal gaps and a terminal RET. Existing reviewed boundaries
+and indeterminate origin remain. Complete full-file raw E8/E9 review finds23
+entry references (including nine viewer draw sites), no exterior interior
+relative destination. Three unaligned absolute interior candidates at file
+A8945/A895D/A8975 lie five bytes into24-byte numerical triples whose leading
+doubles are5.8125/5.84375/5.875; they are not established pointers or entrypoints.
+Native operand review accounts for cookie DIR32 and three direct REL32 fields:
+vsprintf46CAD8, actual queue4014F0 and cookie-check46C932.
+
+The first selected cold producer reproduces the complete103-byte primary
+PE/MAP/PDB owner with all4 fields and zero differences. The actual same-image
+queue207/all0 and ordinary formatter80/all4 also agree; no duplicate credit is
+added for these support observations. Its independent caller root retains
+both original queue contexts. Only the new member declaration touches the
+existing lifetime header; old primary/header cohorts are not cold-replayed for
+this declaration-only extension. The original production partition remains open.
+
+The passing three-source real-CRT driver checks mixed varargs, empty text, raw
+position bits, preserved record bytes, final255-byte input, formatting-induced
+count/option changes and full-capacity last-slot stamping. It uses actual queue
+and formatter source with synthetic storage and no function replacements.
+The `%n` cases explicitly enable the real CRT option. These bounded source
+protocols remain separate from original-game runtime and invalid-input behavior.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit format-small-ascii-text
+scripts/repo-python scripts/compare-linked-function.py --unit format-small-ascii-text
+scripts/repo-python scripts/test-ascii-small-text.py
+```
+
+The script viewer Draw40F350/768 is the next actual caller. Its four-case
+switch, position/color/renderer reloads and VM2C8 draw need full reconstruction;
+the callback40F660/10 requires the actual EDI receiver context. No private-ABI
+annotation is justified by this dependency's exact result alone.

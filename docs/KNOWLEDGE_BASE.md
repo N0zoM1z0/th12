@@ -1,5 +1,12 @@
 # TH12 knowledge base
 
+Small-font formatter401720/103 now has complete exact ordinary source, all4
+fields/every byte. It stamps requests[count-1].font=1 after actual QueueText;
+full-capacity rejection still changes the final existing slot. The new cold
+context also preserves actual queue207/all0 and normal formatter80/all4. The
+actual viewer Draw40F350/768 is the next caller. See
+[queue contracts](ASCII_TEXT_QUEUE.md#small-font-formatter401720).
+
 Viewer constructor40EA30/155, registration40EAD0/195 and factory40EDF0/68
 are complete exact, all4/10/5 fields and every byte. Real worker, three selector
 storages and VM construct before the790h clear, flag2 and publication. Reuse the

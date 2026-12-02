@@ -846,3 +846,4 @@ DestroyScriptViewer
 ConstructScriptViewer
 InitializeScriptViewer
 CreateScriptViewer
+FormatSmallAsciiText
