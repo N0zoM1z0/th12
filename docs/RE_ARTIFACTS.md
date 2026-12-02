@@ -30,11 +30,11 @@ audits and copied version databases were removed. The former
 `.analysis/handoff-cleanup/` evidence was also discarded. No backup archive or
 per-file deletion ledger is retained. No `.build/` directory existed here.
 
-Transfer cleanup removes complete successful and failed comparison families,
-including the latest compression/score-saving images and receipts, private
-experiment sources and snapshots, raw reviews/disassemblies and Python bytecode
-caches. Findings and rejected hypotheses stay in maintained topic documents,
-the knowledge base and Git. No codegen acceptance or source mapping is removed.
+Transfer cleanup removes complete successful and failed comparison families
+and receipts, private experiment sources and snapshots, raw reviews/
+disassemblies and Python bytecode caches. Findings and rejected hypotheses stay
+in maintained topic documents, the knowledge base and Git. No codegen acceptance
+or source mapping is removed.
 
 A generated comparison family may be deleted completely, together with its
 receipt. If a family is retained, all required members and its receipt must
@@ -50,29 +50,25 @@ archives. Do not rebuild the whole historical cohort merely to refill caches.
 
 ## 2026-12-02 transfer
 
-The latest reconstruction checkpoint is replay pause entry299, exact dispatcher171
-(including all43 table/map bytes) and exact registered callback10. Source, recipes,
-ledgers and52 passing source-protocol examples are retained in Git; their complete
-generated families/receipts and private support audits are removed after terminal
-verification. The current state and suggested next package are in
-[the handoff](RE_HANDOFF.md); detailed historical subsystem checkpoints are in
-[the reference archive](RE_CHECKPOINTS.md). The earlier ASCII transfer is history,
-not the current work queue. Historical raw paths never request a cohort rebuild.
+The latest reconstruction checkpoint is the complete exact43D4 resource-owner
+initializer/factory and its two callbacks. Source, recipes, independent boundary/
+origin reviews, ledger acceptance and39 passing source-protocol cases remain in
+Git. Its complete comparison/test families and temporary reports are removed
+after terminal verification. [Generated progress](PROGRESS.md) supplies current
+totals; [the handoff](RE_HANDOFF.md) names the remaining startup dependencies.
+Earlier replay menu, ASCII and compression transfers are historical checkpoints,
+not the current work queue or requests to rebuild old cohorts.
 
-The obsolete ascii-text-overlay-context.cpp root was unreferenced by recipes,
-product/test drivers and documentation commands and was removed. Current text
-recipes use ascii-text-request-context.cpp. Git object packing is local storage
-maintenance; it must preserve refs/reflogs and does not authorize history
-rewriting, pruning private inputs or changing either Wine prefix.
+The handoff contains selected recovery commands; topical documents retain the
+full native/codegen/runtime findings and rejected controls. Historical output
+paths do not promise that raw files remain. No backup archive or per-file
+deletion ledger is kept. Operational Java configuration/helpers, both Wine
+prefixes, the analyzer project and private game inputs remain in place.
 
-The final transfer cleanup removed all complete build/test families, legacy
-read-only analyzer reports, temporary support audits, operational log files and
-Python bytecode caches. Local object repacking reduced allocated `.git` storage
-from about36.2MiB to13.4MiB and preserved every existing object, ref and reflog;
-there was no history rewrite or expiry. About25.7MiB was released across the
-measured disposable/cache/object directories. No raw deletion audit or backup
-archive is retained. Both Wine prefixes and private game data account for most
-remaining storage and were left intact, along with project/configuration/helpers.
+Git object packing is local storage maintenance. It preserves all objects,
+refs and reflogs; it does not authorize history rewriting, expiry, pruning
+private inputs or changing either Wine prefix. Storage measurements from prior
+cleanup passes describe those passes, not the current checkout.
 
 ## Recreate only what is needed
 

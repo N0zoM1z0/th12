@@ -3,7 +3,8 @@
 Reconstruct complete dependency groups in a stable order so each batch supplies
 the code, interfaces and ownership evidence needed by the next. The operator
 stopped work for the 2026-12-02 transfer; no batch is currently running. The latest
-completed work is replay menu dispatch/pause, spanning R07/R08 dependencies; see
+completed work is43D4 resource-owner creation and callbacks, following replay
+startup and outer-session dependencies across R07/R08; see
 [the handoff](RE_HANDOFF.md) before selecting a new package. R04 C actor
 construction/state/lifetime remains an open roadmap package, not the current
 execution queue. The earlier R04 A/B scoped dependency gates passed after R03 C2;
@@ -404,4 +405,5 @@ frontier. Do not resume whichever isolated function happens to look easiest.
 Use the existing [working loop](RE_WORKFLOW.md) and explicit `--unit` selectors.
 Native source changes require affected complete comparisons; a roadmap-only
 change requires document/diff review and lightweight checkout checks. Compiler
-and Ghidra execution remain serialized, and future commits remain local.
+and Ghidra execution remain serialized. Publication follows the current operator
+instructions; local commits alone never authorize a push.

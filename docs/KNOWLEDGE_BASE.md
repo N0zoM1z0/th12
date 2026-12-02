@@ -1,7 +1,7 @@
 # TH12 knowledge base
 
-This file retains findings from successive producer contexts. Reconstruction has
-resumed; [the handoff](RE_HANDOFF.md) is the concise resume
+This file retains findings from successive producer contexts. New reconstruction
+is stopped for transfer; [the handoff](RE_HANDOFF.md) is the concise resume
 entry, and ledgers/recipes plus [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older checkpoint sections describe that checkpoint,
 not an instruction to resume obsolete work. Raw reports/caches may be absent.
@@ -45,9 +45,9 @@ changes survive. [Complete dependency contracts](SESSION_START_DEPENDENCIES.md).
 The [outer review](RUNTIME_SESSION_START_REVIEW.md) distinguishes renderer wait
 from sound-command wait4D14D4=queue+1FEC, whole runtime564 from resource2, float
 rounding in settings38, captured notify VM from fresh execute VM, and failure
-without rollback. Three direct factory/initializer families and reference
-initializer4385B0/1968 remain source obligations. Wrapper422280/5 is still an
-unreviewed inventory gap; its tail reaches421CD0 and fields430532/430540 publish it.
+without rollback. After the43D4 checkpoint above, two direct factory/initializer
+families and reference initializer4385B0/1968 remain source obligations.
+Wrapper422280/5 is still an unreviewed inventory gap; its tail reaches421CD0 and fields430532/430540 publish it.
 
 Startup43AE80/1487 and its actual factory43B600/199 now have complete ordinary
 source. The factory replays complete cold exact, all11 fields including EH,
@@ -60,7 +60,8 @@ All41 four-TU real-CRT cases pass: full successful allocations and replay state,
 publication prefixes, actual queue rotation, signed/inverted clamps, fresh
 stage after allocation/registration/queue execution, singleton replacement,
 reader failures, every allocation/registration exception and factory ownership.
-Its actual outer caller is421CD0/1452 at4220AA; complete review is next.
+Its actual outer caller is421CD0/1452 at4220AA; the complete review is retained
+in [outer startup](RUNTIME_SESSION_START_REVIEW.md).
 [Full source, native comparison and runtime scope](REPLAY_STARTUP.md).
 Native queue422E80 consumes ESI/EDI with RET and snapshot423250 consumes ESI
 with RET; prior ECX/stack calling-convention annotations confused source syntax
