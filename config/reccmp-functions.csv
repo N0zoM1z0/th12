@@ -909,3 +909,5 @@ CreateSessionOwner44f4,0x004281C0,function
 InitializeSessionOwner4534,0x00449FA0,function
 CreateSessionOwner4534,0x0044A230,function
 RefreshSecondaryReferenceEmitters,0x004385B0,function
+RuntimeSessionWorkerEntry,0x00422280,function
+LaunchRuntimeSessionWorker,0x00430500,function

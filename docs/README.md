@@ -70,6 +70,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Exact44F4 list-owner initialization and factory](SESSION_OWNER_44F4_CREATION.md)
 - [Exact4534 three-chain initialization and factory](SESSION_OWNER_4534_CREATION.md)
 - [Complete reference emitter refresh and character configuration](REFERENCE_EMITTER_REFRESH.md)
+- [Exact runtime-session worker entry and launch](RUNTIME_SESSION_WORKER.md)
 - [Exact replay settings initializer and value/animation dependencies](REPLAY_STARTUP_DEPENDENCIES.md)
 - [Exact replay auxiliary callback, draw gate and FPS presentation](REPLAY_PRESENTATION.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)

@@ -7,10 +7,11 @@ branch/dependency review, not source or exact credit for the owner. Its observed
 result is0/-1 in EAX with plain RET and no explicit inputs. Original nominal
 declaration, worker ownership and TU organization remain open.
 
-A five-byte tail wrapper at422280 jumps here; its two entry-address fields are
-430532/430540 in430500/134. That wrapper is not yet a maintained candidate and
-still needs complete independent boundary/origin review. Do not manufacture an
-unused thread argument from the surrounding worker machinery.
+The five-byte tail [worker entry422280 and actual launcher430500/134](RUNTIME_SESSION_WORKER.md)
+now have complete exact source. Its two entry-address fields are430532/430540.
+The omitted entry has an independent boundary/origin review; the original
+nominal callback declaration remains unknown. Do not manufacture an unused
+thread argument from the surrounding worker machinery.
 
 ## Initial wait and animation notification
 

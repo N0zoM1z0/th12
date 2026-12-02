@@ -44,6 +44,15 @@ fresh callback-dependent selection/data/file reads and final publication order.
 
 ## Latest verified checkpoint
 
+The [runtime-session worker entry and launcher](RUNTIME_SESSION_WORKER.md) now
+replay complete cold exact: entry422280/5/all1 normal-COFF relocation and
+launcher430500/134/all18 primary PE/MAP/PDB fields. The omitted entry has its own
+boundary/origin review. All14 four-TU CRT protocols pass using actual Stop,
+real section6 and old-handle wait/close; thread creation is an observation
+boundary. Publish entry/active/stop after Stop and the handle after CRT return.
+Retain thread IDs on failure, fresh lock flags and exception prefixes. The entry
+has no observed arguments; original nominal thread callback type remains open.
+
 [4534 three-chain creation](SESSION_OWNER_4534_CREATION.md) is complete cold exact
 in one eight-TU actual-provider producer:
 
@@ -84,16 +93,15 @@ time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
 The outer owner421CD0 itself remains unsourced.
 
 1. Reconstruct the complete outer421CD0/1452 owner with its now-sourced refresh
-   and factory dependencies, and its genuine worker-entry context.
+   and factory dependencies, using the exact worker/launcher context above.
    Preserve both wait loops, fresh VM after notification, captured session,
    exact factory order and no-rollback failures.
 2. Independently review and reconstruct the omitted44F4/4534 callback/helper
    owners above as part of the remaining runtime obligations. Their addresses
    are bound in the exact initializers; their bodies receive no credit yet.
 
-Worker wrapper422280/5, published at430532/430540, is an unreviewed inventory
-gap. Review its boundary and origin independently before adding source/credit.
-Already exact43D4 creation and draw/loading services need no unchanged replay.
+Worker entry422280/5 and its430500/134 launcher are now reviewed and exact.
+Already exact worker/factory/draw/loading owners need no unchanged replay.
 R04 C actor construction/state/lifetime remains an open roadmap backlog, not a
 second active goal. [The roadmap](RE_ROADMAP.md) describes broader dependency
 order without closing earlier native/product/runtime gates.
@@ -140,10 +148,15 @@ scripts/repo-python scripts/ci.py
 ```
 
 For a changed owner, inspect its recipe and topic, cold-build its selected unit,
-then compare the complete affected extent. The latest source frontier is a strict
-size rejection, not exact credit:
+then compare the complete affected extent. Current selected recovery commands:
 
 ```bash
+scripts/repo-python scripts/build-match-unit.py --unit runtime-session-worker-entry
+scripts/repo-python scripts/compare-coff-function.py --unit runtime-session-worker-entry --json
+scripts/repo-python scripts/build-match-unit.py --unit launch-runtime-session-worker
+scripts/repo-python scripts/compare-linked-function.py --unit launch-runtime-session-worker
+scripts/repo-python scripts/test-runtime-session-worker.py
+# The refresh remains a strict size rejection, not exact credit.
 scripts/repo-python scripts/build-match-unit.py --unit refresh-secondary-reference-emitters
 scripts/repo-python scripts/compare-linked-function.py --unit refresh-secondary-reference-emitters
 scripts/repo-python scripts/test-reference-emitter-refresh.py

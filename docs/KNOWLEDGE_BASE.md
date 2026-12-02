@@ -7,6 +7,20 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+The omitted422280/5 RuntimeSessionWorkerEntry now has an independently reviewed
+boundary/indeterminate origin and complete cold normal-COFF exact source, all1
+relocation fixed to actual outer421CD0. Whole-PE raw pointers find only430532/
+430540 entry fields and no interior references; mapped read-only spans, fixed
+branch scans and687 neighboring instructions support the complete extent.
+The actual launcher430500/134/all18 also replays complete cold exact in one
+four-TU Stop/entry context. All14 four-TU CRT protocols pass with real critical
+section6 and old-handle wait/close; CRT creation is an explicit observation
+boundary. Preserve Stop before entry/active/stop publication, handle publication
+after beginthreadex, thread ID retention on failure, fresh flags and no rollback
+or lock guard. The entry has no observed input and plain tail transfer; do not
+invent a thread parameter. [Complete source and review](RUNTIME_SESSION_WORKER.md).
+Outer421CD0 remains unsourced and the product remains nonrunnable.
+
 4385B0/1968 now has complete ordinary RefreshSecondaryReferenceEmitters source;
 it is the recurring refresh service, not435AE0 reference allocation initialization.
 All33 six-TU real-CRT protocols pass. Preserve entry-captured selector row and
