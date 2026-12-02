@@ -1,5 +1,17 @@
 # TH12 knowledge base
 
+Viewer cleanup40E850/83 and40EBA0/462 are now complete exact, all2/47 fields and
+every byte, with full handler27/all3, FuncInfo36, map16 and actual worker10/VM2C8
+unwind/member closure. Passing published pointer slots by const reference,
+then capturing the full owner before explicit destruction/deallocation, removes
+six redundant EAX-to-EDI copies; value parameters retain468/native462. Preserve
+name-table/count/slot reloads, fresh later child globals and captured deallocation
+pointers. Actual VM/worker members supply normal and exceptional cleanup; the
+seven real-CRT protocols pass across explicit child boundaries. See
+[lifetime contracts](SCRIPT_VIEWER_LIFETIME.md). Construction/registration/factory
+and the previous startup ECX-preservation frontier remain separate work.
+
+
 Script-viewer manager startup40ED80 and loader40ED70 now have complete source.
 Their selected cold results109/111/all11/full102 and8/10/all1/full8 remain strict
 size rejections: normalized instruction sequences only lack native entry PUSH

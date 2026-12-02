@@ -841,3 +841,5 @@ CreateSessionOwner43c4
 ConstructSessionOwner43c4
 InitializeScriptViewerManagers
 LoadScriptViewerManagers
+ClearScriptViewerNames
+DestroyScriptViewer

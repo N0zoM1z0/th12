@@ -56,6 +56,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Lower session cleanup and settings notification](SESSION_LOWER_CLEANUP.md)
 - [Session owner43c4 construction and chain registration](SESSION_OWNER_43C4_CREATION.md)
 - [Script viewer manager startup and loader facade](SCRIPT_VIEWER_STARTUP.md)
+- [Script viewer name-table and parent cleanup](SCRIPT_VIEWER_LIFETIME.md)
 - [Host event dispatch and animation flag bits](SESSION_HOST_EVENTS.md)
 - [Secondary master ownership and teardown](MASTER_LIFETIME.md)
 - [Secondary master scheduling and physical accessors](MASTER_SCHEDULING.md)

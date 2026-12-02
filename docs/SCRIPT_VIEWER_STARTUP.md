@@ -137,7 +137,8 @@ pass in the current three-source VC9 real-CRT driver.
 
 ## Next complete owner
 
-The existing worker layout and adjacent constructor/destructor give a concrete
+The now-exact [name and parent cleanup](SCRIPT_VIEWER_LIFETIME.md), existing
+worker layout and adjacent constructor give a concrete
 790h lifetime outline: chains8/C, worker10, state30, names34/count38, selectors
 3C/114/1EC, VM2C8 and final flags78C. VM generated storage is owner740. Native
 40EBA0/462 clears names through40E850/83, removes both chains with fresh manager/
