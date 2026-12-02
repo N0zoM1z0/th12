@@ -87,13 +87,19 @@ support callbacks stay7/all1/full0; the update support still has its two104/106
 differences. Select only initialize-actor-instruction-popups after initializer/
 root edits. See [initializer contracts](ACTOR_POPUP_INITIALIZATION.md).
 
-Next source owner is creator43DD50/117: native VM constructor plus13 timer flag
-initializers,80Ch clear, flag2 and singleton4B4524 publication before Initialize.
-Recover actual parent/member/lifetime ownership and preserve its native failure/
-delete branch despite Initialize returning0. Do not add inert stores or invent
-a failing initializer return. The reference constructor4359A0 member/array
-ownership remains another substantive context question; no per-frame writer has
-been established by its lifecycle publication.
+Creator43DD50/117 now has complete source: real lifetime-prefix/13-member
+construction,80Ch clear, flag2 and publication before unchanged Initialize,
+with ordinary native failure/delete semantics. Cold120/native117/all7/full28
+(3 extra) remains nonexact: parent destruction takes EBX with save/move/restore
+instead of native stack/RET4. Source examples pass with explicit initializer/
+parent boundaries and actual VM member cleanup. The actual Stage8+3 VM arrays
+restore constructor ECX under/GL; the ordinary-COFF constructor control instead
+adds EH cleanup and204 bytes and was discarded. Real session teardown is also
+in the current graph. Next investigate the established native parent cleanup
+boundary rather than manufacture a failing initializer, unused parameter or
+padding. Creation-only changes select create-actor-instruction-popups; see
+[creation details](ACTOR_POPUP_CREATION.md). The4359A0 reference constructor's
+true member/array ownership remains another substantive context question.
 
 The previously untracked draw callback43E240/7 is now reviewed and complete exact
 normal COFF with its sole actual43DEC0/RET4 relocation. See

@@ -6081,3 +6081,28 @@ Next creator43DD50/117 constructs VM plus13 timers, clears80Ch storage, sets
 flag2, publishes4B4524 and calls initialization; preserve its native failure/
 delete branch without inventing an initializer error or inert writes. See
 [initializer contracts and selectors](ACTOR_POPUP_INITIALIZATION.md).
+
+
+## Genuine popup creation and constructor-address context, 2026-12-02
+
+43DD50/117 now has natural C++ creation source: existing4524 lifetime prefix,
+actual13 popup members, VM construction, member timer flag initialization,
+80Ch clear, DWORD flag2 and singleton publication before unchanged Initialize.
+The native error/delete branch stays intact despite Initialize returning0;
+no fake status or inert initialization store was added. Recursive CFG41/117,
+15/11 INT3 boundaries and both actual40ED9D/422107 callers are reviewed, with
+indeterminate origin retained. The real-CRT driver checks clear/publication,
+success/failure ownership and automatic real VM cleanup using explicit boundary
+fixtures, not original-game execution or a codegen error-return provider.
+
+Initial /GL graph129/native117/all7/full109 has ESI VM-constructor and EBX
+parent-destructor inputs. Ordinary-COFF VM source restores ECX but adds new-
+expression EH cleanup,204/native117 with unmatched EH/cookie fields; rejected.
+Actual Stage construction takes the same constructor address for8+3 VM arrays
+at4029BF/4029DC. Including that source under/GL restores public ECX without
+losing no-throw information. The real runtime-session teardown is also supplied.
+Current complete creator120/native117/all7/full28 (3 extra) matches construction/
+publication/initialization and differs in the parent EBX save/move/restore versus
+native stack/RET4. Strict size guard rejects; no exact credit. Source, profile
+and actual callee input roles remain separate. See
+[creation contract and selectors](ACTOR_POPUP_CREATION.md).
