@@ -22966,7 +22966,6 @@ linkages = [
 
 [units.create-actor-instruction-popups]
 artifact_kind = "linked-pe"
-frontier = true
 source = "src/ActorPopupCreation.cpp"
 inputs = ["src/ActorPopupCreation.hpp"]
 support_sources = ["src/ActorPopupInitialization.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/ActorPopupUpdate.cpp", "src/ActorPopupUpdateCallback.cpp", "src/ActorPopupDrawingCallback.cpp", "src/SessionLowerCleanup.cpp", "src/SessionOwnerRelease.cpp", "probes/actor-popup-initialization-context.cpp", "probes/actor-popup-creation-context.cpp", "src/StageSceneStorage.cpp", "src/RuntimeSessionLifetime.cpp"]
@@ -22989,5 +22988,7 @@ linkages = [
 ]
 
 [units.create-actor-instruction-popups.support_profiles]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+"src/RuntimeSessionLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 "src/SessionLowerCleanup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 "src/SessionOwnerRelease.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]

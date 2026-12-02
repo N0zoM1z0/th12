@@ -87,19 +87,15 @@ support callbacks stay7/all1/full0; the update support still has its two104/106
 differences. Select only initialize-actor-instruction-popups after initializer/
 root edits. See [initializer contracts](ACTOR_POPUP_INITIALIZATION.md).
 
-Creator43DD50/117 now has complete source: the actual80Ch owner with VM/13-member
-construction,80Ch clear, flag2 and publication before unchanged Initialize,
-with ordinary native failure/delete semantics. Cold120/native117/all7/full28
-(3 extra) remains nonexact: parent destruction takes EBX with save/move/restore
-instead of native stack/RET4. Source examples pass with explicit initializer/
-parent boundaries and actual VM member cleanup. The actual Stage8+3 VM arrays
-restore constructor ECX under/GL; the ordinary-COFF constructor control instead
-adds EH cleanup and204 bytes and was discarded. Real session teardown is also
-in the current graph. The parent EH/input boundary in this graph remains open,
-separate from the exact lower context below. Creation-only changes select
-create-actor-instruction-popups; see
-[creation details](ACTOR_POPUP_CREATION.md). The4359A0 reference constructor's
-true member/array ownership remains another substantive context question.
+Creator43DD50/117 is now complete exact, all7 exhaustive fields/every byte.
+The actual80Ch owner constructs VM18 and13 popup members, clears the complete
+allocation, sets flag2 and publishes before unchanged Initialize; native
+failure/delete semantics remain ordinary C++. In this same cold graph the
+actual initializer230/all9, VM constructor107/all1, parent273/all23 and its
+full EH/member cleanup closure also agree. Creation source examples pass;
+all three current creation/lower/session real-CRT drivers pass. Creation-only
+changes select create-actor-instruction-popups; see
+[creation contracts](ACTOR_POPUP_CREATION.md).
 
 Parent43DC30/273 is now complete exact in its scoped lower ownership graph:
 all23 fields/every byte, stack receiver/RET4, full handler27/all3, FuncInfo36,
@@ -113,10 +109,15 @@ Both release adapters remain28/all3/full0; session teardown remains1140/1135/
 all116/full1078 with5 extra. Shared lower-source changes select its five owners,
 both releases, creation and destroy-runtime-session, rather than historical
 header cohorts. See [lower contracts and EH closure](SESSION_LOWER_CLEANUP.md).
-In the creation graph, also inspect the actual EH frame: the209-byte private-
-EBX support parent differs from native273 before considering its call site.
-The relevant remaining contract is Win32 C-import exception visibility across
-the actual registration/runtime callers, not another receiver declaration.
+The earlier creation graph's209-byte private-EBX parent had no EH frame.
+Keeping the actual registration/runtime callers under/EHs, alongside the
+lower TU's true free contract and Stage array address escapes, restores that
+frame and closes the creator117/all7. The creator itself remains/EHsc; this
+does not prove the original TU partition. The next substantive owners are
+406930's real settings-call context and the4359A0/C59Ch reference constructor.
+For the latter, AAC is a shifted actor-pointer lookup projection; actual
+78h timer-bearing records start atA58. Preserve that distinction when recovering
+members; see [reference construction observations](ACTOR_POPUP_DRAWING.md).
 
 The previously untracked draw callback43E240/7 is now reviewed and complete exact
 normal COFF with its sole actual43DEC0/RET4 relocation. See

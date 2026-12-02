@@ -85,6 +85,7 @@ all13 timer flags at4F8 with40h stride, then clears80Ch storage, sets owner
 flag2 and publishes4B4524 before invoking this initializer with EAX owner. Its
 native error/delete branch remains present even though the initializer always
 returns0. Recover this as genuine parent/member construction and the existing
-4524 lifetime prefix; do not insert inert field writes or manufacture a failing
-initializer return to retain those bytes. The creator now has complete source with a120/native117 frontier; see
-[creation contracts](ACTOR_POPUP_CREATION.md). It remains nonexact.
+complete4524 owner; do not insert inert field writes or manufacture a failing
+initializer return to retain those bytes. The creator is now complete exact117/all7,
+including its actual parent EH/input bindings in the same graph; see
+[creation contracts](ACTOR_POPUP_CREATION.md).

@@ -6132,3 +6132,25 @@ All three existing exact sibling owners retain zero-difference comparisons;
 of130 and settings/register scheduling differences, so remains nonexact.
 No metadata bytes, fake destructor ABI or forced registers entered the source.
 See [lower cleanup details](SESSION_LOWER_CLEANUP.md).
+
+## Exact popup creation through real exception visibility, 2026-12-02
+
+Creator43DD50 is now cold117/native117/all7/full0. Its earlier120-byte graph's
+parent was actually209/native273 without an EH frame, using private EBX.
+Keeping only the lower TU under/EHs did not restore that frame in this mixed
+graph. The two actual Win32 critical-import callers, ChainRegistration.cpp and
+RuntimeSessionLifetime.cpp, inherited/EHsc; selecting/EHs for those two sources
+restores the parent EH frame and stack/RET4 input. The creator remains/EHsc.
+Combined with the real free contract and Stage VM address escapes, this closes
+the unchanged natural creation source without a failing initializer, extra
+parameters, forced registers or destructor ABI attribute. Original production
+TU partition and flags remain unknown.
+
+In that same cold creation producer, actual initializer230/all9, VM constructor
+107/all1, parent273/all23 and the complete handler/FuncInfo/unwind/member/VM
+cleanup path also agree. Canonical acceptance counts only the primary117-byte
+owner here; support closures retain their independent units. All three existing
+creation, lower-cleanup and session real-CRT source drivers pass. The five lower
+owners, two release adapters and session teardown were replayed only for their
+actual affected sources; no historical header cohort was rebuilt. See
+[creation evidence and controls](ACTOR_POPUP_CREATION.md).

@@ -1,6 +1,6 @@
 # Actor instruction popup creation
 
-CreateActorInstructionPopups43DD50..43DDC4 now has complete source in
+CreateActorInstructionPopups43DD50..43DDC4 now has complete exact source in
 ActorPopupCreation.cpp. The existing4524 lifetime type now owns the actual VM
 and13 ActorInstructionPopup members in one complete allocation. Its
 size80Ch, VM18 and slot4CCh offsets are compiler-checked. This is a recovered
@@ -47,16 +47,22 @@ callee roles remain an acceptance obligation: native VM construction takes ECX,
 and parent destruction takes a stack owner and RET4. A symbol binding alone
 does not prove those input roles.
 
-## Current complete frontier and bounded controls
+## Complete exact result and bounded controls
 
-The maintained cold primary is120/native117. All7 candidate fields resolve by
-real source role in the complete diagnostic;28 differing/extra positions
-include3 extra bytes. Strict complete-size comparison rejects it. Construction,
-record loop, clear, publication and initializer call agree; first diagnostic
-difference89 is a branch displacement into the remaining deletion path.
-Candidate still saves EBX and moves ESI owner into EBX for the parent destructor,
-then restores EBX. Native instead pushes the owner for the actual stack/RET4
-parent. No exact credit is assigned to this creator.
+The maintained cold primary is117/native117, all7 exhaustive linked fields and
+every byte zero-difference. Full primary PE/MAP/PDB ownership and the reviewed
+41-instruction native boundary are retained. In this same graph the actual
+initializer230/all9, VM constructor107/all1 and parent destructor273/all23 also
+agree. The parent's complete EH handler27/all3, FuncInfo36, unwind map8,
+ECX member18 cleanup11/all1 and actual VM destructor34/all1 agree as well.
+These supporting checks verify the real input/cleanup roles in this producer;
+their independent canonical units retain their own acceptance contracts.
+
+The earlier120/native117/all7/full28 control matched construction/publication/
+initialization but saved/moved/restored EBX for parent destruction instead of
+pushing the native stack owner. Its parent was actually209 bytes with no EH
+frame, rather than native273. The call-site difference was a symptom of that
+missing exception context, not evidence for a special receiver declaration.
 
 The first smaller graph produced129/native117/all7/full109 with12 extra bytes:
 VM construction took ESI and parent destruction EBX. A bounded ordinary-COFF
@@ -70,8 +76,8 @@ constructor's8+3 VM arrays, which take the VM constructor address in native
 constructor's link-time no-throw information. The real runtime-session teardown
 source supplies another actual parent-destructor caller. These are genuine
 source edges and independent logical inputs, not fake register declarations,
-unused parameters, padding or forced returns. They reduce the creator to the
-current120-byte frontier; the parent input-role question remains open.
+unused parameters, padding or forced returns. They reduced the earlier graph
+to120 bytes before the remaining exception context was restored.
 
 A further bounded control added the existing dynamic lower-cleanup root and
 settings source with independent cleanup operation/receiver/amount inputs.
@@ -84,6 +90,17 @@ Completing the same owning class instead of deriving from its lifetime prefix
 also leaves the complete creator120/native117/all7/full28 unchanged before the
 separate CRT exception-contract refinement. Member ownership is retained for
 source fidelity, without claiming it alone closes the codegen frontier.
+
+The final bounded refinement keeps the creator under/EHsc and lower cleanup
+under/EHs, with the real CRT free nonthrowing contract visible locally. The
+actual ChainRegistration.cpp and RuntimeSessionLifetime.cpp both call Win32
+critical-section imports; they previously inherited/EHsc in this graph.
+Compiling those two actual caller TUs under/EHs restores the native parent EH
+frame and stack/RET4 input, closing the creator to117/all7/full0. The Stage
+arrays preserve the public ECX VM interface in its unwind path. This is a
+demonstrated mixed-TU context; original production TU partition/flags remain
+unknown. No extra root parameters, destructor ABI attribute or fake failure
+provider was retained.
 
 ## Scoped replay and source examples
 
