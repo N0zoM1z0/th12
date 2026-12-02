@@ -1,5 +1,14 @@
 # Origin and boundary inventory review
 
+Focused outer-session-start follow-up (2026-12-02): actual startup draw-chain
+field422067 reaches the previously omitted422BE0..422C0A callback. Target-attested
+read-only span and independent recursive CFG cover10 instructions/43 bytes,
+with6 preceding/five following INT3 bytes. Whole-PE pointer/interior and fixed
+REL32 scans and31 canonical neighboring functions/1700 instructions find no
+external interior entry. A separate reviewed boundary and indeterminate-origin
+row are added; original authorship remains unestablished. Source and complete
+cold acceptance are separate in [the startup dependency package](SESSION_START_DEPENDENCIES.md).
+
 Focused replay-startup follow-up (2026-12-02): actual startup pointer fields
 43B132/43B3AF and43B18A/43B407 reach the previously omitted43C530..43C56A and
 43C570..43C589 callbacks. Target-attested read-only spans and independent

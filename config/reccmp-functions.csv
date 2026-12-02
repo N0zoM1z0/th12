@@ -896,3 +896,7 @@ ReplayFpsDrawCallback,0x0043C570,function
 DrawReplayFps,0x0043BB20,function
 StartReplaySession,0x0043AE80,function
 CreateReplaySession,0x0043B600,function
+RuntimeSessionDrawCallback,0x00422BE0,function
+FinishRuntimeLoadingPresentation,0x004306C0,function
+CancelRuntimeLoadingPresentation,0x00430840,function
+ReuseReplaySessionStage,0x0043C730,function

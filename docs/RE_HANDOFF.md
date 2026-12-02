@@ -31,6 +31,27 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Outer-session startup dependencies](SESSION_START_DEPENDENCIES.md) now supply
+the omitted draw callback422BE0/43/all1 and loading Finish4306C0/93/all11 plus
+Cancel430840/92/all11, all complete cold exact in one four-TU actual event/lookup
+producer. The new callback's boundary/origin are independently reviewed.
+All30 two-TU CRT draw/state/ID replacement/throwing-prefix cases pass.
+Replay reuse43C730/396 now has complete source: selected32-TU actual queue/
+interpreter contribution380/all32 versus native396/all35 retains326 full
+differing/missing bytes, nonexact. Three native stage references are folded.
+All31 three-TU CRT reuse cases pass. Preserve clearing only queue values/count/
+phase, reset/lastMatch retention and extendIndex restoration before queue calls.
+
+[The complete1452-byte outer startup review](RUNTIME_SESSION_START_REVIEW.md)
+retains both waiting loops, fresh VM pointer after notification, creation/reuse
+selection, exact factory order, chain publication and failure/success prefixes.
+The main owner421CD0 is still unsourced. Remaining direct source dependencies:
+43D4 factory40FB00/95 with initializer40F940/238;44F4 factory4281C0/106 with
+initializer427FD0/250;4534 factory44A230/90 with initializer449FA0/314; and
+reference initializer4385B0/1968. Start with one complete factory/initializer
+family, using its already-sourced destructor. Do not replay unchanged startup
+dependencies. Wrapper422280/5 remains an unreviewed inventory obligation.
+
 [Replay startup and its actual factory](REPLAY_STARTUP.md) now have complete
 source. CreateReplaySession43B600/199/all11 is complete cold exact, including EH,
 actual cursor construction/destruction and actual startup binding. The same
@@ -40,8 +61,8 @@ are folded and actual input allocation has a different private owner input.
 All41 four-TU real-CRT publication/restoration/queue/failure/factory cases pass.
 Preserve construction before whole-body clear, captured receiver/header, ordered
 signed clamps, fresh stage after queue calls and publication after registration.
-Next review the complete actual outer caller421CD0/1452 (factory call4220AA)
-and its dependencies; retain the startup/queue frontiers without fake ABI inputs.
+The complete actual outer caller421CD0/1452 and its direct dependencies are now
+reviewed above; retain startup/queue frontiers without fake ABI inputs.
 
 [Replay auxiliary update and FPS presentation](REPLAY_PRESENTATION.md) now
 replay complete cold exact:43C530/59/all2,43C570/26/all2 and43BB20/188/all9.
@@ -190,6 +211,8 @@ Advance replay startup while retaining the independent caller/handler evidence:
 |43C530/59,43C570/26,43BB20/188 | Complete cold exact auxiliary/draw package |
 |43AE80/1487 | Complete source1414/all83 versus native/all85; full1402, nonexact |
 |43B600/199 | Actual startup factory; complete cold exact, all11 fields including EH |
+|422BE0/43,4306C0/93,430840/92 | Complete cold exact startup draw/loading services |
+|43C730/396 | Complete reuse source380/all32 versus native/all35; full326, nonexact |
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not
@@ -205,8 +228,10 @@ complete cold exact acceptance after independent boundary/origin review. Preserv
 signed frame%6, current-input200, captured ASCII draw receiver and fresh global
 color reset. Startup's mode-dependent file/preparation path and chain publication
 now have source; its actual199-byte factory is exact. The next source package
-is the complete actual caller421CD0/1452 at factory call4220AA. Review every
-branch/dependency before coding; preserve its native waiting/callback behavior.
+is the complete actual caller421CD0/1452 at factory call4220AA. Its full native
+review and draw/loading/reuse sources are above. Complete one remaining real
+factory/initializer family before coding the outer owner; preserve its native
+waiting/callback behavior, captured session and no-rollback failures.
 Reuse actual file, codec, input and lifetime providers.
 Cold-build only selected affected units;
 do not replay any historical header/provider cohort or rebuild removed caches.

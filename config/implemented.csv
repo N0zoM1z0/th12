@@ -895,3 +895,7 @@ ReplayFpsDrawCallback
 DrawReplayFps
 StartReplaySession
 CreateReplaySession
+RuntimeSessionDrawCallback
+FinishRuntimeLoadingPresentation
+CancelRuntimeLoadingPresentation
+ReuseReplaySessionStage

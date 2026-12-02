@@ -371,6 +371,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00422770,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004227C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00422BD0,unknown,RuntimeSessionUpdate,indeterminate,unknown,th12-runtime-session-update-origin-2026-12-02
+0x00422BE0,unknown,SessionStartupServices,indeterminate,unknown,th12-session-start-draw-origin-2026-12-02
 0x00422C10,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00422C40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00422CE0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

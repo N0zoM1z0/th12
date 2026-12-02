@@ -1,0 +1,137 @@
+# Complete outer runtime-session startup review
+
+The native owner421CD0..42227B spans1452 bytes/378 instructions. Its maintained
+boundary is reviewed with no unexplained extent bytes or external interior
+entry; origin remains indeterminate. This document records a complete native
+branch/dependency review, not source or exact credit for the owner. Its observed
+result is0/-1 in EAX with plain RET and no explicit inputs. Original nominal
+declaration, worker ownership and TU organization remain open.
+
+A five-byte tail wrapper at422280 jumps here; its two entry-address fields are
+430532/430540 in430500/134. That wrapper is not yet a maintained candidate and
+still needs complete independent boundary/origin review. Do not manufacture an
+unused thread argument from the surrounding worker machinery.
+
+## Initial wait and animation notification
+
+The function captures the runtime-session singleton and sets mask4h in flags60.
+While the signed first DWORD of the current renderer is nonnegative, it checks
+main-runtime flags590 for180h and sleeps1ms. It reloads the renderer singleton
+after sleeping. An180h abort goes directly to failure handling on the captured
+session. A zero whole runtime564 word then causes Sleep60ms; this is independent
+of the later resource flag and stage predicates.
+
+The animation pointer at main-runtime1BC is captured for its optional callback
+and event-word3C4 store, both with event2. The pointer is loaded **again** for
+actual ExecuteAnimationVm455630. A callback can replace it; notification and
+execution need not target the same VM. Completion publishes time scale1.0f and
+clears the two session transition values at4B0CBC/4B0CC0.
+
+## New-session settings path
+
+A nonzero whole runtime564 word enters this path. Stage7 first publishes
+difficulty4. Character index is primary*2+secondary, stride45F4 in the score
+workspace; difficulty rows have stride118. Their score18 becomes high score,
+and signed byte1D becomes high-score continue count. Resource flag8 controls
+whether current continue count is retained. Score and value9C clear; bombs
+become2. If host43E4 exists, actual UpdateSessionHostBombs receives2 and current
+bomb fragments, then difficulty is re-read after the callback-capable call.
+
+Two difficulty tables at4B30E8/4B30FC supply signed values multiplied by100 into
+settingsB0/B4. The first is converted through division by double100.0, a real
+float rounding store, multiplication by100.0 and actual4931E0 conversion into
+settings38. Preserve that intermediate rounding rather than replacing the
+sequence with an integer identity. Bomb fragments and the queue's first five
+integers clear, with reset/last-match fields retained. Life fragments clear;
+lives become2 unless resource10 is set, when settingAC selects9 for zero or N-1.
+
+CreateSessionReferences436410 must return nonnull. Power defaults to0 for signed
+stage<=1 or stage7; otherwise it starts at200, or400 under resource8. It is
+published before the ordered upper90/lower94 clamp. Then the unsourced complete
+reference initializer4385B0/1968 runs on the reference singleton. Resource bit4
+clears afterward. If captured session74 is zero, the current character's590
+counter increments only below signed99999. Fresh resource bit8 selects
+adjustment=-512 versus0; extendIndex clears.
+
+When runtime564 is zero, this entire reset/creation prelude is skipped. Only a
+signed current-score/high-score comparison can raise high score. Do not merge
+this whole-word gate with the independent resource2 creation/reuse selection.
+
+## Common timer, chain and snapshot publication
+
+The timer rooted at settings3C has previous=-1/current=0/fraction=0. Its scale
+pointer at48 is set to g_AnimationTimeScale only when flags4C mask1h was absent;
+that mask is then set. Existing scale pointers survive when initialized.
+
+Two ordinary24h chain elements are constructed and configured with flags
+(flags&~2)|1, cleared auxiliary callbacks and the captured session context.
+They register update callback422BD0 at priority10, then draw callback422BE0 at57.
+Each session pointer08/0C is published only after its registration returns.
+Registration results are ignored. No local rollback repairs later failures.
+The [draw callback and related services](SESSION_START_DEPENDENCIES.md) now have
+independent source/acceptance records.
+
+The3Ch block at main-runtime1C8 copies to captured session24. Session04 receives
+the first DWORD of the current asset row. This raw word's nominal meaning and
+the complete data owner remain open; do not infer a filename type from its
+neighbors.
+
+## Resource2 selects creation versus reuse
+
+With resource2 clear, factories run in this order, each requiring nonnull:
+
+1. CreateReplaySession43B600 with captured session74.
+2. CreateStageSceneStorage402F40 with asset row04.
+3. CreateSessionHost41DF40.
+4. CreateSessionActorFiles4097F0.
+5. CreateSessionRetainedPool425B10.
+6. The unsourced44F4 factory4281C0/106.
+7. CreateSessionReplayOwner431FB0.
+8. CreateActorInstructionPopups43DD50.
+9. The unsourced4534 factory44A230/90.
+
+With resource2 set, ReuseReplaySessionStage43C730 restores its narrower stage
+state, LoadSessionHostState41D3B0 runs on host43E4 with ignored result, then the
+stage-storage factory runs. Its result joins the common failure check. Captured
+session identity remains stable across all these calls/global replacements.
+
+Resource flags9 select ResetSecondaryMasterSchedule421C60; when both bits are
+clear, CreateSecondaryMaster4130E0 receives asset row0C and must succeed. Then
+the unsourced43D4 factory40FB00/95, CreateSessionOwner43C4406B20 and
+CreateSessionDistortionGate40DAA0 must each succeed. Preserve short-circuit order.
+
+The three remaining small factories have reviewed native extents but unsourced
+initializers/creation paths. They are real owner obligations, not substitute
+nonnull returns. The1968-byte reference initializer is also still unsourced.
+
+## Failure and successful release
+
+Failure ORs mask8h into flags60 on the captured session, calls loading cancellation
+430840 on the main runtime, writes runtime800=0/7FC=1, and ORs mask2h into each
+nonnull captured update/draw chain. It returns-1 without tearing down earlier
+owners. Mask4h in flags60 remains set. Early wait abort and ordinary factory failure
+join this same protocol; no singleton reload replaces the captured receiver.
+
+Success skips music setup under resource20; otherwise it ignores statuses from
+the dummy music command430240 and wave requests4300D0 for selections0/1 with
+asset row10/14. Both timing doubles at pause-record owner2C/24 clear, and actual
+SetStageTimer sets captured session time10 to0. It waits with Sleep16ms while
+the first **sound command opcode** is nonzero:4D14D4 is sound queue+1FEC, not a
+separate scene-loading flag.
+
+A nonzero setting78 conditionally clears the second transition value, then
+setting78 clears unconditionally. Loading Finish4306C0 runs before clearing
+mask4h in captured session flags60 and resource bits0/1/3. Runtime800=0/7FC=1 are written;
+primary RNG calls at4CE55C and words4B450C/4B4508 clear. The final actual
+SuspendScriptViewerOwner40E810 call receives the captured session. Return0
+follows. Text RNG state has separate restoration in replay startup/reuse.
+
+## Next source obligations
+
+The direct draw/loading/replay-reuse dependencies now have
+[source and complete selected comparisons](SESSION_START_DEPENDENCIES.md).
+Complete the remaining real factory/initializer dependencies, then reconstruct
+this whole owner and its actual worker-entry context. Preserve both wait loops,
+fresh callback/root reads, signed arithmetic, snapshot/timer boundaries,
+short-circuit failure prefixes and chain publication order. A source test of
+these dependencies does not close this owner or the native product.

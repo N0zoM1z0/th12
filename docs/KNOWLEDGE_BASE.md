@@ -8,6 +8,27 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Outer startup421CD0/1452 has a complete native branch/dependency review but no
+maintained body yet. Its omitted draw callback422BE0/43/all1, loading finish
+4306C0/93/all11 and cancellation430840/92/all11 now replay complete cold exact
+with actual event/lookup providers. The draw callback's independent boundary/
+indeterminate origin are added. All30 two-TU CRT cases pass. Both loading paths
+read each current animation ID before its call, clear IDs/state only after all
+three return, and clear the separate4CE8A4 gate even for inactive states.
+Draw tests context mask4h and clears captured rendererA4/A8/A0/AC when allowed.
+Replay stage reuse43C730/396 now has complete source and a selected32-TU actual
+queue/interpreter comparison380/all32 versus native396/all35, full326 differing/
+missing bytes. Three stage fields are folded; no exact credit. All31 three-TU
+CRT cases pass. It clears only queue values/count/phase, retains reset/lastMatch
+until Push and restores extendIndex **before** all three Push calls; callback
+changes survive. [Complete dependency contracts](SESSION_START_DEPENDENCIES.md).
+The [outer review](RUNTIME_SESSION_START_REVIEW.md) distinguishes renderer wait
+from sound-command wait4D14D4=queue+1FEC, whole runtime564 from resource2, float
+rounding in settings38, captured notify VM from fresh execute VM, and failure
+without rollback. Three direct factory/initializer families and reference
+initializer4385B0/1968 remain source obligations. Wrapper422280/5 is still an
+unreviewed inventory gap; its tail reaches421CD0 and fields430532/430540 publish it.
+
 Startup43AE80/1487 and its actual factory43B600/199 now have complete ordinary
 source. The factory replays complete cold exact, all11 fields including EH,
 actual cursor constructors/destructor and Start binding. A selected60-TU graph

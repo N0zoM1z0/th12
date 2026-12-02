@@ -64,6 +64,8 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Exact dispatcher with all actual bands and multi-update runtime examples](REPLAY_MENU_ALL_BANDS.md)
 - [Complete native replay startup review and callback obligations](REPLAY_STARTUP_REVIEW.md)
 - [Replay startup, actual factory and ordered publication protocols](REPLAY_STARTUP.md)
+- [Complete outer runtime-session startup branch and dependency review](RUNTIME_SESSION_START_REVIEW.md)
+- [Exact startup draw/loading services and replay stage reuse](SESSION_START_DEPENDENCIES.md)
 - [Exact replay settings initializer and value/animation dependencies](REPLAY_STARTUP_DEPENDENCIES.md)
 - [Exact replay auxiliary callback, draw gate and FPS presentation](REPLAY_PRESENTATION.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
