@@ -30,6 +30,8 @@ struct SessionReplayOwnerView
     ReplaySessionView *replays[25];
     unsigned char unknown268[0x78];
     SessionReplayOwnerView();
+    void OpenPauseMenu();
+    int UpdateReplayMenu();
 };
 typedef char SessionReplayOwnerLayout[(sizeof(SessionReplaySlotStateView)==0xd8 &&
     sizeof(SessionReplayOwnerView)==0x2e0 &&

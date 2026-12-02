@@ -28,6 +28,23 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Replay menu Update432040/171/all17 and its registered callback432700/10/all1
+are complete cold exact. The whole171 bytes include128 code/16 destinations/27
+index bytes, all fixed local cases retained. Pause entry432720/299 now has source
+but remains299/all19/full27: offset231 sound14 LEA choice plus final snapshots/
+return262..295, not an ABI or missing-field repair. Actual bands are0,1..11,
+12..19,20..26; larger/default words skip handlers. All52 six-TU real-CRT gate/
+map/captured-receiver/reload/timer/exception cases pass. See
+[pause/dispatch proof and commands](REPLAY_PAUSE_MENU.md). Select only
+open-replay-pause-menu, update-replay-menu and session-replay-owner-update-callback
+for their shared19-TU producer. Capture103/all0 and query27/all1 agree in it;
+factory176/full11, preparation99/101/full92, end259/full20, timer83/full12 and
+sound134/135/full114 remain unchanged. Actual pause caller alone does not close
+their frontiers. The new method declarations preserve the old2E0 layout; no
+historical lifetime/header cohort replay. Next large state-handler closure can
+follow4329A0/3428 (modes1..11), then433BB0/3284 and434900/3240; startup43AE80/
+1487, host41D560/1108 and emitter4385B0/1968 also remain independently open.
+
 Render-capture queue4356D0/103/all0 is complete cold exact, with retained native
 boundary/origin review and full primary PE/MAP/PDB proof. Preparation435750/101
 now has complete source but remains99/native101/all7/full92, native EBP save/
@@ -37,8 +54,8 @@ three-TU real-CRT slot/packet/full-queue/truncation/FPU-control/alias cases pass
 See [contracts and commands](REPLAY_MENU_CAPTURE.md). Select only enqueue-render-capture
 and prepare-replay-menu-animation for their shared three-TU producer. Do not
 replay historical renderer/menu/binding cohorts. Existing14-TU end-menu results
-still use a fixed preparation boundary, not this later source. Next concrete
-caller closure is432720/299, which uses preparation and dedicated VM creation;
+still use a fixed preparation boundary, not this later source. Actual
+caller432720/299 now has complete source above, using preparation and dedicated VM creation;
 startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 remain independent.
 The adjacent435740/10 texture-index getter is an unaccepted boundary hypothesis.
 
@@ -58,8 +75,8 @@ publication116/123/all1/full49 and allocation198/200/all6/full186 remain nonexac
 in this context. Actual playback391/395/all19/full367 and callback5/8/all1/full7
 are unchanged: that provider alone does not restore their ECX frame. Independent
 general-factory and file-member controls are excluded and original cold source
-fingerprints verified after restoration, without receipt refresh. Next source
-closure can follow their actual432720/299 caller: PrepareReplayMenuAnimation435750/
+fingerprints verified after restoration, without receipt refresh. The
+actual432720/299 caller now has source above: PrepareReplayMenuAnimation435750/
 101 and4356D0 now have source above. Startup43AE80/1487, host41D560/1108 and
 emitter4385B0/1968 remain open.
 

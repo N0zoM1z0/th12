@@ -1,5 +1,19 @@
 # TH12 knowledge base
 
+Replay dispatcher432040/171/all17 and registered callback432700/10/all1 are
+complete cold exact. Dispatcher includes128 code bytes,16 destination bytes and
+all27 byte-map entries, with fixed local targets. Actual modes are0,1..11,
+12..19,20..26, then default; do not infer equal-sized bands. Pause entry432720/
+299 now has complete source but remains299/all19/full27, offset231 sound14 LEA
+selection and final snapshot scheduling262..295. All52 six-TU CRT gate/map/
+receiver/reload/timer/exception cases pass. See [contracts and commands](REPLAY_PAUSE_MENU.md).
+The actual19-TU graph preserves capture103/query27 while factory176/full11,
+preparation99/101/full92, end-menu259/full20, timer83/full12 and sound134/135/
+full114 remain unchanged. This actual caller alone does not resolve those prior
+frontiers. The two unused method declarations leave the old lifetime layout
+unchanged; no historical cohort replay. The three large state bands4329A0/3428,
+433BB0/3284 and434900/3240 remain concrete source obligations.
+
 Render capture request4356D0/103/all0 is complete cold exact in its first and
 final selected three-TU images. Four28h packets begin the existing renderer;
 the first signed-negative texture word is available, null is occupied, source
@@ -10,7 +24,7 @@ independent lookup probe leave that result unchanged. Actual lookup79/all0 still
 agrees; all14 real-CRT slot/rectangle/truncation/FPU-control/alias protocols pass.
 See [capture contracts and selected commands](REPLAY_MENU_CAPTURE.md). The14-TU
 end-menu recipe still has a fixed preparation boundary; no integration is claimed
-for its historical result. Next actual caller is432720/299. Adjacent getter
+for its historical result. Actual caller432720/299 now has source above. Adjacent getter
 435740/10 remains an unaccepted entry hypothesis, not padding or exact credit.
 
 Replay end menu432850/259 and its dedicated animation factory4357C0/176 now

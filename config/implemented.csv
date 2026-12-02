@@ -873,3 +873,6 @@ ShowReplayEndMenu
 CreateReplayMenuAnimation
 EnqueueRenderCapture
 PrepareReplayMenuAnimation
+OpenReplayPauseMenu
+UpdateReplayMenu
+SessionReplayOwnerUpdateCallback

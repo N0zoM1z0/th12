@@ -86,8 +86,8 @@ scripts/repo-python scripts/test-replay-menu-capture.py
 
 The existing14-TU end-menu context still treats preparation as a fixed native
 boundary; these new sources are not silently claimed as integrated into that
-historical producer. Next actual caller closure is432720/299, which uses both
-preparation and the dedicated animation factory. The surrounding menu/state/
+historical producer. Actual caller432720/299 now has [complete source](REPLAY_PAUSE_MENU.md),
+with preparation99/101 and queue103 unchanged in its19-TU graph. The surrounding menu/state/
 renderer product and the request consumer remain open.
 
 ## Owned source protocols

@@ -87,6 +87,13 @@ work. Registration creates update priority9 and draw priority61 records and
 sets both timers to frame -1. The factory calls startup even after a null
 allocation and preserves the captured allocation through its failure path.
 
+The actual registered update callback432700/10 and dispatcher432040/171 now
+have [independent complete exact source](REPLAY_PAUSE_MENU.md), with pause
+entry432720/299 supplied as a nonexact member. Their selected context is separate
+from the lifetime/registration recipes here. The added method declarations
+preserve this2E0 layout and do not imply a historical cohort replay or integration
+into these earlier producer results.
+
 Cleanup freshly removes both chains, visits all 25 replay slots and deletes
 each captured nonnull replay using the actual maintained C++ destructor. It
 reads later slots when reached and does not zero the slot words. The final

@@ -540,6 +540,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00432040,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004320F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00432260,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00432700,unknown,ReplayPauseMenu,indeterminate,unknown,th12-replay-pause-origin-2026-12-02
 0x00432720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00432850,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00432960,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

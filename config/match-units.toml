@@ -24834,3 +24834,92 @@ linkages = [
  { offset = 72, type = "REL32", symbol = "__ftol2_sse", target = 0x4931e0, addend = 0 },
  { offset = 90, type = "REL32", symbol = "?EnqueueRenderCapture@@YGHPAURenderBatchView@@PAUIDirect3DTexture9@@HHHHH@Z", target = 0x4356d0, addend = 0 },
 ]
+
+
+[units.open-replay-pause-menu]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayPauseMenu.cpp"
+inputs = ["src/ReplayPauseMenu.hpp"]
+support_sources = ["src/ReplayEndMenu.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "src/RuntimeSessionHelpers.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/ReplayMenuCapture.cpp", "probes/replay-menu-capture-context.cpp", "src/SoundEffectEnqueue.cpp", "src/StageTween.cpp", "src/SecondaryDialogueStateQuery.cpp", "probes/replay-pause-menu-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/ReplayPauseMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayPauseMenuProbe@24"
+functions = ["OpenReplayPauseMenu"]
+symbol = "?OpenPauseMenu@SessionReplayOwnerView@@QAEXXZ"
+target_address = 0x432720
+size = 299
+linkages = [
+  { offset = 24, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+  { offset = 88, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x4b44e8, addend = 0 },
+  { offset = 107, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1416 },
+  { offset = 119, type = "REL32", symbol = "?CreateReplayMenuAnimation@@YG?AUAnimationVmId@@PAXH@Z", target = 0x4357c0, addend = 0 },
+  { offset = 133, type = "REL32", symbol = "?PrepareReplayMenuAnimation@@YGXUAnimationVmId@@@Z", target = 0x435750, addend = 0 },
+  { offset = 139, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x4b43e4, addend = 0 },
+  { offset = 151, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x4b44e8, addend = 0 },
+  { offset = 174, type = "REL32", symbol = "?CreateReplayMenuAnimation@@YG?AUAnimationVmId@@PAXH@Z", target = 0x4357c0, addend = 0 },
+  { offset = 196, type = "REL32", symbol = "?CreateReplayMenuAnimation@@YG?AUAnimationVmId@@PAXH@Z", target = 0x4357c0, addend = 0 },
+  { offset = 221, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970, addend = 0 },
+  { offset = 226, type = "REL32", symbol = "?StopSessionSoundEffects@@YAXXZ", target = 0x423020, addend = 0 },
+  { offset = 234, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x453d90, addend = 0 },
+  { offset = 242, type = "DIR32", symbol = "?g_ReplayEndMenuPauseCommand@@3QBDB", target = 0x4a1044, addend = 0 },
+  { offset = 247, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x4cf4e8, addend = 0 },
+  { offset = 252, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x454960, addend = 0 },
+  { offset = 258, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+  { offset = 270, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x4cf468, addend = 0 },
+  { offset = 279, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0, addend = 0 },
+  { offset = 291, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x4cf468, addend = 0 },
+]
+
+
+[units.update-replay-menu]
+artifact_kind = "linked-pe"
+source = "src/ReplayPauseMenu.cpp"
+inputs = ["src/ReplayPauseMenu.hpp"]
+support_sources = ["src/ReplayEndMenu.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "src/RuntimeSessionHelpers.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/ReplayMenuCapture.cpp", "probes/replay-menu-capture-context.cpp", "src/SoundEffectEnqueue.cpp", "src/StageTween.cpp", "src/SecondaryDialogueStateQuery.cpp", "probes/replay-pause-menu-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/ReplayPauseMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayPauseMenuProbe@24"
+functions = ["UpdateReplayMenu"]
+symbol = "?UpdateReplayMenu@SessionReplayOwnerView@@QAEHXZ"
+target_address = 0x432040
+size = 171
+linkages = [
+  { offset = 12, type = "DIR32", local = true, target = 0x4320d0 },
+  { offset = 19, type = "DIR32", local = true, target = 0x4320c0 },
+  { offset = 25, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x4b0ce0, addend = 0 },
+  { offset = 34, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 12 },
+  { offset = 46, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 1424 },
+  { offset = 54, type = "REL32", symbol = "?IsSecondaryDialogueStateFlag2Set@@YAHXZ", target = 0x4358c0, addend = 0 },
+  { offset = 64, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x4b44e8, addend = 0 },
+  { offset = 77, type = "REL32", symbol = "?OpenPauseMenu@SessionReplayOwnerView@@QAEXXZ", target = 0x432720, addend = 0 },
+  { offset = 85, type = "REL32", symbol = "?UpdateReplayMenuModes1To11@@YGXPAUSessionReplayOwnerView@@@Z", target = 0x4329a0, addend = 0 },
+  { offset = 93, type = "REL32", symbol = "?UpdateReplayMenuModes12To19@@YGXPAUSessionReplayOwnerView@@@Z", target = 0x433bb0, addend = 0 },
+  { offset = 101, type = "REL32", symbol = "?UpdateReplayMenuModes20To26@@YGXPAUSessionReplayOwnerView@@@Z", target = 0x434900, addend = 0 },
+  { offset = 109, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+  { offset = 117, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x464a80, addend = 0 },
+  { offset = 128, type = "DIR32", local = true, target = 0x432057 },
+  { offset = 132, type = "DIR32", local = true, target = 0x432093 },
+  { offset = 136, type = "DIR32", local = true, target = 0x43209b },
+  { offset = 140, type = "DIR32", local = true, target = 0x4320a3 },
+]
+
+
+[units.session-replay-owner-update-callback]
+artifact_kind = "linked-pe"
+source = "src/ReplayPauseMenu.cpp"
+inputs = ["src/ReplayPauseMenu.hpp"]
+support_sources = ["src/ReplayEndMenu.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "src/RuntimeSessionHelpers.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/ReplayMenuCapture.cpp", "probes/replay-menu-capture-context.cpp", "src/SoundEffectEnqueue.cpp", "src/StageTween.cpp", "src/SecondaryDialogueStateQuery.cpp", "probes/replay-pause-menu-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/ReplayPauseMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayPauseMenuProbe@24"
+functions = ["SessionReplayOwnerUpdateCallback"]
+symbol = "?SessionReplayOwnerUpdateCallback@@YIHPAX@Z"
+target_address = 0x432700
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateReplayMenu@SessionReplayOwnerView@@QAEHXZ", target = 0x432040, addend = 0 },
+]

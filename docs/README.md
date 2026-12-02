@@ -48,6 +48,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Replay input playback and typed cursor interpretation](REPLAY_INPUT_PLAYBACK.md)
 - [Replay end menu and dedicated secondary animation creation](REPLAY_END_MENU.md)
 - [Exact render-capture requests and replay menu preparation](REPLAY_MENU_CAPTURE.md)
+- [Exact replay menu dispatch, callback and pause entry](REPLAY_PAUSE_MENU.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
 - [Runtime session exit, retention, transition overlay and sound stop](RUNTIME_SESSION_LIFETIME.md)
 - [Session child owners, replay slots and retention](SESSION_CHILD_LIFETIMES.md)

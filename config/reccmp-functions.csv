@@ -874,3 +874,6 @@ ShowReplayEndMenu,0x00432850,function
 CreateReplayMenuAnimation,0x004357C0,function
 EnqueueRenderCapture,0x004356D0,function
 PrepareReplayMenuAnimation,0x00435750,function
+OpenReplayPauseMenu,0x00432720,function
+UpdateReplayMenu,0x00432040,function
+SessionReplayOwnerUpdateCallback,0x00432700,function
