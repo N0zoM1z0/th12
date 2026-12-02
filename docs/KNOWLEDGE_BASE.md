@@ -8,6 +8,20 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Replay auxiliary update43C530/59/all2, draw callback43C570/26/all2 and FPS
+drawing43BB20/188/all9 now replay complete cold exact in one three-TU producer
+with actual AsciiTextQueue. The two previously omitted callback boundaries are
+independently reviewed with indeterminate origins. Preserve signed frame%6,
+current-input200 and the callback-only runtime flag4 gate. Drawing handles mode0
+explicitly before mode1, compares the byte FPS via floating30/50 thresholds,
+formats `%3d` at383/450/0 and resets the freshly loaded global ASCII receiver
+after the call. A merged empty switch emitted180/native188; a direct-only
+callback probe permitted private EAX and65/native59. Actual callback publication
+and a shared predicate restore the59-byte owner without fake ABI declarations.
+All39 formatter-fixture and38 actual-queue CRT cases pass, including capacity,
+root replacement, throwing prefixes, thresholds and signed extrema.
+[Complete review, controls and commands](REPLAY_PRESENTATION.md).
+
 Startup43AE80/1487 has a complete native review but no maintained body yet.
 Its settings snapshot423250/137 now replays complete cold exact, all6 linked
 fields. Preserve the single DWORD00=120001h, dependent thresholds16/18, full18
@@ -21,7 +35,7 @@ The [startup review](REPLAY_STARTUP_REVIEW.md) retains publication before clear/
 read, payload member construction before whole-body zero, ordered signed power
 clamps, three calls to the same value queue, stage reload afterward, and chain
 publication after registration. Registered auxiliary/draw callbacks43C530/59
-and43C570/26 remain inventory obligations; draw43BB20/188 is reviewed/unsourced.
+and43C570/26 plus draw43BB20/188 are now complete cold exact above.
 
 The canonical dispatcher/callback now share a72-TU actual-band producer.
 Complete cold171/all17/27-map and10/all1 replay zero with all three actual

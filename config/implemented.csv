@@ -890,3 +890,6 @@ UpdateReplayMenuModes20To26
 RotateSessionValueAnimations
 PushSessionValue
 InitializeReplaySettingsSnapshot
+ReplayAuxiliaryUpdateCallback
+ReplayFpsDrawCallback
+DrawReplayFps

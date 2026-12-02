@@ -1,5 +1,16 @@
 # Origin and boundary inventory review
 
+Focused replay-startup follow-up (2026-12-02): actual startup pointer fields
+43B132/43B3AF and43B18A/43B407 reach the previously omitted43C530..43C56A and
+43C570..43C589 callbacks. Target-attested read-only spans and independent
+recursive CFGs cover18 instructions/59 bytes and8 instructions/26 bytes, with
+no alignment or external interior references. Adjacent INT3 separation,
+full-PE pointer/fixed-control scans and bounded canonical neighbor controls
+retain those boundaries; original authorship remains indeterminate. Separate
+reviewed boundary and origin rows are added. Complete source/exact acceptance,
+including the already-reviewed43BB20/188 drawing owner, is retained separately
+in [the presentation package](REPLAY_PRESENTATION.md).
+
 Focused ASCII draw follow-up (2026-12-01): actual initialization pointer fields
 40115C/4011B1 reach the previously omitted4014D0..4014D8 and4014E0..4014E6
 callbacks. Attested read-only spans and independent canonical straight-line CFGs

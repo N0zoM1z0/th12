@@ -86,8 +86,9 @@ prefixes need explicit tests when the full owner is implemented.
 
 ## Adjacent callback and drawing obligations
 
-Read-only review identifies two currently uncovered callback entries. Neither
-has been added to the source/exact ledgers by this review:
+Read-only review identified two previously uncovered callback entries. Their
+independent boundary/origin review, source and complete cold exact acceptance
+are now retained in [the presentation package](REPLAY_PRESENTATION.md):
 
 - 43C530..43C56A is59 bytes, between8 preceding and5 following INT3 bytes. Its
  two entry-address publications are startup43B132/43B3AF. A null runtime session,
@@ -96,19 +97,20 @@ has been added to the source/exact ledgers by this review:
  signed remainder semantics. It uses current input, not pressed/repeat.
 - 43C570..43C589 is26 bytes, between5 preceding and6 following INT3 bytes. Its
  two publications are43B18A/43B407. Runtime flag4 with nonnull session returns1;
- otherwise it tails to43BB20 with the original ECX context. Full interior/origin
- review is still required before inventory or exact acceptance.
+ otherwise it tails to43BB20 with the original ECX context. The complete59/26
+ byte callbacks now replay zero with all2 fields each.
 
-The draw body43BB20/188 is independently boundary-reviewed but unsourced. It
+The draw body43BB20/188 is now complete cold exact with all9 fields. It
 returns1 without drawing for null session or replay mode!=1. In playback it
 chooses colorFF5050FF below FPS30, FFA0A0FF below50, otherwiseFFFFFFFF; positions
 are383/450/0 and the format is `%3d`. It captures the ASCII receiver, formats
 the fresh byte at replay1CC via actual QueueTextFormat4015C0, then reloads the
 global ASCII owner to reset color18F80 toFFFFFFFF. A callback can replace that
 global; an exception skips the reset. Do not invent an FPS suffix or reset only
-the captured receiver. Its full affected comparison remains a future package.
+the captured receiver. The explicit mode0 exit before mode1, floating thresholds
+and actual formatter binding are all retained by the exact source.
 
 The [settings/value dependencies](REPLAY_STARTUP_DEPENDENCIES.md) now supply
-ordinary sources needed by startup. Next complete the callback/draw boundary
-package, then implement and compare this whole1487-byte owner with actual
+ordinary sources needed by startup. The callback/draw package is now exact.
+Next implement and compare this whole1487-byte owner with actual
 reader, input allocation/lifetime, settings, queue and registration providers.

@@ -891,3 +891,6 @@ UpdateReplayMenuModes20To26,0x00434900,function
 RotateSessionValueAnimations,0x00421A60,function
 PushSessionValue,0x00422E80,function
 InitializeReplaySettingsSnapshot,0x00423250,function
+ReplayAuxiliaryUpdateCallback,0x0043C530,function
+ReplayFpsDrawCallback,0x0043C570,function
+DrawReplayFps,0x0043BB20,function
