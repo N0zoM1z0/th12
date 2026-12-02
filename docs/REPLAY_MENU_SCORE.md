@@ -85,4 +85,5 @@ mode18/name entry on success or mode14/menu creation on failure. Its other
 required [exit helper4339C0/101](REPLAY_MENU_EXIT.md) is now complete cold exact.
 It sets mode19, resets the first timer inline, signals background event1 then
 fresh menu event1, and restores the saved time scale after both callbacks.
-The unsourced state handler receives no source credit.
+The [state handler now has complete nonexact source](REPLAY_PAUSE_MIDDLE.md);
+its caller context does not refresh this initializer's independent exact status.

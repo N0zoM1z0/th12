@@ -31,11 +31,19 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Modes12..19 at433BB0/3284](REPLAY_PAUSE_MIDDLE.md) now have complete source.
+The selected65-TU actual-provider context yields3248/all165 versus native3284/
+all165; strict size rejection and complete normalized2649 differing/missing
+bytes retain nonexact status. All104 eight-TU real-CRT state/callback/slot/name/
+exception examples pass. Preserve independent confirm/cancel in14, inline
+delete/clear in16, save flag0 and return16 in17, alternate-input editing in18,
+and27 publication plus fresh selection/completed dispatch in19. Resume434900.
+
 [Animation exit helper4339C0/101](REPLAY_MENU_EXIT.md) is complete cold exact,
 all4 fields, with actual event/lookup providers. All6 four-TU CRT examples pass.
 Preserve mode19 and inline SetFrame(-1) before background/menu event1, fresh
 menu ID/saved scale, and final scale restoration only after both events.
-The selected later-handler dependencies now have source; resume433BB0 itself.
+The selected later-handler dependencies now have source; its caller is above.
 
 [Score/name initialization433A30/380](REPLAY_MENU_SCORE.md) now has complete
 source with actual insertion/selection providers. Selected cold primary
@@ -121,16 +129,16 @@ Advance the later state bands while retaining the integrated file-services evide
 |43BC10/1856 | Actual save service; complete source1855/native1856/all93/full1390 |
 |433A30/380 | Score/name initialization; complete source380/all17/full2, nonexact |
 |4339C0/101 | Animation exit helper; complete cold exact, all4 fields |
-|433BB0/3284 | Modes12..19; unsourced |
+|433BB0/3284 | Modes12..19; complete source3248/all165/full2649, nonexact |
 |434900/3240 | Modes20..26; unsourced |
 
 Inspect the complete selected owner before coding and reuse existing providers.
 Actual file services are now integrated with the first caller; this does not
 resolve its codegen or script lookup73/75. The next concrete source owner is
-433BB0/3284, followed by434900/3240. Its score/name and exit dependencies now
-have source; retain their independent acceptance status above. The complete
-[native mode12..19 review](REPLAY_PAUSE_MIDDLE.md) retains both table bounds,
-per-mode ordering and source/test obligations before raw-analysis cleanup.
+434900/3240, modes20..26. Both earlier handlers and their score/name/exit
+dependencies now have source; retain their independent acceptance status above.
+[Mode12..19 source and native review](REPLAY_PAUSE_MIDDLE.md) retains both table
+bounds, per-mode ordering, selected comparison and runtime evidence.
 Preserve the codec storage finding for
 native product closure, separate from the still-open original nominal types/TUs.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open

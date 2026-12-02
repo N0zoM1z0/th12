@@ -55,5 +55,6 @@ scripts/repo-python scripts/test-replay-menu-exit.py
 
 The later state handler433BB0 calls this helper from mode19 after frame>=12,
 then publishes mode27 and applies the fresh first-selection dispatch. That
-caller remains unsourced. Score/name initializer433A30 now has complete source
+caller now has [complete nonexact source](REPLAY_PAUSE_MIDDLE.md).
+Score/name initializer433A30 now has complete source
 but retains2 register-byte differences; see [its contract](REPLAY_MENU_SCORE.md).

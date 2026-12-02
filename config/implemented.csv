@@ -885,3 +885,4 @@ ReadReplayMenuSlot
 SaveReplayMenuSlot
 InitializeReplayMenuScore
 CloseReplayMenuAnimations
+UpdateReplayMenuModes12To19

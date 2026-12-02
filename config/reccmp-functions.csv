@@ -886,3 +886,4 @@ ReadReplayMenuSlot,0x0043C350,function
 SaveReplayMenuSlot,0x0043BC10,function
 InitializeReplayMenuScore,0x00433A30,function
 CloseReplayMenuAnimations,0x004339C0,function
+UpdateReplayMenuModes12To19,0x00433BB0,function

@@ -8,6 +8,18 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Modes12..19 at433BB0 now have complete source. The selected65-TU actual-provider
+primary contribution3248/all165 versus native3284/all165 retains2649 differing/
+missing bytes across both full extents, nonexact. All104 eight-TU real-CRT
+protocol cases pass. Keep mode14's confirm followed by independent cancel,
+mode16's inline delete/clear and prefix failures, mode17's save flag0/return16,
+mode18's alternate confirm/cancel and score-name destinations, and mode19's
+post-exit mode27 plus fresh selection/completed dispatch. All four character-
+table references are indexed absolute displacements and require binding even
+when Capstone represents the index register as an operand base. Both native
+switch tables are retained; no size observation grants exact credit.
+[Complete source/native contract and selected commands](REPLAY_PAUSE_MIDDLE.md).
+
 Animation exit helper4339C0 is complete cold exact101/all4 in its primary-source
 PE/MAP/PDB context with actual event/lookup providers. Natural stdcall source
 recovers native ESI receiver, inline SceneVmTimer SetFrame(-1), BX event1 and
@@ -35,7 +47,7 @@ decompression and replay lifetime, including repeat save,900-record rollover and
 to nodes+18010; PE/MAP plus runtime checks precede codec use. Production storage
 ownership remains open. [Integrated proof and scope](REPLAY_MENU_FILES.md).
 No support-function size observation grants exact credit or refreshes its ledger.
-Next source433BB0/3284 rather than another unchanged replay of this graph.
+The second band now has source above; advance434900/3240 rather than replaying this unchanged graph.
 
 Replay slot save43BC10/1856 now has complete source. Final22-TU candidate1855/
 all93/native1856/all93/full1390 remains strict size rejection; no exact credit.
@@ -45,7 +57,7 @@ counters, all records then all samples per stage, first-stage0 sentinel behavior
 two float roundings of timing24/2C, inverse transform order, fresh handle/lock
 checks and both USER blocks even after file failure. Final saved bit/return0 do
 not imply successful writes. [Contracts and commands](REPLAY_MENU_SLOT_SAVE.md).
-The actual file services are now integrated above; later bands
+The actual file services and second band now have source above; the final band
 and startup remain unsourced, and codegen/runtime/product gates remain separate.
 
 Replay slot reader43C350 now has complete source. Final20-TU cold441/all18/full6
@@ -77,7 +89,7 @@ across time64, fresh selected slot after save, captured index before load and
 fresh last-name workspace after timer reset. Actual slot deletion43B7C0/18/all2
 is independently complete cold exact. See [contracts and commands](REPLAY_PAUSE_STATES.md).
 Actual handler context leaves script lookup73/75 and selection push63/61 open;
-slot reader441/save1856 now have source above; two later state bands remain unsourced.
+slot reader441/save1856 and the second band now have source above; the final band remains unsourced.
 
 Pause restoration432960/59/all7 is complete cold exact, with actual normal-COFF
 sound resume and queue/music providers. Clear current session flag10, resume
@@ -101,8 +113,8 @@ The actual19-TU graph preserves capture103/query27 while factory176/full11,
 preparation99/101/full92, end-menu259/full20, timer83/full12 and sound134/135/
 full114 remain unchanged. This actual caller alone does not resolve those prior
 frontiers. The two unused method declarations leave the old lifetime layout
-unchanged; no historical cohort replay. First band4329A0 now has source above;
-433BB0/3284 and434900/3240 remain concrete source obligations.
+unchanged; no historical cohort replay. First band4329A0 and second band433BB0
+now have source above;434900/3240 remains the next concrete source obligation.
 
 Render capture request4356D0/103/all0 is complete cold exact in its first and
 final selected three-TU images. Four28h packets begin the existing renderer;

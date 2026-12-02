@@ -1,11 +1,15 @@
-# Native review of replay menu modes12..19
+# Replay menu modes12..19
 
-The next source owner is00433BB0..00434883,3284 bytes. Its complete native
+UpdateReplayMenuModes12To19 now has complete ordinary source in
+src/ReplayPauseMiddle.cpp over00433BB0..00434883,3284 bytes. Its complete native
 review covers900 instructions/3219 code bytes,48 table bytes and17 alignment
 bytes, with no external interior references. The guarded main table434854
 has eight entries for modes12..19; mode15 selects default. The four-entry
 selection table starts434874. The source boundary is a stack receiver/RET4.
-No implementation or exact credit is recorded for this owner yet.
+The existing2E0 menu projection,38/110 selections and10 timer are reused.
+The recording timestamp projection is explicitly packed to four bytes at0C;
+variant68 and workspace lastName1E9C0 are asserted independently. Nominal
+classes, original authorship and production TU remain unknown.
 
 ## Reviewed transitions
 
@@ -20,7 +24,7 @@ No implementation or exact credit is recorded for this owner yet.
 |18 | Frame>=10 runs score-name input only when1F8 is zero; confirm with nonzero1F8 immediately rebuilds the four-choice menu |
 |19 | Frame>=12 invokes the exact exit helper, then publishes27 and dispatches on fresh first selection |
 
-The maintained providers already include PublishSessionScore431B30,
+The selected producer includes PublishSessionScore431B30,
 [InitializeReplayMenuScore433A30](REPLAY_MENU_SCORE.md) and
 [CloseReplayMenuAnimations4339C0](REPLAY_MENU_EXIT.md). Their independent
 exact status is retained. Reuse actual file, lifetime, selection, event, lookup,
@@ -76,8 +80,56 @@ runtime mode14 when recordingCompleted==0, otherwise10;1/2 call the actual
 SetNextRuntimeMode(4);3 directly writes10; other values leave only mode27.
 Do not replace direct writes with the guarded runtime-mode service.
 
-These are native analysis findings, not runtime proof. Compile the complete
-new owner early, bind both internal tables and every decoded external field,
-compare its whole contribution, and add focused state/callback cases before
-changing its ledger classification. Missing historical build caches are
-intentional; replay only selected affected units.
+## Selected verification
+
+The new primary-source65-TU recipe combines the actual animation factory/event/
+lookup/flag, score publication/insertion, menu-exit, timer, selection, replay
+lifetime and file/codec providers. Five established provider boundaries remain
+normal COFF: sound resume, primary selection, filesystem, script binding and
+score insertion. Only the selected new unit receives a native comparison;
+this does not cold-replay any historical cohort or refresh the support
+functions' acceptance.
+
+All165 native linked fields are independently derived from the canonical
+instructions and both raw tables. This includes14 local table destinations/
+bases and151 external fields, including all four indexed character-table
+references. Candidate ownership and exhaustive decoded
+fields are checked against its own PE/MAP/PDB extent. The comparison image
+contains unresolved-symbol data anchors and never executes. Cold comparison
+results are recorded below and in the source ledger; no exact credit follows
+from source presence, matching size or passing semantic tests.
+
+The final cold contribution is3248/native3284, with all165 candidate fields
+decoded and bound. Strict comparison rejects its size. A complete-extent,
+fully normalized diagnostic retains2649 differing/missing bytes, including36
+missing bytes at the end. This is nonexact; matches.csv is unchanged. Original
+TU/profile and private-ABI context remain open. No register-forcing arguments,
+padding or target code bytes were introduced.
+
+The bounded eight-TU source-semantic executable runs actual selection,
+primary-selection, timer/easing and runtime-mode code with real CRT. Explicit
+observation fixtures supply animation, score, clock, replay load/save and
+destructor boundaries. This keeps callback mutations and exceptions under
+control without pretending those fixtures close production behavior.
+
+All104 cases pass. The tests compare the complete2E0 menu and both complete1E9D0 workspaces,
+plus ordered dependency operations, payload timestamp/variant and runtime
+mode effects. Cases include every supported/default mode, signed frame gates,
+score raise/tie/preservation, fresh event/selection reads, combined confirm/
+cancel,25-slot publication and load/deletion exception prefixes, null slots,
+captured payload-cell reload, old negative selection count, both character
+grids, deletion/save early returns, save flag0 and fresh result slot/workspace,
+score-record naming, flag-gated editing, and exit dispatch after callbacks.
+Dedicated event2/3/6 exceptions verify mode/score/selection publications before
+timer resets or later sounds; callbacks that change the exit selection and
+completed gate prove the caller reads them after the helper.
+They do not prove original-game runtime equivalence or native product closure.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-replay-menu-modes12-to19
+scripts/repo-python scripts/compare-linked-function.py --unit update-replay-menu-modes12-to19
+scripts/repo-python scripts/test-replay-pause-middle.py
+```
+
+Missing historical build caches are intentional; replay only selected affected
+units. The next source band is434900/3240, modes20..26.
