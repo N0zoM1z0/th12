@@ -869,3 +869,5 @@ RecordReplayInputFrame
 ReplayInputRecordingCallback
 ReadReplayInputFrame
 ReplayInputPlaybackCallback
+ShowReplayEndMenu
+CreateReplayMenuAnimation

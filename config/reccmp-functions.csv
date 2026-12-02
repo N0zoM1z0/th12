@@ -870,3 +870,5 @@ RecordReplayInputFrame,0x0043B7E0,function
 ReplayInputRecordingCallback,0x0043C510,function
 ReadReplayInputFrame,0x0043B950,function
 ReplayInputPlaybackCallback,0x0043C520,function
+ShowReplayEndMenu,0x00432850,function
+CreateReplayMenuAnimation,0x004357C0,function

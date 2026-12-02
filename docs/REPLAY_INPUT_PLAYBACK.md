@@ -30,10 +30,11 @@ For a nonnegative stage, previous11C receives current118 first. A cursor index
 below header.recordCount reads the current six-byte record. Only three words
 allFFFF are the end marker: it clears current/pressed/released before calling
 native service432850 and returns1 without advancing pointers, index or frame.
-That259-byte service remains an explicit unsourced C++ cdecl no-argument boundary,
+That259-byte service now has [complete separate source](REPLAY_END_MENU.md),
 provisionally named ShowReplayEndMenu. Its observed body changes a menu owner,
-session flag10, animations, audio/timing state; it is not replaced by a return
-stub in production source. The CRT test supplies a named observation fixture.
+session flag10, animations and audio/timing state. It remains a fixed C++ cdecl
+no-argument boundary in this canonical two-TU producer. The CRT test supplies a
+named observation fixture; it does not execute or replace that production source.
 
 Other records publish zero-extended16-bit input, pressed and released words.
 ActiveStage and its cursor are re-read after each global input write, rather
@@ -88,8 +89,10 @@ reservation, EDI save placement and return paths differ; matching local instruct
 segments does not grant exact credit. The callback is5/native8/all1/full7, lacking
 the native PUSH ECX/CALL/POP ECX form in favor of a tail. No stack placeholder,
 volatile field or fabricated ABI is introduced to mimic those instructions.
-The actual259-byte end-menu provider is a concrete next source dependency for
-examining that remaining context.
+The later14-TU end-menu graph supplies the actual259-byte provider and leaves
+reader391/all19/full367 and callback5/all1/full7 unchanged. Adding that provider
+alone is excluded as a solution to the remaining ECX frame/return form. It does
+not replay or replace the canonical two-TU producer here.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit read-replay-input-frame \

@@ -1,5 +1,24 @@
 # TH12 knowledge base
 
+Replay end menu432850/259 and its dedicated animation factory4357C0/176 now
+have complete ordinary source. Final selected14-TU cold menu259/all17/full20
+remains strict field-layout rejection at222..254, final snapshot scheduling.
+Actual normal-COFF BindScript restores native EDI file/RET8 and ECX/two-stack-word
+binding; ordinary construction from the published ID's value restores the native
+return copy. Factory176/all11/full11 then differs only in0Ch/10h frame allocation
+and its stack offsets. Both remain nonexact; no inert frame word or fake ABI.
+All8 seven-TU real-CRT captured-owner/timer/file/animation/command/reload/lock cases
+pass with the final source. See [contracts and controls](REPLAY_END_MENU.md).
+Two file sources are distinct: Main+588 for script4B, fresh owner43E4+6D44 for68;
+the latter is saved at captured menu2DC. Preserve ID publication before prepare/
+event, old owner after callbacks, then fresh time-scale/loading snapshots. Actual
+event102, lookup79, sound stop77 and enqueue151 still agree in this image; reader
+391/395 and callback5/8 remain unchanged despite actual menu source. General
+factory and ordinary file-member controls do not restore the frame by themselves.
+Next concrete source closure is PrepareReplayMenuAnimation435750/101 and its
+4356D0 texture-region provider; startup43AE80/1487 and independent host/emitter
+closures remain open.
+
 Replay playback43B950/395 and callback43C520/8 now have complete ordinary source.
 Selected two-TU cold reader391/native395/all19/full367 and callback5/8/all1/full7
 remain rejected: ECX stack reservation, EDI placement and returns are open.
@@ -12,7 +31,7 @@ sample read on every valid record with pointer advance only on30-frame multiples
 Unlike recording, negative frames still read/advance playback. Input aliasing
 stage1D8 specifically catches cached-cursor substitutions. See
 [playback contracts and selected commands](REPLAY_INPUT_PLAYBACK.md).
-Next actual source dependency is end-menu service432850/259; startup43AE80/1487
+End-menu service432850/259 now has source above; startup43AE80/1487
 publishes both recorder/playback callbacks and remains unsourced. The independent
 host41D560/1108 and emitter4385B0/1968 obligations also remain open.
 

@@ -28,6 +28,26 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Replay end menu432850/259 and factory4357C0/176 now have complete source.
+Final14-TU cold menu259/all17/full20 remains strict field-layout rejection at
+222..254, snapshot scheduling. Actual normal-COFF ScriptBinding restores native
+EDI file/RET8 and binder ECX/two-stack-word calls. Ordinary ID value construction
+restores publication's temporary extraction/copy, leaving factory176/all11/full11
+only0Ch versus10h frame/stack offsets at2/18/62/66/70/74/78/82/98/125/172.
+No exact credit, inert local, volatile field or fake ABI. All8 final seven-TU
+CRT owner/timer/file/animation/command/global-reload/lock protocols pass.
+See [contracts, directed controls and commands](REPLAY_END_MENU.md). Select only
+show-replay-end-menu and create-replay-menu-animation for their shared14-TU
+producer. Do not rebuild old sound/VM/playback/lifetime cohorts. Actual event102/
+all2, lookup79/all0, stop77/all3 and enqueue151/all8 agree; binding223/all5/full208,
+publication116/123/all1/full49 and allocation198/200/all6/full186 remain nonexact
+in this context. Actual playback391/395/all19/full367 and callback5/8/all1/full7
+are unchanged: that provider alone does not restore their ECX frame. Independent
+general-factory and file-member controls are excluded and original cold source
+fingerprints verified after restoration, without receipt refresh. Next source
+closure is PrepareReplayMenuAnimation435750/101, then its4356D0 texture-region
+provider; startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 remain open.
+
 Playback43B950/395 and its actual callback43C520/8 now have complete ordinary
 source. Final two-TU cold reader391/native395/all19/full367 and callback5/native8/
 all1/full7 are strict size rejections. Native ECX reservation, EDI save placement
@@ -39,9 +59,8 @@ lifetime names remain physical aliases with an independent typed view here.
 See [playback contracts and commands](REPLAY_INPUT_PLAYBACK.md). Select only
 read-replay-input-frame and replay-input-playback-callback for this shared
 two-TU producer. Historical lifetime/recording cohorts are not replayed.
-Next concrete source dependency is end-menu service432850/259, presently an
-explicit native boundary; its actual body may inform the remaining ECX frame
-context. Startup43AE80/1487 publishes both callbacks and remains a larger source
+End-menu service432850/259 now has complete source above and leaves this ECX
+frame context unchanged. Startup43AE80/1487 publishes both callbacks and remains a larger source
 closure. Host41D560/1108 and emitter4385B0/1968 remain independently unsourced.
 
 Actual input recorder43B7E0/368 now has complete source; separately reviewed
