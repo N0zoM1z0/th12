@@ -21,7 +21,8 @@ Every nonzero result, including negative words, destroys and deallocates the
 owner, then returns null. Cleanup uses the actual destructor and preserves its
 channel, metadata, payload, chain-order and singleton-clearing semantics.
 The caller receives a stack filename/RET4 boundary; the reader receives stack
-owner and filename/RET8. ReadReplayMenuSlot43C350/441 remains unsourced.
+owner and filename/RET8. [ReadReplayMenuSlot43C350](REPLAY_MENU_SLOT_READ.md) now
+has complete source, retaining441/all18/full6 nonexact in its selected context.
 
 The constructor's allocation cleanup state ends before mode2 and the reader
 call. A reader exception propagates without destroying the newly allocated
@@ -61,5 +62,5 @@ metadata/payload, chain release order, singleton publication by the reader,
 reader exceptions and allocation exceptions are covered. This does not prove
 file parsing, original-game runtime equivalence, product closure or portability.
 Historical menu/deletion/lifetime cohorts were not replayed: no existing source
-or header changed. Their canonical recipes remain separate. The next actual
-closure is file reader43C350/441, followed by the save writer43BC10/1856.
+or header changed. Their canonical recipes remain separate. The reader now has
+source above; its register frontier and save writer43BC10/1856 remain open.

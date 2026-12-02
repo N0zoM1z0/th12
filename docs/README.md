@@ -54,6 +54,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Replay menu restoration and animation script lookup](REPLAY_MENU_DEPENDENCIES.md)
 - [First replay menu state handler and exact slot deletion](REPLAY_PAUSE_STATES.md)
 - [Exact replay menu slot load factory](REPLAY_MENU_SLOT_LOAD.md)
+- [Replay slot disk/resource reader and register frontier](REPLAY_MENU_SLOT_READ.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
 - [Runtime session exit, retention, transition overlay and sound stop](RUNTIME_SESSION_LIFETIME.md)
 - [Session child owners, replay slots and retention](SESSION_CHILD_LIFETIMES.md)

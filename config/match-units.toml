@@ -25195,3 +25195,38 @@ linkages = [
   { offset = 143, type = "REL32", symbol = "??1ReplaySessionView@@QAE@XZ", target = 0x0043B450, addend = 0 },
   { offset = 149, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
 ]
+
+[units.read-replay-menu-slot]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayMenuSlotRead.cpp"
+inputs = ["src/ReplayMenuSlotRead.hpp"]
+support_sources = ["src/ReplayMenuSlotLoad.cpp", "src/ReplayInputLifetime.cpp", "src/ReplaySessionLifetime.cpp", "probes/replay-menu-slot-load-context.cpp", "probes/replay-session-lifetime-context.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "probes/runtime-critical-context.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/SharedFile.cpp", "src/SharedFileReadHelpers.cpp", "src/FileSystem.cpp", "probes/shared-file-read-helpers-context.cpp", "probes/byte-cipher-context.cpp", "probes/replay-menu-slot-read-context.cpp"]
+normal_support_sources = ["src/FileSystem.cpp"]
+output_dir = "build/match-linked/ReplayMenuSlotRead"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayMenuSlotReadProbe@8"
+functions = ["ReadReplayMenuSlot"]
+symbol = "?ReadReplayMenuSlot@@YGHPAUReplaySessionView@@PBD@Z"
+target_address = 0x43c350
+size = 441
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4ad138 },
+  { offset = 61, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x4b0ce0 },
+  { offset = 74, type = "DIR32", symbol = "?g_ReplaySlotDiskPath@@3QBDB", target = 0x4a12a4 },
+  { offset = 80, type = "REL32", symbol = "_sprintf", target = 0x46cbbb },
+  { offset = 93, type = "REL32", symbol = "?FileExists@@YGHPBD@Z", target = 0x463df0 },
+  { offset = 106, type = "REL32", symbol = "?OpenSharedFileForRead@@YGHPBD@Z", target = 0x464070 },
+  { offset = 118, type = "REL32", symbol = "?ReadSharedReplayBytes@@YGPAEI@Z", target = 0x464190 },
+  { offset = 134, type = "REL32", symbol = "?CloseSharedReplayReader@@YAHXZ", target = 0x4641e0 },
+  { offset = 157, type = "REL32", symbol = "?ReadSharedReplayBytes@@YGPAEI@Z", target = 0x464190 },
+  { offset = 164, type = "REL32", symbol = "?CloseSharedReplayReader@@YAHXZ", target = 0x4641e0 },
+  { offset = 178, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x463c10 },
+  { offset = 196, type = "REL32", symbol = "_malloc", target = 0x46d04a },
+  { offset = 231, type = "REL32", symbol = "?ScatterXorBlocks@@YGPAEPAEHEEHH@Z", target = 0x4639d0 },
+  { offset = 251, type = "REL32", symbol = "?ScatterXorBlocks@@YGPAEPAEHEEHH@Z", target = 0x4639d0 },
+  { offset = 274, type = "REL32", symbol = "?DecompressArchiveData@@YGPAEIPAEH0@Z", target = 0x44c710 },
+  { offset = 392, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x4b0ce0 },
+  { offset = 406, type = "REL32", symbol = "_free", target = 0x46c941 },
+  { offset = 428, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x46c932 },
+]

@@ -882,3 +882,4 @@ FindSecondaryAnimationByScript,0x00462060,function
 UpdateReplayMenuModes1To11,0x004329A0,function
 DeleteReplayMenuSlot,0x0043B7C0,function
 LoadReplayMenuSlot,0x0043B6F0,function
+ReadReplayMenuSlot,0x0043C350,function
