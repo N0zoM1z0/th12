@@ -1,5 +1,21 @@
 # TH12 knowledge base
 
+Replay playback43B950/395 and callback43C520/8 now have complete ordinary source.
+Selected two-TU cold reader391/native395/all19/full367 and callback5/8/all1/full7
+remain rejected: ECX stack reservation, EDI placement and returns are open.
+All18 real-CRT pointer/sentinel/reload/word-edge cases pass. Actual playback
+identifies cursor0/4 as start/current record pointers,8/C as start/current sample
+pointers,10 as header and14 as signed index; historical lifetime frame/offset
+names are physical aliases. Preserve the pre-stage-sign index test, previous
+copy, triple-FFFF menu exit, live stage reloads across input publication and
+sample read on every valid record with pointer advance only on30-frame multiples.
+Unlike recording, negative frames still read/advance playback. Input aliasing
+stage1D8 specifically catches cached-cursor substitutions. See
+[playback contracts and selected commands](REPLAY_INPUT_PLAYBACK.md).
+Next actual source dependency is end-menu service432850/259; startup43AE80/1487
+publishes both recorder/playback callbacks and remains unsourced. The independent
+host41D560/1108 and emitter4385B0/1968 obligations also remain open.
+
 Replay recorder43B7E0/368 now has complete ordinary source and its actual
 registered callback43C510/7/all1 is complete cold exact, with separate gap
 boundary/origin review. Preserve low16 input, flag200 synthesis, pre-update
@@ -11,7 +27,7 @@ control369/all24/full224 is excluded and original cold provenance verifies after
 restoration. Actual repeat137/all0 and append83/all0 agree; actual allocation
 150/all2 retains9 differences. All20 real-CRT input/repeat/sample/rollover/exception
 cases pass. See [recording contracts and selected commands](REPLAY_INPUT_RECORDING.md).
-Next bounded source owner is actual playback43B950/395. Recording startup
+Actual playback43B950/395 now has source above. Recording startup
 43AE80/1487 publishes the exact callback and remains unsourced.
 
 Replay preparation43C590/415, input allocation43CBB0/150 and two input append

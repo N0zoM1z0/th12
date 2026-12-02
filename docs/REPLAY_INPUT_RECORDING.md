@@ -126,6 +126,7 @@ allocation after record append. No sample-only rollover or post-exception frame
 increment is invented. The bounded fixture does not establish arbitrary floating
 input safety, full-game behavior, original file format or portability.
 
-Next source closure can follow actual playback43B950/395 and larger recording/
-preparation caller43AE80/1487. Host suspension41D560/1108 and emitter refresh
+Actual playback43B950/395 now has [complete source](REPLAY_INPUT_PLAYBACK.md),
+remaining nonexact. Next source closure can follow its end-menu provider432850/
+259 and larger recording/preparation caller43AE80/1487. Host suspension41D560/1108 and emitter refresh
 4385B0/1968 remain independent unsourced runtime dependencies.

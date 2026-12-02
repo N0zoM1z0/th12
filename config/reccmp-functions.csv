@@ -868,3 +868,5 @@ AppendReplayInputRecord,0x0043C9B0,function
 AppendReplayInputSample,0x0043CA10,function
 RecordReplayInputFrame,0x0043B7E0,function
 ReplayInputRecordingCallback,0x0043C510,function
+ReadReplayInputFrame,0x0043B950,function
+ReplayInputPlaybackCallback,0x0043C520,function

@@ -28,6 +28,22 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Playback43B950/395 and its actual callback43C520/8 now have complete ordinary
+source. Final two-TU cold reader391/native395/all19/full367 and callback5/native8/
+all1/full7 are strict size rejections. Native ECX reservation, EDI save placement
+and return paths remain open; do not insert an inert stack word or force ABI.
+All18 real-CRT absent-runtime/index/record-count/sentinel/pointer/global-alias/
+word-edge cases pass. Playback identifies cursor0/4 and8/C as start/current
+record and sample pointers,10 as header and14 as signed index; historical
+lifetime names remain physical aliases with an independent typed view here.
+See [playback contracts and commands](REPLAY_INPUT_PLAYBACK.md). Select only
+read-replay-input-frame and replay-input-playback-callback for this shared
+two-TU producer. Historical lifetime/recording cohorts are not replayed.
+Next concrete source dependency is end-menu service432850/259, presently an
+explicit native boundary; its actual body may inform the remaining ECX frame
+context. Startup43AE80/1487 publishes both callbacks and remains a larger source
+closure. Host41D560/1108 and emitter4385B0/1968 remain independently unsourced.
+
 Actual input recorder43B7E0/368 now has complete source; separately reviewed
 registered callback43C510/7/all1 is cold exact. Final six-TU recorder is369/
 native368/all24/full225, strict size rejection. Double FPS temporary restores
@@ -39,7 +55,7 @@ all2 retains its9 differences. All20 real-CRT input/repeat/sample/rollover/
 exception cases pass. See [recording contracts and commands](REPLAY_INPUT_RECORDING.md).
 Select only record-replay-input-frame and replay-input-recording-callback for
 their shared six-TU producer after edits. No historical source cohort replay.
-Next bounded source owner is actual playback43B950/395; startup43AE80/1487
+Actual playback43B950/395 now has source above; startup43AE80/1487
 publishes this callback and remains a larger source closure. The independent
 host41D560/1108 and emitter4385B0/1968 dependencies remain unsourced.
 

@@ -49,10 +49,11 @@ then the final12-byte link18A4. Record83 and byte-sample37 appends are exact;
 allocation retains nine scheduling differences. See
 [preparation and input ownership](REPLAY_SESSION_PREPARATION.md). The small
 real-CRT lifetime driver is rerun for this shared-header change, rather than
-rebuilding historical source cohorts. Cursor words
-at 0/4 and 8/C are initialized by clearing the object then copying current
-frame/offset to saved frame/offset. Its intrusive link at 18 receives self as
-value and null next/previous. These field names are behavioral hypotheses.
+rebuilding historical source cohorts. Playback now identifies cursor0/4 and8/C
+as start/current record and sample pointers. Construction clears the object,
+copies each start pointer to its current pointer and establishes link18 as
+self/null/null. The historical frame/offset identifiers remain physical aliases
+in the lifetime declaration; see [typed playback](REPLAY_INPUT_PLAYBACK.md).
 
 Channel heads are POD links. Chunks and cursors own links with automatic
 unlinking destructors. Giving the channel heads that same destructor would

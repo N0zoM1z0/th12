@@ -28,8 +28,10 @@ that freshly read stage. Frame1D0 is zeroed before and after this final write.
 Playback's header comes from cursor+10, rooted at ownerB8+stage*24, not the cursor
 link.value at+18. It publishes activeStage before actual quantized-position
 restore, then reloads the reference singleton for C598. It tests the current
-stage for3, captures current/saved frame and offset fields on the selected cursor,
-zeros cursor14 and clears frame1D0. The original48h header minimum and full file
+stage for3, copies record/sample start pointers into the selected cursor's
+current pointers, zeros cursor14 and clears frame1D0. The historical frame/
+offset identifiers are physical aliases; [playback](REPLAY_INPUT_PLAYBACK.md)
+establishes their pointer use. The original48h header minimum and full file
 format remain data obligations. C598 is a retained reference word; calling it a
 random seed or importing TH10's option-mode meaning would exceed current evidence.
 
