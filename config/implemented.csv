@@ -910,3 +910,5 @@ CreateSessionOwner4534
 RefreshSecondaryReferenceEmitters
 RuntimeSessionWorkerEntry
 LaunchRuntimeSessionWorker
+StartRuntimeSession
+ReleaseSecondarySession

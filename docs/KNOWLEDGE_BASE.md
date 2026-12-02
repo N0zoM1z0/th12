@@ -6801,3 +6801,52 @@ INT3 establish this follow-up, not complete boundary/origin acceptance. Current
 direct-reference helper finds no entry callers. Return types/field bounds for
 9A0/9AC, exterior interior references and original ownership still need review;
 do not silently count the gap as constructor padding or add a fake EAX/ECX ABI.
+
+## Aligned frames, exact session release and outer startup, 2026-12-02
+
+A native prologue `push ebp; mov ebp,esp; and esp,-8; sub esp,N; … mov esp,ebp;
+pop ebp` marks a function whose frame needs 8-byte alignment. It is not a frame
+pointer: EBP is saved as an ordinary callee-saved register, may be reused as a
+scratch (for example the zero constant at the final `mov esp,ebp` boundary), and
+the epilogue restores the entry ESP through it. Two distinct source causes were
+observed in this target:
+
+* `__declspec(align(8))` on a four-byte local aligns the *frame* and reserves an
+  eight-byte slot for that object (CameraTangent4317D0/31 keeps its float at
+  `[esp+4]` of an eight-byte frame; two locals grow the slot to `0Ch`).
+* A `double` local that the optimizer keeps only in x87 registers still requires
+  the aligned frame but consumes no slot. Outer startup421CD0 uses this: an
+  eight-byte frame holds only the captured session pointer at `[esp+10h]` and the
+  rounded float at `[esp+14h]` while `and esp,-8` is still emitted. Spelling the
+  same division as a `float` with `align(8)` yields the same offsets but a `0Ch`
+  frame and only three callee-saved registers; spelling it as an informal
+  register-only `double` reproduces native's `08h` frame and the full four-register
+  allocation (EBP zero constant, EBX event constant2, ESI/EDI pointers).
+
+The rule generalizes only when the frame-allocation input matches the native
+layout; a plain `double` temporary that both the front end and the optimizer fold
+before frame allocation emits no alignment at all. Bounded warm diagnostics of the
+same TU are not acceptance evidence, and LTCG codegen can differ materially from a
+standalone non-`/GL` compile (39 bytes here), so only the linked producer is
+authoritative for this owner.
+
+`ReleaseSecondarySession` /422770 is a new complete cold exact 38-byte normal-COFF
+owner with four bound relocations; it clears `g_RuntimeSceneLoading`, then calls
+the stdcall destruction422290 and `operator delete` on the captured secondary
+dialogue session. Its callers are seven replay end-menu sites. Origin, nominal
+name and production TU remain indeterminate, and the nonexact422290 callee earns
+no credit from this binding. See [session release](RUNTIME_SESSION_RELEASE.md).
+
+Outer startup421CD0 now holds a complete 1453-byte candidate against the native
+1452 bytes in its selected36-TU actual-provider graph. The aligned frame, the
+captured-session local, both wait loops, the fresh-VM reload after notification,
+the measured double rounding sequence and the exact factory order are retained.
+Remaining bytes are block-layout only: the candidate places the shared failure
+block directly after the creation chain, so its creation `je` encodings are short
+while native's are long, and its resource2 test/branch is hoisted and long.
+
+Using `CharacterRecord()` twice instead of a cached reference is what restores
+native's memory `cmp [index+590h],1869Fh; lea; jge; inc [mem]` counter pattern.
+The failure/reuse ordering resisted source-order, `goto success` and `if/else`
+spellings of the same CFG; no manufactured cold block or fake branch was added to
+force it. See [outer startup review](RUNTIME_SESSION_START_REVIEW.md).

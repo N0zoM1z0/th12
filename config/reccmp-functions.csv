@@ -911,3 +911,5 @@ CreateSessionOwner4534,0x0044A230,function
 RefreshSecondaryReferenceEmitters,0x004385B0,function
 RuntimeSessionWorkerEntry,0x00422280,function
 LaunchRuntimeSessionWorker,0x00430500,function
+StartRuntimeSession,0x00421CD0,function
+ReleaseSecondarySession,0x00422770,function

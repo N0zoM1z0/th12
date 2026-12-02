@@ -1,0 +1,176 @@
+#include "RuntimeSessionStart.hpp"
+#include "RuntimeSessionWorkerLaunch.hpp"
+#include "SessionStartupServices.hpp"
+#include "ReplayStartup.hpp"
+#include "ReplayStageReuse.hpp"
+#include "SessionReferencesInitialization.hpp"
+#include "ReferenceEmitterRefresh.hpp"
+#include "ScoreRecordingWorkspace.hpp"
+#include "SessionHostState.hpp"
+#include "SessionActorFilesLifetime.hpp"
+#include "SessionRetainedPoolLifetime.hpp"
+#include "SessionOwner44f4Initialization.hpp"
+#include "SessionReplayOwnerLifetime.hpp"
+#include "ActorPopupCreation.hpp"
+#include "SessionOwner4534Initialization.hpp"
+#include "SessionOwner43d4Initialization.hpp"
+#include "SessionOwner43c4Initialization.hpp"
+#include "SessionDistortionGateLifetime.hpp"
+#include "ScriptViewerUpdate.hpp"
+#include "StageTween.hpp"
+#include "PauseRecordRelease.hpp"
+#include "MusicWaveRequest.hpp"
+#include "SoundQueue.hpp"
+#include "ChainRegistration.hpp"
+#include <new>
+#include <string.h>
+
+namespace
+{
+struct SessionStartChainElement : ChainElement
+{
+    SessionStartChainElement()
+    {
+        flags&=~1u;callback=0;unknown0c=0;auxiliaryCallback=0;
+        priority=0;link.element=this;link.next=0;link.previous=0;
+    }
+};
+__forceinline ChainElement *MakeStartChain(ChainCallback callback,void *context)
+{
+    ChainElement *element=new SessionStartChainElement;
+    element->SetCallback(callback);element->context=context;
+    element->flags=(element->flags&~2u)|1u;
+    return element;
+}
+__forceinline RuntimeSessionStartMainView &Main()
+{return *reinterpret_cast<RuntimeSessionStartMainView *>(&g_MainRuntime);}
+__forceinline RuntimeSessionStartSettingsView &Settings()
+{return *reinterpret_cast<RuntimeSessionStartSettingsView *>(&g_SessionSettings);}
+__forceinline void SetStartPower(int value)
+{
+    Settings().power=value;
+    if(Settings().power>Settings().powerLimit)Settings().power=Settings().powerLimit;
+    else if(Settings().power<Settings().step)Settings().power=Settings().step;
+}
+__forceinline StoredCharacterRecordView &CharacterRecord()
+{
+    return reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
+        records[2*g_SessionHostPrimarySelection+g_SessionHostSecondarySelection];
+}
+__forceinline void FinishWorker()
+{
+    RuntimeWorkerView &worker=reinterpret_cast<RuntimeSessionWorkerFieldsView *>(&g_MainRuntime)->worker;
+    worker.active=0;worker.stopRequested=1;
+}
+}
+
+int __cdecl StartRuntimeSession()
+{
+    RuntimeSessionStartView *self=
+        reinterpret_cast<RuntimeSessionStartView *>(g_SecondaryDialogueSession);
+    self->flags|=4u;
+    while(*reinterpret_cast<int *>(g_RenderBatch)>=0)
+    {
+        if(g_MainRuntime.flags&0x180u)goto failed;
+        Sleep(1);
+    }
+    {
+        if(!Main().newSession)Sleep(60);
+        const int event=2;
+        AnimationEventVmView *animation=Main().animation;
+        if(animation->callback)animation->callback(animation,event);
+        animation->event=event;
+        ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(Main().animation));
+        g_AnimationTimeScale=1.0f;
+        Settings().transition7c=0;Settings().transition80=0;
+        if(Main().newSession)
+        {
+            if(g_StageVariant==7)g_SecondaryActorDifficulty=4;
+            StoredScoreEntryView &record=CharacterRecord().entries[g_SecondaryActorDifficulty][0];
+            Settings().highScore=static_cast<int>(record.score);
+            Settings().highScoreContinueCount=record.rank;
+            if(!(g_StageResourceFlags&8u))Settings().continueCount=0;
+            Settings().value9c=0;Settings().score=0;Settings().bombs=event;
+            if(g_SessionOwner43e4)
+                UpdateSessionHostBombs(g_SessionOwner43e4,event,Settings().bombFragments);
+            Settings().valueb0=static_cast<int>(static_cast<unsigned int>(g_SessionStartupValueB0[g_SecondaryActorDifficulty])*100u);
+            Settings().valueb4=static_cast<int>(static_cast<unsigned int>(g_SessionStartupValueB4[g_SecondaryActorDifficulty])*100u);
+            double scaled=Settings().valueb0/100.0;
+            float divided=static_cast<float>(scaled);
+            Settings().bombFragments=0;
+            Settings().values.values[2]=0;Settings().values.values[1]=0;Settings().values.values[0]=0;
+            Settings().values.count=0;Settings().values.phase=0;
+            Settings().value38=static_cast<int>(divided*100.0);
+            Settings().lifeFragments=0;
+            if(!(g_StageResourceFlags&0x10u))Settings().lives=event;
+            else Settings().lives=Settings().livesSetting?
+                static_cast<int>(static_cast<unsigned int>(Settings().livesSetting)-1u):9;
+            if(!CreateSessionReferences())goto failed;
+            if(static_cast<int>(g_StageVariant)<=1 || g_StageVariant==7)SetStartPower(0);
+            else if(g_StageResourceFlags&8u)SetStartPower(400);
+            else SetStartPower(200);
+            RefreshSecondaryReferenceEmitters(g_SecondaryActorReferences);
+            g_StageResourceFlags&=~4u;
+            if(!self->mode)
+            {
+                if(static_cast<int>(CharacterRecord().count)<99999)++CharacterRecord().count;
+            }
+            int adjustment=(g_StageResourceFlags&8u)?-512:0;
+            Settings().extendIndex=0;Settings().adjustment=adjustment;
+        }
+        else if(Settings().score>Settings().highScore)Settings().highScore=Settings().score;
+
+        Settings().time.SetFrame(-1);
+        ChainElement *element=MakeStartChain(RuntimeSessionUpdateCallback,self);
+        AddToUpdateChain(element,10);self->updateChain=element;
+        element=MakeStartChain(RuntimeSessionDrawCallback,self);
+        AddToDrawChain(element,57);self->drawChain=element;
+        memcpy(self->snapshot,Main().snapshot,sizeof(self->snapshot));
+        self->assetWord=reinterpret_cast<unsigned int>(g_SessionHostAssetTable[0]);
+        if(!(g_StageResourceFlags&2u))
+        {
+            if(!CreateReplaySession(self->mode) ||
+               !CreateStageSceneStorage(g_SessionHostAssetTable[1]) ||
+               !CreateSessionHost() || !CreateSessionActorFiles() ||
+               !CreateSessionRetainedPool() || !CreateSessionOwner44f4() ||
+               !CreateSessionReplayOwner() || !CreateActorInstructionPopups() ||
+               !CreateSessionOwner4534())goto failed;
+        }
+        else
+        {
+            ReuseReplaySessionStage();
+            LoadSessionHostState(static_cast<SessionHostStorageView *>(g_SessionOwner43e4));
+            if(!CreateStageSceneStorage(g_SessionHostAssetTable[1]))goto failed;
+        }
+        if(!(g_StageResourceFlags&9u))
+        {if(!CreateSecondaryMaster(g_SessionHostAssetTable[3]))goto failed;}
+        else ResetSecondaryMasterSchedule();
+        if(!CreateSessionOwner43d4() || !CreateSessionOwner43c4() ||
+           !CreateSessionDistortionGate())goto failed;
+        if(!(g_StageResourceFlags&0x20u))
+        {
+            QueueSessionDummyMusic();
+            QueueMusicWaveRequest(0,g_SessionHostAssetTable[4]);
+            QueueMusicWaveRequest(1,g_SessionHostAssetTable[5]);
+        }
+        RuntimeSessionStartPauseView *pause=reinterpret_cast<RuntimeSessionStartPauseView *>(g_PauseRecordTiming);
+        pause->limit=0.0;pause->elapsed=0.0;
+        SetStageTimer(&self->time,0);
+        while(g_SoundManagerQueue.commands[0].opcode)Sleep(16);
+        if(Settings().value78)Settings().transition80=0;
+        Settings().value78=0;
+        reinterpret_cast<RuntimeLoadingPresentationView *>(&g_MainRuntime)->Finish();
+        self->flags&=~4u;g_StageResourceFlags&=~0xbu;
+        FinishWorker();
+        g_EndingAuxiliary=0;g_SessionTransitionValue0=0;g_SessionTransitionValue1=0;
+        SuspendScriptViewerOwner(reinterpret_cast<SessionTaskChainsPrefixView *>(self));
+        return 0;
+    }
+failed:
+    self->flags|=8u;
+    reinterpret_cast<RuntimeLoadingPresentationView *>(&g_MainRuntime)->Cancel();
+    FinishWorker();
+    if(self->updateChain)self->updateChain->flags|=2u;
+    if(self->drawChain)self->drawChain->flags|=2u;
+    return -1;
+}

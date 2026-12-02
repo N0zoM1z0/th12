@@ -31,6 +31,13 @@ in [the knowledge base](KNOWLEDGE_BASE.md), [topic index](README.md) and
 
 ## Latest source checkpoint
 
+[Secondary session release422770](RUNTIME_SESSION_RELEASE.md) is a new complete
+cold exact 38-byte normal-COFF owner with all4 relocations and every byte
+replaying with zero differences. It clears `g_RuntimeSceneLoading`, then
+stdcall-destroys and deletes the captured secondary dialogue session; seven
+replay end-menu sites call it. Its origin and nominal identity stay
+indeterminate and the nonexact422290 callee earns no credit from the binding.
+
 [Reference emitter refresh4385B0](REFERENCE_EMITTER_REFRESH.md) now has complete
 1968-byte source and33 passing six-TU CRT protocols. This recurring service is
 distinct from allocation initializer435AE0. The selected14-TU actual-provider
@@ -92,10 +99,14 @@ Resume the reviewed outer-startup dependency chain, one complete family at a
 time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
 The outer owner421CD0 itself remains unsourced.
 
-1. Reconstruct the complete outer421CD0/1452 owner with its now-sourced refresh
-   and factory dependencies, using the exact worker/launcher context above.
-   Preserve both wait loops, fresh VM after notification, captured session,
-   exact factory order and no-rollback failures.
+1. Close the last bytes of the complete outer421CD0/1452 owner with its
+   now-sourced refresh and factory dependencies. The selected36-TU
+   actual-provider producer now holds a 1453-byte candidate with all140 linked
+   fields source-bound; only block layout and one constant schedule differ.
+   A register-only `double` division temporary reproduces native's aligned
+   eight-byte frame and all four callee-saved registers; two direct
+   `CharacterRecord()` evaluations restore the memory compare/increment counter.
+   Do not respell the failure/reuse ordering again without new evidence.
 2. Independently review and reconstruct the omitted44F4/4534 callback/helper
    owners above as part of the remaining runtime obligations. Their addresses
    are bound in the exact initializers; their bodies receive no credit yet.
@@ -113,6 +124,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 
 | Owner / topic | Selected complete comparison |
 | --- | --- |
+| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1453/native1452,140 fields,layout+schedule only; aligned-frame double restored |
 | RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |
@@ -136,8 +148,8 @@ Other earlier frontiers remain in their topic documents and ledgers.
 
 Use `scripts/repo-python` (locked Capstone5.0.6) and VC9 RTM15.00.21022.08.
 Compiler/Ghidra work is serialized at nice10 on one allowed CPU with bounded
-Java heap. Preserve TH12's own compiler/runtime Wine prefixes. No REA or agents
-unless the operator changes those instructions.
+Java heap. Preserve TH12's own compiler/runtime Wine prefixes. The operator now
+allows REA skills and MCP tools. Do not delegate to agents unless requested.
 
 ```bash
 git status --short --branch

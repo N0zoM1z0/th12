@@ -6,8 +6,9 @@ Reconstruct the original Japanese TH12 1.00b executable. Read the current
 [handoff](docs/RE_HANDOFF.md), inspect `git status --short --branch` and preserve
 existing work. Use English for maintained documentation and commit messages.
 Use the commit prefix the operator assigns to the current agent (the latest was
-`gpt-6.1-sol:`, with no trailer); ask if none was given. No REA calls; use the
-repository-local analysis and comparison scripts directly.
+`gpt-6.1-sol:`, with no trailer); ask if none was given. REA skills and MCP tools
+are allowed alongside the repository-local analysis scripts. Keep the existing
+comparison scripts and acceptance rules as the authority for exact matches.
 
 The operator authorized initial publication to the public `N0zoM1z0/th12`
 repository, using TH10's README and GitHub metadata template, followed by
@@ -35,8 +36,8 @@ evidence. Per-unit flags, TU partition and original link order remain unknown.
 Do not transplant TH10's VC7.1 profiles. Check tool declarations/identity with
 `verify-toolchain.py --check`; run `--execute` on setup or compiler/Wine changes.
 
-Use the local `scripts/ghidra.py` frontend for target-attested analysis. No MCP
-server, Factory routing ceremony or receipt refresh is required for ordinary
+Use the local `scripts/ghidra.py` frontend or REA to analyze the verified target.
+No MCP server, Factory routing ceremony or receipt refresh is required for ordinary
 notes. Ghidra names, types and function extents are hypotheses. Query and
 post-scripts must preserve the mapped target. Keep custom reviews read-only.
 

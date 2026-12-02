@@ -141,3 +141,36 @@ this whole owner and its actual worker-entry context. Preserve both wait loops,
 fresh callback/root reads, signed arithmetic, snapshot/timer boundaries,
 short-circuit failure prefixes and chain publication order. A source test of
 these dependencies does not close this owner or the native product.
+
+## Current complete source checkpoint
+
+The owner now has complete ordinary source and a selected36-TU actual-provider
+producer. Its current candidate is1453 bytes against the native1452 with all140
+linked fields source-bound, so the canonical size guard still rejects it and it
+receives no exact credit. The frame boundary is closed:
+
+* Native `and esp,-8; sub esp,8` holds only the captured session pointer and the
+  rounded float. Spelling the rounding as a register-only `double` division
+  temporary reproduces that frame and restores all four callee-saved registers,
+  with EBP carrying the zero constant and EBX the event constant2.
+* An `align(8)` float reproduces the offsets but grows the frame to `0Ch` and
+  drops the allocator to three saved registers; a plain float drops the aligned
+  frame entirely.
+* Two direct `CharacterRecord()` evaluations restore native's memory
+  `cmp [index+590h],1869Fh; lea; jge; inc [mem]` count pattern; caching the
+  reference forces a load/increment/store triple.
+
+Remaining differences are layout and schedule only. The candidate places the
+shared failure block immediately after the creation chain, so its five creation
+`je`s encode short while native's encode long, and the resource2 test is hoisted
+ahead of the snapshot copy with a long conditional. Source-order, `goto success`
+and `if/else` spellings of the identical CFG all produced that same ordering, so
+it is retained as an observed frontier rather than forced with manufactured
+blocks. The event constant2 is also materialized at the call site instead of the
+pre-branch slot. Both wait loops, the fresh VM reload after notification, the
+captured session, the exact factory order, the no-rollback failures and the
+successful release tail already agree.
+
+The ordinary source-semantic executable still passes its48 cases after these
+changes. Bounded warm relinks of the same support set are diagnostics only; a
+real cold producer is required before any future acceptance.
