@@ -865,3 +865,5 @@ PrepareRuntimeSessionReplay
 AllocateReplayInputChunk
 AppendReplayInputRecord
 AppendReplayInputSample
+RecordReplayInputFrame
+ReplayInputRecordingCallback

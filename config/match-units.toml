@@ -24625,3 +24625,59 @@ symbol = "?AppendSample@ReplayInputChunkView@@QAEHE@Z"
 target_address = 0x43ca10
 size = 37
 linkages = []
+
+
+[units.record-replay-input-frame]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayInputRecording.cpp"
+inputs = ["src/ReplayInputRecording.hpp"]
+support_sources = ["src/ReplaySessionPreparation.cpp", "src/ReplayInputLifetime.cpp", "src/SecondaryQuantizedReferencePosition.cpp", "src/ReplayInputRepeat.cpp", "probes/replay-input-recording-context.cpp"]
+output_dir = "build/match-linked/ReplayInputRecording"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputRecordingProbe@16"
+functions = ["RecordReplayInputFrame"]
+symbol = "?RecordFrame@ReplayInputRecordingView@@QAEHXZ"
+target_address = 0x43b7e0
+size = 368
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x4b44e8, addend = 0 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4ce8e8, addend = 512 },
+  { offset = 36, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 280 },
+  { offset = 41, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 284 },
+  { offset = 48, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 0 },
+  { offset = 53, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 280 },
+  { offset = 69, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 280 },
+  { offset = 79, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 276 },
+  { offset = 86, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 276 },
+  { offset = 100, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 276 },
+  { offset = 112, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 276 },
+  { offset = 128, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 148 },
+  { offset = 143, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 160 },
+  { offset = 156, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 280 },
+  { offset = 161, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 0 },
+  { offset = 166, type = "REL32", symbol = "?UpdateReplayInputRepeatState@@YIXPAUReplayInputRepeatView@@@Z", target = 0x40f690, addend = 0 },
+  { offset = 198, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x4b43e0, addend = 0 },
+  { offset = 207, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8, addend = 0 },
+  { offset = 213, type = "DIR32", symbol = "__real@4070000000000000", target = 0x4a3f98, addend = 0 },
+  { offset = 297, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 296 },
+  { offset = 304, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 292 },
+  { offset = 320, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4d48b8, addend = 280 },
+  { offset = 325, type = "REL32", symbol = "?Append@ReplayInputChunkView@@QAEHGGG@Z", target = 0x43c9b0, addend = 0 },
+  { offset = 341, type = "REL32", symbol = "?AllocateInputChunk@ReplaySessionView@@QAEPAU?$ReplayLinkView@UReplayInputChunkView@@@@H@Z", target = 0x43cbb0, addend = 0 },
+]
+
+
+[units.replay-input-recording-callback]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputRecording.cpp"
+inputs = ["src/ReplayInputRecording.hpp"]
+support_sources = ["src/ReplaySessionPreparation.cpp", "src/ReplayInputLifetime.cpp", "src/SecondaryQuantizedReferencePosition.cpp", "src/ReplayInputRepeat.cpp", "probes/replay-input-recording-context.cpp"]
+output_dir = "build/match-linked/ReplayInputRecording"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputRecordingProbe@16"
+functions = ["ReplayInputRecordingCallback"]
+symbol = "?ReplayInputRecordingCallback@@YIHPAX@Z"
+target_address = 0x43c510
+size = 7
+linkages = [{ offset = 3, type = "REL32", symbol = "?RecordFrame@ReplayInputRecordingView@@QAEHXZ", target = 0x43b7e0, addend = 0 }]

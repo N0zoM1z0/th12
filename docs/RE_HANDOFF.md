@@ -28,6 +28,21 @@ the provisional denominator and indeterminate authorship remain open.
 
 ## Latest verified checkpoint and next source owner
 
+Actual input recorder43B7E0/368 now has complete source; separately reviewed
+registered callback43C510/7/all1 is cold exact. Final six-TU recorder is369/
+native368/all24/full225, strict size rejection. Double FPS temporary restores
+the whole native sampling block; float379 source does not bind native double
+constant256. Ordinary nested-count/local-chunk control369/all24/full224 is
+discarded and the retained original cold fingerprints verify without refresh.
+Actual same-image repeat137/all0 and append83/all0 still agree; allocation150/
+all2 retains its9 differences. All20 real-CRT input/repeat/sample/rollover/
+exception cases pass. See [recording contracts and commands](REPLAY_INPUT_RECORDING.md).
+Select only record-replay-input-frame and replay-input-recording-callback for
+their shared six-TU producer after edits. No historical source cohort replay.
+Next bounded source owner is actual playback43B950/395; startup43AE80/1487
+publishes this callback and remains a larger source closure. The independent
+host41D560/1108 and emitter4385B0/1968 dependencies remain unsourced.
+
 Replay preparation43C590/415, input allocation43CBB0/150 and both append owners
 now have complete ordinary source. The selected four-TU cold producer proves
 record43C9B0/83/all0 and independently boundary/origin-reviewed sample43CA10/37/
@@ -42,8 +57,8 @@ append-replay-input-record and append-replay-input-sample for their shared
 producer. Do not replay historical shared-header cohorts. Same-image actual
 channel93/all1 and cursor51/37 still agree; quantized setter110/all2 retains52
 differences. Playback reads cursor+10, runtime gate is Main+564, and snapshot
-ownership/global reloads remain distinct. Next bounded source owner is actual
-recorder43B7E0/368, using record append and block allocation; larger allocator
+ownership/global reloads remain distinct. Actual recorder43B7E0/368 now has source
+above, using record append and block allocation; larger allocator
 callers43AE80/1487 and43BC10/1856 remain unsourced. Host suspension41D560/1108
 and emitter refresh4385B0/1968 are still independent source dependencies.
 All14 recording/playback/global-reload/exception and append real-CRT cases pass;

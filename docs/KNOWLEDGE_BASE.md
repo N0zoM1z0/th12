@@ -1,5 +1,19 @@
 # TH12 knowledge base
 
+Replay recorder43B7E0/368 now has complete ordinary source and its actual
+registered callback43C510/7/all1 is complete cold exact, with separate gap
+boundary/origin review. Preserve low16 input, flag200 synthesis, pre-update
+counter0/3 tests, unsigned114 counter, repeat update before negative-frame exit,
+double FPS+0.5/256 comparison, direct sample cursor and900-record rollover.
+The final six-TU recorder369/native368/all24/full225 remains rejected; first
+count constant reuse and append scheduling differ. Nested-count/local-chunk
+control369/all24/full224 is excluded and original cold provenance verifies after
+restoration. Actual repeat137/all0 and append83/all0 agree; actual allocation
+150/all2 retains9 differences. All20 real-CRT input/repeat/sample/rollover/exception
+cases pass. See [recording contracts and selected commands](REPLAY_INPUT_RECORDING.md).
+Next bounded source owner is actual playback43B950/395. Recording startup
+43AE80/1487 publishes the exact callback and remains unsourced.
+
 Replay preparation43C590/415, input allocation43CBB0/150 and two input append
 owners now have complete ordinary source. Final selected four-TU cold record
 append43C9B0/83/all0 and independently reviewed sample gap43CA10/37/all0 are
@@ -11,8 +25,8 @@ not55C. Preserve captured owner/header before clearing, fresh global stage reads
 across allocation, low16 snapshot fields and reference wordC598. All source
 protocols and commands are in [replay preparation](REPLAY_SESSION_PREPARATION.md).
 Actual same-image clear93/all1 and cursor51/37 agree; quantized setter110/all2
-retains52 differences. Next actual recorder43B7E0/368 calls the sourced record
-append/allocation; other larger allocation callers43AE80/1487 and43BC10/1856
+retains52 differences. Actual recorder43B7E0/368 now has source above; other
+larger allocation callers43AE80/1487 and43BC10/1856
 remain unsourced. Outlined initializer43CB70/63 is an unaccepted entry hypothesis.
 
 Runtime score420E70/276 now has complete ordinary source: signed displayed-score
