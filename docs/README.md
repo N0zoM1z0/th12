@@ -58,6 +58,8 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Replay slot save serialization and USER metadata](REPLAY_MENU_SLOT_SAVE.md)
 - [Actual replay menu/file/codec integration and storage fixture](REPLAY_MENU_FILES.md)
 - [Replay menu score insertion and name initialization](REPLAY_MENU_SCORE.md)
+- [Exact replay menu animation exit helper](REPLAY_MENU_EXIT.md)
+- [Native review of replay menu modes12..19](REPLAY_PAUSE_MIDDLE.md)
 - [Gameplay task and ASCII construction/destruction](GAMEPLAY_SCENE_LIFETIME.md)
 - [Runtime session exit, retention, transition overlay and sound stop](RUNTIME_SESSION_LIFETIME.md)
 - [Session child owners, replay slots and retention](SESSION_CHILD_LIFETIMES.md)

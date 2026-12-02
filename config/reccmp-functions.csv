@@ -885,3 +885,4 @@ LoadReplayMenuSlot,0x0043B6F0,function
 ReadReplayMenuSlot,0x0043C350,function
 SaveReplayMenuSlot,0x0043BC10,function
 InitializeReplayMenuScore,0x00433A30,function
+CloseReplayMenuAnimations,0x004339C0,function

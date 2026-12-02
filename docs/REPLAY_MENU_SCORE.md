@@ -82,6 +82,7 @@ scripts/repo-python scripts/test-replay-menu-score.py
 The reviewed later state handler433BB0/3284 calls this initializer from mode13
 after score publication and before its first-timer reset. Word1F8 then chooses
 mode18/name entry on success or mode14/menu creation on failure. Its other
-required helper4339C0/101 sets mode19, resets the first timer inline, signals
-background event1 then fresh menu event1, and restores the saved time scale
-after both callbacks. Neither unsourced handler/helper receives source credit.
+required [exit helper4339C0/101](REPLAY_MENU_EXIT.md) is now complete cold exact.
+It sets mode19, resets the first timer inline, signals background event1 then
+fresh menu event1, and restores the saved time scale after both callbacks.
+The unsourced state handler receives no source credit.

@@ -8,6 +8,14 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Animation exit helper4339C0 is complete cold exact101/all4 in its primary-source
+PE/MAP/PDB context with actual event/lookup providers. Natural stdcall source
+recovers native ESI receiver, inline SceneVmTimer SetFrame(-1), BX event1 and
+RET0. All6 four-TU actual event/lookup CRT cases pass. Publish mode19/reset timer
+before either callback, read the second ID and final saved scale freshly, and
+retain callback mutations or exception prefixes without rollback.
+[Detailed contract and selected commands](REPLAY_MENU_EXIT.md).
+
 Score/name initializer433A30 now has complete source with actual insertion and
 selection providers. Cold380/native380/all17 retains2 bytes at74/77 (LEA/push
 ECX versus EAX), nonexact. Twelve actual insertion/CRT cases compare the complete

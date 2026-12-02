@@ -25373,3 +25373,22 @@ linkages = [
   { offset = 261, type = "DIR32", symbol = "?g_ReplayMenuDefaultName@@3QBDB", target = 0x4a0ee4, addend = 0 },
   { offset = 318, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x464970, addend = 0 },
 ]
+
+[units.close-replay-menu-animations]
+artifact_kind = "linked-pe"
+source = "src/ReplayMenuExit.cpp"
+inputs = ["src/ReplayMenuExit.hpp", "src/ReplayPauseStates.hpp"]
+support_sources = ["src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/replay-menu-exit-context.cpp"]
+output_dir = "build/match-linked/ReplayMenuExit"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReplayMenuExitProbe@8"
+functions = ["CloseReplayMenuAnimations"]
+symbol = "?CloseReplayMenuAnimations@@YGXPAUSessionReplayOwnerView@@@Z"
+target_address = 0x004339C0
+size = 101
+linkages = [
+  { offset = 37, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
+  { offset = 71, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970 },
+  { offset = 83, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970 },
+  { offset = 95, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4b2ed0 },
+]
