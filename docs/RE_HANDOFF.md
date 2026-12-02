@@ -31,6 +31,12 @@ Deleting build caches does not invalidate a historical accepted-source ledger en
 
 ## Latest verified work
 
+[Slot load factory43B6F0/198/all10](REPLAY_MENU_SLOT_LOAD.md) is complete cold
+exact, including EH49760B and actual replay/input lifetime bindings. All8
+four-TU CRT allocation/ownership/reader-result/exception cases pass. The reader
+43C350/441 and save writer43BC10/1856 remain unsourced; no existing cohort was
+replayed for this separate source/recipe.
+
 [Replay state-handler dependencies](REPLAY_MENU_DEPENDENCIES.md) now supply
 RestorePausedSession432960/59/all7 complete cold exact and script lookup462060/
 73/native75/all2/full8 nonexact. All18 four-TU real-CRT restore/lookup cases pass.
@@ -70,13 +76,14 @@ Close the first handler's actual file services, then advance the later bands:
 | Owner | Role / current state |
 | --- | --- |
 |4329A0/3428 | Modes1..10,11 default; sourced3384/native3428, open codegen |
-|43B6F0/198 | Actual slot load factory; unsourced dependency of the first handler |
+|43B6F0/198 | Actual slot load factory; complete cold exact, all10 fields |
+|43C350/441 | Actual slot file reader; unsourced dependency of the exact factory |
 |43BC10/1856 | Actual filename/name/flag save service; unsourced dependency |
 |433BB0/3284 | Modes12..19; unsourced |
 |434900/3240 | Modes20..26; unsourced |
 
 Inspect the complete selected owner before coding and reuse existing providers.
-The slot load/save boundaries are concrete next closures in this menu path;
+The slot reader/save boundaries are concrete next closures in this menu path;
 their observed ABIs are retained without production return stubs. Providing the
 actual handler leaves script lookup73/75 and PushMenuSelection63/61 open.
 Startup43AE80/1487, host41D560/1108 and emitter4385B0/1968 are separate open
@@ -107,7 +114,15 @@ scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 ```
 
-For the new dependency sources, select their two units only:
+For the new slot factory source, select its own context only:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit load-replay-menu-slot
+scripts/repo-python scripts/compare-linked-function.py --unit load-replay-menu-slot
+scripts/repo-python scripts/test-replay-menu-slot-load.py
+```
+
+For the earlier pause/lookup dependency sources, select their two units only:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit restore-paused-session \
@@ -160,8 +175,9 @@ cold zero-difference comparison plus boundary/origin review.
 
 All complete successful/failed build/test families, receipts and temporary private
 reports are disposable after terminal verification. Missing caches are intentional.
-The resumed run's six selected dependency/state/slot/test families and private
-reports were removed after final verification; no compiler/analyzer/test job remains
+The earlier six dependency/state/slot/test families and the new slot-load comparison/
+test families, with their private reports, were removed after final verification.
+No compiler/analyzer/test job remains
 running for this checkpoint. Cold-build only the selected unit before comparison.
 Preserve private inputs/game/manuals, both Wine prefixes, immutable tool selections,
 `ghidra-project/`, operational `.analysis/factory-runtime/` configuration and

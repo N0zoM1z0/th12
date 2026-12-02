@@ -880,3 +880,4 @@ RestorePausedSession
 FindSecondaryAnimationByScript
 UpdateReplayMenuModes1To11
 DeleteReplayMenuSlot
+LoadReplayMenuSlot

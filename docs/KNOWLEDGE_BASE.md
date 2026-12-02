@@ -8,6 +8,15 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+Replay slot load factory43B6F0/198/all10 is complete cold exact in its five-TU
+context, including EH49760B and actual cursor/replay lifetime providers. Preserve
+full2E0h zeroing after eight cursor constructors, mode2 before reader, same-pointer
+success, every-nonzero-result deletion, no singleton publication, and no deletion
+guard around a throwing reader. All8 four-TU real-CRT allocation/ownership/result/
+exception examples pass. [Contracts and commands](REPLAY_MENU_SLOT_LOAD.md).
+Actual reader43C350/441 and save43BC10/1856 remain unsourced; menu and lifetime
+historical cohorts were not replayed for this independent source/recipe.
+
 First replay state handler4329A0 now has complete source for modes1..10,11/default
 no-op. Final22-TU candidate3384/native3428/all171 native/all164 candidate fields/
 full2966 remains strict size rejection. All68 eight-TU real-CRT mode/input/
@@ -17,7 +26,7 @@ across time64, fresh selected slot after save, captured index before load and
 fresh last-name workspace after timer reset. Actual slot deletion43B7C0/18/all2
 is independently complete cold exact. See [contracts and commands](REPLAY_PAUSE_STATES.md).
 Actual handler context leaves script lookup73/75 and selection push63/61 open;
-the slot load198/save1856 boundaries and two later state bands remain unsourced.
+the slot reader441/save1856 boundaries and two later state bands remain unsourced.
 
 Pause restoration432960/59/all7 is complete cold exact, with actual normal-COFF
 sound resume and queue/music providers. Clear current session flag10, resume

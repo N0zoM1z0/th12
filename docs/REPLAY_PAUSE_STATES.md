@@ -90,13 +90,14 @@ before loading, so a save callback can redirect which slot receives the result;
 a load callback cannot redirect that captured store. The old slot word is not
 cleared before save. After mode9/timer reset, the current workspace singleton
 receives the captured receiver's name. A writer return-1 still reaches load and
-publication. The actual load198/save1856 bodies remain unsourced boundaries.
+publication. The [load198 factory now has exact source](REPLAY_MENU_SLOT_LOAD.md);
+its reader441 and the save1856 body remain unsourced boundaries.
 
 The reviewed load factory43B6F0 constructs a2E0h replay owner with eight cursor
 members, sets word10 to2, then calls file reader43C350/441 with stack owner and
 filename/RET8. A nonzero reader result destroys/deallocates the owner and returns
-null; zero returns the owner. Both factory exits use RET4. This is the next
-concrete provider closure; its constructor/lifetime sources already exist.
+null; zero returns the owner. Both factory exits use RET4. Its new separate
+five-TU producer is complete cold exact; reader43C350 is the next source closure.
 
 ## Complete native comparison
 
