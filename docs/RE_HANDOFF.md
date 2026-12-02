@@ -143,8 +143,12 @@ release remains28/all3/full0. Session remains1140/1135/all116/full1078 with5
 extra. Scoped changes select constructor, references destructor/release and
 destroy-runtime-session; no historical header cohort is replayed. See
 [full owner and commands](SESSION_REFERENCES_CONSTRUCTION.md). Initializer435AE0
-and factory436410 remain unsourced. The next drawing-context check can now use
-this actual source publisher instead of a guessed global write.
+and factory436410 remain unsourced. Drawing now includes this actual source
+publisher and Stage address escapes, without a guessed global write: cold854/
+native872/all21-vs22/full777 with18 missing remains nonexact. Same-image support
+constructor266/all10, full EH/member/helper closure and callback7/all1 are all
+zero-difference. Keep that genuine graph; do not repeat adding the constructor
+alone as a proposed load/frame solution. See [drawing context](ACTOR_POPUP_DRAWING.md).
 The focused construction, existing host/references and session real-CRT drivers
 all pass. Raw generated families remain disposable; rebuild only the next
 selected unit when its cache has been removed.

@@ -6235,3 +6235,20 @@ session remains1140/1135/all116/full1078. The unchanged dispatcher/outer/header
 cohorts are not replayed. Constructor source now supplies a real publisher for
 the popup drawing-context question; startup435AE0 and factory436410 remain open.
 See [constructor contracts and verification](SESSION_REFERENCES_CONSTRUCTION.md).
+
+
+## Actual reference publisher in the drawing graph, 2026-12-02
+
+The drawing context now links complete exact reference construction, real VM
+source and Stage member-array address escapes, exposing independent actual
+construction and registered drawing operations. Global4B4514 is published by
+the maintained constructor body, not a guessed write inserted into a frame.
+Cold drawing is still854/native872/all21-vs22/full777 with18 missing and strict
+size rejection. Its same-image support constructor266/all10 and full EH,
+FuncInfo, map, member thunks, VM/pair/vector-helper closure all agree, as does
+registered normal callback7/all1. These checks do not duplicate canonical credit
+or prove original TU partition. No drawing algorithm/ABI or inert pressure
+parameter was changed. Keep the real graph, but do not repeat the constructor-
+writer addition alone as a load/frame solution. Startup435AE0/1557, factory
+436410/151 and actual renderer/caller context remain open.
+See [drawing context](ACTOR_POPUP_DRAWING.md#complete-source-publisher-context).

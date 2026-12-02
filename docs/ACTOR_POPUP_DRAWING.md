@@ -181,3 +181,27 @@ normal-COFF unit. This does not establish the original TU partition. The
 maintained normal-callback recipe and its intact producer family were restored
 and rechecked without rebuilding or refreshing receipts. Do not repeat that
 partition switch alone; recover initializer/member/renderer ownership instead.
+
+## Complete source publisher context
+
+The current drawing recipe adds the actual exact reference constructor source,
+real VM source and Stage arrays, with a root that exposes independent reference
+construction, Stage construction and the existing registered drawing graph.
+The constructor itself performs the real4B4514 publication after its whole clear;
+the diagnostic root does not insert a guessed per-frame global write. No drawing
+algorithm, callback ABI or dummy register-pressure argument was changed.
+
+Cold drawing remains854/native872, all21 candidate fields against22 native,
+full777 differing/missing positions including18 missing. Strict complete-size
+comparison rejects it. In this same image, actual constructor266/all10/full0
+and its full handler/FuncInfo/unwind/member/VM/vector-helper closure agree.
+The normal-COFF registered callback remains7/all1/full0, with its actual draw
+binding. Canonical constructor/callback acceptance still belongs to their
+independent primary units; these support checks add no duplicate credit.
+
+The complete source publisher does not by itself recover the native drawing
+frame/reference-load placement. Keep the genuine owner graph, but do not repeat
+writer-only or callback-partition changes as a proposed solution. Actual
+reference startup435AE0/1557, factory436410/151 and the remaining renderer/caller
+context are still open. This result does not establish original TU partition
+or original-game runtime equivalence.
