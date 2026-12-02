@@ -150,6 +150,24 @@ recovering the full constructor. The two vector constructors402710/4395C0
 both return their ECX receiver in EAX, but their distinct original types remain
 unknown. No constructor source or exact credit is claimed by this inspection.
 
+Existing shot/damage owners refine those observations. SecondaryShotView already
+describes the full78h record atA58, with trackedActor54; its256-slot prefix ends
+at8258. A contiguous eight-group physical candidate then ends at8978, leaving
+the known tracked/locked words8980/8984 outside it. Relative to8258 plusE4h
+group stride, the vector arrays are24/6C, quantized pair64, angleB0, animation
+IDBC, timerC0 (flagsD0) and refreshDC. These offsets agree with the existing
+one-based emitter projection and actual4385B0 ID/refresh accesses; original
+nominal grouping remains unproved.
+
+The damage-area pool starts8988, and its74h records carry timer4C/flags5C.
+Thus89E4 is the first area timer flag, not a record start. Its128 live slots end
+atC388; the constructor visits one additional area-sized position with flag
+C3E4, ending atC3FC before the known grace timerC400. This permits128 pool slots
+plus a separate constructed record, or129 physical records; it does not prove
+which nominal declaration was original. The later flagsC410/C430 do not overlap
+the129 area-sized positions. Reuse these actual member views rather than
+inventing overlapping timer arrays from flag addresses alone.
+
 
 A bounded callback-partition control linked this same facade under/GL instead
 of as normal COFF, with the same source/profile/root and separate producer

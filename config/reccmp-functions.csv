@@ -829,3 +829,4 @@ UpdateActorInstructionPopups,0x0043DE10,function
 ActorPopupUpdateCallback,0x0043E230,function
 InitializeActorInstructionPopups,0x0043DB40,function
 CreateActorInstructionPopups,0x0043DD50,function
+ApplySecondaryItemPowerPickup,0x00426FF0,function

@@ -828,3 +828,4 @@ UpdateActorInstructionPopups
 ActorPopupUpdateCallback
 InitializeActorInstructionPopups
 CreateActorInstructionPopups
+ApplySecondaryItemPowerPickup

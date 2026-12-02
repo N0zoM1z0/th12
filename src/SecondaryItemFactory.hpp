@@ -14,6 +14,7 @@ struct SecondaryItemView
     SceneVmTimer firstTime, secondTime;
     int state, type, unknown9b8, unknown9bc, variant, unknown9c4;
     unsigned char unknown9c8[0x10];
+    void ApplyPowerPickup();
 };
 struct SecondaryItemPoolView
 {

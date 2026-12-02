@@ -6171,3 +6171,35 @@ item pickup426FF0/189 and two edges inside425C20/5072, beyond406930 itself.
 These actual callers are the next context evidence; adding diagnostic parameter
 permutations or forced register saves would not recover their source.
 See [isolated context](SESSION_LOWER_CLEANUP.md#isolated-real-settingsevent-caller-graph).
+
+
+## Actual item power pickup and shared incoming liveness, 2026-12-02
+
+The complete426FF0/189 owner is now ordinary SecondaryItemView member source.
+It uses the already reviewed item position96C and a projection of existing
+settings/score cells, with no new storage. Native32-bit score wrap/+1/cap,
+amount1 settings return use, current reference refresh4385B0, two popup modes,
+sound13 and post-callback adjustment reload/+12/limits are preserved. All57
+native instructions/189 bytes are reachable; four incoming edges belong to
+425C20/5072. The sole raw absolute-interior hit overlaps aligned float60 at
+4A4040, and is not a pointer. Origin remains indeterminate.
+
+The cold maintained member is185/native189/all16/full149 with4 missing;
+strict size rejection and nonexact status remain. A bounded ordinary free-
+function form has the same frontier. This is not a reason to add a dummy local,
+ABI attribute or register spill. Both native pickup189 and settings90 preserve
+ECX, while current source185/86 do not, and both services share the unsourced
+425C20 caller. Its actual incoming liveness is the next substantive context
+hypothesis. The new item source also supplies that genuine settings return-
+using edge to the isolated406930 comparison. Other exact lower/item factories
+and historical cohorts were not rebuilt merely for a member declaration.
+See [pickup contracts](SECONDARY_ITEM_POWER_PICKUP.md).
+
+Reference constructor4359A0's flagged strides now have actual record context:
+256 shots atA58 end8258; a contiguous eight-group candidate ends8978 before
+tracked/locked8980/8984; areas start8988 with timer4C/flags5C. The128 live area
+slots endC388, while construction visits an additional area-sized position
+with flagC3E4, endingC3FC before grace timerC400. Whether that is an array129 or
+pool128 plus separate member remains unknown. These observations refine the
+full owning declaration without overlapping timer arrays or source/exact credit.
+See [member observations](ACTOR_POPUP_DRAWING.md).

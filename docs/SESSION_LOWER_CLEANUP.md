@@ -209,3 +209,11 @@ middle two lie inside the unsourced5072-byte425C20 owner. Recover these real
 callers rather than adding unused diagnostic arguments to obtain the extra
 register save. The existing1968-byte reference emitter refresh4385B0 is another
 unsourced service used by those item callers.
+
+The189-byte [item power pickup](SECONDARY_ITEM_POWER_PICKUP.md) now has complete
+ordinary member source and supplies the actual amount1 settings return use.
+Real popup/positioned-sound providers and independent sound inputs join this
+same isolated graph. Its paired cold cleanup remains482/all45/full27; pickup
+itself is185/native189/all16/full149 with4 missing. Both strict comparisons
+reject. The item/settings source examples pass through the real VC9 CRT with
+explicit external-service fixtures; no historical exact cohort was replayed.

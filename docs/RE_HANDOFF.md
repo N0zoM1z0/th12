@@ -116,9 +116,16 @@ Keeping the actual registration/runtime callers under/EHs, alongside the
 lower TU's true free contract and Stage array address escapes, restores that
 frame and closes the creator117/all7. The creator itself remains/EHsc; this
 does not prove the original TU partition. The next substantive owners are
-the actual189-byte item pickup426FF0, its5072-byte425C20 caller, and the
-4359A0/C59Ch reference constructor. The first two supply the other native
-settings calls at42703F/4269EA/426AC2; no fake ECX-save declaration is needed.
+the5072-byte425C20 caller and4359A0/C59Ch reference constructor. Item power
+pickup426FF0/189 now has complete ordinary member source: cold185/native189/
+all16/full149 with4 missing; strict size rejection. Its real settings return use,
+score/power alias identity, wrap/caps, popup/emitter/sound ordering and late
+reloads are retained. Its real-CRT item/settings driver passes, with explicit
+external boundaries; paired406930 remains482/all45/full27. Free/member forms
+share this frontier; do not repeat that
+switch alone. Native pickup/settings both preserve ECX and share425C20's actual
+calls; source that caller before inventing a spill. See
+[item pickup contracts](SECONDARY_ITEM_POWER_PICKUP.md).
 For the latter, AAC is a shifted actor-pointer lookup projection; actual
 78h timer-bearing records start atA58. Preserve that distinction when recovering
 members; see [reference construction observations](ACTOR_POPUP_DRAWING.md).

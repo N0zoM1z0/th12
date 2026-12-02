@@ -395,7 +395,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00425B10,unknown,SessionRetainedPoolLifetime,indeterminate,unknown,th12-session-retained-pool-origin-2026-11-26
 0x00425C00,unknown,SessionRetainedPoolLifetime,indeterminate,unknown,th12-session-retained-pool-origin-2026-11-26
 0x00425C20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00426FF0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00426FF0,unknown,SecondaryItemPowerPickup,indeterminate,unknown,th12-secondary-item-power-origin-2026-12-02
 0x004270B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004271C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00427230,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
