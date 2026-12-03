@@ -1,9 +1,11 @@
-# TH12 reconstruction handoff — 2026-12-02
+# TH12 reconstruction handoff — 2026-12-03
 
-Reconstruction resumed after the transfer cleanup. The current run explicitly
-requests commits and pushes with `gpt-6.1-sol:` and no trailer. Read
+The operator requested documentation correction and disposable-artifact cleanup
+before transfer to another agent. No reconstruction batch remains running.
+Maintained source and exact acceptance are unchanged by this transfer. The
+completed run explicitly requested commits and pushes with `gpt-6.1-sol:` and
+no trailer; future publication follows the operator's instructions. Read
 [AGENTS.md](../AGENTS.md), this file, then the selected topic/source/ledger rows.
-No batch remains running at a completed checkpoint.
 
 ## Authority and current state
 
@@ -30,6 +32,17 @@ in [the knowledge base](KNOWLEDGE_BASE.md), [topic index](README.md) and
 [earlier subsystem checkpoints](RE_CHECKPOINTS.md).
 
 ## Latest source checkpoint
+
+[StartRuntimeSession421CD0](RUNTIME_SESSION_START_REVIEW.md) has complete source
+in `src/RuntimeSessionStart.cpp`, not an unsourced body. A fresh selected36-TU
+cold producer confirms1453/native1452 bytes. The canonical comparator rejects
+the extent. A full read-only diagnostic binds all140 fields by source role and
+finds1305 differing/extra byte positions, including one extra byte; there is no
+new exact credit. The old "layout and one constant only" assessment was too
+narrow: registers, score-row addressing, resource-flag load width, scheduling
+and alignment also differ. The topic now lists these differences explicitly.
+Its48 source-protocol cases passed previously and were not rerun for this
+documentation-only transfer.
 
 [Secondary session release422770](RUNTIME_SESSION_RELEASE.md) is a new complete
 cold exact 38-byte normal-COFF owner with all4 relocations and every byte
@@ -75,8 +88,9 @@ preinitialized scale pointers. The initializer completes with0, yet ordinary
 source/context naturally retains the factory's entire nonzero cleanup branch.
 All26 seven-TU CRT protocols pass, including initialized/uninitialized timer
 scales, allocation prefixes and actual animation cleanup.
-Do not introduce synthetic failures or ABI inputs. Callback44A860/44A870/44A880
-remain omitted inventory owners requiring independent review/source/credit.
+Do not introduce synthetic failures or ABI inputs. Callback44A860 remains an
+inventory gap;44A870/44A880 already have reviewed ledger entries but no source.
+None receives body credit from the initializer's address bindings.
 
 The preceding [44F4 list-owner family](SESSION_OWNER_44F4_CREATION.md) is also
 complete cold exact: initializer427FD0/250/all11 and factory4281C0/106/all7 in
@@ -93,23 +107,34 @@ unchanged replay. ReuseReplaySessionStage43C730/396 retains complete source and
 retains326 differing/missing bytes. Preserve queue reset scope and extendIndex
 restoration before Push calls.
 
-## Next source package
+## Next reconstruction package
 
 Resume the reviewed outer-startup dependency chain, one complete family at a
 time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
-The outer owner421CD0 itself remains unsourced.
+The outer owner421CD0 already has complete maintained source.
 
-1. Close the last bytes of the complete outer421CD0/1452 owner with its
+1. Converge the complete outer421CD0/1452 owner with its
    now-sourced refresh and factory dependencies. The selected36-TU
-   actual-provider producer now holds a 1453-byte candidate with all140 linked
-   fields source-bound; only block layout and one constant schedule differ.
+   actual-provider producer holds a1453-byte candidate with all140 diagnostic
+   fields source-bound and1305 differing/extra positions, not a one-byte mismatch.
    A register-only `double` division temporary reproduces native's aligned
    eight-byte frame and all four callee-saved registers; two direct
    `CharacterRecord()` evaluations restore the memory compare/increment counter.
-   Do not respell the failure/reuse ordering again without new evidence.
-2. Independently review and reconstruct the omitted44F4/4534 callback/helper
-   owners above as part of the remaining runtime obligations. Their addresses
-   are bound in the exact initializers; their bodies receive no credit yet.
+   An untested lead is the native common `test eax,eax` at422136 after either
+   the last creation factory44A230 or reuse's scene factory402F40. Consider an
+   ordinary shared result variable; no trial was applied before transfer.
+   Earlier source-order, `goto success` and `if/else` trials did not close layout.
+2. Independently source the44F4/4534 callback/helper owners when this package
+   advances. Distinguish actual inventory gaps from already-reviewed entries:
+
+   | Owner | Current boundary/source state |
+   | --- | --- |
+   |44F4 update4283D0/92, draw428430/25, helper4283A0/45 | Inventory gaps; review independently before adding source/credit |
+   |44F4 update body428270/296 | Already tracked/reviewed, origin indeterminate, no source |
+   |4534 update44A860/7 | Inventory gap; review independently |
+   |4534 draw44A870/10, auxiliary44A880/10 | Already tracked/reviewed, origin indeterminate, no source |
+
+   Their bound addresses in exact initializers do not accept their bodies.
 
 Worker entry422280/5 and its430500/134 launcher are now reviewed and exact.
 Already exact worker/factory/draw/loading owners need no unchanged replay.
@@ -124,7 +149,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 
 | Owner / topic | Selected complete comparison |
 | --- | --- |
-| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1453/native1452,140 fields,layout+schedule only; aligned-frame double restored |
+| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1453/native1452,140 diagnostic fields,1305 differing/extra positions; strict extent rejection |
 | RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |
@@ -163,18 +188,14 @@ For a changed owner, inspect its recipe and topic, cold-build its selected unit,
 then compare the complete affected extent. Current selected recovery commands:
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit runtime-session-worker-entry
-scripts/repo-python scripts/compare-coff-function.py --unit runtime-session-worker-entry --json
-scripts/repo-python scripts/build-match-unit.py --unit launch-runtime-session-worker
-scripts/repo-python scripts/compare-linked-function.py --unit launch-runtime-session-worker
-scripts/repo-python scripts/test-runtime-session-worker.py
-# The refresh remains a strict size rejection, not exact credit.
-scripts/repo-python scripts/build-match-unit.py --unit refresh-secondary-reference-emitters
-scripts/repo-python scripts/compare-linked-function.py --unit refresh-secondary-reference-emitters
-scripts/repo-python scripts/test-reference-emitter-refresh.py
+scripts/repo-python scripts/build-match-unit.py --unit start-runtime-session
+# Expected strict PDB-extent rejection at this checkpoint, not exact credit.
+scripts/repo-python scripts/compare-linked-function.py --unit start-runtime-session
+scripts/repo-python scripts/test-runtime-session-start.py
 ```
 
-These are recovery commands, not a request to rebuild an unchanged checkpoint.
+These are selected recovery commands, not a request to rebuild unchanged owners.
+Worker/refresh/factory recovery commands remain in their topic documents.
 Never replay the historical cohort merely because a header is shared, edit inputs
 while a producer runs, or refresh receipts without a producer run. Use toolchain
 --execute after setup/Wine/compiler changes. Ordinary notes need diff review and

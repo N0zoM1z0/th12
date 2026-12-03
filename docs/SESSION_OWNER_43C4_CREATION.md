@@ -41,7 +41,9 @@ VC9 context. TH10 ScriptViewer::InitializeManagers also identifies40ED80
 as the related script-viewer manager startup: the same factory sequence reads
 the selected script name, loads the secondary master, copies its program count
 into the menu selection, moves1/-1 and sets state1. TH12 bytes independently
-confirm these operations; the caller itself still needs maintained source.
+confirm these operations; the caller now has maintained source in
+`src/ScriptViewerStartup.cpp`, with its own frontier documented in
+[script-viewer startup](SCRIPT_VIEWER_STARTUP.md).
 TH10's48h owner and VC7.1 profiles are not TH12 evidence.
 
 ## Complete comparison scope

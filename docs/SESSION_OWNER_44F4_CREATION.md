@@ -90,7 +90,8 @@ scripts/repo-python scripts/compare-linked-function.py --unit create-session-own
 scripts/repo-python scripts/test-session-owner-44f4.py
 ```
 
-Next close the 4534 initializer/factory and reference initializer 4385B0, then
-source the complete outer startup and real worker-entry context. The callback
-inventory gaps above remain separate obligations. Deleted generated families
+The4534 initializer/factory and worker entry are now exact; recurring refresh
+4385B0 and outer startup421CD0 have complete nonexact source. See
+[the current handoff](RE_HANDOFF.md) for their selected contexts. The callback
+inventory gaps above remain separate source obligations. Deleted generated families
 are intentional; rebuild only the selected affected unit when needed.

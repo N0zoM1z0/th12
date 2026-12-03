@@ -2,9 +2,10 @@
 
 Reconstruct complete dependency groups in a stable order so each batch supplies
 the code, interfaces and ownership evidence needed by the next. The operator
-stopped work for the 2026-12-02 transfer; no batch is currently running. The latest
-completed work is43D4 resource-owner creation and callbacks, following replay
-startup and outer-session dependencies across R07/R08; see
+requested a transfer cleanup on 2026-12-03; no reconstruction batch remains
+running at this checkpoint. Latest work includes exact44F4/4534 creation,
+worker entry/launch and secondary-session release, plus complete nonexact
+outer-session startup and reference-refresh source across R07/R08; see
 [the handoff](RE_HANDOFF.md) before selecting a new package. R04 C actor
 construction/state/lifetime remains an open roadmap package, not the current
 execution queue. The earlier R04 A/B scoped dependency gates passed after R03 C2;

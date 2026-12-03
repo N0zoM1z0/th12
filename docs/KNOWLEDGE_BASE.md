@@ -19,7 +19,9 @@ boundary. Preserve Stop before entry/active/stop publication, handle publication
 after beginthreadex, thread ID retention on failure, fresh flags and no rollback
 or lock guard. The entry has no observed input and plain tail transfer; do not
 invent a thread parameter. [Complete source and review](RUNTIME_SESSION_WORKER.md).
-Outer421CD0 remains unsourced and the product remains nonrunnable.
+Outer421CD0 now has complete nonexact source in `src/RuntimeSessionStart.cpp`;
+see [its current checkpoint](RUNTIME_SESSION_START_REVIEW.md). The product
+remains nonrunnable.
 
 4385B0/1968 now has complete ordinary RefreshSecondaryReferenceEmitters source;
 it is the recurring refresh service, not435AE0 reference allocation initialization.
@@ -34,7 +36,8 @@ and private layer/position inputs differ. Actual normal-COFF suspension caller
 preserves stack/RET4; normal AngleMath retains fresh cache reads. Initial external
 release1556 and inline1772/all59/full1881 are retained controls, not selected
 acceptance. [Full contract and codegen frontier](REFERENCE_EMITTER_REFRESH.md).
-Next source the complete outer421CD0 and its real worker-entry context.
+Outer421CD0 and its worker-entry context are now sourced separately; the entry
+is exact while the outer owner remains a codegen frontier.
 
 4534 initializer 449FA0/314/all10 and factory 44A230/90/all6 now replay complete
 cold exact in one eight-TU actual registration/removal/animation context. The
@@ -46,10 +49,12 @@ initialization completes with 0, but ordinary source/context naturally retains
 the factory's complete nonzero cleanup branch; no artificial failure or ABI
 input was needed. All26 seven-TU CRT cases pass with actual animation cleanup,
 both timer-scale states, all allocation prefixes and chain locking paths.
-Callback addresses 44A860/44A870/44A880 remain external owners
-and omitted inventory obligations without source/exact credit.
+Callback44A860 remains an omitted inventory owner. Callbacks44A870/44A880 are
+already tracked with reviewed boundaries and indeterminate origins. All three
+remain external source declarations without body source/exact credit.
 [Source, contracts and selected commands](SESSION_OWNER_4534_CREATION.md).
-Next close reference initializer 4385B0 before outer startup 421CD0.
+The recurring refresh4385B0 (distinct from allocation initializer435AE0) and
+outer startup421CD0 now both have complete nonexact source.
 
 44F4 initializer 427FD0/250/all11 and factory 4281C0/106/all7 now replay
 complete cold exact in one 36-TU actual-provider context. The 490h allocation
@@ -64,8 +69,8 @@ initialization and cleanup bindings survive the complete comparison. All 32
 eight-TU CRT protocols pass, including chain and logger critical sections. The external
 callbacks 4283D0/92 and 428430/25 plus helper 4283A0/45 remain inventory gaps with
 no source/exact credit. [Source, contracts and selected commands](SESSION_OWNER_44F4_CREATION.md).
-The subsequent4534 checkpoint is above; reference initialization still precedes
-the outer owner.
+The subsequent4534 and refresh/outer source checkpoints are above; the44F4
+callback/helper inventory gaps remain open.
 
 43D4 initialization40F940/238/all11, creation40FB00/95/all5 and both registered
 callbacks40FBC0/6/all0 and40FBD0/6/all0 now replay complete cold exact. The two
@@ -84,11 +89,12 @@ post-registration chain publication. Failure invokes actual cleanup, which
 clears the singleton unconditionally even after replacement. The24h allocation's
 tail includes the retained-effect list-head prefix18/1C/20, not frame padding.
 [Complete source, controls and selected commands](SESSION_OWNER_43D4_CREATION.md).
-The subsequent44F4 checkpoint is above; outer421CD0 and reference
-initializer4385B0/1968 remain separate source closures.
+The subsequent44F4 checkpoint is above; outer421CD0 and recurring refresh
+4385B0/1968 now have separate complete nonexact source checkpoints.
 
-Outer startup421CD0/1452 has a complete native branch/dependency review but no
-maintained body yet. Its omitted draw callback422BE0/43/all1, loading finish
+Outer startup421CD0/1452 has complete source and a native branch/dependency
+review, with a retained codegen frontier. Its formerly omitted draw
+callback422BE0/43/all1, loading finish
 4306C0/93/all11 and cancellation430840/92/all11 now replay complete cold exact
 with actual event/lookup providers. The draw callback's independent boundary/
 indeterminate origin are added. All30 two-TU CRT cases pass. Both loading paths
@@ -104,9 +110,10 @@ changes survive. [Complete dependency contracts](SESSION_START_DEPENDENCIES.md).
 The [outer review](RUNTIME_SESSION_START_REVIEW.md) distinguishes renderer wait
 from sound-command wait4D14D4=queue+1FEC, whole runtime564 from resource2, float
 rounding in settings38, captured notify VM from fresh execute VM, and failure
-without rollback. After the44F4/4534 checkpoints above, reference initializer4385B0/1968
-remains a direct source obligation before the outer owner.
-Wrapper422280/5 is still an unreviewed inventory gap; its tail reaches421CD0 and fields430532/430540 publish it.
+without rollback. Recurring refresh4385B0/1968 is now sourced separately.
+Wrapper422280/5 is independently reviewed and exact; its tail reaches421CD0 and
+fields430532/430540 publish it. These results do not close the outer codegen
+frontier or the native product.
 
 Startup43AE80/1487 and its actual factory43B600/199 now have complete ordinary
 source. The factory replays complete cold exact, all11 fields including EH,
@@ -6804,12 +6811,12 @@ do not silently count the gap as constructor padding or add a fake EAX/ECX ABI.
 
 ## Aligned frames, exact session release and outer startup, 2026-12-02
 
-A native prologue `push ebp; mov ebp,esp; and esp,-8; sub esp,N; … mov esp,ebp;
-pop ebp` marks a function whose frame needs 8-byte alignment. It is not a frame
-pointer: EBP is saved as an ordinary callee-saved register, may be reused as a
-scratch (for example the zero constant at the final `mov esp,ebp` boundary), and
-the epilogue restores the entry ESP through it. Two distinct source causes were
-observed in this target:
+A native prologue `push ebp; mov ebp,esp; and esp,-8; sub esp,N` establishes an
+8-byte-aligned frame. In outer421CD0, a second `push ebp` saves that frame pointer
+on the aligned stack, allowing EBP to hold the zero constant in the body. The
+matching `pop ebp` restores the frame pointer **before** `mov esp,ebp; pop ebp`
+restores entry ESP and the caller's EBP. EBP is not still zero at `mov esp,ebp`.
+Two distinct source causes of frame alignment were observed in this target:
 
 * `__declspec(align(8))` on a four-byte local aligns the *frame* and reserves an
   eight-byte slot for that object (CameraTangent4317D0/31 keeps its float at
@@ -6841,9 +6848,12 @@ Outer startup421CD0 now holds a complete 1453-byte candidate against the native
 1452 bytes in its selected36-TU actual-provider graph. The aligned frame, the
 captured-session local, both wait loops, the fresh-VM reload after notification,
 the measured double rounding sequence and the exact factory order are retained.
-Remaining bytes are block-layout only: the candidate places the shared failure
-block directly after the creation chain, so its creation `je` encodings are short
-while native's are long, and its resource2 test/branch is hoisted and long.
+The earlier "block-layout only" assessment was incomplete. A 2026-12-03 cold
+producer confirms the1453-byte extent, all140 source-bound diagnostic fields
+and1305 differing/extra positions including one extra byte. Register selection,
+score-row addressing, resource-flag read width and instruction scheduling also
+differ. The canonical comparator rejects the extent, so none of this is exact
+credit. See [the corrected complete frontier](RUNTIME_SESSION_START_REVIEW.md).
 
 Using `CharacterRecord()` twice instead of a cached reference is what restores
 native's memory `cmp [index+590h],1869Fh; lea; jge; inc [mem]` counter pattern.

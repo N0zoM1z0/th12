@@ -3,8 +3,9 @@
 The omitted worker entry422280/5 and complete launcher430500/134 now have ordinary
 source and cold zero-difference comparisons. The entry uses normal COFF with its
 one actual relocation; the launcher uses a four-TU primary PE/MAP/PDB producer
-and all18 exhaustive fields. These results do not source outer421CD0 or close
-native product/runtime behavior.
+and all18 exhaustive fields. Outer421CD0 has its own complete nonexact
+[source checkpoint](RUNTIME_SESSION_START_REVIEW.md); these exact worker results
+do not make it exact or close native product/runtime behavior.
 
 | Owner | Native extent | Linked fields / relocations | Comparison |
 | --- | --- | ---: | --- |
@@ -36,8 +37,8 @@ inserted into source.
 
 The original callback declaration, source class, original authorship and TU
 organization remain unknown. Origin stays indeterminate. Do not infer an unused
-thread argument solely from the CRT's nominal function-pointer type, reclassify
-the wrapper as authored, or count the outer body as implemented.
+thread argument solely from the CRT's nominal function-pointer type or reclassify
+the wrapper as authored. Outer source presence is recorded independently.
 
 ## Launcher and actual worker lifetime
 
@@ -64,8 +65,9 @@ The flags word is read again after the CRT call. Only a still-set mask8000 cause
 LeaveCriticalSection and depth decrement. A callback clearing the mask leaves
 the lock held. Exceptions likewise propagate with the completed Stop/publication
 prefix and no fabricated lock guard. The real Stop and actual entry providers
-are included in the four-TU launcher graph; only the unsourced outer target and
-CRT/Win32 external services remain diagnostic bindings. No historical unchanged
+are included in the four-TU launcher graph. The outer target, although now
+sourced separately, remains an external diagnostic binding in this selected
+graph, as do CRT/Win32 services. No historical unchanged
 Stop cohort is replayed for new credit.
 
 ## Verification scope
@@ -95,7 +97,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit launch-runtime-ses
 scripts/repo-python scripts/test-runtime-session-worker.py
 ```
 
-Next source the complete1452-byte outer StartRuntimeSession421CD0 using its
+Next converge the complete1452-byte outer StartRuntimeSession421CD0 using its
 [full branch review](RUNTIME_SESSION_START_REVIEW.md). Its direct recurring
 [emitter refresh](REFERENCE_EMITTER_REFRESH.md) now has source but a retained
 codegen frontier. No unchanged historical compilation cohort needs replay.

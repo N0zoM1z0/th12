@@ -1,7 +1,8 @@
 # Documentation index
 
 Read [agent rules](../AGENTS.md) and [the compact handoff](RE_HANDOFF.md) first.
-Reconstruction resumed after the 2026-12-02 transfer. [Checkpoint history](RE_CHECKPOINTS.md)
+The 2026-12-03 handoff follows the operator's transfer cleanup.
+[Checkpoint history](RE_CHECKPOINTS.md)
 provides context rather than an active task queue.
 [Progress](PROGRESS.md) is generated from the ledgers. Topic documents retain
 batch evidence and failed hypotheses; their historical codegen results must
@@ -64,7 +65,7 @@ runtime validation, and diagnostic anchor executables are never run.
 - [Exact dispatcher with all actual bands and multi-update runtime examples](REPLAY_MENU_ALL_BANDS.md)
 - [Complete native replay startup review and callback obligations](REPLAY_STARTUP_REVIEW.md)
 - [Replay startup, actual factory and ordered publication protocols](REPLAY_STARTUP.md)
-- [Complete outer runtime-session startup branch and dependency review](RUNTIME_SESSION_START_REVIEW.md)
+- [Complete outer runtime-session startup source, branch review and codegen frontier](RUNTIME_SESSION_START_REVIEW.md)
 - [Exact startup draw/loading services and replay stage reuse](SESSION_START_DEPENDENCIES.md)
 - [Exact43D4 resource-owner initialization, factory and callbacks](SESSION_OWNER_43D4_CREATION.md)
 - [Exact44F4 list-owner initialization and factory](SESSION_OWNER_44F4_CREATION.md)

@@ -119,5 +119,7 @@ scripts/repo-python scripts/test-reference-emitter-refresh.py
 ```
 
 This closes the source obligation of the direct refresh dependency of outer
-startup421CD0. Source the complete outer startup and actual worker entry next;
-retain this codegen frontier rather than replaying unchanged contexts.
+startup421CD0. The outer startup now has complete nonexact source and the actual
+worker entry is exact; see [the outer checkpoint](RUNTIME_SESSION_START_REVIEW.md)
+and [worker results](RUNTIME_SESSION_WORKER.md). Retain this refresh frontier
+rather than replaying unchanged contexts.

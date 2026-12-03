@@ -56,8 +56,10 @@ initialization naturally lowers to the native EDI receiver/plain RET in this
 context. Source syntax alone does not establish that private LTCG convention.
 
 The three callback addresses remain external source declarations and diagnostic
-unresolved-address anchors. Their bodies are omitted inventory obligations and
-need independent complete boundary/origin reviews before source or exact credit.
+unresolved-address anchors. Update44A860/7 is an inventory gap requiring an
+independent boundary/origin review. Draw44A870/10 and auxiliary44A880/10 already
+have reviewed boundaries and indeterminate origins in the ledgers; both lack
+source. None receives body credit from its bound address.
 The diagnostic PE is not runnable. No callback semantics or whole-product
 closure is claimed from the initializer/factory comparison.
 
@@ -84,7 +86,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit create-session-own
 scripts/repo-python scripts/test-session-owner-4534.py
 ```
 
-Next source the complete reference initializer 4385B0/1968, then outer startup
-421CD0/1452 and its genuine worker entry. The registered callback inventory gaps
-remain separate owner obligations. Rebuild only selected affected units when
+The recurring reference refresh4385B0/1968 and outer startup421CD0/1452 now have
+complete nonexact source; worker entry422280 is exact. Refresh4385B0 is distinct
+from allocation initializer435AE0. The registered callbacks remain separate
+source obligations as described above. See [the current handoff](RE_HANDOFF.md).
+Rebuild only selected affected units when
 intentionally removed caches are needed again.

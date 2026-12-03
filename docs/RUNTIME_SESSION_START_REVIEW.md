@@ -3,7 +3,9 @@
 The native owner421CD0..42227B spans1452 bytes/378 instructions. Its maintained
 boundary is reviewed with no unexplained extent bytes or external interior
 entry; origin remains indeterminate. This document records a complete native
-branch/dependency review, not source or exact credit for the owner. Its observed
+branch/dependency review. Complete source is maintained in
+`src/RuntimeSessionStart.cpp`; its selected unit is `start-runtime-session` and
+remains nonexact. Its observed
 result is0/-1 in EAX with plain RET and no explicit inputs. Original nominal
 declaration, worker ownership and TU organization remain open.
 
@@ -132,22 +134,27 @@ primary RNG calls at4CE55C and words4B450C/4B4508 clear. The final actual
 SuspendScriptViewerOwner40E810 call receives the captured session. Return0
 follows. Text RNG state has separate restoration in replay startup/reuse.
 
-## Next source obligations
+## Remaining convergence and source obligations
 
 The direct draw/loading/replay-reuse dependencies now have
 [source and complete selected comparisons](SESSION_START_DEPENDENCIES.md).
-Complete the remaining real factory/initializer dependencies, then reconstruct
-this whole owner and its actual worker-entry context. Preserve both wait loops,
+The outer owner and worker-entry context now have source; the entry is exact.
+Converge the complete outer owner and independently source the remaining
+44F4/4534 callback/helper owners. Preserve both wait loops,
 fresh callback/root reads, signed arithmetic, snapshot/timer boundaries,
 short-circuit failure prefixes and chain publication order. A source test of
 these dependencies does not close this owner or the native product.
 
 ## Current complete source checkpoint
 
-The owner now has complete ordinary source and a selected36-TU actual-provider
-producer. Its current candidate is1453 bytes against the native1452 with all140
-linked fields source-bound, so the canonical size guard still rejects it and it
-receives no exact credit. The frame boundary is closed:
+The owner has complete ordinary source and a selected36-TU actual-provider
+producer. A fresh cold build on 2026-12-03 confirms1453 candidate bytes against
+native1452. The canonical comparator rejects the complete PDB extent before
+byte replay. A separate read-only full-extent diagnostic binds all140 decoded
+candidate fields to the native roles and finds1305 differing/extra byte
+positions, including one extra byte. This diagnostic does not bypass the
+canonical size guard or grant exact credit. A one-byte size gap is not a
+one-byte mismatch. The frame boundary is closed:
 
 * Native `and esp,-8; sub esp,8` holds only the captured session pointer and the
   rounded float. Spelling the rounding as a register-only `double` division
@@ -160,17 +167,40 @@ receives no exact credit. The frame boundary is closed:
   `cmp [index+590h],1869Fh; lea; jge; inc [mem]` count pattern; caching the
   reference forces a load/increment/store triple.
 
-Remaining differences are layout and schedule only. The candidate places the
-shared failure block immediately after the creation chain, so its five creation
-`je`s encode short while native's encode long, and the resource2 test is hoisted
-ahead of the snapshot copy with a long conditional. Source-order, `goto success`
-and `if/else` spellings of the identical CFG all produced that same ordering, so
-it is retained as an observed frontier rather than forced with manufactured
-blocks. The event constant2 is also materialized at the call site instead of the
-pre-branch slot. Both wait loops, the fresh VM reload after notification, the
-captured session, the exact factory order, the no-rollback failures and the
-successful release tail already agree.
+The earlier description "layout and schedule only" was incomplete. Current
+differences include:
 
-The ordinary source-semantic executable still passes its48 cases after these
-changes. Bounded warm relinks of the same support set are diagnostics only; a
-real cold producer is required before any future acceptance.
+* Animation notification captures the VM in ESI rather than first loading ECX;
+  event2 is materialized separately for the callback and later EBX use.
+* Character selection uses different scratch registers. Score-row addressing
+  folds the18h displacement into LEA, changing both score and signed-byte loads.
+* The B4 store is scheduled before queue clearing rather than afterward; lives
+  and200/400 power branches have different fall-through order.
+* The adjustment path reads a DWORD of resource flags where native reads AL.
+* The resource2 test is hoisted ahead of the snapshot copy. The shared failure
+  block precedes reuse, shortening the first five creation failure branches;
+  failure chain flags use immediate2 instead of EBX. Pause-load scheduling and
+  sound-wait alignment also differ.
+
+Earlier source-order, `goto success` and `if/else` spellings retained the
+failure/reuse ordering. Do not repeat them without new evidence or manufacture
+blocks to force layout. Both wait-loop protocols, the fresh VM reload after
+notification, captured session, factory order and no-rollback failure behavior
+remain represented in source; that is not a claim of identical instructions.
+
+One untested lead from this transfer is the native shared result check: creation's
+last factory44A230 and reuse's scene factory402F40 join at422136 before the same
+`test eax,eax`. An ordinary common result variable could express this join;
+no such source change or compiler experiment was applied before transfer.
+
+The earlier ordinary source-semantic executable passed48 cases. Source is
+unchanged in this transfer, so those cases were not rerun. The new cold build
+above closes cache provenance only; it does not improve source/codegen or run
+the game. Bounded warm relinks are diagnostics only. Recovery is scoped:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit start-runtime-session
+# Expected strict extent rejection at the current checkpoint.
+scripts/repo-python scripts/compare-linked-function.py --unit start-runtime-session
+scripts/repo-python scripts/test-runtime-session-start.py
+```
