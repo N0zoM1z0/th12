@@ -94,8 +94,11 @@ int __cdecl StartRuntimeSession()
                 difficulty=g_SecondaryActorDifficulty;
             }
             else difficulty=g_SecondaryActorDifficulty;
-            StoredCharacterRecordView &character=CharacterRecord();
-            StoredScoreEntryView &record=character.entries[difficulty][0];
+            const int primary = g_SessionHostPrimarySelection;
+            const int secondary = g_SessionHostSecondarySelection;
+            StoredScoreEntryView &record=
+                reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
+                    records[secondary+primary*2].entries[difficulty][0];
             Settings().highScore=static_cast<int>(record.score);
             Settings().highScoreContinueCount=record.rank;
             if(!(g_StageResourceFlags&8u))Settings().continueCount=0;

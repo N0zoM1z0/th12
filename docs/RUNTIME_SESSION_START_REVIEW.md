@@ -150,10 +150,10 @@ these dependencies does not close this owner or the native product.
 The owner has complete ordinary source and a selected36-TU actual-provider
 producer. Before the shared-result branch experiment, a cold candidate measured
 1453 bytes against native1452; its separate full-extent diagnostic bound all140
-fields and found1305 differing/extra positions. The current warm36-TU relink
-candidate is1436 bytes against native1452. Its bounded disassembly diagnostic
-reports1074 differing bytes including linked fields. The canonical comparator
-still rejects the complete PDB extent; neither diagnostic grants exact credit.
+fields and found1305 differing/extra positions. A fresh selected36-TU cold build produces a1436-byte
+candidate against native1452. Its bounded disassembly diagnostic
+reports1074 differing bytes including linked fields. The canonical comparator rejects the complete PDB extent before byte
+replay; neither diagnostic grants exact credit.
 The frame boundary is closed:
 
 * Native `and esp,-8; sub esp,8` holds only the captured session pointer and the
@@ -199,7 +199,7 @@ branches at one result check, matching the native control-flow topology at
 422136. The instruction still differs (`cmp eax,ebp` in the candidate versus
 native `test eax,eax`), so this is not an exact match.
 
-The current warm selected36-TU candidate contribution is1436 bytes against
+The fresh cold selected36-TU candidate contribution is1436 bytes against
 native1452. The bounded disassembly helper reports1074 differing bytes including
 linked fields; this is diagnostic only and grants no exact credit. The low-byte
 source view matches native's `mov al` load. The stage7 difficulty branch now
@@ -208,8 +208,8 @@ matches the native store/load control flow and reduces the diagnostic count from
 like native, though candidate register allocation and direct-memory-test form
 still differ. The adjustment zero-extension/mask sequence still uses EAX where
 native uses ECX. The canonical linked comparator continues to reject the
-complete PDB extent before byte replay. A selected cold build is still required
-for this source revision; warm relinks are diagnostics, not acceptance.
+complete PDB extent before byte replay. The cold producer receipt binds this source revision and target; the strict
+comparison remains nonexact because the complete PDB extent is 16 bytes short.
 
 The source-semantic fixture also forces the emitter-refresh path into reuse,
 fails its stage-storage factory after reuse and host-state loading, and checks

@@ -37,7 +37,7 @@ in `src/RuntimeSessionStart.cpp`, not an unsourced body. The common-result branc
 joins creation's final4534 factory and reuse's stage-storage factory at one null
 check. A source-level stage/difficulty split now reproduces native's branch
 publication (`mov ecx,4`, store the global, or load the global into ECX) before
-score-row selection. The current warm36-TU relink candidate is1436/native1452
+score-row selection. A fresh selected36-TU cold build is1436/native1452
 bytes; its bounded disassembly diagnostic reports1074 differing bytes including
 linked fields. The strict PDB-extent comparison remains nonexact and no exact
 credit is claimed. Snapshot copy now precedes the resource2 byte read and asset
@@ -120,7 +120,7 @@ The outer owner421CD0 already has complete maintained source.
 1. Continue converging the complete outer421CD0/1452 owner with its
    now-sourced refresh and factory dependencies. The common-result join and the
    stage7 difficulty branch now match native control-flow topology; all49 focused
-   source protocols pass. The current warm36-TU candidate is1436 bytes versus1452
+   source protocols pass. The fresh selected36-TU cold candidate is1436 bytes versus1452
    native, with1074 bounded raw differing bytes including linked fields; strict
    PDB-extent comparison still rejects it. Snapshot copy precedes the resource2
    byte read and asset-row load, while candidate register allocation differs from
@@ -155,7 +155,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 
 | Owner / topic | Selected complete comparison |
 | --- | --- |
-| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) | warm36-TU1436/native1452,1074 bounded raw differing bytes including linked fields; strict extent rejection |
+| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) | cold36-TU1436/native1452,1074 bounded raw differing bytes including linked fields; strict extent rejection |
 | RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |
