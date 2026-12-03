@@ -127,21 +127,23 @@ int __cdecl StartRuntimeSession()
         AddToDrawChain(element,57);self->drawChain=element;
         memcpy(self->snapshot,Main().snapshot,sizeof(self->snapshot));
         self->assetWord=reinterpret_cast<unsigned int>(g_SessionHostAssetTable[0]);
+        void *branchResult;
         if(!(g_StageResourceFlags&2u))
         {
             if(!CreateReplaySession(self->mode) ||
                !CreateStageSceneStorage(g_SessionHostAssetTable[1]) ||
                !CreateSessionHost() || !CreateSessionActorFiles() ||
                !CreateSessionRetainedPool() || !CreateSessionOwner44f4() ||
-               !CreateSessionReplayOwner() || !CreateActorInstructionPopups() ||
-               !CreateSessionOwner4534())goto failed;
+               !CreateSessionReplayOwner() || !CreateActorInstructionPopups())goto failed;
+            branchResult=CreateSessionOwner4534();
         }
         else
         {
             ReuseReplaySessionStage();
             LoadSessionHostState(static_cast<SessionHostStorageView *>(g_SessionOwner43e4));
-            if(!CreateStageSceneStorage(g_SessionHostAssetTable[1]))goto failed;
+            branchResult=CreateStageSceneStorage(g_SessionHostAssetTable[1]);
         }
+        if(!branchResult)goto failed;
         if(!(g_StageResourceFlags&9u))
         {if(!CreateSecondaryMaster(g_SessionHostAssetTable[3]))goto failed;}
         else ResetSecondaryMasterSchedule();

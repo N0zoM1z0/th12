@@ -1,11 +1,10 @@
 # TH12 reconstruction handoff — 2026-12-03
 
-The operator requested documentation correction and disposable-artifact cleanup
-before transfer to another agent. No reconstruction batch remains running.
-Maintained source and exact acceptance are unchanged by this transfer. The
-completed run explicitly requested commits and pushes with `gpt-6.1-sol:` and
-no trailer; future publication follows the operator's instructions. Read
-[AGENTS.md](../AGENTS.md), this file, then the selected topic/source/ledger rows.
+The active reconstruction batch is the complete outer runtime-session startup
+owner421CD0 and its immediate callback/helper dependencies. The operator assigned
+commit prefix `gpt-web:`; commits are local checkpoints only, and no push is
+authorized. No producer remains running. Read [AGENTS.md](../AGENTS.md), this
+file, then the selected topic/source/ledger rows.
 
 ## Authority and current state
 
@@ -34,15 +33,16 @@ in [the knowledge base](KNOWLEDGE_BASE.md), [topic index](README.md) and
 ## Latest source checkpoint
 
 [StartRuntimeSession421CD0](RUNTIME_SESSION_START_REVIEW.md) has complete source
-in `src/RuntimeSessionStart.cpp`, not an unsourced body. A fresh selected36-TU
-cold producer confirms1453/native1452 bytes. The canonical comparator rejects
-the extent. A full read-only diagnostic binds all140 fields by source role and
-finds1305 differing/extra byte positions, including one extra byte; there is no
-new exact credit. The old "layout and one constant only" assessment was too
-narrow: registers, score-row addressing, resource-flag load width, scheduling
-and alignment also differ. The topic now lists these differences explicitly.
-Its48 source-protocol cases passed previously and were not rerun for this
-documentation-only transfer.
+in `src/RuntimeSessionStart.cpp`, not an unsourced body. The new common-result
+branch experiment joins creation's final4534 factory and reuse's stage-storage
+factory at one null check, matching native control-flow topology. Its fresh
+selected36-TU candidate contribution is1436/native1452 bytes; the canonical
+comparator rejects the complete PDB extent. The bounded disassembly helper
+reports1203 differing bytes in the candidate prefix plus16 native bytes beyond
+its contribution. These are diagnostics, not exact credit. The source fixture
+now covers reuse-stage factory failure after reuse and host-state loading; all49
+focused protocol cases pass. Registers, score-row addressing, resource-flag
+width, scheduling and alignment remain open codegen differences.
 
 [Secondary session release422770](RUNTIME_SESSION_RELEASE.md) is a new complete
 cold exact 38-byte normal-COFF owner with all4 relocations and every byte
@@ -113,17 +113,18 @@ Resume the reviewed outer-startup dependency chain, one complete family at a
 time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
 The outer owner421CD0 already has complete maintained source.
 
-1. Converge the complete outer421CD0/1452 owner with its
-   now-sourced refresh and factory dependencies. The selected36-TU
-   actual-provider producer holds a1453-byte candidate with all140 diagnostic
-   fields source-bound and1305 differing/extra positions, not a one-byte mismatch.
-   A register-only `double` division temporary reproduces native's aligned
-   eight-byte frame and all four callee-saved registers; two direct
-   `CharacterRecord()` evaluations restore the memory compare/increment counter.
-   An untested lead is the native common `test eax,eax` at422136 after either
-   the last creation factory44A230 or reuse's scene factory402F40. Consider an
-   ordinary shared result variable; no trial was applied before transfer.
-   Earlier source-order, `goto success` and `if/else` trials did not close layout.
+1. Continue converging the complete outer421CD0/1452 owner with its
+   now-sourced refresh and factory dependencies. The shared-result branch trial
+   is applied: both creation's final4534 factory and reuse's stage-storage factory
+   now reach one check, and the reuse failure prefix is covered by the49-case
+   source fixture. The fresh36-TU candidate is1436 bytes versus1452 native;
+   strict comparison rejects its PDB extent, with1203 differing bytes in the
+   candidate prefix and16 native bytes beyond it. The register-only `double`
+   division temporary still reproduces native's aligned eight-byte frame and all
+   four callee-saved registers; two direct `CharacterRecord()` evaluations retain
+   the memory compare/increment counter. Next work should discriminate the
+   remaining notification/register, score-row, flag-width and branch-layout
+   differences rather than repeat the shared-result or earlier source-order trials.
 2. Independently source the44F4/4534 callback/helper owners when this package
    advances. Distinguish actual inventory gaps from already-reviewed entries:
 
@@ -149,7 +150,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 
 | Owner / topic | Selected complete comparison |
 | --- | --- |
-| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1453/native1452,140 diagnostic fields,1305 differing/extra positions; strict extent rejection |
+| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1436/native1452,1203 differing prefix bytes plus16 absent native bytes; strict extent rejection |
 | RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |

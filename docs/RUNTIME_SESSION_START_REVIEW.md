@@ -148,13 +148,13 @@ these dependencies does not close this owner or the native product.
 ## Current complete source checkpoint
 
 The owner has complete ordinary source and a selected36-TU actual-provider
-producer. A fresh cold build on 2026-12-03 confirms1453 candidate bytes against
-native1452. The canonical comparator rejects the complete PDB extent before
-byte replay. A separate read-only full-extent diagnostic binds all140 decoded
-candidate fields to the native roles and finds1305 differing/extra byte
-positions, including one extra byte. This diagnostic does not bypass the
-canonical size guard or grant exact credit. A one-byte size gap is not a
-one-byte mismatch. The frame boundary is closed:
+producer. Before the shared-result branch experiment, a cold candidate measured
+1453 bytes against native1452; its separate full-extent diagnostic bound all140
+fields and found1305 differing/extra positions. The current source candidate is
+1436 bytes against native1452. The canonical comparator rejects the complete
+PDB extent before byte replay; a bounded diagnostic finds1203 differing bytes
+in the candidate prefix and16 native bytes beyond that contribution. Neither
+diagnostic grants exact credit. The frame boundary is closed:
 
 * Native `and esp,-8; sub esp,8` holds only the captured session pointer and the
   rounded float. Spelling the rounding as a register-only `double` division
@@ -182,21 +182,31 @@ differences include:
   failure chain flags use immediate2 instead of EBX. Pause-load scheduling and
   sound-wait alignment also differ.
 
+The shared-result hypothesis has now been tested in maintained source. A
+single `void *branchResult` receives either the final creation factory
+`CreateSessionOwner4534` or the reuse branch's `CreateStageSceneStorage` result;
+one common null check follows both paths. The cold candidate now joins these
+branches at one result check, matching the native control-flow topology at
+422136. The instruction still differs (`cmp eax,ebp` in the candidate versus
+native `test eax,eax`), so this is not an exact match.
+
+The fresh selected36-TU candidate contribution is1436 bytes against native1452.
+The canonical linked comparator rejects the complete PDB extent before byte
+replay. The bounded disassembly helper reports1203 differing bytes within the
+1436-byte candidate prefix, with16 native bytes beyond that contribution; this
+is diagnostic only and grants no exact credit. The source-semantic fixture now
+also forces the emitter-refresh path into reuse, fails its stage-storage factory
+after reuse and host-state loading, and checks the failure prefix/order. All49
+focused protocol cases pass. No game runtime or whole-product claim follows.
+
 Earlier source-order, `goto success` and `if/else` spellings retained the
 failure/reuse ordering. Do not repeat them without new evidence or manufacture
 blocks to force layout. Both wait-loop protocols, the fresh VM reload after
 notification, captured session, factory order and no-rollback failure behavior
 remain represented in source; that is not a claim of identical instructions.
 
-One untested lead from this transfer is the native shared result check: creation's
-last factory44A230 and reuse's scene factory402F40 join at422136 before the same
-`test eax,eax`. An ordinary common result variable could express this join;
-no such source change or compiler experiment was applied before transfer.
-
-The earlier ordinary source-semantic executable passed48 cases. Source is
-unchanged in this transfer, so those cases were not rerun. The new cold build
-above closes cache provenance only; it does not improve source/codegen or run
-the game. Bounded warm relinks are diagnostics only. Recovery is scoped:
+The new cold build and bounded relink are diagnostics only. Recovery remains
+scoped to the selected owner:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit start-runtime-session

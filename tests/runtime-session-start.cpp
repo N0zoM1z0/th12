@@ -289,6 +289,18 @@ void AdditionalBranches()
     Reset();reuseAfterRefresh=true;assert(Run()==0);bool seenReuse=false,seenReplay=false;
     for(int j=0;j<eventCount;++j){if(events[j]==Reuse)seenReuse=true;if(events[j]==Replay)seenReplay=true;}
     assert(seenReuse && !seenReplay);CheckCommon();
+    Reset();reuseAfterRefresh=true;failService=Stage;assert(Run()==-1);
+    seenReuse=false;seenReplay=false;bool seenLoad=false,seenStage=false;
+    for(int j=0;j<eventCount;++j)
+    {
+        if(events[j]==Reuse)seenReuse=true;
+        if(events[j]==LoadHost)seenLoad=true;
+        if(events[j]==Stage)seenStage=true;
+        if(events[j]==Replay)seenReplay=true;
+    }
+    assert(seenReuse && seenLoad && seenStage && !seenReplay);
+    assert(g_StageResourceFlags==2 && LoadingState()==2 && W().active==0 && W().stopRequested==1);
+    CheckOwner(false,true,false,true);CheckCommon();
     Reset();failService=References;replaceOnCancel=true;assert(Run()==-1);
     RuntimeSessionStartView expected=beforeOwner[0];expected.flags|=12;expected.updateChain=&replacementChain;
     assert(!memcmp(&owners[0],&expected,sizeof(expected)) && replacementChain.flags==0x402 && oldChains[0].flags==0x40 && oldChains[1].flags==0x82);
