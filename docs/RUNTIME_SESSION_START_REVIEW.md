@@ -211,9 +211,10 @@ still differ. The B4 table value is computed before the queue clears and stored
 after them, matching the native floating/clear/store sequence. The adjustment
 zero-extension/mask sequence still uses EAX where native uses ECX. The canonical
 linked comparator continues to reject the complete PDB extent before byte replay.
-The previous cold producer receipt binds the preceding source revision; this new
-B4-store source revision has only a warm diagnostic so far and needs its own
-selected cold build before acceptance. The 16-byte extent gap remains open.
+The fresh cold producer receipt binds this B4-store source revision and the
+pinned target. The canonical comparator still rejects the complete PDB extent
+before replay because the candidate contribution is16 bytes short; no exact
+credit is granted. The source-semantic fixture passes all49 focused cases.
 
 The source-semantic fixture also forces the emitter-refresh path into reuse,
 fails its stage-storage factory after reuse and host-state loading, and checks
