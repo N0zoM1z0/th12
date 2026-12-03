@@ -57,14 +57,16 @@ stdcall-destroys and deletes the captured secondary dialogue session; seven
 replay end-menu sites call it. Its origin and nominal identity stay
 indeterminate and the nonexact422290 callee earns no credit from the binding.
 
-[Reference emitter refresh4385B0](REFERENCE_EMITTER_REFRESH.md) now has complete
-1968-byte source and33 passing six-TU CRT protocols. This recurring service is
-distinct from allocation initializer435AE0. The selected14-TU actual-provider
-producer has primary1764/all60 versus native1968/all65, full1721 differing/missing
-bytes including204 missing. It remains nonexact: six native general-creation
-calls tail-fold to one and private layer/position input allocation differs.
-The actual normal-COFF suspension caller preserves the stack/RET4 interface;
-normal AngleMath preserves fresh cache reads. Do not repeat unchanged contexts.
+[Reference emitter refresh4385B0](REFERENCE_EMITTER_REFRESH.md) has complete
+source and33 passing six-TU CRT protocols. This recurring service is distinct
+from allocation initializer435AE0. The latest selected14-TU actual-provider
+candidate is1976/1968 bytes and66/65 fields; it restores all six general-creation
+call sites using six distinct AnimationVmId result slots. Strict comparison
+still rejects the 8-byte oversize and one extra linked field; the bounded raw
+prefix has1803 differing bytes. Native EAX/ECX layer/position ABI versus the
+candidate's stack-based stdcall lowering remains unresolved. The actual
+normal-COFF suspension caller preserves the stack/RET4 interface; normal
+AngleMath preserves fresh cache reads. Do not repeat unchanged contexts.
 Preserve full-power auxiliary creation before level equality, captured row/level,
 fresh callback-dependent selection/data/file reads and final publication order.
 
@@ -161,7 +163,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 | Owner / topic | Selected complete comparison |
 | --- | --- |
 | StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) | cold36-TU1436/native1452,1074 bounded raw differing bytes including linked fields; strict extent rejection |
-| RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
+| RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1976/native1968,66/native65 fields; six calls restored; 8-byte oversize and EAX/ECX ABI gap |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |
 | Queue422E80, rotation421A60 / [startup dependencies](REPLAY_STARTUP_DEPENDENCIES.md) |147/native153/full134;229/native219/full202 |

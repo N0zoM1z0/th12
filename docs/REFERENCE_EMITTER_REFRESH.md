@@ -73,11 +73,17 @@ No candidate-offset inference was used to invent native bindings.
 | Initial13-TU ordinary external-release calls | 1556 | 1968 | strict size rejection; no normalized acceptance |
 | Inline invalidation + actual normal-COFF caller,14 TUs | 1772 /59 fields | 1968 /65 | 1881 including196 missing |
 | Maintained14-TU case calls and normal AngleMath | 1764 /60 fields | 1968 /65 | 1721 including204 missing |
+| Six distinct returned-ID slots, selected14-TU build | 1976 /66 fields | 1968 /65 | strict size rejection; no normalized acceptance |
 
-The selected primary PE/MAP/PDB contribution is completely owned and all60
-candidate fields are uniquely diagnostic-bound. The strict comparator rejects
-its size. No exact credit is recorded. The full difference includes every
-owned byte, tables and missing native tail; it is not a masked code score.
+The selected primary PE/MAP/PDB contribution is completely owned. The newest
+candidate restores all six general-creation call sites by keeping one
+`AnimationVmId` result slot per selector and publishing the selected slot after
+the switch. It now measures1976 bytes and66 candidate fields versus1968 bytes
+and65 native fields. Two candidate fields lie beyond the native extent at1968
+and1972. The strict comparator rejects the size before normalized byte replay;
+a bounded raw-prefix diagnostic counts1803 differing bytes in the first1968
+bytes. No exact credit is recorded. The full difference is not a masked code
+score.
 
 Actual ScriptViewerUpdateServices supplies a normal-COFF caller, preserving the
 real stack/RET4 interface. Normal AngleMath preserves the native fresh cached-
@@ -88,15 +94,17 @@ actual allocation, reset, binding, publication, event/lookup and creation owners
 script interpretation remains an unresolved diagnostic anchor. The image is
 not runnable.
 
-The candidate still folds six general-creation call sites to one and assigns
-layer/position registers differently. The reviewed native general factory takes
-layer in EAX, position in ECX and stack file/hidden-ID/script/flags, ending RET16.
-Native refresh supplies distinct hidden-ID temporaries at each branch. The actor
-factory also retains a private register/context frontier. Do not fix these by
-fake prototypes, forced registers, artificial returns, padding or unchanged
-syntax/profile grids. Further progress requires evidence about genuine provider
-and caller/TU context. Existing historical provider acceptance is not broadened
-by this selected caller comparison.
+The six general-creation call sites are now distinct in the candidate, with
+separate result storage for each selector. The remaining gap is not call-site
+count: the ordinary C++ `__stdcall` declaration lowers its five explicit inputs
+and hidden return storage on the stack, while the native factory takes layer in
+EAX, position in ECX and stack file/hidden-ID/script/flags, ending RET16. The
+selected owner is therefore still eight bytes larger and has one extra linked
+field. The general factory itself remains a separate nonexact owner; the actor
+factory also retains a private register/context frontier. Keep these as explicit
+ABI/codegen gaps. Do not use inline assembly, forced-register declarations,
+artificial returns or padding to claim progress. Existing historical provider
+acceptance is not broadened by this selected caller comparison.
 
 ## Bounded maintained-source protocols
 

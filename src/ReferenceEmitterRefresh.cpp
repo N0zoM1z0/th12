@@ -83,6 +83,8 @@ void __stdcall RefreshSecondaryReferenceEmitters(SecondaryActorReferencesView *v
     ReferenceEmitterOwnerTailView &fields=*reinterpret_cast<ReferenceEmitterOwnerTailView *>(self);
     if(fields.level==0)fields.angle=NormalizeAngle(0.0f);
     if(fields.level==level)return;
+    AnimationVmId created[6]={AnimationVmId(0),AnimationVmId(0),AnimationVmId(0),
+        AnimationVmId(0),AnimationVmId(0),AnimationVmId(0)};
     int index=0;
     for(;index<level;++index)
     {
@@ -90,21 +92,24 @@ void __stdcall RefreshSecondaryReferenceEmitters(SecondaryActorReferencesView *v
         emitter->previous.x=self->quantizedX;emitter->previous.y=self->quantizedY;
         ReleaseEmitterAnimation(emitter->animationId);
         emitter->animationId=0;emitter->index=index;
-        switch(settings.secondarySelection+2*settings.primarySelection)
+        const int selection=settings.secondarySelection+2*settings.primarySelection;
+        AnimationVmId *selected=0;
+        switch(selection)
         {
         case 0:ConfigureEmitter(self,emitter,index,level,offsets);
-            emitter->animationId=CreateSceneAnimationVmId(self->file,18,12,0,0).value;break;
+            created[0]=CreateSceneAnimationVmId(self->file,18,12,0,0);selected=&created[0];break;
         case 1:ConfigureEmitter(self,emitter,index,level,offsets);
-            emitter->animationId=CreateSceneAnimationVmId(self->file,19,12,0,0).value;break;
+            created[1]=CreateSceneAnimationVmId(self->file,19,12,0,0);selected=&created[1];break;
         case 2:ConfigureEmitter(self,emitter,index,level,offsets);
-            emitter->animationId=CreateSceneAnimationVmId(self->file,11,12,0,0).value;break;
+            created[2]=CreateSceneAnimationVmId(self->file,11,12,0,0);selected=&created[2];break;
         case 3:ConfigureEmitter(self,emitter,index,level,offsets);
-            emitter->animationId=CreateSceneAnimationVmId(self->file,12,12,0,0).value;break;
+            created[3]=CreateSceneAnimationVmId(self->file,12,12,0,0);selected=&created[3];break;
         case 4:ConfigureEmitter(self,emitter,index,level,offsets);
-            emitter->animationId=CreateSceneAnimationVmId(self->file,15,12,0,0).value;break;
+            created[4]=CreateSceneAnimationVmId(self->file,15,12,0,0);selected=&created[4];break;
         case 5:ConfigureEmitter(self,emitter,index,level,offsets);
-            emitter->animationId=CreateSceneAnimationVmId(self->file,16,12,0,0).value;break;
+            created[5]=CreateSceneAnimationVmId(self->file,16,12,0,0);selected=&created[5];break;
         }
+        if(selected)emitter->animationId=selected->value;
         emitter->active=2;
     }
     for(;index<8;++index)
