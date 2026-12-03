@@ -150,11 +150,11 @@ these dependencies does not close this owner or the native product.
 The owner has complete ordinary source and a selected36-TU actual-provider
 producer. Before the shared-result branch experiment, a cold candidate measured
 1453 bytes against native1452; its separate full-extent diagnostic bound all140
-fields and found1305 differing/extra positions. The current source candidate is
-1436 bytes against native1452. The canonical comparator rejects the complete
-PDB extent before byte replay; a bounded diagnostic finds1203 differing bytes
-in the candidate prefix and16 native bytes beyond that contribution. Neither
-diagnostic grants exact credit. The frame boundary is closed:
+fields and found1305 differing/extra positions. The current warm36-TU relink
+candidate is1436 bytes against native1452. Its bounded disassembly diagnostic
+reports1074 differing bytes including linked fields. The canonical comparator
+still rejects the complete PDB extent; neither diagnostic grants exact credit.
+The frame boundary is closed:
 
 * Native `and esp,-8; sub esp,8` holds only the captured session pointer and the
   rounded float. Spelling the rounding as a register-only `double` division
@@ -172,18 +172,24 @@ differences include:
 
 * Animation notification captures the VM in ESI rather than first loading ECX;
   event2 is materialized separately for the callback and later EBX use.
-* Character selection uses different scratch registers. Score-row addressing
-  folds the18h displacement into LEA, changing both score and signed-byte loads.
+* Character selection still uses different scratch registers. Score-row
+  addressing folds the18h displacement into LEA, changing both score and
+  signed-byte loads. The stage7 difficulty branch now emits native's `mov ecx,4`,
+  global store and shared ECX value; the non-stage7 path loads the global after
+  the branch.
 * The B4 store is scheduled before queue clearing rather than afterward; lives
   and200/400 power branches have different fall-through order.
-* The adjustment path now reads the low byte through a volatile unsigned-char
-  view and emits native `mov al`/`and al,8`; the candidate still uses EAX for
-  zero-extension and mask arithmetic where native uses ECX.
-* The resource2 test is hoisted ahead of snapshot copy (native tests after the
-  copy). Creation and reuse now share one result check, matching native's join;
-  the candidate uses `cmp eax,ebp` rather than native `test eax,eax`. The shared
-  failure block and EBX chain-flag propagation now match. Pause-load scheduling
-  and sound-wait alignment still differ.
+* The adjustment path reads the low byte through a volatile unsigned-char view
+  and emits native `mov al`/`and al,8`; zero-extension and mask arithmetic still
+  use EAX where native uses ECX.
+* Snapshot copy now precedes both the resource2 byte read and asset-row load.
+  The candidate uses `mov dl`/`test dl,2` rather than native's direct memory
+  `test byte ptr`; its asset-table base/element loads use EAX/ECX and reload the
+  captured owner, unlike native ECX/EDX with EAX retained. Creation and reuse
+  share one result check, matching native's join, though the candidate uses
+  `cmp eax,ebp` rather than native `test eax,eax`. The shared failure block and
+  EBX chain-flag propagation now match. Pause-load scheduling and sound-wait
+  alignment still differ.
 
 The shared-result hypothesis has now been tested in maintained source. A
 single `void *branchResult` receives either the final creation factory
@@ -193,17 +199,17 @@ branches at one result check, matching the native control-flow topology at
 422136. The instruction still differs (`cmp eax,ebp` in the candidate versus
 native `test eax,eax`), so this is not an exact match.
 
-The fresh selected36-TU candidate contribution is1436 bytes against native1452.
-The canonical linked comparator rejects the complete PDB extent before byte
-replay. The bounded disassembly helper reports1185 differing bytes within the
-1436-byte candidate prefix, with16 native bytes beyond that contribution; this
-is diagnostic only and grants no exact credit. The low-byte source view matches
-the native `mov al` load and reduces the same helper's raw-difference count from
-1203 to1185, but the subsequent zero-extension/mask sequence still uses EAX
-where native uses ECX. Nonvolatile byte-alias and one-byte `memcpy` variants
-were optimized back to a wider load and regressed to1442 bytes/1224 differences;
-they were discarded. An outer-record reference worsened the count to1227, and
-an animation-reference spelling produced identical code; neither was retained.
+The current warm selected36-TU candidate contribution is1436 bytes against
+native1452. The bounded disassembly helper reports1074 differing bytes including
+linked fields; this is diagnostic only and grants no exact credit. The low-byte
+source view matches native's `mov al` load. The stage7 difficulty branch now
+matches the native store/load control flow and reduces the diagnostic count from
+1268 to1074. The snapshot/resource2/asset publication sequence is also ordered
+like native, though candidate register allocation and direct-memory-test form
+still differ. The adjustment zero-extension/mask sequence still uses EAX where
+native uses ECX. The canonical linked comparator continues to reject the
+complete PDB extent before byte replay. A selected cold build is still required
+for this source revision; warm relinks are diagnostics, not acceptance.
 
 The source-semantic fixture also forces the emitter-refresh path into reuse,
 fails its stage-storage factory after reuse and host-state loading, and checks

@@ -54,8 +54,10 @@ __forceinline void SetStartPower(int value)
 }
 __forceinline StoredCharacterRecordView &CharacterRecord()
 {
+    const int primary = g_SessionHostPrimarySelection;
+    const int secondary = g_SessionHostSecondarySelection;
     return reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-        records[2*g_SessionHostPrimarySelection+g_SessionHostSecondarySelection];
+        records[secondary+primary*2];
 }
 __forceinline void FinishWorker()
 {
@@ -85,8 +87,15 @@ int __cdecl StartRuntimeSession()
         Settings().transition7c=0;Settings().transition80=0;
         if(Main().newSession)
         {
-            if(g_StageVariant==7)g_SecondaryActorDifficulty=4;
-            StoredScoreEntryView &record=CharacterRecord().entries[g_SecondaryActorDifficulty][0];
+            int difficulty;
+            if(g_StageVariant==7)
+            {
+                g_SecondaryActorDifficulty=4;
+                difficulty=g_SecondaryActorDifficulty;
+            }
+            else difficulty=g_SecondaryActorDifficulty;
+            StoredCharacterRecordView &character=CharacterRecord();
+            StoredScoreEntryView &record=character.entries[difficulty][0];
             Settings().highScore=static_cast<int>(record.score);
             Settings().highScoreContinueCount=record.rank;
             if(!(g_StageResourceFlags&8u))Settings().continueCount=0;
@@ -117,8 +126,8 @@ int __cdecl StartRuntimeSession()
             }
             const unsigned char resourceFlags =
                 *reinterpret_cast<const volatile unsigned char *>(&g_StageResourceFlags);
-            int adjustment=(resourceFlags&8u)?-512:0;
-            Settings().extendIndex=0;Settings().adjustment=adjustment;
+            Settings().extendIndex=0;
+            Settings().adjustment=(resourceFlags&8u)?-512:0;
         }
         else if(Settings().score>Settings().highScore)Settings().highScore=Settings().score;
 
@@ -128,9 +137,11 @@ int __cdecl StartRuntimeSession()
         element=MakeStartChain(RuntimeSessionDrawCallback,self);
         AddToDrawChain(element,57);self->drawChain=element;
         memcpy(self->snapshot,Main().snapshot,sizeof(self->snapshot));
-        self->assetWord=reinterpret_cast<unsigned int>(g_SessionHostAssetTable[0]);
+        const char **assetTable =
+            *reinterpret_cast<const char **volatile *>(&g_SessionHostAssetTable);
+        self->assetWord=reinterpret_cast<unsigned int>(assetTable[0]);
         void *branchResult;
-        if(!(g_StageResourceFlags&2u))
+        if(!(*reinterpret_cast<volatile unsigned char *>(&g_StageResourceFlags)&2u))
         {
             if(!CreateReplaySession(self->mode) ||
                !CreateStageSceneStorage(g_SessionHostAssetTable[1]) ||

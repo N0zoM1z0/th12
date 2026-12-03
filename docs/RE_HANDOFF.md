@@ -33,18 +33,20 @@ in [the knowledge base](KNOWLEDGE_BASE.md), [topic index](README.md) and
 ## Latest source checkpoint
 
 [StartRuntimeSession421CD0](RUNTIME_SESSION_START_REVIEW.md) has complete source
-in `src/RuntimeSessionStart.cpp`, not an unsourced body. The new common-result
-branch experiment joins creation's final4534 factory and reuse's stage-storage
-factory at one null check, matching native control-flow topology. Its fresh
-selected36-TU candidate contribution is1436/native1452 bytes; the canonical
-comparator rejects the complete PDB extent. The bounded disassembly helper
-reports1185 differing bytes in the candidate prefix plus16 native bytes beyond
-its contribution. The low-byte resource-flag read now emits native `mov al`,
-reducing raw differences from1203 to1185; EAX-versus-ECX arithmetic remains.
-These are diagnostics, not exact credit. The source fixture now covers reuse-stage
-factory failure after reuse and host-state loading; all49 focused protocol cases
-pass. Notification/register, score-row addressing, branch scheduling, pause-load
-and sound-wait alignment remain open codegen differences.
+in `src/RuntimeSessionStart.cpp`, not an unsourced body. The common-result branch
+joins creation's final4534 factory and reuse's stage-storage factory at one null
+check. A source-level stage/difficulty split now reproduces native's branch
+publication (`mov ecx,4`, store the global, or load the global into ECX) before
+score-row selection. The current warm36-TU relink candidate is1436/native1452
+bytes; its bounded disassembly diagnostic reports1074 differing bytes including
+linked fields. The strict PDB-extent comparison remains nonexact and no exact
+credit is claimed. Snapshot copy now precedes the resource2 byte read and asset
+row load in the candidate; their remaining register/instruction-form differences
+are recorded in the topic review. The low-byte adjustment read emits native
+`mov al`, but its mask result still uses EAX rather than ECX. The source fixture
+covers reuse-stage factory failure after reuse and host-state loading; all49
+focused protocol cases pass. Notification registers, score-row addressing,
+adjustment register, pause-load and sound-wait alignment remain open.
 
 [Secondary session release422770](RUNTIME_SESSION_RELEASE.md) is a new complete
 cold exact 38-byte normal-COFF owner with all4 relocations and every byte
@@ -116,19 +118,18 @@ time. Read [the full1452-byte startup review](RUNTIME_SESSION_START_REVIEW.md).
 The outer owner421CD0 already has complete maintained source.
 
 1. Continue converging the complete outer421CD0/1452 owner with its
-   now-sourced refresh and factory dependencies. The shared-result branch trial
-   is applied: both creation's final4534 factory and reuse's stage-storage factory
-   now reach one check, and the reuse failure prefix is covered by the49-case
-   source fixture. The fresh36-TU candidate is1436 bytes versus1452 native;
-   strict comparison rejects its PDB extent, with1185 differing bytes in the
-   candidate prefix and16 native bytes beyond it. A volatile byte view now
-   reproduces native's low-byte resource-flag load; nonvolatile/memcpy variants
-   regress and are documented in the topic review. The register-only `double`
-   division temporary still reproduces native's aligned eight-byte frame and all
-   four callee-saved registers; two direct `CharacterRecord()` evaluations retain
-   the memory compare/increment counter. Next work should discriminate the
-   remaining notification/register, score-row, flag-width and branch-layout
-   differences rather than repeat the shared-result or earlier source-order trials.
+   now-sourced refresh and factory dependencies. The common-result join and the
+   stage7 difficulty branch now match native control-flow topology; all49 focused
+   source protocols pass. The current warm36-TU candidate is1436 bytes versus1452
+   native, with1074 bounded raw differing bytes including linked fields; strict
+   PDB-extent comparison still rejects it. Snapshot copy precedes the resource2
+   byte read and asset-row load, while candidate register allocation differs from
+   native. The register-only `double` division temporary still reproduces native's
+   aligned eight-byte frame and all four callee-saved registers; two direct
+   `CharacterRecord()` evaluations retain the memory compare/increment counter.
+   Next discriminate notification registers, score-row base/field addressing,
+   adjustment result register, pause-load and sound-wait alignment; do not repeat
+   the shared-result or earlier source-order trials.
 2. Independently source the44F4/4534 callback/helper owners when this package
    advances. Distinguish actual inventory gaps from already-reviewed entries:
 
@@ -154,7 +155,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 
 | Owner / topic | Selected complete comparison |
 | --- | --- |
-| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1436/native1452,1185 differing prefix bytes plus16 absent native bytes; strict extent rejection |
+| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) | warm36-TU1436/native1452,1074 bounded raw differing bytes including linked fields; strict extent rejection |
 | RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |
