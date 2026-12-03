@@ -1206,20 +1206,30 @@ restores the observed scale, color and style fields.
 When the actor ID is present and timer current exceeds59, the auxiliary callback
 walks the secondary-master list using the actor's +27B4 ID, then performs the
 separate actor lookup. It places the countdown at actor world position plus
-(20,36,0) for the countdown text; the positioned VM offset then adds
-(224,16,0), converts remaining frames to seconds and hundredths, and publishes
+(224,16,0) for the countdown text. The VM position helper adds the same
+(224,16,0) again, so the published VM offset is actor world position plus
+(448,32,0). Remaining frames are first stored as single-precision seconds;
+hundredths are then truncated from that stored float, and the callback publishes
 the notification VM's visibility, counter-value/unknown004 scale and position.
 The missing-VM path intentionally retains the native clear-ID-then-dereference
-ordering; no invented null-safe return is added.
+ordering; no invented null-safe return is added. The shared animation-binding
+view now names the VM `scaleX` field at +40; its offset view remains at +430 and
+flags at +47C.
 
 The focused real-CRT owner fixture now exercises both callbacks, including the
 20-frame draw boundary, three-line layout, duration color, grouped amount,
 countdown position, VM scale and actual secondary-animation positioning helper.
-All35 protocol cases pass. This is source-semantic evidence only. The current
-normal-COFF probe produces helper bodies219/native210 and585/native649 bytes;
+All 35 protocol cases pass. This is source-semantic evidence only. The current
+normal-COFF probe produces helper bodies219/native210 and579/native649 bytes;
 the two callback wrappers are5 bytes each versus native10-byte EBX-preserving
-wrappers. The native helpers receive the owner in EBX from those wrappers,
-whereas the maintained helpers use ordinary fastcall parameters. The linked
-PE/PDB context is not yet closed, and none of these four owners receives exact
-credit. Continue with compiler-context experiments rather than forcing registers
-or inserting assembly/padding.
+wrappers. The linked-PE probe has separate PDB contributions of224/592 bytes
+for the helpers and16-byte wrappers, still differing from the native extents.
+The native helpers receive the owner in EBX from those wrappers, whereas the
+maintained helpers use ordinary fastcall parameters. The linked PE/PDB context
+therefore remains nonexact; none of these four owners receives exact credit.
+Continue with compiler-context experiments rather than forcing registers or
+inserting assembly/padding. The independent FindSecondaryActorById (39 bytes), FindAnimationVmById
+(79 bytes) and PositionSecondaryAnimationById (63 bytes) providers remain exact.
+The two animation providers replay with zero linked-byte differences, including
+all five position-provider linked fields; the actor lookup retains its single
+renderer/global relocation.

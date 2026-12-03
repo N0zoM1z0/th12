@@ -20,7 +20,7 @@ __forceinline AsciiSceneTextOptionsView &TextOptions(AsciiSceneView *scene)
 }
 }
 
-__declspec(noinline) int __fastcall DrawSessionOwner4534Summary(
+static __declspec(noinline) int __fastcall DrawSessionOwner4534Summary(
     SecondaryEndingControllerView *self)
 {
     if(self->secondaryActorId && self->time.current>=20)
@@ -43,13 +43,13 @@ __declspec(noinline) int __fastcall DrawSessionOwner4534Summary(
     return 1;
 }
 
-int __fastcall SessionOwner4534DrawCallback(void *context)
+__declspec(noinline) int __fastcall SessionOwner4534DrawCallback(void *context)
 {
     return DrawSessionOwner4534Summary(
         static_cast<SecondaryEndingControllerView *>(context));
 }
 
-__declspec(noinline) int __fastcall DrawSessionOwner4534Auxiliary(
+static __declspec(noinline) int __fastcall DrawSessionOwner4534Auxiliary(
     SecondaryEndingControllerView *self)
 {
     AsciiSceneView *scene=g_AsciiScene;
@@ -97,8 +97,8 @@ __declspec(noinline) int __fastcall DrawSessionOwner4534Auxiliary(
         SecondaryActorConstructionView *actor=FindSecondaryActorById(self->secondaryActorId);
         scene->selectedIndex=static_cast<int>(0xc080ffc0u);
         CameraVector position;
-        position.x=static_cast<float>(actor->state.world.position.x+32.0-12.0);
-        position.y=static_cast<float>(actor->state.world.position.y+16.0+20.0);
+        position.x=static_cast<float>(actor->state.world.position.x+32.0+192.0);
+        position.y=static_cast<float>(actor->state.world.position.y+16.0);
         position.z=actor->state.world.position.z;
         const int remainingFrames=static_cast<int>(
             static_cast<unsigned int>(self->countdownEndFrame)-
@@ -122,7 +122,7 @@ __declspec(noinline) int __fastcall DrawSessionOwner4534Auxiliary(
     return 1;
 }
 
-int __fastcall SessionOwner4534AuxiliaryCallback(void *context)
+__declspec(noinline) int __fastcall SessionOwner4534AuxiliaryCallback(void *context)
 {
     return DrawSessionOwner4534Auxiliary(
         static_cast<SecondaryEndingControllerView *>(context));

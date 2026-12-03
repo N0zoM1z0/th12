@@ -145,8 +145,8 @@ The outer owner421CD0 already has complete maintained source.
    |44F4 update4283D0/92, draw428430/25, helper4283A0/45 | Inventory gaps; review independently before adding source/credit |
    |44F4 update body428270/296 | Already tracked/reviewed, origin indeterminate, no source |
    |4534 update44A860/7 | Inventory gap; review independently |
-   |4534 draw44A870/10 + body44A4F0/210 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 34 focused cases pass; candidate wrapper5/body202 versus native10/210, no exact credit |
-   |4534 auxiliary44A880/10 + body44A5D0/649 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 34 focused cases pass; candidate wrapper5/body566 versus native10/649, no exact credit |
+   |4534 draw44A870/10 + body44A4F0/210 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper219 and linked-PE helper224, wrappers5/16 vs native10, no exact credit |
+   |4534 auxiliary44A880/10 + body44A5D0/649 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper579 and linked-PE helper592, wrappers5/16 vs native10, no exact credit |
 
    The EBX receiver split and linked PE/PDB context remain open; do not infer
    exactness from source-semantic tests or matching callback roles.

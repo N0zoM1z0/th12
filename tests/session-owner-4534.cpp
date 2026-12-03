@@ -247,13 +247,13 @@ void TestControllerCallbacks()
     self->time.current=60;self->countdownEndFrame=1860;self->notificationVmId=expectedVmId;
     assert(SessionOwner4534AuxiliaryCallback(self)==1);
     assert(drawCount==1 && !strcmp(drawRecords[0].text,"30:00"));
-    assert(drawRecords[0].position.x==30 && drawRecords[0].position.y==56 && drawRecords[0].position.z==30);
+    assert(drawRecords[0].position.x==234 && drawRecords[0].position.y==36 && drawRecords[0].position.z==30);
     assert(drawRecords[0].color==static_cast<int>(0xc080ffc0u));
     assert(drawRecords[0].font==2 && drawRecords[0].value128==1);
     assert(drawRecords[0].mode==0 && drawRecords[0].alignment==1);
     assert(Options().value128==0 && g_AsciiScene->selectedIndex==-1 && g_AsciiScene->mode==0);
     assert(vm.flags==0x28 && vm.scaleX>0.699f && vm.scaleX<0.701f);
-    assert(vm.offset.x==254 && vm.offset.y==72 && vm.offset.z==30);
+    assert(vm.offset.x==458 && vm.offset.y==52 && vm.offset.z==30);
     ++cases;
 
     ResetController();self=Controller();self->secondaryActorId=expectedActorId;
@@ -282,7 +282,7 @@ void TestControllerCallbacks()
     assert(drawRecords[0].font==4 && drawRecords[1].font==2);
     assert(Options().value128==0 && g_AsciiScene->mode==1 && g_AsciiScene->alignment==1);
     assert(vm.flags==0x28 && vm.scaleX>0.699f && vm.scaleX<0.701f);
-    assert(vm.offset.x==254 && vm.offset.y==72 && vm.offset.z==30);
+    assert(vm.offset.x==458 && vm.offset.y==52 && vm.offset.z==30);
     ++cases;
 }
 

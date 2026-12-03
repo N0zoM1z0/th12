@@ -26589,3 +26589,37 @@ relocations = [
   { offset = 23, type = "REL32", symbol = "?DestroyRuntimeSession@@YGXPAUSecondaryDialogueSessionView@@@Z", target = 0x00422290 },
   { offset = 29, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
 ]
+
+[units.draw-session-owner-4534-summary]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryEndingControllerDrawing.cpp"
+inputs = ["src/SecondaryEndingController.hpp", "src/SessionOwner4534Initialization.hpp", "src/AsciiSceneLifetime.hpp", "src/SecondaryActorLookup.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryActorServices.hpp", "src/AnimationVmBindings.hpp", "src/AsciiGroupedNumber.hpp"]
+support_sources = ["src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp", "src/AsciiImmediateText.cpp", "src/AsciiGroupedNumber.cpp", "probes/ascii-grouped-number-context.cpp", "src/AnimationVmLookup.cpp", "src/SecondaryActorLookup.cpp", "src/SecondaryAnimationPosition.cpp", "probes/session-owner-4534-drawing-context.cpp"]
+normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp", "src/SecondaryActorLookup.cpp"]
+output_dir = "build/match-linked/SessionOwner4534Drawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionOwner4534DrawingProbe@20"
+functions = ["DrawSessionOwner4534Summary"]
+symbol = "?DrawSessionOwner4534Summary@@YIHPAUSecondaryEndingControllerView@@@Z"
+target_address = 0x0044A4F0
+size = 210
+linkages = [
+]
+
+[units.draw-session-owner-4534-auxiliary]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryEndingControllerDrawing.cpp"
+inputs = ["src/SecondaryEndingController.hpp", "src/SessionOwner4534Initialization.hpp", "src/AsciiSceneLifetime.hpp", "src/SecondaryActorLookup.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryActorServices.hpp", "src/AnimationVmBindings.hpp", "src/AsciiGroupedNumber.hpp"]
+support_sources = ["src/AsciiTextRequest.cpp", "src/AsciiGlyphSprite.cpp", "src/AsciiTextDrawing.cpp", "src/AsciiTextOverlay.cpp", "src/AnimationVmDraw.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometry.cpp", "src/AnimationDrawState.cpp", "src/RenderBatch.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/AsciiTextDrawCallbacks.cpp", "probes/animation-drawing-context.cpp", "probes/ascii-text-request-context.cpp", "src/AsciiImmediateText.cpp", "src/AsciiGroupedNumber.cpp", "probes/ascii-grouped-number-context.cpp", "src/AnimationVmLookup.cpp", "src/SecondaryActorLookup.cpp", "src/SecondaryAnimationPosition.cpp", "probes/session-owner-4534-drawing-context.cpp"]
+normal_support_sources = ["src/AsciiTextDrawCallbacks.cpp", "src/SecondaryActorLookup.cpp"]
+output_dir = "build/match-linked/SessionOwner4534Drawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionOwner4534DrawingProbe@20"
+functions = ["DrawSessionOwner4534Auxiliary"]
+symbol = "?DrawSessionOwner4534Auxiliary@@YIHPAUSecondaryEndingControllerView@@@Z"
+target_address = 0x0044A5D0
+size = 649
+linkages = [
+]
