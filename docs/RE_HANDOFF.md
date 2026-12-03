@@ -38,11 +38,13 @@ branch experiment joins creation's final4534 factory and reuse's stage-storage
 factory at one null check, matching native control-flow topology. Its fresh
 selected36-TU candidate contribution is1436/native1452 bytes; the canonical
 comparator rejects the complete PDB extent. The bounded disassembly helper
-reports1203 differing bytes in the candidate prefix plus16 native bytes beyond
-its contribution. These are diagnostics, not exact credit. The source fixture
-now covers reuse-stage factory failure after reuse and host-state loading; all49
-focused protocol cases pass. Registers, score-row addressing, resource-flag
-width, scheduling and alignment remain open codegen differences.
+reports1185 differing bytes in the candidate prefix plus16 native bytes beyond
+its contribution. The low-byte resource-flag read now emits native `mov al`,
+reducing raw differences from1203 to1185; EAX-versus-ECX arithmetic remains.
+These are diagnostics, not exact credit. The source fixture now covers reuse-stage
+factory failure after reuse and host-state loading; all49 focused protocol cases
+pass. Notification/register, score-row addressing, branch scheduling, pause-load
+and sound-wait alignment remain open codegen differences.
 
 [Secondary session release422770](RUNTIME_SESSION_RELEASE.md) is a new complete
 cold exact 38-byte normal-COFF owner with all4 relocations and every byte
@@ -118,8 +120,10 @@ The outer owner421CD0 already has complete maintained source.
    is applied: both creation's final4534 factory and reuse's stage-storage factory
    now reach one check, and the reuse failure prefix is covered by the49-case
    source fixture. The fresh36-TU candidate is1436 bytes versus1452 native;
-   strict comparison rejects its PDB extent, with1203 differing bytes in the
-   candidate prefix and16 native bytes beyond it. The register-only `double`
+   strict comparison rejects its PDB extent, with1185 differing bytes in the
+   candidate prefix and16 native bytes beyond it. A volatile byte view now
+   reproduces native's low-byte resource-flag load; nonvolatile/memcpy variants
+   regress and are documented in the topic review. The register-only `double`
    division temporary still reproduces native's aligned eight-byte frame and all
    four callee-saved registers; two direct `CharacterRecord()` evaluations retain
    the memory compare/increment counter. Next work should discriminate the
@@ -150,7 +154,7 @@ unchanged contexts or old syntax/profile trials without new evidence.
 
 | Owner / topic | Selected complete comparison |
 | --- | --- |
-| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1436/native1452,1203 differing prefix bytes plus16 absent native bytes; strict extent rejection |
+| StartRuntimeSession421CD0 / [outer review](RUNTIME_SESSION_START_REVIEW.md) |36-TU1436/native1452,1185 differing prefix bytes plus16 absent native bytes; strict extent rejection |
 | RefreshSecondaryReferenceEmitters4385B0 / [refresh](REFERENCE_EMITTER_REFRESH.md) |14-TU1764/native1968,60/native65 fields,1721 differences; creation tail folding/private inputs |
 | StartReplaySession43AE80 / [startup](REPLAY_STARTUP.md) |60-TU1414/native1487,83/native85 fields,1402 differences; stage reads/private allocation input |
 | ReuseReplaySessionStage43C730 / [dependencies](SESSION_START_DEPENDENCIES.md) |32-TU380/native396,32/native35 fields,326 differences |

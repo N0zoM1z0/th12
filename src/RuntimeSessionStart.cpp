@@ -115,7 +115,9 @@ int __cdecl StartRuntimeSession()
             {
                 if(static_cast<int>(CharacterRecord().count)<99999)++CharacterRecord().count;
             }
-            int adjustment=(g_StageResourceFlags&8u)?-512:0;
+            const unsigned char resourceFlags =
+                *reinterpret_cast<const volatile unsigned char *>(&g_StageResourceFlags);
+            int adjustment=(resourceFlags&8u)?-512:0;
             Settings().extendIndex=0;Settings().adjustment=adjustment;
         }
         else if(Settings().score>Settings().highScore)Settings().highScore=Settings().score;

@@ -176,11 +176,14 @@ differences include:
   folds the18h displacement into LEA, changing both score and signed-byte loads.
 * The B4 store is scheduled before queue clearing rather than afterward; lives
   and200/400 power branches have different fall-through order.
-* The adjustment path reads a DWORD of resource flags where native reads AL.
-* The resource2 test is hoisted ahead of the snapshot copy. The shared failure
-  block precedes reuse, shortening the first five creation failure branches;
-  failure chain flags use immediate2 instead of EBX. Pause-load scheduling and
-  sound-wait alignment also differ.
+* The adjustment path now reads the low byte through a volatile unsigned-char
+  view and emits native `mov al`/`and al,8`; the candidate still uses EAX for
+  zero-extension and mask arithmetic where native uses ECX.
+* The resource2 test is hoisted ahead of snapshot copy (native tests after the
+  copy). Creation and reuse now share one result check, matching native's join;
+  the candidate uses `cmp eax,ebp` rather than native `test eax,eax`. The shared
+  failure block and EBX chain-flag propagation now match. Pause-load scheduling
+  and sound-wait alignment still differ.
 
 The shared-result hypothesis has now been tested in maintained source. A
 single `void *branchResult` receives either the final creation factory
@@ -192,12 +195,20 @@ native `test eax,eax`), so this is not an exact match.
 
 The fresh selected36-TU candidate contribution is1436 bytes against native1452.
 The canonical linked comparator rejects the complete PDB extent before byte
-replay. The bounded disassembly helper reports1203 differing bytes within the
+replay. The bounded disassembly helper reports1185 differing bytes within the
 1436-byte candidate prefix, with16 native bytes beyond that contribution; this
-is diagnostic only and grants no exact credit. The source-semantic fixture now
-also forces the emitter-refresh path into reuse, fails its stage-storage factory
-after reuse and host-state loading, and checks the failure prefix/order. All49
-focused protocol cases pass. No game runtime or whole-product claim follows.
+is diagnostic only and grants no exact credit. The low-byte source view matches
+the native `mov al` load and reduces the same helper's raw-difference count from
+1203 to1185, but the subsequent zero-extension/mask sequence still uses EAX
+where native uses ECX. Nonvolatile byte-alias and one-byte `memcpy` variants
+were optimized back to a wider load and regressed to1442 bytes/1224 differences;
+they were discarded. An outer-record reference worsened the count to1227, and
+an animation-reference spelling produced identical code; neither was retained.
+
+The source-semantic fixture also forces the emitter-refresh path into reuse,
+fails its stage-storage factory after reuse and host-state loading, and checks
+the failure prefix/order. All49 focused protocol cases pass. No game runtime or
+whole-product claim follows.
 
 Earlier source-order, `goto success` and `if/else` spellings retained the
 failure/reuse ordering. Do not repeat them without new evidence or manufacture
