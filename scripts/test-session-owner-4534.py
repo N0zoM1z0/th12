@@ -16,8 +16,10 @@ def main() -> None:
     directory = ROOT / 'build/tests/session-owner-4534'
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/SessionOwner4534Initialization.cpp', 'src/SessionLowerCleanup.cpp',
-               'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp',
-               'tests/session-owner-4534.cpp']
+               'src/SecondaryEndingControllerDrawing.cpp', 'src/AnimationVmBindingOps.cpp',
+               'src/AnimationVmLookup.cpp', 'src/SecondaryActorLookup.cpp',
+               'src/SecondaryAnimationPosition.cpp', 'src/ChainRegistration.cpp',
+               'src/ChainRemove.cpp', 'tests/session-owner-4534.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

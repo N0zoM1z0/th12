@@ -1185,3 +1185,41 @@ frontiers, including the owned switch/map and state-before-publication order.
 All four actor globals and the instruction adapter are supplied; the full4154D0
 dispatcher follows its [direct dependency queue](ACTOR_INSTRUCTIONS.md) before
 the real recursive cycle. Whole native product and original runtime remain open.
+
+## Session-owner 4534 drawing and auxiliary callbacks
+
+`SecondaryEndingControllerDrawing.cpp` now supplies natural C++ for the two
+callbacks installed by the three-chain owner. The source view names the timer at
++10, the auxiliary chain at+24, countdown end frame at+28, secondary actor ID at
++38, destructor-owned animation ID at+3C, notification VM ID at+44, counters at
++48/+4C, factor at+50, notification position at+54, notification factor at+60,
+duration at+64 and amount at+68. These are overlays of the existing 4534 owner,
+not a new allocation or class claim.
+
+The draw callback requires a nonzero secondary actor ID and timer current at least20. It draws the two counters at (512,260,0) and (512,280,0), then the
+truncated factor percentage at (512,310,0), using the observed font changes and
+formats. The auxiliary callback draws the `*factor` notification at the captured
+XYZ with scale2 and font4, alternates its selected color across the duration's
+five-frame halves, and draws the grouped amount only when positive. It then
+restores the observed scale, color and style fields.
+
+When the actor ID is present and timer current exceeds59, the auxiliary callback
+walks the secondary-master list using the actor's +27B4 ID, then performs the
+separate actor lookup. It places the countdown at actor world position plus
+(20,36,0) for the countdown text; the positioned VM offset then adds
+(224,16,0), converts remaining frames to seconds and hundredths, and publishes
+the notification VM's visibility, counter-value/unknown004 scale and position.
+The missing-VM path intentionally retains the native clear-ID-then-dereference
+ordering; no invented null-safe return is added.
+
+The focused real-CRT owner fixture now exercises both callbacks, including the
+20-frame draw boundary, three-line layout, duration color, grouped amount,
+countdown position, VM scale and actual secondary-animation positioning helper.
+All35 protocol cases pass. This is source-semantic evidence only. The current
+normal-COFF probe produces helper bodies219/native210 and585/native649 bytes;
+the two callback wrappers are5 bytes each versus native10-byte EBX-preserving
+wrappers. The native helpers receive the owner in EBX from those wrappers,
+whereas the maintained helpers use ordinary fastcall parameters. The linked
+PE/PDB context is not yet closed, and none of these four owners receives exact
+credit. Continue with compiler-context experiments rather than forcing registers
+or inserting assembly/padding.

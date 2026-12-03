@@ -912,3 +912,7 @@ RuntimeSessionWorkerEntry
 LaunchRuntimeSessionWorker
 StartRuntimeSession
 ReleaseSecondarySession
+DrawSessionOwner4534Summary
+DrawSessionOwner4534Auxiliary
+SessionOwner4534DrawCallback
+SessionOwner4534AuxiliaryCallback

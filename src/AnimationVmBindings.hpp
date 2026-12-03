@@ -18,7 +18,9 @@ struct AnimationBindingVmView
     unsigned char unknown004[0x14 - 4];
     AnimationBindingNodeView *related;
     void *marker018;
-    unsigned char unknown01c[0x430 - 0x1c];
+    unsigned char unknown01c[0x40 - 0x1c];
+    float scaleX, scaleY;
+    unsigned char unknown048[0x430 - 0x48];
     CameraVector offset;
     unsigned char unknown43c[0x47c - 0x43c];
     unsigned int flags;
@@ -31,6 +33,7 @@ struct AnimationBindingListsView
     AnimationBindingNodeView *second;
 };
 typedef char BindingVmRelatedOffset[(offsetof(AnimationBindingVmView, related) == 0x14) ? 1 : -1];
+typedef char BindingVmScaleOffset[(offsetof(AnimationBindingVmView, scaleX) == 0x40) ? 1 : -1];
 typedef char BindingVmOffsetOffset[(offsetof(AnimationBindingVmView, offset) == 0x430) ? 1 : -1];
 typedef char BindingVmFlagsOffset[(offsetof(AnimationBindingVmView, flags) == 0x47c) ? 1 : -1];
 typedef char BindingFirstListOffset[(offsetof(AnimationBindingListsView, first) == 0x8856b8) ? 1 : -1];
