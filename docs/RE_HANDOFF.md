@@ -43,10 +43,12 @@ linked fields. The strict PDB-extent comparison remains nonexact and no exact
 credit is claimed. Snapshot copy now precedes the resource2 byte read and asset
 row load in the candidate; their remaining register/instruction-form differences
 are recorded in the topic review. The low-byte adjustment read emits native
-`mov al`, but its mask result still uses EAX rather than ECX. The source fixture
-covers reuse-stage factory failure after reuse and host-state loading; all49
-focused protocol cases pass. Notification registers, score-row addressing,
-adjustment register, pause-load and sound-wait alignment remain open.
+`mov al`, but its mask result still uses EAX rather than ECX. The B4 table value
+is now computed before queue clearing and stored afterward, matching native's
+floating/clear/store sequence. The source fixture covers reuse-stage factory
+failure after reuse and host-state loading; all49 focused protocol cases pass.
+Notification registers, score-row addressing, adjustment register, lives/power
+branch layout, pause-load and sound-wait alignment remain open.
 
 [Secondary session release422770](RUNTIME_SESSION_RELEASE.md) is a new complete
 cold exact 38-byte normal-COFF owner with all4 relocations and every byte
@@ -124,11 +126,14 @@ The outer owner421CD0 already has complete maintained source.
    native, with1074 bounded raw differing bytes including linked fields; strict
    PDB-extent comparison still rejects it. Snapshot copy precedes the resource2
    byte read and asset-row load, while candidate register allocation differs from
-   native. The register-only `double` division temporary still reproduces native's
-   aligned eight-byte frame and all four callee-saved registers; two direct
+   native. The B4 table value is now held in a local and published after the six
+   queue clears, matching native's `fild`/`fdiv`/clear/store/fxch sequence. The
+   register-only `double` division temporary still reproduces native's aligned
+   eight-byte frame and all four callee-saved registers; two direct
    `CharacterRecord()` evaluations retain the memory compare/increment counter.
    Next discriminate notification registers, score-row base/field addressing,
-   adjustment result register, pause-load and sound-wait alignment; do not repeat
+   adjustment result register, lives/power branch layout, pause-load and sound-wait
+   alignment; do not repeat
    the shared-result or earlier source-order trials.
 2. Independently source the44F4/4534 callback/helper owners when this package
    advances. Distinguish actual inventory gaps from already-reviewed entries:

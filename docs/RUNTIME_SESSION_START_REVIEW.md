@@ -177,8 +177,9 @@ differences include:
   signed-byte loads. The stage7 difficulty branch now emits native's `mov ecx,4`,
   global store and shared ECX value; the non-stage7 path loads the global after
   the branch.
-* The B4 store is scheduled before queue clearing rather than afterward; lives
-  and200/400 power branches have different fall-through order.
+* The B4 table value is now held in a local, then stored after the six queue
+  clears. The candidate follows native's `fild`/`fdiv`/clear/store/`fxch` order.
+  Lives and200/400 power branches still have different fall-through order.
 * The adjustment path reads the low byte through a volatile unsigned-char view
   and emits native `mov al`/`and al,8`; zero-extension and mask arithmetic still
   use EAX where native uses ECX.
@@ -206,10 +207,13 @@ source view matches native's `mov al` load. The stage7 difficulty branch now
 matches the native store/load control flow and reduces the diagnostic count from
 1268 to1074. The snapshot/resource2/asset publication sequence is also ordered
 like native, though candidate register allocation and direct-memory-test form
-still differ. The adjustment zero-extension/mask sequence still uses EAX where
-native uses ECX. The canonical linked comparator continues to reject the
-complete PDB extent before byte replay. The cold producer receipt binds this source revision and target; the strict
-comparison remains nonexact because the complete PDB extent is 16 bytes short.
+still differ. The B4 table value is computed before the queue clears and stored
+after them, matching the native floating/clear/store sequence. The adjustment
+zero-extension/mask sequence still uses EAX where native uses ECX. The canonical
+linked comparator continues to reject the complete PDB extent before byte replay.
+The previous cold producer receipt binds the preceding source revision; this new
+B4-store source revision has only a warm diagnostic so far and needs its own
+selected cold build before acceptance. The 16-byte extent gap remains open.
 
 The source-semantic fixture also forces the emitter-refresh path into reuse,
 fails its stage-storage factory after reuse and host-state loading, and checks

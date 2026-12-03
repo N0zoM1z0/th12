@@ -98,7 +98,7 @@ int __cdecl StartRuntimeSession()
             const int secondary = g_SessionHostSecondarySelection;
             StoredScoreEntryView &record=
                 reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-                    records[secondary+primary*2].entries[difficulty][0];
+                    records[primary*2+secondary].entries[difficulty][0];
             Settings().highScore=static_cast<int>(record.score);
             Settings().highScoreContinueCount=record.rank;
             if(!(g_StageResourceFlags&8u))Settings().continueCount=0;
@@ -106,12 +106,13 @@ int __cdecl StartRuntimeSession()
             if(g_SessionOwner43e4)
                 UpdateSessionHostBombs(g_SessionOwner43e4,event,Settings().bombFragments);
             Settings().valueb0=static_cast<int>(static_cast<unsigned int>(g_SessionStartupValueB0[g_SecondaryActorDifficulty])*100u);
-            Settings().valueb4=static_cast<int>(static_cast<unsigned int>(g_SessionStartupValueB4[g_SecondaryActorDifficulty])*100u);
+            int valueb4=static_cast<int>(static_cast<unsigned int>(g_SessionStartupValueB4[g_SecondaryActorDifficulty])*100u);
             double scaled=Settings().valueb0/100.0;
             float divided=static_cast<float>(scaled);
             Settings().bombFragments=0;
             Settings().values.values[2]=0;Settings().values.values[1]=0;Settings().values.values[0]=0;
             Settings().values.count=0;Settings().values.phase=0;
+            Settings().valueb4=valueb4;
             Settings().value38=static_cast<int>(divided*100.0);
             Settings().lifeFragments=0;
             if(!(g_StageResourceFlags&0x10u))Settings().lives=event;
