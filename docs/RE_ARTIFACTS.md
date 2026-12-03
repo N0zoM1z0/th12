@@ -70,6 +70,25 @@ refs and reflogs; it does not authorize history rewriting, expiry, pruning
 private inputs or changing either Wine prefix. Storage measurements from prior
 cleanup passes describe those passes, not the current checkout.
 
+## 2026-12-03 transfer
+
+The operator requested another documentation and storage cleanup before agent
+handoff. The already-running selected `start-runtime-session` cold producer
+completed before removal. Its strict extent rejection and full diagnostic
+frontier are retained in [the startup review](RUNTIME_SESSION_START_REVIEW.md),
+not as exact credit. No new source trial or source-protocol run was started.
+
+The entire generated `build/` tree, loose `.analysis/` experiments and raw
+reviews, repository Python bytecode and disposable analyzer logs were removed:
+486 files / 31.28 MiB of logical file contents. No comparison family or receipt
+was retained partially. The private target/game/manuals, tool payloads, both
+Wine prefixes, analyzer project, operational Java state, `.analysis/helpers/`
+and the empty Ghidra lock were preserved. Git history was not rewritten or
+pruned. Generated progress and exact acceptance remain unchanged.
+
+The next agent cold-builds only the selected affected unit when needed. Do not
+repopulate old caches or interpret their absence as missing accepted source.
+
 ## Recreate only what is needed
 
 ```bash

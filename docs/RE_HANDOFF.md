@@ -205,6 +205,8 @@ lightweight CI; Oracle infrastructure changes additionally require full CI.
 
 Generated build/test families, receipts, temporary native reviews/experiments,
 Python bytecode and disposable analyzer logs are removed after terminal checks.
+The 2026-12-03 transfer removed the whole `build/` tree and loose experiment
+files after the selected outer producer finished; no producer remains running.
 Missing caches are intentional; cold-build only the next selected affected unit.
 Preserve private target/game/manuals, immutable tools, both Wine prefixes,
 `ghidra-project/`, operational `.analysis/factory-runtime/` configuration and
