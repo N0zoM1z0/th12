@@ -220,3 +220,27 @@ field refinement. Callback-only refinements do not establish a new whole-
 dispatcher/updater comparison. Continue actual vector/local and incoming-context
 work, concrete laser overrides/data, then the real constructor/script/controller
 cycle. Native product linkage and original/reconstructed runtime remain open.
+
+## December 4: split the instruction-object setters
+
+The current `execute-secondary-actor-instruction` source checkpoint separates
+opcodes604 through609 into six ordinary C++ switch arms. The original source
+combined these operations behind one opcode test, although the native byte map
+selects six distinct branch destinations:
+
+*604 writes the three position components at object+50h directly.
+*605 uses the object's `SetVector` member operation.
+*606,607,608 and609 independently update float fields at74h,70h,68h and470h.
+
+The selected VC9 build now emits six distinct main-table destinations for these
+six opcodes. Its complete owner contribution is14,668 bytes versus native17,740;
+the main table contains122 unique destinations versus143 native, and the
+356-byte opcode map contains122 distinct compact indices. Before this source
+change, the retained candidate had115 destinations. The split therefore adds
+seven destinations overall (including compiler partitioning elsewhere), while
+leaving21 native destinations still to recover.
+
+The canonical complete-owner comparator continues to reject the size frontier;
+this is not exact acceptance. The new labels arise from real operation-specific
+C++ bodies, not copied native bytes, assembly stubs or padding. Continue splitting
+only where native operation semantics and call/field differences justify it.

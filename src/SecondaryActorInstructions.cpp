@@ -1119,20 +1119,54 @@ CreateActor:
         At<unsigned int>(&settings, 0x48) = ReadIntArgument(1);
         reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(1); break;
     }
-    case 604: case 605: case 606: case 607: case 608: case 609:
+    case 604:
     {
         SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
         if (object)
         {
-            if (opcode == 604 || opcode == 605)
-            {
-                CameraVector position;
-                position.x = ReadFloatArgument(1); position.y = ReadFloatArgument(2); position.z = 0.0f;
-                if (opcode == 604) At<CameraVector>(object, 0x50) = position;
-                else object->SetVector(&position);
-            }
-            else At<float>(object, opcode == 606 ? 0x74 : opcode == 607 ? 0x70 : opcode == 608 ? 0x68 : 0x470) = ReadFloatArgument(1);
+            CameraVector position;
+            position.x = ReadFloatArgument(1);
+            position.y = ReadFloatArgument(2);
+            position.z = 0.0f;
+            At<CameraVector>(object, 0x50) = position;
         }
+        break;
+    }
+    case 605:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object)
+        {
+            CameraVector position;
+            position.x = ReadFloatArgument(1);
+            position.y = ReadFloatArgument(2);
+            position.z = 0.0f;
+            object->SetVector(&position);
+        }
+        break;
+    }
+    case 606:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x74) = ReadFloatArgument(1);
+        break;
+    }
+    case 607:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x70) = ReadFloatArgument(1);
+        break;
+    }
+    case 608:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x68) = ReadFloatArgument(1);
+        break;
+    }
+    case 609:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x470) = ReadFloatArgument(1);
         break;
     }
     case 610:
