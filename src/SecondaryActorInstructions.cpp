@@ -269,18 +269,27 @@ CreateActor:
         flags &= ~0x80000u; direction = 0;
         At<int>(this, 0x228) = scriptBase; At<int>(this, 0x224) = At<int>(this, 0x220);
         break;
-    case 277: case 278:
+    case 277:
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
         SceneAnimationVmView *vm = Animation(&animationIds[index]);
         if (vm)
         {
-            if (opcode == 277) { At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 1); vm->flags.value |= 4; }
-            else
-            {
-                At<float>(vm, 0x40) = ReadSecondaryFloatArgument(owner->current, 1); vm->flags.value |= 8;
-                At<float>(vm, 0x44) = ReadSecondaryFloatArgument(owner->current, 1); vm->flags.value |= 8;
-            }
+            At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 1);
+            vm->flags.value |= 4;
+        }
+        break;
+    }
+    case 278:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        SceneAnimationVmView *vm = Animation(&animationIds[index]);
+        if (vm)
+        {
+            At<float>(vm, 0x40) = ReadSecondaryFloatArgument(owner->current, 1);
+            vm->flags.value |= 8;
+            At<float>(vm, 0x44) = ReadSecondaryFloatArgument(owner->current, 1);
+            vm->flags.value |= 8;
         }
         break;
     }
@@ -911,19 +920,18 @@ CreateActor:
         RecordVectors(this).offsets[index].x = ReadSecondaryFloatArgument(owner->current, 1);
         RecordVectors(this).offsets[index].y = ReadSecondaryFloatArgument(owner->current, 2); break;
     }
-    case 504: case 505:
+    case 504:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        if (opcode == 504)
-        {
-            request.angle = ReadSecondaryFloatArgument(owner->current, 1);
-            request.spread = ReadSecondaryFloatArgument(owner->current, 2);
-        }
-        else
-        {
-            request.speed = ReadSecondaryFloatArgument(owner->current, 1);
-            request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, 2);
-        }
+        request.angle = ReadSecondaryFloatArgument(owner->current, 1);
+        request.spread = ReadSecondaryFloatArgument(owner->current, 2);
+        break;
+    }
+    case 505:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.speed = ReadSecondaryFloatArgument(owner->current, 1);
+        request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, 2);
         break;
     }
     case 506:
@@ -958,22 +966,51 @@ CreateActor:
         RecordVectors(this).offsets[destination] = RecordVectors(this).offsets[source];
         RecordVectors(this).origins[destination] = RecordVectors(this).origins[source]; break;
     }
-    case 512: case 513: case 532: case 533:
+    case 512:
     {
         float radius = ReadFloatArgument(0);
-        int items = opcode == 512 || opcode == 532;
-        int filter = opcode == 532 || opcode == 533;
-        CleanupSessionActorRecordsInCircle(&world.position, radius, items, filter);
-        ApplyAreaToSessionObjects(&world.position, radius, items, 1); break;
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 1, 0);
+        ApplyAreaToSessionObjects(&world.position, radius, 1, 1);
+        break;
     }
-    case 514: case 515:
+    case 513:
+    {
+        float radius = ReadFloatArgument(0);
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 0, 0);
+        ApplyAreaToSessionObjects(&world.position, radius, 0, 1);
+        break;
+    }
+    case 532:
+    {
+        float radius = ReadFloatArgument(0);
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 1, 1);
+        ApplyAreaToSessionObjects(&world.position, radius, 1, 1);
+        break;
+    }
+    case 533:
+    {
+        float radius = ReadFloatArgument(0);
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 0, 1);
+        ApplyAreaToSessionObjects(&world.position, radius, 0, 1);
+        break;
+    }
+    case 514:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int rank = Settings().rank;
-        int argument;
-        if (opcode == 514) argument = rank < -512 ? 1 : rank < 512 ? 3 : 5;
-        else argument = rank < -600 ? 1 : rank < -200 ? 3 : rank < 200 ? 5 : rank < 600 ? 7 : 9;
-        request.speed = ReadFloatArgument(argument); request.minimumSpeed = ReadFloatArgument(argument + 1); break;
+        int argument = rank < -512 ? 1 : rank < 512 ? 3 : 5;
+        request.speed = ReadFloatArgument(argument);
+        request.minimumSpeed = ReadFloatArgument(argument + 1);
+        break;
+    }
+    case 515:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int rank = Settings().rank;
+        int argument = rank < -600 ? 1 : rank < -200 ? 3 : rank < 200 ? 5 : rank < 600 ? 7 : 9;
+        request.speed = ReadFloatArgument(argument);
+        request.minimumSpeed = ReadFloatArgument(argument + 1);
+        break;
     }
     case 516:
     {
@@ -985,15 +1022,23 @@ CreateActor:
         request.minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) * fraction + minimumLow);
         break;
     }
-    case 517: case 518:
+    case 517:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int rank = Settings().rank;
-        int argument;
-        if (opcode == 517) argument = rank < -512 ? 1 : rank < 512 ? 3 : 5;
-        else argument = rank < -600 ? 1 : rank < -200 ? 3 : rank < 200 ? 5 : rank < 600 ? 7 : 9;
+        int argument = rank < -512 ? 1 : rank < 512 ? 3 : 5;
         request.columns = static_cast<short>(ReadIntArgument(argument));
-        request.rows = static_cast<short>(ReadIntArgument(argument + 1)); break;
+        request.rows = static_cast<short>(ReadIntArgument(argument + 1));
+        break;
+    }
+    case 518:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int rank = Settings().rank;
+        int argument = rank < -600 ? 1 : rank < -200 ? 3 : rank < 200 ? 5 : rank < 600 ? 7 : 9;
+        request.columns = static_cast<short>(ReadIntArgument(argument));
+        request.rows = static_cast<short>(ReadIntArgument(argument + 1));
+        break;
     }
     case 519:
     {
@@ -1012,17 +1057,26 @@ CreateActor:
         float angle = SecondaryScriptAtan2(dy, dx);
         *FloatDestination(0) = angle; break;
     }
-    case 521: case 522:
+    case 521:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int difficulty = Settings().difficulty;
         int argument = difficulty == 0 ? 1 : difficulty == 1 ? 2 : difficulty == 2 ? 3 : 4;
-        if (opcode == 521) request.speed = ReadSecondaryFloatArgument(owner->current, argument);
-        else request.columns = static_cast<short>(ReadIntArgument(argument));
+        request.speed = ReadSecondaryFloatArgument(owner->current, argument);
         difficulty = Settings().difficulty;
         argument = difficulty == 0 ? 5 : difficulty == 1 ? 6 : difficulty == 2 ? 7 : 8;
-        if (opcode == 521) request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, argument);
-        else request.rows = static_cast<short>(ReadIntArgument(argument));
+        request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, argument);
+        break;
+    }
+    case 522:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int difficulty = Settings().difficulty;
+        int argument = difficulty == 0 ? 1 : difficulty == 1 ? 2 : difficulty == 2 ? 3 : 4;
+        request.columns = static_cast<short>(ReadIntArgument(argument));
+        difficulty = Settings().difficulty;
+        argument = difficulty == 0 ? 5 : difficulty == 1 ? 6 : difficulty == 2 ? 7 : 8;
+        request.rows = static_cast<short>(ReadIntArgument(argument));
         break;
     }
     case 523:

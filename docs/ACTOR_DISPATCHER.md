@@ -244,3 +244,33 @@ The canonical complete-owner comparator continues to reject the size frontier;
 this is not exact acceptance. The new labels arise from real operation-specific
 C++ bodies, not copied native bytes, assembly stubs or padding. Continue splitting
 only where native operation semantics and call/field differences justify it.
+
+## December 4: split secondary animation and emission instruction arms
+
+The next source checkpoint separates additional operations whose native map
+selects different branch destinations. The ordinary C++ switch now has
+independent arms for animation offset/scale updates (277/278), emission angle
+versus speed setup (504/505), all four circle-cleanup combinations
+(512/513/532/533), the two rank-selected speed families (514/515), the two
+rank-selected column/row families (517/518), and the difficulty-selected speed
+versus column/row families (521/522). Each arm retains its own argument reader
+and operation rather than selecting fields through an opcode-dependent ternary
+or runtime branch.
+
+A targeted VC9 compile/relink of the dispatcher source, with the unchanged
+support graph, produced a 15,000-byte complete PDB contribution. The main
+jump-table candidate now has130 distinct destinations versus143 native. A
+source-to-native compact-map comparison identifies exactly four remaining
+merged groups: the actor-creation forms (256/257/260/261/270/280), their five
+guarded forms (265/266/267/268/271), animation creation (259/262/269/274),
+and animation publication (263/272/273). The previous checkpoint had122
+destinations, so this batch recovers another eight distinct targets. This is
+code-generation evidence only; the strict complete-owner comparison remains
+open and the 2,740-byte size gap is not represented as exactness.
+
+The changed source passes the actor-instruction host, animation-VM argument,
+and animation-VM execution source examples using the pinned VC9 i386 compiler
+and real CRT. These are focused lower-provider/source-semantic tests; they do
+not execute the complete dispatcher in the original game. The four remaining
+merged groups are now the immediate continuation target. No assembly, copied
+native table bytes, or padding is used.
