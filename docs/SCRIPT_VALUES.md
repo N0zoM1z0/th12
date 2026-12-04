@@ -9,7 +9,7 @@ indeterminate.
 
 | TH12 entry | Full extent | Source operation | Canonical status |
 | --- | ---: | --- | --- |
-| `00468E20` | 146 | ReadSecondaryIntArgument | 146 bytes, four differences |
+| `00468E20` | 146 | ReadSecondaryIntArgument | 146 bytes, two encoding differences |
 | `00468EC0` | 175 | ReadSecondaryFloatArgument | 179-byte candidate |
 | `00468F70` | 100 | ReadSecondaryIntReference | Exact |
 | `00468FE0` | 145 | ReadSecondaryFloatReference | Exact |
@@ -90,16 +90,18 @@ two conversion fields. Pinned cold VC9 `/GL`, PE/MAP/PDB primary-source ownershi
 current inputs/tool receipts, exhaustive fields and every native byte agree.
 No Oracle implementation changed.
 
-The integer argument's four residual differences are its second pop-cursor
-update: candidate LEA into ECX versus native ADD into ESI, with the corresponding
-tag load/store operands. Both full extents are 146 bytes. The float argument
-keeps an explicit index seed in a moved local and produces 179 versus 175 bytes;
-the candidate parameter-cell pointer also uses a different register. The integer
-destination's two differences exchange its final base/offset ADD order. Neither
-matching size nor semantic source earns exact credit for these three frontiers.
-A cached generic-pop cursor moves native memory/register operations and is not
-retained; the maintained inline operation reloads the stack top in
-its original order. No slices, padding or linkage waivers are used.
+The integer argument now has only two residual bytes in its second pop-cursor
+update: native emits `add esi,-4`, while the candidate emits `sub esi,4`. The
+operations have identical signed cursor semantics, but the canonical byte
+comparison still rejects them. A dedicated natural C++ integer-argument pop
+helper isolates this cursor form; the shared generic typed-pop path remains
+unchanged, preserving the independently exact integer-reference owner. Both
+full extents remain 146 bytes. The float argument keeps an explicit index seed
+in a moved local and produces 179 versus 175 bytes; the candidate parameter-cell
+pointer also uses a different register. The integer destination's two differences
+exchange its final base/offset ADD order. Neither matching size nor semantic
+source earns exact credit for these three frontiers. No slices, padding or
+linkage waivers are used.
 
 Private attested reviews, caller slices, CFGs, compiler diagnostics and complete
 canonical reports are under `.analysis/script-values/`. All affected historical

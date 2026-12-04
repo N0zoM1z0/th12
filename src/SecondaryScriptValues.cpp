@@ -52,6 +52,23 @@ __forceinline bool PopFloat(SecondaryStack *stack, float *value)
 {
     return PopValue(stack, 'f', value) == 0;
 }
+__forceinline int PopIntArgument(SecondaryStack *stack, void *output)
+{
+    unsigned int top = static_cast<unsigned int>(stack->top);
+    if (static_cast<int>(top) - 4 < 0)
+        return -1;
+    top -= 4u;
+    stack->top = static_cast<int>(top);
+    SecondaryValue *value = static_cast<SecondaryValue *>(output);
+    value->bits = *reinterpret_cast<unsigned int *>(stack->data + top);
+    top += 0xfffffffcu;
+    stack->top = static_cast<int>(top);
+    char type = static_cast<char>(stack->data[top]);
+    if (type == 'f')
+        value->integer = static_cast<int>(value->real);
+    return 0;
+}
+
 }
 
 int __stdcall ReadSecondaryIntReference(SecondaryVm *self, int reference)
@@ -90,7 +107,7 @@ int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, int index)
             return *reinterpret_cast<int *>(self->stack.data + (self->stack.frame + reference));
         if (reference == -1)
         {
-            PopInt(&self->stack, &index);
+            PopIntArgument(&self->stack, &index);
             return index;
         }
         SecondaryManager *owner = self->owner;
