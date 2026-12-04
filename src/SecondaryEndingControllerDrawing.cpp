@@ -20,7 +20,7 @@ __forceinline AsciiSceneTextOptionsView &TextOptions(AsciiSceneView *scene)
 }
 }
 
-static __declspec(noinline) int __fastcall DrawSessionOwner4534Summary(
+__declspec(noinline) int __stdcall DrawSessionOwner4534Summary(
     SecondaryEndingControllerView *self)
 {
     if(self->secondaryActorId && self->time.current>=20)
@@ -49,7 +49,7 @@ __declspec(noinline) int __fastcall SessionOwner4534DrawCallback(void *context)
         static_cast<SecondaryEndingControllerView *>(context));
 }
 
-static __declspec(noinline) int __fastcall DrawSessionOwner4534Auxiliary(
+__declspec(noinline) int __stdcall DrawSessionOwner4534Auxiliary(
     SecondaryEndingControllerView *self)
 {
     AsciiSceneView *scene=g_AsciiScene;

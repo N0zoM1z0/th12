@@ -27,7 +27,15 @@ extern "C" int __stdcall SessionOwner4534DrawingProbe(int operation,
     g_AsciiScene=ascii;
     g_SecondaryMaster=master;
     g_RenderBatch=renderer;
-    if(operation==0)return SessionOwner4534DrawCallback(owner);
-    if(operation==1)return SessionOwner4534AuxiliaryCallback(owner);
+    if(operation==0)
+    {
+        ChainCallback volatile callback=SessionOwner4534DrawCallback;
+        return callback(owner);
+    }
+    if(operation==1)
+    {
+        ChainCallback volatile callback=SessionOwner4534AuxiliaryCallback;
+        return callback(owner);
+    }
     return 0;
 }

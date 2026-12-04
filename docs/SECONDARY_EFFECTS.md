@@ -1220,12 +1220,12 @@ The focused real-CRT owner fixture now exercises both callbacks, including the
 20-frame draw boundary, three-line layout, duration color, grouped amount,
 countdown position, VM scale and actual secondary-animation positioning helper.
 All 35 protocol cases pass. This is source-semantic evidence only. The current
-normal-COFF probe produces helper bodies219/native210 and579/native649 bytes;
-the two callback wrappers are5 bytes each versus native10-byte EBX-preserving
-wrappers. The linked-PE probe has separate PDB contributions of224/592 bytes
-for the helpers and16-byte wrappers, still differing from the native extents.
-The native helpers receive the owner in EBX from those wrappers, whereas the
-maintained helpers use ordinary fastcall parameters. The linked PE/PDB context
+normal-COFF probe produces helper bodies223/native210 and593/native649 bytes;
+the two callback wrappers are7 bytes each versus native10-byte wrappers. The
+linked-PE probe has separate PDB contributions of217/592 bytes for the helpers
+and16-byte wrappers, so the strict complete-owner extent check rejects both.
+The native callbacks preserve EBX around their helper calls; the maintained
+helpers use ordinary stdcall stack parameters. The linked PE/PDB context
 therefore remains nonexact; none of these four owners receives exact credit.
 Continue with compiler-context experiments rather than forcing registers or
 inserting assembly/padding. The independent FindSecondaryActorById (39 bytes), FindAnimationVmById
