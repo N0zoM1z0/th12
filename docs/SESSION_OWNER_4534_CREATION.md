@@ -55,11 +55,20 @@ fields and complete bytes replay with zero differences. Logical source stdcall
 initialization naturally lowers to the native EDI receiver/plain RET in this
 context. Source syntax alone does not establish that private LTCG convention.
 
-The three callback addresses remain external source declarations and diagnostic
-unresolved-address anchors. Update44A860/7 is an inventory gap requiring an
-independent boundary/origin review. Draw44A870/10 and auxiliary44A880/10 already
-have reviewed boundaries and indeterminate origins in the ledgers; both lack
-source. None receives body credit from its bound address.
+The update callback 44A860/7 remains an inventory gap. Draw 44A870/10 and
+auxiliary 44A880/10 now have natural C++ callback wrappers and helper bodies in
+`SecondaryEndingControllerDrawing.cpp`. The draw helper emits both counters and
+the truncated percentage; the auxiliary helper handles the notification,
+countdown, actor lookup and VM visibility/scale/position publication. Their
+focused real-CRT fixture exercises both callbacks and passes 35 cases.
+
+Codegen remains nonexact: normal-COFF helper candidates are 223/593 bytes versus
+native 210/649, and the selected linked-PE PDB contributions are 217/592. Both
+normal and linked callback wrappers are 7 bytes versus native 10. Native wrappers
+preserve the owner in EBX across the helper call, while the ordinary C++ helpers
+use stdcall stack parameters; strict complete-helper PDB extent checks reject
+both. No exact credit is claimed. The 44A870/44A880 boundaries were already
+reviewed and their origins remain indeterminate.
 The diagnostic PE is not runnable. No callback semantics or whole-product
 closure is claimed from the initializer/factory comparison.
 

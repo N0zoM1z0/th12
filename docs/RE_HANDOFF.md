@@ -108,8 +108,11 @@ source/context naturally retains the factory's entire nonzero cleanup branch.
 All26 seven-TU CRT protocols pass, including initialized/uninitialized timer
 scales, allocation prefixes and actual animation cleanup.
 Do not introduce synthetic failures or ABI inputs. Callback44A860 remains an
-inventory gap;44A870/44A880 already have reviewed ledger entries but no source.
-None receives body credit from the initializer's address bindings.
+inventory gap. Draw44A870 and auxiliary44A880 now have ordinary C++ wrappers and
+helper bodies;35 focused owner cases pass. Normal-COFF helper candidates are
+223/593 and linked-PE PDB contributions217/592 versus native210/649; wrappers
+are7/native10 bytes. Native EBX context transfer remains nonexact, so none of
+the drawing helpers or wrappers receives exact credit.
 
 The preceding [44F4 list-owner family](SESSION_OWNER_44F4_CREATION.md) is also
 complete cold exact: initializer427FD0/250/all11 and factory4281C0/106/all7 in
@@ -153,16 +156,18 @@ The outer owner421CD0 already has complete maintained source.
 
    | Owner | Current boundary/source state |
    | --- | --- |
-   |44F4 update4283D0/92, draw428430/25, helper4283A0/45 | Natural C++ callbacks/traversal in `SessionOwner44f4Callbacks.cpp`; 36 focused owner cases pass; normal-COFF wrappers90/26 vs native92/25 and draw helper45/native40, no exact credit |
+   |44F4 update4283D0/92, draw428430/25, helper4283A0/45 | Natural C++ callbacks/traversal in `SessionOwner44f4Callbacks.cpp`; 36 focused owner cases pass; normal-COFF wrappers90/26 vs native92/25 and draw helper45/native45, no exact credit |
    |44F4 update body428270/296 | Natural C++ in `SessionOwner44f4Callbacks.cpp`; 36 focused owner cases pass; normal-COFF candidate278/native296, no exact credit |
    |4534 update44A860/7 | Inventory gap; review independently |
-   |4534 draw44A870/10 + body44A4F0/210 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper223, linked-PE PDB217, wrappers7/16 vs native10, no exact credit |
-   |4534 auxiliary44A880/10 + body44A5D0/649 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper593, linked-PE PDB592, wrappers7/16 vs native10, no exact credit |
+   |4534 draw44A870/10 + body44A4F0/210 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper223, linked-PE PDB217, wrappers7 vs native10, no exact credit |
+   |4534 auxiliary44A880/10 + body44A5D0/649 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper593, linked-PE PDB592, wrappers7 vs native10, no exact credit |
 
-   The callback wrappers preserve the native EBX context, but the ordinary stdcall
-   helper ABI still differs; the linked PE/PDB owner extents (217/592) do not match
-   the native extents (210/649). Do not infer exactness from source-semantic tests
-   or matching callback roles.
+   The native callback wrappers preserve the owner in EBX across helper calls;
+   the ordinary C++ wrappers instead use stack-passed stdcall helper parameters
+   and do not reproduce that private register transfer. Linked PE/PDB helper
+   extents (217/592) do not match native extents (210/649), and wrapper extents
+   are7/native10. Do not infer exactness from source-semantic tests or matching
+   callback roles.
 
 Worker entry422280/5 and its430500/134 launcher are now reviewed and exact.
 Already exact worker/factory/draw/loading owners need no unchanged replay.
