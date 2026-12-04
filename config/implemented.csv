@@ -917,3 +917,6 @@ DrawSessionOwner4534Auxiliary
 SessionOwner4534DrawCallback
 SessionOwner4534AuxiliaryCallback
 UpdateSessionOwner44f4Nodes
+DrawSessionOwner44f4Nodes
+SessionOwner44f4UpdateCallback
+SessionOwner44f4DrawCallback
