@@ -178,13 +178,15 @@ differences include:
   target and ESI preservation sequence through the fastcall helper. Event2 is
   carried in EDX/EBX across the callback; interpreter execution deliberately
   reloads the possibly replaced global VM pointer.
-* Character selection still uses different scratch registers. The candidate
-  uses ESI for difficulty where native uses ECX, and folds the record-row base
-  into an indexed memory operand instead of native's separate base add. The
-  score/rank fields and signed-byte load semantics remain correct.
-* The B4 table value is now held in a local, then stored after the six queue
-  clears. The candidate follows native's `fild`/`fdiv`/clear/store/`fxch` order.
-  Lives and200/400 power branches still have different fall-through order.
+* Character selection keeps difficulty in ECX in both bodies, but candidate
+  primary/secondary selection uses EDX/ESI where native uses EAX/EDX. The
+  record-row scale/add sequence is otherwise equivalent. Score/rank loads now
+  follow the native `test flags; load score; store score; movsx rank; store rank;
+  branch; clear continue count` order, including the signed-byte rank read.
+* The B4 table value is held in a local, then stored after the six queue clears,
+  matching native's `fild`/`fdiv`/clear/store/`fxch` order. Lives and the 200/400
+  start-power branches now use native fall-through order (200 falls through;
+  400 is selected by the taken flag branch).
 * The adjustment path reads the low byte through a volatile unsigned-char view
   and emits native `mov al`/`and al,8`; zero-extension and mask arithmetic still
   use EAX where native uses ECX.
@@ -206,8 +208,10 @@ branches at one result check, matching the native control-flow topology at
 native `test eax,eax`), so this is not an exact match.
 
 The fresh cold selected36-TU candidate contribution is1436 bytes against
-native1452. The bounded disassembly helper reports1074 differing bytes including
-linked fields; this is diagnostic only and grants no exact credit. The low-byte
+native1452. The latest bounded disassembly helper reports1224 raw differing
+bytes including linked fields; this is diagnostic only and grants no exact
+credit. The canonical comparator rejects the PDB extent before byte replay.
+The low-byte
 source view matches native's `mov al` load. The stage7 difficulty branch now
 matches the native store/load control flow and reduces the diagnostic count from
 1268 to1074. The snapshot/resource2/asset publication sequence is also ordered

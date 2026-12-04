@@ -3,17 +3,17 @@
 The active reconstruction target is `StartRuntimeSession` (00421CD0, 1452
 native bytes / 378 instructions). Its maintained source and 49-case semantic
 fixture are present; the selected36-TU cold candidate is1436 bytes and remains
-nonexact. The animation notification now reproduces the native ECX/EAX/ESI
-sequence through a natural fastcall helper, and the resource2 selector emits
-the native direct-memory bit test. Remaining convergence includes difficulty
-register allocation, score-row address formation, resource publication, and
-the pause/sound-wait tail. The shared sound producer ABI checkpoint is already
-committed as `59a585a`. There is also a separate dirty opcode split in
-`SecondaryActorInstructions.cpp`; inspect/build its owning unit before saving
-that work. The operator assigned commit prefix `gpt-web:`; commits are local
-checkpoints only, and no push is authorized. Use selected owner builds and
-focused tests only; no full cold replay. Read [AGENTS.md](../AGENTS.md), this
-file, then the selected topic/source/ledger rows.
+nonexact (strict PDB extent is16 bytes short). Animation notification, the
+resource2 direct-memory bit test, score/rank read-and-clear order, and the
+200/400 start-power branch order now follow the native instruction sequence.
+Remaining convergence includes primary/secondary scratch-register allocation,
+factory/failure-tail layout, the adjustment ECX/EAX sequence, and pause/sound
+wait scheduling. The shared sound producer ABI checkpoint is `59a585a`; the
+rank-selected instruction split is committed as `582ab11`. The operator
+assigned commit prefix `gpt-web:`; commits are local checkpoints only, and no
+push is authorized. Use selected owner builds and focused tests only; no full
+cold replay. Read [AGENTS.md](../AGENTS.md), this file, then the selected
+topic/source/ledger rows.
 
 ## Authority and current state
 
@@ -46,18 +46,22 @@ in `src/RuntimeSessionStart.cpp`, not an unsourced body. The common-result branc
 joins creation's final4534 factory and reuse's stage-storage factory at one null
 check. A source-level stage/difficulty split now reproduces native's branch
 publication (`mov ecx,4`, store the global, or load the global into ECX) before
-score-row selection. A fresh selected36-TU cold build is1436/native1452
-bytes; its bounded disassembly diagnostic reports1074 differing bytes including
-linked fields. The strict PDB-extent comparison remains nonexact and no exact
-credit is claimed. Snapshot copy now precedes the resource2 byte read and asset
-row load in the candidate; their remaining register/instruction-form differences
-are recorded in the topic review. The low-byte adjustment read emits native
+score-row selection. The score/rank loads now occur after the resource-flag
+test and before the continue-count clear, matching native ordering; the
+200/400 power branch also has native fall-through order. A fresh selected36-TU
+cold build remains1436/native1452 bytes; its latest bounded disassembly
+diagnostic reports1224 raw differing bytes including linked fields. Strict
+PDB-extent comparison remains nonexact and no exact credit is claimed. Snapshot
+copy precedes the resource2 byte read and asset-row load; the remaining
+register/instruction-form differences are recorded in the topic review. The
+low-byte adjustment read emits native
 `mov al`, but its mask result still uses EAX rather than ECX. The B4 table value
 is now computed before queue clearing and stored afterward, matching native's
 floating/clear/store sequence. The source fixture covers reuse-stage factory
 failure after reuse and host-state loading; all49 focused protocol cases pass.
-Notification registers, score-row addressing, adjustment register, lives/power
-branch layout, pause-load and sound-wait alignment remain open.
+Notification registers, score-row scratch-register allocation, adjustment
+register, factory/failure-tail layout, pause-load and sound-wait alignment
+remain open.
 
 [Secondary session release422770](RUNTIME_SESSION_RELEASE.md) is a new complete
 cold exact 38-byte normal-COFF owner with all4 relocations and every byte

@@ -27,6 +27,19 @@
 
 namespace
 {
+#pragma pack(push,4)
+struct RuntimeSessionStartScoreRowView
+{
+    unsigned char unknown000[0x18];
+    unsigned int score;
+    unsigned char stage;
+    signed char rank;
+};
+#pragma pack(pop)
+typedef char RuntimeSessionStartScoreRowLayout[(
+    offsetof(RuntimeSessionStartScoreRowView, score)==0x18 &&
+    offsetof(RuntimeSessionStartScoreRowView, rank)==0x1d)?1:-1];
+
 struct SessionStartChainElement : ChainElement
 {
     SessionStartChainElement()
@@ -98,15 +111,26 @@ int __cdecl StartRuntimeSession()
                 difficulty=g_SecondaryActorDifficulty;
             }
             else difficulty=g_SecondaryActorDifficulty;
-            const int primary = g_SessionHostPrimarySelection;
-            const int secondary = g_SessionHostSecondarySelection;
-            if(!(g_StageResourceFlags&8u))Settings().continueCount=0;
-            Settings().highScore = static_cast<int>(
-                reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-                    records[primary*2+secondary].entries[difficulty][0].score);
-            Settings().highScoreContinueCount =
-                reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-                    records[primary*2+secondary].entries[difficulty][0].rank;
+            const int characterIndex =
+                g_SessionHostPrimarySelection * 2 + g_SessionHostSecondarySelection;
+            const int characterOffset = characterIndex * sizeof(StoredCharacterRecordView);
+            const int difficultyOffset = difficulty * sizeof(StoredScoreEntryView) * 10;
+            RuntimeSessionStartScoreRowView *record =
+                reinterpret_cast<RuntimeSessionStartScoreRowView *>(
+                    reinterpret_cast<unsigned char *>(g_ReplayRecordingWorkspace) +
+                    characterOffset + difficultyOffset);
+            // Keep the flag test before the score loads and the clear after them.
+            if(g_StageResourceFlags&8u)
+            {
+                Settings().highScore = static_cast<int>(record->score);
+                Settings().highScoreContinueCount = record->rank;
+            }
+            else
+            {
+                Settings().highScore = static_cast<int>(record->score);
+                Settings().highScoreContinueCount = record->rank;
+                Settings().continueCount=0;
+            }
             Settings().value9c=0;Settings().score=0;Settings().bombs=event;
             if(g_SessionOwner43e4)
                 UpdateSessionHostBombs(g_SessionOwner43e4,event,Settings().bombFragments);
@@ -121,12 +145,13 @@ int __cdecl StartRuntimeSession()
             Settings().value38=static_cast<int>(divided*100.0);
             Settings().lifeFragments=0;
             if(!(g_StageResourceFlags&0x10u))Settings().lives=event;
-            else Settings().lives=Settings().livesSetting?
-                static_cast<int>(static_cast<unsigned int>(Settings().livesSetting)-1u):9;
+            else if(Settings().livesSetting==0)Settings().lives=9;
+            else Settings().lives=static_cast<int>(
+                static_cast<unsigned int>(Settings().livesSetting)-1u);
             if(!CreateSessionReferences())goto failed;
             if(static_cast<int>(g_StageVariant)<=1 || g_StageVariant==7)SetStartPower(0);
-            else if(g_StageResourceFlags&8u)SetStartPower(400);
-            else SetStartPower(200);
+            else if(!(g_StageResourceFlags&8u))SetStartPower(200);
+            else SetStartPower(400);
             RefreshSecondaryReferenceEmitters(g_SecondaryActorReferences);
             g_StageResourceFlags&=~4u;
             if(!self->mode)
