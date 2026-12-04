@@ -25,9 +25,12 @@ typedef char LaserFactoryLayout[(
 unsigned int __stdcall CreateSessionLaser(int family, const void *settings)
 {
     LaserFactoryOwnerView *owner = static_cast<LaserFactoryOwnerView *>(g_SessionOwner44f4);
+    // Capacity rejection precedes serial allocation in the native body.
     if (owner->count >= 256) return 0;
     ++owner->serial;
     if (static_cast<int>(owner->serial) < 0x10000) owner->serial = 0x10000;
+    // Invalid family values still consume the serial, but do not allocate or
+    // publish an object. This ordering is observable in the native function.
     LaserDataInf *object;
     switch (family)
     {
@@ -37,6 +40,8 @@ unsigned int __stdcall CreateSessionLaser(int family, const void *settings)
     default: return owner->serial;
     }
     reinterpret_cast<LaserFactoryIdView *>(object)->id = owner->serial;
+    // Publish only after construction, then invoke the concrete virtual
+    // initializer on the newly linked object.
     object->previous = owner->last;
     owner->last->next = object;
     ++owner->count;

@@ -446,7 +446,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004283A0,unknown,SessionOwner44f4Callbacks,indeterminate,unknown,th12-session-owner-44f4-callback-origin-2026-12-04
 0x004283D0,unknown,SessionOwner44f4Callbacks,indeterminate,unknown,th12-session-owner-44f4-callback-origin-2026-12-04
 0x00428430,unknown,SessionOwner44f4Callbacks,indeterminate,unknown,th12-session-owner-44f4-callback-origin-2026-12-04
-0x00428450,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00428450,unknown,SessionLaserFactory,indeterminate,unknown,th12-session-laser-factory-origin-2026-12-04
 0x00428520,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00428560,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004285B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

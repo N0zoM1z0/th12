@@ -253,3 +253,21 @@ They are not acceptance authority. Linkage helpers infer native targets at
 candidate offsets and are unsafe when layouts differ; inspect native instructions
 before saving fields. `accept.py` must follow a complete cold zero comparison and
 boundary/origin review. Private experiment files are unnecessary for recovery.
+
+[LaserLine boundary/factory path](LASER_CONSTRUCTION.md) now includes a natural
+`LaserLineInf::Slot40` implementation and a passing focused real-CRT edge-wrap
+fixture. The isolated edge-only graph produces a150-byte family-0 factory; the
+expanded seven-call-site graph retains all families but produces225/native208
+bytes and still uses stack settings/`RET 8` instead of the target EDI/`RET 4`
+private convention. Keep this as an explicit C++ codegen frontier; no assembly
+or padding is allowed. The next experiment is to test whether a more accurate
+natural member-function declaration lets pinned LTCG recover the hidden
+settings receiver without forcing registers.
+
+`CreateSessionLaser` now has a focused real-CRT protocol fixture: all three
+families, invalid-family serial consumption, serial-floor clamp, ID publication,
+list append and the 256th/257th capacity boundary pass. Its natural C++ source
+is now tracked as implemented, not exact. The seven-caller graph produces a
+225-byte candidate versus 208 native bytes and still has stack settings/`RET 8`
+versus native EDI/`RET 4`; preserve this as a codegen frontier while trying a
+more accurate natural member declaration.

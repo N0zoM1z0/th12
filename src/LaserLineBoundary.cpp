@@ -7,8 +7,8 @@
 
 namespace
 {
-// The line's fifth tween-like storage record carries the four edge-enable
-// bits; the later word at 430 is cleared after a boundary transition.
+// The line stores edge-enable bits at +0x184 and clears the separate state
+// word at +0x430 after a boundary transition.
 struct LaserLineBoundaryStateView
 {
     unsigned char unknown000[0x168];
