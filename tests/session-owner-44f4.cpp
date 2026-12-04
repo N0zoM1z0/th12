@@ -144,7 +144,7 @@ public:
     TestLaserNode():removeOnUpdate(0){}
     virtual int Slot08(){++laserUpdateCalls;return removeOnUpdate;}
     virtual int Slot0c(){++laserDrawCalls;return 0;}
-    virtual int Unlink(){++laserUnlinkCalls;return 0;}
+    virtual int Unlink(){++laserUnlinkCalls;return LaserDataInf::Unlink();}
 };
 TestLaserNode *NewLaserNode()
 {
