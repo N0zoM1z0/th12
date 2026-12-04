@@ -62,6 +62,10 @@ struct Buffer : SoundBufferView
 }
 int main()
 {
+    Reset();QueueMenuSound(0x15,2);
+    QueueMenuSound(0x25,2);
+    assert(g_SoundManagerQueue.effects.ids[0]==2 && g_SoundManagerQueue.effects.counts[0]==2);
+    assert(!g_SoundManagerQueue.effects.pans[0][0] && !g_SoundManagerQueue.effects.pans[0][1]);
     Reset();QueueMenuSound(2);
     assert(!g_SoundManagerQueue.enabled); // No enable/volume gate in the producer.
     assert(g_SoundManagerQueue.effects.ids[0]==2 && g_SoundManagerQueue.effects.counts[0]==1);

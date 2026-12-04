@@ -1587,10 +1587,13 @@ Open frontiers from this batch:
   reproduces the native reload and single float rounding, but native also has
   an 8-byte aligned frame (133/141). `atan2f` in LTCG produces the frame but
   adds a second rounding. No flag sweep was attempted.
-- `QueueMenuSound` 00453D90 takes EDX natively. The current source gives ECX.
-  A pointer-bounded loop gives EDX but an unsigned `jb`; native has a signed
-  `jl` on the slot pointer (LFTR of a signed index). That register is the only
-  remaining difference in the record bounce driver 0040BEF0 (9 bytes).
+- `QueueMenuSound` 00453D90 is native `__fastcall`: ECX is an ignored context
+  and EDX carries sound. Its isolated source overload now has the right ABI and
+  a135-byte complete PE/MAP/PDB extent with all10 linked fields. Strict replay
+  retains9 bytes: native copies EAX to ECX before the append ID store, while
+  the candidate copies afterward. Existing one-argument source calls still use
+  a stdcall adapter; recover real caller contexts before migrating them. See
+  [sound enqueue](SOUND_ENQUEUE.md).
 
 ## Gameplay scene startup and record wall bounce
 

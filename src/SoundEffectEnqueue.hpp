@@ -16,6 +16,8 @@ typedef char SoundEnqueueRuntimeOffset[(offsetof(SoundManagerQueueView, unknown1
     offsetof(SoundEffectRuntimeView, unknown004) == 4) ? 1 : -1];
 extern SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[];
 
+// Native queue producer receives its ignored context in ECX and sound id in EDX.
+void __fastcall QueueMenuSound(int ignoredContext, int sound);
 void __stdcall QueueMenuSound(int sound);
 void __stdcall QueuePositionedSound(int sound, float horizontalOffset);
 void __stdcall RequestSoundEffectStop(int sound);

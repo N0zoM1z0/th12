@@ -168,10 +168,15 @@ unsigned int SessionLaserFactorySettingsView::CreateSessionLaser(int family) con
     return static_cast<unsigned int>(++g_Creatures);
 }
 
-void __stdcall QueueMenuSound(int sound)
+void __fastcall QueueMenuSound(int ignoredContext, int sound)
 {
+    (void)ignoredContext;
     assert(g_SoundCount < 8);
     g_Sounds[g_SoundCount++] = sound;
+}
+void __stdcall QueueMenuSound(int sound)
+{
+    QueueMenuSound(0, sound);
 }
 
 int main()

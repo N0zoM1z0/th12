@@ -9,9 +9,17 @@ independently reviewed.
 
 | Native entry | Owner | Native bytes | Retained linked candidate |
 | --- | --- | ---: | ---: |
-| 00453D90 | QueueMenuSound | 135 | 134 |
+| 00453D90 | QueueMenuSound | 135 | 135 (isolated fastcall; 9 differing bytes) |
 | 00453E20 | QueuePositionedSound | 164 | 168 |
 | 00453F10 | RequestSoundEffectStop | 133 | 131 |
+
+The native zero-pan entry is `__fastcall`: ECX is an ignored context and EDX
+carries the sound ID; the function has a plain `RET`. Ghidra reports47 callers.
+The source exposes the native two-argument overload
+`QueueMenuSound(int ignoredContext, int sound)` and retains a one-argument
+`__stdcall QueueMenuSound(int sound)` adapter for existing reconstructed
+callers. The adapter is not the native entry. The isolated `queue-menu-sound`
+recipe keeps the fastcall overload live through a real C++ probe.
 
 All three are nonexact frontiers. Complete native bodies decode to41/51/52
 instructions; every instruction is reachable, with no external interior entries,
@@ -90,18 +98,26 @@ appends remain possible. It is not a queue flush.
 
 ## Compiler graph and remaining work
 
-The retained source uses one real input for zero-pan/stop and the two actual
-inputs for positioned requests. Native receives sound in EDX for zero-pan,
-EAX plus a stack float for positioned requests, and EAX for stop. No unused
-receiver, register-forcing ABI or manufactured return was introduced.
+The retained source uses the native fastcall overload for the zero-pan entry;
+positioned and stop retain their independently observed EAX/stack-float and EAX
+interfaces. The one-argument stdcall adapter remains only for existing source
+callers that have not yet been migrated to their native register contexts.
 
-All three complete primary-source PE/MAP/PDB owners are compared in the actual
-joystick-page graph. The source's zero-pan candidate uses ECX for sound and a
-counter-based loop condition, versus native EDX and pointer-end comparison.
-Positioned and stop currently have no reconstructed incoming call in this page
-graph; ordinary source argument boundaries remain. Strict complete-size guards
-reject all three candidates. All native fields and real source symbols remain
-declared for future comparison; close sizes grant no exact credit.
+The isolated zero-pan PE/MAP/PDB owner is exactly135 bytes and all10 linked
+fields are accounted for. Strict replay still finds9 differing bytes at
+offsets93..101: native copies the slot index from EAX to ECX before writing the
+new ID, while the candidate performs that copy after the ID store. The pan
+address calculation and remaining control flow then agree. This is a small
+but real code-generation frontier, not exact credit.
+
+QueuePositionedSound remains168/native164 and RequestSoundEffectStop
+131/native133 in their selected complete primary-source graphs; their strict
+PDB-extent checks reject the candidates. The `LaserLineBoundary` caller now
+uses the native two-argument overload, but its ignored ECX value is still a
+source-level context placeholder: the native caller's post-factory register
+provenance has not been closed. Other one-argument callers still use the
+stdcall adapter and remain caller-ABI work. Matching sizes grant no exact
+credit; no ASM or padding is used.
 
 Existing menu, assignment, display/highlight and sprite-binding contexts now
 include the actual queue source. Their ten affected linked units are explicitly

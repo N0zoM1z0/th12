@@ -6329,14 +6329,14 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/SoundEffectEnqueue.cpp"
-inputs = ["src/SoundEffectEnqueue.hpp", "src/SoundQueue.hpp", "src/SoundDevice.hpp", "src/SoundBuffer.hpp", "src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
-support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp"]
-normal_support_sources = ["src/JoystickButtons.cpp"]
-output_dir = "build/match-linked/SoundEffectEnqueue"
+inputs = ["src/SoundEffectEnqueue.hpp", "src/SoundQueue.hpp"]
+support_sources = ["probes/queue-menu-sound-abi-anchor.cpp"]
+normal_support_sources = ["probes/queue-menu-sound-abi-anchor.cpp"]
+output_dir = "build/match-linked/SoundEffectEnqueueRegisterAbi"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+entry = "?QueueMenuSoundAbiAnchor@@YAHHH@Z"
 functions = ["QueueMenuSound"]
-symbol = "?QueueMenuSound@@YGXH@Z"
+symbol = "?QueueMenuSound@@YIXHH@Z"
 target_address = 0x00453D90
 size = 135
 linkages = [
@@ -6346,7 +6346,8 @@ linkages = [
   { offset = 48, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 80 },
   { offset = 71, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 128 },
   { offset = 82, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 80 },
-  { offset = 98, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 32 },
+  { offset = 96, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 32 },
+  { offset = 107, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 128 },
   { offset = 118, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 80 },
   { offset = 128, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 6540 },
 ]
@@ -18725,8 +18726,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorInstructions.cpp"
 inputs = ["src/SecondaryActorInstructionFields.hpp", "src/SecondaryActorConstruction.hpp", "src/SessionActorEmission.hpp", "src/LaserLineBoundary.cpp", "src/SessionObjectPolar.hpp", "src/LaserLineInitialization.hpp", "src/SessionLaserFactory.hpp", "src/SoundEffectEnqueue.hpp", "src/AngleMath.hpp"]
-support_sources = ["src/SecondaryInstructionPresentation.cpp", "src/StageScriptSeek.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/SecondaryScriptMath.cpp", "src/SessionActorEmission.cpp", "src/SessionActorRecordArea.cpp", "src/SessionDistortionStart.cpp", "src/SessionDistortionEnd.cpp", "src/SessionScore.cpp", "src/StageSceneMeshConstruction.cpp", "src/SecondaryDropEmission.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryActorLookup.cpp", "src/SecondaryInstructionHosts.cpp", "src/SecondaryInstructionRecords.cpp", "src/SecondaryActorFactory.cpp", "src/SecondaryActorPosition.cpp", "src/SecondaryMasterCleanup.cpp", "src/SecondaryScriptCleanup.cpp", "src/SecondaryActorArguments.cpp", "src/SecondaryActorInstructionSetup.cpp", "src/SecondaryActorAnimation.cpp", "src/SessionRetainedAnimationConstruction.cpp", "src/SecondaryInstructionUi.cpp", "src/SessionLaserFactory.cpp", "src/SessionObjectListServices.cpp", "src/SessionObjectAreaService.cpp", "src/SceneTransitionCreation.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationPool.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryMotion.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryActorInstructionAdapter.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/VmBindings.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/SecondaryActorGeometry.cpp", "probes/secondary-actor-instruction-context.cpp", "src/SecondaryActorInstructionHooks.cpp", "src/SecondaryActorHookTables.cpp", "src/AsciiTextQueue.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageHelpers.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryRotatedContact.cpp", "src/SecondaryContact.cpp", "src/SecondaryGraze.cpp", "src/SceneAnimationVm.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserLineConstruction.cpp", "src/LaserLineInitialization.cpp", "src/SecondaryActorContactHooks.cpp", "src/SecondaryActorLaserHooks.cpp", "src/LaserLineBoundary.cpp", "src/SessionObjectPolar.cpp", "src/LaserFamilyConstruction.cpp"]
-normal_support_sources = ["src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SessionObjectPolar.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/SecondaryInstructionPresentation.cpp", "src/StageScriptSeek.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/SecondaryScriptMath.cpp", "src/SessionActorEmission.cpp", "src/SessionActorRecordArea.cpp", "src/SessionDistortionStart.cpp", "src/SessionDistortionEnd.cpp", "src/SessionScore.cpp", "src/StageSceneMeshConstruction.cpp", "src/SecondaryDropEmission.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryActorLookup.cpp", "src/SecondaryInstructionHosts.cpp", "src/SecondaryInstructionRecords.cpp", "src/SecondaryActorFactory.cpp", "src/SecondaryActorPosition.cpp", "src/SecondaryMasterCleanup.cpp", "src/SecondaryScriptCleanup.cpp", "src/SecondaryActorArguments.cpp", "src/SecondaryActorInstructionSetup.cpp", "src/SecondaryActorAnimation.cpp", "src/SessionRetainedAnimationConstruction.cpp", "src/SecondaryInstructionUi.cpp", "src/SessionLaserFactory.cpp", "src/SessionObjectListServices.cpp", "src/SessionObjectAreaService.cpp", "src/SceneTransitionCreation.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmFlagBit.cpp", "src/SceneAnimationPool.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryMotion.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryActorInstructionAdapter.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/VmBindings.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/SecondaryActorGeometry.cpp", "probes/secondary-actor-instruction-context.cpp", "src/SecondaryActorInstructionHooks.cpp", "src/SecondaryActorHookTables.cpp", "src/AsciiTextQueue.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageHelpers.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryRotatedContact.cpp", "src/SecondaryContact.cpp", "src/SecondaryGraze.cpp", "src/SceneAnimationVm.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserLineConstruction.cpp", "src/LaserLineInitialization.cpp", "src/SecondaryActorContactHooks.cpp", "src/SecondaryActorLaserHooks.cpp", "src/LaserLineBoundary.cpp", "src/SessionObjectPolar.cpp", "src/LaserFamilyConstruction.cpp", "probes/queue-menu-sound-abi-anchor.cpp"]
+normal_support_sources = ["src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SessionObjectPolar.cpp", "src/AngleMath.cpp", "probes/queue-menu-sound-abi-anchor.cpp"]
 output_dir = "build/match-linked/SecondaryActorInstructions"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SecondaryActorInstructionProbe@4"
@@ -26629,8 +26630,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserLineBoundary.cpp"
 inputs = ["src/LaserDataConstruction.hpp", "src/LaserLineInitialization.hpp", "src/SessionObjectPolar.hpp", "src/SessionLaserFactory.hpp", "src/AngleMath.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SessionLaserFactory.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserLineConstruction.cpp", "src/LaserFamilyConstruction.cpp", "src/SceneAnimationVm.cpp", "src/SessionObjectPolar.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "probes/laser-line-boundary-context.cpp"]
-normal_support_sources = ["src/SessionObjectPolar.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/SessionLaserFactory.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserLineConstruction.cpp", "src/LaserFamilyConstruction.cpp", "src/SceneAnimationVm.cpp", "src/SessionObjectPolar.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "probes/laser-line-boundary-context.cpp", "probes/queue-menu-sound-abi-anchor.cpp"]
+normal_support_sources = ["src/SessionObjectPolar.cpp", "src/AngleMath.cpp", "probes/queue-menu-sound-abi-anchor.cpp"]
 output_dir = "build/match-linked/LaserLineBoundary"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
 entry = "LaserLineBoundaryProbe@4"

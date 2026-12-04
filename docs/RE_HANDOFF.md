@@ -1,11 +1,16 @@
 # TH12 reconstruction handoff — 2026-12-03
 
-The active reconstruction batch spans outer runtime-session startup421CD0 and
-its callback/owner dependencies, with current focus on SessionOwner44F4 update
-and draw paths plus SessionOwner4534 drawing-helper ABI. The operator assigned
-commit prefix `gpt-web:`; commits are local checkpoints only, and no push is
-authorized. No producer remains running. Read [AGENTS.md](../AGENTS.md), this
-file, then the selected topic/source/ledger rows.
+The active reconstruction package is the shared sound-effect producer family
+at00453D90/00453E20/00453F10. Current work has recovered the zero-pan entry's
+native fastcall ABI (ignored ECX context, sound ID in EDX) and built a dedicated
+135-byte PE/MAP/PDB candidate; strict replay still has9 append-path instruction
+ordering differences. Positioned and stop candidates remain nonexact. Next
+recover actual caller contexts for the47 zero-pan references, then converge the
+two remaining producers. The operator assigned commit prefix `gpt-web:`;
+commits are local checkpoints only, and no push is authorized. Use selected
+sound/laser tests and affected-unit cold builds only; no full cold replay.
+Read [AGENTS.md](../AGENTS.md), this file, then the selected topic/source/ledger
+rows.
 
 ## Authority and current state
 

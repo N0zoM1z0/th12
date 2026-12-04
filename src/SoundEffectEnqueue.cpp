@@ -1,33 +1,50 @@
 #include "SoundEffectEnqueue.hpp"
 
-void __stdcall QueueMenuSound(int sound)
+__declspec(noinline) void __fastcall QueueMenuSound(int ignoredContext, int sound)
 {
-    int value = g_SoundEffectEnqueueDescriptors[sound].enqueueValue;
-    int index;
+    (void)ignoredContext;
+    const int value = g_SoundEffectEnqueueDescriptors[sound].enqueueValue;
+    int index = 0;
     int *slot = g_SoundManagerQueue.effects.ids;
-    for (index = 0; index < 12; ++index, ++slot)
+    for (;;)
     {
-        if (*slot < 0) break;
-        if (*slot == sound)
+        if (*slot >= 0)
         {
-            int count = g_SoundManagerQueue.effects.counts[index];
-            if (count < 128)
+            if (*slot == sound)
             {
-                g_SoundManagerQueue.effects.pans[index][count] = 0;
-                ++g_SoundManagerQueue.effects.counts[index];
+                const int count = g_SoundManagerQueue.effects.counts[index];
+                if (count < 128)
+                {
+                    g_SoundManagerQueue.effects.pans[index][count] = 0;
+                    int *countSlot = &g_SoundManagerQueue.effects.counts[index];
+                    *countSlot = *countSlot + 1;
+                }
+                return;
             }
+            ++slot;
+            ++index;
+            if (reinterpret_cast<long>(slot) < reinterpret_cast<long>(
+                g_SoundManagerQueue.effects.ids + 12))
+                continue;
             return;
         }
+        if (index < 12)
+        {
+            g_SoundManagerQueue.effects.ids[index] = sound;
+            g_SoundManagerQueue.effects.pans[index][0] = 0;
+            int *countSlot = &g_SoundManagerQueue.effects.counts[index];
+            *countSlot = *countSlot + 1;
+            SoundEffectRuntimeView *effects = reinterpret_cast<SoundEffectRuntimeView *>(
+                g_SoundManagerQueue.unknown1988);
+            effects[sound].unknown004 = static_cast<unsigned int>(value);
+        }
+        return;
     }
-    if (index < 12)
-    {
-        g_SoundManagerQueue.effects.ids[index] = sound;
-        g_SoundManagerQueue.effects.pans[index][0] = 0;
-        ++g_SoundManagerQueue.effects.counts[index];
-        SoundEffectRuntimeView *effects = reinterpret_cast<SoundEffectRuntimeView *>(
-            g_SoundManagerQueue.unknown1988);
-        effects[sound].unknown004 = static_cast<unsigned int>(value);
-    }
+}
+
+void __stdcall QueueMenuSound(int sound)
+{
+    QueueMenuSound(0, sound);
 }
 
 void __stdcall QueuePositionedSound(int sound, float horizontalOffset)

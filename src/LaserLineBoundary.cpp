@@ -108,6 +108,6 @@ int LaserLineInf::Slot40()
 
     state.boundaryState &= ~0x100u;
     if (settings.followupSound >= 0)
-        QueueMenuSound(settings.followupSound);
+        QueueMenuSound(static_cast<int>(state.edgeFlags), settings.followupSound);
     return 1;
 }
