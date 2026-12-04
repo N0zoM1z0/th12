@@ -764,26 +764,69 @@ CreateActor:
         *IntDestination() = Add(product / 2048, low); break;
     }
     case 435:
-    {
-        unsigned int difficulty = Settings().difficulty;
-        if (difficulty <= 4)
+        switch (Settings().difficulty)
         {
-            int argument = difficulty < 3 ? difficulty + 1 : 4;
-            int *destination = IntDestination(); *destination = ReadIntArgument(argument);
+        case 0:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(1);
+            break;
+        }
+        case 1:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(2);
+            break;
+        }
+        case 2:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(3);
+            break;
+        }
+        case 3:
+        case 4:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(4);
+            break;
+        }
+        default:
+            break;
         }
         break;
-    }
     case 436:
-    {
-        unsigned int difficulty = Settings().difficulty;
-        if (difficulty <= 4)
+        switch (Settings().difficulty)
         {
-            int argument = difficulty < 3 ? difficulty + 1 : 4;
-            float value = ReadSecondaryFloatArgument(owner->current, argument);
+        case 0:
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, 1);
             *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
+        case 1:
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, 2);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
+        case 2:
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, 3);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
+        case 3:
+        case 4:
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, 4);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
+        default:
+            break;
         }
         break;
-    }
     case 440:
     {
         int value = ReadIntArgument(0);

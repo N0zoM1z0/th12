@@ -30,6 +30,29 @@ return0. 318/319 fall through after recomposition/position update into the
 unless the live original opcode is320. Treating the decompiler's void return
 or these apparent cases as independent would discard actual behavior.
 
+## Recovered difficulty dispatch tables
+
+The two five-entry difficulty tables belong to actual opcodes435 and436, not
+the compact decompiler labels interpreted as ECL opcodes. The main byte map
+selects compact destinations4B and4C respectively. Opcode435 selects integer
+arguments1,2,3,4,4 for difficulty0..4, obtaining the integer destination before
+reading the selected value. Opcode436 selects float arguments1,2,3,4,4, reads
+the selected float first, then resolves float destination0. Both leave an
+out-of-range difficulty without performing the assignment; difficulty3 and4
+share the final table destination.
+
+`SecondaryActorInstructions.cpp` now expresses both as ordinary nested C++
+`switch` statements, with the native per-case helper ordering and shared3/4
+arms. No hand-authored jump-table data, assembly, or padding is used. A targeted
+incremental VC9 compile/relink of the changed primary translation unit, reusing
+the unchanged support objects from the preceding selected-unit build, emitted
+both five-entry tables with the same destination multiplicity pattern as the
+native tables at4199F4 and419A08. The current PDB contribution is14,404 bytes
+versus the17,740-byte native extent; the remaining3,336 bytes and the main
+143-versus-115 destination frontier remain open. This is an incremental
+code-generation observation, not a fresh whole-unit cold receipt or accepted
+exactness claim.
+
 ## Dependency groups in the complete switch
 
 | Opcodes | Supplied behavior and lower owners |
