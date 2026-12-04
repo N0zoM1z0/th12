@@ -19,9 +19,8 @@ void __stdcall ResetActorPairTweenTime(SecondaryConstructionPairTween *self)
 
 void __stdcall SetActorInstructionSetting(ActorInstructionSettingsView *self, int value)
 {
-    int previous = self->value;
+    if (self->value != value) self->progress = 0;
     self->value = value;
-    if (previous != value) self->progress = 0;
 }
 
 void ActorInstructionPair::SetPolar(float angle, float radius)
