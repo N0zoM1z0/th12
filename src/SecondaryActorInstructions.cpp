@@ -723,12 +723,17 @@ CreateActor:
         float ratio = value / static_cast<float>(base);
         int slot = ReadIntArgument(0); SetActorInstructionHostPair(slot, integer, ratio); break;
     }
-    case 429: case 430:
+    case 429:
     {
-        int argument;
         int rank = Settings().rank;
-        if (opcode == 429) argument = rank < 512 ? 0 : 2;
-        else argument = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
+        int argument = rank < 512 ? 0 : 2;
+        float *destination = FloatDestination(0);
+        *destination = ReadFloatArgument(argument); break;
+    }
+    case 430:
+    {
+        int rank = Settings().rank;
+        int argument = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
         float *destination = FloatDestination(0);
         *destination = ReadFloatArgument(argument); break;
     }
@@ -739,12 +744,16 @@ CreateActor:
             (static_cast<double>(high) - low) * 0.00048828125 + low);
         *FloatDestination(0) = value; break;
     }
-    case 432: case 433:
+    case 432:
     {
-        int argument;
         int rank = Settings().rank;
-        if (opcode == 432) argument = rank < 512 ? 0 : 2;
-        else argument = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
+        int argument = rank < 512 ? 0 : 2;
+        int *destination = IntDestination(); *destination = ReadIntArgument(argument); break;
+    }
+    case 433:
+    {
+        int rank = Settings().rank;
+        int argument = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
         int *destination = IntDestination(); *destination = ReadIntArgument(argument); break;
     }
     case 434:
