@@ -25,10 +25,14 @@ session. A zero whole runtime564 word then causes Sleep60ms; this is independent
 of the later resource flag and stage predicates.
 
 The animation pointer at main-runtime1BC is captured for its optional callback
-and event-word3C4 store, both with event2. The pointer is loaded **again** for
-actual ExecuteAnimationVm455630. A callback can replace it; notification and
-execution need not target the same VM. Completion publishes time scale1.0f and
-clears the two session transition values at4B0CBC/4B0CC0.
+and event-word3C4 store, both with event2. The source uses a natural `__fastcall`
+`NotifySessionAnimation` helper (VM in ECX, event in EDX); its cold inlined code
+now follows the native order exactly: load the VM in ECX, read the callback into
+EAX, preserve the original VM in ESI, then dispatch and publish the event. The
+pointer is loaded **again** for actual ExecuteAnimationVm455630. A callback can
+replace it; notification and execution need not target the same VM. Completion
+publishes time scale1.0f and clears the two session transition values at
+4B0CBC/4B0CC0.
 
 ## New-session settings path
 
@@ -170,13 +174,14 @@ The frame boundary is closed:
 The earlier description "layout and schedule only" was incomplete. Current
 differences include:
 
-* Animation notification captures the VM in ESI rather than first loading ECX;
-  event2 is materialized separately for the callback and later EBX use.
-* Character selection still uses different scratch registers. Score-row
-  addressing folds the18h displacement into LEA, changing both score and
-  signed-byte loads. The stage7 difficulty branch now emits native's `mov ecx,4`,
-  global store and shared ECX value; the non-stage7 path loads the global after
-  the branch.
+* Animation notification now matches the native ECX callback load, EAX indirect
+  target and ESI preservation sequence through the fastcall helper. Event2 is
+  carried in EDX/EBX across the callback; interpreter execution deliberately
+  reloads the possibly replaced global VM pointer.
+* Character selection still uses different scratch registers. The candidate
+  uses ESI for difficulty where native uses ECX, and folds the record-row base
+  into an indexed memory operand instead of native's separate base add. The
+  score/rank fields and signed-byte load semantics remain correct.
 * The B4 table value is now held in a local, then stored after the six queue
   clears. The candidate follows native's `fild`/`fdiv`/clear/store/`fxch` order.
   Lives and200/400 power branches still have different fall-through order.
@@ -184,8 +189,8 @@ differences include:
   and emits native `mov al`/`and al,8`; zero-extension and mask arithmetic still
   use EAX where native uses ECX.
 * Snapshot copy now precedes both the resource2 byte read and asset-row load.
-  The candidate uses `mov dl`/`test dl,2` rather than native's direct memory
-  `test byte ptr`; its asset-table base/element loads use EAX/ECX and reload the
+  The resource2 selector now emits the native direct-memory `test byte ptr`.
+  Asset-table base/element loads still use different registers and reload the
   captured owner, unlike native ECX/EDX with EAX retained. Creation and reuse
   share one result check, matching native's join, though the candidate uses
   `cmp eax,ebp` rather than native `test eax,eax`. The shared failure block and

@@ -44,6 +44,12 @@ __forceinline ChainElement *MakeStartChain(ChainCallback callback,void *context)
 }
 __forceinline RuntimeSessionStartMainView &Main()
 {return *reinterpret_cast<RuntimeSessionStartMainView *>(&g_MainRuntime);}
+__forceinline void __fastcall NotifySessionAnimation(AnimationEventVmView *animation, int event)
+{
+    AnimationVmEventCallback callback = animation->callback;
+    if (callback) callback(animation, event);
+    animation->event = static_cast<short>(event);
+}
 __forceinline RuntimeSessionStartSettingsView &Settings()
 {return *reinterpret_cast<RuntimeSessionStartSettingsView *>(&g_SessionSettings);}
 __forceinline void SetStartPower(int value)
@@ -79,9 +85,7 @@ int __cdecl StartRuntimeSession()
     {
         if(!Main().newSession)Sleep(60);
         const int event=2;
-        AnimationEventVmView *animation=Main().animation;
-        if(animation->callback)animation->callback(animation,event);
-        animation->event=event;
+        NotifySessionAnimation(Main().animation, event);
         ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(Main().animation));
         g_AnimationTimeScale=1.0f;
         Settings().transition7c=0;Settings().transition80=0;
@@ -96,12 +100,13 @@ int __cdecl StartRuntimeSession()
             else difficulty=g_SecondaryActorDifficulty;
             const int primary = g_SessionHostPrimarySelection;
             const int secondary = g_SessionHostSecondarySelection;
-            StoredScoreEntryView &record=
-                reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-                    records[primary*2+secondary].entries[difficulty][0];
-            Settings().highScore=static_cast<int>(record.score);
-            Settings().highScoreContinueCount=record.rank;
             if(!(g_StageResourceFlags&8u))Settings().continueCount=0;
+            Settings().highScore = static_cast<int>(
+                reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
+                    records[primary*2+secondary].entries[difficulty][0].score);
+            Settings().highScoreContinueCount =
+                reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
+                    records[primary*2+secondary].entries[difficulty][0].rank;
             Settings().value9c=0;Settings().score=0;Settings().bombs=event;
             if(g_SessionOwner43e4)
                 UpdateSessionHostBombs(g_SessionOwner43e4,event,Settings().bombFragments);
@@ -145,7 +150,7 @@ int __cdecl StartRuntimeSession()
             *reinterpret_cast<const char **volatile *>(&g_SessionHostAssetTable);
         self->assetWord=reinterpret_cast<unsigned int>(assetTable[0]);
         void *branchResult;
-        if(!(*reinterpret_cast<volatile unsigned char *>(&g_StageResourceFlags)&2u))
+        if(!(g_StageResourceFlags&2u))
         {
             if(!CreateReplaySession(self->mode) ||
                !CreateStageSceneStorage(g_SessionHostAssetTable[1]) ||

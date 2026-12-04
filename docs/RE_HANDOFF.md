@@ -1,16 +1,19 @@
 # TH12 reconstruction handoff — 2026-12-03
 
-The active reconstruction package is the shared sound-effect producer family
-at00453D90/00453E20/00453F10. Current work has recovered the zero-pan entry's
-native fastcall ABI (ignored ECX context, sound ID in EDX) and built a dedicated
-135-byte PE/MAP/PDB candidate; strict replay still has9 append-path instruction
-ordering differences. Positioned and stop candidates remain nonexact. Next
-recover actual caller contexts for the47 zero-pan references, then converge the
-two remaining producers. The operator assigned commit prefix `gpt-web:`;
-commits are local checkpoints only, and no push is authorized. Use selected
-sound/laser tests and affected-unit cold builds only; no full cold replay.
-Read [AGENTS.md](../AGENTS.md), this file, then the selected topic/source/ledger
-rows.
+The active reconstruction target is `StartRuntimeSession` (00421CD0, 1452
+native bytes / 378 instructions). Its maintained source and 49-case semantic
+fixture are present; the selected36-TU cold candidate is1436 bytes and remains
+nonexact. The animation notification now reproduces the native ECX/EAX/ESI
+sequence through a natural fastcall helper, and the resource2 selector emits
+the native direct-memory bit test. Remaining convergence includes difficulty
+register allocation, score-row address formation, resource publication, and
+the pause/sound-wait tail. The shared sound producer ABI checkpoint is already
+committed as `59a585a`. There is also a separate dirty opcode split in
+`SecondaryActorInstructions.cpp`; inspect/build its owning unit before saving
+that work. The operator assigned commit prefix `gpt-web:`; commits are local
+checkpoints only, and no push is authorized. Use selected owner builds and
+focused tests only; no full cold replay. Read [AGENTS.md](../AGENTS.md), this
+file, then the selected topic/source/ledger rows.
 
 ## Authority and current state
 
