@@ -1238,7 +1238,7 @@ renderer/global relocation.
 ## Session-owner 44F4 list update and draw paths
 
 `SessionOwner44f4Callbacks.cpp` now supplies the 296-byte update body at
-`0x428270`, the 40-byte draw traversal at `0x4283A0`, and ordinary C++ wrappers
+`0x428270`, the 45-byte draw traversal at `0x4283A0`, and ordinary C++ wrappers
 for the 92-byte update callback at `0x4283D0` and 25-byte draw callback at
 `0x428430`. The native update owner arrives in EDI from its callback; the
 maintained helper uses a normal C++ pointer parameter, so this source boundary
@@ -1263,9 +1263,18 @@ bit two before walking the list.
 The real-CRT owner fixture now exercises delay expiry, transition removal,
 virtual removal, link/count/last repair, unit and fractional timer paths, marker
 writes, draw skipping, all update gates, pause-time restoration and draw gating.
-All36 owner protocol cases pass. The normal-COFF candidate is 278/native296
-bytes for update, 45/native40 for draw traversal, 90/native92 for update wrapper
-and 26/native25 for draw wrapper. They remain nonexact. In particular, the
-native helpers consume owner pointers in EDI/EAX across their wrappers; normal
-C++ signatures introduce ordinary stack arguments. Do not claim exactness or
-force the registers with assembly/padding.
+All 36 owner protocol cases pass. The normal-COFF candidate is 278/native296 bytes for update (19/272 comparable
+bytes match), 45/native45 for draw traversal (31/45 bytes match), 90/native92 for
+update wrapper (1/68 comparable bytes match) and 26/native25 for draw wrapper
+(0/17 comparable bytes match). All four remain nonexact. The native helpers
+consume owner pointers in EDI/EAX across their wrappers; normal C++ signatures
+introduce ordinary stack arguments. Do not claim exactness or force the registers
+with assembly/padding.
+
+The callback boundaries are now independently reviewed. `0x4283A0` is 45 bytes,
+not 40: its 6-byte unreachable `lea ebx,[ebx]` is internal alignment, leaving39
+code bytes. The 92-byte update callback is referenced by the initializer at
+`0x428048`, and the 25-byte draw callback by `0x42809D`; the latter tail-jumps to
+the draw traversal. All three read-only spans have complete instruction decoding,
+no external interior references, and adjacent INT3 separation. Origin remains
+indeterminate for each; boundary review does not grant exactness.

@@ -1,7 +1,8 @@
 # TH12 reconstruction handoff — 2026-12-03
 
-The active reconstruction batch is the complete outer runtime-session startup
-owner421CD0 and its immediate callback/helper dependencies. The operator assigned
+The active reconstruction batch spans outer runtime-session startup421CD0 and
+its callback/owner dependencies, with current focus on SessionOwner44F4 update
+and draw paths plus SessionOwner4534 drawing-helper ABI. The operator assigned
 commit prefix `gpt-web:`; commits are local checkpoints only, and no push is
 authorized. No producer remains running. Read [AGENTS.md](../AGENTS.md), this
 file, then the selected topic/source/ledger rows.
@@ -80,6 +81,16 @@ real section6 and old-handle wait/close; thread creation is an observation
 boundary. Publish entry/active/stop after Stop and the handle after CRT return.
 Retain thread IDs on failure, fresh lock flags and exception prefixes. The entry
 has no observed arguments; original nominal thread callback type remains open.
+
+[SessionOwner44F4 callback/update paths](SECONDARY_EFFECTS.md) now have
+ordinary C++ bodies for update `428270`, draw traversal `4283A0`, update callback
+`4283D0` and draw callback `428430`. The focused real-CRT owner fixture passes
+36 cases. The native boundaries and callback data references have separate
+read-only reviews; the draw traversal's complete native extent is 45 bytes
+(including six bytes of internal LEA alignment), not 40. Current normal-COFF
+candidates are278/296,45/45,90/92 and26/25 bytes respectively, but byte
+comparison remains nonexact; native EDI/EAX private owner-register passing is
+still open. All three callback origins remain indeterminate.
 
 [4534 three-chain creation](SESSION_OWNER_4534_CREATION.md) is complete cold exact
 in one eight-TU actual-provider producer:

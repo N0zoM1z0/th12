@@ -49,13 +49,23 @@ results are ignored. Only after both registrations does `last` become
 The independently supplied variable-priority registration probe preserves the
 real shared registration interface, following the established 43D4 context.
 
-The callback addresses are 4283D0 and 428430. They are genuine external declared
-owners, not constant-one substitutes. They and their helper at 4283A0 are omitted
-inventory extents requiring independent boundary/origin review before future
-source or credit. Their diagnostic unresolved-address anchors are never run.
-Native update wrapper 4283D0 gates runtime flags 1/4/400 and temporarily zeros
-the time scale under flag 2; draw wrapper 428430 gates flag 4 and reaches 4283A0.
-This observation is a follow-up lead, not acceptance of those bodies.
+The callback addresses 4283D0 and 428430 and their draw helper 4283A0 now have
+complete ordinary C++ source in `SessionOwner44f4Callbacks.cpp`. The update
+callback gates session flags 1/4/400 and temporarily zeros/restores the animation
+time scale under flag 2; the draw callback gates flag4 and tail-jumps to the list
+traversal. The update body handles tween expiry, virtual/state removal, list
+repair, count/tail maintenance and first-timer advancement; the draw traversal
+captures next before virtual Slot0c and skips transition-state 1 nodes.
+
+Their read-only native spans and incoming references now have independent
+boundary reviews: 4283A0..4283CC (45 bytes, including six bytes of unreachable
+LEA alignment), 4283D0..42842B (92 bytes) and 428430..428448 (25 bytes). The
+initializer references the two callback entries; the draw wrapper jumps to the
+traversal. No external interior references were found. The 36-case real-CRT
+fixture now exercises update/draw traversal and callback pause/gates. These are
+source-semantic results only: the private native EDI/EAX owner-register protocol
+is not reproduced by ordinary C++ signatures, and no exact codegen credit is
+claimed. Origin remains indeterminate. See [secondary effects](SECONDARY_EFFECTS.md).
 
 ## Comparison and source protocols
 
