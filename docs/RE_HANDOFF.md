@@ -142,8 +142,8 @@ The outer owner421CD0 already has complete maintained source.
 
    | Owner | Current boundary/source state |
    | --- | --- |
-   |44F4 update4283D0/92, draw428430/25, helper4283A0/45 | Inventory gaps; review independently before adding source/credit |
-   |44F4 update body428270/296 | Already tracked/reviewed, origin indeterminate, no source |
+   |44F4 update4283D0/92, draw428430/25, helper4283A0/45 | Natural C++ callbacks/traversal in `SessionOwner44f4Callbacks.cpp`; 36 focused owner cases pass; normal-COFF wrappers90/26 vs native92/25 and draw helper45/native40, no exact credit |
+   |44F4 update body428270/296 | Natural C++ in `SessionOwner44f4Callbacks.cpp`; 36 focused owner cases pass; normal-COFF candidate278/native296, no exact credit |
    |4534 update44A860/7 | Inventory gap; review independently |
    |4534 draw44A870/10 + body44A4F0/210 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper219 and linked-PE helper224, wrappers5/16 vs native10, no exact credit |
    |4534 auxiliary44A880/10 + body44A5D0/649 | Natural C++ in `SecondaryEndingControllerDrawing.cpp`; 35 focused cases pass; normal-COFF helper579 and linked-PE helper592, wrappers5/16 vs native10, no exact credit |

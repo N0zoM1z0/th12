@@ -5,7 +5,9 @@
 // Slot names and unreviewed storage remain physical reconstruction views.
 struct LaserTweenStorageView
 {
-    unsigned char unknown000[0x14];
+    unsigned char unknown000[0x0c];
+    unsigned char unknown00c, unknown00d;
+    unsigned char unknown00e[6];
     SceneVmTimer time;
     unsigned char unknown028[0xc];
 };
@@ -129,6 +131,8 @@ public:
 
 typedef char LaserConstructionLayout[(
     sizeof(LaserTweenStorageView) == 0x34 &&
+    offsetof(LaserTweenStorageView, unknown00c) == 0x0c &&
+    offsetof(LaserTweenStorageView, unknown00d) == 0x0d &&
     offsetof(LaserTweenStorageView, time) == 0x14 &&
     sizeof(LaserDataInf) == 0x454 &&
     offsetof(LaserDataInf, previous) == 4 &&

@@ -1233,3 +1233,39 @@ inserting assembly/padding. The independent FindSecondaryActorById (39 bytes), F
 The two animation providers replay with zero linked-byte differences, including
 all five position-provider linked fields; the actor lookup retains its single
 renderer/global relocation.
+
+
+## Session-owner 44F4 list update and draw paths
+
+`SessionOwner44f4Callbacks.cpp` now supplies the 296-byte update body at
+`0x428270`, the 40-byte draw traversal at `0x4283A0`, and ordinary C++ wrappers
+for the 92-byte update callback at `0x4283D0` and 25-byte draw callback at
+`0x428430`. The native update owner arrives in EDI from its callback; the
+maintained helper uses a normal C++ pointer parameter, so this source boundary
+is semantic evidence, not an ABI/exactness claim.
+
+The first tween's bytes at owner-node offsets `+7C/+7D` are now named as the
+expiry delay and update marker. A nonzero delay advances as an unsigned byte;
+reaching two removes the node before its state/virtual checks. State one or a
+true virtual `Slot08` also removes the node. Removal invokes virtual `Unlink`,
+repairs both neighboring links, decrements the owner count, updates `last` when
+needed, and releases the allocation. Surviving nodes copy current to previous,
+advance the first timer using the session animation scale, and set the marker.
+The draw traversal captures `next` before calling virtual `Slot0c` and skips
+nodes in transition state one.
+
+The update callback reads the actual `g_SecondaryDialogueSession->flags`
+(`0x4B44E8`, flags at `+0x60`), not the main runtime flags. It gates bit zero,
+bit two and `0x400`; bit one temporarily sets `g_AnimationTimeScale` to zero,
+runs the node update, and restores the previous value. The draw callback gates
+bit two before walking the list.
+
+The real-CRT owner fixture now exercises delay expiry, transition removal,
+virtual removal, link/count/last repair, unit and fractional timer paths, marker
+writes, draw skipping, all update gates, pause-time restoration and draw gating.
+All36 owner protocol cases pass. The normal-COFF candidate is 278/native296
+bytes for update, 45/native40 for draw traversal, 90/native92 for update wrapper
+and 26/native25 for draw wrapper. They remain nonexact. In particular, the
+native helpers consume owner pointers in EDI/EAX across their wrappers; normal
+C++ signatures introduce ordinary stack arguments. Do not claim exactness or
+force the registers with assembly/padding.

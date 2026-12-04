@@ -16,7 +16,8 @@ def main() -> None:
     directory = ROOT / 'build/tests/session-owner-44f4'
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/SessionOwner44f4Initialization.cpp', 'src/SessionLowerCleanup.cpp',
-               'src/LaserDataConstruction.cpp', 'src/LaserDataDefaults.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp',
+               'src/SessionOwner44f4Callbacks.cpp', 'src/LaserDataConstruction.cpp',
+               'src/LaserDataDefaults.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp',
                'src/LogBuffer.cpp', 'tests/session-owner-44f4.cpp']
     objects = []
     for source in sources:

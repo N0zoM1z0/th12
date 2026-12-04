@@ -32,5 +32,7 @@ typedef char SessionListOwner44f4Layout[(sizeof(SessionListOwner44f4View)==0x490
 extern const char g_GameplayBulletAnimationFile[],g_SessionOwner44f4LoadError[];
 int __fastcall SessionOwner44f4UpdateCallback(void *context);
 int __fastcall SessionOwner44f4DrawCallback(void *context);
+int __cdecl UpdateSessionOwner44f4Nodes(SessionListOwner44f4View *self);
+int __cdecl DrawSessionOwner44f4Nodes(SessionListOwner44f4View *self);
 int __stdcall InitializeSessionOwner44f4(SessionListOwner44f4View *self);
 SessionListOwner44f4View *__cdecl CreateSessionOwner44f4();
