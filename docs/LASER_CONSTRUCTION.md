@@ -223,59 +223,42 @@ The source uses the existing paired polar primitive and angle normalizer; it
 adds no assembly or padding. A focused VC9/i386 real-CRT fixture covers all four
 edges, two-edge corner fan-out, disabled emission, follow-up sound and the
 no-crossing paths. The fixture passes. `LaserLineInf::Slot40` remains a natural
-source implementation, not an exact linked-code claim: its isolated linked
-candidate is 576/native677 bytes.
+source implementation, not an exact linked-code claim: the current isolated
+member-view candidate is 568/native677 bytes.
 
-The caller graph now includes the three secondary-instruction factory families
-and the four edge-emission call sites. The isolated edge-only graph constant-
-propagates the family to zero and reduces the factory candidate to150 bytes;
-the expanded graph retains all three families but produces225/native208 bytes.
-It still uses two stack arguments and `RET 8`, whereas the target uses the
-settings pointer in EDI and `RET 4`. The full graph therefore rules out a
-family-only specialization as an explanation. The natural C++ implementation
-is retained; this private register ABI is an explicit nonexact frontier, not a
-reason to add assembly or padding.
-
-## Session laser factory dispatch
-
-`CreateSessionLaser` at `0x428450` has a focused real-CRT source fixture in
-`scripts/test-session-laser-factory.py`. It verifies the 256-object capacity
-check (which occurs before serial increment), the serial floor of `0x10000`,
-the three family constructors, virtual `Slot04` dispatch with the original
-settings payload, and append order through the owner's sentinel-linked list.
-Unknown family values are also covered: they consume the serial but do not
-allocate, increment the live count or publish a node. All these source-level
-protocol cases pass with the pinned VC9/i386 toolchain.
-
-The remaining code-generation boundary is now more precisely characterized.
-Native callers pass the family selector on the stack and keep the settings
-pointer live in EDI; the factory forwards that preserved register to the new
-object's virtual `Slot04` call and returns with `RET 4`. The natural C++ source
-uses an explicit two-argument `__stdcall` interface, so its linked candidate
-uses stack arguments and `RET 8` instead. The candidate factory contribution
-is 225 bytes versus 208 native bytes; the candidate `LaserLineInf::Slot40`
-contribution is 576 bytes versus 677 native bytes. The complete C++ control
-flow and behavior are retained, but neither extent is claimed exact. No
-inline assembly, byte padding or synthetic instruction sequence is used to
-conceal this private-register calling-convention frontier.
+The source models the settings record as the receiver of
+`SessionLaserFactorySettingsView::CreateSessionLaser`, with family as its explicit
+argument. This is a natural C++ representation of the semantic relationship,
+but the pinned LTCG experiments do not recover the private EDI convention.
+The isolated family-0 edge graph constant-propagates the selector and produces
+a 150-byte candidate; its callsite pushes the settings pointer and the body
+returns with `RET 4`, so this is not equivalent to the native call protocol.
+The standalone factory probe produces 217 bytes versus 208 native and uses two
+stack arguments plus `RET 8`. Neither candidate is exact; no assembly or padding
+is used to force the private convention.
 
 ## Session laser factory and owner-list publication
 
-`CreateSessionLaser` now has a focused factory protocol fixture. It confirms the
-256-object ceiling (the 256th append succeeds; the next is rejected before the
-serial changes), increments the serial before family dispatch, clamps the serial
-floor to `0x10000`, and returns the incremented serial for an invalid family
-without allocating or publishing an object. Families 0/1/2 select the line,
-infinite and curve constructors respectively. A successful allocation stores
-the serial at object offset `0x80`, appends the object after the current owner
-`last` node, repairs both link directions, increments `count`, advances `last`,
-and invokes the selected virtual `Slot04` with the original settings pointer.
+`CreateSessionLaser` at `0x428450` has a focused real-CRT source fixture in
+`scripts/test-session-laser-factory.py`. It confirms the 256-object ceiling (the
+256th append succeeds; the next is rejected before the serial changes), serial
+increment before family dispatch, the `0x10000` serial floor, and the invalid-
+family behavior: consume the serial but do not allocate or publish a node.
+Families 0/1/2 select line, infinite and curve constructors. A successful
+allocation stores the serial at object offset `0x80`, appends after the current
+owner `last`, repairs both link directions, increments `count`, advances `last`,
+and invokes the selected virtual `Slot04` with the original settings record.
 
 The VC9/i386 real-CRT fixture links the actual base and concrete constructors;
 test-only virtual initializer overrides record family selection and settings
-identity so the factory protocol can be tested without executing the concrete
-game initialization/runtime providers. All family, invalid-family, serial-floor,
-ID, list-publication and capacity cases pass. The expanded caller graph retains
-all seven native factory call sites, but its LTCG candidate is225/native208 bytes
-and still uses two stack arguments plus `RET 8`; the native uses EDI for settings
-and `RET 4`. This remains an explicit nonexact calling-convention frontier.
+identity without executing game-only initialization providers. All family,
+invalid-family, serial-floor, ID, list-publication and capacity cases pass.
+The four affected focused suites also pass: owner 44F4 (36 cases), owner 4534
+(35 cases), factory protocol, and line-boundary edge wrapping. The native factory
+uses settings in EDI and family on the stack, forwards EDI to `Slot04`, and
+returns with `RET 4`. The current natural member-view source instead produces a
+217-byte standalone candidate versus 208 native bytes, with stack receiver and
+family arguments plus `RET 8`; the family-0 edge-only graph is a separate
+150-byte constant-specialized candidate that pushes the receiver on the stack.
+The private EDI calling convention remains open and none of these candidates is
+claimed exact.

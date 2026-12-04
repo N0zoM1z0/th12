@@ -22,7 +22,7 @@ typedef char LaserFactoryLayout[(
     offsetof(LaserFactoryIdView, id) == 0x80) ? 1 : -1];
 }
 
-unsigned int __stdcall CreateSessionLaser(int family, const void *settings)
+unsigned int SessionLaserFactorySettingsView::CreateSessionLaser(int family) const
 {
     LaserFactoryOwnerView *owner = static_cast<LaserFactoryOwnerView *>(g_SessionOwner44f4);
     // Capacity rejection precedes serial allocation in the native body.
@@ -46,6 +46,6 @@ unsigned int __stdcall CreateSessionLaser(int family, const void *settings)
     owner->last->next = object;
     ++owner->count;
     owner->last = object;
-    object->Slot04(settings);
+    object->Slot04(this);
     return owner->serial;
 }

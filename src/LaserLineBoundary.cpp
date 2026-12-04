@@ -58,7 +58,7 @@ int LaserLineInf::Slot40()
             settings.position.z = 0.0f;
             settings.angle = -angle;
             settings.speed = state.boundarySpeed;
-            CreateSessionLaser(0, &settings);
+            reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
         crossedBoundary = true;
     }
@@ -71,7 +71,7 @@ int LaserLineInf::Slot40()
             settings.position.z = 0.0f;
             settings.angle = -angle;
             settings.speed = state.boundarySpeed;
-            CreateSessionLaser(0, &settings);
+            reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
         crossedBoundary = true;
     }
@@ -84,7 +84,7 @@ int LaserLineInf::Slot40()
             settings.position.z = 0.0f;
             settings.angle = NormalizeAngle(-angle - kPi);
             settings.speed = state.boundarySpeed;
-            CreateSessionLaser(0, &settings);
+            reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
         crossedBoundary = true;
     }
@@ -98,7 +98,7 @@ int LaserLineInf::Slot40()
             settings.position.z = 0.0f;
             settings.angle = NormalizeAngle(-angle - kPi);
             settings.speed = state.boundarySpeed;
-            CreateSessionLaser(0, &settings);
+            reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
         crossedBoundary = true;
     }

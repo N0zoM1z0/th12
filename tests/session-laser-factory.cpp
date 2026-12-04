@@ -100,7 +100,7 @@ void CheckFactoryFamily(FactoryOwnerFixture &owner, int family, unsigned int exp
     g_ObservedFamily = -1;
     g_InitializerCalls = 0;
     memset(&g_Observed, 0, sizeof(g_Observed));
-    unsigned int returned = CreateSessionLaser(family, &g_Expected);
+    unsigned int returned = reinterpret_cast<const SessionLaserFactorySettingsView *>(&g_Expected)->CreateSessionLaser(family);
     assert(returned == expectedSerial);
     assert(owner.serial == expectedSerial);
     assert(owner.count == family + 1);
@@ -146,7 +146,7 @@ void InvalidFamilyConsumesSerialOnly()
     FactoryOwnerFixture owner;
     g_InitializerCalls = 0;
     LaserDataInf *sentinelNext = owner.sentinel.next;
-    unsigned int returned = CreateSessionLaser(3, &g_Expected);
+    unsigned int returned = reinterpret_cast<const SessionLaserFactorySettingsView *>(&g_Expected)->CreateSessionLaser(3);
     assert(returned == 0x10000);
     assert(owner.serial == 0x10000);
     assert(owner.count == 0);
@@ -161,7 +161,7 @@ void CapacityAllows256thThenRejects257th()
     g_InitializerCalls = 0;
     owner.count = 255;
     owner.serial = 0x23456;
-    unsigned int returned = CreateSessionLaser(0, &g_Expected);
+    unsigned int returned = reinterpret_cast<const SessionLaserFactorySettingsView *>(&g_Expected)->CreateSessionLaser(0);
     assert(returned == 0x23457);
     assert(owner.count == 256);
     assert(owner.serial == 0x23457);
@@ -170,7 +170,7 @@ void CapacityAllows256thThenRejects257th()
     assert(g_InitializerCalls == 1);
 
     LaserDataInf *last = owner.last;
-    returned = CreateSessionLaser(0, &g_Expected);
+    returned = reinterpret_cast<const SessionLaserFactorySettingsView *>(&g_Expected)->CreateSessionLaser(0);
     assert(returned == 0);
     assert(owner.count == 256);
     assert(owner.serial == 0x23457);
@@ -183,7 +183,7 @@ void SerialClampAfterIncrement()
     FactoryOwnerFixture owner;
     g_InitializerCalls = 0;
     owner.serial = 7;
-    unsigned int returned = CreateSessionLaser(3, &g_Expected);
+    unsigned int returned = reinterpret_cast<const SessionLaserFactorySettingsView *>(&g_Expected)->CreateSessionLaser(3);
     assert(returned == 0x10000);
     assert(owner.serial == 0x10000);
     assert(owner.count == 0);

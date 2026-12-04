@@ -1042,7 +1042,7 @@ CreateActor:
         settings.length = request.position.x; settings.value010 = request.position.y;
         settings.value018 = request.position.z; settings.value01c = At<float>(&request, 0x1d4);
         settings.offsetDistance = request.offsetRadius;
-        CreateSessionLaser(0, &settings); break;
+        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0); break;
     }
     case 603:
     {
@@ -1065,7 +1065,7 @@ CreateActor:
         At<unsigned int>(&settings, 0x54) = At<unsigned int>(&request, 0x1f4) | 2;
         At<int>(&settings, 0x44) = request.followupSound;
         At<unsigned int>(&settings, 0x48) = ReadIntArgument(1);
-        CreateSessionLaser(1, &settings); break;
+        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(1); break;
     }
     case 604: case 605: case 606: case 607: case 608: case 609:
     {
@@ -1108,7 +1108,7 @@ CreateActor:
         settings.speed = request.speed; settings.sound = request.sound;
         settings.unknown1dc = request.followupSound; settings.value010 = At<float>(&request, 0x1d4);
         At<unsigned int>(&settings, 0x24) |= 1; settings.offsetDistance = request.offsetRadius;
-        CreateSessionLaser(2, &settings); break;
+        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(2); break;
     }
     }
     return 0;

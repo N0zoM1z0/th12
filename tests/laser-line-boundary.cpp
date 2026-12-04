@@ -86,6 +86,30 @@ void InsideAndUnselectedEdges()
     assert(state.boundaryState == 0x1ff);
 }
 
+void ExactEdgesDoNotWrap()
+{
+    LaserLineStorage storage;
+    LaserLineInf *laser = reinterpret_cast<LaserLineInf *>(storage.bytes);
+    LaserLineBoundaryStateView &state =
+        *reinterpret_cast<LaserLineBoundaryStateView *>(laser);
+
+    Reset(laser, -192.0f, 100.0f, 0.0f, 0.0f, 4, 5.0f);
+    assert(laser->LaserLineInf::Slot40() == 0);
+    assert(g_Creatures == 0 && state.boundaryState == 0x1ff);
+
+    Reset(laser, 192.0f, 100.0f, 0.0f, 0.0f, 8, 5.0f);
+    assert(laser->LaserLineInf::Slot40() == 0);
+    assert(g_Creatures == 0 && state.boundaryState == 0x1ff);
+
+    Reset(laser, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f);
+    assert(laser->LaserLineInf::Slot40() == 0);
+    assert(g_Creatures == 0 && state.boundaryState == 0x1ff);
+
+    Reset(laser, 0.0f, 448.0f, 0.0f, 0.0f, 2, 5.0f);
+    assert(laser->LaserLineInf::Slot40() == 0);
+    assert(g_Creatures == 0 && state.boundaryState == 0x1ff);
+}
+
 void FourEdges()
 {
     LaserLineStorage storage;
@@ -135,8 +159,9 @@ void CornerAndSuppression()
 }
 }
 
-unsigned int __stdcall CreateSessionLaser(int family, const void *settings)
+unsigned int SessionLaserFactorySettingsView::CreateSessionLaser(int family) const
 {
+    const void *settings = this;
     assert(g_Creatures < 8);
     g_Families[g_Creatures] = family;
     g_Captured[g_Creatures] = *static_cast<const LaserLineInitialDataView *>(settings);
@@ -152,6 +177,7 @@ void __stdcall QueueMenuSound(int sound)
 int main()
 {
     InsideAndUnselectedEdges();
+    ExactEdgesDoNotWrap();
     FourEdges();
     CornerAndSuppression();
     return 0;
