@@ -45,7 +45,7 @@ public:
     CameraVector position;
     unsigned char unknown05c[0xc];
     float angle;
-    unsigned int unknown06c;
+    float length; // endpoint distance used by the line boundary test
     LaserTweenStorageView tweens[18];
     unsigned char unknown418[0x20];
     SceneVmTimer protectionTime;
@@ -141,6 +141,7 @@ typedef char LaserConstructionLayout[(
     offsetof(LaserDataInf, thirdTime) == 0x3c &&
     offsetof(LaserDataInf, position) == 0x50 &&
     offsetof(LaserDataInf, angle) == 0x68 &&
+    offsetof(LaserDataInf, length) == 0x6c &&
     offsetof(LaserDataInf, tweens) == 0x70 &&
     offsetof(LaserDataInf, protectionTime) == 0x438 &&
     offsetof(LaserDataInf, protection) == 0x44c &&

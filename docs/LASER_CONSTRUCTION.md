@@ -203,3 +203,25 @@ The remaining base virtual units use the explicit `laser-base-slotXX`,
 `laser-base-transition` and `laser-base-applyarea` selectors in the manifest;
 their single producer context is shared by the genuine defaults TU. Do not
 replay unrelated historical header cohorts or restore deleted caches by hand.
+
+## Line boundary transition and reflected copies
+
+`LaserLineInf::Slot40` at `0x429150` is now restored as ordinary C++. It forms
+the line endpoint from the base position plus the angle/length polar vector,
+then checks the strict playfield interior (`-192..192`, `0..448`). The recovered
+edge mask at `+0x184` selects top, bottom, left and right transitions. Top and
+bottom crossings reflect the Y coordinate and negate the angle; left and right
+crossings wrap the X coordinate across the 384-unit width and normalize the
+reflected angle. The optional `0x10` mask suppresses copy emission without
+suppressing the boundary-state cleanup. Each emitted copy reuses the stored
+`LaserLineInitialDataView`, replacing endpoint, angle and the speed word at
+`+0x168`; the existing factory then creates the new line. After a crossing the
+method clears bit `0x100` at `+0x430` and queues the signed follow-up sound at
+settings offset `0x1e4` when it is nonnegative.
+
+The source uses the existing paired polar primitive and angle normalizer; it
+adds no assembly or padding. A focused VC9/i386 real-CRT fixture covers all four
+edges, two-edge corner fan-out, disabled emission, follow-up sound and the
+no-crossing paths. The fixture passes. `LaserLineInf::Slot40` remains a natural
+source implementation, not an exact linked-code claim: the neighboring factory
+still has the original LTCG private EDI settings convention to recover.

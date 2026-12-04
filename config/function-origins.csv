@@ -457,7 +457,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004287C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00428AC0,unknown,LaserLineInitialization,indeterminate,unknown,th12-laser-line-selector-origin-2026-11-28
 0x00428B00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x00429150,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00429150,unknown,LaserLineBoundary,indeterminate,unknown,th12-laser-line-boundary-origin-2026-12-04
 0x00429400,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00429520,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00429610,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

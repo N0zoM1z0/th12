@@ -1037,7 +1037,7 @@ CreateActor:
         At<unsigned int>(&settings, 0x24) = At<unsigned int>(&request, 0);
         settings.angle = NormalizeAngle(request.angle);
         settings.speed = request.speed;
-        settings.sound = request.sound; settings.unknown1e4 = request.followupSound;
+        settings.sound = request.sound; settings.followupSound = request.followupSound;
         At<unsigned int>(&settings, 0x2c) |= 1;
         settings.length = request.position.x; settings.value010 = request.position.y;
         settings.value018 = request.position.z; settings.value01c = At<float>(&request, 0x1d4);

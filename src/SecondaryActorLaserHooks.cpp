@@ -148,7 +148,7 @@ int SecondaryActorConstructionState::CreateLinesFromRecords()
         settings.value010=128.0f;settings.length=128.0f;
         settings.value018=0.0f;settings.value01c=14.0f;
         settings.descriptor=7;settings.variant=6;
-        settings.sound=19;settings.unknown1e4=0xffffffff;
+        settings.sound=19;settings.followupSound=-1;
         controls[0].type=0x200;controls[0].values[2].integer=1200;
         unsigned int id;
         if(owner->count<256)
