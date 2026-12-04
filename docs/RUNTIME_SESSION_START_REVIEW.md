@@ -196,8 +196,9 @@ differences include:
   captured owner, unlike native ECX/EDX with EAX retained. Creation and reuse
   share one result check, matching native's join, though the candidate uses
   `cmp eax,ebp` rather than native `test eax,eax`. The shared failure block and
-  EBX chain-flag propagation now match. Pause-load scheduling and sound-wait
-  alignment still differ.
+  EBX chain-flag propagation now match. The pause reset now uses direct global-owner
+  assignments, producing the native `FLDZ; MOV EAX,[g_PauseRecordTiming]; FST
+  [EAX+2Ch]; FSTP [EAX+24h]` sequence. The sound-wait alignment still differs.
 
 The shared-result hypothesis has now been tested in maintained source. A
 single `void *branchResult` receives either the final creation factory
@@ -211,6 +212,11 @@ The fresh cold selected36-TU candidate contribution is1436 bytes against
 native1452. The latest bounded disassembly helper reports1224 raw differing
 bytes including linked fields; this is diagnostic only and grants no exact
 credit. The canonical comparator rejects the PDB extent before byte replay.
+The pause reset is now expressed as two direct global-owner assignments rather
+than a cached pointer/local zero. Its emitted `FLDZ`, pointer load and two x87
+stores match the native order exactly; the complete owner remains 16 bytes
+short and nonexact. The actual-provider source-semantic fixture passes all49
+focused cases after this change.
 The low-byte
 source view matches native's `mov al` load. The stage7 difficulty branch now
 matches the native store/load control flow and reduces the diagnostic count from

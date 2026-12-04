@@ -202,8 +202,8 @@ int __cdecl StartRuntimeSession()
             QueueMusicWaveRequest(0,g_SessionHostAssetTable[4]);
             QueueMusicWaveRequest(1,g_SessionHostAssetTable[5]);
         }
-        RuntimeSessionStartPauseView *pause=reinterpret_cast<RuntimeSessionStartPauseView *>(g_PauseRecordTiming);
-        pause->limit=0.0;pause->elapsed=0.0;
+        reinterpret_cast<RuntimeSessionStartPauseView *>(g_PauseRecordTiming)->limit=0.0;
+        reinterpret_cast<RuntimeSessionStartPauseView *>(g_PauseRecordTiming)->elapsed=0.0;
         SetStageTimer(&self->time,0);
         while(g_SoundManagerQueue.commands[0].opcode)Sleep(16);
         if(Settings().value78)Settings().transition80=0;
