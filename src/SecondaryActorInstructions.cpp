@@ -137,86 +137,129 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
     case 265:
         if (g_SecondaryMaster->slot01c) break;
-        opcode = 256;
-        goto CreateActor;
-    case 266:
-        if (g_SecondaryMaster->slot01c) break;
-        opcode = 257;
-        goto CreateActor;
-    case 267:
-        if (g_SecondaryMaster->slot01c) break;
-        opcode = 260;
-        goto CreateActor;
-    case 268:
-        if (g_SecondaryMaster->slot01c) break;
-        opcode = 261;
-        goto CreateActor;
-    case 271:
-        if (g_SecondaryMaster->slot01c) break;
-        opcode = 270;
-        goto CreateActor;
+        // The guarded opcode enters the ordinary relative-creation body.
     case 256:
     case 280:
-        opcode = 256;
-        goto CreateActor;
-    case 257:
-        opcode = 257;
-        goto CreateActor;
-    case 260:
-        opcode = 260;
-        goto CreateActor;
-    case 261:
-        opcode = 261;
-        goto CreateActor;
-    case 270:
-        opcode = 270;
-        goto CreateActor;
-CreateActor:
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
         SecondaryActorCreationParameters parameters;
         memset(&parameters, 0, sizeof(parameters));
-        bool relative = opcode == 256 || opcode == 260 || opcode == 280;
-        if (relative)
+        float x = world.position.x;
+        float first = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
+        parameters.position.x = first + x;
+        float y = world.position.y;
+        float second = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
+        parameters.position.y = second + y;
+        if (flags & 0x2000000)
         {
-            bool project = (flags & 0x2000000) != 0;
-            float x = world.position.x;
-            float first = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
-            parameters.position.x = first + x;
-            float y = world.position.y;
-            float second = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
-            parameters.position.y = second + y;
-            if (project)
-            {
-                CameraVector input = parameters.position;
-                input.z = world.position.z;
-                SelectActorInstructionCamera(&g_MainRuntime, 0);
-                CameraView &camera = StageRuntime(&g_MainRuntime).cameras[0].view;
-                D3DXVec3Project(&parameters.position, &input, &camera.viewport,
-                    &camera.projection, &camera.view, &At<D3DMATRIX>(&g_SessionSettings, 0x248));
-                parameters.position.x = static_cast<float>(parameters.position.x - 224.0);
-                parameters.position.y = static_cast<float>(parameters.position.y - 16.0);
-                parameters.position.z = 0.0f;
-            }
+            CameraVector input = parameters.position;
+            input.z = world.position.z;
+            SelectActorInstructionCamera(&g_MainRuntime, 0);
+            CameraView &camera = StageRuntime(&g_MainRuntime).cameras[0].view;
+            D3DXVec3Project(&parameters.position, &input, &camera.viewport,
+                &camera.projection, &camera.view, &At<D3DMATRIX>(&g_SessionSettings, 0x248));
+            parameters.position.x = static_cast<float>(parameters.position.x - 224.0);
+            parameters.position.y = static_cast<float>(parameters.position.y - 16.0);
+            parameters.position.z = 0.0f;
         }
-        else
-        {
-            parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
-            parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
-        }
-        if (opcode == 270)
-        {
-            parameters.position.x = static_cast<float>(parameters.position.x + At<float>(&g_MainRuntime, 0x204));
-            parameters.position.y = static_cast<float>(parameters.position.y + At<float>(&g_MainRuntime, 0x208));
-            parameters.position.z = ResolveFloatArgument(3, At<float>(instruction, word * 4 + 24));
-        }
-        int argument = opcode == 270 ? 4 : 3;
-        parameters.counterValue = ResolveIntArgument(argument, At<int>(instruction, word * 4 + argument * 4 + 12));
-        parameters.value1604 = ResolveIntArgument(argument + 1, At<int>(instruction, word * 4 + argument * 4 + 16));
-        parameters.primaryDrop = ResolveIntArgument(argument + 2, At<int>(instruction, word * 4 + argument * 4 + 20));
+        parameters.counterValue = ResolveIntArgument(3, At<int>(instruction, word * 4 + 24));
+        parameters.value1604 = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
+        parameters.primaryDrop = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
         memcpy(parameters.values, unknown23c, sizeof(parameters.values));
-        if (opcode == 260 || opcode == 261) parameters.flag18 = 1;
-        if (opcode == 270) parameters.flag25 |= 1;
+
+        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        break;
+    }
+    case 266:
+        if (g_SecondaryMaster->slot01c) break;
+        // The guarded opcode enters the ordinary absolute-creation body.
+    case 257:
+    {
+        int word = Add(At<int>(instruction, 16), 4) / 4;
+        SecondaryActorCreationParameters parameters;
+        memset(&parameters, 0, sizeof(parameters));
+        parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
+        parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
+        parameters.counterValue = ResolveIntArgument(3, At<int>(instruction, word * 4 + 24));
+        parameters.value1604 = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
+        parameters.primaryDrop = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
+        memcpy(parameters.values, unknown23c, sizeof(parameters.values));
+
+        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        break;
+    }
+    case 267:
+        if (g_SecondaryMaster->slot01c) break;
+        // The guarded opcode enters the relative creation body with flag18.
+    case 260:
+    {
+        int word = Add(At<int>(instruction, 16), 4) / 4;
+        SecondaryActorCreationParameters parameters;
+        memset(&parameters, 0, sizeof(parameters));
+        float x = world.position.x;
+        float first = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
+        parameters.position.x = first + x;
+        float y = world.position.y;
+        float second = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
+        parameters.position.y = second + y;
+        if (flags & 0x2000000)
+        {
+            CameraVector input = parameters.position;
+            input.z = world.position.z;
+            SelectActorInstructionCamera(&g_MainRuntime, 0);
+            CameraView &camera = StageRuntime(&g_MainRuntime).cameras[0].view;
+            D3DXVec3Project(&parameters.position, &input, &camera.viewport,
+                &camera.projection, &camera.view, &At<D3DMATRIX>(&g_SessionSettings, 0x248));
+            parameters.position.x = static_cast<float>(parameters.position.x - 224.0);
+            parameters.position.y = static_cast<float>(parameters.position.y - 16.0);
+            parameters.position.z = 0.0f;
+        }
+        parameters.counterValue = ResolveIntArgument(3, At<int>(instruction, word * 4 + 24));
+        parameters.value1604 = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
+        parameters.primaryDrop = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
+        memcpy(parameters.values, unknown23c, sizeof(parameters.values));
+        parameters.flag18 = 1;
+
+        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        break;
+    }
+    case 268:
+        if (g_SecondaryMaster->slot01c) break;
+        // The guarded opcode enters the absolute creation body with flag18.
+    case 261:
+    {
+        int word = Add(At<int>(instruction, 16), 4) / 4;
+        SecondaryActorCreationParameters parameters;
+        memset(&parameters, 0, sizeof(parameters));
+        parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
+        parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
+        parameters.counterValue = ResolveIntArgument(3, At<int>(instruction, word * 4 + 24));
+        parameters.value1604 = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
+        parameters.primaryDrop = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
+        memcpy(parameters.values, unknown23c, sizeof(parameters.values));
+        parameters.flag18 = 1;
+
+        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        break;
+    }
+    case 271:
+        if (g_SecondaryMaster->slot01c) break;
+        // The guarded opcode enters the world-relative creation body.
+    case 270:
+    {
+        int word = Add(At<int>(instruction, 16), 4) / 4;
+        SecondaryActorCreationParameters parameters;
+        memset(&parameters, 0, sizeof(parameters));
+        parameters.position.x = static_cast<float>(ResolveFloatArgument(1,
+            At<float>(instruction, word * 4 + 16)) + At<float>(&g_MainRuntime, 0x204));
+        parameters.position.y = static_cast<float>(ResolveFloatArgument(2,
+            At<float>(instruction, word * 4 + 20)) + At<float>(&g_MainRuntime, 0x208));
+        parameters.position.z = ResolveFloatArgument(3, At<float>(instruction, word * 4 + 24));
+        parameters.counterValue = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
+        parameters.value1604 = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
+        parameters.primaryDrop = ResolveIntArgument(6, At<int>(instruction, word * 4 + 36));
+        memcpy(parameters.values, unknown23c, sizeof(parameters.values));
+        parameters.flag25 |= 1;
         CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
         break;
     }

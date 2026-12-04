@@ -303,3 +303,38 @@ comparison still rejects because the current candidate PDB contribution is
 smaller than the native declared extent; no suffix is masked and no padding or
 assembly is introduced. Continue by comparing the body semantics, local stack
 layout, call sequence, and actual data ownership within each recovered branch.
+
+## December 4: separate actor creation and animation publication branches
+
+The next source checkpoint replaces the remaining opcode-value steering in the
+early creation/animation region with distinct natural C++ switch bodies. Actor
+creation now has separate bodies for relative creation (256/280), absolute
+creation (257), relative creation with the secondary flag (260), absolute
+creation with the secondary flag (261), and world-relative creation (270).
+Guarded opcodes265/266/267/268/271 keep their native master-slot early exit and
+then fall through to the corresponding operation body. Each body reads the
+actual argument positions and sets only its own creation flags; projection is
+performed by the relative forms only when the live actor flag requests it.
+
+Animation allocation is now independently expressed for259,262,269 and274.
+The259 path retains its negative-script early exit and second script read;262
+updates the primary script base/direction fields only for slot zero;269 uses
+script-base plus five;274 adds its argument before the five-script offset.
+Each branch releases and clears its own old animation slot before creating the
+new VM. The three publication opcodes263/272/273 now also have separate source
+bodies, preserving the world-position mode9 path for272 and the offset/scale
+updates unique to273.
+
+A targeted VC9 relink produced a 16,404-byte PDB contribution for the complete
+owner, versus the native 17,740-byte extent. The primary jump table now has143
+unique destinations on both sides. All356 opcode-map entries were compared by
+destination-equivalence class in the previous partition check; the current
+build retains the same143-way partition. The remaining1,336-byte owner gap and
+all instruction/field/stack differences remain open; strict complete-owner
+comparison still rejects. This checkpoint is real source-level branch
+reconstruction and code-generation evidence, not exact acceptance.
+
+The focused actor-instruction host, actor-instruction presentation, animation
+VM execution, and animation VM argument source examples all pass with the
+pinned VC9 i386 compiler and real CRT. No assembly, copied machine-code tables,
+or padding was added.
