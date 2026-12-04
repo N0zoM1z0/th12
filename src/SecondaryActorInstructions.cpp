@@ -135,12 +135,42 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     int opcode = instruction->opcode;
     switch (opcode)
     {
-    case 265: case 266: case 267: case 268: case 271:
+    case 265:
         if (g_SecondaryMaster->slot01c) break;
-        // The guarded forms share the complete corresponding creation arm.
-        opcode = opcode == 271 ? 270 : opcode == 265 ? 256 : opcode == 266 ? 257 : opcode == 267 ? 260 : 261;
+        opcode = 256;
         goto CreateActor;
-    case 256: case 257: case 260: case 261: case 270: case 280:
+    case 266:
+        if (g_SecondaryMaster->slot01c) break;
+        opcode = 257;
+        goto CreateActor;
+    case 267:
+        if (g_SecondaryMaster->slot01c) break;
+        opcode = 260;
+        goto CreateActor;
+    case 268:
+        if (g_SecondaryMaster->slot01c) break;
+        opcode = 261;
+        goto CreateActor;
+    case 271:
+        if (g_SecondaryMaster->slot01c) break;
+        opcode = 270;
+        goto CreateActor;
+    case 256:
+    case 280:
+        opcode = 256;
+        goto CreateActor;
+    case 257:
+        opcode = 257;
+        goto CreateActor;
+    case 260:
+        opcode = 260;
+        goto CreateActor;
+    case 261:
+        opcode = 261;
+        goto CreateActor;
+    case 270:
+        opcode = 270;
+        goto CreateActor;
 CreateActor:
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
@@ -191,62 +221,120 @@ CreateActor:
         break;
     }
     case 258: At<int>(this, 0x220) = ReadSecondaryIntArgument(owner->current, 0); break;
-    case 259: case 262: case 269: case 274:
+    case 259:
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
-        int script = 0;
-        if (opcode == 259 || opcode == 262) script = ReadSecondaryIntArgument(owner->current, 1);
+        int script = ReadSecondaryIntArgument(owner->current, 1);
         unsigned int *id = &animationIds[index];
         ReleaseSecondaryAnimation(*id);
         *id = 0;
-        if (opcode == 259 && script < 0) break;
-        if (opcode == 259)
-            script = ReadSecondaryIntArgument(owner->current, 1);
-        else if (opcode == 269) script = scriptBase + 5;
-        else if (opcode == 274)
-        {
-            int additional = ReadSecondaryIntArgument(owner->current, 1);
-            script = Add(Add(scriptBase, additional), 5);
-        }
+        if (script < 0) break;
+        script = ReadSecondaryIntArgument(owner->current, 1);
         *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script,
-            opcode == 259 ? Add(enabled, 7) : 8).value;
-        if (opcode == 259 && index == 0)
+            Add(enabled, 7)).value;
+        if (index == 0)
         {
             At<int>(this, 0x228) = ReadSecondaryIntArgument(owner->current, 1);
             At<int>(this, 0x224) = At<int>(this, 0x220);
         }
         SceneAnimationVmView *vm = Animation(id);
-        if (!index)
+        if (index == 0)
         {
             hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
             hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
         }
         if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
-        if (opcode == 262 && index == 0)
+        break;
+    }
+    case 262:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        int script = ReadSecondaryIntArgument(owner->current, 1);
+        unsigned int *id = &animationIds[index];
+        ReleaseSecondaryAnimation(*id);
+        *id = 0;
+        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
+        SceneAnimationVmView *vm = Animation(id);
+        if (index == 0)
+        {
+            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
+            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
+        }
+        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
+        if (index == 0)
         {
             flags |= 0x80000;
-            scriptBase = script; direction = 0;
+            scriptBase = script;
+            direction = 0;
             At<int>(this, 0x228) = script;
             At<int>(this, 0x224) = At<int>(this, 0x220);
         }
         break;
     }
-    case 263: case 272: case 273:
+    case 269:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        unsigned int *id = &animationIds[index];
+        ReleaseSecondaryAnimation(*id);
+        *id = 0;
+        int script = scriptBase + 5;
+        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
+        SceneAnimationVmView *vm = Animation(id);
+        if (index == 0)
+        {
+            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
+            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
+        }
+        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
+        break;
+    }
+    case 274:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        unsigned int *id = &animationIds[index];
+        ReleaseSecondaryAnimation(*id);
+        *id = 0;
+        int additional = ReadSecondaryIntArgument(owner->current, 1);
+        int script = Add(Add(scriptBase, additional), 5);
+        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
+        SceneAnimationVmView *vm = Animation(id);
+        if (index == 0)
+        {
+            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
+            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
+        }
+        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
+        break;
+    }
+    case 263:
     {
         bool relative = !(flags & 0x2000000);
         int script = ReadSecondaryIntArgument(owner->current, 1);
         int file = ReadSecondaryIntArgument(owner->current, 0);
-        AnimationVmId id(0);
-        if (opcode == 272 && !relative)
-            id = CreateSceneAnimationVmId(ActorFile(file), script, 9, &world.position, 0);
-        else id = PublishAtActor(this, ActorFile(file), script, opcode == 272, relative);
-        if (opcode == 273)
-        {
-            SceneAnimationVmView *vm = Animation(&id.value);
-            vm->offset = (flags & 0x2000000) ? world.position : *CacheActorInstructionPosition(&world.position);
-            At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
-            vm->flags.value |= 4;
-        }
+        PublishAtActor(this, ActorFile(file), script, false, relative);
+        break;
+    }
+    case 272:
+    {
+        bool relative = !(flags & 0x2000000);
+        int script = ReadSecondaryIntArgument(owner->current, 1);
+        int file = ReadSecondaryIntArgument(owner->current, 0);
+        if (!relative)
+            CreateSceneAnimationVmId(ActorFile(file), script, 9, &world.position, 0);
+        else
+            PublishAtActor(this, ActorFile(file), script, true, relative);
+        break;
+    }
+    case 273:
+    {
+        bool relative = !(flags & 0x2000000);
+        int script = ReadSecondaryIntArgument(owner->current, 1);
+        int file = ReadSecondaryIntArgument(owner->current, 0);
+        AnimationVmId id = PublishAtActor(this, ActorFile(file), script, false, relative);
+        SceneAnimationVmView *vm = Animation(&id.value);
+        vm->offset = (flags & 0x2000000) ? world.position : *CacheActorInstructionPosition(&world.position);
+        At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
+        vm->flags.value |= 4;
         break;
     }
     case 264:

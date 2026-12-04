@@ -274,3 +274,32 @@ and real CRT. These are focused lower-provider/source-semantic tests; they do
 not execute the complete dispatcher in the original game. The four remaining
 merged groups are now the immediate continuation target. No assembly, copied
 native table bytes, or padding is used.
+
+
+## December 4: restore the complete native opcode partition
+
+The next source refinement separates the five guarded actor-creation opcodes
+(265/266/267/268/271), the corresponding ordinary creation forms, the four
+animation allocation forms (259/262/269/274), and the three animation
+publication forms (263/272/273). The creation forms retain their distinct
+argument layouts and flags; the animation forms now own their individual
+release/create/publish sequences rather than switching on the opcode inside a
+shared arm. The guarded forms preserve the master-slot early exit before
+entering the corresponding creation path.
+
+The current targeted VC9 build has a 15,740-byte PDB contribution. The native
+owner is 17,740 bytes, so the 2,000-byte extent gap remains open. The native
+and candidate main tables each contain 143 unique targets. More importantly,
+comparing all 356 opcode-map entries by their destination equivalence classes
+produces 143 classes on both sides and zero partition mismatches: every opcode
+selects the same shared-versus-distinct destination class as the original.
+This supersedes the earlier four-merged-group checkpoint above. It is a
+control-flow/code-generation milestone, not exact function acceptance.
+
+Focused source/provider checks pass for actor instruction hosts, actor
+instruction presentation, animation VM execution, and animation VM arguments
+with the pinned VC9 i386 compiler and real CRT. The strict complete-owner
+comparison still rejects because the current candidate PDB contribution is
+smaller than the native declared extent; no suffix is masked and no padding or
+assembly is introduced. Continue by comparing the body semantics, local stack
+layout, call sequence, and actual data ownership within each recovered branch.
