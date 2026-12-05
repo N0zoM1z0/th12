@@ -9,12 +9,14 @@ follow-up pair-control refinement is 16,708/native17,740 bytes (1,032 short),
 with the native four/four/seven control1/control2/timer call counts. The next creation
 projection refinement is 16,604/native17,740 bytes (1,136 short); it restores
 13 float-resolve calls and one camera selection/projection site. The 143-way
-opcode partition remains identical.
+opcode partition remains identical. The shared 602/603/611 settings record lifetime
+then reduces the frame from 4C0h to 2E0h (native308h); the candidate
+contribution is 16,516 bytes (1,224 short).
 The relative creation projection correction then produces16,604/native17,740
 bytes: 256/280 test the projection flag before resolving coordinates; 260/267
 never project. Native float-resolver/camera/project call counts13/1/1 now agree. A virtual call through the real adapter,
 with the adapter TU compiled as normal COFF, now gives the candidate the native
-`mov ebx, ecx` receiver setup. The candidate frame remains `0x4c0` versus native
+`mov ebx, ecx` receiver setup. The shared laser settings lifetime now produces a `0x2e0` frame versus native
 `0x308`; the full dispatcher is not exact. See
 [the dispatcher review](ACTOR_DISPATCHER.md) for the evidence and next stack /
 local-lifetime frontier.

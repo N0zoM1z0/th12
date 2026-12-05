@@ -34,6 +34,7 @@
 #include "SoundEffectEnqueue.hpp"
 #include "AngleMath.hpp"
 #include <math.h>
+#include <new>
 
 namespace
 {
@@ -101,6 +102,17 @@ __forceinline void PairTweenWithExternalControls(SecondaryConstructionPairTween 
     tween->target[0] = target0; tween->target[1] = target1;
     ResetActorPairTweenTime(tween);
 }
+// The three mutually exclusive laser setup arms reuse the same native record slot.
+// The byte member supplies storage for the 208h record with a C++03 constructor;
+// each arm begins the lifetime of only its actual settings object.
+union ActorInstructionSettingsScratch
+{
+    LaserLineInitialDataView line;
+    LaserCurveInitialDataView curve;
+    unsigned char storage[0x208];
+};
+typedef char ActorInstructionSettingsScratchSize[(
+    sizeof(ActorInstructionSettingsScratch) == 0x208) ? 1 : -1];
 __forceinline float ReflectAngle(float angle)
 {
     float value = NormalizeAngle(static_cast<float>(angle - 1.5707963705062866));
@@ -146,6 +158,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
 {
     SecondaryInstruction *instruction = owner->current->instruction;
     short opcode = instruction->opcode;
+    ActorInstructionSettingsScratch settingsScratch;
     switch (opcode)
     {
     case 265:
@@ -1299,7 +1312,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 602:
     {
-        LaserLineInitialDataView settings;
+        LaserLineInitialDataView &settings = *new (&settingsScratch.line) LaserLineInitialDataView;
         memset(&settings, 0, sizeof(settings));
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);
@@ -1317,7 +1330,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 603:
     {
-        ActorInstructionRecord208 settings;
+        ActorInstructionRecord208 &settings = *new (settingsScratch.storage) ActorInstructionRecord208;
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);
         memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x58, request.controls, sizeof(request.controls));
@@ -1401,7 +1414,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 611:
     {
-        LaserCurveInitialDataView settings;
+        LaserCurveInitialDataView &settings = *new (&settingsScratch.curve) LaserCurveInitialDataView;
         memset(&settings, 0, sizeof(settings));
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);

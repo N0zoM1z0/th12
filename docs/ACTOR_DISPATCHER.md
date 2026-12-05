@@ -379,16 +379,6 @@ bytes (1,032 short) and the 4C0h versus 308h frame gap remains. Matching call
 counts are not byte convergence. The focused actor pair tween source fixture
 passes with VC9 i386 and the real CRT.
 
-The follow-up pair-tween refinement restores the two existing control-reset
-owners in the three positive-duration pair initializations of opcodes321/323.
-The two pair initializations in305/307/329/331 retain their direct field copies;
-the single-pair operation retains its existing calls. The selected incremental
-VC9 relink now has exactly four calls to each control reset and seven to
-ResetActorPairTweenTime, as in the native owner. Its complete PDB contribution
-is 16,708/native17,740; the ECX receiver is retained and the stack frame remains
-4C0h. This restores native call multiplicities and raw control-word copies, not
-exact code generation; the incremental build is diagnostic only.
-
 ### Relative creation projection correction
 
 Native 41555D (256/280, guarded265) samples the world X coordinate and tests
@@ -411,20 +401,24 @@ acceptance or a full cold receipt. A first incremental trial had an obsolete
 fastcall probe object and failed entry validation; the corrected fresh probe
 passes the actual entry identity check.
 
-## December 5: distinguish projected and unprojected actor creation
+## December 5: recover the shared laser-creation record lifetime
 
-Native 41555D (256/280, also the successful guard 265) tests the projection
-flag before resolving the two position arguments. The projected arm resolves
-them into a separate camera input vector; the ordinary arm writes the creation
-position directly. Native 4158BD (260, also the successful guard 267) never
-projects: it creates relative to the actor and sets creation flag18. Restore
-these distinct behaviors, including the argument evaluation order.
+The native 602, 603 and 611 branches begin at 4189C0, 418B60 and 418D37.
+Each addresses the same aligned local record base (ESP+84h before argument
+pushes). Line and curve clear their own 1E8h/1E0h records; infinite uses the
+real 208h record constructor before reading its index. The arms are mutually
+exclusive. Model that lifetime with a C++03-compatible union of actual POD
+settings records and storage for the constructor-bearing record, rather than
+three independent address-taken allocations. No inert bytes are added: the
+208h member is the actual infinite settings allocation.
 
-The selected incremental VC9 relink, after recompiling the current stdcall
-virtual probe, owns 16,604/native17,740 bytes and keeps the ECX receiver.
-The 356-entry main opcode map still has the identical 143-way destination
-partition. The candidate now has the native 13 ResolveFloatArgument calls,
-one SelectActorInstructionCamera and one D3DXVec3Project call, alongside the
-four/four/seven pair-control/timer resets. The larger byte-count shortfall
-(1,136 bytes) does not invalidate the recovered semantics. This is diagnostic
-relink evidence, not a strict exactness acceptance.
+The selected incremental VC9 candidate owns 16,516/native17,740 bytes. Its
+frame reservation changes from 4C0h to 2E0h versus native308h (absolute frame
+gap from 1B8h to 28h). Candidate branches share ESP+8Ch after adjusting for
+the memset size push, and retain the 1E8h/1E0h clears, the real record
+constructor, and the 6Ch-dword settings control copies. ECX receiver and
+the full 356-entry/143-class opcode destination partition are preserved;
+pair-control/timer call multiplicities remain four/four/seven. This is a
+source lifetime and stack-allocation improvement, not exact codegen: 1,224
+owner bytes and further body/ABI/linkage differences remain open. The
+incremental anchor link is diagnostic, not a cold acceptance receipt.
