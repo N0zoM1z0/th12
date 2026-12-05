@@ -338,3 +338,27 @@ The focused actor-instruction host, actor-instruction presentation, animation
 VM execution, and animation VM argument source examples all pass with the
 pinned VC9 i386 compiler and real CRT. No assembly, copied machine-code tables,
 or padding was added.
+
+## December 5: restore the dispatcher receiver through the real virtual adapter
+
+The caller-context experiment now models the actual path rather than explicitly
+calling the adapter's qualified base implementation. The diagnostic probe is a
+stdcall entry which invokes `actor->ExecuteInstruction()` virtually, and the
+adapter TU is selected as normal COFF instead of LTCG. Its independently cold
+11-byte unit still replays exact, including the sole REL32 to the state owner.
+
+A selected incremental relink freshly compiled the dispatcher and probe while
+reusing 70 unchanged support objects. The resulting state-owner prologue now
+starts its body with `mov ebx, ecx`, matching the native entry; the earlier
+qualified-call context produced `mov ebx, [ebp+8]`. This resolves the receiver
+register frontier without an invented ABI declaration or assembly. The link
+used 117 unresolved-symbol data anchors for diagnostic dependencies, so it is
+not a complete cold-owner receipt or exactness proof.
+
+The PDB contribution remains 16,788 bytes against the native 17,740-byte
+extent, a 952-byte shortfall. The candidate frame is still `0x4c0` versus the
+native `0x308` (a `0x1b8` excess). The main 143-way opcode destination partition
+is unchanged. Next investigate the real local/temporary lifetime and stack
+layout, then the remaining call/field and body instruction differences. The
+shared creation-parameter scope experiment did not change the emitted owner
+size or hash and was discarded. No padding or assembly was introduced.

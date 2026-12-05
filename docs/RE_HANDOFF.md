@@ -1,19 +1,39 @@
-# TH12 reconstruction handoff — 2026-12-03
+# TH12 reconstruction handoff — 2026-12-05
 
-The active reconstruction target is `StartRuntimeSession` (00421CD0, 1452
-native bytes / 378 instructions). Its maintained source and 49-case semantic
-fixture are present; the selected36-TU cold candidate is1436 bytes and remains
-nonexact (strict PDB extent is16 bytes short). Animation notification, the
-resource2 direct-memory bit test, score/rank read-and-clear order, and the
-200/400 start-power branch order now follow the native instruction sequence.
-Remaining convergence includes primary/secondary scratch-register allocation,
-factory/failure-tail layout, the adjustment ECX/EAX sequence, and pause/sound
-wait scheduling. The shared sound producer ABI checkpoint is `59a585a`; the
-rank-selected instruction split is committed as `582ab11`. The operator
-assigned commit prefix `gpt-web:`; commits are local checkpoints only, and no
-push is authorized. Use selected owner builds and focused tests only; no full
-cold replay. Read [AGENTS.md](../AGENTS.md), this file, then the selected
-topic/source/ledger rows.
+The current operator-directed active package is the complete secondary actor
+instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
+bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
+main opcode map and 143-way destination-equivalence partition are recovered.
+The latest incremental caller-context build produces a 16,788-byte PDB
+contribution, still 952 bytes short. A virtual call through the real adapter,
+with the adapter TU compiled as normal COFF, now gives the candidate the native
+`mov ebx, ecx` receiver setup. The candidate frame remains `0x4c0` versus native
+`0x308`; the full dispatcher is not exact. See
+[the dispatcher review](ACTOR_DISPATCHER.md) for the evidence and next stack /
+local-lifetime frontier.
+
+Two adjacent leaves are now independently exact: the 11-byte adapter at
+`0x004154C0` and `SetActorInstructionSetting` at `0x0041C550` (19 bytes). The
+latter's full cold PE/MAP/PDB replay has zero differences and no linked fields.
+The current commits are local checkpoints `1e36d23` and `784ee8b`; no push is
+authorized. Continue with selected owner builds, focused tests and multiple
+`gpt-web:` commits after substantive progress. Do not run a full cold replay,
+use assembly/padding, or treat the diagnostic anchor image as a runnable game.
+Read [AGENTS.md](../AGENTS.md), this file, then the selected topic/source/ledger
+rows.
+
+## Previous StartRuntimeSession checkpoint (2026-12-03)
+
+The prior active reconstruction target was `StartRuntimeSession` (00421CD0,
+1452 native bytes / 378 instructions). Its maintained source and 49-case
+semantic fixture are present; the selected36-TU cold candidate was1436 bytes
+and remained nonexact (strict PDB extent was16 bytes short). Animation
+notification, the resource2 direct-memory bit test, score/rank read-and-clear
+order, and the 200/400 start-power branch order followed the native instruction
+sequence. Remaining convergence included primary/secondary scratch-register
+allocation, factory/failure-tail layout, the adjustment ECX/EAX sequence, and
+pause/sound wait scheduling. The shared sound producer ABI checkpoint was
+`59a585a`; the rank-selected instruction split was committed as `582ab11`.
 
 ## Authority and current state
 

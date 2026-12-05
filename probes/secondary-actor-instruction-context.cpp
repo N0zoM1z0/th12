@@ -4,5 +4,5 @@
 // no script, constructor or game runtime is executed by this image.
 extern "C" int __stdcall SecondaryActorInstructionProbe(SecondaryActorConstructionView *actor)
 {
-    return actor->SecondaryActorConstructionView::ExecuteInstruction();
+    return actor->ExecuteInstruction();
 }
