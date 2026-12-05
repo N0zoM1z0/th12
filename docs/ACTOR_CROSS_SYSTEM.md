@@ -737,3 +737,9 @@ quantization helper again produces43 bytes. The native uses one
 reciprocal divide and one IDIV with the quotient/remainder subtraction.
 No artificial volatile, assembly or padding is introduced. The strict
 comparator rejects the extent; source presence is not exact acceptance.
+
+The bounded real-CRT source fixture passes seventeen cases covering
+positive/negative quantization boundaries, zero, INT_MIN/INT_MAX,
+and bytewise preservation of the settings record. Run
+`scripts/repo-python scripts/test-session-graze-value.py`. This is
+semantic source evidence, not an exactness claim.
