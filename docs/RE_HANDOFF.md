@@ -33,6 +33,10 @@ The native switch organization refinement produces16,804/native17,740
 bytes, frame2D0h/native308h. All143 case destination classes now occur
 in native relative order (2,295 order inversions reduced to zero), and
 the three native laser factory call sites are restored.
+The explicit animation position input and separate273 post-publication
+position copies produce16,836/native17,740 bytes; all143 ordered
+destinations, frame2D0h and actor reads117/42 remain. The native
+position-register lifetime and distinct263 publication tail remain open.
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair length
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,

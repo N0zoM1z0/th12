@@ -557,3 +557,24 @@ native ECX receiver retained. The integer read bridge still reverses
 the native receiver/index registers, and the float read/destination
 bridges use a different temporary. The remaining animation publish
 tail and byte/linkage obligations are open; this diagnostic is not exact.
+
+## December 5: separate post-publication animation position paths
+
+The native inlined publication sites receive the actor world-position
+pointer before allocation and locking, rather than deriving it within
+the publisher. Model that actual position input explicitly. Opcode273
+retains the position pointer in source across publication and lookup,
+then reloads the projection flag and separately copies either the
+absolute position or the position cache result, as in the native
+41620Bh/41622Eh paths. The previous conditional aggregate expression
+merged all three component writes after selecting the input pointer.
+
+The selected VC9 incremental link emits separate X/Y stores in these
+two paths; Z still uses a common store and the compiler recomputes the
+position pointer after lookup rather than retaining the native EDI
+local. The full owner is16,836/native17,740 bytes, frame2D0h/native308h.
+All143 main destinations still have native relative order and equivalence
+classes, actor argument reads117/42 and laser factory calls3 remain.
+The separate263 publication tail remains merged (one missing BindScript
+and PrimaryFront call site). The 904-byte extent gap and private ABI,
+stack and complete byte/linkage comparison remain open. Diagnostic only.

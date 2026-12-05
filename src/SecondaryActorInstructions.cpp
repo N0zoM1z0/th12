@@ -122,8 +122,8 @@ __forceinline float ReflectAngle(float angle)
     float value = NormalizeAngle(static_cast<float>(angle - 1.5707963705062866));
     return NormalizeAngle(static_cast<float>(1.5707963705062866 - value));
 }
-__forceinline AnimationVmId PublishAtActor(SecondaryActorConstructionState *self,
-    SceneAnimationFileView *file, int script, bool back, bool relative)
+__forceinline AnimationVmId PublishAtActor(SceneAnimationFileView *file,
+    int script, const CameraVector *position, bool back, bool relative)
 {
     if (g_MainRuntime.flags & 0x8000)
     {
@@ -134,7 +134,6 @@ __forceinline AnimationVmId PublishAtActor(SecondaryActorConstructionState *self
     SceneAnimationVmView *vm = AllocateSceneAnimationVm();
     vm->flags2 |= 1;
     vm->layer = 9;
-    const CameraVector *position = &self->world.position;
     if (!position)
     {
         CameraVector zero = {0.0f, 0.0f, 0.0f};
@@ -380,13 +379,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(this, ActorFile(file), script, false, true);
+            PublishAtActor(ActorFile(file), script, &world.position, false, true);
         }
         else
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(this, ActorFile(file), script, false, false);
+            PublishAtActor(ActorFile(file), script, &world.position, false, false);
         }
         break;
     case 272:
@@ -395,7 +394,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(this, ActorFile(file), script, true, true);
+            PublishAtActor(ActorFile(file), script, &world.position, true, true);
         }
         else
         {
@@ -414,21 +413,25 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 273:
     {
+        const CameraVector *position = &world.position;
         AnimationVmId id(0);
         if (!(flags & 0x2000000))
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(this, ActorFile(file), script, false, true);
+            id = PublishAtActor(ActorFile(file), script, position, false, true);
         }
         else
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(this, ActorFile(file), script, false, false);
+            id = PublishAtActor(ActorFile(file), script, position, false, false);
         }
         SceneAnimationVmView *vm = Animation(&id.value);
-        vm->offset = (flags & 0x2000000) ? world.position : *CacheActorInstructionPosition(&world.position);
+        if (flags & 0x2000000)
+            vm->offset = *position;
+        else
+            vm->offset = *CacheActorInstructionPosition(position);
         At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
         vm->flags.value |= 4;
         break;
