@@ -333,3 +333,11 @@ distance directly recovers the native frame and comparison. The cold
 VC9 PE/MAP/PDB build owns all123 bytes and its sole DIR32 field at
 offset6 binds g_SecondaryMaster at4B43DCh. The strict comparator
 reports zero differences.
+
+The bounded real-CRT fixture exercises empty lists, all four individual
+exclusion bits, unrelated flags, strict radius boundaries, negative
+radius, equal-distance list order, ignored Z coordinates, unordered
+coordinates/limits, and squared-radius underflow. It uses synthetic
+storage for the reviewed actor/master fields, not the reconstructed
+game or substitute virtual methods. Run
+`scripts/repo-python scripts/test-actor-nearest.py`.
