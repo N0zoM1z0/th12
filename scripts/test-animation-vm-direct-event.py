@@ -15,7 +15,8 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/animation-vm-direct-event'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/AnimationVmDirectEvent.cpp', 'tests/animation-vm-direct-event.cpp']
+    sources = ['src/AnimationVmDirectEvent.cpp', 'src/AnimationVmOffsetEvent.cpp',
+               'tests/animation-vm-direct-event.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
@@ -44,7 +45,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('direct animation VM event source examples passed (VC9 i386, real CRT)')
+    print('direct and offset animation VM event source examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':

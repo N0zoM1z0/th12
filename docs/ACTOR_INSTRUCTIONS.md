@@ -531,3 +531,11 @@ constant-zero copy or an inferred caller implementation. The selected
 cold VC9 PE/MAP/PDB build owns all33 bytes, has no linked fields and
 passes the strict comparator with zero differences. Original nominal
 type and whole caller reconstruction remain open.
+
+The existing direct-event real-CRT fixture now also checks the offset
+owner with nine explicit selector/event pairs, including positive and
+negative signed-short boundaries, 16-bit wrap, INT_MIN and INT_MAX,
+and the no-callback case. The callback sees the previous event value;
+its mutation is overwritten with the narrowed event, and related
+child VMs are untouched. Run
+`scripts/repo-python scripts/test-animation-vm-direct-event.py`.
