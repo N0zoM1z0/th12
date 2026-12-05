@@ -19,7 +19,10 @@ assignment refinement produces16,504/native17,740 bytes with a 2E8h frame
 float-destination call sites. The latest rank-selected emission, animation,
 steering and host flag paths produce16,828/native17,740 bytes (912 short),
 with a 2E8h frame, 143-way main partition and both difficulty tables.
-The full dispatcher is not exact. See
+The full dispatcher is not exact. The adjacent animation factory 41C6A0
+now has a complete181/native181-byte diagnostic owner with its publisher
+temporary/result copy restored before unlock; private ABI and full comparison
+remain open. See
 [the dispatcher review](ACTOR_DISPATCHER.md) for the evidence and next stack /
 local-lifetime frontier.
 

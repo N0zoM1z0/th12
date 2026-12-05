@@ -18,7 +18,7 @@ AnimationVmId __stdcall CreateActorAnimationVmId(SceneAnimationFileView *file,
     CameraVector zero = {0.0f, 0.0f, 0.0f};
     vm->offset = zero;
     file->BindScript(vm, script);
-    AnimationVmId id = PublishSceneVmPrimaryFront(vm);
+    AnimationVmId id(PublishSceneVmPrimaryFront(vm).value);
     if (g_MainRuntime.flags & 0x8000)
     {
         LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);

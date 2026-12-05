@@ -186,20 +186,23 @@ explicitly zeroed before binding. File+130 increments before allocation.
 The runtime guard uses critical section nine and its byte depth, reloading the
 runtime flag after binding/publication before deciding whether to unlock.
 The native result is copied from the publisher's local ID into the hidden caller
-destination before LeaveCriticalSection. The candidate also writes that output
-before unlocking, but passes it directly to the publisher and removes the local
-ID/copy. The relative timing of the flag test and result store consequently
-differs. Preserve that native observation when recovering genuine caller context.
+destination before LeaveCriticalSection. Constructing the returned ID from the
+published object's value (rather than copy-initializing the named return
+object directly from the publisher) preserves this temporary and the
+pre-unlock copy in the selected VC9 candidate. Initializing an ID to zero
+and then assigning the publisher's result was also tried; that emitted an
+extra zero store into the hidden result and was rejected.
 
-The cold primary candidate is **174/native181 bytes**, with complete PDB/MAP
-ownership and exhaustive decoding. All eleven fields have unique canonical
-bindings and native external multiplicities: six runtime references, two Win32
-IAT fields and three actual game services. Full replay has 160 differing/missing
-positions, including all seven absent native bytes. Native file EDI/layer EAX
-and two stack words differ from candidate file ECX/layer EAX at entry, although
-both end RET8. Script binding and publication also have different private
-register assignments in this bounded actual-provider context. Strict comparison
-rejects ownership size; this is a complete source frontier, not an exact unit.
+The former cold candidate was174/native181 bytes. The new selected
+compile/link produces a complete181-byte primary PDB contribution and retains
+the two-stage publication/copy with the flag test before the copy. It still
+passes file in ECX/layer in EAX, instead of native EDI/EAX, and reserves
+0Ch rather than native10h stack bytes; binding and publication private
+registers also differ. The cold producer timed out during its final link;
+all five freshly compiled objects were then linked successfully with a
+validated probe entry. This resumed link has no complete cold receipt and
+is diagnostic only. The remaining ABI, instruction ordering and linkage
+differences preclude exact acceptance.
 
 The existing real-CRT ANM execution fixture now includes this actual factory.
 It exercises valid scripts through the real interpreter and lower providers,
