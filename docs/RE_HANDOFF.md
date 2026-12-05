@@ -51,6 +51,9 @@ publication call counts4/3 agree with native.
 The encoded-name pointer loop and difficulty selection locals yield
 17,064/native17,740 bytes (676 short), frame2E8h, all143 ordered
 destinations and117/42 reads; the encoded-name arm is224/native231.
+The Cartesian/steering tween snapshot refinement of301/303 and312/313
+produces17,144/native17,740 bytes (596 short), with the same2E8h
+frame,143 ordered classes and117/42 reads.
 The direct VM event leaf40D6E0 is independently exact (25 bytes,
 no linked fields, optional callback then signed event field store).
 The adjacent tracking exclusion predicate at407B60 is now independently

@@ -683,3 +683,25 @@ evidence, not exact. Three natural relative-address expressions for
 the separate61-byte IntDestination bridge were also tried; each
 retains the same two ADD-order differences, so that source was not
 changed or credited.
+
+## December 5: recover Cartesian and steering tween snapshots
+
+Native301/303 copies the two external control vectors and the motion
+position, then resolves the target Y sentinel before the X sentinel
+and copies the resulting three-component target. Represent the vector
+copies as complete aggregates rather than separate numeric assignments.
+Native312/313 sets the mode, snapshots the target angle/zero-speed pair
+and initial angle, resolves the initial speed, reads duration, resets
+the two controls, and copies the completed pairs before resetting time.
+Restore those local pair lifetimes and complete eight-byte copies.
+
+The selected VC9 incremental relink retains the real normal COFF
+animation binding provider. Complete owner17,144/native17,740 bytes
+(596 short), frame2E8h/native308h. The301 local extent grows from305
+to330/native347; the312 local extent grows from601 to627/native653.
+The latter now uses the native pair snapshots and integer component
+stores after the two control calls. All143 ordered classes, 356 map
+entries, ECX receiver, actor reads117/42, raw integer reads48,
+binding/front4/3, laser calls3 and reset calls4/4/7 remain. This is
+diagnostic evidence only; the private register allocations, remaining
+body and complete linkage comparison stay open.

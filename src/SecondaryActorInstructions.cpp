@@ -566,13 +566,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         else
         {
             tween.duration = ReadSecondaryIntArgument(owner->current, 0);
-            tween.control1 = g_AnimationExternalVector;
-            tween.control2 = g_AnimationExternalVector;
+            memcpy(&tween.control1, &g_AnimationExternalVector, sizeof(tween.control1));
+            memcpy(&tween.control2, &g_AnimationExternalVector, sizeof(tween.control2));
             tween.mode = ReadSecondaryIntArgument(owner->current, 1);
-            tween.initial = motion.position;
-            CameraVector target = {!(x > -999999.0) ? motion.position.x : x,
-                !(y > -999999.0) ? motion.position.y : y, 0.0f};
-            tween.target = target;
+            memcpy(&tween.initial, &motion.position, sizeof(tween.initial));
+            if (!(y > -999999.0)) y = motion.position.y;
+            if (!(x > -999999.0)) x = motion.position.x;
+            CameraVector target = {x, y, 0.0f};
+            memcpy(&tween.target, &target, sizeof(target));
             ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&tween));
             motion.flags &= ~3u;
         }
@@ -823,12 +824,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         else if (fabs(static_cast<float>(angle - 1.5707963705062866)) < 0.05)
             angle = angle >= 1.5707963705062866 ? 1.6207963228225708f : 1.5207964181900024f;
         tween.mode = ReadIntArgument(1);
-        float initialAngle = angle;
-        float initialSpeed = ReadSecondaryFloatArgument(owner->current, 2);
+        SecondaryMotionPair target = {angle, 0.0f};
+        SecondaryMotionPair initial;
+        initial.x = angle;
+        initial.y = ReadSecondaryFloatArgument(owner->current, 2);
         tween.duration = ReadIntArgument(0);
         ResetActorPairControl1(&tween); ResetActorPairControl2(&tween);
-        tween.initial[0] = initialAngle; tween.initial[1] = initialSpeed;
-        tween.target[0] = angle; tween.target[1] = 0.0f;
+        memcpy(tween.initial, &initial, sizeof(initial));
+        memcpy(tween.target, &target, sizeof(target));
         ResetActorPairTweenTime(&tween); motion.flags &= ~3u;
         break;
     }
