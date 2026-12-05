@@ -94,9 +94,12 @@ The integer argument now has only two residual bytes in its second pop-cursor
 update: native emits `add esi,-4`, while the candidate emits `sub esi,4`. The
 operations have identical signed cursor semantics, but the canonical byte
 comparison still rejects them. A dedicated natural C++ integer-argument pop
-helper isolates this cursor form; the shared generic typed-pop path remains
-unchanged, preserving the independently exact integer-reference owner. Both
-full extents remain 146 bytes. The float argument keeps an explicit index seed
+helper isolates this cursor form; its first decrement retains a signed local,
+while the second uses unsigned modulo addition before converting the byte
+cursor back to the stack's signed field. The shared generic typed-pop path
+remains unchanged, preserving the independently exact integer-reference
+owner. The full integer-argument extent remains 146 bytes. The float argument
+keeps an explicit index seed
 in a moved local and produces 179 versus 175 bytes; the candidate parameter-cell
 pointer also uses a different register. The integer destination's two differences
 exchange its final base/offset ADD order. Neither matching size nor semantic

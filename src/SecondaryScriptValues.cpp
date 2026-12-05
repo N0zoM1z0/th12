@@ -54,20 +54,23 @@ __forceinline bool PopFloat(SecondaryStack *stack, float *value)
 }
 __forceinline int PopIntArgument(SecondaryStack *stack, void *output)
 {
-    unsigned int top = static_cast<unsigned int>(stack->top);
-    if (static_cast<int>(top) - 4 < 0)
+    int top = stack->top;
+    if (top - 4 < 0)
         return -1;
-    top -= 4u;
-    stack->top = static_cast<int>(top);
+    top -= 4;
+    stack->top = top;
     SecondaryValue *value = static_cast<SecondaryValue *>(output);
     value->bits = *reinterpret_cast<unsigned int *>(stack->data + top);
-    top += 0xfffffffcu;
-    stack->top = static_cast<int>(top);
+    unsigned int next = static_cast<unsigned int>(top) + 0xfffffffcu;
+    top = static_cast<int>(next);
+    stack->top = top;
     char type = static_cast<char>(stack->data[top]);
     if (type == 'f')
         value->integer = static_cast<int>(value->real);
     return 0;
 }
+
+
 
 }
 
