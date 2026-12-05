@@ -471,3 +471,22 @@ actor integer/float read site counts remain different (122/45 versus
 native117/42); branch-tail sharing and private ABI allocation remain open.
 The first link attempt timed out; the subsequent selected relink completed
 with a validated entry. No assembly, padding, or exact acceptance.
+
+## December 5: recover shared emission selection tails
+
+Native506,517 and518 converge at4180C5/4180D4: the low-rank
+paths share the first argument read, and all rank paths store the first
+count before reading/storing the selected second count. Native514 and515
+likewise share the lower-rank paths and the middle speed-store/read tail
+at418275. Keep the actual shared C++ control flow and separate opcode
+entrypoints instead of relying on independent branch copies to merge.
+All branches capture rank once, and only the selected arguments are read.
+
+The selected VC9 incremental relink has a complete16,728-byte PDB
+contribution (native17,740) and frame2E0h (native308h). Although the length
+gap grows by100 bytes relative to the preceding16,828-byte trial, reachable
+call-site sharing now agrees with the reviewed native paths. Actor float
+read count45->42 (native42), actor integer read count122->119 (native117).
+The 356-entry/143-class opcode partition and ECX receiver remain intact;
+the two extra integer reads and private register allocation remain open.
+This is diagnostic codegen evidence, not exact acceptance.

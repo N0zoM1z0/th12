@@ -159,6 +159,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     SecondaryInstruction *instruction = owner->current->instruction;
     short opcode = instruction->opcode;
     ActorInstructionSettingsScratch settingsScratch;
+    // The emission selection cases share their final writes after resolving
+    // the first value and choosing the second argument.
+    SessionActorEmissionRequest *selectedRequest;
+    int secondArgument;
+    int selectedCount;
+    int selectedRank;
+    float selectedSpeed;
     switch (opcode)
     {
     case 265:
@@ -1183,11 +1190,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     }
     case 506:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.columns = static_cast<short>(ReadIntArgument(1));
-        request.rows = static_cast<short>(ReadIntArgument(2)); break;
-    }
+        selectedRequest = &Request(this, ReadIntArgument(0));
+    readFirstEmissionCount:
+        selectedCount = ReadIntArgument(1);
+        secondArgument = 2;
+    writeEmissionCounts:
+        selectedRequest->columns = static_cast<short>(selectedCount);
+        selectedRequest->rows = static_cast<short>(ReadIntArgument(secondArgument));
+        break;
     case 507:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
@@ -1243,57 +1253,51 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     }
     case 514:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        int rank = Settings().rank;
-        if (rank >= 512)
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 512)
         {
-            request.speed = ReadFloatArgument(5);
-            request.minimumSpeed = ReadFloatArgument(6);
+            selectedRequest->speed = ReadFloatArgument(5);
+            selectedRequest->minimumSpeed = ReadFloatArgument(6);
+            break;
         }
-        else if (rank >= -512)
-        {
-            request.speed = ReadFloatArgument(3);
-            request.minimumSpeed = ReadFloatArgument(4);
-        }
-        else
-        {
-            request.speed = ReadFloatArgument(1);
-            request.minimumSpeed = ReadFloatArgument(2);
-        }
+        if (selectedRank < -512)
+            goto readLowEmissionSpeed;
+    readMiddleEmissionSpeed:
+        selectedSpeed = ReadFloatArgument(3);
+        secondArgument = 4;
+    writeEmissionSpeeds:
+        selectedRequest->speed = selectedSpeed;
+        selectedRequest->minimumSpeed = ReadFloatArgument(secondArgument);
         break;
-    }
+    readLowEmissionSpeed:
+        selectedRequest->speed = ReadFloatArgument(1);
+        selectedRequest->minimumSpeed = ReadFloatArgument(2);
+        break;
     case 515:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        int rank = Settings().rank;
-        if (rank >= 600)
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 600)
         {
-            request.speed = ReadFloatArgument(9);
-            request.minimumSpeed = ReadFloatArgument(10);
+            selectedSpeed = ReadFloatArgument(9);
+            secondArgument = 10;
+            goto writeEmissionSpeeds;
         }
-        else if (rank >= 200)
+        if (selectedRank >= 200)
         {
-            request.speed = ReadFloatArgument(7);
-            request.minimumSpeed = ReadFloatArgument(8);
+            selectedSpeed = ReadFloatArgument(7);
+            secondArgument = 8;
+            goto writeEmissionSpeeds;
         }
-        else if (rank >= -200)
+        if (selectedRank >= -200)
         {
-            request.speed = ReadFloatArgument(5);
-            request.minimumSpeed = ReadFloatArgument(6);
+            selectedSpeed = ReadFloatArgument(5);
+            secondArgument = 6;
+            goto writeEmissionSpeeds;
         }
-        else if (rank >= -600)
-        {
-            request.speed = ReadFloatArgument(3);
-            request.minimumSpeed = ReadFloatArgument(4);
-        }
-        else
-        {
-            request.speed = ReadFloatArgument(1);
-            request.minimumSpeed = ReadFloatArgument(2);
-        }
-        break;
-    }
+        if (selectedRank >= -600)
+            goto readMiddleEmissionSpeed;
+        goto readLowEmissionSpeed;
     case 516:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
@@ -1305,57 +1309,41 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     }
     case 517:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        int rank = Settings().rank;
-        if (rank >= 512)
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 512)
         {
-            request.columns = static_cast<short>(ReadIntArgument(5));
-            request.rows = static_cast<short>(ReadIntArgument(6));
+        readHighEmissionCount:
+            selectedCount = ReadIntArgument(5);
+            secondArgument = 6;
+            goto writeEmissionCounts;
         }
-        else if (rank >= -512)
-        {
-            request.columns = static_cast<short>(ReadIntArgument(3));
-            request.rows = static_cast<short>(ReadIntArgument(4));
-        }
-        else
-        {
-            request.columns = static_cast<short>(ReadIntArgument(1));
-            request.rows = static_cast<short>(ReadIntArgument(2));
-        }
-        break;
-    }
+        if (selectedRank < -512)
+            goto readFirstEmissionCount;
+    readMiddleEmissionCount:
+        selectedCount = ReadIntArgument(3);
+        secondArgument = 4;
+        goto writeEmissionCounts;
     case 518:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        int rank = Settings().rank;
-        if (rank >= 600)
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 600)
         {
-            request.columns = static_cast<short>(ReadIntArgument(9));
-            request.rows = static_cast<short>(ReadIntArgument(10));
+            selectedCount = ReadIntArgument(9);
+            secondArgument = 10;
+            goto writeEmissionCounts;
         }
-        else if (rank >= 200)
+        if (selectedRank >= 200)
         {
-            request.columns = static_cast<short>(ReadIntArgument(7));
-            request.rows = static_cast<short>(ReadIntArgument(8));
+            selectedCount = ReadIntArgument(7);
+            secondArgument = 8;
+            goto writeEmissionCounts;
         }
-        else if (rank >= -200)
-        {
-            request.columns = static_cast<short>(ReadIntArgument(5));
-            request.rows = static_cast<short>(ReadIntArgument(6));
-        }
-        else if (rank >= -600)
-        {
-            request.columns = static_cast<short>(ReadIntArgument(3));
-            request.rows = static_cast<short>(ReadIntArgument(4));
-        }
-        else
-        {
-            request.columns = static_cast<short>(ReadIntArgument(1));
-            request.rows = static_cast<short>(ReadIntArgument(2));
-        }
-        break;
-    }
+        if (selectedRank >= -200)
+            goto readHighEmissionCount;
+        if (selectedRank >= -600)
+            goto readMiddleEmissionCount;
+        goto readFirstEmissionCount;
     case 519:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
