@@ -362,3 +362,28 @@ is unchanged. Next investigate the real local/temporary lifetime and stack
 layout, then the remaining call/field and body instruction differences. The
 shared creation-parameter scope experiment did not change the emitted owner
 size or hash and was discarded. No padding or assembly was introduced.
+
+## December 5: pair-tween helper ownership follows the native call graph
+
+The pair-tween setup is split by its actual native call pattern. Opcodes 309/311
+retain direct external-control copies, while the three paired updates in 321/323
+call the two exact reset leaves; 312/313 retain their separate reset pair. A
+selected incremental relink now has exactly four calls each to
+`ResetActorPairControl1` and `ResetActorPairControl2`, matching native four each,
+and seven `ResetActorPairTweenTime` calls, also matching native. The selected
+candidate call sites are 1928h, 1D82h, 1DCAh and 1E18h relative to the owner;
+the native sites are 1F1Ch, 1F5Ah, 1F98h and 230Fh. This repairs a real helper
+ownership/call-graph mismatch, although the owner contribution is now 16,708
+bytes (1,032 short) and the 4C0h versus 308h frame gap remains. Matching call
+counts are not byte convergence. The focused actor pair tween source fixture
+passes with VC9 i386 and the real CRT.
+
+The follow-up pair-tween refinement restores the two existing control-reset
+owners in the three positive-duration pair initializations of opcodes321/323.
+The two pair initializations in305/307/329/331 retain their direct field copies;
+the single-pair operation retains its existing calls. The selected incremental
+VC9 relink now has exactly four calls to each control reset and seven to
+ResetActorPairTweenTime, as in the native owner. Its complete PDB contribution
+is 16,708/native17,740; the ECX receiver is retained and the stack frame remains
+4C0h. This restores native call multiplicities and raw control-word copies, not
+exact code generation; the incremental build is diagnostic only.

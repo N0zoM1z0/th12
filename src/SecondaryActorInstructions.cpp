@@ -90,6 +90,17 @@ __forceinline void PairTween(SecondaryConstructionPairTween *tween, int duration
     tween->target[0] = target0; tween->target[1] = target1;
     ResetActorPairTweenTime(tween);
 }
+__forceinline void PairTweenWithExternalControls(SecondaryConstructionPairTween *tween,
+    int duration, int mode, float initial0, float initial1, float target0, float target1)
+{
+    tween->duration = duration;
+    ResetActorPairControl1(tween);
+    ResetActorPairControl2(tween);
+    tween->mode = mode;
+    tween->initial[0] = initial0; tween->initial[1] = initial1;
+    tween->target[0] = target0; tween->target[1] = target1;
+    ResetActorPairTweenTime(tween);
+}
 __forceinline float ReflectAngle(float angle)
 {
     float value = NormalizeAngle(static_cast<float>(angle - 1.5707963705062866));
@@ -701,9 +712,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         else
         {
-            PairTween(&pairTweens[first ? 0 : 1], duration, mode, 0.0f, initialSpeed, 0.0f, speed);
-            PairTween(&pairTweens[first ? 2 : 3], duration, mode, initialRadius, initialRadial, radius, radial);
-            PairTween(&pairTweens[first ? 4 : 5], duration, mode, initialTilt, initialRatio, tilt, ratio);
+            PairTweenWithExternalControls(&pairTweens[first ? 0 : 1], duration, mode,
+                0.0f, initialSpeed, 0.0f, speed);
+            PairTweenWithExternalControls(&pairTweens[first ? 2 : 3], duration, mode,
+                initialRadius, initialRadial, radius, radial);
+            PairTweenWithExternalControls(&pairTweens[first ? 4 : 5], duration, mode,
+                initialTilt, initialRatio, tilt, ratio);
             motion.flags |= 3; motion.velocity = motion.position;
             RecomposeSecondaryMotion(Motion(&motion)); UpdateSecondaryActorPosition(this);
         }

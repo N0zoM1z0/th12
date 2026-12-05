@@ -4,8 +4,9 @@ The current operator-directed active package is the complete secondary actor
 instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
-The latest incremental caller-context build produces a 16,788-byte PDB
-contribution, still 952 bytes short. A virtual call through the real adapter,
+The caller-context build produced a 16,788-byte PDB contribution. The
+follow-up pair-control refinement is 16,708/native17,740 bytes (1,032 short),
+with the native four/four/seven control1/control2/timer call counts. A virtual call through the real adapter,
 with the adapter TU compiled as normal COFF, now gives the candidate the native
 `mov ebx, ecx` receiver setup. The candidate frame remains `0x4c0` versus native
 `0x308`; the full dispatcher is not exact. See
@@ -15,8 +16,7 @@ local-lifetime frontier.
 Two adjacent leaves are now independently exact: the 11-byte adapter at
 `0x004154C0` and `SetActorInstructionSetting` at `0x0041C550` (19 bytes). The
 latter's full cold PE/MAP/PDB replay has zero differences and no linked fields.
-The current commits are local checkpoints `1e36d23` and `784ee8b`; no push is
-authorized. Continue with selected owner builds, focused tests and multiple
+The commits are local checkpoints; no push is authorized. Continue with selected owner builds, focused tests and multiple
 `gpt-web:` commits after substantive progress. Do not run a full cold replay,
 use assembly/padding, or treat the diagnostic anchor image as a runnable game.
 Read [AGENTS.md](../AGENTS.md), this file, then the selected topic/source/ledger
