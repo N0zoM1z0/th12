@@ -158,14 +158,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SecondaryActorCreationParameters parameters;
         memset(&parameters, 0, sizeof(parameters));
         float x = world.position.x;
-        float first = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
-        parameters.position.x = first + x;
-        float y = world.position.y;
-        float second = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
-        parameters.position.y = second + y;
         if (flags & 0x2000000)
         {
-            CameraVector input = parameters.position;
+            CameraVector input;
+            input.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16)) + x;
+            float y = world.position.y;
+            input.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20)) + y;
             input.z = world.position.z;
             SelectActorInstructionCamera(&g_MainRuntime, 0);
             CameraView &camera = StageRuntime(&g_MainRuntime).cameras[0].view;
@@ -174,6 +172,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             parameters.position.x = static_cast<float>(parameters.position.x - 224.0);
             parameters.position.y = static_cast<float>(parameters.position.y - 16.0);
             parameters.position.z = 0.0f;
+        }
+        else
+        {
+            parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16)) + x;
+            float y = world.position.y;
+            parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20)) + y;
         }
         parameters.counterValue = ResolveIntArgument(3, At<int>(instruction, word * 4 + 24));
         parameters.value1604 = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
@@ -215,18 +219,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float y = world.position.y;
         float second = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
         parameters.position.y = second + y;
-        if (flags & 0x2000000)
-        {
-            CameraVector input = parameters.position;
-            input.z = world.position.z;
-            SelectActorInstructionCamera(&g_MainRuntime, 0);
-            CameraView &camera = StageRuntime(&g_MainRuntime).cameras[0].view;
-            D3DXVec3Project(&parameters.position, &input, &camera.viewport,
-                &camera.projection, &camera.view, &At<D3DMATRIX>(&g_SessionSettings, 0x248));
-            parameters.position.x = static_cast<float>(parameters.position.x - 224.0);
-            parameters.position.y = static_cast<float>(parameters.position.y - 16.0);
-            parameters.position.z = 0.0f;
-        }
         parameters.counterValue = ResolveIntArgument(3, At<int>(instruction, word * 4 + 24));
         parameters.value1604 = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
         parameters.primaryDrop = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));

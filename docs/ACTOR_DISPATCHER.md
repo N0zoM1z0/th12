@@ -314,7 +314,8 @@ creation with the secondary flag (261), and world-relative creation (270).
 Guarded opcodes265/266/267/268/271 keep their native master-slot early exit and
 then fall through to the corresponding operation body. Each body reads the
 actual argument positions and sets only its own creation flags; projection is
-performed by the relative forms only when the live actor flag requests it.
+performed only by 256/280 (and guarded265) when the live actor flag requests it;
+260/267 retain direct relative coordinates.
 
 Animation allocation is now independently expressed for259,262,269 and274.
 The259 path retains its negative-script early exit and second script read;262
@@ -387,3 +388,25 @@ ResetActorPairTweenTime, as in the native owner. Its complete PDB contribution
 is 16,708/native17,740; the ECX receiver is retained and the stack frame remains
 4C0h. This restores native call multiplicities and raw control-word copies, not
 exact code generation; the incremental build is diagnostic only.
+
+### Relative creation projection correction
+
+Native 41555D (256/280, guarded265) samples the world X coordinate and tests
+flags mask02000000 before the first float resolution. Its projected arm reads
+the two relative coordinates into a separate camera input vector, reads world Z,
+then selects camera0 and projects. Its unprojected arm writes the two creation
+coordinates directly. Native 4158BD (260, guarded267) does not test the projection
+flag or call camera/project services; it writes the direct relative coordinates
+and sets creation flag18. The maintained C++ now preserves this distinction and
+the pre-resolution flag decision.
+
+The selected incremental build with freshly compiled dispatcher and stdcall
+virtual-call probe (reusing unchanged support objects) retains the ECX state
+receiver and all356 opcode-map entries' 143-way equivalence partition. It has
+13 ResolveFloatArgument calls, one SelectActorInstructionCamera, one
+D3DXVec3Project, and four/four/seven pair-control1/control2/timer-reset calls,
+all matching native multiplicity. PDB contribution16,604/native17,740 remains
+1,136 bytes short; this is a behavior/call-structure correction, not exact
+acceptance or a full cold receipt. A first incremental trial had an obsolete
+fastcall probe object and failed entry validation; the corrected fresh probe
+passes the actual entry identity check.
