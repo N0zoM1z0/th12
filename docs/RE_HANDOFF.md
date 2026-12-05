@@ -37,6 +37,9 @@ The explicit animation position input and separate273 post-publication
 position copies produce16,836/native17,740 bytes; all143 ordered
 destinations, frame2D0h and actor reads117/42 remain. The native
 position-register lifetime and distinct263 publication tail remain open.
+The explicit327 tween reset writes and 603 infinite-record address
+lifetime produce16,916/native17,740 bytes (824 short), retain the
+2D0h frame and all143 ordered destinations and117/42 actor reads.
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair length
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,

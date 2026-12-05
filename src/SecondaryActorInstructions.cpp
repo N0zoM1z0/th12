@@ -514,12 +514,23 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         local.position.y = offset.position.y + local.position.y;
         local.position.z = offset.position.z + local.position.z;
         offset.position = g_AnimationExternalVector;
-        offset.speed = local.speed = 0.0f;
-        offset.velocity = g_AnimationExternalVector; local.velocity = g_AnimationExternalVector;
-        offset.flags &= ~3u; local.flags &= ~3u;
-        offset.flags &= ~2u; local.flags &= ~2u;
-        localTween.duration = offsetTween.duration = 0;
-        for (int i = 0; i != 6; ++i) pairTweens[i].duration = 0;
+        offset.speed = 0.0f;
+        local.speed = 0.0f;
+        offset.velocity = g_AnimationExternalVector;
+        local.velocity = g_AnimationExternalVector;
+        offset.flags &= ~3u;
+        local.flags &= ~3u;
+        offset.flags &= ~2u;
+        local.flags &= ~2u;
+        // Reset both Cartesian tweens and all three pairs of polar tweens.
+        localTween.duration = 0;
+        offsetTween.duration = 0;
+        pairTweens[0].duration = 0;
+        pairTweens[1].duration = 0;
+        pairTweens[2].duration = 0;
+        pairTweens[3].duration = 0;
+        pairTweens[4].duration = 0;
+        pairTweens[5].duration = 0;
         break;
     case 300: case 302:
     {
@@ -1275,7 +1286,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 603:
     {
-        ActorInstructionRecord208 &settings = *new (settingsScratch.storage) ActorInstructionRecord208;
+        ActorInstructionRecord208 *record =
+            reinterpret_cast<ActorInstructionRecord208 *>(settingsScratch.storage);
+        new (record) ActorInstructionRecord208;
+        ActorInstructionRecord208 &settings = *record;
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);
         memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x58, request.controls, sizeof(request.controls));

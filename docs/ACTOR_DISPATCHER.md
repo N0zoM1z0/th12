@@ -578,3 +578,30 @@ classes, actor argument reads117/42 and laser factory calls3 remain.
 The separate263 publication tail remains merged (one missing BindScript
 and PrimaryFront call site). The 904-byte extent gap and private ABI,
 stack and complete byte/linkage comparison remain open. Diagnostic only.
+
+## December 5: recover motion reset writes and infinite record lifetime
+
+Opcode327 explicitly resets the two Cartesian tween durations followed
+by the six polar pair tween durations, rather than iterating the array.
+The native stores at416575..41659F are all independent fixed-field
+writes. The candidate now emits those same eight stores in order;
+it still combines repeated flag masks and reuses the three loaded
+external vector components. The 327 local extent is184/native235 bytes,
+previously169.
+
+Opcode603 constructs the actual 208h record in the shared storage
+and uses its known address after construction, instead of retaining
+the placement-new expression's result pointer across the switch arm.
+The native constructor call receives the local record address and
+subsequent field copies address that same stack record directly. The
+candidate now does likewise, including the 6Ch-dword control copy
+destination and the final factory argument. Local extent432/native471,
+previously361; stack offsets still differ.
+
+The selected VC9 incremental relink produces16,916/native17,740 bytes
+(824 short), frame2D0h/native308h, preserves the native ECX receiver,
+all143 ordered destination classes and all356 map entries. Integer/float
+reads117/42, raw integer reads48, three laser factory sites and the
+208h constructor site remain. This is diagnostic codegen evidence;
+the combined masks, global load scheduling, private ABI and full
+byte/linkage comparison remain open.
