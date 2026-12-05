@@ -13,7 +13,10 @@ coordinates; 260/267 never project. Native float-resolver/camera/project call
 counts13/1/1 now agree. The shared 602/603/611 settings-record lifetime then
 reduces the frame from 4C0h to 2E0h (native308h); the candidate contribution is
 16,516/native17,740 bytes (1,224 short). All 356 opcode-map entries still have
-the native 143-way destination partition. The full dispatcher is not exact. See
+the native 143-way destination partition. The subsequent rank/difficulty
+assignment refinement produces16,504/native17,740 bytes with a 2E8h frame
+(native308h), both difficulty tables, nine integer-destination and one direct
+float-destination call sites. The full dispatcher is not exact. See
 [the dispatcher review](ACTOR_DISPATCHER.md) for the evidence and next stack /
 local-lifetime frontier.
 

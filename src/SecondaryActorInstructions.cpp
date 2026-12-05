@@ -913,16 +913,47 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 429:
     {
         int rank = Settings().rank;
-        int argument = rank < 512 ? 0 : 2;
-        float *destination = FloatDestination(0);
-        *destination = ReadFloatArgument(argument); break;
+        if (rank >= 512)
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(2);
+        }
+        else
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(0);
+        }
+        break;
     }
     case 430:
     {
         int rank = Settings().rank;
-        int argument = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
-        float *destination = FloatDestination(0);
-        *destination = ReadFloatArgument(argument); break;
+        if (rank >= 600)
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(4);
+        }
+        else if (rank >= 200)
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(3);
+        }
+        else if (rank >= -200)
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(2);
+        }
+        else if (rank >= -400)
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(1);
+        }
+        else
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(0);
+        }
+        break;
     }
     case 431:
     {
@@ -934,14 +965,47 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 432:
     {
         int rank = Settings().rank;
-        int argument = rank < 512 ? 0 : 2;
-        int *destination = IntDestination(); *destination = ReadIntArgument(argument); break;
+        if (rank >= 512)
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(2);
+        }
+        else
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(0);
+        }
+        break;
     }
     case 433:
     {
         int rank = Settings().rank;
-        int argument = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
-        int *destination = IntDestination(); *destination = ReadIntArgument(argument); break;
+        if (rank >= 600)
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(4);
+        }
+        else if (rank >= 200)
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(3);
+        }
+        else if (rank >= -200)
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(2);
+        }
+        else if (rank >= -400)
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(1);
+        }
+        else
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(0);
+        }
+        break;
     }
     case 434:
     {
@@ -983,37 +1047,21 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         break;
     case 436:
+    {
+        int argument;
         switch (Settings().difficulty)
         {
-        case 0:
-        {
-            float value = ReadSecondaryFloatArgument(owner->current, 1);
-            *SecondaryFloatDestination(owner->current, 0) = value;
-            break;
-        }
-        case 1:
-        {
-            float value = ReadSecondaryFloatArgument(owner->current, 2);
-            *SecondaryFloatDestination(owner->current, 0) = value;
-            break;
-        }
-        case 2:
-        {
-            float value = ReadSecondaryFloatArgument(owner->current, 3);
-            *SecondaryFloatDestination(owner->current, 0) = value;
-            break;
-        }
+        case 0: argument = 1; break;
+        case 1: argument = 2; break;
+        case 2: argument = 3; break;
         case 3:
-        case 4:
-        {
-            float value = ReadSecondaryFloatArgument(owner->current, 4);
-            *SecondaryFloatDestination(owner->current, 0) = value;
-            break;
+        case 4: argument = 4; break;
+        default: return 0;
         }
-        default:
-            break;
-        }
+        float value = ReadSecondaryFloatArgument(owner->current, argument);
+        *SecondaryFloatDestination(owner->current, 0) = value;
         break;
+    }
     case 440:
     {
         int value = ReadIntArgument(0);

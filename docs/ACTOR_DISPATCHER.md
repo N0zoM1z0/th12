@@ -422,3 +422,27 @@ pair-control/timer call multiplicities remain four/four/seven. This is a
 source lifetime and stack-allocation improvement, not exact codegen: 1,224
 owner bytes and further body/ABI/linkage differences remain open. The
 incremental anchor link is diagnostic, not a cold acceptance receipt.
+
+## December 5: restore rank and difficulty assignment paths
+
+Native 41916F/4191B9 and 419292/4192C0 select the rank-specific
+destination/argument operations independently for opcodes429/430 and432/433.
+The two-way threshold is 512; the five-way thresholds are 600, 200, -200 and
+-400, all inclusive on the higher side. Each selected operation resolves its
+destination before reading the value. The C++ now retains these branches
+instead of computing an argument index before one shared pair of calls.
+
+Conversely, the native 436 difficulty table selects the argument index
+(1, 2, 3, 4, 4) and enters a single float-read/destination tail. Restore that
+shared tail, including the out-of-range early exit; do not change the distinct
+integer difficulty dispatch in435. These are source call-structure changes,
+not new gameplay behavior.
+
+The selected incremental VC9 relink owns 16,504/native17,740 bytes. The frame
+is 2E8h versus native308h, the ECX receiver remains, and the 356-entry main
+opcode map retains the native 143-way partition. Both five-entry difficulty
+tables are emitted. The candidate has nine IntDestination sites and one
+SecondaryFloatDestination site, matching the native multiplicities. Some
+rank assignment tails now merge with their corresponding branches. The
+remaining body, register, table and linkage differences are open; no exact
+credit follows from this diagnostic link.
