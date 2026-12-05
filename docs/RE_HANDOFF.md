@@ -40,6 +40,9 @@ position-register lifetime and distinct263 publication tail remain open.
 The explicit327 tween reset writes and 603 infinite-record address
 lifetime produce16,916/native17,740 bytes (824 short), retain the
 2D0h frame and all143 ordered destinations and117/42 actor reads.
+The pair snapshot/aggregate copy refinement of309/311 and321/323
+produces16,972/native17,740 bytes, frame2E8h/native308h, and
+retains the ordered partition,117/42 reads and4/4/7 reset sites.
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair length
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,

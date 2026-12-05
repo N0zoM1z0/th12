@@ -605,3 +605,27 @@ reads117/42, raw integer reads48, three laser factory sites and the
 208h constructor site remain. This is diagnostic codegen evidence;
 the combined masks, global load scheduling, private ABI and full
 byte/linkage comparison remain open.
+
+## December 5: recover paired tween snapshots and aggregate copies
+
+Native309/311 and321/323 select the motion and relevant tween objects
+before reading the float arguments. After resolving the speed sentinel,
+they snapshot the initial and target speed pairs before resolving the
+radius/radial sentinels, and analogously snapshot the radius and tilt
+pairs before reading duration and mode. Model the actual XY values as
+SecondaryMotionPair locals, not independent scalar parameters; pass
+these complete pair snapshots to the inlined setup routines. Copy the
+pair records as complete eight-byte objects, including the direct
+external control copies in309/311. This preserves raw component bits
+rather than assigning each float via x87. Keep the actual separate
+control reset calls in321/323.
+
+The first pair-local trial produces16,872/native17,740 bytes,
+frame2D8h/native308h. The subsequent aggregate-copy trial produces
+16,972 bytes (768 short), frame2E8h/native308h. The309 local extent
+is507/native528 (previously468), and321 is649/native715 (previously653).
+All143 ordered destinations, 356 map entries, native ECX receiver,
+117/42 actor reads, three laser factory calls and four/four/seven
+control1/control2/timer reset sites remain. The native independent
+pointer selections, stack positions and instruction scheduling remain
+different. This is a selected incremental diagnostic, not exact.

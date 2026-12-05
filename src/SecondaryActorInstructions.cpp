@@ -83,27 +83,25 @@ __forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
     }
 }
 __forceinline void PairTween(SecondaryConstructionPairTween *tween, int duration,
-    int mode, float initial0, float initial1, float target0, float target1)
+    int mode, const SecondaryMotionPair &initial, const SecondaryMotionPair &target)
 {
     tween->duration = duration;
-    tween->control1[0] = g_ActorInstructionExternalPair.x;
-    tween->control1[1] = g_ActorInstructionExternalPair.y;
-    tween->control2[0] = g_ActorInstructionExternalPair.x;
-    tween->control2[1] = g_ActorInstructionExternalPair.y;
+    memcpy(tween->control1, &g_ActorInstructionExternalPair, sizeof(tween->control1));
+    memcpy(tween->control2, &g_ActorInstructionExternalPair, sizeof(tween->control2));
     tween->mode = mode;
-    tween->initial[0] = initial0; tween->initial[1] = initial1;
-    tween->target[0] = target0; tween->target[1] = target1;
+    memcpy(tween->initial, &initial, sizeof(tween->initial));
+    memcpy(tween->target, &target, sizeof(tween->target));
     ResetActorPairTweenTime(tween);
 }
 __forceinline void PairTweenWithExternalControls(SecondaryConstructionPairTween *tween,
-    int duration, int mode, float initial0, float initial1, float target0, float target1)
+    int duration, int mode, const SecondaryMotionPair &initial, const SecondaryMotionPair &target)
 {
     tween->duration = duration;
     ResetActorPairControl1(tween);
     ResetActorPairControl2(tween);
     tween->mode = mode;
-    tween->initial[0] = initial0; tween->initial[1] = initial1;
-    tween->target[0] = target0; tween->target[1] = target1;
+    memcpy(tween->initial, &initial, sizeof(tween->initial));
+    memcpy(tween->target, &target, sizeof(tween->target));
     ResetActorPairTweenTime(tween);
 }
 // The three mutually exclusive laser setup arms reuse the same native record slot.
@@ -694,16 +692,19 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
         if (!(speed > -999999.0)) speed = motion->speed;
+        SecondaryMotionPair speedTarget = {0.0f, speed};
+        SecondaryMotionPair speedInitial = {0.0f, motion->speed};
         if (!(radial > -999999.0)) radial = motion->radialVelocity;
         if (!(radius > -999999.0)) radius = motion->radius;
-        float initialSpeed = motion->speed, initialRadius = motion->radius, initialRadial = motion->radialVelocity;
+        SecondaryMotionPair radiusTarget = {radius, radial};
+        SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
         int duration = ReadSecondaryIntArgument(owner->current, 0);
         int mode = ReadSecondaryIntArgument(owner->current, 1);
         if (duration < 1) speedTween->duration = radiusTween->duration = 0;
         else
         {
-            PairTween(speedTween, duration, mode, 0.0f, initialSpeed, 0.0f, speed);
-            PairTween(radiusTween, duration, mode, initialRadius, initialRadial, radius, radial);
+            PairTween(speedTween, duration, mode, speedInitial, speedTarget);
+            PairTween(radiusTween, duration, mode, radiusInitial, radiusTarget);
             motion->flags |= 1;
             RecomposeSecondaryMotion(Motion(motion)); UpdateSecondaryActorPosition(this);
         }
@@ -741,35 +742,38 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 321: case 323:
     {
-        bool first = opcode == 321;
-        SecondaryConstructionMotion &motion = first ? local : offset;
+        SecondaryConstructionMotion &motion = opcode == 321 ? local : offset;
+        SecondaryConstructionPairTween *speedTween = opcode == 321 ? &pairTweens[0] : &pairTweens[1];
+        SecondaryConstructionPairTween *radiusTween = opcode == 321 ? &pairTweens[2] : &pairTweens[3];
+        SecondaryConstructionPairTween *tiltTween = opcode == 321 ? &pairTweens[4] : &pairTweens[5];
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
         float tilt = ReadSecondaryFloatArgument(owner->current, 5);
         float ratio = ReadSecondaryFloatArgument(owner->current, 6);
         if (!(speed > -999999.0)) speed = motion.speed;
+        SecondaryMotionPair speedTarget = {0.0f, speed};
+        SecondaryMotionPair speedInitial = {0.0f, motion.speed};
         if (!(radial > -999999.0)) radial = motion.radialVelocity;
         if (!(radius > -999999.0)) radius = motion.radius;
-        float initialSpeed = motion.speed, initialRadius = motion.radius, initialRadial = motion.radialVelocity;
+        SecondaryMotionPair radiusTarget = {radius, radial};
+        SecondaryMotionPair radiusInitial = {motion.radius, motion.radialVelocity};
         if (!(ratio > -999999.0)) ratio = motion.ellipseRatio;
         if (!(tilt > -999999.0)) tilt = motion.tilt;
-        float initialTilt = motion.tilt, initialRatio = motion.ellipseRatio;
+        SecondaryMotionPair tiltTarget = {tilt, ratio};
+        SecondaryMotionPair tiltInitial = {motion.tilt, motion.ellipseRatio};
         int duration = ReadIntArgument(0), mode = ReadIntArgument(1);
         if (duration < 1)
         {
-            pairTweens[first ? 0 : 1].duration = 0;
-            pairTweens[first ? 2 : 3].duration = 0;
-            pairTweens[first ? 4 : 5].duration = 0;
+            speedTween->duration = 0;
+            radiusTween->duration = 0;
+            tiltTween->duration = 0;
         }
         else
         {
-            PairTweenWithExternalControls(&pairTweens[first ? 0 : 1], duration, mode,
-                0.0f, initialSpeed, 0.0f, speed);
-            PairTweenWithExternalControls(&pairTweens[first ? 2 : 3], duration, mode,
-                initialRadius, initialRadial, radius, radial);
-            PairTweenWithExternalControls(&pairTweens[first ? 4 : 5], duration, mode,
-                initialTilt, initialRatio, tilt, ratio);
+            PairTweenWithExternalControls(speedTween, duration, mode, speedInitial, speedTarget);
+            PairTweenWithExternalControls(radiusTween, duration, mode, radiusInitial, radiusTarget);
+            PairTweenWithExternalControls(tiltTween, duration, mode, tiltInitial, tiltTarget);
             motion.flags |= 3; motion.velocity = motion.position;
             RecomposeSecondaryMotion(Motion(&motion)); UpdateSecondaryActorPosition(this);
         }
