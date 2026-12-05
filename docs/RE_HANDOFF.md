@@ -4,20 +4,16 @@ The current operator-directed active package is the complete secondary actor
 instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
-The caller-context build produced a 16,788-byte PDB contribution. The
-follow-up pair-control refinement is 16,708/native17,740 bytes (1,032 short),
-with the native four/four/seven control1/control2/timer call counts. The next creation
-projection refinement is 16,604/native17,740 bytes (1,136 short); it restores
-13 float-resolve calls and one camera selection/projection site. The 143-way
-opcode partition remains identical. The shared 602/603/611 settings record lifetime
-then reduces the frame from 4C0h to 2E0h (native308h); the candidate
-contribution is 16,516 bytes (1,224 short).
-The relative creation projection correction then produces16,604/native17,740
-bytes: 256/280 test the projection flag before resolving coordinates; 260/267
-never project. Native float-resolver/camera/project call counts13/1/1 now agree. A virtual call through the real adapter,
-with the adapter TU compiled as normal COFF, now gives the candidate the native
-`mov ebx, ecx` receiver setup. The shared laser settings lifetime now produces a `0x2e0` frame versus native
-`0x308`; the full dispatcher is not exact. See
+The caller-context build produced a 16,788-byte PDB contribution and
+restored the native ECX receiver through the real virtual adapter. The pair
+control refinement produced 16,708 bytes with the native four/four/seven
+control1/control2/timer call counts. The relative creation projection correction
+produced 16,604 bytes: 256/280 test the projection flag before resolving
+coordinates; 260/267 never project. Native float-resolver/camera/project call
+counts13/1/1 now agree. The shared 602/603/611 settings-record lifetime then
+reduces the frame from 4C0h to 2E0h (native308h); the candidate contribution is
+16,516/native17,740 bytes (1,224 short). All 356 opcode-map entries still have
+the native 143-way destination partition. The full dispatcher is not exact. See
 [the dispatcher review](ACTOR_DISPATCHER.md) for the evidence and next stack /
 local-lifetime frontier.
 

@@ -81,6 +81,9 @@ independent indexed-pair caller reproduces all31 bytes and the sole
 aligned stack frame, followed by the float-rounded ST0 result. A direct
 cast expression instead produced a shorter 19-byte owner. The original
 caller and nominal pair class remain open; origin remains indeterminate.
+The separate real-CRT source fixture `scripts/test-actor-pair-angle.py` checks
+all four quadrants, signed-zero results and input preservation, and NaN.
+It passes with VC9 i386; this is not a native-game runtime equivalence test.
 `SecondaryActorGlobals.cpp` supplies both actual value-reader overrides,
 419A20/1232 and 41A000/1364. Each reader owns a full 71-entry, 284-byte table for
 references -10000 through -9930, together with its default branch. Integer native
