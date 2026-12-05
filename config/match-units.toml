@@ -26732,3 +26732,17 @@ target_address = 0x00421880
 size = 37
 frontier = true
 linkages = []
+
+[units.animation-vm-direct-event]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmDirectEvent.cpp"
+inputs = ["src/AnimationVmDirectEvent.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["probes/animation-vm-direct-event-context.cpp"]
+output_dir = "build/match-linked/AnimationVmDirectEvent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationVmDirectEventProbe@8"
+functions = ["NotifyAnimationVmDirectEvent"]
+symbol = "?NotifyAnimationVmDirectEvent@@YGXPAUAnimationEventVmView@@F@Z"
+target_address = 0x0040D6E0
+size = 25
+linkages = []

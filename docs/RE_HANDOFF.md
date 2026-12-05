@@ -51,6 +51,8 @@ publication call counts4/3 agree with native.
 The encoded-name pointer loop and difficulty selection locals yield
 17,064/native17,740 bytes (676 short), frame2E8h, all143 ordered
 destinations and117/42 reads; the encoded-name arm is224/native231.
+The direct VM event leaf40D6E0 is independently exact (25 bytes,
+no linked fields, optional callback then signed event field store).
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair length
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,

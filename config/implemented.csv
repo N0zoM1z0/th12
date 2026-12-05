@@ -927,3 +927,4 @@ SecondaryActorPairLength
 SecondaryActorPositionAngle
 FindNearestSecondaryActor
 GetRoundedSessionGrazeValue
+NotifyAnimationVmDirectEvent

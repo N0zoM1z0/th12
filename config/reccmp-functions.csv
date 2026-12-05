@@ -928,3 +928,4 @@ SecondaryActorPairLength,0x00408880,function
 SecondaryActorPositionAngle,0x00408820,function
 FindNearestSecondaryActor,0x0041A9F0,function
 GetRoundedSessionGrazeValue,0x00421880,function
+NotifyAnimationVmDirectEvent,0x0040D6E0,function

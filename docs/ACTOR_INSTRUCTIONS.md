@@ -488,3 +488,20 @@ PE/MAP/PDB replay of41C300/41C320 remains zero-difference, both DIR32 fields
 in each owner included. The actual-provider source driver seeds the pair7/8
 and vector1/2/3 independently and checks both resets. No table/data initializer
 ownership or new exact unit follows from this declaration correction.
+
+## Direct animation VM event (0040D6E0)
+
+The reviewed25-byte native owner takes the concrete animation VM in ESI
+and a signed16-bit event in DI. It reads VM+494h once, calls that callback
+with ECX=VM and EDX=sign-extended event if non-null, then stores the
+original low16-bit event to VM+3C4h. The callback sees the prior field
+value and can change it; the final native store takes precedence.
+There is no VM lookup, child traversal or interpreter step in this
+distinct direct owner.
+
+Direct calls at409B75h,449805h and4498D6h were reviewed; the first passes
+object+8h as its VM and event1. The bounded probe retains the embedded
+VM member relation with an independent event value. It is not a claim
+that the surrounding unclassified caller has been reconstructed.
+The cold VC9 PE/MAP/PDB owner of animation-vm-direct-event is all25
+bytes, has no linked fields, and compares with zero differences.
