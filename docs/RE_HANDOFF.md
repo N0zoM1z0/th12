@@ -21,9 +21,11 @@ with the adapter TU compiled as normal COFF, now gives the candidate the native
 [the dispatcher review](ACTOR_DISPATCHER.md) for the evidence and next stack /
 local-lifetime frontier.
 
-Two adjacent leaves are now independently exact: the 11-byte adapter at
+Three adjacent leaves are now independently exact: the 11-byte adapter at
 `0x004154C0` and `SetActorInstructionSetting` at `0x0041C550` (19 bytes). The
-latter's full cold PE/MAP/PDB replay has zero differences and no linked fields.
+setting leaf's full cold PE/MAP/PDB replay has zero differences and no linked fields.
+The new `SecondaryActorPairAngle` at 41C510 has a complete 31-byte cold
+zero-difference owner with the native `__CIatan2` binding.
 The commits are local checkpoints; no push is authorized. Continue with selected owner builds, focused tests and multiple
 `gpt-web:` commits after substantive progress. Do not run a full cold replay,
 use assembly/padding, or treat the diagnostic anchor image as a runnable game.

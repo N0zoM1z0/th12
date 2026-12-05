@@ -74,6 +74,13 @@ before the controller/state/creator/ending runtime gate.
 
 `SecondaryActorGeometry.cpp` supplies XY distance at 41C4C0/52, world-motion
 velocity angle at 41C530/32 and reference angle at 4377A0/106.
+The independent XY-pair angle leaf at 41C510/31 is maintained in
+`SecondaryActorPairAngle.cpp`. The selected cold VC9/LTCG build with an
+independent indexed-pair caller reproduces all31 bytes and the sole
+`__CIatan2` REL32 field. Double X, Y and angle locals preserve the native
+aligned stack frame, followed by the float-rounded ST0 result. A direct
+cast expression instead produced a shorter 19-byte owner. The original
+caller and nominal pair class remain open; origin remains indeterminate.
 `SecondaryActorGlobals.cpp` supplies both actual value-reader overrides,
 419A20/1232 and 41A000/1364. Each reader owns a full 71-entry, 284-byte table for
 references -10000 through -9930, together with its default branch. Integer native

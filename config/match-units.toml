@@ -16094,6 +16094,22 @@ linkages = [
   { offset = 36, type = "REL32", symbol = "__CIsqrt", target = 0x004937C0 },
 ]
 
+[units.secondary-actor-pair-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorPairAngle.cpp"
+inputs = ["src/SecondaryActorPairAngle.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-actor-pair-angle-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorPairAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorPairAngleProbe@8"
+functions = ["SecondaryActorPairAngle"]
+symbol = "?SecondaryActorPairAngle@@YGMPBUSecondaryMotionPair@@@Z"
+target_address = 0x0041C510
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]
+
 [units.secondary-actor-velocity-angle]
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorGeometry.cpp"
