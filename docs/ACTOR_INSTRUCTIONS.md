@@ -204,6 +204,17 @@ validated probe entry. This resumed link has no complete cold receipt and
 is diagnostic only. The remaining ABI, instruction ordering and linkage
 differences preclude exact acceptance.
 
+Reintegrating the freshly built factory into the actual dispatcher link
+preserves the dispatcher16,828-byte contribution, 2E8h frame, ECX receiver
+and 143-way main partition. In that larger LTCG context the factory itself
+owns186/native181 bytes (previously179); standalone181-byte extent agreement
+does not establish context-independent code generation. The existing
+animation VM execution real-CRT fixture passes after rebuilding the changed
+factory and one missing scene factory object and reusing80 objects whose
+source/local-header modification times were checked. No full cold fixture
+rebuild or original-game runtime comparison is claimed.
+
+
 The existing real-CRT ANM execution fixture now includes this actual factory.
 It exercises valid scripts through the real interpreter and lower providers,
 both guard branches, retained/explicit layers, zero offset, primary-front node
