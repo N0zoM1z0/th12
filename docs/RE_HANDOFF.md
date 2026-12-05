@@ -43,6 +43,11 @@ lifetime produce16,916/native17,740 bytes (824 short), retain the
 The pair snapshot/aggregate copy refinement of309/311 and321/323
 produces16,972/native17,740 bytes, frame2E8h/native308h, and
 retains the ordered partition,117/42 reads and4/4/7 reset sites.
+The real script-binding provider is now ordinary COFF in the selected
+dispatcher context, restoring the native member ABI and both263
+publication paths. The candidate owns17,036/native17,740 bytes
+(704 short), opcode263 owns493/native493, and binding/front
+publication call counts4/3 agree with native.
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair length
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,

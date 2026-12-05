@@ -629,3 +629,27 @@ All143 ordered destinations, 356 map entries, native ECX receiver,
 control1/control2/timer reset sites remain. The native independent
 pointer selections, stack positions and instruction scheduling remain
 different. This is a selected incremental diagnostic, not exact.
+
+## December 5: recover the native animation binding call boundary
+
+The native dispatcher invokes BindScript at454D10h using the ordinary
+member-function ABI (ECX file, stack script and VM, callee stack
+cleanup). The previous all-/GL binding provider specialized that
+interface, using private register arguments and merging the otherwise
+distinct opcode263 publication tails. The same real provider is already
+compiled as ordinary COFF in the reviewed secondary-graze context.
+Compile it that way in this selected dispatcher recipe as well; do not
+add a wrapper, synthetic callee or forced register declaration.
+
+The selected incremental relink uses the freshly compiled real normal
+COFF binding object and the unchanged dispatcher and other support
+objects. Complete owner17,036/native17,740 bytes, frame2E8h/native308h.
+Opcode263 has two independent binding/publication paths; its local
+extent is493/native493 bytes (previously397 before the pair refinement).
+The actual BindScript and PrimaryFront direct call counts now agree
+with native4/3. All143 ordered classes,356 map entries, ECX receiver,
+117/42 argument reads,48 raw integer reads, three laser calls and
+four/four/seven reset calls remain. This is a reviewed caller/provider
+ABI improvement, not a claim of original TU partition or whole-function
+exactness. The 704-byte extent gap and remaining private register,
+instruction/stack and canonical linkage differences remain open.
