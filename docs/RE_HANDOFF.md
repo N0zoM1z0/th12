@@ -6,7 +6,10 @@ bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 The caller-context build produced a 16,788-byte PDB contribution. The
 follow-up pair-control refinement is 16,708/native17,740 bytes (1,032 short),
-with the native four/four/seven control1/control2/timer call counts.
+with the native four/four/seven control1/control2/timer call counts. The next creation
+projection refinement is 16,604/native17,740 bytes (1,136 short); it restores
+13 float-resolve calls and one camera selection/projection site. The 143-way
+opcode partition remains identical.
 The relative creation projection correction then produces16,604/native17,740
 bytes: 256/280 test the projection flag before resolving coordinates; 260/267
 never project. Native float-resolver/camera/project call counts13/1/1 now agree. A virtual call through the real adapter,

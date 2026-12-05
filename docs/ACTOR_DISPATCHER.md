@@ -410,3 +410,21 @@ all matching native multiplicity. PDB contribution16,604/native17,740 remains
 acceptance or a full cold receipt. A first incremental trial had an obsolete
 fastcall probe object and failed entry validation; the corrected fresh probe
 passes the actual entry identity check.
+
+## December 5: distinguish projected and unprojected actor creation
+
+Native 41555D (256/280, also the successful guard 265) tests the projection
+flag before resolving the two position arguments. The projected arm resolves
+them into a separate camera input vector; the ordinary arm writes the creation
+position directly. Native 4158BD (260, also the successful guard 267) never
+projects: it creates relative to the actor and sets creation flag18. Restore
+these distinct behaviors, including the argument evaluation order.
+
+The selected incremental VC9 relink, after recompiling the current stdcall
+virtual probe, owns 16,604/native17,740 bytes and keeps the ECX receiver.
+The 356-entry main opcode map still has the identical 143-way destination
+partition. The candidate now has the native 13 ResolveFloatArgument calls,
+one SelectActorInstructionCamera and one D3DXVec3Project call, alongside the
+four/four/seven pair-control/timer resets. The larger byte-count shortfall
+(1,136 bytes) does not invalidate the recovered semantics. This is diagnostic
+relink evidence, not a strict exactness acceptance.
