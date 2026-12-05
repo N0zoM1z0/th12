@@ -242,3 +242,23 @@ setup helpers are supplied. Continue with the current
 [instruction dependency order](ACTOR_INSTRUCTIONS.md) before writing the full
 owner. Historical private decompiler hypotheses had unnormalized switch/ABI
 warnings and are now removed; native map bounds and instructions govern.
+
+## Actor tracking exclusion flags (00407B60)
+
+The independently reviewed26-byte owner loads actor+26F8h, the existing
+state+16B8h flags word (state base1040h), tests bits21h and06000000h in
+two steps, and returns integer1 if either group is nonzero, otherwise0.
+The incoming direct call at407CCEh belongs to the still-unclassified
+407B80h owner: the caller obtains its actor pointer from object+A8h,
+checks it for null, then skips its following position path when this
+predicate is true. The maintained actor state update independently uses
+the same two groups to exclude a tracking candidate. The source name
+describes the observed role, not recovered original nomenclature.
+
+The first two-independent-return C++ trial produced28 bytes, lowering
+the second test to AND/NEG/SBB/NEG. A shared logical-OR condition emits
+the native two tests and single true return. The selected cold VC9
+PE/MAP/PDB build of secondary-actor-tracking-flags owns all26 bytes,
+has no linked fields, and the strict comparator reports zero differences.
+Its indexed-pointer probe supplies the genuine logical input; it does
+not claim to reconstruct the entire native407B80 caller.

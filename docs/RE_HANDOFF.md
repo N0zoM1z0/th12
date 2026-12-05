@@ -21,6 +21,8 @@ steering and host flag paths produce16,828/native17,740 bytes (912 short),
 with a 2E8h frame, 143-way main partition and both difficulty tables.
 The shared emission count/speed tails then produce16,728/native17,740
 bytes, frame2E0h/native308h; actor float reads42/native42, integer reads119/117.
+The adjacent tracking exclusion predicate at407B60 is now independently
+exact (26 bytes, no linked fields, cold zero-difference replay).
 The full dispatcher is not exact. The adjacent animation factory 41C6A0
 now has a complete181/native181-byte diagnostic owner with its publisher
 temporary/result copy restored before unlock; private ABI and full comparison

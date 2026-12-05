@@ -923,3 +923,4 @@ LaunchRuntimeSessionWorker,0x00430500,function
 StartRuntimeSession,0x00421CD0,function
 ReleaseSecondarySession,0x00422770,function
 SecondaryActorPairAngle,0x0041C510,function
+SecondaryActorHasTrackingExclusionFlags,0x00407B60,function

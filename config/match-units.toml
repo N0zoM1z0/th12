@@ -26655,3 +26655,17 @@ symbol = "?Slot40@LaserLineInf@@UAEHXZ"
 target_address = 0x00429150
 size = 677
 linkages = []
+
+[units.secondary-actor-tracking-flags]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorTrackingFlags.cpp"
+inputs = ["src/SecondaryActorTrackingFlags.hpp", "src/SecondaryActorConstruction.hpp"]
+support_sources = ["probes/secondary-actor-tracking-flags-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorTrackingFlags"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorTrackingFlagsProbe@8"
+functions = ["SecondaryActorHasTrackingExclusionFlags"]
+symbol = "?SecondaryActorHasTrackingExclusionFlags@@YGHPBUSecondaryActorConstructionView@@@Z"
+target_address = 0x00407B60
+size = 26
+linkages = []
