@@ -128,7 +128,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-ar
 | 41C300 | 19 | Copy external XY into pair control 1 | Exact, both DIR32 fields |
 | 41C320 | 19 | Copy external XY into pair control 2 | Exact, both DIR32 fields |
 | 41C350 | 52 | Reset pair tween timer | Exact, sole time-scale DIR32 |
-| 41C550 | 19 | Assign session value and conditionally clear progress | 21 bytes, previous-value register frontier |
+| 41C550 | 19 | Assign session value and conditionally clear progress | Exact, zero linked fields |
 | 41C580 | 30 | Set pair from polar coordinates | Exact, no linked fields |
 | 41C5E0 | 23 | Normalize and store motion tilt | Exact, sole real NormalizeAngle REL32 |
 
@@ -141,12 +141,13 @@ Do not apply the vector tween's +30 timer projection to these pair records.
 
 The sole settings caller loads the canonical `g_SessionSettings` at 4B0C40.
 The helper always writes +78, clearing +80 only when the value changes; +7C is
-untouched. More specific gameplay names remain unproven. A bool comparison
-temporary produced 24 bytes with SETNE/TEST. Retaining the previous integer
-instead gives a natural 21-byte owner: a load then comparison against the saved
-value, versus native CMP/store/JE. Full comparison has twelve differing/missing
-byte positions, including both extra bytes; strict ownership rejects it. Equal
-behavior is not exact codegen, and this owner receives no exact credit.
+untouched. More specific gameplay names remain unproven. The selected VC9/LTCG owner now retains the native register frontier in its
+actual caller context: the caller loads `g_SessionSettings` into EAX and the
+resolved setting into ECX. The leaf compares and stores +78, then clears +80 only
+when the old value differs. A fresh cold 19-byte primary PE/MAP/PDB build replays
+with zero linked fields and zero differing bytes. This establishes exact codegen
+for the leaf only; its origin remains indeterminate and product/runtime closure
+remain separate.
 
 The polar member owns its separate physical pair type and uses the same genuine
 paired FSINCOS primitive as the maintained ribbon owner. It retains one argument

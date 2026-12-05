@@ -16598,7 +16598,6 @@ functions = ["SetActorInstructionSetting"]
 symbol = "?SetActorInstructionSetting@@YGXPAUActorInstructionSettingsView@@H@Z"
 target_address = 0x0041C550
 size = 19
-frontier = true
 linkages = [
 ]
 

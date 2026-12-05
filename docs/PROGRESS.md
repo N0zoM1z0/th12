@@ -19,8 +19,8 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Source-present origin review pending | 0 |
 | Source-present origin indeterminate | 918 |
 | Authored source-present exact backlog | 0 |
-| Canonical exact functions | 607 |
-| Canonical exact codegen bytes | 68,325 |
+| Canonical exact functions | 608 |
+| Canonical exact codegen bytes | 68,344 |
 | Canonical exact functions with authored origin | 5 |
 | Canonical exact authored bytes | 1,436 |
 
