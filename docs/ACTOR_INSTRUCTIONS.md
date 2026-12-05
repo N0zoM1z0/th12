@@ -505,3 +505,10 @@ VM member relation with an independent event value. It is not a claim
 that the surrounding unclassified caller has been reconstructed.
 The cold VC9 PE/MAP/PDB owner of animation-vm-direct-event is all25
 bytes, has no linked fields, and compares with zero differences.
+
+The bounded real-CRT fixture verifies the null-callback path, signed
+event extension including both short endpoints, the callback's view of
+the prior event value, the final overwrite after callback mutation,
+and preservation of the related child VM. It invokes the maintained
+direct event owner without anchor stubs or interpreter substitutions.
+Run `scripts/repo-python scripts/test-animation-vm-direct-event.py`.
