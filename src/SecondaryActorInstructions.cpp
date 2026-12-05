@@ -81,8 +81,10 @@ __forceinline void PairTween(SecondaryConstructionPairTween *tween, int duration
     int mode, float initial0, float initial1, float target0, float target1)
 {
     tween->duration = duration;
-    ResetActorPairControl1(tween);
-    ResetActorPairControl2(tween);
+    tween->control1[0] = g_ActorInstructionExternalPair.x;
+    tween->control1[1] = g_ActorInstructionExternalPair.y;
+    tween->control2[0] = g_ActorInstructionExternalPair.x;
+    tween->control2[1] = g_ActorInstructionExternalPair.y;
     tween->mode = mode;
     tween->initial[0] = initial0; tween->initial[1] = initial1;
     tween->target[0] = target0; tween->target[1] = target1;
@@ -132,7 +134,7 @@ __forceinline AnimationVmId PublishAtActor(SecondaryActorConstructionState *self
 int SecondaryActorConstructionState::ExecuteInstruction()
 {
     SecondaryInstruction *instruction = owner->current->instruction;
-    int opcode = instruction->opcode;
+    short opcode = instruction->opcode;
     switch (opcode)
     {
     case 265:
@@ -350,13 +352,19 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     }
     case 263:
-    {
-        bool relative = !(flags & 0x2000000);
-        int script = ReadSecondaryIntArgument(owner->current, 1);
-        int file = ReadSecondaryIntArgument(owner->current, 0);
-        PublishAtActor(this, ActorFile(file), script, false, relative);
+        if (!(flags & 0x2000000))
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            PublishAtActor(this, ActorFile(file), script, false, true);
+        }
+        else
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            PublishAtActor(this, ActorFile(file), script, false, false);
+        }
         break;
-    }
     case 272:
     {
         bool relative = !(flags & 0x2000000);
@@ -370,10 +378,19 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 273:
     {
-        bool relative = !(flags & 0x2000000);
-        int script = ReadSecondaryIntArgument(owner->current, 1);
-        int file = ReadSecondaryIntArgument(owner->current, 0);
-        AnimationVmId id = PublishAtActor(this, ActorFile(file), script, false, relative);
+        AnimationVmId id(0);
+        if (!(flags & 0x2000000))
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            id = PublishAtActor(this, ActorFile(file), script, false, true);
+        }
+        else
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            id = PublishAtActor(this, ActorFile(file), script, false, false);
+        }
         SceneAnimationVmView *vm = Animation(&id.value);
         vm->offset = (flags & 0x2000000) ? world.position : *CacheActorInstructionPosition(&world.position);
         At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
@@ -548,26 +565,37 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 309: case 311:
     {
-        bool first = opcode == 309;
-        SecondaryConstructionMotion &motion = first ? local : offset;
-        SecondaryConstructionPairTween &speedTween = pairTweens[first ? 0 : 1];
-        SecondaryConstructionPairTween &radiusTween = pairTweens[first ? 2 : 3];
+        SecondaryConstructionMotion *motion;
+        SecondaryConstructionPairTween *speedTween;
+        SecondaryConstructionPairTween *radiusTween;
+        if (opcode == 309)
+        {
+            motion = &local;
+            speedTween = &pairTweens[0];
+            radiusTween = &pairTweens[2];
+        }
+        else
+        {
+            motion = &offset;
+            speedTween = &pairTweens[1];
+            radiusTween = &pairTweens[3];
+        }
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
-        if (!(speed > -999999.0)) speed = motion.speed;
-        if (!(radial > -999999.0)) radial = motion.radialVelocity;
-        if (!(radius > -999999.0)) radius = motion.radius;
-        float initialSpeed = motion.speed, initialRadius = motion.radius, initialRadial = motion.radialVelocity;
+        if (!(speed > -999999.0)) speed = motion->speed;
+        if (!(radial > -999999.0)) radial = motion->radialVelocity;
+        if (!(radius > -999999.0)) radius = motion->radius;
+        float initialSpeed = motion->speed, initialRadius = motion->radius, initialRadial = motion->radialVelocity;
         int duration = ReadSecondaryIntArgument(owner->current, 0);
         int mode = ReadSecondaryIntArgument(owner->current, 1);
-        if (duration < 1) speedTween.duration = radiusTween.duration = 0;
+        if (duration < 1) speedTween->duration = radiusTween->duration = 0;
         else
         {
-            PairTween(&speedTween, duration, mode, 0.0f, initialSpeed, 0.0f, speed);
-            PairTween(&radiusTween, duration, mode, initialRadius, initialRadial, radius, radial);
-            motion.flags |= 1;
-            RecomposeSecondaryMotion(Motion(&motion)); UpdateSecondaryActorPosition(this);
+            PairTween(speedTween, duration, mode, 0.0f, initialSpeed, 0.0f, speed);
+            PairTween(radiusTween, duration, mode, initialRadius, initialRadial, radius, radial);
+            motion->flags |= 1;
+            RecomposeSecondaryMotion(Motion(motion)); UpdateSecondaryActorPosition(this);
         }
         break;
     }
