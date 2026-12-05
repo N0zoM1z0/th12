@@ -924,3 +924,4 @@ LaserLineInf::Slot40
 SecondaryActorPairAngle
 SecondaryActorHasTrackingExclusionFlags
 SecondaryActorPairLength
+SecondaryActorPositionAngle

@@ -287,3 +287,23 @@ squared-sum underflow/overflow before the root. The latter distinguishes
 the observed float-rounded intermediate from a double-only length
 implementation. Run the bounded fixture with
 `scripts/repo-python scripts/test-actor-pair-angle.py`.
+
+## Actor position angle (00408820)
+
+The reviewed52-byte native owner independently rounds the Y and X
+differences to float stack cells before the CRT atan2 and rounds the
+result to float. The direct incoming call at407CF0h belongs to the open
+407B80h owner. ECX holds its object+4h position and EAX holds the tracked
+actor+1074h world position; the next call computes the wrapped angle
+difference from the current motion angle. This supports an origin-to-target
+position angle using XY only. The nominal original signature remains open.
+
+The first target-first C++ variant produced the entire52-byte owner with
+the correct CRT field, but reversed the two private input registers
+(four differing instruction bytes). Replacing the array-indexed probe
+with the actual actor world-position member access alone did not fix
+those differences. The logical origin-first signature, using the actual
+actor member at the call site, preserves the native parameter roles.
+The selected cold VC9 PE/MAP/PDB build has the complete52-byte extent
+and the sole REL32 field at offset36 bound to __CIatan2 at4937AAh;
+the strict comparator reports zero differences.

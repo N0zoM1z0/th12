@@ -26685,3 +26685,19 @@ size = 47
 linkages = [
   { offset = 31, type = "REL32", symbol = "__CIsqrt", target = 0x004937C0 },
 ]
+
+[units.secondary-actor-position-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorPositionAngle.cpp"
+inputs = ["src/SecondaryActorPositionAngle.hpp", "src/CameraVector.hpp", "src/SecondaryActorConstruction.hpp"]
+support_sources = ["probes/secondary-actor-position-angle-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorPositionAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorPositionAngleProbe@8"
+functions = ["SecondaryActorPositionAngle"]
+symbol = "?SecondaryActorPositionAngle@@YGMPBUCameraVector@@0@Z"
+target_address = 0x00408820
+size = 52
+linkages = [
+  { offset = 36, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]
