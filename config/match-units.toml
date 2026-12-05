@@ -26717,3 +26717,18 @@ size = 123
 linkages = [
   { offset = 6, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
 ]
+
+[units.session-graze-value]
+artifact_kind = "linked-pe"
+source = "src/SessionGrazeValue.cpp"
+inputs = ["src/SessionGrazeValue.hpp", "src/SecondaryGraze.hpp"]
+support_sources = ["probes/session-graze-value-context.cpp"]
+output_dir = "build/match-linked/SessionGrazeValue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionGrazeValueProbe@4"
+functions = ["GetRoundedSessionGrazeValue"]
+symbol = "?GetRoundedSessionGrazeValue@@YGHPBUSecondaryGrazeSettingsView@@@Z"
+target_address = 0x00421880
+size = 37
+frontier = true
+linkages = []

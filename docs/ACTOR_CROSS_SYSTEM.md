@@ -715,3 +715,25 @@ provider source examples pass both locks, rotated/edge/unordered/signed cases
 and real ANM/transition side effects. No callback or virtual fixture replaces
 an owned provider. See [full rotated contact contracts](ROTATED_CONTACT.md)
 and continue the actual41B4D0 hook after the rest of the callback prerequisites.
+
+## Rounded graze-derived setting query (00421880)
+
+The independently reviewed37-byte owner reads the existing signed setting
+at base+38h (the same field incremented by the graze service), divides
+it by100 with truncation toward zero, and subtracts the signed remainder
+of that quotient modulo10. The resulting multiple of ten is returned.
+This is an integer quantization of the observed field, not a new global
+or an assertion about its original nominal name. Seven direct calls
+were identified in the still-open41FCC0h and425C20h owners; at420AECh
+and426B3Fh EAX explicitly points to the canonical settings base4B0C40h.
+The independent settings probe retains that physical input role.
+
+The selected VC9 cold PE/MAP/PDB build owns43/native37 bytes, with
+no linked fields. The first division agrees with the native signed
+reciprocal multiply/shift, but the compiler transforms the second
+remainder/subtract into a reciprocal divide/multiply. An /Os trial
+uses two IDIVs and owns24 bytes; the ordinary generic inline
+quantization helper again produces43 bytes. The native uses one
+reciprocal divide and one IDIV with the quotient/remainder subtraction.
+No artificial volatile, assembly or padding is introduced. The strict
+comparator rejects the extent; source presence is not exact acceptance.

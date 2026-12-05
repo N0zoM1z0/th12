@@ -926,3 +926,4 @@ SecondaryActorHasTrackingExclusionFlags
 SecondaryActorPairLength
 SecondaryActorPositionAngle
 FindNearestSecondaryActor
+GetRoundedSessionGrazeValue
