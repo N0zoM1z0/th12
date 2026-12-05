@@ -512,3 +512,22 @@ the prior event value, the final overwrite after callback mutation,
 and preservation of the related child VM. It invokes the maintained
 direct event owner without anchor stubs or interpreter substitutions.
 Run `scripts/repo-python scripts/test-animation-vm-direct-event.py`.
+
+## Offset animation VM event (00421A10)
+
+The independently reviewed33-byte owner receives a concrete VM in ESI
+and a selector in EAX. It adds seven, retains the low16 bits across
+the optional callback at VM+494h, sign-extends those bits for the
+callback, and stores the same event at VM+3C4h after the callback.
+The explicit direct caller42631Ch in the open425C20h owner passes
+selector zero and the existing VM. The maintained session host
+counter code has a related selector+7 operation, but this does not
+establish that all such inlined copies call this native owner.
+
+The C++ source uses unsigned addition before narrowing to short to
+retain wrapping at the integer extremes. The bounded independent
+input probe retains the complete general owner, not a specialized
+constant-zero copy or an inferred caller implementation. The selected
+cold VC9 PE/MAP/PDB build owns all33 bytes, has no linked fields and
+passes the strict comparator with zero differences. Original nominal
+type and whole caller reconstruction remain open.

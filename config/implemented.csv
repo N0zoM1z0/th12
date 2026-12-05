@@ -928,3 +928,4 @@ SecondaryActorPositionAngle
 FindNearestSecondaryActor
 GetRoundedSessionGrazeValue
 NotifyAnimationVmDirectEvent
+NotifyAnimationVmOffsetEvent

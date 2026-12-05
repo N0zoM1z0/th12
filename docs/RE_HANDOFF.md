@@ -55,7 +55,9 @@ The Cartesian/steering tween snapshot refinement of301/303 and312/313
 produces17,144/native17,740 bytes (596 short), with the same2E8h
 frame,143 ordered classes and117/42 reads.
 The direct VM event leaf40D6E0 is independently exact (25 bytes,
-no linked fields, optional callback then signed event field store).
+no linked fields, optional callback then signed event field store). The offset VM event
+leaf421A10 is also independently exact (33 bytes, selector+7, signed
+16-bit callback argument and final event store).
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair length
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,

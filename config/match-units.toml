@@ -26746,3 +26746,17 @@ symbol = "?NotifyAnimationVmDirectEvent@@YGXPAUAnimationEventVmView@@F@Z"
 target_address = 0x0040D6E0
 size = 25
 linkages = []
+
+[units.animation-vm-offset-event]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmOffsetEvent.cpp"
+inputs = ["src/AnimationVmOffsetEvent.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["probes/animation-vm-offset-event-context.cpp"]
+output_dir = "build/match-linked/AnimationVmOffsetEvent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationVmOffsetEventProbe@8"
+functions = ["NotifyAnimationVmOffsetEvent"]
+symbol = "?NotifyAnimationVmOffsetEvent@@YGXPAUAnimationEventVmView@@H@Z"
+target_address = 0x00421A10
+size = 33
+linkages = []
