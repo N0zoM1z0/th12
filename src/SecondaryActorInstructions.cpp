@@ -229,6 +229,27 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
         break;
     }
+    case 271:
+        if (g_SecondaryMaster->slot01c) break;
+        // The guarded opcode enters the world-relative creation body.
+    case 270:
+    {
+        int word = Add(At<int>(instruction, 16), 4) / 4;
+        SecondaryActorCreationParameters parameters;
+        memset(&parameters, 0, sizeof(parameters));
+        parameters.position.x = static_cast<float>(ResolveFloatArgument(1,
+            At<float>(instruction, word * 4 + 16)) + At<float>(&g_MainRuntime, 0x204));
+        parameters.position.y = static_cast<float>(ResolveFloatArgument(2,
+            At<float>(instruction, word * 4 + 20)) + At<float>(&g_MainRuntime, 0x208));
+        parameters.position.z = ResolveFloatArgument(3, At<float>(instruction, word * 4 + 24));
+        parameters.counterValue = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
+        parameters.value1604 = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
+        parameters.primaryDrop = ResolveIntArgument(6, At<int>(instruction, word * 4 + 36));
+        memcpy(parameters.values, unknown23c, sizeof(parameters.values));
+        parameters.flag25 |= 1;
+        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        break;
+    }
     case 267:
         if (g_SecondaryMaster->slot01c) break;
         // The guarded opcode enters the relative creation body with flag18.
@@ -271,28 +292,26 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
         break;
     }
-    case 271:
-        if (g_SecondaryMaster->slot01c) break;
-        // The guarded opcode enters the world-relative creation body.
-    case 270:
+    case 258: At<int>(this, 0x220) = ReadSecondaryIntArgument(owner->current, 0); break;
+    case 324:
     {
-        int word = Add(At<int>(instruction, 16), 4) / 4;
-        SecondaryActorCreationParameters parameters;
-        memset(&parameters, 0, sizeof(parameters));
-        parameters.position.x = static_cast<float>(ResolveFloatArgument(1,
-            At<float>(instruction, word * 4 + 16)) + At<float>(&g_MainRuntime, 0x204));
-        parameters.position.y = static_cast<float>(ResolveFloatArgument(2,
-            At<float>(instruction, word * 4 + 20)) + At<float>(&g_MainRuntime, 0x208));
-        parameters.position.z = ResolveFloatArgument(3, At<float>(instruction, word * 4 + 24));
-        parameters.counterValue = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
-        parameters.value1604 = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
-        parameters.primaryDrop = ResolveIntArgument(6, At<int>(instruction, word * 4 + 36));
-        memcpy(parameters.values, unknown23c, sizeof(parameters.values));
-        parameters.flag25 |= 1;
-        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        unsigned int value = ReadSecondaryIntArgument(owner->current, 0);
+        flags ^= (flags ^ (value << 18)) & 0x40000; break;
+    }
+    case 528:
+    {
+        unsigned int bit = ReadSecondaryIntArgument(owner->current, 0);
+        g_SecondaryMaster->flags ^= (g_SecondaryMaster->flags ^ bit) & 1u;
         break;
     }
-    case 258: At<int>(this, 0x220) = ReadSecondaryIntArgument(owner->current, 0); break;
+    case 452: enabled = ReadSecondaryIntArgument(owner->current, 0); break;
+    case 453: unknown168c = ReadSecondaryIntArgument(owner->current, 0); break;
+    case 535:
+    {
+        int amount = ReadSecondaryIntArgument(owner->current, 0);
+        reinterpret_cast<SessionScoreView *>(&g_SessionSettings)->AddRawScore(amount);
+        PublishActorInstructionPopup(amount, &world.position, 0xffffffff); break;
+    }
     case 259:
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
@@ -318,137 +337,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
         break;
     }
-    case 262:
-    {
-        int index = ReadSecondaryIntArgument(owner->current, 0);
-        int script = ReadSecondaryIntArgument(owner->current, 1);
-        unsigned int *id = &animationIds[index];
-        ReleaseSecondaryAnimation(*id);
-        *id = 0;
-        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
-        SceneAnimationVmView *vm = Animation(id);
-        if (index == 0)
-        {
-            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
-            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
-        }
-        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
-        if (index == 0)
-        {
-            flags |= 0x80000;
-            scriptBase = script;
-            direction = 0;
-            At<int>(this, 0x228) = script;
-            At<int>(this, 0x224) = At<int>(this, 0x220);
-        }
-        break;
-    }
-    case 269:
-    {
-        int index = ReadSecondaryIntArgument(owner->current, 0);
-        unsigned int *id = &animationIds[index];
-        ReleaseSecondaryAnimation(*id);
-        *id = 0;
-        int script = scriptBase + 5;
-        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
-        SceneAnimationVmView *vm = Animation(id);
-        if (index == 0)
-        {
-            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
-            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
-        }
-        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
-        break;
-    }
-    case 274:
-    {
-        int index = ReadSecondaryIntArgument(owner->current, 0);
-        unsigned int *id = &animationIds[index];
-        ReleaseSecondaryAnimation(*id);
-        *id = 0;
-        int additional = ReadSecondaryIntArgument(owner->current, 1);
-        int script = Add(Add(scriptBase, additional), 5);
-        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
-        SceneAnimationVmView *vm = Animation(id);
-        if (index == 0)
-        {
-            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
-            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
-        }
-        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
-        break;
-    }
-    case 263:
-        if (!(flags & 0x2000000))
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(this, ActorFile(file), script, false, true);
-        }
-        else
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(this, ActorFile(file), script, false, false);
-        }
-        break;
-    case 272:
-    {
-        if (!(flags & 0x2000000))
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(this, ActorFile(file), script, true, true);
-        }
-        else
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            CreateSceneAnimationVmId(ActorFile(file), script, 9, &world.position, 0);
-        }
-        break;
-    }
-    case 273:
-    {
-        AnimationVmId id(0);
-        if (!(flags & 0x2000000))
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(this, ActorFile(file), script, false, true);
-        }
-        else
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(this, ActorFile(file), script, false, false);
-        }
-        SceneAnimationVmView *vm = Animation(&id.value);
-        vm->offset = (flags & 0x2000000) ? world.position : *CacheActorInstructionPosition(&world.position);
-        At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
-        vm->flags.value |= 4;
-        break;
-    }
-    case 264:
-    {
-        int file = ReadSecondaryIntArgument(owner->current, 0);
-        int script = ReadSecondaryIntArgument(owner->current, 1);
-        CreateActorAnimationVmId(ActorFile(file), script, 9);
-        break;
-    }
-    case 275:
-    {
-        int index = ReadSecondaryIntArgument(owner->current, 0);
-        int event = ReadSecondaryIntArgument(owner->current, 1);
-        SignalSecondaryAnimationEvent(animationIds[index], event);
-        break;
-    }
-    case 276:
-        ReleaseSecondaryAnimation(animationIds[0]); animationIds[0] = 0;
-        animationIds[0] = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), scriptBase, 8).value;
-        flags &= ~0x80000u; direction = 0;
-        At<int>(this, 0x228) = scriptBase; At<int>(this, 0x224) = At<int>(this, 0x220);
-        break;
     case 277:
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
@@ -486,6 +374,150 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int value = ReadSecondaryIntArgument(owner->current, 1);
         int index = ReadSecondaryIntArgument(owner->current, 0); values1e0[index] = value; break;
     }
+    case 454: PublishActorInstructionHostAnimation(); break;
+    case 263:
+        if (!(flags & 0x2000000))
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            PublishAtActor(this, ActorFile(file), script, false, true);
+        }
+        else
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            PublishAtActor(this, ActorFile(file), script, false, false);
+        }
+        break;
+    case 272:
+    {
+        if (!(flags & 0x2000000))
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            PublishAtActor(this, ActorFile(file), script, true, true);
+        }
+        else
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            CreateSceneAnimationVmId(ActorFile(file), script, 9, &world.position, 0);
+        }
+        break;
+    }
+    case 264:
+    {
+        int file = ReadSecondaryIntArgument(owner->current, 0);
+        int script = ReadSecondaryIntArgument(owner->current, 1);
+        CreateActorAnimationVmId(ActorFile(file), script, 9);
+        break;
+    }
+    case 273:
+    {
+        AnimationVmId id(0);
+        if (!(flags & 0x2000000))
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            id = PublishAtActor(this, ActorFile(file), script, false, true);
+        }
+        else
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            id = PublishAtActor(this, ActorFile(file), script, false, false);
+        }
+        SceneAnimationVmView *vm = Animation(&id.value);
+        vm->offset = (flags & 0x2000000) ? world.position : *CacheActorInstructionPosition(&world.position);
+        At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
+        vm->flags.value |= 4;
+        break;
+    }
+    case 262:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        int script = ReadSecondaryIntArgument(owner->current, 1);
+        unsigned int *id = &animationIds[index];
+        ReleaseSecondaryAnimation(*id);
+        *id = 0;
+        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
+        SceneAnimationVmView *vm = Animation(id);
+        if (index == 0)
+        {
+            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
+            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
+        }
+        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
+        if (index == 0)
+        {
+            flags |= 0x80000;
+            scriptBase = script;
+            direction = 0;
+            At<int>(this, 0x228) = script;
+            At<int>(this, 0x224) = At<int>(this, 0x220);
+        }
+        break;
+    }
+    case 276:
+        ReleaseSecondaryAnimation(animationIds[0]); animationIds[0] = 0;
+        animationIds[0] = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), scriptBase, 8).value;
+        flags &= ~0x80000u; direction = 0;
+        At<int>(this, 0x228) = scriptBase; At<int>(this, 0x224) = At<int>(this, 0x220);
+        break;
+    case 269:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        unsigned int *id = &animationIds[index];
+        ReleaseSecondaryAnimation(*id);
+        *id = 0;
+        int script = scriptBase + 5;
+        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
+        SceneAnimationVmView *vm = Animation(id);
+        if (index == 0)
+        {
+            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
+            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
+        }
+        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
+        break;
+    }
+    case 274:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        unsigned int *id = &animationIds[index];
+        ReleaseSecondaryAnimation(*id);
+        *id = 0;
+        int additional = ReadSecondaryIntArgument(owner->current, 1);
+        int script = Add(Add(scriptBase, additional), 5);
+        *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
+        SceneAnimationVmView *vm = Animation(id);
+        if (index == 0)
+        {
+            hitWidth = At<float>(vm, 0x5c) * At<float>(vm, 0x44);
+            hitHeight = At<float>(vm, 0x58) * At<float>(vm, 0x40);
+        }
+        if (flags & 0x20) ClearSecondaryAnimationFlagBit1(id);
+        break;
+    }
+    case 275:
+    {
+        int index = ReadSecondaryIntArgument(owner->current, 0);
+        int event = ReadSecondaryIntArgument(owner->current, 1);
+        SignalSecondaryAnimationEvent(animationIds[index], event);
+        break;
+    }
+    case 327:
+        local.position.x = offset.position.x + local.position.x;
+        local.position.y = offset.position.y + local.position.y;
+        local.position.z = offset.position.z + local.position.z;
+        offset.position = g_AnimationExternalVector;
+        offset.speed = local.speed = 0.0f;
+        offset.velocity = g_AnimationExternalVector; local.velocity = g_AnimationExternalVector;
+        offset.flags &= ~3u; local.flags &= ~3u;
+        offset.flags &= ~2u; local.flags &= ~2u;
+        localTween.duration = offsetTween.duration = 0;
+        for (int i = 0; i != 6; ++i) pairTweens[i].duration = 0;
+        break;
     case 300: case 302:
     {
         SecondaryConstructionMotion &motion = opcode == 300 ? local : offset;
@@ -499,6 +531,17 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         world.position.z = offset.position.z + local.position.z;
         UpdateSecondaryActorPosition(this);
         break;
+    }
+    case 316: case 317:
+    {
+        SecondaryConstructionMotion &motion = opcode == 316 ? local : offset;
+        float x = ReadSecondaryFloatArgument(owner->current, 0);
+        float y = ReadSecondaryFloatArgument(owner->current, 1);
+        float z = ReadSecondaryFloatArgument(owner->current, 2);
+        motion.position.x = x + motion.position.x;
+        motion.position.y = motion.position.y + y;
+        motion.position.z = z + motion.position.z;
+        UpdateSecondaryActorPosition(this); break;
     }
     case 301: case 303:
     {
@@ -522,6 +565,27 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             motion.flags &= ~3u;
         }
         break;
+    }
+    case 325: case 326:
+    {
+        SecondaryConstructionMotion &motion = opcode == 325 ? local : offset;
+        SecondaryConstructionVectorTween &tween = opcode == 325 ? localTween : offsetTween;
+        float x = ReadSecondaryFloatArgument(owner->current, 3);
+        float y = ReadSecondaryFloatArgument(owner->current, 4);
+        CameraVector control1;
+        control1.x = ReadSecondaryFloatArgument(owner->current, 1);
+        control1.y = ReadSecondaryFloatArgument(owner->current, 2); control1.z = 0.0f;
+        CameraVector control2;
+        control2.x = ReadSecondaryFloatArgument(owner->current, 5);
+        control2.y = ReadSecondaryFloatArgument(owner->current, 6); control2.z = 0.0f;
+        tween.duration = ReadSecondaryIntArgument(owner->current, 0);
+        tween.control1 = control1; tween.control2 = control2; tween.mode = 8;
+        tween.initial = motion.position;
+        CameraVector target = {!(x > -999999.0) ? motion.position.x : x,
+            !(y > -999999.0) ? motion.position.y : y, 0.0f};
+        tween.target = target;
+        ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&tween));
+        motion.flags &= ~3u; break;
     }
     case 304: case 306: case 328: case 330:
     {
@@ -631,58 +695,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         break;
     }
-    case 312: case 313:
-    {
-        SecondaryConstructionMotion &motion = opcode == 312 ? local : offset;
-        SecondaryConstructionPairTween &tween = pairTweens[opcode == 312 ? 0 : 1];
-        float angle;
-        double half = boundWidth * 0.25;
-        if (boundX - half > world.position.x)
-            angle = static_cast<float>(ActorInstructionRandomAngle() / 3.0);
-        else if (boundX + half < world.position.x)
-            angle = NormalizeAngle(static_cast<float>(ActorInstructionRandomAngle() / 3.0 + 3.1415927410125732));
-        else if (At<float>(g_SecondaryActorReferences, 0x97c) > world.position.x)
-        {
-            angle = static_cast<float>(ActorInstructionRandomAngle() * 0.25);
-            if (RandomNext16(&g_TextRandomState) % 3 == 0)
-                angle = static_cast<float>(angle + 3.1415927410125732);
-        }
-        else
-        {
-            angle = static_cast<float>(ActorInstructionRandomAngle() * 0.25);
-            if (RandomNext16(&g_TextRandomState) % 3 != 0)
-                angle = static_cast<float>(angle + 3.1415927410125732);
-        }
-        half = boundHeight * 0.25;
-        if (boundY - half > world.position.y) angle = static_cast<float>(fabs(angle));
-        else if (boundY + half < world.position.y) angle = -static_cast<float>(fabs(angle));
-        if (fabs(static_cast<float>(angle + 1.5707963705062866)) < 0.05000000074505806)
-            angle = angle >= -1.5707963705062866 ? -1.5207964181900024f : -1.6207963228225708f;
-        else if (fabs(static_cast<float>(angle - 1.5707963705062866)) < 0.05)
-            angle = angle >= 1.5707963705062866 ? 1.6207963228225708f : 1.5207964181900024f;
-        tween.mode = ReadIntArgument(1);
-        float initialAngle = angle;
-        float initialSpeed = ReadSecondaryFloatArgument(owner->current, 2);
-        tween.duration = ReadIntArgument(0);
-        ResetActorPairControl1(&tween); ResetActorPairControl2(&tween);
-        tween.initial[0] = initialAngle; tween.initial[1] = initialSpeed;
-        tween.target[0] = angle; tween.target[1] = 0.0f;
-        ResetActorPairTweenTime(&tween); motion.flags &= ~3u;
-        break;
-    }
-    case 314: local.position = At<CameraVector>(g_SecondaryMaster->slot01c, 0x1074); break;
-    case 315: offset.position = At<CameraVector>(g_SecondaryMaster->slot01c, 0x1074); break;
-    case 316: case 317:
-    {
-        SecondaryConstructionMotion &motion = opcode == 316 ? local : offset;
-        float x = ReadSecondaryFloatArgument(owner->current, 0);
-        float y = ReadSecondaryFloatArgument(owner->current, 1);
-        float z = ReadSecondaryFloatArgument(owner->current, 2);
-        motion.position.x = x + motion.position.x;
-        motion.position.y = motion.position.y + y;
-        motion.position.z = z + motion.position.z;
-        UpdateSecondaryActorPosition(this); break;
-    }
     case 318: case 319:
     {
         SecondaryConstructionMotion &motion = opcode == 318 ? local : offset;
@@ -749,44 +761,71 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         break;
     }
-    case 324:
+    case 314: local.position = At<CameraVector>(g_SecondaryMaster->slot01c, 0x1074); break;
+    case 315: offset.position = At<CameraVector>(g_SecondaryMaster->slot01c, 0x1074); break;
+    case 404:
+        flags |= 0x10000;
+        boundX = ReadSecondaryFloatArgument(owner->current, 0);
+        boundY = ReadSecondaryFloatArgument(owner->current, 1);
+        boundWidth = ReadSecondaryFloatArgument(owner->current, 2);
+        boundHeight = ReadSecondaryFloatArgument(owner->current, 3); break;
+    case 405: flags &= ~0x10000u; break;
+    case 426:
     {
-        unsigned int value = ReadSecondaryIntArgument(owner->current, 0);
-        flags ^= (flags ^ (value << 18)) & 0x40000; break;
+        float distance = ReadSecondaryFloatArgument(owner->current, 0);
+        At<float>(this, 0x16c8) = distance * distance; break;
     }
-    case 325: case 326:
+    case 312: case 313:
     {
-        SecondaryConstructionMotion &motion = opcode == 325 ? local : offset;
-        SecondaryConstructionVectorTween &tween = opcode == 325 ? localTween : offsetTween;
-        float x = ReadSecondaryFloatArgument(owner->current, 3);
-        float y = ReadSecondaryFloatArgument(owner->current, 4);
-        CameraVector control1;
-        control1.x = ReadSecondaryFloatArgument(owner->current, 1);
-        control1.y = ReadSecondaryFloatArgument(owner->current, 2); control1.z = 0.0f;
-        CameraVector control2;
-        control2.x = ReadSecondaryFloatArgument(owner->current, 5);
-        control2.y = ReadSecondaryFloatArgument(owner->current, 6); control2.z = 0.0f;
-        tween.duration = ReadSecondaryIntArgument(owner->current, 0);
-        tween.control1 = control1; tween.control2 = control2; tween.mode = 8;
-        tween.initial = motion.position;
-        CameraVector target = {!(x > -999999.0) ? motion.position.x : x,
-            !(y > -999999.0) ? motion.position.y : y, 0.0f};
-        tween.target = target;
-        ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&tween));
-        motion.flags &= ~3u; break;
-    }
-    case 327:
-        local.position.x = offset.position.x + local.position.x;
-        local.position.y = offset.position.y + local.position.y;
-        local.position.z = offset.position.z + local.position.z;
-        offset.position = g_AnimationExternalVector;
-        offset.speed = local.speed = 0.0f;
-        offset.velocity = g_AnimationExternalVector; local.velocity = g_AnimationExternalVector;
-        offset.flags &= ~3u; local.flags &= ~3u;
-        offset.flags &= ~2u; local.flags &= ~2u;
-        localTween.duration = offsetTween.duration = 0;
-        for (int i = 0; i != 6; ++i) pairTweens[i].duration = 0;
+        SecondaryConstructionMotion &motion = opcode == 312 ? local : offset;
+        SecondaryConstructionPairTween &tween = pairTweens[opcode == 312 ? 0 : 1];
+        float angle;
+        double half = boundWidth * 0.25;
+        if (boundX - half > world.position.x)
+            angle = static_cast<float>(ActorInstructionRandomAngle() / 3.0);
+        else if (boundX + half < world.position.x)
+            angle = NormalizeAngle(static_cast<float>(ActorInstructionRandomAngle() / 3.0 + 3.1415927410125732));
+        else if (At<float>(g_SecondaryActorReferences, 0x97c) > world.position.x)
+        {
+            angle = static_cast<float>(ActorInstructionRandomAngle() * 0.25);
+            if (RandomNext16(&g_TextRandomState) % 3 == 0)
+                angle = static_cast<float>(angle + 3.1415927410125732);
+        }
+        else
+        {
+            angle = static_cast<float>(ActorInstructionRandomAngle() * 0.25);
+            if (RandomNext16(&g_TextRandomState) % 3 != 0)
+                angle = static_cast<float>(angle + 3.1415927410125732);
+        }
+        half = boundHeight * 0.25;
+        if (boundY - half > world.position.y) angle = static_cast<float>(fabs(angle));
+        else if (boundY + half < world.position.y) angle = -static_cast<float>(fabs(angle));
+        if (fabs(static_cast<float>(angle + 1.5707963705062866)) < 0.05000000074505806)
+            angle = angle >= -1.5707963705062866 ? -1.5207964181900024f : -1.6207963228225708f;
+        else if (fabs(static_cast<float>(angle - 1.5707963705062866)) < 0.05)
+            angle = angle >= 1.5707963705062866 ? 1.6207963228225708f : 1.5207964181900024f;
+        tween.mode = ReadIntArgument(1);
+        float initialAngle = angle;
+        float initialSpeed = ReadSecondaryFloatArgument(owner->current, 2);
+        tween.duration = ReadIntArgument(0);
+        ResetActorPairControl1(&tween); ResetActorPairControl2(&tween);
+        tween.initial[0] = initialAngle; tween.initial[1] = initialSpeed;
+        tween.target[0] = angle; tween.target[1] = 0.0f;
+        ResetActorPairTweenTime(&tween); motion.flags &= ~3u;
         break;
+    }
+    case 427:
+    {
+        float value = ReadSecondaryFloatArgument(owner->current, 1);
+        int base = counter.unknown004;
+        int integer = ReadIntArgument(2);
+        float ratio = value / static_cast<float>(base);
+        int slot = ReadIntArgument(0); SetActorInstructionHostPair(slot, integer, ratio); break;
+    }
+    case 529: hook1768 = g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)]; break;
+    case 530: hook176c = g_SecondaryInstructionDamageHooks[ReadIntArgument(0)]; break;
+    case 531: hook1770 = g_SecondaryInstructionContactHooks[ReadIntArgument(0)]; break;
+    case 534: (this->*g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)])(); break;
     case 400:
         extentX = ReadSecondaryFloatArgument(owner->current, 0);
         extentY = ReadSecondaryFloatArgument(owner->current, 1); break;
@@ -807,13 +846,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             for (int i = 0; i != 16; ++i) SetSecondaryAnimationFlagBit1(&animationIds[i]);
         break;
     }
-    case 404:
-        flags |= 0x10000;
-        boundX = ReadSecondaryFloatArgument(owner->current, 0);
-        boundY = ReadSecondaryFloatArgument(owner->current, 1);
-        boundWidth = ReadSecondaryFloatArgument(owner->current, 2);
-        boundHeight = ReadSecondaryFloatArgument(owner->current, 3); break;
-    case 405: flags &= ~0x10000u; break;
     case 406: memset(reinterpret_cast<unsigned char *>(this) + 0x1624, 0, 0x4c); break;
     case 407:
     {
@@ -859,7 +891,304 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         break;
     }
-    case 413: SetStageTimer(&frame, 0); break;
+    case 415: SetStageTimer(&timer1690, ReadIntArgument(0)); break;
+    case 441: SetStageTimer(&timer16a4, ReadIntArgument(0)); break;
+    case 451: RequestSecondaryActorsByScriptCleanup(ReadIntArgument(0)); break;
+    case 435:
+        switch (Settings().difficulty)
+        {
+        case 0:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(1);
+            break;
+        }
+        case 1:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(2);
+            break;
+        }
+        case 2:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(3);
+            break;
+        }
+        case 3:
+        case 4:
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(4);
+            break;
+        }
+        default:
+            break;
+        }
+        break;
+    case 436:
+    {
+        int argument = -1;
+        switch (Settings().difficulty)
+        {
+        case 0: argument = 1; break;
+        case 1: argument = 2; break;
+        case 2: argument = 3; break;
+        case 3:
+        case 4: argument = 4; break;
+        default: break;
+        }
+        if (argument >= 0)
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, argument);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+        }
+        break;
+    }
+    case 500:
+    {
+        int index = ReadIntArgument(0);
+        SessionActorEmissionRequest &request = Request(this, index);
+        memset(&request, 0, sizeof(request));
+        request.columns = 1; request.angle = 0.0f; request.rows = 1;
+        request.speed = 2.0f; request.sound = 22; request.followupSound = 40;
+        request.flags = 0x83;
+        RecordVectors(this).offsets[index].x = 0.0f;
+        RecordVectors(this).offsets[index].y = 0.0f;
+        RecordVectors(this).origins[index].x = 0.0f;
+        RecordVectors(this).origins[index].y = 0.0f;
+        RecordVectors(this).origins[index].z = 0.0f;
+        break;
+    }
+    case 511:
+    {
+        int destination = ReadIntArgument(0), source = ReadIntArgument(1);
+        memcpy(&Request(this, destination), &Request(this, source), sizeof(SessionActorEmissionRequest));
+        RecordVectors(this).offsets[destination] = RecordVectors(this).offsets[source];
+        RecordVectors(this).origins[destination] = RecordVectors(this).origins[source]; break;
+    }
+    case 501:
+    {
+        int index = ReadIntArgument(0);
+        SessionActorEmissionRequest &request = Request(this, index);
+        SetEmissionPosition(this, index, request.position);
+        reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = At<float>(this, 0x16c8);
+        EmitSessionActorRecords(&request);
+        reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = 0.0f;
+        break;
+    }
+    case 502:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.descriptor = static_cast<short>(ReadIntArgument(1));
+        request.variant = static_cast<short>(ReadIntArgument(2)); break;
+    }
+    case 503:
+    {
+        int index = ReadIntArgument(0);
+        RecordVectors(this).offsets[index].x = ReadSecondaryFloatArgument(owner->current, 1);
+        RecordVectors(this).offsets[index].y = ReadSecondaryFloatArgument(owner->current, 2); break;
+    }
+    case 523:
+    {
+        int index = ReadIntArgument(0);
+        float angle = ReadSecondaryFloatArgument(owner->current, 1);
+        float radius = ReadSecondaryFloatArgument(owner->current, 2);
+        ActorInstructionPair value; value.SetPolar(angle, radius);
+        RecordVectors(this).offsets[index].x = value.x; RecordVectors(this).offsets[index].y = value.y; break;
+    }
+    case 524:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.offsetRadius = ReadSecondaryFloatArgument(owner->current, 1); break;
+    }
+    case 525:
+    {
+        int index = ReadIntArgument(0);
+        RecordVectors(this).origins[index].x = ReadSecondaryFloatArgument(owner->current, 1);
+        RecordVectors(this).origins[index].y = ReadSecondaryFloatArgument(owner->current, 2);
+        RecordVectors(this).origins[index].z = RecordVectors(this).origins[index].x < -990.0 ? 0.0f : 1.0f;
+        break;
+    }
+    case 504:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.angle = ReadSecondaryFloatArgument(owner->current, 1);
+        request.spread = ReadSecondaryFloatArgument(owner->current, 2);
+        break;
+    }
+    case 505:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.speed = ReadSecondaryFloatArgument(owner->current, 1);
+        request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, 2);
+        break;
+    }
+    case 506:
+        selectedRequest = &Request(this, ReadIntArgument(0));
+    readFirstEmissionCount:
+        selectedCount = ReadIntArgument(1);
+        secondArgument = 2;
+    writeEmissionCounts:
+        selectedRequest->columns = static_cast<short>(selectedCount);
+        selectedRequest->rows = static_cast<short>(ReadIntArgument(secondArgument));
+        break;
+    case 521:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int difficulty = Settings().difficulty;
+        int argument = difficulty == 0 ? 1 : difficulty == 1 ? 2 : difficulty == 2 ? 3 : 4;
+        request.speed = ReadSecondaryFloatArgument(owner->current, argument);
+        difficulty = Settings().difficulty;
+        argument = difficulty == 0 ? 5 : difficulty == 1 ? 6 : difficulty == 2 ? 7 : 8;
+        request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, argument);
+        break;
+    }
+    case 522:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int difficulty = Settings().difficulty;
+        if (static_cast<unsigned int>(difficulty) > 2)
+            difficulty = 3;
+        request.columns = static_cast<short>(ReadIntArgument(difficulty + 1));
+        // The original loads difficulty again after storing the first count.
+        difficulty = Settings().difficulty;
+        if (static_cast<unsigned int>(difficulty) > 2)
+            difficulty = 3;
+        request.rows = static_cast<short>(ReadIntArgument(difficulty + 5));
+        break;
+    }
+    case 514:
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 512)
+        {
+            selectedRequest->speed = ReadFloatArgument(5);
+            selectedRequest->minimumSpeed = ReadFloatArgument(6);
+            break;
+        }
+        if (selectedRank < -512)
+            goto readLowEmissionSpeed;
+    readMiddleEmissionSpeed:
+        selectedSpeed = ReadFloatArgument(3);
+        secondArgument = 4;
+    writeEmissionSpeeds:
+        selectedRequest->speed = selectedSpeed;
+        selectedRequest->minimumSpeed = ReadFloatArgument(secondArgument);
+        break;
+    readLowEmissionSpeed:
+        selectedRequest->speed = ReadFloatArgument(1);
+        selectedRequest->minimumSpeed = ReadFloatArgument(2);
+        break;
+    case 515:
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 600)
+        {
+            selectedSpeed = ReadFloatArgument(9);
+            secondArgument = 10;
+            goto writeEmissionSpeeds;
+        }
+        if (selectedRank >= 200)
+        {
+            selectedSpeed = ReadFloatArgument(7);
+            secondArgument = 8;
+            goto writeEmissionSpeeds;
+        }
+        if (selectedRank >= -200)
+        {
+            selectedSpeed = ReadFloatArgument(5);
+            secondArgument = 6;
+            goto writeEmissionSpeeds;
+        }
+        if (selectedRank >= -600)
+            goto readMiddleEmissionSpeed;
+        goto readLowEmissionSpeed;
+    case 516:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        float speedLow = ReadFloatArgument(1), minimumLow = ReadFloatArgument(2);
+        float speedHigh = ReadFloatArgument(3), minimumHigh = ReadFloatArgument(4);
+        double fraction = (static_cast<double>(Settings().rank) + 1024.0) * 0.00048828125;
+        request.speed = static_cast<float>((static_cast<double>(speedHigh) - speedLow) * fraction + speedLow);
+        request.minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) * fraction + minimumLow);
+        break;
+    }
+    case 517:
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 512)
+        {
+        readHighEmissionCount:
+            selectedCount = ReadIntArgument(5);
+            secondArgument = 6;
+            goto writeEmissionCounts;
+        }
+        if (selectedRank < -512)
+            goto readFirstEmissionCount;
+    readMiddleEmissionCount:
+        selectedCount = ReadIntArgument(3);
+        secondArgument = 4;
+        goto writeEmissionCounts;
+    case 518:
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 600)
+        {
+            selectedCount = ReadIntArgument(9);
+            secondArgument = 10;
+            goto writeEmissionCounts;
+        }
+        if (selectedRank >= 200)
+        {
+            selectedCount = ReadIntArgument(7);
+            secondArgument = 8;
+            goto writeEmissionCounts;
+        }
+        if (selectedRank >= -200)
+            goto readHighEmissionCount;
+        if (selectedRank >= -600)
+            goto readMiddleEmissionCount;
+        goto readFirstEmissionCount;
+    case 519:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int columnsLow = ReadIntArgument(1), rowsLow = ReadIntArgument(2);
+        int columnsHigh = ReadIntArgument(3), rowsHigh = ReadIntArgument(4);
+        request.columns = static_cast<short>(Interpolate(columnsLow, columnsHigh));
+        request.rows = static_cast<short>(Interpolate(rowsLow, rowsHigh)); break;
+    }
+    case 507:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.pattern = static_cast<unsigned short>(ReadIntArgument(1)); break;
+    }
+    case 508:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.sound = ReadIntArgument(1); request.followupSound = ReadIntArgument(2); break;
+    }
+    case 509:
+    {
+        int index = ReadIntArgument(0), command = ReadIntArgument(1);
+        SessionActorEmissionControl &control = Request(this, index).controls[command];
+        control.concurrent = ReadIntArgument(2); control.type = ReadIntArgument(3);
+        control.values[2].integer = ReadIntArgument(4); control.values[3].integer = ReadIntArgument(5);
+        control.values[0].real = ReadFloatArgument(6); control.values[1].real = ReadFloatArgument(7); break;
+    }
+    case 600:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        request.position.x = ReadFloatArgument(1); request.position.y = ReadFloatArgument(2);
+        request.position.z = ReadFloatArgument(3); At<float>(&request, 0x1d4) = ReadFloatArgument(4); break;
+    }
+    case 601:
+    {
+        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        At<int>(&request, 0x1e4) = ReadIntArgument(1); At<int>(&request, 0x1e8) = ReadIntArgument(2);
+        At<int>(&request, 0x1ec) = ReadIntArgument(3); At<int>(&request, 0x1f0) = ReadIntArgument(4);
+        At<int>(&request, 0x1f4) = ReadIntArgument(5); break;
+    }
     case 414:
     {
         int limit = ReadIntArgument(2);
@@ -870,7 +1199,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             reinterpret_cast<const char *>(instruction) + 32);
         break;
     }
-    case 415: SetStageTimer(&timer1690, ReadIntArgument(0)); break;
+    case 421:
+    {
+        int slot = ReadIntArgument(0);
+        At<const char *>(owner, 0x2718 + slot * 16) = reinterpret_cast<const char *>(instruction) + 24;
+        break;
+    }
+    case 510: MarkSessionActorRecordsInRectangle(1); TransitionSessionObjects(1, 0); break;
     case 416: QueuePositionedSound(ReadIntArgument(0), world.position.x); break;
     case 417:
     {
@@ -881,17 +1216,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SelectSessionRetainedAnimation(ReadIntArgument(0));
         MarkSessionActorRecordsInRectangle(0); TransitionSessionObjects(0, 0);
         RequestSecondaryMasterActorCleanup(); break;
+    case 425: RequestSecondaryMasterActorCleanup(); break;
     case 419:
         if (static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->animations &&
             ReadActorInstructionRetentionValue() == 0) return -1;
         break;
     case 420: if (g_SecondaryMaster->slot01c) return -1; break;
-    case 421:
-    {
-        int slot = ReadIntArgument(0);
-        At<const char *>(owner, 0x2718 + slot * 16) = reinterpret_cast<const char *>(instruction) + 24;
-        break;
-    }
     case 422: case 428: case 437: case 438: case 439:
     {
         char name[80];
@@ -913,24 +1243,164 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         counter.scaled = static_cast<int>(static_cast<unsigned int>(counter.value) * 7);
         SetStageTimer(&frame, 0); break;
     }
+    case 413: SetStageTimer(&frame, 0); break;
     case 423: EndSessionDistortion(); counter.flags &= ~1u; break;
+    case 442: At<unsigned int>(g_StageDistortionGate, 0x7c) |= 8; break;
+    case 443: ReleaseActorInstructionDistortion(); break;
+    case 444:
+    {
+        unsigned int value = ReadIntArgument(0);
+        flags ^= (flags ^ (value << 26)) & 0x4000000; break;
+    }
+    case 602:
+    {
+        LaserLineInitialDataView &settings = *new (&settingsScratch.line) LaserLineInitialDataView;
+        memset(&settings, 0, sizeof(settings));
+        int index = ReadIntArgument(0);
+        SessionActorEmissionRequest &request = Request(this, index);
+        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x30, request.controls, sizeof(request.controls));
+        SetEmissionPosition(this, index, settings.position);
+        settings.descriptor = request.descriptor; settings.variant = request.variant;
+        settings.angle = NormalizeAngle(request.angle);
+        settings.speed = request.speed;
+        settings.sound = request.sound; settings.followupSound = request.followupSound;
+        At<unsigned int>(&settings, 0x2c) |= 1;
+        settings.length = request.position.x; settings.value010 = request.position.y;
+        settings.value018 = request.position.z; settings.value01c = At<float>(&request, 0x1d4);
+        settings.offsetDistance = request.offsetRadius;
+        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0); break;
+    }
+    case 603:
+    {
+        ActorInstructionRecord208 &settings = *new (settingsScratch.storage) ActorInstructionRecord208;
+        int index = ReadIntArgument(0);
+        SessionActorEmissionRequest &request = Request(this, index);
+        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x58, request.controls, sizeof(request.controls));
+        SetEmissionPosition(this, index, At<CameraVector>(&settings, 0));
+        At<short>(&settings, 0x50) = request.descriptor; At<short>(&settings, 0x52) = request.variant;
+        At<float>(&settings, 0x18) = NormalizeAngle(request.angle);
+        At<unsigned int>(&settings, 0x34) = At<unsigned int>(&request, 0x1e8);
+        At<float>(&settings, 0x2c) = request.speed;
+        At<unsigned int>(&settings, 0x30) = At<unsigned int>(&request, 0x1e4);
+        At<unsigned int>(&settings, 0x38) = At<unsigned int>(&request, 0x1ec);
+        At<float>(&settings, 0x24) = request.position.x;
+        At<float>(&settings, 0x20) = request.position.y;
+        At<unsigned int>(&settings, 0x3c) = At<unsigned int>(&request, 0x1f0);
+        At<float>(&settings, 0x28) = At<float>(&request, 0x1d4);
+        At<int>(&settings, 0x40) = request.sound; At<float>(&settings, 0x4c) = request.offsetRadius;
+        At<unsigned int>(&settings, 0x54) = At<unsigned int>(&request, 0x1f4) | 2;
+        At<int>(&settings, 0x44) = request.followupSound;
+        At<unsigned int>(&settings, 0x48) = ReadIntArgument(1);
+        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(1); break;
+    }
+    case 611:
+    {
+        LaserCurveInitialDataView &settings = *new (&settingsScratch.curve) LaserCurveInitialDataView;
+        memset(&settings, 0, sizeof(settings));
+        int index = ReadIntArgument(0);
+        SessionActorEmissionRequest &request = Request(this, index);
+        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x28, request.controls, sizeof(request.controls));
+        SetEmissionPosition(this, index, settings.position);
+        settings.descriptor = request.descriptor; settings.variant = request.variant;
+        settings.angle = NormalizeAngle(request.angle);
+        settings.nodeCount = At<int>(&request, 0x1e4);
+        settings.speed = request.speed; settings.sound = request.sound;
+        settings.unknown1dc = request.followupSound; settings.value010 = At<float>(&request, 0x1d4);
+        At<unsigned int>(&settings, 0x24) |= 1; settings.offsetDistance = request.offsetRadius;
+        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(2); break;
+    }
+    case 610:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        while (object)
+        {
+            reinterpret_cast<LaserDataInf *>(object)->Transition(0, 0);
+            object->id = 0;
+            object = FindSessionInstructionObject(ReadIntArgument(0));
+        }
+        break;
+    }
+    case 604:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object)
+        {
+            CameraVector position;
+            position.x = ReadFloatArgument(1);
+            position.y = ReadFloatArgument(2);
+            position.z = 0.0f;
+            At<CameraVector>(object, 0x50) = position;
+        }
+        break;
+    }
+    case 605:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object)
+        {
+            CameraVector position;
+            position.x = ReadFloatArgument(1);
+            position.y = ReadFloatArgument(2);
+            position.z = 0.0f;
+            object->SetVector(&position);
+        }
+        break;
+    }
+    case 606:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x74) = ReadFloatArgument(1);
+        break;
+    }
+    case 607:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x70) = ReadFloatArgument(1);
+        break;
+    }
+    case 608:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x68) = ReadFloatArgument(1);
+        break;
+    }
+    case 609:
+    {
+        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
+        if (object) At<float>(object, 0x470) = ReadFloatArgument(1);
+        break;
+    }
+    case 512:
+    {
+        float radius = ReadFloatArgument(0);
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 1, 0);
+        ApplyAreaToSessionObjects(&world.position, radius, 1, 1);
+        break;
+    }
+    case 513:
+    {
+        float radius = ReadFloatArgument(0);
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 0, 0);
+        ApplyAreaToSessionObjects(&world.position, radius, 0, 1);
+        break;
+    }
+    case 532:
+    {
+        float radius = ReadFloatArgument(0);
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 1, 1);
+        ApplyAreaToSessionObjects(&world.position, radius, 1, 1);
+        break;
+    }
+    case 533:
+    {
+        float radius = ReadFloatArgument(0);
+        CleanupSessionActorRecordsInCircle(&world.position, radius, 0, 1);
+        ApplyAreaToSessionObjects(&world.position, radius, 0, 1);
+        break;
+    }
     case 424:
         SetActorInstructionSetting(reinterpret_cast<ActorInstructionSettingsView *>(&g_SessionSettings), ReadIntArgument(0));
         break;
-    case 425: RequestSecondaryMasterActorCleanup(); break;
-    case 426:
-    {
-        float distance = ReadSecondaryFloatArgument(owner->current, 0);
-        At<float>(this, 0x16c8) = distance * distance; break;
-    }
-    case 427:
-    {
-        float value = ReadSecondaryFloatArgument(owner->current, 1);
-        int base = counter.unknown004;
-        int integer = ReadIntArgument(2);
-        float ratio = value / static_cast<float>(base);
-        int slot = ReadIntArgument(0); SetActorInstructionHostPair(slot, integer, ratio); break;
-    }
     case 429:
     {
         int rank = Settings().rank;
@@ -1035,69 +1505,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             (static_cast<unsigned int>(Settings().rank) + 1024));
         *IntDestination() = Add(product / 2048, low); break;
     }
-    case 435:
-        switch (Settings().difficulty)
-        {
-        case 0:
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(1);
-            break;
-        }
-        case 1:
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(2);
-            break;
-        }
-        case 2:
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(3);
-            break;
-        }
-        case 3:
-        case 4:
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(4);
-            break;
-        }
-        default:
-            break;
-        }
-        break;
-    case 436:
-    {
-        int argument = -1;
-        switch (Settings().difficulty)
-        {
-        case 0: argument = 1; break;
-        case 1: argument = 2; break;
-        case 2: argument = 3; break;
-        case 3:
-        case 4: argument = 4; break;
-        default: break;
-        }
-        if (argument >= 0)
-        {
-            float value = ReadSecondaryFloatArgument(owner->current, argument);
-            *SecondaryFloatDestination(owner->current, 0) = value;
-        }
-        break;
-    }
     case 440:
     {
         int value = ReadIntArgument(0);
         static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->cleanupState = value; break;
-    }
-    case 441: SetStageTimer(&timer16a4, ReadIntArgument(0)); break;
-    case 442: At<unsigned int>(g_StageDistortionGate, 0x7c) |= 8; break;
-    case 443: ReleaseActorInstructionDistortion(); break;
-    case 444:
-    {
-        unsigned int value = ReadIntArgument(0);
-        flags ^= (flags ^ (value << 26)) & 0x4000000; break;
     }
     case 445: ResetAndTransitionSessionObjects(); break;
     case 446:
@@ -1107,6 +1518,15 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         script16bc = ReadIntArgument(1); flags &= ~0x10000000u; script16c0 = scriptBase; break;
     }
     case 447: g_AnimationTimeScale = ReadFloatArgument(0); break;
+    case 520:
+    {
+        double x = At<float>(g_SecondaryActorReferences, 0x97c);
+        double y = At<float>(g_SecondaryActorReferences, 0x980);
+        float dx = static_cast<float>(x - ReadFloatArgument(1));
+        float dy = static_cast<float>(y - ReadFloatArgument(2));
+        float angle = SecondaryScriptAtan2(dy, dx);
+        *FloatDestination(0) = angle; break;
+    }
     case 448:
     {
         int difficulty = Settings().difficulty;
@@ -1122,16 +1542,20 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         owner->current->time -= delay;
         break;
     }
+    case 526:
+        if (mesh) delete mesh;
+        mesh = 0; meshLimit = ReadFloatArgument(0); meshProgress = 16.0f;
+        meshColor = ReadIntArgument(1);
+        meshPhaseX = ActorInstructionAngle(0.0f).value; meshPhaseY = ActorInstructionAngle(0.0f).value;
+        if (meshLimit > 0.0f) mesh = reinterpret_cast<VmBindingBlockView *>(new StageScriptMesh(17, 17));
+        break;
+    case 527: SeekStageScriptMarker(ReadIntArgument(0)); break;
     case 449:
     {
         unsigned int value = ReadIntArgument(0);
         flags ^= (flags ^ (value << 30)) & 0x40000000; break;
     }
     case 450: unknown234 = ReadIntArgument(0); break;
-    case 451: RequestSecondaryActorsByScriptCleanup(ReadIntArgument(0)); break;
-    case 452: enabled = ReadSecondaryIntArgument(owner->current, 0); break;
-    case 453: unknown168c = ReadSecondaryIntArgument(owner->current, 0); break;
-    case 454: PublishActorInstructionHostAnimation(); break;
     case 455:
     {
         int exists = SecondaryActorIdExists(ReadIntArgument(1)); *IntDestination() = exists; break;
@@ -1141,430 +1565,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SecondaryActorConstructionView *actor = FindSecondaryActorById(ReadIntArgument(2));
         float *x = FloatDestination(0); *x = actor->state.world.position.x;
         float *y = FloatDestination(1); *y = actor->state.world.position.y; break;
-    }
-    case 500:
-    {
-        int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memset(&request, 0, sizeof(request));
-        request.columns = 1; request.angle = 0.0f; request.rows = 1;
-        request.speed = 2.0f; request.sound = 22; request.followupSound = 40;
-        request.flags = 0x83;
-        RecordVectors(this).offsets[index].x = 0.0f;
-        RecordVectors(this).offsets[index].y = 0.0f;
-        RecordVectors(this).origins[index].x = 0.0f;
-        RecordVectors(this).origins[index].y = 0.0f;
-        RecordVectors(this).origins[index].z = 0.0f;
-        break;
-    }
-    case 501:
-    {
-        int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        SetEmissionPosition(this, index, request.position);
-        reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = At<float>(this, 0x16c8);
-        EmitSessionActorRecords(&request);
-        reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = 0.0f;
-        break;
-    }
-    case 502:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.descriptor = static_cast<short>(ReadIntArgument(1));
-        request.variant = static_cast<short>(ReadIntArgument(2)); break;
-    }
-    case 503:
-    {
-        int index = ReadIntArgument(0);
-        RecordVectors(this).offsets[index].x = ReadSecondaryFloatArgument(owner->current, 1);
-        RecordVectors(this).offsets[index].y = ReadSecondaryFloatArgument(owner->current, 2); break;
-    }
-    case 504:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.angle = ReadSecondaryFloatArgument(owner->current, 1);
-        request.spread = ReadSecondaryFloatArgument(owner->current, 2);
-        break;
-    }
-    case 505:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.speed = ReadSecondaryFloatArgument(owner->current, 1);
-        request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, 2);
-        break;
-    }
-    case 506:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-    readFirstEmissionCount:
-        selectedCount = ReadIntArgument(1);
-        secondArgument = 2;
-    writeEmissionCounts:
-        selectedRequest->columns = static_cast<short>(selectedCount);
-        selectedRequest->rows = static_cast<short>(ReadIntArgument(secondArgument));
-        break;
-    case 507:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.pattern = static_cast<unsigned short>(ReadIntArgument(1)); break;
-    }
-    case 508:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.sound = ReadIntArgument(1); request.followupSound = ReadIntArgument(2); break;
-    }
-    case 509:
-    {
-        int index = ReadIntArgument(0), command = ReadIntArgument(1);
-        SessionActorEmissionControl &control = Request(this, index).controls[command];
-        control.concurrent = ReadIntArgument(2); control.type = ReadIntArgument(3);
-        control.values[2].integer = ReadIntArgument(4); control.values[3].integer = ReadIntArgument(5);
-        control.values[0].real = ReadFloatArgument(6); control.values[1].real = ReadFloatArgument(7); break;
-    }
-    case 510: MarkSessionActorRecordsInRectangle(1); TransitionSessionObjects(1, 0); break;
-    case 511:
-    {
-        int destination = ReadIntArgument(0), source = ReadIntArgument(1);
-        memcpy(&Request(this, destination), &Request(this, source), sizeof(SessionActorEmissionRequest));
-        RecordVectors(this).offsets[destination] = RecordVectors(this).offsets[source];
-        RecordVectors(this).origins[destination] = RecordVectors(this).origins[source]; break;
-    }
-    case 512:
-    {
-        float radius = ReadFloatArgument(0);
-        CleanupSessionActorRecordsInCircle(&world.position, radius, 1, 0);
-        ApplyAreaToSessionObjects(&world.position, radius, 1, 1);
-        break;
-    }
-    case 513:
-    {
-        float radius = ReadFloatArgument(0);
-        CleanupSessionActorRecordsInCircle(&world.position, radius, 0, 0);
-        ApplyAreaToSessionObjects(&world.position, radius, 0, 1);
-        break;
-    }
-    case 532:
-    {
-        float radius = ReadFloatArgument(0);
-        CleanupSessionActorRecordsInCircle(&world.position, radius, 1, 1);
-        ApplyAreaToSessionObjects(&world.position, radius, 1, 1);
-        break;
-    }
-    case 533:
-    {
-        float radius = ReadFloatArgument(0);
-        CleanupSessionActorRecordsInCircle(&world.position, radius, 0, 1);
-        ApplyAreaToSessionObjects(&world.position, radius, 0, 1);
-        break;
-    }
-    case 514:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 512)
-        {
-            selectedRequest->speed = ReadFloatArgument(5);
-            selectedRequest->minimumSpeed = ReadFloatArgument(6);
-            break;
-        }
-        if (selectedRank < -512)
-            goto readLowEmissionSpeed;
-    readMiddleEmissionSpeed:
-        selectedSpeed = ReadFloatArgument(3);
-        secondArgument = 4;
-    writeEmissionSpeeds:
-        selectedRequest->speed = selectedSpeed;
-        selectedRequest->minimumSpeed = ReadFloatArgument(secondArgument);
-        break;
-    readLowEmissionSpeed:
-        selectedRequest->speed = ReadFloatArgument(1);
-        selectedRequest->minimumSpeed = ReadFloatArgument(2);
-        break;
-    case 515:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 600)
-        {
-            selectedSpeed = ReadFloatArgument(9);
-            secondArgument = 10;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= 200)
-        {
-            selectedSpeed = ReadFloatArgument(7);
-            secondArgument = 8;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= -200)
-        {
-            selectedSpeed = ReadFloatArgument(5);
-            secondArgument = 6;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= -600)
-            goto readMiddleEmissionSpeed;
-        goto readLowEmissionSpeed;
-    case 516:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        float speedLow = ReadFloatArgument(1), minimumLow = ReadFloatArgument(2);
-        float speedHigh = ReadFloatArgument(3), minimumHigh = ReadFloatArgument(4);
-        double fraction = (static_cast<double>(Settings().rank) + 1024.0) * 0.00048828125;
-        request.speed = static_cast<float>((static_cast<double>(speedHigh) - speedLow) * fraction + speedLow);
-        request.minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) * fraction + minimumLow);
-        break;
-    }
-    case 517:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 512)
-        {
-        readHighEmissionCount:
-            selectedCount = ReadIntArgument(5);
-            secondArgument = 6;
-            goto writeEmissionCounts;
-        }
-        if (selectedRank < -512)
-            goto readFirstEmissionCount;
-    readMiddleEmissionCount:
-        selectedCount = ReadIntArgument(3);
-        secondArgument = 4;
-        goto writeEmissionCounts;
-    case 518:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 600)
-        {
-            selectedCount = ReadIntArgument(9);
-            secondArgument = 10;
-            goto writeEmissionCounts;
-        }
-        if (selectedRank >= 200)
-        {
-            selectedCount = ReadIntArgument(7);
-            secondArgument = 8;
-            goto writeEmissionCounts;
-        }
-        if (selectedRank >= -200)
-            goto readHighEmissionCount;
-        if (selectedRank >= -600)
-            goto readMiddleEmissionCount;
-        goto readFirstEmissionCount;
-    case 519:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        int columnsLow = ReadIntArgument(1), rowsLow = ReadIntArgument(2);
-        int columnsHigh = ReadIntArgument(3), rowsHigh = ReadIntArgument(4);
-        request.columns = static_cast<short>(Interpolate(columnsLow, columnsHigh));
-        request.rows = static_cast<short>(Interpolate(rowsLow, rowsHigh)); break;
-    }
-    case 520:
-    {
-        double x = At<float>(g_SecondaryActorReferences, 0x97c);
-        double y = At<float>(g_SecondaryActorReferences, 0x980);
-        float dx = static_cast<float>(x - ReadFloatArgument(1));
-        float dy = static_cast<float>(y - ReadFloatArgument(2));
-        float angle = SecondaryScriptAtan2(dy, dx);
-        *FloatDestination(0) = angle; break;
-    }
-    case 521:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        int difficulty = Settings().difficulty;
-        int argument = difficulty == 0 ? 1 : difficulty == 1 ? 2 : difficulty == 2 ? 3 : 4;
-        request.speed = ReadSecondaryFloatArgument(owner->current, argument);
-        difficulty = Settings().difficulty;
-        argument = difficulty == 0 ? 5 : difficulty == 1 ? 6 : difficulty == 2 ? 7 : 8;
-        request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, argument);
-        break;
-    }
-    case 522:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        int difficulty = Settings().difficulty;
-        if (static_cast<unsigned int>(difficulty) > 2)
-            difficulty = 3;
-        request.columns = static_cast<short>(ReadIntArgument(difficulty + 1));
-        // The original loads difficulty again after storing the first count.
-        difficulty = Settings().difficulty;
-        if (static_cast<unsigned int>(difficulty) > 2)
-            difficulty = 3;
-        request.rows = static_cast<short>(ReadIntArgument(difficulty + 5));
-        break;
-    }
-    case 523:
-    {
-        int index = ReadIntArgument(0);
-        float angle = ReadSecondaryFloatArgument(owner->current, 1);
-        float radius = ReadSecondaryFloatArgument(owner->current, 2);
-        ActorInstructionPair value; value.SetPolar(angle, radius);
-        RecordVectors(this).offsets[index].x = value.x; RecordVectors(this).offsets[index].y = value.y; break;
-    }
-    case 524:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.offsetRadius = ReadSecondaryFloatArgument(owner->current, 1); break;
-    }
-    case 525:
-    {
-        int index = ReadIntArgument(0);
-        RecordVectors(this).origins[index].x = ReadSecondaryFloatArgument(owner->current, 1);
-        RecordVectors(this).origins[index].y = ReadSecondaryFloatArgument(owner->current, 2);
-        RecordVectors(this).origins[index].z = RecordVectors(this).origins[index].x < -990.0 ? 0.0f : 1.0f;
-        break;
-    }
-    case 526:
-        if (mesh) delete mesh;
-        mesh = 0; meshLimit = ReadFloatArgument(0); meshProgress = 16.0f;
-        meshColor = ReadIntArgument(1);
-        meshPhaseX = ActorInstructionAngle(0.0f).value; meshPhaseY = ActorInstructionAngle(0.0f).value;
-        if (meshLimit > 0.0f) mesh = reinterpret_cast<VmBindingBlockView *>(new StageScriptMesh(17, 17));
-        break;
-    case 527: SeekStageScriptMarker(ReadIntArgument(0)); break;
-    case 528:
-    {
-        unsigned int bit = ReadSecondaryIntArgument(owner->current, 0);
-        g_SecondaryMaster->flags ^= (g_SecondaryMaster->flags ^ bit) & 1u;
-        break;
-    }
-    case 529: hook1768 = g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)]; break;
-    case 530: hook176c = g_SecondaryInstructionDamageHooks[ReadIntArgument(0)]; break;
-    case 531: hook1770 = g_SecondaryInstructionContactHooks[ReadIntArgument(0)]; break;
-    case 534: (this->*g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)])(); break;
-    case 535:
-    {
-        int amount = ReadSecondaryIntArgument(owner->current, 0);
-        reinterpret_cast<SessionScoreView *>(&g_SessionSettings)->AddRawScore(amount);
-        PublishActorInstructionPopup(amount, &world.position, 0xffffffff); break;
-    }
-    case 600:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        request.position.x = ReadFloatArgument(1); request.position.y = ReadFloatArgument(2);
-        request.position.z = ReadFloatArgument(3); At<float>(&request, 0x1d4) = ReadFloatArgument(4); break;
-    }
-    case 601:
-    {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        At<int>(&request, 0x1e4) = ReadIntArgument(1); At<int>(&request, 0x1e8) = ReadIntArgument(2);
-        At<int>(&request, 0x1ec) = ReadIntArgument(3); At<int>(&request, 0x1f0) = ReadIntArgument(4);
-        At<int>(&request, 0x1f4) = ReadIntArgument(5); break;
-    }
-    case 602:
-    {
-        LaserLineInitialDataView &settings = *new (&settingsScratch.line) LaserLineInitialDataView;
-        memset(&settings, 0, sizeof(settings));
-        int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x30, request.controls, sizeof(request.controls));
-        SetEmissionPosition(this, index, settings.position);
-        settings.descriptor = request.descriptor; settings.variant = request.variant;
-        settings.angle = NormalizeAngle(request.angle);
-        settings.speed = request.speed;
-        settings.sound = request.sound; settings.followupSound = request.followupSound;
-        At<unsigned int>(&settings, 0x2c) |= 1;
-        settings.length = request.position.x; settings.value010 = request.position.y;
-        settings.value018 = request.position.z; settings.value01c = At<float>(&request, 0x1d4);
-        settings.offsetDistance = request.offsetRadius;
-        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0); break;
-    }
-    case 603:
-    {
-        ActorInstructionRecord208 &settings = *new (settingsScratch.storage) ActorInstructionRecord208;
-        int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x58, request.controls, sizeof(request.controls));
-        SetEmissionPosition(this, index, At<CameraVector>(&settings, 0));
-        At<short>(&settings, 0x50) = request.descriptor; At<short>(&settings, 0x52) = request.variant;
-        At<float>(&settings, 0x18) = NormalizeAngle(request.angle);
-        At<unsigned int>(&settings, 0x34) = At<unsigned int>(&request, 0x1e8);
-        At<float>(&settings, 0x2c) = request.speed;
-        At<unsigned int>(&settings, 0x30) = At<unsigned int>(&request, 0x1e4);
-        At<unsigned int>(&settings, 0x38) = At<unsigned int>(&request, 0x1ec);
-        At<float>(&settings, 0x24) = request.position.x;
-        At<float>(&settings, 0x20) = request.position.y;
-        At<unsigned int>(&settings, 0x3c) = At<unsigned int>(&request, 0x1f0);
-        At<float>(&settings, 0x28) = At<float>(&request, 0x1d4);
-        At<int>(&settings, 0x40) = request.sound; At<float>(&settings, 0x4c) = request.offsetRadius;
-        At<unsigned int>(&settings, 0x54) = At<unsigned int>(&request, 0x1f4) | 2;
-        At<int>(&settings, 0x44) = request.followupSound;
-        At<unsigned int>(&settings, 0x48) = ReadIntArgument(1);
-        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(1); break;
-    }
-    case 604:
-    {
-        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
-        if (object)
-        {
-            CameraVector position;
-            position.x = ReadFloatArgument(1);
-            position.y = ReadFloatArgument(2);
-            position.z = 0.0f;
-            At<CameraVector>(object, 0x50) = position;
-        }
-        break;
-    }
-    case 605:
-    {
-        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
-        if (object)
-        {
-            CameraVector position;
-            position.x = ReadFloatArgument(1);
-            position.y = ReadFloatArgument(2);
-            position.z = 0.0f;
-            object->SetVector(&position);
-        }
-        break;
-    }
-    case 606:
-    {
-        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
-        if (object) At<float>(object, 0x74) = ReadFloatArgument(1);
-        break;
-    }
-    case 607:
-    {
-        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
-        if (object) At<float>(object, 0x70) = ReadFloatArgument(1);
-        break;
-    }
-    case 608:
-    {
-        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
-        if (object) At<float>(object, 0x68) = ReadFloatArgument(1);
-        break;
-    }
-    case 609:
-    {
-        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
-        if (object) At<float>(object, 0x470) = ReadFloatArgument(1);
-        break;
-    }
-    case 610:
-    {
-        SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
-        while (object)
-        {
-            reinterpret_cast<LaserDataInf *>(object)->Transition(0, 0);
-            object->id = 0;
-            object = FindSessionInstructionObject(ReadIntArgument(0));
-        }
-        break;
-    }
-    case 611:
-    {
-        LaserCurveInitialDataView &settings = *new (&settingsScratch.curve) LaserCurveInitialDataView;
-        memset(&settings, 0, sizeof(settings));
-        int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x28, request.controls, sizeof(request.controls));
-        SetEmissionPosition(this, index, settings.position);
-        settings.descriptor = request.descriptor; settings.variant = request.variant;
-        settings.angle = NormalizeAngle(request.angle);
-        settings.nodeCount = At<int>(&request, 0x1e4);
-        settings.speed = request.speed; settings.sound = request.sound;
-        settings.unknown1dc = request.followupSound; settings.value010 = At<float>(&request, 0x1d4);
-        At<unsigned int>(&settings, 0x24) |= 1; settings.offsetDistance = request.offsetRadius;
-        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(2); break;
     }
     }
     return 0;

@@ -29,6 +29,10 @@ The emission position/opaque settings refinement produces16,788/native17,740
 bytes, frame2D8h/native308h, preserves the partition and 117/42 actor reads,
 and restores the six position additions per affected opcode and integer
 word copies into the infinite laser settings record.
+The native switch organization refinement produces16,804/native17,740
+bytes, frame2D0h/native308h. All143 case destination classes now occur
+in native relative order (2,295 order inversions reduced to zero), and
+the three native laser factory call sites are restored.
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair length
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,

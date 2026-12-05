@@ -534,3 +534,26 @@ read counts117/42 remain. Complete PDB owner16,788/native17,740 bytes
 (952 short), frame2D8h/native308h; remaining register/stack allocation,
 factory call tail sharing and full byte/linkage comparison are open.
 No exact credit follows from the diagnostic link.
+
+## December 5: recover native switch body organization
+
+The maintained switch previously sorted most source cases numerically,
+whereas the native case destinations follow a substantially different
+physical order. Reorder the existing C++ case blocks to the reviewed
+native order, including the guarded creation paths, interspersed host
+and motion operations, the emission selection paths and the late
+rank/difficulty operations. The source transformation preserves every
+one of the143 original case chunks and all seven adjacent fallthrough
+boundaries; no case body, branch condition or local variable changes.
+
+The selected VC9 incremental relink retains the complete 356-entry,
+143-class native main partition. Comparing all10,153 pairs of distinct
+case destinations, the previous candidate had2,295 order inversions;
+the new candidate has zero. The native three independent
+CreateSessionLaser calls are now emitted (previously merged into one).
+Actor integer/float reads117/42 and raw integer reads48 remain unchanged.
+Complete PDB contribution16,804/native17,740 bytes, frame2D0h/native308h,
+native ECX receiver retained. The integer read bridge still reverses
+the native receiver/index registers, and the float read/destination
+bridges use a different temporary. The remaining animation publish
+tail and byte/linkage obligations are open; this diagnostic is not exact.
