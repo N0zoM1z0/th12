@@ -653,3 +653,33 @@ four/four/seven reset calls remain. This is a reviewed caller/provider
 ABI improvement, not a claim of original TU partition or whole-function
 exactness. The 704-byte extent gap and remaining private register,
 instruction/stack and canonical linkage differences remain open.
+
+## December 5: recover encoded-name loop and difficulty selection locals
+
+The shared422/428/437/438/439 arm uses a separate encoded-input pointer
+at instruction+20h and a local decoded name. Represent the actual
+source pointer explicitly and retain the signed promoted opcode switch
+for the three difficulty-adjusted selections after decoding. The
+selected candidate now emits the native source/destination difference
+addressing loop, including the stack-backed rolling step byte, instead
+of recomputing the instruction pointer on each iteration. Its local
+extent is224/native231 bytes (previously204).
+
+For521/522 keep the request index separate while choosing the first
+argument, snapshot the resolved value, then update the selected
+request and reload difficulty for the second argument. Use explicit
+zero/one and two/default selector paths and the unsigned 16-bit count
+values in522. A first trial duplicated the second integer read
+(118/native117); retaining the bounded shared second selector restores
+117 sites and the write/reload order. The521 and522 selector code
+generation still differs from the native individual comparisons.
+
+The selected incremental VC9 link, retaining the ordinary COFF script
+binding provider, owns17,064/native17,740 bytes (676 short), frame
+2E8h/native308h. All143 ordered destinations, 356 map entries, native
+ECX receiver, actor reads117/42, raw integer reads48, binding/front
+calls4/3, laser calls3 and reset calls4/4/7 remain. This is diagnostic
+evidence, not exact. Three natural relative-address expressions for
+the separate61-byte IntDestination bridge were also tried; each
+retains the same two ADD-order differences, so that source was not
+changed or credited.

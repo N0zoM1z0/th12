@@ -1053,27 +1053,49 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     case 521:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int index = ReadIntArgument(0);
         int difficulty = Settings().difficulty;
-        int argument = difficulty == 0 ? 1 : difficulty == 1 ? 2 : difficulty == 2 ? 3 : 4;
-        request.speed = ReadSecondaryFloatArgument(owner->current, argument);
+        int argument;
+        if (difficulty == 0 || difficulty == 1)
+            argument = difficulty + 1;
+        else if (difficulty == 2)
+            argument = 3;
+        else
+            argument = 4;
+        float value = ReadSecondaryFloatArgument(owner->current, argument);
+        SessionActorEmissionRequest &request = Request(this, index);
+        request.speed = value;
         difficulty = Settings().difficulty;
-        argument = difficulty == 0 ? 5 : difficulty == 1 ? 6 : difficulty == 2 ? 7 : 8;
-        request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, argument);
+        if (difficulty == 0 || difficulty == 1)
+            argument = difficulty + 5;
+        else if (difficulty == 2)
+            argument = 7;
+        else
+            argument = 8;
+        value = ReadSecondaryFloatArgument(owner->current, argument);
+        request.minimumSpeed = value;
         break;
     }
     case 522:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int index = ReadIntArgument(0);
         int difficulty = Settings().difficulty;
-        if (static_cast<unsigned int>(difficulty) > 2)
-            difficulty = 3;
-        request.columns = static_cast<short>(ReadIntArgument(difficulty + 1));
+        int argument;
+        if (difficulty == 0 || difficulty == 1)
+            argument = difficulty + 1;
+        else if (difficulty == 2)
+            argument = 3;
+        else
+            argument = 4;
+        unsigned short columns = static_cast<unsigned short>(ReadIntArgument(argument));
+        SessionActorEmissionRequest &request = Request(this, index);
+        request.columns = static_cast<short>(columns);
         // The original loads difficulty again after storing the first count.
         difficulty = Settings().difficulty;
         if (static_cast<unsigned int>(difficulty) > 2)
             difficulty = 3;
-        request.rows = static_cast<short>(ReadIntArgument(difficulty + 5));
+        unsigned short rows = static_cast<unsigned short>(ReadIntArgument(difficulty + 5));
+        request.rows = static_cast<short>(rows);
         break;
     }
     case 514:
@@ -1244,16 +1266,21 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         char name[80];
         int length = At<int>(instruction, 28);
+        const unsigned char *encoded = reinterpret_cast<const unsigned char *>(instruction) + 32;
         unsigned char key = 0x77, step = 7;
         for (int i = 0; i < length; ++i)
         {
-            name[i] = At<unsigned char>(instruction, 32 + i) ^ key;
-            key = static_cast<unsigned char>(key + step); step = static_cast<unsigned char>(step + 16);
+            name[i] = encoded[i] ^ key;
+            key = static_cast<unsigned char>(key + step);
+            step = static_cast<unsigned char>(step + 16);
         }
         int selected = ReadSecondaryIntArgument(owner->current, 0);
-        if (instruction->opcode == 437) selected = Add(selected, Settings().difficulty);
-        else if (instruction->opcode == 438) selected = Add(Add(selected, Settings().difficulty), -1);
-        else if (instruction->opcode == 439) selected = Add(Add(selected, Settings().difficulty), -2);
+        switch (static_cast<int>(instruction->opcode))
+        {
+        case 437: selected = Add(selected, Settings().difficulty); break;
+        case 438: selected = Add(Add(selected, Settings().difficulty), -1); break;
+        case 439: selected = Add(Add(selected, Settings().difficulty), -2); break;
+        }
         ReadSecondaryIntArgument(owner->current, 2);
         int duration = ReadSecondaryIntArgument(owner->current, 1);
         StartSessionDistortion(selected, name, duration);
