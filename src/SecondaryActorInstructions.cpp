@@ -1376,11 +1376,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int difficulty = Settings().difficulty;
-        int argument = difficulty == 0 ? 1 : difficulty == 1 ? 2 : difficulty == 2 ? 3 : 4;
-        request.columns = static_cast<short>(ReadIntArgument(argument));
+        if (static_cast<unsigned int>(difficulty) > 2)
+            difficulty = 3;
+        request.columns = static_cast<short>(ReadIntArgument(difficulty + 1));
+        // The original loads difficulty again after storing the first count.
         difficulty = Settings().difficulty;
-        argument = difficulty == 0 ? 5 : difficulty == 1 ? 6 : difficulty == 2 ? 7 : 8;
-        request.rows = static_cast<short>(ReadIntArgument(argument));
+        if (static_cast<unsigned int>(difficulty) > 2)
+            difficulty = 3;
+        request.rows = static_cast<short>(ReadIntArgument(difficulty + 5));
         break;
     }
     case 523:

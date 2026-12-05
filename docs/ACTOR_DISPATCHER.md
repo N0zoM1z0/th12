@@ -490,3 +490,24 @@ read count45->42 (native42), actor integer read count122->119 (native117).
 The 356-entry/143-class opcode partition and ECX receiver remain intact;
 the two extra integer reads and private register allocation remain open.
 This is diagnostic codegen evidence, not exact acceptance.
+
+## December 5: recover the shared difficulty count reads
+
+Opcode522 at41818Dh reads the request index, selects columns argument1..4,
+stores the low16 bits, reloads difficulty, and selects rows argument5..8.
+Difficulty0,1,2 select the corresponding first three values; every other
+difficulty (including negative values) selects the fourth. The source
+clamps each independently loaded difficulty to that selector range before
+the argument read. This avoids VC9 duplicating the second call across the
+conditional return paths while retaining the native reload and write order.
+The compiler's range check is not yet the native sequence of comparisons.
+
+The selected VC9 incremental relink now owns16,644/native17,740 bytes,
+frame2E0h/native308h, with the complete 356-entry/143-class opcode partition
+and ECX receiver preserved. Actor integer argument reads119->117
+(native117), float argument reads42 (native42); opcode522 contains exactly
+three integer reads. Native and candidate call-site multiplicities now
+agree for these two helpers, but argument-register assignment, instruction
+scheduling, stack offsets and other body/linkage differences remain.
+The length gap has grown to1,096 bytes; these are diagnostic observations,
+not a cold exact receipt.
