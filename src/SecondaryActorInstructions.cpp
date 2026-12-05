@@ -383,13 +383,18 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     case 272:
     {
-        bool relative = !(flags & 0x2000000);
-        int script = ReadSecondaryIntArgument(owner->current, 1);
-        int file = ReadSecondaryIntArgument(owner->current, 0);
-        if (!relative)
-            CreateSceneAnimationVmId(ActorFile(file), script, 9, &world.position, 0);
+        if (!(flags & 0x2000000))
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            PublishAtActor(this, ActorFile(file), script, true, true);
+        }
         else
-            PublishAtActor(this, ActorFile(file), script, true, relative);
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            CreateSceneAnimationVmId(ActorFile(file), script, 9, &world.position, 0);
+        }
         break;
     }
     case 273:
@@ -625,11 +630,16 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             angle = static_cast<float>(ActorInstructionRandomAngle() / 3.0);
         else if (boundX + half < world.position.x)
             angle = NormalizeAngle(static_cast<float>(ActorInstructionRandomAngle() / 3.0 + 3.1415927410125732));
+        else if (At<float>(g_SecondaryActorReferences, 0x97c) > world.position.x)
+        {
+            angle = static_cast<float>(ActorInstructionRandomAngle() * 0.25);
+            if (RandomNext16(&g_TextRandomState) % 3 == 0)
+                angle = static_cast<float>(angle + 3.1415927410125732);
+        }
         else
         {
             angle = static_cast<float>(ActorInstructionRandomAngle() * 0.25);
-            bool third = RandomNext16(&g_TextRandomState) % 3 == 0;
-            if ((At<float>(g_SecondaryActorReferences, 0x97c) > world.position.x) ? third : !third)
+            if (RandomNext16(&g_TextRandomState) % 3 != 0)
                 angle = static_cast<float>(angle + 3.1415927410125732);
         }
         half = boundHeight * 0.25;
@@ -1048,7 +1058,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     case 436:
     {
-        int argument;
+        int argument = -1;
         switch (Settings().difficulty)
         {
         case 0: argument = 1; break;
@@ -1056,10 +1066,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         case 2: argument = 3; break;
         case 3:
         case 4: argument = 4; break;
-        default: return 0;
+        default: break;
         }
-        float value = ReadSecondaryFloatArgument(owner->current, argument);
-        *SecondaryFloatDestination(owner->current, 0) = value;
+        if (argument >= 0)
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, argument);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+        }
         break;
     }
     case 440:
@@ -1086,8 +1099,17 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 448:
     {
         int difficulty = Settings().difficulty;
-        int delay = ReadIntArgument(difficulty == 0 ? 0 : difficulty == 1 ? 1 : difficulty == 2 ? 2 : 3);
-        owner->current->time = owner->current->time - static_cast<float>(delay); break;
+        float delay;
+        if (difficulty == 0)
+            delay = static_cast<float>(ReadIntArgument(0));
+        else if (difficulty == 1)
+            delay = static_cast<float>(ReadIntArgument(1));
+        else if (difficulty == 2)
+            delay = static_cast<float>(ReadIntArgument(2));
+        else
+            delay = static_cast<float>(ReadIntArgument(3));
+        owner->current->time -= delay;
+        break;
     }
     case 449:
     {
@@ -1224,18 +1246,52 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int rank = Settings().rank;
-        int argument = rank < -512 ? 1 : rank < 512 ? 3 : 5;
-        request.speed = ReadFloatArgument(argument);
-        request.minimumSpeed = ReadFloatArgument(argument + 1);
+        if (rank >= 512)
+        {
+            request.speed = ReadFloatArgument(5);
+            request.minimumSpeed = ReadFloatArgument(6);
+        }
+        else if (rank >= -512)
+        {
+            request.speed = ReadFloatArgument(3);
+            request.minimumSpeed = ReadFloatArgument(4);
+        }
+        else
+        {
+            request.speed = ReadFloatArgument(1);
+            request.minimumSpeed = ReadFloatArgument(2);
+        }
         break;
     }
     case 515:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int rank = Settings().rank;
-        int argument = rank < -600 ? 1 : rank < -200 ? 3 : rank < 200 ? 5 : rank < 600 ? 7 : 9;
-        request.speed = ReadFloatArgument(argument);
-        request.minimumSpeed = ReadFloatArgument(argument + 1);
+        if (rank >= 600)
+        {
+            request.speed = ReadFloatArgument(9);
+            request.minimumSpeed = ReadFloatArgument(10);
+        }
+        else if (rank >= 200)
+        {
+            request.speed = ReadFloatArgument(7);
+            request.minimumSpeed = ReadFloatArgument(8);
+        }
+        else if (rank >= -200)
+        {
+            request.speed = ReadFloatArgument(5);
+            request.minimumSpeed = ReadFloatArgument(6);
+        }
+        else if (rank >= -600)
+        {
+            request.speed = ReadFloatArgument(3);
+            request.minimumSpeed = ReadFloatArgument(4);
+        }
+        else
+        {
+            request.speed = ReadFloatArgument(1);
+            request.minimumSpeed = ReadFloatArgument(2);
+        }
         break;
     }
     case 516:
@@ -1252,18 +1308,52 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int rank = Settings().rank;
-        int argument = rank < -512 ? 1 : rank < 512 ? 3 : 5;
-        request.columns = static_cast<short>(ReadIntArgument(argument));
-        request.rows = static_cast<short>(ReadIntArgument(argument + 1));
+        if (rank >= 512)
+        {
+            request.columns = static_cast<short>(ReadIntArgument(5));
+            request.rows = static_cast<short>(ReadIntArgument(6));
+        }
+        else if (rank >= -512)
+        {
+            request.columns = static_cast<short>(ReadIntArgument(3));
+            request.rows = static_cast<short>(ReadIntArgument(4));
+        }
+        else
+        {
+            request.columns = static_cast<short>(ReadIntArgument(1));
+            request.rows = static_cast<short>(ReadIntArgument(2));
+        }
         break;
     }
     case 518:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         int rank = Settings().rank;
-        int argument = rank < -600 ? 1 : rank < -200 ? 3 : rank < 200 ? 5 : rank < 600 ? 7 : 9;
-        request.columns = static_cast<short>(ReadIntArgument(argument));
-        request.rows = static_cast<short>(ReadIntArgument(argument + 1));
+        if (rank >= 600)
+        {
+            request.columns = static_cast<short>(ReadIntArgument(9));
+            request.rows = static_cast<short>(ReadIntArgument(10));
+        }
+        else if (rank >= 200)
+        {
+            request.columns = static_cast<short>(ReadIntArgument(7));
+            request.rows = static_cast<short>(ReadIntArgument(8));
+        }
+        else if (rank >= -200)
+        {
+            request.columns = static_cast<short>(ReadIntArgument(5));
+            request.rows = static_cast<short>(ReadIntArgument(6));
+        }
+        else if (rank >= -600)
+        {
+            request.columns = static_cast<short>(ReadIntArgument(3));
+            request.rows = static_cast<short>(ReadIntArgument(4));
+        }
+        else
+        {
+            request.columns = static_cast<short>(ReadIntArgument(1));
+            request.rows = static_cast<short>(ReadIntArgument(2));
+        }
         break;
     }
     case 519:
@@ -1334,7 +1424,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (meshLimit > 0.0f) mesh = reinterpret_cast<VmBindingBlockView *>(new StageScriptMesh(17, 17));
         break;
     case 527: SeekStageScriptMarker(ReadIntArgument(0)); break;
-    case 528: SetSecondaryHostFlag03C(ReadSecondaryIntArgument(owner->current, 0)); break;
+    case 528:
+    {
+        unsigned int bit = ReadSecondaryIntArgument(owner->current, 0);
+        g_SecondaryMaster->flags ^= (g_SecondaryMaster->flags ^ bit) & 1u;
+        break;
+    }
     case 529: hook1768 = g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)]; break;
     case 530: hook176c = g_SecondaryInstructionDamageHooks[ReadIntArgument(0)]; break;
     case 531: hook1770 = g_SecondaryInstructionContactHooks[ReadIntArgument(0)]; break;

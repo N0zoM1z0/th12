@@ -446,3 +446,28 @@ SecondaryFloatDestination site, matching the native multiplicities. Some
 rank assignment tails now merge with their corresponding branches. The
 remaining body, register, table and linkage differences are open; no exact
 credit follows from this diagnostic link.
+
+## December 5: recover rank-selected emission and steering paths
+
+The per-opcode control-flow comparison exposes collapsed argument-selection
+and helper-call paths. Opcode272 tests the projection flag before its two
+separate script/file resolution paths. Opcodes312/313 compare the reference
+X coordinate before either middle-region random-angle/RandomNext16 pair;
+the two paths select opposite remainder-of-three conditions. Opcode448
+retains the four difficulty-specific integer reads and their float rounding
+before subtracting the delay from VM time. Opcodes514/515 and517/518 retain
+their respective three/five-way rank branches, including per-branch speed
+or count argument reads and writes. Opcode528 directly updates master+3Ch
+bit0 instead of calling the distinct host-flag helper used elsewhere.
+The bounded out-of-range 436 assignment retains its shared float read/tail.
+
+The selected incremental VC9 link retains native ECX receiver, both
+five-entry difficulty tables, and the complete 356-entry/143-class opcode
+partition. Candidate contribution16,828/native17,740 bytes (912 short),
+frame2E8h/native308h. Native call multiplicities now agree for the 48
+ReadSecondaryIntArgument sites, four ActorInstructionRandomAngle sites,
+two RandomNext16 sites, and the single host-flag helper site. Some
+actor integer/float read site counts remain different (122/45 versus
+native117/42); branch-tail sharing and private ABI allocation remain open.
+The first link attempt timed out; the subsequent selected relink completed
+with a validated entry. No assembly, padding, or exact acceptance.

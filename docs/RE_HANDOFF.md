@@ -16,7 +16,10 @@ reduces the frame from 4C0h to 2E0h (native308h); the candidate contribution is
 the native 143-way destination partition. The subsequent rank/difficulty
 assignment refinement produces16,504/native17,740 bytes with a 2E8h frame
 (native308h), both difficulty tables, nine integer-destination and one direct
-float-destination call sites. The full dispatcher is not exact. See
+float-destination call sites. The latest rank-selected emission, animation,
+steering and host flag paths produce16,828/native17,740 bytes (912 short),
+with a 2E8h frame, 143-way main partition and both difficulty tables.
+The full dispatcher is not exact. See
 [the dispatcher review](ACTOR_DISPATCHER.md) for the evidence and next stack /
 local-lifetime frontier.
 
