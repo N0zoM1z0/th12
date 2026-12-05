@@ -262,3 +262,21 @@ PE/MAP/PDB build of secondary-actor-tracking-flags owns all26 bytes,
 has no linked fields, and the strict comparator reports zero differences.
 Its indexed-pointer probe supplies the genuine logical input; it does
 not claim to reconstruct the entire native407B80 caller.
+
+## Actor XY pair length (00408880)
+
+The independently reviewed47-byte native owner loads the two floats at
+pair+0/+4, calculates x*x+y*y in x87 precision, rounds the squared sum
+to a float stack cell, invokes the CRT __CIsqrt, and rounds its result to
+a float. The direct incoming call at407C8Eh belongs to the still-open
+407B80h owner and receives object+9Ch in EAX: this caller has just
+calculated the angle of the same two components at407C6Ah. The exact
+tracking exclusion leaf407B60h is also called by that owner.
+
+The maintained source represents the two components as double locals,
+the squared sum as a float, and the root as a double converted to float.
+The bounded indexed-pair probe supplies the physical input independently
+of the unclassified caller. The selected cold VC9 PE/MAP/PDB build of
+secondary-actor-pair-length owns all47 bytes; its sole REL32 field at
+offset31 binds the native CRT root at4937C0h. The strict comparator
+reports zero differences over the complete extent.

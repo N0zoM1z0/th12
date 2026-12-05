@@ -26669,3 +26669,19 @@ symbol = "?SecondaryActorHasTrackingExclusionFlags@@YGHPBUSecondaryActorConstruc
 target_address = 0x00407B60
 size = 26
 linkages = []
+
+[units.secondary-actor-pair-length]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorPairLength.cpp"
+inputs = ["src/SecondaryActorPairLength.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-actor-pair-length-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorPairLength"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryActorPairLengthProbe@8"
+functions = ["SecondaryActorPairLength"]
+symbol = "?SecondaryActorPairLength@@YGMPBUSecondaryMotionPair@@@Z"
+target_address = 0x00408880
+size = 47
+linkages = [
+  { offset = 31, type = "REL32", symbol = "__CIsqrt", target = 0x004937C0 },
+]

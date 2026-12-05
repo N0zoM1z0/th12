@@ -923,3 +923,4 @@ SessionOwner44f4DrawCallback
 LaserLineInf::Slot40
 SecondaryActorPairAngle
 SecondaryActorHasTrackingExclusionFlags
+SecondaryActorPairLength
