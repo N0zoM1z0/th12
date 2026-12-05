@@ -511,3 +511,26 @@ agree for these two helpers, but argument-register assignment, instruction
 scheduling, stack offsets and other body/linkage differences remain.
 The length gap has grown to1,096 bytes; these are diagnostic observations,
 not a cold exact receipt.
+
+## December 5: recover emission position and opaque laser field copies
+
+Native501,602,603 and611 each calculate all three components of the
+selected origin plus offset. In the explicit-origin path (origin.z greater
+than the native double threshold), the native code still evaluates the Z
+sum before overwriting the destination Z with zero. The prior value-return
+helper omitted that sum. Write the ordinary vector sum into the actual
+destination, then flatten its Z, rather than discarding a component of
+the original arithmetic. The unordered comparison still uses the
+world-relative path. The line/curve descriptor and variant are separate
+16-bit fields. Native603 copies request+1E4h/1E8h/1ECh/1F0h into its
+settings+30h/34h/38h/3Ch as raw words, without loading those opaque words
+through x87; preserve their bits rather than treating them as floats.
+
+The selected incremental VC9 relink emits six FADD instructions per
+position branch pair for all four opcodes and the explicit-origin zero
+store. The infinite-record copies use integer loads/stores. Native ECX
+receiver, 356-entry/143-class main partition and actor integer/float
+read counts117/42 remain. Complete PDB owner16,788/native17,740 bytes
+(952 short), frame2D8h/native308h; remaining register/stack allocation,
+factory call tail sharing and full byte/linkage comparison are open.
+No exact credit follows from the diagnostic link.

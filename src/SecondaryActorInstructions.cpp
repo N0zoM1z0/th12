@@ -60,23 +60,27 @@ __forceinline int Interpolate(int low, int high)
         (static_cast<unsigned int>(Settings().rank) + 1024));
     return Add(product / 2048, low);
 }
-__forceinline CameraVector EmissionPosition(SecondaryActorConstructionState *self, int index)
+// Explicit origins are summed in all three components, then the stored
+// emission plane is flattened. The ordinary origin retains its summed Z.
+__forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
+    int index, CameraVector &position)
 {
     SecondaryInstructionRecordVectors &vectors = RecordVectors(self);
-    CameraVector result;
-    if (!(vectors.origins[index].z > 0.8999999761581421))
+    const CameraVector &offset = vectors.offsets[index];
+    const CameraVector &origin = vectors.origins[index];
+    if (origin.z > 0.8999999761581421)
     {
-        result.x = self->world.position.x + vectors.offsets[index].x;
-        result.y = vectors.offsets[index].y + self->world.position.y;
-        result.z = vectors.offsets[index].z + self->world.position.z;
+        CameraVector sum = {offset.x + origin.x, offset.y + origin.y,
+            offset.z + origin.z};
+        position = sum;
+        position.z = 0.0f;
     }
     else
     {
-        result.x = vectors.origins[index].x + vectors.offsets[index].x;
-        result.y = vectors.origins[index].y + vectors.offsets[index].y;
-        result.z = 0.0f;
+        CameraVector sum = {offset.x + self->world.position.x,
+            offset.y + self->world.position.y, offset.z + self->world.position.z};
+        position = sum;
     }
-    return result;
 }
 __forceinline void PairTween(SecondaryConstructionPairTween *tween, int duration,
     int mode, float initial0, float initial1, float target0, float target1)
@@ -1157,7 +1161,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);
-        request.position = EmissionPosition(this, index);
+        SetEmissionPosition(this, index, request.position);
         reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = At<float>(this, 0x16c8);
         EmitSessionActorRecords(&request);
         reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = 0.0f;
@@ -1451,8 +1455,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);
         memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x30, request.controls, sizeof(request.controls));
-        settings.position = EmissionPosition(this, index);
-        At<unsigned int>(&settings, 0x24) = At<unsigned int>(&request, 0);
+        SetEmissionPosition(this, index, settings.position);
+        settings.descriptor = request.descriptor; settings.variant = request.variant;
         settings.angle = NormalizeAngle(request.angle);
         settings.speed = request.speed;
         settings.sound = request.sound; settings.followupSound = request.followupSound;
@@ -1468,16 +1472,16 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);
         memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x58, request.controls, sizeof(request.controls));
-        At<CameraVector>(&settings, 0) = EmissionPosition(this, index);
+        SetEmissionPosition(this, index, At<CameraVector>(&settings, 0));
         At<short>(&settings, 0x50) = request.descriptor; At<short>(&settings, 0x52) = request.variant;
         At<float>(&settings, 0x18) = NormalizeAngle(request.angle);
-        At<float>(&settings, 0x34) = At<float>(&request, 0x1e8);
+        At<unsigned int>(&settings, 0x34) = At<unsigned int>(&request, 0x1e8);
         At<float>(&settings, 0x2c) = request.speed;
-        At<float>(&settings, 0x30) = At<float>(&request, 0x1e4);
-        At<float>(&settings, 0x38) = At<float>(&request, 0x1ec);
+        At<unsigned int>(&settings, 0x30) = At<unsigned int>(&request, 0x1e4);
+        At<unsigned int>(&settings, 0x38) = At<unsigned int>(&request, 0x1ec);
         At<float>(&settings, 0x24) = request.position.x;
         At<float>(&settings, 0x20) = request.position.y;
-        At<float>(&settings, 0x3c) = At<float>(&request, 0x1f0);
+        At<unsigned int>(&settings, 0x3c) = At<unsigned int>(&request, 0x1f0);
         At<float>(&settings, 0x28) = At<float>(&request, 0x1d4);
         At<int>(&settings, 0x40) = request.sound; At<float>(&settings, 0x4c) = request.offsetRadius;
         At<unsigned int>(&settings, 0x54) = At<unsigned int>(&request, 0x1f4) | 2;
@@ -1553,8 +1557,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         SessionActorEmissionRequest &request = Request(this, index);
         memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x28, request.controls, sizeof(request.controls));
-        settings.position = EmissionPosition(this, index);
-        At<unsigned int>(&settings, 0x18) = At<unsigned int>(&request, 0);
+        SetEmissionPosition(this, index, settings.position);
+        settings.descriptor = request.descriptor; settings.variant = request.variant;
         settings.angle = NormalizeAngle(request.angle);
         settings.nodeCount = At<int>(&request, 0x1e4);
         settings.speed = request.speed; settings.sound = request.sound;

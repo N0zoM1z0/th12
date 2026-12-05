@@ -25,6 +25,10 @@ The subsequent opcode522 selector refinement produces16,644/native17,740
 bytes with the same frame and partition; actor integer/float read
 counts now both agree with native117/42. The native call ABI and full
 body comparison remain open.
+The emission position/opaque settings refinement produces16,788/native17,740
+bytes, frame2D8h/native308h, preserves the partition and 117/42 actor reads,
+and restores the six position additions per affected opcode and integer
+word copies into the infinite laser settings record.
 The adjacent tracking exclusion predicate at407B60 is now independently
 exact (26 bytes, no linked fields, cold zero-difference replay).
 The full dispatcher is not exact. The adjacent animation factory 41C6A0
