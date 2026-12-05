@@ -14,9 +14,6 @@ SecondaryMasterView *g_SecondaryMaster;
 RenderBatchView *g_RenderBatch;
 AsciiSceneView *g_AsciiScene;
 SessionSettingsPrefixView g_SessionSettings={0};
-// Deliberately synthetic values: these are inputs, not canonical data owners.
-const int g_SecondaryHookScoreValues[15]={100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500};
-const char g_SecondaryHookScoreFormat[]="%d";
 
 namespace
 {
@@ -83,6 +80,9 @@ void Track()
 }
 void Score()
 {
+    const int expectedValues[15]={100,100,100,50,150,100,100,50,50,100,150,100,100,50,300};
+    for(int i=0;i<15;++i) assert(g_SecondaryHookScoreValues[i]==expectedValues[i]);
+    assert(!strcmp(g_SecondaryHookScoreFormat,"%d"));
     SecondaryActorConstructionView *parent=static_cast<SecondaryActorConstructionView *>(calloc(1,sizeof(*parent)));
     g_SecondaryMaster->slot01c=reinterpret_cast<SecondaryActorDeleteView *>(parent);
     for(int mode=0;mode<2;++mode)
@@ -92,11 +92,11 @@ void Score()
         SessionScoreView &score=*reinterpret_cast<SessionScoreView *>(&g_SessionSettings);score.score=10;
         assert(state->PublishHookScore()==0 && queue->count==1);
         const AsciiQueuedText &text=queue->requests[0];
-        assert(!strcmp(text.text,mode?"1500":"300"));
+        assert(!strcmp(text.text,mode?"300":"100"));
         assert(text.position.x==256 && text.position.y==64 && text.position.z==123);
         assert(text.color==0xd0ffffff && text.scaleX==2 && text.scaleY==2 && text.mode==0 && text.alignment==0);
         assert(text.font==5 && text.value128==1);
-        assert(score.score==(mode?160:10));
+        assert(score.score==(mode?40:10));
         assert(At<int>(&parent->state,0x248)==(mode?0:14));
         assert(g_AsciiScene->selectedIndex==-1 && g_AsciiScene->scaleX==1 && g_AsciiScene->scaleY==1);
         assert(g_AsciiScene->mode==1 && g_AsciiScene->alignment==1);

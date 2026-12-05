@@ -49,8 +49,10 @@ and the real table source.
   The actual variadic queue receives projected world XY(+224,+16), raw Z and%d,
   colorD0FFFFFF, scales2, font5, mode/alignment0 and option+18F9C=1. Afterwards it
   reloads global Ascii, restores scales1/mode/alignment1/font0/option0/color-1.
-  Full queues still format first. Score values4B2F48 and format49F484 remain
-  declared canonical data obligations; synthetic test values give no data credit.
+  Full queues still format first. The fifteen live score values at4B2F48 are
+  now supplied by `SecondaryActorHookData.cpp`: 100,100,100,50,150,100,100,50,
+  50,100,150,100,100,50,300. The native format at49F484 is `%d`; the bounded
+  leaf test now links these production data rather than synthetic substitutes.
 - Ring41ABA0 resolves animation0, sets VM flags4 and angular span from the signed
   counter ratio, then invokes actual damage at31 successive polar samples with
   sizeXY16. It normalizes the angle after every sample, including the last.

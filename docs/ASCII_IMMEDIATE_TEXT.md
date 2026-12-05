@@ -114,8 +114,9 @@ The last path passes uninitialized automatic storage onward. Preserve it as an
 unresolved native input-domain contract; do not invent a fallback, clamp or
 empty-string initializer, and do not execute it in the source examples. The
 actual caller's positivity guard does not prove a billion-value upper bound.
-The format strings at49F484/49F488/49F490 and scene pointer at4B43B8 remain
-symbolic data bindings, separate from complete product data ownership.
+The `%d` format string at49F484 is now supplied by `SecondaryActorHookData.cpp`;
+the distinct formats at49F488/49F490 and scene pointer at4B43B8 remain symbolic
+data bindings, separate from complete product data ownership.
 
 Canonical decoding covers all81 instructions/245 bytes. Two preceding and
 eleven following INT3 bytes delimit the neighbors. The maintained boundary

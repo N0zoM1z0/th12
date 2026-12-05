@@ -16,7 +16,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/secondary-actor-hook-leaves'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SecondaryActorInstructionHooks.cpp', 'src/AsciiTextQueue.cpp', 'src/SessionScore.cpp', 'src/AnimationVmLookup.cpp', 'tests/secondary-actor-hook-leaves-sdk.cpp', 'tests/secondary-actor-hook-leaves.cpp']
+    sources = ['src/SecondaryActorInstructionHooks.cpp', 'src/SecondaryActorHookData.cpp', 'src/AsciiTextQueue.cpp', 'src/SessionScore.cpp', 'src/AnimationVmLookup.cpp', 'tests/secondary-actor-hook-leaves-sdk.cpp', 'tests/secondary-actor-hook-leaves.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
