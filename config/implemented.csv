@@ -925,3 +925,4 @@ SecondaryActorPairAngle
 SecondaryActorHasTrackingExclusionFlags
 SecondaryActorPairLength
 SecondaryActorPositionAngle
+FindNearestSecondaryActor

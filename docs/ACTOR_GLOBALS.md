@@ -307,3 +307,29 @@ actor member at the call site, preserves the native parameter roles.
 The selected cold VC9 PE/MAP/PDB build has the complete52-byte extent
 and the sole REL32 field at offset36 bound to __CIatan2 at4937AAh;
 the strict comparator reports zero differences.
+
+## Nearest eligible secondary actor (0041A9F0)
+
+The independently reviewed123-byte owner walks the actual master actor
+chain at master+68h. Each node supplies the actor and next pointer;
+actor+26F8h holds the flags. Actors with either 21h or 06000000h bits
+set are skipped. The supplied radius is squared and rounded to float
+in its incoming stack slot; the squared XY difference is evaluated
+with x87 precision then rounded to a float. Only a strictly smaller
+distance replaces the current result and limit; equality, unordered
+comparisons and excluded actors do not replace it. The empty/no-match
+result is null. No master-null test belongs to this owner.
+
+The direct caller at407CAEh in407B80h checks the master pointer before
+calling, supplies its object+4h position in EDI and a float radius on
+the stack, and stores the result to object+A8h. The bounded probe
+retains those input/output field roles. It does not claim the complete
+caller or original nominal signature.
+
+The first natural C++ variant with a separate distance limit and
+double component locals owned128 bytes and had an aligned stack frame.
+Reusing the radius parameter for the squared limit and expressing the
+distance directly recovers the native frame and comparison. The cold
+VC9 PE/MAP/PDB build owns all123 bytes and its sole DIR32 field at
+offset6 binds g_SecondaryMaster at4B43DCh. The strict comparator
+reports zero differences.

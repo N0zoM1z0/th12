@@ -45,7 +45,9 @@ exact (26 bytes, no linked fields, cold zero-difference replay). The XY pair len
 leaf408880 is also independently exact (47 bytes, CRT __CIsqrt,
 float-rounded squared sum and result; reviewed direct caller407C8E). The origin-to-target
 position angle at408820 is independently exact (52 bytes, native CRT
-__CIatan2 field, reviewed actor world-position caller407CF0).
+__CIatan2 field, reviewed actor world-position caller407CF0). The nearest eligible
+actor query at41A9F0 is independently exact (123 bytes, master global
+field, strict float-rounded squared distance, reviewed caller407CAE).
 The full dispatcher is not exact. The adjacent animation factory 41C6A0
 now has a complete181/native181-byte diagnostic owner with its publisher
 temporary/result copy restored before unlock; private ABI and full comparison
