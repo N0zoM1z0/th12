@@ -280,3 +280,10 @@ of the unclassified caller. The selected cold VC9 PE/MAP/PDB build of
 secondary-actor-pair-length owns all47 bytes; its sole REL32 field at
 offset31 binds the native CRT root at4937C0h. The strict comparator
 reports zero differences over the complete extent.
+
+The extended actor-pair real-CRT fixture passes the 3/4/5 triangle,
+signed-zero inputs and unchanged input fields, NaN propagation, and
+squared-sum underflow/overflow before the root. The latter distinguishes
+the observed float-rounded intermediate from a double-only length
+implementation. Run the bounded fixture with
+`scripts/repo-python scripts/test-actor-pair-angle.py`.

@@ -15,7 +15,8 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/actor-pair-angle'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SecondaryActorPairAngle.cpp', 'tests/actor-pair-angle.cpp']
+    sources = ['src/SecondaryActorPairAngle.cpp', 'src/SecondaryActorPairLength.cpp',
+               'tests/actor-pair-angle.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
@@ -44,7 +45,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('actor pair angle source examples passed (VC9 i386, real CRT)')
+    print('actor pair angle/length source examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':
