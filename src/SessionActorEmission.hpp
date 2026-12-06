@@ -65,4 +65,3 @@ struct SessionActorFileRecordView;
 int __stdcall CreateSessionActorRecord(SessionActorFilesStorageView *owner,
     const SessionActorEmissionRequest *request, int column, int row, float referenceAngle);
 void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *record);
-int __stdcall EmitSessionActorRecords(const SessionActorEmissionRequest *request);

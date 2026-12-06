@@ -1,4 +1,5 @@
 #include "SessionActorEmissionFields.hpp"
+#include "SessionActorEmissionDispatch.hpp"
 #include "SecondaryReferenceState.hpp"
 #include "SceneAnimationPreservingBinding.hpp"
 #include "AngleMath.hpp"
@@ -403,17 +404,4 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
         }
         ++self.controlIndex;
     }
-}
-
-int __stdcall EmitSessionActorRecords(const SessionActorEmissionRequest *request)
-{
-    SessionActorFilesStorageView *owner = reinterpret_cast<SessionActorFilesStorageView *>(g_SecondaryActorFiles);
-    float referenceAngle = SecondaryActorReferenceAngle(&request->position);
-    for (int row = 0; row < request->rows; ++row)
-        for (int column = 0; column < request->columns; ++column)
-            if (CreateSessionActorRecord(owner, request, column, row, referenceAngle) == 1)
-                goto Sound;
-Sound:
-    if (request->flags & 0x80) QueuePositionedSound(request->sound, request->position.x);
-    return 0;
 }

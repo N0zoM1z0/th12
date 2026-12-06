@@ -1,4 +1,5 @@
 #include "SessionActorEmissionFields.hpp"
+#include "SessionActorEmissionDispatch.hpp"
 #include "SceneAnimationPreservingBinding.hpp"
 #include "SceneAnimationFactory.hpp"
 #include "SecondaryActorGeometry.hpp"

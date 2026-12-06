@@ -1,4 +1,5 @@
 #include "SessionActorEmissionFields.hpp"
+#include "SessionActorEmissionDispatch.hpp"
 #include "SecondaryReferenceState.hpp"
 #include "SoundEffectEnqueue.hpp"
 #include "MainRuntime.hpp"

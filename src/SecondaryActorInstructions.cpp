@@ -16,6 +16,8 @@
 #include "SecondaryDropEmission.hpp"
 #include "SecondaryMotion.hpp"
 #include "SessionActorEmissionFields.hpp"
+#include "SessionActorEmissionDispatch.hpp"
+#include "SessionActorEmission.hpp"
 #include "SessionActorRecordArea.hpp"
 #include "SessionObjectListServices.hpp"
 #include "SessionDistortion.hpp"
@@ -61,30 +63,6 @@ __forceinline int Interpolate(int low, int high)
         (static_cast<unsigned int>(Settings().rank) + 1024));
     return Add(product / 2048, low);
 }
-// Explicit origins are summed in all three components, then the stored
-// emission plane is flattened. The ordinary origin retains its summed Z.
-// The native dispatcher enters this private emission path with the request
-// live in ESI. Keeping the natural C++ helper in this translation unit lets
-// VC9/LTCG select that internal register convention without an assembly shim.
-static __declspec(noinline) int EmitInstructionActorRecords(
-    const SessionActorEmissionRequest *request)
-{
-    SessionActorFilesStorageView *files =
-        reinterpret_cast<SessionActorFilesStorageView *>(g_SecondaryActorFiles);
-    float referenceAngle = SecondaryActorReferenceAngle(&request->position);
-    for (int row = 0; row < request->rows; ++row)
-        for (int column = 0; column < request->columns; ++column)
-        {
-            int result = CreateSessionActorRecord(files, request, column, row, referenceAngle);
-            if (result != 0)
-                if (result == 1) goto Sound;
-        }
-Sound:
-    if (request->flags & 0x80)
-        QueuePositionedSound(request->sound, request->position.x);
-    return 0;
-}
-
 __forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
     int index, CameraVector &position)
 {
@@ -1022,7 +1000,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SessionActorEmissionRequest &request = Request(this, index);
         SetEmissionPosition(this, index, request.position);
         reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = At<float>(this, 0x16c8);
-        EmitInstructionActorRecords(&request);
+        EmitSessionActorRecords(&request);
         reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = 0.0f;
         break;
     }

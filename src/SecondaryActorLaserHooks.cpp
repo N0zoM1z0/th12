@@ -1,5 +1,6 @@
 #include "SecondaryActorInstructionHooks.hpp"
 #include "SessionActorEmissionFields.hpp"
+#include "SessionActorEmissionDispatch.hpp"
 #include "SecondaryDamage.hpp"
 #include "SecondaryContactClassification.hpp"
 #include "SecondaryGraze.hpp"
