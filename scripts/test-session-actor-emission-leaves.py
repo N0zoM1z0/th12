@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/session-actor-emission-leaves'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SessionActorEmissionRequest.cpp', 'src/SessionActorRecordPolar.cpp', 'src/SessionActorRecordSprite.cpp', 'tests/session-actor-emission-leaves.cpp']
+    sources = ['src/SessionActorEmissionRequest.cpp', 'src/SessionActorRecordPolar.cpp', 'src/SessionActorRecordSprite.cpp', 'src/SecondaryInstructionRecords.cpp', 'tests/session-actor-emission-leaves.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

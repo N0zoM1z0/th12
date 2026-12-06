@@ -1,4 +1,5 @@
 #include "SessionActorEmission.hpp"
+#include "SecondaryInstructionRecords.hpp"
 #include "AnimationVmExecutionState.hpp"
 #include "LaserAnimationDescriptors.hpp"
 #include <assert.h>
@@ -29,6 +30,28 @@ int main()
     for (unsigned int i = 0; i < 8; ++i)
         assert(storage.bytes[i] == 0xa5 && storage.bytes[8 + sizeof(*request) + i] == 0xa5);
     request->~SessionActorEmissionRequest();
+
+    union InstructionRecordStorage
+    {
+        double alignment;
+        unsigned char bytes[sizeof(ActorInstructionRecord208) + 16];
+    } instructionStorage;
+    memset(&instructionStorage, 0xa5, sizeof(instructionStorage));
+    ActorInstructionRecord208 *instructionRecord =
+        new (instructionStorage.bytes + 8) ActorInstructionRecord208;
+    assert(instructionRecord->speed == 8.0f);
+    unsigned int speedBits = 0x41000000;
+    unsigned char speedBytes[4];
+    memcpy(speedBytes, &speedBits, sizeof(speedBytes));
+    for (unsigned int i = 0; i < sizeof(ActorInstructionRecord208); ++i)
+    {
+        unsigned char expected = i >= 0x2c && i < 0x30 ? speedBytes[i - 0x2c] : 0;
+        assert(instructionStorage.bytes[8 + i] == expected);
+    }
+    for (unsigned int i = 0; i < 8; ++i)
+        assert(instructionStorage.bytes[i] == 0xa5 &&
+            instructionStorage.bytes[8 + sizeof(ActorInstructionRecord208) + i] == 0xa5);
+    instructionRecord->~ActorInstructionRecord208();
 
     struct PairStorage { unsigned int before; SessionActorRecordPolarPair pair; unsigned int after; } pair;
     pair.before = 0x12345678; pair.after = 0x87654321;

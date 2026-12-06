@@ -4,7 +4,7 @@
 ActorInstructionRecord208::ActorInstructionRecord208()
 {
     memset(this, 0, sizeof(*this));
-    value02c = 8.0f;
+    speed = 8.0f;
 }
 
 void SessionInstructionObjectView::SetVector(const CameraVector *value)

@@ -705,3 +705,15 @@ entries, ECX receiver, actor reads117/42, raw integer reads48,
 binding/front4/3, laser calls3 and reset calls4/4/7 remain. This is
 diagnostic evidence only; the private register allocations, remaining
 body and complete linkage comparison stay open.
+
+## December 5: type the opcode-603 factory record
+
+The dispatcher's 0x208-byte opcode-603 record now has a typed C++ layout rather
+than an opaque byte tail. Its world position, normalized angle, request-position
+components, speed, sound selectors, argument, descriptor/variant, flags, and
+18 `SessionActorEmissionControl` entries are named; the control snapshot begins
+at +0x58 and occupies 0x1b0 bytes. The remaining header words retain offset-based
+`unknown`/`value` names instead of guessed semantics. `SessionActorEmissionRequest`
+now names the recovered scalar tail at +0x1d4 and +0x1e4..+0x1f4, with compile-time
+offset assertions. Opcode 603 still uses the native placement-construction and
+control-copy order; this is a source-model improvement, not an exactness claim.
