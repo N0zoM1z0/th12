@@ -766,27 +766,32 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 321: case 323:
     {
-        SecondaryConstructionMotion &motion = opcode == 321 ? local : offset;
-        SecondaryConstructionPairTween *speedTween = opcode == 321 ? &pairTweens[0] : &pairTweens[1];
-        SecondaryConstructionPairTween *radiusTween = opcode == 321 ? &pairTweens[2] : &pairTweens[3];
-        SecondaryConstructionPairTween *tiltTween = opcode == 321 ? &pairTweens[4] : &pairTweens[5];
+        SecondaryConstructionMotion *motion = &local;
+        if (opcode != 321) motion = &offset;
+        SecondaryConstructionPairTween *speedTween = &pairTweens[0];
+        if (opcode != 321) speedTween = &pairTweens[1];
+        SecondaryConstructionPairTween *radiusTween = &pairTweens[2];
+        if (opcode != 321) radiusTween = &pairTweens[3];
+        SecondaryConstructionPairTween *tiltTween = &pairTweens[4];
+        if (opcode != 321) tiltTween = &pairTweens[5];
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
         float tilt = ReadSecondaryFloatArgument(owner->current, 5);
         float ratio = ReadSecondaryFloatArgument(owner->current, 6);
-        if (!(speed > -999999.0)) speed = motion.speed;
+        if (!(speed > -999999.0)) speed = motion->speed;
         SecondaryMotionPair speedTarget = {0.0f, speed};
-        SecondaryMotionPair speedInitial = {0.0f, motion.speed};
-        if (!(radial > -999999.0)) radial = motion.radialVelocity;
-        if (!(radius > -999999.0)) radius = motion.radius;
+        SecondaryMotionPair speedInitial = {0.0f, motion->speed};
+        if (!(radial > -999999.0)) radial = motion->radialVelocity;
+        if (!(radius > -999999.0)) radius = motion->radius;
         SecondaryMotionPair radiusTarget = {radius, radial};
-        SecondaryMotionPair radiusInitial = {motion.radius, motion.radialVelocity};
-        if (!(ratio > -999999.0)) ratio = motion.ellipseRatio;
-        if (!(tilt > -999999.0)) tilt = motion.tilt;
+        SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
+        if (!(ratio > -999999.0)) ratio = motion->ellipseRatio;
+        if (!(tilt > -999999.0)) tilt = motion->tilt;
         SecondaryMotionPair tiltTarget = {tilt, ratio};
-        SecondaryMotionPair tiltInitial = {motion.tilt, motion.ellipseRatio};
-        int duration = ReadIntArgument(0), mode = ReadIntArgument(1);
+        SecondaryMotionPair tiltInitial = {motion->tilt, motion->ellipseRatio};
+        int duration = ReadIntArgument(0);
+        int mode = ReadIntArgument(1);
         if (duration < 1)
         {
             speedTween->duration = 0;
@@ -798,8 +803,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             PairTweenWithExternalControls(speedTween, duration, mode, speedInitial, speedTarget);
             PairTweenWithExternalControls(radiusTween, duration, mode, radiusInitial, radiusTarget);
             PairTweenWithExternalControls(tiltTween, duration, mode, tiltInitial, tiltTarget);
-            motion.flags |= 3; motion.velocity = motion.position;
-            RecomposeSecondaryMotion(Motion(&motion)); UpdateSecondaryActorPosition(this);
+            motion->flags |= 3; motion->velocity = motion->position;
+            RecomposeSecondaryMotion(Motion(motion)); UpdateSecondaryActorPosition(this);
         }
         break;
     }

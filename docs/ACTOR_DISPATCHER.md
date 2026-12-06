@@ -782,3 +782,24 @@ flow. The selected incremental link moves the dispatcher from 17,144 to
 501's target interval difference shrinks from 38 to 30 bytes. The helper and
 dispatcher are not yet exact: the reference-angle and record-creation calls
 remain separately relocated, and this incremental build is not a cold receipt.
+
+
+## December 6: preserve independent 321/323 tween-slot selection
+
+The grouped 321/323 case selects four related state pointers independently:
+the active motion record, speed tween, radius tween and tilt tween. The source
+now expresses those as four separate C++ selections rather than one shared
+conditional expression. This preserves the opcode-specific mapping while
+allowing VC9 to retain the three repeated native comparisons for the tween
+slots.
+
+The selected incremental link (primary source rebuilt, unchanged 71 support
+objects reused) places the 321/323 candidate interval at 672 bytes versus the
+native 715-byte interval. The pointer-selection prefix is 104 bytes versus
+112 native. The full dispatcher contribution is 17,192 bytes versus 17,740
+native; this is a diagnostic improvement, not an exactness receipt.
+
+The focused actor pair-tween VC9/i386 real-CRT examples pass. The adjacent
+actor-instruction-hosts test currently fails to compile because it still names
+the pre-recovery `value02c` field on `ActorInstructionRecord208`; that stale
+test reference is tracked separately from the 321/323 source change.
