@@ -1267,7 +1267,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 420: if (g_SecondaryMaster->slot01c) return -1; break;
     case 422: case 428: case 437: case 438: case 439:
     {
-        char name[80];
+        char name[100];
         int length = At<int>(instruction, 28);
         const unsigned char *encoded = reinterpret_cast<const unsigned char *>(instruction) + 32;
         unsigned char key = 0x77, step = 7;

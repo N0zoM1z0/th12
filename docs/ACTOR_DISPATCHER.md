@@ -100,10 +100,10 @@ projection world matrix, while the selected camera0 supplies view/projection/
 viewport from the actual runtime owner. Physical field views do not manufacture
 new global storage or establish original C++ class declarations.
 
-The first source uses an80-byte local for decoded distortion names, based on
-the shared native creation-block stack extent. Original source buffer capacity
-is not proved. Native decode length remains unchecked and no terminator is
-added. Stack layout, private ABI, aggregate nominal types, TU partition and
+The dispatcher source uses a100-byte local for decoded distortion names. The
+native stack map identifies a100-byte `local_80` region, also reused by the
+12-dword creation-value copy. Native decode length remains unchecked and no
+terminator is added. Stack layout, private ABI, aggregate nominal types, TU partition and
 flags remain code-generation questions until complete comparison closes them.
 
 ## Boundary and origin review
@@ -731,3 +731,18 @@ last argument read immediately before the infinite-family factory call. This
 removes the opcode's offset-only writes without changing the physical record
 contract. Targeted source compilation and focused CRT coverage are required;
 the complete dispatcher remains nonexact.
+
+
+## December 6: restore the full distortion decode scratch extent
+
+The distortion-name scratch was previously declared as `char name[80]`. The
+native decompiler's stack map identifies `local_80[100]`; the same physical
+region is also used by the 12-dword creation-value copy. The C++ buffer is now
+100 bytes, while the unchecked XOR decode and absence of a terminator remain
+unchanged.
+
+A selected VC9/LTCG diagnostic relink with unchanged support objects moved the
+dispatcher's aligned frame from `0x2E8` to `0x300`, against the native `0x308`
+frame. The remaining frame difference is eight bytes. The primary PDB
+contribution remains 17,144 bytes against 17,740 native; this change does not
+close the full-owner comparison and the incremental link is not a cold receipt.
