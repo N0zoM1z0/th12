@@ -157,13 +157,15 @@ controller cycle remain separate obligations.
 | --- | ---: | ---: | --- |
 | XY distance | 52 | 52 | Exact, sole actual CRT square-root field |
 | Velocity angle | 32 | 32 | Exact, sole actual CRT atan2 field |
-| Reference angle | 106 | 101 | Frontier, all three fields assigned |
+| Reference angle | 106 | 106 | Exact, all three fields and all bytes replayed |
 | Integer value reader | 1232 | 1216 | Frontier, all 138 fields assigned; native has 139 |
 | Float value reader | 1364 | 1564 | Frontier, all 122 fields assigned; native multiplicities agree |
 
 Each row uses current cold producer receipts, full primary PE/MAP/PDB ownership
-and complete decoding. Distance and velocity angle have zero differences across
-their full extents with actual CRT bindings after boundary/origin review. The
+and complete decoding. Distance, velocity angle and reference angle have zero
+differences across their full extents with actual CRT bindings after
+boundary/origin review. The reference-angle owner is compiled as normal COFF so
+its explicit ECX fastcall contract remains external to LTCG. The
 distance's sole raw exterior opcode candidate at 41C552 is the 78h displacement
 inside the actual CMP instruction at 41C550. It is not a decoded branch. Neither
 exact leaf has an exterior interior pointer; the velocity leaf has no raw branch
@@ -187,17 +189,20 @@ tail, where native has two physical conversion sites. Its complete table/local
 offsets and owner size remain strict rejections. The float reader retains an
 additional aligned EBP frame and repeated return sequences; all external field
 multiplicities agree, but full size and local destinations do not. Reference
-angle uses private EAX input and a different caller/callee stack-alignment split
-from native ECX/aligned callee. Full diagnostic replay includes all missing or
-additional bytes and never grants masked or equal-size-only credit.
+angle is now an exact normal-source linked owner with the native ECX input
+expressed as a free `__fastcall` function. Full diagnostic replay includes every
+differing byte for the remaining nonexact owners and never grants masked or
+equal-size-only credit.
 
 Reference angle has fifteen native direct call sites, of which three are these
-float-reader arms. Other incoming owners remain unsourced, including the
-40B5E0/136 consumer, whose direct factory dependency is 40A250. Preserve that
-concrete R06 caller question rather than imposing a fake ECX declaration or
-reconstructing an unrelated subsystem now. The actual4154C0 adapter is now exact;
-the outstanding17,740-byte4154D0 state instruction dispatcher follows its
-[concrete dependency queue](ACTOR_INSTRUCTIONS.md).
+float-reader arms. Its free `__fastcall` declaration preserves the native ECX
+input without turning `CameraVector` into an artificial class. The 106-byte
+reference-angle owner now compares exact through a normal-source primary COFF
+object; all three relocation fields replay with zero byte differences. Other
+incoming owners remain separate ownership questions, including the 40B5E0/136
+consumer whose direct factory dependency is 40A250. The actual4154C0 adapter is
+exact; the outstanding17,740-byte4154D0 state instruction dispatcher follows
+its [concrete dependency queue](ACTOR_INSTRUCTIONS.md).
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit secondary-actor-distance-xy --unit secondary-actor-velocity-angle --unit secondary-actor-reference-angle --unit secondary-actor-read-global-int --unit secondary-actor-read-global-float
@@ -208,7 +213,8 @@ scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-re
 scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-read-global-float
 ```
 
-The first two comparisons pass; the remaining three reject complete owner size.
+The distance, velocity-angle and reference-angle comparisons pass exactly;
+the integer and float global-reader owners still reject complete owner size.
 Completed selected producer/test/review families are removed after checkpointing.
 
 ## Actual instruction adapter

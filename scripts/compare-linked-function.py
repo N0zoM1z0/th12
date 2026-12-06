@@ -52,17 +52,18 @@ def fields(unit: dict) -> list[dict]:
     return sorted(result, key=lambda row: (row['offset'], row['type']))
 
 
-def owner(image: PEImage, map_path: Path, pdb_path: Path, symbol: str, size: int) -> dict:
+def owner(image: PEImage, map_path: Path, pdb_path: Path, symbol: str, size: int,
+          primary_object: str = 'source.ltcg.obj') -> dict:
     linked = linked_functions(image.path, map_path, pdb_path)
     selected = [f for f in linked['functions'] if f['symbol'] == symbol]
     if len(selected) != 1 or int(selected[0]['size']) != size:
         raise ValueError('one complete PDB contribution of the declared size required')
     function = selected[0]
-    expected = _object_path(image.path.parent / 'source.ltcg.obj')
+    expected = _object_path(image.path.parent / primary_object)
     if _object_path(function['pdb_object']) != expected:
         raise ValueError('linked owner is not the primary source object')
     map_object = str(function['map_object']).replace('\\', '/').rsplit('/', 1)[-1]
-    if map_object.lower() != 'source.ltcg.obj':
+    if map_object.lower() != primary_object.lower():
         raise ValueError('MAP and PDB object owners disagree')
     if any(c in str(function['map_object']) for c in ('/', '\\', ':')) and _object_path(function['map_object']) != expected:
         raise ValueError('qualified MAP object leaves its producer directory')
@@ -70,7 +71,7 @@ def owner(image: PEImage, map_path: Path, pdb_path: Path, symbol: str, size: int
     if section.characteristics & (IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE) != (IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE):
         raise ValueError('linked owner is not executable code')
     pdb = pdb_section_contributions(pdb_path)
-    modules = [m for m in pdb['modules'] if str(m['object']).replace('\\', '/').rsplit('/', 1)[-1].lower() == 'source.ltcg.obj']
+    modules = [m for m in pdb['modules'] if str(m['object']).replace('\\', '/').rsplit('/', 1)[-1].lower() == primary_object.lower()]
     if (len(modules) != 1 or _object_path(modules[0]['object']) != expected
             or modules[0]['index'] != function['pdb_module_index']):
         raise ValueError('ambiguous PDB module identity')
@@ -114,7 +115,8 @@ def aliases(path: Path) -> dict:
 
 def replay(unit: dict, image: PEImage, map_path: Path, pdb_path: Path, target: PEImage) -> dict:
     size, base = int(unit['size']), int(unit['target_address'])
-    function = owner(image, map_path, pdb_path, unit['symbol'], size)
+    primary_object = 'source.normal.obj' if unit.get('normal_source', False) else 'source.ltcg.obj'
+    function = owner(image, map_path, pdb_path, unit['symbol'], size, primary_object)
     address = int(function['address'], 0)
     publics = map_publics(map_path)
     decoded = linked_code_fields(image, publics, address, size)

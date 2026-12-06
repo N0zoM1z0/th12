@@ -802,3 +802,30 @@ native; this is a diagnostic improvement, not an exactness receipt.
 The focused actor pair-tween and actor-instruction-hosts VC9/i386 real-CRT
 examples pass. The hosts test now asserts the recovered `speed` member at
 `0x2C` rather than the retired offset-style `value02c` name.
+
+
+## December 6: exact ECX reference-angle leaf and normal-source ABI boundary
+
+The native `SecondaryActorReferenceAngle @ 0x4377A0` receives its
+`CameraVector *` in ECX. A whole-program `/GL` geometry TU allowed VC9/LTCG to
+internalize the call and rewrite the input to EAX, even with an explicit
+`__fastcall` declaration. The linked-unit graph now supports a normal-source
+primary object: the angle TU is compiled as normal VC9 COFF while the probe and
+unchanged dependency graph retain their pinned LTCG profile. The dispatcher,
+global readers, actor-record construction/control and emission units compile
+`SecondaryActorGeometry.cpp` as a normal support object for the same reason.
+
+The leaf now has a complete 106-byte PDB contribution, exactly matching the
+native 106-byte function. Its three relocations bind to the reference-state
+global, the coincident-angle `+pi/2` constant, and `__CIatan2`; full replay
+reports zero differing bytes. The source remains an ordinary free C++
+`__fastcall` function with aligned float scratch values. No assembly shim,
+naked function, padding or manufactured instruction bytes are involved.
+
+The selected incremental dispatcher diagnostic still owns 17,192 bytes against
+the native 17,740-byte extent (548 bytes short). Its opcode branch partition is
+unchanged; the normal-source leaf restores the call ABI but does not close the
+remaining dispatcher body gap. The focused actor-globals/geometry,
+session-actor-emission-leaves, and actor-instruction-hosts real-CRT suites all
+pass. The dispatcher comparison remains rejected on complete owner size; this
+incremental link reuses unchanged support objects and is not a cold receipt.

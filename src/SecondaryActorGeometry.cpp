@@ -16,10 +16,14 @@ float __stdcall SecondaryActorVelocityAngle(const SecondaryMotionView *motion)
         static_cast<double>(motion->velocity.x)));
 }
 
-float __stdcall SecondaryActorReferenceAngle(const CameraVector *position)
+__declspec(noinline) float __fastcall SecondaryActorReferenceAngle(const CameraVector *position)
 {
     const CameraVector &reference=reinterpret_cast<SecondaryReferenceStateView *>(g_SecondaryActorReferences)->position;
-    float dx=reference.x-position->x,dy=reference.y-position->y;
-    if(dy==0.0f && dx==0.0f) return 1.5707963705062866f;
-    return static_cast<float>(atan2(static_cast<double>(dy),static_cast<double>(dx)));
+    __declspec(align(8)) float delta[2];
+    delta[1]=reference.x-position->x;
+    delta[0]=reference.y-position->y;
+    if(delta[0]==0.0f && delta[1]==0.0f) return 1.5707963705062866f;
+    volatile float &result=delta[1];
+    result=static_cast<float>(atan2(static_cast<double>(delta[0]),static_cast<double>(delta[1])));
+    return result;
 }

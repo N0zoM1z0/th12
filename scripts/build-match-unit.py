@@ -66,7 +66,8 @@ def build(unit: dict) -> None:
                   profile=context['profile'],
                   support_sources=[ROOT / p for p in context['support_sources']],
                   normal_support_sources=[ROOT / p for p in context['normal_support_sources']],
-                  support_profiles=context['support_profiles'])
+                  support_profiles=context['support_profiles'],
+                  normal_source=context['normal_source'])
         observed = linked_receipt.receipt(unit)
         if {k: v for k, v in observed.items() if k != 'artifacts_sha256'} != before:
             raise ValueError('linked inputs or tools changed during cold compilation')

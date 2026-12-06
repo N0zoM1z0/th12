@@ -32,6 +32,9 @@ def contract(unit: dict) -> dict:
             or [flag.lower() for flag in profile].count('/gl') != 1
             or any(flag.lower().startswith(('/gl', '-gl')) and flag.lower() != '/gl' for flag in profile)):
         raise ValueError('one explicit /GL profile required')
+    normal_source = unit.get('normal_source', False)
+    if not isinstance(normal_source, bool):
+        raise ValueError('normal_source must be a boolean')
     source = str(below(unit['source']).relative_to(ROOT))
     supports = [str(below(p).relative_to(ROOT)) for p in unit.get('support_sources', [])]
     if len(set([source, *supports])) != 1 + len(supports):
@@ -64,7 +67,7 @@ def contract(unit: dict) -> dict:
     directory = str(below(unit['output_dir'], build=True).relative_to(ROOT))
     return dict(artifact_kind='linked-pe', source=source, inputs=sorted(inputs), profile=profile,
                 output_dir=directory, entry=entry, support_sources=supports,
-                normal_support_sources=normals, support_profiles=overrides,
+                normal_source=normal_source, normal_support_sources=normals, support_profiles=overrides,
                 link_profile=LINK_PROFILE, harness_kind=HARNESS_KIND, anchor_size=ANCHOR_SIZE)
 
 
@@ -90,7 +93,8 @@ def receipt(unit: dict) -> dict:
     result = provenance(unit)
     context = result['context']
     directory = ROOT / context['output_dir']
-    required = ['source.exe', 'source.map', 'source.pdb', 'source.ltcg.obj']
+    primary = 'source.normal.obj' if context['normal_source'] else 'source.ltcg.obj'
+    required = ['source.exe', 'source.map', 'source.pdb', primary]
     for i, p in enumerate(context['support_sources']):
         kind = 'normal' if p in context['normal_support_sources'] else 'ltcg'
         required.append(f'support-{i:02d}-{Path(p).stem}.{kind}.obj')

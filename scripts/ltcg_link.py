@@ -278,6 +278,7 @@ def cold_link(
     support_sources: list[Path] | None = None,
     normal_support_sources: list[Path] | None = None,
     support_profiles: dict[Path | str, list[str]] | None = None,
+    normal_source: bool = False,
 ) -> dict[str, object]:
     if profile is None:
         profile = LTCG_PROFILE
@@ -289,7 +290,9 @@ def cold_link(
     except ValueError as exc:
         raise ValueError("LTCG link directory must stay below build/") from exc
     directory.mkdir(parents=True, exist_ok=True)
-    ltcg_object = directory / "source.ltcg.obj"
+    if not isinstance(normal_source, bool):
+        raise ValueError("normal_source must be a boolean")
+    primary_object = directory / ("source.normal.obj" if normal_source else "source.ltcg.obj")
     if support_sources is None:
         support_sources = []
     resolved_support_sources = [support.resolve() for support in support_sources]
@@ -334,6 +337,8 @@ def cold_link(
             image,
             map_path,
             pdb,
+            directory / "source.ltcg.obj",
+            directory / "source.normal.obj",
             image.with_suffix(".ilk"),
             anchor_source,
             anchor_object_path,
@@ -343,7 +348,11 @@ def cold_link(
             *old_logs,
         ]
     )
-    compile_source(source, ltcg_object, list(profile))
+    primary_profile = (
+        [flag for flag in profile if flag.lower() != "/gl"]
+        if normal_source else list(profile)
+    )
+    compile_source(source, primary_object, primary_profile)
     normal_support_profile = [
         flag for flag in profile if flag.lower() != "/gl"
     ]
@@ -357,7 +366,7 @@ def cold_link(
         )
         support_profile = resolved_profiles.get(support_source, support_profile)
         compile_source(support_source, support_object, list(support_profile))
-    source_objects = [ltcg_object, *support_objects]
+    source_objects = [primary_object, *support_objects]
     symbols: list[str] = []
     bindings: dict[str, str] = {}
     logs = []
@@ -407,7 +416,7 @@ def cold_link(
     entry_identity = validate_link_entry(image, map_path, pdb, entry, source_objects)
     return {
         "entry_identity": entry_identity,
-        "object": ltcg_object,
+        "object": primary_object,
         "objects": source_objects,
         "support_sources": resolved_support_sources,
         "normal_support_sources": sorted(resolved_normal_support_sources),
