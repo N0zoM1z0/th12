@@ -717,3 +717,17 @@ at +0x58 and occupies 0x1b0 bytes. The remaining header words retain offset-base
 now names the recovered scalar tail at +0x1d4 and +0x1e4..+0x1f4, with compile-time
 offset assertions. Opcode 603 still uses the native placement-construction and
 control-copy order; this is a source-model improvement, not an exactness claim.
+
+
+## December 6: use the typed opcode-603 record at the call site
+
+Opcode 603 now populates the recovered `ActorInstructionRecord208` members
+through their C++ names. The 18-control snapshot copies directly into the
+record's typed array; request words at `1D4h` and `1E4h..1F4h` are read through
+the named `SessionActorEmissionRequest` fields. The source preserves the native
+constructor-before-argument-read order, control-copy-before-scalar setup,
+normalized angle, origin/world-position calculation, `value1F4 | 2` flag, and
+last argument read immediately before the infinite-family factory call. This
+removes the opcode's offset-only writes without changing the physical record
+contract. Targeted source compilation and focused CRT coverage are required;
+the complete dispatcher remains nonexact.
