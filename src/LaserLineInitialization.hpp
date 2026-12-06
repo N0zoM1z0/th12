@@ -11,7 +11,8 @@ struct LaserLineInitialDataView
     float value01c, speed;
     short descriptor, variant;
     float offsetDistance;
-    unsigned char unknown02c[0x1e0 - 0x2c];
+    unsigned int flags;
+    unsigned char unknown030[0x1e0 - 0x30];
     int sound;
     int followupSound; // signed -1 sentinel; played after a boundary transition
 };
@@ -22,5 +23,6 @@ typedef char LaserLineInitialDataLayout[(
     offsetof(LaserLineInitialDataView, descriptor) == 0x24 &&
     offsetof(LaserLineInitialDataView, variant) == 0x26 &&
     offsetof(LaserLineInitialDataView, offsetDistance) == 0x28 &&
+    offsetof(LaserLineInitialDataView, flags) == 0x2c &&
     offsetof(LaserLineInitialDataView, sound) == 0x1e0 &&
     offsetof(LaserLineInitialDataView, followupSound) == 0x1e4) ? 1 : -1];

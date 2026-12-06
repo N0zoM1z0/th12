@@ -3,7 +3,7 @@
 The actual virtual adapter 4154C0 is supplied by the
 [global/adapter package](ACTOR_GLOBALS.md). Its destination, the state instruction
 owner at **4154D0/17,740**, now has a [complete first source and cold comparison](ACTOR_DISPATCHER.md).
-It retains a14,120/native17,740 frontier and an open concrete callback/runtime
+The latest selected source candidate retains a17,144/native17,740 frontier and an open concrete callback/runtime
 gate. The following dependency packages prepare that complete owner. No code prefix, guessed opcode, substitute
 dispatcher or fixture virtual implementation closes it.
 

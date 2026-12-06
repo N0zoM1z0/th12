@@ -24,9 +24,10 @@ struct LaserCurveInitialDataView
     short descriptor, variant;
     int nodeCount;
     float offsetDistance;
-    unsigned char unknown024[0x1d8 - 0x24];
+    unsigned int flags;
+    unsigned char unknown028[0x1d8 - 0x28];
     int sound;
-    unsigned int unknown1dc;
+    int followupSound;
 };
 typedef char LaserFamilyInitialDataLayout[(
     sizeof(LaserInfiniteInitialDataView) == 0x208 &&
@@ -39,4 +40,7 @@ typedef char LaserFamilyInitialDataLayout[(
     sizeof(LaserCurveInitialDataView) == 0x1e0 &&
     offsetof(LaserCurveInitialDataView, descriptor) == 0x18 &&
     offsetof(LaserCurveInitialDataView, nodeCount) == 0x1c &&
-    offsetof(LaserCurveInitialDataView, sound) == 0x1d8) ? 1 : -1];
+    offsetof(LaserCurveInitialDataView, offsetDistance) == 0x20 &&
+    offsetof(LaserCurveInitialDataView, flags) == 0x24 &&
+    offsetof(LaserCurveInitialDataView, sound) == 0x1d8 &&
+    offsetof(LaserCurveInitialDataView, followupSound) == 0x1dc) ? 1 : -1];

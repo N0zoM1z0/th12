@@ -1223,14 +1223,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
         request.position.x = ReadFloatArgument(1); request.position.y = ReadFloatArgument(2);
-        request.position.z = ReadFloatArgument(3); At<float>(&request, 0x1d4) = ReadFloatArgument(4); break;
+        request.position.z = ReadFloatArgument(3); request.value1d4 = ReadFloatArgument(4); break;
     }
     case 601:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
-        At<int>(&request, 0x1e4) = ReadIntArgument(1); At<int>(&request, 0x1e8) = ReadIntArgument(2);
-        At<int>(&request, 0x1ec) = ReadIntArgument(3); At<int>(&request, 0x1f0) = ReadIntArgument(4);
-        At<int>(&request, 0x1f4) = ReadIntArgument(5); break;
+        request.value1e4 = ReadIntArgument(1); request.value1e8 = ReadIntArgument(2);
+        request.value1ec = ReadIntArgument(3); request.value1f0 = ReadIntArgument(4);
+        request.value1f4 = ReadIntArgument(5); break;
     }
     case 414:
     {
@@ -1312,9 +1312,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         settings.angle = NormalizeAngle(request.angle);
         settings.speed = request.speed;
         settings.sound = request.sound; settings.followupSound = request.followupSound;
-        At<unsigned int>(&settings, 0x2c) |= 1;
+        settings.flags |= 1;
         settings.length = request.position.x; settings.value010 = request.position.y;
-        settings.value018 = request.position.z; settings.value01c = At<float>(&request, 0x1d4);
+        settings.value018 = request.position.z; settings.value01c = request.value1d4;
         settings.offsetDistance = request.offsetRadius;
         reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0); break;
     }
@@ -1356,10 +1356,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SetEmissionPosition(this, index, settings.position);
         settings.descriptor = request.descriptor; settings.variant = request.variant;
         settings.angle = NormalizeAngle(request.angle);
-        settings.nodeCount = At<int>(&request, 0x1e4);
+        settings.nodeCount = request.value1e4;
         settings.speed = request.speed; settings.sound = request.sound;
-        settings.unknown1dc = request.followupSound; settings.value010 = At<float>(&request, 0x1d4);
-        At<unsigned int>(&settings, 0x24) |= 1; settings.offsetDistance = request.offsetRadius;
+        settings.followupSound = request.followupSound; settings.value010 = request.value1d4;
+        settings.flags |= 1; settings.offsetDistance = request.offsetRadius;
         reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(2); break;
     }
     case 610:

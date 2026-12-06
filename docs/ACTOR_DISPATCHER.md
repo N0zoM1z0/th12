@@ -746,3 +746,20 @@ dispatcher's aligned frame from `0x2E8` to `0x300`, against the native `0x308`
 frame. The remaining frame difference is eight bytes. The primary PDB
 contribution remains 17,144 bytes against 17,740 native; this change does not
 close the full-owner comparison and the incremental link is not a cold receipt.
+
+
+## December 6: name the line/curve request fields
+
+The line and curve setup records now expose their native flag words at offsets
+`0x2C` and `0x24`. The curve tail at `0x1DC` is named `followupSound`, matching
+the signed request sentinel copied from request+`0x208`. Opcode600/601 and the
+602/611 setup paths now use the named request members (`value1D4`, `value1E4`
+through `value1F4`) rather than raw byte-offset access. Compile-time layout
+assertions retain the complete `0x1E8` and `0x1E0` extents and the observed
+member offsets.
+
+The focused laser base-construction, line-boundary, and session-laser factory
+real-CRT suites all pass with pinned VC9 i386. A selected incremental dispatcher
+link recompiled the two affected laser support translation units and the primary
+source; the dispatcher contribution remains 17,144/native17,740. This is a
+semantic/type recovery step, not a size or exactness claim.
