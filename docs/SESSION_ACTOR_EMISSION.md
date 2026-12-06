@@ -97,9 +97,12 @@ scripts/repo-python scripts/test-session-actor-emission-leaves.py
 ## Complete dependency cycle and native frontiers
 
 The whole40A250/2064 factory,40AA60/2932 updater and40B5E0/136 consumer now
-share the maintained SessionActorEmission.cpp owner. Their recursive calls run
-through real bodies and actual maintained providers. The outer consumer stops its nested
-loops only on factory result1; spacing rejection-1 continues. The factory scans
+share maintained C++ bodies in SessionActorEmission.cpp and the common private
+producer in SessionActorEmissionDispatch.hpp. Instruction dispatch, laser hooks,
+recursive updater emission and the test driver all call that same no-inline COMDAT
+body. Their recursive calls run through real bodies and actual maintained
+providers. The outer consumer stops its nested loops only on factory result1;
+spacing rejection-1 continues. The factory scans
 actual records/state532 and wraps through the existing state5 sentinel, writes
 position/velocity/timers and the real callback/owner, binds through actual
 preserving454EE0, copies all18 24h command records, runs the updater and actual
@@ -225,6 +228,23 @@ then reevaluates signed counts across real factory calls. Only result1 stops the
 nested loops; -1 continues. The final flags80/positioned-sound read stays live,
 even for empty counts or pool exhaustion. It always returns0.
 
+## December 6: consolidate the private emission entrypoint
+
+The duplicate instruction-local producer was removed. Instruction opcode501,
+both secondary laser producers, recursive control type80000 and the source test
+now use one no-inline natural C++ body in `SessionActorEmissionDispatch.hpp`.
+The request remains in ESI, reference position is passed in ECX, row/column
+counts remain signed, factory result1 alone stops the nested loops, and the final
+sound flag/arguments are read after recursion. No assembly or synthetic padding
+was introduced.
+
+The targeted `scripts/test-animation-vm-execution.py` run passes with VC9 i386
+and the real CRT, including both lock modes, recursive child emission, ANM
+execution, cleanup callbacks and positioned sound. The complete emitter linked
+candidate is136/native136 bytes with all four linkage targets resolved. It is
+still nonexact for the two call-field offsets described above; the matching
+extent and successful runtime examples are not exactness credit.
+
 ## Complete cold comparison
 
 The selected O2/Ob1/Oi/GL context owns all three complete public contributions
@@ -236,7 +256,7 @@ all three; no entry is added to matches.csv:
 | --- | ---: | ---: | ---: |
 | Factory40A250 | 2060/2064 | 59/55 | 1720, including4 missing bytes |
 | Control updater40AA60 | 3320/2932 | 74/69 | 3094, including388 extra bytes |
-| Consumer40B5E0 | 132/136 | 4/4 | 72, including4 missing bytes |
+| Consumer40B5E0 | 136/136 | 4/4 | strict replay rejects two relative-call field offsets |
 
 Every candidate byte, alignment byte and owned switch/byte-map byte participates
 in that comparison. Fixed relative branches are unchanged; local absolute table
@@ -259,9 +279,15 @@ Updater takes its record on the stack/RET4 and emits a GS cookie with228h frame,
 versus native ECX/RET and aligned220h. Its opaque request bytes, original member
 types and per-TU flags remain hypotheses; neither disabling cookies nor changing
 opaque storage merely to remove this frontier is acceptance. Consumer retains
-ESI request but passes reference position in EAX versus native ECX, with test/
-epilogue differences. The actual4099E0 record tick is another updater caller,
-not a supplied runtime closure.
+ESI request and uses native ECX for the reference-angle position. All four target
+symbols are bound and the candidate/native contribution extents are both136
+bytes, but strict replay rejects the reference-angle call field at+0F versus
+native+10 and positioned-sound call field at+7E versus native+7B. The native
+function saves EDI before the angle call and restores it after sound; the current
+candidate shrink-wraps that save/restore around the row loop. This is a real
+compiler control-flow/epilogue scheduling frontier, not an unresolved target or
+missing function. Do not hide it with assembly or padding. The actual4099E0
+record tick is another updater caller, not a supplied runtime closure.
 
 The initial range helper captured both float endpoints by value: full2096/2064,
 1816 differences. Keeping field references captures the span before PRNG and

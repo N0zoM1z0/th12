@@ -1,9 +1,20 @@
-# TH12 reconstruction handoff — 2026-12-05
+# TH12 reconstruction handoff — 2026-12-06
 
 The current operator-directed active package is the complete secondary actor
 instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
+
+December 6 checkpoint: commit `52a13c9` consolidates instruction opcode501,
+laser emission and recursive updater emission onto one no-inline natural C++
+producer in `src/SessionActorEmissionDispatch.hpp`. The real-CRT targeted
+`test-animation-vm-execution.py` passes. The complete emitter candidate is
+136/native136 bytes and all four target calls/globals are symbol-bound, but its
+reference-angle and positioned-sound relative-call fields are at +0F/+7E rather
+than native +10/+7B because the compiler shrink-wraps EDI save/restore around
+the row loop. It remains a frontier, not an exact match. The main dispatcher
+was built in a selected linked-PE context; rebuild `execute-secondary-actor-instruction`
+after the latest emission source stabilization before relying on its receipt.
 The caller-context build produced a 16,788-byte PDB contribution and
 restored the native ECX receiver through the real virtual adapter. The pair
 control refinement produced 16,708 bytes with the native four/four/seven
