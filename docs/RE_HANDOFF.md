@@ -65,6 +65,14 @@ destinations and117/42 reads; the encoded-name arm is224/native231.
 The Cartesian/steering tween snapshot refinement of301/303 and312/313
 produces17,144/native17,740 bytes (596 short), with the same2E8h
 frame,143 ordered classes and117/42 reads.
+The 521/522 difficulty-selector refinement now produces17,240/native17,740
+bytes (500 short), frame300h/native308h. The source reloads difficulty after
+the first store and retains separate0/1/2/default branches for both argument
+selectors, including the signed default path. The candidate's 521/522 dispatch
+targets are distinct, matching the native split. The final2/default selector
+still compiles to SETNE/ADD rather than the native immediate/conditional branch;
+strict whole-owner replay remains rejected. Focused actor-argument and
+actor-instruction-host real-CRT tests pass.
 The direct VM event leaf40D6E0 is independently exact (25 bytes,
 no linked fields, optional callback then signed event field store). The offset VM event
 leaf421A10 is also independently exact (33 bytes, selector+7, signed

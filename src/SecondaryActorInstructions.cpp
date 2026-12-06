@@ -1065,7 +1065,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         int difficulty = Settings().difficulty;
         int argument;
-        if (difficulty == 0 || difficulty == 1)
+        if (difficulty == 0)
+            argument = difficulty + 1;
+        else if (difficulty == 1)
             argument = difficulty + 1;
         else if (difficulty == 2)
             argument = 3;
@@ -1075,7 +1077,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SessionActorEmissionRequest &request = Request(this, index);
         request.speed = value;
         difficulty = Settings().difficulty;
-        if (difficulty == 0 || difficulty == 1)
+        if (difficulty == 0)
+            argument = difficulty + 5;
+        else if (difficulty == 1)
             argument = difficulty + 5;
         else if (difficulty == 2)
             argument = 7;
@@ -1090,7 +1094,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         int difficulty = Settings().difficulty;
         int argument;
-        if (difficulty == 0 || difficulty == 1)
+        if (difficulty == 0)
+            argument = difficulty + 1;
+        else if (difficulty == 1)
             argument = difficulty + 1;
         else if (difficulty == 2)
             argument = 3;
@@ -1099,11 +1105,18 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         unsigned short columns = static_cast<unsigned short>(ReadIntArgument(argument));
         SessionActorEmissionRequest &request = Request(this, index);
         request.columns = static_cast<short>(columns);
-        // The original loads difficulty again after storing the first count.
+        // Reload difficulty after the first store; keep each native selector
+        // comparison distinct, including the negative/default path.
         difficulty = Settings().difficulty;
-        if (static_cast<unsigned int>(difficulty) > 2)
-            difficulty = 3;
-        unsigned short rows = static_cast<unsigned short>(ReadIntArgument(difficulty + 5));
+        if (difficulty == 0)
+            argument = difficulty + 5;
+        else if (difficulty == 1)
+            argument = difficulty + 5;
+        else if (difficulty == 2)
+            argument = 7;
+        else
+            argument = 8;
+        unsigned short rows = static_cast<unsigned short>(ReadIntArgument(argument));
         request.rows = static_cast<short>(rows);
         break;
     }
