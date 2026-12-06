@@ -799,7 +799,6 @@ native 715-byte interval. The pointer-selection prefix is 104 bytes versus
 112 native. The full dispatcher contribution is 17,192 bytes versus 17,740
 native; this is a diagnostic improvement, not an exactness receipt.
 
-The focused actor pair-tween VC9/i386 real-CRT examples pass. The adjacent
-actor-instruction-hosts test currently fails to compile because it still names
-the pre-recovery `value02c` field on `ActorInstructionRecord208`; that stale
-test reference is tracked separately from the 321/323 source change.
+The focused actor pair-tween and actor-instruction-hosts VC9/i386 real-CRT
+examples pass. The hosts test now asserts the recovered `speed` member at
+`0x2C` rather than the retired offset-style `value02c` name.

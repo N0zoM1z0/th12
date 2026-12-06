@@ -74,7 +74,7 @@ int main()
     unsigned char recordBytes[sizeof(ActorInstructionRecord208)];
     memset(recordBytes, 0xa5, sizeof(recordBytes));
     ActorInstructionRecord208 *record = new (recordBytes) ActorInstructionRecord208;
-    assert(record->value02c == 8.0f);
+    assert(record->speed == 8.0f);
     for (unsigned int i = 0; i < sizeof(recordBytes); ++i)
         if (i < 0x2c || i >= 0x30) assert(recordBytes[i] == 0);
     SecondaryConstructionSlot *slots = actors[0].state.slots;
