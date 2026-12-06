@@ -763,3 +763,22 @@ real-CRT suites all pass with pinned VC9 i386. A selected incremental dispatcher
 link recompiled the two affected laser support translation units and the primary
 source; the dispatcher contribution remains 17,144/native17,740. This is a
 semantic/type recovery step, not a size or exactness claim.
+
+
+## December 6: restore the ESI-private actor-record emitter call
+
+Opcode 501 calls the actor-record emitter with the request pointer already live
+in ESI. The public `EmitSessionActorRecords` declaration uses a normal stack
+argument and therefore did not reproduce this internal call ABI. The dispatcher
+now has a translation-unit-private natural C++ helper for this path; the other
+public callers retain the shared helper. VC9/LTCG selects ESI for the private
+request parameter without inline assembly.
+
+The private helper's emitted body is 136 bytes, matching the native 40B5E0
+helper's 136-byte extent. Its nested nonzero/result-one test, row/column
+iteration, early exit and optional positioned sound follow the native control
+flow. The selected incremental link moves the dispatcher from 17,144 to
+17,160 bytes, shrinking the full-owner difference from 596 to 580 bytes; opcode
+501's target interval difference shrinks from 38 to 30 bytes. The helper and
+dispatcher are not yet exact: the reference-angle and record-creation calls
+remain separately relocated, and this incremental build is not a cold receipt.
