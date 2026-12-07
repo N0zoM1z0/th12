@@ -1069,10 +1069,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             argument = difficulty + 1;
         else if (difficulty == 1)
             argument = difficulty + 1;
-        else if (difficulty == 2)
-            argument = 3;
         else
-            argument = 4;
+        {
+            argument = 3;
+            if (difficulty != 2) argument = 4;
+        }
         float value = ReadSecondaryFloatArgument(owner->current, argument);
         SessionActorEmissionRequest &request = Request(this, index);
         request.speed = value;
@@ -1081,10 +1082,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             argument = difficulty + 5;
         else if (difficulty == 1)
             argument = difficulty + 5;
-        else if (difficulty == 2)
-            argument = 7;
         else
-            argument = 8;
+        {
+            argument = 7;
+            if (difficulty != 2) argument = 8;
+        }
         value = ReadSecondaryFloatArgument(owner->current, argument);
         request.minimumSpeed = value;
         break;
@@ -1098,10 +1100,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             argument = difficulty + 1;
         else if (difficulty == 1)
             argument = difficulty + 1;
-        else if (difficulty == 2)
-            argument = 3;
         else
-            argument = 4;
+        {
+            argument = 3;
+            if (difficulty != 2) argument = 4;
+        }
         unsigned short columns = static_cast<unsigned short>(ReadIntArgument(argument));
         SessionActorEmissionRequest &request = Request(this, index);
         request.columns = static_cast<short>(columns);
@@ -1112,10 +1115,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             argument = difficulty + 5;
         else if (difficulty == 1)
             argument = difficulty + 5;
-        else if (difficulty == 2)
-            argument = 7;
         else
-            argument = 8;
+        {
+            argument = 7;
+            if (difficulty != 2) argument = 8;
+        }
         unsigned short rows = static_cast<unsigned short>(ReadIntArgument(argument));
         request.rows = static_cast<short>(rows);
         break;

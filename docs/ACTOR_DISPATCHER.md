@@ -836,23 +836,23 @@ incremental link reuses unchanged support objects and is not a cold receipt.
 The native 521/522 arms reload the difficulty global after storing the first
 value, then perform separate comparisons for difficulty 0, 1, 2 and the default
 path. The previous C++ collapsed 0/1 into one condition and normalized the
-second selector through an unsigned greater-than test. The current source keeps
-the native reload point and spells each difficulty comparison separately; the
-resulting argument indices remain identical for every signed difficulty value,
-including negative values and values above 2.
+second selector through an unsigned greater-than test. The source retains the
+native reload point and separate signed comparisons; argument indices remain
+identical for every signed difficulty value, including negative values and
+values above 2.
 
-A selected VC9/LTCG linked-PE build now owns 17,240 bytes of the 17,740-byte
-`ExecuteInstruction` contribution, reducing the gap from 596 to 500 bytes. The
+The 2/default tails now use a natural C++ initial assignment of 3/7 followed by
+a separate `difficulty != 2` overwrite to 4/8. VC9 emits the native
+compare-and-branch shape instead of its prior `SETNE`/`ADD` idiom. The candidate
+521/522 destinations are `0x403F67` and `0x403FF3`, corresponding to native
+`0x4180EE` and `0x41818D`.
+
+The selected VC9/LTCG linked-PE build now owns 17,272 bytes of the 17,740-byte
+`ExecuteInstruction` contribution, reducing the gap from 500 to 468 bytes. The
 aligned candidate frame is `0x300` versus native `0x308`; the complete decoder
 normalizes all 829 candidate linkage fields. The main 356-entry opcode map and
-143 ordered destination classes remain intact. In particular, opcodes 521 and
-522 now have distinct candidate destinations (`0x403F67` and `0x403FEB`),
-corresponding to the native split at `0x4180EE` and `0x41818D`.
-
-The candidate's final 2/default selector still uses VC9's `SETNE`/`ADD` idiom,
-where the native emits an immediate 3/7 followed by a compare-and-branch to the
-4/8 default. The full linked replay remains rejected on the 500-byte extent
-gap; no exactness or whole-function claim is made. Focused actor-argument and
-actor-instruction-host real-CRT tests pass. The next source experiment should
-express the 2/default tail as an explicit initial 3/7 assignment followed by a
-separate `difficulty != 2` overwrite, without introducing assembly or padding.
+143 ordered destination classes remain intact. Focused actor-argument,
+actor-instruction-host and animation-VM execution real-CRT tests pass. Strict
+whole-owner replay is still not accepted: the candidate is 468 bytes short and
+the current linked receipt must be refreshed for this source state. No exactness
+or whole-function claim is made; no assembly or padding was introduced.
