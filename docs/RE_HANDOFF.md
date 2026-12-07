@@ -11,19 +11,22 @@ assertions. The large dispatcher now shares one `0x208` C++ scratch union across
 five actor-creation cases, a typed 100-byte distortion-name overlay at the
 creation-values offset `0x20`, and laser setup; placement new begins the `0x50`
 creation-parameter and laser-record lifetimes. The selected
-incremental relink (primary TU only; 71 unchanged support objects hash-checked)
-produces a 17,620-byte primary PDB contribution, 120 bytes short of native. Its
-stack reservation is `0x2e0` versus native `0x308`; no padding is added. The
-356-byte opcode map is byte-identical with all 143 destination classes, and the
-602/603/611 branch intervals are 413/473/387 versus 416/471/390 native. Five
-focused VC9 i386 real-CRT suites pass (actor construction, SessionLaserFactory,
-session emission leaves, actor arguments and instruction hosts). Strict
-complete-owner comparison still rejects the short contribution; this is not
-exactness. Next target the large 312/313 and 325/326 branches and remaining
-short leaf blocks. Separately, `SecondaryActorReferenceAngle` at `0x004377A0`
-was freshly rebuilt and replayed exact (106 bytes, 3 linked fields, zero byte
-differences); its stale frontier flag and missing exact-ledger row are repaired.
-No full-game cold replay was run.
+incremental relink (primary TU only; existing support graph reused) produces a
+17,604-byte primary PDB contribution, 136 bytes short of native. Its stack
+reservation is `0x2e0` versus native `0x308`; no padding is added. The 356-byte
+opcode map is byte-identical with all 143 destination classes, and the
+602/603/611 branch intervals are 413/473/387 versus 416/471/390 native. The
+312/313 steering arm now has two separate opcode comparisons and independently
+selects the motion and pair-tween records in native order; its selected interval
+is 620 bytes versus 653 native. The remaining difference is the private local
+pointer/register placement, not collapsed dispatch semantics. Actor construction,
+SessionLaserFactory, session emission leaves, actor arguments, actor pair-tween
+and actor instruction host VC9 i386 real-CRT suites pass. Strict complete-owner
+comparison still rejects the 136-byte-short contribution; this is not exactness.
+Next target the large 325/326 branch and remaining short leaf blocks. Separately,
+`SecondaryActorReferenceAngle` at `0x004377A0` was freshly rebuilt and replayed
+exact (106 bytes, 3 linked fields, zero byte differences); its stale frontier
+flag and missing exact-ledger row are repaired. No full-game cold replay was run.
 
 December 6 checkpoint: commit `52a13c9` consolidates instruction opcode501,
 laser emission and recursive updater emission onto one no-inline natural C++

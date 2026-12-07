@@ -1060,3 +1060,23 @@ arguments and actor instruction hosts all pass their focused VC9 i386 real-CRT
 suites. Strict complete-owner comparison still rejects the 120-byte-short PDB
 contribution, so this is not exactness. The next high-value dispatcher targets
 are the 312/313 and 325/326 branch groups and the remaining short leaf blocks.
+
+## December 7: restore the two 312/313 pointer selections
+
+The 312/313 source no longer uses conditional references for both the motion
+record and pair-tween record. Those expressions let VC9 fold the two selections
+into a `SETNE`/scaled-address calculation. The C++ now starts with the native
+312 motion/pair defaults and applies the opcode-313 overrides independently:
+`local` versus `offset`, then `pairTweens[0]` versus `pairTweens[1]`. This keeps
+the two actual comparisons in their native order and restores the two distinct
+object-base selections without an ABI trick or synthetic code.
+
+The selected primary-TU relink against the existing support graph now owns
+**17,604 bytes** of the 17,740-byte dispatcher (136 short), with the `0x2e0`
+stack reservation and all 143 destination classes unchanged. The 312/313
+interval is **620 bytes** versus 653 native. Both comparisons now read the
+original opcode and select the corresponding motion/pair bases; the candidate
+still keeps the motion pointer in EDI rather than reproducing the native stack
+home, so this remains a code-generation frontier. Actor-pair-tween and
+actor-instruction-host real-CRT suites pass. Strict complete-owner comparison
+still rejects; no exactness is claimed and no full cold replay was run.

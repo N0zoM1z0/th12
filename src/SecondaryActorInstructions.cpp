@@ -889,8 +889,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 312: case 313:
     {
-        SecondaryConstructionMotion &motion = opcode == 312 ? local : offset;
-        SecondaryConstructionPairTween &tween = pairTweens[opcode == 312 ? 0 : 1];
+        SecondaryConstructionMotion *motion = &local;
+        if (opcode != 312)
+            motion = &offset;
+        SecondaryConstructionPairTween *tween = &pairTweens[0];
+        if (opcode != 312)
+            tween = &pairTweens[1];
         float angle;
         double half = boundWidth * 0.25;
         if (boundX - half > world.position.x)
@@ -916,16 +920,16 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             angle = angle >= -1.5707963705062866 ? -1.5207964181900024f : -1.6207963228225708f;
         else if (fabs(static_cast<float>(angle - 1.5707963705062866)) < 0.05)
             angle = angle >= 1.5707963705062866 ? 1.6207963228225708f : 1.5207964181900024f;
-        tween.mode = ReadIntArgument(1);
+        tween->mode = ReadIntArgument(1);
         SecondaryMotionPair target = {angle, 0.0f};
         SecondaryMotionPair initial;
         initial.x = angle;
         initial.y = ReadSecondaryFloatArgument(owner->current, 2);
-        tween.duration = ReadIntArgument(0);
-        ResetActorPairControl1(&tween); ResetActorPairControl2(&tween);
-        memcpy(tween.initial, &initial, sizeof(initial));
-        memcpy(tween.target, &target, sizeof(target));
-        ResetActorPairTweenTime(&tween); motion.flags &= ~3u;
+        tween->duration = ReadIntArgument(0);
+        ResetActorPairControl1(tween); ResetActorPairControl2(tween);
+        memcpy(tween->initial, &initial, sizeof(initial));
+        memcpy(tween->target, &target, sizeof(target));
+        ResetActorPairTweenTime(tween); motion->flags &= ~3u;
         break;
     }
     case 427:
