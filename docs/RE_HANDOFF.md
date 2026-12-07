@@ -20,7 +20,10 @@ focused VC9 i386 real-CRT suites pass (actor construction, SessionLaserFactory,
 session emission leaves, actor arguments and instruction hosts). Strict
 complete-owner comparison still rejects the short contribution; this is not
 exactness. Next target the large 312/313 and 325/326 branches and remaining
-short leaf blocks. No full-game cold replay was run.
+short leaf blocks. Separately, `SecondaryActorReferenceAngle` at `0x004377A0`
+was freshly rebuilt and replayed exact (106 bytes, 3 linked fields, zero byte
+differences); its stale frontier flag and missing exact-ledger row are repaired.
+No full-game cold replay was run.
 
 December 6 checkpoint: commit `52a13c9` consolidates instruction opcode501,
 laser emission and recursive updater emission onto one no-inline natural C++

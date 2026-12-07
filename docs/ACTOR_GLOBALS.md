@@ -99,6 +99,12 @@ preserving signed-zero quadrants. Reference angle first rounds both deltas to
 float. Coincident XY, including signed zero, returns +pi/2 rather than atan2(0,0).
 NaN does not take this ordered zero branch. Z is unused by all three operations.
 
+`SecondaryActorReferenceAngle` now has a fresh pinned VC9 normal-source linked-PE
+receipt: the complete 106-byte owner, all three relocation fields and every byte
+replay with zero differences. The native ECX input and float ST0 return are
+preserved. The function's provenance remains indeterminate, and other incoming
+ownership contexts remain open.
+
 The readers intentionally differ:
 
 | Reference | Integer reader | Float reader |

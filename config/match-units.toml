@@ -16139,7 +16139,6 @@ functions = ["SecondaryActorReferenceAngle"]
 symbol = "?SecondaryActorReferenceAngle@@YIMPBUCameraVector@@@Z"
 target_address = 0x004377A0
 size = 106
-frontier = true
 linkages = [
   { offset = 10, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
   { offset = 77, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A3E08 },
