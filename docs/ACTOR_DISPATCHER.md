@@ -915,3 +915,20 @@ Focused VC9 i386 real-CRT examples pass for actor pair tween, session actor
 emission leaves, actor instruction hosts, and actor instruction presentation.
 The current dispatcher remains nonexact; no assembly, padding, or manufactured
 code bytes were introduced.
+
+## December 7: retain distinct 517/518 jump-table destinations
+
+A merged 517/518 C++ case was tested and reduced the primary PDB contribution to
+17,220 bytes, but it collapsed the two native jump-table destinations into one:
+the map had 142 destination classes instead of 143. This changes the native
+opcode partition, so the experiment was rejected and preserved at
+`build/match-linked/SecondaryActorInstructions/experiments/merged-517-518-dispatch-experiment.cpp`.
+The source retains separate 517 and 518 cases.
+
+The restored source was rebuilt with the pinned primary profile and 71 unchanged
+support objects verified against the previous source/tool receipt. Fresh link
+anchors converged in three passes with 124 aliases. The resulting owner is
+17,256 bytes (484 bytes short of native), with 143 destination classes and
+separate 517/518 destinations (`0x40423D` and `0x40426B`). The strict complete-
+owner comparator still rejects the size mismatch. Actor-instruction host and
+presentation real-CRT tests pass; this is dispatch-layout evidence, not exactness.
