@@ -903,6 +903,14 @@ then used three fresh-anchor passes and 124 unresolved-symbol aliases. The
 complete linked receipt was regenerated, and the strict owner comparator still
 rejects the short PDB contribution.
 
+The three pair-tween setup leaves used by this path have each been cold-built
+and compared independently: `ResetActorPairControl1` is exact at 19 bytes with
+its two external-pair DIR32 fields; `ResetActorPairControl2` is exact at 19 bytes
+with the same two relocation forms; `ResetActorPairTweenTime` is exact at 52
+bytes with its animation-time-scale DIR32 field. These exact leaf results close
+only those helper owners; they do not transfer exactness to the dispatcher or
+its 321/323 caller interval.
+
 Focused VC9 i386 real-CRT examples pass for actor pair tween, session actor
 emission leaves, actor instruction hosts, and actor instruction presentation.
 The current dispatcher remains nonexact; no assembly, padding, or manufactured
