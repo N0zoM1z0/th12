@@ -1644,31 +1644,19 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 430:
     {
         int rank = Settings().rank;
+        int argument;
         if (rank >= 600)
-        {
-            float *destination = FloatDestination(0);
-            *destination = ReadFloatArgument(4);
-        }
+            argument = 4;
         else if (rank >= 200)
-        {
-            float *destination = FloatDestination(0);
-            *destination = ReadFloatArgument(3);
-        }
+            argument = 3;
         else if (rank >= -200)
-        {
-            float *destination = FloatDestination(0);
-            *destination = ReadFloatArgument(2);
-        }
+            argument = 2;
         else if (rank >= -400)
-        {
-            float *destination = FloatDestination(0);
-            *destination = ReadFloatArgument(1);
-        }
+            argument = 1;
         else
-        {
-            float *destination = FloatDestination(0);
-            *destination = ReadFloatArgument(0);
-        }
+            argument = 0;
+        float *destination = FloatDestination(0);
+        *destination = ReadFloatArgument(argument);
         break;
     }
     case 431:
@@ -1696,31 +1684,19 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 433:
     {
         int rank = Settings().rank;
+        int argument;
         if (rank >= 600)
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(4);
-        }
+            argument = 4;
         else if (rank >= 200)
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(3);
-        }
+            argument = 3;
         else if (rank >= -200)
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(2);
-        }
+            argument = 2;
         else if (rank >= -400)
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(1);
-        }
+            argument = 1;
         else
-        {
-            int *destination = IntDestination();
-            *destination = ReadIntArgument(0);
-        }
+            argument = 0;
+        int *destination = IntDestination();
+        *destination = ReadIntArgument(argument);
         break;
     }
     case 434:
