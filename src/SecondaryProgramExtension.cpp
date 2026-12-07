@@ -20,8 +20,7 @@ int SecondaryProgramWithExtensions::ProcessExtension(void *data)
     for (unsigned int index = 0; index < header->count; ++index)
     {
         AnimationDocumentView *document = AcquireAnimationDocument(index + 8, name);
-        reinterpret_cast<AnimationDocumentView **>(
-            reinterpret_cast<unsigned char *>(g_SecondaryMaster) + 0x44)[index] = document;
+        (&g_SecondaryMaster->firstExtensionDocument)[index] = document;
         if (!document)
         {
             AppendLog(&g_RuntimeLog.buffer, g_SecondaryAnimationLoadError);

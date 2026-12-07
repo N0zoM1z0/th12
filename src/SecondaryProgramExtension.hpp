@@ -21,7 +21,8 @@ struct SecondaryMasterView
     unsigned char unknown020[0x3c - 0x20];
     unsigned int flags;
     AnimationFileView *actorFile;
-    unsigned char unknown044[0x50 - 0x44];
+    AnimationDocumentView *firstExtensionDocument;
+    unsigned char unknown048[0x50 - 0x48];
     StageTimerView time;
     SecondaryProgramView *program;
     SecondaryMasterActorNodeView *first, *last;
@@ -42,6 +43,8 @@ typedef char SecondaryMasterFlagsOffset[
     (offsetof(SecondaryMasterView, flags) == 0x3c) ? 1 : -1];
 typedef char SecondaryMasterFileOffset[
     (offsetof(SecondaryMasterView, actorFile) == 0x40) ? 1 : -1];
+typedef char SecondaryMasterFirstExtensionDocumentOffset[
+    (offsetof(SecondaryMasterView, firstExtensionDocument) == 0x44) ? 1 : -1];
 typedef char SecondaryMasterSize[(sizeof(SecondaryMasterView) == 0x7c) ? 1 : -1];
 typedef char SecondaryMasterTimerOffset[
     (offsetof(SecondaryMasterView, time) == 0x50) ? 1 : -1];
