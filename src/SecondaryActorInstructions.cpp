@@ -1276,9 +1276,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         goto writeEmissionMinimumSpeed;
     case 516:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int index = ReadIntArgument(0);
         float speedLow = ReadFloatArgument(1), minimumLow = ReadFloatArgument(2);
         float speedHigh = ReadFloatArgument(3), minimumHigh = ReadFloatArgument(4);
+        SessionActorEmissionRequest &request = Request(this, index);
         double fraction = (static_cast<double>(Settings().rank) + 1024.0) * 0.00048828125;
         request.speed = static_cast<float>((static_cast<double>(speedHigh) - speedLow) * fraction + speedLow);
         request.minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) * fraction + minimumLow);
