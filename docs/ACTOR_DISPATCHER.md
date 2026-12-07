@@ -951,3 +951,21 @@ opcode destinations. Actor-instruction host and presentation real-CRT source
 suites pass. The strict owner comparator still rejects the 420-byte gap; this
 is a selected-context result, not exactness or a full cold replay.
 
+## December 7: keep the motion pointer in a register for the 321/323 pair branch
+
+The 321/323 C++ arm now gives the selected motion-record pointer register
+storage and keeps the three paired-tween destination pointers volatile. Under
+the pinned VC9 i386 `/O2 /Ob1 /GL` profile this changes the complete dispatcher
+contribution from 17,320 to **17,524 bytes** in the selected link. The 321/323
+opcode interval is **708 bytes**, seven bytes below the 715-byte native
+interval; all 143 jump-table destination classes and the complete opcode
+partition remain unchanged. This is a useful large-branch recovery, not an
+exact match: the full owner remains 216 bytes short, and the strict PDB
+contribution comparator correctly rejects it.
+
+The selected primary object was freshly compiled and linked against the 71
+unchanged support objects after verifying their receipt hashes; fresh link
+anchors resolved 124 unrelated imports in three passes. Actor-pair tween,
+actor-instruction host, and actor-instruction presentation VC9 real-CRT source
+suites pass. No full cold replay, assembly, or padding was used.
+
