@@ -1132,42 +1132,68 @@ exactness is claimed and no full-game cold replay was run.
 
 ## December 7: select rank arguments before destination lookup
 
-Opcodes 430 and 433 now resolve their rank-dependent argument index first, then
-perform one destination lookup and one argument read. The 430 path retains the
-`600/200/-200/-400` thresholds and uses `FloatDestination(0)` after selection;
-433 retains the same thresholds and uses `IntDestination()`. The selected
-argument is still read only after destination resolution, preserving the
-observable order of the native selected path while avoiding five duplicated
-C++ call sites in each source arm. Opcode 432 was deliberately left unchanged:
-its analogous rewrite increased the complete owner by eight bytes.
+Opcodes 429, 430, 432 and 433 now select their rank-dependent argument index
+first, then resolve the destination once and read the selected value. Opcodes
+429/432 select argument 2 at rank >= 512 and argument 0 otherwise; 430/433
+retain the `600/200/-200/-400` thresholds and select arguments 4..0.
+`FloatDestination(0)` and `IntDestination()` still run before the selected
+read, preserving the observable native call order while avoiding repeated
+destination lookups.
 
-The fresh selected primary-TU relink owns **17,324 bytes** of the 17,740-byte
-`ExecuteInstruction` owner (416 short), with the `0x2d8` stack reservation.
+The fresh selected primary-TU relink owns **17,312 bytes** of the 17,740-byte
+`ExecuteInstruction` owner (428 short), with the `0x2d8` stack reservation.
 All 356 opcode entries retain the native 143-class destination-equivalence
-partition. Candidate intervals are 65/86/90/41/84 bytes for opcodes
-429/430/431/432/433 versus native 74/127/90/46/100; the shorter 430/433
-intervals reflect common destination/argument handling, not omitted rank
-bands. Focused VC9 i386 real-CRT tests pass for actor arguments, instruction
-hosts, instruction presentation and actor construction. Public checkout checks
-also pass. Strict complete-owner comparison still rejects the 416-byte-short
-contribution; no exactness is claimed and no full-game cold replay was run.
+partition. Candidate intervals are 48/86/90/46/84/77 bytes for opcodes
+429/430/431/432/433/434 versus native 74/127/90/46/100/73. Opcode 432 now
+matches its native 46-byte interval exactly; the shorter 429/430/433 intervals
+reflect shared destination/argument handling, not omitted rank bands. Focused
+VC9 i386 real-CRT tests pass for actor arguments, instruction hosts and
+instruction presentation. Public checkout checks also pass. Strict
+complete-owner comparison still rejects the 428-byte-short contribution; no
+exactness is claimed and no full-game cold replay was run.
 
 
-## December 7: select opcode 429's rank argument before destination lookup
+## December 7: defer opcode 516 request-view materialization
 
-Opcode 429 now selects argument 2 or 0 from the `rank >= 512` test before
-resolving `FloatDestination(0)`. It then performs the same single destination
-lookup followed by the selected float read/store. This keeps the rank test,
-destination-before-read order and unchecked destination semantics while
-sharing the two source arms' common C++ operations.
+Opcode 516 now saves argument zero, reads the four speed/minimum-speed floats
+in their native order, and only then forms the `SessionActorEmissionRequest`
+view for the selected record. `Request(this, index)` is an inline unchecked
+record-address calculation, so moving that pure view materialization after the
+four argument reads preserves the reader call order and the same two final
+stores while allowing VC9 to reuse the integer index and float temporaries more
+efficiently. No range check or alternate record stride is introduced.
 
-The selected primary-TU relink owns **17,308 bytes** of the 17,740-byte
-`ExecuteInstruction` owner (432 short), with the `0x2d8` stack reservation.
-All 356 opcode entries retain the native 143-class destination-equivalence
-partition. Candidate intervals are 48/86/90/41/84 bytes for opcodes
-429/430/431/432/433 versus native 74/127/90/46/100. The shorter intervals
-come from shared destination lookup and argument selection, not missing rank
-bands. Actor argument bridge, instruction hosts, instruction presentation and
-actor construction VC9 i386 real-CRT suites pass, as do public checkout checks.
-Strict complete-owner comparison still rejects the 432-byte-short contribution;
-no exactness is claimed and no full-game cold replay was run.
+The selected primary-TU owner remains **17,308 bytes** (432 short) with the
+`0x2d8` stack reservation and the native 143-class opcode partition. Opcode 516
+now occupies **153 bytes** versus 175 native. Focused actor-argument,
+session-actor-emission-leaf, SessionLaserFactory and actor-instruction-host
+VC9 i386 real-CRT suites pass, as do public checkout checks. Strict full-owner
+comparison remains nonexact; no full-game cold replay was run.
+
+
+## December 7: restore tween pointer lifetimes and write vector fields directly
+
+Opcodes 301/303 now select the motion record and vector-tween record through
+separate C++ pointer decisions instead of two conditional references that VC9
+folded into one shared selection. The selected objects remain `local` plus
+`localTween` for 301 and `offset` plus `offsetTween` for 303. The linked branch
+now contains two independent comparisons and is **333 bytes** versus 347 native.
+
+Opcodes 325/326 retain their two independent pointer selections. Their four
+control-point float arguments are read in the original order into scalar locals,
+then written directly to the `control1` and `control2` fields. The target vector
+is likewise assigned field-by-field after the sentinel tests. This removes two
+aggregate `CameraVector` temporaries without changing the argument-reader order,
+record offsets, tween reset or motion-flag clear. Their linked interval is now
+**353 bytes** versus 397 native.
+
+The fresh selected primary-TU relink owns **17,276 bytes** of the 17,740-byte
+`ExecuteInstruction` owner (464 short), with a `0x2d0` stack reservation. The
+356-entry opcode map still preserves the exact native 143-class destination
+equivalence partition. Opcode 516 remains 153 bytes versus 175 native after
+deferring request-view materialization until after its four float reads. Focused
+VC9 i386 real-CRT tests pass for actor pair tween, animation VM execution, actor
+argument bridge, actor instruction hosts, session actor emission leaves,
+SessionLaserFactory and actor instruction presentation; public checkout checks
+also pass. Strict complete-owner comparison remains nonexact; no full-game cold
+replay was run.

@@ -636,25 +636,29 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 301: case 303:
     {
-        SecondaryConstructionMotion &motion = opcode == 301 ? local : offset;
-        SecondaryConstructionVectorTween &tween = opcode == 301 ? localTween : offsetTween;
+        SecondaryConstructionMotion *motion = &local;
+        if (opcode != 301)
+            motion = &offset;
+        SecondaryConstructionVectorTween *tween = &localTween;
+        if (opcode != 301)
+            tween = &offsetTween;
         float x = ReadSecondaryFloatArgument(owner->current, 2);
         float y = ReadSecondaryFloatArgument(owner->current, 3);
         int duration = ReadSecondaryIntArgument(owner->current, 0);
-        if (duration < 1) tween.duration = 0;
+        if (duration < 1) tween->duration = 0;
         else
         {
-            tween.duration = ReadSecondaryIntArgument(owner->current, 0);
-            memcpy(&tween.control1, &g_AnimationExternalVector, sizeof(tween.control1));
-            memcpy(&tween.control2, &g_AnimationExternalVector, sizeof(tween.control2));
-            tween.mode = ReadSecondaryIntArgument(owner->current, 1);
-            memcpy(&tween.initial, &motion.position, sizeof(tween.initial));
-            if (!(y > -999999.0)) y = motion.position.y;
-            if (!(x > -999999.0)) x = motion.position.x;
+            tween->duration = ReadSecondaryIntArgument(owner->current, 0);
+            memcpy(&tween->control1, &g_AnimationExternalVector, sizeof(tween->control1));
+            memcpy(&tween->control2, &g_AnimationExternalVector, sizeof(tween->control2));
+            tween->mode = ReadSecondaryIntArgument(owner->current, 1);
+            memcpy(&tween->initial, &motion->position, sizeof(tween->initial));
+            if (!(y > -999999.0)) y = motion->position.y;
+            if (!(x > -999999.0)) x = motion->position.x;
             CameraVector target = {x, y, 0.0f};
-            memcpy(&tween.target, &target, sizeof(target));
-            ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&tween));
-            motion.flags &= ~3u;
+            memcpy(&tween->target, &target, sizeof(target));
+            ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(tween));
+            motion->flags &= ~3u;
         }
         break;
     }
@@ -670,18 +674,18 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             tween = &offsetTween;
         float x = ReadSecondaryFloatArgument(owner->current, 3);
         float y = ReadSecondaryFloatArgument(owner->current, 4);
-        CameraVector control1;
-        control1.x = ReadSecondaryFloatArgument(owner->current, 1);
-        control1.y = ReadSecondaryFloatArgument(owner->current, 2); control1.z = 0.0f;
-        CameraVector control2;
-        control2.x = ReadSecondaryFloatArgument(owner->current, 5);
-        control2.y = ReadSecondaryFloatArgument(owner->current, 6); control2.z = 0.0f;
+        float control1X = ReadSecondaryFloatArgument(owner->current, 1);
+        float control1Y = ReadSecondaryFloatArgument(owner->current, 2);
+        float control2X = ReadSecondaryFloatArgument(owner->current, 5);
+        float control2Y = ReadSecondaryFloatArgument(owner->current, 6);
         tween->duration = ReadSecondaryIntArgument(owner->current, 0);
-        tween->control1 = control1; tween->control2 = control2; tween->mode = 8;
+        tween->control1.x = control1X; tween->control1.y = control1Y; tween->control1.z = 0.0f;
+        tween->control2.x = control2X; tween->control2.y = control2Y; tween->control2.z = 0.0f;
+        tween->mode = 8;
         tween->initial = motion->position;
-        CameraVector target = {!(x > -999999.0) ? motion->position.x : x,
-            !(y > -999999.0) ? motion->position.y : y, 0.0f};
-        tween->target = target;
+        tween->target.x = !(x > -999999.0) ? motion->position.x : x;
+        tween->target.y = !(y > -999999.0) ? motion->position.y : y;
+        tween->target.z = 0.0f;
         ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(tween));
         motion->flags &= ~3u; break;
     }
