@@ -501,19 +501,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 273:
     {
         const CameraVector *position = &world.position;
-        AnimationVmId id(0);
-        if (!(flags & 0x2000000))
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(ActorFile(file), script, position, false, true);
-        }
-        else
-        {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(ActorFile(file), script, position, false, false);
-        }
+        bool relative = !(flags & 0x2000000);
+        int script = ReadSecondaryIntArgument(owner->current, 1);
+        int file = ReadSecondaryIntArgument(owner->current, 0);
+        AnimationVmId id = PublishAtActor(ActorFile(file), script, position, false, relative);
         SceneAnimationVmView *vm = Animation(&id.value);
         if (flags & 0x2000000)
             vm->offset = *position;
@@ -675,9 +666,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             motion = &local;
         else
             motion = &offset;
-        SecondaryConstructionVectorTween *tween = &offsetTween;
-        if (instruction->opcode == 325)
-            tween = &localTween;
+        SecondaryConstructionVectorTween *tween = &localTween;
+        if (opcode != 325)
+            tween = &offsetTween;
         float x = ReadSecondaryFloatArgument(owner->current, 3);
         float y = ReadSecondaryFloatArgument(owner->current, 4);
         CameraVector control1;

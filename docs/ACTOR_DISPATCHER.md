@@ -1080,3 +1080,27 @@ still keeps the motion pointer in EDI rather than reproducing the native stack
 home, so this remains a code-generation frontier. Actor-pair-tween and
 actor-instruction-host real-CRT suites pass. Strict complete-owner comparison
 still rejects; no exactness is claimed and no full cold replay was run.
+
+
+## December 7: share opcode 273 scene-animation publication
+
+Opcode 273's two flag arms read the same script and file arguments in the same
+order and call `PublishAtActor` with only the relative-position selector
+different. The source now resolves those arguments once and passes the selector
+as a runtime boolean. `PublishAtActor` already owns the relative/world-position
+choice, so this keeps the distinction in its natural C++ layer while sharing
+the allocation, script binding and publication path. The subsequent actor
+position assignment, reference-angle-independent offset handling, float
+argument write and VM flag update remain in their original order.
+
+The selected primary-TU relink now owns **17,444 bytes** of the 17,740-byte
+dispatcher (296 short), with a `0x2d8` stack reservation and all 143 opcode
+destination classes unchanged. Opcode 273 falls from 584 to **426 bytes**
+versus 515 native; the two duplicate argument reads and two duplicate
+`BindScript` call sites are gone. The 312/313 and 325/326 intervals remain
+620/381 bytes versus 653/397 native. Seven focused VC9 i386 real-CRT suites
+pass (actor construction, actor arguments, instruction hosts, instruction
+presentation, pair tween, SessionLaserFactory and session emission leaves),
+as do public checkout checks. Strict complete-owner comparison still rejects
+the 296-byte-short contribution; no exactness is claimed and no full cold
+replay was run.
