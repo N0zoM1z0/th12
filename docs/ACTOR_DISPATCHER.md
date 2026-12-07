@@ -1005,3 +1005,31 @@ The selected primary translation unit was rebuilt against the 71
 receipt-verified support objects with regenerated 124-symbol import anchors;
 no full cold replay was run.
 
+
+
+## December 7: restore state-relative laser record addressing
+
+Opcodes 602/603/611 now read their selected request through a typed physical
+view based at the `SecondaryActorConstructionState` address. The first record
+begins at `0x48c`; the unchecked index advances by the native `0x214` record
+stride before the view's field offsets are applied. Compile-time layout checks
+cover the descriptor, position, angle, speed, radius, all 18 controls, scalar
+settings, flags and sound fields. The three arms retain their distinct line,
+infinite and curve settings objects, including the real `ActorInstructionRecord208`
+constructor and their `CreateSessionLaser(0/1/2)` calls.
+
+The selected linked-PE build generated a complete primary PDB contribution of
+**17,636 bytes** against the native 17,740-byte owner (104 bytes short). The
+356-byte opcode map is byte-for-byte identical to native and still selects 143
+distinct destination classes with the same opcode partition. The 602/603/611
+branch intervals are 413/473/387 bytes versus native 416/471/390. Strict
+complete-owner comparison correctly rejects the short PDB contribution; this
+is not exactness. The candidate stack reservation is `0x4d8` versus native
+`0x308`, so local lifetime/stack reuse is now a separate high-priority frontier.
+
+The focused SessionLaserFactory, session-actor-emission-leaves,
+actor-arguments and actor-instruction-hosts VC9 i386 real-CRT suites all pass.
+Only the selected dispatcher owner and its declared support graph were built;
+no full-game cold replay was run. The next iteration should reuse the verified
+support objects and investigate the function-scope `ActorInstructionSettingsScratch`
+lifetime before changing unrelated switch arms.

@@ -1,9 +1,22 @@
-# TH12 reconstruction handoff — 2026-12-06
+# TH12 reconstruction handoff — 2026-12-07
 
 The current operator-directed active package is the complete secondary actor
 instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
+
+December 7 active result: the 602/603/611 laser setup arms now use a compile-time-asserted
+state-relative emission-record view (`records` at `0x48c`, stride `0x214`). A
+selected linked-PE build produces a 17,636-byte primary PDB contribution, 104
+bytes short of native. The 356-byte opcode map is byte-identical and retains all
+143 destination classes; the three branch intervals are 413/473/387 versus
+416/471/390 native. Four focused VC9 i386 real-CRT suites pass
+(SessionLaserFactory, session emission leaves, actor arguments and instruction
+hosts). Strict full-owner comparison still rejects the short contribution.
+The candidate frame is `0x4d8` versus native `0x308`; investigate the
+function-scope `ActorInstructionSettingsScratch` lifetime next, reusing the
+selected build's verified support graph. Do not infer exactness from the close
+size or matching opcode partition.
 
 December 6 checkpoint: commit `52a13c9` consolidates instruction opcode501,
 laser emission and recursive updater emission onto one no-inline natural C++

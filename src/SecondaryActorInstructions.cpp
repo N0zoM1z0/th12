@@ -64,6 +64,43 @@ struct SecondaryActorInstructionEmissionSpeedRecordView
 typedef char SecondaryActorInstructionEmissionSpeedRecordOffset[
     (offsetof(SecondaryActorInstructionEmissionSpeedRecordView, speed) == 0x4a4 &&
      offsetof(SecondaryActorInstructionEmissionSpeedRecordView, minimumSpeed) == 0x4a8) ? 1 : -1];
+// State-relative overlay: the first record begins at 0x48c, so adding
+// index * 0x214 to the state base selects later unchecked record slots.
+struct SecondaryActorInstructionEmissionBaseView
+{
+    unsigned char unknown000[0x48c];
+    short descriptor, variant;
+    CameraVector position;
+    float angle, spread, speed, minimumSpeed, offsetRadius;
+    SessionActorEmissionControl controls[18];
+    float value1d4;
+    unsigned char unknown1d8[0x0c];
+    unsigned int value1e4, value1e8, value1ec, value1f0, value1f4;
+    short columns, rows;
+    unsigned short pattern, unknown1fe;
+    unsigned int flags;
+    int sound, followupSound, firstControl;
+    unsigned int unknown210;
+};
+typedef char SecondaryActorInstructionEmissionBaseLayout[
+    (offsetof(SecondaryActorInstructionEmissionBaseView, descriptor) == 0x48c &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, position) == 0x490 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, angle) == 0x49c &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, speed) == 0x4a4 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, minimumSpeed) == 0x4a8 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, offsetRadius) == 0x4ac &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, controls) == 0x4b0 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, value1d4) == 0x660 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, value1e4) == 0x670 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, value1e8) == 0x674 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, value1ec) == 0x678 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, value1f0) == 0x67c &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, value1f4) == 0x680 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, columns) == 0x684 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, flags) == 0x68c &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, sound) == 0x690 &&
+     offsetof(SecondaryActorInstructionEmissionBaseView, followupSound) == 0x694 &&
+     sizeof(SecondaryActorInstructionEmissionBaseView) == 0x6a0) ? 1 : -1];
 
 template<class T> __forceinline T &At(void *object, int offset)
 { return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset); }
@@ -1407,61 +1444,74 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         LaserLineInitialDataView &settings = *new (&settingsScratch.line) LaserLineInitialDataView;
         memset(&settings, 0, sizeof(settings));
         int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x30, request.controls, sizeof(request.controls));
+        unsigned int offset = static_cast<unsigned int>(index) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
+        SecondaryActorInstructionEmissionBaseView *record =
+            reinterpret_cast<SecondaryActorInstructionEmissionBaseView *>(
+                reinterpret_cast<unsigned char *>(this) + offset);
+        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x30,
+            record->controls, sizeof(record->controls));
         SetEmissionPosition(this, index, settings.position);
-        settings.descriptor = request.descriptor; settings.variant = request.variant;
-        settings.angle = NormalizeAngle(request.angle);
-        settings.speed = request.speed;
-        settings.sound = request.sound; settings.followupSound = request.followupSound;
+        settings.descriptor = record->descriptor; settings.variant = record->variant;
+        settings.angle = NormalizeAngle(record->angle);
+        settings.speed = record->speed;
+        settings.sound = record->sound; settings.followupSound = record->followupSound;
         settings.flags |= 1;
-        settings.length = request.position.x; settings.value010 = request.position.y;
-        settings.value018 = request.position.z; settings.value01c = request.value1d4;
-        settings.offsetDistance = request.offsetRadius;
+        settings.length = record->position.x; settings.value010 = record->position.y;
+        settings.value018 = record->position.z; settings.value01c = record->value1d4;
+        settings.offsetDistance = record->offsetRadius;
         reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0); break;
     }
     case 603:
     {
-        ActorInstructionRecord208 *record =
+        ActorInstructionRecord208 *recordSettings =
             reinterpret_cast<ActorInstructionRecord208 *>(settingsScratch.storage);
-        new (record) ActorInstructionRecord208;
-        ActorInstructionRecord208 &settings = *record;
+        new (recordSettings) ActorInstructionRecord208;
         int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memcpy(settings.controls, request.controls, sizeof(settings.controls));
-        SetEmissionPosition(this, index, settings.position);
-        settings.descriptor = request.descriptor;
-        settings.variant = request.variant;
-        settings.angle = NormalizeAngle(request.angle);
-        settings.value034 = request.value1e8;
-        settings.speed = request.speed;
-        settings.value030 = request.value1e4;
-        settings.value038 = request.value1ec;
-        settings.requestPositionX = request.position.x;
-        settings.requestPositionY = request.position.y;
-        settings.value03c = request.value1f0;
-        settings.value028 = request.value1d4;
-        settings.sound = request.sound;
-        settings.offsetRadius = request.offsetRadius;
-        settings.flags = request.value1f4 | 2;
-        settings.followupSound = request.followupSound;
-        settings.argument1 = ReadIntArgument(1);
-        reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(1); break;
+        unsigned int offset = static_cast<unsigned int>(index) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
+        SecondaryActorInstructionEmissionBaseView *record =
+            reinterpret_cast<SecondaryActorInstructionEmissionBaseView *>(
+                reinterpret_cast<unsigned char *>(this) + offset);
+        memcpy(recordSettings->controls, record->controls, sizeof(recordSettings->controls));
+        SetEmissionPosition(this, index, recordSettings->position);
+        recordSettings->descriptor = record->descriptor;
+        recordSettings->variant = record->variant;
+        recordSettings->angle = NormalizeAngle(record->angle);
+        recordSettings->value034 = record->value1e8;
+        recordSettings->speed = record->speed;
+        recordSettings->value030 = record->value1e4;
+        recordSettings->value038 = record->value1ec;
+        recordSettings->requestPositionX = record->position.x;
+        recordSettings->requestPositionY = record->position.y;
+        recordSettings->value03c = record->value1f0;
+        recordSettings->value028 = record->value1d4;
+        recordSettings->sound = record->sound;
+        recordSettings->offsetRadius = record->offsetRadius;
+        recordSettings->flags = record->value1f4 | 2;
+        recordSettings->followupSound = record->followupSound;
+        recordSettings->argument1 = ReadIntArgument(1);
+        reinterpret_cast<const SessionLaserFactorySettingsView *>(recordSettings)->CreateSessionLaser(1); break;
     }
     case 611:
     {
         LaserCurveInitialDataView &settings = *new (&settingsScratch.curve) LaserCurveInitialDataView;
         memset(&settings, 0, sizeof(settings));
         int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x28, request.controls, sizeof(request.controls));
+        unsigned int offset = static_cast<unsigned int>(index) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
+        SecondaryActorInstructionEmissionBaseView *record =
+            reinterpret_cast<SecondaryActorInstructionEmissionBaseView *>(
+                reinterpret_cast<unsigned char *>(this) + offset);
+        memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x28,
+            record->controls, sizeof(record->controls));
         SetEmissionPosition(this, index, settings.position);
-        settings.descriptor = request.descriptor; settings.variant = request.variant;
-        settings.angle = NormalizeAngle(request.angle);
-        settings.nodeCount = request.value1e4;
-        settings.speed = request.speed; settings.sound = request.sound;
-        settings.followupSound = request.followupSound; settings.value010 = request.value1d4;
-        settings.flags |= 1; settings.offsetDistance = request.offsetRadius;
+        settings.descriptor = record->descriptor; settings.variant = record->variant;
+        settings.angle = NormalizeAngle(record->angle);
+        settings.nodeCount = record->value1e4;
+        settings.speed = record->speed; settings.sound = record->sound;
+        settings.followupSound = record->followupSound; settings.value010 = record->value1d4;
+        settings.flags |= 1; settings.offsetDistance = record->offsetRadius;
         reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(2); break;
     }
     case 610:
