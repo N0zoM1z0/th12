@@ -932,3 +932,22 @@ anchors converged in three passes with 124 aliases. The resulting owner is
 separate 517/518 destinations (`0x40423D` and `0x40426B`). The strict complete-
 owner comparator still rejects the size mismatch. Actor-instruction host and
 presentation real-CRT tests pass; this is dispatch-layout evidence, not exactness.
+
+## December 7: preserve the emission offset-X load across both position paths
+
+`SetEmissionPosition` now materializes the shared `offset.x` component once and
+uses that value in both origin-relative and world-relative position paths. The
+selected primary translation unit was rebuilt with the pinned VC9 profile and
+fresh unresolved-symbol anchors; all 71 unchanged support objects were checked
+against the prior receipt before reuse. The resulting complete PDB contribution
+is **17,320 bytes**, 420 bytes short of the 17,740-byte native owner. The
+356-entry opcode table still has 143 destination classes and the complete
+opcode-to-destination partition matches native.
+
+The linked 602/603/611 intervals are now 395/458/383 bytes respectively,
+compared with native 416/471/390. This change recovers 64 bytes in the complete
+owner relative to the preceding 17,256-byte primary build without merging any
+opcode destinations. Actor-instruction host and presentation real-CRT source
+suites pass. The strict owner comparator still rejects the 420-byte gap; this
+is a selected-context result, not exactness or a full cold replay.
+

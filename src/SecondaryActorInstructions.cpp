@@ -76,16 +76,17 @@ __forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
     SecondaryInstructionRecordVectors &vectors = RecordVectors(self);
     const CameraVector &offset = vectors.offsets[index];
     const CameraVector &origin = vectors.origins[index];
+    float offsetX = offset.x;
     if (origin.z > 0.8999999761581421)
     {
-        CameraVector sum = {offset.x + origin.x, offset.y + origin.y,
+        CameraVector sum = {offsetX + origin.x, offset.y + origin.y,
             offset.z + origin.z};
         position = sum;
         position.z = 0.0f;
     }
     else
     {
-        CameraVector sum = {offset.x + self->world.position.x,
+        CameraVector sum = {offsetX + self->world.position.x,
             offset.y + self->world.position.y, offset.z + self->world.position.z};
         position = sum;
     }
