@@ -1136,9 +1136,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         selectedOffset = static_cast<unsigned int>(selectedIndex) *
             static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
         selectedRank = Settings().rank;
+        selectedRequest = &RequestAtOffset(this, selectedOffset);
         if (selectedRank >= 512)
         {
-            selectedRequest = &RequestAtOffset(this, selectedOffset);
             selectedRequest->speed = ReadFloatArgument(5);
             selectedRequest->minimumSpeed = ReadFloatArgument(6);
             break;
@@ -1146,7 +1146,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (selectedRank < -512)
             goto readLowEmissionSpeed;
     readMiddleEmissionSpeed:
-        selectedRequest = &RequestAtOffset(this, selectedOffset);
         selectedSpeed = ReadFloatArgument(3);
         secondArgument = 4;
     writeEmissionSpeeds:
@@ -1154,7 +1153,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         selectedRequest->minimumSpeed = ReadFloatArgument(secondArgument);
         break;
     readLowEmissionSpeed:
-        selectedRequest = &RequestAtOffset(this, selectedOffset);
         selectedRequest->speed = ReadFloatArgument(1);
         selectedRequest->minimumSpeed = ReadFloatArgument(2);
         break;
@@ -1163,23 +1161,21 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         selectedOffset = static_cast<unsigned int>(selectedIndex) *
             static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
         selectedRank = Settings().rank;
+        selectedRequest = &RequestAtOffset(this, selectedOffset);
         if (selectedRank >= 600)
         {
-            selectedRequest = &RequestAtOffset(this, selectedOffset);
             selectedSpeed = ReadFloatArgument(9);
             secondArgument = 10;
             goto writeEmissionSpeeds;
         }
         if (selectedRank >= 200)
         {
-            selectedRequest = &RequestAtOffset(this, selectedOffset);
             selectedSpeed = ReadFloatArgument(7);
             secondArgument = 8;
             goto writeEmissionSpeeds;
         }
         if (selectedRank >= -200)
         {
-            selectedRequest = &RequestAtOffset(this, selectedOffset);
             selectedSpeed = ReadFloatArgument(5);
             secondArgument = 6;
             goto writeEmissionSpeeds;

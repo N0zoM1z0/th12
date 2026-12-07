@@ -880,3 +880,21 @@ receipt or accepted exactness. The integer-reader private register allocation,
 request-base addressing, local frame and remaining code bytes still differ.
 Focused VC9 i386 real-CRT source examples pass for actor instruction hosts and
 presentation. No full cold replay was run.
+
+## December 7 follow-up: share rank request address setup
+
+For opcodes 514/515, the request pointer is now materialized once after the
+rank value is loaded and before the threshold branches. The middle and low
+speed arms reuse that pointer instead of reconstructing it in each arm. This
+restores the native ordering visible at the entry blocks: read request index,
+scale by the 0x214 record stride, load/compare rank, form the request address,
+then branch into the argument-selection paths.
+
+A second targeted primary-TU VC9/LTCG relink (again reusing unchanged support
+objects) reports a 17,288-byte PDB contribution, 452 bytes below the native
+17,740-byte owner. This is 64 bytes smaller than the previous experiment, so
+it is recorded as an instruction-order/lifetime improvement rather than a
+size increase. The remaining difference includes the integer-reader private
+register allocation and the typed-record base displacement (candidate uses
+record-base + 0x18; native uses state-base + 0x4a4). Focused actor-instruction
+host and presentation examples both pass under VC9 i386 with the real CRT.
