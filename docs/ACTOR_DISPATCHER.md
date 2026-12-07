@@ -898,3 +898,23 @@ size increase. The remaining difference includes the integer-reader private
 register allocation and the typed-record base displacement (candidate uses
 record-base + 0x18; native uses state-base + 0x4a4). Focused actor-instruction
 host and presentation examples both pass under VC9 i386 with the real CRT.
+
+## December 7 follow-up: typed animation pairs and vector-slot addressing
+
+The instruction-owned position writer now computes one 12-byte vector-slot
+offset and addresses the two eight-element vector banks from the state layout
+at `unknown152c`. This preserves the existing eight-slot semantics while
+avoiding the temporary aggregate `RecordVectors` view in the dispatcher.
+The pair-control bridge now accepts `AnimationFloatPair` rather than the
+similarly sized `SecondaryMotionPair`; opcode 507 constructs the animation
+pair type explicitly for its speed, radius and tilt endpoints. The change
+keeps the animation-tween data contract visible in the C++ types instead of
+relying on coincidentally matching pair layouts.
+
+The selected primary-TU rebuild with the unchanged support graph reports a
+17,376-byte dispatcher PDB contribution (364 bytes below the native 17,740).
+The normal linked-function comparator currently refuses the artifact because
+the linked receipt is stale after the primary-source change; this is a
+provisional build observation, not an exactness or acceptance claim. The
+focused pair-tween and session-actor-emission leaf examples both pass with
+VC9 i386 and the real CRT. No full cold replay was run.
