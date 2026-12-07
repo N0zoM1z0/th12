@@ -890,6 +890,19 @@ native manifest has 804 fields within the candidate's current prefix. These
 field counts are not an exactness claim, and the complete-owner comparator
 still rejects the 484-byte size frontier.
 
+A follow-up 321/323 source pass now selects the motion record and all three
+paired-tween slots in one opcode-specific `if/else`, rather than keeping four
+independent conditional pointer rewrites. The fresh linked interval is 637
+bytes versus 715 native (78 bytes smaller), while preserving the native opcode
+partition and the correct local/offset slot mapping. The complete dispatcher
+remains 17,256 bytes, 484 bytes short; this is a code-generation improvement,
+not exactness. The selected context was rebuilt from its primary source and 71
+support translation units. The timed build stopped while compiling support
+unit 58, so only that missing object was compiled separately; the final link
+then used three fresh-anchor passes and 124 unresolved-symbol aliases. The
+complete linked receipt was regenerated, and the strict owner comparator still
+rejects the short PDB contribution.
+
 Focused VC9 i386 real-CRT examples pass for actor pair tween, session actor
 emission leaves, actor instruction hosts, and actor instruction presentation.
 The current dispatcher remains nonexact; no assembly, padding, or manufactured

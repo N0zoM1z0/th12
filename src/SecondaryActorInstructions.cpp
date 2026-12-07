@@ -753,14 +753,24 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 321: case 323:
     {
-        SecondaryConstructionMotion *motion = &local;
-        if (opcode != 321) motion = &offset;
-        SecondaryConstructionPairTween *speedTween = &pairTweens[0];
-        if (opcode != 321) speedTween = &pairTweens[1];
-        SecondaryConstructionPairTween *radiusTween = &pairTweens[2];
-        if (opcode != 321) radiusTween = &pairTweens[3];
-        SecondaryConstructionPairTween *tiltTween = &pairTweens[4];
-        if (opcode != 321) tiltTween = &pairTweens[5];
+        SecondaryConstructionMotion *motion;
+        SecondaryConstructionPairTween *speedTween;
+        SecondaryConstructionPairTween *radiusTween;
+        SecondaryConstructionPairTween *tiltTween;
+        if (opcode == 321)
+        {
+            motion = &local;
+            speedTween = &pairTweens[0];
+            radiusTween = &pairTweens[2];
+            tiltTween = &pairTweens[4];
+        }
+        else
+        {
+            motion = &offset;
+            speedTween = &pairTweens[1];
+            radiusTween = &pairTweens[3];
+            tiltTween = &pairTweens[5];
+        }
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
