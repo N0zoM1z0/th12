@@ -859,13 +859,14 @@ diagnostic evidence, not exactness. No assembly or padding was introduced.
 
 ## December 7: rank-dispatch order and request lifetime
 
-The rank-speed arms are laid out as 514 then 515, and the rank-count arms as
-517 then 518. Their shared labels remain ordinary C++ control flow: the
-middle/low speed paths belong to 514 and are reused by 515; the first/middle/
-high count paths belong to 517 and are reused by 518. For 514/515 the request
-index is scaled using the physical `0x214` record stride, rank is loaded, and
-the request view is materialized once before the argument-selection branches.
-This keeps the source in typed C++ and avoids repeated address construction.
+The rank-speed arms are source-ordered 515 then 514, while the rank-count
+arms remain 517 then 518. Their shared labels remain ordinary C++ control
+flow: the middle/low speed paths belong to 514 and are reused by 515; the
+first/middle/high count paths belong to 517 and are reused by 518. For 514/515
+the request index is scaled using the physical `0x214` record stride, rank is
+loaded, and the request view is materialized once before the argument-selection
+branches. Placing 515 first keeps its speed selections branching into the shared
+514 write tail without changing the unchecked record semantics.
 
 The earlier `17,352` and `17,288` byte figures came from incremental links that
 reused an older anchor object. They are superseded and are not used as the
@@ -1103,4 +1104,49 @@ pass (actor construction, actor arguments, instruction hosts, instruction
 presentation, pair tween, SessionLaserFactory and session emission leaves),
 as do public checkout checks. Strict complete-owner comparison still rejects
 the 296-byte-short contribution; no exactness is claimed and no full cold
+replay was run.
+
+
+## December 7: share rank-selected emission speed writes
+
+Opcodes 514/515 now write each selected speed directly to the native record
+view instead of carrying a separate scalar `selectedSpeed` temporary. Their
+rank branches select the same argument pairs as before, then share the
+minimum-speed read/store tail. The 514 path preserves the `>= 512`, `< -512`
+and middle selections; 515 preserves its `600/200/-200/-600` thresholds. The
+record base remains `this + index * 0x214`, with speed/minimum-speed at
+`0x4a4/0x4a8`; no bounds checks or synthetic code were introduced.
+
+A fresh selected primary-TU relink against the existing support graph owns
+**17,380 bytes** of the 17,740-byte dispatcher (360 short), with the `0x2d8`
+stack reservation. All 356 opcode entries retain the exact native 143-class
+destination-equivalence partition. Opcode 506 remains **62 bytes** versus 61
+native; 514/515 are **81/137 bytes** versus 159/118 native. The shared tail
+moves some code across the two branch intervals, so these interval sizes are
+code-generation diagnostics, not independent exactness claims. Actor argument
+bridge, session actor emission leaf, SessionLaserFactory and actor instruction
+host VC9 i386 real-CRT suites pass, as do public checkout checks. Strict
+complete-owner comparison still rejects the 360-byte-short contribution; no
+exactness is claimed and no full-game cold replay was run.
+
+## December 7: preserve the shared 514/515 speed-write tail
+
+The two rank-speed arms now appear as 515 then 514 in the source switch. The
+515 arm selects the first speed argument across its five rank bands and branches
+to the shared write tail in 514; the 514 arm keeps its high path direct and
+shares the middle/low second-argument write. Both still address the selected
+record at `state + index * 0x214` and write the native `0x4a4`/`0x4a8` fields.
+This layout avoids the compiler moving the shared middle path into the 515
+interval. The source remains ordinary C++ with the original rank thresholds
+and argument order.
+
+The selected primary-TU link still owns **17,444 bytes** of the 17,740-byte
+function (296 short), with a `0x2d8` frame. Candidate intervals are 169/122
+bytes for 514/515 versus 159/118 native; their combined span is 291 versus 277
+bytes. The static `ReadFloatArgument` call count is 42, matching native. The
+356-byte opcode map is byte-identical and retains the same 143-way destination
+equivalence partition. Opcode 506 remains 62 bytes versus 61 native. Focused
+VC9 i386 real-CRT tests pass for actor instruction hosts/presentation, actor
+arguments, actor pair tween and session actor emission leaves; the public
+checkout checks also pass. The dispatcher remains nonexact and no full cold
 replay was run.

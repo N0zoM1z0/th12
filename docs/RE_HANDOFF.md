@@ -12,9 +12,10 @@ five actor-creation cases, a typed 100-byte distortion-name overlay at the
 creation-values offset `0x20`, and laser setup; placement new begins the `0x50`
 creation-parameter and laser-record lifetimes. The selected
 incremental relink (primary TU only; existing support graph reused) produces a
-17,444-byte primary PDB contribution, 296 bytes short of native. Its stack
+17,380-byte primary PDB contribution, 360 bytes short of native. Its stack
 reservation is `0x2d8` versus native `0x308`; no padding is added. The 356-byte
-opcode map is byte-identical with all 143 destination classes, and the
+opcode map retains the exact native 143-class destination-equivalence
+partition, and the
 602/603/611 branch intervals are 413/473/387 versus 416/471/390 native. The
 312/313 steering arm has two separate opcode comparisons and independently
 selects the motion and pair-tween records in native order; its selected interval
@@ -22,12 +23,17 @@ is 620 bytes versus 653 native. The 325/326 interval is 381 bytes versus 397
 native, with separate natural motion/tween pointer selections. Opcode 273 now
 shares its common publication path: its interval is 426 bytes versus 515 native,
 with one ordered pair of argument reads and one `PublishAtActor` call driven by
-the relative-position flag. Actor construction, SessionLaserFactory, session
-emission leaves, actor arguments, actor instruction hosts/presentation and actor
-pair-tween VC9 i386 real-CRT suites pass. Public checkout checks also pass.
-Strict complete-owner comparison still rejects the 296-byte-short contribution;
-this is not exactness. Next continue reducing the 273 and 312/313/325/326 codegen
-deltas and attack the remaining nonexact script-value leaves. Separately,
+the relative-position flag. The 514/515 rank-speed paths now write directly to
+the record and share the minimum-speed tail. The fresh selected build measures
+81/137 bytes versus 159/118 native; opcode 506 remains 62 versus 61 native.
+All 356 opcode entries retain the exact 143-class destination-equivalence
+partition. The latest focused validation after this speed-path change passes
+actor argument bridge, session actor emission leaf, SessionLaserFactory and
+actor instruction host VC9 i386 real-CRT suites; public checkout checks pass.
+Strict complete-owner comparison still rejects the 360-byte-short
+contribution; this is not exactness. Next continue reducing the 273 and
+312/313/325/326 codegen deltas and attack the remaining nonexact script-value
+leaves. Separately,
 `SecondaryActorReferenceAngle` at `0x004377A0` was freshly rebuilt and replayed
 exact (106 bytes, 3 linked fields, zero byte differences); its stale frontier
 flag and missing exact-ledger row are repaired. No full-game cold replay was run.
