@@ -856,3 +856,27 @@ normalize. The main 356-entry opcode map and 143 ordered destination classes
 remain intact. Focused actor-argument and actor-instruction-host real-CRT tests
 pass. Strict whole-owner replay rejects the short PDB contribution; this remains
 diagnostic evidence, not exactness. No assembly or padding was introduced.
+
+## December 7: restore native rank-dispatch destination order
+
+The rank-speed arms are now laid out as 514 then 515, and the rank-count arms
+as 517 then 518. Their shared labels remain ordinary C++ control flow: the
+middle/low speed paths belong to 514 and are reused by 515; the first/middle/
+high count paths belong to 517 and are reused by 518. The source no longer
+places the higher opcode's entry block ahead of the lower opcode's native
+entry block.
+
+A targeted VC9/LTCG primary-TU compile and relink, reusing the unchanged support
+objects from the preceding selected-unit build, increased the complete PDB
+contribution from 17,240 to **17,352 bytes**. The native owner remains 17,740
+bytes, leaving a 388-byte frontier. The 356-byte main map still selects all
+143 compact indices, and all 143 destination entries remain distinct and
+inside the candidate owner. The selected native/candidate destinations now
+retain the same order for 514/515 (418215/4182B4) and 517/518 (4183D9/41843A);
+521/522 also retain their existing ordered pair.
+
+This is an incremental code-generation observation, not a fresh complete cold
+receipt or accepted exactness. The integer-reader private register allocation,
+request-base addressing, local frame and remaining code bytes still differ.
+Focused VC9 i386 real-CRT source examples pass for actor instruction hosts and
+presentation. No full cold replay was run.

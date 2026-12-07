@@ -51,6 +51,13 @@ __forceinline SecondaryMotionView *Motion(SecondaryConstructionMotion *value)
 { return reinterpret_cast<SecondaryMotionView *>(value); }
 __forceinline SessionActorEmissionRequest &Request(SecondaryActorConstructionState *self, int index)
 { return *reinterpret_cast<SessionActorEmissionRequest *>(&self->records[index]); }
+__forceinline SessionActorEmissionRequest &RequestAtOffset(SecondaryActorConstructionState *self,
+    unsigned int offset)
+{
+    return *reinterpret_cast<SessionActorEmissionRequest *>(
+        reinterpret_cast<unsigned char *>(self) +
+        offsetof(SecondaryActorConstructionState, records) + offset);
+}
 __forceinline SecondaryInstructionRecordVectors &RecordVectors(SecondaryActorConstructionState *self)
 { return *reinterpret_cast<SecondaryInstructionRecordVectors *>(self->unknown152c); }
 __forceinline SceneAnimationVmView *Animation(unsigned int *id)
@@ -166,6 +173,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     SessionActorEmissionRequest *selectedRequest;
     int secondArgument;
     int selectedCount;
+    int selectedIndex;
+    unsigned int selectedOffset;
     int selectedRank;
     float selectedSpeed;
     switch (opcode)
@@ -1053,9 +1062,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 506:
         selectedRequest = &Request(this, ReadIntArgument(0));
-    readFirstEmissionCount:
         selectedCount = ReadIntArgument(1);
         secondArgument = 2;
+        goto writeEmissionCounts;
     writeEmissionCounts:
         selectedRequest->columns = static_cast<short>(selectedCount);
         selectedRequest->rows = static_cast<short>(ReadIntArgument(secondArgument));
@@ -1122,35 +1131,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         Request(this, index).rows = static_cast<short>(rows);
         break;
     }
-    case 515:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 600)
-        {
-            selectedSpeed = ReadFloatArgument(9);
-            secondArgument = 10;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= 200)
-        {
-            selectedSpeed = ReadFloatArgument(7);
-            secondArgument = 8;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= -200)
-        {
-            selectedSpeed = ReadFloatArgument(5);
-            secondArgument = 6;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= -600)
-            goto readMiddleEmissionSpeed;
-        goto readLowEmissionSpeed;
     case 514:
-        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedIndex = ReadIntArgument(0);
+        selectedOffset = static_cast<unsigned int>(selectedIndex) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
         selectedRank = Settings().rank;
         if (selectedRank >= 512)
         {
+            selectedRequest = &RequestAtOffset(this, selectedOffset);
             selectedRequest->speed = ReadFloatArgument(5);
             selectedRequest->minimumSpeed = ReadFloatArgument(6);
             break;
@@ -1158,6 +1146,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (selectedRank < -512)
             goto readLowEmissionSpeed;
     readMiddleEmissionSpeed:
+        selectedRequest = &RequestAtOffset(this, selectedOffset);
         selectedSpeed = ReadFloatArgument(3);
         secondArgument = 4;
     writeEmissionSpeeds:
@@ -1165,9 +1154,39 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         selectedRequest->minimumSpeed = ReadFloatArgument(secondArgument);
         break;
     readLowEmissionSpeed:
+        selectedRequest = &RequestAtOffset(this, selectedOffset);
         selectedRequest->speed = ReadFloatArgument(1);
         selectedRequest->minimumSpeed = ReadFloatArgument(2);
         break;
+    case 515:
+        selectedIndex = ReadIntArgument(0);
+        selectedOffset = static_cast<unsigned int>(selectedIndex) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 600)
+        {
+            selectedRequest = &RequestAtOffset(this, selectedOffset);
+            selectedSpeed = ReadFloatArgument(9);
+            secondArgument = 10;
+            goto writeEmissionSpeeds;
+        }
+        if (selectedRank >= 200)
+        {
+            selectedRequest = &RequestAtOffset(this, selectedOffset);
+            selectedSpeed = ReadFloatArgument(7);
+            secondArgument = 8;
+            goto writeEmissionSpeeds;
+        }
+        if (selectedRank >= -200)
+        {
+            selectedRequest = &RequestAtOffset(this, selectedOffset);
+            selectedSpeed = ReadFloatArgument(5);
+            secondArgument = 6;
+            goto writeEmissionSpeeds;
+        }
+        if (selectedRank >= -600)
+            goto readMiddleEmissionSpeed;
+        goto readLowEmissionSpeed;
     case 516:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
@@ -1178,17 +1197,45 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         request.minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) * fraction + minimumLow);
         break;
     }
+    case 517:
+        selectedIndex = ReadIntArgument(0);
+        selectedOffset = static_cast<unsigned int>(selectedIndex) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 512)
+            goto readHighEmissionCount;
+        if (selectedRank < -512)
+            goto readFirstEmissionCount;
+    readMiddleEmissionCount:
+        selectedRequest = &RequestAtOffset(this, selectedOffset);
+        selectedCount = ReadIntArgument(3);
+        secondArgument = 4;
+        goto writeEmissionCounts;
+    readHighEmissionCount:
+        selectedRequest = &RequestAtOffset(this, selectedOffset);
+        selectedCount = ReadIntArgument(5);
+        secondArgument = 6;
+        goto writeEmissionCounts;
+    readFirstEmissionCount:
+        selectedRequest = &RequestAtOffset(this, selectedOffset);
+        selectedCount = ReadIntArgument(1);
+        secondArgument = 2;
+        goto writeEmissionCounts;
     case 518:
-        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedIndex = ReadIntArgument(0);
+        selectedOffset = static_cast<unsigned int>(selectedIndex) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
         selectedRank = Settings().rank;
         if (selectedRank >= 600)
         {
+            selectedRequest = &RequestAtOffset(this, selectedOffset);
             selectedCount = ReadIntArgument(9);
             secondArgument = 10;
             goto writeEmissionCounts;
         }
         if (selectedRank >= 200)
         {
+            selectedRequest = &RequestAtOffset(this, selectedOffset);
             selectedCount = ReadIntArgument(7);
             secondArgument = 8;
             goto writeEmissionCounts;
@@ -1198,22 +1245,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (selectedRank >= -600)
             goto readMiddleEmissionCount;
         goto readFirstEmissionCount;
-    case 517:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 512)
-        {
-        readHighEmissionCount:
-            selectedCount = ReadIntArgument(5);
-            secondArgument = 6;
-            goto writeEmissionCounts;
-        }
-        if (selectedRank < -512)
-            goto readFirstEmissionCount;
-    readMiddleEmissionCount:
-        selectedCount = ReadIntArgument(3);
-        secondArgument = 4;
-        goto writeEmissionCounts;
     case 519:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
