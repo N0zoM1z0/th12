@@ -1122,28 +1122,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         Request(this, index).rows = static_cast<short>(rows);
         break;
     }
-    case 514:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 512)
-        {
-            selectedRequest->speed = ReadFloatArgument(5);
-            selectedRequest->minimumSpeed = ReadFloatArgument(6);
-            break;
-        }
-        if (selectedRank < -512)
-            goto readLowEmissionSpeed;
-    readMiddleEmissionSpeed:
-        selectedSpeed = ReadFloatArgument(3);
-        secondArgument = 4;
-    writeEmissionSpeeds:
-        selectedRequest->speed = selectedSpeed;
-        selectedRequest->minimumSpeed = ReadFloatArgument(secondArgument);
-        break;
-    readLowEmissionSpeed:
-        selectedRequest->speed = ReadFloatArgument(1);
-        selectedRequest->minimumSpeed = ReadFloatArgument(2);
-        break;
     case 515:
         selectedRequest = &Request(this, ReadIntArgument(0));
         selectedRank = Settings().rank;
@@ -1168,6 +1146,28 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (selectedRank >= -600)
             goto readMiddleEmissionSpeed;
         goto readLowEmissionSpeed;
+    case 514:
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 512)
+        {
+            selectedRequest->speed = ReadFloatArgument(5);
+            selectedRequest->minimumSpeed = ReadFloatArgument(6);
+            break;
+        }
+        if (selectedRank < -512)
+            goto readLowEmissionSpeed;
+    readMiddleEmissionSpeed:
+        selectedSpeed = ReadFloatArgument(3);
+        secondArgument = 4;
+    writeEmissionSpeeds:
+        selectedRequest->speed = selectedSpeed;
+        selectedRequest->minimumSpeed = ReadFloatArgument(secondArgument);
+        break;
+    readLowEmissionSpeed:
+        selectedRequest->speed = ReadFloatArgument(1);
+        selectedRequest->minimumSpeed = ReadFloatArgument(2);
+        break;
     case 516:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
