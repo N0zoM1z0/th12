@@ -13,13 +13,19 @@ The inspected reference checkouts had HEADs
 file/input design context; its VC7.1 recipes and addresses were not transferred.
 The maintained source in this repository is the input to each accepted proof.
 
+`SetSecondaryHostFlag03C` now expresses the already-reviewed +3C field through
+`SecondaryMasterView::flags` rather than rebuilding a pointer from a byte offset.
+The view's compile-time offset assertion supplies the layout contract; the
+normal VC9 COFF object still replays the complete 21-byte owner and its one
+master-global relocation with zero differences.
+
 ## Recoveries
 
 | TH12 owner | Source | Reviewed behavior |
 | --- | --- | --- |
 | `0x0040F690` | `ReplayInputRepeat.cpp` | 32 counters at +94, live key masks at +118, held mask at +130 |
 | `0x0040F790` | `MenuPrimarySelection.cpp` | Current index +0, count +8, lower/upper clamping and zero-count path |
-| `0x004124E0` | `SecondaryMasterAccessors.cpp` | Replace only bit 0 of master +3C |
+| `0x004124E0` | `SecondaryMasterAccessors.cpp` | Replace only bit 0 of the typed `SecondaryMasterView::flags` member at +3C |
 | `0x00431B90` | `PauseRecordInsertion.cpp` | Descending ten-record insertion, 28-byte records, shot/stage/time/name/completion |
 | `0x004358C0` | `SecondaryDialogueStateQuery.cpp` | State indirection at +8, optional state and flag bit 1 |
 | `0x0043CDB0` | `ReplayPayloadChecksum.cpp` | Byte sum after the eight-byte header, paired and odd-byte loop paths |

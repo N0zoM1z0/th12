@@ -147,7 +147,7 @@ relocations = [
 [units.set-secondary-host-flag-03c]
 artifact_kind = "coff"
 source = "src/SecondaryMasterAccessors.cpp"
-inputs = []
+inputs = ["src/SecondaryProgramExtension.hpp", "src/SecondaryProgramFile.hpp", "src/SecondaryScriptCore.hpp", "src/Chain.hpp", "src/StageScript.hpp"]
 object = "build/match/SecondaryMasterAccessors.obj"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
 functions = ["SetSecondaryHostFlag03C"]
