@@ -65,16 +65,17 @@ destinations and117/42 reads; the encoded-name arm is224/native231.
 The Cartesian/steering tween snapshot refinement of301/303 and312/313
 produces17,144/native17,740 bytes (596 short), with the same2E8h
 frame,143 ordered classes and117/42 reads.
-The 521/522 difficulty-selector refinement now produces17,272/native17,740
-bytes (468 short), frame300h/native308h. The source reloads difficulty after
+The 521/522 difficulty-selector refinement now produces17,256/native17,740
+bytes (484 short), frame300h/native308h. The source reloads difficulty after
 the first store and retains separate0/1/2/default branches for both argument
-selectors, including the signed default path. The final2/default selector now
-uses an explicit initial3/7 assignment followed by a `difficulty != 2`
-overwrite, producing the native compare-and-branch shape. Candidate destinations
-403F67/403FF3 correspond to native4180EE/41818D. Strict whole-owner replay remains
-unaccepted; the linked receipt needs refresh and the owner is still468 bytes
-short. Focused actor-argument, actor-instruction-host and animation-VM execution
-real-CRT tests pass.
+selectors, including the signed default path. The final2/default selector uses
+an explicit initial3/7 assignment followed by a `difficulty != 2` overwrite,
+producing the native compare-and-branch shape. Direct `Request(this, index)`
+assignments avoid a retained request-reference local. Candidate destinations
+403F67/403FF5 correspond to native4180EE/41818D. All830 candidate linkage
+fields normalize, while strict whole-owner replay rejects the 484-byte short
+PDB contribution. Focused actor-argument and actor-instruction-host real-CRT
+tests pass; no exactness is claimed.
 The direct VM event leaf40D6E0 is independently exact (25 bytes,
 no linked fields, optional callback then signed event field store). The offset VM event
 leaf421A10 is also independently exact (33 bytes, selector+7, signed

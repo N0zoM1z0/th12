@@ -1075,8 +1075,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             if (difficulty != 2) argument = 4;
         }
         float value = ReadSecondaryFloatArgument(owner->current, argument);
-        SessionActorEmissionRequest &request = Request(this, index);
-        request.speed = value;
+        Request(this, index).speed = value;
         difficulty = Settings().difficulty;
         if (difficulty == 0)
             argument = difficulty + 5;
@@ -1088,7 +1087,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             if (difficulty != 2) argument = 8;
         }
         value = ReadSecondaryFloatArgument(owner->current, argument);
-        request.minimumSpeed = value;
+        Request(this, index).minimumSpeed = value;
         break;
     }
     case 522:
@@ -1106,8 +1105,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             if (difficulty != 2) argument = 4;
         }
         unsigned short columns = static_cast<unsigned short>(ReadIntArgument(argument));
-        SessionActorEmissionRequest &request = Request(this, index);
-        request.columns = static_cast<short>(columns);
+        Request(this, index).columns = static_cast<short>(columns);
         // Reload difficulty after the first store; keep each native selector
         // comparison distinct, including the negative/default path.
         difficulty = Settings().difficulty;
@@ -1121,7 +1119,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             if (difficulty != 2) argument = 8;
         }
         unsigned short rows = static_cast<unsigned short>(ReadIntArgument(argument));
-        request.rows = static_cast<short>(rows);
+        Request(this, index).rows = static_cast<short>(rows);
         break;
     }
     case 514:

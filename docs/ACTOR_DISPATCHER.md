@@ -844,15 +844,15 @@ values above 2.
 The 2/default tails now use a natural C++ initial assignment of 3/7 followed by
 a separate `difficulty != 2` overwrite to 4/8. VC9 emits the native
 compare-and-branch shape instead of its prior `SETNE`/`ADD` idiom. The candidate
-521/522 destinations are `0x403F67` and `0x403FF3`, corresponding to native
-`0x4180EE` and `0x41818D`.
+521/522 destinations are `0x403F67` and `0x403FF5`, corresponding to native
+`0x4180EE` and `0x41818D`. The 521/522 bodies now assign directly through
+`Request(this, index)` after reading each selected value, avoiding a retained
+request-reference local while preserving the native read/store/reload order.
 
-The selected VC9/LTCG linked-PE build now owns 17,272 bytes of the 17,740-byte
-`ExecuteInstruction` contribution, reducing the gap from 500 to 468 bytes. The
-aligned candidate frame is `0x300` versus native `0x308`; the complete decoder
-normalizes all 829 candidate linkage fields. The main 356-entry opcode map and
-143 ordered destination classes remain intact. Focused actor-argument,
-actor-instruction-host and animation-VM execution real-CRT tests pass. Strict
-whole-owner replay is still not accepted: the candidate is 468 bytes short and
-the current linked receipt must be refreshed for this source state. No exactness
-or whole-function claim is made; no assembly or padding was introduced.
+The selected VC9/LTCG linked-PE build now owns 17,256 bytes of the 17,740-byte
+`ExecuteInstruction` contribution (484 bytes short). The aligned candidate
+frame is `0x300` versus native `0x308`; all 830 candidate linkage fields
+normalize. The main 356-entry opcode map and 143 ordered destination classes
+remain intact. Focused actor-argument and actor-instruction-host real-CRT tests
+pass. Strict whole-owner replay rejects the short PDB contribution; this remains
+diagnostic evidence, not exactness. No assembly or padding was introduced.
