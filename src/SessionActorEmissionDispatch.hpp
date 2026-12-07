@@ -17,13 +17,13 @@ __declspec(noinline) inline int __cdecl EmitSessionActorRecords(
     scratch.referenceAngle = SecondaryActorReferenceAngle(&request->position);
     for (int row = 0; row < request->rows; ++row)
     {
+        scratch.column = 0;
         for (; scratch.column < request->columns; ++scratch.column)
         {
             int result = CreateSessionActorRecord(owner, request, scratch.column, row, scratch.referenceAngle);
             if (result != 0)
                 if (result == 1) goto Sound;
         }
-        scratch.column = 0;
     }
 Sound:
     if (request->flags & 0x80) QueuePositionedSound(request->sound, request->position.x);
