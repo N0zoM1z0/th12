@@ -758,16 +758,16 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float tilt = ReadSecondaryFloatArgument(owner->current, 5);
         float ratio = ReadSecondaryFloatArgument(owner->current, 6);
         if (!(speed > -999999.0)) speed = motion->speed;
-        SecondaryMotionPair speedInitial = {0.0f, motion->speed};
         SecondaryMotionPair speedTarget = {0.0f, speed};
+        SecondaryMotionPair speedInitial = {0.0f, motion->speed};
         if (!(radial > -999999.0)) radial = motion->radialVelocity;
         if (!(radius > -999999.0)) radius = motion->radius;
-        SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
         SecondaryMotionPair radiusTarget = {radius, radial};
+        SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
         if (!(ratio > -999999.0)) ratio = motion->ellipseRatio;
         if (!(tilt > -999999.0)) tilt = motion->tilt;
-        SecondaryMotionPair tiltInitial = {motion->tilt, motion->ellipseRatio};
         SecondaryMotionPair tiltTarget = {tilt, ratio};
+        SecondaryMotionPair tiltInitial = {motion->tilt, motion->ellipseRatio};
         int duration = ReadIntArgument(0);
         int mode = ReadIntArgument(1);
         if (duration < 1)
