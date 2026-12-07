@@ -1128,3 +1128,26 @@ bridge, session actor emission leaf, SessionLaserFactory and actor instruction
 host VC9 i386 real-CRT suites pass, as do public checkout checks. Strict
 complete-owner comparison still rejects the 360-byte-short contribution; no
 exactness is claimed and no full-game cold replay was run.
+
+
+## December 7: select rank arguments before destination lookup
+
+Opcodes 430 and 433 now resolve their rank-dependent argument index first, then
+perform one destination lookup and one argument read. The 430 path retains the
+`600/200/-200/-400` thresholds and uses `FloatDestination(0)` after selection;
+433 retains the same thresholds and uses `IntDestination()`. The selected
+argument is still read only after destination resolution, preserving the
+observable order of the native selected path while avoiding five duplicated
+C++ call sites in each source arm. Opcode 432 was deliberately left unchanged:
+its analogous rewrite increased the complete owner by eight bytes.
+
+The fresh selected primary-TU relink owns **17,324 bytes** of the 17,740-byte
+`ExecuteInstruction` owner (416 short), with the `0x2d8` stack reservation.
+All 356 opcode entries retain the native 143-class destination-equivalence
+partition. Candidate intervals are 65/86/90/41/84 bytes for opcodes
+429/430/431/432/433 versus native 74/127/90/46/100; the shorter 430/433
+intervals reflect common destination/argument handling, not omitted rank
+bands. Focused VC9 i386 real-CRT tests pass for actor arguments, instruction
+hosts, instruction presentation and actor construction. Public checkout checks
+also pass. Strict complete-owner comparison still rejects the 416-byte-short
+contribution; no exactness is claimed and no full-game cold replay was run.
