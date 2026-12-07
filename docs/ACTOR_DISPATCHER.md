@@ -857,64 +857,40 @@ remain intact. Focused actor-argument and actor-instruction-host real-CRT tests
 pass. Strict whole-owner replay rejects the short PDB contribution; this remains
 diagnostic evidence, not exactness. No assembly or padding was introduced.
 
-## December 7: restore native rank-dispatch destination order
+## December 7: rank-dispatch order and request lifetime
 
-The rank-speed arms are now laid out as 514 then 515, and the rank-count arms
-as 517 then 518. Their shared labels remain ordinary C++ control flow: the
+The rank-speed arms are laid out as 514 then 515, and the rank-count arms as
+517 then 518. Their shared labels remain ordinary C++ control flow: the
 middle/low speed paths belong to 514 and are reused by 515; the first/middle/
-high count paths belong to 517 and are reused by 518. The source no longer
-places the higher opcode's entry block ahead of the lower opcode's native
-entry block.
+high count paths belong to 517 and are reused by 518. For 514/515 the request
+index is scaled using the physical `0x214` record stride, rank is loaded, and
+the request view is materialized once before the argument-selection branches.
+This keeps the source in typed C++ and avoids repeated address construction.
 
-A targeted VC9/LTCG primary-TU compile and relink, reusing the unchanged support
-objects from the preceding selected-unit build, increased the complete PDB
-contribution from 17,240 to **17,352 bytes**. The native owner remains 17,740
-bytes, leaving a 388-byte frontier. The 356-byte main map still selects all
-143 compact indices, and all 143 destination entries remain distinct and
-inside the candidate owner. The selected native/candidate destinations now
-retain the same order for 514/515 (418215/4182B4) and 517/518 (4183D9/41843A);
-521/522 also retain their existing ordered pair.
+The earlier `17,352` and `17,288` byte figures came from incremental links that
+reused an older anchor object. They are superseded and are not used as the
+current size or acceptance evidence. The linker's anchor set can change the
+LTCG result, so the selected primary build below regenerated anchors to a fixed
+point before measuring the PDB contribution.
 
-This is an incremental code-generation observation, not a fresh complete cold
-receipt or accepted exactness. The integer-reader private register allocation,
-request-base addressing, local frame and remaining code bytes still differ.
-Focused VC9 i386 real-CRT source examples pass for actor instruction hosts and
-presentation. No full cold replay was run.
+## December 7: fresh-anchor primary-TU verification
 
-## December 7 follow-up: share rank request address setup
+The current `ExecuteInstruction` primary translation unit was rebuilt with the
+pinned VC9 profile. All 71 unchanged support objects were reused only after
+checking their source and tool hashes against the preceding receipt. Link
+anchors were regenerated iteratively: three link passes and 124 unresolved
+symbols anchored. No full cold replay was run.
 
-For opcodes 514/515, the request pointer is now materialized once after the
-rank value is loaded and before the threshold branches. The middle and low
-speed arms reuse that pointer instead of reconstructing it in each arm. This
-restores the native ordering visible at the entry blocks: read request index,
-scale by the 0x214 record stride, load/compare rank, form the request address,
-then branch into the argument-selection paths.
+The resulting complete primary PDB contribution is **17,256 bytes**, compared
+with the native 17,740-byte owner (484 bytes remain). The candidate stack frame
+is `0x300` versus native `0x308`. The 356-entry opcode map retains 143 distinct
+destination groups, with the same opcode grouping as the native map. The
+candidate decoder covers all 827 linked fields (483 REL32 and 344 DIR32); the
+native manifest has 804 fields within the candidate's current prefix. These
+field counts are not an exactness claim, and the complete-owner comparator
+still rejects the 484-byte size frontier.
 
-A second targeted primary-TU VC9/LTCG relink (again reusing unchanged support
-objects) reports a 17,288-byte PDB contribution, 452 bytes below the native
-17,740-byte owner. This is 64 bytes smaller than the previous experiment, so
-it is recorded as an instruction-order/lifetime improvement rather than a
-size increase. The remaining difference includes the integer-reader private
-register allocation and the typed-record base displacement (candidate uses
-record-base + 0x18; native uses state-base + 0x4a4). Focused actor-instruction
-host and presentation examples both pass under VC9 i386 with the real CRT.
-
-## December 7 follow-up: typed animation pairs and vector-slot addressing
-
-The instruction-owned position writer now computes one 12-byte vector-slot
-offset and addresses the two eight-element vector banks from the state layout
-at `unknown152c`. This preserves the existing eight-slot semantics while
-avoiding the temporary aggregate `RecordVectors` view in the dispatcher.
-The pair-control bridge now accepts `AnimationFloatPair` rather than the
-similarly sized `SecondaryMotionPair`; opcode 507 constructs the animation
-pair type explicitly for its speed, radius and tilt endpoints. The change
-keeps the animation-tween data contract visible in the C++ types instead of
-relying on coincidentally matching pair layouts.
-
-The selected primary-TU rebuild with the unchanged support graph reports a
-17,376-byte dispatcher PDB contribution (364 bytes below the native 17,740).
-The normal linked-function comparator currently refuses the artifact because
-the linked receipt is stale after the primary-source change; this is a
-provisional build observation, not an exactness or acceptance claim. The
-focused pair-tween and session-actor-emission leaf examples both pass with
-VC9 i386 and the real CRT. No full cold replay was run.
+Focused VC9 i386 real-CRT examples pass for actor pair tween, session actor
+emission leaves, actor instruction hosts, and actor instruction presentation.
+The current dispatcher remains nonexact; no assembly, padding, or manufactured
+code bytes were introduced.
