@@ -174,13 +174,23 @@ __forceinline void PairTweenWithExternalControls(SecondaryConstructionPairTween 
     memcpy(tween->target, &target, sizeof(tween->target));
     ResetActorPairTweenTime(tween);
 }
-// Mutually exclusive creation, distortion-name and laser setup arms reuse this
-// 208h slot; placement new begins each non-byte object's lifetime at its use.
+// The distortion decoder overlays the creation-value scratch at +20h with its
+// native 100-byte name region. Laser settings and the 208h record reuse the
+// same function-scope storage because their opcode arms are mutually exclusive.
+struct ActorInstructionDistortionNameScratch
+{
+    unsigned char unknown000[offsetof(SecondaryActorCreationParameters, values)];
+    char name[100];
+};
+typedef char ActorInstructionDistortionNameScratchLayout[(
+    offsetof(ActorInstructionDistortionNameScratch, name) == 0x20 &&
+    sizeof(ActorInstructionDistortionNameScratch) == 0x84) ? 1 : -1];
 union ActorInstructionSettingsScratch
 {
     LaserLineInitialDataView line;
     LaserCurveInitialDataView curve;
     SecondaryActorCreationParameters creation;
+    ActorInstructionDistortionNameScratch distortionName;
     unsigned char storage[0x208];
 };
 typedef char ActorInstructionSettingsScratchSize[(
@@ -1412,8 +1422,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 420: if (g_SecondaryMaster->slot01c) return -1; break;
     case 422: case 428: case 437: case 438: case 439:
     {
-        char *name = reinterpret_cast<char *>(settingsScratch.storage +
-            offsetof(SecondaryActorCreationParameters, values));
+        char *name = settingsScratch.distortionName.name;
         int length = At<int>(instruction, 28);
         const unsigned char *encoded = reinterpret_cast<const unsigned char *>(instruction) + 32;
         unsigned char key = 0x77, step = 7;

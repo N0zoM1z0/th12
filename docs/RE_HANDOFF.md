@@ -8,8 +8,9 @@ main opcode map and 143-way destination-equivalence partition are recovered.
 December 7 active result: commit `52c9e78` restores the 602/603/611 laser
 record view (`records` at `0x48c`, stride `0x214`) with compile-time layout
 assertions. The large dispatcher now shares one `0x208` C++ scratch union across
-five actor-creation cases, the distortion-name buffer and laser setup; placement
-new begins the `0x50` creation-parameter and laser-record lifetimes. The selected
+five actor-creation cases, a typed 100-byte distortion-name overlay at the
+creation-values offset `0x20`, and laser setup; placement new begins the `0x50`
+creation-parameter and laser-record lifetimes. The selected
 incremental relink (primary TU only; 71 unchanged support objects hash-checked)
 produces a 17,620-byte primary PDB contribution, 120 bytes short of native. Its
 stack reservation is `0x2e0` versus native `0x308`; no padding is added. The

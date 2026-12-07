@@ -1042,9 +1042,11 @@ by the mutually exclusive actor-creation, distortion-name and laser-setup arms.
 The five creation opcodes (256/280, 257, 270, 260 and 261) begin the lifetime
 of the existing `0x50` `SecondaryActorCreationParameters` member with placement
 new and retain their original zero-initialization and field writes. The
-100-byte distortion name uses the union's byte storage, which is also the raw
-storage for the 603 record constructor. The line/curve arms still begin their
-own settings-view lifetimes. No padding or assembly was introduced.
+100-byte distortion name is now a typed `ActorInstructionDistortionNameScratch`
+overlay beginning at the creation-values offset `0x20`; its `0x84` layout is
+asserted independently. The same union's byte member remains the raw storage for
+the 603 record constructor. The line/curve arms still begin their own
+settings-view lifetimes. No padding or assembly was introduced.
 
 After a warm relink that recompiled only `SecondaryActorInstructions.cpp` and
 reused the unchanged, hash-checked 71-object support graph, the primary PDB
