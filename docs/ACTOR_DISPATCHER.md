@@ -1033,3 +1033,28 @@ Only the selected dispatcher owner and its declared support graph were built;
 no full-game cold replay was run. The next iteration should reuse the verified
 support objects and investigate the function-scope `ActorInstructionSettingsScratch`
 lifetime before changing unrelated switch arms.
+
+
+## December 7: share the creation and laser scratch lifetime
+
+The large function's scratch storage is now a single `0x208` C++ union shared
+by the mutually exclusive actor-creation, distortion-name and laser-setup arms.
+The five creation opcodes (256/280, 257, 270, 260 and 261) begin the lifetime
+of the existing `0x50` `SecondaryActorCreationParameters` member with placement
+new and retain their original zero-initialization and field writes. The
+100-byte distortion name uses the union's byte storage, which is also the raw
+storage for the 603 record constructor. The line/curve arms still begin their
+own settings-view lifetimes. No padding or assembly was introduced.
+
+After a warm relink that recompiled only `SecondaryActorInstructions.cpp` and
+reused the unchanged, hash-checked 71-object support graph, the primary PDB
+contribution is **17,620 bytes** (native 17,740; 120 bytes short). The stack
+reservation is now `0x2e0`, down from `0x4d8` and 0x28 below the native `0x308`;
+we do not add artificial padding to force that size. The opcode map remains
+byte-identical over all 356 entries and preserves all 143 destination classes.
+The 602/603/611 intervals remain 413/473/387 versus native 416/471/390.
+Actor construction, SessionLaserFactory, session emission leaves, actor
+arguments and actor instruction hosts all pass their focused VC9 i386 real-CRT
+suites. Strict complete-owner comparison still rejects the 120-byte-short PDB
+contribution, so this is not exactness. The next high-value dispatcher targets
+are the 312/313 and 325/326 branch groups and the remaining short leaf blocks.

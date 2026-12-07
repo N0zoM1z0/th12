@@ -174,16 +174,17 @@ __forceinline void PairTweenWithExternalControls(SecondaryConstructionPairTween 
     memcpy(tween->target, &target, sizeof(tween->target));
     ResetActorPairTweenTime(tween);
 }
-// The three mutually exclusive laser setup arms reuse the same native record slot.
-// The byte member supplies storage for the 208h record with a C++03 constructor;
-// each arm begins the lifetime of only its actual settings object.
+// Mutually exclusive creation, distortion-name and laser setup arms reuse this
+// 208h slot; placement new begins each non-byte object's lifetime at its use.
 union ActorInstructionSettingsScratch
 {
     LaserLineInitialDataView line;
     LaserCurveInitialDataView curve;
+    SecondaryActorCreationParameters creation;
     unsigned char storage[0x208];
 };
 typedef char ActorInstructionSettingsScratchSize[(
+    sizeof(SecondaryActorCreationParameters) == 0x50 &&
     sizeof(ActorInstructionSettingsScratch) == 0x208) ? 1 : -1];
 __forceinline float ReflectAngle(float angle)
 {
@@ -249,7 +250,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 280:
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
-        SecondaryActorCreationParameters parameters;
+        SecondaryActorCreationParameters &parameters =
+            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         float x = world.position.x;
         if (flags & 0x2000000)
@@ -287,7 +289,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 257:
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
-        SecondaryActorCreationParameters parameters;
+        SecondaryActorCreationParameters &parameters =
+            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
         parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
@@ -305,7 +308,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 270:
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
-        SecondaryActorCreationParameters parameters;
+        SecondaryActorCreationParameters &parameters =
+            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         parameters.position.x = static_cast<float>(ResolveFloatArgument(1,
             At<float>(instruction, word * 4 + 16)) + At<float>(&g_MainRuntime, 0x204));
@@ -326,7 +330,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 260:
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
-        SecondaryActorCreationParameters parameters;
+        SecondaryActorCreationParameters &parameters =
+            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         float x = world.position.x;
         float first = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
@@ -349,7 +354,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 261:
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
-        SecondaryActorCreationParameters parameters;
+        SecondaryActorCreationParameters &parameters =
+            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
         parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
@@ -1406,7 +1412,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 420: if (g_SecondaryMaster->slot01c) return -1; break;
     case 422: case 428: case 437: case 438: case 439:
     {
-        char name[100];
+        char *name = reinterpret_cast<char *>(settingsScratch.storage +
+            offsetof(SecondaryActorCreationParameters, values));
         int length = At<int>(instruction, 28);
         const unsigned char *encoded = reinterpret_cast<const unsigned char *>(instruction) + 32;
         unsigned char key = 0x77, step = 7;
