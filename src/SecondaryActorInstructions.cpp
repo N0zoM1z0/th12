@@ -250,7 +250,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     int selectedIndex;
     unsigned int selectedOffset;
     int selectedRank;
-    float selectedSpeed;
     switch (opcode)
     {
     case 265:
@@ -1217,34 +1216,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         Request(this, index).rows = static_cast<short>(rows);
         break;
     }
-    case 515:
-        selectedIndex = ReadIntArgument(0);
-        selectedOffset = static_cast<unsigned int>(selectedIndex) *
-            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
-        selectedRank = Settings().rank;
-        selectedSpeedRecord = reinterpret_cast<SecondaryActorInstructionEmissionSpeedRecordView *>(
-            reinterpret_cast<unsigned char *>(this) + selectedOffset);
-        if (selectedRank >= 600)
-        {
-            selectedSpeed = ReadFloatArgument(9);
-            secondArgument = 10;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= 200)
-        {
-            selectedSpeed = ReadFloatArgument(7);
-            secondArgument = 8;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= -200)
-        {
-            selectedSpeed = ReadFloatArgument(5);
-            secondArgument = 6;
-            goto writeEmissionSpeeds;
-        }
-        if (selectedRank >= -600)
-            goto readMiddleEmissionSpeed;
-        goto readLowEmissionSpeed;
     case 514:
         selectedIndex = ReadIntArgument(0);
         selectedOffset = static_cast<unsigned int>(selectedIndex) *
@@ -1255,22 +1226,54 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (selectedRank >= 512)
         {
             selectedSpeedRecord->speed = ReadFloatArgument(5);
-            selectedSpeedRecord->minimumSpeed = ReadFloatArgument(6);
-            break;
+            secondArgument = 6;
+            goto writeEmissionMinimumSpeed;
         }
         if (selectedRank < -512)
-            goto readLowEmissionSpeed;
-    readMiddleEmissionSpeed:
-        selectedSpeed = ReadFloatArgument(3);
+        {
+            selectedSpeedRecord->speed = ReadFloatArgument(1);
+            secondArgument = 2;
+            goto writeEmissionMinimumSpeed;
+        }
+        selectedSpeedRecord->speed = ReadFloatArgument(3);
         secondArgument = 4;
-    writeEmissionSpeeds:
-        selectedSpeedRecord->speed = selectedSpeed;
+    writeEmissionMinimumSpeed:
         selectedSpeedRecord->minimumSpeed = ReadFloatArgument(secondArgument);
         break;
-    readLowEmissionSpeed:
+    case 515:
+        selectedIndex = ReadIntArgument(0);
+        selectedOffset = static_cast<unsigned int>(selectedIndex) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
+        selectedRank = Settings().rank;
+        selectedSpeedRecord = reinterpret_cast<SecondaryActorInstructionEmissionSpeedRecordView *>(
+            reinterpret_cast<unsigned char *>(this) + selectedOffset);
+        if (selectedRank >= 600)
+        {
+            selectedSpeedRecord->speed = ReadFloatArgument(9);
+            secondArgument = 10;
+            goto writeEmissionMinimumSpeed;
+        }
+        if (selectedRank >= 200)
+        {
+            selectedSpeedRecord->speed = ReadFloatArgument(7);
+            secondArgument = 8;
+            goto writeEmissionMinimumSpeed;
+        }
+        if (selectedRank >= -200)
+        {
+            selectedSpeedRecord->speed = ReadFloatArgument(5);
+            secondArgument = 6;
+            goto writeEmissionMinimumSpeed;
+        }
+        if (selectedRank >= -600)
+        {
+            selectedSpeedRecord->speed = ReadFloatArgument(3);
+            secondArgument = 4;
+            goto writeEmissionMinimumSpeed;
+        }
         selectedSpeedRecord->speed = ReadFloatArgument(1);
-        selectedSpeedRecord->minimumSpeed = ReadFloatArgument(2);
-        break;
+        secondArgument = 2;
+        goto writeEmissionMinimumSpeed;
     case 516:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
