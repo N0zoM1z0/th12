@@ -1178,22 +1178,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         request.minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) * fraction + minimumLow);
         break;
     }
-    case 517:
-        selectedRequest = &Request(this, ReadIntArgument(0));
-        selectedRank = Settings().rank;
-        if (selectedRank >= 512)
-        {
-        readHighEmissionCount:
-            selectedCount = ReadIntArgument(5);
-            secondArgument = 6;
-            goto writeEmissionCounts;
-        }
-        if (selectedRank < -512)
-            goto readFirstEmissionCount;
-    readMiddleEmissionCount:
-        selectedCount = ReadIntArgument(3);
-        secondArgument = 4;
-        goto writeEmissionCounts;
     case 518:
         selectedRequest = &Request(this, ReadIntArgument(0));
         selectedRank = Settings().rank;
@@ -1214,6 +1198,22 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (selectedRank >= -600)
             goto readMiddleEmissionCount;
         goto readFirstEmissionCount;
+    case 517:
+        selectedRequest = &Request(this, ReadIntArgument(0));
+        selectedRank = Settings().rank;
+        if (selectedRank >= 512)
+        {
+        readHighEmissionCount:
+            selectedCount = ReadIntArgument(5);
+            secondArgument = 6;
+            goto writeEmissionCounts;
+        }
+        if (selectedRank < -512)
+            goto readFirstEmissionCount;
+    readMiddleEmissionCount:
+        selectedCount = ReadIntArgument(3);
+        secondArgument = 4;
+        goto writeEmissionCounts;
     case 519:
     {
         SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
