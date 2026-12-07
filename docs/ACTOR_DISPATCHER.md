@@ -1107,28 +1107,6 @@ the 296-byte-short contribution; no exactness is claimed and no full cold
 replay was run.
 
 
-## December 7: share rank-selected emission speed writes
-
-Opcodes 514/515 now write each selected speed directly to the native record
-view instead of carrying a separate scalar `selectedSpeed` temporary. Their
-rank branches select the same argument pairs as before, then share the
-minimum-speed read/store tail. The 514 path preserves the `>= 512`, `< -512`
-and middle selections; 515 preserves its `600/200/-200/-600` thresholds. The
-record base remains `this + index * 0x214`, with speed/minimum-speed at
-`0x4a4/0x4a8`; no bounds checks or synthetic code were introduced.
-
-A fresh selected primary-TU relink against the existing support graph owns
-**17,380 bytes** of the 17,740-byte dispatcher (360 short), with the `0x2d8`
-stack reservation. All 356 opcode entries retain the exact native 143-class
-destination-equivalence partition. Opcode 506 remains **62 bytes** versus 61
-native; 514/515 are **81/137 bytes** versus 159/118 native. The shared tail
-moves some code across the two branch intervals, so these interval sizes are
-code-generation diagnostics, not independent exactness claims. Actor argument
-bridge, session actor emission leaf, SessionLaserFactory and actor instruction
-host VC9 i386 real-CRT suites pass, as do public checkout checks. Strict
-complete-owner comparison still rejects the 360-byte-short contribution; no
-exactness is claimed and no full-game cold replay was run.
-
 ## December 7: preserve the shared 514/515 speed-write tail
 
 The two rank-speed arms now appear as 515 then 514 in the source switch. The
