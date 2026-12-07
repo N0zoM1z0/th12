@@ -16,7 +16,7 @@ incremental relink (primary TU only; existing support graph reused) produces a
 reservation is `0x2e0` versus native `0x308`; no padding is added. The 356-byte
 opcode map is byte-identical with all 143 destination classes, and the
 602/603/611 branch intervals are 413/473/387 versus 416/471/390 native. The
-312/313 steering arm now has two separate opcode comparisons and independently
+312/313 steering arm has two separate opcode comparisons and independently
 selects the motion and pair-tween records in native order; its selected interval
 is 620 bytes versus 653 native. The remaining difference is the private local
 pointer/register placement, not collapsed dispatch semantics. Actor construction,

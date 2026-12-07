@@ -670,8 +670,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 325: case 326:
     {
-        SecondaryConstructionMotion &motion = opcode == 325 ? local : offset;
-        SecondaryConstructionVectorTween &tween = opcode == 325 ? localTween : offsetTween;
+        SecondaryConstructionMotion *motion;
+        if (opcode == 325)
+            motion = &local;
+        else
+            motion = &offset;
+        SecondaryConstructionVectorTween *tween = &offsetTween;
+        if (instruction->opcode == 325)
+            tween = &localTween;
         float x = ReadSecondaryFloatArgument(owner->current, 3);
         float y = ReadSecondaryFloatArgument(owner->current, 4);
         CameraVector control1;
@@ -680,14 +686,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         CameraVector control2;
         control2.x = ReadSecondaryFloatArgument(owner->current, 5);
         control2.y = ReadSecondaryFloatArgument(owner->current, 6); control2.z = 0.0f;
-        tween.duration = ReadSecondaryIntArgument(owner->current, 0);
-        tween.control1 = control1; tween.control2 = control2; tween.mode = 8;
-        tween.initial = motion.position;
-        CameraVector target = {!(x > -999999.0) ? motion.position.x : x,
-            !(y > -999999.0) ? motion.position.y : y, 0.0f};
-        tween.target = target;
-        ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&tween));
-        motion.flags &= ~3u; break;
+        tween->duration = ReadSecondaryIntArgument(owner->current, 0);
+        tween->control1 = control1; tween->control2 = control2; tween->mode = 8;
+        tween->initial = motion->position;
+        CameraVector target = {!(x > -999999.0) ? motion->position.x : x,
+            !(y > -999999.0) ? motion->position.y : y, 0.0f};
+        tween->target = target;
+        ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(tween));
+        motion->flags &= ~3u; break;
     }
     case 304: case 306: case 328: case 330:
     {
