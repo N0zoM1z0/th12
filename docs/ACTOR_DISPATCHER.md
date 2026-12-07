@@ -986,3 +986,22 @@ instruction host and presentation VC9 i386 real-CRT source suites pass. The
 strict full-owner comparator still rejects the 184-byte difference; this is
 not an exact-match claim.
 
+## December 7: recover direct count stores and the native speed-record base
+
+Opcode 506 now writes its two count fields directly through the record-base
+view instead of routing through the 517/518 shared tail. Its selected linked
+interval is **62 bytes**, matching the 61-byte native branch within one byte.
+The 514/515 rank-speed paths now address the request record from the state base
+and use the native absolute speed offsets `0x4a4`/`0x4a8`; the shared x87
+minimum-speed tail is retained to avoid an unnecessary scalar spill.
+
+The freshly linked selected dispatcher contribution is **17,572 bytes**, 168
+bytes short of the 17,740-byte native owner. The 143 opcode destination
+classes and full opcode partition remain unchanged. Current 514/515 intervals
+are 126/158 bytes against native 159/118, so their remaining difference is
+mostly control-flow placement rather than record layout. Actor-instruction
+host/presentation and actor-pair-tween VC9 i386 real-CRT source suites pass.
+The selected primary translation unit was rebuilt against the 71
+receipt-verified support objects with regenerated 124-symbol import anchors;
+no full cold replay was run.
+
