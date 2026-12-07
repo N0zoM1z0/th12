@@ -611,15 +611,20 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     case 300: case 302:
     {
-        SecondaryConstructionMotion &motion = opcode == 300 ? local : offset;
+        SecondaryConstructionMotion *motion = &local;
+        if (opcode != 300)
+            motion = &offset;
         float x = ReadSecondaryFloatArgument(owner->current, 0);
         float y = ReadSecondaryFloatArgument(owner->current, 1);
-        if (x > -999999.0) motion.position.x = x;
-        if (y > -999999.0) motion.position.y = y;
-        motion.flags &= ~3u;
-        world.position.x = offset.position.x + local.position.x;
-        world.position.y = offset.position.y + local.position.y;
-        world.position.z = offset.position.z + local.position.z;
+        if (x > -999999.0) motion->position.x = x;
+        if (y > -999999.0) motion->position.y = y;
+        motion->flags &= ~3u;
+        CameraVector combinedPosition = {
+            offset.position.x + local.position.x,
+            offset.position.y + local.position.y,
+            offset.position.z + local.position.z
+        };
+        world.position = combinedPosition;
         UpdateSecondaryActorPosition(this);
         break;
     }
@@ -636,30 +641,31 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 301: case 303:
     {
-        SecondaryConstructionMotion *motion = &local;
-        if (opcode != 301)
-            motion = &offset;
+        SecondaryConstructionMotion *motion = &offset;
+        if (opcode == 301)
+            motion = &local;
         SecondaryConstructionVectorTween *tween = &localTween;
         if (opcode != 301)
             tween = &offsetTween;
         float x = ReadSecondaryFloatArgument(owner->current, 2);
         float y = ReadSecondaryFloatArgument(owner->current, 3);
         int duration = ReadSecondaryIntArgument(owner->current, 0);
-        if (duration < 1) tween->duration = 0;
-        else
+        if (duration <= 0)
         {
-            tween->duration = ReadSecondaryIntArgument(owner->current, 0);
-            memcpy(&tween->control1, &g_AnimationExternalVector, sizeof(tween->control1));
-            memcpy(&tween->control2, &g_AnimationExternalVector, sizeof(tween->control2));
-            tween->mode = ReadSecondaryIntArgument(owner->current, 1);
-            memcpy(&tween->initial, &motion->position, sizeof(tween->initial));
-            if (!(y > -999999.0)) y = motion->position.y;
-            if (!(x > -999999.0)) x = motion->position.x;
-            CameraVector target = {x, y, 0.0f};
-            memcpy(&tween->target, &target, sizeof(target));
-            ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(tween));
-            motion->flags &= ~3u;
+            tween->duration = 0;
+            break;
         }
+        tween->duration = ReadSecondaryIntArgument(owner->current, 0);
+        memcpy(&tween->control1, &g_AnimationExternalVector, sizeof(tween->control1));
+        memcpy(&tween->control2, &g_AnimationExternalVector, sizeof(tween->control2));
+        tween->mode = ReadSecondaryIntArgument(owner->current, 1);
+        memcpy(&tween->initial, &motion->position, sizeof(tween->initial));
+        if (!(y > -999999.0)) y = motion->position.y;
+        if (!(x > -999999.0)) x = motion->position.x;
+        CameraVector target = {x, y, 0.0f};
+        memcpy(&tween->target, &target, sizeof(target));
+        ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(tween));
+        motion->flags &= ~3u;
         break;
     }
     case 325: case 326:
@@ -712,37 +718,38 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float angle = ReadSecondaryFloatArgument(owner->current, 2);
         float speed = ReadSecondaryFloatArgument(owner->current, 3);
         int duration = ReadSecondaryIntArgument(owner->current, 0);
-        if (duration < 1) tween.duration = 0;
+        if (duration <= 0)
+        {
+            tween.duration = 0;
+            break;
+        }
+        int mode = ReadSecondaryIntArgument(owner->current, 1);
+        tween.mode = mode;
+        if (mode == 7)
+        {
+            if (!(angle > -999999.0)) angle = 0.0f;
+            if (!(speed > -999999.0)) speed = 0.0f;
+        }
         else
         {
-            int mode = ReadSecondaryIntArgument(owner->current, 1);
-            tween.mode = mode;
-            if (mode == 7)
-            {
-                if (!(angle > -999999.0)) angle = 0.0f;
-                if (!(speed > -999999.0)) speed = 0.0f;
-            }
-            else
-            {
-                if (!(angle > -999999.0)) angle = motion.angle;
-                else if ((flags & 0x40000) && (instruction->opcode == 305 || instruction->opcode == 307))
-                    angle = ReflectAngle(angle);
-                if (!(speed > -999999.0)) speed = motion.speed;
-            }
-            float initialAngle = motion.angle;
-            float initialSpeed = motion.speed;
-            if (fabs(static_cast<float>(initialAngle - angle)) >= 3.1415927410125732)
-            {
-                if (angle <= initialAngle) angle = static_cast<float>(angle + 6.2831854820251465);
-                else initialAngle = static_cast<float>(initialAngle + 6.2831854820251465);
-            }
-            tween.duration = ReadSecondaryIntArgument(owner->current, 0);
-            tween.control1[0] = g_ActorInstructionExternalPair.x; tween.control1[1] = g_ActorInstructionExternalPair.y;
-            tween.control2[0] = g_ActorInstructionExternalPair.x; tween.control2[1] = g_ActorInstructionExternalPair.y;
-            tween.initial[0] = initialAngle; tween.initial[1] = initialSpeed;
-            tween.target[0] = angle; tween.target[1] = speed;
-            ResetActorPairTweenTime(&tween); motion.flags &= ~3u;
+            if (!(angle > -999999.0)) angle = motion.angle;
+            else if ((flags & 0x40000) && (instruction->opcode == 305 || instruction->opcode == 307))
+                angle = ReflectAngle(angle);
+            if (!(speed > -999999.0)) speed = motion.speed;
         }
+        float initialAngle = motion.angle;
+        float initialSpeed = motion.speed;
+        if (fabs(static_cast<float>(initialAngle - angle)) >= 3.1415927410125732)
+        {
+            if (angle <= initialAngle) angle = static_cast<float>(angle + 6.2831854820251465);
+            else initialAngle = static_cast<float>(initialAngle + 6.2831854820251465);
+        }
+        tween.duration = ReadSecondaryIntArgument(owner->current, 0);
+        tween.control1[0] = g_ActorInstructionExternalPair.x; tween.control1[1] = g_ActorInstructionExternalPair.y;
+        tween.control2[0] = g_ActorInstructionExternalPair.x; tween.control2[1] = g_ActorInstructionExternalPair.y;
+        tween.initial[0] = initialAngle; tween.initial[1] = initialSpeed;
+        tween.target[0] = angle; tween.target[1] = speed;
+        ResetActorPairTweenTime(&tween); motion.flags &= ~3u;
         break;
     }
     case 308: case 310:
@@ -764,20 +771,16 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 309: case 311:
     {
         SecondaryConstructionMotion *motion;
-        SecondaryConstructionPairTween *speedTween;
-        SecondaryConstructionPairTween *radiusTween;
         if (opcode == 309)
-        {
             motion = &local;
-            speedTween = &pairTweens[0];
-            radiusTween = &pairTweens[2];
-        }
         else
-        {
             motion = &offset;
-            speedTween = &pairTweens[1];
+        SecondaryConstructionPairTween *radiusTween = &pairTweens[2];
+        if (instruction->opcode != 309)
             radiusTween = &pairTweens[3];
-        }
+        SecondaryConstructionPairTween *speedTween = &pairTweens[0];
+        if (opcode != 309)
+            speedTween = &pairTweens[1];
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
@@ -793,8 +796,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (duration < 1) speedTween->duration = radiusTween->duration = 0;
         else
         {
-            PairTween(speedTween, duration, mode, speedInitial, speedTarget);
             PairTween(radiusTween, duration, mode, radiusInitial, radiusTarget);
+            PairTween(speedTween, duration, mode, speedInitial, speedTarget);
             motion->flags |= 1;
             RecomposeSecondaryMotion(Motion(motion)); UpdateSecondaryActorPosition(this);
         }
