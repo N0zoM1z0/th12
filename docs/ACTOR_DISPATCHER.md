@@ -859,14 +859,14 @@ diagnostic evidence, not exactness. No assembly or padding was introduced.
 
 ## December 7: rank-dispatch order and request lifetime
 
-The rank-speed arms are source-ordered 515 then 514, while the rank-count
+The rank-speed arms are source-ordered 514 then 515, while the rank-count
 arms remain 517 then 518. Their shared labels remain ordinary C++ control
 flow: the middle/low speed paths belong to 514 and are reused by 515; the
 first/middle/high count paths belong to 517 and are reused by 518. For 514/515
 the request index is scaled using the physical `0x214` record stride, rank is
 loaded, and the request view is materialized once before the argument-selection
-branches. Placing 515 first keeps its speed selections branching into the shared
-514 write tail without changing the unchecked record semantics.
+branches. The 515 paths branch back into the shared 514 minimum-speed write
+tail without changing the unchecked record semantics.
 
 The earlier `17,352` and `17,288` byte figures came from incremental links that
 reused an older anchor object. They are superseded and are not used as the
@@ -1151,3 +1151,23 @@ bands. Focused VC9 i386 real-CRT tests pass for actor arguments, instruction
 hosts, instruction presentation and actor construction. Public checkout checks
 also pass. Strict complete-owner comparison still rejects the 416-byte-short
 contribution; no exactness is claimed and no full-game cold replay was run.
+
+
+## December 7: select opcode 429's rank argument before destination lookup
+
+Opcode 429 now selects argument 2 or 0 from the `rank >= 512` test before
+resolving `FloatDestination(0)`. It then performs the same single destination
+lookup followed by the selected float read/store. This keeps the rank test,
+destination-before-read order and unchecked destination semantics while
+sharing the two source arms' common C++ operations.
+
+The selected primary-TU relink owns **17,308 bytes** of the 17,740-byte
+`ExecuteInstruction` owner (432 short), with the `0x2d8` stack reservation.
+All 356 opcode entries retain the native 143-class destination-equivalence
+partition. Candidate intervals are 48/86/90/41/84 bytes for opcodes
+429/430/431/432/433 versus native 74/127/90/46/100. The shorter intervals
+come from shared destination lookup and argument selection, not missing rank
+bands. Actor argument bridge, instruction hosts, instruction presentation and
+actor construction VC9 i386 real-CRT suites pass, as do public checkout checks.
+Strict complete-owner comparison still rejects the 432-byte-short contribution;
+no exactness is claimed and no full-game cold replay was run.

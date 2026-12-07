@@ -14,7 +14,7 @@ five actor-creation cases, a typed 100-byte distortion-name overlay at the
 creation-values offset `0x20`, and laser setup; placement new begins the `0x50`
 creation-parameter and laser-record lifetimes. The selected
 incremental relink (primary TU only; existing support graph reused) produces a
-17,324-byte primary PDB contribution, 416 bytes short of native. Its stack
+17,308-byte primary PDB contribution, 432 bytes short of native. Its stack
 reservation is `0x2d8` versus native `0x308`; no padding is added. The 356-byte
 opcode map retains the native 143-class destination-equivalence partition, and
 602/603/611 branch intervals are 413/473/387 versus 416/471/390 native. The
@@ -24,17 +24,18 @@ is 620 bytes versus 653 native. The 325/326 interval is 381 bytes versus 397
 native, with separate natural motion/tween pointer selections. Opcode 273 now
 shares its common publication path: its interval is 426 bytes versus 515 native,
 with one ordered pair of argument reads and one `PublishAtActor` call driven by
-the relative-position flag. The 514/515 rank-speed paths now write selected speed values directly to the
-record and share the minimum-speed tail. Opcode 430/433 now select the rank
-argument index before resolving their float/integer destination, preserving the
-native threshold bands and the destination-before-read order. Candidate branch
-intervals for 429/430/431/432/433 are 65/86/90/41/84 bytes versus
-74/127/90/46/100 native. The latest selected owner is 17,324 bytes (416 short)
-with all 356 opcode entries retaining the exact 143-class destination
-partition. Focused VC9 i386 real-CRT tests pass for actor arguments, instruction
-hosts, instruction presentation and actor construction; public checkout checks
-pass. Strict complete-owner comparison still rejects the 416-byte-short
-contribution; this is not exactness. Next continue reducing the 273 and
+the relative-position flag. The 514/515 rank-speed paths now write selected
+speed values directly to the record and share the minimum-speed tail. Opcode
+429/430/433 now select the rank argument index before resolving their
+float/integer destination, preserving the native threshold bands and the
+destination-before-read order. Candidate branch intervals for
+429/430/431/432/433 are 48/86/90/41/84 bytes versus 74/127/90/46/100 native.
+The latest selected owner is 17,308 bytes (432 short) with all 356 opcode
+entries retaining the exact 143-class destination partition. Focused VC9 i386
+real-CRT tests pass for actor arguments, instruction hosts, instruction
+presentation and actor construction; public checkout checks pass. Strict
+complete-owner comparison still rejects the 432-byte-short contribution; this
+is not exactness. Next continue reducing the 273 and
 312/313/325/326 codegen deltas and attack the remaining nonexact script-value
 leaves. Separately,
 `SecondaryActorReferenceAngle` at `0x004377A0` was freshly rebuilt and replayed

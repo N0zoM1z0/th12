@@ -1629,16 +1629,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 429:
     {
         int rank = Settings().rank;
-        if (rank >= 512)
-        {
-            float *destination = FloatDestination(0);
-            *destination = ReadFloatArgument(2);
-        }
-        else
-        {
-            float *destination = FloatDestination(0);
-            *destination = ReadFloatArgument(0);
-        }
+        int argument = rank >= 512 ? 2 : 0;
+        float *destination = FloatDestination(0);
+        *destination = ReadFloatArgument(argument);
         break;
     }
     case 430:
