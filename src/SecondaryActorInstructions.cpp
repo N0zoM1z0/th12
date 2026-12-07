@@ -41,6 +41,14 @@
 
 namespace
 {
+struct SessionActorEmissionControlAddressView
+{
+    unsigned char unknown000[0x4b0];
+    SessionActorEmissionControl control;
+};
+typedef char SessionActorEmissionControlAddressOffset[
+    (offsetof(SessionActorEmissionControlAddressView, control) == 0x4b0) ? 1 : -1];
+
 template<class T> __forceinline T &At(void *object, int offset)
 { return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset); }
 __forceinline SecondaryInstructionSettings &Settings()
@@ -1262,10 +1270,25 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 509:
     {
         int index = ReadIntArgument(0), command = ReadIntArgument(1);
-        SessionActorEmissionControl &control = Request(this, index).controls[command];
-        control.concurrent = ReadIntArgument(2); control.type = ReadIntArgument(3);
-        control.values[2].integer = ReadIntArgument(4); control.values[3].integer = ReadIntArgument(5);
-        control.values[0].real = ReadFloatArgument(6); control.values[1].real = ReadFloatArgument(7); break;
+        unsigned int recordOffset = static_cast<unsigned int>(index) *
+            static_cast<unsigned int>(sizeof(SecondaryConstructionRecord));
+        unsigned int controlOffset = static_cast<unsigned int>(command) *
+            static_cast<unsigned int>(sizeof(SessionActorEmissionControl));
+        SessionActorEmissionControlAddressView *controlAddress =
+            reinterpret_cast<SessionActorEmissionControlAddressView *>(
+                reinterpret_cast<unsigned char *>(this) + controlOffset + recordOffset);
+        controlAddress->control.concurrent = ReadIntArgument(2);
+        controlAddress->control.type = ReadIntArgument(3);
+        controlAddress->control.values[2].integer = ReadIntArgument(4);
+        controlAddress->control.values[3].integer = ReadIntArgument(5);
+        float firstValue = ReadFloatArgument(6);
+        float *firstDestination = reinterpret_cast<float *>(
+            reinterpret_cast<unsigned char *>(this) +
+            (static_cast<unsigned int>(command) * 3 + 0x96) * 8 + recordOffset);
+        *firstDestination = firstValue;
+        float secondValue = ReadFloatArgument(7);
+        controlAddress->control.values[1].real = secondValue;
+        break;
     }
     case 600:
     {

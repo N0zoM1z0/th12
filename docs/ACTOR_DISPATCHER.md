@@ -969,3 +969,20 @@ anchors resolved 124 unrelated imports in three passes. Actor-pair tween,
 actor-instruction host, and actor-instruction presentation VC9 real-CRT source
 suites pass. No full cold replay, assembly, or padding was used.
 
+## December 7: recover the native control-array address calculation
+
+Opcode 509 now models the two address paths separately: the four integer
+control fields use the record-relative control view at offset `0x4b0`, while
+the first floating-point control value is addressed through its independent
+record-relative expression. This preserves the observed `0x214` record stride,
+`0x18` control stride, and the native first-value location. The freshly linked
+selected dispatcher contribution is **17,556 bytes**, 184 bytes short of the
+17,740-byte native owner; opcode 509 is now **167 bytes** versus 170 native.
+The complete 143-class jump-table partition remains intact.
+
+The selected primary source was freshly compiled and linked against its
+receipt-verified support graph with 124 generated import aliases. Actor
+instruction host and presentation VC9 i386 real-CRT source suites pass. The
+strict full-owner comparator still rejects the 184-byte difference; this is
+not an exact-match claim.
+
