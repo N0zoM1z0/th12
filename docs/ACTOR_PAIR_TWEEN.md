@@ -71,3 +71,17 @@ nonexact. Complete source/interface/field contracts, classified native compariso
 and passing actual-provider examples close this pair package's bounded dependency
 gate. Four direct state-update services still require source before full actor
 state/factory execution; the ending service's lower group is next.
+
+## December 7: mode-17 in-place pair accumulation
+
+The actor step's mode 17 now expresses the native state transition directly:
+first accumulate `control2` into `initial`, then accumulate `target` into each
+`control2` component. This replaces two scalar helper results, a temporary
+pair aggregate and a whole-pair assignment with ordinary C++ compound updates.
+The selected VC9 i386 build owns a 661-byte PDB contribution versus 673 native
+(12 bytes shorter). The focused real-CRT pair-tween examples pass after the
+change. The strict linked comparator still rejects the contribution because
+its complete owner extent is short; disassembly also retains x87 operand/load
+ordering and return-pair scheduling differences in mode 17, Hermite mode 8 and
+the linear path. A snapshot-temporary variant returned to 673 bytes without
+closing those differences and was discarded. No assembly or padding was used.

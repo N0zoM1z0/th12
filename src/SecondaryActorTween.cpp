@@ -20,7 +20,6 @@ __forceinline void SetTweenTimer(StageTimerView *self, int frame)
 }
 __forceinline AnimationFloatPair Add(const AnimationFloatPair &left, const AnimationFloatPair &right)
 { return AnimationFloatPair(left.x + right.x, left.y + right.y); }
-__forceinline float AddFloat(float left, float right) { return left + right; }
 __forceinline AnimationFloatPair Subtract(const AnimationFloatPair &left, const AnimationFloatPair &right)
 { return AnimationFloatPair(left.x - right.x, left.y - right.y); }
 __forceinline AnimationFloatPair Scale(const AnimationFloatPair &value, float scale)
@@ -28,7 +27,7 @@ __forceinline AnimationFloatPair Scale(const AnimationFloatPair &value, float sc
 __forceinline AnimationFloatPair operator+(const AnimationFloatPair &left, const AnimationFloatPair &right)
 { return AnimationFloatPair(left.x + right.x, left.y + right.y); }
 __forceinline AnimationFloatPair operator*(const AnimationFloatPair &value, float scale)
-{ return AnimationFloatPair(value.x * scale, value.y * scale); }
+{ return AnimationFloatPair(scale * value.x, scale * value.y); }
 __forceinline AnimationFloatPair operator*(float scale, const AnimationFloatPair &value)
 { return AnimationFloatPair(scale * value.x, scale * value.y); }
 }
@@ -56,10 +55,8 @@ AnimationFloatPair __stdcall StepSecondaryActorPairTween(AnimationFloatPairTween
     {
         AnimationFloatPair previous = self->initial;
         self->initial = Add(previous, self->control2);
-        float updatedControl2X = AddFloat(self->target.x, self->control2.x);
-        float updatedControl2Y = AddFloat(self->control2.y, self->target.y);
-        AnimationFloatPair updatedControl2(updatedControl2X, updatedControl2Y);
-        self->control2 = updatedControl2;
+        self->control2.x += self->target.x;
+        self->control2.y += self->target.y;
         return self->initial;
     }
     if (self->mode == 8)
