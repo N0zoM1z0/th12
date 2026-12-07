@@ -1164,36 +1164,47 @@ stores while allowing VC9 to reuse the integer index and float temporaries more
 efficiently. No range check or alternate record stride is introduced.
 
 The selected primary-TU owner remains **17,308 bytes** (432 short) with the
-`0x2d8` stack reservation and the native 143-class opcode partition. Opcode 516
+`0x2d0` stack reservation and the native 143-class opcode partition. Opcode 516
 now occupies **153 bytes** versus 175 native. Focused actor-argument,
 session-actor-emission-leaf, SessionLaserFactory and actor-instruction-host
 VC9 i386 real-CRT suites pass, as do public checkout checks. Strict full-owner
 comparison remains nonexact; no full-game cold replay was run.
 
 
-## December 7: restore tween pointer lifetimes and write vector fields directly
+## December 7: recover motion and pair-tween branch lifetimes
 
-Opcodes 301/303 now select the motion record and vector-tween record through
-separate C++ pointer decisions instead of two conditional references that VC9
-folded into one shared selection. The selected objects remain `local` plus
-`localTween` for 301 and `offset` plus `offsetTween` for 303. The linked branch
-now contains two independent comparisons and is **333 bytes** versus 347 native.
+Opcodes 300/302 select the local/offset motion through an explicit pointer
+selection and form the combined world position as one `CameraVector` before
+assigning it to `world.position`. The selected interval is **181 bytes**, the
+same length as native (181); instruction bytes are not identical.
 
-Opcodes 325/326 retain their two independent pointer selections. Their four
-control-point float arguments are read in the original order into scalar locals,
-then written directly to the `control1` and `control2` fields. The target vector
-is likewise assigned field-by-field after the sentinel tests. This removes two
-aggregate `CameraVector` temporaries without changing the argument-reader order,
-record offsets, tween reset or motion-flag clear. Their linked interval is now
-**353 bytes** versus 397 native.
+Opcodes 301/303 select the motion record and vector-tween record through
+separate C++ pointer decisions. The integer duration test uses a non-positive
+early exit, equivalent to the original `< 1` test. Their linked interval is
+**332 bytes** versus 347 native. Opcodes 305/307/329/331 use the same
+non-positive early-exit shape for pair tweens; their interval is **589 bytes**
+versus 595 native.
 
-The fresh selected primary-TU relink owns **17,276 bytes** of the 17,740-byte
-`ExecuteInstruction` owner (464 short), with a `0x2d0` stack reservation. The
-356-entry opcode map still preserves the exact native 143-class destination
-equivalence partition. Opcode 516 remains 153 bytes versus 175 native after
-deferring request-view materialization until after its four float reads. Focused
-VC9 i386 real-CRT tests pass for actor pair tween, animation VM execution, actor
-argument bridge, actor instruction hosts, session actor emission leaves,
-SessionLaserFactory and actor instruction presentation; public checkout checks
-also pass. Strict complete-owner comparison remains nonexact; no full-game cold
-replay was run.
+Opcodes 309/311 select motion, speed-tween and radius-tween records through
+separate C++ pointer decisions using the cached opcode. VC9 combines the first
+two same-condition selections into one compare; the shared interval is **517
+bytes** versus 528 native.
+Opcodes 325/326 retain their two independent pointer selections and read the
+four control-point floats in original order before writing the vector fields
+directly. Their linked interval is **353 bytes** versus 397 native. The
+308/310 interval is 249 bytes versus 253 native.
+
+The fresh selected primary-TU relink owns **17,308 bytes** of the 17,740-byte
+`ExecuteInstruction` owner (432 short), with a `0x2d0` stack reservation. The
+356-entry opcode map retains the native 143-class destination-equivalence
+partition. Other active intervals remain 312/313: 620 versus 653; 273: 426
+versus 515; 429/430/431/432/433: 48/86/90/41/84 versus
+74/127/90/46/100. Opcode 516 remains 153 bytes versus 175 native; 602/603/611
+remain 413/473/387 versus 416/471/390 native.
+
+Focused VC9 i386 real-CRT tests pass for actor pair angle/length, actor pair
+tween, actor argument bridge, actor instruction hosts and actor construction.
+Public tracking,
+match-graph, build-graph and toolchain-declaration checks pass. Strict
+complete-owner comparison still rejects the 432-byte-short contribution; no
+exactness is claimed and no full-game cold replay was run.

@@ -14,15 +14,21 @@ five actor-creation cases, a typed 100-byte distortion-name overlay at the
 creation-values offset `0x20`, and laser setup; placement new begins the `0x50`
 creation-parameter and laser-record lifetimes. The selected
 incremental relink (primary TU only; existing support graph reused) produces a
-17,276-byte primary PDB contribution, 464 bytes short of native. Its stack
+17,308-byte primary PDB contribution, 432 bytes short of native. Its stack
 reservation is `0x2d0` versus native `0x308`; no padding is added. The 356-byte
 opcode map retains the native 143-class destination-equivalence partition, and
 602/603/611 branch intervals are 413/473/387 versus 416/471/390 native. The
 312/313 steering arm has two separate opcode comparisons and independently
 selects the motion and pair-tween records in native order; its selected interval
-is 620 bytes versus 653 native. The 301/303 interval is 333 bytes versus 347 native after restoring separate
-motion/tween pointer selections. The 325/326 interval is 353 bytes versus 397
-native after replacing aggregate vector temporaries with direct field stores.
+is 620 bytes versus 653 native. The 300/302 interval is 181 bytes, the same length as native (not byte exact).
+The 301/303 interval is 332 bytes versus 347 native after restoring separate
+motion/tween pointer selections and the integer-duration early exit. The
+305/307/329/331 pair-tween interval is 589 bytes versus 595 native after the
+same early-exit rewrite. Opcodes 309/311 select motion, speed-tween and radius-tween records through
+separate C++ pointer decisions using the cached opcode. VC9 combines the first
+two same-condition selections; the linked interval is 517 bytes versus 528
+native. The 325/326 interval is 353 bytes versus 397 native
+after replacing aggregate vector temporaries with direct field stores.
 Opcode 273 now
 shares its common publication path: its interval is 426 bytes versus 515 native,
 with one ordered pair of argument reads and one `PublishAtActor` call driven by
@@ -30,17 +36,16 @@ the relative-position flag. The 514/515 rank-speed paths now write selected
 speed values directly to the record and share the minimum-speed tail. Opcode
 429/430/433 now select the rank argument index before resolving their
 float/integer destination, preserving the native threshold bands and the
-destination-before-read order. Candidate branch intervals for
-429/430/431/432/433/434 are 48/86/90/46/84/77 bytes versus
-74/127/90/46/100/73 native; opcode 432 now matches its 46-byte native interval.
-The latest selected owner is 17,276 bytes (464 short) with all 356 opcode
+destination-before-read order. Current candidate branch intervals for
+429/430/431/432/433 are 48/86/90/41/84 bytes versus
+74/127/90/46/100 native.
+The latest selected owner is 17,308 bytes (432 short) with all 356 opcode
 entries retaining the exact 143-class destination partition. Opcode 516 remains
 153 bytes versus 175 native after deferring request-view materialization until
 after its four float reads. Focused VC9 i386 real-CRT tests pass for actor pair
-tween, animation VM execution, actor arguments, instruction hosts, session actor
-emission leaves, SessionLaserFactory and instruction presentation; public
-checkout checks pass. Strict
-complete-owner comparison still rejects the 464-byte-short contribution; this
+angle/length, actor pair tween, actor arguments and instruction hosts; public
+tracking, match-graph, build-graph and toolchain-declaration checks pass. Strict
+complete-owner comparison still rejects the 432-byte-short contribution; this
 is not exactness. Next continue reducing the 273 and
 312/313/325/326 codegen deltas and attack the remaining nonexact script-value
 leaves. Separately,
