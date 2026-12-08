@@ -1179,16 +1179,18 @@ assigning it to `world.position`. The selected interval is **181 bytes**, the
 same length as native (181); instruction bytes are not identical.
 
 Opcodes 301/303 select the motion record and vector-tween record through
-separate C++ pointer decisions. The integer duration test uses a non-positive
-early exit, equivalent to the original `< 1` test. Their linked interval is
-**332 bytes** versus 347 native. Opcodes 305/307/329/331 use the same
+separate C++ pointer decisions. The motion selection now uses an explicit
+`if/else`, producing the native compare/branch/two-store shape. The integer
+duration test uses a non-positive early exit, equivalent to the original `< 1`
+test. Their linked interval is **339 bytes** versus 347 native. Opcodes
+305/307/329/331 use the same
 non-positive early-exit shape for pair tweens; their interval is **589 bytes**
 versus 595 native.
 
 Opcodes 309/311 select motion, speed-tween and radius-tween records through
-separate C++ pointer decisions using the cached opcode. VC9 combines the first
-two same-condition selections into one compare; the shared interval is **517
-bytes** versus 528 native.
+three independent C++ pointer decisions. The linked branch emits three
+selector comparisons in native object order; its interval is **515 bytes**
+versus 528 native.
 Opcodes 325/326 retain their two independent pointer selections and read the
 four control-point floats in original order before writing the vector fields
 directly. Their linked interval is **353 bytes** versus 397 native. The
@@ -1208,3 +1210,31 @@ Public tracking,
 match-graph, build-graph and toolchain-declaration checks pass. Strict
 complete-owner comparison still rejects the 432-byte-short contribution; no
 exactness is claimed and no full-game cold replay was run.
+
+
+## December 8: share the emission-vector index across both roles
+
+The emission state now uses one typed `CameraVector values[16]` run, with
+`values[0..7]` representing the eight offsets and `values[8..15]` the eight
+origins. This preserves the original `0xc0` allocation and keeps indexed
+access unchecked. `SetEmissionPosition` forms one pointer at `values + index`
+and reads the offset at element zero and origin at element eight; both remain
+typed `CameraVector` references, and the compiler can reuse the common index
+address. Opcode 603's second integer now uses the member argument bridge,
+which reads the same current VM argument while avoiding the extra free-helper
+setup in this arm.
+
+The selected primary-TU owner is **17,216 bytes** versus 17,740 native (524
+short), with the `0x2d0` stack reservation and all 356 opcode entries retaining
+the exact native 143-class destination-equivalence partition. Opcode 501 is
+**190 bytes** versus 234 native; opcodes 602/603/611 are **397/452/371** versus
+416/471/390 native. The 312/313 steering arm is 620 bytes versus 653 native;
+301/303 is 339 versus 347, 309/311 is 515 versus 528, and 325/326 is 353
+versus 397. These are selected-link measurements, not exactness claims.
+
+Focused VC9 i386 real-CRT suites pass for SessionLaserFactory, session actor
+emission leaves, laser data construction, LaserLine boundary behavior, actor
+instruction hosts/presentation, actor arguments, actor pair tween and actor
+pair angle. Public tracking, match-graph, build-graph and toolchain-declaration
+checks pass. Strict complete-owner comparison still rejects the 524-byte-short
+contribution; no full-game cold replay was run.

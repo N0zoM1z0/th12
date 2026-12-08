@@ -14,20 +14,20 @@ five actor-creation cases, a typed 100-byte distortion-name overlay at the
 creation-values offset `0x20`, and laser setup; placement new begins the `0x50`
 creation-parameter and laser-record lifetimes. The selected
 incremental relink (primary TU only; existing support graph reused) produces a
-17,308-byte primary PDB contribution, 432 bytes short of native. Its stack
+17,216-byte primary PDB contribution, 524 bytes short of native. Its stack
 reservation is `0x2d0` versus native `0x308`; no padding is added. The 356-byte
 opcode map retains the native 143-class destination-equivalence partition, and
-602/603/611 branch intervals are 413/473/387 versus 416/471/390 native. The
+602/603/611 branch intervals are 397/452/371 versus 416/471/390 native. The
 312/313 steering arm has two separate opcode comparisons and independently
 selects the motion and pair-tween records in native order; its selected interval
 is 620 bytes versus 653 native. The 300/302 interval is 181 bytes, the same length as native (not byte exact).
-The 301/303 interval is 332 bytes versus 347 native after restoring separate
-motion/tween pointer selections and the integer-duration early exit. The
+The 301/303 interval is 339 bytes versus 347 native after restoring the
+native compare/branch/two-store motion selection, separate tween selection and
+integer-duration early exit. The
 305/307/329/331 pair-tween interval is 589 bytes versus 595 native after the
 same early-exit rewrite. Opcodes 309/311 select motion, speed-tween and radius-tween records through
-separate C++ pointer decisions using the cached opcode. VC9 combines the first
-two same-condition selections; the linked interval is 517 bytes versus 528
-native. The 325/326 interval is 353 bytes versus 397 native
+three independent C++ pointer decisions. The linked branch emits three
+selector comparisons in native object order and is 515 bytes versus 528 native. The 325/326 interval is 353 bytes versus 397 native
 after replacing aggregate vector temporaries with direct field stores.
 Opcode 273 now
 shares its common publication path: its interval is 426 bytes versus 515 native,
@@ -39,16 +39,27 @@ float/integer destination, preserving the native threshold bands and the
 destination-before-read order. Current candidate branch intervals for
 429/430/431/432/433 are 48/86/90/41/84 bytes versus
 74/127/90/46/100 native.
-The latest selected owner is 17,308 bytes (432 short) with all 356 opcode
+The latest selected owner is 17,216 bytes (524 short) with all 356 opcode
 entries retaining the exact 143-class destination partition. Opcode 516 remains
 153 bytes versus 175 native after deferring request-view materialization until
 after its four float reads. Focused VC9 i386 real-CRT tests pass for actor pair
 angle/length, actor pair tween, actor arguments and instruction hosts; public
 tracking, match-graph, build-graph and toolchain-declaration checks pass. Strict
-complete-owner comparison still rejects the 432-byte-short contribution; this
-is not exactness. Next continue reducing the 273 and
-312/313/325/326 codegen deltas and attack the remaining nonexact script-value
-leaves. Separately,
+complete-owner comparison still rejects the 524-byte-short contribution; this
+is not exactness. The December 8 emission-position refinement now models the
+sixteen contiguous vectors as one typed array: entries 0..7 are offsets and
+entries 8..15 are origins. `SetEmissionPosition` selects one record pointer and
+reads its offset/origin pair at indices 0 and 8, preserving the physical
+`0xc0` layout while letting VC9 reuse the index calculation. Opcode 603 also
+uses the member argument reader for its second integer, reducing its linked
+arm without changing the argument source. The latest selected branches are
+602/603/611 at 397/452/371 bytes and opcode 501 at 190 bytes. Focused
+SessionLaserFactory, session actor emission-leaf, laser data construction,
+LaserLine boundary, actor instruction host/presentation, actor argument,
+pair-tween and pair-angle VC9 i386 real-CRT suites pass; public tracking,
+match-graph, build-graph and toolchain checks pass. No full-game cold replay
+was run. Next continue reducing the 273 and 312/313/325/326 codegen deltas and
+attack the remaining nonexact script-value leaves. Separately,
 `SecondaryActorReferenceAngle` at `0x004377A0` was freshly rebuilt and replayed
 exact (106 bytes, 3 linked fields, zero byte differences); its stale frontier
 flag and missing exact-ledger row are repaired. No full-game cold replay was run.

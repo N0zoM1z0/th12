@@ -3,11 +3,13 @@
 #include "SessionActorEmission.hpp"
 #include "SecondaryActorStateUpdate.hpp"
 
-// Additional physical roles in the existing state allocation. Indexed access
-// remains unchecked, including the native overlap beyond the eight requests.
+// The native state keeps eight offset vectors followed immediately by eight
+// origin vectors. Indexed access remains unchecked, including the overlap
+// beyond the eight actor-emission requests.
+enum { SecondaryInstructionRecordVectorCount = 8 };
 struct SecondaryInstructionRecordVectors
 {
-    CameraVector offsets[8], origins[8];
+    CameraVector values[SecondaryInstructionRecordVectorCount * 2];
 };
 struct SecondaryInstructionSettings
 {
@@ -18,6 +20,8 @@ struct SecondaryInstructionSettings
 };
 typedef char SecondaryInstructionFieldLayouts[(
     sizeof(SecondaryInstructionRecordVectors) == 0xc0 &&
+    sizeof(((SecondaryInstructionRecordVectors *)0)->values) ==
+        2 * SecondaryInstructionRecordVectorCount * sizeof(CameraVector) &&
     sizeof(SessionActorEmissionRequest) == sizeof(SecondaryConstructionRecord) &&
     offsetof(SecondaryInstructionSettings, rank) == 0x8c) ? 1 : -1];
 

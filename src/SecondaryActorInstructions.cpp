@@ -135,19 +135,19 @@ __forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
     int index, CameraVector &position)
 {
     SecondaryInstructionRecordVectors &vectors = RecordVectors(self);
-    const CameraVector &offset = vectors.offsets[index];
-    const CameraVector &origin = vectors.origins[index];
-    float offsetX = offset.x;
+    const CameraVector *selected = vectors.values + index;
+    const CameraVector &offset = selected[0];
+    const CameraVector &origin = selected[SecondaryInstructionRecordVectorCount];
     if (origin.z > 0.8999999761581421)
     {
-        CameraVector sum = {offsetX + origin.x, offset.y + origin.y,
+        CameraVector sum = {offset.x + origin.x, offset.y + origin.y,
             offset.z + origin.z};
         position = sum;
         position.z = 0.0f;
     }
     else
     {
-        CameraVector sum = {offsetX + self->world.position.x,
+        CameraVector sum = {offset.x + self->world.position.x,
             offset.y + self->world.position.y, offset.z + self->world.position.z};
         position = sum;
     }
@@ -641,9 +641,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 301: case 303:
     {
-        SecondaryConstructionMotion *motion = &offset;
+        SecondaryConstructionMotion *motion;
         if (opcode == 301)
             motion = &local;
+        else
+            motion = &offset;
         SecondaryConstructionVectorTween *tween = &localTween;
         if (opcode != 301)
             tween = &offsetTween;
@@ -775,12 +777,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             motion = &local;
         else
             motion = &offset;
-        SecondaryConstructionPairTween *radiusTween = &pairTweens[2];
-        if (instruction->opcode != 309)
-            radiusTween = &pairTweens[3];
         SecondaryConstructionPairTween *speedTween = &pairTweens[0];
         if (opcode != 309)
             speedTween = &pairTweens[1];
+        SecondaryConstructionPairTween *radiusTween = &pairTweens[2];
+        if (instruction->opcode != 309)
+            radiusTween = &pairTweens[3];
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
@@ -1074,19 +1076,19 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         request.columns = 1; request.angle = 0.0f; request.rows = 1;
         request.speed = 2.0f; request.sound = 22; request.followupSound = 40;
         request.flags = 0x83;
-        RecordVectors(this).offsets[index].x = 0.0f;
-        RecordVectors(this).offsets[index].y = 0.0f;
-        RecordVectors(this).origins[index].x = 0.0f;
-        RecordVectors(this).origins[index].y = 0.0f;
-        RecordVectors(this).origins[index].z = 0.0f;
+        RecordVectors(this).values[index].x = 0.0f;
+        RecordVectors(this).values[index].y = 0.0f;
+        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].x = 0.0f;
+        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].y = 0.0f;
+        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].z = 0.0f;
         break;
     }
     case 511:
     {
         int destination = ReadIntArgument(0), source = ReadIntArgument(1);
         memcpy(&Request(this, destination), &Request(this, source), sizeof(SessionActorEmissionRequest));
-        RecordVectors(this).offsets[destination] = RecordVectors(this).offsets[source];
-        RecordVectors(this).origins[destination] = RecordVectors(this).origins[source]; break;
+        RecordVectors(this).values[destination] = RecordVectors(this).values[source];
+        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + destination] = RecordVectors(this).values[SecondaryInstructionRecordVectorCount + source]; break;
     }
     case 501:
     {
@@ -1107,8 +1109,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 503:
     {
         int index = ReadIntArgument(0);
-        RecordVectors(this).offsets[index].x = ReadSecondaryFloatArgument(owner->current, 1);
-        RecordVectors(this).offsets[index].y = ReadSecondaryFloatArgument(owner->current, 2); break;
+        RecordVectors(this).values[index].x = ReadSecondaryFloatArgument(owner->current, 1);
+        RecordVectors(this).values[index].y = ReadSecondaryFloatArgument(owner->current, 2); break;
     }
     case 523:
     {
@@ -1116,7 +1118,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float angle = ReadSecondaryFloatArgument(owner->current, 1);
         float radius = ReadSecondaryFloatArgument(owner->current, 2);
         ActorInstructionPair value; value.SetPolar(angle, radius);
-        RecordVectors(this).offsets[index].x = value.x; RecordVectors(this).offsets[index].y = value.y; break;
+        RecordVectors(this).values[index].x = value.x; RecordVectors(this).values[index].y = value.y; break;
     }
     case 524:
     {
@@ -1126,9 +1128,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 525:
     {
         int index = ReadIntArgument(0);
-        RecordVectors(this).origins[index].x = ReadSecondaryFloatArgument(owner->current, 1);
-        RecordVectors(this).origins[index].y = ReadSecondaryFloatArgument(owner->current, 2);
-        RecordVectors(this).origins[index].z = RecordVectors(this).origins[index].x < -990.0 ? 0.0f : 1.0f;
+        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].x = ReadSecondaryFloatArgument(owner->current, 1);
+        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].y = ReadSecondaryFloatArgument(owner->current, 2);
+        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].z = RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].x < -990.0 ? 0.0f : 1.0f;
         break;
     }
     case 504:
