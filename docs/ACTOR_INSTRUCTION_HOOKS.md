@@ -100,8 +100,8 @@ track:443E86/45E9CD cross instructions,499223/4A41CD cross data words, and
 pointer. Existing mapped-reference boundary review and indeterminate origin
 classifications are retained.
 
-The following retained cold O2/Ob1/GL results correspond to the committed
-source/recipe checkpoints. Output families and receipts are intentionally
+The following retained cold O2/Ob1/GL results correspond to the previous
+committed source/recipe checkpoint. Output families and receipts are intentionally
 removed at transfer; cold-build a selected unit before comparing again. Each
 recorded comparison covers its complete primary PE/MAP/PDB contribution.
 All uniquely identified fields are replayed through actual symbols; the single
@@ -118,6 +118,15 @@ differences include the complete longer extent, missing and extra bytes.
 |create-actor-hook-lines|525/476|12/12 (10)|474|
 |scatter-actor-hook-lasers|498/550|13/14 (17)|479|
 |track-actor-hook-record-scale|193/193|4/4 (4)|0|
+
+The current `PullNearbyRecords` source now uses a typed motion cursor anchored
+at `position.y`, while the record-flag cursor remains at the record base. Its
+compile-time layout checks pin velocity at cursor+8, angle at+18, state at+72,
+and cursor extent at+74; both cursors advance by the observed9F8h record stride.
+The selected current candidate is266 bytes against the291-byte native owner.
+Strict complete-owner comparison therefore rejects it before issuing a receipt;
+the older291/291 row above is a historical baseline, not the current build.
+The bounded leaf test passes, but this source remains nonexact.
 
 Track193 passes strict complete ownership, all four fields and every byte.
 Pull's equal-size field layout still rejects; the other six reject their full

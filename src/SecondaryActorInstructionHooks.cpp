@@ -12,6 +12,7 @@
 #include "AngleMath.hpp"
 #include "Random.hpp"
 #include <math.h>
+#include <stddef.h>
 
 namespace
 {
@@ -23,29 +24,61 @@ __forceinline int &Parameter(SecondaryActorConstructionState *self,int index)
 { return At<int>(self,0x23c+index*4); }
 __forceinline SessionActorFilesStorageView *Records()
 { return reinterpret_cast<SessionActorFilesStorageView *>(g_SecondaryActorFiles); }
+// This cursor is anchored at position.y; the preceding float is position.x.
+struct SecondaryActorRecordMotionCursorView
+{
+    float positionY, positionZ;
+    CameraVector velocity;
+    float speed, angle, width, height;
+    SceneVmTimer firstTime, secondTime;
+    int value50c;
+    unsigned char unknown510[0x10];
+    int protection, cleanupScript;
+    unsigned int controlFlags, initialControlFlags;
+    short unknown530;
+    unsigned short state;
+    __forceinline CameraVector &Position()
+    {
+        return *reinterpret_cast<CameraVector *>(
+            reinterpret_cast<unsigned char *>(this) - sizeof(float));
+    }
+};
+typedef char SecondaryActorRecordMotionCursorLayout[(
+    offsetof(SecondaryActorRecordMotionCursorView, velocity) == 8 &&
+    offsetof(SecondaryActorRecordMotionCursorView, angle) == 0x18 &&
+    offsetof(SecondaryActorRecordMotionCursorView, state) == 0x72 &&
+    sizeof(SecondaryActorRecordMotionCursorView) == 0x74) ? 1 : -1];
 __forceinline SceneAnimationVmView *Find(unsigned int id)
 { return reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch,AnimationVmId(id))); }
 }
 
 int SecondaryActorConstructionState::PullNearbyRecords()
 {
-    SessionActorFileRecordView *record=Records()->records;
-    for(int i=2000;i;--i,++record)
+    const CameraVector &origin=world.position;
+    int remaining=2000;
+    unsigned char *recordFlags=reinterpret_cast<unsigned char *>(Records()->records);
+    SecondaryActorRecordMotionCursorView *motion =
+        reinterpret_cast<SecondaryActorRecordMotionCursorView *>(
+            recordFlags + offsetof(SessionActorRecordEmissionFields, position) + sizeof(float));
+    for(;remaining;--remaining,
+        recordFlags+=sizeof(SessionActorFileRecordView),
+        motion=reinterpret_cast<SecondaryActorRecordMotionCursorView *>(
+            reinterpret_cast<unsigned char *>(motion)+sizeof(SessionActorFileRecordView)))
     {
-        SessionActorRecordEmissionFields &self=EmissionFields(record);
-        if(!(self.flags&1) || self.state!=1) continue;
-        double dy=static_cast<double>(self.position.y)-world.position.y;
-        double dx=static_cast<double>(self.position.x)-world.position.x;
+        if(!(*recordFlags&1) || motion->state!=1) continue;
+        CameraVector &position=motion->Position();
+        double dy=static_cast<double>(position.y)-origin.y;
+        double dx=static_cast<double>(position.x)-origin.x;
         float squared=static_cast<float>(dx*dx+dy*dy);
         float distance=sqrt(squared);
         if(distance<128.0f)
         {
-            ActorInstructionPair direction={world.position.x-self.position.x,world.position.y-self.position.y};
+            ActorInstructionPair direction={origin.x-position.x,origin.y-position.y};
             D3DXVec2Normalize(&direction,&direction);
             float strength=static_cast<float>((128.0-distance)/4800.0);
-            self.velocity.x=self.velocity.x+strength*direction.x;
-            self.velocity.y=self.velocity.y+direction.y*strength;
-            self.angle=atan2(self.velocity.y,self.velocity.x);
+            motion->velocity.x=motion->velocity.x+strength*direction.x;
+            motion->velocity.y=motion->velocity.y+direction.y*strength;
+            motion->angle=atan2(motion->velocity.y,motion->velocity.x);
         }
     }
     return 0;
