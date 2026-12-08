@@ -1292,3 +1292,26 @@ The VC9 i386 real-CRT actor-instruction-host, instruction-presentation,
 actor-pair-tween and actor-pair-angle/length suites all pass. The existing
 strict comparison receipt is stale after this selected incremental relink, so
 no exactness claim is made. No full-game cold replay was run.
+
+
+## December 8: retain the two native 312/313 pointer decisions
+
+Opcodes 312/313 select two independent state objects: the local/offset motion
+and the first/second pair tween. Writing both decisions with the same
+`opcode != 312` predicate allowed VC9 to common the tests and emit only one
+comparison. The source now expresses the motion choice as `opcode == 312`
+with an explicit `else`, while the pair-tween choice remains `opcode != 312`.
+These predicates are complementary over this two-opcode switch arm, but remain
+separate source decisions. The linked code now emits two independent compares
+against **0x138**, matching the native comparison constant and order, followed
+by separate motion and pair-tween pointer selections. The compiler reuses the
+first comparison's immediate through a register move for the second compare;
+this is a natural codegen difference, not a semantic alias or a byte waiver.
+
+A fresh selected primary-TU compile and incremental relink keeps the complete
+`ExecuteInstruction` contribution at **17,424 bytes** versus **17,740 native**
+(316 short), with the `0x2e0` frame. The 312/313 branch remains **620 bytes**
+versus **653 native**. The 325/326 `CameraVector` temporary form remains
+373/397 bytes. VC9 i386 real-CRT actor-pair-tween, actor-pair-angle/length,
+instruction-host and instruction-presentation tests all pass. The strict
+complete-owner comparison remains nonexact; no full-game cold replay was run.

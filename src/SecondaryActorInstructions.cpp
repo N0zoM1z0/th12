@@ -906,8 +906,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 312: case 313:
     {
-        SecondaryConstructionMotion *motion = &local;
-        if (opcode != 312)
+        SecondaryConstructionMotion *motion;
+        if (opcode == 312)
+            motion = &local;
+        else
             motion = &offset;
         SecondaryConstructionPairTween *tween = &pairTweens[0];
         if (opcode != 312)

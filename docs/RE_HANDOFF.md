@@ -32,6 +32,19 @@ incremental relink; no exactness is claimed and no full-game cold replay ran.
 This is the latest selected result and supersedes the 17,376-byte opcode273
 checkpoint above.
 
+December 8 latest dispatcher refinement: 312/313 now preserve two independent
+source-level pointer choices. The motion uses `opcode == 312`/`else`, while the
+pair tween uses `opcode != 312`; over this two-opcode switch arm these are
+complementary predicates, and VC9 emits two separate compares against native
+constant 0x138 rather than commoning them. The second compare reuses the first
+constant through a register move, so it is structurally close but not byte exact.
+The complete owner remains 17,424/native17,740 bytes (316 short), frame2E0h;
+312/313 remains 620/native653 bytes and 325/326 remains 373/native397. Four
+focused VC9 i386 real-CRT suites pass: pair tween, pair angle/length, instruction
+hosts and instruction presentation. Strict full-owner comparison remains
+nonexact; no full-game cold replay was run. This latest source shape supersedes
+the preceding shared-comparison 312/313 form.
+
 December 7 active result: commit `0ae857b` preserves the 514/515 shared
 rank-speed dispatch. The direct-record-write refinement is recorded below.
 Commit `52c9e78` restores the 602/603/611 laser record view
