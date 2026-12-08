@@ -1264,3 +1264,31 @@ real-CRT tests pass for actor instruction hosts, actor instruction
 presentation, and actor hook leaves. The 356 opcode source cases and dispatch
 map were not changed by this branch-local refinement. No full-game cold replay
 was run.
+
+
+## December 8: recover the vector temporaries in opcodes 325/326
+
+The 325/326 curve-tween arm now represents each control point as a natural
+`CameraVector` local, rather than four unrelated scalar locals followed by
+field-by-field writes. Argument evaluation remains in native order: target X/Y
+(3/4), control point one X/Y (1/2), control point two X/Y (5/6), then integer
+duration (0). Each local vector's Z is initialized to zero before it is copied
+into the selected tween. The tween still receives duration, both controls,
+mode 8, the selected motion's initial position, sentinel-resolved target XY,
+zero target Z, timer reset and motion-flag clear in that order. The two native
+opcode comparisons remain independent: one selects local/offset motion and
+the other selects local/offset vector tween.
+
+A selected primary-TU rebuild and incremental relink now owns **17,424 bytes**
+of the **17,740-byte** `ExecuteInstruction` body (316 short), with a `0x2e0`
+stack reservation versus native `0x308`. The complete 325/326 switch arm is
+**373 bytes** versus **397 native**; the earlier scalar-local version was 353
+bytes, so the vector temporaries recover 20 bytes of the native branch shape
+while increasing the whole owner by 48 bytes. This is a deliberate fidelity
+tradeoff: the owner gap falls from 364 to 316 bytes, and the native control
+point temporary layout is represented directly in C++.
+
+The VC9 i386 real-CRT actor-instruction-host, instruction-presentation,
+actor-pair-tween and actor-pair-angle/length suites all pass. The existing
+strict comparison receipt is stale after this selected incremental relink, so
+no exactness claim is made. No full-game cold replay was run.

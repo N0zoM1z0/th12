@@ -18,6 +18,20 @@ complete-owner comparison still rejects; this is not exactness and no full-game
 cold replay was run. This latest branch-local result supersedes the older
 17,216-byte summary below.
 
+December 8 next selected dispatcher result: opcode325/326 now use two natural
+`CameraVector` control-point temporaries, matching the native grouped XY/Z
+local lifetime while retaining the independent motion and tween pointer
+selections. Argument evaluation is still 3,4,1,2,5,6 then integer duration 0.
+The full owner is 17,424/native17,740 bytes (316 short), with frame2E0h versus
+native308h. The 325/326 arm is 373/native397 bytes; the previous scalar-local
+form was 353 bytes, so the vector temporaries recover20 bytes of native branch
+shape and reduce the complete-owner gap by48 bytes. Four focused VC9 i386
+real-CRT suites pass: instruction hosts, instruction presentation, pair tween
+and pair angle/length. The strict comparison receipt is stale after the selected
+incremental relink; no exactness is claimed and no full-game cold replay ran.
+This is the latest selected result and supersedes the 17,376-byte opcode273
+checkpoint above.
+
 December 7 active result: commit `0ae857b` preserves the 514/515 shared
 rank-speed dispatch. The direct-record-write refinement is recorded below.
 Commit `52c9e78` restores the 602/603/611 laser record view

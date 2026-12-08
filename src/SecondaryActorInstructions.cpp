@@ -690,13 +690,17 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             tween = &offsetTween;
         float x = ReadSecondaryFloatArgument(owner->current, 3);
         float y = ReadSecondaryFloatArgument(owner->current, 4);
-        float control1X = ReadSecondaryFloatArgument(owner->current, 1);
-        float control1Y = ReadSecondaryFloatArgument(owner->current, 2);
-        float control2X = ReadSecondaryFloatArgument(owner->current, 5);
-        float control2Y = ReadSecondaryFloatArgument(owner->current, 6);
+        CameraVector control1 = {
+            ReadSecondaryFloatArgument(owner->current, 1),
+            ReadSecondaryFloatArgument(owner->current, 2), 0.0f
+        };
+        CameraVector control2 = {
+            ReadSecondaryFloatArgument(owner->current, 5),
+            ReadSecondaryFloatArgument(owner->current, 6), 0.0f
+        };
         tween->duration = ReadSecondaryIntArgument(owner->current, 0);
-        tween->control1.x = control1X; tween->control1.y = control1Y; tween->control1.z = 0.0f;
-        tween->control2.x = control2X; tween->control2.y = control2Y; tween->control2.z = 0.0f;
+        tween->control1 = control1;
+        tween->control2 = control2;
         tween->mode = 8;
         tween->initial = motion->position;
         tween->target.x = !(x > -999999.0) ? motion->position.x : x;
