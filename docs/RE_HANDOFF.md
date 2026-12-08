@@ -5,6 +5,22 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 8 current selected result: `ExecuteInstruction` contributes 17,480
+bytes versus 17,740 native (260 short), frame `0x2e0`, with the exact native
+143-class opcode destination partition. Opcode 429/430 now resolve their
+float destinations within each rank-selected arm before reading the selected
+argument; their intervals are 39/151 versus 74/127 native.
+`SetEmissionPosition` adds origin/world position before offset in native x87
+operand order. Current measured intervals: 501 190/234; 514 81/159; 515
+137/118; 532 13/57; 533 54/57; 312/313 620/653. The 514/515 source retains
+the shared `writeEmissionMinimumSpeed` tail. Six focused VC9 i386 real-CRT
+suites pass (instruction hosts, instruction presentation, session actor
+emission leaves, pair tween, pair angle/length, and actor hook leaves).
+Opcode 532 still shares most candidate code with 533; that control-flow/codegen
+difference remains open. Strict complete-owner comparison rejects; no exactness
+is claimed and no full-game cold replay was run. This entry supersedes the
+17,424-byte 312/313 checkpoint below.
+
 December 8 latest selected dispatcher result: opcode273's two native
 flag-selected publication arms are restored as explicit C++ branches. Each
 arm resolves the script/file arguments in native order and calls the natural

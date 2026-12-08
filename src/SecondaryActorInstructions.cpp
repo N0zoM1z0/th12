@@ -140,15 +140,15 @@ __forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
     const CameraVector &origin = selected[SecondaryInstructionRecordVectorCount];
     if (origin.z > 0.8999999761581421)
     {
-        CameraVector sum = {offset.x + origin.x, offset.y + origin.y,
-            offset.z + origin.z};
+        CameraVector sum = {origin.x + offset.x, origin.y + offset.y,
+            origin.z + offset.z};
         position = sum;
         position.z = 0.0f;
     }
     else
     {
-        CameraVector sum = {offset.x + self->world.position.x,
-            offset.y + self->world.position.y, offset.z + self->world.position.z};
+        CameraVector sum = {self->world.position.x + offset.x,
+            self->world.position.y + offset.y, self->world.position.z + offset.z};
         position = sum;
     }
 }
@@ -1653,27 +1653,46 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 429:
     {
         int rank = Settings().rank;
-        int argument = rank >= 512 ? 2 : 0;
-        float *destination = FloatDestination(0);
-        *destination = ReadFloatArgument(argument);
+        if (rank >= 512)
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(2);
+        }
+        else
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(0);
+        }
         break;
     }
     case 430:
     {
         int rank = Settings().rank;
-        int argument;
         if (rank >= 600)
-            argument = 4;
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(4);
+        }
         else if (rank >= 200)
-            argument = 3;
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(3);
+        }
         else if (rank >= -200)
-            argument = 2;
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(2);
+        }
         else if (rank >= -400)
-            argument = 1;
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(1);
+        }
         else
-            argument = 0;
-        float *destination = FloatDestination(0);
-        *destination = ReadFloatArgument(argument);
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(0);
+        }
         break;
     }
     case 431:

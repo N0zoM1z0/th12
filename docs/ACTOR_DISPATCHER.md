@@ -1315,3 +1315,39 @@ versus **653 native**. The 325/326 `CameraVector` temporary form remains
 373/397 bytes. VC9 i386 real-CRT actor-pair-tween, actor-pair-angle/length,
 instruction-host and instruction-presentation tests all pass. The strict
 complete-owner comparison remains nonexact; no full-game cold replay was run.
+
+
+## December 8: preserve rank-selected destination order and vector addition order
+
+Opcode 429 now keeps each rank arm's `FloatDestination(0)` resolution next to
+its own `ReadFloatArgument` call. Opcode 430 does the same for all five rank
+bands. This preserves the native destination-before-value-read order in each
+arm rather than first collapsing the rank band to an argument index and
+resolving the destination afterward. The selected code still shares some
+identical machine-code tails across adjacent switch arms: opcode 429 is 39
+bytes versus 74 native, while opcode 430 is 151 versus 127; together they are
+190 versus 201 bytes. This is a source-level ordering improvement, not a claim
+that the two intervals are byte-identical.
+
+`SetEmissionPosition` now adds origin/world position before the selected offset
+for each component, preserving the native x87 operand order in both branches.
+The sixteen-vector layout, `0xc0` extent, and unchecked index calculation are
+unchanged. Opcode 501 remains 190 bytes versus 234 native.
+
+The current selected `execute-secondary-actor-instruction` build owns **17,480
+bytes** versus **17,740 native** (260 short), with a `0x2e0` stack frame and
+the native 143-class dispatch partition. Current measured intervals include
+501: 190/234; 514: 81/159; 515: 137/118; 429: 39/74; 430: 151/127;
+532: 13/57; 533: 54/57; and 312/313: 620/653. The 514/515 source continues
+to use the shared `writeEmissionMinimumSpeed` tail, matching the native branch
+shape in which 515 paths jump into the common 514 write sequence.
+
+Opcode 532 still has a conspicuous compiler-folding difference: the candidate
+shares most of its body with opcode 533, leaving a 13-byte entry block versus
+57 native. This remains an investigation target; no artificial padding,
+inline assembly, or byte-level shim was added.
+
+Focused VC9 i386 real-CRT tests pass for actor instruction hosts, actor
+instruction presentation, session actor emission leaves, actor pair tween,
+actor pair angle/length, and secondary actor hook leaves. The complete-owner
+comparison remains nonexact and no full-game cold replay was run.
