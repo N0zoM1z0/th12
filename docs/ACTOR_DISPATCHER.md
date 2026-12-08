@@ -1238,3 +1238,29 @@ instruction hosts/presentation, actor arguments, actor pair tween and actor
 pair angle. Public tracking, match-graph, build-graph and toolchain-declaration
 checks pass. Strict complete-owner comparison still rejects the 524-byte-short
 contribution; no full-game cold replay was run.
+
+
+## December 8: restore opcode 273's flag-selected publication arms
+
+The native opcode-273 body has two flag-selected publication paths. The shared
+source form introduced in the previous checkpoint resolved the script/file
+arguments once and passed a runtime `relative` boolean into
+`PublishAtActor`. That was semantically compact, but it collapsed the two
+native argument-resolution/publication arms and left this large owner's codegen
+frontier wider than necessary. The source now restores an explicit `if/else`:
+each arm resolves arguments 1 then 0 and calls `PublishAtActor` with the
+corresponding relative/world-position selector. The post-publication VM lookup,
+position write, angle read and flag update remain shared and in native order.
+This keeps the common allocation/binding semantics in the natural C++ helper
+without forcing the caller's two native paths into one runtime-selector call.
+
+A fresh selected cold build of `execute-secondary-actor-instruction` produces
+a complete **17,376-byte** primary PDB contribution versus the **17,740-byte**
+native owner, improving the preceding 17,216-byte checkpoint by **160 bytes**
+and leaving a 364-byte codegen gap. The stack reservation remains `0x2d0`; no
+ASM, padding, or synthetic code was added. The complete-owner comparator still
+rejects the short contribution, so this is not exactness. Focused VC9 i386
+real-CRT tests pass for actor instruction hosts, actor instruction
+presentation, and actor hook leaves. The 356 opcode source cases and dispatch
+map were not changed by this branch-local refinement. No full-game cold replay
+was run.

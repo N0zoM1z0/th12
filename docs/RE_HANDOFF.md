@@ -5,6 +5,19 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 8 latest selected dispatcher result: opcode273's two native
+flag-selected publication arms are restored as explicit C++ branches. Each
+arm resolves the script/file arguments in native order and calls the natural
+`PublishAtActor` helper with its relative/world-position selector; the common
+post-publication VM updates remain shared. A fresh selected cold build owns a
+17,376-byte primary PDB contribution versus 17,740 native (364 short), an
+improvement of 160 bytes over the previous 17,216-byte shared-arm checkpoint.
+The stack reservation remains 2D0h. Focused actor-instruction-host,
+instruction-presentation and actor-hook-leaf real-CRT tests pass. Strict
+complete-owner comparison still rejects; this is not exactness and no full-game
+cold replay was run. This latest branch-local result supersedes the older
+17,216-byte summary below.
+
 December 7 active result: commit `0ae857b` preserves the 514/515 shared
 rank-speed dispatch. The direct-record-write refinement is recorded below.
 Commit `52c9e78` restores the 602/603/611 laser record view

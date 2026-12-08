@@ -499,16 +499,24 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 273:
     {
-        const CameraVector *position = &world.position;
-        bool relative = !(flags & 0x2000000);
-        int script = ReadSecondaryIntArgument(owner->current, 1);
-        int file = ReadSecondaryIntArgument(owner->current, 0);
-        AnimationVmId id = PublishAtActor(ActorFile(file), script, position, false, relative);
-        SceneAnimationVmView *vm = Animation(&id.value);
-        if (flags & 0x2000000)
-            vm->offset = *position;
+        unsigned int id;
+        if (!(flags & 0x2000000))
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            id = PublishAtActor(ActorFile(file), script, &world.position, false, true).value;
+        }
         else
-            vm->offset = *CacheActorInstructionPosition(position);
+        {
+            int script = ReadSecondaryIntArgument(owner->current, 1);
+            int file = ReadSecondaryIntArgument(owner->current, 0);
+            id = PublishAtActor(ActorFile(file), script, &world.position, false, false).value;
+        }
+        SceneAnimationVmView *vm = Animation(&id);
+        if (flags & 0x2000000)
+            vm->offset = world.position;
+        else
+            vm->offset = *CacheActorInstructionPosition(&world.position);
         At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
         vm->flags.value |= 4;
         break;
