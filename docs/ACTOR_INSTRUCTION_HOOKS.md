@@ -119,14 +119,18 @@ differences include the complete longer extent, missing and extra bytes.
 |scatter-actor-hook-lasers|498/550|13/14 (17)|479|
 |track-actor-hook-record-scale|193/193|4/4 (4)|0|
 
-The current `PullNearbyRecords` source now uses a typed motion cursor anchored
-at `position.y`, while the record-flag cursor remains at the record base. Its
-compile-time layout checks pin velocity at cursor+8, angle at+18, state at+72,
-and cursor extent at+74; both cursors advance by the observed9F8h record stride.
-The selected current candidate is266 bytes against the291-byte native owner.
-Strict complete-owner comparison therefore rejects it before issuing a receipt;
-the older291/291 row above is a historical baseline, not the current build.
-The bounded leaf test passes, but this source remains nonexact.
+The current `PullNearbyRecords` source uses a typed motion cursor anchored at
+`position.y` and a separate `SessionActorFileRecordView *` record cursor. The
+active bit is read through `EmissionFields(record).flags`; the record advances
+by its declared stride while the motion cursor advances by the same observed
+9F8h stride. World-position reads remain state-relative instead of being
+materialized through a second origin alias. Compile-time layout checks pin
+velocity at cursor+8, angle at+18, state at+72, and cursor extent at+74. The
+selected current candidate is266 bytes against the291-byte native owner. Strict
+complete-owner comparison therefore rejects it before issuing a receipt; the
+older291/291 row above is a historical baseline, not the current build. The
+bounded hook-leaf and nearest-actor source tests pass, but this source remains
+nonexact.
 
 Track193 passes strict complete ownership, all four fields and every byte.
 Pull's equal-size field layout still rejects; the other six reject their full

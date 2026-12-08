@@ -54,26 +54,25 @@ __forceinline SceneAnimationVmView *Find(unsigned int id)
 
 int SecondaryActorConstructionState::PullNearbyRecords()
 {
-    const CameraVector &origin=world.position;
-    int remaining=2000;
-    unsigned char *recordFlags=reinterpret_cast<unsigned char *>(Records()->records);
+    SessionActorFileRecordView *record=Records()->records;
     SecondaryActorRecordMotionCursorView *motion =
         reinterpret_cast<SecondaryActorRecordMotionCursorView *>(
-            recordFlags + offsetof(SessionActorRecordEmissionFields, position) + sizeof(float));
-    for(;remaining;--remaining,
-        recordFlags+=sizeof(SessionActorFileRecordView),
+            reinterpret_cast<unsigned char *>(record) +
+            offsetof(SessionActorRecordEmissionFields, position) + sizeof(float));
+    for(int remaining=2000;remaining;--remaining,++record,
         motion=reinterpret_cast<SecondaryActorRecordMotionCursorView *>(
             reinterpret_cast<unsigned char *>(motion)+sizeof(SessionActorFileRecordView)))
     {
-        if(!(*recordFlags&1) || motion->state!=1) continue;
+        if(!(EmissionFields(record).flags&1) || motion->state!=1) continue;
         CameraVector &position=motion->Position();
-        double dy=static_cast<double>(position.y)-origin.y;
-        double dx=static_cast<double>(position.x)-origin.x;
+        double dy=static_cast<double>(position.y)-world.position.y;
+        double dx=static_cast<double>(position.x)-world.position.x;
         float squared=static_cast<float>(dx*dx+dy*dy);
         float distance=sqrt(squared);
         if(distance<128.0f)
         {
-            ActorInstructionPair direction={origin.x-position.x,origin.y-position.y};
+            ActorInstructionPair direction={world.position.x-position.x,
+                world.position.y-position.y};
             D3DXVec2Normalize(&direction,&direction);
             float strength=static_cast<float>((128.0-distance)/4800.0);
             motion->velocity.x=motion->velocity.x+strength*direction.x;
