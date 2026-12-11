@@ -135,3 +135,22 @@ The animation-bindings real-CRT fixture now also exercises the two ID-slot
 wrappers, successful offset copies, misses preserving the ID, actual sprite
 selection, corner UVs, transforms and the busy/no-data early returns.
 The fixture passes with the maintained lookup and sprite-binding providers.
+
+## December 11: related-VM script lookup (00462020)
+
+The native 53-byte owner starts at the root VM's embedded draw node
+(+10h) and compares each signed 16-bit script ID. A direct match returns
+the node's VM, including the root. The wildcard -1 accepts a different
+VM, but does not match the root unless the root's script ID is -1.
+This differs from the root-inclusive wildcard in 00462060. Calls at
+0043F065/C7 and 0043FFB1/FE pass the resolved root and script and use
+the selected VM for event updates. The natural source retains the
+actual root/child identity check and returns null on an exhausted list.
+As in native, the root is an existing VM; missing-root safety is not
+claimed. The selected cold candidate uses ESI root and EDX script,
+but exchanges the cursor/selected-VM registers and merges the return
+epilogues, producing 49/native53 bytes (13 raw differing/missing
+positions). Label and do-while variants produce the same candidate;
+a conditional-result variant is farther away. Strict comparison rejects
+the extent. The focused real-CRT fixture passes root/child, signed
+script, duplicate, missing and wildcard cases.

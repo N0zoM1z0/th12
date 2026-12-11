@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 related-script lookup: 00462020/53 now has natural C++
+source at49 bytes with native ESI/EDX inputs. The root-specific wildcard
+rule is distinguished from 00462060. Strict extent rejects; focused
+real-CRT source fixture passes. See [animation bindings](ANIMATION_BINDINGS.md).
+
 December 11 dispatcher speed tail: the double evaluation local preserves
 the first rank-selected speed until its field store, removing the extra
 x87 scratch store/reload in 514/515. 515 interval158/native118 (was166);

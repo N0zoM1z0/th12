@@ -26973,3 +26973,18 @@ linkages = [
   { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
   { offset = 29, type = "REL32", symbol = "?BindSprite@AnimationDocumentView@@QAEHPAUAnimationVmView@@H@Z", target = 0x00454B80 },
 ]
+
+[units.find-related-animation-vm-by-script]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmRelatedScript.cpp"
+inputs = ["src/AnimationVmRelatedScript.hpp", "src/SceneAnimationVm.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["probes/animation-vm-related-script-context.cpp"]
+output_dir = "build/match-linked/AnimationVmRelatedScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmRelatedScriptProbe@12"
+functions = ["FindRelatedAnimationVmByScript"]
+symbol = "?FindRelatedAnimationVmByScript@@YGPAUSceneAnimationVmView@@PAU1@H@Z"
+target_address = 0x00462020
+size = 53
+frontier = true
+linkages = []

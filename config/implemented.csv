@@ -941,3 +941,4 @@ SkipTitleMusicCommentLine
 ReadTitleMusicCommentLine
 CopyAnimationVmOffsetFromId
 BindAnimationVmSpriteFromId
+FindRelatedAnimationVmByScript

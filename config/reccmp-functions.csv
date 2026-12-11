@@ -942,3 +942,4 @@ SkipTitleMusicCommentLine,0x00449D80,function
 ReadTitleMusicCommentLine,0x00449DC0,function
 CopyAnimationVmOffsetFromId,0x00461DD0,function
 BindAnimationVmSpriteFromId,0x00461EA0,function
+FindRelatedAnimationVmByScript,0x00462020,function
