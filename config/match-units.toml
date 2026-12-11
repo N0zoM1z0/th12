@@ -27498,3 +27498,21 @@ symbol = "?CameraCross431780@@YGPAUCameraVector@@PAU1@PBU1@1@Z"
 target_address = 0x00431780
 size = 75
 linkages = []
+
+[units.destroy-and-free-session-list-owner]
+artifact_kind = "linked-pe"
+source = "src/SessionListOwnerRelease.cpp"
+inputs = ["src/SessionListOwnerRelease.hpp", "src/SessionLowerCleanup.hpp"]
+support_sources = ["src/SessionLowerCleanup.cpp", "src/ChainRemove.cpp", "probes/session-list-owner-release-context.cpp"]
+output_dir = "build/match-linked/SessionListOwnerRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SessionListOwnerReleaseProbe@8"
+functions = ["DestroyAndFreeSessionListOwner"]
+symbol = "?DestroyAndFreeSessionListOwner@@YGPAUSessionListOwner44f4PrefixView@@PAU1@@Z"
+target_address = 0x00428230
+size = 21
+frontier = false
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DestroySessionOwner44f4@@YAXPAX@Z", target = 0x004280D0, addend = 0 },
+  { offset = 10, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]

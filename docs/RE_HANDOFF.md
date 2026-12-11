@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 independent list-owner deletion wrapper00428230/21 is newly
+sourced and exact, real destructor004280D0 followed by CRT deletion and
+original address return, both linked fields replayed. Original incoming
+reference remains open.
+
 December 11 dispatcher service context: independent real settings, score
 and popup inputs recover native settings receiver and explicit white color
 argument in424/535 (26/native26 and40/native41, previously19/33). Selected

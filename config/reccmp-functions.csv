@@ -967,3 +967,4 @@ TrySecondaryItemEndingTransition,0x004271C0,function
 RefreshSessionValueAnimationEvents,0x004214B0,function
 ApplySecondaryItemValuePickup,0x004270B0,function
 CameraCross431780,0x00431780,function
+DestroyAndFreeSessionListOwner,0x00428230,function

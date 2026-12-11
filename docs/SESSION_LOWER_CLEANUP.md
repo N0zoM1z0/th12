@@ -220,3 +220,22 @@ same isolated graph. Its paired cold cleanup remains482/all45/full27; pickup
 itself is185/native189/all16/full149 with4 missing. Both strict comparisons
 reject. The item/settings source examples pass through the real VC9 CRT with
 explicit external-service fixtures; no historical exact cohort was replayed.
+
+
+## Independent destruction and storage release at 00428230
+
+The complete 21-byte physical wrapper preserves the incoming EAX owner in
+EBX, invokes the actual list destructor004280D0, passes that same allocation
+to CRT operator delete0046CA4F, and returns the original pointer in EAX. It
+has no null check or deleting-destructor flag. The pointer is only an
+incidental returned address, not a live object after the call. The ordinary
+typed wrapper uses the existing list-owner projection without inventing a
+nominal class declaration. The previously reviewed nine-instruction span
+and indeterminate origin remain; direct call/jump scan found no incoming
+reference, so original caller and nominal declaration remain open.
+
+Cold selected VC9 linked replay matches the whole primary 21-byte owner
+and both decoded REL32 fields with zero differences. The context includes
+the maintained list cleanup and chain removal providers, rather than a
+replacement destructor. The selected wrapper comparison does not establish
+whole-product linkage or original-game runtime parity.
