@@ -749,3 +749,20 @@ role-bound; apply 4169/native3836, 115/115 candidate fields vs110 native
 exact credit. The main frame and options page recipes now include the
 real display bodies; their revised primary comparisons are pending.
 No original game runtime claim.
+
+
+### Exact title animation-slot query
+
+The original 26-byte slot query has the private EAX scene/ECX slot
+contract. The logical slot-before-scene declaration (as in the existing
+FindTitleAnimationSlotScript owner) recovers that assignment. Constructing
+a temporary from an integer ID still schedules the renderer load before
+the ID push. Using the actual four-byte AnimationVmId value array
+instead recovers the native EDX load/push followed by renderer reload.
+Fresh selected cold strict linked replay accepts all 26 bytes and two
+external fields. The other two linked leaves (45-byte document teardown
+and 12-byte clear-flag reader) remain exact in that same cold graph.
+The 12-byte gameplay-frame COFF owner also passes fresh selected replay.
+Three natural loop rewrites of the separate menu-move owner were tested
+in its existing receipt-bound caller graph: all 128/native121 bytes,
+96 positional differences versus the maintained 121/40. None adopted.

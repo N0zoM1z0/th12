@@ -21,10 +21,10 @@ typedef char GameplayFrameLayout[(sizeof(GameplayFrameView) ==
     sizeof(GameplaySceneView)) ? 1 : -1];
 }
 
-int __stdcall HasTitleAnimationSlot(TitleSceneView *scene, int slot)
+int __stdcall HasTitleAnimationSlot(int slot, TitleSceneView *scene)
 {
-    const unsigned int *ids = reinterpret_cast<const unsigned int *>(scene->unknown2c8);
-    return FindAnimationVmById(g_RenderBatch, AnimationVmId(ids[slot])) != 0;
+    const AnimationVmId *ids = reinterpret_cast<const AnimationVmId *>(scene->unknown2c8);
+    return FindAnimationVmById(g_RenderBatch, ids[slot]) != 0;
 }
 
 void __cdecl ReleaseTitleAuxiliaryDocument()

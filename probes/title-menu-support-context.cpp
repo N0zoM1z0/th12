@@ -10,7 +10,7 @@ extern "C" int __stdcall TitleMenuSupportProbe(int operation, TitleSceneView *sc
 {
     switch (operation)
     {
-    case 0: return HasTitleAnimationSlot(scene, slot);
+    case 0: return HasTitleAnimationSlot(slot, scene);
     case 1: ReleaseTitleAuxiliaryDocument(); break;
     case 2: return ReadTitleStoredClearFlag(workspace, slot);
     case 3: return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));

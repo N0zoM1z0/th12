@@ -31161,7 +31161,7 @@ relocations = [
 ]
 
 [units.has-title-animation-slot]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/TitleMenuSupport.cpp"
 inputs = ["src/TitleMenuSupport.hpp", "src/TitleSceneLifetime.hpp", "src/GameplaySceneLifetime.hpp", "src/AnimationDocument.hpp", "src/AnimationVmBindings.hpp"]
@@ -31170,7 +31170,7 @@ output_dir = "build/match-linked/TitleMenuSupport"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleMenuSupportProbe@28"
 functions = ["HasTitleAnimationSlot"]
-symbol = "?HasTitleAnimationSlot@@YGHPAUTitleSceneView@@H@Z"
+symbol = "?HasTitleAnimationSlot@@YGHHPAUTitleSceneView@@@Z"
 target_address = 0x0043F110
 size = 26
 linkages = [
