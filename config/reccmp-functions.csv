@@ -984,3 +984,4 @@ ConstructHintDisplayOwner,0x00423380,function
 PauseHintDisplay,0x00423560,function
 HintDisplayUpdateCallback,0x00424190,function
 HintDisplayDrawCallback,0x004241A0,function
+SaveHintText,0x00424CC0,function

@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete Hint persistence424CC0/2470 now sourced, real
+shared-file services, CP932 header, secondary banks and 255-record cap.
+Selected cold2454/2470 with all200/200 native fields role-bound; strict
+extent rejects. See HINT_DATA_SAVING.md.
+
 December 11 dispatcher independent area-service inputs: actual dynamic
 center/radius/filter/protection context recovers all four separate
 512/513/532/533 branches at56/native57 bytes, explicit second-service

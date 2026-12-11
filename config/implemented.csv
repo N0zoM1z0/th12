@@ -983,3 +983,4 @@ ConstructHintDisplayOwner
 PauseHintDisplay
 HintDisplayUpdateCallback
 HintDisplayDrawCallback
+SaveHintText
