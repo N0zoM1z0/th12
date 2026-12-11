@@ -37,14 +37,15 @@ char *__stdcall ReadTitleMusicCommentLine(char *start, int *remaining, char *des
         strcpy(destination, start);
         ++cursor;
         int left = length - 1;
-        for (;;)
+        char value = *cursor;
+        *remaining = left;
+        while (value == '\n' || value == '\r')
         {
-            char value = *cursor;
-            *remaining = left;
-            if (value != '\n' && value != '\r') break;
             if (!left) break;
             ++cursor;
             --left;
+            value = *cursor;
+            *remaining = left;
         }
     }
     return cursor;

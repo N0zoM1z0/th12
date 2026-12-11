@@ -45,3 +45,15 @@ passes mixed CR/LF, consecutive separators, empty lines, unterminated
 lines, count exhaustion, preserved destination and input mutation tests.
 The tests use accessible trailing NUL storage and do not establish
 malformed-input safety or native game execution equivalence.
+
+## December 11: restore the final separator scan
+
+The post-copy scan reads the next character before publishing the remaining
+count, then repeats these operations in the loop body. The native private
+registers, complete 89-byte owner and byte-copy/post-copy loop are recovered.
+The strict selected cold comparison has seven differing bytes (+18..+24
+decimal), all in the initial scan's increment/decrement/count-store and
+newline-compare scheduling. Earlier 90-byte candidate had 37 differing or
+missing positions. Several first-scan source variants were rejected because
+they did not improve the seven-byte frontier. The 59-byte skip owner remains
+exact after rebuilding both units; the real-CRT line examples pass again.
