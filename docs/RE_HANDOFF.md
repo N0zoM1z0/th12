@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 focused Hint loader source fixture passes with real VC9 CRT,
+Win32 resource disk reads and balanced critical section; all fields,
+list copy/primary-only, cap255, malformed closing quote and mismatch
+cleanup covered. Archive and trace are test-only observation boundaries.
+No original runtime parity claim.
+
 December 11 new medium owner LoadHintText424240/2002 fully sourced
 with actual resource, line parser, constructor, append and two stage
 banks; final selected cold1997 bytes, all71 candidate links role-bound

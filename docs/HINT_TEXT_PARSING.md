@@ -86,3 +86,22 @@ just the decoded1997 code bytes; the candidate's coincident size does
 not license cropping. Real resource, text, lifetime and append provider
 bodies are included in the comparison graph. The selected diagnostic
 executable is not a runnable game.
+
+
+## Focused source execution
+
+`scripts/test-hint-data-loading.py` builds the maintained parser, four text
+helpers, lifetime and keyword definitions, shared list append, actual
+LoadResourceFile and LeaveRuntimeCriticalSection with the pinned real CRT.
+It uses Win32 temporary disk files and a real critical section. The archive
+read is an unreachable test-only observation boundary (asserts on entry),
+and trace output is observed at a test-only no-op logging boundary.
+
+Passing examples cover the actual 61-entry lookup (including omitted
+boss_card_11), whitespace-only input, split preserving previous value,
+comment and blank skipping, last-line untrimmed behavior, disk failure
+and lock balance, stage validity, all parsed fields, signed scale clamps,
+partial RGB, missing closing quote, two independent list banks with
+correct self/previous links, 255-entry cap, new stage reset, primary-only
+mode and version-mismatch cleanup preserving the dangling head values.
+No original-game execution or whole-product equivalence is asserted.
