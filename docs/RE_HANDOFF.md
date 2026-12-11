@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 steering follow-up: the young-shot condition and explicit
+double-to-float absolute value recover the native arithmetic and >=60
+block order. Fresh selected cold owner495/native500, all17 fields bound
+diagnostically, 295 differing/missing positions. The cached-pointer clear
+tail and master/zero registers remain open. Focused source fixture passes
+after rebuilding the changed TU and relinking its support context.
+
 December 11 additional XY-angle leaves: 004088F0/31 and 00439380/31 pass
 strict cold replay (one CRT field each). 004393A0/35 now has a natural
 output-pointer implementation, initially 24 bytes with the observed

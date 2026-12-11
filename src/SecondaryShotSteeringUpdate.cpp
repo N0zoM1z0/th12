@@ -52,11 +52,9 @@ int __fastcall UpdateSecondarySteeringShot(SecondaryActorReferencesView *,
                 SecondaryShotPositionAngle(&shot->motion.position, &target->state.world.position),
                 shot->motion.angle);
             float speed = shot->motion.speed;
-            if (shot->time.current >= 60)
-                shot->motion.speed = static_cast<float>(speed + static_cast<double>(0.2f));
-            else
+            if (shot->time.current < 60)
             {
-                float magnitude = fabsf(difference);
+                float magnitude = static_cast<float>(fabs(static_cast<double>(difference)));
                 if (magnitude >= static_cast<double>(0.7853981852531433f))
                 {
                     speed = static_cast<float>(speed - static_cast<double>(0.2f));
@@ -72,6 +70,8 @@ int __fastcall UpdateSecondarySteeringShot(SecondaryActorReferencesView *,
                 SetActorInstructionMotionAngle(&shot->motion, NormalizeAngle(angle));
                 shot->motion.speed = speed;
             }
+            else
+                shot->motion.speed = static_cast<float>(speed + static_cast<double>(0.2f));
             return 0;
         }
     }

@@ -65,3 +65,24 @@ master, cached serial failure, ineligible cached actor, strict radius
 boundary, acquisition, all three angular bands, frame-60 speed behavior and
 three standalone math helpers pass. The original game is not executed by
 this test, and the diagnostic linked-PE candidate is not used as a runtime.
+
+
+## December 11: restore the young-shot branch and rounded magnitude
+
+The frame-60 condition is now expressed as the native young-shot branch
+followed by the older-shot speed-only arm. Converting the float difference
+to double for `fabs` and explicitly rounding the absolute result back to
+float recovers the native single scratch-store/reload, the double pi/4
+comparison and the float pi/12 comparison; the signed difference remains
+live for the final angle adjustment. The candidate now places the >=60
+arm after the angle update. Selected cold comparison is 495/native500
+bytes, all17 fields diagnostically bound, and 295 differing/missing byte
+positions (previously499/500 and292). This is a structural improvement
+in the arithmetic/branch schedule, not a reduction in the overall
+positional byte difference count. The remaining 5-byte extent gap follows
+the merged cached-pointer clear tail; native master/zero registers are
+still exchanged. A double-magnitude-only variant lost a native field;
+reversing the clearing stores or explicitly labeling the fallback gave
+identical code, so those variants were discarded. The focused steering
+and math source fixture passes after recompiling the changed TU and
+relinking the retained real-CRT support objects.
