@@ -972,3 +972,6 @@ LookupHintKeyword
 ReadHintLine
 SplitHintLine
 TrimHintText
+ConstructHintData
+ClearHintLists
+LoadHintText
