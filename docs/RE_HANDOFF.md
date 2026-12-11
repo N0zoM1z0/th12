@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 full Hint lifecycle source fixture passes real CRT, disk,
+chain registration/removal, VM allocate/bind/publish/lookup and tween.
+Three scale/alignment branches, opacity regions, ring wrap, related VM
+mark, mode2 save/secondary bank/cap255 and lock balance covered.
+Interpreter, lower text adapter, logging and unused archive are test-only
+observation boundaries. No original runtime equivalence claim.
+
 December 11 full Hint lifetime: five newly bounded gap entries.
 Destroy423580/362 and release wrappers4237A0/18,4237C0/18 exact after
 selected cold replay (23/2/2 fields). Init423480 cold223/native223

@@ -140,3 +140,29 @@ contributions with zero differences. The selected build completed and
 wrote its receipt despite the outer tool deadline; comparison consumed
 that actual persisted receipt. No product integration or original runtime
 parity claim.
+
+
+## Focused full-lifecycle source execution
+
+`scripts/test-hint-display-lifecycle.py` links the maintained loader,
+writer, lifetime and display code against the real VC9 CRT, Win32 file
+operations, actual chain registration/removal, VM allocation, binding,
+publication, lookup, three formatters and tween setup. The fixture works
+inside its own ignored build/tests/hint-display-lifecycle directory. It
+never writes a game or user hint file. The script-interpreter call supplies
+a synthetic test sprite, the lower text adapter records the actual formatted
+text and position arguments, logging is ignored, and the unused archive
+path asserts if entered. These are test-only observation boundaries;
+production implementations remain unchanged.
+
+Passing checks: actual factory/singleton and sentinel layout, both priority
+registrations and callback values, pause flags, unmatched positive count,
+three scale/script/font and alignment branches, native text x calculations,
+old VM/related-link release, actual tween endpoints and VM color/time/alpha,
+five distance/opacity regions, missing ID clearing, active alpha-tween skip,
+base/counter behavior, ten-slot wrap, destructor chain removal and VM marks,
+mode2 auto/user loader banks and real conditional persistence. All twelve
+critical-depth bytes balance. The initial fixture had assigned the related
+node at the wrong physical field; corrected to the actual drawNode.next
+(14h) and verified the related-child release mark. No original-game runtime
+parity or full GDI glyph output claim.

@@ -30,3 +30,13 @@ Shifted-field diagnostic has1889 differing positions; strict extent rejects
 the complete candidate. No exact credit, artificial padding or assembly.
 Nominal original declaration, codegen layout and whole-game equivalence
 remain open.
+
+
+The focused full-lifecycle fixture exercises the real writer on deletion in
+mode2, using isolated synthetic auto/user input files and a real locked
+shared handle. Checks cover the timestamp/version header, positive and
+negative Remain, truncated signed position, all output fields, the omitted
+user-only and zero-remain records, 255-record cap, nonempty StageEnd
+markers, no NUL written, and balanced critical depths. The original closed
+handle value is explicitly checked before the fixture resets it. See
+HINT_DISPLAY.md and scripts/test-hint-display-lifecycle.py.
