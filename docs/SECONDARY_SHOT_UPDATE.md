@@ -33,3 +33,14 @@ supports were compiled; unchanged compatible objects were reused.
 The complete primary contribution is 923/native903 bytes, all 25
 native external reference occurrences mapped and no extra fields.
 Nonexact; no cold receipt or original-game runtime equivalence claim.
+
+The focused VC9 i386 real-CRT test executes the actual motion
+composition, angle/polar primitives, geometry builders, registry
+lookup, release and timer sources. It exercises inactive and last
+slots, hit reset before callback, primary/auxiliary positions and
+rotation, strict quad edges, retention with a single corner inside,
+grace time, types 2/3, distinct primary-missing and offscreen
+cleanup, related-node release gating, radial motion and fractional
+time scale. The descriptor callback and VM allocations are fixture
+inputs. The test passes; this does not establish whole-game
+equivalence or malformed-input safety.

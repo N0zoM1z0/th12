@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 shot-update real-CRT fixture passes actual motion,
+geometry, VM retirement, both registry lists, corner boundaries,
+type-specific retention and timers. See SECONDARY_SHOT_UPDATE.md.
+
 December 12 shot update439B10/903 now sourced: 256 active records,
 callback, Cartesian/polar motion, quad/type-specific culling, missing
 VM/auxiliary retirement, positions and timer. Incremental923/903,
