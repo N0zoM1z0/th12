@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 item value pickup: 004270B0/262 complete natural C++ using
+actual queue, tween and refresh dependencies; cold259 bytes, all18
+fields role-bound,240 diagnostic differences. Native EAX selector/ECX
+item restored; strict extent rejects. See SECONDARY_ITEM_VALUE_PICKUP.md.
+
 December 11 item ending/value event fixture passes56 transition
 combinations and four animation refresh cases, real callbacks/lookup,
 queue reload and cyclic slots. Factory/interpreter are test-only

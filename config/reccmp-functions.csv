@@ -965,3 +965,4 @@ ResetSecondaryItemPrimaryAnimation,0x00427B00,function
 SignalAnimationOffsetEvent,0x00421820,function
 TrySecondaryItemEndingTransition,0x004271C0,function
 RefreshSessionValueAnimationEvents,0x004214B0,function
+ApplySecondaryItemValuePickup,0x004270B0,function
