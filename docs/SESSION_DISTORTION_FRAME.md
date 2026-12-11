@@ -55,3 +55,22 @@ actual event callbacks, smoothed origin and translated VM position,
 selection flag clear, ASCII score/dollar and clear/attempt strings,
 alpha and option restoration, and missing-VM clearing. Source execution
 passes, not a claim of original executable runtime parity.
+
+
+## Native decay division and rounded origin publication
+
+Two ordinary compound score assignments allow VC9 to retain the native
+signed IDIV by10 and single final write instead of its earlier multiply/
+shift quotient. Capture the renderer independently before publishing the
+origin; the observed x reload is expressed as a scoped const volatile
+read (original qualification remains unknown). This avoids keeping a
+rounded x87 value across the lookup and restores the three actual memory
+loads and independent stores. Selected update515/native514 with16/16
+role-bound fields, shifted diagnostic466->260. A whole-vector temporary
+trial gave539/514; it was replaced with component updates. The drawing
+record bank and index are captured independently, with the two setup and
+reset option stores expressed separately. Selected draw319/native320
+with20/20 fields, shifted diagnostic136->126. Fresh affected cold build
+retains both ten-byte exact callbacks. Both larger functions still reject
+strict extent; neither receives exact credit. The full focused frame and
+timing source fixture passes again.

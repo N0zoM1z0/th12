@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 distortion frame refinement: native decay IDIV, independent
+renderer capture and observed x reload, cold update515/514 (16/16 fields;
+466->260 diagnostic positions); draw319/320 (20/20;136->126). Both actual
+callbacks still strict exact, focused source fixture passes. See
+SESSION_DISTORTION_FRAME.md.
+
 December 11 distortion frame/timing source fixture passes actual timer,
 notify/lookup, ASCII queue, recording/playback memory sequences and
 code leaves, with deterministic test-only clock and unreachable
