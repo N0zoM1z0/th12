@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 item draw/tween/value source fixture passes. Actual CRT
+conversion and storage paths, 2648-record traversal, post-draw marker
+ordering, timer and signed value rules checked. Rendering is a test-only
+observation boundary; no original-game execution claim. Replay scan
+local/scope/argument trials retained301 bytes and were discarded.
+
 December 11 new item drawing owner: 00427230/335 complete natural C++
 with native 2648-record bound (not2664 allocation), primary/secondary
 VM selection, coordinates and alpha. Selected cold335 bytes, all13

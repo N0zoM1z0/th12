@@ -31,3 +31,16 @@ address-anchor harness, not replacement implementations. Its candidate
 renderer is passed in ECX rather than the native stack word. The
 remaining differences include vector transfer scheduling, two draw
 call ABIs and the loop tail. No exact or original runtime claim.
+
+## Focused source execution
+
+The real-CRT fixture `scripts/test-secondary-item-drawing-and-tween.py`
+checks active/inactive/disabled items, the ordered Y=8 boundary, the
+secondary VM position and low-byte alpha conversion, draw selection,
+post-draw marker writes and the excluded final16 records. A test-only
+renderer observation boundary records the actual VM pointer and old
+marker, and returns a failure value to demonstrate that the marker
+write still follows the draw. The non-runnable comparison context
+continues to link the actual maintained renderer body. This fixture
+does not execute that renderer or establish original-game runtime
+equivalence. All examples pass.

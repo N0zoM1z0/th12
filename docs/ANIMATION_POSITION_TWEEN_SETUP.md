@@ -21,3 +21,9 @@ Fresh selected cold PE/MAP/PDB comparison reproduces the native EAX VM,
 EDX initial, ECX target, two stack arguments, RET8, all228 bytes and
 seven linked fields with zero differences. The actual menu and item
 caller owners remain separate obligations.
+
+The same focused item/tween real-CRT fixture verifies the existing VM
+position as initial input, independent target and nonzero external
+controls, signed duration and byte mode, first-use timer binding,
+preservation of a live alternate scale, unrelated flags, negative-zero
+and NaN endpoint words. All examples pass.

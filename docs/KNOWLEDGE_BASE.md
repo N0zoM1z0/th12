@@ -6976,3 +6976,7 @@ provides both fields; no new settings allocation is inferred. Native
 ESI receiver and two linked fields match in a fresh selected cold
 comparison. This leaf does not itself award graze, increment the
 separate graze counter or trigger rendering or sound.
+
+The `test-secondary-item-drawing-and-tween.py` real-CRT fixture also
+checks scaled value addition, negative truncation, upper clamping,
+wrapped signed addition and unchanged unrelated settings fields.
