@@ -3,6 +3,7 @@
 #include "SecondaryScriptCalls.hpp"
 #include "SecondaryManagerLifecycle.hpp"
 #include "ResourceFile.hpp"
+#include "MainRuntimeMode.hpp"
 
 // Independent genuine service inputs retain the full owners.
 extern "C" int __stdcall SessionScriptPreviewProbe(int operation, SessionScriptPreviewView *owner,
@@ -19,6 +20,7 @@ extern "C" int __stdcall SessionScriptPreviewProbe(int operation, SessionScriptP
     case 4: return UpdateSecondaryScripts(manager, delta);
     case 5: return reinterpret_cast<int>(CreateSecondaryManager(program, name));
     case 6: return reinterpret_cast<int>(LoadResourceFile(name, size, disk));
+    case 7: SetNextRuntimeMode(static_cast<MainRuntimeView *>(context), amount); return 0;
     default: StartRuntimeWorker(worker, routine, context); return 0;
     }
 }

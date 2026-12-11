@@ -38,7 +38,7 @@ __forceinline void ClearPreviewManager(SessionScriptPreviewView *owner)
 int __cdecl LoadSessionScriptPreview()
 {
     SessionScriptPreviewView *owner = g_SessionScriptPreview;
-    char filename[256];
+    char filename[MAX_PATH];
     sprintf(filename, g_AnimationPathFormat, owner->scriptNames[owner->files.position.current]);
     ClearPreviewManager(owner);
     owner->manager = 0;

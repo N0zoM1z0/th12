@@ -61,3 +61,21 @@ The complete actual direct service bodies are included; unresolved
 transitive diagnostic imports and data anchors are not executable game
 providers. No runtime equivalence, whole-product closure, or exact credit
 for the larger owners is asserted.
+
+
+## Path storage and independent runtime input
+
+The loading owner's native 108h frame contains a MAX_PATH (260-byte)
+filename buffer plus the cookie, rather than the previous 256-byte buffer.
+The corrected selected candidate remains277 bytes, all10 fields bind and
+normalized positional differences decrease12 to8 (remaining constructor
+vtable/store and push scheduling). The probe also preserves the actual
+SetNextRuntimeMode service with independent runtime and mode inputs rather
+than letting LTCG eliminate the fixed receiver from the caller. The selected
+controller grows918 to934/native934, restores the actual runtime address
+field (36/41) and decreases shifted positional differences762 to470.
+The 8-byte worker remains zero-difference in the same selected context.
+A trial volatile input projection restored all41 fields but increased
+size to966 and differences to798; it was discarded rather than imposing
+unproved volatile semantics. These are selected incremental diagnostics
+with unchanged support objects, not new exact receipts.

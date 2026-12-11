@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 script preview refinement: MAX_PATH filename restores native
+108h frame, selected loader277/277,10/10 fields, diagnostic12->8.
+Independent runtime/mode context gives controller934/934,36/41 fields,
+diagnostic762->470; worker still zero. Incremental diagnostics only.
+
 December 11 SessionOwner4528 independent script preview: complete
 update43E8D0/934 and load43E720/277 sourced with actual menu, worker,
 filename, resource, program, manager and scheduler services. Selected
