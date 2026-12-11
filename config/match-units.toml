@@ -27056,3 +27056,36 @@ linkages = [
   { offset = 40, type = "REL32", symbol = "?FindRelatedAnimationVmByScript@@YGPAUSceneAnimationVmView@@PAU1@H@Z", target = 0x00462020 },
   { offset = 72, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630 },
 ]
+
+[units.retire-title-animation-slot]
+artifact_kind = "linked-pe"
+source = "src/TitleAnimationSlotControl.cpp"
+inputs = ["src/TitleAnimationSlotControl.hpp", "src/TitleSceneLifetime.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "probes/title-animation-slot-control-context.cpp"]
+output_dir = "build/match-linked/TitleAnimationSlotControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleAnimationSlotControlProbe@24"
+functions = ["RetireTitleAnimationSlot"]
+symbol = "?RetireTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z"
+target_address = 0x0043EFD0
+size = 32
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
+]
+
+[units.execute-title-animation-slot-event-3]
+artifact_kind = "linked-pe"
+source = "src/TitleAnimationSlotControl.cpp"
+inputs = ["src/TitleAnimationSlotControl.hpp", "src/TitleSceneLifetime.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "probes/title-animation-slot-control-context.cpp"]
+output_dir = "build/match-linked/TitleAnimationSlotControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleAnimationSlotControlProbe@24"
+functions = ["ExecuteTitleAnimationSlotEvent3"]
+symbol = "?ExecuteTitleAnimationSlotEvent3@@YGXPAUTitleSceneView@@H@Z"
+target_address = 0x0043F010
+size = 21
+frontier = true
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?SignalAndExecuteAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x004619E0 },
+]

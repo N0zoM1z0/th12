@@ -184,3 +184,20 @@ The root/notify-only owner is95/native90 bytes, differing in the
 constant event materialization after the two lookup calls. Strict
 extent rejects the latter. The diagnostic link is not executed and
 the interpreter's codegen frontier remains independent.
+
+## December 11: title slot event-1 retirement and event-3 execution
+
+The physical 0043EFD0/32 owner sends event1 through the ordinary notify
+provider and then clears the indexed ID slot at title-state+2C8h. Its
+callers include the card-menu and music-comment menu states. The
+0043F010/21 owner instead sends event3 through the notify-and-execute
+provider without clearing the ID. The bounded independent event/renderer
+inputs retain the actual helper bodies in the link. The retirement owner
+is strictly exact over all32 bytes and its sole REL32 field. The event3
+owner has the native21-byte extent and bound REL32, but the first ID load
+uses exchanged receiver/index registers and EAX instead of EDX; three
+strict byte differences remain. The diagnostic context does not establish
+complete runtime equivalence of the title menu or the interpreter.
+
+Three explicit constant-event variants for 0043F040 retained the same
+95-byte result. They were not substituted for the simpler Notify call.

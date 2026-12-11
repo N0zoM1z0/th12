@@ -947,3 +947,5 @@ PositionAngle46A4E0,0x0046A4E0,function
 CountStoredCardCategory,0x0040D840,function
 SignalTitleRootRelatedAnimation,0x0043F040,function
 SignalAndExecuteTitleSlotRelatedAnimation,0x0043F0A0,function
+RetireTitleAnimationSlot,0x0043EFD0,function
+ExecuteTitleAnimationSlotEvent3,0x0043F010,function

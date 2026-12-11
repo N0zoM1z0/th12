@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title slot control: 0043EFD0/32 newly sourced and exact
+(event1 then clear ID); 0043F010/21 newly sourced, three register
+encoding differences with its only link replayed. Actual event
+providers retained. See ANIMATION_BINDINGS.md.
+
 December 11 dispatcher 500: state-relative reset/default stores recover
 the native record and vector bank displacements, interval163/native164
 (was154). Complete selected17,588/native17,740, frame0x2d8, all143
