@@ -78,3 +78,18 @@ The ComputeRuntimeImageChecksum4516A0 dependency is also sourced and
 cold-compared independently (246/246 bytes,9 fields,13 register-encoding
 differences). See RUNTIME_IMAGE_CHECKSUM.md. Three direct startup owners
 remain unsourced: launch context, options dialog and scene initialization.
+
+## Actual configuration/checksum integration
+
+The maintained main-loop recipe now includes the actual RuntimeConfiguration,
+RuntimeImageChecksum, ReplaySettingsSnapshot and ResourceFile providers.
+Selected incremental link recompiled the main primary and reused retained
+real supports and freshly compiled dedicated configuration/checksum
+objects. The first link hit the tool deadline; resuming the link succeeded
+with actual named source contributions for both direct dependencies,
+not unresolved aliases. The main contribution remains2128/native2117,
+203/205 fields role-bound vs202 native,2007 shifted positions. Its two
+new direct providers generate540 and238 bytes in this different LTCG
+graph; their independent strict matching receipts remain separate.
+Three direct startup owners remain open. This is incremental diagnostic
+evidence, not fresh complete cold acceptance or executable closure.

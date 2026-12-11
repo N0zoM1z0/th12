@@ -35,6 +35,13 @@ December 11 runtime configuration42FEB0/542 now strict exact, all62
 fields. Actual existing defaults, disk load, validation, binding copy,
 CP932 logs and writeback. See RUNTIME_CONFIGURATION.md.
 
+December 11 main-loop actual configuration/checksum integration: real
+RuntimeConfiguration, RuntimeImageChecksum, ReplaySettingsSnapshot,
+ResourceFile bodies added to recipe. Resumed selected link main2128/2117,
+203/205 fields,2007 positions; both direct providers are real source
+contributions. Three unsourced direct startup owners remain. Incremental
+only, no new cold receipt or exact credit. See RUNTIME_MAIN_LOOP.md.
+
 December 11 complete normal main loop44F560/2117 now sourced, actual
 startup, three schedulers, resize/device reset, restart and shutdown.
 Five direct startup owners remain open. Affected cold compiled all25
