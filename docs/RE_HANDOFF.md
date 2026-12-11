@@ -10,6 +10,11 @@ cold246/246 with all9 fields and13 register-encoding differences.
 Actual module filename/disk loader and modular word sum. Nonexact.
 See RUNTIME_IMAGE_CHECKSUM.md.
 
+December 11 actual runtime configuration disk fixture passes default/valid,
+six byte bounds, version/length, receiver distinction, write failure and
+lock balance. Isolated generated file, no user configuration touched.
+See RUNTIME_CONFIGURATION.md.
+
 December 11 image checksum4516A0/246 newly sourced. Selected cold246/246,
 all9 fields,13 strict differences (EBX/EBP interchange only). Real
 module-name/disk resource and modular word sum; nonexact. See

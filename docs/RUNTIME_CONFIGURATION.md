@@ -22,3 +22,19 @@ cold build passes strict complete extent and all62 linked fields. Actual
 defaults, resource, whole-file and log providers participate. No game
 configuration file or original runtime execution has been attempted.
 No assembly or artificial padding.
+
+
+## Focused disk configuration execution
+
+`scripts/test-runtime-configuration.py` builds the actual configuration,
+defaults, disk resource, whole-file writer, shared-file and logging code
+with the pinned VC9 i386 CRT. The fixture runs in its own ignored
+build/tests/runtime-configuration directory and never touches the user's
+configuration. It checks missing-file initialization, valid 60-byte data
+and updated joystick bindings, all six rejected byte boundaries, invalid
+version, extra-byte length rejection, distinct stack/global receiver
+semantics, exact 60-byte output, error logging on a directory in place of
+the filename and all twelve critical-depth balances. The deliberately
+unchecked short-file copy is not exercised. Trace and unused archive
+access are test-only boundaries; the archive path asserts if entered.
+The focused source fixture passes; no original-game runtime claim.
