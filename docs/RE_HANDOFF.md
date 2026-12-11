@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 SessionOwner4528 independent script preview: complete
+update43E8D0/934 and load43E720/277 sourced with actual menu, worker,
+filename, resource, program, manager and scheduler services. Selected
+cold918/934 (35/41 fields) and277/277 (10/10 fields,12 diagnostic
+differences), nonexact. Newly bounded worker43E710/8 is strict exact
+with real loader call. See SESSION_FILE_NAME_LIST.md.
+
 December 11 SessionOwner4528 filename list cleanup43E380/83 newly
 sourced and exact after selected cold build (both CRT free fields,
 zero differences). Actual destructor43E520 and reload43E8D0 callers

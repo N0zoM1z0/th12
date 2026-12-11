@@ -28320,3 +28320,103 @@ linkages = [
   { offset = 28, type = "REL32", symbol = "_free", target = 0x0046C941 },
   { offset = 61, type = "REL32", symbol = "_free", target = 0x0046C941 },
 ]
+
+[units.update-session-script-preview]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionScriptPreview.cpp"
+inputs = ["src/SessionScriptPreview.hpp", "src/SessionFileNameList.hpp", "src/MenuSelection.hpp", "src/SecondaryScriptCore.hpp"]
+support_sources = ["src/SessionFileNameList.cpp", "src/MenuSelection.cpp", "src/RuntimeWorkerStart.cpp", "src/RuntimeWorker.cpp", "src/MainRuntimeMode.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryManagerFactory.cpp", "src/SecondaryManagerLifecycle.cpp", "src/SecondaryProgram.cpp", "src/ResourceFile.cpp", "probes/session-script-preview-context.cpp"]
+output_dir = "build/match-linked/SessionScriptPreview"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionScriptPreviewProbe@52"
+functions = ["UpdateSessionScriptPreview"]
+symbol = "?Update@SessionScriptPreviewView@@QAEHXZ"
+target_address = 0x0043E8D0
+size = 934
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 71, type = "REL32", symbol = "?UpdateSecondaryScripts@@YGHPAUSecondaryManager@@M@Z", target = 0x00468D90, addend = 0 },
+  { offset = 141, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 149, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 160, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 168, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 176, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 187, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 217, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 235, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 0 },
+  { offset = 240, type = "REL32", symbol = "?SetNextRuntimeMode@@YGXPAUMainRuntimeView@@H@Z", target = 0x0040F720, addend = 0 },
+  { offset = 280, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 288, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 299, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 307, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 315, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 326, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 332, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 16 },
+  { offset = 392, type = "REL32", symbol = "?CreateSecondaryManager@@YGPAUSecondaryManager@@PAUSecondaryProgramView@@PBD@Z", target = 0x00469570, addend = 0 },
+  { offset = 433, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 441, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 452, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 460, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 468, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 479, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 485, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 511, type = "DIR32", symbol = "?SessionScriptPreviewLoadWorker@@YAIXZ", target = 0x0043E710, addend = 0 },
+  { offset = 516, type = "REL32", symbol = "?StartRuntimeWorker@@YGXPAURuntimeWorkerView@@P6GIPAX@Z1@Z", target = 0x00464CB0, addend = 0 },
+  { offset = 533, type = "REL32", symbol = "?ClearSessionFileNameList@@YGXPAUSessionFileNameListView@@@Z", target = 0x0043E380, addend = 0 },
+  { offset = 543, type = "DIR32", symbol = "?g_ScriptViewerFilePattern@@3QBDB", target = 0x0049F7D8, addend = 0 },
+  { offset = 549, type = "DIR32", symbol = "__imp__FindFirstFileA@8", target = 0x00498078, addend = 0 },
+  { offset = 569, type = "DIR32", symbol = "__imp__FindNextFileA@8", target = 0x0049807C, addend = 0 },
+  { offset = 580, type = "DIR32", symbol = "__imp__FindClose@4", target = 0x00498080, addend = 0 },
+  { offset = 606, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 619, type = "DIR32", symbol = "?g_ScriptViewerFilePattern@@3QBDB", target = 0x0049F7D8, addend = 0 },
+  { offset = 628, type = "DIR32", symbol = "__imp__FindFirstFileA@8", target = 0x00498078, addend = 0 },
+  { offset = 659, type = "REL32", symbol = "_malloc", target = 0x0046D04A, addend = 0 },
+  { offset = 710, type = "DIR32", symbol = "__imp__FindNextFileA@8", target = 0x0049807C, addend = 0 },
+  { offset = 730, type = "DIR32", symbol = "__imp__FindClose@4", target = 0x00498080, addend = 0 },
+  { offset = 892, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 926, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+]
+
+[units.load-session-script-preview]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionScriptPreview.cpp"
+inputs = ["src/SessionScriptPreview.hpp", "src/SessionFileNameList.hpp", "src/MenuSelection.hpp", "src/SecondaryScriptCore.hpp"]
+support_sources = ["src/SessionFileNameList.cpp", "src/MenuSelection.cpp", "src/RuntimeWorkerStart.cpp", "src/RuntimeWorker.cpp", "src/MainRuntimeMode.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryManagerFactory.cpp", "src/SecondaryManagerLifecycle.cpp", "src/SecondaryProgram.cpp", "src/ResourceFile.cpp", "probes/session-script-preview-context.cpp"]
+output_dir = "build/match-linked/SessionScriptPreview"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionScriptPreviewProbe@52"
+functions = ["LoadSessionScriptPreview"]
+symbol = "?LoadSessionScriptPreview@@YAHXZ"
+target_address = 0x0043E720
+size = 277
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 24, type = "DIR32", symbol = "?g_SessionScriptPreview@@3PAUSessionScriptPreviewView@@A", target = 0x004B4528, addend = 0 },
+  { offset = 46, type = "DIR32", symbol = "?g_AnimationPathFormat@@3QBDB", target = 0x004A0F40, addend = 0 },
+  { offset = 52, type = "REL32", symbol = "_sprintf", target = 0x0046CBBB, addend = 0 },
+  { offset = 104, type = "REL32", symbol = "_free", target = 0x0046C941, addend = 0 },
+  { offset = 125, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10, addend = 0 },
+  { offset = 141, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 161, type = "DIR32", symbol = "??_7SecondaryProgramView@@6B@", target = 0x0049FC28, addend = 0 },
+  { offset = 180, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 266, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+]
+
+[units.session-script-preview-load-worker]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SessionScriptPreview.cpp"
+inputs = ["src/SessionScriptPreview.hpp", "src/SessionFileNameList.hpp", "src/MenuSelection.hpp", "src/SecondaryScriptCore.hpp"]
+support_sources = ["src/SessionFileNameList.cpp", "src/MenuSelection.cpp", "src/RuntimeWorkerStart.cpp", "src/RuntimeWorker.cpp", "src/MainRuntimeMode.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryManagerFactory.cpp", "src/SecondaryManagerLifecycle.cpp", "src/SecondaryProgram.cpp", "src/ResourceFile.cpp", "probes/session-script-preview-context.cpp"]
+output_dir = "build/match-linked/SessionScriptPreview"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionScriptPreviewProbe@52"
+functions = ["SessionScriptPreviewLoadWorker"]
+symbol = "?SessionScriptPreviewLoadWorker@@YAIXZ"
+target_address = 0x0043E710
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?LoadSessionScriptPreview@@YAHXZ", target = 0x0043E720, addend = 0 },
+]

@@ -990,3 +990,6 @@ CreateHintDisplayOwner
 DestroyAndFreeHintDisplayOwner
 DeleteHintDisplayOwner
 ClearSessionFileNameList
+LoadSessionScriptPreview
+UpdateSessionScriptPreview
+SessionScriptPreviewLoadWorker

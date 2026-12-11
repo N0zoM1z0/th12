@@ -663,6 +663,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043E250,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043E380,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043E520,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043E710,unknown,SessionScriptPreview,indeterminate,unknown,th12-session-script-preview-worker-origin-2026-12-11
 0x0043E720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043E8D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043EC80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

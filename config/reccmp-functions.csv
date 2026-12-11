@@ -991,3 +991,6 @@ CreateHintDisplayOwner,0x00423750,function
 DestroyAndFreeHintDisplayOwner,0x004237A0,function
 DeleteHintDisplayOwner,0x004237C0,function
 ClearSessionFileNameList,0x0043E380,function
+LoadSessionScriptPreview,0x0043E720,function
+UpdateSessionScriptPreview,0x0043E8D0,function
+SessionScriptPreviewLoadWorker,0x0043E710,function
