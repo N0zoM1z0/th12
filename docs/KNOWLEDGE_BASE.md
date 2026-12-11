@@ -6964,3 +6964,15 @@ two ChainManagerView heads. The bounded two-head probe retains the native
 EAX element input. All12 primary PDB contribution bytes match, with no
 linked fields. The ordinary helper does not assert a recovered nominal
 destructor or change the class lifetime behavior of unrelated owners.
+
+
+## Scaled settings value addition (00427CA0)
+
+The 37-byte owner used at 004269B4/00426A8C/00426C33 receives the actual
+session settings and a stack float. It scales by double100, truncates
+toward zero, adds in the 32-bit word at38h and clamps only against the
+signed upper limit atB4h. The existing SecondaryGrazeSettingsView
+provides both fields; no new settings allocation is inferred. Native
+ESI receiver and two linked fields match in a fresh selected cold
+comparison. This leaf does not itself award graze, increment the
+separate graze counter or trigger rendering or sound.

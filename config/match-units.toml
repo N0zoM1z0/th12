@@ -27275,3 +27275,20 @@ linkages = [
   { offset = 27, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x004643D0 },
   { offset = 32, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x004643D0 },
 ]
+
+[units.add-secondary-graze-value]
+artifact_kind = "linked-pe"
+source = "src/SecondaryGrazeValue.cpp"
+inputs = ["src/SecondaryGrazeValue.hpp", "src/SecondaryGraze.hpp", "src/RuntimeSessionLifetime.hpp"]
+support_sources = ["probes/secondary-graze-value-context.cpp"]
+output_dir = "build/match-linked/SecondaryGrazeValue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryGrazeValueProbe@12"
+functions = ["AddSecondaryGrazeValue"]
+symbol = "?AddSecondaryGrazeValue@@YGXPAUSecondaryGrazeSettingsView@@M@Z"
+target_address = 0x00427CA0
+size = 37
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A3CE8 },
+  { offset = 11, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+]

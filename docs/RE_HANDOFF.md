@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 scaled settings value leaf: 00427CA0/37 newly sourced and
+exact with two linked fields. Reuses the reviewed graze settings
+projection; three real 00425C20 caller sites.
+
 December 11 dispatcher327: scoped volatile flag references retain the
 two observed motion mask passes and vector-store order. Interval235/235
 (was218), selected full owner17,632/native17,740, all143 classes and117/42
