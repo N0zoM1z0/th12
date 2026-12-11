@@ -503,3 +503,35 @@ changes either replay's native stack ABI or title's final EH-state store. This
 retains the table's exact owners and 440-byte/two-difference destructor. See
 [replay compiler context](REPLAY_SESSION_LIFETIME.md#candidate-compiler-context)
 for the bounded 441/448-byte controls and the unresolved production profile.
+
+## Title frame owner and menu dispatch (43F760)
+
+The reviewed stack-receiver owner spans 1184 bytes including a 16-entry
+absolute jump table (17 local fields including its dispatch operand).
+The maintained TitleSceneUpdate.cpp implements the entire owner:
+idle title page 1 counts 1800 frames, resets on low-word input, rotates
+demo2/demo1/demo0, loads the actual replay slot, chooses the first of
+eight nonnull stage records, publishes replay settings/asset table and
+mode 13, destroys the temporary replay and resets the idle counter.
+The source retains the native unchecked replay allocation/payload accesses.
+The original 5C14h counter and 5C18h flags govern the delayed five-frame
+title music start and the initial menu-entry animation request. Page zero
+invalidates renderer file slots 5,6,2,0, releases the ASCII transition,
+restores saved difficulty for demo return, and routes entry choices
+0/1/2/3 to the main, replay or music-page update. All sixteen page values
+are covered, including shared dummy-music paths for 2/9/12, then the
+native near-unit-scale or float-accumulating timer step. Twelve page
+handlers remain separate unresolved logical interfaces; no bodies are
+invented. The native jump table has fifteen distinct destinations
+(states 9 and 12 share one). Original nominal types and data ownership
+are not asserted.
+
+Selected VC9 /GL compilation produced the primary and all ten support
+objects (actual replay loader/destructor, menu page/selection, document
+mark, music/queue and transition providers plus independent caller
+context). The selected cold invocation was terminated during link, so
+the retained objects were linked in a resumed diagnostic without
+claiming a cold receipt. Full PE/MAP/PDB owner 1084/native1184, 77/77
+candidate external fields role-bound against 81 native; 17 local
+fields. Full extent remains nonexact. No whole-product or original
+runtime claim, assembly or padding.

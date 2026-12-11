@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title frame43F760/1184 now sourced: all16 page values,
+idle demo replay/settings handoff, delayed music and inline timer.
+Selected cold compiled primary and ten supports, interrupted link
+resumed diagnostic1084/1184,77/77 external roles vs81 native,17 local.
+No cold receipt or exact credit. Twelve page owners remain open.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 ending frame411100 selected cold with actual script owner
 (normal COFF support retains native stack input)114/native116,5/5 fields,
 48 positions. Both exact registered callbacks pass again. No new exact

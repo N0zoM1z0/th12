@@ -1067,3 +1067,4 @@ LoadEndingAnimationDocument,0x00410BA0,function
 LoadEndingAnimationDocumentForOwner,0x00411AB0,function
 EndingAnimationLoadWorker,0x00411AA0,function
 UpdateEndingScript,0x00411420,function
+UpdateTitleScene,0x0043F760,function
