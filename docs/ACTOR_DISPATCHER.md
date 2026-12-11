@@ -1830,3 +1830,20 @@ interval deviations471 (previous520). All143 ordered destination classes,
 The first area service still takes a pushed center rather than native EBX,
 and radius stack homes differ. This is a retained genuine call-context
 refinement, not a whole-body exact claim. Selected incremental link only.
+
+
+## December 11: recover native actor flag bitfield stores
+
+324/444/446/449 use a natural four-byte bitfield projection of the actual
+actor flags word, preserving the low-bit assignment semantics of the
+integer input (not boolean coercion). This recovers the native shift,
+XOR against memory, mask and XOR-to-memory sequence instead of the
+previous cached full-word read and separate store. Selected 444/446/449
+intervals are34/74/31 versus native34/74/31 (previously38/78/35).
+Complete owner17668/native17740, frame2D0h, all143 ordered destination
+classes,117/42 member readers,48 raw integer readers and five BindScript
+calls remain. Absolute interval deviation improves471 to451, although
+complete size gap grows64 to72. The private integer reader ABI still
+differs. A trial placing the rank middle paths in nested blocks worsened
+the interval sum to557 and was reverted. Only the affected primary/probe
+were recompiled against retained supports, no strict exact credit.

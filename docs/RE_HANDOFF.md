@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher natural bitfield projection for324/444/446/449
+restores native memory XOR/mask/XOR writes. Selected444/446/449 intervals
+34/74/31 match native lengths; sum471->451, complete17668/17740,
+143 classes and117/42 readers retained. Rank block trial regressed and
+was reverted. Selected incremental diagnostic only.
+
 December 11 Spt Test full destructor43E520/439 now exact, all36 fields
 including parent EH handler. Actual CRT nonthrow contract and existing
 worker/chain/document support profiles remove extra8-byte EH state

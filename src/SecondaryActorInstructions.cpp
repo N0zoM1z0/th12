@@ -41,6 +41,20 @@
 
 namespace
 {
+// The opcode stores address individual bits in the observed actor flag word.
+struct ActorInstructionFlagBits
+{
+    unsigned int lower18 : 18;
+    unsigned int bit18 : 1;
+    unsigned int middle7 : 7;
+    unsigned int bit26 : 1;
+    unsigned int bit27 : 1;
+    unsigned int middle2 : 2;
+    unsigned int bit30 : 1;
+    unsigned int bit31 : 1;
+};
+typedef char ActorInstructionFlagBitsSize[(sizeof(ActorInstructionFlagBits) == 4) ? 1 : -1];
+
 struct SessionActorEmissionControlAddressView
 {
     unsigned char unknown000[0x4b0];
@@ -420,7 +434,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 324:
     {
         unsigned int value = ReadSecondaryIntArgument(owner->current, 0);
-        flags ^= (flags ^ (value << 18)) & 0x40000; break;
+        reinterpret_cast<ActorInstructionFlagBits *>(&flags)->bit18 = value; break;
     }
     case 528:
     {
@@ -1551,7 +1565,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 444:
     {
         unsigned int value = ReadIntArgument(0);
-        flags ^= (flags ^ (value << 26)) & 0x4000000; break;
+        reinterpret_cast<ActorInstructionFlagBits *>(&flags)->bit26 = value; break;
     }
     case 602:
     {
@@ -1833,7 +1847,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 446:
     {
         unsigned int value = ReadIntArgument(0);
-        flags ^= (flags ^ (value << 27)) & 0x8000000;
+        reinterpret_cast<ActorInstructionFlagBits *>(&flags)->bit27 = value;
         script16bc = ReadIntArgument(1); flags &= ~0x10000000u; script16c0 = scriptBase; break;
     }
     case 447: g_AnimationTimeScale = ReadFloatArgument(0); break;
@@ -1872,7 +1886,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 449:
     {
         unsigned int value = ReadIntArgument(0);
-        flags ^= (flags ^ (value << 30)) & 0x40000000; break;
+        reinterpret_cast<ActorInstructionFlagBits *>(&flags)->bit30 = value; break;
     }
     case 450: unknown234 = ReadIntArgument(0); break;
     case 455:
