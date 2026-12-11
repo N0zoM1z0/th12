@@ -29040,3 +29040,40 @@ linkages = [
   { offset = 1321, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2828 },
   { offset = 1327, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1412 },
 ]
+
+[units.copy-back-buffer-to-animation-texture]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationBackBufferCopy.cpp"
+inputs = ["src/AnimationBackBufferCopy.hpp", "src/AnimationTexture.hpp", "src/AnimationDocument.hpp", "src/RenderBatch.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/RenderBatch.cpp", "probes/animation-back-buffer-copy-context.cpp"]
+output_dir = "build/match-linked/AnimationBackBufferCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationBackBufferCopyProbe@12"
+functions = ["CopyBackBufferToAnimationTexture"]
+symbol = "?CopyBackBufferToAnimationTexture@@YGXPAURenderBatchView@@PBUAnimationBackBufferCopyRequest@@@Z"
+target_address = 0x004609D0
+size = 313
+linkages = [
+  { offset = 41, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 46, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 236, type = "REL32", symbol = "_D3DXLoadSurfaceFromSurface@32", target = 0x0046C71C, addend = 0 },
+]
+
+[units.flush-animation-back-buffer-copies]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationBackBufferCopy.cpp"
+inputs = ["src/AnimationBackBufferCopy.hpp", "src/AnimationTexture.hpp", "src/AnimationDocument.hpp", "src/RenderBatch.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/RenderBatch.cpp", "probes/animation-back-buffer-copy-context.cpp"]
+output_dir = "build/match-linked/AnimationBackBufferCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationBackBufferCopyProbe@12"
+functions = ["FlushAnimationBackBufferCopies"]
+symbol = "?FlushAnimationBackBufferCopies@@YAXXZ"
+target_address = 0x0044F4B0
+size = 48
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 26, type = "REL32", symbol = "?CopyBackBufferToAnimationTexture@@YGXPAURenderBatchView@@PBUAnimationBackBufferCopyRequest@@@Z", target = 0x004609D0, addend = 0 },
+]

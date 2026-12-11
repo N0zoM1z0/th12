@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 animation back-buffer copy4609D0/313 and four-slot flush
+44F4B0/48 newly sourced, actual render batch and COM surface lifecycle.
+Cold289/313 (3/3 fields) and58/48 (2/2), nonexact. See
+ANIMATION_BACK_BUFFER_COPY.md.
+
 December 11 complete Direct3D device creation450CC0/1338 now sourced,
 actual COM HAL/REF mode/fallback/refresh paths, CP932 log literals,
 camera matrices/capability checks and existing state/viewport providers.

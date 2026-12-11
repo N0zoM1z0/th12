@@ -1013,3 +1013,5 @@ SessionDistortionUpdateCallback
 SessionDistortionDrawCallback
 UpdatePauseRecordFrameTiming
 CreateRuntimeDevice
+CopyBackBufferToAnimationTexture
+FlushAnimationBackBufferCopies
