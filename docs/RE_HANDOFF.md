@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher ID-slot values: 259/262/269/274/275/276 pass
+existing typed AnimationVmId aggregates, removing temporary stack
+construction. Across142 bounded intervals sum of absolute deviations
+631->587; full selected17,600/native17,740, all143 classes and117/42
+member reads. Local structural progress, not exactness.
+
 December 11 ID-slot offset event: 00421820/16 newly sourced and exact,
 typed aggregate argument and actual notify provider. Distinct from the
 existing direct-VM 00421A10 owner. Original incoming reference open.

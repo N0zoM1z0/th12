@@ -1713,3 +1713,20 @@ tween duration clears unchanged. The complete primary contribution is
 argument reads and five BindScript calls. Register rotation in vector
 copies and the full dispatcher private ABI remain open. Selected
 incremental relink only; no exact credit.
+
+
+## December 11: pass existing animation ID slots as aggregates
+
+The five release arms (259/262/269/274/276) and notify arm275 now
+read the existing four-byte ID through the established AnimationVmId
+view rather than constructing an aggregate from its scalar word. The
+compiler emits direct ID loads and pushes instead of an extra outgoing
+stack object and scratch address. The six intervals change from
+240/221/110/102/55/121 to232/213/97/119/47/110, versus native
+230/218/99/120/51/109. The sum of absolute deviations across the142
+bounded opcode intervals falls from631 to587. The selected complete
+owner is17,600/native17,740 (was17,632); the overall length gap grows,
+but the actual ID passing and local branch shapes improve. Frame0x2d8,
+all143 ordered classes,117/42 member reads and five BindScript calls
+remain. The private factory ABI and ID-cell receiver registers remain
+open. No exactness or full runtime claim.

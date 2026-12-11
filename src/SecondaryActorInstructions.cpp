@@ -440,7 +440,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadSecondaryIntArgument(owner->current, 0);
         int script = ReadSecondaryIntArgument(owner->current, 1);
         unsigned int *id = &animationIds[index];
-        ReleaseSecondaryAnimation(*id);
+        ReleaseSecondaryAnimation(*reinterpret_cast<const AnimationVmId *>(id));
         *id = 0;
         if (script < 0) break;
         script = ReadSecondaryIntArgument(owner->current, 1);
@@ -572,7 +572,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadSecondaryIntArgument(owner->current, 0);
         int script = ReadSecondaryIntArgument(owner->current, 1);
         unsigned int *id = &animationIds[index];
-        ReleaseSecondaryAnimation(*id);
+        ReleaseSecondaryAnimation(*reinterpret_cast<const AnimationVmId *>(id));
         *id = 0;
         *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
         SceneAnimationVmView *vm = Animation(id);
@@ -593,7 +593,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     }
     case 276:
-        ReleaseSecondaryAnimation(animationIds[0]); animationIds[0] = 0;
+        ReleaseSecondaryAnimation(*reinterpret_cast<const AnimationVmId *>(&animationIds[0])); animationIds[0] = 0;
         animationIds[0] = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), scriptBase, 8).value;
         flags &= ~0x80000u; direction = 0;
         At<int>(this, 0x228) = scriptBase; At<int>(this, 0x224) = At<int>(this, 0x220);
@@ -602,7 +602,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
         unsigned int *id = &animationIds[index];
-        ReleaseSecondaryAnimation(*id);
+        ReleaseSecondaryAnimation(*reinterpret_cast<const AnimationVmId *>(id));
         *id = 0;
         int script = scriptBase + 5;
         *id = CreateActorAnimationVmId(ActorFile(At<int>(this, 0x220)), script, 8).value;
@@ -619,7 +619,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
         unsigned int *id = &animationIds[index];
-        ReleaseSecondaryAnimation(*id);
+        ReleaseSecondaryAnimation(*reinterpret_cast<const AnimationVmId *>(id));
         *id = 0;
         int additional = ReadSecondaryIntArgument(owner->current, 1);
         int script = Add(Add(scriptBase, additional), 5);
@@ -637,7 +637,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
         int event = ReadSecondaryIntArgument(owner->current, 1);
-        SignalSecondaryAnimationEvent(animationIds[index], event);
+        SignalSecondaryAnimationEvent(*reinterpret_cast<const AnimationVmId *>(&animationIds[index]), event);
         break;
     }
     case 327:
