@@ -102,6 +102,15 @@ typedef char SecondaryActorInstructionEmissionBaseLayout[
      offsetof(SecondaryActorInstructionEmissionBaseView, followupSound) == 0x694 &&
      sizeof(SecondaryActorInstructionEmissionBaseView) == 0x6a0) ? 1 : -1];
 
+// The state-relative cursor preserves both physical vector-bank offsets.
+struct SecondaryInstructionEmissionVectorView
+{
+    unsigned char unknown000[offsetof(SecondaryActorConstructionState, unknown152c)];
+    SecondaryInstructionRecordVectors vectors;
+};
+typedef char SecondaryInstructionEmissionVectorLayout[
+    (offsetof(SecondaryInstructionEmissionVectorView, vectors) == 0x152c) ? 1 : -1];
+
 template<class T> __forceinline T &At(void *object, int offset)
 { return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset); }
 __forceinline SecondaryInstructionSettings &Settings()
@@ -134,10 +143,11 @@ __forceinline int Interpolate(int low, int high)
 __forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
     int index, CameraVector &position)
 {
-    SecondaryInstructionRecordVectors &vectors = RecordVectors(self);
-    const CameraVector *selected = vectors.values + index;
-    const CameraVector &offset = selected[0];
-    const CameraVector &origin = selected[SecondaryInstructionRecordVectorCount];
+    const SecondaryInstructionEmissionVectorView *selected =
+        reinterpret_cast<const SecondaryInstructionEmissionVectorView *>(
+            reinterpret_cast<const unsigned char *>(self) + static_cast<unsigned int>(index) * sizeof(CameraVector));
+    const CameraVector &offset = selected->vectors.values[0];
+    const CameraVector &origin = selected->vectors.values[SecondaryInstructionRecordVectorCount];
     if (origin.z > 0.8999999761581421)
     {
         CameraVector sum = {origin.x + offset.x, origin.y + offset.y,

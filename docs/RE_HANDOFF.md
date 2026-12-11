@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher vector refinement: the typed state-relative cursor
+restores the native offsets in both position vector banks for 501/602/603/611.
+Selected owner17,716/native17,740 (24 short), frame0x2e0, all143 ordered
+classes. The four branch intervals are237/422/477/396 versus234/416/471/390.
+No exactness claimed; register/ABI and other layout gaps remain.
+
 December 11 new math leaves: 0043AC30/47, 0043AC60/48 and 0043AC90/31
 all pass strict selected cold comparison, each with its sole CRT linked
 field and zero differences. The shared-selector probe emitted shorter

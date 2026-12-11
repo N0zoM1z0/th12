@@ -1417,3 +1417,22 @@ entry, so intervals are 126/166 versus native159/118, and the compiler
 adds a float temporary store/reload at the common tail. The private ABI
 and complete extent remain open. This is a selected incremental link
 against retained support objects, not a canonical exact replay.
+
+
+## December 11: retain the state-relative emission-vector cursor
+
+The shared emission position helper now selects a typed state-relative view
+of the two contiguous eight-vector banks. Its compile-time layout check
+uses the existing physical state offset. All four consumers retain the
+original vector lookup and position semantics; the compiler now emits
+the native state-relative 0x152c/0x1530/0x1534 and 0x158c/0x1590/0x1594
+displacements instead of moving the vector base into the bank first.
+The 501 branch restores both native six-byte memory-operand addressing
+paths. The selected primary-TU contribution grows from 17,624 to 17,716
+bytes (24 short of native 17,740), with frame 0x2e0 and all 143 ordered
+opcode destinations preserved. The four measured branch intervals are
+237/422/477/396 versus native234/416/471/390. The vector-related code
+is structurally closer; register selection and some x87 operand ordering
+remain open. The 429 shared-label and 514 middle-first trials did not
+recover native branch order and were not retained. This is a selected
+incremental relink, not a canonical exact comparison or runtime proof.
