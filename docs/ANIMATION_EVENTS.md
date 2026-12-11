@@ -119,3 +119,9 @@ not recursive broadcast or interpreter calls. The ordinary branch-local
 stores and bounded live-VM caller retain the native ESI receiver and
 complete two-return sequence. Both physical owners pass strict selected
 cold comparison at45 bytes with no linked fields and zero differences.
+
+The focused `scripts/test-fixed-events-random.py` real-CRT fixture
+exercises both fixed wrappers with and without a callback. The callback
+sees the old event, mutates it and removes itself; the wrapper then
+stores its fixed event. The related node and child are unchanged.
+All examples pass. This is source-semantic evidence only.

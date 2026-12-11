@@ -133,3 +133,8 @@ and returns its low dword; VC9 elides the dead upper-word stores, but
 retains the native eight-byte local and ECX receiver. Both bounded
 contexts produce identical native code. Fresh selected cold comparison
 replays all45 bytes and four linked fields with zero differences.
+
+The same focused fixture checks RandomFourSteps against four independent
+seed transitions, returned word order, call-count wraparound, the unused
+state word and balanced critical-section depth, with runtime locking both
+enabled and disabled. All real-CRT examples pass.

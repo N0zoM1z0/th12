@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 focused fixed-event/four-step random real-CRT fixture
+passes callback ordering, state advancement, count wrap and lock balance.
+Existing actor pair-tween helper fixture also passes; no whole dispatcher
+runtime proof is claimed.
+
 December 11 dispatcher 321/323: separate selected speed/radial/radius/
 ratio/tilt values recover native x87 selection sequences. Interval721/715
 (was708); 309/311 becomes528/native528. Selected complete17,604/native17,740,
