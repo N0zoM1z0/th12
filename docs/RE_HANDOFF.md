@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Spt Test constructor43E3E0/142 now exact: actual inline
+worker constructor and ordered menu member initialization. Fresh reduced
+constructor-only cold context, all3 fields and zero differences; full
+related-graph attempt timed out. Historical seven lifecycle receipts
+remain separate; no broader replay claimed. See SESSION_FILE_NAME_LIST.md.
+
 December 11 Spt Test full lifetime: nine newly sourced owners, eight
 previously untracked gaps. Init43E470/173, factory43E840/68, program
 release43E6E0/47, release43E890/18 and43E8B0/18, registered callbacks

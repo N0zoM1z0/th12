@@ -1,10 +1,23 @@
 #pragma once
 #include "SessionFileNameList.hpp"
-#include "ScriptViewerSelectionStorage.hpp"
+#include "MenuSelection.hpp"
 #include "RuntimeWorker.hpp"
 #include "Chain.hpp"
 #include "SecondaryScriptCore.hpp"
 #include "CameraVector.hpp"
+
+// Construction order of the three preview menu members.
+struct ScriptTestSelectionStorage : MenuSelectionView
+{
+    ScriptTestSelectionStorage()
+    {
+        depth = 0;
+        position.current = 0;
+        excludedCount = 0;
+        wrapEnabled = 1;
+        position.count = 999;
+    }
+};
 
 // Physical 2E4h preview owner rooted at the 004B4528 singleton. It is
 // distinct from the larger gameplay ScriptViewer owner.
@@ -17,7 +30,7 @@ struct SessionScriptPreviewView
     int state;
     char **scriptNames;
     int scriptNameCount;
-    ScriptViewerSelectionStorage folders, files, entries;
+    ScriptTestSelectionStorage folders, files, entries;
     CameraVector position;
     int limit;
     unsigned int flags;

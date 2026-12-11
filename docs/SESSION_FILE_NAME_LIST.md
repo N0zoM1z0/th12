@@ -125,3 +125,23 @@ has a different document-slot address/store schedule. The load and frame
 contributions in this separate lifetime context are275/277 and921/934;
 the dedicated better diagnostic context remains the prior checkpoint.
 No full product execution or original runtime equivalence is claimed.
+
+
+## Exact preview constructor
+
+The native worker member construction is inlined (rather than a separate
+call), as in the previously established ScriptViewer worker profile. The
+three Spt Test selection members initialize depth, current, excluded count,
+wrapping and count999 in the native order. The independent constructor-
+bearing menu projection has the same D8h physical size as MenuSelectionView.
+Changing the actual worker support's inlining profile first gives142/142
+with14 positional differences; restoring the menu member initialization
+order gives zero. The complete selected large-graph cold attempt was
+interrupted before its receipt. A separate reduced constructor context
+retains genuine placement/factory callers and actual worker construction
+and stop providers; it is used solely to accept the constructor, not
+other owners with unresolved transitive dependencies. Its fresh selected
+cold receipt passes all142 bytes and all three fields (worker vtable,
+memset and singleton). The seven previously accepted lifecycle owners
+retain their original recipes; no new cold claim for them after this
+header change. No synthetic source padding or original runtime claim.
