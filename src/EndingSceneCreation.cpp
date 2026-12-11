@@ -76,7 +76,7 @@ int __stdcall InitializeEndingScene(EndingSceneView *self)
     CameraVector position = {480.0f, 392.0f, 0.0f};
     self->drawChain = element;
     if (!ascii->transitionVmId)
-        ascii->transitionVmId = CreateSceneAnimationVmId(ascii->transitionFile, 23, 18, &position, 0).value;
+        ascii->transitionVmId = CreateSceneAnimationVmId(ascii->transitionFile, 18, 23, &position, 0).value;
     self->scriptIndex = g_SessionHostSecondarySelection + 2 * g_SessionHostPrimarySelection;
     if (!g_SessionSettings.continueCount) self->scriptIndex += 6;
     EndingRecordFields &record = *reinterpret_cast<EndingRecordFields *>(g_ReplayRecordingWorkspace);

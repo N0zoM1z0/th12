@@ -73,3 +73,11 @@ source and a selected linked incremental candidate1684/native1664. See
 ENDING_SCRIPT.md for the 18-way opcode and actual direct-provider graph.
 The earlier frame-owner and exact callback receipts predate this provider
 and the layout-compatible resource-field refinement.
+
+The transition VM argument order is now corrected against the native
+CreateSceneAnimationVmId contract: the pushed script is18 and the
+EAX layer is23. The actual corrected initializer was recompiled and
+linked against the retained selected supports:558/native568, all27
+fields role-bound,349 shifted positional differences. This is an
+incremental diagnostic; the previous interrupted cold graph is not
+claimed as a fresh acceptance receipt.

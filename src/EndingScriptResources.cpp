@@ -29,9 +29,9 @@ __forceinline int FinishAnimationLoad(EndingSceneAnimationsView *self)
     AnimationDocumentView *file = AcquireAnimationDocument(self->pendingFileSlot + 28, self->pendingFilename);
     self->files[self->pendingFileSlot] = file;
     self->stateFlags &= ~4u;
-    AsciiSceneView *ascii = g_AsciiScene;
-    SignalSecondaryAnimationEvent(AnimationVmId(ascii->transitionVmId), 1);
-    ascii->transitionVmId = 0;
+    unsigned int *id = &g_AsciiScene->transitionVmId;
+    SignalSecondaryAnimationEvent(AnimationVmId(*id), 1);
+    *id = 0;
     return 0;
 }
 }

@@ -87,3 +87,13 @@ The retained candidate is incremental only, without a fresh official
 receipt; no exact credit. The actual support providers are linked, while
 deeper diagnostic anchors are not executable services. No original-game
 script run or whole-product closure claim. No source assembly or padding.
+
+## Refined transition ID cell lifetime
+
+Capture the actual ASCII transition ID cell before notifying its VM,
+then clear that same cell. This matches the native pointer lifetime
+through the callback. Selected incremental global/explicit document
+loaders now have84/84 and78/78 bytes, all4/3 fields and four differing
+register-encoding bytes each. Previously they were82/84 and76/78. The
+reload105 and worker8 remain zero-difference in this linked diagnostic;
+no fresh official cold receipt is claimed for the edited TU.
