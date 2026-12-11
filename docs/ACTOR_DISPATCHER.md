@@ -1603,3 +1603,20 @@ The complete selected contribution remains17,588/native17,740, frame
 The helper ABI still differs (two stack inputs in the candidate). A
 direct scalar pair-copy variant for312/313 removed native scratch
 operations and was discarded. Selected incremental relink only.
+
+
+## December 11: state-relative emission record setters
+
+The existing complete state-relative emission overlay is now used through
+a shared typed accessor for 502, 504, 505, 508, 600 and 601. The request
+index and all script argument reads retain their original evaluation order.
+Selected primary-TU relink restores the physical field displacements for
+descriptor/variant (48Ch/48Eh), angle/spread (49Ch/4A0h), speed/minimum
+(4A4h/4A8h), sound (690h/694h), position/value (490h..498h/660h), and five
+integer fields (670h..680h). The six candidate intervals are 62/74/74/60/96/114
+bytes versus native 61/73/73/59/95/113 (previously 58/71/71/63/90/117).
+The accessor refactor retains the measured intervals. The full selected
+owner remains 17,588/native17,740 with frame0x2d8, all143 ordered opcode
+destination classes,117/42 member argument reads and five BindScript calls.
+Index multiplication and receiver register scheduling still differ; no
+complete exactness or runtime equivalence is asserted.

@@ -128,6 +128,12 @@ __forceinline SceneAnimationFileView *ActorFile(int index)
 { return reinterpret_cast<SceneAnimationFileView **>(&g_SecondaryMaster->actorFile)[index]; }
 __forceinline SecondaryMotionView *Motion(SecondaryConstructionMotion *value)
 { return reinterpret_cast<SecondaryMotionView *>(value); }
+__forceinline SecondaryActorInstructionEmissionBaseView &StateRelativeRecord(
+    SecondaryActorConstructionState *self, int index)
+{
+    return *reinterpret_cast<SecondaryActorInstructionEmissionBaseView *>(
+        reinterpret_cast<unsigned char *>(self) + static_cast<unsigned int>(index) * sizeof(SecondaryConstructionRecord));
+}
 __forceinline SessionActorEmissionRequest &Request(SecondaryActorConstructionState *self, int index)
 { return *reinterpret_cast<SessionActorEmissionRequest *>(&self->records[index]); }
 __forceinline SessionActorEmissionRequest &RequestAtOffset(SecondaryActorConstructionState *self,
@@ -1007,7 +1013,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float value = ReadSecondaryFloatArgument(owner->current, 1);
         int base = counter.unknown004;
         int integer = ReadIntArgument(2);
-        float ratio = value / static_cast<float>(base);
+        float ratio = static_cast<float>(static_cast<double>(value) / base);
         int slot = ReadIntArgument(0); SetActorInstructionHostPair(slot, integer, ratio); break;
     }
     case 529: hook1768 = g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)]; break;
@@ -1174,7 +1180,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 502:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        SecondaryActorInstructionEmissionBaseView &request = StateRelativeRecord(this, ReadIntArgument(0));
         request.descriptor = static_cast<short>(ReadIntArgument(1));
         request.variant = static_cast<short>(ReadIntArgument(2)); break;
     }
@@ -1210,14 +1216,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 504:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        SecondaryActorInstructionEmissionBaseView &request = StateRelativeRecord(this, ReadIntArgument(0));
         request.angle = ReadSecondaryFloatArgument(owner->current, 1);
         request.spread = ReadSecondaryFloatArgument(owner->current, 2);
         break;
     }
     case 505:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        SecondaryActorInstructionEmissionBaseView &request = StateRelativeRecord(this, ReadIntArgument(0));
         request.speed = ReadSecondaryFloatArgument(owner->current, 1);
         request.minimumSpeed = ReadSecondaryFloatArgument(owner->current, 2);
         break;
@@ -1424,7 +1430,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 508:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        SecondaryActorInstructionEmissionBaseView &request = StateRelativeRecord(this, ReadIntArgument(0));
         request.sound = ReadIntArgument(1); request.followupSound = ReadIntArgument(2); break;
     }
     case 509:
@@ -1452,13 +1458,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 600:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        SecondaryActorInstructionEmissionBaseView &request = StateRelativeRecord(this, ReadIntArgument(0));
         request.position.x = ReadFloatArgument(1); request.position.y = ReadFloatArgument(2);
         request.position.z = ReadFloatArgument(3); request.value1d4 = ReadFloatArgument(4); break;
     }
     case 601:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        SecondaryActorInstructionEmissionBaseView &request = StateRelativeRecord(this, ReadIntArgument(0));
         request.value1e4 = ReadIntArgument(1); request.value1e8 = ReadIntArgument(2);
         request.value1ec = ReadIntArgument(3); request.value1f0 = ReadIntArgument(4);
         request.value1f4 = ReadIntArgument(5); break;

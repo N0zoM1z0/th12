@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher record setters: 502/504/505/508/600/601 use one
+typed state-relative emission accessor, restoring native store offsets.
+Each interval is one byte longer than native; selected complete owner
+17,588/native17,740, all143 ordered classes and117/42 member reads.
+
 December 11 title slot script-ID leaf: 0043F0F0/21 newly sourced and
 exact with its real aggregate-return lookup provider, one link replayed.
 Slot-first ordinary C++ signature restores the native private ABI;
