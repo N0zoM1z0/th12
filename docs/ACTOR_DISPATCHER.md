@@ -1351,3 +1351,20 @@ Focused VC9 i386 real-CRT tests pass for actor instruction hosts, actor
 instruction presentation, session actor emission leaves, actor pair tween,
 actor pair angle/length, and secondary actor hook leaves. The complete-owner
 comparison remains nonexact and no full-game cold replay was run.
+
+
+## December 11: restore opcode 433's rank-selected integer writes
+
+The 433 arm now resolves the destination and reads the corresponding argument
+inside each rank band. This retains the native destination-before-argument
+order and allows the compiler to share the existing writes for arguments 4, 1
+and 0 with the difficulty/432 arms. The complete native 433 interval is 100
+bytes; the selected primary-TU relink also produces 100 bytes (previously 84).
+The three shared branch destinations follow the native control-flow roles,
+although the private argument-reader register transfer still differs.
+The complete primary PDB contribution is 17,496/native 17,740 bytes, with
+frame 0x2e0 and all 143 ordered opcode destination classes preserved. This
+selected incremental link reuses the existing support objects, not a fresh
+canonical cold receipt. Strict extent equality remains false. The focused
+actor instruction host test passed (VC9 i386 real CRT); the subsequent test
+batch timed out before further successes were reported. No full-game replay.

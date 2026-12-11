@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 selected dispatcher result: opcode 433 now uses separate rank
+band destination/read arms, recovering its native 100-byte interval and
+shared difficulty/432 write paths. Selected primary-TU relink yields
+17,496/native17,740 bytes (244 short), 0x2e0 frame, 143 ordered opcode classes.
+Focused actor instruction host test passed; subsequent test batch timed out.
+This is not a fresh canonical cold receipt or exactness.
+
 December 8 current selected result: `ExecuteInstruction` contributes 17,480
 bytes versus 17,740 native (260 short), frame `0x2e0`, with the exact native
 143-class opcode destination partition. Opcode 429/430 now resolve their

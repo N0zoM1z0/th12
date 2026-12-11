@@ -1720,19 +1720,31 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 433:
     {
         int rank = Settings().rank;
-        int argument;
         if (rank >= 600)
-            argument = 4;
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(4);
+        }
         else if (rank >= 200)
-            argument = 3;
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(3);
+        }
         else if (rank >= -200)
-            argument = 2;
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(2);
+        }
         else if (rank >= -400)
-            argument = 1;
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(1);
+        }
         else
-            argument = 0;
-        int *destination = IntDestination();
-        *destination = ReadIntArgument(argument);
+        {
+            int *destination = IntDestination();
+            *destination = ReadIntArgument(0);
+        }
         break;
     }
     case 434:
