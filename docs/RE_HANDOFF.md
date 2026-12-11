@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 keyboard snapshot463910/101 strict exact: actual practice
+stage caller plus independent buffer input recover native ESI contract
+from prior115-byte COFF. Selected cold, all six fields. See MENU_INPUT.md.
+
 December 11 practice stage page445FC0/1016 now sourced across five states:
 stored unlock availability, numeric key choice, animation and mode7 handoff.
 Selected cold linked1032/1016,68/68 candidate external fields vs71 native,

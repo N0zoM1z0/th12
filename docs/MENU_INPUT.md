@@ -15,7 +15,7 @@ remain indeterminate.
 | 0043EF40 | SetConfigurationMenuState | 82 | Exact linked PE |
 | 004435B0 | UpdateMenuJoystickPage | 872 | 824-byte linked frontier |
 | 004442B0 | AssignMenuJoystickButton | 199 | 197-byte linked frontier |
-| 00463910 | ReadMenuKeyboardSnapshot | 101 | 115-byte normal-COFF frontier |
+| 00463910 | ReadMenuKeyboardSnapshot | 101 | Exact (101 bytes, six linked fields) |
 | 00464900 | PushMenuSelection | 61 | 63-byte linked frontier |
 | 00464940 | PopMenuSelection | 48 | Exact linked PE |
 | 00464970 | MoveMenuSelection | 121 | 121 bytes, 40 differences |
@@ -150,3 +150,14 @@ assignment, timer and snapshot bodies are real sources. Test-only _USER32_
 allows an explicit stdcall GetKeyboardState fixture; canonical profiles retain
 the genuine DLL import. This source-semantic driver does not prove physical
 controller behavior, original-game runtime equivalence or whole-product closure.
+
+
+## Keyboard snapshot exact linked context (2026-12-11)
+
+The prior 115-byte ordinary COFF body lacked the native ESI output
+contract. The actual practice-stage selection owner (445FC0) and its
+independent variable-buffer caller now provide the correct private
+VC9 context. A separate fresh selected linked build with
+MenuKeyboardSnapshot.cpp as primary accepts all 101 native bytes and
+six external fields, including memset and GetKeyboardState. No source
+assembly, padding, or artificial register interface is involved.
