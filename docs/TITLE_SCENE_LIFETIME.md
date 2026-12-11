@@ -1224,3 +1224,29 @@ Flat and nested pair index expressions retain these differences,
 while treating the cells as separate globals produces 406 bytes
 and regresses the layout. The original source is retained; no exact
 credit for the practice drawing owner.
+
+## Real replay drawing data and text requests
+
+TitleReplayDrawingData.cpp owns the six player labels, ten difficulty
+labels, ten replay-stage labels, four replay format pointers, three
+editor formats, stage value format and user filename scratch cell.
+All pointer targets and public strings were checked against the
+locked target. The actual drawing dispatcher and reduced replay-list
+context now use the real data; the fresh selected dispatcher cold
+build remains exact at 140 bytes with all fourteen fields. The
+historical shared name-drawing primary context is unchanged.
+
+The focused real-CRT replay drawing fixture exercises the maintained
+replay-list and replay-name drawing sources and real ASCII queue:
+normal/user slots, missing slots, actual metadata and next-stage
+values, opening interpolation, selected row colors, 91 editor cells,
+cursor position, and style reset. The test passes. It does not run
+the original executable or GPU rendering.
+
+The reduced replay-list candidate with actual data and normal-COFF
+score/stage providers is 1215/native1180. Explicit slot-pointer
+induction retains 1215; cursor byte-offset induction yields 1216;
+the combined trial was interrupted during linking. None was retained.
+The reduced score-drawing trials restore a public stack receiver but
+produce 674/696/696 bytes vs native673 with a different frame layout.
+The original drawing bodies remain unchanged. No new exact credit.

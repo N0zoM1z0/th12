@@ -21421,8 +21421,8 @@ relocations = [
 frontier = false
 artifact_kind = "linked-pe"
 source = "src/TitleSceneDispatch.cpp"
-inputs = ["src/TitleSceneLifetime.hpp", "src/TitleDrawingData.hpp"]
-support_sources = ["src/TitleSceneInitialization.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp", "src/TitleNameEntryDrawing.cpp", "src/AsciiTextQueue.cpp", "src/TitleNameEntryData.cpp", "src/TitleDrawingData.cpp"]
+inputs = ["src/TitleSceneLifetime.hpp", "src/TitleDrawingData.hpp", "src/TitleReplayDrawingData.hpp"]
+support_sources = ["src/TitleSceneInitialization.cpp", "src/TitleReplaySelectionDrawing.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp", "src/TitleNameEntryDrawing.cpp", "src/AsciiTextQueue.cpp", "src/TitleNameEntryData.cpp", "src/TitleDrawingData.cpp", "src/TitleReplayDrawingData.cpp"]
 normal_support_sources = ["src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp"]
 support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
 output_dir = "build/match-linked/TitleDrawReduced"
@@ -21506,10 +21506,11 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleReplaySelectionDrawing.cpp"
-inputs = ["src/TitleSceneLifetime.hpp", "src/ReplaySessionLifetime.hpp", "src/AsciiTextQueue.hpp"]
-support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "src/AnimationDocument.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationChunk.cpp", "probes/animation-document-acquire-context.cpp", "probes/animation-document-trace-context.cpp", "src/LogBuffer.cpp", "probes/log-buffer-context.cpp", "probes/title-scene-dispatch-context.cpp", "src/AsciiTextQueue.cpp", "probes/ascii-text-queue-context.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp", "src/TitleNameEntryDrawing.cpp"]
+inputs = ["src/TitleSceneLifetime.hpp", "src/ReplaySessionLifetime.hpp", "src/AsciiTextQueue.hpp", "src/TitleReplayDrawingData.hpp", "src/TitleDrawingData.hpp"]
+support_sources = ["src/TitleSceneDispatch.cpp", "src/TitleSceneInitialization.cpp", "src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp", "src/TitleNameEntryDrawing.cpp", "src/AsciiTextQueue.cpp", "src/TitleNameEntryData.cpp", "src/TitleDrawingData.cpp", "src/TitleReplayDrawingData.cpp"]
+normal_support_sources = ["src/TitleStageSelectionDrawing.cpp", "src/TitleScoreDrawing.cpp"]
 support_profiles = { "src/AsciiTextQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
-output_dir = "build/match-linked/TitleReplaySelectionDrawing"
+output_dir = "build/match-linked/TitleReplayDrawingActual"
 entry = "?InitializeTitleScene@@YAHXZ"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 functions = ["DrawTitleState11"]

@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 replay drawing data: six player, ten difficulty, ten
+stage labels, four replay formats and editor strings verified.
+Actual ASCII queue replay/list/editor fixture passes; DrawTitleScene
+140 remains strict exact in fresh real-data context. Replay/score
+drawing trials nonexact; original bodies retained.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 stage/score drawing data: ten actual stage-name pointers
 and six formats verified; actual ASCII queue fixture passes stage
 and history drawing. DrawTitleScene140 stays strict exact in fresh
