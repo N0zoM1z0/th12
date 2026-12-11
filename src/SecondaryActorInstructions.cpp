@@ -912,20 +912,20 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
         float tilt = ReadSecondaryFloatArgument(owner->current, 5);
         float ratio = ReadSecondaryFloatArgument(owner->current, 6);
-        if (!(speed > -999999.0)) speed = motion->speed;
-        SecondaryMotionPair speedTarget = {0.0f, speed};
+        float targetSpeed = speed > -999999.0 ? speed : motion->speed;
+        SecondaryMotionPair speedTarget = {0.0f, targetSpeed};
         SecondaryMotionPair speedInitial = {0.0f, motion->speed};
-        if (!(radial > -999999.0)) radial = motion->radialVelocity;
-        if (!(radius > -999999.0)) radius = motion->radius;
-        SecondaryMotionPair radiusTarget = {radius, radial};
+        float targetRadial = radial > -999999.0 ? radial : motion->radialVelocity;
+        float targetRadius = radius > -999999.0 ? radius : motion->radius;
+        SecondaryMotionPair radiusTarget = {targetRadius, targetRadial};
         SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
-        if (!(ratio > -999999.0)) ratio = motion->ellipseRatio;
-        if (!(tilt > -999999.0)) tilt = motion->tilt;
-        SecondaryMotionPair tiltTarget = {tilt, ratio};
+        float targetRatio = ratio > -999999.0 ? ratio : motion->ellipseRatio;
+        float targetTilt = tilt > -999999.0 ? tilt : motion->tilt;
+        SecondaryMotionPair tiltTarget = {targetTilt, targetRatio};
         SecondaryMotionPair tiltInitial = {motion->tilt, motion->ellipseRatio};
         int duration = ReadIntArgument(0);
         int mode = ReadIntArgument(1);
-        if (duration < 1)
+        if (duration <= 0)
         {
             speedTween->duration = 0;
             radiusTween->duration = 0;

@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher 321/323: separate selected speed/radial/radius/
+ratio/tilt values recover native x87 selection sequences. Interval721/715
+(was708); 309/311 becomes528/native528. Selected complete17,604/native17,740,
+frame0x2d8, all143 classes and117/42 reads. Register/stack gaps remain.
+
 December 11 random four-step leaf: 00464580/45 newly sourced and exact,
 four real RandomNext16 links replayed. Four-word union preserves actual
 state advancement and native temporary/receiver; returns first two

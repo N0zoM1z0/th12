@@ -1682,3 +1682,18 @@ The native selection-register and duration/mode live ranges remain open.
 The complete selected contribution is17,588/native17,740 bytes, frame
 0x2d8, all143 ordered destination classes and117/42 member reads. This
 is incremental local codegen evidence, not a complete exact comparison.
+
+
+## December 11: preserve all five elliptical tween endpoint selections
+
+The 321/323 arm uses separate selected values for speed, radial velocity,
+radius, ellipse ratio and tilt, rather than overwriting its captured
+script arguments. These natural conditional expressions reproduce the
+native speed fxch/fallback, the four remaining x87 comparison paths and
+nonpositive-duration branch. The selected interval is721/native715 bytes
+(was708); the adjacent 309/311 interval becomes528/native528 (was525)
+under the revised stack allocation. Pointer selection, stack homes and
+private argument registers remain different. Complete selected owner
+17,604/native17,740, frame0x2d8, all143 ordered destination classes,117/42
+member reads and five BindScript calls retained. This is a local
+structural/codegen improvement, not byte-level exactness or runtime parity.
