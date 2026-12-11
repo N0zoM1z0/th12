@@ -48,3 +48,8 @@ release and critical-section owners plus ordinary COFF trace; ending factory
 anchors are not executable services. No original game or live graphics
 runtime test or exact credit for either new owner. No assembly or artificial
 padding.
+
+The independent scene-update graph now uses the actual mode and secondary
+session creation bodies. Mode's support contribution in that graph is743
+bytes; the primary selected cold mode contribution remains751/native739.
+No new exact credit. See RUNTIME_SCENE_STARTUP.md.

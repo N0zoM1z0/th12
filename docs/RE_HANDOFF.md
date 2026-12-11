@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 independent scene-update context with actual mode/secondary
+factory: cold163/native169, mode support743/739. Callback-address
+probe restores ECX input, selected163/169 all11 fields,45 positional
+differences. Incremental only for revised probe; nonexact. See
+RUNTIME_SCENE_STARTUP.md.
+
 December 11 pause timing draw callback41CD60/7 strict exact on the actual
 ordinary-COFF primary context, one field; no change to prior lifetime
 recipes. Full draw remains nonexact. See PAUSE_RECORD_TIMING_LIFETIME.md.

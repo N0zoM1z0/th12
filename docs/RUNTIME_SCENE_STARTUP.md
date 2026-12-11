@@ -77,3 +77,20 @@ passes a fresh official selected cold build, all27 linked fields and
 strict zero-difference comparison. No other owner receives exact credit
 from this context. The deeper diagnostic anchors are not executable
 providers; actual game startup is still open, including AdvanceRuntimeMode.
+
+## Independent frame-update context with actual mode transition
+
+The newly maintained AdvanceRuntimeMode and CreateSecondarySession
+bodies now participate in the independent UpdateRuntimeSceneCallback
+context with the actual sound/keyboard/document providers and ordinary
+COFF release trace. Fresh selected cold build gives163/native169 for
+the update owner (the previous registration-support context gave164).
+Its support-mode contribution is743/native739; this is not a new
+primary comparison of that owner. The initial cold callback specialized
+the input to EAX. Retaining its actual callback address in the independent
+probe restores the registered ECX receiver. Selected incremental candidate
+remains163 bytes, all11 external fields role-bind,45 shifted positional
+differences. Native resize register scheduling and the mode return
+branch remain open. The modified callback-address context is incremental
+diagnostic only, not a new cold exact receipt. No credit for either
+owner and no original runtime execution claim.
