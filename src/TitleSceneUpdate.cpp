@@ -1,5 +1,6 @@
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
+#include "TitleReplayPage.hpp"
 #include "ReplayStartup.hpp"
 #include "ReplayPauseStates.hpp"
 #include "InputBackend.hpp"
@@ -22,13 +23,11 @@ int __cdecl QueueSessionDummyMusic();
 // bodies. These are logical source interfaces, not private register ABIs.
 void __stdcall UpdateTitleState1(TitleSceneView *);
 void __stdcall UpdateTitleState3(TitleSceneView *);
-void __stdcall UpdateTitleState4(TitleSceneView *);
 void __stdcall UpdateTitleState5(TitleSceneView *);
 void __stdcall UpdateTitleState6(TitleSceneView *);
 void __stdcall UpdateTitleState7(TitleSceneView *);
 void __stdcall UpdateTitleState8(TitleSceneView *);
 void __stdcall UpdateTitleState10(TitleSceneView *);
-void __stdcall UpdateTitleState11(TitleSceneView *);
 void __stdcall UpdateTitleState13(TitleSceneView *);
 void __stdcall UpdateTitleState14(TitleSceneView *);
 void __stdcall UpdateTitleState15(TitleSceneView *);
@@ -184,7 +183,7 @@ int __stdcall UpdateTitleScene(TitleSceneView *scene)
         QueueSessionDummyMusic();
         break;
     case 3: UpdateTitleState3(scene); break;
-    case 4: UpdateTitleState4(scene); break;
+    case 4: UpdateMenuJoystickPage(menu); break;
     case 5: UpdateTitleState5(scene); break;
     case 6: UpdateTitleState6(scene); break;
     case 7: UpdateTitleState7(scene); break;

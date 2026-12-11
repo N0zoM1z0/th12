@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 replay page4466A0/1408 now sourced across all six states;
+scan worker446690/8 independently bounded and fresh selected COFF exact
+(1 relocation). Main title dispatcher now calls real joystick and replay
+page bodies; revised linked comparisons pending. See TITLE_SCENE_LIFETIME.md.
+
 December 11 four newly bounded title menu support owners:
 43F130/45 document slot1 teardown,43F160/12 gameplay frame,
 43F170/12 stored clear bit strictly exact in selected cold contexts

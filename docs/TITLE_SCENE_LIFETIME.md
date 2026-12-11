@@ -558,3 +558,23 @@ with no differences. Slot lookup has the correct 26-byte extent and
 two external roles, but swaps scene/index registers and schedules
 the renderer load before the ID push; strict fields reject. No exact
 credit for that owner yet. No game runtime claim.
+
+## Replay page and scan worker (2026-12-11)
+
+The 1408-byte owner at `4466A0` now has complete ordinary C++ source
+`UpdateTitleState11` in `src/TitleReplayPage.cpp`. The six native states
+cover opening and scan initialization, delay, row/group navigation,
+confirm/cancel, recorded-stage exclusion and selection, fade/handoff to
+runtime mode 13, and completion-gated cleanup of all 100 replay slots.
+The previous-selection cells are stored before movement, not replaced by
+local-only values. The scan flags retain the native cancellation/completion
+bits; the worker starts the actual existing `ScanTitleReplaySlots` owner.
+The helper at `446690` is an independently bounded eight-byte call/zero/RET
+body. The source deliberately retains the observed no-argument worker
+interface (the existing worker-launch boundary casts this to its thread
+routine type, as in the ending/script-viewer owners). Its fresh selected
+VC9 normal COFF comparison verifies all eight bytes and the single scanner
+call relocation. The larger page has compiled but is still nonexact;
+82 native linkage fields include seven local switch references.
+The title frame now calls the real state-4 joystick and state-11 replay
+page owners; its revised linked context is pending, not an exact receipt.

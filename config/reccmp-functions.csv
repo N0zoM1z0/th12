@@ -1072,3 +1072,5 @@ HasTitleAnimationSlot,0x0043F110,function
 ReleaseTitleAuxiliaryDocument,0x0043F130,function
 ReadGameplaySceneFrame,0x0043F160,function
 ReadTitleStoredClearFlag,0x0043F170,function
+UpdateTitleState11,0x004466A0,function
+TitleReplayScanWorker,0x00446690,function
