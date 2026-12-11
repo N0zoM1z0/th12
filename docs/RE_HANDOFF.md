@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 distortion timing word leaves40D710/82 and40D770/56
+now sourced; actual replay timing caller40DD50. Setter strict exact56
+with zero fields/differences, validator cold98/82 nonexact. See
+SESSION_DISTORTION_TIMING_CODE.md.
+
 December 11 complete SuspendScriptViewerHost41D560/1108 now sourced,
 actual chain pause, VM bank binding, six event executions, counter updates,
 locked publication and difficulty/stage paths. Existing ScriptViewerUpdate

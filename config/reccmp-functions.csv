@@ -1004,3 +1004,5 @@ DeleteSessionScriptPreview,0x0043E8B0,function
 SessionScriptPreviewUpdateCallback,0x0043EEA0,function
 SessionScriptPreviewDrawCallback,0x0043EEB0,function
 SuspendScriptViewerHost,0x0041D560,function
+IsDistortionTimingCodeInvalid,0x0040D710,function
+SetDistortionTimingCode,0x0040D770,function

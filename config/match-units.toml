@@ -28701,3 +28701,33 @@ linkages = [
   { offset = 1059, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
   { offset = 1086, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
 ]
+
+[units.is-distortion-timing-code-invalid]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionDistortionTimingCode.cpp"
+inputs = ["src/SessionDistortionTimingCode.hpp"]
+support_sources = ["probes/session-distortion-timing-code-context.cpp"]
+output_dir = "build/match-linked/SessionDistortionTimingCode"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionTimingCodeProbe@16"
+functions = ["IsDistortionTimingCodeInvalid"]
+symbol = "?IsDistortionTimingCodeInvalid@@YGHPBUSessionDistortionTimingCodeView@@@Z"
+target_address = 0x0040D710
+size = 82
+linkages = []
+
+[units.set-distortion-timing-code]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SessionDistortionTimingCode.cpp"
+inputs = ["src/SessionDistortionTimingCode.hpp"]
+support_sources = ["probes/session-distortion-timing-code-context.cpp"]
+output_dir = "build/match-linked/SessionDistortionTimingCode"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionTimingCodeProbe@16"
+functions = ["SetDistortionTimingCode"]
+symbol = "?SetDistortionTimingCode@@YGXHHPAUSessionDistortionTimingCodeView@@@Z"
+target_address = 0x0040D770
+size = 56
+linkages = []
