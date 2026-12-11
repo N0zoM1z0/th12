@@ -26905,7 +26905,6 @@ functions = ["StoreSecondaryPairAngle4393A0"]
 symbol = "?StoreSecondaryPairAngle4393A0@@YGPAMPAMPBUSecondaryMotionPair@@@Z"
 target_address = 0x004393A0
 size = 35
-frontier = true
 linkages = [
   { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
 ]

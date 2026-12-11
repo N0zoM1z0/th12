@@ -6931,3 +6931,12 @@ returns that output pointer in EAX. Its natural C++ body and independent
 indexed output/input probe recover the private register transfer, but the
 initial candidate is 24 bytes: VC9 stores directly to the output instead
 of rounding through a stack temporary. This entry remains a frontier.
+
+The follow-up 004393A0 comparison now passes at all 35 bytes and the sole
+CRT linkage. The local `volatile float rounded` expresses the observed
+intermediate store/reload before the output store; no original volatile
+qualification is claimed. Ordinary local assignment optimized to 24 bytes,
+while the explicitly aligned volatile local produced 33 bytes with the wrong
+scratch offset. The plain volatile float restores the natural +4 stack home
+and ESI-to-EAX output return. All three affected units were cold-rebuilt and
+strictly rechecked with zero differences. No ASM, padding or fake ABI inputs.

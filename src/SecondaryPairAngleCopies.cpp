@@ -23,7 +23,8 @@ float *__stdcall StoreSecondaryPairAngle4393A0(float *output,
 {
     double y = pair->y;
     double x = pair->x;
-    double angle = atan2(y, x);
-    *output = static_cast<float>(angle);
+    // Preserve the observed intermediate x87-to-float store and reload.
+    volatile float rounded = static_cast<float>(atan2(y, x));
+    *output = rounded;
     return output;
 }

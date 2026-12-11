@@ -12,10 +12,11 @@ diagnostically, 295 differing/missing positions. The cached-pointer clear
 tail and master/zero registers remain open. Focused source fixture passes
 after rebuilding the changed TU and relinking its support context.
 
-December 11 additional XY-angle leaves: 004088F0/31 and 00439380/31 pass
-strict cold replay (one CRT field each). 004393A0/35 now has a natural
-output-pointer implementation, initially 24 bytes with the observed
-EAX/ESI inputs but missing the native rounded stack temporary.
+December 11 additional XY-angle leaves: 004088F0/31, 00439380/31 and
+004393A0/35 all pass strict cold replay (one CRT field each). The latter
+uses a plain volatile float local to preserve the observed rounded scratch
+store/reload before the output store and ESI-to-EAX pointer return. All
+three affected units were freshly rebuilt and compared with zero differences.
 
 December 11 dispatcher vector refinement: the typed state-relative cursor
 restores the native offsets in both position vector banks for 501/602/603/611.
