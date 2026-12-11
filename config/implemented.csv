@@ -949,3 +949,4 @@ SignalAndExecuteTitleSlotRelatedAnimation
 RetireTitleAnimationSlot
 ExecuteTitleAnimationSlotEvent3
 ScanTitleReplaySlots
+FindTitleAnimationSlotScript

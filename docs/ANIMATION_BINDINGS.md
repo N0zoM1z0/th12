@@ -201,3 +201,17 @@ complete runtime equivalence of the title menu or the interpreter.
 
 Three explicit constant-event variants for 0043F040 retained the same
 95-byte result. They were not substituted for the simpler Notify call.
+
+## December 11: title slot script-ID delegation (0043F0F0)
+
+The 21-byte physical entry delegates to FindSecondaryAnimationByScript
+with the mutable ID at title+2C8h+4*slot, preserving the root-inclusive
+script lookup and its aggregate result storage. The original incoming
+reference has not been established. The bounded context retains independent
+lookup/renderer inputs and the real helper bodies. A scene-first ordinary
+source signature produced one register-addressing difference; three
+equivalent address expressions and three probe variations retained it.
+The equally natural slot-first interface with the same three semantic
+inputs recovers EAX scene, ECX slot, EDI script and EDX return storage.
+Fresh selected cold comparison passes all21 bytes and one REL32 field.
+No original source argument ordering or nominal declaration is claimed.

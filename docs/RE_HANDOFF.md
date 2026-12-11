@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title slot script-ID leaf: 0043F0F0/21 newly sourced and
+exact with its real aggregate-return lookup provider, one link replayed.
+Slot-first ordinary C++ signature restores the native private ABI;
+original incoming reference and declaration remain open.
+
 December 11 new medium owner: ScanTitleReplaySlots 00446560/304 now
 has full natural C++ with native aligned frame and both enumeration loops.
 Selected cold owner301 bytes; combined CRT stack cleanup leaves a three-byte

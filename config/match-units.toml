@@ -27126,3 +27126,19 @@ linkages = [
   { offset = 258, type = "REL32", symbol = "__chdir", target = 0x0046DDB7 },
   { offset = 296, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]
+
+[units.find-title-animation-slot-script]
+artifact_kind = "linked-pe"
+source = "src/TitleAnimationSlotLookup.cpp"
+inputs = ["src/TitleAnimationSlotLookup.hpp", "src/TitleSceneLifetime.hpp", "src/AnimationVmScriptLookup.hpp", "src/AnimationVmId.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmScriptLookup.cpp", "probes/title-animation-slot-lookup-context.cpp"]
+output_dir = "build/match-linked/TitleAnimationSlotLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TitleAnimationSlotLookupProbe@24"
+functions = ["FindTitleAnimationSlotScript"]
+symbol = "?FindTitleAnimationSlotScript@@YG?AUAnimationVmId@@HPAUTitleSceneView@@H@Z"
+target_address = 0x0043F0F0
+size = 21
+linkages = [
+  { offset = 12, type = "REL32", symbol = "?FindSecondaryAnimationByScript@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00462060 },
+]
