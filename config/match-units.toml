@@ -14459,14 +14459,14 @@ linkages = [
 
 
 [units.rebind-secondary-animation]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/SecondaryAnimationScript.cpp"
 inputs = ["src/SecondaryActorServices.hpp", "src/SceneAnimationVm.hpp"]
-support_sources = ["src/SecondaryActorDistortionStatus.cpp", "src/SecondaryAnimationPosition.cpp", "src/SceneAnimationScriptRebinding.cpp", "src/AnimationVmLookup.cpp", "probes/secondary-actor-services-context.cpp"]
+support_sources = ["src/SceneAnimationScriptRebinding.cpp", "src/AnimationVmLookup.cpp", "probes/secondary-animation-script-context.cpp"]
 output_dir = "build/match-linked/SecondaryAnimationScript"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryActorServicesProbe@20"
+entry = "SecondaryAnimationScriptProbe@24"
 functions = ["RebindSecondaryAnimation"]
 symbol = "?RebindSecondaryAnimation@@YGXPBIH@Z"
 target_address = 0x461f40

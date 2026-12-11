@@ -112,3 +112,9 @@ does not close R04 C, native product or original/reconstructed runtime behavior.
 All exact decisions require complete primary PE/MAP/PDB ownership, current cold
 source/tool receipts, every native linked field and fixed callee binding. Native
 diagnostic anchor images are never executed. No comparator guard changes.
+
+The 36-byte script-rebind ID wrapper at 461F40 now matches exactly in a
+fresh selected linked context with the actual file rebind and lookup
+providers. The AnimationVmId value view eliminates the two prior operand
+differences. Independent file, VM and renderer inputs retain the relevant
+real interfaces. The larger actor dispatcher contexts are not replayed.
