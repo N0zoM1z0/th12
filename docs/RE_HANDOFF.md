@@ -15,6 +15,12 @@ cold246/246 with all9 fields and13 register-encoding differences.
 Actual module filename/disk loader and modular word sum. Nonexact.
 See RUNTIME_IMAGE_CHECKSUM.md.
 
+December 11 eight actual runtime scene draw callbacks sourced; six
+newly bounded. Select secondary42F200/141, primary42F290/141,
+back buffer42F320/90, finish42F380/33 strict exact (11/11/7/4 fields).
+Prepare317/321 and composites94/96,94/96,59/60 nonexact, all
+fields role-bound. See RUNTIME_SCENE_DRAW.md.
+
 December 11 actual runtime configuration disk fixture passes default/valid,
 six byte bounds, version/length, receiver distinction, write failure and
 lock balance. Isolated generated file, no user configuration touched.
