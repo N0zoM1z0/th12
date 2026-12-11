@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 new medium owner: ScanTitleReplaySlots 00446560/304 now
+has full natural C++ with native aligned frame and both enumeration loops.
+Selected cold owner301 bytes; combined CRT stack cleanup leaves a three-byte
+extent gap. All21 fields bound diagnostically. Strict extent rejects.
+See [title replay scan](TITLE_REPLAY_SLOT_SCAN.md).
+
 December 11 dispatcher threshold slots: 414 caches the typed actor
 owner and updates its lifeThreshold before the script helper; 421 uses
 the corresponding frameScript field. 414 interval84/native80 (was90),
