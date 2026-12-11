@@ -978,3 +978,5 @@ ClearHintLists,0x004236F0,function
 LoadHintText,0x00424240,function
 FormatPositionedSpriteText,0x00460760,function
 FormatCenteredSpriteText,0x004608F0,function
+PublishReadyHints,0x004237E0,function
+UpdateHintDisplay,0x00423ED0,function

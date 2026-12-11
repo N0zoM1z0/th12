@@ -977,3 +977,5 @@ ClearHintLists
 LoadHintText
 FormatPositionedSpriteText
 FormatCenteredSpriteText
+PublishReadyHints
+UpdateHintDisplay

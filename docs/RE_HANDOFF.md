@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 full Hint display owners4237E0/1768 and423ED0/681 now
+sourced, actual animation allocation/bind/publication, three formatter
+variants and tween, ten-slot release/opacity/update. Selected cold
+1709/1768 and620/681, all63/11 candidate fields role-bound vs65/14
+native. Strict extent rejects. See HINT_DISPLAY.md.
+
 December 11 Hint display dependencies: positioned formatter460760/157
 and centered4608F0/213 fully sourced with real adapter/GDI providers.
 Selected cold148/157 and223/213, all4/5 fields role-bound; strict extent

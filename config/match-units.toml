@@ -27777,3 +27777,116 @@ linkages = [
   { offset = 178, type = "REL32", symbol = "?RenderSpriteText@@YGXHPBDHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHI@Z", target = 0x004606B0, addend = 0 },
   { offset = 202, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
 ]
+
+[units.publish-ready-hints]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintDisplay.cpp"
+inputs = ["src/HintDisplay.hpp", "src/HintData.hpp", "src/SceneAnimationVm.hpp", "src/AnimationVmExecutionState.hpp", "src/SecondaryReferenceState.hpp", "src/AnimationVmTweenSetup.hpp", "src/GameplaySceneLoading.hpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplay"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayProbe@48"
+functions = ["PublishReadyHints"]
+symbol = "?PublishReadyHints@@YGHPAUHintListLink@@PAUHintDisplayOwnerView@@@Z"
+target_address = 0x004237E0
+size = 1768
+linkages = [
+  { offset = 34, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 120 },
+  { offset = 83, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 202, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004A4078, addend = 0 },
+  { offset = 214, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
+  { offset = 245, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 260, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 266, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 272, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 283, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 312, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 322, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 337, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 357, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 366, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461250, addend = 0 },
+  { offset = 372, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 385, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 391, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 397, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 444, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 537, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x004A4220, addend = 0 },
+  { offset = 580, type = "DIR32", symbol = "__real@40000000", target = 0x004A4014, addend = 0 },
+  { offset = 609, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 624, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 630, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 636, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 647, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 676, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 686, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 701, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 721, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 730, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461250, addend = 0 },
+  { offset = 736, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 749, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 755, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 761, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 800, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 806, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 827, type = "DIR32", symbol = "__real@402e000000000000", target = 0x004A3EF8, addend = 0 },
+  { offset = 888, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 894, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x004A4220, addend = 0 },
+  { offset = 936, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 951, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 957, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 963, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 974, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 1003, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 1013, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 1028, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 1048, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 1057, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461250, addend = 0 },
+  { offset = 1063, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 1076, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 1082, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 1088, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 1120, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 1133, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 1162, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 1172, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x004A4220, addend = 0 },
+  { offset = 1215, type = "REL32", symbol = "?ConfigureAnimationScaleTween@@YGXPAUAnimationVmTweenSetupView@@HEPBUAnimationFloatPair@@1@Z", target = 0x00425790, addend = 0 },
+  { offset = 1331, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 1368, type = "REL32", symbol = "?FormatRightAlignedText@SceneAnimationVmView@@QAAXKKHIPBDZZ", target = 0x00460800, addend = 0 },
+  { offset = 1465, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 1517, type = "REL32", symbol = "?FormatPositionedText@SceneAnimationVmView@@QAAXHKKHIPBDZZ", target = 0x00460760, addend = 0 },
+  { offset = 1633, type = "REL32", symbol = "?FormatCenteredText@SceneAnimationVmView@@QAAXKKHIPBDZZ", target = 0x004608F0, addend = 0 },
+  { offset = 1735, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.update-hint-display]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintDisplay.cpp"
+inputs = ["src/HintDisplay.hpp", "src/HintData.hpp", "src/SceneAnimationVm.hpp", "src/AnimationVmExecutionState.hpp", "src/SecondaryReferenceState.hpp", "src/AnimationVmTweenSetup.hpp", "src/GameplaySceneLoading.hpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplay"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayProbe@48"
+functions = ["UpdateHintDisplay"]
+symbol = "?UpdateHintDisplay@@YGXPAUHintDisplayOwnerView@@@Z"
+target_address = 0x00423ED0
+size = 681
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 120 },
+  { offset = 33, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0, addend = 0 },
+  { offset = 46, type = "REL32", symbol = "?PublishReadyHints@@YGHPAUHintListLink@@PAUHintDisplayOwnerView@@@Z", target = 0x004237E0, addend = 0 },
+  { offset = 51, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 69, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 89, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 105, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 115, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 135, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 163, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 364, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 464, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x004A4188, addend = 0 },
+  { offset = 524, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 599, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x004A4188, addend = 0 },
+]
