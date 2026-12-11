@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 runtime configuration42FEB0/542 now strict exact, all62
+fields. Actual existing defaults, disk load, validation, binding copy,
+CP932 logs and writeback. See RUNTIME_CONFIGURATION.md.
+
 December 11 complete normal main loop44F560/2117 now sourced, actual
 startup, three schedulers, resize/device reset, restart and shutdown.
 Five direct startup owners remain open. Affected cold compiled all25

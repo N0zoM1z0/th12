@@ -63,3 +63,8 @@ candidate fields against202 native, with2007 shifted positional diagnostic
 differences. No official completed cold receipt, no strict exact credit.
 The native decoded field recipe is complete; unresolved dependencies and
 layout/register scheduling remain frontiers. No ASM or artificial padding.
+
+The LoadRuntimeConfiguration42FEB0 dependency is now independently
+recovered and strict exact (542 bytes,62 fields); see
+RUNTIME_CONFIGURATION.md. The previous main-loop comparison used the
+older unresolved context and is not a fresh comparison with this owner.
