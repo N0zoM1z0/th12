@@ -968,3 +968,7 @@ ApplySecondaryItemValuePickup
 CameraCross431780
 DestroyAndFreeSessionListOwner
 QueueSessionMusicFade
+LookupHintKeyword
+ReadHintLine
+SplitHintLine
+TrimHintText

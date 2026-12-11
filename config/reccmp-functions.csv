@@ -969,3 +969,7 @@ ApplySecondaryItemValuePickup,0x004270B0,function
 CameraCross431780,0x00431780,function
 DestroyAndFreeSessionListOwner,0x00428230,function
 QueueSessionMusicFade,0x00430270,function
+LookupHintKeyword,0x004241B0,function
+ReadHintLine,0x00424A20,function
+SplitHintLine,0x00424B00,function
+TrimHintText,0x00424B50,function

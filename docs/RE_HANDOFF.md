@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Hint text parsing: four newly sourced helpers for upcoming
+424240/2002 parser. Lookup4241B0/83 exact, zero fields; trim424B50
+103/116, split424B00 75/75 field offsets differ, read424A20 222/210.
+Selected cold helper graph. See HINT_TEXT_PARSING.md.
+
 December 11 music fade request00430270/80 newly sourced: native scale
 selection, float rounding and actual opcode5 enqueue. Fresh selected cold
 80/native80 and all5 links replay,21 differing branch-layout bytes. Not

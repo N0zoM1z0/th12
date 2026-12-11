@@ -27537,3 +27537,77 @@ linkages = [
   { offset = 65, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
   { offset = 70, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
 ]
+
+[units.lookup-hint-keyword]
+artifact_kind = "linked-pe"
+source = "src/HintTextParsing.cpp"
+inputs = ["src/HintTextParsing.hpp"]
+support_sources = ["probes/hint-text-parsing-context.cpp"]
+output_dir = "build/match-linked/HintTextParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintTextParsingProbe@28"
+functions = ["LookupHintKeyword"]
+symbol = "?LookupHintKeyword@@YGHPBDPBUHintKeyword@@H@Z"
+target_address = 0x004241B0
+size = 83
+frontier = false
+linkages = []
+
+[units.trim-hint-text]
+artifact_kind = "linked-pe"
+source = "src/HintTextParsing.cpp"
+inputs = ["src/HintTextParsing.hpp"]
+support_sources = ["probes/hint-text-parsing-context.cpp"]
+output_dir = "build/match-linked/HintTextParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintTextParsingProbe@28"
+functions = ["TrimHintText"]
+symbol = "?TrimHintText@@YGPADPAD@Z"
+target_address = 0x00424B50
+size = 116
+frontier = true
+linkages = []
+
+[units.split-hint-line]
+artifact_kind = "linked-pe"
+source = "src/HintTextParsing.cpp"
+inputs = ["src/HintTextParsing.hpp"]
+support_sources = ["probes/hint-text-parsing-context.cpp"]
+output_dir = "build/match-linked/HintTextParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintTextParsingProbe@28"
+functions = ["SplitHintLine"]
+symbol = "?SplitHintLine@@YGPADPBDPAD1@Z"
+target_address = 0x00424B00
+size = 75
+frontier = true
+linkages = [
+  { offset = 18, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 32, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
+  { offset = 63, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
+  { offset = 71, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
+]
+
+[units.read-hint-line]
+artifact_kind = "linked-pe"
+source = "src/HintTextParsing.cpp"
+inputs = ["src/HintTextParsing.hpp"]
+support_sources = ["probes/hint-text-parsing-context.cpp"]
+output_dir = "build/match-linked/HintTextParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintTextParsingProbe@28"
+functions = ["ReadHintLine"]
+symbol = "?ReadHintLine@@YGPADPADPAI0@Z"
+target_address = 0x00424A20
+size = 210
+frontier = true
+linkages = [
+  { offset = 17, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 39, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 56, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 89, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+  { offset = 121, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 148, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 161, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
+  { offset = 189, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+]
