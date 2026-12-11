@@ -1,6 +1,6 @@
 #pragma once
 #include "SessionFileNameList.hpp"
-#include "MenuSelection.hpp"
+#include "ScriptViewerSelectionStorage.hpp"
 #include "RuntimeWorker.hpp"
 #include "Chain.hpp"
 #include "SecondaryScriptCore.hpp"
@@ -17,7 +17,7 @@ struct SessionScriptPreviewView
     int state;
     char **scriptNames;
     int scriptNameCount;
-    MenuSelectionView folders, files, entries;
+    ScriptViewerSelectionStorage folders, files, entries;
     CameraVector position;
     int limit;
     unsigned int flags;
@@ -25,6 +25,8 @@ struct SessionScriptPreviewView
     SecondaryManager *manager;
     void *data;
 
+    SessionScriptPreviewView();
+    ~SessionScriptPreviewView();
     int Update();
 };
 typedef char SessionScriptPreviewLayout[(
@@ -44,3 +46,11 @@ typedef char SessionScriptPreviewLayout[(
 extern SessionScriptPreviewView *g_SessionScriptPreview;
 int __cdecl LoadSessionScriptPreview();
 unsigned __cdecl SessionScriptPreviewLoadWorker();
+
+int __stdcall InitializeSessionScriptPreview(SessionScriptPreviewView *owner);
+SessionScriptPreviewView *__cdecl CreateSessionScriptPreview();
+SessionScriptPreviewView *__stdcall DestroyAndFreeSessionScriptPreview(SessionScriptPreviewView *owner);
+void __stdcall DeleteSessionScriptPreview(SessionScriptPreviewView *owner);
+SecondaryProgramView *__stdcall DestroyAndFreePreviewProgram(SecondaryProgramView *program);
+int __fastcall SessionScriptPreviewUpdateCallback(void *context);
+int __fastcall SessionScriptPreviewDrawCallback(void *context);

@@ -5,6 +5,14 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Spt Test full lifetime: nine newly sourced owners, eight
+previously untracked gaps. Init43E470/173, factory43E840/68, program
+release43E6E0/47, release43E890/18 and43E8B0/18, registered callbacks
+43EEA0/5 and43EEB0/10 all exact on one selected cold graph. Constructor
+43E3E0 cold131/native142 and destructor43E520 cold447/native439 remain
+frontiers. Actual existing exact DrawScriptTest43EC80 reused.
+See SESSION_FILE_NAME_LIST.md.
+
 December 11 script preview refinement: MAX_PATH filename restores native
 108h frame, selected loader277/277,10/10 fields, diagnostic12->8.
 Independent runtime/mode context gives controller934/934,36/41 fields,

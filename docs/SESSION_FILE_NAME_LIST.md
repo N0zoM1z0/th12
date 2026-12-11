@@ -79,3 +79,49 @@ A trial volatile input projection restored all41 fields but increased
 size to966 and differences to798; it was discarded rather than imposing
 unproved volatile semantics. These are selected incremental diagnostics
 with unchanged support objects, not new exact receipts.
+
+
+## Full Spt Test lifetime and callbacks
+
+The separate script preview is the already recovered Spt Test drawing
+owner43EC80. Its existing exact DrawScriptTest body is reused, not
+duplicated. Eight additional gap entries were bounded with full decoded
+returns/tail jump, neighboring INT3 and exterior interior references
+reviewed. The pre-existing reviewed destructor43E520 is also sourced.
+The 2E4h object uses the existing worker and selection constructors, clears
+the entire owner, sets flag2 and publishes4B4528. This includes the native
+whole-object clearing of the just-constructed member storage; no nominal
+original class identity is claimed. Registration makes real chain elements
+with flags3, actual callback pointers and priorities5/46. The factory
+allocates and constructs, registers, and directly destroys/frees on error.
+The update callback tail-forwards to the actual frame owner; draw forwards
+to the exact existing drawing service.
+
+The destructor clears the filename list first, removes both chains under
+critical section0, frees data, deletes the program then the secondary
+manager, destroys/frees renderer document slots6 and5 in that order,
+clears the singleton, and automatically destroys the worker last. The
+original order and absence of extra null/reset checks are retained.
+The independent program and owner release wrappers return the incidental
+original allocation address or test null as the native body does.
+
+| Owner | Native/cold bytes | Strict result |
+| --- | --- | --- |
+| ConstructSessionScriptPreview | 142/131 | Extent rejection |
+| InitializeSessionScriptPreview | 173/173 | Exact, 6 fields |
+| DestroySessionScriptPreview | 439/447 | Extent rejection |
+| DestroyAndFreePreviewProgram | 47/47 | Exact, 3 fields |
+| CreateSessionScriptPreview | 68/68 | Exact, 5 fields |
+| DestroyAndFreeSessionScriptPreview | 18/18 | Exact, 2 fields |
+| DeleteSessionScriptPreview | 18/18 | Exact, 2 fields |
+| SessionScriptPreviewUpdateCallback | 5/5 | Exact, 1 field |
+| SessionScriptPreviewDrawCallback | 10/10 | Exact, 1 field |
+
+A single complete selected cold graph compiles all nine owners with the
+actual lower worker, chain, program, document, scheduler, draw and text
+services. The seven exact owners have zero complete replay differences.
+Constructor still calls the worker constructor out of line; destructor
+has a different document-slot address/store schedule. The load and frame
+contributions in this separate lifetime context are275/277 and921/934;
+the dedicated better diagnostic context remains the prior checkpoint.
+No full product execution or original runtime equivalence is claimed.
