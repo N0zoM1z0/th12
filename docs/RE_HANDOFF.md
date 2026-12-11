@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 SignalAndExecuteAnimationEvent4619E0/129 strict exact,
+all4 fields. Actual LTCG interpreter restores aligned frame and child
+loop; ordinary event461970/102 also remains exact. Fresh selected cold.
+See ANIMATION_EVENTS.md.
+
 December 11 replay drawing data: six player, ten difficulty, ten
 stage labels, four replay formats and editor strings verified.
 Actual ASCII queue replay/list/editor fixture passes; DrawTitleScene

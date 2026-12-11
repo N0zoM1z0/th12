@@ -137,3 +137,16 @@ the native EBX event/stack ID edge to the real notify provider. The
 complete selected cold replay is exact with its one REL32 field. No
 original incoming reference or nominal declaration is asserted. The
 existing direct-VM module and its recipe remain unchanged.
+
+## Actual interpreter context
+
+The 129-byte SignalAndExecuteAnimationEvent owner at 4619E0 now
+matches strictly in a fresh selected primary context with the real
+LTCG ExecuteAnimationVm body and actual lookup. Its previous 113-byte
+candidate lacked the aligned EBP frame and unconditional EDI save.
+The maintained event source is unchanged. The complete comparison
+binds the global renderer, lookup and both interpreter calls, with
+zero differences across all 129 bytes. In the same producer context,
+SignalSecondaryAnimationEvent at 461970/102 retains its exact result.
+The transitive interpreter graph is still open; this acceptance does
+not grant the interpreter itself exact credit or runtime closure.
