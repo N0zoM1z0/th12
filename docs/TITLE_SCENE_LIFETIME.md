@@ -941,3 +941,38 @@ The earlier incremental machine-code frontiers remain nonexact.
 Two further comment reader loop trials using a shared conditional
 remaining-byte store recovered the instruction ordering locally but
 expanded the full owner to 94/105 bytes; they were not retained.
+
+## Score history and card list (2026-12-11)
+
+UpdateTitleState10 at 4470C0 (2656 bytes) now has all four states
+in TitleHistoryPage.cpp. It manages six shots, five card categories,
+the score-summary/card-page selection, thirteen opening animation
+allocations including the optional exit overlay, category and shot
+cursor events, ten text-row VMs, page wrap and the native ordered
+category refresh before the new page-count publication. The special
+keyboard path preserves the Win32-to-DirectInput letter mapping,
+pressed-edge snapshots, unsigned twelve-key progress, timeout and
+real stored-flag initializer. Cancellation retires the native banks
+and row animations before returning to the main page.
+
+RefreshTitleCardPage at 447B20 (750 bytes) is maintained in its own
+source. It scans the existing 113-entry category table, counts the
+filtered page offset, obtains names from combined card records and
+clear/attempt counts from the selected shot, space-pads names to
+42 bytes, formats revealed/unknown/blank rows and publishes the
+actual displayed row count. The 90h card layout and combined
+record offset use the existing SessionDistortionRecord fields.
+The native valid-input assumptions and unresolved resource data
+obligations are retained.
+
+The incremental PE/MAP/PDB graph uses the actual two new owners and
+independent keyboard, renderer, factory and category inputs. The
+full history primary candidate is 2444/native2656: all 160 external
+reference occurrences match by role and all five local fields are
+accounted for. The card support contribution is 696/native750,
+16/16 mapped external candidate fields vs 17 native (one workspace
+reload consolidated). Indexed global displacements are included in
+both manifests, including the -2 byte keyboard-array addend. The
+separate card primary recipe is declared but not cold-built. Neither
+owner is exact; no cold receipt or original-game runtime claim.
+The title dispatcher now calls the actual history page.

@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 history page4470C0/2656 and card refresh447B20/750 now
+sourced: three selectors, ten rows, filtered card names/counts,
+keyboard edges/timeout and native flag initialization, exit flow.
+Incremental linked2444/2656 all160 external roles and five local;
+card support696/750 with16/16 mapped vs17 native. Nonexact.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 character/shot integrated real-CRT fixture passes same/changed
 character, nine events, clear indicators, Extra exclusions, practice and
 normal/Extra game handoff, cancel/retirement. Both owner frontiers
