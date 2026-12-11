@@ -5,6 +5,14 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 focused host suspend source fixture passes actual counters,
+VM binding/allocation/publication/lookup/events, all three settings event
+rotations, flag20h and retained-file branches, active-bank bypass and
+critical-depth balance. Animation interpreter is test-only observation.
+Dispatcher master-bit0 experiment restored opcode528 local sequence but
+worsened total interval deviation451->459 and was reverted; previous
+17668/17740 candidate retained. See SESSION_HOST_SUSPEND.md.
+
 December 11 distortion timing word leaves40D710/82 and40D770/56
 now sourced; actual replay timing caller40DD50. Setter strict exact56
 with zero fields/differences, validator cold98/82 nonexact. See

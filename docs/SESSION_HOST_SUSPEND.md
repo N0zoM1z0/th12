@@ -36,3 +36,21 @@ extent comparison rejects. Actual interpreter, script binding, counters,
 VM allocation/publication, lookup and event owners are linked, with deeper
 unresolved diagnostic dependencies. No original runtime or exactness claim,
 no assembly or artificial padding.
+
+
+## Focused source execution
+
+`scripts/test-session-host-suspend.py` builds the actual maintained host
+owner and counter, VM reset, binding, allocation, publication, lookup and
+event services with the pinned VC9 i386 CRT. The lower animation interpreter
+is a test-only observation boundary; it records execution and installs
+a callback to observe the real notify-before-store order. No production
+source substitutes that interpreter. The fixture exercises initial ID
+creation, all 22 embedded VM bindings, three fixed and three rotated
+auxiliary events, lives/bombs refresh, retained-file script1, flag20h
+script4Dh publication, stage1 script33h, difficulty IDs and the repeated
+event3 to6CA4h, final ASCII binding, active-bank bypass and absent chain.
+The third call checks mode8 without flag20h. All twelve critical depths
+balance, real primary VM IDs and event ordering are checked. The source
+fixture passes; it does not prove actual script execution, the original
+game runtime, or whole-product closure.
