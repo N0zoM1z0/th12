@@ -58,15 +58,17 @@ __forceinline AnimationBindingVmView *FindHintBinding(RenderBatchView *renderer,
 int __stdcall InitializeHintDisplayOwner(HintDisplayOwnerView *owner)
 {
     ChainElement *element = new HintChainElement;
-    element->flags = (element->flags & ~2u) | 1u;
+    unsigned int flags = (element->flags & ~2u) | 1u;
     element->SetCallback(HintDisplayUpdateCallback);
     element->context = owner;
+    element->flags = flags;
     AddToUpdateChain(element, 26);
     owner->updateChain = element;
     element = new HintChainElement;
     element->SetCallback(HintDisplayDrawCallback);
-    element->flags = (element->flags & ~2u) | 1u;
+    flags = (element->flags & ~2u) | 1u;
     element->context = owner;
+    element->flags = flags;
     AddToDrawChain(element, 53);
     owner->drawChain = element;
     owner->elapsed = 0;
@@ -106,7 +108,11 @@ HintDisplayOwnerView *__cdecl CreateHintDisplayOwner()
     HintDisplayOwnerView *owner = new HintDisplayOwnerView;
     if (InitializeHintDisplayOwner(owner))
     {
-        DeleteHintDisplayOwner(owner);
+        if (owner)
+        {
+            DestroyHintDisplayOwner(owner);
+            operator delete(owner);
+        }
         return 0;
     }
     return owner;

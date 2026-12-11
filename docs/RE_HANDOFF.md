@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Hint init/factory refinement: preserve actual loader's
+stack ABI via ordinary-COFF caller and direct native factory failure
+cleanup. Selected incremental223/223 and69/69 with all11/5 fields
+and zero positional differences; prior destructor and release wrappers
+also zero in same selected context. Official affected cold producer
+interrupted at link; no new exact credit. Full source fixture passes.
+
 December 11 full Hint lifecycle source fixture passes real CRT, disk,
 chain registration/removal, VM allocate/bind/publish/lookup and tween.
 Three scale/alignment branches, opacity regions, ring wrap, related VM

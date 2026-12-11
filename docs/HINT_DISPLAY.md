@@ -166,3 +166,24 @@ critical-depth bytes balance. The initial fixture had assigned the related
 node at the wrong physical field; corrected to the actual drawNode.next
 (14h) and verified the related-child release mark. No original-game runtime
 parity or full GDI glyph output claim.
+
+
+## Factory and registration ABI refinement
+
+The initialization flag values are captured before callback/context writes
+and committed afterward, as in the native ordering. The factory's nonzero
+initialization path directly tests the owner, invokes its real destructor
+and releases storage rather than calling the separate deletion wrapper.
+An ordinary-COFF diagnostic caller retains the actual three-stack-argument
+LoadHintText interface across the registration graph; it does not replace
+the loader or manufacture an alternate register declaration.
+
+Selected incremental VC9 links recover all five complete native owner
+extents: initialization223/223 (11 fields), factory69/69 (5), destructor
+362/362 (23), and both release wrappers18/18 (2 each). All candidate
+fields role-bind and the complete normalized positional comparisons are
+zero. The full selected cold producer was interrupted at link time by
+the command deadline, so no new exact rows or refreshed receipts are
+claimed. Historical three exact rows remain; the two improved frontiers
+require an official completed cold replay before acceptance. The existing
+full Hint lifecycle source fixture passes after these changes.
