@@ -44,3 +44,24 @@ write still follows the draw. The non-runnable comparison context
 continues to link the actual maintained renderer body. This fixture
 does not execute that renderer or establish original-game runtime
 equivalence. All examples pass.
+
+## Item animation rebind dependencies (004061E0, 00427B00)
+
+The separate 41-byte 004061E0 helper receives an existing VM, file and
+script. The actual 004264CB call passes the primary VM of an item and
+the file selected from the secondary host. It resets the VM, writes
+0x10 to its bytes49Dh then49Ch, and binds the supplied script. The
+72-byte 00427B00 owner selects the same host file, captures the item
+type, sets state2 and binds the primary VM to type+A5h after the same
+reset and byte stores. It returns0. The original incoming reference
+for the latter remains open. Both source owners reuse the real
+Reset and BindScript providers, not replacement routines.
+
+The selected cold bounded provider graph produces30/native41 and
+70/native72 bytes, respectively. In both cases all external destinations
+are role-bound, but the compiler gives BindScript a private register
+interface instead of the native file-thiscall with two stack arguments.
+The first wrapper becomes a tail call. The revised explicit host
+snapshot in the second matches the native early global read; remaining
+register allocation and the native call sequence are unresolved. No
+exact credit or original runtime proof is claimed.

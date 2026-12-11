@@ -27343,3 +27343,40 @@ linkages = [
   { offset = 283, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
   { offset = 291, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
 ]
+
+[units.bind-secondary-item-vm]
+artifact_kind = "linked-pe"
+source = "src/SecondaryItemAnimation.cpp"
+inputs = ["src/SecondaryItemAnimation.hpp", "src/SecondaryItemFactory.hpp", "src/SceneAnimationVm.hpp", "src/SecondaryProgramExtension.hpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "probes/secondary-item-animation-context.cpp"]
+output_dir = "build/match-linked/SecondaryItemAnimation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryItemAnimationProbe@20"
+functions = ["BindSecondaryItemVm"]
+symbol = "?BindSecondaryItemVm@@YGXPAUSceneAnimationVmView@@PAUSceneAnimationFileView@@H@Z"
+target_address = 0x004061E0
+size = 41
+frontier = true
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520 },
+  { offset = 33, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10 },
+]
+
+[units.reset-secondary-item-primary-animation]
+artifact_kind = "linked-pe"
+source = "src/SecondaryItemAnimation.cpp"
+inputs = ["src/SecondaryItemAnimation.hpp", "src/SecondaryItemFactory.hpp", "src/SceneAnimationVm.hpp", "src/SecondaryProgramExtension.hpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "probes/secondary-item-animation-context.cpp"]
+output_dir = "build/match-linked/SecondaryItemAnimation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryItemAnimationProbe@20"
+functions = ["ResetSecondaryItemPrimaryAnimation"]
+symbol = "?ResetSecondaryItemPrimaryAnimation@@YGHPAUSecondaryItemView@@@Z"
+target_address = 0x00427B00
+size = 72
+frontier = true
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
+  { offset = 39, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520 },
+  { offset = 62, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10 },
+]

@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 item animation dependencies: 004061E0/41 and 00427B00/72
+now sourced with real reset/bind bodies. Selected cold30/41 and70/72;
+BindScript private ABI and tail call differ. See SECONDARY_ITEM_DRAWING.md.
+
 December 11 item draw/tween/value source fixture passes. Actual CRT
 conversion and storage paths, 2648-record traversal, post-draw marker
 ordering, timer and signed value rules checked. Rendering is a test-only

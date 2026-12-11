@@ -959,3 +959,5 @@ RandomFourSteps
 AddSecondaryGrazeValue
 ConfigureAnimationPositionTween
 DrawSecondaryItemPool
+BindSecondaryItemVm
+ResetSecondaryItemPrimaryAnimation
