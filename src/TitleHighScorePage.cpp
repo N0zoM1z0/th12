@@ -90,9 +90,23 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
             {
                 int key = grid.position.current;
                 if (key < 88)
-                    AppendTitleNameCharacter(fields, grid, g_TitleNameCharacters[key]);
+                {
+                    if (fields->cursor < 8)
+                    {
+                        fields->name[fields->cursor] = g_TitleNameCharacters[key];
+                        if (++fields->cursor >= 8) SelectMenuItem(90, &grid.position);
+                    }
+                    else fields->name[fields->cursor - 1] = g_TitleNameCharacters[key];
+                }
                 else if (key == 88)
-                    AppendTitleNameCharacter(fields, grid, ' ');
+                {
+                    if (fields->cursor < 8)
+                    {
+                        fields->name[fields->cursor] = ' ';
+                        if (++fields->cursor >= 8) SelectMenuItem(90, &grid.position);
+                    }
+                    else fields->name[fields->cursor - 1] = ' ';
+                }
                 else if (key == 89)
                 {
                     if (!fields->cursor) return 1;

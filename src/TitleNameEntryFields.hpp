@@ -66,16 +66,4 @@ __forceinline void MoveTitleNameGrid(MenuSelectionView &grid)
     if (grid.position.current != grid.position.previous)
         QueueMenuSound(0, 10);
 }
-__forceinline void AppendTitleNameCharacter(TitleNameEntryFields *fields,
-    MenuSelectionView &grid, char value)
-{
-    if (fields->cursor < 8)
-    {
-        fields->name[fields->cursor] = value;
-        if (++fields->cursor >= 8)
-            SelectMenuItem(90, &grid.position);
-    }
-    else
-        fields->name[fields->cursor - 1] = value;
-}
 }

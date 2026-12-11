@@ -1053,3 +1053,11 @@ overwrite/save/reload, timestamp and variant, cancel and cleanup of
 the active replay and all slot cells. Disk parsing/serialization,
 VM allocation/execution and music/audio remain fixture observation
 boundaries. No original-game runtime equivalence is claimed.
+
+Keeping the character writes within the two actual cursor branches,
+rather than passing an already loaded character to a shared append
+helper, restores both native alphabet occurrences. Recompiled and
+relinked selected candidates remain 1432/1484 and 1392/1484, now
+with all 70 and 74 native external reference occurrences respectively
+and five/six local fields. Both real-CRT page examples pass again.
+This is a reference-structure improvement, not an exact match.

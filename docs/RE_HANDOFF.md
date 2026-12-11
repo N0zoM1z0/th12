@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 result/replay name writes retained in the native cursor
+branches; selected relink unchanged extent1432/1392 but now all70/74
+native external occurrences; focused real-CRT test passes again.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 result/replay pages integrated real-CRT fixture passes
 actual score insertion, name editing, replay factory/destructor, slot
 overwrite/save/reload boundary, cancel and full teardown.
