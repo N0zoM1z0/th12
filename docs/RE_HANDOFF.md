@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 music fade request00430270/80 newly sourced: native scale
+selection, float rounding and actual opcode5 enqueue. Fresh selected cold
+80/native80 and all5 links replay,21 differing branch-layout bytes. Not
+exact. See MUSIC_AUDIO.md.
+
 December 11 dispatcher object vector: 604/605 share one actual position
 snapshot, restoring native stack+24h/28h/2Ch and 605 interval80/native80
 (was92). Selected full17628/native17740, aggregate deviations542->520;

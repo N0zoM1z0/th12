@@ -967,3 +967,4 @@ RefreshSessionValueAnimationEvents
 ApplySecondaryItemValuePickup
 CameraCross431780
 DestroyAndFreeSessionListOwner
+QueueSessionMusicFade

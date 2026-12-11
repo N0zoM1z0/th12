@@ -128,3 +128,23 @@ manager-layout queries, literal/GUID checks, cold build logs and canonical
 reports. Current diagnostic contexts are `build/match-linked/MusicStream`,
 `SoundQueue` and `MusicWaveRequest`. They are non-runnable producer graphs;
 original/reconstructed audio playback and whole-product linkage remain open.
+
+
+## Session music fade request at 00430270
+
+The reviewed 80-byte owner receives a float duration in seconds and adjusts
+it using the actual animation time scale at4B2ED0. Zero (including signed
+zero) or scale greater than1 leaves the duration unchanged; otherwise the
+duration is divided by scale, including the unordered branch. The float
+result is rounded to its stack home before CRT truncation to integer. The
+owner enqueues opcode5 with the existing global sound manager and an empty
+string, then returns0. The actual sound queue processor converts that integer
+seconds value to60Hz fade frames. Direct native references were found in
+00411420, 0041FCC0 and00445A40.
+
+The first local-scale candidate was84 bytes. A nested ordinary conditional
+retains the native80-byte extent and all five exact-offset linked fields,
+including real queue provider and CRT conversion. Fresh selected cold
+comparison rejects21 positional bytes at17..37, owing to equivalent but
+differently ordered floating selection blocks. No exact credit or
+original runtime parity is claimed. No artificial padding or assembly.
