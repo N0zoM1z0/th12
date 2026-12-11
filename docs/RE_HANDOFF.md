@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete pause record FPS update41CB70/257 newly sourced
+and strict exact, all8 fields. Actual clock, unsigned frame count,
+rate and pause record accumulators. See PAUSE_RECORD_FRAME_TIMING.md.
+
 December 11 distortion frame refinement: native decay IDIV, independent
 renderer capture and observed x reload, cold update515/514 (16/16 fields;
 466->260 diagnostic positions); draw319/320 (20/20;136->126). Both actual

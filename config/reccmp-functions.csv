@@ -1012,3 +1012,4 @@ UpdateSessionDistortion,0x0040DB40,function
 DrawSessionDistortion,0x0040DEF0,function
 SessionDistortionUpdateCallback,0x0040E040,function
 SessionDistortionDrawCallback,0x0040E050,function
+UpdatePauseRecordFrameTiming,0x0041CB70,function

@@ -1011,3 +1011,4 @@ UpdateSessionDistortion
 DrawSessionDistortion
 SessionDistortionUpdateCallback
 SessionDistortionDrawCallback
+UpdatePauseRecordFrameTiming
