@@ -28176,13 +28176,13 @@ linkages = [
 ]
 
 [units.initialize-hint-display-owner]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/HintDisplayLifecycle.cpp"
 inputs = ["src/HintDisplayLifecycle.hpp", "src/HintDisplay.hpp", "src/HintData.hpp", "src/HintDataSaving.hpp", "src/ChainRegistration.hpp", "src/AnimationVmBindings.hpp", "src/MainRuntime.hpp"]
-support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-lifecycle-context.cpp", "probes/hint-loader-stack-context.cpp"]
-normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp", "probes/hint-loader-stack-context.cpp"]
-output_dir = "build/match-linked/HintDisplayLifecycle"
+support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/hint-display-lifecycle-context.cpp", "probes/hint-loader-stack-context.cpp"]
+normal_support_sources = ["probes/hint-loader-stack-context.cpp"]
+output_dir = "build/match-linked/HintDisplayCreation"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "HintDisplayLifecycleProbe@36"
 functions = ["InitializeHintDisplayOwner"]
@@ -28244,13 +28244,13 @@ linkages = [
 ]
 
 [units.create-hint-display-owner]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/HintDisplayLifecycle.cpp"
 inputs = ["src/HintDisplayLifecycle.hpp", "src/HintDisplay.hpp", "src/HintData.hpp", "src/HintDataSaving.hpp", "src/ChainRegistration.hpp", "src/AnimationVmBindings.hpp", "src/MainRuntime.hpp"]
-support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-lifecycle-context.cpp", "probes/hint-loader-stack-context.cpp"]
-normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp", "probes/hint-loader-stack-context.cpp"]
-output_dir = "build/match-linked/HintDisplayLifecycle"
+support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/hint-display-lifecycle-context.cpp", "probes/hint-loader-stack-context.cpp"]
+normal_support_sources = ["probes/hint-loader-stack-context.cpp"]
+output_dir = "build/match-linked/HintDisplayCreation"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "HintDisplayLifecycleProbe@36"
 functions = ["CreateHintDisplayOwner"]

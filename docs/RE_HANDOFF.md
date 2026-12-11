@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Hint registration423480/223 and factory423750/69 now
+strict exact (11/5 fields) after fresh selected cold HintDisplayCreation
+producer, actual direct lifetime, callbacks and loader/writer bodies
+retained. Prior full related graph exceeded deadline; other lifecycle
+recipes remain unchanged. See HINT_DISPLAY.md.
+
 December 11 Spt Test constructor43E3E0/142 now exact: actual inline
 worker constructor and ordered menu member initialization. Fresh reduced
 constructor-only cold context, all3 fields and zero differences; full

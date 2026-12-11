@@ -187,3 +187,20 @@ the command deadline, so no new exact rows or refreshed receipts are
 claimed. Historical three exact rows remain; the two improved frontiers
 require an official completed cold replay before acceptance. The existing
 full Hint lifecycle source fixture passes after these changes.
+
+
+## Selected cold acceptance of registration and factory
+
+The previously zero-difference incremental candidates now pass a fresh
+official selected cold build. HintDisplayCreation retains the real
+constructor, both callbacks, registration/removal, text parser, record
+lifetime, keyword tables, resource loader and persistence providers,
+alongside the independent ordinary-COFF loader ABI caller. Only deeper
+animation/GDI dependencies outside the accepted owners are omitted.
+InitializeHintDisplayOwner423480 replays all223 bytes and11 fields;
+CreateHintDisplayOwner423750 replays all69 bytes and5 fields, both with
+zero differences. Only those two units use this reduced producer; the
+other lifetime exact units keep their prior full recipes. Neither the
+transitive diagnostic anchors nor the reduced graph are executable game
+closure. The actual full lifecycle source fixture passed at the previous
+source checkpoint; this change only affects the selected match graph.
