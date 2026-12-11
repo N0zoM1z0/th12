@@ -26988,3 +26988,19 @@ target_address = 0x00462020
 size = 53
 frontier = true
 linkages = []
+
+[units.position-angle-46a4e0]
+artifact_kind = "linked-pe"
+source = "src/PositionAngle46A4E0.cpp"
+inputs = ["src/PositionAngle46A4E0.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/position-angle-46a4e0-context.cpp"]
+output_dir = "build/match-linked/PositionAngle46A4E0"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "PositionAngle46A4E0Probe@12"
+functions = ["PositionAngle46A4E0"]
+symbol = "?PositionAngle46A4E0@@YGMPBUCameraVector@@0@Z"
+target_address = 0x0046A4E0
+size = 52
+linkages = [
+  { offset = 36, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]

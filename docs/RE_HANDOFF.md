@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 additional position-angle copy: 0046A4E0/52 newly sourced
+and exact, one CRT field replayed, zero differing bytes. Independent
+indexed-vector probe; original incoming reference and nominal type open.
+
 December 11 dispatcher difficulty/count refinement: 521 preserves both
 native rounded speed stores; 519 retains the index until endpoint reads
 finish and uses the state-relative count record. Intervals159/native159

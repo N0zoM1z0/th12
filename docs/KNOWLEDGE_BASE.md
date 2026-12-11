@@ -6940,3 +6940,16 @@ while the explicitly aligned volatile local produced 33 bytes with the wrong
 scratch offset. The plain volatile float restores the natural +4 stack home
 and ESI-to-EAX output return. All three affected units were cold-rebuilt and
 strictly rechecked with zero differences. No ASM, padding or fake ABI inputs.
+
+
+## Additional position-angle copy (0046A4E0)
+
+The complete 52-byte owner is a distinct physical copy of the XY
+position-angle computation also recovered at 00408820 and 0043AD50.
+Its ECX origin/EAX target inputs independently round the two differences
+to float before CRT atan2, then round the result to float. A bounded
+dynamic indexed-vector probe recovers the private register inputs without
+explicit register declarations. The selected cold PE/MAP/PDB comparison
+replays its single CRT field and all 52 bytes with zero differences.
+The reviewed boundary and indeterminate origin remain unchanged; no
+original incoming reference or nominal owner is asserted.
