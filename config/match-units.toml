@@ -28302,3 +28302,21 @@ linkages = [
   { offset = 6, type = "REL32", symbol = "?DestroyHintDisplayOwner@@YGXPAUHintDisplayOwnerView@@@Z", target = 0x00423580, addend = 0 },
   { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
 ]
+
+[units.clear-session-file-name-list]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SessionFileNameList.cpp"
+inputs = ["src/SessionFileNameList.hpp"]
+support_sources = ["probes/session-file-name-list-context.cpp"]
+output_dir = "build/match-linked/SessionFileNameList"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionFileNameListProbe@4"
+functions = ["ClearSessionFileNameList"]
+symbol = "?ClearSessionFileNameList@@YGXPAUSessionFileNameListView@@@Z"
+target_address = 0x0043E380
+size = 83
+linkages = [
+  { offset = 28, type = "REL32", symbol = "_free", target = 0x0046C941 },
+  { offset = 61, type = "REL32", symbol = "_free", target = 0x0046C941 },
+]

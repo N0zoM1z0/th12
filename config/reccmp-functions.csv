@@ -990,3 +990,4 @@ DestroyHintDisplayOwner,0x00423580,function
 CreateHintDisplayOwner,0x00423750,function
 DestroyAndFreeHintDisplayOwner,0x004237A0,function
 DeleteHintDisplayOwner,0x004237C0,function
+ClearSessionFileNameList,0x0043E380,function

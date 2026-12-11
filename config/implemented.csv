@@ -989,3 +989,4 @@ DestroyHintDisplayOwner
 CreateHintDisplayOwner
 DestroyAndFreeHintDisplayOwner
 DeleteHintDisplayOwner
+ClearSessionFileNameList

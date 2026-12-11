@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 SessionOwner4528 filename list cleanup43E380/83 newly
+sourced and exact after selected cold build (both CRT free fields,
+zero differences). Actual destructor43E520 and reload43E8D0 callers
+reviewed; their source remains open. See SESSION_FILE_NAME_LIST.md.
+
 December 11 Hint init/factory refinement: preserve actual loader's
 stack ABI via ordinary-COFF caller and direct native factory failure
 cleanup. Selected incremental223/223 and69/69 with all11/5 fields
