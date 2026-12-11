@@ -10,7 +10,8 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/script-viewer-drawing'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/ScriptViewerDrawing.cpp', 'src/AsciiSmallText.cpp',
+    sources = ['src/ScriptViewerDrawing.cpp', 'src/ScriptTestDrawing.cpp',
+               'src/AsciiSmallText.cpp',
                'src/AsciiTextQueue.cpp', 'tests/script-viewer-drawing.cpp']
     objects = []
     for source in sources:

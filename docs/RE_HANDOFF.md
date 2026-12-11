@@ -14,7 +14,8 @@ remains open. Selected incremental relink only.
 December 11 separate script-test drawing: 0043EC80/538 now exact, all41
 linked fields and every byte replayed in a fresh selected cold build.
 Independent state3 CameraVector lifetime restores the native position
-LEA missing from the initial534-byte candidate. See SCRIPT_TEST_DRAWING.md.
+LEA missing from the initial534-byte candidate. Extended real-CRT ASCII
+queue source fixture passes all drawing states. See SCRIPT_TEST_DRAWING.md.
 
 December 11 title event3 slot exact: 0043F010/21 uses a slot-first
 interface and the existing typed AnimationVmId bank value. Native

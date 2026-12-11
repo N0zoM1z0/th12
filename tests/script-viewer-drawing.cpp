@@ -1,4 +1,5 @@
 #include "ScriptViewerDrawing.hpp"
+#include "ScriptTestDrawing.hpp"
 #include "AsciiTextQueue.hpp"
 #include "SecondaryProgramExtension.hpp"
 #include "AnimationDrawing.hpp"
@@ -165,6 +166,37 @@ int main()
     Request(1,0,"Ecl entryB",42.0f,26.0f,0x12345678);Request(2,0,"Quit",42.0f,36.0f,0x12345678);
     unsigned int ybits=0x4d200002;float y;memcpy(&y,&ybits,sizeof(y));Request(2,1,">",32.0f,y,0x12345678);
     assert(scenes[1].scene->selectedIndex==-1 && scenes[2].scene->selectedIndex==0x12345678);
-    puts("Script viewer drawing state/global-reload/position/color/renderer protocols passed");
+    // The distinct Spt Test drawing owner uses its own program and position
+    // fields rather than the sprite viewer's master/VM projection.
+    ScriptTestDrawingView test;
+    memset(&test,0,sizeof(test));
+    test.scriptNames=names;test.files.position.current=1;
+    test.entries.position.current=1;test.folders.position.current=2;
+    test.x=-12.75f;test.y=45.875f;
+    Reset(0,0,0,false,0);
+    assert(DrawScriptTest(&test)==1 && formats==1 && scenes[0].queue->count==1);
+    Request(0,0,"Spt Test\n",0.0f,0.0f,0x12345678);
+    assert(scenes[0].scene->selectedIndex==0x12345678);
+    Reset(0,0,0,false,0);test.state=1;
+    assert(DrawScriptTest(&test)==1 && formats==5 && scenes[0].queue->count==5);
+    Request(0,1,"File not found.",42.0f,16.0f,0x12345678);
+    Request(0,2,"Ecl not load",42.0f,26.0f,0x12345678);
+    Request(0,3,"Quit",42.0f,36.0f,0x12345678);
+    Request(0,4,">",32.0f,36.0f,0x12345678);
+    assert(scenes[0].scene->selectedIndex==-1);
+    Reset(0,0,0,false,0);test.scriptNameCount=2;test.program=programs[1];
+    assert(DrawScriptTest(&test)==1 && formats==5);
+    Request(0,1,"File two.ecl",42.0f,16.0f,0x12345678);
+    Request(0,2,"Ecl entryB",42.0f,26.0f,0x12345678);
+    Reset(0,0,0,false,0);test.state=2;
+    assert(DrawScriptTest(&test)==1 && formats==2);
+    Request(0,1,"Loading two.ecl",32.0f,16.0f,0xffff4040);
+    assert(scenes[0].scene->selectedIndex==-1);
+    Reset(0,0,0,false,0);test.state=3;
+    assert(DrawScriptTest(&test)==1 && formats==2);
+    Request(0,1,"Pos -012 045",32.0f,16.0f,0xffa0a0a0);
+    assert(scenes[0].scene->selectedIndex==-1 && !draws && !rendererReads);
+    scenes[0].Guards();
+    puts("Script viewer and script test drawing state/position/color protocols passed");
     return 0;
 }

@@ -38,3 +38,15 @@ Fresh canonical selected cold PE/MAP/PDB comparison is exact over all538
 bytes with41 linked fields replayed. The distinct 0040F350 viewer owner
 is unchanged. No original nominal declaration or runtime parity is
 inferred from the codegen result.
+
+## Focused source execution
+
+The existing `scripts/test-script-viewer-drawing.py` fixture now also
+executes DrawScriptTest with the real ASCII queue, CRT formatter and
+shared format strings. It covers the unknown-state heading-only path,
+missing file/program, selected filename and subroutine, loading and
+truncated position messages, cursor position, color restoration and
+unchanged rendering-service counts. Both script-viewer and script-test
+examples pass. The existing observation membrane for the separate
+sprite-viewer renderer is test-only; it is not used by DrawScriptTest
+or by the exact-comparison recipe. No original-game execution is claimed.
