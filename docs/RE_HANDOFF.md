@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 ending script resource/text leaves420E40/41,410B30/105
+and411AA0/8 strict exact, 2/6/1 fields. Actual document load owners
+410BA0/84 and411AB0/78 now sourced, cold82/84 and76/78 nonexact.
+One new worker boundary. See ENDING_SCRIPT.md.
+
 December 11 ending factory411060/96 now strict exact, all5 fields,
 fresh dedicated factory-only acceptance graph with real initializer
 and destructor. Earlier large selected graph timed out; initializer

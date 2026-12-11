@@ -223,6 +223,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004111A0,unknown,EndingSceneUpdate,indeterminate,unknown,th12-ending-scene-callback-origin-2026-12-11
 0x004111B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00411420,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00411AA0,unknown,EndingScriptResources,indeterminate,unknown,th12-ending-animation-worker-origin-2026-12-11
 0x00411AB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00411B00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00411B80,unknown,RuntimeSessionHelpers,indeterminate,unknown,th12-runtime-session-lifetime-origin-2026-11-26

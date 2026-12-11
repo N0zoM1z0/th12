@@ -1061,3 +1061,8 @@ ConstructEndingSceneAnimations,0x004111B0,function
 UpdateEndingScene,0x00411100,function
 EndingSceneUpdateCallback,0x00411190,function
 EndingSceneDrawCallback,0x004111A0,function
+DecodeEndingMessage,0x00420E40,function
+ReloadEndingScript,0x00410B30,function
+LoadEndingAnimationDocument,0x00410BA0,function
+LoadEndingAnimationDocumentForOwner,0x00411AB0,function
+EndingAnimationLoadWorker,0x00411AA0,function
