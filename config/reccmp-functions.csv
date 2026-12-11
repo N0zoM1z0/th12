@@ -945,3 +945,5 @@ BindAnimationVmSpriteFromId,0x00461EA0,function
 FindRelatedAnimationVmByScript,0x00462020,function
 PositionAngle46A4E0,0x0046A4E0,function
 CountStoredCardCategory,0x0040D840,function
+SignalTitleRootRelatedAnimation,0x0043F040,function
+SignalAndExecuteTitleSlotRelatedAnimation,0x0043F0A0,function

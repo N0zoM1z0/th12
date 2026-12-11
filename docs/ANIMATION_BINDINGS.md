@@ -163,3 +163,24 @@ bytes, zero linked fields and zero differing bytes. The real-CRT
 related-script fixture passes again, including signed IDs, root identity,
 wildcard and duplicate selection. The existing 00462060 variant is
 unchanged.
+
+
+## December 11: title slot related-animation events
+
+The distinct title wrappers at 0043F040 (90 bytes) and 0043F0A0
+(80 bytes) use the ID bank beginning at title-state+2C8h. The first
+always uses slot zero, selects the related script, notifies event 29
+and does not invoke the interpreter. The second selects the supplied
+slot, resolves the same root-excluding wildcard lookup, notifies the
+signed event and invokes ExecuteAnimationVm. Both clear a missing
+root ID before continuing, and assume the related VM exists, as in
+the native bodies. No new missing-VM safety contract is imposed.
+The complete 0043FDE0 menu owner remains open.
+
+The bounded caller preserves independent inputs to the actual VM and
+related-script lookup providers. The slot/event/execute owner matches
+all80 bytes and four links, including the external interpreter call.
+The root/notify-only owner is95/native90 bytes, differing in the
+constant event materialization after the two lookup calls. Strict
+extent rejects the latter. The diagnostic link is not executed and
+the interpreter's codegen frontier remains independent.

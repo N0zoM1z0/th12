@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title related-animation events: 0043F0A0/80 newly sourced
+and exact with four links. Notify-only 0043F040/90 also sourced, candidate95
+bytes. Real lookup providers preserve the native caller ABI; interpreter
+link is external to this diagnostic. See ANIMATION_BINDINGS.md.
+
 December 11 dispatcher 279: restore the separate indexed X store and
 state-relative Y/Z stores. Interval82/native82 (was72), selected
 owner17,576/native17,740, frame0x2d8, all143 ordered classes and117/42
