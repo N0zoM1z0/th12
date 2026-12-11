@@ -6,6 +6,7 @@
 #include "TitleOptionsPage.hpp"
 #include "TitleDifficultyPage.hpp"
 #include "TitleCharacterPage.hpp"
+#include "TitleShotPage.hpp"
 #include "ReplayStartup.hpp"
 #include "ReplayPauseStates.hpp"
 #include "InputBackend.hpp"
@@ -26,7 +27,6 @@ void __cdecl ReleaseAsciiTransition();
 int __cdecl QueueSessionDummyMusic();
 // The individual page owners retain their separate, as yet unrecovered
 // bodies. These are logical source interfaces, not private register ABIs.
-void __stdcall UpdateTitleState7(TitleSceneView *);
 void __stdcall UpdateTitleState10(TitleSceneView *);
 void __stdcall UpdateTitleState13(TitleSceneView *);
 void __stdcall UpdateTitleState14(TitleSceneView *);

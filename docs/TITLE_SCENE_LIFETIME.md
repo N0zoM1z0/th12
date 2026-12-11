@@ -858,3 +858,23 @@ difficulty-page supports: complete 1764/native1892 candidate, 70/70
 candidate external fields vs 76 native, six local fields. Remaining
 reference-count gaps are rank, saved-shot, input and character reloads.
 No cold receipt, no exact claim, and no runtime equivalence claim.
+
+## Shot selection page
+
+The complete 1396-byte owner 445A40 is maintained as UpdateTitleState7.
+Five states recover normal/Extra animation banks (175..177/178..180),
+per-shot Extra exclusions, clear-count indicators, script 112, cursor
+events, confirmation and one-second normal music fade. Practice mode
+retains the shot and opens the stage selector at frame 10; the native
+frame-40 fallback is retained as well. Normal/Extra game start uses the
+stage asset table at index 1/7, both stage variant cells, and runtime
+mode 7. Cancel saves the shot, retires the root and script 112, and
+returns to character selection with the restored selection stack.
+
+The incremental context reused unchanged character/stage-page support
+objects and compiled the primary and independent probe; full linked
+candidate 1272/native1396 bytes, 79/79 mapped external candidate
+fields vs 83 native, six local fields. Remaining reference-count gaps
+are two character and two rank reloads. No cold receipt, no exact
+claim or original-game runtime claim. The main title dispatcher now
+uses the real shot page, along with the difficulty and character pages.
