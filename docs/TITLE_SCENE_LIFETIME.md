@@ -1009,3 +1009,35 @@ lookup table were also compared directly at their linked public
 symbols against the locked target; both match. The leaf already
 had exact credit, so this strengthens provenance without increasing
 the exact-function count.
+
+## Result-name and replay-save pages
+
+The remaining title page owners 4480C0 and 4489E0, each 1484 bytes,
+are now maintained as UpdateTitleState14 and UpdateTitleState15.
+The first recovers result music and overlay creation, selected shot
+and rank decorations, the native temporary stage-eight score insertion,
+rank/no-rank paths, the 91-cell character grid and eight-character
+editing/confirmation, score and last-name publication, and the timed
+transition to replay saving. The second opens all 25 native replay
+slots, timestamps the active payload, preserves its stage-eight tag,
+edits the name, deletes/replaces/reloads the chosen replay via the
+actual existing providers, and retires the replay owner and slots on
+the delayed exit. It clears all 100 pointer cells, as in the target.
+The source preserves explicit destructor then operator-delete order
+at the two native cleanup sites. Ordinary shared name-grid helpers
+and checked field projections preserve the common name layout.
+The alphabet, blank name, result music filename and replay-slot format
+now have actual C++ definitions.
+
+Selected incremental PE/MAP/PDB link includes both owners and real
+score insertion, timer, replay load/save/delete, destructor, animation
+and sound providers. High-score primary contribution 1432/native1484,
+69 mapped candidate external fields vs 70 native, five local fields.
+Replay-save support contribution 1392/native1484, 73 mapped candidate
+external fields vs 74 native, six local fields. Both missing roles
+are one consolidated alphabet reference. Explicit destruction removed
+the initial generated deleting-destructor call from the replay candidate.
+No cold receipt or exact credit; separate replay-save primary recipe
+is registered but not cold-built. The title dispatcher now has actual
+source bodies for every one of its nontrivial page handlers. The
+expanded dispatcher itself still requires a selected link check.

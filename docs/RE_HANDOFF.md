@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title result-name4480C0/1484 and replay-save4489E0/1484
+sourced: rank insertion, name grid, replay selection/overwrite, teardown.
+Incremental linked1432/1484 with69/69 external and1392/1484 with73/73
+external; both one consolidated alphabet occurrence, nonexact.
+All title dispatcher page owners now sourced. See TITLE_SCENE_LIFETIME.md.
+
 December 11 category-count40D840/25 remains strict exact in fresh
 actual history/data context; linked113-byte category and48-byte key
 tables byte-exact. No new exact count. Critical release37/37 still
