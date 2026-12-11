@@ -167,10 +167,15 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 NotifyAndRun(FindMainRelated(scene, item + 3), 30);
                 NotifyAndRun(FindMainRelated(scene, item + 11), 30);
             }
-            for (; item + 1 < 8; ++item)
+            if (item + 1 < 8)
             {
-                NotifyAndRun(FindMainRelatedInline(scene, item + 4), 31);
-                NotifyAndRun(FindMainRelatedInline(scene, item + 12), 31);
+                int script = item + 12;
+                do
+                {
+                    NotifyAndRun(FindMainRelatedInline(scene, script - 8), 31);
+                    NotifyAndRun(FindMainRelatedInline(scene, script), 31);
+                    ++script;
+                } while (script < 19);
             }
             if (ExtraLocked())
             {
@@ -191,10 +196,15 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 NotifyAndRun(FindMainRelatedInline(scene, item + 3), 30);
                 NotifyAndRun(FindMainRelatedInline(scene, item + 11), 30);
             }
-            for (; item + 1 < 8; ++item)
+            if (item + 1 < 8)
             {
-                NotifyAndRun(FindMainRelatedInline(scene, item + 4), 31);
-                NotifyAndRun(FindMainRelatedInline(scene, item + 12), 31);
+                int script = item + 12;
+                do
+                {
+                    NotifyAndRun(FindMainRelatedInline(scene, script - 8), 31);
+                    NotifyAndRun(FindMainRelatedInline(scene, script), 31);
+                    ++script;
+                } while (script < 19);
             }
             if (ExtraLocked())
             {
@@ -204,6 +214,8 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
         }
         break;
     case 2:
+    {
+        int sound;
         selection.position.previous = selection.position.current;
         if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
             MoveMenuSelection(&selection, -1);
@@ -221,10 +233,15 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 SignalAndExecuteTitleSlotRelatedAnimation(scene, 0, item + 3, 30);
                 SignalAndExecuteTitleSlotRelatedAnimation(scene, 0, item + 11, 30);
             }
-            for (; item + 1 < 8; ++item)
+            if (item + 1 < 8)
             {
-                NotifyAndRun(FindMainRelatedWithLookup(scene, item + 4), 31);
-                NotifyAndRun(FindMainRelatedWithLookup(scene, item + 12), 31);
+                int script = item + 12;
+                do
+                {
+                    NotifyAndRun(FindMainRelatedWithLookup(scene, script - 8), 31);
+                    NotifyAndRun(FindMainRelatedWithLookup(scene, script), 31);
+                    ++script;
+                } while (script < 19);
             }
             if (ExtraLocked())
             {
@@ -236,9 +253,7 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
         {
             if (selection.position.current == 7)
             {
-                QueueMenuSound(0, 9);
-                SetConfigurationMenuState(menu, 4);
-                return 1;
+                goto ExitMain;
             }
             QueueMenuSound(0, 9);
             SetSelection(selection, 7);
@@ -251,10 +266,15 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 NotifyAndRun(FindMainRelatedWithLookup(scene, item + 3), 30);
                 NotifyAndRun(FindMainRelatedWithLookup(scene, item + 11), 30);
             }
-            for (; item + 1 < 8; ++item)
+            if (item + 1 < 8)
             {
-                NotifyAndRun(FindMainRelatedInline(scene, item + 4), 31);
-                NotifyAndRun(FindMainRelatedInline(scene, item + 12), 31);
+                int script = item + 12;
+                do
+                {
+                    NotifyAndRun(FindMainRelatedInline(scene, script - 8), 31);
+                    NotifyAndRun(FindMainRelatedInline(scene, script), 31);
+                    ++script;
+                } while (script < 19);
             }
             if (ExtraLocked())
             {
@@ -271,24 +291,29 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 QueueMenuSound(0, 7);
                 RetireMainSideAnimations(scene, fields);
                 SetConfigurationMenuState(menu, 4);
-                break;
+                return 1;
             case 5:
                 QueueMenuSound(0, 7);
                 RetireMainSideAnimations(scene, fields);
                 SetConfigurationMenuState(menu, 4);
                 QueueMenuSound(0, 7);
-                break;
+                return 1;
             case 6:
-                QueueMenuSound(0, 7);
-                SetConfigurationMenuState(menu, 4);
+                sound = 7;
                 break;
             case 7:
-                QueueMenuSound(0, 9);
-                SetConfigurationMenuState(menu, 4);
+            ExitMain:
+                sound = 9;
                 break;
+            default:
+                return 1;
             }
+            QueueMenuSound(0, sound);
+            SetConfigurationMenuState(menu, 4);
+            return 1;
         }
         break;
+    }
     case 3:
         break;
     case 4:

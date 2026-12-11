@@ -1165,3 +1165,19 @@ remains strictly exact after a fresh selected primary build with
 the actual music-room caller, real warning data and independent
 cursor inputs. This strengthens the existing match without adding
 exact-function credit.
+
+## Main-menu control-flow refinement
+
+The main title page 43FDE0/5092 now preserves the native shared
+cancel-to-exit and confirm exit sound/state tail, instead of compiling
+two extra external calls. The four following-row passes advance the
+native script index (starting at selected-row offset +12, with the
+paired script at index -8). Selected incremental comparisons gave
+5356 bytes for the shared exit alone, 5364 for the script-index loops
+alone, and 5328 for their combination, down from 5392. An independent
+clamp-branch trial regressed to 5428 and was not retained.
+The final maintained source was rebuilt and linked: 130/130 external
+candidate occurrences mapped versus 132 native, 24 local fields, no
+extra external roles. Remaining occurrence gaps are one repeat-input
+read and one difficulty-cell reload. The real-CRT main page examples
+pass again. No cold receipt or exact credit.

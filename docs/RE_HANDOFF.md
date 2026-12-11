@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 main menu43FDE0 refined native shared exit tail and
+four script-index loops: selected5392 ->5328/native5092, all130
+external candidate roles mapped vs132 native, no extra roles,
+24 local; real-CRT fixture passes. Nonexact. See TITLE_SCENE_LIFETIME.md.
+
 December 11 opening state focused real-CRT fixture passes all five
 states, slots, input and timing. Music skip449D80/59 remains exact
 in fresh actual music-room/data context. Shared timer and master
