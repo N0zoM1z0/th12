@@ -67,3 +67,15 @@ conditional dialogue accumulation, direct/global release and critical
 depth balance. All pass. The shared complete timing type is now listed
 as an input of InsertPauseContinueScore; fresh normal COFF comparison
 retains its365-byte exact contribution. No original game runtime claim.
+
+## Exact registered draw forwarding callback
+
+The nine-byte LTCG callback inherited the draw owner's alignment requirement
+and emitted an extra stack word and restoration. The actual maintained
+callback and draw owner can instead be compiled in an ordinary COFF primary
+context, using the established normal_source capability and the same real
+release, registration, removal and ASCII providers. Fresh selected linked
+comparison matches the seven-byte callback (push ECX, call the stack-receiver
+draw owner, return), its one linked field and every byte. Only the callback
+receives exact credit from this context; the larger draw owner is still
+nonexact, and the four prior lifetime exact recipes remain unchanged.

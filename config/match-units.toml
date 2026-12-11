@@ -30565,13 +30565,14 @@ linkages = [
 ]
 
 [units.pause-record-timing-draw-callback]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 source = "src/PauseRecordTimingLifetime.cpp"
 inputs = ["src/PauseRecordTimingLifetime.hpp", "src/ChainRegistration.hpp", "src/RuntimeSessionLifetime.hpp", "src/AsciiSceneLifetime.hpp"]
 support_sources = ["src/PauseRecordRelease.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "probes/pause-record-timing-lifetime-context.cpp"]
-output_dir = "build/match-linked/PauseRecordTimingLifetime"
+normal_source = true
+output_dir = "build/match-linked/PauseRecordTimingDrawCallback"
 entry = "PauseRecordTimingLifetimeProbe@36"
 functions = ["PauseRecordTimingDrawCallback"]
 symbol = "?PauseRecordTimingDrawCallback@@YIHPAX@Z"
