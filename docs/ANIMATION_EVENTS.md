@@ -125,3 +125,15 @@ exercises both fixed wrappers with and without a callback. The callback
 sees the old event, mutates it and removes itself; the wrapper then
 stores its fixed event. The related node and child are unchanged.
 All examples pass. This is source-semantic evidence only.
+
+## ID-slot offset event (00421820)
+
+This independent 16-byte entry reads the existing AnimationVmId slot,
+adds seven to the supplied selector and narrows the event to a short
+before calling SignalSecondaryAnimationEvent. It is not the already
+exact direct-VM offset-event entry00421A10. A typed aggregate copy and
+ordinary event-first signature recover ECX selector, EAX ID slot and
+the native EBX event/stack ID edge to the real notify provider. The
+complete selected cold replay is exact with its one REL32 field. No
+original incoming reference or nominal declaration is asserted. The
+existing direct-VM module and its recipe remain unchanged.

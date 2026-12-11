@@ -961,3 +961,4 @@ ConfigureAnimationPositionTween
 DrawSecondaryItemPool
 BindSecondaryItemVm
 ResetSecondaryItemPrimaryAnimation
+SignalAnimationOffsetEvent

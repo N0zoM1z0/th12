@@ -27380,3 +27380,19 @@ linkages = [
   { offset = 39, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520 },
   { offset = 62, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10 },
 ]
+
+[units.signal-animation-offset-event]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmIdOffsetEvent.cpp"
+inputs = ["src/AnimationVmIdOffsetEvent.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmId.hpp", "src/AnimationVmBindings.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "probes/animation-vm-id-offset-event-context.cpp"]
+output_dir = "build/match-linked/AnimationVmIdOffsetEvent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationVmIdOffsetEventProbe@16"
+functions = ["SignalAnimationOffsetEvent"]
+symbol = "?SignalAnimationOffsetEvent@@YGXHPBUAnimationVmId@@@Z"
+target_address = 0x00421820
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
+]
