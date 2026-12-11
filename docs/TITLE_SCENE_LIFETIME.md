@@ -803,3 +803,24 @@ Rendering allocation, script execution and audio commands are
 observation boundaries; original-game equivalence remains open.
 The title frame's expanded graph still needs a revised primary
 comparison, separate from this cold options-page result.
+
+## Difficulty selection page (2026-12-11)
+
+The complete five-state owner at 444C80 (1604 bytes) is maintained in
+TitleDifficultyPage.cpp. The entry captures normal/Extra root slot 131/132,
+creates the exit animation and script 110, restores the selected difficulty,
+and checks all six character/shot records for each relevant clear-count
+indicator. Related-script lookup and flag-bit clear preserve the native
+embedded-node traversal. Navigation and cancel/confirm send the real
+animation events and menu sounds. The confirmed transition at frame 14
+retains the chosen rank, pushes the selection and initializes the saved
+character index; cancel at frame 6 restores the normal rank or the saved
+pre-Extra difficulty and releases the exit animation.
+
+The selected cold compilation was interrupted before the last support
+object and receipt. That object was compiled and the newly produced
+primary and twelve supports linked in a resumed diagnostic: full owner
+1588/native1604, 64/64 candidate external fields mapped versus 66 native,
+six local fields. The missing external occurrences are a workspace and
+pressed-input reload. The title dispatcher now calls the real page owner.
+No exact credit or original-game runtime claim; no assembly or padding.

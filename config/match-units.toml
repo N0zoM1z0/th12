@@ -31035,8 +31035,8 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleSceneUpdate.cpp"
-inputs = ["src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/ReplayStartup.hpp", "src/ReplayPauseStates.hpp", "src/TitleReplayPage.hpp", "src/TitleStageSelection.hpp", "src/TitleMainPage.hpp", "src/TitleOptionsPage.hpp"]
-support_sources = ["src/ReplayMenuSlotLoad.cpp", "src/ReplaySessionLifetime.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MusicWaveRequest.cpp", "src/SoundQueue.cpp", "src/AnimationDocumentMark.cpp", "src/AsciiTransitionRelease.cpp", "src/SessionSoundCommands.cpp", "probes/title-scene-update-context.cpp", "src/MenuJoystick.cpp", "src/TitleReplayPage.cpp", "src/TitleStageSelection.cpp", "src/TitleMainPage.cpp", "src/TitleOptionsPage.cpp", "src/TitleOptionsDisplay.cpp"]
+inputs = ["src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/ReplayStartup.hpp", "src/ReplayPauseStates.hpp", "src/TitleReplayPage.hpp", "src/TitleStageSelection.hpp", "src/TitleMainPage.hpp", "src/TitleOptionsPage.hpp", "src/TitleDifficultyPage.hpp"]
+support_sources = ["src/ReplayMenuSlotLoad.cpp", "src/ReplaySessionLifetime.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MusicWaveRequest.cpp", "src/SoundQueue.cpp", "src/AnimationDocumentMark.cpp", "src/AsciiTransitionRelease.cpp", "src/SessionSoundCommands.cpp", "probes/title-scene-update-context.cpp", "src/MenuJoystick.cpp", "src/TitleReplayPage.cpp", "src/TitleStageSelection.cpp", "src/TitleMainPage.cpp", "src/TitleOptionsPage.cpp", "src/TitleOptionsDisplay.cpp", "src/TitleDifficultyPage.cpp"]
 output_dir = "build/match-linked/TitleSceneUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleSceneUpdateProbe@36"
@@ -31116,7 +31116,7 @@ linkages = [
   { offset = 909, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78, addend = 0 },
   { offset = 925, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
   { offset = 930, type = "REL32", symbol = "?QueueSessionDummyMusic@@YAHXZ", target = 0x00430240, addend = 0 },
-  { offset = 938, type = "REL32", symbol = "?UpdateTitleState5@@YGXPAUTitleSceneView@@@Z", target = 0x00444C80, addend = 0 },
+  { offset = 938, type = "REL32", symbol = "?UpdateTitleState5@@YGHPAUTitleSceneView@@@Z", target = 0x00444C80, addend = 0 },
   { offset = 946, type = "REL32", symbol = "?UpdateTitleState6@@YGXPAUTitleSceneView@@@Z", target = 0x004452D0, addend = 0 },
   { offset = 954, type = "REL32", symbol = "?UpdateTitleState7@@YGXPAUTitleSceneView@@@Z", target = 0x00445A40, addend = 0 },
   { offset = 963, type = "REL32", symbol = "?UpdateTitleState8@@YGHPAUTitleSceneView@@@Z", target = 0x00445FC0, addend = 0 },
@@ -31871,4 +31871,92 @@ linkages = [
   { offset = 3654, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
   { offset = 3708, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
   { offset = 3734, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+]
+
+[units.update-title-difficulty-page]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TitleDifficultyPage.cpp"
+inputs = ["src/TitleDifficultyPage.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmFlagBit.hpp", "src/AnimationVmScriptLookup.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SessionHostState.hpp", "src/SoundEffectEnqueue.hpp"]
+support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmFlagBit.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-difficulty-page-context.cpp"]
+output_dir = "build/match-linked/TitleDifficultyPage"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleDifficultyPageProbe@44"
+functions = ["UpdateTitleState5"]
+symbol = "?UpdateTitleState5@@YGHPAUTitleSceneView@@@Z"
+target_address = 0x00444C80
+size = 1604
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 44, type = "DIR32", local = true, target = 0x004452B0 },
+  { offset = 59, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 87, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 102, type = "DIR32", symbol = "?g_TitleMainDifficulty@@3HA", target = 0x004AEBD0, addend = 0 },
+  { offset = 128, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 141, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 159, type = "REL32", symbol = "?CreateTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFA0, addend = 0 },
+  { offset = 177, type = "REL32", symbol = "?SignalAndExecuteAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x004619E0, addend = 0 },
+  { offset = 198, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 223, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 245, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
+  { offset = 251, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 264, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 327, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 333, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 404, type = "REL32", symbol = "?ClearSecondaryAnimationFlagBit1@@YGXPBI@Z", target = 0x00461D80, addend = 0 },
+  { offset = 466, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 471, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 532, type = "REL32", symbol = "?ClearSecondaryAnimationFlagBit1@@YGXPBI@Z", target = 0x00461D80, addend = 0 },
+  { offset = 594, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 599, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 660, type = "REL32", symbol = "?ClearSecondaryAnimationFlagBit1@@YGXPBI@Z", target = 0x00461D80, addend = 0 },
+  { offset = 728, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 733, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 844, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 908, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 913, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 976, type = "REL32", symbol = "?ClearSecondaryAnimationFlagBit1@@YGXPBI@Z", target = 0x00461D80, addend = 0 },
+  { offset = 1001, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
+  { offset = 1045, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 1053, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 1064, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 1072, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 1080, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 1091, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 1108, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 1117, type = "REL32", symbol = "?ExecuteTitleAnimationSlotEvent3@@YGXHPAUTitleSceneView@@@Z", target = 0x0043F010, addend = 0 },
+  { offset = 1137, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 1142, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 1161, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
+  { offset = 1171, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 1178, type = "REL32", symbol = "?RetireTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFD0, addend = 0 },
+  { offset = 1226, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 1232, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 1250, type = "REL32", symbol = "?FindSecondaryAnimationByScript@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00462060, addend = 0 },
+  { offset = 1264, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 1270, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 1323, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 1333, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
+  { offset = 1341, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 1384, type = "REL32", symbol = "?RetireTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFD0, addend = 0 },
+  { offset = 1394, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EEE0, addend = 0 },
+  { offset = 1399, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 1412, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 1417, type = "DIR32", symbol = "?g_TitleMainDifficulty@@3HA", target = 0x004AEBD0, addend = 0 },
+  { offset = 1425, type = "REL32", symbol = "?PushMenuSelection@@YGXPAUMenuSelectionView@@@Z", target = 0x00464900, addend = 0 },
+  { offset = 1431, type = "DIR32", symbol = "?g_TitleSavedCharacterIndex@@3HA", target = 0x004CE8BC, addend = 0 },
+  { offset = 1457, type = "REL32", symbol = "?SelectMenuItem@@YIHHPAUSecondaryDebugSelectionView@@@Z", target = 0x0040F790, addend = 0 },
+  { offset = 1465, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90, addend = 0 },
+  { offset = 1496, type = "REL32", symbol = "?RetireTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFD0, addend = 0 },
+  { offset = 1511, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 1530, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EEE0, addend = 0 },
+  { offset = 1536, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 1555, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 1560, type = "DIR32", symbol = "?g_TitleMainDifficulty@@3HA", target = 0x004AEBD0, addend = 0 },
+  { offset = 1568, type = "REL32", symbol = "?PopMenuSelection@@YGXPAUMenuSelectionView@@@Z", target = 0x00464940, addend = 0 },
+  { offset = 1584, type = "DIR32", local = true, target = 0x00444CB0 },
+  { offset = 1588, type = "DIR32", local = true, target = 0x00445054 },
+  { offset = 1592, type = "DIR32", local = true, target = 0x00445083 },
+  { offset = 1596, type = "DIR32", local = true, target = 0x004451D3 },
+  { offset = 1600, type = "DIR32", local = true, target = 0x00445247 },
 ]
