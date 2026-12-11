@@ -835,3 +835,26 @@ restoring the pre-Extra rank. It independently checks both flag operations
 on root/related VMs, marker-gated propagation, missing and zero IDs.
 Animation allocation, VM interpretation and audio remain fixture observation
 boundaries. No original-game runtime equivalence is claimed.
+
+## Character selection page
+
+The 1892-byte owner 4452D0 is now sourced as UpdateTitleState6 in
+TitleCharacterPage.cpp. All five states are reconstructed: Extra
+availability from each pair of stored clear-flag bytes, exclusion-list
+updates and the native ordered fallback choice, script 111/143 creation,
+rank-specific clear indicators from six actual shot records, cursor and
+confirm/cancel events. The confirmation sends events 6 to the selected
+portrait/label and scripts 95/96, then events 1 to the other two labels
+and three indicators. After 14 frames it saves the character, pushes
+the selection and restores the remembered shot only if the character
+is unchanged. Otherwise the remembered shot and cursor become zero,
+without prematurely publishing the session shot. Cancel after six
+frames retires both slots, restores the difficulty page and remembers
+the selected character. The title dispatcher calls the actual body.
+
+Incremental linked diagnostic using freshly compiled primary/probe,
+fresh flag-bit object from the previous selected cold and unchanged
+difficulty-page supports: complete 1764/native1892 candidate, 70/70
+candidate external fields vs 76 native, six local fields. Remaining
+reference-count gaps are rank, saved-shot, input and character reloads.
+No cold receipt, no exact claim, and no runtime equivalence claim.

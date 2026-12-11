@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 character page4452D0/1892 sourced across five states:
+Extra exclusion, paired shot clear indicators, nine confirmation events
+and saved shot handoff. Incremental linked1764/1892,70/70 mapped external
+vs76 native, six local. No cold receipt or exact credit.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 difficulty page real-CRT fixture passes normal and Extra
 indicators, navigation, event ordering, confirm/character handoff, cancel
 and actual VM flag-bit propagation/marker cases. See TITLE_SCENE_LIFETIME.md.
