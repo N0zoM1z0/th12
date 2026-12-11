@@ -103,3 +103,13 @@ control-flow checks, cold build logs and canonical reports. Artifacts are in
 cover complete PE/MAP/PDB-bound primary-TU contributions, exhaustive linked
 fields and source/tool/producer receipts. The producer probes remain diagnostic
 and do not constitute a runnable game or prove runtime equivalence.
+
+December 11 focused timer trials: current AdvanceStageTimer remains
+83 bytes with eight non-address positional differences in the
+near-unit path. Captured float/rounded result/scale forms do not
+change that sequence. Local signed/unsigned increment variants
+recover the native INC/store/MOV pattern but exchange the ECX
+scale pointer and EDX prior-frame registers, producing ten or
+thirteen differences; direct field increment also regresses to ten.
+All rejected source variants remain private diagnostics; the
+maintained shared timer source and canonical recipe are unchanged.

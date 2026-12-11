@@ -92,3 +92,11 @@ callback results and the observed accessor cells are also checked.
 The 4773-byte original actor state updater is declaration-only here; the fixture
 does not reconstruct it. Full gameplay, original/reconstructed runtime
 equivalence, actor lifetime implementations and portability remain open.
+
+December 11 selected natural stdcall/LTCG trial of the file-slot
+store with independent file/index and readback inputs retained a
+ten-byte owner (singleton EAX, index ECX, file EDX), rather than
+the required eleven-byte EAX-file/EDX-index owner. No established
+native caller was found in the target's direct/absolute entry
+reference scan. The existing public source is unchanged and
+there is no exact credit.

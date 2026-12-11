@@ -26904,11 +26904,11 @@ linkages = [
 [units.skip-title-music-comment-line]
 artifact_kind = "linked-pe"
 source = "src/TitleMusicCommentLines.cpp"
-inputs = ["src/TitleMusicCommentLines.hpp"]
-support_sources = ["probes/title-music-comment-skip-context.cpp"]
+inputs = ["src/TitleMusicCommentLines.hpp", "src/TitleMusicPage.hpp", "src/TitleMusicData.hpp"]
+support_sources = ["src/TitleMusicPage.cpp", "src/TitleMusicData.cpp", "probes/title-music-page-context.cpp"]
 output_dir = "build/match-linked/SkipTitleMusicCommentLine"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
-entry = "TitleMusicCommentSkipProbe@8"
+entry = "TitleMusicPageProbe@48"
 functions = ["SkipTitleMusicCommentLine"]
 symbol = "?SkipTitleMusicCommentLine@@YGPADPADPAH@Z"
 target_address = 0x00449D80

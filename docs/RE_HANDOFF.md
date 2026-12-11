@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 opening state focused real-CRT fixture passes all five
+states, slots, input and timing. Music skip449D80/59 remains exact
+in fresh actual music-room/data context. Shared timer and master
+file-slot trial variants rejected; source unchanged.
+See TITLE_SCENE_LIFETIME.md, STAGE_TWEENS.md, MASTER_SCHEDULING.md.
+
 December 11 independent opening owner43FCB0/292 added to reviewed
 inventory and sourced: five states, real slots/vertical VM, delayed
 return. Fresh selected cold280/292, all13 external roles, six local.

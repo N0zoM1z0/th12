@@ -1154,3 +1154,14 @@ vs native 292; all thirteen external occurrences and six local fields
 are accounted for in the full diagnostic. Strict size comparison
 rejects the candidate; no exact credit. No explicit alignment or
 embedded instruction bytes were added.
+
+The opening-state focused VC9 i386 real-CRT fixture passes all five
+states, existing-root creation suppression, signed selection clamp,
+opening/exit thresholds, input gating and the actual event/timer/slot
+helpers. Allocation, audio and VM interpretation are observation
+boundaries; there is no original-game runtime claim.
+The already accepted SkipTitleMusicCommentLine owner 449D80/59
+remains strictly exact after a fresh selected primary build with
+the actual music-room caller, real warning data and independent
+cursor inputs. This strengthens the existing match without adding
+exact-function credit.
