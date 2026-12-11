@@ -1571,3 +1571,19 @@ primary-TU link owns17,576/native17,740 bytes, frame0x2d8, all143 ordered
 opcode destination classes and117/42 member reader call sites. Register
 choices and linked fields remain different; this is an incremental local
 comparison rather than an exact replay.
+
+
+## December 11: restore record initialization addressing in opcode 500
+
+The reset arm now retains the existing state-relative emission record view
+while clearing the 214h-byte request and assigning its actual defaults.
+The two position banks use the same state-relative vector view as the
+producer. The resulting interval is163/native164 bytes (was154), with
+the native 684h/686h counts, 49Ch angle, 4A4h speed, 690h/694h sound
+fields and 68Ch flags. The x87 zero stores across the two vector banks
+recover their indexed/state-relative displacements and order. The
+remaining address setup and private integer reader ABI differ. A trial
+aggregate position in605 was codegen-neutral and not retained. Complete
+selected owner17,588/native17,740, frame0x2d8, all143 ordered opcode
+classes and117/42 member argument reads retained. No complete exact or
+original runtime equivalence is claimed.

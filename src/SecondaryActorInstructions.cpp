@@ -1136,16 +1136,21 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 500:
     {
         int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        memset(&request, 0, sizeof(request));
-        request.columns = 1; request.angle = 0.0f; request.rows = 1;
-        request.speed = 2.0f; request.sound = 22; request.followupSound = 40;
-        request.flags = 0x83;
-        RecordVectors(this).values[index].x = 0.0f;
+        SecondaryActorInstructionEmissionBaseView *record =
+            reinterpret_cast<SecondaryActorInstructionEmissionBaseView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(index) * sizeof(SecondaryConstructionRecord));
+        memset(&record->descriptor, 0, sizeof(SessionActorEmissionRequest));
+        record->columns = 1; record->angle = 0.0f; record->rows = 1;
+        record->speed = 2.0f; record->sound = 22; record->followupSound = 40;
+        record->flags = 0x83;
+        SecondaryInstructionEmissionVectorView *vectors =
+            reinterpret_cast<SecondaryInstructionEmissionVectorView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(index) * sizeof(CameraVector));
+        vectors->vectors.values[0].x = 0.0f;
         RecordVectors(this).values[index].y = 0.0f;
-        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].x = 0.0f;
+        vectors->vectors.values[SecondaryInstructionRecordVectorCount].x = 0.0f;
         RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].y = 0.0f;
-        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].z = 0.0f;
+        vectors->vectors.values[SecondaryInstructionRecordVectorCount].z = 0.0f;
         break;
     }
     case 511:
