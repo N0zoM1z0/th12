@@ -1041,3 +1041,15 @@ No cold receipt or exact credit; separate replay-save primary recipe
 is registered but not cold-built. The title dispatcher now has actual
 source bodies for every one of its nontrivial page handlers. The
 expanded dispatcher itself still requires a selected link check.
+
+The focused result/replay source fixture passes on VC9 i386 with a
+real CRT. It executes the maintained score insertion, timer, selection
+stack, character data, VM lookup/events, slot helpers, replay factory,
+input-channel lifetime and replay destructor/delete wrapper. It checks
+qualifying and nonqualifying scores, stage-eight rank insertion and
+completion rate, name restoration and editing (including full length,
+backspace and wrap), score/last-name publication, all 25 slot reads,
+overwrite/save/reload, timestamp and variant, cancel and cleanup of
+the active replay and all slot cells. Disk parsing/serialization,
+VM allocation/execution and music/audio remain fixture observation
+boundaries. No original-game runtime equivalence is claimed.
