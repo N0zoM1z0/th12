@@ -1068,3 +1068,7 @@ LoadEndingAnimationDocumentForOwner,0x00411AB0,function
 EndingAnimationLoadWorker,0x00411AA0,function
 UpdateEndingScript,0x00411420,function
 UpdateTitleScene,0x0043F760,function
+HasTitleAnimationSlot,0x0043F110,function
+ReleaseTitleAuxiliaryDocument,0x0043F130,function
+ReadGameplaySceneFrame,0x0043F160,function
+ReadTitleStoredClearFlag,0x0043F170,function

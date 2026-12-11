@@ -535,3 +535,26 @@ claiming a cold receipt. Full PE/MAP/PDB owner 1084/native1184, 77/77
 candidate external fields role-bound against 81 native; 17 local
 fields. Full extent remains nonexact. No whole-product or original
 runtime claim, assembly or padding.
+
+## Four adjacent menu support leaves
+
+The previously untracked entries 43F110/26, 43F130/45, 43F160/12 and
+43F170/12 have complete contiguous decoded bodies, adjacent INT3 and
+no exterior interior references in the raw REL32 and full-file pointer
+scan. No established direct caller or original authorship is inferred.
+TitleMenuSupport.cpp supplies their natural source:
+slot lookup returns whether the renderer finds the indexed title VM;
+slot 1 teardown destroys the actual document, deletes the reloaded slot
+pointer and clears the same cell; gameplay frame reads the global
+owner's 4F4h field; indexed stored clear flags read a signed byte at
+1E9D0h and mask bit 10h. The original unchecked indices and receivers
+are retained.
+
+Fresh selected cold normal COFF accepts the frame reader (12 bytes,
+one relocation). Fresh selected cold linked context with actual VM
+lookup, document destructor and marker accepts document teardown
+(45 bytes, three fields) and clear flag reader (12 bytes, zero fields)
+with no differences. Slot lookup has the correct 26-byte extent and
+two external roles, but swaps scene/index registers and schedules
+the renderer load before the ID push; strict fields reject. No exact
+credit for that owner yet. No game runtime claim.

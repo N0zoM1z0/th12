@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 four newly bounded title menu support owners:
+43F130/45 document slot1 teardown,43F160/12 gameplay frame,
+43F170/12 stored clear bit strictly exact in selected cold contexts
+(3/1/0 fields);43F110/26 slot lookup complete source but register
+order and renderer load schedule differ. See TITLE_SCENE_LIFETIME.md.
+
 December 11 title frame43F760/1184 now sourced: all16 page values,
 idle demo replay/settings handoff, delayed music and inline timer.
 Selected cold compiled primary and ten supports, interrupted link

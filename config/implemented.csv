@@ -1067,3 +1067,7 @@ LoadEndingAnimationDocumentForOwner
 EndingAnimationLoadWorker
 UpdateEndingScript
 UpdateTitleScene
+HasTitleAnimationSlot
+ReleaseTitleAuxiliaryDocument
+ReadGameplaySceneFrame
+ReadTitleStoredClearFlag

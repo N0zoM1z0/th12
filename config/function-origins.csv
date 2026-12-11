@@ -700,6 +700,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043F040,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043F0A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043F0F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043F110,unknown,TitleMenuSupport,indeterminate,unknown,th12-title-menu-leaf-origin-2026-12-11
+0x0043F130,unknown,TitleMenuSupport,indeterminate,unknown,th12-title-menu-leaf-origin-2026-12-11
+0x0043F160,unknown,TitleMenuSupport,indeterminate,unknown,th12-title-menu-leaf-origin-2026-12-11
+0x0043F170,unknown,TitleMenuSupport,indeterminate,unknown,th12-title-menu-leaf-origin-2026-12-11
 0x0043F180,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043F1E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043F250,unknown,TitleSceneLifetime,indeterminate,unknown,th12-title-scene-lifetime-origin-2026-11-26
