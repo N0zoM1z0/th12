@@ -26860,3 +26860,52 @@ size = 31
 linkages = [
   { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
 ]
+
+[units.secondary-pair-angle-4088f0]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPairAngleCopies.cpp"
+inputs = ["src/SecondaryPairAngleCopies.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-pair-angle-4088f0-context.cpp"]
+output_dir = "build/match-linked/SecondaryPairAngle4088F0"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryPairAngle4088F0Probe@8"
+functions = ["SecondaryPairAngle4088F0"]
+symbol = "?SecondaryPairAngle4088F0@@YGMPBUSecondaryMotionPair@@@Z"
+target_address = 0x004088F0
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]
+
+[units.secondary-pair-angle-439380]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPairAngleCopies.cpp"
+inputs = ["src/SecondaryPairAngleCopies.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-pair-angle-439380-context.cpp"]
+output_dir = "build/match-linked/SecondaryPairAngle439380"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryPairAngle439380Probe@8"
+functions = ["SecondaryPairAngle439380"]
+symbol = "?SecondaryPairAngle439380@@YGMPBUSecondaryMotionPair@@@Z"
+target_address = 0x00439380
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]
+
+[units.store-secondary-pair-angle-4393a0]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPairAngleCopies.cpp"
+inputs = ["src/SecondaryPairAngleCopies.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/store-secondary-pair-angle-4393a0-context.cpp"]
+output_dir = "build/match-linked/StoreSecondaryPairAngle4393A0"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "StoreSecondaryPairAngle4393A0Probe@12"
+functions = ["StoreSecondaryPairAngle4393A0"]
+symbol = "?StoreSecondaryPairAngle4393A0@@YGPAMPAMPBUSecondaryMotionPair@@@Z"
+target_address = 0x004393A0
+size = 35
+frontier = true
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]

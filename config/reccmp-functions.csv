@@ -935,3 +935,6 @@ UpdateSecondarySteeringShot,0x0043A480,function
 SecondaryShotPairLength,0x0043AC30,function
 SecondaryShotVelocityLength,0x0043AC60,function
 SecondaryShotPairAngle,0x0043AC90,function
+SecondaryPairAngle4088F0,0x004088F0,function
+SecondaryPairAngle439380,0x00439380,function
+StoreSecondaryPairAngle4393A0,0x004393A0,function

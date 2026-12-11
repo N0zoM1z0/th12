@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 additional XY-angle leaves: 004088F0/31 and 00439380/31 pass
+strict cold replay (one CRT field each). 004393A0/35 now has a natural
+output-pointer implementation, initially 24 bytes with the observed
+EAX/ESI inputs but missing the native rounded stack temporary.
+
 December 11 dispatcher vector refinement: the typed state-relative cursor
 restores the native offsets in both position vector banks for 501/602/603/611.
 Selected owner17,716/native17,740 (24 short), frame0x2e0, all143 ordered

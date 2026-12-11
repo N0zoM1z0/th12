@@ -6917,3 +6917,17 @@ without explicit register declarations. The cold VC9 primary PE/MAP/PDB
 comparison is exact over all 52 bytes and the sole __CIatan2 linked field.
 The existing reviewed boundary and indeterminate origin remain unchanged.
 The complete steering caller is not yet sourced.
+
+
+## Additional physical XY-angle copies (004088F0, 00439380, 004393A0)
+
+The reviewed 31-byte entries 004088F0 and 00439380 both evaluate atan2 from
+XY words at offsets 0/4 and return the float-rounded result in ST0. Separate
+indexed-input probes preserve the native EAX pair input and aligned frame.
+Each complete primary owner cold-compares exactly, including its single
+__CIatan2 linked field. Incoming references and nominal types remain open.
+The adjacent 35-byte 004393A0 instead stores the result through ESI and
+returns that output pointer in EAX. Its natural C++ body and independent
+indexed output/input probe recover the private register transfer, but the
+initial candidate is 24 bytes: VC9 stores directly to the output instead
+of rounding through a stack temporary. This entry remains a frontier.
