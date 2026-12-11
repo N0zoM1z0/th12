@@ -234,3 +234,13 @@ inputs EDI/ESI and final store agree; the factory private layer/position
 registers and hidden-result stack order differ. Reordered dynamic probe
 inputs do not improve the result. Strict extent rejects, so this is a
 source frontier, not exact codegen or native runtime proof.
+
+The follow-up 0043F010 comparison now passes. The same two semantic
+inputs in a slot-first ordinary signature recover EAX scene/ECX slot;
+reading the actual four-byte AnimationVmId record as an aggregate
+recovers the EDX load/push rather than reconstructing it from an
+unsigned integer. Both the direct typed-bank read and a const-reference
+form generated zero differences. The by-value copied-local trial retained
+the two remaining register differences. Both affected owners were freshly
+cold-built and strictly compared, with 0043F010/21 and 0043EFD0/32 exact.
+The original nominal source signature remains unproved.

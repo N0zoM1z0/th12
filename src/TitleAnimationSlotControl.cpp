@@ -9,8 +9,8 @@ void __stdcall RetireTitleAnimationSlot(TitleSceneView *scene, int slot)
     ids[slot] = 0;
 }
 
-void __stdcall ExecuteTitleAnimationSlotEvent3(TitleSceneView *scene, int slot)
+void __stdcall ExecuteTitleAnimationSlotEvent3(int slot, TitleSceneView *scene)
 {
-    unsigned int *ids = reinterpret_cast<unsigned int *>(scene->unknown2c8);
-    SignalAndExecuteAnimationEvent(AnimationVmId(ids[slot]), 3);
+    AnimationVmId *ids = reinterpret_cast<AnimationVmId *>(scene->unknown2c8);
+    SignalAndExecuteAnimationEvent(ids[slot], 3);
 }

@@ -9,7 +9,7 @@ extern "C" int __stdcall TitleAnimationSlotControlProbe(int kind, TitleSceneView
     switch (kind)
     {
     case 0: RetireTitleAnimationSlot(scene, slot); break;
-    case 1: ExecuteTitleAnimationSlotEvent3(scene, slot); break;
+    case 1: ExecuteTitleAnimationSlotEvent3(slot, scene); break;
     case 2: SignalSecondaryAnimationEvent(AnimationVmId(id), event); break;
     case 3: SignalAndExecuteAnimationEvent(AnimationVmId(id), event); break;
     case 4: return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));

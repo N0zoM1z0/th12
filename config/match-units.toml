@@ -27085,7 +27085,6 @@ functions = ["ExecuteTitleAnimationSlotEvent3"]
 symbol = "?ExecuteTitleAnimationSlotEvent3@@YGXHPAUTitleSceneView@@@Z"
 target_address = 0x0043F010
 size = 21
-frontier = true
 linkages = [
   { offset = 15, type = "REL32", symbol = "?SignalAndExecuteAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x004619E0 },
 ]
