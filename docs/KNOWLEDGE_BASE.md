@@ -6980,3 +6980,18 @@ separate graze counter or trigger rendering or sound.
 The `test-secondary-item-drawing-and-tween.py` real-CRT fixture also
 checks scaled value addition, negative truncation, upper clamping,
 wrapped signed addition and unchanged unrelated settings fields.
+
+
+## Physical vector cross product (00431780)
+
+The separate75-byte body computes the same ordered cross product as
+the inline CameraCross expression in StagePerspectiveCamera.cpp. The
+left and right inputs use EDX and ECX, with caller output storage and
+returned pointer in EAX. The natural local CameraVector captures all
+three components before assignment to the output; the generated code
+rounds X and Y to scratch, loads the final Z operands before storing
+X/Y, then rounds and stores Z. This preserves valid input/output
+aliasing, unlike three direct independent output assignments. Fresh
+selected cold PE/MAP/PDB comparison reproduces all75 bytes with no
+linked fields. No original incoming reference or nominal declaration
+is asserted, and the existing inline camera path is unchanged.

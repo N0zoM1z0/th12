@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 vector cross product: separate 00431780/75 newly sourced
+and exact, native output/left/right private ABI and alias-safe local
+result. Existing inline camera expression unchanged; original caller
+and nominal declaration open.
+
 December 11 dispatcher endpoint refinement: 301/303 selected endpoints
 347/native347 (was339); nested reflection in304/306/328/330 245/native245
 (was253); 305/307/329/331 independent pointer selection, normal-mode-first
