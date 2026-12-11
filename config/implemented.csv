@@ -1015,3 +1015,5 @@ UpdatePauseRecordFrameTiming
 CreateRuntimeDevice
 CopyBackBufferToAnimationTexture
 FlushAnimationBackBufferCopies
+CaptureRuntimeSnapshot
+WriteRuntimeSnapshot

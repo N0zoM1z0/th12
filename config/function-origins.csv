@@ -521,6 +521,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042F650,unknown,RuntimeShutdown,indeterminate,unknown,th12-runtime-shutdown-origin-2026-11-26
 0x0042F830,unknown,RuntimeSceneOwners,indeterminate,unknown,th12-runtime-scene-owners-origin-2026-11-26
 0x0042F8C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0042FBB0,unknown,RuntimeSnapshot,indeterminate,unknown,th12-runtime-snapshot-worker-origin-2026-12-11
 0x0042FCA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042FEB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004300D0,unknown,MusicAudio,indeterminate,unknown,th12-music-audio-origin-2026-11-25

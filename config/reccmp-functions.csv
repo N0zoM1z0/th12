@@ -1016,3 +1016,5 @@ UpdatePauseRecordFrameTiming,0x0041CB70,function
 CreateRuntimeDevice,0x00450CC0,function
 CopyBackBufferToAnimationTexture,0x004609D0,function
 FlushAnimationBackBufferCopies,0x0044F4B0,function
+CaptureRuntimeSnapshot,0x0042FCA0,function
+WriteRuntimeSnapshot,0x0042FBB0,function

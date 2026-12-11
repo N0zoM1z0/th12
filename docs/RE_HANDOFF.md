@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 snapshot capture42FCA0/524 and actual CRT writer42FBB0/229
+newly sourced. Writer strict exact229,26/26 fields; capture cold527/524,
+38/39 fields, nonexact. Real bottom-up BGR and shared-file lifetime.
+See RUNTIME_SNAPSHOT.md.
+
 December 11 animation back-buffer copy4609D0/313 and four-slot flush
 44F4B0/48 newly sourced, actual render batch and COM surface lifecycle.
 Cold289/313 (3/3 fields) and58/48 (2/2), nonexact. See
