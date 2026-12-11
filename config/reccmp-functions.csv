@@ -944,3 +944,4 @@ CopyAnimationVmOffsetFromId,0x00461DD0,function
 BindAnimationVmSpriteFromId,0x00461EA0,function
 FindRelatedAnimationVmByScript,0x00462020,function
 PositionAngle46A4E0,0x0046A4E0,function
+CountStoredCardCategory,0x0040D840,function

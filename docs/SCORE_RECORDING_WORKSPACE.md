@@ -251,3 +251,13 @@ Full-file DWORD-window scanning finds only an unaligned window in float424 at
 004A3E9C; its actual consumer is culling0040427E, not an interior code pointer.
 Boundary review and indeterminate origin remain separate from codegen and
 runtime closure. Compressor exact codegen and the final native product remain open.
+
+## December 11: card-category count owner (0040D840)
+
+The 25-byte leaf counts matches in the same 113 signed category bytes
+used by the record initializer at 0043CE00. Two title-menu call sites
+(00447147 and 004474CA) consume the count in `(count + 9) / 10 + 1`.
+The natural indexed C++ loop and bounded page-count caller reproduce the
+private EDX input, EAX count and all 25 bytes with the single DIR32 field
+replayed. The external table is not replaced or fabricated; its final
+product placement remains a separate data obligation.

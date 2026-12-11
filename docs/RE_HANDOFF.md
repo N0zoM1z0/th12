@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 card-category leaf: CountStoredCardCategory 0040D840/25
+now has complete natural C++ and strict cold zero differences with its
+sole external table linkage replayed. Actual menu callers consume the
+count in a page-count expression. Data placement remains open.
+
 December 11 dispatcher 312/313: coordinate-first boundary comparisons
 recover the native x87 operand order and status tests; explicit near-angle
 branches restore the native ordered tests. Selected interval624/native653,
