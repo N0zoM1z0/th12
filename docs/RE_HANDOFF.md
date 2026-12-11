@@ -14,7 +14,8 @@ Original incoming reference and nominal types remain open.
 December 11 new complete source: `UpdateSecondarySteeringShot` 0043A480
 now has natural C++ and a cold selected recipe, 499/native500 bytes with
 all17 linked fields bound diagnostically. Strict extent rejects; the
-register/branch schedule remains open. See [shot steering](SECONDARY_SHOT_STEERING.md).
+register/branch schedule remains open. Focused VC9 real-CRT shot steering and
+math source tests pass. See [shot steering](SECONDARY_SHOT_STEERING.md).
 
 December 11 dispatcher rank-speed refinement: 514/515 now share the native
 middle/low read paths and middle speed-store tail. Actor float-reader call

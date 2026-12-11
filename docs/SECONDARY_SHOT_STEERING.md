@@ -54,3 +54,14 @@ __CIsqrt field and zero differences. The independent XY pair length and pair ang
 cold comparison at 47 and 31 bytes respectively, each with its sole CRT
 field and zero differences. All three physical entries are exact-ledger
 accepted; no original caller or authorship claim follows from this.
+
+## Bounded source execution
+
+`scripts/test-secondary-shot-steering.py` compiles the reconstructed callback
+and its actual math, actor-selection and angle-setting providers with VC9,
+links the real CRT and existing presentation dependencies, and executes the
+fixture in the separate runtime prefix. The state-2 early return, missing
+master, cached serial failure, ineligible cached actor, strict radius
+boundary, acquisition, all three angular bands, frame-60 speed behavior and
+three standalone math helpers pass. The original game is not executed by
+this test, and the diagnostic linked-PE candidate is not used as a runtime.
