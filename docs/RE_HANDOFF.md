@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 music room449360/2588 now sourced across four states:
+musiccmt parser, animated track list, comments, locked preview and play,
+exit/title music restore. Incremental linked2248/2588,79/79 mapped
+candidate external vs85 native, five local. Nonexact, no cold receipt.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 script-rebind ID wrapper461F40/36 strict exact,
 three fields, natural AnimationVmId value view plus reduced actual
 lookup/file-rebind context. See ACTOR_SERVICES.md.

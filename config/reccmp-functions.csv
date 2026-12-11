@@ -1082,3 +1082,4 @@ ApplyTitleOptions,0x004426B0,function
 UpdateTitleState5,0x00444C80,function
 UpdateTitleState6,0x004452D0,function
 UpdateTitleState7,0x00445A40,function
+UpdateTitleState13,0x00449360,function

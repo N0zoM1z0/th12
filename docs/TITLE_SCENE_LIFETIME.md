@@ -878,3 +878,29 @@ fields vs 83 native, six local fields. Remaining reference-count gaps
 are two character and two rank reloads. No cold receipt, no exact
 claim or original-game runtime claim. The main title dispatcher now
 uses the real shot page, along with the difficulty and character pages.
+
+## Music room page
+
+The 2588-byte owner 449360 is now maintained as UpdateTitleState13.
+The four native states load musiccmt.txt and parse each @ record
+(filename, title and eight comments) with the existing mutable line
+readers; allocate the eight comment VMs and two title rows per opening
+frame; format known and obscured titles; manage ten-row visibility,
+position tweening and selection notifications; progressively reveal
+the eight comments; implement the unheard-track two-confirmation
+prompt and sound-command routing; free the comment buffer and retire
+animations on exit; restore title music and the saved selection.
+The original @ skip without a separate byte-count decrement, entry-zero
+heard flag write, failure/exit pop sequence, and unchecked native indexes
+are preserved. Original resource string/table ownership remains open.
+
+The new layout has compile-time offset checks for the 20 track IDs,
+eight comment IDs, filename/title/comment arrays and scroll offset.
+Incremental selected PE/MAP/PDB diagnostic compiled the primary and
+actual parser, direct-event, tween, resource and text providers, reusing
+existing support objects. Complete candidate 2248/native2588; 79
+candidate external fields mapped, five local fields. Native has 85
+external occurrences; consolidated input/sound/filename references and
+two timer-setter calls in place of native inline resets remain. This is
+nonexact; no cold receipt or original-game runtime equivalence claim.
+The title dispatcher now calls the actual music page body.

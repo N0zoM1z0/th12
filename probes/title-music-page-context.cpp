@@ -1,0 +1,20 @@
+#include "TitleMusicPage.hpp"
+#include "TitleSceneLifetime.hpp"
+#include "TitleMusicCommentLines.hpp"
+#include "SceneAnimationFactory.hpp"
+#include "AnimationVmBindings.hpp"
+
+extern "C" int __stdcall TitleMusicPageProbe(int operation, TitleSceneView *scene,
+    char *cursor, int *remaining, char *destination, RenderBatchView *renderer,
+    unsigned int id, void *file, int script, int layer, const CameraVector *position,
+    unsigned int flags)
+{
+    switch (operation)
+    {
+    case 0: return UpdateTitleState13(scene);
+    case 1: return reinterpret_cast<int>(ReadTitleMusicCommentLine(cursor, remaining, destination));
+    case 2: return reinterpret_cast<int>(SkipTitleMusicCommentLine(cursor, remaining));
+    case 3: return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));
+    default: return CreateSceneAnimationVmId(file, script, layer, position, flags).value;
+    }
+}
