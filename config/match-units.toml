@@ -30323,12 +30323,13 @@ linkages = [
 ]
 
 [units.initialize-runtime-scene-resources]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
 source = "src/RuntimeSceneResources.cpp"
 inputs = ["src/RuntimeSceneStartup.hpp", "src/RuntimeSurfaceCapture.hpp", "src/RuntimeSessionLifetime.hpp", "src/SceneRendererWorldBuffer.hpp", "src/SoundQueue.hpp", "src/TextSurface.hpp", "src/AnimationVmArguments.hpp"]
-support_sources = ["src/RuntimeGameArchive.cpp", "src/RuntimeSoundUpdates.cpp", "src/SceneAnimationVm.cpp", "src/SceneRendererWorldBuffer.cpp", "src/TextResources.cpp", "probes/runtime-scene-resources-context.cpp"]
+support_sources = ["src/RuntimeGameArchive.cpp", "src/RuntimeSoundUpdates.cpp", "src/SceneAnimationVm.cpp", "src/SceneRendererWorldBuffer.cpp", "src/TextResources.cpp", "src/RuntimeCameraInitialization.cpp", "src/PauseRecordTimingLifetime.cpp", "probes/runtime-scene-resources-context.cpp"]
+normal_support_sources = ["src/SceneAnimationVm.cpp"]
 output_dir = "build/match-linked/RuntimeSceneResources"
 entry = "RuntimeSceneResourcesProbe@8"
 functions = ["InitializeRuntimeSceneResources"]
@@ -30364,6 +30365,15 @@ linkages = [
   { offset = 204, type = "DIR32", symbol = "?g_SessionTransitionValue0@@3IA", target = 0x004B450C, addend = 0 },
   { offset = 214, type = "DIR32", symbol = "?g_SessionTransitionValue1@@3IA", target = 0x004B4508, addend = 0 },
 ]
+[units.initialize-runtime-scene-resources.support_profiles]
+"src/RuntimeGameArchive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeSoundUpdates.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/SceneRendererWorldBuffer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/TextResources.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeCameraInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/PauseRecordTimingLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+
+
 
 [units.initialize-runtime-cameras]
 frontier = true

@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 runtime resource initializer42F560/226 now strict exact,
+all27 fields, actual camera and pause factory plus archive/sound/text/world
+and ordinary COFF VM constructor; native no-EH primary profile. Fresh
+selected cold receipt after timeout/ABI experiments. See RUNTIME_SCENE_STARTUP.md.
+
 December 11 pause timing factory41CAD0/90 strict exact, all6 fields,
 actual storage constructor restores native allocation/receiver order.
 Three earlier exact lifetime owners pass fresh selected cold again.

@@ -59,3 +59,21 @@ independent real direct-provider contexts. The diagnostics are not a
 runnable product, unresolved deeper imports are not executable services,
 and no actual game/archive/audio/graphics runtime parity is claimed.
 No assembly or artificial padding.
+
+## Exact resource initialization with the recovered direct providers
+
+The camera initialization and pause-record factory now have actual maintained
+bodies (430BE0/807 and exact41CAD0/90). The independent selected resource
+initializer context includes these, the actual archive/sound/world/text
+providers and real VM constructor. The original resource initializer lacks
+an EH state frame; the primary profile omits /EHsc while retaining the
+existing profiles on the other LTCG supports. After the interrupted link
+was resumed, the candidate had229 bytes with the VM constructor receiving
+ESI instead of native ECX. Compile the real SceneAnimationVm.cpp as
+ordinary COFF, as already established for other constructor callers, to
+preserve actual thiscall. A placement-construction probe independently
+retains the actual VM constructor. The resulting226-byte contribution
+passes a fresh official selected cold build, all27 linked fields and
+strict zero-difference comparison. No other owner receives exact credit
+from this context. The deeper diagnostic anchors are not executable
+providers; actual game startup is still open, including AdvanceRuntimeMode.
