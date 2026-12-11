@@ -938,3 +938,5 @@ SecondaryShotPairAngle,0x0043AC90,function
 SecondaryPairAngle4088F0,0x004088F0,function
 SecondaryPairAngle439380,0x00439380,function
 StoreSecondaryPairAngle4393A0,0x004393A0,function
+SkipTitleMusicCommentLine,0x00449D80,function
+ReadTitleMusicCommentLine,0x00449DC0,function

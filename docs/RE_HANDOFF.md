@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title music-comment parser: 00449D80/59 is newly sourced
+and exact; 00449DC0/89 has a natural C++ source frontier at84 bytes.
+Both are dependencies of the unsourced 00449360/2588 music-comment menu.
+See [line helpers](TITLE_MUSIC_COMMENT_LINES.md).
+
 December 11 dispatcher scalar refinement: 426 retains its x87 square input
 without an extra spill; 525 uses direct sentinel flag stores. Intervals
 23/native23 and116/native116 (was31/132). Selected owner17,684/native17,740,

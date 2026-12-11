@@ -26908,3 +26908,32 @@ size = 35
 linkages = [
   { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
 ]
+
+[units.skip-title-music-comment-line]
+artifact_kind = "linked-pe"
+source = "src/TitleMusicCommentLines.cpp"
+inputs = ["src/TitleMusicCommentLines.hpp"]
+support_sources = ["probes/title-music-comment-skip-context.cpp"]
+output_dir = "build/match-linked/SkipTitleMusicCommentLine"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleMusicCommentSkipProbe@8"
+functions = ["SkipTitleMusicCommentLine"]
+symbol = "?SkipTitleMusicCommentLine@@YGPADPADPAH@Z"
+target_address = 0x00449D80
+size = 59
+linkages = []
+
+[units.read-title-music-comment-line]
+artifact_kind = "linked-pe"
+source = "src/TitleMusicCommentLines.cpp"
+inputs = ["src/TitleMusicCommentLines.hpp"]
+support_sources = ["probes/title-music-comment-read-context.cpp"]
+output_dir = "build/match-linked/ReadTitleMusicCommentLine"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleMusicCommentReadProbe@12"
+functions = ["ReadTitleMusicCommentLine"]
+symbol = "?ReadTitleMusicCommentLine@@YGPADPADPAH0@Z"
+target_address = 0x00449DC0
+size = 89
+frontier = true
+linkages = []
