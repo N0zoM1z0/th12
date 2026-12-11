@@ -81,3 +81,29 @@ linked against the retained selected supports:558/native568, all27
 fields role-bound,349 shifted positional differences. This is an
 incremental diagnostic; the previous interrupted cold graph is not
 claimed as a fresh acceptance receipt.
+
+## Refined animation constructor and real VM provider context
+
+The native first ID lookup uses the freshly returned ID before subsequent
+lookups reload the owner's slot. Capture the actual by-value factory result
+and separate the read-only registry walk from clearing the owner's ID cell
+on a missing VM. A directed /Ob2 primary and real RuntimeWorkerLifetime
+support profile naturally inline the worker vtable and four zero members,
+restoring that missing native field. No shared worker declaration or fake
+vtable write was added. The other supports retain their earlier /Ob1
+profiles. Original compiler flags remain unproved.
+
+The initial572/native591 candidate bound7/8 fields, with516 shifted
+positional differences. The /Ob2-only trial yielded604/591,8/8,453
+differences. The actual captured ID expression produces575/591,8/8,456
+differences and retains the native hidden output-slot load instead of
+dereferencing the returned pointer. Adding actual VM pool, publication,
+script binding and VM lifecycle providers preserves this575-byte extent
+and all8 fields. Its factory support contribution is365/native369, not
+a new primary acceptance of that owner. The retained source/recipe is
+a genuine improvement in field roles and the first-ID dataflow; the
+three-position diagnostic increase relative to the /Ob2-only trial is
+recorded rather than claiming uniform improvement. Current refined
+comparison is incremental, reusing the prior support objects across
+layout-compatible header refinements; a fresh official cold receipt
+is not yet present. No exact credit or original runtime claim.

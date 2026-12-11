@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 ending animation ctor4111B0 refined selected incremental
+575/native591,8/8 fields,456 diagnostic positions (initial572/7 of8/516).
+Actual /Ob2 worker inline, captured first ID and real VM pool/publication/
+binding providers. Dedicated revised recipe, cold pending. Nonexact.
+See ENDING_SCENE_CREATION.md.
+
 December 11 ending document loaders refined by actual independent
 BeginLoad/lookup inputs and existing trace provider. Fresh cold84/84
 and78/78, each strict mismatch2 register bytes, all fields accepted;

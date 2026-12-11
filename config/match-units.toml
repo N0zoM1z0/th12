@@ -30755,9 +30755,9 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EndingSceneAnimations.cpp"
 inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
-support_sources = ["src/EndingSceneLifetime.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/SceneAnimationFactory.cpp", "probes/ending-scene-animations-context.cpp"]
+support_sources = ["src/EndingSceneLifetime.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/SceneAnimationFactory.cpp", "probes/ending-scene-animations-context.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp"]
 output_dir = "build/match-linked/EndingSceneAnimations"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "EndingSceneAnimationsProbe@32"
 functions = ["ConstructEndingSceneAnimations"]
 symbol = "??0EndingSceneAnimationsView@@QAE@PAE@Z"
@@ -30773,6 +30773,8 @@ linkages = [
   { offset = 167, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
   { offset = 450, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
 ]
+support_profiles = { "src/EndingSceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "src/SceneAnimationFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "probes/ending-scene-animations-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "src/SceneAnimationPool.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "src/SceneAnimationPublishing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "src/SceneAnimationScriptBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"], "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"] }
+
 
 [units.update-ending-scene]
 frontier = true
