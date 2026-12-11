@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 item ending/value event fixture passes56 transition
+combinations and four animation refresh cases, real callbacks/lookup,
+queue reload and cyclic slots. Factory/interpreter are test-only
+observation boundaries. Drawing snapshot and item-bind ABI trials
+rejected; no original runtime proof.
+
 December 11 dispatcher random context: independent actual RNG inputs
 restore two native ESI text-state loads and motion stack home/EDI tween
 in312/313, interval651/native653 (was624). Selected owner17,616/native17,740,

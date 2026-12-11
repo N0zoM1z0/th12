@@ -29,3 +29,15 @@ exchange EAX/ECX; the native extra stack word and creation argument
 order remain open. Explicit queue-value locals generated identical
 code; premature short narrowing and scalar ID conversion were worse
 and are discarded. Strict extent rejects; no exact credit.
+
+## Focused source execution
+
+The same item-ending/value-events fixture uses actual optional VM
+callbacks and the maintained FindAnimationVmById provider. It covers
+negative selection, all three highlighted slots, cyclic cursor wrap,
+untouched slot0/cursor, callback-before-store ordering, and queue
+mutation before a later slot's event reload. The test-only interpreter
+and factory observation functions check every event/VM pair and the
+actual effect parameters, not the full interpreter or allocation.
+All source examples pass with the pinned real CRT. These observation
+boundaries are separate from the non-runnable comparison graph.

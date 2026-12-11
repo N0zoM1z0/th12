@@ -109,3 +109,13 @@ return produce the full five-entry switch and native common failure
 return. Fresh cold PE/MAP/PDB comparison verifies all104 bytes, the
 controller global and six local linked fields (table address plus five
 entries). No original nominal source declaration is asserted.
+
+The focused `scripts/test-item-ending-and-value-events.py` real-CRT
+fixture checks the item ending transition across56 combinations of
+frame59/60, modes-2..4 and types0..3. It verifies the return value and
+the entire item record, including unchanged ineligible records. All
+examples pass. The subsequent item rebind normal-COFF BindScript
+experiment restored the stack arguments but changed the Reset and
+wrapper receiver registers; the prior maintained recipe was restored.
+The three drawing snapshot/early-comparison variants were also worse
+than the existing31-difference diagnostic and are not retained.
