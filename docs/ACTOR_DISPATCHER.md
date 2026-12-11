@@ -1697,3 +1697,19 @@ private argument registers remain different. Complete selected owner
 17,604/native17,740, frame0x2d8, all143 ordered destination classes,117/42
 member reads and five BindScript calls retained. This is a local
 structural/codegen improvement, not byte-level exactness or runtime parity.
+
+
+## December 11: retain both motion flag reset passes in 327
+
+The native reset arm first masks the two motion flag words with ~3u,
+then separately masks both with ~2u. The previous ordinary lvalues
+allowed VC9 to eliminate the second pass. Scoped volatile references
+retain the actual four read-modify-write operations on the existing
+fields; no original volatile qualification is asserted. This also
+restores the vector write order ahead of the mask operations. The
+selected 327 interval is235/native235 (was218), with the actual eight
+tween duration clears unchanged. The complete primary contribution is
+17,632/native17,740, frame0x2d8, all143 ordered classes,117/42 member
+argument reads and five BindScript calls. Register rotation in vector
+copies and the full dispatcher private ABI remain open. Selected
+incremental relink only; no exact credit.

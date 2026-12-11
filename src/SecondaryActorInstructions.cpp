@@ -641,6 +641,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         break;
     }
     case 327:
+    {
         local.position.x = offset.position.x + local.position.x;
         local.position.y = offset.position.y + local.position.y;
         local.position.z = offset.position.z + local.position.z;
@@ -649,10 +650,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         local.speed = 0.0f;
         offset.velocity = g_AnimationExternalVector;
         local.velocity = g_AnimationExternalVector;
-        offset.flags &= ~3u;
-        local.flags &= ~3u;
-        offset.flags &= ~2u;
-        local.flags &= ~2u;
+        // Retain the two observed flag-update passes on both motion records.
+        volatile unsigned int &offsetFlags = offset.flags;
+        volatile unsigned int &localFlags = local.flags;
+        offsetFlags &= ~3u;
+        localFlags &= ~3u;
+        offsetFlags &= ~2u;
+        localFlags &= ~2u;
         // Reset both Cartesian tweens and all three pairs of polar tweens.
         localTween.duration = 0;
         offsetTween.duration = 0;
@@ -663,6 +667,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         pairTweens[4].duration = 0;
         pairTweens[5].duration = 0;
         break;
+    }
     case 300: case 302:
     {
         SecondaryConstructionMotion *motion = &local;

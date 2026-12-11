@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher327: scoped volatile flag references retain the
+two observed motion mask passes and vector-store order. Interval235/235
+(was218), selected full owner17,632/native17,740, all143 classes and117/42
+reads. Original volatile qualification and private ABI remain open.
+
 December 11 focused fixed-event/four-step random real-CRT fixture
 passes callback ordering, state advancement, count wrap and lock balance.
 Existing actor pair-tween helper fixture also passes; no whole dispatcher
