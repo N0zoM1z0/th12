@@ -165,3 +165,36 @@ parent EH-handler field. The other lifetime units retain their existing
 recipes; deeper transitive diagnostic anchors are not runnable code.
 The parent handler field match is not a proof of all EH metadata or
 original-game runtime parity.
+
+
+## Focused Spt Test source execution
+
+`scripts/test-session-script-preview.py` builds the actual preview owner,
+filename cleanup, menu selection, worker, chain registration/removal,
+drawing, ASCII queue, animation document destruction/marking, resource,
+program and script scheduling providers with the pinned VC9 i386 CRT.
+The test runs inside its dedicated ignored build/tests/session-script-preview
+directory, with a nested working directory and generated data files; it
+never touches a game/user script directory. The actual two-pass Win32
+enumeration is exercised for zero and two matches with an ignored non-ECL
+file. Tests cover registration and callback identity, menu count/wrap and
+pressed/repeat navigation, mode3/mode2 selection, ASCII queue contents,
+loading display, initialized manager scheduling and completion, real
+document slots6/5 release, both VM release marks, worker wait/close,
+singleton and list clearing, and all twelve critical-depth balances.
+
+The interpreter is a controlled test-only observation boundary. Archive
+reading asserts if entered; logging is a test-only no-op. The fixture uses
+an already populated program and initialized manager for the corresponding
+selection and scheduling examples. It deliberately does not invoke the
+full resource load or manager factory paths: the native program constructor
+clears the just-installed vptr before the later indirect call, and the
+manager initialization/runtime contract remains open. The test neither
+repairs these behaviors nor claims original-game parity or product closure.
+The actual resource provider is linked, not a replacement production owner.
+
+Additional load-owner trials: explicit local program pointer, /EHs and
+omitting /Oi each retained277 bytes and eight normalized positional
+differences; /Os gave229 bytes,250 differing positions, and explicit
+allocation/placement construction gave273 bytes,94 differing positions.
+No trial improved the maintained MAX_PATH source; they were reverted.

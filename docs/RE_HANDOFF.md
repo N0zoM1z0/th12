@@ -5,6 +5,14 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Spt Test focused real-CRT source fixture passes Win32
+file enumeration, registered menu/draw callbacks, ASCII queue, initialized
+manager scheduler, both document slots/VM release marks, worker wait/close
+and balanced locks. Interpreter/archive/trace are test observation
+boundaries; full load/manager factory not executed. Loader remains277/277
+with eight positional differences; alternate source/profile trials
+reverted. See SESSION_FILE_NAME_LIST.md.
+
 December 11 dispatcher natural bitfield projection for324/444/446/449
 restores native memory XOR/mask/XOR writes. Selected444/446/449 intervals
 34/74/31 match native lengths; sum471->451, complete17668/17740,
