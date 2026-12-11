@@ -32,3 +32,13 @@ The selected cold context uses the actual release, registration, removal
 and ASCII small-text/queue providers. Three exact owners pass all linked
 fields and full extent with zero differences. The other owners receive
 no exact credit. No original runtime or whole-product closure claim.
+
+## Exact factory construction
+
+Express the actual 8Ch initialization as a C++ storage constructor rather
+than manual allocation and conditional stores. VC9 now retains the
+explicit null construction branch and ESI/EDI receiver lifetime, restoring
+90/native90 and all six fields. Fresh selected cold comparison accepts
+the entire factory with zero differences; the three previous exact
+registration/release/delete owners also pass the same fresh graph.
+The draw and callback remain separate nonexact frontiers.

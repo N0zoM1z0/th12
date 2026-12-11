@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 pause timing factory41CAD0/90 strict exact, all6 fields,
+actual storage constructor restores native allocation/receiver order.
+Three earlier exact lifetime owners pass fresh selected cold again.
+See PAUSE_RECORD_TIMING_LIFETIME.md.
+
 December 11 runtime camera430BE0/807 and six pause timing lifetime/draw
 owners now sourced. Camera775/807 nonexact. Pause registration41CA10/86,
 release41CB30/19 and global deletion41CB50/29 strict exact; factory82/90,

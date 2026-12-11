@@ -17,6 +17,15 @@ struct PauseTimingChain : ChainElement
         link.element = this; link.next = 0; link.previous = 0;
     }
 };
+struct PauseRecordTimingStorage : PauseRecordTimingView
+{
+    PauseRecordTimingStorage()
+    {
+        memset(this, 0, sizeof(*this));
+        flags |= 2;
+        g_PauseRecordTiming = this;
+    }
+};
 }
 int __stdcall InitializePauseRecordTiming(PauseRecordTimingView *self)
 {
@@ -31,13 +40,7 @@ int __stdcall InitializePauseRecordTiming(PauseRecordTimingView *self)
 
 PauseRecordTimingView *__cdecl CreatePauseRecordTiming()
 {
-    PauseRecordTimingView *self = static_cast<PauseRecordTimingView *>(operator new(sizeof(PauseRecordTimingView)));
-    if (self)
-    {
-        memset(self, 0, sizeof(*self));
-        self->flags |= 2;
-        g_PauseRecordTiming = self;
-    }
+    PauseRecordTimingView *self = new PauseRecordTimingStorage;
     if (InitializePauseRecordTiming(self))
     {
         if (self)
