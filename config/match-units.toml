@@ -30687,12 +30687,12 @@ linkages = [
 normal_support_sources = ["src/DebugTraces.cpp"]
 
 [units.create-ending-scene]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/EndingSceneCreation.cpp"
 inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
-support_sources = ["src/EndingSceneLifetime.cpp", "src/EndingSceneAnimations.cpp", "src/EndingSceneUpdate.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ResourceFile.cpp", "src/LogBuffer.cpp", "src/SceneAnimationFactory.cpp", "probes/ending-scene-creation-context.cpp"]
-output_dir = "build/match-linked/EndingSceneCreation"
+support_sources = ["src/EndingSceneLifetime.cpp", "src/EndingSceneAnimations.cpp", "src/EndingSceneUpdate.cpp", "src/ChainRegistration.cpp", "probes/ending-scene-creation-context.cpp"]
+output_dir = "build/match-linked/EndingSceneFactory"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "EndingSceneCreationProbe@36"
 functions = ["CreateEndingScene"]

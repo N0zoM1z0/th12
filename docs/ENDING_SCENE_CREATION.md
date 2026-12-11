@@ -55,3 +55,15 @@ The existing destructor bodies remain unchanged; their historical
 receipts have not been refreshed after the layout-compatible header
 refinement. No original runtime or full-product closure claim, and
 no assembly or artificial padding.
+
+## Exact factory acceptance
+
+The dedicated EndingSceneFactory graph retains the actual complete
+initializer, destructor, animation and frame owners, real chain
+registration and independent genuine caller contexts. The deeper
+resource/log/VM and removal providers remain in the separate initializer
+recipe, not needed for accepting the factory's five direct fields.
+Fresh selected cold PE/MAP/PDB and receipt now match all96 bytes and5
+fields strictly. Only the factory is accepted from this graph; the
+initializer's larger dependency graph is still pending a new receipt.
+No executable closure or new exact claim for the other owners.
