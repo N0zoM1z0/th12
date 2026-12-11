@@ -1031,3 +1031,11 @@ DestroyRuntimeChainManager
 RunMainRuntime
 LoadRuntimeConfiguration
 ComputeRuntimeImageChecksum
+PrepareRuntimeSceneDraw
+SelectSecondaryRuntimeTarget
+SelectPrimaryRuntimeTarget
+RestoreRuntimeBackBuffer
+FinishRuntimeSceneDraw
+DrawRuntimePrimaryComposite
+DrawRuntimeSecondaryComposite
+DrawRuntimeOverlayComposite

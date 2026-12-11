@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 eight runtime scene draw callbacks42F0B0..42F470 now
+sourced (six newly bounded). Secondary/primary target42F200/141 and
+42F290/141, back-buffer42F320/90 and finish42F380/33 strict exact;
+remaining prepare/composite callbacks nonexact. See RUNTIME_SCENE_DRAW.md.
+
 December 11 runtime image checksum4516A0/246 newly sourced, selected
 cold246/246 with all9 fields and13 register-encoding differences.
 Actual module filename/disk loader and modular word sum. Nonexact.

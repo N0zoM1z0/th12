@@ -515,8 +515,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042EF70,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042EF80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042F000,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0042F0B0,unknown,RuntimeSceneDraw,indeterminate,unknown,th12-runtime-scene-draw-origin-2026-12-11
 0x0042F200,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042F290,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0042F320,unknown,RuntimeSceneDraw,indeterminate,unknown,th12-runtime-scene-draw-origin-2026-12-11
+0x0042F380,unknown,RuntimeSceneDraw,indeterminate,unknown,th12-runtime-scene-draw-origin-2026-12-11
+0x0042F3B0,unknown,RuntimeSceneDraw,indeterminate,unknown,th12-runtime-scene-draw-origin-2026-12-11
+0x0042F410,unknown,RuntimeSceneDraw,indeterminate,unknown,th12-runtime-scene-draw-origin-2026-12-11
+0x0042F470,unknown,RuntimeSceneDraw,indeterminate,unknown,th12-runtime-scene-draw-origin-2026-12-11
 0x0042F4B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0042F650,unknown,RuntimeShutdown,indeterminate,unknown,th12-runtime-shutdown-origin-2026-11-26
 0x0042F830,unknown,RuntimeSceneOwners,indeterminate,unknown,th12-runtime-scene-owners-origin-2026-11-26
