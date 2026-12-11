@@ -1087,3 +1087,4 @@ UpdateTitleState10,0x004470C0,function
 RefreshTitleCardPage,0x00447B20,function
 UpdateTitleState14,0x004480C0,function
 UpdateTitleState15,0x004489E0,function
+UpdateTitleOpeningPage,0x0043FCB0,function

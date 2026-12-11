@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 independent opening owner43FCB0/292 added to reviewed
+inventory and sourced: five states, real slots/vertical VM, delayed
+return. Fresh selected cold280/292, all13 external roles, six local.
+No established caller; not wired into dispatch; nonexact.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 music room refinement restores variable resource/sound
 inputs, inline timer resets and separate sound branches:
 2248 -> 2352/native2588,83/83 candidate external vs85 native,

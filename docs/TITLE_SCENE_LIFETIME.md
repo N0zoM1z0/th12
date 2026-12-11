@@ -1134,3 +1134,23 @@ fields, and no extra external roles. The remaining occurrence gaps are
 one animation-time scale reload and one repeat-input read. This is an
 incremental link result without cold receipt, not exact credit. The
 real-CRT music fixture passes with the actual CP932 strings.
+
+## Independent opening-state owner
+
+The previously omitted owner at 43FCB0 spans 292 bytes through 43FDD3:
+83 decoded instructions covering 271 code bytes, one alignment byte
+and a five-entry dispatch table. There are nine INT3 bytes before and
+twelve after the extent. The complete PE raw absolute-pointer scan
+and text REL32 candidate scan found no external entry or interior
+references. Authorship and original naming remain indeterminate.
+UpdateTitleOpeningPage recovers the real slot 99/106 creation, vertical
+animation file/ID, selection reset, opening delay, combined input
+mask, ordered event/sound/state sequence and delayed return to page 1.
+State 3 is a no-op. The independently maintained owner is deliberately
+not attached to the main dispatcher without caller evidence.
+
+Fresh selected cold produces a complete 280-byte primary contribution
+vs native 292; all thirteen external occurrences and six local fields
+are accounted for in the full diagnostic. Strict size comparison
+rejects the candidate; no exact credit. No explicit alignment or
+embedded instruction bytes were added.
