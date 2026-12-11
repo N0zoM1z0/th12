@@ -1,5 +1,7 @@
 #include "ReplayEndMenu.hpp"
 #include "AnimationVmScriptLookup.hpp"
+#include "TitleAnimationSlotLookup.hpp"
+#include "TitleSceneLifetime.hpp"
 #include "SceneAnimationVm.hpp"
 #include "RuntimeSessionUpdate.hpp"
 #include "RuntimeSceneOwners.hpp"
@@ -124,6 +126,16 @@ int main()
     SetupLookup();Vm(0)->drawNode.next=0;unsigned int id=41;++cases;
     assert(!FindSecondaryAnimationByScript(&id,101).value && id==41);
     SetupLookup();MissingLookup(999);MissingLookup(0);
+    SetupLookup(true);
+    TitleSceneView *title=static_cast<TitleSceneView *>(calloc(1,sizeof(TitleSceneView)));
+    assert(title);
+    unsigned int *ids=reinterpret_cast<unsigned int *>(title->unknown2c8);
+    ids[1]=111;ids[2]=41;ids[3]=333;
+    ++cases;assert(FindTitleAnimationSlotScript(2,title,-32768).value==42);
+    ++cases;assert(FindTitleAnimationSlotScript(2,title,-1).value==41);
+    ++cases;assert(FindTitleAnimationSlotScript(2,title,92).value==0);
+    assert(ids[1]==111 && ids[2]==41 && ids[3]==333);
+    free(title);
     free(expectedRenderer);free(renderer);
     printf("Replay menu restore/script-lookup protocols passed (%d cases)\n",cases);
     return 0;

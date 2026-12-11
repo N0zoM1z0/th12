@@ -215,3 +215,8 @@ The equally natural slot-first interface with the same three semantic
 inputs recovers EAX scene, ECX slot, EDI script and EDX return storage.
 Fresh selected cold comparison passes all21 bytes and one REL32 field.
 No original source argument ordering or nominal declaration is claimed.
+
+The replay-menu dependency fixture now also executes the new title-slot
+lookup with the actual script lookup and renderer-list provider. Signed
+script selection, root-inclusive wildcard, a missing script result, and
+unchanged neighboring ID slots pass with the pinned real CRT.

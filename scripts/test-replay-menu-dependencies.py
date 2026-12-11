@@ -16,7 +16,8 @@ def main() -> None:
     directory = ROOT / 'build/tests/replay-menu-dependencies'
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/ReplayPauseRestore.cpp', 'src/AnimationVmScriptLookup.cpp',
-               'src/AnimationVmLookup.cpp', 'tests/replay-menu-dependencies.cpp']
+               'src/AnimationVmLookup.cpp', 'src/TitleAnimationSlotLookup.cpp',
+               'tests/replay-menu-dependencies.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
