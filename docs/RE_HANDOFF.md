@@ -9,6 +9,14 @@ December 11 options page/display focused real-CRT fixture passes all five
 rows, digit sprite/visibility, attenuation, default reset, volume bounds,
 preview, cancel and joystick routing. See TITLE_SCENE_LIFETIME.md.
 
+December 11 actual options display integration: selected cold page
+828/native860,54/54 candidate external fields and6 local. Shared
+highlight-tail trial808/860,52 fields/no extra roles; extent regressed,
+retained828. Actual options/menu/VM/sprite real-CRT source fixture passes
+all five highlight rows, digits/attenuation, volume/navigation/defaults,
+preview and submenu transitions. Expanded title-frame comparison
+still pending. See TITLE_SCENE_LIFETIME.md.
+
 December 11 title slot query43F110/26 strict exact, two fields:
 logical slot/scene parameter order plus AnimationVmId value-array
 projection. Both same-TU linked leaves and frame COFF leaf freshly

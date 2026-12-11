@@ -775,3 +775,31 @@ The maintained lookup, sprite binding, animation events, timer predicate
 and selection stack are executed; device audio, VM allocation and script
 execution remain test observation boundaries. No original-game runtime or
 exact code generation claim follows from the fixture.
+
+
+### Integrated options page and source behavior fixture
+
+The options page was freshly cold-built with both actual display
+owners in its support graph: 828/native860 bytes, all 54 observed
+external fields role-bound and six local fields. The original shared
+highlight tail is structurally observable; a natural common-tail
+trial emitted 808/native860 with 52 mapped fields (no extra calls,
+two consolidated pressed-input loads still missing). Since the
+extent diverged further, the readable retained 828-byte source was
+left unchanged. No exact claim for either candidate.
+
+`scripts/repo-python scripts/test-title-options-page.py` compiles and
+runs the actual options state machine and both display owners,
+menu stack and state setters, timer predicate, animation registry
+lookup, event notification and real sprite binding on VC9 i386/CRT.
+It checks all five highlight rows in ordered callback/execution
+sequence; twelve digit bindings, visibility thresholds 0/5/50/80/100,
+attenuation -10000/-313/0, volume command order, opening delay,
+signed-volume clamping, periodic sound preview, defaults, two-step
+cancel, and joystick/main page handoff. The first fixture run exposed
+a test expectation at a new frame-zero multiple; the fixture now
+explicitly separates movement from the periodic preview frame.
+Rendering allocation, script execution and audio commands are
+observation boundaries; original-game equivalence remains open.
+The title frame's expanded graph still needs a revised primary
+comparison, separate from this cold options-page result.
