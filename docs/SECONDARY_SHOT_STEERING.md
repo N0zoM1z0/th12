@@ -39,3 +39,16 @@ runtime equivalence is claimed. No full-game replay was run.
 scripts/repo-python scripts/build-match-unit.py --unit update-secondary-steering-shot
 scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-steering-shot
 ```
+
+## Adjacent mathematical leaf owners
+
+Three distinct reviewed entries at 0043AC30 (XY length, 47 bytes), 0043AC60
+(XY length at offsets 0Ch/10h, 48 bytes), and 0043AC90 (XY angle, 31 bytes)
+now have natural C++ using the existing motion/pair views. Their nominal
+original owner and incoming references remain unknown. Each is physically
+separate; the probe does not claim original caller recovery. The first shared
+selector probe produced smaller unaligned frames (33/34/19 bytes), so the
+canonical recipes use independent dynamic indexed-input probes. The velocity
+length owner passes strict cold comparison at 48 bytes with its sole CRT
+__CIsqrt field and zero differences. The other two independent recipes are
+frontiers pending replay.

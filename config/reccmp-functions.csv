@@ -932,3 +932,6 @@ NotifyAnimationVmDirectEvent,0x0040D6E0,function
 NotifyAnimationVmOffsetEvent,0x00421A10,function
 SecondaryShotPositionAngle,0x0043AD50,function
 UpdateSecondarySteeringShot,0x0043A480,function
+SecondaryShotPairLength,0x0043AC30,function
+SecondaryShotVelocityLength,0x0043AC60,function
+SecondaryShotPairAngle,0x0043AC90,function

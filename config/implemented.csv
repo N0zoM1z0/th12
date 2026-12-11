@@ -931,3 +931,6 @@ NotifyAnimationVmDirectEvent
 NotifyAnimationVmOffsetEvent
 SecondaryShotPositionAngle
 UpdateSecondarySteeringShot
+SecondaryShotPairLength
+SecondaryShotVelocityLength
+SecondaryShotPairAngle

@@ -26812,3 +26812,53 @@ linkages = [
   { offset = 437, type = "REL32", symbol = "?SetActorInstructionMotionAngle@@YGXPAUSecondaryMotionView@@M@Z", target = 0x00408910 },
   { offset = 466, type = "DIR32", symbol = "__real@3fc99999a0000000", target = 0x004A3FB8 },
 ]
+
+[units.secondary-shot-pair-length]
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotMath.cpp"
+inputs = ["src/SecondaryShotMath.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-shot-pair-length-context.cpp"]
+output_dir = "build/match-linked/SecondaryShotPairLength"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryShotPairLengthProbe@8"
+functions = ["SecondaryShotPairLength"]
+symbol = "?SecondaryShotPairLength@@YGMPBUSecondaryMotionPair@@@Z"
+target_address = 0x0043AC30
+size = 47
+frontier = true
+linkages = [
+  { offset = 31, type = "REL32", symbol = "__CIsqrt", target = 0x004937C0 },
+]
+
+[units.secondary-shot-velocity-length]
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotMath.cpp"
+inputs = ["src/SecondaryShotMath.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-shot-velocity-length-context.cpp"]
+output_dir = "build/match-linked/SecondaryShotVelocityLength"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryShotVelocityLengthProbe@8"
+functions = ["SecondaryShotVelocityLength"]
+symbol = "?SecondaryShotVelocityLength@@YGMPBUSecondaryMotionView@@@Z"
+target_address = 0x0043AC60
+size = 48
+linkages = [
+  { offset = 32, type = "REL32", symbol = "__CIsqrt", target = 0x004937C0 },
+]
+
+[units.secondary-shot-pair-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotMath.cpp"
+inputs = ["src/SecondaryShotMath.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-shot-pair-angle-context.cpp"]
+output_dir = "build/match-linked/SecondaryShotPairAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryShotPairAngleProbe@8"
+functions = ["SecondaryShotPairAngle"]
+symbol = "?SecondaryShotPairAngle@@YGMPBUSecondaryMotionPair@@@Z"
+target_address = 0x0043AC90
+size = 31
+frontier = true
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]
