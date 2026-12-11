@@ -824,3 +824,14 @@ primary and twelve supports linked in a resumed diagnostic: full owner
 six local fields. The missing external occurrences are a workspace and
 pressed-input reload. The title dispatcher now calls the real page owner.
 No exact credit or original-game runtime claim; no assembly or padding.
+
+The focused difficulty-page fixture runs ordinary VC9 i386/CRT code
+with the real menu-selection stack, timer setters, slot creation/retirement,
+renderer lookup, script lookup, event and both flag-bit owners. It verifies
+all four normal-rank indicators across six shot records, the Extra
+indicator, opening and exit thresholds, movement and selection events,
+normal/Extra confirmation, saved character handoff and cancellation
+restoring the pre-Extra rank. It independently checks both flag operations
+on root/related VMs, marker-gated propagation, missing and zero IDs.
+Animation allocation, VM interpretation and audio remain fixture observation
+boundaries. No original-game runtime equivalence is claimed.
