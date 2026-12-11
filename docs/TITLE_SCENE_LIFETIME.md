@@ -904,3 +904,22 @@ external occurrences; consolidated input/sound/filename references and
 two timer-setter calls in place of native inline resets remain. This is
 nonexact; no cold receipt or original-game runtime equivalence claim.
 The title dispatcher now calls the actual music page body.
+
+The focused music-room source fixture passes on VC9 i386 with a real CRT.
+Twelve synthetic tracks exercise the actual mutable comment readers,
+opening row and comment VM sequences, ten-row scroll window, locked title
+and two-confirmation prompt, progressive comment reveal, music requests,
+entry-zero heard flag, exit retirement and both selection-stack pops.
+The resource-load failure path is checked separately. Allocation, text
+rendering, tween positioning, resource and audio services are fixture
+observation boundaries, while lookup, animation events, slot helpers
+and menu state/selection services use maintained bodies. The loader
+fixture provides readable trailing storage because the native @ skip
+does not decrement the remaining count separately. This is not an
+original-game runtime equivalence or malformed-input safety claim.
+
+The actual music-room caller context retains the existing 89-byte
+ReadTitleMusicCommentLine candidate and the 59-byte skip body. Three
+new ordinary newline-test/advance loop variants produced 95 or 105
+bytes and regressed the positional comparison; the maintained reader
+is unchanged and remains nonexact.

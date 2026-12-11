@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 music room focused real-CRT fixture passes twelve tracks,
+parser, scrolling/locked prompt/comments, play and failure/exit cleanup.
+Reader89 retained after three regressing loop variants. See TITLE_SCENE_LIFETIME.md.
+
 December 11 music room449360/2588 now sourced across four states:
 musiccmt parser, animated track list, comments, locked preview and play,
 exit/title music restore. Incremental linked2248/2588,79/79 mapped
