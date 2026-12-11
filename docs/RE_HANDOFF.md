@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete Direct3D device creation450CC0/1338 now sourced,
+actual COM HAL/REF mode/fallback/refresh paths, CP932 log literals,
+camera matrices/capability checks and existing state/viewport providers.
+Final cold1329/1338,115/115 candidate fields bound vs116 native, strict
+extent rejects. See RUNTIME_DEVICE_CREATION.md.
+
 December 11 complete pause record FPS update41CB70/257 newly sourced
 and strict exact, all8 fields. Actual clock, unsigned frame count,
 rate and pause record accumulators. See PAUSE_RECORD_FRAME_TIMING.md.
