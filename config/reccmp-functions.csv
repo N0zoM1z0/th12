@@ -980,3 +980,7 @@ FormatPositionedSpriteText,0x00460760,function
 FormatCenteredSpriteText,0x004608F0,function
 PublishReadyHints,0x004237E0,function
 UpdateHintDisplay,0x00423ED0,function
+ConstructHintDisplayOwner,0x00423380,function
+PauseHintDisplay,0x00423560,function
+HintDisplayUpdateCallback,0x00424190,function
+HintDisplayDrawCallback,0x004241A0,function

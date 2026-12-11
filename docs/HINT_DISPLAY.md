@@ -61,3 +61,36 @@ not exact acceptance or a runtime-equivalence claim. The actual VM
 allocation, bind/publish, lookup, tween and all three text formatter bodies
 participate in the diagnostic build; unresolved lower anchors must not
 be executed. No assembly, artificial alignment, or padding was added.
+
+
+## Recovered physical lifetime and registered callbacks
+
+Four independently bounded entries in previously untracked gaps now have
+source. Complete decoded extents, INT3 neighbors and whole-file raw absolute
+and executable direct-branch interior scans were reviewed; no exterior
+interior candidate was found. Origin remains indeterminate. The constructor
+423380/241 is called by423765. It clears1A8h bytes, ORs flag2, resets both
+eight-entry sentinel banks with payload=self and zero next/previous, and
+publishes the singleton at4B44EC. Ordinary fixed-bound C++ loops produce the
+actual unrolled native stores without source padding. Pause423560/30 has
+separate null checks for the update and draw chains; original incoming call
+remains open. The actual setup owner423480 publishes update424190 at4234BE
+and draw4241A0 at42351B, with priorities26/53.
+
+| Owner | Native/cold bytes | Result |
+| --- | --- | --- |
+| ConstructHintDisplayOwner | 241/241 | Exact, both external fields |
+| PauseHintDisplay | 30/30 | Exact, zero fields |
+| HintDisplayDrawCallback | 6/6 | Exact, zero fields |
+
+The native frame owner returns one in EAX after incrementing both counters
+(424166), correcting the original decompiler's void hypothesis. The real
+fastcall update callback returns that value. Recompiled the affected primary
+and entry probe and relinked with retained unchanged support objects. In
+this corrected callback context the full publication owner is1780/native1768
+(63/65 fields,1640 shifted positions differ), frame owner634/native681
+(12/14 fields,594 shifted positions differ), and callback7/native10
+(one role-bound call). All candidate fields bind; private owner argument
+placement remains open. These are incremental diagnostics, not new cold
+exact receipts. The actual setup, persistence writer, destruction and
+factory still require source; no whole-product closure is claimed.

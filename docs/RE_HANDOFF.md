@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Hint lifetime: independently recovered four gap entries.
+Construct423380/241, pause423560/30 and actual draw4241A0/6 exact after
+selected cold comparison. Native frame423ED0 returns one; actual update
+callback424190/10 sourced. Corrected selected incremental publication
+1780/1768 (63/65), frame634/681 (12/14), callback7/10 (1/1), no exact credit
+for these three. See HINT_DISPLAY.md.
+
 December 11 full Hint display owners4237E0/1768 and423ED0/681 now
 sourced, actual animation allocation/bind/publication, three formatter
 variants and tween, ten-slot release/opacity/update. Selected cold

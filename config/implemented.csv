@@ -979,3 +979,7 @@ FormatPositionedSpriteText
 FormatCenteredSpriteText
 PublishReadyHints
 UpdateHintDisplay
+ConstructHintDisplayOwner
+PauseHintDisplay
+HintDisplayUpdateCallback
+HintDisplayDrawCallback

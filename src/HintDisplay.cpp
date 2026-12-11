@@ -180,7 +180,7 @@ int __stdcall PublishReadyHints(HintListLink *first, HintDisplayOwnerView *owner
     return 0;
 }
 
-void __stdcall UpdateHintDisplay(HintDisplayOwnerView *owner)
+int __stdcall UpdateHintDisplay(HintDisplayOwnerView *owner)
 {
     if (owner->previousBase != CurrentHintBase()) owner->baseElapsed = 0;
     PublishReadyHints(owner->primary[g_StageVariant].next, owner);
@@ -215,4 +215,10 @@ void __stdcall UpdateHintDisplay(HintDisplayOwnerView *owner)
     }
     ++owner->elapsed;
     ++owner->baseElapsed;
+    return 1;
+}
+
+int __fastcall HintDisplayUpdateCallback(void *context)
+{
+    return UpdateHintDisplay(static_cast<HintDisplayOwnerView *>(context));
 }

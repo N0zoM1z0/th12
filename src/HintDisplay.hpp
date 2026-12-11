@@ -1,12 +1,14 @@
 #pragma once
 #include "HintData.hpp"
 #include "CameraVector.hpp"
+#include "Chain.hpp"
 
 // Independent physical display projection. The loader's list-only projection
 // remains unchanged; the complete nominal owner declaration is unproved.
 struct HintDisplayOwnerView
 {
-    unsigned char unknown000[0x10];
+    unsigned int flags, unknown004;
+    ChainElement *updateChain, *drawChain;
     int elapsed, baseElapsed;
     HintListLink primary[8], secondary[8];
     int previousBase;
@@ -14,6 +16,7 @@ struct HintDisplayOwnerView
     CameraVector positions[10];
     float widths[10];
     int cursor;
+    HintDisplayOwnerView();
 };
 typedef char HintDisplayLayout[(offsetof(HintDisplayOwnerView, primary) == 0x18 &&
     offsetof(HintDisplayOwnerView, secondary) == 0x78 &&
@@ -25,4 +28,8 @@ typedef char HintDisplayLayout[(offsetof(HintDisplayOwnerView, primary) == 0x18 
     sizeof(HintDisplayOwnerView) == 0x1a8) ? 1 : -1];
 
 int __stdcall PublishReadyHints(HintListLink *first, HintDisplayOwnerView *owner);
-void __stdcall UpdateHintDisplay(HintDisplayOwnerView *owner);
+int __stdcall UpdateHintDisplay(HintDisplayOwnerView *owner);
+extern HintDisplayOwnerView *g_HintDisplayOwner;
+void __stdcall PauseHintDisplay(HintDisplayOwnerView *owner);
+int __fastcall HintDisplayUpdateCallback(void *context);
+int __fastcall HintDisplayDrawCallback(void *context);

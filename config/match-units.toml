@@ -27871,7 +27871,7 @@ output_dir = "build/match-linked/HintDisplay"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "HintDisplayProbe@48"
 functions = ["UpdateHintDisplay"]
-symbol = "?UpdateHintDisplay@@YGXPAUHintDisplayOwnerView@@@Z"
+symbol = "?UpdateHintDisplay@@YGHPAUHintDisplayOwnerView@@@Z"
 target_address = 0x00423ED0
 size = 681
 linkages = [
@@ -27889,4 +27889,72 @@ linkages = [
   { offset = 464, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x004A4188, addend = 0 },
   { offset = 524, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
   { offset = 599, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x004A4188, addend = 0 },
+]
+
+[units.construct-hint-display-owner]
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifetime.cpp"
+inputs = ["src/HintDisplay.hpp", "src/HintData.hpp", "src/Chain.hpp"]
+support_sources = ["probes/hint-display-lifetime-context.cpp"]
+output_dir = "build/match-linked/HintDisplayLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifetimeProbe@8"
+frontier = false
+functions = ["ConstructHintDisplayOwner"]
+symbol = "??0HintDisplayOwnerView@@QAE@XZ"
+target_address = 0x00423380
+size = 241
+linkages = [
+  { offset = 11, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 233, type = "DIR32", symbol = "?g_HintDisplayOwner@@3PAUHintDisplayOwnerView@@A", target = 0x004B44EC, addend = 0 },
+]
+
+[units.pause-hint-display]
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifetime.cpp"
+inputs = ["src/HintDisplay.hpp", "src/HintData.hpp", "src/Chain.hpp"]
+support_sources = ["probes/hint-display-lifetime-context.cpp"]
+output_dir = "build/match-linked/HintDisplayLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifetimeProbe@8"
+frontier = false
+functions = ["PauseHintDisplay"]
+symbol = "?PauseHintDisplay@@YGXPAUHintDisplayOwnerView@@@Z"
+target_address = 0x00423560
+size = 30
+linkages = [
+]
+
+[units.hint-display-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifetime.cpp"
+inputs = ["src/HintDisplay.hpp", "src/HintData.hpp", "src/Chain.hpp"]
+support_sources = ["probes/hint-display-lifetime-context.cpp"]
+output_dir = "build/match-linked/HintDisplayLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifetimeProbe@8"
+frontier = false
+functions = ["HintDisplayDrawCallback"]
+symbol = "?HintDisplayDrawCallback@@YIHPAX@Z"
+target_address = 0x004241A0
+size = 6
+linkages = [
+]
+
+[units.hint-display-update-callback]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintDisplay.cpp"
+inputs = ["src/HintDisplay.hpp", "src/HintData.hpp", "src/SceneAnimationVm.hpp", "src/AnimationVmExecutionState.hpp", "src/SecondaryReferenceState.hpp", "src/AnimationVmTweenSetup.hpp", "src/GameplaySceneLoading.hpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplay"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayProbe@48"
+functions = ["HintDisplayUpdateCallback"]
+symbol = "?HintDisplayUpdateCallback@@YIHPAX@Z"
+target_address = 0x00424190
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateHintDisplay@@YGHPAUHintDisplayOwnerView@@@Z", target = 0x00423ED0, addend = 0 },
 ]

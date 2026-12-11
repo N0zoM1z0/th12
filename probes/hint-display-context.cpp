@@ -11,7 +11,8 @@ extern "C" int __stdcall HintDisplayProbe(int operation, HintDisplayOwnerView *o
     const AnimationFloatPair *target, int duration, unsigned char mode)
 {
     if (operation == 0) return PublishReadyHints(first, owner);
-    if (operation == 1) { UpdateHintDisplay(owner); return 0; }
+    if (operation == 1) return HintDisplayUpdateCallback(owner);
+    if (operation == 5) return reinterpret_cast<int>(&HintDisplayUpdateCallback);
     if (operation == 2) return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));
     if (operation == 3) { file->BindScript(vm, script); return 0; }
     ConfigureAnimationScaleTween(reinterpret_cast<AnimationVmTweenSetupView *>(vm), duration, mode, initial, target);
