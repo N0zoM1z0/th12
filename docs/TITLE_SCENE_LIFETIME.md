@@ -1196,3 +1196,31 @@ external calls, the local table reference and eight local dispatch
 destinations at the native offsets, with zero differences over all
 140 bytes. Separate score/stage page owners retain their existing
 frontiers; this is not acceptance of the complete drawing graph.
+
+## Real stage and score drawing data
+
+TitleDrawingData.cpp now owns the complete ten-entry stage-name table
+and six format strings shared by practice and score-history drawing.
+Every linked string and each of the ten pointed-to stage labels were
+compared with the locked target, including trailing spaces and NULs.
+The reduced accepted drawing dispatcher context includes these real
+definitions and its fresh selected cold comparison still matches all
+140 bytes and fourteen linked fields.
+
+A real-CRT test links the actual practice and score drawing owners
+and the actual ASCII text queue and format provider. It exercises six
+stage rows, distinct primary/secondary record selection, locked and
+unlocked colors, confirmation blink, pre-opening suppression, ten
+score rows and three trailing statistics, page suppression and style
+restoration. All cases pass. No GPU rendering or original-game
+runtime equivalence is claimed.
+
+A reduced experimental practice-drawing graph with the actual
+normal-COFF dispatcher caller, actual formatter and real drawing
+data yields 411/native411 bytes. The remaining non-address differences
+are the two SIB operand encodings at +139/+258; each corresponds to
+the transposed pair of primary/secondary global load instructions.
+Flat and nested pair index expressions retain these differences,
+while treating the cells as separate globals produces 406 bytes
+and regresses the layout. The original source is retained; no exact
+credit for the practice drawing owner.
