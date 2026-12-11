@@ -1368,3 +1368,20 @@ selected incremental link reuses the existing support objects, not a fresh
 canonical cold receipt. Strict extent equality remains false. The focused
 actor instruction host test passed (VC9 i386 real CRT); the subsequent test
 batch timed out before further successes were reported. No full-game replay.
+
+
+## December 11: recover the two native opcode 516 interpolations
+
+The two emission speed fields each independently evaluate the rank term,
+then multiply the endpoint difference by it, scale by 1/2048 and add the low
+endpoint. The old shared fraction changed the x87 evaluation schedule. The
+new expressions restore both native rank loads and the entire arithmetic
+instruction sequence, including the shared x87 constants. The state-relative
+speed-record view also restores the native field displacements 0x4a4/0x4a8
+with the existing 0x214 stride; address evaluation still follows the four
+argument reads. The selected primary-TU build produces a 174-byte 516
+interval (previously 153; native 175), with the remaining receiver/base
+register and stack-home differences. The complete PDB contribution grows
+from 17,496 to 17,528 bytes (212 short of native), frame 0x2e0, with all
+143 ordered opcode destination classes retained. This is an incremental
+relink against retained support objects, not an accepted cold exact replay.

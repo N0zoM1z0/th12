@@ -1302,10 +1302,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         float speedLow = ReadFloatArgument(1), minimumLow = ReadFloatArgument(2);
         float speedHigh = ReadFloatArgument(3), minimumHigh = ReadFloatArgument(4);
-        SessionActorEmissionRequest &request = Request(this, index);
-        double fraction = (static_cast<double>(Settings().rank) + 1024.0) * 0.00048828125;
-        request.speed = static_cast<float>((static_cast<double>(speedHigh) - speedLow) * fraction + speedLow);
-        request.minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) * fraction + minimumLow);
+        SecondaryActorInstructionEmissionSpeedRecordView *request =
+            reinterpret_cast<SecondaryActorInstructionEmissionSpeedRecordView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(index) * sizeof(SecondaryConstructionRecord));
+        request->speed = static_cast<float>((static_cast<double>(speedHigh) - speedLow) *
+            (static_cast<double>(Settings().rank) + 1024.0) * 0.00048828125 + speedLow);
+        request->minimumSpeed = static_cast<float>((static_cast<double>(minimumHigh) - minimumLow) *
+            (static_cast<double>(Settings().rank) + 1024.0) * 0.00048828125 + minimumLow);
         break;
     }
     case 517:

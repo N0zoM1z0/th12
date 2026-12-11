@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 next selected dispatcher result: opcode 516 restores the two
+rank loads, native x87 interpolation schedule and state-relative speed
+field displacements. Interval 174/native175 (previously153); complete
+17,528/native17,740 (212 short), frame0x2e0, all143 ordered classes.
+Selected incremental relink, no exactness claimed.
+
 December 11 selected dispatcher result: opcode 433 now uses separate rank
 band destination/read arms, recovering its native 100-byte interval and
 shared difficulty/432 write paths. Selected primary-TU relink yields
