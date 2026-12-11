@@ -1030,3 +1030,4 @@ ClearRuntimeChainList
 DestroyRuntimeChainManager
 RunMainRuntime
 LoadRuntimeConfiguration
+ComputeRuntimeImageChecksum

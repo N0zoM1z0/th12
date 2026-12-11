@@ -5,6 +5,16 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 runtime image checksum4516A0/246 newly sourced, selected
+cold246/246 with all9 fields and13 register-encoding differences.
+Actual module filename/disk loader and modular word sum. Nonexact.
+See RUNTIME_IMAGE_CHECKSUM.md.
+
+December 11 image checksum4516A0/246 newly sourced. Selected cold246/246,
+all9 fields,13 strict differences (EBX/EBP interchange only). Real
+module-name/disk resource and modular word sum; nonexact. See
+RUNTIME_IMAGE_CHECKSUM.md.
+
 December 11 runtime configuration42FEB0/542 now strict exact, all62
 fields. Actual existing defaults, disk load, validation, binding copy,
 CP932 logs and writeback. See RUNTIME_CONFIGURATION.md.

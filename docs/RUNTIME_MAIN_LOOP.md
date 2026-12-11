@@ -68,3 +68,13 @@ The LoadRuntimeConfiguration42FEB0 dependency is now independently
 recovered and strict exact (542 bytes,62 fields); see
 RUNTIME_CONFIGURATION.md. The previous main-loop comparison used the
 older unresolved context and is not a fresh comparison with this owner.
+
+The image checksum4516A0 dependency also has complete source and selected
+cold246/246, all9 fields,13 differences; see RUNTIME_IMAGE_CHECKSUM.md.
+The main-loop match graph has not yet been refreshed with these two
+newly maintained dependencies.
+
+The ComputeRuntimeImageChecksum4516A0 dependency is also sourced and
+cold-compared independently (246/246 bytes,9 fields,13 register-encoding
+differences). See RUNTIME_IMAGE_CHECKSUM.md. Three direct startup owners
+remain unsourced: launch context, options dialog and scene initialization.
