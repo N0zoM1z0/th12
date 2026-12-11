@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete SuspendScriptViewerHost41D560/1108 now sourced,
+actual chain pause, VM bank binding, six event executions, counter updates,
+locked publication and difficulty/stage paths. Existing ScriptViewerUpdate
+and RuntimeSessionUpdate callers now have the actual owner. Selected cold
+1071/1108, all53/53 external fields role-bound; strict extent rejects.
+See SESSION_HOST_SUSPEND.md.
+
 December 11 Spt Test focused real-CRT source fixture passes Win32
 file enumeration, registered menu/draw callbacks, ASCII queue, initialized
 manager scheduler, both document slots/VM release marks, worker wait/close
