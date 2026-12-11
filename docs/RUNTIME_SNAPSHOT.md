@@ -33,3 +33,19 @@ compiler-shared log call. Diagnostic452 differing positions; strict
 extent rejects. No capture exact credit, live screenshot execution or
 original runtime parity claim. Actual shared-file/log/trace bodies linked;
 no assembly or artificial padding.
+
+
+## Focused real-file writer execution
+
+`scripts/test-runtime-snapshot-writer.py` compiles the actual snapshot
+writer, shared-file, log and release trace providers with pinned VC9
+i386 and the real CRT. Synthetic BMP header/info/pixel inputs are created
+in memory, and the maintained writer runs synchronously in its own ignored
+build/tests/runtime-snapshot-writer directory. The test checks the exact
+14-byte file header, 40-byte info header, all921600 pixel bytes, total file
+size, buffer frees, zeroed busy cell and all twelve critical depths. The
+closed handle retains its native stored value; only the fixture resets it.
+The missing-parent path also verifies open failure and buffer/lock cleanup.
+InputAcquireHook is a test-only logging observation. Both examples pass;
+no D3D capture, concurrent thread execution, original screenshot comparison
+or game/user screenshot file is involved.

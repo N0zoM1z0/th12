@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 real BMP writer fixture passes actual CRT and Win32 shared-file
+write/open failure, all921600 pixel bytes, header, buffer/busy reset and
+lock balance. No live D3D or concurrent capture test. Preparation scope
+and adaptive shared-reset trials reverted (six unchanged and493->506
+positions respectively). See RUNTIME_SNAPSHOT.md and RUNTIME_FRAME_PRESENT.md.
+
 December 11 frame presentation owners450810/156,450580/119,450720/226,
 4501E0/525 now sourced with actual snapshot/copy, device recovery and
 clock/timing providers. Ordinary119 and paced226 strict exact (15/24

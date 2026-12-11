@@ -51,3 +51,9 @@ placement differences; adaptive has distinct compiler local/register
 and branch scheduling. These two remain frontiers. No live D3D, full
 game or original runtime claim; unresolved deeper diagnostic anchors
 are not runnable code. No assembly or artificial padding added.
+
+
+The follow-up filename declaration-scope trial preserved156 bytes and
+six stack displacement differences; the adaptive shared-reset expression
+trial produced485/native525 bytes with506 shifted diagnostic differences
+(previous493). Both were reverted; no source or exact credit was taken.
