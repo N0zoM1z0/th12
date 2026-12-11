@@ -5,9 +5,8 @@ SceneAnimationVmView *__stdcall FindRelatedAnimationVmByScript(SceneAnimationVmV
 {
     for (SceneVmNodeView *node = &root->drawNode; node; node = node->next)
     {
-        SceneAnimationVmView *vm = node->vm;
-        if (vm->scriptId == script || (script == -1 && vm != root))
-            return vm;
+        if (node->vm->scriptId == script || (script == -1 && node->vm != root))
+            return node->vm;
     }
     return 0;
 }

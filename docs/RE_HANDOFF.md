@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 related-script lookup exact: 00462020/53 now returns the
+matched node's VM field directly, preserving native cursor/VM registers
+and separate returns. Fresh cold zero differences; existing wildcard
+and signed-script real-CRT fixture passes again.
+
 December 11 dispatcher 325/326 target selection: Y then X sentinel checks
 followed by a grouped CameraVector write. Interval397/native397 (was373),
 selected owner17,560/native17,740, frame0x2d8, all143 classes and117/42

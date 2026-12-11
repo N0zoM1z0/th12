@@ -154,3 +154,12 @@ positions). Label and do-while variants produce the same candidate;
 a conditional-result variant is farther away. Strict comparison rejects
 the extent. The focused real-CRT fixture passes root/child, signed
 script, duplicate, missing and wildcard cases.
+
+The follow-up expresses the comparison and return directly through
+`node->vm` instead of keeping an independent VM local. VC9 then retains
+the native EAX cursor, ECX selected VM, and separate success/failure
+returns. Fresh selected cold PE/MAP/PDB comparison reproduces all53
+bytes, zero linked fields and zero differing bytes. The real-CRT
+related-script fixture passes again, including signed IDs, root identity,
+wildcard and duplicate selection. The existing 00462060 variant is
+unchanged.

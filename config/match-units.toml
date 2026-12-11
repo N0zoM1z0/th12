@@ -26986,7 +26986,6 @@ functions = ["FindRelatedAnimationVmByScript"]
 symbol = "?FindRelatedAnimationVmByScript@@YGPAUSceneAnimationVmView@@PAU1@H@Z"
 target_address = 0x00462020
 size = 53
-frontier = true
 linkages = []
 
 [units.position-angle-46a4e0]
