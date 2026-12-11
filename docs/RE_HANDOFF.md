@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 full runtime mode transition4311E0/739 and secondary session
+factory422700/99 now sourced. Mode cold751/739,38/38 external and25 local
+fields; factory99/99,7/7 fields,16 positional differences, both nonexact.
+Actual D3D resource eviction and worker launch. Ending factory still open.
+See RUNTIME_MODE_TRANSITION.md.
+
 December 11 camera initializer refined801/native807, all69 fields,
 shifted diagnostic765->633. Camera/pause focused source fixture passes
 including actual VC9 format rounding and lock balance. Existing

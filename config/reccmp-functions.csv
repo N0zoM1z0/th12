@@ -1053,3 +1053,5 @@ DestroyAndFreePauseRecordTiming,0x0041CB30,function
 DeleteGlobalPauseRecordTiming,0x0041CB50,function
 DrawPauseRecordTiming,0x0041CC80,function
 PauseRecordTimingDrawCallback,0x0041CD60,function
+CreateSecondarySession,0x00422700,function
+AdvanceRuntimeMode,0x004311E0,function

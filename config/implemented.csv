@@ -1052,3 +1052,5 @@ DestroyAndFreePauseRecordTiming
 DeleteGlobalPauseRecordTiming
 DrawPauseRecordTiming
 PauseRecordTimingDrawCallback
+CreateSecondarySession
+AdvanceRuntimeMode

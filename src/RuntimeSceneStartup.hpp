@@ -12,5 +12,4 @@ void __stdcall InitializeRuntimeCameras(MainRuntimeView *runtime);
 struct PauseRecordTimingView;
 PauseRecordTimingView *__cdecl CreatePauseRecordTiming();
 
-// Remaining directly observed, not yet reconstructed owner.
-int __stdcall AdvanceRuntimeMode(MainRuntimeView *runtime); // 4311E0
+int __stdcall AdvanceRuntimeMode(MainRuntimeView *runtime);

@@ -30580,3 +30580,106 @@ size = 7
 linkages = [
   { offset = 2, type = "REL32", symbol = "?DrawPauseRecordTiming@@YGHPAUPauseRecordTimingView@@@Z", target = 0x0041CC80, addend = 0 },
 ]
+
+[units.create-secondary-session]
+frontier = true
+artifact_kind = "linked-pe"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+source = "src/RuntimeSecondarySessionCreation.cpp"
+inputs = ["src/RuntimeModeTransition.hpp", "src/RuntimeSessionLifetime.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/ReplaySettingsSnapshot.hpp"]
+support_sources = ["src/ReplaySettingsSnapshot.cpp", "src/RuntimeSessionWorkerLaunch.cpp", "src/RuntimeWorker.cpp", "probes/runtime-secondary-session-creation-context.cpp"]
+output_dir = "build/match-linked/RuntimeSecondarySessionCreation"
+entry = "RuntimeSecondarySessionCreationProbe@12"
+functions = ["CreateSecondarySession"]
+symbol = "?CreateSecondarySession@@YGPAUSecondaryDialogueSessionView@@H@Z"
+target_address = 0x00422700
+size = 99
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 26, type = "REL32", symbol = "?Initialize@ReplaySettingsSnapshotView@@QAEXXZ", target = 0x00423250, addend = 0 },
+  { offset = 36, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 49, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 55, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+  { offset = 81, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8, addend = 0 },
+  { offset = 89, type = "REL32", symbol = "?LaunchRuntimeSessionWorker@@YAHXZ", target = 0x00430500, addend = 0 },
+]
+
+[units.advance-runtime-mode]
+frontier = true
+artifact_kind = "linked-pe"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+source = "src/RuntimeModeTransition.cpp"
+inputs = ["src/RuntimeModeTransition.hpp", "src/RuntimeSessionLifetime.hpp", "src/RuntimeSceneOwners.hpp", "src/RuntimeSessionStart.hpp", "src/RuntimeCritical.hpp", "src/SessionHostState.hpp"]
+support_sources = ["src/RuntimeSecondarySessionCreation.cpp", "src/RuntimeSceneOwners.cpp", "src/RuntimeCritical.cpp", "src/GameplaySceneLifetime.cpp", "src/TitleSceneCreation.cpp", "src/TitleSceneLifetime.cpp", "src/EndingSceneRelease.cpp", "src/RuntimeSessionRelease.cpp", "src/DebugTraces.cpp", "probes/runtime-mode-transition-context.cpp"]
+output_dir = "build/match-linked/RuntimeModeTransition"
+entry = "RuntimeModeTransitionProbe@12"
+functions = ["AdvanceRuntimeMode"]
+symbol = "?AdvanceRuntimeMode@@YGHPAUMainRuntimeView@@@Z"
+target_address = 0x004311E0
+size = 739
+linkages = [
+  { offset = 188, type = "DIR32", local = true, target = 0x004314B4 },
+  { offset = 49, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 74, type = "DIR32", symbol = "??_C@_0BB@FDECCDMP@scene?5?$CFd?5?9?$DO?5?$CFd?$AN?6?$AA@", target = 0x004A0D58, addend = 0 },
+  { offset = 85, type = "REL32", symbol = "?TraceRuntimeScene@@YAXPBDZZ", target = 0x004319E0, addend = 0 },
+  { offset = 116, type = "DIR32", local = true, target = 0x0043145C },
+  { offset = 127, type = "REL32", symbol = "?CreateGameplayScene@@YAPAUGameplaySceneView@@XZ", target = 0x0042EDE0, addend = 0 },
+  { offset = 152, type = "REL32", symbol = "?ReleaseRuntimeSceneOwners@@YAXXZ", target = 0x0042F830, addend = 0 },
+  { offset = 162, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x00431800, addend = 0 },
+  { offset = 195, type = "DIR32", local = true, target = 0x004314A4 },
+  { offset = 200, type = "REL32", symbol = "?ReleaseSecondarySession@@YAXXZ", target = 0x00422770, addend = 0 },
+  { offset = 205, type = "REL32", symbol = "?CreateTitleScene@@YAPAUTitleSceneView@@XZ", target = 0x0043F6B0, addend = 0 },
+  { offset = 242, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 259, type = "REL32", symbol = "?ReleaseEndingScene@@YAXXZ", target = 0x004110E0, addend = 0 },
+  { offset = 287, type = "REL32", symbol = "?ReleaseEndingScene@@YAXXZ", target = 0x004110E0, addend = 0 },
+  { offset = 294, type = "REL32", symbol = "?ReleaseSecondarySession@@YAXXZ", target = 0x00422770, addend = 0 },
+  { offset = 310, type = "DIR32", symbol = "?g_RuntimeTitleEntrySelection@@3HA", target = 0x004CE8B0, addend = 0 },
+  { offset = 330, type = "REL32", symbol = "?ReleaseTitleScene@@YAXXZ", target = 0x0043F720, addend = 0 },
+  { offset = 343, type = "REL32", symbol = "?CreateSecondarySession@@YGPAUSecondaryDialogueSessionView@@H@Z", target = 0x00422700, addend = 0 },
+  { offset = 362, type = "REL32", symbol = "?ReleaseTitleScene@@YAXXZ", target = 0x0043F720, addend = 0 },
+  { offset = 384, type = "REL32", symbol = "?CreateSecondarySession@@YGPAUSecondaryDialogueSessionView@@H@Z", target = 0x00422700, addend = 0 },
+  { offset = 402, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8, addend = 0 },
+  { offset = 422, type = "REL32", symbol = "?ReleaseSecondarySession@@YAXXZ", target = 0x00422770, addend = 0 },
+  { offset = 438, type = "REL32", symbol = "?CreateSecondarySession@@YGPAUSecondaryDialogueSessionView@@H@Z", target = 0x00422700, addend = 0 },
+  { offset = 448, type = "REL32", symbol = "?ReleaseSecondarySession@@YAXXZ", target = 0x00422770, addend = 0 },
+  { offset = 469, type = "DIR32", symbol = "?g_NextStageVariant@@3IA", target = 0x004B0CB4, addend = 0 },
+  { offset = 474, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0, addend = 0 },
+  { offset = 482, type = "DIR32", symbol = "?g_SessionHostAssetTables@@3PAY0BA@PBDA", target = 0x004AEBF0, addend = 0 },
+  { offset = 489, type = "DIR32", symbol = "?g_SessionHostAssetTable@@3PAPBDA", target = 0x004B452C, addend = 0 },
+  { offset = 494, type = "REL32", symbol = "?CreateSecondarySession@@YGPAUSecondaryDialogueSessionView@@H@Z", target = 0x00422700, addend = 0 },
+  { offset = 504, type = "REL32", symbol = "?ReleaseSecondarySession@@YAXXZ", target = 0x00422770, addend = 0 },
+  { offset = 525, type = "DIR32", symbol = "?g_NextStageVariant@@3IA", target = 0x004B0CB4, addend = 0 },
+  { offset = 530, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0, addend = 0 },
+  { offset = 538, type = "DIR32", symbol = "?g_SessionHostAssetTables@@3PAY0BA@PBDA", target = 0x004AEBF0, addend = 0 },
+  { offset = 544, type = "DIR32", symbol = "?g_SessionHostAssetTable@@3PAPBDA", target = 0x004B452C, addend = 0 },
+  { offset = 549, type = "REL32", symbol = "?CreateSecondarySession@@YGPAUSecondaryDialogueSessionView@@H@Z", target = 0x00422700, addend = 0 },
+  { offset = 559, type = "REL32", symbol = "?ReleaseSecondarySession@@YAXXZ", target = 0x00422770, addend = 0 },
+  { offset = 582, type = "REL32", symbol = "?CreateSecondarySession@@YGPAUSecondaryDialogueSessionView@@H@Z", target = 0x00422700, addend = 0 },
+  { offset = 601, type = "REL32", symbol = "?ReleaseSecondarySession@@YAXXZ", target = 0x00422770, addend = 0 },
+  { offset = 606, type = "REL32", symbol = "?CreateEndingScene@@YAPAUEndingSceneView@@XZ", target = 0x00411060, addend = 0 },
+  { offset = 616, type = "REL32", symbol = "?ReleaseRuntimeSceneOwners@@YAXXZ", target = 0x0042F830, addend = 0 },
+  { offset = 626, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x00431800, addend = 0 },
+  { offset = 636, type = "DIR32", local = true, target = 0x00431258 },
+  { offset = 640, type = "DIR32", local = true, target = 0x004312B1 },
+  { offset = 644, type = "DIR32", local = true, target = 0x004312B1 },
+  { offset = 648, type = "DIR32", local = true, target = 0x00431277 },
+  { offset = 652, type = "DIR32", local = true, target = 0x0043128D },
+  { offset = 656, type = "DIR32", local = true, target = 0x004312B1 },
+  { offset = 660, type = "DIR32", local = true, target = 0x004312B1 },
+  { offset = 664, type = "DIR32", local = true, target = 0x00431320 },
+  { offset = 668, type = "DIR32", local = true, target = 0x004312B1 },
+  { offset = 672, type = "DIR32", local = true, target = 0x004312B1 },
+  { offset = 676, type = "DIR32", local = true, target = 0x0043139F },
+  { offset = 680, type = "DIR32", local = true, target = 0x004313D7 },
+  { offset = 684, type = "DIR32", local = true, target = 0x00431369 },
+  { offset = 688, type = "DIR32", local = true, target = 0x00431340 },
+  { offset = 692, type = "DIR32", local = true, target = 0x0043140E },
+  { offset = 696, type = "DIR32", local = true, target = 0x0043142F },
+  { offset = 700, type = "DIR32", local = true, target = 0x004312E9 },
+  { offset = 704, type = "DIR32", local = true, target = 0x00431447 },
+  { offset = 708, type = "DIR32", local = true, target = 0x004312AC },
+  { offset = 712, type = "DIR32", local = true, target = 0x004312A7 },
+  { offset = 716, type = "DIR32", local = true, target = 0x004312E2 },
+  { offset = 720, type = "DIR32", local = true, target = 0x004312B1 },
+]
+normal_support_sources = ["src/DebugTraces.cpp"]
