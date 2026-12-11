@@ -220,3 +220,17 @@ The replay-menu dependency fixture now also executes the new title-slot
 lookup with the actual script lookup and renderer-list provider. Signed
 script selection, root-inclusive wildcard, a missing script result, and
 unchanged neighboring ID slots pass with the pinned real CRT.
+
+## December 11: title animation slot creation (0043EFA0)
+
+The complete native wrapper loads the title menu file at +14h and uses
+the slot index as the script, layer23, null position and flags zero. The
+returned animation ID is published into the same indexed bank at +2C8h.
+Repeated title-menu calls include 004493F3. The natural source calls the
+maintained CreateSceneAnimationVmId implementation and retains an independent
+dynamic creation call in its bounded link. The selected owner is35/native37
+bytes, with its single creator link bound diagnostically. The scene/slot
+inputs EDI/ESI and final store agree; the factory private layer/position
+registers and hidden-result stack order differ. Reordered dynamic probe
+inputs do not improve the result. Strict extent rejects, so this is a
+source frontier, not exact codegen or native runtime proof.

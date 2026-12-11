@@ -10,6 +10,10 @@ before the final slot read, matching the native arithmetic order.
 Interval84/native84; outgoing argument setup still differs. Selected
 owner17,588/native17,740, all143 classes. No exactness.
 
+December 11 title slot creation: 0043EFA0/37 newly sourced at35 bytes,
+using actual file/slot/layer23/null-position/zero-flags inputs and the
+maintained animation factory. Factory aggregate ABI remains open; no exact.
+
 December 11 dispatcher427: integral counter divisor and direct host-call
 argument evaluation restore native fidiv, float rounding and outgoing
 stack store before the final argument read. Interval84/native84; complete

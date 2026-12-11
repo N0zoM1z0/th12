@@ -951,3 +951,4 @@ RetireTitleAnimationSlot,0x0043EFD0,function
 ExecuteTitleAnimationSlotEvent3,0x0043F010,function
 ScanTitleReplaySlots,0x00446560,function
 FindTitleAnimationSlotScript,0x0043F0F0,function
+CreateTitleAnimationSlot,0x0043EFA0,function

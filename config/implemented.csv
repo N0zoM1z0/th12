@@ -950,3 +950,4 @@ RetireTitleAnimationSlot
 ExecuteTitleAnimationSlotEvent3
 ScanTitleReplaySlots
 FindTitleAnimationSlotScript
+CreateTitleAnimationSlot
