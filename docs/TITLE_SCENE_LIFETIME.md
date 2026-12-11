@@ -1250,3 +1250,26 @@ the combined trial was interrupted during linking. None was retained.
 The reduced score-drawing trials restore a public stack receiver but
 produce 674/696/696 bytes vs native673 with a different frame layout.
 The original drawing bodies remain unchanged. No new exact credit.
+
+## Main-menu actual creation graph and field access
+
+The selected main-menu producer now retains the real LTCG interpreter
+and actual related/inherited creation, reset, pool, publication and
+binding owners, instead of the previous normal-COFF interpreter
+and declaration-only factory dependencies. With the existing source
+this changes 5328 to 5324 bytes. SignalAndExecuteAnimationEvent
+retains the recovered 129-byte shape in this graph.
+
+Direct access to the title object's selection member instead of
+keeping a second reference alias, together with capture of the
+difficulty before its normal-game clamp, reduces the complete main
+page candidate to 5192/native5092. A registry-first lookup variant
+alone yielded 5296; combined with direct selection it regressed to
+5212. A first-row do/while trial yielded 5332 with two extra Notify
+calls. Those alternatives were not retained. Fresh primary
+compilation and selected incremental link using compatible real
+support objects confirm all 130 external candidate occurrences
+mapped versus 132 native, no extra external roles, and 24 local
+fields. Two occurrence gaps remain: repeat input and difficulty
+write/reload. The real-CRT main page examples pass. No cold receipt
+or exact credit for this large owner.

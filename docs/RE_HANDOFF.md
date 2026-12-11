@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 main menu43FDE0 actual interpreter/creation graph and
+direct selection member access/captured difficulty:5328 ->5192/native5092,
+all130 candidate external vs132 native,24 local,no extra roles.
+Selected incremental link and real-CRT fixture pass; nonexact.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 inherited VM creation461840/216 now strict exact, all11
 fields. Actual factory/pool/bind/publish/interpreter context and natural
 layer-before-flag, ID-value construction. Related284/282/all14 and
