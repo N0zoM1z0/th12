@@ -26,3 +26,17 @@ in the shifted-field diagnostic; strict extent rejects. Remaining
 issues include delayed EDI save, early return ordering, creation
 private argument convention and floating target scheduling. No exact
 credit or full runtime claim.
+
+## Focused source execution
+
+`scripts/test-item-value-pickup-and-cross.py` executes the new pickup
+with the maintained queue Push, RotateSessionValueAnimations, value
+animation refresh, VM lookup and position tween providers, using the
+pinned real CRT. The full-queue examples check the ordinary addition,
+upper cap, unchanged queue and flags, and exact popup arguments. The
+first-value and phase4 rotation examples verify slot adjustment,
+initial/target/control vectors, duration/mode and the complete sequence
+of regular, highlight and effect events. Factory, interpreter and
+popup are explicitly test-only observation boundaries; the comparison
+recipe retains the actual maintained sources for creation and popup.
+The examples pass, but do not establish original-game runtime parity.

@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 value pickup/cross fixture passes full-queue/cap, first
+value, phase4 rotation, real queue/refresh/lookup/tween and output aliases.
+Factory/interpreter/popup are test-only observations. Existing actor
+pair-tween fixture passes; full dispatcher execution remains unproved.
+
 December 11 vector cross product: separate 00431780/75 newly sourced
 and exact, native output/left/right private ABI and alias-safe local
 result. Existing inline camera expression unchanged; original caller

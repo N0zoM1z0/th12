@@ -6995,3 +6995,7 @@ aliasing, unlike three direct independent output assignments. Fresh
 selected cold PE/MAP/PDB comparison reproduces all75 bytes with no
 linked fields. No original incoming reference or nominal declaration
 is asserted, and the existing inline camera path is unchanged.
+
+The same focused item-value/cross real-CRT fixture verifies the physical
+cross-product owner with separate output, output aliasing either input,
+and all three arguments sharing the same vector. All examples pass.
