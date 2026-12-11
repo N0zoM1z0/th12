@@ -113,3 +113,8 @@ All eight previously accepted chunk, sprite and texture owners passed explicit
 cold replay after the shared layout correction and producer-source migration.
 The replay checks their complete canonical extents, not only the new lifecycle
 functions. No Oracle implementation changed. Lightweight CI and diff checks pass.
+
+The 36-byte ID-based sprite-binding owner at 461EA0 now matches strictly
+in its existing fresh selected linked context: three linked fields, zero
+differences. Accessing the ID cell as its AnimationVmId value retains the
+native ECX temporary and actual file-owned sprite binding.

@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 sprite-by-ID461EA0/36 strict exact, three fields:
+AnimationVmId value view, unchanged real sprite provider context.
+See ANIMATION_LIFECYCLE.md.
+
 December 11 shot page445A40/1396 now sourced: Extra shot exclusions,
 animation banks/clear indicators, practice frame10, normal/Extra start
 frame40 and cancel. Incremental linked1272/1396,79/79 candidate external

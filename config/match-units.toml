@@ -26961,7 +26961,7 @@ functions = ["BindAnimationVmSpriteFromId"]
 symbol = "?BindAnimationVmSpriteFromId@@YGXPBIH@Z"
 target_address = 0x00461EA0
 size = 36
-frontier = true
+frontier = false
 linkages = [
   { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
   { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },

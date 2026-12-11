@@ -3,7 +3,7 @@
 
 void __stdcall BindAnimationVmSpriteFromId(const unsigned int *id, int sprite)
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(*id));
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, *reinterpret_cast<const AnimationVmId *>(id));
     if (vm)
     {
         AnimationSpriteBindingVmView *binding = reinterpret_cast<AnimationSpriteBindingVmView *>(vm);
