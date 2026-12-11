@@ -107,3 +107,20 @@ recorded rather than claiming uniform improvement. Current refined
 comparison is incremental, reusing the prior support objects across
 layout-compatible header refinements; a fresh official cold receipt
 is not yet present. No exact credit or original runtime claim.
+
+## Ending frame graph now retains the actual script interpreter
+
+UpdateEndingScript411420 is no longer an unresolved direct owner in the
+selected frame/callback graph. An independent actual script-owner input
+retains the genuine caller; the initial LTCG support context gave113
+bytes and changed the native stack script input to ESI. Compiling the
+actual script implementation as ordinary COFF in this caller context
+restores the observed push/RET4 contract. Fresh selected cold frame
+114/native116, all5 fields role-bind,48 shifted diagnostic differences.
+Both previously exact registered callbacks (10 and6 bytes) pass the same
+fresh selected cold graph. The independent large script recipe still
+uses its actual LTCG primary; no source changes or exact credit for it
+from this caller context. Deeper unresolved diagnostic anchors remain,
+so this is direct owner closure only, not game runtime closure. The
+explicit ternary result trial produced117 bytes and a different branchless
+return calculation and was reverted.
