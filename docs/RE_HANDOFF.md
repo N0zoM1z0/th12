@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 replay destructor43B450/429 strict exact, all38 fields
+including EH handler: natural captured payload and buffer locals fix
+four old register operands. Reduced actual title replay-save, input
+lifetime and chain-remove context, fresh selected cold. See
+REPLAY_SESSION_LIFETIME.md.
+
 December 11 title dispatcher focused real-CRT fixture passes all
 entry choices, actual demo factory/destructor and rotation, delayed
 music, twelve page routing boundaries, time advance and real state

@@ -26,11 +26,13 @@ ReplaySessionView::~ReplaySessionView()
 {
     operator delete(metadata);
     for (int i = 0; i < 8; ++i) ClearInputChannel(i);
-    operator delete(payload);
+    void *released = payload;
+    operator delete(released);
     payload = 0;
     for (int i = 0; i < 8; ++i)
     {
-        operator delete(channelBuffers[i]);
+        void *buffer = channelBuffers[i];
+        operator delete(buffer);
         channelBuffers[i] = 0;
     }
     ChainElement *element = updateChain;

@@ -8,12 +8,12 @@ partition and the complete recording/playback implementation remain unknown.
 
 The complete input-channel helper (93 bytes), cursor constructor (51) and
 cursor destructor (37) now match cold with current primary PE/MAP/PDB ownership
-and exhaustive zero-difference linked-field replay. Session destruction is
-complete source but remains a nonexact frontier; it receives no exact credit.
+and exhaustive zero-difference linked-field replay. Session destruction now also matches strictly in the selected title
+replay-save context documented below.
 
 | Complete native owner | Bytes | Linked fields | Current result |
 | --- | ---: | ---: | --- |
-| Session destructor `0043B450` | 429 | 38 | Four byte differences |
+| Session destructor `0043B450` | 429 | 38 | Exact |
 | Channel cleanup `0043CCD0` | 93 | 1 | Exact |
 | Cursor constructor `0043CD40` | 51 | 0 | Exact |
 | Cursor destructor `0043CD80` | 37 | 0 | Exact |
@@ -140,3 +140,23 @@ not establish original/reconstructed game runtime equivalence. Full native
 product ownership, original build context and the remaining replay methods
 are open. Current recipes, cold complete comparison results and exact ledger
 entries govern codegen acceptance independently of these semantic findings.
+
+## December 11 selected destructor closure
+
+The longstanding complete 429-byte owner with four non-address
+operand differences now matches strictly. The smaller actual
+title replay-save caller graph uses the real input lifetime and
+chain-removal providers with the pinned /EHs profile. It first
+reproduced the four differences at offsets 80, 82, 103 and 104.
+Ordinary local capture of the payload and each channel buffer
+before scalar operator delete retains EAX for both loads/pushes.
+The ownership order, unconditional null deletion and subsequent
+member clearing remain unchanged. Shared release-cell and pointer
+traversal trials did not improve the four bytes.
+
+Fresh selected primary cold compilation and strict PE/MAP/PDB
+comparison pass the complete 429-byte owner, all 38 linked fields
+(including the source-owned EH handler) and zero differences.
+This adds canonical exact credit for the destructor, not for
+unresolved transitive game boundaries. No assembly or padding.
+The historical wider caller graphs are not all cold-replayed.

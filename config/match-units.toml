@@ -9424,16 +9424,15 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/ReplaySessionLifetime.cpp"
 inputs = ["src/ReplaySessionLifetime.hpp"]
-support_sources = ["src/StageSceneStorage.cpp", "src/AsciiSceneLifetime.cpp", "src/GameplaySceneLifetime.cpp", "src/SceneAnimationVm.cpp", "probes/gameplay-scene-lifetime-context.cpp", "src/ReplayInputLifetime.cpp", "src/ChainRemove.cpp", "probes/chain-remove-context.cpp", "probes/chain-dispatch-context.cpp", "src/RuntimeSceneOwners.cpp", "src/EndingSceneLifetime.cpp", "src/TitleSceneLifetime.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "probes/animation-document-destructor-context.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-events-context.cpp", "probes/replay-session-lifetime-context.cpp", "probes/title-scene-lifetime-context.cpp", "probes/ending-scene-lifetime-context.cpp"]
-output_dir = "build/match-linked/ReplaySessionLifetime"
+support_sources = ["src/ReplayInputLifetime.cpp", "src/ChainRemove.cpp", "src/TitleReplaySavePage.cpp", "src/ReplayMenuSlots.cpp", "probes/title-replay-save-leaf-context.cpp", "probes/replay-session-lifetime-context.cpp"]
+output_dir = "build/match-linked/ReplayDestructorTitleContext"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
-support_profiles = { "src/StageSceneStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AsciiSceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/GameplaySceneLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
-entry = "ReplaySessionLifetimeProbe@16"
+entry = "TitleReplaySaveLeafProbe@12"
 functions = ["DestroyReplaySession"]
 symbol = "??1ReplaySessionView@@QAE@XZ"
 target_address = 0x0043B450
 size = 429
-frontier = true
+frontier = false
 linkages = [
   { offset = 3, type = "DIR32", symbol = "__ehhandler$??1ReplaySessionView@@QAE@XZ", target = 0x00497078, addend = 0, eh_static = true },
   { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
