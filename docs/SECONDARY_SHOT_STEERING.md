@@ -50,5 +50,7 @@ separate; the probe does not claim original caller recovery. The first shared
 selector probe produced smaller unaligned frames (33/34/19 bytes), so the
 canonical recipes use independent dynamic indexed-input probes. The velocity
 length owner passes strict cold comparison at 48 bytes with its sole CRT
-__CIsqrt field and zero differences. The other two independent recipes are
-frontiers pending replay.
+__CIsqrt field and zero differences. The independent XY pair length and pair angle recipes also pass strict
+cold comparison at 47 and 31 bytes respectively, each with its sole CRT
+field and zero differences. All three physical entries are exact-ledger
+accepted; no original caller or authorship claim follows from this.

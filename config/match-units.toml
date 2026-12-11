@@ -26825,7 +26825,6 @@ functions = ["SecondaryShotPairLength"]
 symbol = "?SecondaryShotPairLength@@YGMPBUSecondaryMotionPair@@@Z"
 target_address = 0x0043AC30
 size = 47
-frontier = true
 linkages = [
   { offset = 31, type = "REL32", symbol = "__CIsqrt", target = 0x004937C0 },
 ]
@@ -26858,7 +26857,6 @@ functions = ["SecondaryShotPairAngle"]
 symbol = "?SecondaryShotPairAngle@@YGMPBUSecondaryMotionPair@@@Z"
 target_address = 0x0043AC90
 size = 31
-frontier = true
 linkages = [
   { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
 ]

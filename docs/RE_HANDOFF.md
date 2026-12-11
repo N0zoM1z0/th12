@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 new math leaves: 0043AC30/47, 0043AC60/48 and 0043AC90/31
+all pass strict selected cold comparison, each with its sole CRT linked
+field and zero differences. The shared-selector probe emitted shorter
+frames; independent typed indexed probes recover each complete owner.
+Original incoming reference and nominal types remain open.
+
 December 11 new complete source: `UpdateSecondarySteeringShot` 0043A480
 now has natural C++ and a cold selected recipe, 499/native500 bytes with
 all17 linked fields bound diagnostically. Strict extent rejects; the
