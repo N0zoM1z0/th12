@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title menu state data: eight shared integer cells and
+practice keyboard snapshot now actual definitions, all nine public
+symbols owned by TitleMenuState.cpp in selected full title graph.
+Resumed linked dispatcher1100/1184,79/79 candidate external,17 local.
+Three demo/entry variants no improvement; retained current source.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 integrated title dispatcher43F760/1184 now links all
 twelve actual page owners: incremental1100/1184,79/79 candidate
 external vs81 native,17 local; nonexact and no cold receipt.

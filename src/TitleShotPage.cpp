@@ -1,4 +1,5 @@
 #include "TitleShotPage.hpp"
+#include "TitleMenuState.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "TitleAnimationSlotCreation.hpp"
@@ -14,7 +15,7 @@
 #include "SceneTransitionCreation.hpp"
 #include "SoundEffectEnqueue.hpp"
 
-extern int g_SecondaryActorDifficulty, g_TitleSavedShotIndex;
+extern int g_SecondaryActorDifficulty;
 extern const char *g_SessionHostAssetTables[8][16];
 
 namespace

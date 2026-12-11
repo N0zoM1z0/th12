@@ -1,4 +1,5 @@
 #include "TitleStageSelection.hpp"
+#include "TitleMenuState.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "MenuKeyboardSnapshot.hpp"
@@ -11,8 +12,6 @@
 #include "SessionMusicFade.hpp"
 #include "SoundEffectEnqueue.hpp"
 
-extern int g_TitlePracticeStageIndex;
-extern unsigned char g_TitlePracticeKeyboardKeys[256];
 extern int g_SecondaryActorDifficulty;
 extern const char *g_SessionHostAssetTables[8][16];
 

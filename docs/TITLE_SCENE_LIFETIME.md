@@ -1084,3 +1084,17 @@ in a fresh primary graph with the actual replay-save caller and real
 destructor/input lifetime providers; both fields and all bytes match.
 This strengthens existing exact provenance without adding another
 exact function. The focused integrated page fixture passes.
+
+## Title menu state data ownership
+
+TitleMenuState.cpp now defines the eight shared menu/return/demo integer
+cells and the 256-byte practice keyboard snapshot, with initial zero
+values checked from the initialized PE data or zero-filled virtual data.
+The selected integrated dispatcher graph uses the real definitions for
+all nine symbols rather than diagnostic address anchors. The same header
+is used by the runtime return-to-title transition and six title pages.
+The resumed selected link retains the 1100/1184-byte primary candidate,
+79/79 external candidate roles and 17 local fields. No cold receipt.
+Three alternative ordinary demo/entry control-flow forms produced
+1100, 1100 and 1072 bytes, without improving the two merged native
+call occurrences; those trials were not retained.

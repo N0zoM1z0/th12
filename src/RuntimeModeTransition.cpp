@@ -1,4 +1,5 @@
 #include "RuntimeModeTransition.hpp"
+#include "TitleMenuState.hpp"
 #include "RuntimeSceneOwners.hpp"
 #include "RuntimeSessionLifetime.hpp"
 #include "RuntimeSessionRelease.hpp"
@@ -11,7 +12,6 @@ extern void __cdecl ReleaseEndingScene();
 extern void __cdecl TraceRuntimeScene(const char *, ...);
 extern const char *g_SessionHostAssetTables[8][16];
 // The native mode-16 arm writes this independent global word at 4CE8B0.
-extern int g_RuntimeTitleEntrySelection;
 
 namespace
 {

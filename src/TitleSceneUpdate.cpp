@@ -1,4 +1,5 @@
 #include "TitleSceneLifetime.hpp"
+#include "TitleMenuState.hpp"
 #include "MenuJoystick.hpp"
 #include "TitleReplayPage.hpp"
 #include "TitleStageSelection.hpp"
@@ -19,9 +20,7 @@
 #include "SoundQueue.hpp"
 #include <string.h>
 
-extern int g_RuntimeTitleEntrySelection;
 extern int g_SecondaryActorDifficulty;
-extern int g_TitleIdleFrames, g_TitleDemoIndex, g_TitleSavedDifficulty;
 extern const char *g_SessionHostAssetTables[8][16];
 const char *g_TitleDemoReplayFiles[3] = {"demo/demo2.rpy", "demo/demo1.rpy", "demo/demo0.rpy"};
 extern const char g_TitleMusicWaveFilename[] = "bgm/th12_01.wav";

@@ -1,4 +1,5 @@
 #include "TitleReplayPage.hpp"
+#include "TitleMenuState.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "TitleReplaySlotScan.hpp"
 #include "TitleAnimationSlotCreation.hpp"
@@ -16,8 +17,6 @@
 #include "SessionMusicFade.hpp"
 #include "SoundEffectEnqueue.hpp"
 
-extern int g_TitleSavedReplaySlot;
-extern int g_RuntimeTitleEntrySelection;
 extern int g_SecondaryActorDifficulty;
 extern const char *g_SessionHostAssetTables[8][16];
 

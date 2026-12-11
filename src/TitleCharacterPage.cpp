@@ -1,4 +1,5 @@
 #include "TitleCharacterPage.hpp"
+#include "TitleMenuState.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "TitleAnimationSlotControl.hpp"
@@ -10,7 +11,6 @@
 #include "SoundEffectEnqueue.hpp"
 
 extern int g_SecondaryActorDifficulty;
-extern int g_TitleSavedCharacterIndex, g_TitleSavedShotIndex;
 
 namespace
 {
