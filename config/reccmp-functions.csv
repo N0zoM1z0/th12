@@ -1077,3 +1077,5 @@ TitleReplayScanWorker,0x00446690,function
 UpdateTitleState8,0x00445FC0,function
 UpdateTitleState1,0x0043FDE0,function
 UpdateTitleState3,0x004411D0,function
+HighlightTitleOptions,0x00441530,function
+ApplyTitleOptions,0x004426B0,function

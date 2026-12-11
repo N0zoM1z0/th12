@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete options display owners441530/4476 and4426B0/3836
+sourced: row/volume VM events, digit sprites/visibility, actual audio
+publication and attenuation. Selected cold4883/4476 (61/61 fields),
+4169/3836 (115/115 candidate vs110 native), nonexact. Actual bodies
+attached to title/options page recipes; primary rechecks pending.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 options page4411D0/860 now sourced across five states,
 volume/defaults/sound preview and submenu routing. Selected cold
 824/860,54/54 candidate external fields vs54 native,6 local; nonexact.

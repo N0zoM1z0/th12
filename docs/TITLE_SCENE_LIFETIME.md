@@ -714,3 +714,38 @@ external fields role-bound against 54 native, six local fields.
 Two consolidated pressed-input loads and a duplicated selection-event/
 highlight path account for the field multiplicity differences.
 Strict complete-size guard rejects the candidate; no exact credit.
+
+
+## Complete options display owners (441530 and 4426B0)
+
+TitleOptionsDisplay.cpp supplies both actual page dependencies. The
+4476-byte highlight owner walks the root VM registry and related
+draw chain for the five menu rows, notifying and executing paired
+scripts below/above the cursor. The first volume's eight related
+scripts receive event 30 when the selection is below that row; the
+second volume receives event 30 or 31 when the selection is below or
+above it. The selected row is not re-notified. Registry and root IDs
+are reloaded at the native callback boundaries. The last five scripts
+in the above-second-row branch use the actual lookup service, matching
+the original distinction between inline and out-of-line root lookup.
+
+The 3836-byte volume application owner publishes the signed music byte,
+enqueues opcode 8 with the actual SetVol text, publishes the effect
+volume byte and writes attenuation. The native nonzero-effect branch
+uses the published music volume in the fourth-power gain formula;
+zero effect volume yields -10000. The two volume displays bind twelve
+digit sprites through the existing animation file/VM owner, with the
+two sprite bases 2Ch/37h, and independently control both copies of
+the hundreds/tens visibility bit at thresholds 10 and 100. Related
+script IDs are resolved again using the captured renderer, preserving
+the original unchecked mandatory-VM accesses.
+
+Fresh selected VC9 cold primary linked context with real animation
+lookup, sprite binding, VM execution (normal COFF), sound queue and
+the actual options page/independent caller yielded:
+highlight 4883/native4476 bytes with exactly 61/61 external fields
+role-bound; apply 4169/native3836, 115/115 candidate fields vs110 native
+(five additional lookup calls). Both strict size guards reject; no
+exact credit. The main frame and options page recipes now include the
+real display bodies; their revised primary comparisons are pending.
+No original game runtime claim.
