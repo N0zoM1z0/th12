@@ -5,6 +5,14 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 distortion frame/timing source fixture passes actual timer,
+notify/lookup, ASCII queue, recording/playback memory sequences and
+code leaves, with deterministic test-only clock and unreachable
+interpreter boundary. No original replay files used. Host stack-service
+ABI trial and dispatcher isolated polar scratch trial were reverted;
+dispatcher interval sum451->472 in trial, maintained17668/17740 unchanged.
+See SESSION_DISTORTION_FRAME.md.
+
 December 11 distortion frame/draw owners40DB40/514 and40DEF0/320 now
 sourced, final cold537/514 (16/16 fields) and319/320 (20/20 fields),
 nonexact. Actual registered callbacks40E040/10 and40E050/10 newly

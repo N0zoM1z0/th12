@@ -54,3 +54,10 @@ PE/MAP/PDB contribution with all17 fields and zero differences. The
 actual frame clock and both timing-code owners participate; the validator
 itself remains a nonexact frontier. No full runtime equivalence or
 whole-product closure claim.
+
+The focused distortion frame/timing fixture now executes both actual timing
+code leaves and the complete update with a deterministic test-only clock.
+Checks cover capture-once, rounding, recording and separate playback stage
+sequence cells, invalid-code fallback, elapsed/flag reset and sequence index
+advance. See SESSION_DISTORTION_FRAME.md. Directly nested and reordered
+validator-expression trials remain98/native82 bytes and were reverted.

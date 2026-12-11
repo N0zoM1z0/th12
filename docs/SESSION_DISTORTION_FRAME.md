@@ -36,3 +36,22 @@ restores field bindings and removes four bytes). Both reject strict extent.
 The registered callbacks match ten bytes each, one actual call field each,
 and zero differences on the final cold graph. No claim of full original
 runtime parity; no source padding or assembly.
+
+
+## Focused frame, drawing and timing source execution
+
+`scripts/test-session-distortion-frame.py` builds the maintained frame,
+draw, timing-update and timing-code owners, actual StageTween/Easing,
+VM construction, notify/lookup and ASCII queue against the pinned VC9
+i386 CRT. The clock is a deterministic test-only boundary; the unrelated
+execute-event interpreter path shares a translation unit and asserts if
+entered. The production match recipe retains the actual frame clock.
+The fixture uses only synthetic memory projections, no original replay
+files or diagnostic address anchors. Passing checks cover idle and active
+clock capture, elapsed rounding, the recording stage sequence, valid and
+invalid playback sequence handling, index advance and reset, active-frame
+state/timer, score decay and freeze flag, y hysteresis with all six
+actual event callbacks, smoothed origin and translated VM position,
+selection flag clear, ASCII score/dollar and clear/attempt strings,
+alpha and option restoration, and missing-VM clearing. Source execution
+passes, not a claim of original executable runtime parity.
