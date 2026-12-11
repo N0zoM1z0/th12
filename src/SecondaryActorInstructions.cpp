@@ -942,11 +942,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             tween = &pairTweens[1];
         float angle;
         double half = boundWidth * 0.25;
-        if (boundX - half > world.position.x)
+        if (world.position.x < boundX - half)
             angle = static_cast<float>(ActorInstructionRandomAngle() / 3.0);
-        else if (boundX + half < world.position.x)
+        else if (world.position.x > boundX + half)
             angle = NormalizeAngle(static_cast<float>(ActorInstructionRandomAngle() / 3.0 + 3.1415927410125732));
-        else if (At<float>(g_SecondaryActorReferences, 0x97c) > world.position.x)
+        else if (world.position.x < At<float>(g_SecondaryActorReferences, 0x97c))
         {
             angle = static_cast<float>(ActorInstructionRandomAngle() * 0.25);
             if (RandomNext16(&g_TextRandomState) % 3 == 0)
@@ -959,12 +959,22 @@ int SecondaryActorConstructionState::ExecuteInstruction()
                 angle = static_cast<float>(angle + 3.1415927410125732);
         }
         half = boundHeight * 0.25;
-        if (boundY - half > world.position.y) angle = static_cast<float>(fabs(angle));
-        else if (boundY + half < world.position.y) angle = -static_cast<float>(fabs(angle));
+        if (world.position.y < boundY - half) angle = static_cast<float>(fabs(angle));
+        else if (world.position.y > boundY + half) angle = -static_cast<float>(fabs(angle));
         if (fabs(static_cast<float>(angle + 1.5707963705062866)) < 0.05000000074505806)
-            angle = angle >= -1.5707963705062866 ? -1.5207964181900024f : -1.6207963228225708f;
+            {
+            if (angle < -1.5707963705062866)
+                angle = -1.6207963228225708f;
+            else
+                angle = -1.5207964181900024f;
+        }
         else if (fabs(static_cast<float>(angle - 1.5707963705062866)) < 0.05)
-            angle = angle >= 1.5707963705062866 ? 1.6207963228225708f : 1.5207964181900024f;
+            {
+            if (angle < 1.5707963705062866)
+                angle = 1.5207964181900024f;
+            else
+                angle = 1.6207963228225708f;
+        }
         tween->mode = ReadIntArgument(1);
         SecondaryMotionPair target = {angle, 0.0f};
         SecondaryMotionPair initial;

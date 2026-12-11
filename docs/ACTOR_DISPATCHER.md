@@ -1527,3 +1527,19 @@ homes and the last VM receiver register in521. Selected complete owner
 17,540/native17,740, frame0x2d8, all143 ordered classes, member reads117/42
 and five BindScript calls retained. These are structural improvements, not
 exact interval or complete-owner claims.
+
+
+## December 11: restore the boundary comparison evaluation order in 312/313
+
+Express the coordinate as the left operand of the lower/upper boundary
+comparisons and reference-position comparison. VC9 now loads world X/Y
+before the bound center and uses the native x87 subtract/add and ordered
+comparison sequence in both dimensions. Explicit inner less-than branches
+for the finite near-vertical angle cases also reproduce the native status
+word tests. The outer absolute-difference tests already exclude unordered
+angles. The selected 312/313 interval is624/native653 (was620); the complete
+selected owner17,544/native17,740, frame0x2d8, 143 ordered opcode classes,
+117/42 member reads and five BindScript calls remain. Stack homes, private
+register inputs and pair-copy scheduling are still open. The selected
+primary-TU relink reuses the existing support context; not exactness or
+complete runtime parity.

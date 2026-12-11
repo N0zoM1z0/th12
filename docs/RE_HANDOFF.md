@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher 312/313: coordinate-first boundary comparisons
+recover the native x87 operand order and status tests; explicit near-angle
+branches restore the native ordered tests. Selected interval624/native653,
+owner17,544/native17,740, frame0x2d8, all143 classes and117/42 reads.
+
 December 11 additional position-angle copy: 0046A4E0/52 newly sourced
 and exact, one CRT field replayed, zero differing bytes. Independent
 indexed-vector probe; original incoming reference and nominal type open.
