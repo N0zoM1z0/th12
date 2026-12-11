@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 random four-step leaf: 00464580/45 newly sourced and exact,
+four real RandomNext16 links replayed. Four-word union preserves actual
+state advancement and native temporary/receiver; returns first two
+resulting seeds. Original incoming reference remains open.
+
 December 11 fixed event leaves: 0040D5D0/45 and 004219E0/45 newly
 sourced and exact. Native callback-before-event write, two returns;
 actual 00425C20 callers reviewed. See ANIMATION_EVENTS.md.

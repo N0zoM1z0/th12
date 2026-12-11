@@ -27256,3 +27256,22 @@ symbol = "?NotifyAnimationVmEvent3@@YGXPAUAnimationEventVmView@@@Z"
 target_address = 0x004219E0
 size = 45
 linkages = []
+
+[units.random-four-steps]
+artifact_kind = "linked-pe"
+source = "src/RandomFourSteps.cpp"
+inputs = ["src/RandomFourSteps.hpp", "src/Random.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/Random.cpp", "probes/random-four-steps-context.cpp"]
+output_dir = "build/match-linked/RandomFourSteps"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RandomFourStepsProbe@12"
+functions = ["RandomFourSteps"]
+symbol = "?RandomFourSteps@@YGIPAURandomStateView@@@Z"
+target_address = 0x00464580
+size = 45
+linkages = [
+  { offset = 7, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x004643D0 },
+  { offset = 17, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x004643D0 },
+  { offset = 27, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x004643D0 },
+  { offset = 32, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x004643D0 },
+]

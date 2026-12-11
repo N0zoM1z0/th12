@@ -117,3 +117,19 @@ The source graph and target layout were reviewed historically in the now-pruned
 checked against their C++ spelling along with the runtime aliases and IAT rows.
 The canonical comparison retains every declared resolved field and all owned
 bytes, including error cleanup and return paths.
+
+
+## December 11: four-step random owner (00464580)
+
+The separate 45-byte entry calls the real RandomNext16 four times on
+the same state, returning the first two resulting seeds as the low and
+high halfwords of one 32-bit value. The third and fourth calls still
+advance the seed and call count. This differs from RandomNext32, which
+uses two updates within its own critical-section protocol. No original
+incoming reference or nominal owner is asserted. A two-word temporary
+with two discarded call results emitted a 41-byte body with EAX input.
+The natural four-word/two-dword union captures all four actual results
+and returns its low dword; VC9 elides the dead upper-word stores, but
+retains the native eight-byte local and ECX receiver. Both bounded
+contexts produce identical native code. Fresh selected cold comparison
+replays all45 bytes and four linked fields with zero differences.

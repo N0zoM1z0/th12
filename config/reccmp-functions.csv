@@ -956,3 +956,4 @@ ClearChainElementCallbacks,0x00462330,function
 DrawScriptTest,0x0043EC80,function
 NotifyAnimationVmEvent2,0x0040D5D0,function
 NotifyAnimationVmEvent3,0x004219E0,function
+RandomFourSteps,0x00464580,function
