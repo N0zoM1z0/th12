@@ -53,3 +53,7 @@ The independent scene-update graph now uses the actual mode and secondary
 session creation bodies. Mode's support contribution in that graph is743
 bytes; the primary selected cold mode contribution remains751/native739.
 No new exact credit. See RUNTIME_SCENE_STARTUP.md.
+
+The ending factory411060 and its initializer/animation/frame owners are now
+maintained, but the selected mode graph still predates those bodies. See
+ENDING_SCENE_CREATION.md; ending script interpreter411420 remains open.

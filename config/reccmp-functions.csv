@@ -1055,3 +1055,9 @@ DrawPauseRecordTiming,0x0041CC80,function
 PauseRecordTimingDrawCallback,0x0041CD60,function
 CreateSecondarySession,0x00422700,function
 AdvanceRuntimeMode,0x004311E0,function
+CreateEndingScene,0x00411060,function
+InitializeEndingScene,0x00410C60,function
+ConstructEndingSceneAnimations,0x004111B0,function
+UpdateEndingScene,0x00411100,function
+EndingSceneUpdateCallback,0x00411190,function
+EndingSceneDrawCallback,0x004111A0,function

@@ -1,0 +1,57 @@
+# Ending scene creation and frame ownership
+
+Six complete reviewed owners now have natural C++ bodies. The existing
+ending scene allocation28h and animation allocationF0h retain their
+physical extents and destructor contracts. Three timer members and the
+script/flag/text cells are interpreted from actual constructor accesses;
+nominal original declarations and authorship remain unknown.
+
+The factory411060/96 clears the complete scene, sets flag2, publishes
+the singleton, calls initialization, and on failure calls the actual
+destructor then operator delete. Initial out-of-line constructor gave62
+bytes; inline per-field initialization gave100. Whole-object memset
+followed by flag2 and publication gives96/96 and all5 fields with zero
+normalized positional differences. The final selected cold graph was
+interrupted before receipt; no exact credit until official acceptance.
+
+InitializeEndingScene410C60/568 creates actual update/draw chain elements
+with flags3, priorities29/54 and registered callbacks. It creates the
+ASCII transition VM at(480,392,0), script23/layer18 only when absent.
+Select ending index secondary+2*primary, add6 when continue count is zero.
+The recording workspace flags at1E9CAh and1E9D6h determine first-view
+flags1/2; mark current ending seen, set bit10h for difficulty>=1, and
+set alternate seen when index>=6. Copy the selected actual ending
+filename via the native clear and strcat sequence, load through the
+real archive provider, log the original error and return-1 on failure.
+Otherwise construct F0h animation owner from the message file's offset
+word+4, store the pointer, return0 (including allocation failure).
+Initial selected cold558/native568; final graph interrupted before
+receipt.
+
+The animation constructor4111B0/591 initializes the three native timer
+flag members and worker, then clears allF0h, including the just-created
+worker vptr as in native. Create five runtime-animation scripts44h..48h
+at layer23, save IDs, capture the renderer and separately look up each
+ID three times, setting font bytes49Ch/49Dh to16 and flags2 bit8. Missing
+VM clears the ID before the native unchecked dereference. Save script
+cursor54h, initialize three timers at4h/18h/2Ch with native scale,
+previous-1 and current/fraction0, set state bit1 and text colorFFFFFFh.
+Initial selected cold572/native591, extent rejects. Do not infer that
+the entire original worker or script runtime is executable from this.
+
+The frame owner411100/116 calls the actual still-open ending interpreter
+boundary411420. On success advance the real first timer, increment the
+scene frame, and when script flag4 clear, scene ending flag2 clear,
+script flag2 set and input bit200h held, return6 on nonzero frame%12,
+otherwise1. On script completion request runtime mode2 if flag2000h,
+else16. Cold114/native116. Actual registered callbacks411190/10 and
+4111A0/6 are newly bounded; adjacent INT3, entry pointers in410C60,
+and exterior interior scans were reviewed. Both strict cold exact
+(one/zero fields), including the update call to the actual frame owner.
+The independent graph retains the actual timer and unresolved interpreter
+declaration, not an implementation of the interpreter.
+
+The existing destructor bodies remain unchanged; their historical
+receipts have not been refreshed after the layout-compatible header
+refinement. No original runtime or full-product closure claim, and
+no assembly or artificial padding.

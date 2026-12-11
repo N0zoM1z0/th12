@@ -1054,3 +1054,9 @@ DrawPauseRecordTiming
 PauseRecordTimingDrawCallback
 CreateSecondarySession
 AdvanceRuntimeMode
+CreateEndingScene
+InitializeEndingScene
+ConstructEndingSceneAnimations
+UpdateEndingScene
+EndingSceneUpdateCallback
+EndingSceneDrawCallback

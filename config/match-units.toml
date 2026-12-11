@@ -30685,3 +30685,144 @@ linkages = [
   { offset = 720, type = "DIR32", local = true, target = 0x004312B1 },
 ]
 normal_support_sources = ["src/DebugTraces.cpp"]
+
+[units.create-ending-scene]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EndingSceneCreation.cpp"
+inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
+support_sources = ["src/EndingSceneLifetime.cpp", "src/EndingSceneAnimations.cpp", "src/EndingSceneUpdate.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ResourceFile.cpp", "src/LogBuffer.cpp", "src/SceneAnimationFactory.cpp", "probes/ending-scene-creation-context.cpp"]
+output_dir = "build/match-linked/EndingSceneCreation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "EndingSceneCreationProbe@36"
+functions = ["CreateEndingScene"]
+symbol = "?CreateEndingScene@@YAPAUEndingSceneView@@XZ"
+target_address = 0x00411060
+size = 96
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 50, type = "DIR32", symbol = "?g_EndingScene@@3PAUEndingSceneView@@A", target = 0x004B43D8, addend = 0 },
+  { offset = 62, type = "REL32", symbol = "?InitializeEndingScene@@YGHPAUEndingSceneView@@@Z", target = 0x00410C60, addend = 0 },
+  { offset = 75, type = "REL32", symbol = "??1EndingSceneView@@QAE@XZ", target = 0x00410EA0, addend = 0 },
+  { offset = 81, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.initialize-ending-scene]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EndingSceneCreation.cpp"
+inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
+support_sources = ["src/EndingSceneLifetime.cpp", "src/EndingSceneAnimations.cpp", "src/EndingSceneUpdate.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ResourceFile.cpp", "src/LogBuffer.cpp", "src/SceneAnimationFactory.cpp", "probes/ending-scene-creation-context.cpp"]
+output_dir = "build/match-linked/EndingSceneCreation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "EndingSceneCreationProbe@36"
+functions = ["InitializeEndingScene"]
+symbol = "?InitializeEndingScene@@YGHPAUEndingSceneView@@@Z"
+target_address = 0x00410C60
+size = 568
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?InitializeEndingScene@@YGHPAUEndingSceneView@@@Z", target = 0x004975AB, addend = 0, eh_static = true },
+  { offset = 22, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 46, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 103, type = "DIR32", symbol = "?EndingSceneUpdateCallback@@YIHPAX@Z", target = 0x00411190, addend = 0 },
+  { offset = 117, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00462380, addend = 0 },
+  { offset = 127, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 181, type = "DIR32", symbol = "?EndingSceneDrawCallback@@YIHPAX@Z", target = 0x004111A0, addend = 0 },
+  { offset = 195, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
+  { offset = 201, type = "DIR32", symbol = "__real@43f00000", target = 0x004A3EC0, addend = 0 },
+  { offset = 206, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 216, type = "DIR32", symbol = "__real@43c40000", target = 0x004A4260, addend = 0 },
+  { offset = 268, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 279, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x004B0C94, addend = 0 },
+  { offset = 285, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90, addend = 0 },
+  { offset = 297, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 132 },
+  { offset = 313, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 355, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 404, type = "DIR32", symbol = "?g_EndingScriptNames@@3PAPBDA", target = 0x004AF128, addend = 0 },
+  { offset = 410, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38, addend = 0 },
+  { offset = 424, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38, addend = 0 },
+  { offset = 456, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004D4F38, addend = 0 },
+  { offset = 463, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00463C10, addend = 0 },
+  { offset = 475, type = "DIR32", symbol = "?g_SecondaryAnimationLoadError@@3QBDB", target = 0x0049F434, addend = 0 },
+  { offset = 480, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 485, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
+  { offset = 503, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 533, type = "REL32", symbol = "??0EndingSceneAnimationsView@@QAE@PAE@Z", target = 0x004111B0, addend = 0 },
+]
+
+[units.construct-ending-scene-animations]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EndingSceneAnimations.cpp"
+inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
+support_sources = ["src/EndingSceneLifetime.cpp", "src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/SceneAnimationFactory.cpp", "probes/ending-scene-animations-context.cpp"]
+output_dir = "build/match-linked/EndingSceneAnimations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "EndingSceneAnimationsProbe@32"
+functions = ["ConstructEndingSceneAnimations"]
+symbol = "??0EndingSceneAnimationsView@@QAE@PAE@Z"
+target_address = 0x004111B0
+size = 591
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??0EndingSceneAnimationsView@@QAE@PAE@Z", target = 0x004974DE, addend = 0, eh_static = true },
+  { offset = 22, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 65, type = "DIR32", symbol = "??_7RuntimeWorkerView@@6B@", target = 0x004A3738, addend = 0 },
+  { offset = 105, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 130, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
+  { offset = 153, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 167, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 450, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+]
+
+[units.update-ending-scene]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EndingSceneUpdate.cpp"
+inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
+support_sources = ["src/StageTween.cpp", "probes/ending-scene-update-context.cpp"]
+output_dir = "build/match-linked/EndingSceneUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "EndingSceneUpdateProbe@12"
+functions = ["UpdateEndingScene"]
+symbol = "?UpdateEndingScene@@YGHPAUEndingSceneView@@@Z"
+target_address = 0x00411100
+size = 116
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?UpdateEndingScript@@YGHPAUEndingSceneAnimationsView@@@Z", target = 0x00411420, addend = 0 },
+  { offset = 18, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80, addend = 0 },
+  { offset = 52, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 0 },
+  { offset = 85, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78, addend = 0 },
+  { offset = 105, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
+]
+
+[units.ending-scene-update-callback]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/EndingSceneUpdate.cpp"
+inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
+support_sources = ["src/StageTween.cpp", "probes/ending-scene-update-context.cpp"]
+output_dir = "build/match-linked/EndingSceneUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "EndingSceneUpdateProbe@12"
+functions = ["EndingSceneUpdateCallback"]
+symbol = "?EndingSceneUpdateCallback@@YIHPAX@Z"
+target_address = 0x00411190
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateEndingScene@@YGHPAUEndingSceneView@@@Z", target = 0x00411100, addend = 0 },
+]
+
+[units.ending-scene-draw-callback]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/EndingSceneUpdate.cpp"
+inputs = ["src/EndingSceneCreation.hpp", "src/EndingSceneLifetime.hpp"]
+support_sources = ["src/StageTween.cpp", "probes/ending-scene-update-context.cpp"]
+output_dir = "build/match-linked/EndingSceneUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "EndingSceneUpdateProbe@12"
+functions = ["EndingSceneDrawCallback"]
+symbol = "?EndingSceneDrawCallback@@YIHPAX@Z"
+target_address = 0x004111A0
+size = 6
+linkages = []

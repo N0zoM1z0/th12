@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 six ending creation/animation/frame owners now sourced.
+Registered callbacks411190/10 and4111A0/6 strict exact; two new boundaries.
+Factory411060/96 incremental96/96 zero differences, final cold interrupted
+before receipt. Init410C60/568 cold558, animation ctor4111B0/591 cold572,
+frame411100/116 cold114; interpreter411420 still open. See
+ENDING_SCENE_CREATION.md.
+
 December 11 independent scene-update context with actual mode/secondary
 factory: cold163/native169, mode support743/739. Callback-address
 probe restores ECX input, selected163/169 all11 fields,45 positional
