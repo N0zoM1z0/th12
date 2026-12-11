@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 main title page real-CRT source fixture passes all eight
+menu routes, locked/unlocked Extra, actual registry/related event
+dispatch, opening and exit delays, side VM retirement and difficulty
+handoff. Allocation/interpreter/audio are fixture observation boundaries.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 menu page setter43EEE0/91 strict exact: real main-page
 caller context restores native EAX owner/EDX page and timer store order.
 Selected cold, one field. Existing state-setter recipe unchanged.

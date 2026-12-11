@@ -678,3 +678,19 @@ and state-setting call site. The full size differs by 300 bytes; this
 is a nonexact diagnostic, not an official cold receipt. The title frame
 recipe includes the new main page, but has not yet been rebuilt in this
 context. No source ASM, padding or invented page behavior.
+
+
+### Main title page source fixture
+
+`scripts/repo-python scripts/test-title-main-page.py` compiles the
+maintained main page, selection stack/navigation, timer and page
+setters, slot creation, real VM registry/related-script lookups and
+event notification, with a real VC9 i386 CRT. The fixture passes
+locked/unlocked Extra, the 180-frame root creation and 191-frame opening
+transition, paired related-script events (including disabled Extra),
+movement across excluded choices, cancel-to-exit, all eight confirmation
+and delayed page routes, side-VM retirement, the double music-page
+sound, saved/practice/Extra difficulty paths, and return with existing
+background VMs. VM allocation, interpreter execution and sound are
+test-only observation boundaries, not original-game runtime validation.
+No diagnostic anchor executable is run.

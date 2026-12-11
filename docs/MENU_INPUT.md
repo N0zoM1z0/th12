@@ -11,7 +11,7 @@ remain indeterminate.
 
 | Native entry | Owner | Native bytes | Retained candidate |
 | --- | --- | ---: | --- |
-| 0043EEE0 | SetConfigurationMenuPage | 91 | 95-byte linked frontier |
+| 0043EEE0 | SetConfigurationMenuPage | 91 | Exact (one linked field) |
 | 0043EF40 | SetConfigurationMenuState | 82 | Exact linked PE |
 | 004435B0 | UpdateMenuJoystickPage | 872 | 824-byte linked frontier |
 | 004442B0 | AssignMenuJoystickButton | 199 | 197-byte linked frontier |
