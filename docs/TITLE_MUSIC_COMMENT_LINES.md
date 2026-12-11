@@ -24,3 +24,24 @@ bytes with zero linked fields. The copy owner is a complete natural C++
 frontier: initial candidate 84/native89 bytes, with the native byte-copy
 loop but different private register inputs and post-copy separator scan.
 The existing reviewed boundary and indeterminate origin are unchanged.
+
+## December 11: preserve the independent input and scan cursor
+
+The original input remains the source of the copy; a separate advancing
+local scans for the separator. Keeping the captured pre-copy byte count
+and the post-copy count in separate natural C++ locals recovers the
+private ECX source / EDI remaining / stack destination call convention,
+EAX cursor return, EBX pre-copy count and native byte-copy loop. The
+selected cold owner is now 90/native89 bytes with 37 differing/missing
+positions (previously84/89 with 46 differing/missing positions). The
+final separator-loop count and character registers remain exchanged,
+and the first loop schedules its stores differently. No exact credit.
+The local-count and repeated-row probe variants did not recover this
+register convention; their code was not retained. The unchanged 59-byte
+skip owner remains exact after rebuilding both affected units.
+
+The real-CRT source fixture `scripts/test-title-music-comment-lines.py`
+passes mixed CR/LF, consecutive separators, empty lines, unterminated
+lines, count exhaustion, preserved destination and input mutation tests.
+The tests use accessible trailing NUL storage and do not establish
+malformed-input safety or native game execution equivalence.

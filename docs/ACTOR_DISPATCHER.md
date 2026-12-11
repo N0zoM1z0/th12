@@ -1467,7 +1467,8 @@ The selected 273 interval changes from 584 to 503 bytes (native 515),
 and dispatcher member BindScript call sites return from seven to five
 (the native count). The compiler preserves the shared zero-offset path
 and emits one binding/publication tail for 273. The 263/272 intervals
-remain 475/299 bytes (native493/296). The selected complete candidate is
+remain 475/299 bytes (native493/296). Across 142 bounded opcode intervals, the sum of absolute length
+deviations decreases from749 to707. The selected complete candidate is
 17,588/native17,740 with frame0x2d8 and all143 ordered opcode classes.
 The post-publication angle write still shares a candidate tail, and
 register allocation and total comparison remain open. No exactness

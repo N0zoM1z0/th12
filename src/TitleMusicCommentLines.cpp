@@ -21,27 +21,28 @@ char *__stdcall SkipTitleMusicCommentLine(char *cursor, int *remaining)
     return cursor;
 }
 
-char *__stdcall ReadTitleMusicCommentLine(char *cursor, int *remaining, char *destination)
+char *__stdcall ReadTitleMusicCommentLine(char *start, int *remaining, char *destination)
 {
-    char *start = cursor;
+    char *cursor = start;
     while (*cursor != '\n' && *cursor != '\r')
     {
         if (!*remaining) return cursor;
         ++cursor;
         --*remaining;
     }
-    int left = *remaining;
-    if (left)
+    int length = *remaining;
+    if (length != 0)
     {
         *cursor = '\0';
         strcpy(destination, start);
         ++cursor;
-        --left;
+        int left = length - 1;
         for (;;)
         {
             char value = *cursor;
             *remaining = left;
-            if ((value != '\n' && value != '\r') || !left) break;
+            if (value != '\n' && value != '\r') break;
+            if (!left) break;
             ++cursor;
             --left;
         }

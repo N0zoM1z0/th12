@@ -12,7 +12,9 @@ the native five member BindScript calls across the dispatcher. Interval
 all143 ordered classes. This is structural progress, not exactness.
 
 December 11 title music-comment parser: 00449D80/59 is newly sourced
-and exact; 00449DC0/89 has a natural C++ source frontier at84 bytes.
+and exact; 00449DC0/89 has a natural C++ source frontier at90 bytes
+with native ECX/EDI/stack input convention and 37 differing/missing
+positions. Both were cold-rebuilt; the real-CRT line fixture passes.
 Both are dependencies of the unsourced 00449360/2588 music-comment menu.
 See [line helpers](TITLE_MUSIC_COMMENT_LINES.md).
 
