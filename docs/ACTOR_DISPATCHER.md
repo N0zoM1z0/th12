@@ -1753,3 +1753,28 @@ not a fresh cold receipt of the entire dispatcher graph. Adding a separate
 member integer-reader call did not change the bridge ABI, and scoped
 volatile radii in512/513/532/533 retained the previous shared tail; neither
 experiment is retained.
+
+
+## December 11: Cartesian and reflected polar tween endpoints
+
+301/303 retains independently selected Y and X endpoint values rather
+than rewriting captured arguments. The x87 compare, exchange and fallback
+sequence now follows the native pattern (347/native347, previously339).
+The nested ReflectAngle expression preserves the native normalization
+result in the evaluation type through the subtraction, eliminating the
+extra float scratch store and reload in304/306/328/330 (245/native245,
+previously253).
+
+305/307/329/331 independently chooses the motion and pair-tween storage,
+uses the normal mode before mode7, selects sentinel endpoints separately,
+and copies the two real pair snapshots and external controls. This
+recovers the two explicit opcode checks, native mode test direction,
+integer word copies and most of the floating selection structure. The
+interval is588/native595 (previously589; the isolated mirror/Cartesian
+trial had581). The selected complete owner remains17616/native17740,
+frame2D8h, all143 ordered classes,117/42 member reads and five BindScript
+calls. Across142 measurable intervals absolute extent deviations decrease
+565->549. Register/stack assignments and the private reader ABI still
+differ; no complete-owner exactness or runtime parity claim. Two contiguous
+312/313 endpoint trials preserved651 bytes but did not improve the
+owner; both were discarded. Selected primary/probe relink only.
