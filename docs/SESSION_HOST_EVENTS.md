@@ -153,3 +153,15 @@ with stack file input and RET4. A separate bounded cold old-interface VM replay
 produces exactly the same399-byte binding body; this is a pre-existing context
 frontier, not a new member-interface regression. See
 [full ownership, baseline and validation](SPRITE_BINDING_OWNER.md).
+
+## Exact VM flag-bit operations in title context
+
+The two64-byte owners461D40/461D80 formerly differed in the two operand
+bytes of the ID load/push. Viewing the existing ID cell as an
+AnimationVmId value rather than constructing a second wrapper from its
+scalar member preserves the native ECX temporary with the actual
+difficulty-page caller and independent renderer/ID inputs.
+The reduced fresh cold primary graph contains both flag owners and
+the actual lookup and difficulty page. Both full extents, each with
+two linked fields, strictly match with zero differences. Previous
+larger host/animation contexts were not cold replayed.

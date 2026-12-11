@@ -11277,41 +11277,37 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/AnimationVmFlagBit.cpp"
 inputs = []
-support_sources = ["probes/session-host-events-context.cpp", "src/SessionHostEvents.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
-output_dir = "build/match-linked/AnimationVmFlagBit"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
-entry = "SessionHostEventsProbe@24"
+support_sources = ["src/TitleDifficultyPage.cpp", "src/AnimationVmLookup.cpp", "probes/title-difficulty-page-context.cpp"]
+output_dir = "build/match-linked/AnimationVmFlagBitTitle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleDifficultyPageProbe@44"
 functions = ["SetSecondaryAnimationFlagBit1"]
 symbol = "?SetSecondaryAnimationFlagBit1@@YGXPBI@Z"
 target_address = 0x461d40
 size = 64
-frontier = true
+frontier = false
 linkages = [
   { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
   { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x461920, addend = 0 },
 ]
-[units.set-secondary-animation-flag-bit-1.support_profiles]
-"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 
 [units.clear-secondary-animation-flag-bit-1]
 artifact_kind = "linked-pe"
 source = "src/AnimationVmFlagBit.cpp"
 inputs = []
-support_sources = ["probes/session-host-events-context.cpp", "src/SessionHostEvents.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
-output_dir = "build/match-linked/AnimationVmFlagBit"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
-entry = "SessionHostEventsProbe@24"
+support_sources = ["src/TitleDifficultyPage.cpp", "src/AnimationVmLookup.cpp", "probes/title-difficulty-page-context.cpp"]
+output_dir = "build/match-linked/AnimationVmFlagBitTitle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleDifficultyPageProbe@44"
 functions = ["ClearSecondaryAnimationFlagBit1"]
 symbol = "?ClearSecondaryAnimationFlagBit1@@YGXPBI@Z"
 target_address = 0x461d80
 size = 64
-frontier = true
+frontier = false
 linkages = [
   { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4ce8cc, addend = 0 },
   { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x461920, addend = 0 },
 ]
-[units.clear-secondary-animation-flag-bit-1.support_profiles]
-"src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 
 [units.configure-animation-scale-tween]
 artifact_kind = "linked-pe"

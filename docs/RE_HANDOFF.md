@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 VM flag-bit owners461D40/64 and461D80/64 both strict exact,
+two fields each: AnimationVmId value view with actual difficulty-page
+caller and independent renderer input resolves old two-byte differences.
+Fresh selected cold. See SESSION_HOST_EVENTS.md.
+
 December 11 difficulty page444C80/1604 now sourced, all five states:
 normal/Extra animation and six-shot clear indicators, input, confirm
 and cancel, character handoff. Resumed selected linked1588/1604,
