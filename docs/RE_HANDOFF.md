@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title dispatcher focused real-CRT fixture passes all
+entry choices, actual demo factory/destructor and rotation, delayed
+music, twelve page routing boundaries, time advance and real state
+storage. Four affected exact owners rechecked: keyboard snapshot,
+both flag-bit helpers and replay scan worker. All remain exact.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 title menu state data: eight shared integer cells and
 practice keyboard snapshot now actual definitions, all nine public
 symbols owned by TitleMenuState.cpp in selected full title graph.

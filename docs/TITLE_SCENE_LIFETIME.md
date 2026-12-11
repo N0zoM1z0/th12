@@ -1098,3 +1098,17 @@ The resumed selected link retains the 1100/1184-byte primary candidate,
 Three alternative ordinary demo/entry control-flow forms produced
 1100, 1100 and 1072 bytes, without improving the two merged native
 call occurrences; those trials were not retained.
+
+A selected VC9 i386 real-CRT fixture now runs the maintained title
+dispatcher and actual TitleMenuState definitions. It checks initial
+data, all four entry choices, four document marks and ASCII transition
+retirement, first-entry flags, demo-return difficulty restoration,
+the five-frame music delay, 1800-frame idle threshold, low-word input
+reset, all three demo filenames and index wrap, stage/payload handoff,
+all twelve page-call routes, the three common dummy-music paths and
+both unit/scaled timer advancement. The actual replay factory,
+destructor/input lifetime, menu state/selection, document marking,
+animation lookup/events, music filename request and dummy-music
+owner execute. Disk reading, page dispatch observation and sound
+command delivery remain test boundaries; individual page fixtures
+are maintained separately. This is not full game execution.
