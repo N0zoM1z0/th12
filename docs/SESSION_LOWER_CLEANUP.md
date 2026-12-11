@@ -239,3 +239,15 @@ and both decoded REL32 fields with zero differences. The context includes
 the maintained list cleanup and chain removal providers, rather than a
 replacement destructor. The selected wrapper comparison does not establish
 whole-product linkage or original-game runtime parity.
+
+
+## Three-chain owner storage release
+
+The complete reviewed owner44A290/21 calls the actual exact destructor
+44A120, then CRT operator delete and returns the original allocation
+address. No null guard is present. The natural independent receiver and
+release flag probe preserves the destructor's private receiver ABI; the
+wrapper takes EAX and preserves the address in EBX. Selected cold replay
+accepts both call fields and all21 bytes with zero differences. Original
+incoming references and nominal source attribution remain unknown. No
+original runtime or whole-product closure claim.

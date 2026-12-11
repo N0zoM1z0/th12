@@ -1005,3 +1005,4 @@ SessionScriptPreviewDrawCallback
 SuspendScriptViewerHost
 IsDistortionTimingCodeInvalid
 SetDistortionTimingCode
+DestroyAndFreeSessionThreeChainOwner
