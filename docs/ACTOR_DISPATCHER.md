@@ -1650,3 +1650,21 @@ ratio before the read but deferred its outgoing stack store. The complete
 selected primary owner remains17,588/native17,740, frame0x2d8, all143
 ordered opcode classes and117/42 member calls. Reader private ABI and
 stack offsets still differ. Selected incremental comparison only.
+
+
+## December 11: compute the integer rank interpolation before resolving its destination
+
+In opcode434 the wrapped integer product, signed truncation toward zero
+by2048, and wrapped low-endpoint addition now form a complete local
+result before IntDestination is evaluated. VC9 keeps the result in ESI
+and the low endpoint in EDI, rather than deferring division across the
+destination call. The resulting native-order arithmetic and store
+sequence is73/native73 bytes (was77). The selected full owner is
+17,584/native17,740, frame0x2d8, all143 ordered destination classes,
+117/42 member argument reads and five BindScript calls. Private integer
+reader inputs remain exchanged; selected incremental relink only.
+The 507/523/524 alternative address expressions were codegen-neutral.
+The 526 placement-construction trial introduced null checks/EH state,
+and typed angle assignment did not remove temporary construction. A
+522 switch selector duplicated the second argument read and raised the
+member integer call count to119. Those experiments were discarded.

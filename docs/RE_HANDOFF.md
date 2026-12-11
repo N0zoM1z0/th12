@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher 434: compute the signed rank interpolation
+result before resolving IntDestination. Interval73/native73 (was77),
+native arithmetic/store order, selected owner17,584/native17,740,
+frame0x2d8, all143 classes and117/42 member reads. Private reader ABI
+remains open. Selected incremental relink only.
+
 December 11 separate script-test drawing: 0043EC80/538 now exact, all41
 linked fields and every byte replayed in a fresh selected cold build.
 Independent state3 CameraVector lifetime restores the native position

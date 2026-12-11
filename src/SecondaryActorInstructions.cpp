@@ -1808,7 +1808,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int low = ReadIntArgument(1), high = ReadIntArgument(2);
         int product = static_cast<int>((static_cast<unsigned int>(high) - low) *
             (static_cast<unsigned int>(Settings().rank) + 1024));
-        *IntDestination() = Add(product / 2048, low); break;
+        int result = Add(product / 2048, low);
+        int *destination = IntDestination();
+        *destination = result; break;
     }
     case 440:
     {
