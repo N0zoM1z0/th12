@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher count refinement: 506/517/518 share the native
+low-count read and two-count write tail; 522 reloads and bounds its second
+difficulty selector before one argument read. Selected member argument
+read counts117/42 now agree with native (was121/42), all143 classes and
+five BindScript calls retained. Owner17,524/native17,740, frame0x2d8;
+shared-block scheduling and selector encoding remain open. No exactness.
+
 December 11 dispatcher publication refinement: 273 uses distinct VM
 preparation arms and a shared binding/publication/unlock tail, restoring
 the native five member BindScript calls across the dispatcher. Interval

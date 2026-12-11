@@ -1473,3 +1473,23 @@ deviations decreases from749 to707. The selected complete candidate is
 The post-publication angle write still shares a candidate tail, and
 register allocation and total comparison remain open. No exactness
 credit follows from the selected incremental relink.
+
+
+## December 11: recover shared count-read multiplicities
+
+506 now supplies the low-count argument read and shared store/read/store
+tail used by 517/518. For both rank-selected opcodes, the record address
+is selected before the corresponding argument read, the first count is
+stored before the second read, and rank is sampled once. Opcode 522 bounds
+the second independently loaded difficulty to the four native selector
+values, including negative inputs in the default band. This prevents
+VC9 from duplicating the second read across three branches.
+The selected primary-TU relink restores the native 117 member integer
+argument reads (was121), with 42 float reads, 48 raw integer reads, five
+BindScript calls and all143 ordered opcode destination classes retained.
+Complete contribution17,524/native17,740, frame0x2d8. The 506/517/518/522
+intervals are64/54/179/111 versus61/97/122/136 native; in particular the
+compiler still schedules the shared middle/high paths after 518 rather
+than within 517, so interval lengths are not uniformly improved. The
+selected result is a call-graph/control-flow refinement, not exactness.
+No assembly, synthetic parameters or padding was added.
