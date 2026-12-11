@@ -111,7 +111,7 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
                 PushMenuSelection(&row);
                 QueueMenuSound(0, 7);
                 row.position.count = 7;
-                row.position.current = row.position.count && row.position.count < 1 ? row.position.count - 1 : 0;
+                row.position.current = 0;
                 for (int stage = 0; stage < 7; ++stage)
                     if (!reinterpret_cast<ReplayPreparationCursorView *>(&scene->replays[page->selectedReplay]->cursors[stage+1])->stage)
                         row.excluded[row.excludedCount++] = stage;

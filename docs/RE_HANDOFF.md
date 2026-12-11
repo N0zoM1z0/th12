@@ -5,7 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
-December 11 replay page4466A0/1408 now sourced across all six states;
+December 11 replay page4466A0/1408 refined to 1316 linked diagnostic
+bytes, 69 external fields mapped versus75 native, seven local; real
+independent worker/renderer inputs recover two missing fields. Nonexact.
+Replay page now sourced across all six states;
 scan worker446690/8 independently bounded and fresh selected COFF exact
 (1 relocation). Main title dispatcher now calls real joystick and replay
 page bodies. Selected replay cold compiled all15 objects, timed out;

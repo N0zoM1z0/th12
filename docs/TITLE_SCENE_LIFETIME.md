@@ -591,3 +591,12 @@ bound. The six missing roles are repeated reads of pressed input at
 `g_InputState+12`. These are diagnostics, not cold receipts or exact
 credit. The independently rebuilt eight-byte worker remains strict COFF
 exact after this source refinement.
+
+The replay page selected cold compilation produced the complete support graph,
+but was interrupted before receipt. Resumed linked diagnostic was 1308/1408
+bytes, 67 mapped external fields and seven local fields. Independent real
+worker and renderer caller inputs recover both missing address fields;
+ordering the switch arms as native gives 1316/1408, 69/69 mapped candidate
+external fields versus 75 native, seven local fields. The six remaining
+field differences are consolidated pressed-input loads. No exact claim.
+The affected scan worker remains cold COFF exact after the source refinement.
