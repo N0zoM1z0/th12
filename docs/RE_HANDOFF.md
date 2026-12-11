@@ -5,11 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
-December 11 separate script-test drawing: 0043EC80/538 now has complete
-natural C++ and checked field projection; selected candidate534 bytes,
-all41 fields role-bound diagnostically. The missing state3 position LEA
-shifts subsequent code. Initial cold interrupted at link, retained-object
-link completed; not exact. See SCRIPT_TEST_DRAWING.md.
+December 11 separate script-test drawing: 0043EC80/538 now exact, all41
+linked fields and every byte replayed in a fresh selected cold build.
+Independent state3 CameraVector lifetime restores the native position
+LEA missing from the initial534-byte candidate. See SCRIPT_TEST_DRAWING.md.
 
 December 11 title event3 slot exact: 0043F010/21 uses a slot-first
 interface and the existing typed AnimationVmId bank value. Native

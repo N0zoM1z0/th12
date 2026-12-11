@@ -13,13 +13,14 @@ int __stdcall DrawScriptTest(ScriptTestDrawingView *viewer)
     switch (viewer->state)
     {
     case 3:
-        position.x = 32.0f;
+    {
+        CameraVector statusPosition = {32.0f, 16.0f, 0.0f};
         g_AsciiScene->selectedIndex = static_cast<int>(0xffa0a0a0u);
-        position.y = 16.0f; position.z = 0.0f;
-        g_AsciiScene->QueueSmallTextFormat(&position, g_ScriptViewerPosition,
+        g_AsciiScene->QueueSmallTextFormat(&statusPosition, g_ScriptViewerPosition,
             static_cast<int>(viewer->x), static_cast<int>(viewer->y));
         g_AsciiScene->selectedIndex = -1;
         return 1;
+    }
     case 2:
         position.x = 32.0f;
         g_AsciiScene->selectedIndex = static_cast<int>(0xffff4040u);

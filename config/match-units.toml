@@ -27185,7 +27185,6 @@ functions = ["DrawScriptTest"]
 symbol = "?DrawScriptTest@@YGHPAUScriptTestDrawingView@@@Z"
 target_address = 0x0043EC80
 size = 538
-frontier = true
 linkages = [
   { offset = 13, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
   { offset = 22, type = "DIR32", symbol = "?g_ScriptTestHeading@@3QBDB", target = 0x004A176C },

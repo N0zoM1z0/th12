@@ -26,3 +26,15 @@ its selected object graph; linking those objects with the repository's
 ordinary diagnostic anchors completed the PE/MAP/PDB contribution. This is
 not a canonical cold receipt or an exact match. No original runtime parity
 is claimed.
+
+## Exact follow-up
+
+The state3 status text now uses its own ordinary local CameraVector. VC9
+reuses the existing twelve-byte stack home but rematerializes its address
+after the integer conversions, restoring the missing four-byte LEA. Both
+the aggregate constructor and separate component assignments gave the
+same zero-difference selected result. The aggregate source is retained.
+Fresh canonical selected cold PE/MAP/PDB comparison is exact over all538
+bytes with41 linked fields replayed. The distinct 0040F350 viewer owner
+is unchanged. No original nominal declaration or runtime parity is
+inferred from the codegen result.
