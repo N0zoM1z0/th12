@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 root-inclusive script-ID lookup exact: 00462060/75 now
+returns the ID directly through the matched draw-node VM field. Fresh
+selected cold zero differences with both linked fields; real-CRT replay
+menu dependency fixture passes. The two wildcard lookup owners retain
+their distinct semantics.
+
 December 11 related-script lookup exact: 00462020/53 now returns the
 matched node's VM field directly, preserving native cursor/VM registers
 and separate returns. Fresh cold zero differences; existing wildcard

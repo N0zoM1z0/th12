@@ -8,9 +8,8 @@ AnimationVmId __stdcall FindSecondaryAnimationByScript(unsigned int *id,int scri
     if(!vm) *id=0;
     for(SceneVmNodeView *node=&vm->drawNode;node;node=node->next)
     {
-        SceneAnimationVmView *child=node->vm;
-        if(child->scriptId==script || script==-1)
-            return AnimationVmId(child->id);
+        if(node->vm->scriptId==script || script==-1)
+            return AnimationVmId(node->vm->id);
     }
     return AnimationVmId(0);
 }

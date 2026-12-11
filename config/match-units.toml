@@ -24965,7 +24965,6 @@ linkages = [
 ]
 
 [units.find-secondary-animation-by-script]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmScriptLookup.cpp"
 inputs = ["src/AnimationVmScriptLookup.hpp"]

@@ -82,3 +82,15 @@ signed-selector/second-list/alias/missing-root cases. Complete receiver/session/
 VM/renderer shadows constrain unrelated writes. Sound calls in the restore
 examples are explicit observation fixtures; native comparisons use the actual
 sound providers. No anchor executable or original game binary/data executes.
+
+## December 11: exact root-inclusive script-ID lookup
+
+The 00462060 owner compares and reads the matched ID directly through
+`node->vm`, rather than materializing a separate selected-VM pointer.
+This restores the native success return sequence, including the EAX/ECX
+transfer before reading the ID and writing the caller's return storage.
+The complete selected cold owner is75/native75 bytes (previously73),
+with both linked fields replayed and zero differing bytes. The root-inclusive
+wildcard rule and native missing-ID behavior are unchanged; the focused
+replay-menu dependency fixture passes. The separate 00462020 pointer lookup
+is also exact with its distinct root-excluding wildcard behavior.
