@@ -211,8 +211,9 @@ __forceinline float ReflectAngle(float angle)
     float value = NormalizeAngle(static_cast<float>(angle - 1.5707963705062866));
     return NormalizeAngle(static_cast<float>(1.5707963705062866 - value));
 }
-__forceinline AnimationVmId PublishAtActor(SceneAnimationFileView *file,
-    int script, const CameraVector *position, bool back, bool relative)
+// Preparation holds the animation publication lock until the common bind/publish tail.
+__forceinline SceneAnimationVmView *PrepareActorPublication(SceneAnimationFileView *file,
+    const CameraVector *position, bool relative)
 {
     if (g_MainRuntime.flags & 0x8000)
     {
@@ -235,6 +236,11 @@ __forceinline AnimationVmId PublishAtActor(SceneAnimationFileView *file,
         vm->offset.z = position->z;
     }
     else vm->offset = *position;
+    return vm;
+}
+__forceinline AnimationVmId FinishActorPublication(SceneAnimationFileView *file,
+    int script, SceneAnimationVmView *vm, bool back)
+{
     file->BindScript(vm, script);
     AnimationVmId id = back ? PublishSceneVmPrimaryBack(vm) : PublishSceneVmPrimaryFront(vm);
     if (g_MainRuntime.flags & 0x8000)
@@ -243,6 +249,12 @@ __forceinline AnimationVmId PublishAtActor(SceneAnimationFileView *file,
         --g_MainRuntime.criticalDepth[9];
     }
     return id;
+}
+__forceinline AnimationVmId PublishAtActor(SceneAnimationFileView *file,
+    int script, const CameraVector *position, bool back, bool relative)
+{
+    SceneAnimationVmView *vm = PrepareActorPublication(file, position, relative);
+    return FinishActorPublication(file, script, vm, back);
 }
 }
 
@@ -510,19 +522,22 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 273:
     {
-        unsigned int id;
+        int script;
+        SceneAnimationFileView *file;
+        SceneAnimationVmView *prepared;
         if (!(flags & 0x2000000))
         {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(ActorFile(file), script, &world.position, false, true).value;
+            script = ReadSecondaryIntArgument(owner->current, 1);
+            file = ActorFile(ReadSecondaryIntArgument(owner->current, 0));
+            prepared = PrepareActorPublication(file, &world.position, true);
         }
         else
         {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
-            id = PublishAtActor(ActorFile(file), script, &world.position, false, false).value;
+            script = ReadSecondaryIntArgument(owner->current, 1);
+            file = ActorFile(ReadSecondaryIntArgument(owner->current, 0));
+            prepared = PrepareActorPublication(file, &world.position, false);
         }
+        unsigned int id = FinishActorPublication(file, script, prepared, false).value;
         SceneAnimationVmView *vm = Animation(&id);
         if (flags & 0x2000000)
             vm->offset = world.position;

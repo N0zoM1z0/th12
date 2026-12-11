@@ -1453,3 +1453,22 @@ local interval gaps to zero but increases the overall length gap (formerly
 24 bytes); neither interval length nor the total is an exactness claim.
 The 429 shared-label and 514 middle-first trials remain rejected. No
 full-game cold replay was performed.
+
+
+## December 11: split preparation and publication for opcode 273
+
+The native 273 flag arms independently read script/file and prepare the
+VM, but they share the binding, primary-front publication and critical
+section release. The two natural inline helpers now express that split
+without changing the other publication arms. Preparation keeps the lock
+held and initializes the offset; the shared tail binds the script,
+publishes the VM and releases the lock under the same runtime flag check.
+The selected 273 interval changes from 584 to 503 bytes (native 515),
+and dispatcher member BindScript call sites return from seven to five
+(the native count). The compiler preserves the shared zero-offset path
+and emits one binding/publication tail for 273. The 263/272 intervals
+remain 475/299 bytes (native493/296). The selected complete candidate is
+17,588/native17,740 with frame0x2d8 and all143 ordered opcode classes.
+The post-publication angle write still shares a candidate tail, and
+register allocation and total comparison remain open. No exactness
+credit follows from the selected incremental relink.

@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher publication refinement: 273 uses distinct VM
+preparation arms and a shared binding/publication/unlock tail, restoring
+the native five member BindScript calls across the dispatcher. Interval
+503/native515 (was584); selected owner17,588/native17,740, frame0x2d8,
+all143 ordered classes. This is structural progress, not exactness.
+
 December 11 title music-comment parser: 00449D80/59 is newly sourced
 and exact; 00449DC0/89 has a natural C++ source frontier at84 bytes.
 Both are dependencies of the unsourced 00449360/2588 music-comment menu.
