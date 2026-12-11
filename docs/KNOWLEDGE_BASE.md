@@ -6953,3 +6953,14 @@ explicit register declarations. The selected cold PE/MAP/PDB comparison
 replays its single CRT field and all 52 bytes with zero differences.
 The reviewed boundary and indeterminate origin remain unchanged; no
 original incoming reference or nominal owner is asserted.
+
+
+## Chain callback cleanup (00462330)
+
+The separate 12-byte physical owner clears the three callback fields at
+8h/Ch/10h of an existing ChainElement. Native unwind entries 00496E80
+and 00496E88 select the elements at offsets0 and24h, consistent with the
+two ChainManagerView heads. The bounded two-head probe retains the native
+EAX element input. All12 primary PDB contribution bytes match, with no
+linked fields. The ordinary helper does not assert a recovered nominal
+destructor or change the class lifetime behavior of unrelated owners.

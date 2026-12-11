@@ -27082,7 +27082,7 @@ output_dir = "build/match-linked/TitleAnimationSlotControl"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleAnimationSlotControlProbe@24"
 functions = ["ExecuteTitleAnimationSlotEvent3"]
-symbol = "?ExecuteTitleAnimationSlotEvent3@@YGXPAUTitleSceneView@@H@Z"
+symbol = "?ExecuteTitleAnimationSlotEvent3@@YGXHPAUTitleSceneView@@@Z"
 target_address = 0x0043F010
 size = 21
 frontier = true
@@ -27159,3 +27159,17 @@ frontier = true
 linkages = [
   { offset = 21, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
 ]
+
+[units.clear-chain-element-callbacks]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackClear.cpp"
+inputs = ["src/ChainCallbackClear.hpp", "src/Chain.hpp"]
+support_sources = ["probes/chain-callback-clear-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackClear"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ChainCallbackClearProbe@8"
+functions = ["ClearChainElementCallbacks"]
+symbol = "?ClearChainElementCallbacks@@YGXPAUChainElement@@@Z"
+target_address = 0x00462330
+size = 12
+linkages = []

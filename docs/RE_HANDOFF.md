@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 chain cleanup leaf: 00462330/12 now has complete natural
+C++ and strict cold zero differences. Two physical unwind callers clear
+the three callback fields of the 24h chain elements. Nominal destructor
+declaration remains open.
+
 December 11 dispatcher 427: retain integer divisor and rounded ratio
 before the final slot read, matching the native arithmetic order.
 Interval84/native84; outgoing argument setup still differs. Selected

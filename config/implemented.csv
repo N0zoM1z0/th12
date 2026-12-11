@@ -951,3 +951,4 @@ ExecuteTitleAnimationSlotEvent3
 ScanTitleReplaySlots
 FindTitleAnimationSlotScript
 CreateTitleAnimationSlot
+ClearChainElementCallbacks
