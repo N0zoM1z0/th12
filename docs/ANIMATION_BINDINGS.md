@@ -244,3 +244,11 @@ form generated zero differences. The by-value copied-local trial retained
 the two remaining register differences. Both affected owners were freshly
 cold-built and strictly compared, with 0043F010/21 and 0043EFD0/32 exact.
 The original nominal source signature remains unproved.
+
+The 0043F010 event3 wrapper now also passes strict cold comparison.
+The slot-first ordinary signature recovers the native EAX scene/ECX
+slot inputs, and copying the typed AnimationVmId directly from the bank
+recovers the EDX load and push. The earlier unsigned-word conversion
+retained two register encoding differences. Both affected owners were
+rebuilt and compared with zero differences (32 and21 bytes, one link
+each). Original nominal declaration remains open.

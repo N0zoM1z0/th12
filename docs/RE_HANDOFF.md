@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 title event3 slot exact: 0043F010/21 uses a slot-first
+interface and the existing typed AnimationVmId bank value. Native
+register load and single link match; the 0043EFD0/32 owner stays exact
+after rebuilding both affected units.
+
 December 11 chain cleanup leaf: 00462330/12 now has complete natural
 C++ and strict cold zero differences. Two physical unwind callers clear
 the three callback fields of the 24h chain elements. Nominal destructor
