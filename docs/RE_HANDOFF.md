@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete distortion timing update40DD50/381 newly sourced
+and strict exact, all17 fields. Actual clock, fmod/floor rounding,
+inline encoding, stage buffer/cursor sequence and real validation/fallback
+leaves. Actual validator itself still nonexact. See
+SESSION_DISTORTION_TIMING_CODE.md.
+
 December 11 actual three-chain owner release44A290/21 newly sourced
 and strict exact, both destructor44A120 and CRT delete call fields.
 See SESSION_LOWER_CLEANUP.md.

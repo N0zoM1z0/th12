@@ -1007,3 +1007,4 @@ SuspendScriptViewerHost,0x0041D560,function
 IsDistortionTimingCodeInvalid,0x0040D710,function
 SetDistortionTimingCode,0x0040D770,function
 DestroyAndFreeSessionThreeChainOwner,0x0044A290,function
+UpdateSessionDistortionTiming,0x0040DD50,function

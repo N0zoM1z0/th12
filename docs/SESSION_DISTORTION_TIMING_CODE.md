@@ -24,3 +24,33 @@ quotient-first and destructive-quotient source trials gave116 and118
 bytes; /Os gave78 but differed at73 positions and also changed the final
 quotient implementation. All rejected experiments were reverted. No exact
 credit for validator and no original runtime parity claim.
+
+
+## Complete timing update owner
+
+The reviewed40DD50/381 owner now uses the actual GetFrameClockSeconds
+provider. Active bit1 with timing bit40h clear captures the current
+clock and sets bit40h; active with bit40h already set does nothing.
+Inactive with bit40h clear also does nothing. Otherwise capture state90h
+into94h, subtract the saved double clock98h, and round elapsed time to
+the nearest0.0167 seconds using the native fmod and0.00835 threshold.
+The floor result is truncated and capped at999, but hundredths are
+computed using the original floor, not the capped value. Reset elapsed
+A0h and clear bit40h before storing the native inline timing encoding.
+
+Dialogue word74h selects recording versus playback. Recording writes
+the current stage's actual ReplayStartupStageView sequence at4Ch through
+the channelBuffers array. Playback uses the stage pointer at offset10h
+of the selected ReplayPreparationCursorView (stride24h) and the same
+sequence; the actual validator and setter supply the native invalid
+word fallback. Increment gate sequence index8Ch once on either path.
+Existing direct callers at4503BF,4505F0 and4507FB were reviewed; their
+owners remain open. The physical projection preserves the full native
+flags word and four-byte-aligned double fields without changing the
+nominal gate declaration. Native unchecked sequence indexing is retained.
+
+The first fresh selected cold build matches the entire381-byte primary
+PE/MAP/PDB contribution with all17 fields and zero differences. The
+actual frame clock and both timing-code owners participate; the validator
+itself remains a nonexact frontier. No full runtime equivalence or
+whole-product closure claim.
