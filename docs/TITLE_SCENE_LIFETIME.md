@@ -976,3 +976,27 @@ both manifests, including the -2 byte keyboard-array addend. The
 separate card primary recipe is declared but not cold-built. Neither
 owner is exact; no cold receipt or original-game runtime claim.
 The title dispatcher now calls the actual history page.
+
+History data now have maintained definitions in TitleHistoryData.cpp:
+the complete signed category table (113 entries with the native
+irregular omissions and Extra tail), both format strings (including
+the Japanese CP932 unknown-card placeholders), the twelve-key lookup
+table and the zero-initialized keyboard snapshots/progress cells.
+These are ordinary data definitions, not target instruction bytes.
+The target table/string contents were checked against the locked PE.
+Relinking the selected history graph with the real data instead of
+diagnostic data anchors retains 2444/2656 and all 160 external roles,
+plus the 696/750 refresh contribution with 16/16 mapped external
+fields. Original external data obligations for these named cells are
+therefore removed from this graph; no cold receipt or exact claim.
+
+A focused VC9 i386 real-CRT fixture passes both maintained owners and
+data, actual category count, menu state/selection, animation lookup,
+slot/event helpers, keyboard snapshot and stored-flag initialization.
+Coverage includes 113-card category distribution, revealed and hidden
+row labels, 42-byte name padding, selected-shot statistics, category
+and shot changes, partial-page blank rows, wrapping, delayed cancel,
+Win32 conversion and DirectInput edge detection, held/wrong-key
+behavior, timeout and actual flag initialization. Allocation, sprite
+text rendering, VM execution and audio are observation boundaries.
+The fixture is not an original-game runtime or malformed-input test.

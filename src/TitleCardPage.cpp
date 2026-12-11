@@ -1,12 +1,9 @@
 #include "TitleCardPage.hpp"
+#include "TitleHistoryData.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "SessionDistortion.hpp"
 #include "ScoreRecordingWorkspace.hpp"
 #include <string.h>
-
-extern const char g_StoredCardCategories[113];
-extern const char g_TitleCardKnownFormat[];
-extern const char g_TitleCardUnknownFormat[];
 
 namespace
 {

@@ -1,4 +1,5 @@
 #include "TitleHistoryPage.hpp"
+#include "TitleHistoryData.hpp"
 #include "TitleCardPage.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
@@ -13,11 +14,6 @@
 #include <string.h>
 
 void __cdecl InitializeReplayStoredFlags();
-extern unsigned char g_TitleHistoryKeys[256], g_TitleHistoryPreviousKeys[256];
-extern unsigned char g_TitleHistoryPressedKeys[256];
-extern unsigned int g_TitleHistoryUnlockProgress;
-extern int g_TitleHistoryUnlockFrames;
-extern const int g_TitleHistoryUnlockKeys[12];
 
 namespace
 {
