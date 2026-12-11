@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 main title page43FDE0/5092 now sourced across all five
+states and both eight-option dispatches; 3 tables/24 local fields.
+Actual VM interpreter normal COFF and 13 other real supports compiled.
+Resumed selected linked5392/5092,132/132 candidate external roles mapped
+vs132 native,24 local; no receipt or exact credit. Main title frame
+now calls this owner; its revised link pending. See TITLE_SCENE_LIFETIME.md.
+
 December 11 integrated title frame43F760 actual joystick/replay/practice
 page calls: resumed selected linked1088/1184,77/77 mapped external vs81
 native,17 local; cold interrupted before receipt. Practice page VC9 i386

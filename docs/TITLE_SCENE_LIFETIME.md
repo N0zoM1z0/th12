@@ -646,3 +646,35 @@ frame-40 mode/stage/music handoff, and frame-6 cancel/retirement.
 Animation allocation, event dispatch, sound and transitions are
 test-observation boundaries; no original game or diagnostic anchor
 binary is executed. This verifies source behavior, not game equivalence.
+
+## Main title page (2026-12-11)
+
+The complete 5092-byte owner at `43FDE0` is now maintained as
+`UpdateTitleState1` in `src/TitleMainPage.cpp`. Its three native switch
+tables contain 5/8/8 entries (24 local fields including dispatch operands).
+Opening handles extra-mode unlock, practice-return selection, initial or
+returning title animation IDs and the real 180-frame timer path. The
+opening state creates the horizontal/vertical roots, notifies paired
+related scripts on either side of the cursor, and changes to selection
+at frame 191. Movement and cancel-to-exit retain the actual per-script
+notify/execute calls and repeated registry lookups; unavailable extra
+mode receives event 29. Confirmation handles all eight options, including
+side animation release, double sound for option 5, and exit cancellation.
+After the 20-frame delay, page routing, selection push, practice flag,
+saved difficulty and extra-difficulty setup follow the native branches.
+State 3 is a no-op. The actual main title frame now calls the source
+owner, rather than an unresolved declaration.
+
+The native direct-call/absolute-field inventory covers 132 external
+fields and 24 local fields. Selected cold compilation produced the
+primary and all fourteen real support objects, including the existing
+animation interpreter as normal COFF (native stack argument), title
+animation, timer, event and menu providers. The invocation was stopped
+during link; a resumed link produced a complete 5392-byte primary
+PE/MAP/PDB contribution. All 132 candidate external fields role-bind
+against 132 native, with 24 local fields. The role multisets differ by
+one pressed/repeat read and one difficulty write versus an extra sound
+and state-setting call site. The full size differs by 300 bytes; this
+is a nonexact diagnostic, not an official cold receipt. The title frame
+recipe includes the new main page, but has not yet been rebuilt in this
+context. No source ASM, padding or invented page behavior.
