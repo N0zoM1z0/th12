@@ -1074,3 +1074,4 @@ ReadGameplaySceneFrame,0x0043F160,function
 ReadTitleStoredClearFlag,0x0043F170,function
 UpdateTitleState11,0x004466A0,function
 TitleReplayScanWorker,0x00446690,function
+UpdateTitleState8,0x00445FC0,function

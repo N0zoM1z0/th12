@@ -1073,3 +1073,4 @@ ReadGameplaySceneFrame
 ReadTitleStoredClearFlag
 UpdateTitleState11
 TitleReplayScanWorker
+UpdateTitleState8

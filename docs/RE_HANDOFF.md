@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 practice stage page445FC0/1016 now sourced across five states:
+stored unlock availability, numeric key choice, animation and mode7 handoff.
+Selected cold linked1032/1016,68/68 candidate external fields vs71 native,
+six local. Nonexact. Main title now calls this real page owner.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 replay page4466A0/1408 refined to 1316 linked diagnostic
 bytes, 69 external fields mapped versus75 native, seven local; real
 independent worker/renderer inputs recover two missing fields. Nonexact.

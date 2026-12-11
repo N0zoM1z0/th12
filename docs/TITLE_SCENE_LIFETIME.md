@@ -600,3 +600,25 @@ ordering the switch arms as native gives 1316/1408, 69/69 mapped candidate
 external fields versus 75 native, seven local fields. The six remaining
 field differences are consolidated pressed-input loads. No exact claim.
 The affected scan worker remains cold COFF exact after the source refinement.
+
+
+## Practice-stage selection (2026-12-11)
+
+The 1016-byte owner at `445FC0` now has complete natural C++ source
+`UpdateTitleState8` in `src/TitleStageSelection.cpp`. All five states
+cover the six-stage cursor, scripts 118/120, opening delay, movement,
+stored character/difficulty/stage availability, confirmation and rejection,
+the native keyboard snapshot and first matching number key, fade/overlay
+and mode 7 handoff, plus cancellation and animation retirement. The
+stored stage cell uses the existing score workspace record layout.
+The original keyboard backend test is preserved: zero selects the
+virtual-key indices 31h..39h; nonzero selects scan-code indices 2..Ah.
+The title frame calls this actual page owner instead of an unresolved
+declaration.
+
+The selected cold linked context produced a complete 1032-byte candidate,
+68/68 external fields mapped versus 71 native and six local fields.
+The remaining field-count differences are two consolidated pressed-input
+loads and one saved-stage index load. The strict oracle rejects the
+contribution size (native 1016); no exact credit is claimed. Original
+runtime equivalence and deeper game-product closure remain open.

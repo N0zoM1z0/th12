@@ -1,6 +1,7 @@
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "TitleReplayPage.hpp"
+#include "TitleStageSelection.hpp"
 #include "ReplayStartup.hpp"
 #include "ReplayPauseStates.hpp"
 #include "InputBackend.hpp"
@@ -26,7 +27,6 @@ void __stdcall UpdateTitleState3(TitleSceneView *);
 void __stdcall UpdateTitleState5(TitleSceneView *);
 void __stdcall UpdateTitleState6(TitleSceneView *);
 void __stdcall UpdateTitleState7(TitleSceneView *);
-void __stdcall UpdateTitleState8(TitleSceneView *);
 void __stdcall UpdateTitleState10(TitleSceneView *);
 void __stdcall UpdateTitleState13(TitleSceneView *);
 void __stdcall UpdateTitleState14(TitleSceneView *);
