@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher service context: independent real settings, score
+and popup inputs recover native settings receiver and explicit white color
+argument in424/535 (26/native26 and40/native41, previously19/33). Selected
+full17624/native17740, 143 classes and117/42 member reads; aggregate
+interval deviations549->542. Incremental selected link only.
+
 December 11 value pickup/cross fixture passes full-queue/cap, first
 value, phase4 rotation, real queue/refresh/lookup/tween and output aliases.
 Factory/interpreter/popup are test-only observations. Existing actor

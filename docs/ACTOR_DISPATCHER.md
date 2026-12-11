@@ -1778,3 +1778,20 @@ calls. Across142 measurable intervals absolute extent deviations decrease
 differ; no complete-owner exactness or runtime parity claim. Two contiguous
 312/313 endpoint trials preserved651 bytes but did not improve the
 owner; both were discarded. Selected primary/probe relink only.
+
+
+## December 11: preserve independent settings, score and popup services
+
+The selected graph had specialized SetActorInstructionSetting and
+AddRawScore to the global settings instance, and popup color to white.
+The new diagnostic entry exercises the actual providers with independent
+settings, score, value, position and color, alongside the prior two-state
+random calls and real adapter. Opcode424 now retains the native EAX
+settings pointer and ECX value at the service call (26/native26, was19).
+535 retains the settings receiver and explicit color push (40/native41,
+was33); the popup value remains on the stack rather than native EAX.
+The full selected owner is17624/native17740, frame2D8h, all143 ordered
+classes,117/42 member reads and five BindScript calls. Across142 intervals
+absolute extent deviations decrease549->542. The new entry and primary
+were compiled and linked with unchanged retained support objects. No cold
+whole-graph receipt, exact acceptance or original runtime parity claimed.
