@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 animation sprite-by-ID leaf: BindAnimationVmSpriteFromId
+00461EA0/36 has complete natural C++ and a selected cold comparison, all
+three links replayed and two register-encoding differences. The real-CRT
+animation-bindings fixture passes both new ID-slot wrappers.
+
 December 11 animation offset leaf: CopyAnimationVmOffsetFromId
 00461DD0/45 is newly sourced and exact, both linked fields replay.
 The probe preserves the actual ID-slot/position inputs and independent

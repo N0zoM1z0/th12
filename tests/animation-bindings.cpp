@@ -1,4 +1,7 @@
 #include "AnimationVmBindings.hpp"
+#include "AnimationVmOffsetById.hpp"
+#include "AnimationVmSpriteById.hpp"
+#include "AnimationSpriteBinding.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
@@ -75,6 +78,53 @@ int main()
     CopyAnimationVmOffsetA(AnimationVmId(99), 0);
     CopyAnimationVmOffsetB(AnimationVmId(99), 0);
     PositionSecondaryAnimation(AnimationVmId(99), 0);
+    // ID-slot variants do not mutate the ID on lookup failure.
+    id = 7;
+    CameraVector byId = { -3, 12, 6 };
+    CopyAnimationVmOffsetFromId(&id, &byId);
+    assert(id == 7 && first.offset.x == -3 && first.offset.y == 12 && first.offset.z == 6);
+    assert(duplicate.offset.x == 0 && child.offset.x == 71);
+    id = 99;
+    CopyAnimationVmOffsetFromId(&id, 0);
+    BindAnimationVmSpriteFromId(&id, 1);
+    assert(id == 99);
+    id = 0;
+    CopyAnimationVmOffsetFromId(&id, 0);
+    BindAnimationVmSpriteFromId(&id, 1);
+    assert(id == 0);
+
+    AnimationDocumentView document = { 0 };
+    AnimationChunkHeaderView data = { 0 };
+    AnimationSpriteView sprites[2] = { 0 };
+    document.data = &data;
+    document.sprites = sprites;
+    document.spriteCount = 2;
+    sprites[1].width = 64;
+    sprites[1].height = 32;
+    sprites[1].textureWidth = 128;
+    sprites[1].textureHeight = 64;
+    sprites[1].scaleX = sprites[1].scaleY = 1;
+    sprites[1].u0 = 0.25f; sprites[1].u1 = 0.75f;
+    sprites[1].v0 = 0.125f; sprites[1].v1 = 0.625f;
+    AnimationSpriteBindingVmView *binding = reinterpret_cast<AnimationSpriteBindingVmView *>(&first);
+    binding->file = &document;
+    id = 7;
+    BindAnimationVmSpriteFromId(&id, 1);
+    assert(id == 7 && binding->file == &document && binding->sprite == &sprites[1] && binding->spriteId == 1);
+    assert(binding->width == 64 && binding->height == 32);
+    assert(binding->corners[0].u == 0.25f && binding->corners[2].u == 0.25f);
+    assert(binding->corners[1].u == 0.75f && binding->corners[3].u == 0.75f);
+    assert(binding->corners[0].v == 0.125f && binding->corners[3].v == 0.625f);
+    assert(binding->transform._11 == 0.25f && binding->transform._22 == 0.125f);
+    assert(binding->textureTransform._11 == 0.5f && binding->textureTransform._22 == 0.5f);
+    assert(memcmp(&binding->transform, &binding->savedTransform, sizeof(D3DMATRIX)) == 0);
+    document.busy = 1;
+    BindAnimationVmSpriteFromId(&id, 0);
+    assert(binding->spriteId == 1 && binding->sprite == &sprites[1] && id == 7);
+    document.busy = 0;
+    document.data = 0;
+    BindAnimationVmSpriteFromId(&id, 0);
+    assert(binding->spriteId == 1 && binding->sprite == &sprites[1] && id == 7);
     free(lists);
     return 0;
 }

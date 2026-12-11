@@ -118,3 +118,20 @@ renderer. Preserving an independent dynamic renderer input to that real
 lookup restores its native EDX renderer argument and the 45-byte caller.
 Selected cold PE/MAP/PDB comparison passes with both linked fields and
 zero differing bytes. No original complete 0041FCC0 owner is claimed.
+
+## December 11: ID-slot sprite binding (00461EA0)
+
+The native wrapper receives the ID slot in EAX and a sprite index on the
+stack. It looks up the VM using the global renderer and, only on success,
+uses the VM's existing file and the real BindSprite provider. Calls at
+0042071C/70 in the unsourced 0041FCC0 owner use a script-lookup result slot.
+The bounded dynamic renderer/file/VM context produces the full 36-byte
+owner with all three linked fields replayed. Strict comparison has two
+differences (+1, +8 decimal), exchanging EAX and ECX for the initial ID
+load/push. Explicit local ID, value and renderer variants produce the
+same result. No exact promotion.
+
+The animation-bindings real-CRT fixture now also exercises the two ID-slot
+wrappers, successful offset copies, misses preserving the ID, actual sprite
+selection, corner UVs, transforms and the busy/no-data early returns.
+The fixture passes with the maintained lookup and sprite-binding providers.

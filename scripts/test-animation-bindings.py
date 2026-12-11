@@ -16,7 +16,9 @@ def main() -> None:
     directory = ROOT / 'build/tests/animation-bindings'
     directory.mkdir(parents=True, exist_ok=True)
     sources = ['src/AnimationVmLookup.cpp', 'src/AnimationVmBindingOps.cpp',
-               'src/AnimationVmPosition.cpp', 'tests/animation-bindings.cpp']
+               'src/AnimationVmPosition.cpp', 'src/AnimationVmOffsetById.cpp',
+               'src/AnimationVmSpriteById.cpp', 'src/AnimationSpriteBinding.cpp',
+               'tests/animation-bindings.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
