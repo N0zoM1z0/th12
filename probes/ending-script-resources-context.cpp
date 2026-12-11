@@ -15,6 +15,7 @@ extern "C" int __stdcall EndingScriptResourcesProbe(int operation, EndingSceneAn
     case 5: return reinterpret_cast<int>(LoadResourceFile(filename,size,index));
     case 6: return reinterpret_cast<int>(AcquireAnimationDocument(index,filename));
     case 7: return reinterpret_cast<int>(BeginLoadAnimationDocument(renderer,filename,index));
+    case 8: return reinterpret_cast<int>(FindAnimationVmById(renderer,id));
     default: SignalSecondaryAnimationEvent(id,event); return 0;
     }
 }
