@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 new item drawing owner: 00427230/335 complete natural C++
+with native 2648-record bound (not2664 allocation), primary/secondary
+VM selection, coordinates and alpha. Selected cold335 bytes, all13
+fields role-bound,69 positional differences. Strict layout rejects.
+See SECONDARY_ITEM_DRAWING.md.
+
 December 11 position tween setup: 00427B90/228 newly sourced and exact
 with all seven linked fields. Two independent control-vector memcpy
 operations recover six native global word reads; real music-comment and

@@ -27314,3 +27314,32 @@ linkages = [
   { offset = 75, type = "DIR32", symbol = "?g_AnimationExternalVector@@3UCameraVector@@A", target = 0x004CE8D0, addend = 8 },
   { offset = 193, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
 ]
+
+[units.draw-secondary-item-pool]
+artifact_kind = "linked-pe"
+source = "src/SecondaryItemDrawing.cpp"
+inputs = ["src/SecondaryItemDrawing.hpp", "src/SecondaryItemFactory.hpp", "src/StageSceneDrawing.hpp", "src/SceneAnimationVm.hpp", "src/SessionRetainedPoolLifetime.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "probes/secondary-item-drawing-context.cpp"]
+output_dir = "build/match-linked/SecondaryItemDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryItemDrawingProbe@16"
+functions = ["DrawSecondaryItemPool"]
+symbol = "?DrawSecondaryItemPool@@YGHPAUSecondaryItemPoolView@@@Z"
+target_address = 0x00427230
+size = 335
+frontier = true
+linkages = [
+  { offset = 62, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 68, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 83, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 103, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54 },
+  { offset = 151, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004A4078 },
+  { offset = 161, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00 },
+  { offset = 173, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78 },
+  { offset = 205, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x004A4188 },
+  { offset = 220, type = "DIR32", symbol = "__real@406fe00000000000", target = 0x004A3ED0 },
+  { offset = 257, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 269, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+  { offset = 283, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 291, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+]
