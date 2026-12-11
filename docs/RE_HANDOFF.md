@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 music room CP932 hidden-track format and eight warning
+lines now actual definitions, all linked strings and repeated blank
+pointer checked; real-CRT fixture uses actual strings and passes.
+Music owner remains2248/2588 nonexact. See TITLE_SCENE_LIFETIME.md.
+
 December 11 replay destructor43B450/429 strict exact, all38 fields
 including EH handler: natural captured payload and buffer locals fix
 four old register operands. Reduced actual title replay-save, input

@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/title-music-page'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/TitleMusicPage.cpp', 'src/TitleMusicCommentLines.cpp', 'src/MenuSelection.cpp', 'src/ConfigurationMenuState.cpp', 'src/TitleAnimationSlotCreation.cpp', 'src/TitleAnimationSlotControl.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmEvents.cpp', 'src/AnimationVmDirectEvent.cpp', 'tests/title-music-page.cpp']
+    sources = ['src/TitleMusicPage.cpp', 'src/TitleMusicData.cpp', 'src/TitleMusicCommentLines.cpp', 'src/MenuSelection.cpp', 'src/ConfigurationMenuState.cpp', 'src/TitleAnimationSlotCreation.cpp', 'src/TitleAnimationSlotControl.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmEvents.cpp', 'src/AnimationVmDirectEvent.cpp', 'tests/title-music-page.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

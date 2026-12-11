@@ -1112,3 +1112,14 @@ animation lookup/events, music filename request and dummy-music
 owner execute. Disk reading, page dispatch observation and sound
 command delivery remain test boundaries; individual page fixtures
 are maintained separately. This is not full game execution.
+
+Music-room data now have maintained definitions in TitleMusicData.cpp:
+the comment filename, eleven full-width question marks in the hidden
+track format, and the eight-line CP932 spoiler-warning pointer table
+(including the repeated wide blank). The selected linked image was
+checked at the actual public symbols and through all eight table
+pointers. Every string including its terminator matches the target;
+the repeated blank pointer also agrees. The fixture now uses these
+actual strings instead of English stand-ins and passes. The selected
+incremental music owner remains 2248/native2588, 79 mapped candidate
+external fields and five local fields; no exact credit.

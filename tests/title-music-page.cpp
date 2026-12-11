@@ -1,4 +1,5 @@
 #include "TitleMusicPage.hpp"
+#include "TitleMusicData.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "AsciiSceneLifetime.hpp"
@@ -22,11 +23,6 @@ InputStateView g_InputState;
 float g_AnimationTimeScale = 1.0f;
 SoundManagerQueueView g_SoundManagerQueue;
 extern const char g_TitleMusicWaveFilename[] = "bgm/th12_01.wav";
-extern const char g_TitleMusicLockedTrackFormat[] = "No.%2d ??????";
-const char *g_TitleMusicLockedComments[8] = {
-    "locked0", "locked1", "locked2", "locked3",
-    "locked4", "locked5", "locked6", "locked7"
-};
 
 namespace
 {
@@ -103,7 +99,10 @@ void Open()
     assert(loads == 1 && TrackCount() == 12 && menu->state == 1);
     assert(scene->selection.position.count == 12 && used == 22);
     assert(!strcmp(Label(Track(0)), "Track 0"));
-    assert(!strcmp(Label(Track(1)), "No. 2 ??????"));
+    char expectedTitle[64];
+    sprintf(expectedTitle, g_TitleMusicLockedTrackFormat, 2);
+    assert(!strcmp(Label(Track(1)), expectedTitle));
+    assert(strlen(expectedTitle) == 28);
     assert((Vm(Track(9))->flags.value & 2) && !(Vm(Track(10))->flags.value & 2));
     for (int frame = 0; frame <= 5; ++frame) Step(frame);
     assert(menu->state == 2 && CommentLine() == 3);
@@ -210,7 +209,7 @@ int main()
     assert(commands == 1 && opcode == 3 && !requests && LockedPreview() == 1);
     assert(CommentTrack() == 11 && CommentLine() == 0 && scene->time.current == 0);
     Step(0);
-    assert(!strcmp(Label(Comment(0)), "locked0") && colors[Comment(0)-100] == 0x8080ff);
+    assert(!strcmp(Label(Comment(0)), g_TitleMusicLockedComments[0]) && colors[Comment(0)-100] == 0x8080ff);
     Step(1, 1);
     assert(requests == 1 && !strcmp(lastRequest, "bgm/track11.wav") && opcode == 2);
     assert(!LockedPreview() && Heard(0) && !Heard(11));

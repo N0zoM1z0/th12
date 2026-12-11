@@ -1,4 +1,5 @@
 #include "TitleMusicPage.hpp"
+#include "TitleMusicData.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "TitleAnimationSlotCreation.hpp"
@@ -18,9 +19,6 @@
 #include <math.h>
 
 extern const char g_TitleMusicWaveFilename[];
-extern const char g_TitleMusicCommentFilename[] = "musiccmt.txt";
-extern const char g_TitleMusicLockedTrackFormat[];
-extern const char *g_TitleMusicLockedComments[8];
 int __stdcall PlaySessionMusic(int track, int index);
 
 namespace
