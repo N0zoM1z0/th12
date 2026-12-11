@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 music room refinement restores variable resource/sound
+inputs, inline timer resets and separate sound branches:
+2248 -> 2352/native2588,83/83 candidate external vs85 native,
+five local, no extra roles. Real-CRT fixture passes. Nonexact.
+See TITLE_SCENE_LIFETIME.md.
+
 December 11 music room CP932 hidden-track format and eight warning
 lines now actual definitions, all linked strings and repeated blank
 pointer checked; real-CRT fixture uses actual strings and passes.

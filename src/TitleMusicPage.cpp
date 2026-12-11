@@ -173,7 +173,11 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
             }
         }
         if (scene->time.current >= 10)
-            SetConfigurationMenuState(menu, 1);
+        {
+            menu->state = 1;
+            scene->time.SetFrame(-1);
+            return 0;
+        }
         break;
     case 1:
         StepComment(scene, room);
@@ -222,7 +226,13 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
             scene->time.SetFrame(-1);
             if (!HeardTracks()[room->commentTrack] && !room->lockedPreview)
             {
-                EnqueueSoundCommand(&g_SoundManagerQueue, runtime->settings & 0x10 ? 4 : 3, 0, "dummy");
+                if (runtime->settings & 0x10)
+                {
+                    EnqueueSoundCommand(&g_SoundManagerQueue, 4, 0, "dummy");
+                    room->lockedPreview = 1;
+                    return 0;
+                }
+                EnqueueSoundCommand(&g_SoundManagerQueue, 3, 0, "dummy");
                 room->lockedPreview = 1;
                 return 0;
             }
@@ -247,7 +257,9 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
             for (int line = 0; line < 8; ++line)
                 SignalSecondaryAnimationEvent(AnimationVmId(room->commentIds[line]), 1);
             QueueMenuSound(0, 9);
-            SetConfigurationMenuState(menu, 3);
+            menu->state = 3;
+            scene->time.SetFrame(-1);
+            return 0;
         }
         break;
     case 3:

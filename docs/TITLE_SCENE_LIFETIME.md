@@ -1123,3 +1123,14 @@ the repeated blank pointer also agrees. The fixture now uses these
 actual strings instead of English stand-ins and passes. The selected
 incremental music owner remains 2248/native2588, 79 mapped candidate
 external fields and five local fields; no exact credit.
+
+A selected music-room structure refinement retained variable resource and
+sound inputs in the actual caller probe, then restored the native inline
+opening/closing timer resets and separate locked-track sound-command
+branches. The intermediate complete candidates were 2280, 2332 and
+2352 bytes respectively against native 2588. The retained source has
+83/83 mapped external candidate occurrences vs 85 native, five local
+fields, and no extra external roles. The remaining occurrence gaps are
+one animation-time scale reload and one repeat-input read. This is an
+incremental link result without cold receipt, not exact credit. The
+real-CRT music fixture passes with the actual CP932 strings.

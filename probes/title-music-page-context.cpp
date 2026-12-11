@@ -3,6 +3,8 @@
 #include "TitleMusicCommentLines.hpp"
 #include "SceneAnimationFactory.hpp"
 #include "AnimationVmBindings.hpp"
+#include "ResourceFile.hpp"
+#include "SoundQueue.hpp"
 
 extern "C" int __stdcall TitleMusicPageProbe(int operation, TitleSceneView *scene,
     char *cursor, int *remaining, char *destination, RenderBatchView *renderer,
@@ -15,6 +17,8 @@ extern "C" int __stdcall TitleMusicPageProbe(int operation, TitleSceneView *scen
     case 1: return reinterpret_cast<int>(ReadTitleMusicCommentLine(cursor, remaining, destination));
     case 2: return reinterpret_cast<int>(SkipTitleMusicCommentLine(cursor, remaining));
     case 3: return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));
+    case 4: return reinterpret_cast<int>(LoadResourceFile(cursor, reinterpret_cast<unsigned int *>(remaining), script));
+    case 5: EnqueueSoundCommand(reinterpret_cast<SoundManagerQueueView *>(file), script, layer, cursor); return 0;
     default: return CreateSceneAnimationVmId(file, script, layer, position, flags).value;
     }
 }
