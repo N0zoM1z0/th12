@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher 309/311: distinct conditional endpoint values
+restore the native x87 selection paths; explicit nonpositive-duration
+clears preserve speed-then-radius order. Interval525/native528 (was515),
+selected owner17,588/native17,740, all143 classes and117/42 reads.
+
 December 11 dispatcher 434: compute the signed rank interpolation
 result before resolving IntDestination. Interval73/native73 (was77),
 native arithmetic/store order, selected owner17,584/native17,740,

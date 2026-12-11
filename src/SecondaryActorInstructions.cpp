@@ -845,16 +845,20 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
-        if (!(speed > -999999.0)) speed = motion->speed;
-        SecondaryMotionPair speedTarget = {0.0f, speed};
+        float targetSpeed = speed > -999999.0 ? speed : motion->speed;
+        SecondaryMotionPair speedTarget = {0.0f, targetSpeed};
         SecondaryMotionPair speedInitial = {0.0f, motion->speed};
-        if (!(radial > -999999.0)) radial = motion->radialVelocity;
-        if (!(radius > -999999.0)) radius = motion->radius;
-        SecondaryMotionPair radiusTarget = {radius, radial};
+        float targetRadial = radial > -999999.0 ? radial : motion->radialVelocity;
+        float targetRadius = radius > -999999.0 ? radius : motion->radius;
+        SecondaryMotionPair radiusTarget = {targetRadius, targetRadial};
         SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
         int duration = ReadSecondaryIntArgument(owner->current, 0);
         int mode = ReadSecondaryIntArgument(owner->current, 1);
-        if (duration < 1) speedTween->duration = radiusTween->duration = 0;
+        if (duration <= 0)
+        {
+            speedTween->duration = 0;
+            radiusTween->duration = 0;
+        }
         else
         {
             PairTween(radiusTween, duration, mode, radiusInitial, radiusTarget);

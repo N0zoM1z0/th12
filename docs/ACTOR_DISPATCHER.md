@@ -1668,3 +1668,17 @@ The 526 placement-construction trial introduced null checks/EH state,
 and typed angle assignment did not remove temporary construction. A
 522 switch selector duplicated the second argument read and raised the
 member integer call count to119. Those experiments were discarded.
+
+
+## December 11: separate sentinel-selected pair endpoints in 309/311
+
+Keep the selected speed, radial velocity and radius as distinct values
+from the three script arguments. The natural conditional expressions
+preserve the native x87 selected-value path, including the speed
+`fxch`/fallback and the radial/radius stack comparisons. Separate
+nonpositive-duration stores also retain native speed-then-radius clearing
+order. The selected 309/311 interval is525/native528 bytes (was515).
+The native selection-register and duration/mode live ranges remain open.
+The complete selected contribution is17,588/native17,740 bytes, frame
+0x2d8, all143 ordered destination classes and117/42 member reads. This
+is incremental local codegen evidence, not a complete exact comparison.
