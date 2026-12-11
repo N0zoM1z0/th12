@@ -10,6 +10,12 @@ and cold-exact (52 bytes, one CRT linked field, zero differences). The
 actual shot motion/actor world-position field probe retains ECX/EAX.
 The 500-byte steering caller 0043A480 remains open.
 
+December 11 further dispatcher refinement: opcode 501 uses the existing
+state-relative emission record view until the producer call, restoring the
+position displacements and indexed origin-Z comparison. Interval
+212/native234 (was190); complete17,544/native17,740 (196 short), frame
+0x2e0 and all143 ordered classes. Selected incremental comparison only.
+
 December 11 next selected dispatcher result: opcode 516 restores the two
 rank loads, native x87 interpolation schedule and state-relative speed
 field displacements. Interval 174/native175 (previously153); complete

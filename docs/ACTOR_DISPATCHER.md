@@ -1385,3 +1385,18 @@ register and stack-home differences. The complete PDB contribution grows
 from 17,496 to 17,528 bytes (212 short of native), frame 0x2e0, with all
 143 ordered opcode destination classes retained. This is an incremental
 relink against retained support objects, not an accepted cold exact replay.
+
+
+## December 11: recover the state-relative opcode 501 position writes
+
+The direct emission arm now retains the existing state-relative record
+overlay while calculating its position. Only at the call to the emission
+producer does it select the actual request start at 0x48c. This restores
+the position-store displacements (0x490/0x494/0x498 in both
+branch paths) and the indexed origin-Z comparison at 0x1594. The existing
+vector helper and distance-squared setup/reset remain unchanged. The
+selected primary-TU relink grows the 501 interval from 190 to 212 bytes
+(native 234) and the complete PDB contribution from 17,528 to 17,544 bytes
+(native 17,740); frame 0x2e0 and all 143 ordered opcode classes remain.
+The vector base and private emission-producer ABI still differ. This is
+a selected incremental link, not an exact cold replay.

@@ -1107,10 +1107,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 501:
     {
         int index = ReadIntArgument(0);
-        SessionActorEmissionRequest &request = Request(this, index);
-        SetEmissionPosition(this, index, request.position);
+        SecondaryActorInstructionEmissionBaseView *record =
+            reinterpret_cast<SecondaryActorInstructionEmissionBaseView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(index) * sizeof(SecondaryConstructionRecord));
+        SetEmissionPosition(this, index, record->position);
         reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = At<float>(this, 0x16c8);
-        EmitSessionActorRecords(&request);
+        EmitSessionActorRecords(reinterpret_cast<SessionActorEmissionRequest *>(&record->descriptor));
         reinterpret_cast<SessionActorEmissionHostFields *>(g_SecondaryActorFiles)->minimumDistanceSquared = 0.0f;
         break;
     }
