@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 options page/display focused real-CRT fixture passes all five
+rows, digit sprite/visibility, attenuation, default reset, volume bounds,
+preview, cancel and joystick routing. See TITLE_SCENE_LIFETIME.md.
+
 December 11 title slot query43F110/26 strict exact, two fields:
 logical slot/scene parameter order plus AnimationVmId value-array
 projection. Both same-TU linked leaves and frame COFF leaf freshly

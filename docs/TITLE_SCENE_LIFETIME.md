@@ -766,3 +766,12 @@ The 12-byte gameplay-frame COFF owner also passes fresh selected replay.
 Three natural loop rewrites of the separate menu-move owner were tested
 in its existing receipt-bound caller graph: all 128/native121 bytes,
 96 positional differences versus the maintained 121/40. None adopted.
+
+The focused options-page fixture now passes on VC9 i386 with the real CRT.
+It exercises all five option rows, both duplicated volume-digit groups,
+leading-digit visibility, attenuation, event ordering, volume clamping,
+periodic sound preview, defaults, cancel and joystick-subpage routing.
+The maintained lookup, sprite binding, animation events, timer predicate
+and selection stack are executed; device audio, VM allocation and script
+execution remain test observation boundaries. No original-game runtime or
+exact code generation claim follows from the fixture.
