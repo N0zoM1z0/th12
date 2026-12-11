@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 camera initializer refined801/native807, all69 fields,
+shifted diagnostic765->633. Camera/pause focused source fixture passes
+including actual VC9 format rounding and lock balance. Existing
+InsertPauseContinueScore cold COFF still exact with shared type.
+See RUNTIME_CAMERA_INITIALIZATION.md and PAUSE_RECORD_TIMING_LIFETIME.md.
+
 December 11 camera native interleaving improves cold775->801/native807,
 69/69 fields, shifted diagnostic765->633. Focused full byte-state camera
 and pause timing/lifetime/ASCII/lock fixture passes (test-only clock).

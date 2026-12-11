@@ -58,3 +58,12 @@ expectation was corrected without modifying the maintained arithmetic.
 All focused examples pass. The affected high-score COFF owner
 InsertPauseContinueScore is rebuilt with the shared physical header inputs
 and remains strictly exact. No original runtime equivalence claim.
+
+The same focused camera/pause fixture verifies actual factory/registration,
+all five FPS color/format examples (including the real VC9 40.0fps
+rounding), skipped display modes, absent ASCII owner, actual frame timing
+arithmetic with a deterministic test-only clock, backwards sample,
+conditional dialogue accumulation, direct/global release and critical
+depth balance. All pass. The shared complete timing type is now listed
+as an input of InsertPauseContinueScore; fresh normal COFF comparison
+retains its365-byte exact contribution. No original game runtime claim.

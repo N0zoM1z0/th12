@@ -33,3 +33,14 @@ full byte-state checks, including untouched matrices, offsets, fields and
 the distinct receiver. No graphics API or original executable is run. The
 fixture also exercises pause timing registration, drawing and lifetime.
 See PAUSE_RECORD_TIMING_LIFETIME.md.
+
+The actual interleaved middle viewport writes during the first camera
+vector setup give801/native807 bytes and all69 candidate fields bound.
+Selected positional diagnostic improves765 to633, with fresh cold extent
+rejection; no exact credit.
+
+`scripts/test-runtime-camera-pause-timing.py` executes the maintained
+camera initializer and pause timing owners with the real VC9 CRT. Both
+receiver flag variants are checked against independent full-runtime byte
+expectations, including untouched fields and a deliberately different
+global flag. The fixture passes without graphics or original game files.
