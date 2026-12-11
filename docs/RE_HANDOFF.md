@@ -10,6 +10,11 @@ before the final slot read, matching the native arithmetic order.
 Interval84/native84; outgoing argument setup still differs. Selected
 owner17,588/native17,740, all143 classes. No exactness.
 
+December 11 dispatcher427: integral counter divisor and direct host-call
+argument evaluation restore native fidiv, float rounding and outgoing
+stack store before the final argument read. Interval84/native84; complete
+selected17,588/native17,740, all143 classes and117/42 member reads.
+
 December 11 dispatcher record setters: 502/504/505/508/600/601 use one
 typed state-relative emission accessor, restoring native store offsets.
 Each interval is one byte longer than native; selected complete owner

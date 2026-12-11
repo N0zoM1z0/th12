@@ -1013,8 +1013,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         float value = ReadSecondaryFloatArgument(owner->current, 1);
         int base = counter.unknown004;
         int integer = ReadIntArgument(2);
-        volatile float ratio = static_cast<float>(static_cast<double>(value) / base);
-        int slot = ReadIntArgument(0); SetActorInstructionHostPair(slot, integer, ratio); break;
+        SetActorInstructionHostPair(ReadIntArgument(0), integer,
+            static_cast<float>(static_cast<double>(value) / base));
+        break;
     }
     case 529: hook1768 = g_SecondaryInstructionUpdateHooks[ReadIntArgument(0)]; break;
     case 530: hook176c = g_SecondaryInstructionDamageHooks[ReadIntArgument(0)]; break;

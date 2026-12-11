@@ -1634,3 +1634,19 @@ the original source qualification is unknown. The final outgoing stack
 argument is still scheduled after the read in the candidate. Interval
 84/native84, selected complete owner17,588/native17,740, frame0x2d8,
 all143 ordered classes and117/42 member reads retained. No exact claim.
+
+## December 11: restore the integral divisor and outgoing argument evaluation in 427
+
+The host-pair ratio divides a captured float value by the captured integer
+counter, not a separately float-rounded divisor. The integral divisor
+expression introduced alongside the record setter checkpoint recovers
+`fidiv` from the native owner. Passing the float-rounded result directly
+as the third argument of the host call restores VC9's right-to-left
+argument evaluation: the ratio is computed, rounded and placed in the
+outgoing stack slot before the final integer argument reader runs. The
+selected 84-byte interval now has the native computation/call order
+without a volatile local. The volatile-local trial instead stored the
+ratio before the read but deferred its outgoing stack store. The complete
+selected primary owner remains17,588/native17,740, frame0x2d8, all143
+ordered opcode classes and117/42 member calls. Reader private ABI and
+stack offsets still differ. Selected incremental comparison only.
