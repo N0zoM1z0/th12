@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher random context: independent actual RNG inputs
+restore two native ESI text-state loads and motion stack home/EDI tween
+in312/313, interval651/native653 (was624). Selected owner17,616/native17,740,
+all143 classes and117/42 reads. Reproducible probe recipe; incremental
+relink, no full cold receipt.
+
 December 11 value animation refresh: 004214B0/473 complete natural
 C++ using existing host auxiliary slots and queue. Selected cold471
 bytes, all15 fields role-bound,351 diagnostic differences. Three

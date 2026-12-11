@@ -1730,3 +1730,26 @@ but the actual ID passing and local branch shapes improve. Frame0x2d8,
 all143 ordered classes,117/42 member reads and five BindScript calls
 remain. The private factory ABI and ID-cell receiver registers remain
 open. No exactness or full runtime claim.
+
+
+## December 11: preserve the real independent random-generator context
+
+The selected dispatcher graph formerly specialized RandomNext16 to the
+text RNG cell, omitting the two native state-address loads in312/313.
+The new bounded entry retains the actual adapter and the same independent
+RandomNext16/32 two-state calls used by the established random probe.
+This is a genuine input contract, not a register declaration or replacement
+RNG implementation. With the actual Random.cpp provider, VC9 recovers
+the two ESI state inputs, the motion pointer's stack home and EDI tween
+pointer. The 312/313 interval grows from624 to651/native653. Complete
+selected owner17,616/native17,740, frame0x2d8, all143 ordered classes,
+117/42 member reads and five BindScript calls retained. Native pair-copy
+scheduling and private integer reader ABI remain open.
+
+The maintained recipe selects the new probe; the prior probe remains
+available unchanged for older contexts. The primary and new probe were
+compiled and relinked with the retained actual support objects. This is
+not a fresh cold receipt of the entire dispatcher graph. Adding a separate
+member integer-reader call did not change the bridge ABI, and scoped
+volatile radii in512/513/532/533 retained the previous shared tail; neither
+experiment is retained.
