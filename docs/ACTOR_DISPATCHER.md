@@ -1620,3 +1620,17 @@ owner remains 17,588/native17,740 with frame0x2d8, all143 ordered opcode
 destination classes,117/42 member argument reads and five BindScript calls.
 Index multiplication and receiver register scheduling still differ; no
 complete exactness or runtime equivalence is asserted.
+
+
+## December 11: retain the rounded host-pair ratio before the final read
+
+Opcode427 divides the captured float by the captured integral counter in
+the x87 evaluation type. The prior selected build already lowered the
+division to fidiv, but scheduled it after the slot argument reader. The
+actual float scratch store in the native arm precedes that reader. Keeping
+the rounded ratio in a volatile local restores the calculation and first
+store before the final read. This expresses the observed rounding point;
+the original source qualification is unknown. The final outgoing stack
+argument is still scheduled after the read in the candidate. Interval
+84/native84, selected complete owner17,588/native17,740, frame0x2d8,
+all143 ordered classes and117/42 member reads retained. No exact claim.

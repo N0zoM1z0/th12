@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher 427: retain integer divisor and rounded ratio
+before the final slot read, matching the native arithmetic order.
+Interval84/native84; outgoing argument setup still differs. Selected
+owner17,588/native17,740, all143 classes. No exactness.
+
 December 11 dispatcher record setters: 502/504/505/508/600/601 use one
 typed state-relative emission accessor, restoring native store offsets.
 Each interval is one byte longer than native; selected complete owner
