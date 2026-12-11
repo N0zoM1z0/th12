@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 character/shot integrated real-CRT fixture passes same/changed
+character, nine events, clear indicators, Extra exclusions, practice and
+normal/Extra game handoff, cancel/retirement. Both owner frontiers
+remain nonexact. Two further reader trials regressed to94/105;
+retained89. See TITLE_SCENE_LIFETIME.md.
+
 December 11 music room focused real-CRT fixture passes twelve tracks,
 parser, scrolling/locked prompt/comments, play and failure/exit cleanup.
 Reader89 retained after three regressing loop variants. See TITLE_SCENE_LIFETIME.md.

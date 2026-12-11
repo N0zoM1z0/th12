@@ -923,3 +923,21 @@ ReadTitleMusicCommentLine candidate and the 59-byte skip body. Three
 new ordinary newline-test/advance loop variants produced 95 or 105
 bytes and regressed the positional comparison; the maintained reader
 is unchanged and remains nonexact.
+
+## Character-to-shot integrated fixture
+
+The selected VC9 i386 real-CRT fixture now exercises both maintained
+selection pages together with the actual selection stack/timer setters,
+VM lookup, related-script lookup, slot creation/retirement, events and
+flag-bit helpers. It verifies paired clear indicators, all nine
+character confirmation events, same-character shot restoration and
+changed-character reset without early session publication, practice
+handoff at frame 10, normal and Extra game handoff at frame 40, Extra
+character/shot exclusions, and both cancel/retirement paths. Animation
+allocation, VM execution, audio and scene-transition services are
+observation boundaries; original-game runtime equivalence is not claimed.
+The earlier incremental machine-code frontiers remain nonexact.
+
+Two further comment reader loop trials using a shared conditional
+remaining-byte store recovered the instruction ordering locally but
+expanded the full owner to 94/105 bytes; they were not retained.
