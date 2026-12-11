@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 runtime window startup450A70/577 and log save44F2C0/98
+newly sourced. Window cold588/577, all43 fields bound, nonexact; log
+save strict exact98/all13 fields. See RUNTIME_WINDOW_STARTUP.md.
+
 December 11 complete frame scheduling450080/337,4503F0/397 and450600/286
 now sourced, actual camera/chain/worker/draw and three present providers.
 Cold338/337,398/397,287/286; all30/33/28 fields role-bound. Shared

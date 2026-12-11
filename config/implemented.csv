@@ -1024,3 +1024,5 @@ PresentRuntimeFrameAdaptive
 ScheduleRuntimeFrameAdaptive
 ScheduleRuntimeFrameFixed
 ScheduleRuntimeFramePaced
+CreateMainRuntimeWindow
+SaveRuntimeLog

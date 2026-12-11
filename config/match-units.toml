@@ -29465,3 +29465,91 @@ linkages = [
   { offset = 264, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
   { offset = 276, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2488 },
 ]
+
+[units.create-main-runtime-window]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeWindowStartup.cpp"
+inputs = ["src/RuntimeWindowStartup.hpp", "src/MainWindow.hpp", "src/DirectInputSetup.hpp", "src/RuntimeFramePresent.hpp", "src/RuntimeSceneOwners.hpp"]
+support_sources = ["src/MainWindow.cpp", "probes/runtime-window-startup-context.cpp"]
+output_dir = "build/match-linked/RuntimeWindowStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeWindowStartupProbe@24"
+functions = ["CreateMainRuntimeWindow"]
+symbol = "?CreateMainRuntimeWindow@@YGHPAUHINSTANCE__@@@Z"
+target_address = 0x00450A70
+size = 577
+linkages = [
+  { offset = 52, type = "DIR32", symbol = "__imp__GetStockObject@4", target = 0x00498010, addend = 0 },
+  { offset = 69, type = "DIR32", symbol = "__imp__LoadCursorA@8", target = 0x0049827C, addend = 0 },
+  { offset = 90, type = "DIR32", symbol = "?MainWindowProc@@YGJPAUHWND__@@IIJ@Z", target = 0x0044FE00, addend = 0 },
+  { offset = 96, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2836 },
+  { offset = 106, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2840 },
+  { offset = 118, type = "DIR32", symbol = "??_C@_04NLLCBHDK@BASE?$AA@", target = 0x004A2694, addend = 0 },
+  { offset = 124, type = "DIR32", symbol = "__imp__RegisterClassA@4", target = 0x00498210, addend = 0 },
+  { offset = 131, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 485 },
+  { offset = 136, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2880 },
+  { offset = 167, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 486 },
+  { offset = 174, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 276 },
+  { offset = 182, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 491 },
+  { offset = 210, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2880 },
+  { offset = 216, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 124 },
+  { offset = 222, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 128 },
+  { offset = 228, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 132 },
+  { offset = 234, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 136 },
+  { offset = 240, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 140 },
+  { offset = 246, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 144 },
+  { offset = 252, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 148 },
+  { offset = 258, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 152 },
+  { offset = 264, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 156 },
+  { offset = 270, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 160 },
+  { offset = 276, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 164 },
+  { offset = 282, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 168 },
+  { offset = 288, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+  { offset = 318, type = "DIR32", symbol = "??_C@_0DF@GNLDFMOM@?$JD?$IM?$JF?$PL?$JA?$KP?$JI?$EA?$JBD?$IB?$EA?$IB?$GA?5Undefined?5Fantast@", target = 0x004A269C, addend = 0 },
+  { offset = 323, type = "DIR32", symbol = "??_C@_04NLLCBHDK@BASE?$AA@", target = 0x004A2694, addend = 0 },
+  { offset = 330, type = "DIR32", symbol = "__imp__CreateWindowExA@48", target = 0x00498250, addend = 0 },
+  { offset = 341, type = "DIR32", symbol = "__imp__GetSystemMetrics@4", target = 0x00498278, addend = 0 },
+  { offset = 430, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 500 },
+  { offset = 445, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 496 },
+  { offset = 458, type = "DIR32", symbol = "??_C@_0DF@GNLDFMOM@?$JD?$IM?$JF?$PL?$JA?$KP?$JI?$EA?$JBD?$IB?$EA?$IB?$GA?5Undefined?5Fantast@", target = 0x004A269C, addend = 0 },
+  { offset = 463, type = "DIR32", symbol = "??_C@_04NLLCBHDK@BASE?$AA@", target = 0x004A2694, addend = 0 },
+  { offset = 471, type = "DIR32", symbol = "__imp__CreateWindowExA@48", target = 0x00498250, addend = 0 },
+  { offset = 478, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 16 },
+  { offset = 484, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 0 },
+  { offset = 490, type = "DIR32", symbol = "__imp__GetWindowRect@8", target = 0x00498230, addend = 0 },
+  { offset = 495, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 0 },
+  { offset = 500, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 88 },
+  { offset = 522, type = "DIR32", symbol = "__imp__SendMessageA@16", target = 0x00498238, addend = 0 },
+  { offset = 544, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x00498084, addend = 0 },
+  { offset = 550, type = "DIR32", symbol = "?g_InputWindow@@3PAUHWND__@@A", target = 0x004CF3F0, addend = 0 },
+]
+
+[units.save-runtime-log]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/RuntimeLogSaving.cpp"
+inputs = ["src/RuntimeWindowStartup.hpp", "src/ErrorLog.hpp", "src/WholeFile.hpp"]
+support_sources = ["src/LogBuffer.cpp", "src/WholeFile.cpp", "probes/runtime-log-saving-context.cpp"]
+output_dir = "build/match-linked/RuntimeLogSaving"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeLogSavingProbe@20"
+functions = ["SaveRuntimeLog"]
+symbol = "?SaveRuntimeLog@@YAXXZ"
+target_address = 0x0044F2C0
+size = 98
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 8192 },
+  { offset = 6, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 13, type = "DIR32", symbol = "??_C@_0DO@MLBKKHLL@?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@", target = 0x004A247C, addend = 0 },
+  { offset = 18, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 23, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00464220, addend = 0 },
+  { offset = 32, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 8196 },
+  { offset = 42, type = "DIR32", symbol = "??_C@_03MGHMBJCF@log?$AA@", target = 0x004A24BC, addend = 0 },
+  { offset = 47, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 55, type = "DIR32", symbol = "__imp__MessageBoxA@16", target = 0x0049824C, addend = 0 },
+  { offset = 60, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 79, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004B0EC8, addend = 0 },
+  { offset = 86, type = "DIR32", symbol = "??_C@_09HEPPHMDG@?4?1log?4txt?$AA@", target = 0x004A24C0, addend = 0 },
+  { offset = 91, type = "REL32", symbol = "?WriteWholeFile@@YGHPBDPBXI@Z", target = 0x00463E80, addend = 0 },
+]
