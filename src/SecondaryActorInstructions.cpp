@@ -268,7 +268,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     SecondaryActorInstructionEmissionSpeedRecordView *selectedSpeedRecord;
     SecondaryActorInstructionEmissionRecordView *selectedEmissionRecord;
     int secondArgument;
-    float selectedSpeed;
+    double selectedSpeed;
     int selectedCount;
     int selectedIndex;
     unsigned int selectedOffset;

@@ -1493,3 +1493,18 @@ compiler still schedules the shared middle/high paths after 518 rather
 than within 517, so interval lengths are not uniformly improved. The
 selected result is a call-graph/control-flow refinement, not exactness.
 No assembly, synthetic parameters or padding was added.
+
+
+## December 11: keep the shared rank-speed value in the evaluation type
+
+The first speed in the 514/515 shared tail is consumed immediately by
+the float field store before the second argument is evaluated. A double
+local preserves the x87 evaluation result until that store, eliminating
+the redundant candidate float scratch store/reload. The selected relink
+shows the direct `fstp` to the speed field followed by the second reader
+call, as in the native tail. The 515 interval decreases by eight bytes
+(166 to 158); 514 remains126/native159 and 515 native118. The shared
+block placement and state-relative address register are still different.
+Complete owner17,524/native17,740, frame0x2d8, all143 ordered classes,
+117/42 actor argument calls and five BindScript calls retained. This is
+selected incremental codegen evidence only, not exactness.
