@@ -694,3 +694,23 @@ sound, saved/practice/Extra difficulty paths, and return with existing
 background VMs. VM allocation, interpreter execution and sound are
 test-only observation boundaries, not original-game runtime validation.
 No diagnostic anchor executable is run.
+
+
+## Title options page (4411D0)
+
+The complete 860-byte five-state owner now has natural C++ source in
+TitleOptionsPage.cpp: opens script 1 at layer 23, resets selection,
+navigates the five rows and dispatches VM selection events, tests sound
+on each new 60-frame multiple, adjusts both signed volume bytes in
+five-point steps with native clamping, restores defaults 100/80/0,
+and routes exit/joystick after a ten-frame closing delay. The first
+cancel selects the exit row; the next cancels the menu. The two display
+owners at 441530 and 4426B0 are explicit unresolved logical interfaces
+in this initial graph. The title frame uses the real page rather than
+the earlier boundary declaration.
+
+Fresh selected cold linked candidate 824/native860, all 54 candidate
+external fields role-bound against 54 native, six local fields.
+Two consolidated pressed-input loads and a duplicated selection-event/
+highlight path account for the field multiplicity differences.
+Strict complete-size guard rejects the candidate; no exact credit.

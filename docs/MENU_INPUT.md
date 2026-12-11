@@ -189,3 +189,7 @@ exact, move121 retains its previous 40 differences. The existing
 menu input real-CRT fixture passes stack saturation and restoration,
 movement, timer and keyboard tests after this source change.
 No padding, forced register ABI or comparator changes.
+
+The same smaller main-page receipt-bound graph also strictly verifies
+PopMenuSelection (48 bytes, zero fields); its selected recipe now uses
+that graph, avoiding a redundant joystick-only support build.

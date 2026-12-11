@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 options page4411D0/860 now sourced across five states,
+volume/defaults/sound preview and submenu routing. Selected cold
+824/860,54/54 candidate external fields vs54 native,6 local; nonexact.
+Display owners441530 and4426B0 still open. Pop48 verified again in
+the reduced actual main-page context. See TITLE_SCENE_LIFETIME.md.
+
 December 11 selection push464900/61 strict exact: increment/clamp
 before exclusion clear, actual main-page context. Fresh affected
 pop48 remains exact, move121 retains40 differences; menu input
