@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher object vector: 604/605 share one actual position
+snapshot, restoring native stack+24h/28h/2Ch and 605 interval80/native80
+(was92). Selected full17628/native17740, aggregate deviations542->520;
+all143 classes and117/42 reads retained. Frame2D0h vs native2D8h remains
+open; no padding or exact credit. Selected incremental comparison.
+
 December 11 independent list-owner deletion wrapper00428230/21 is newly
 sourced and exact, real destructor004280D0 followed by CRT deletion and
 original address return, both linked fields replayed. Original incoming

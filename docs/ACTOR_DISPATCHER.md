@@ -1795,3 +1795,19 @@ classes,117/42 member reads and five BindScript calls. Across142 intervals
 absolute extent deviations decrease549->542. The new entry and primary
 were compiled and linked with unchanged retained support objects. No cold
 whole-graph receipt, exact acceptance or original runtime parity claimed.
+
+
+## December 11: share the actual object-position snapshot in 604/605
+
+Both native object-position arms fill the same three-word stack snapshot
+at ESP+24h/28h/2Ch after a successful object lookup. 604 copies it into
+the object position at50h, while605 passes its address to the real SetVector
+owner. A single ordinary CameraVector scratch shared by these mutually
+exclusive cases restores those exact displacements and 605's 80/native80
+interval (was92). 604 remains90/native90. The full selected owner is
+17628/native17740; all143 ordered destination classes,117/42 member argument
+reads and five BindScript calls are preserved. Across142 intervals the sum
+of absolute deviations improves542->520. The frame shrinks from2D8h to2D0h
+(native2D8h) and other stack homes move; this is a retained local structural
+improvement, not an exact owner. No inert storage is added to force the frame.
+Selected primary/probe incremental relink only.

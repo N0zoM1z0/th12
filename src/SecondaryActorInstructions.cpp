@@ -278,6 +278,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     SecondaryInstruction *instruction = owner->current->instruction;
     short opcode = instruction->opcode;
     ActorInstructionSettingsScratch settingsScratch;
+    CameraVector objectPosition;
     // The emission selection cases share their final writes after resolving
     // the first value and choosing the second argument.
     SecondaryActorInstructionEmissionSpeedRecordView *selectedSpeedRecord;
@@ -1643,11 +1644,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
         if (object)
         {
-            CameraVector position;
-            position.x = ReadFloatArgument(1);
-            position.y = ReadFloatArgument(2);
-            position.z = 0.0f;
-            At<CameraVector>(object, 0x50) = position;
+            objectPosition.x = ReadFloatArgument(1);
+            objectPosition.y = ReadFloatArgument(2);
+            objectPosition.z = 0.0f;
+            At<CameraVector>(object, 0x50) = objectPosition;
         }
         break;
     }
@@ -1656,11 +1656,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SessionInstructionObjectView *object = FindSessionInstructionObject(ReadIntArgument(0));
         if (object)
         {
-            CameraVector position;
-            position.x = ReadFloatArgument(1);
-            position.y = ReadFloatArgument(2);
-            position.z = 0.0f;
-            object->SetVector(&position);
+            objectPosition.x = ReadFloatArgument(1);
+            objectPosition.y = ReadFloatArgument(2);
+            objectPosition.z = 0.0f;
+            object->SetVector(&objectPosition);
         }
         break;
     }
