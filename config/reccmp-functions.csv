@@ -1018,3 +1018,7 @@ CopyBackBufferToAnimationTexture,0x004609D0,function
 FlushAnimationBackBufferCopies,0x0044F4B0,function
 CaptureRuntimeSnapshot,0x0042FCA0,function
 WriteRuntimeSnapshot,0x0042FBB0,function
+PrepareRuntimePresent,0x00450810,function
+PresentRuntimeFrame,0x00450580,function
+PresentRuntimeFramePaced,0x00450720,function
+PresentRuntimeFrameAdaptive,0x004501E0,function

@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 frame presentation owners450810/156,450580/119,450720/226,
+4501E0/525 now sourced with actual snapshot/copy, device recovery and
+clock/timing providers. Ordinary119 and paced226 strict exact (15/24
+fields); preparation156/156 six stack differences; adaptive501/525
+32/32 fields, nonexact. See RUNTIME_FRAME_PRESENT.md.
+
 December 11 snapshot capture42FCA0/524 and actual CRT writer42FBB0/229
 newly sourced. Writer strict exact229,26/26 fields; capture cold527/524,
 38/39 fields, nonexact. Real bottom-up BGR and shared-file lifetime.

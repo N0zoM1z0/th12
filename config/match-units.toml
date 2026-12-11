@@ -29176,3 +29176,153 @@ linkages = [
   { offset = 214, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1768 },
   { offset = 221, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1744 },
 ]
+
+[units.prepare-runtime-present]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeFramePresent.cpp"
+inputs = ["src/RuntimeFramePresent.hpp", "src/RuntimeSnapshot.hpp", "src/AnimationBackBufferCopy.hpp", "src/RuntimeSurfaceCapture.hpp", "src/DeviceInitialization.hpp", "src/FrameClock.hpp", "src/PauseRecordFrameTiming.hpp", "src/SessionDistortionTiming.hpp"]
+support_sources = ["src/RuntimeSnapshot.cpp", "src/AnimationBackBufferCopy.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/LogBuffer.cpp", "src/DebugTraces.cpp", "src/RenderBatch.cpp", "src/RuntimeSurfaces.cpp", "src/AnimationRenderTargets.cpp", "src/RuntimeSurfaceCapture.cpp", "src/RuntimeDeviceState.cpp", "src/FrameClock.cpp", "src/PauseRecordFrameTiming.cpp", "src/SessionDistortionTiming.cpp", "src/SessionDistortionTimingCode.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "probes/runtime-frame-present-context.cpp"]
+normal_support_sources = ["src/DebugTraces.cpp", "src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/RuntimeFramePresent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeFramePresentProbe@40"
+functions = ["PrepareRuntimePresent"]
+symbol = "?PrepareRuntimePresent@@YAXXZ"
+target_address = 0x00450810
+size = 156
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 22, type = "REL32", symbol = "?FlushAnimationBackBufferCopies@@YAXXZ", target = 0x0044F4B0, addend = 0 },
+  { offset = 28, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 39, type = "DIR32", symbol = "??_C@_08HLGCJJEE@snapshot?$AA@", target = 0x004A2644, addend = 0 },
+  { offset = 44, type = "REL32", symbol = "__mkdir", target = 0x0046D585, addend = 0 },
+  { offset = 59, type = "DIR32", symbol = "??_C@_0BE@JAHEAGLF@snapshot?1th?$CF?43d?4bmp?$AA@", target = 0x004A2650, addend = 0 },
+  { offset = 65, type = "REL32", symbol = "_sprintf", target = 0x0046CBBB, addend = 0 },
+  { offset = 78, type = "REL32", symbol = "?FileExists@@YGHPBD@Z", target = 0x00463DF0, addend = 0 },
+  { offset = 106, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+  { offset = 130, type = "REL32", symbol = "?CaptureRuntimeSnapshot@@YGHPBD@Z", target = 0x0042FCA0, addend = 0 },
+  { offset = 145, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+]
+
+[units.present-runtime-frame]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/RuntimeFramePresent.cpp"
+inputs = ["src/RuntimeFramePresent.hpp", "src/RuntimeSnapshot.hpp", "src/AnimationBackBufferCopy.hpp", "src/RuntimeSurfaceCapture.hpp", "src/DeviceInitialization.hpp", "src/FrameClock.hpp", "src/PauseRecordFrameTiming.hpp", "src/SessionDistortionTiming.hpp"]
+support_sources = ["src/RuntimeSnapshot.cpp", "src/AnimationBackBufferCopy.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/LogBuffer.cpp", "src/DebugTraces.cpp", "src/RenderBatch.cpp", "src/RuntimeSurfaces.cpp", "src/AnimationRenderTargets.cpp", "src/RuntimeSurfaceCapture.cpp", "src/RuntimeDeviceState.cpp", "src/FrameClock.cpp", "src/PauseRecordFrameTiming.cpp", "src/SessionDistortionTiming.cpp", "src/SessionDistortionTimingCode.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "probes/runtime-frame-present-context.cpp"]
+normal_support_sources = ["src/DebugTraces.cpp", "src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/RuntimeFramePresent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeFramePresentProbe@40"
+functions = ["PresentRuntimeFrame"]
+symbol = "?PresentRuntimeFrame@@YAXXZ"
+target_address = 0x00450580
+size = 119
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?PrepareRuntimePresent@@YAXXZ", target = 0x00450810, addend = 0 },
+  { offset = 7, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 32, type = "REL32", symbol = "?ReleaseRuntimeSurfaces@@YAXXZ", target = 0x00431700, addend = 0 },
+  { offset = 37, type = "REL32", symbol = "?ReleaseAnimationRenderTargets@@YAXXZ", target = 0x0044F370, addend = 0 },
+  { offset = 42, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 52, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 244 },
+  { offset = 60, type = "REL32", symbol = "?RecreateAnimationRenderTargets@@YAXXZ", target = 0x0044F400, addend = 0 },
+  { offset = 65, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 0 },
+  { offset = 70, type = "REL32", symbol = "?CaptureRuntimeSurfaces@@YGXPAURuntimeSurfaceCaptureView@@@Z", target = 0x00431630, addend = 0 },
+  { offset = 75, type = "REL32", symbol = "?InitializeRuntimeDeviceState@@YAXXZ", target = 0x00451200, addend = 0 },
+  { offset = 81, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1396 },
+  { offset = 91, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004B43E0, addend = 0 },
+  { offset = 99, type = "REL32", symbol = "?UpdatePauseRecordFrameTiming@@YAHXZ", target = 0x0041CB70, addend = 0 },
+  { offset = 105, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 113, type = "REL32", symbol = "?UpdateSessionDistortionTiming@@YAXXZ", target = 0x0040DD50, addend = 0 },
+]
+
+[units.present-runtime-frame-paced]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/RuntimeFramePresent.cpp"
+inputs = ["src/RuntimeFramePresent.hpp", "src/RuntimeSnapshot.hpp", "src/AnimationBackBufferCopy.hpp", "src/RuntimeSurfaceCapture.hpp", "src/DeviceInitialization.hpp", "src/FrameClock.hpp", "src/PauseRecordFrameTiming.hpp", "src/SessionDistortionTiming.hpp"]
+support_sources = ["src/RuntimeSnapshot.cpp", "src/AnimationBackBufferCopy.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/LogBuffer.cpp", "src/DebugTraces.cpp", "src/RenderBatch.cpp", "src/RuntimeSurfaces.cpp", "src/AnimationRenderTargets.cpp", "src/RuntimeSurfaceCapture.cpp", "src/RuntimeDeviceState.cpp", "src/FrameClock.cpp", "src/PauseRecordFrameTiming.cpp", "src/SessionDistortionTiming.cpp", "src/SessionDistortionTimingCode.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "probes/runtime-frame-present-context.cpp"]
+normal_support_sources = ["src/DebugTraces.cpp", "src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/RuntimeFramePresent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeFramePresentProbe@40"
+functions = ["PresentRuntimeFramePaced"]
+symbol = "?PresentRuntimeFramePaced@@YGXPAURuntimeFramePacingView@@@Z"
+target_address = 0x00450720
+size = 226
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 491 },
+  { offset = 25, type = "DIR32", symbol = "__real@3f91111111111111", target = 0x004A3DE8, addend = 0 },
+  { offset = 58, type = "DIR32", symbol = "__real@408f400000000000", target = 0x004A3D30, addend = 0 },
+  { offset = 64, type = "DIR32", symbol = "__real@400c000000000000", target = 0x004A4218, addend = 0 },
+  { offset = 69, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 80, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x00498084, addend = 0 },
+  { offset = 93, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 101, type = "REL32", symbol = "?PrepareRuntimePresent@@YAXXZ", target = 0x00450810, addend = 0 },
+  { offset = 106, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 131, type = "REL32", symbol = "?ReleaseRuntimeSurfaces@@YAXXZ", target = 0x00431700, addend = 0 },
+  { offset = 136, type = "REL32", symbol = "?ReleaseAnimationRenderTargets@@YAXXZ", target = 0x0044F370, addend = 0 },
+  { offset = 141, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 151, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 244 },
+  { offset = 159, type = "REL32", symbol = "?RecreateAnimationRenderTargets@@YAXXZ", target = 0x0044F400, addend = 0 },
+  { offset = 164, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 0 },
+  { offset = 169, type = "REL32", symbol = "?CaptureRuntimeSurfaces@@YGXPAURuntimeSurfaceCaptureView@@@Z", target = 0x00431630, addend = 0 },
+  { offset = 174, type = "REL32", symbol = "?InitializeRuntimeDeviceState@@YAXXZ", target = 0x00451200, addend = 0 },
+  { offset = 180, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1396 },
+  { offset = 189, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 198, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004B43E0, addend = 0 },
+  { offset = 206, type = "REL32", symbol = "?UpdatePauseRecordFrameTiming@@YAHXZ", target = 0x0041CB70, addend = 0 },
+  { offset = 212, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 220, type = "REL32", symbol = "?UpdateSessionDistortionTiming@@YAXXZ", target = 0x0040DD50, addend = 0 },
+]
+
+[units.present-runtime-frame-adaptive]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeFramePresent.cpp"
+inputs = ["src/RuntimeFramePresent.hpp", "src/RuntimeSnapshot.hpp", "src/AnimationBackBufferCopy.hpp", "src/RuntimeSurfaceCapture.hpp", "src/DeviceInitialization.hpp", "src/FrameClock.hpp", "src/PauseRecordFrameTiming.hpp", "src/SessionDistortionTiming.hpp"]
+support_sources = ["src/RuntimeSnapshot.cpp", "src/AnimationBackBufferCopy.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/LogBuffer.cpp", "src/DebugTraces.cpp", "src/RenderBatch.cpp", "src/RuntimeSurfaces.cpp", "src/AnimationRenderTargets.cpp", "src/RuntimeSurfaceCapture.cpp", "src/RuntimeDeviceState.cpp", "src/FrameClock.cpp", "src/PauseRecordFrameTiming.cpp", "src/SessionDistortionTiming.cpp", "src/SessionDistortionTimingCode.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "probes/runtime-frame-present-context.cpp"]
+normal_support_sources = ["src/DebugTraces.cpp", "src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/RuntimeFramePresent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeFramePresentProbe@40"
+functions = ["PresentRuntimeFrameAdaptive"]
+symbol = "?PresentRuntimeFrameAdaptive@@YGXPAURuntimeFramePacingView@@@Z"
+target_address = 0x004501E0
+size = 525
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 18, type = "DIR32", symbol = "__real@3f91111111111111", target = 0x004A3DE8, addend = 0 },
+  { offset = 26, type = "DIR32", symbol = "__real@408f400000000000", target = 0x004A3D30, addend = 0 },
+  { offset = 32, type = "DIR32", symbol = "__real@4004000000000000", target = 0x004A4238, addend = 0 },
+  { offset = 37, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 161, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 183, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x00498084, addend = 0 },
+  { offset = 189, type = "DIR32", symbol = "__real@3f915b1e5f75270d", target = 0x004A4230, addend = 0 },
+  { offset = 205, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 214, type = "DIR32", symbol = "__real@3f8a9fbe76c8b439", target = 0x004A4228, addend = 0 },
+  { offset = 230, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 239, type = "DIR32", symbol = "__real@3f8a9fbe76c8b439", target = 0x004A4228, addend = 0 },
+  { offset = 251, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 314, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 361, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 369, type = "REL32", symbol = "?PrepareRuntimePresent@@YAXXZ", target = 0x00450810, addend = 0 },
+  { offset = 374, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 399, type = "REL32", symbol = "?ReleaseRuntimeSurfaces@@YAXXZ", target = 0x00431700, addend = 0 },
+  { offset = 404, type = "REL32", symbol = "?ReleaseAnimationRenderTargets@@YAXXZ", target = 0x0044F370, addend = 0 },
+  { offset = 409, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 419, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 244 },
+  { offset = 427, type = "REL32", symbol = "?RecreateAnimationRenderTargets@@YAXXZ", target = 0x0044F400, addend = 0 },
+  { offset = 432, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 0 },
+  { offset = 437, type = "REL32", symbol = "?CaptureRuntimeSurfaces@@YGXPAURuntimeSurfaceCaptureView@@@Z", target = 0x00431630, addend = 0 },
+  { offset = 442, type = "REL32", symbol = "?InitializeRuntimeDeviceState@@YAXXZ", target = 0x00451200, addend = 0 },
+  { offset = 448, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1396 },
+  { offset = 458, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004B43E0, addend = 0 },
+  { offset = 466, type = "REL32", symbol = "?UpdatePauseRecordFrameTiming@@YAHXZ", target = 0x0041CB70, addend = 0 },
+  { offset = 472, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 480, type = "REL32", symbol = "?UpdateSessionDistortionTiming@@YAXXZ", target = 0x0040DD50, addend = 0 },
+  { offset = 485, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 512, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+]

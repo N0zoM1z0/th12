@@ -1017,3 +1017,7 @@ CopyBackBufferToAnimationTexture
 FlushAnimationBackBufferCopies
 CaptureRuntimeSnapshot
 WriteRuntimeSnapshot
+PrepareRuntimePresent
+PresentRuntimeFrame
+PresentRuntimeFramePaced
+PresentRuntimeFrameAdaptive
