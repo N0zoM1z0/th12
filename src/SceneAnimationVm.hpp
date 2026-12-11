@@ -119,6 +119,10 @@ struct SceneAnimationVmView
     }
     void __cdecl FormatRightAlignedText(COLORREF foreground, COLORREF shadow,
         int font, unsigned int spacing, const char *format, ...);
+    void __cdecl FormatPositionedText(int font, COLORREF foreground, COLORREF shadow,
+        int x, unsigned int spacing, const char *format, ...);
+    void __cdecl FormatCenteredText(COLORREF foreground, COLORREF shadow,
+        int font, unsigned int spacing, const char *format, ...);
 };
 struct SceneVmRegistryView
 {

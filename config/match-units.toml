@@ -27734,3 +27734,46 @@ linkages = [
   { offset = 30, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
   { offset = 56, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
 ]
+
+[units.format-positioned-sprite-text]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationVmHintText.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SpriteText.hpp"]
+support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/scene-vm-hint-text-context.cpp"]
+normal_support_sources = ["src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/SceneAnimationVmHintText"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SceneVmHintTextProbe@40"
+functions = ["FormatPositionedSpriteText"]
+symbol = "?FormatPositionedText@SceneAnimationVmView@@QAAXHKKHIPBDZZ"
+target_address = 0x00460760
+size = 157
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 51, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8, addend = 0 },
+  { offset = 123, type = "REL32", symbol = "?RenderSpriteText@@YGXHPBDHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHI@Z", target = 0x004606B0, addend = 0 },
+  { offset = 146, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+]
+
+[units.format-centered-sprite-text]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationVmHintText.cpp"
+inputs = ["src/SceneAnimationVm.hpp", "src/SpriteText.hpp"]
+support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/scene-vm-hint-text-context.cpp"]
+normal_support_sources = ["src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/SceneAnimationVmHintText"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SceneVmHintTextProbe@40"
+functions = ["FormatCenteredSpriteText"]
+symbol = "?FormatCenteredText@SceneAnimationVmView@@QAAXKKHIPBDZZ"
+target_address = 0x004608F0
+size = 213
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 63, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8, addend = 0 },
+  { offset = 145, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 178, type = "REL32", symbol = "?RenderSpriteText@@YGXHPBDHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHI@Z", target = 0x004606B0, addend = 0 },
+  { offset = 202, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+]

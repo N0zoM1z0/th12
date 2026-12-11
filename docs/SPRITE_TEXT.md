@@ -157,3 +157,29 @@ scripts/repo-python scripts/test-text-surface-rendering.py
 The strict comparison intentionally fails. Start40E060/1400 now consumes this
 real owner; its name is passed as the actual format, not rewritten to %s. See
 [Start contracts and full comparison](SESSION_DISTORTION.md).
+
+
+## Positioned and centered formatters for Hint publication
+
+The separate physical owners460760/157 and4608F0/213 are now supplied in
+SceneAnimationVmHintText.cpp. The positioned variant reads the unsigned
+height byte49C without imposing a default (the real adapter handles zero),
+formats via the actual CRT vsprintf and passes the caller's x and font.
+The native caller423DCC sets EDI font0 independently of five named stack
+arguments (foreground, shadow, x, spacing, format). The source declaration
+keeps both logical inputs, not a fabricated register ABI.
+
+The centered formatter instead selects height17 when the byte is zero,
+computes signed truncation of the sprite width before dividing by2, and
+subtracts the unsigned quarter advance ((height-1)*byteLength)>>2.
+Both use live sprite/solid fields after formatting, actual texture and
+RenderSpriteText, and OR the live VM flag1 after the call. The actual
+423E40 caller is the centered Hint branch. Both keep the input as a format
+string, not a substituted literal.
+
+Selected cold VC9 comparisons: positioned148/native157, all4 external
+fields role-bound,121 shifted positional differences; centered223/native213,
+all5 fields role-bound,107 shifted positional differences. Strict full
+extent rejects both. The adapter private ABI and stack/argument scheduling
+remain open. An independent adapter input probe did not change either
+owner and was discarded. No exact acceptance or original runtime proof.

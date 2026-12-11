@@ -975,3 +975,5 @@ TrimHintText
 ConstructHintData
 ClearHintLists
 LoadHintText
+FormatPositionedSpriteText
+FormatCenteredSpriteText
