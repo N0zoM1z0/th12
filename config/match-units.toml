@@ -28466,12 +28466,12 @@ linkages = [
 ]
 
 [units.destroy-session-script-preview]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/SessionScriptPreviewLifetime.cpp"
 inputs = ["src/SessionScriptPreview.hpp", "src/ScriptTestDrawing.hpp", "src/AnimationDocument.hpp", "src/ChainRegistration.hpp"]
-support_sources = ["src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/SessionFileNameList.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/SecondaryProgram.cpp", "src/SessionScriptPreview.cpp", "src/ScriptTestDrawing.cpp", "src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "src/MenuSelection.cpp", "src/RuntimeWorkerStart.cpp", "src/MainRuntimeMode.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryManagerFactory.cpp", "src/SecondaryManagerLifecycle.cpp", "src/ResourceFile.cpp", "probes/session-script-preview-lifetime-context.cpp"]
-output_dir = "build/match-linked/SessionScriptPreviewLifetime"
+support_sources = ["src/RuntimeWorkerLifetime.cpp", "src/RuntimeWorker.cpp", "src/SessionFileNameList.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/SecondaryProgram.cpp", "src/SessionScriptPreview.cpp", "src/ScriptTestDrawing.cpp", "src/SecondaryManagerLifecycle.cpp", "probes/session-script-preview-lifetime-context.cpp"]
+output_dir = "build/match-linked/SessionScriptPreviewDestruction"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/Oi", "/GL"]
 entry = "SessionScriptPreviewLifetimeProbe@36"
 functions = ["DestroySessionScriptPreview"]
@@ -28516,6 +28516,12 @@ linkages = [
   { offset = 408, type = "DIR32", symbol = "??_7RuntimeWorkerView@@6B@", target = 0x004A3738, addend = 0 },
   { offset = 413, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40, addend = 0 },
 ]
+[units.destroy-session-script-preview.support_profiles]
+"src/RuntimeWorkerLifetime.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+
 
 [units.destroy-and-free-preview-program]
 frontier = false

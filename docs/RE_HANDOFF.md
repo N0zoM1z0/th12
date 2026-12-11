@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 Spt Test full destructor43E520/439 now exact, all36 fields
+including parent EH handler. Actual CRT nonthrow contract and existing
+worker/chain/document support profiles remove extra8-byte EH state
+store. Fresh selected destruction cold context. See SESSION_FILE_NAME_LIST.md.
+
 December 11 Hint registration423480/223 and factory423750/69 now
 strict exact (11/5 fields) after fresh selected cold HintDisplayCreation
 producer, actual direct lifetime, callbacks and loader/writer bodies

@@ -1,3 +1,5 @@
+#include <stdlib.h>
+extern "C" __declspec(nothrow) void __cdecl free(void *);
 #include "SessionScriptPreview.hpp"
 #include "ScriptTestDrawing.hpp"
 #include "ChainRegistration.hpp"

@@ -145,3 +145,23 @@ cold receipt passes all142 bytes and all three fields (worker vtable,
 memset and singleton). The seven previously accepted lifecycle owners
 retain their original recipes; no new cold claim for them after this
 header change. No synthetic source padding or original runtime claim.
+
+
+## Exact full preview destruction
+
+The earlier 447-byte destructor emitted an extra eight-byte EH state store
+before automatic worker destruction. The actual nonthrowing CRT free
+contract is now visible before the inline member definitions. The worker
+constructor uses the established /Ob2 /EHsc support profile; Stop, chain
+removal and document destruction use /EHsc support profiles, as in the
+existing ScriptViewer graph. An /EHsc-only primary trial left447 bytes;
+the combined real dependency/profile correction produces439/native439
+and all36 fields, zero normalized differences. A fresh selected reduced
+destruction context retains the actual filename cleanup, chain register/
+remove, program/manager lifetime, animation document destruction and
+marking, worker construction/stop and both preview callbacks. The official
+cold comparison accepts the complete439-byte contribution, including the
+parent EH-handler field. The other lifetime units retain their existing
+recipes; deeper transitive diagnostic anchors are not runnable code.
+The parent handler field match is not a proof of all EH metadata or
+original-game runtime parity.
