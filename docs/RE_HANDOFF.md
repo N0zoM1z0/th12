@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 shot update439B10/903 now sourced: 256 active records,
+callback, Cartesian/polar motion, quad/type-specific culling, missing
+VM/auxiliary retirement, positions and timer. Incremental923/903,
+all25 native external occurrences, nonexact. Larger reference update
+caller remains open. See SECONDARY_SHOT_UPDATE.md.
+
 December 11 main menu43FDE0 actual interpreter/creation graph and
 direct selection member access/captured difficulty:5328 ->5192/native5092,
 all130 candidate external vs132 native,24 local,no extra roles.
