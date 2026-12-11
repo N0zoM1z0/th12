@@ -8,7 +8,11 @@ main opcode map and 143-way destination-equivalence partition are recovered.
 December 11 replay page4466A0/1408 now sourced across all six states;
 scan worker446690/8 independently bounded and fresh selected COFF exact
 (1 relocation). Main title dispatcher now calls real joystick and replay
-page bodies; revised linked comparisons pending. See TITLE_SCENE_LIFETIME.md.
+page bodies. Selected replay cold compiled all15 objects, timed out;
+resumed link1308/1408,67/75 roles; independent worker/renderer context
+and state order1316/1408,69/75 roles,7 local, all observed external fields
+bound. Six missing input-pressed reads. No cold linked receipt; worker
+fresh COFF exact retained. See TITLE_SCENE_LIFETIME.md.
 
 December 11 four newly bounded title menu support owners:
 43F130/45 document slot1 teardown,43F160/12 gameplay frame,

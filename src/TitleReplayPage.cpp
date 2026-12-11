@@ -111,7 +111,7 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
                 PushMenuSelection(&row);
                 QueueMenuSound(0, 7);
                 row.position.count = 7;
-                row.position.current = 0;
+                row.position.current = row.position.count && row.position.count < 1 ? row.position.count - 1 : 0;
                 for (int stage = 0; stage < 7; ++stage)
                     if (!reinterpret_cast<ReplayPreparationCursorView *>(&scene->replays[page->selectedReplay]->cursors[stage+1])->stage)
                         row.excluded[row.excludedCount++] = stage;
@@ -121,6 +121,28 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
         }
         break;
     }
+    case 4:
+        if (scene->time.current >= 15)
+        {
+            row.position.previous = row.position.current;
+            MoveReplaySelection(&row, 0x10, 0x20);
+            if (row.position.current != row.position.previous) QueueMenuSound(0, 10);
+            if (g_InputState.pressed & 0x102)
+            {
+                PopMenuSelection(&row);
+                row.position.count = 25;
+                row.excludedCount = 0;
+                SetConfigurationMenuState(menu, 2);
+                QueueMenuSound(0, 9);
+            }
+            else if (g_InputState.pressed & 0x80001)
+            {
+                page->selectedStage = row.position.current;
+                SetConfigurationMenuState(menu, 3);
+                page->flags |= 4;
+            }
+        }
+        break;
     case 3:
         if (scene->time.current == 2)
         {
@@ -144,28 +166,6 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
             g_RuntimeTitleEntrySelection = 2;
             g_SecondaryActorDifficulty = payload->difficulty;
             g_TitleSavedReplaySlot = page->selectedReplay;
-        }
-        break;
-    case 4:
-        if (scene->time.current >= 15)
-        {
-            row.position.previous = row.position.current;
-            MoveReplaySelection(&row, 0x10, 0x20);
-            if (row.position.current != row.position.previous) QueueMenuSound(0, 10);
-            if (g_InputState.pressed & 0x102)
-            {
-                PopMenuSelection(&row);
-                row.position.count = 25;
-                row.excludedCount = 0;
-                SetConfigurationMenuState(menu, 2);
-                QueueMenuSound(0, 9);
-            }
-            else if (g_InputState.pressed & 0x80001)
-            {
-                page->selectedStage = row.position.current;
-                SetConfigurationMenuState(menu, 3);
-                page->flags |= 4;
-            }
         }
         break;
     case 5:

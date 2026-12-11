@@ -578,3 +578,16 @@ call relocation. The larger page has compiled but is still nonexact;
 82 native linkage fields include seven local switch references.
 The title frame now calls the real state-4 joystick and state-11 replay
 page owners; its revised linked context is pending, not an exact receipt.
+
+The first targeted cold build produced the primary and all fourteen original
+support objects before timeout; resuming the link gave a complete
+1308/native1408-byte contribution with 67/75 external native roles and
+seven local fields. Independent real worker and renderer inputs in the
+maintained context probe prevent their specialization to the one caller.
+Together with native physical state ordering (stage selection before
+launch), the incremental link produces 1316/native1408, 69/75 external
+roles and seven local fields, with all candidate external fields uniquely
+bound. The six missing roles are repeated reads of pressed input at
+`g_InputState+12`. These are diagnostics, not cold receipts or exact
+credit. The independently rebuilt eight-byte worker remains strict COFF
+exact after this source refinement.
