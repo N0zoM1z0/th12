@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 value animation refresh: 004214B0/473 complete natural
+C++ using existing host auxiliary slots and queue. Selected cold471
+bytes, all15 fields role-bound,351 diagnostic differences. Three
+regular slot events, selected highlight and effect creation recovered;
+actual caller owners remain open. See SESSION_VALUE_ANIMATION_EVENTS.md.
+
 December 11 item ending transition: 004271C0/104 newly sourced and
 exact, controller time/mode/type eligibility and three clears. Explicit
 mode0 failure restores five-entry local table; all7 fields replayed.

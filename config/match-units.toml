@@ -27419,3 +27419,34 @@ linkages = [
   { offset = 96, type = "DIR32", target = 0x004271DC, local = true },
   { offset = 100, type = "DIR32", target = 0x004271DC, local = true },
 ]
+
+[units.refresh-session-value-animation-events]
+artifact_kind = "linked-pe"
+source = "src/SessionValueAnimationEvents.cpp"
+inputs = ["src/SessionValueAnimationEvents.hpp", "src/SessionHostLifetime.hpp", "src/SessionValueQueue.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "probes/session-value-animation-events-context.cpp"]
+output_dir = "build/match-linked/SessionValueAnimationEvents"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionValueAnimationEventsProbe@40"
+functions = ["RefreshSessionValueAnimationEvents"]
+symbol = "?RefreshSessionValueAnimationEvents@@YGXPAUSessionHostStorageView@@H@Z"
+target_address = 0x004214B0
+size = 473
+frontier = true
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 12 },
+  { offset = 68, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 112, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 128, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
+  { offset = 179, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 223, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 239, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 20 },
+  { offset = 288, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 328, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 362, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 372, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 378, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 416, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 424, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 12 },
+  { offset = 461, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+]

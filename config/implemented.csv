@@ -963,3 +963,4 @@ BindSecondaryItemVm
 ResetSecondaryItemPrimaryAnimation
 SignalAnimationOffsetEvent
 TrySecondaryItemEndingTransition
+RefreshSessionValueAnimationEvents
