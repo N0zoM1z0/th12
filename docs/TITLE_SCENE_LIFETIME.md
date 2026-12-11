@@ -1181,3 +1181,18 @@ candidate occurrences mapped versus 132 native, 24 local fields, no
 extra external roles. Remaining occurrence gaps are one repeat-input
 read and one difficulty-cell reload. The real-CRT main page examples
 pass again. No cold receipt or exact credit.
+
+## Exact title drawing dispatcher
+
+DrawTitleScene at 43FC00/140 is now strict exact. A reduced actual
+initializer/drawing graph preserves the five real drawing owners and
+real name-entry constants. Independently compiling the score drawing
+TU restores the native stack argument at +2Bh; independently compiling
+the stage drawing TU restores the stack argument at +5Bh. The replay
+drawing owner retains its genuine private EDI receiver in LTCG.
+No source instruction changes, explicit padding or fake interfaces
+are required. A fresh selected primary cold build binds all five
+external calls, the local table reference and eight local dispatch
+destinations at the native offsets, with zero differences over all
+140 bytes. Separate score/stage page owners retain their existing
+frontiers; this is not acceptance of the complete drawing graph.

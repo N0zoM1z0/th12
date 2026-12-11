@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 DrawTitleScene43FC00/140 now strict exact, all14 fields.
+Actual reduced initializer/drawing graph; normal-COFF score and stage
+drawing TUs restore both native stack calls. Fresh selected cold;
+no source body changes. See TITLE_SCENE_LIFETIME.md.
+
 December 11 main menu43FDE0 refined native shared exit tail and
 four script-index loops: selected5392 ->5328/native5092, all130
 external candidate roles mapped vs132 native, no extra roles,
