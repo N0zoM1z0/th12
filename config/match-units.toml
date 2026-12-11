@@ -27001,11 +27001,11 @@ linkages = [
 [units.count-stored-card-category]
 artifact_kind = "linked-pe"
 source = "src/StoredCardCategoryCount.cpp"
-inputs = ["src/StoredCardCategoryCount.hpp"]
-support_sources = ["probes/stored-card-category-count-context.cpp"]
+inputs = ["src/StoredCardCategoryCount.hpp", "src/TitleHistoryData.hpp", "src/TitleHistoryPage.hpp"]
+support_sources = ["src/TitleHistoryData.cpp", "src/TitleHistoryPage.cpp", "probes/title-history-page-context.cpp"]
 output_dir = "build/match-linked/StoredCardCategoryCount"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "StoredCardCategoryCountProbe@4"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleHistoryPageProbe@40"
 functions = ["CountStoredCardCategory"]
 symbol = "?CountStoredCardCategory@@YGHH@Z"
 target_address = 0x0040D840

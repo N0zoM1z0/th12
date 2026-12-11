@@ -88,3 +88,10 @@ destructor 402CC0/603 and creator 402F40/159. Reuse their maintained source and
 actual activation/countdown providers; preserve their raw object-VM allocation
 and ownership rules. These are next-work inputs, not completed acquisition
 execution or exact results.
+
+December 11 focused LeaveRuntimeCriticalSection diagnostic: the
+actual ResourceFile caller and independent lock input retained a
+37-byte candidate with the same SIB-byte difference at +31.
+Equivalent pointer-first, local array-pointer and postfix decrement
+forms also retained that one non-address difference. No source or
+canonical recipe change and no exact credit.

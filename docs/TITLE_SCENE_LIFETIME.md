@@ -1000,3 +1000,12 @@ Win32 conversion and DirectInput edge detection, held/wrong-key
 behavior, timeout and actual flag initialization. Allocation, sprite
 text rendering, VM execution and audio are observation boundaries.
 The fixture is not an original-game runtime or malformed-input test.
+
+The category-count leaf 40D840/25 is freshly strict exact in its
+expanded selected primary context, using the actual history caller
+and the maintained category table rather than an anchor for that
+data. The complete 113-byte category table and 48-byte keyboard
+lookup table were also compared directly at their linked public
+symbols against the locked target; both match. The leaf already
+had exact credit, so this strengthens provenance without increasing
+the exact-function count.

@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 category-count40D840/25 remains strict exact in fresh
+actual history/data context; linked113-byte category and48-byte key
+tables byte-exact. No new exact count. Critical release37/37 still
+one SIB difference after four selected variants; source retained.
+See TITLE_SCENE_LIFETIME.md and STAGE_RESOURCE_SUPPORT.md.
+
 December 11 history data/real-CRT fixture: actual113 categories,
 format strings, keyboard data now defined; linked sizes/field roles
 unchanged. Both history owners, real input/selection/flag initialization
