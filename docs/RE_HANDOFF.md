@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 selection push464900/61 strict exact: increment/clamp
+before exclusion clear, actual main-page context. Fresh affected
+pop48 remains exact, move121 retains40 differences; menu input
+real-CRT fixture passes. See MENU_INPUT.md.
+
 December 11 main title page real-CRT source fixture passes all eight
 menu routes, locked/unlocked Extra, actual registry/related event
 dispatch, opening and exit delays, side VM retirement and difficulty

@@ -16,7 +16,7 @@ remain indeterminate.
 | 004435B0 | UpdateMenuJoystickPage | 872 | 824-byte linked frontier |
 | 004442B0 | AssignMenuJoystickButton | 199 | 197-byte linked frontier |
 | 00463910 | ReadMenuKeyboardSnapshot | 101 | Exact (101 bytes, six linked fields) |
-| 00464900 | PushMenuSelection | 61 | 63-byte linked frontier |
+| 00464900 | PushMenuSelection | 61 | Exact linked PE |
 | 00464940 | PopMenuSelection | 48 | Exact linked PE |
 | 00464970 | MoveMenuSelection | 121 | 121 bytes, 40 differences |
 
@@ -172,3 +172,20 @@ ConfigurationMenuState.cpp graph (actual TitleMainPage.cpp and its
 independent caller). All 91 bytes and the time-scale linkage field
 match strictly. No source changes to the timer or page setter were
 required; the historical state-setter recipe is left intact.
+
+
+## Selection stack push exact (2026-12-11)
+
+The prior 63-byte push candidate loaded the incremented depth into
+ECX before comparing it; an /Os trial shortened the candidate to 60
+bytes but changed the clear and compare schedule. A natural
+increment-and-clamp followed by exclusion-count clear restores VC9's
+native 61-byte body, including the direct memory comparison and
+clear before the conditional store. A separate fresh cold primary
+MenuSelection.cpp context with the actual main page and independent
+caller verifies all 61 bytes, zero external fields. The same-TU
+pop/move historical graph was freshly rebuilt: pop48 remains strict
+exact, move121 retains its previous 40 differences. The existing
+menu input real-CRT fixture passes stack saturation and restoration,
+movement, timer and keyboard tests after this source change.
+No padding, forced register ABI or comparator changes.

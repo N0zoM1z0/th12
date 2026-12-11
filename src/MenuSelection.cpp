@@ -4,9 +4,8 @@ void __stdcall PushMenuSelection(MenuSelectionView *self)
 {
     self->savedCurrent[self->depth] = self->position.current;
     self->savedCount[self->depth] = self->position.count;
-    ++self->depth;
+    if (++self->depth >= 16) self->depth = 15;
     self->excludedCount = 0;
-    if (self->depth >= 16) self->depth = 15;
 }
 
 void __stdcall PopMenuSelection(MenuSelectionView *self)
