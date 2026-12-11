@@ -1040,3 +1040,9 @@ FinishRuntimeSceneDraw,0x0042F380,function
 DrawRuntimePrimaryComposite,0x0042F3B0,function
 DrawRuntimeSecondaryComposite,0x0042F410,function
 DrawRuntimeOverlayComposite,0x0042F470,function
+InitializeRuntimeScene,0x0042F8C0,function
+UpdateRuntimeSceneCallback,0x0042F000,function
+InitializeRuntimeSceneResources,0x0042F560,function
+OpenRuntimeGameArchive,0x0042F4B0,function
+LoadRuntimeSoundEffectResources,0x00453460,function
+UpdateRuntimeMusicFade,0x004319F0,function

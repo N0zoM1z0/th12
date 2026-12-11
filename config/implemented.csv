@@ -1039,3 +1039,9 @@ FinishRuntimeSceneDraw
 DrawRuntimePrimaryComposite
 DrawRuntimeSecondaryComposite
 DrawRuntimeOverlayComposite
+InitializeRuntimeScene
+UpdateRuntimeSceneCallback
+InitializeRuntimeSceneResources
+OpenRuntimeGameArchive
+LoadRuntimeSoundEffectResources
+UpdateRuntimeMusicFade

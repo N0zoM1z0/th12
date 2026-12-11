@@ -5,6 +5,14 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 scene startup42F8C0/738 and five direct callback/resource
+owners newly sourced. Registration cold713/738,32/40 fields; update
+164/169 and initializer327/226 are support diagnostics, independent
+primary cold pending. Archive174/174 field offsets reject; fade230/255
+nonexact. Sound resource thread453460/107 strict exact,11 fields. Two
+newly bounded entries; three lower startup owners still open. See
+RUNTIME_SCENE_STARTUP.md.
+
 December 11 eight runtime scene draw callbacks42F0B0..42F470 now
 sourced (six newly bounded). Secondary/primary target42F200/141 and
 42F290/141, back-buffer42F320/90 and finish42F380/33 strict exact;
