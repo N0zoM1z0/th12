@@ -1811,3 +1811,22 @@ of absolute deviations improves542->520. The frame shrinks from2D8h to2D0h
 (native2D8h) and other stack homes move; this is a retained local structural
 improvement, not an exact owner. No inert storage is added to force the frame.
 Selected primary/probe incremental relink only.
+
+
+### December 11: independent area-service inputs
+
+The actual area services also have independent center, radius, emit/filter
+and protection inputs outside the dispatcher. Preserve these genuine
+contracts in SecondaryActorInstructionServicesProbe, rather than letting
+LTCG specialize the protection argument to the literal1 from all four
+dispatcher branches. Recompiling the primary and entry with retained
+unchanged support objects restores the second service's explicit
+protection push and the distinct complete branch for532. All four
+512/513/532/533 intervals now occupy56 bytes each versus native57 each;
+532 previously occupied only13 bytes with a shared tail. The complete
+selected owner is17676/native17740 (previous17628), aggregate absolute
+interval deviations471 (previous520). All143 ordered destination classes,
+117 integer and42 float member reads and five BindScript calls remain.
+The first area service still takes a pushed center rather than native EBX,
+and radius stack homes differ. This is a retained genuine call-context
+refinement, not a whole-body exact claim. Selected incremental link only.

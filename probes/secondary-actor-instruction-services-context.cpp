@@ -3,13 +3,15 @@
 #include "SecondaryActorInstructionSetup.hpp"
 #include "SessionScore.hpp"
 #include "SecondaryInstructionUi.hpp"
+#include "SessionActorRecordArea.hpp"
+#include "SessionObjectListServices.hpp"
 
 // Retain the actual lower services with independent inputs, as required by
 // their callers outside the dispatcher. Operation zero uses the real adapter.
 extern "C" int __stdcall SecondaryActorInstructionServicesProbe(
     SecondaryActorConstructionView *actor, RandomStateView *first,
     RandomStateView *second, int operation, ActorInstructionSettingsView *settings,
-    SessionScoreView *score, int value, const CameraVector *position, unsigned int color)
+    SessionScoreView *score, int value, const CameraVector *position, unsigned int color, float radius, int protection)
 {
     if (operation == 1)
     {
@@ -28,5 +30,7 @@ extern "C" int __stdcall SecondaryActorInstructionServicesProbe(
         PublishActorInstructionPopup(value, position, color);
         return 0;
     }
+    if (operation == 4) return CleanupSessionActorRecordsInCircle(position, radius, value, protection);
+    if (operation == 5) return ApplyAreaToSessionObjects(position, radius, color, protection);
     return actor->ExecuteInstruction();
 }

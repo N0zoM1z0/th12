@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher independent area-service inputs: actual dynamic
+center/radius/filter/protection context recovers all four separate
+512/513/532/533 branches at56/native57 bytes, explicit second-service
+protection argument. Selected full17676/native17740, aggregate interval
+deviations520->471; all143 classes,117/42 reads. Center private ABI
+and radius stack home remain open. Selected incremental comparison.
+
 December 11 Hint lifetime: independently recovered four gap entries.
 Construct423380/241, pause423560/30 and actual draw4241A0/6 exact after
 selected cold comparison. Native frame423ED0 returns one; actual update
