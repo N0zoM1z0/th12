@@ -963,3 +963,4 @@ DrawSecondaryItemPool,0x00427230,function
 BindSecondaryItemVm,0x004061E0,function
 ResetSecondaryItemPrimaryAnimation,0x00427B00,function
 SignalAnimationOffsetEvent,0x00421820,function
+TrySecondaryItemEndingTransition,0x004271C0,function

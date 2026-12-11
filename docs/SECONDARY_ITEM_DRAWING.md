@@ -90,3 +90,22 @@ the result. This is an incremental diagnostic, not strict exactness.
 The existing item/tween/value real-CRT source fixture passes again
 with the new traversal, still using its test-only rendering observation
 boundary. Full original-game rendering is not validated.
+
+## Ending-controller item transition (004271C0)
+
+The complete104-byte owner is called at00425CC9,00425F31,00425FF2
+and0042624B from the large item update owner. The controller timer
+current must be at least60. Mode -1/1/2/3 permits types1 and2, whereas
+mode0 and out-of-range modes return0. On success it writes state7,
+clears both velocity components and the float at9BCh, then returns1.
+The latter word is confirmed as a float by 00425F3E/00425FCB; the
+older factory projection retains its historical opaque integer name.
+No controller-null check is added, and callers' independent +2Ch
+enable check is not moved into this owner.
+
+An early negative-time return and grouped switch emitted80 bytes
+without the native table. The positive-time block and explicit mode0
+return produce the full five-entry switch and native common failure
+return. Fresh cold PE/MAP/PDB comparison verifies all104 bytes, the
+controller global and six local linked fields (table address plus five
+entries). No original nominal source declaration is asserted.

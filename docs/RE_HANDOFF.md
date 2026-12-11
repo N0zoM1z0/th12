@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 item ending transition: 004271C0/104 newly sourced and
+exact, controller time/mode/type eligibility and three clears. Explicit
+mode0 failure restores five-entry local table; all7 fields replayed.
+Actual four 00425C20 callers reviewed.
+
 December 11 item draw refinement: full established rendering provider
 set recovers EAX VM/stack renderer in both calls; nonempty do-while
 countdown restores native loop tail. Selected relink335/native335,
