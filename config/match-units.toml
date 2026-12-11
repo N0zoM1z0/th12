@@ -27228,3 +27228,31 @@ linkages = [
   { offset = 504, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x00401720 },
   { offset = 510, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8 },
 ]
+
+[units.notify-animation-vm-event-2]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmFixedEvents.cpp"
+inputs = ["src/AnimationVmFixedEvents.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["probes/animation-vm-fixed-events-context.cpp"]
+output_dir = "build/match-linked/AnimationVmFixedEvents"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationVmFixedEventsProbe@8"
+functions = ["NotifyAnimationVmEvent2"]
+symbol = "?NotifyAnimationVmEvent2@@YGXPAUAnimationEventVmView@@@Z"
+target_address = 0x0040D5D0
+size = 45
+linkages = []
+
+[units.notify-animation-vm-event-3]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmFixedEvents.cpp"
+inputs = ["src/AnimationVmFixedEvents.hpp", "src/AnimationVmEvents.hpp"]
+support_sources = ["probes/animation-vm-fixed-events-context.cpp"]
+output_dir = "build/match-linked/AnimationVmFixedEvents"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationVmFixedEventsProbe@8"
+functions = ["NotifyAnimationVmEvent3"]
+symbol = "?NotifyAnimationVmEvent3@@YGXPAUAnimationEventVmView@@@Z"
+target_address = 0x004219E0
+size = 45
+linkages = []

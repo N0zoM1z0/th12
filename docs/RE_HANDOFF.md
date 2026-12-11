@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 fixed event leaves: 0040D5D0/45 and 004219E0/45 newly
+sourced and exact. Native callback-before-event write, two returns;
+actual 00425C20 callers reviewed. See ANIMATION_EVENTS.md.
+
 December 11 dispatcher 309/311: distinct conditional endpoint values
 restore the native x87 selection paths; explicit nonpositive-duration
 clears preserve speed-then-radius order. Interval525/native528 (was515),

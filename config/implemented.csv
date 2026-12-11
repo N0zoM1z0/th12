@@ -953,3 +953,5 @@ FindTitleAnimationSlotScript
 CreateTitleAnimationSlot
 ClearChainElementCallbacks
 DrawScriptTest
+NotifyAnimationVmEvent2
+NotifyAnimationVmEvent3

@@ -107,3 +107,15 @@ No owned provider is replaced. Six unexercised SDK math service fixtures fail if
 called. Original callback implementations, complete gameplay,
 original/reconstructed runtime equivalence, malformed relationship handling and
 portability remain open.
+
+## December 11: fixed event wrappers
+
+The distinct 45-byte owners 0040D5D0 and 004219E0 notify event2 and event3
+respectively. Both are called by the unsourced 5072-byte 00425C20 state
+owner (00426340/63 and 00426347). The direct callback receives the old
+event word, then the fixed event is stored; the no-callback path stores
+the same value and returns separately. These are notify-only operations,
+not recursive broadcast or interpreter calls. The ordinary branch-local
+stores and bounded live-VM caller retain the native ESI receiver and
+complete two-return sequence. Both physical owners pass strict selected
+cold comparison at45 bytes with no linked fields and zero differences.
