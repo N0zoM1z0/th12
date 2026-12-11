@@ -1022,3 +1022,6 @@ PrepareRuntimePresent,0x00450810,function
 PresentRuntimeFrame,0x00450580,function
 PresentRuntimeFramePaced,0x00450720,function
 PresentRuntimeFrameAdaptive,0x004501E0,function
+ScheduleRuntimeFrameAdaptive,0x00450080,function
+ScheduleRuntimeFrameFixed,0x004503F0,function
+ScheduleRuntimeFramePaced,0x00450600,function

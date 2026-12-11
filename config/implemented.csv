@@ -1021,3 +1021,6 @@ PrepareRuntimePresent
 PresentRuntimeFrame
 PresentRuntimeFramePaced
 PresentRuntimeFrameAdaptive
+ScheduleRuntimeFrameAdaptive
+ScheduleRuntimeFrameFixed
+ScheduleRuntimeFramePaced

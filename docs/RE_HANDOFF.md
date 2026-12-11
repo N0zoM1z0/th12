@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete frame scheduling450080/337,4503F0/397 and450600/286
+now sourced, actual camera/chain/worker/draw and three present providers.
+Cold338/337,398/397,287/286; all30/33/28 fields role-bound. Shared
+update-chain stack receiver differs from native EBX. Nonexact. See
+RUNTIME_FRAME_SCHEDULE.md.
+
 December 11 real BMP writer fixture passes actual CRT and Win32 shared-file
 write/open failure, all921600 pixel bytes, header, buffer/busy reset and
 lock balance. No live D3D or concurrent capture test. Preparation scope
