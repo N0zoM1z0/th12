@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher rank-speed refinement: 514/515 now share the native
+middle/low read paths and middle speed-store tail. Actor float-reader call
+sites return to 42. Selected owner17,624/native17,740 (116 short), frame
+0x2e0, all143 ordered classes. The 514 middle block still follows 515,
+and a scratch spill remains; no exactness claimed.
+
 December 11 leaf: `SecondaryShotPositionAngle` 0043AD50 is now sourced
 and cold-exact (52 bytes, one CRT linked field, zero differences). The
 actual shot motion/actor world-position field probe retains ECX/EAX.

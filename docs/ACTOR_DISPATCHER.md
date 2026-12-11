@@ -1400,3 +1400,20 @@ selected primary-TU relink grows the 501 interval from 190 to 212 bytes
 (native 17,740); frame 0x2e0 and all 143 ordered opcode classes remain.
 The vector base and private emission-producer ABI still differ. This is
 a selected incremental link, not an exact cold replay.
+
+
+## December 11: recover the shared 514/515 rank-speed branches
+
+Opcode 514 now keeps its high and low rank speed/minimum-speed writes
+separate. The middle arm reads argument 3, selects argument 4 and joins
+the common speed-store/minimum-speed-read tail. Opcode 515 shares that
+tail for its three upper bands and reuses the 514 middle and low reads
+for the two lower bands. This restores the native shared operation graph
+and the 42 actor float-reader call sites (previously 39). The selected
+primary-TU relink produces 17,624/native17,740 bytes (116 short), versus
+17,544 before the change; the 143 ordered opcode destination classes
+and frame 0x2e0 remain. The middle body is still emitted after the 515
+entry, so intervals are 126/166 versus native159/118, and the compiler
+adds a float temporary store/reload at the common tail. The private ABI
+and complete extent remain open. This is a selected incremental link
+against retained support objects, not a canonical exact replay.

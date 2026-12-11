@@ -246,6 +246,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     SecondaryActorInstructionEmissionSpeedRecordView *selectedSpeedRecord;
     SecondaryActorInstructionEmissionRecordView *selectedEmissionRecord;
     int secondArgument;
+    float selectedSpeed;
     int selectedCount;
     int selectedIndex;
     unsigned int selectedOffset;
@@ -1251,19 +1252,21 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (selectedRank >= 512)
         {
             selectedSpeedRecord->speed = ReadFloatArgument(5);
-            secondArgument = 6;
-            goto writeEmissionMinimumSpeed;
+            selectedSpeedRecord->minimumSpeed = ReadFloatArgument(6);
+            break;
         }
         if (selectedRank < -512)
-        {
-            selectedSpeedRecord->speed = ReadFloatArgument(1);
-            secondArgument = 2;
-            goto writeEmissionMinimumSpeed;
-        }
-        selectedSpeedRecord->speed = ReadFloatArgument(3);
+            goto readLowEmissionSpeed;
+    readMiddleEmissionSpeed:
+        selectedSpeed = ReadFloatArgument(3);
         secondArgument = 4;
-    writeEmissionMinimumSpeed:
+    writeEmissionSpeeds:
+        selectedSpeedRecord->speed = selectedSpeed;
         selectedSpeedRecord->minimumSpeed = ReadFloatArgument(secondArgument);
+        break;
+    readLowEmissionSpeed:
+        selectedSpeedRecord->speed = ReadFloatArgument(1);
+        selectedSpeedRecord->minimumSpeed = ReadFloatArgument(2);
         break;
     case 515:
         selectedIndex = ReadIntArgument(0);
@@ -1274,31 +1277,25 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             reinterpret_cast<unsigned char *>(this) + selectedOffset);
         if (selectedRank >= 600)
         {
-            selectedSpeedRecord->speed = ReadFloatArgument(9);
+            selectedSpeed = ReadFloatArgument(9);
             secondArgument = 10;
-            goto writeEmissionMinimumSpeed;
+            goto writeEmissionSpeeds;
         }
         if (selectedRank >= 200)
         {
-            selectedSpeedRecord->speed = ReadFloatArgument(7);
+            selectedSpeed = ReadFloatArgument(7);
             secondArgument = 8;
-            goto writeEmissionMinimumSpeed;
+            goto writeEmissionSpeeds;
         }
         if (selectedRank >= -200)
         {
-            selectedSpeedRecord->speed = ReadFloatArgument(5);
+            selectedSpeed = ReadFloatArgument(5);
             secondArgument = 6;
-            goto writeEmissionMinimumSpeed;
+            goto writeEmissionSpeeds;
         }
         if (selectedRank >= -600)
-        {
-            selectedSpeedRecord->speed = ReadFloatArgument(3);
-            secondArgument = 4;
-            goto writeEmissionMinimumSpeed;
-        }
-        selectedSpeedRecord->speed = ReadFloatArgument(1);
-        secondArgument = 2;
-        goto writeEmissionMinimumSpeed;
+            goto readMiddleEmissionSpeed;
+        goto readLowEmissionSpeed;
     case 516:
     {
         int index = ReadIntArgument(0);
