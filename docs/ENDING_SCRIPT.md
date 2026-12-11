@@ -97,3 +97,17 @@ loaders now have84/84 and78/78 bytes, all4/3 fields and four differing
 register-encoding bytes each. Previously they were82/84 and76/78. The
 reload105 and worker8 remain zero-difference in this linked diagnostic;
 no fresh official cold receipt is claimed for the edited TU.
+
+## Refined document acquisition and lookup context
+
+The two actual document loaders retain the captured ASCII transition ID
+cell. Adding the existing real ResourceTrace provider and independent
+BeginLoadAnimationDocument renderer input preserves the native ECX index
+and EBX filename contract of acquisition. An independent VM lookup
+receiver keeps that actual provider from specializing to the global
+renderer. Fresh selected cold comparison of both complete loader extents
+accepts their field positions and reports only two differing bytes each
+(temporary EAX versus native EDX for the captured transition ID load/push).
+Global84/84, explicit owner78/78; neither is exact. The same fresh graph
+retains strict exact reload105/105 and actual worker8/8. No fake private
+register ABI or padding was introduced.

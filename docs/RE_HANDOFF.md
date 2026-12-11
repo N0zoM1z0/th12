@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 ending document loaders refined by actual independent
+BeginLoad/lookup inputs and existing trace provider. Fresh cold84/84
+and78/78, each strict mismatch2 register bytes, all fields accepted;
+reload and worker still exact on same graph. See ENDING_SCRIPT.md.
+
 December 11 ending transition VM uses script18/layer23, confirmed by
 native callee contract. Corrected initializer incremental558/568,27
 fields. Actual captured ASCII ID cell restores document load84/84 and

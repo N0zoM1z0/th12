@@ -3,7 +3,7 @@
 #include "AnimationDocument.hpp"
 #include "AnimationVmEvents.hpp"
 extern "C" int __stdcall EndingScriptResourcesProbe(int operation, EndingSceneAnimationsView *self,
-    const char *filename, unsigned int *size, int index, AnimationVmId id, short event)
+    const char *filename, unsigned int *size, int index, AnimationVmId id, short event, RenderBatchView *renderer)
 {
     switch (operation)
     {
@@ -14,6 +14,7 @@ extern "C" int __stdcall EndingScriptResourcesProbe(int operation, EndingSceneAn
     case 4: return reinterpret_cast<int>(&EndingAnimationLoadWorker);
     case 5: return reinterpret_cast<int>(LoadResourceFile(filename,size,index));
     case 6: return reinterpret_cast<int>(AcquireAnimationDocument(index,filename));
+    case 7: return reinterpret_cast<int>(BeginLoadAnimationDocument(renderer,filename,index));
     default: SignalSecondaryAnimationEvent(id,event); return 0;
     }
 }
