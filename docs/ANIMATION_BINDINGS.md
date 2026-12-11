@@ -103,3 +103,18 @@ converted/direct paths, mutable getter identity, unchanged related vectors and
 misses with an unread position pointer. No original game data or interpreter
 implementation is supplied. Full gameplay/runtime equivalence and portability
 remain open.
+
+
+## December 11: ID-slot offset copy (00461DD0)
+
+Unlike the two by-value offset helpers, this native entry reads the ID
+through EAX and receives the source position through ESI. The repeated
+0041FCC0 calls (including 0042036C/83) use ID slots and indexed positions.
+The natural source reuses the real FindAnimationVmById provider with the
+global renderer, copies the three offset words only on successful lookup,
+and leaves the ID slot unchanged. A bounded repeated-call context first
+produced a 39-byte owner because VC9 specialized the lookup to the global
+renderer. Preserving an independent dynamic renderer input to that real
+lookup restores its native EDX renderer argument and the 45-byte caller.
+Selected cold PE/MAP/PDB comparison passes with both linked fields and
+zero differing bytes. No original complete 0041FCC0 owner is claimed.

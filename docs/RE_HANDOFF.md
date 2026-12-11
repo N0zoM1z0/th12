@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 animation offset leaf: CopyAnimationVmOffsetFromId
+00461DD0/45 is newly sourced and exact, both linked fields replay.
+The probe preserves the actual ID-slot/position inputs and independent
+renderer input to the real lookup. See [animation bindings](ANIMATION_BINDINGS.md).
+
 December 11 music-comment read refinement: 00449DC0 now has its native
 89-byte extent and exact final separator loop, seven strict differences
 at +18..+24 (decimal). Both line owners cold-rebuilt; skip remains exact,

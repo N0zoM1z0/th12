@@ -26937,3 +26937,20 @@ target_address = 0x00449DC0
 size = 89
 frontier = true
 linkages = []
+
+[units.copy-animation-vm-offset-from-id]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmOffsetById.cpp"
+inputs = ["src/AnimationVmOffsetById.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmId.hpp", "src/RenderBatch.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "probes/animation-vm-offset-by-id-context.cpp"]
+output_dir = "build/match-linked/AnimationVmOffsetById"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmOffsetByIdProbe@20"
+functions = ["CopyAnimationVmOffsetFromId"]
+symbol = "?CopyAnimationVmOffsetFromId@@YGXPBIPBUCameraVector@@@Z"
+target_address = 0x00461DD0
+size = 45
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+]
