@@ -16,3 +16,20 @@ Selected fresh cold candidate775/native807, strict extent rejects. The
 original compiler schedules many x87 intermediate stores across the
 vector copies; maintained natural aggregate assignments give a different
 schedule. No exact credit, original runtime or graphics execution claim.
+
+## Refined native order and focused state execution
+
+The actual native first-camera position/target initialization is interleaved
+with completion of the middle viewport. Express that order and the initial
+height write between local position formation and assignment. The selected
+candidate improves775 to801/native807, all69 fields role-bound and shifted
+positional diagnostic765 to633. Fresh selected cold compilation confirms
+the candidate; strict extent rejects. This remains nonexact.
+
+The focused `scripts/test-runtime-camera-pause-timing.py` executable uses
+the real pinned VC9 CRT and independently expected physical camera writes
+against sentinel-filled runtime storage. Both receiver flag variants pass
+full byte-state checks, including untouched matrices, offsets, fields and
+the distinct receiver. No graphics API or original executable is run. The
+fixture also exercises pause timing registration, drawing and lifetime.
+See PAUSE_RECORD_TIMING_LIFETIME.md.

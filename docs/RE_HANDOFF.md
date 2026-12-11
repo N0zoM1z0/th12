@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 camera native interleaving improves cold775->801/native807,
+69/69 fields, shifted diagnostic765->633. Focused full byte-state camera
+and pause timing/lifetime/ASCII/lock fixture passes (test-only clock).
+Affected high-score COFF owner remains exact. See RUNTIME_CAMERA_INITIALIZATION.md.
+
 December 11 runtime resource initializer42F560/226 now strict exact,
 all27 fields, actual camera and pause factory plus archive/sound/text/world
 and ordinary COFF VM constructor; native no-EH primary profile. Fresh

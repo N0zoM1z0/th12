@@ -42,3 +42,19 @@ explicit null construction branch and ESI/EDI receiver lifetime, restoring
 the entire factory with zero differences; the three previous exact
 registration/release/delete owners also pass the same fresh graph.
 The draw and callback remain separate nonexact frontiers.
+
+## Focused camera and pause timing source execution
+
+The actual camera, pause factory, chain registration/removal, timing
+update, release and ASCII queue/formatter providers run with pinned VC9
+i386 CRT. The clock is a deterministic test-only boundary. Checks cover
+registration priority62, flags3, callback/context, mode4/15 and missing
+ASCII suppression, red/pale-red/white FPS colors and text, the two boundary
+rates, position/font, color restore, rate/counter and elapsed/limit
+accumulation, dialogue flags, backward-clock handling, global and direct
+release, and all12 critical depths. The fixture initially expected40.1fps
+for the binary double40.0+0.05, whereas VC9 formats40.0fps; the test
+expectation was corrected without modifying the maintained arithmetic.
+All focused examples pass. The affected high-score COFF owner
+InsertPauseContinueScore is rebuilt with the shared physical header inputs
+and remains strictly exact. No original runtime equivalence claim.

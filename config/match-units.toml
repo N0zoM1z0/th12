@@ -161,7 +161,7 @@ relocations = [
 [units.insert-pause-continue-score]
 artifact_kind = "coff"
 source = "src/PauseRecordInsertion.cpp"
-inputs = []
+inputs = ["src/PauseRecordTimingLifetime.hpp", "src/PauseRecordRelease.hpp", "src/Chain.hpp"]
 object = "build/match/PauseRecordInsertion.obj"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
 functions = ["InsertPauseContinueScore"]
