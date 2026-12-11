@@ -161,3 +161,14 @@ VC9 context. A separate fresh selected linked build with
 MenuKeyboardSnapshot.cpp as primary accepts all 101 native bytes and
 six external fields, including memset and GetKeyboardState. No source
 assembly, padding, or artificial register interface is involved.
+
+
+## Menu page setter exact in the main-page context
+
+The real title main page supplies the independent page and state setter
+calls used by the native 43EEE0 owner. The previous broad joystick-only
+context is superseded by a separate selected cold primary
+ConfigurationMenuState.cpp graph (actual TitleMainPage.cpp and its
+independent caller). All 91 bytes and the time-scale linkage field
+match strictly. No source changes to the timer or page setter were
+required; the historical state-setter recipe is left intact.

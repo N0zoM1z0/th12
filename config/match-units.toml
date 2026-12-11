@@ -5986,15 +5986,14 @@ linkages = [
 ]
 
 [units.set-configuration-menu-page]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/ConfigurationMenuState.cpp"
 inputs = ["src/MenuJoystick.hpp", "src/MenuSelection.hpp", "src/MenuPrimary.hpp", "src/StageScript.hpp", "src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/AnimationVmId.hpp", "src/SceneAnimationFactory.hpp", "src/CameraVector.hpp", "src/AnimationVmEvents.hpp", "src/AnimationVmBindings.hpp", "src/RenderBatch.hpp", "src/JoystickButtons.hpp"]
-support_sources = ["src/MenuSelection.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystick.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp"]
-normal_support_sources = ["src/JoystickButtons.cpp"]
-output_dir = "build/match-linked/ConfigurationMenuState"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+support_sources = ["src/TitleMainPage.cpp", "probes/title-main-page-context.cpp"]
+output_dir = "build/match-linked/ConfigurationMenuPageMainContext"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleMainPageProbe@48"
 functions = ["SetConfigurationMenuPage"]
 symbol = "?SetConfigurationMenuPage@@YGXPAUMenuJoystickView@@H@Z"
 target_address = 0x0043EEE0

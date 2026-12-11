@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 menu page setter43EEE0/91 strict exact: real main-page
+caller context restores native EAX owner/EDX page and timer store order.
+Selected cold, one field. Existing state-setter recipe unchanged.
+See MENU_INPUT.md.
+
 December 11 main title page43FDE0/5092 now sourced across all five
 states and both eight-option dispatches; 3 tables/24 local fields.
 Actual VM interpreter normal COFF and 13 other real supports compiled.
