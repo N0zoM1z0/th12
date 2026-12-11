@@ -953,3 +953,4 @@ ScanTitleReplaySlots,0x00446560,function
 FindTitleAnimationSlotScript,0x0043F0F0,function
 CreateTitleAnimationSlot,0x0043EFA0,function
 ClearChainElementCallbacks,0x00462330,function
+DrawScriptTest,0x0043EC80,function
