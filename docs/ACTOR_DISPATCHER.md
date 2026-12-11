@@ -1436,3 +1436,20 @@ is structurally closer; register selection and some x87 operand ordering
 remain open. The 429 shared-label and 514 middle-first trials did not
 recover native branch order and were not retained. This is a selected
 incremental relink, not a canonical exact comparison or runtime proof.
+
+
+## December 11: recover direct scalar stores in 426 and 525
+
+Opcode 426 retains the argument in the x87 evaluation type through the
+square, rather than forcing an extra float stack home before multiplying.
+The explicitly double local produces the native 23-byte interval from
+31 bytes. Opcode 525 now uses two explicit sentinel-selected flag stores
+instead of selecting a temporary float value. This removes both redundant
+stack store/reload pairs and recovers its native 116-byte interval from
+132 bytes, including the ordered/unordered sentinel behavior. The complete
+selected primary-TU contribution is 17,684/native17,740 bytes with the
+same 0x2e0 frame and all 143 ordered opcode classes. This reduces the two
+local interval gaps to zero but increases the overall length gap (formerly
+24 bytes); neither interval length nor the total is an exactness claim.
+The 429 shared-label and 514 middle-first trials remain rejected. No
+full-game cold replay was performed.

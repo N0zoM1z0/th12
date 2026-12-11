@@ -912,8 +912,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 405: flags &= ~0x10000u; break;
     case 426:
     {
-        float distance = ReadSecondaryFloatArgument(owner->current, 0);
-        At<float>(this, 0x16c8) = distance * distance; break;
+        double distance = ReadSecondaryFloatArgument(owner->current, 0);
+        At<float>(this, 0x16c8) = static_cast<float>(distance * distance); break;
     }
     case 312: case 313:
     {
@@ -1157,7 +1157,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].x = ReadSecondaryFloatArgument(owner->current, 1);
         RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].y = ReadSecondaryFloatArgument(owner->current, 2);
-        RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].z = RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].x < -990.0 ? 0.0f : 1.0f;
+        if (RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].x < -990.0)
+            RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].z = 0.0f;
+        else
+            RecordVectors(this).values[SecondaryInstructionRecordVectorCount + index].z = 1.0f;
         break;
     }
     case 504:
