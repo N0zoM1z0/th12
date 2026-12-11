@@ -985,3 +985,8 @@ PauseHintDisplay,0x00423560,function
 HintDisplayUpdateCallback,0x00424190,function
 HintDisplayDrawCallback,0x004241A0,function
 SaveHintText,0x00424CC0,function
+InitializeHintDisplayOwner,0x00423480,function
+DestroyHintDisplayOwner,0x00423580,function
+CreateHintDisplayOwner,0x00423750,function
+DestroyAndFreeHintDisplayOwner,0x004237A0,function
+DeleteHintDisplayOwner,0x004237C0,function

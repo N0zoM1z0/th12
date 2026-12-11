@@ -94,3 +94,49 @@ this corrected callback context the full publication owner is1780/native1768
 placement remains open. These are incremental diagnostics, not new cold
 exact receipts. The actual setup, persistence writer, destruction and
 factory still require source; no whole-product closure is claimed.
+
+
+## Complete construction/registration and destruction path
+
+Five more previously untracked gap owners are recovered in
+HintDisplayLifecycle.cpp: 423480/223 initialization, 423580/362
+destruction, 423750/69 factory and 4237A0/18,4237C0/18 storage release
+wrappers. Their linear instructions, adjacent INT3 and whole-file direct
+branch and absolute interior candidates were reviewed. The factory calls
+constructor423380 and registration423480; its failure and both wrappers
+call destructor423580. Original incoming references to the factory and
+wrappers remain open. Nominal origin is indeterminate.
+
+Registration allocates two real chain elements, resets their actual
+three-word link and callback fields, sets flags, registers priorities26
+and53, stores both elements, and clears elapsed10h. Runtime byte1EAh
+nonzero selects actual auto (both banks) and user (primary-only) file loads;
+both results are ignored. It returns0. The factory allocates1A8h and
+constructs the owner before registration; a nonzero return takes the
+null-tested destruction/storage release path.
+
+Destruction captures each chain and manager before its null check and
+removes it through the actual locked chain service. The renderer is
+captured after both removals. Each of ten IDs is searched through both
+actual VM lists, the VM and conditional related links are marked for
+release, and the ID cleared. Runtime hint mode2 calls real SaveHintText
+before ClearHintLists; the singleton is cleared last. No list-head reset
+or extra safety fallback was inserted. The unguarded wrapper returns
+the now-invalid original allocation address; the guarded wrapper accepts
+null without freeing.
+
+| Owner | Native/cold bytes | Strict result |
+| --- | ---: | --- |
+| InitializeHintDisplayOwner | 223/223 | Field-offset rejection |
+| DestroyHintDisplayOwner | 362/362 | Exact (23 fields) |
+| CreateHintDisplayOwner | 69/57 | Extent rejection |
+| DestroyAndFreeHintDisplayOwner | 18/18 | Exact (2 fields) |
+| DeleteHintDisplayOwner | 18/18 | Exact (2 fields) |
+
+The targeted cold graph contains actual constructor, registration,
+removal, loader/writer, display callback, animation, text and tween
+providers. All three exact rows replay their complete PE/MAP/PDB
+contributions with zero differences. The selected build completed and
+wrote its receipt despite the outer tool deadline; comparison consumed
+that actual persisted receipt. No product integration or original runtime
+parity claim.

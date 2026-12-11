@@ -28174,3 +28174,131 @@ linkages = [
   { offset = 2449, type = "DIR32", symbol = "?g_HintBaseKeywords@@3PAUHintKeyword@@A", target = 0x004AEF10, addend = 0 },
   { offset = 2461, type = "DIR32", symbol = "?g_HintAlignmentKeywords@@3PAUHintKeyword@@A", target = 0x004AEEF8, addend = 0 },
 ]
+
+[units.initialize-hint-display-owner]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifecycle.cpp"
+inputs = ["src/HintDisplayLifecycle.hpp", "src/HintDisplay.hpp", "src/HintData.hpp", "src/HintDataSaving.hpp", "src/ChainRegistration.hpp", "src/AnimationVmBindings.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-lifecycle-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplayLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifecycleProbe@36"
+functions = ["InitializeHintDisplayOwner"]
+symbol = "?InitializeHintDisplayOwner@@YGHPAUHintDisplayOwnerView@@@Z"
+target_address = 0x00423480
+size = 223
+linkages = [
+  { offset = 5, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 65, type = "DIR32", symbol = "?HintDisplayUpdateCallback@@YIHPAX@Z", target = 0x00424190, addend = 0 },
+  { offset = 82, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00462380, addend = 0 },
+  { offset = 92, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 158, type = "DIR32", symbol = "?HintDisplayDrawCallback@@YIHPAX@Z", target = 0x004241A0, addend = 0 },
+  { offset = 169, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 },
+  { offset = 185, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 490 },
+  { offset = 197, type = "DIR32", symbol = "??_C@_0BD@IJJMKOIK@hint?1hint_auto?4txt?$AA@", target = 0x004A00F8, addend = 0 },
+  { offset = 203, type = "REL32", symbol = "?LoadHintText@@YGHPAUHintOwnerView@@PBDH@Z", target = 0x00424240, addend = 0 },
+  { offset = 210, type = "DIR32", symbol = "??_C@_0BD@MADODCEP@hint?1hint_user?4txt?$AA@", target = 0x004A010C, addend = 0 },
+  { offset = 216, type = "REL32", symbol = "?LoadHintText@@YGHPAUHintOwnerView@@PBDH@Z", target = 0x00424240, addend = 0 },
+]
+
+[units.destroy-hint-display-owner]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifecycle.cpp"
+inputs = ["src/HintDisplayLifecycle.hpp", "src/HintDisplay.hpp", "src/HintData.hpp", "src/HintDataSaving.hpp", "src/ChainRegistration.hpp", "src/AnimationVmBindings.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-lifecycle-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplayLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifecycleProbe@36"
+functions = ["DestroyHintDisplayOwner"]
+symbol = "?DestroyHintDisplayOwner@@YGXPAUHintDisplayOwnerView@@@Z"
+target_address = 0x00423580
+size = 362
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 14, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 25, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 35, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 46, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 54, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 63, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 69, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 80, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 88, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 101, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004CE89C, addend = 0 },
+  { offset = 111, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 122, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 130, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 139, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 156, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 164, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 174, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 319, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 490 },
+  { offset = 336, type = "REL32", symbol = "?SaveHintText@@YGHPAUHintOwnerView@@@Z", target = 0x00424CC0, addend = 0 },
+  { offset = 345, type = "REL32", symbol = "?ClearHintLists@@YGXPAUHintOwnerView@@@Z", target = 0x004236F0, addend = 0 },
+  { offset = 351, type = "DIR32", symbol = "?g_HintDisplayOwner@@3PAUHintDisplayOwnerView@@A", target = 0x004B44EC, addend = 0 },
+]
+
+[units.create-hint-display-owner]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifecycle.cpp"
+inputs = ["src/HintDisplayLifecycle.hpp", "src/HintDisplay.hpp", "src/HintData.hpp", "src/HintDataSaving.hpp", "src/ChainRegistration.hpp", "src/AnimationVmBindings.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-lifecycle-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplayLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifecycleProbe@36"
+functions = ["CreateHintDisplayOwner"]
+symbol = "?CreateHintDisplayOwner@@YAPAUHintDisplayOwnerView@@XZ"
+target_address = 0x00423750
+size = 69
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 22, type = "REL32", symbol = "??0HintDisplayOwnerView@@QAE@XZ", target = 0x00423380, addend = 0 },
+  { offset = 34, type = "REL32", symbol = "?InitializeHintDisplayOwner@@YGHPAUHintDisplayOwnerView@@@Z", target = 0x00423480, addend = 0 },
+  { offset = 48, type = "REL32", symbol = "?DestroyHintDisplayOwner@@YGXPAUHintDisplayOwnerView@@@Z", target = 0x00423580, addend = 0 },
+  { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.destroy-and-free-hint-display-owner]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifecycle.cpp"
+inputs = ["src/HintDisplayLifecycle.hpp", "src/HintDisplay.hpp", "src/HintData.hpp", "src/HintDataSaving.hpp", "src/ChainRegistration.hpp", "src/AnimationVmBindings.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-lifecycle-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplayLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifecycleProbe@36"
+functions = ["DestroyAndFreeHintDisplayOwner"]
+symbol = "?DestroyAndFreeHintDisplayOwner@@YGPAUHintDisplayOwnerView@@PAU1@@Z"
+target_address = 0x004237A0
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?DestroyHintDisplayOwner@@YGXPAUHintDisplayOwnerView@@@Z", target = 0x00423580, addend = 0 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]
+
+[units.delete-hint-display-owner]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/HintDisplayLifecycle.cpp"
+inputs = ["src/HintDisplayLifecycle.hpp", "src/HintDisplay.hpp", "src/HintData.hpp", "src/HintDataSaving.hpp", "src/ChainRegistration.hpp", "src/AnimationVmBindings.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/HintDisplayLifetime.cpp", "src/HintDisplay.cpp", "src/HintTextParsing.cpp", "src/HintDataLifetime.cpp", "src/HintDataLoading.cpp", "src/HintDataSaving.cpp", "src/HintKeywords.cpp", "src/SecondaryEffectList.cpp", "src/ResourceFile.cpp", "src/SharedFile.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmTweenSetup.cpp", "src/SceneAnimationVmText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/hint-display-lifecycle-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/TextSurfacePixels.cpp"]
+output_dir = "build/match-linked/HintDisplayLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDisplayLifecycleProbe@36"
+functions = ["DeleteHintDisplayOwner"]
+symbol = "?DeleteHintDisplayOwner@@YGXPAUHintDisplayOwnerView@@@Z"
+target_address = 0x004237C0
+size = 18
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?DestroyHintDisplayOwner@@YGXPAUHintDisplayOwnerView@@@Z", target = 0x00423580, addend = 0 },
+  { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]

@@ -984,3 +984,8 @@ PauseHintDisplay
 HintDisplayUpdateCallback
 HintDisplayDrawCallback
 SaveHintText
+InitializeHintDisplayOwner
+DestroyHintDisplayOwner
+CreateHintDisplayOwner
+DestroyAndFreeHintDisplayOwner
+DeleteHintDisplayOwner

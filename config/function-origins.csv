@@ -390,8 +390,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00423250,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00423340,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00423380,unknown,HintDisplayLifetime,indeterminate,unknown,th12-hint-display-lifetime-origin-2026-12-11
+0x00423480,unknown,HintDisplayLifecycle,indeterminate,unknown,th12-hint-full-lifetime-origin-2026-12-11
 0x00423560,unknown,HintDisplayLifetime,indeterminate,unknown,th12-hint-display-lifetime-origin-2026-12-11
+0x00423580,unknown,HintDisplayLifecycle,indeterminate,unknown,th12-hint-full-lifetime-origin-2026-12-11
 0x004236F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00423750,unknown,HintDisplayLifecycle,indeterminate,unknown,th12-hint-full-lifetime-origin-2026-12-11
+0x004237A0,unknown,HintDisplayLifecycle,indeterminate,unknown,th12-hint-full-lifetime-origin-2026-12-11
+0x004237C0,unknown,HintDisplayLifecycle,indeterminate,unknown,th12-hint-full-lifetime-origin-2026-12-11
 0x004237E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00423ED0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00424190,unknown,HintDisplay,indeterminate,unknown,th12-hint-display-lifetime-origin-2026-12-11
