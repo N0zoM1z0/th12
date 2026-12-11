@@ -26762,3 +26762,19 @@ symbol = "?NotifyAnimationVmOffsetEvent@@YGXPAUAnimationEventVmView@@H@Z"
 target_address = 0x00421A10
 size = 33
 linkages = []
+
+[units.secondary-shot-position-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotPositionAngle.cpp"
+inputs = ["src/SecondaryShotPositionAngle.hpp", "src/CameraVector.hpp", "src/SecondaryShots.hpp", "src/SecondaryActorConstruction.hpp"]
+support_sources = ["probes/secondary-shot-position-angle-context.cpp"]
+output_dir = "build/match-linked/SecondaryShotPositionAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryShotPositionAngleProbe@8"
+functions = ["SecondaryShotPositionAngle"]
+symbol = "?SecondaryShotPositionAngle@@YGMPBUCameraVector@@0@Z"
+target_address = 0x0043AD50
+size = 52
+linkages = [
+  { offset = 36, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]

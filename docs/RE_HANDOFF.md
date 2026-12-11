@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 leaf: `SecondaryShotPositionAngle` 0043AD50 is now sourced
+and cold-exact (52 bytes, one CRT linked field, zero differences). The
+actual shot motion/actor world-position field probe retains ECX/EAX.
+The 500-byte steering caller 0043A480 remains open.
+
 December 11 next selected dispatcher result: opcode 516 restores the two
 rank loads, native x87 interpolation schedule and state-relative speed
 field displacements. Interval 174/native175 (previously153); complete

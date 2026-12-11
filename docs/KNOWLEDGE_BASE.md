@@ -6903,3 +6903,17 @@ LTCG own-register conventions, so a normal-COFF unit cannot reproduce them at al
 a taint scan over every unreviewed owner smaller than160 bytes finds no
 stack-argument or no-input owner except four one-byte library stubs. Those owners
 need real linked providers, not new COFF recipes.
+
+
+## Secondary shot position-angle owner (0043AD50)
+
+The 52-byte owner at 0043AD50 is a separate physical copy of the actor
+position-angle calculation. The call at 0043A579 in the still-open 0043A480
+shot steering owner passes ECX = shot+14h (motion.position), EAX = tracked
+actor+1074h (world.position). Both coordinate differences round to float
+before CRT atan2, and the result rounds to float again. The actual field
+expressions in the bounded probe recover the native private register inputs
+without explicit register declarations. The cold VC9 primary PE/MAP/PDB
+comparison is exact over all 52 bytes and the sole __CIatan2 linked field.
+The existing reviewed boundary and indeterminate origin remain unchanged.
+The complete steering caller is not yet sourced.
