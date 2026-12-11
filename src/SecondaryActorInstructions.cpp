@@ -1468,15 +1468,16 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int limit = ReadIntArgument(2);
         int value = ReadIntArgument(1);
         int slot = ReadIntArgument(0);
-        At<int>(owner, 0x270c + slot * 16) = value;
-        if (value >= 0) SetSecondaryActorThresholdScripts(owner, slot, limit,
+        SecondaryActorConstructionView *actor = owner;
+        actor->state.slots[slot].lifeThreshold = value;
+        if (value >= 0) SetSecondaryActorThresholdScripts(actor, slot, limit,
             reinterpret_cast<const char *>(instruction) + 32);
         break;
     }
     case 421:
     {
         int slot = ReadIntArgument(0);
-        At<const char *>(owner, 0x2718 + slot * 16) = reinterpret_cast<const char *>(instruction) + 24;
+        owner->state.slots[slot].frameScript = reinterpret_cast<const char *>(instruction) + 24;
         break;
     }
     case 510: MarkSessionActorRecordsInRectangle(1); TransitionSessionObjects(1, 0); break;

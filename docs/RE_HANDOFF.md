@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher threshold slots: 414 caches the typed actor
+owner and updates its lifeThreshold before the script helper; 421 uses
+the corresponding frameScript field. 414 interval84/native80 (was90),
+421 remains33/native33. Complete selected17,588/native17,740, all143
+classes and117/42 member reads. Private helper ABI remains open.
+
 December 11 title slot control: 0043EFD0/32 newly sourced and exact
 (event1 then clear ID); 0043F010/21 newly sourced, three register
 encoding differences with its only link replayed. Actual event

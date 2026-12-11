@@ -1587,3 +1587,19 @@ aggregate position in605 was codegen-neutral and not retained. Complete
 selected owner17,588/native17,740, frame0x2d8, all143 ordered opcode
 classes and117/42 member argument reads retained. No complete exact or
 original runtime equivalence is claimed.
+
+
+## December 11: retain the typed threshold-slot owner in 414/421
+
+The 414 arm now resolves the actor owner once after the three argument
+reads, updates the actual SecondaryConstructionSlot::lifeThreshold
+field, and passes that same owner to SetSecondaryActorThresholdScripts.
+This removes the duplicate owner load and keeps the native read/write
+order and signed test. The 421 frame-script write uses the corresponding
+typed field instead of an independent byte-offset expression. The
+selected 414 interval is84/native80 (was90), while421 remains33/native33.
+The complete selected contribution remains17,588/native17,740, frame
+0x2d8, all143 ordered destination classes,117/42 member argument reads.
+The helper ABI still differs (two stack inputs in the candidate). A
+direct scalar pair-copy variant for312/313 removed native scratch
+operations and was discarded. Selected incremental relink only.
