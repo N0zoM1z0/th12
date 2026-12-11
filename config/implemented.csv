@@ -1065,3 +1065,4 @@ ReloadEndingScript
 LoadEndingAnimationDocument
 LoadEndingAnimationDocumentForOwner
 EndingAnimationLoadWorker
+UpdateEndingScript

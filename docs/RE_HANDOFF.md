@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete ending script interpreter411420/1664 now sourced,
+all18 opcode entries/17 classes, actual resource/text/animation/timer/music
+and transition providers. Selected incremental1684/1664,66/67 external
+fields role-bound vs69 native,19 local fields. Shared-transition/independent
+caller trial1696/1528 reverted; retained1513 diagnostic. No cold receipt
+or exact credit. See ENDING_SCRIPT.md.
+
 December 11 ending script resource/text leaves420E40/41,410B30/105
 and411AA0/8 strict exact, 2/6/1 fields. Actual document load owners
 410BA0/84 and411AB0/78 now sourced, cold82/84 and76/78 nonexact.

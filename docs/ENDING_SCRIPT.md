@@ -35,3 +35,55 @@ Original nominal array bounds remain unknown; the physical view retains
 the observed F0h allocation. Earlier ending lifetime receipts are not
 newly replayed by these independent resource comparisons. No original
 thread execution or game runtime claim, no assembly or artificial padding.
+
+## Complete ending message interpreter
+
+The complete reviewed owner411420/1664 is maintained in EndingScript.cpp.
+The native contribution contains1592 instruction bytes and18 absolute
+case destinations; there are17 distinct destination classes. The manifest
+records69 external and19 local address fields. Instructions have unsigned
+16-bit frame, byte opcode and byte payload length; the cursor advances by
+4+length except on completion, waits, asynchronous loads or script reload.
+No invented length validation or original nominal declarations are claimed.
+
+| Opcode | Restored behavior |
+| --- | --- |
+| 0 | Return -1 (finished) |
+| 1,2, unknown | Skip instruction |
+| 3 | Decode text, clear five lines when starting a page, render the selected line through the actual positioned text provider, signal events3/2 and rotate the five-line index |
+| 4 | Signal event3 to each of the five line IDs |
+| 5 | Initialize/decrement actual wait timer, negative duration holds at999, conditional pressed/held skip and actual menu sound |
+| 6 | Same wait without negative-duration override; reset line index and ending auxiliary word when accepted |
+| 7 | Show actual transition overlay, free old animation document slot+28 when nonnegative, publish filename/index and flag4, start real worker, advance cursor and return |
+| 8 | Release and clear indexed effect ID; create replacement with actual file slot/script and layer23 |
+| 9 | Set text color |
+| 10 | Actual music wave request and play, index15 for th12_20.wav, otherwise16 |
+| 11 | Actual three-second music fade, clear state bit1 |
+| 12 | Release five line IDs, reload actual script and free old allocation, clear F0h animation owner, reset three real timers, set state2 and white, restart at new cursor |
+| 13,14 | Actual transition kinds0/5, given duration, priority70 |
+| 15,16,17 | Conditional effect replacement for difficulty1/2/3 |
+
+Flag4 returns0 before touching the instruction. After processing all due
+instructions, advance the script timer with the native near-unit-scale
+fast path and float accumulation/truncation fallback. The frame owner
+411100 now has the actual interpreter body, although its historical
+independent update graph predates that body. The asynchronous loader
+clears flag4 and signals/releases the ASCII transition ID; native
+unchecked indexing, allocation and text-formatter behavior are retained.
+
+The selected incremental diagnostic links all18 actual direct support
+sources. Seven objects were reused only after checking full recorded
+source hashes, toolchain/producer identity, flags and object hashes;
+the primary and remaining eleven supports were freshly compiled. The
+complete PE/MAP/PDB contribution is1684/native1664. The actual 18-way
+case table preserves17 distinct classes and all19 local fields. Of67
+candidate external fields,66 role-bind against69 native. VC9 inlines
+three SetStageTimer calls after reload (one scale-address field instead),
+specializes away one renderer address, and emits two transition calls
+instead of one. Shifted normalized positional diagnostic1513. A shared
+transition path and independent timer/free-document caller trial restored
+one renderer field but increased size1696 and diagnostic1528; reverted.
+The retained candidate is incremental only, without a fresh official
+receipt; no exact credit. The actual support providers are linked, while
+deeper diagnostic anchors are not executable services. No original-game
+script run or whole-product closure claim. No source assembly or padding.

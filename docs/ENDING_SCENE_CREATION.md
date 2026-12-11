@@ -16,7 +16,7 @@ interrupted before receipt; no exact credit until official acceptance.
 
 InitializeEndingScene410C60/568 creates actual update/draw chain elements
 with flags3, priorities29/54 and registered callbacks. It creates the
-ASCII transition VM at(480,392,0), script23/layer18 only when absent.
+ASCII transition VM at(480,392,0), script18/layer23 only when absent.
 Select ending index secondary+2*primary, add6 when continue count is zero.
 The recording workspace flags at1E9CAh and1E9D6h determine first-view
 flags1/2; mark current ending seen, set bit10h for difficulty>=1, and
@@ -67,3 +67,9 @@ Fresh selected cold PE/MAP/PDB and receipt now match all96 bytes and5
 fields strictly. Only the factory is accepted from this graph; the
 initializer's larger dependency graph is still pending a new receipt.
 No executable closure or new exact claim for the other owners.
+
+The previously open ending interpreter411420 now has complete maintained
+source and a selected linked incremental candidate1684/native1664. See
+ENDING_SCRIPT.md for the 18-way opcode and actual direct-provider graph.
+The earlier frame-owner and exact callback receipts predate this provider
+and the layout-compatible resource-field refinement.
