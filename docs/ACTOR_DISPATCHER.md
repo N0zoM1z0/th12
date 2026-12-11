@@ -1508,3 +1508,22 @@ block placement and state-relative address register are still different.
 Complete owner17,524/native17,740, frame0x2d8, all143 ordered classes,
 117/42 actor argument calls and five BindScript calls retained. This is
 selected incremental codegen evidence only, not exactness.
+
+
+## December 11: preserve difficulty speed rounding and count record offsets
+
+The native 521 difficulty speed path has an actual float scratch store
+and reload for both selected speed values. The natural local is now
+volatile to retain those observed operations (the original source's
+volatile qualification is not known), and the existing state-relative
+speed-record view preserves the native first indexed store and second
+base-relative store. The candidate interval is159/native159 (was142).
+For519 the request index remains independent until all four count
+endpoints have been read, then the state-relative count record is selected.
+This recovers the native delayed stride multiplication, independently
+loaded rank terms and 0x684/0x686 stores. Interval171/native171 (was173).
+The remaining differences include the private integer-reader ABI, stack
+homes and the last VM receiver register in521. Selected complete owner
+17,540/native17,740, frame0x2d8, all143 ordered classes, member reads117/42
+and five BindScript calls retained. These are structural improvements, not
+exact interval or complete-owner claims.

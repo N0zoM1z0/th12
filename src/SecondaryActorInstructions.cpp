@@ -1217,8 +1217,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             argument = 3;
             if (difficulty != 2) argument = 4;
         }
-        float value = ReadSecondaryFloatArgument(owner->current, argument);
-        Request(this, index).speed = value;
+        volatile float value = ReadSecondaryFloatArgument(owner->current, argument);
+        SecondaryActorInstructionEmissionSpeedRecordView *record =
+            reinterpret_cast<SecondaryActorInstructionEmissionSpeedRecordView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(index) * sizeof(SecondaryConstructionRecord));
+        record->speed = value;
         difficulty = Settings().difficulty;
         if (difficulty == 0)
             argument = difficulty + 5;
@@ -1230,7 +1233,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             if (difficulty != 2) argument = 8;
         }
         value = ReadSecondaryFloatArgument(owner->current, argument);
-        Request(this, index).minimumSpeed = value;
+        record->minimumSpeed = value;
         break;
     }
     case 522:
@@ -1375,11 +1378,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         goto readFirstEmissionCount;
     case 519:
     {
-        SessionActorEmissionRequest &request = Request(this, ReadIntArgument(0));
+        int index = ReadIntArgument(0);
         int columnsLow = ReadIntArgument(1), rowsLow = ReadIntArgument(2);
         int columnsHigh = ReadIntArgument(3), rowsHigh = ReadIntArgument(4);
-        request.columns = static_cast<short>(Interpolate(columnsLow, columnsHigh));
-        request.rows = static_cast<short>(Interpolate(rowsLow, rowsHigh)); break;
+        SecondaryActorInstructionEmissionRecordView *record =
+            reinterpret_cast<SecondaryActorInstructionEmissionRecordView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(index) * sizeof(SecondaryConstructionRecord));
+        record->columns = static_cast<short>(Interpolate(columnsLow, columnsHigh));
+        record->rows = static_cast<short>(Interpolate(rowsLow, rowsHigh)); break;
     }
     case 507:
     {
