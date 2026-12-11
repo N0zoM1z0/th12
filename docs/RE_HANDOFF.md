@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher 279: restore the separate indexed X store and
+state-relative Y/Z stores. Interval82/native82 (was72), selected
+owner17,576/native17,740, frame0x2d8, all143 ordered classes and117/42
+member calls. No exactness claimed.
+
 December 11 root-inclusive script-ID lookup exact: 00462060/75 now
 returns the ID directly through the matched draw-node VM field. Fresh
 selected cold zero differences with both linked fields; real-CRT replay

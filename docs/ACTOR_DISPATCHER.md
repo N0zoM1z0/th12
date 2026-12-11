@@ -1558,3 +1558,16 @@ The selected primary contribution is17,560/native17,740, frame0x2d8,
 all143 ordered opcode classes and117/42 member argument calls preserved.
 Registers, stack offsets and private ABI still differ; no exactness
 claimed. This is a selected incremental relink, not a full cold replay.
+
+
+## December 11: recover the indexed animation position bank store
+
+Opcode279 keeps the slot index until the first floating argument returns,
+then writes X via the state-relative index expression. The second read and
+Y/Z stores use the checked 120h position-bank view. This recovers the native
+82-byte interval (previously72), including the separate indexed X store,
+124h/128h field displacements, and the original argument order. The selected
+primary-TU link owns17,576/native17,740 bytes, frame0x2d8, all143 ordered
+opcode destination classes and117/42 member reader call sites. Register
+choices and linked fields remain different; this is an incremental local
+comparison rather than an exact replay.

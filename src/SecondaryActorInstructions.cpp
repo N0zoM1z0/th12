@@ -102,6 +102,15 @@ typedef char SecondaryActorInstructionEmissionBaseLayout[
      offsetof(SecondaryActorInstructionEmissionBaseView, followupSound) == 0x694 &&
      sizeof(SecondaryActorInstructionEmissionBaseView) == 0x6a0) ? 1 : -1];
 
+// Animation slot position vectors begin at state+120h.
+struct SecondaryActorInstructionPositionBankView
+{
+    unsigned char unknown000[offsetof(SecondaryActorConstructionState, unknown120)];
+    CameraVector position;
+};
+typedef char SecondaryActorInstructionPositionBankLayout[
+    offsetof(SecondaryActorInstructionPositionBankView, position) == 0x120 ? 1 : -1];
+
 // The state-relative cursor preserves both physical vector-bank offsets.
 struct SecondaryInstructionEmissionVectorView
 {
@@ -472,9 +481,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 279:
     {
         int index = ReadSecondaryIntArgument(owner->current, 0);
-        CameraVector &position = At<CameraVector>(this, 0x120 + index * 12);
-        position.x = ReadSecondaryFloatArgument(owner->current, 1);
-        position.y = ReadSecondaryFloatArgument(owner->current, 2); position.z = 0.0f;
+        // The position bank is indexed relative to the actor state.
+        float x = ReadSecondaryFloatArgument(owner->current, 1);
+        At<float>(this, 0x120 + index * sizeof(CameraVector)) = x;
+        SecondaryActorInstructionPositionBankView *record =
+            reinterpret_cast<SecondaryActorInstructionPositionBankView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(index) * sizeof(CameraVector));
+        record->position.y = ReadSecondaryFloatArgument(owner->current, 2);
+        record->position.z = 0.0f;
         break;
     }
     case 281:
