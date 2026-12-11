@@ -729,9 +729,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         tween->control2 = control2;
         tween->mode = 8;
         tween->initial = motion->position;
-        tween->target.x = !(x > -999999.0) ? motion->position.x : x;
-        tween->target.y = !(y > -999999.0) ? motion->position.y : y;
-        tween->target.z = 0.0f;
+        float targetY = !(y > -999999.0) ? motion->position.y : y;
+        float targetX = !(x > -999999.0) ? motion->position.x : x;
+        CameraVector target = {targetX, targetY, 0.0f};
+        tween->target = target;
         ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(tween));
         motion->flags &= ~3u; break;
     }
@@ -962,14 +963,14 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (world.position.y < boundY - half) angle = static_cast<float>(fabs(angle));
         else if (world.position.y > boundY + half) angle = -static_cast<float>(fabs(angle));
         if (fabs(static_cast<float>(angle + 1.5707963705062866)) < 0.05000000074505806)
-            {
+        {
             if (angle < -1.5707963705062866)
                 angle = -1.6207963228225708f;
             else
                 angle = -1.5207964181900024f;
         }
         else if (fabs(static_cast<float>(angle - 1.5707963705062866)) < 0.05)
-            {
+        {
             if (angle < 1.5707963705062866)
                 angle = 1.5207964181900024f;
             else

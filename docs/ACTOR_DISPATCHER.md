@@ -1543,3 +1543,18 @@ selected owner17,544/native17,740, frame0x2d8, 143 ordered opcode classes,
 register inputs and pair-copy scheduling are still open. The selected
 primary-TU relink reuses the existing support context; not exactness or
 complete runtime parity.
+
+
+## December 11: restore 325/326 target-vector evaluation
+
+The native target selection compares Y against the sentinel before X and
+then publishes the complete three-component vector. Separate Y/X locals
+and a final CameraVector preserve this order while retaining the existing
+control-vector argument reads and duration/initial-value stores. The
+selected candidate now retains the motion pointer in a stack home and
+uses the native pair of explicit opcode comparisons. The 325/326 interval
+is397/native397 bytes (was373), including the grouped final target stores.
+The selected primary contribution is17,560/native17,740, frame0x2d8,
+all143 ordered opcode classes and117/42 member argument calls preserved.
+Registers, stack offsets and private ABI still differ; no exactness
+claimed. This is a selected incremental relink, not a full cold replay.

@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 dispatcher 325/326 target selection: Y then X sentinel checks
+followed by a grouped CameraVector write. Interval397/native397 (was373),
+selected owner17,560/native17,740, frame0x2d8, all143 classes and117/42
+argument calls. Native comparison order and motion stack home restored;
+register and stack-offset differences remain.
+
 December 11 card-category leaf: CountStoredCardCategory 0040D840/25
 now has complete natural C++ and strict cold zero differences with its
 sole external table linkage replayed. Actual menu callers consume the
