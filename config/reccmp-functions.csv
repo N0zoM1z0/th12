@@ -958,3 +958,4 @@ NotifyAnimationVmEvent2,0x0040D5D0,function
 NotifyAnimationVmEvent3,0x004219E0,function
 RandomFourSteps,0x00464580,function
 AddSecondaryGrazeValue,0x00427CA0,function
+ConfigureAnimationPositionTween,0x00427B90,function

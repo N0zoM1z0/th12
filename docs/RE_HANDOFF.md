@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 position tween setup: 00427B90/228 newly sourced and exact
+with all seven linked fields. Two independent control-vector memcpy
+operations recover six native global word reads; real music-comment and
+item caller contracts reviewed. See ANIMATION_POSITION_TWEEN_SETUP.md.
+
 December 11 scaled settings value leaf: 00427CA0/37 newly sourced and
 exact with two linked fields. Reuses the reviewed graze settings
 projection; three real 00425C20 caller sites.
