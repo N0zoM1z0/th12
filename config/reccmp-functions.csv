@@ -1008,3 +1008,7 @@ IsDistortionTimingCodeInvalid,0x0040D710,function
 SetDistortionTimingCode,0x0040D770,function
 DestroyAndFreeSessionThreeChainOwner,0x0044A290,function
 UpdateSessionDistortionTiming,0x0040DD50,function
+UpdateSessionDistortion,0x0040DB40,function
+DrawSessionDistortion,0x0040DEF0,function
+SessionDistortionUpdateCallback,0x0040E040,function
+SessionDistortionDrawCallback,0x0040E050,function

@@ -1007,3 +1007,7 @@ IsDistortionTimingCodeInvalid
 SetDistortionTimingCode
 DestroyAndFreeSessionThreeChainOwner
 UpdateSessionDistortionTiming
+UpdateSessionDistortion
+DrawSessionDistortion
+SessionDistortionUpdateCallback
+SessionDistortionDrawCallback

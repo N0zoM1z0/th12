@@ -28782,3 +28782,105 @@ linkages = [
   { offset = 344, type = "REL32", symbol = "?IsDistortionTimingCodeInvalid@@YGHPBUSessionDistortionTimingCodeView@@@Z", target = 0x0040D710, addend = 0 },
   { offset = 364, type = "REL32", symbol = "?SetDistortionTimingCode@@YGXHHPAUSessionDistortionTimingCodeView@@@Z", target = 0x0040D770, addend = 0 },
 ]
+
+[units.update-session-distortion]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionDistortionFrame.cpp"
+inputs = ["src/SessionDistortionFrame.hpp", "src/SessionDistortion.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryReferenceState.hpp", "src/SessionLowerCleanup.hpp", "src/AsciiSceneLifetime.hpp", "src/StageSceneStorage.hpp", "src/StageTween.hpp"]
+support_sources = ["src/StageTween.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/AsciiTextQueue.cpp", "probes/session-distortion-frame-context.cpp"]
+output_dir = "build/match-linked/SessionDistortionFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionFrameProbe@40"
+functions = ["UpdateSessionDistortion"]
+symbol = "?UpdateSessionDistortion@@YGHPAUSessionDistortionFields@@@Z"
+target_address = 0x0040DB40
+size = 514
+linkages = [
+  { offset = 30, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004B43C0, addend = 0 },
+  { offset = 123, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80, addend = 0 },
+  { offset = 147, type = "DIR32", symbol = "__real@42c00000", target = 0x004A40C0, addend = 0 },
+  { offset = 153, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 187, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 207, type = "DIR32", symbol = "__real@43000000", target = 0x004A3DB8, addend = 0 },
+  { offset = 213, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 249, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 268, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC, addend = 0 },
+  { offset = 294, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 334, type = "DIR32", symbol = "__real@3fa99999a0000000", target = 0x004A40E0, addend = 0 },
+  { offset = 417, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 434, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 440, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 458, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 489, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x004B43C4, addend = 0 },
+]
+
+[units.draw-session-distortion]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionDistortionFrame.cpp"
+inputs = ["src/SessionDistortionFrame.hpp", "src/SessionDistortion.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryReferenceState.hpp", "src/SessionLowerCleanup.hpp", "src/AsciiSceneLifetime.hpp", "src/StageSceneStorage.hpp", "src/StageTween.hpp"]
+support_sources = ["src/StageTween.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/AsciiTextQueue.cpp", "probes/session-distortion-frame-context.cpp"]
+output_dir = "build/match-linked/SessionDistortionFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionFrameProbe@40"
+functions = ["DrawSessionDistortion"]
+symbol = "?DrawSessionDistortion@@YGHPAUSessionDistortionFields@@@Z"
+target_address = 0x0040DEF0
+size = 320
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 25, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 46, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 90, type = "DIR32", symbol = "__real@43828000", target = 0x004A4030, addend = 0 },
+  { offset = 107, type = "DIR32", symbol = "__real@424c0000", target = 0x004A402C, addend = 0 },
+  { offset = 112, type = "DIR32", symbol = "??_C@_03GCLOGFGE@?$CF8d?$AA@", target = 0x0049F76C, addend = 0 },
+  { offset = 127, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 138, type = "DIR32", symbol = "__real@43898000", target = 0x004A4028, addend = 0 },
+  { offset = 143, type = "DIR32", symbol = "??_C@_01EPMOAMKG@$?$AA@", target = 0x0049F770, addend = 0 },
+  { offset = 153, type = "DIR32", symbol = "__real@424c0000", target = 0x004A402C, addend = 0 },
+  { offset = 168, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 177, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90, addend = 0 },
+  { offset = 183, type = "DIR32", symbol = "__real@43b20000", target = 0x004A4024, addend = 0 },
+  { offset = 189, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x004B0C94, addend = 0 },
+  { offset = 202, type = "DIR32", symbol = "__real@424c0000", target = 0x004A402C, addend = 0 },
+  { offset = 208, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 233, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 261, type = "DIR32", symbol = "??_C@_09NOGLGKBN@?$CF?42d?1?$CF?42d?$AA@", target = 0x0049F774, addend = 0 },
+  { offset = 270, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 275, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+]
+
+[units.session-distortion-update-callback]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SessionDistortionFrame.cpp"
+inputs = ["src/SessionDistortionFrame.hpp", "src/SessionDistortion.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryReferenceState.hpp", "src/SessionLowerCleanup.hpp", "src/AsciiSceneLifetime.hpp", "src/StageSceneStorage.hpp", "src/StageTween.hpp"]
+support_sources = ["src/StageTween.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/AsciiTextQueue.cpp", "probes/session-distortion-frame-context.cpp"]
+output_dir = "build/match-linked/SessionDistortionFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionFrameProbe@40"
+functions = ["SessionDistortionUpdateCallback"]
+symbol = "?SessionDistortionUpdateCallback@@YIHPAX@Z"
+target_address = 0x0040E040
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateSessionDistortion@@YGHPAUSessionDistortionFields@@@Z", target = 0x0040DB40, addend = 0 },
+]
+
+[units.session-distortion-draw-callback]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/SessionDistortionFrame.cpp"
+inputs = ["src/SessionDistortionFrame.hpp", "src/SessionDistortion.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryReferenceState.hpp", "src/SessionLowerCleanup.hpp", "src/AsciiSceneLifetime.hpp", "src/StageSceneStorage.hpp", "src/StageTween.hpp"]
+support_sources = ["src/StageTween.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/AsciiTextQueue.cpp", "probes/session-distortion-frame-context.cpp"]
+output_dir = "build/match-linked/SessionDistortionFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionDistortionFrameProbe@40"
+functions = ["SessionDistortionDrawCallback"]
+symbol = "?SessionDistortionDrawCallback@@YIHPAX@Z"
+target_address = 0x0040E050
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawSessionDistortion@@YGHPAUSessionDistortionFields@@@Z", target = 0x0040DEF0, addend = 0 },
+]
