@@ -5,6 +5,14 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 item draw refinement: full established rendering provider
+set recovers EAX VM/stack renderer in both calls; nonempty do-while
+countdown restores native loop tail. Selected relink335/native335,
+all13 fields role-bound,31 diagnostic differences (was69). Cold build
+interrupted after21 support objects; remaining eight compiled and
+retained-object link completed; no cold receipt or exact credit.
+Focused real-CRT item/tween fixture passes again.
+
 December 11 dispatcher ID-slot values: 259/262/269/274/275/276 pass
 existing typed AnimationVmId aggregates, removing temporary stack
 construction. Across142 bounded intervals sum of absolute deviations

@@ -65,3 +65,28 @@ The first wrapper becomes a tail call. The revised explicit host
 snapshot in the second matches the native early global read; remaining
 register allocation and the native call sequence are unresolved. No
 exact credit or original runtime proof is claimed.
+
+## Complete rendering-provider context and native countdown loop
+
+The maintained diagnostic now includes the established full rendering
+provider set from the reference drawing unit, including the two
+normal-COFF math providers. The selected full graph restores the native
+EAX VM / stack renderer interface on both draw calls (337/native335
+bytes and63 diagnostic differences). The initial cold build timed out
+after21 support objects; compiling the remaining eight and linking
+the retained objects completed the selected diagnostic. No cold
+receipt is issued for that interrupted run.
+
+Express the known nonempty 2648-record traversal as a do-while with
+the state/flag guard inside, increment the item pointer before
+decrementing the remaining count, and keep the position field view.
+The selected primary-TU relink now produces335/native335 bytes with
+all13 fields role-bound and31 diagnostic byte differences (was69
+in the small provider graph). The two draw calls and countdown tail
+match their native relative locations; remaining differences include
+initial cursor/count instruction order and vector-load/compare/store
+scheduling. Early comparison and local-copy trials did not improve
+the result. This is an incremental diagnostic, not strict exactness.
+The existing item/tween/value real-CRT source fixture passes again
+with the new traversal, still using its test-only rendering observation
+boundary. Full original-game rendering is not validated.
