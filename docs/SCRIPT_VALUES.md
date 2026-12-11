@@ -125,3 +125,16 @@ popping. Fixtures contain synthetic instructions, stacks and a polymorphic
 global receiver. No original game input or diagnostic address anchor is run.
 These source examples supplement codegen acceptance; original-game dual-runtime
 validation, malformed-stack safety and portability remain open.
+
+
+### December 11: integer destination address-order trials
+
+The pending 00469080 experiment was completed rather than left in the
+worktree. Explicit unsigned frame/reference addition, chained byte-pointer
+addition and addition of the integer-converted stack address all produced
+the same complete 48-byte contribution. The last variant was cold-built
+and strictly compared: differences remain at +26/+28 (decimal), with the
+same candidate digest as the previous two variants. Retain the simpler
+RelativeAddress member expression. No exact-ledger promotion or source
+change is justified by these trials. The variant's receipt is not current
+after restoring the baseline; regenerate the selected unit if needed.
