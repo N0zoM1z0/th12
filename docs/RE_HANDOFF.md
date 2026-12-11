@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 integrated title frame43F760 actual joystick/replay/practice
+page calls: resumed selected linked1088/1184,77/77 mapped external vs81
+native,17 local; cold interrupted before receipt. Practice page VC9 i386
+real-CRT fixture passes opening, movement, unlock/keyboard, transition
+and cancel/retirement. See TITLE_SCENE_LIFETIME.md.
+
 December 11 keyboard snapshot463910/101 strict exact: actual practice
 stage caller plus independent buffer input recover native ESI contract
 from prior115-byte COFF. Selected cold, all six fields. See MENU_INPUT.md.

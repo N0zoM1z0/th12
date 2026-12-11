@@ -622,3 +622,27 @@ The remaining field-count differences are two consolidated pressed-input
 loads and one saved-stage index load. The strict oracle rejects the
 contribution size (native 1016); no exact credit is claimed. Original
 runtime equivalence and deeper game-product closure remain open.
+
+
+### Integrated title frame and practice-page fixture
+
+The revised selected title-frame cold invocation compiled the primary and
+all thirteen support objects, including the real joystick, replay and
+practice-stage page bodies. It was interrupted during link and the fresh
+objects were subsequently linked as a diagnostic. The complete title
+frame candidate is 1088/native1184 bytes, 77/77 mapped external fields
+against 81 native and 17 local fields. All three actual page targets are
+bound; the other nine page owners remain unresolved. No cold receipt
+or exact credit is claimed for this integration.
+
+`scripts/repo-python scripts/test-title-stage-selection.py` compiles and
+runs the maintained page, menu-selection and timer-setting code, actual
+keyboard snapshot and animation-slot retirement using ordinary VC9
+i386/CRT code. It passes opening/clamping, the delay threshold, wrapped
+movement, unavailable and available stages in the selected shot/rank
+record, first active digit, native backend-result indexing (including
+Win32 return 2), disabled polling, ordered frame-10 overlay/transition,
+frame-40 mode/stage/music handoff, and frame-6 cancel/retirement.
+Animation allocation, event dispatch, sound and transitions are
+test-observation boundaries; no original game or diagnostic anchor
+binary is executed. This verifies source behavior, not game equivalence.
