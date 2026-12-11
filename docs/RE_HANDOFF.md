@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 new complete source: `UpdateSecondarySteeringShot` 0043A480
+now has natural C++ and a cold selected recipe, 499/native500 bytes with
+all17 linked fields bound diagnostically. Strict extent rejects; the
+register/branch schedule remains open. See [shot steering](SECONDARY_SHOT_STEERING.md).
+
 December 11 dispatcher rank-speed refinement: 514/515 now share the native
 middle/low read paths and middle speed-store tail. Actor float-reader call
 sites return to 42. Selected owner17,624/native17,740 (116 short), frame
@@ -14,7 +19,7 @@ and a scratch spill remains; no exactness claimed.
 December 11 leaf: `SecondaryShotPositionAngle` 0043AD50 is now sourced
 and cold-exact (52 bytes, one CRT linked field, zero differences). The
 actual shot motion/actor world-position field probe retains ECX/EAX.
-The 500-byte steering caller 0043A480 remains open.
+The 500-byte steering caller 0043A480 now has a separate source frontier.
 
 December 11 further dispatcher refinement: opcode 501 uses the existing
 state-relative emission record view until the producer call, restoring the

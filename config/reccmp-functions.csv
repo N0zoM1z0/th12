@@ -931,3 +931,4 @@ GetRoundedSessionGrazeValue,0x00421880,function
 NotifyAnimationVmDirectEvent,0x0040D6E0,function
 NotifyAnimationVmOffsetEvent,0x00421A10,function
 SecondaryShotPositionAngle,0x0043AD50,function
+UpdateSecondarySteeringShot,0x0043A480,function

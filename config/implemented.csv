@@ -930,3 +930,4 @@ GetRoundedSessionGrazeValue
 NotifyAnimationVmDirectEvent
 NotifyAnimationVmOffsetEvent
 SecondaryShotPositionAngle
+UpdateSecondarySteeringShot
