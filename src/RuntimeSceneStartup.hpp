@@ -8,8 +8,9 @@ int __cdecl OpenRuntimeGameArchive();
 void __cdecl UpdateRuntimeMusicFade();
 void __cdecl LoadRuntimeSoundEffectResources();
 
-// Remaining directly observed, not yet reconstructed owners.
-void __stdcall InitializeRuntimeCameras(MainRuntimeView *runtime); // 430BE0
-int __stdcall AdvanceRuntimeMode(MainRuntimeView *runtime); // 4311E0
+void __stdcall InitializeRuntimeCameras(MainRuntimeView *runtime);
 struct PauseRecordTimingView;
-PauseRecordTimingView *__cdecl CreatePauseRecordTiming(); // 41CAD0
+PauseRecordTimingView *__cdecl CreatePauseRecordTiming();
+
+// Remaining directly observed, not yet reconstructed owner.
+int __stdcall AdvanceRuntimeMode(MainRuntimeView *runtime); // 4311E0

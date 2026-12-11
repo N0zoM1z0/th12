@@ -21,16 +21,7 @@ typedef char PauseHighScoreRecordTime[(offsetof(PauseHighScoreRecord, timestamp)
 typedef char PauseHighScoreRecordCompletion[(offsetof(PauseHighScoreRecord, completion) == 0x18) ? 1 : -1];
 
 extern unsigned char g_PauseRecordShotType;
-#pragma pack(push, 4)
-struct PauseRecordTimingView
-{
-    unsigned char unknown000[0x24];
-    double elapsed, limit;
-};
-#pragma pack(pop)
-typedef char PauseRecordTimingElapsedOffset[(offsetof(PauseRecordTimingView, elapsed) == 0x24) ? 1 : -1];
-typedef char PauseRecordTimingLimitOffset[(offsetof(PauseRecordTimingView, limit) == 0x2c) ? 1 : -1];
-extern PauseRecordTimingView *g_PauseRecordTiming;
+#include "PauseRecordTimingLifetime.hpp"
 
 struct PauseHighScoreBlock
 {

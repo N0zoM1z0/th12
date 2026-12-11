@@ -329,8 +329,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041CA10,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041CA70,unknown,RuntimeShutdown,indeterminate,unknown,th12-runtime-shutdown-origin-2026-11-26
 0x0041CAD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0041CB30,unknown,PauseRecordTimingLifetime,indeterminate,unknown,th12-pause-timing-lifetime-origin-2026-12-11
+0x0041CB50,unknown,PauseRecordTimingLifetime,indeterminate,unknown,th12-pause-timing-lifetime-origin-2026-12-11
 0x0041CB70,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041CC80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0041CD60,unknown,PauseRecordTimingLifetime,indeterminate,unknown,th12-pause-timing-lifetime-origin-2026-12-11
 0x0041CD90,unknown,SessionRetention,indeterminate,unknown,th12-session-child-lifetimes-origin-2026-11-26
 0x0041CE60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041CF40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

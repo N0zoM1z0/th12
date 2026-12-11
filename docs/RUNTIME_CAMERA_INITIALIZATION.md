@@ -1,0 +1,18 @@
+# Runtime camera initialization
+
+Complete reviewed owner430BE0/807 now has natural C++ source. It is called
+by the actual runtime resource initializer42F560. Global camera records
+at204h/31Ch/434h have stride118h. The passed receiver is used only for
+flag4000h; all camera writes belong to the global runtime. Initialize
+middle camera position/target/eye to zero, up(0,1,0), field of view
+0.52359879f, viewport depth0..1, rectangle0,0,640,480 and tag1. Initialize
+first and third positions to(0,0,1000), remaining vector fields and depth
+likewise, tag0. First viewport is32,16,384,448 under flag4000h, otherwise
+0,0,640,480. Third is13,0,422,480 under the same live flag, otherwise
+0,0,512,512. Direction/right, matrices, offsets and other unrelated
+storage are not cleared or initialized here.
+
+Selected fresh cold candidate775/native807, strict extent rejects. The
+original compiler schedules many x87 intermediate stores across the
+vector copies; maintained natural aggregate assignments give a different
+schedule. No exact credit, original runtime or graphics execution claim.

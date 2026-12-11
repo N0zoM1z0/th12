@@ -1,0 +1,34 @@
+# Pause record timing lifetime and display
+
+Six actual owners now have maintained natural C++ bodies, including three
+previously untracked extents. The complete 8Ch allocation is checked,
+with the draw chain atCh, double last14h, counter1Ch, unsigned frames20h,
+double elapsed/limit24h/2Ch, rate34h. Existing high-score consumer uses
+the shared physical type; the existing exact timing and release owners
+remain separate. Nominal original class remains unknown.
+
+Initialize allocates the native chain element, flags3, real draw callback
+and receiver, priority62, and stores the element. Factory allocates8Ch,
+clears it, sets flag2, publishes4B43E0, registers and releases on failure.
+The direct release wrapper returns the original allocation address after
+destructor and CRT delete; global delete tests the singleton first.
+Draw excludes runtime modes15 and4, checks ASCII singleton, chooses red
+under30 FPS, pale red under40 FPS, white otherwise. Queue the actual small
+text at(588,470,0) with format %2.1ffps and double rate+0.05, then reload
+the singleton and restore white. Return1 on all paths. The actual registered
+callback41CD60 forwards to the draw owner. Reviewed adjacent INT3 and
+interior direct/absolute references of the three newly bounded owners.
+
+| Owner | Native/cold bytes | Strict result |
+| --- | --- | --- |
+| InitializePauseRecordTiming |86/86| Exact,3 fields |
+| CreatePauseRecordTiming |90/82| Extent rejection |
+| DestroyAndFreePauseRecordTiming |19/19| Exact,2 fields |
+| DeleteGlobalPauseRecordTiming |29/29| Exact,3 fields |
+| DrawPauseRecordTiming |215/193| Extent rejection |
+| PauseRecordTimingDrawCallback |7/9| Extent rejection |
+
+The selected cold context uses the actual release, registration, removal
+and ASCII small-text/queue providers. Three exact owners pass all linked
+fields and full extent with zero differences. The other owners receive
+no exact credit. No original runtime or whole-product closure claim.

@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 runtime camera430BE0/807 and six pause timing lifetime/draw
+owners now sourced. Camera775/807 nonexact. Pause registration41CA10/86,
+release41CB30/19 and global deletion41CB50/29 strict exact; factory82/90,
+draw193/215, actual callback9/7 remain frontiers. Three new boundaries.
+See RUNTIME_CAMERA_INITIALIZATION.md and PAUSE_RECORD_TIMING_LIFETIME.md.
+
 December 11 scene startup42F8C0/738 and five direct callback/resource
 owners newly sourced. Registration cold713/738,32/40 fields; update
 164/169 and initializer327/226 are support diagnostics, independent
