@@ -1,0 +1,65 @@
+# Main runtime loop
+
+The complete reviewed normal control-flow owner44F560/2117 has natural
+C++ source in RuntimeMainLoop.cpp. Its actual CRT startup caller46E7AD
+passes four WinMain arguments; only the instance is consumed, and the
+native function returns0 with RET16. The original nominal declarations
+remain unproved. Layout projections reuse the existing runtime and window
+roots; the known frame-clock-origin cell is used directly, not a second
+independent timing field.
+
+Initial startup sets the multimedia timer period, allocates the actual
+four-byte zero cell, initializes the twelve critical sections, logs the
+original CP932 header and obtains the single-instance mutex. Duplicate
+instance and launch/config failures route to device cleanup. The real
+clock/power setup runs before config loading; Shift or configuration
+bit100h selects the actual options dialog. The startup options determine
+whether to proceed. The mode bits are updated before the image checksum
+service. On each restart construct the chain manager, create the D3D9
+interface, call the actual window/input/sound/device setup services and
+construct the renderer. Initialize the clock samples, foreground the
+window and invoke scene initialization.
+
+The message loop dispatches actual Win32 messages, otherwise checks D3D9
+cooperative level. Normal frames invoke one of the three recovered frame
+schedulers according to mode/interval/skip, retaining the native result
+mapping and runtime flag clear. Device-not-reset or resize triggers the
+native parameters update, releases surfaces and animation render targets,
+resets the device, recreates state/targets, updates reset state3 and
+applies the fullscreen or scaled window styles/cursor/IME state. A lost
+reset loops; other failed resets leave the scene. Recapture surfaces and
+clear resize bit2 only after successful recovery.
+
+On scene exit update the configured window mode and position; call actual
+runtime shutdown and chain teardown, then release chain storage. Common
+cleanup stops/releases sound, destroys the renderer and releases three
+surfaces/device/interface, destroys the window and restores cursor.
+Result2 resets log text, pumps sixty messages and returns to the native
+restart point. Otherwise save the actual60-byte th12.cfg block, end the
+multimedia period, save the log, delete critical sections, restore the
+saved three power settings and IME, and delete the startup cell. Native
+unconditional/unchecked API and early-failure behaviors retained rather
+than inventing a more defensive new owner.
+
+Five direct source dependencies remain open, explicitly declared at the
+reviewed native boundaries: InspectRuntimeLaunchContext451530,
+LoadRuntimeConfiguration42FEB0, ComputeRuntimeImageChecksum4516A0,
+RuntimeOptionsDialog4518C0 and InitializeRuntimeScene42F8C0. The selected
+producer includes the other actual direct service bodies; further
+transitive and external anchors are diagnostic only. The normal control
+flow is implemented, not a claim of complete executable or exception-path
+closure, and there has been no actual game/window execution.
+
+The 25-support affected cold build compiled every object but the outer
+command deadline interrupted anchor/link processing before a receipt.
+Resuming the link from those objects yielded complete2183/native2117
+PE/MAP/PDB ownership. The native has no primary EH state frame; using the
+ordinary no-EH-option primary profile (support profiles retained) removes
+that extra compiler frame. A genuine ordinary-COFF WinMain caller retains
+all four native stack arguments rather than LTCG removing unused ones.
+Final selected incremental candidate2128/native2117 restores the native
+8-byte stack alignment,12Ch locals and RET16. It has203/205 role-bound
+candidate fields against202 native, with2007 shifted positional diagnostic
+differences. No official completed cold receipt, no strict exact credit.
+The native decoded field recipe is complete; unresolved dependencies and
+layout/register scheduling remain frontiers. No ASM or artificial padding.

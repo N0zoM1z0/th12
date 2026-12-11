@@ -1029,3 +1029,4 @@ CreateMainRuntimeWindow,0x00450A70,function
 SaveRuntimeLog,0x0044F2C0,function
 ClearRuntimeChainList,0x00462740,function
 DestroyRuntimeChainManager,0x0044F200,function
+RunMainRuntime,0x0044F560,function

@@ -5,6 +5,14 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 complete normal main loop44F560/2117 now sourced, actual
+startup, three schedulers, resize/device reset, restart and shutdown.
+Five direct startup owners remain open. Affected cold compiled all25
+supports, deadline interrupted link/receipt; resumed and refined selected
+PE/MAP/PDB2128/2117, native WinMain RET16 and12Ch aligned frame restored,
+203/205 fields role-bound vs202 native. Nonexact, no official cold claim.
+See RUNTIME_MAIN_LOOP.md.
+
 December 11 runtime chain lifetime: actual list clear462740/106 newly
 strict exact, all9 fields. Manager destructor44F200 normal path sourced,
 cold63/native127, EH/member lifetime and update ABI open. Chain update
