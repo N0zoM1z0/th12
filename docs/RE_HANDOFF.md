@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 runtime chain lifetime: actual list clear462740/106 newly
+strict exact, all9 fields. Manager destructor44F200 normal path sourced,
+cold63/native127, EH/member lifetime and update ABI open. Chain update
+local-memory and actual-call-context trials reverted. See
+RUNTIME_CHAIN_LIFETIME.md.
+
 December 11 runtime window startup450A70/577 and log save44F2C0/98
 newly sourced. Window cold588/577, all43 fields bound, nonexact; log
 save strict exact98/all13 fields. See RUNTIME_WINDOW_STARTUP.md.

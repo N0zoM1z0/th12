@@ -29553,3 +29553,51 @@ linkages = [
   { offset = 86, type = "DIR32", symbol = "??_C@_09HEPPHMDG@?4?1log?4txt?$AA@", target = 0x004A24C0, addend = 0 },
   { offset = 91, type = "REL32", symbol = "?WriteWholeFile@@YGHPBDPBXI@Z", target = 0x00463E80, addend = 0 },
 ]
+
+[units.clear-runtime-chain-list]
+frontier = false
+artifact_kind = "linked-pe"
+source = "src/RuntimeChainLifetime.cpp"
+inputs = ["src/RuntimeChainLifetime.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/ChainDispatch.cpp", "src/ChainRemove.cpp", "src/RuntimeWorker.cpp", "probes/runtime-chain-lifetime-context.cpp"]
+output_dir = "build/match-linked/RuntimeChainLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeChainLifetimeProbe@16"
+functions = ["ClearRuntimeChainList"]
+symbol = "?ClearRuntimeChainList@@YGXPAUChainElement@@PAUChainManagerView@@@Z"
+target_address = 0x00462740
+size = 106
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 17, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 34, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 45, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+  { offset = 64, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00462890, addend = 0 },
+  { offset = 70, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 81, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2064 },
+  { offset = 89, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2352 },
+]
+
+[units.destroy-runtime-chain-manager]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeChainLifetime.cpp"
+inputs = ["src/RuntimeChainLifetime.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/ChainDispatch.cpp", "src/ChainRemove.cpp", "src/RuntimeWorker.cpp", "probes/runtime-chain-lifetime-context.cpp"]
+output_dir = "build/match-linked/RuntimeChainLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "RuntimeChainLifetimeProbe@16"
+functions = ["DestroyRuntimeChainManager"]
+symbol = "?DestroyRuntimeChainManager@@YGXPAUChainManagerView@@@Z"
+target_address = 0x0044F200
+size = 127
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?DestroyRuntimeChainManager@@YGXPAUChainManagerView@@@Z", target = 0x00496E93, addend = 0, eh_static = true },
+  { offset = 17, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 39, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2032 },
+  { offset = 52, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40, addend = 0 },
+  { offset = 64, type = "REL32", symbol = "?ExecuteUpdateChain@ChainManagerView@@QAEHXZ", target = 0x004624C0, addend = 0 },
+  { offset = 72, type = "REL32", symbol = "?ClearRuntimeChainList@@YGXPAUChainElement@@PAUChainManagerView@@@Z", target = 0x00462740, addend = 0 },
+  { offset = 83, type = "REL32", symbol = "?ClearRuntimeChainList@@YGXPAUChainElement@@PAUChainManagerView@@@Z", target = 0x00462740, addend = 0 },
+]

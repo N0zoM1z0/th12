@@ -1026,3 +1026,5 @@ ScheduleRuntimeFrameFixed
 ScheduleRuntimeFramePaced
 CreateMainRuntimeWindow
 SaveRuntimeLog
+ClearRuntimeChainList
+DestroyRuntimeChainManager
