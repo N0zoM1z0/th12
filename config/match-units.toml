@@ -6784,11 +6784,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationRelations.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationRelations.hpp", "src/StageSceneStorage.hpp"]
-support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneStorage.cpp"]
-normal_support_sources = ["src/JoystickButtons.cpp"]
-output_dir = "build/match-linked/SceneAnimationRelations"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+support_sources = ["src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/TitleAnimationSlotCreation.cpp", "src/AnimationVmExecution.cpp", "probes/scene-animation-factory-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationRelationsActual"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SceneAnimationFactoryProbe@32"
 functions = ["CreateRelatedSceneAnimationVmId"]
 symbol = "?CreateRelatedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z"
 target_address = 0x00461720
@@ -6811,15 +6810,14 @@ linkages = [
 ]
 
 [units.create-inherited-scene-animation-vm-id]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationRelations.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationRelations.hpp", "src/StageSceneStorage.hpp"]
-support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneStorage.cpp"]
-normal_support_sources = ["src/JoystickButtons.cpp"]
-output_dir = "build/match-linked/SceneAnimationRelations"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+support_sources = ["src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/TitleAnimationSlotCreation.cpp", "src/AnimationVmExecution.cpp", "probes/scene-animation-factory-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationRelationsActual"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SceneAnimationFactoryProbe@32"
 functions = ["CreateInheritedSceneAnimationVmId"]
 symbol = "?CreateInheritedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPBUSceneAnimationVmView@@@Z"
 target_address = 0x00461840

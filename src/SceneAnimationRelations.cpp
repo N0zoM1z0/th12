@@ -41,13 +41,13 @@ AnimationVmId __stdcall CreateInheritedSceneAnimationVmId(SceneAnimationFileView
     }
     ++file->unknown130;
     SceneAnimationVmView *vm = AllocateSceneAnimationVm();
-    vm->flags2 |= 1;
     vm->layer = source->layer;
+    vm->flags2 |= 1;
     vm->offset = source->offset;
     file->BindScript(vm, script);
     vm->rotation = source->rotation;
     vm->extraOffset = source->position;
-    AnimationVmId id = PublishSceneVmPrimaryBack(vm);
+    AnimationVmId id(PublishSceneVmPrimaryBack(vm).value);
     if (g_MainRuntime.flags & 0x8000)
     {
         LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);

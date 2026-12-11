@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 inherited VM creation461840/216 now strict exact, all11
+fields. Actual factory/pool/bind/publish/interpreter context and natural
+layer-before-flag, ID-value construction. Related284/282/all14 and
+general363/369/all18 nonexact. Lifecycle real-CRT fixture passes.
+See SCENE_ANIMATION_LIFECYCLE.md.
+
 December 11 SignalAndExecuteAnimationEvent4619E0/129 strict exact,
 all4 fields. Actual LTCG interpreter restores aligned frame and child
 loop; ordinary event461970/102 also remains exact. Fresh selected cold.

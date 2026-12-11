@@ -17,8 +17,8 @@ boundary, field and callback order was checked independently.
 | 00460FE0 | UpdateSceneAnimationPrimary | 227 | 241 | frontier |
 | 004610D0 | UpdateSceneAnimationSecondary | 243 | 246 | frontier |
 | 00461450 | RemoveSceneAnimationVm | 325 | 325 | exact |
-| 00461720 | CreateRelatedSceneAnimationVmId | 282 | 295 | frontier |
-| 00461840 | CreateInheritedSceneAnimationVmId | 216 | 221 | frontier |
+| 00461720 | CreateRelatedSceneAnimationVmId | 282 | 284 | frontier |
+| 00461840 | CreateInheritedSceneAnimationVmId | 216 | 216 | exact |
 
 The two ten-byte callbacks at 00460C30/00460C40 were missing from the initial
 function inventory. Their five-instruction bodies, adjacent CC padding and
@@ -174,3 +174,27 @@ operand/CFG audits, comparison reports and test logs live under
 `.analysis/scene-vm-lifecycle/`. Superseded compiled snapshots were pruned during
 handoff cleanup; see [artifact retention](RE_ARTIFACTS.md). All commits remain
 local.
+
+## Actual creation and interpreter graph
+
+An independent dynamic file/script/layer/position/flags probe retains
+all four publication routes, the actual title slot creation caller,
+the related and inherited creation services and their real interpreter
+caller. The reduced selected graph includes the actual VM constructor,
+reset, pool, publication and script binding implementations. It avoids
+the previous constant-argument specialization of the general factory.
+
+CreateInheritedSceneAnimationVmId at 461840/216 now matches strictly:
+copying the layer before setting the creation flag and constructing
+the local returned ID from the published value restores the native
+copy and lock-release sequence. Intermediate linked trials included
+209, 211, 213, 215, 218, 222 and 227 bytes; the retained natural
+expression and statement order produce 216. A fresh selected primary
+cold comparison binds all eleven fields and every byte with zero
+differences. The real-CRT scene-animation-lifecycle fixture passes,
+including inherited source mutation during binding and busy-file
+creation. The same fresh graph has a 284/native282 related-creation
+primary and 363/native369 general-factory support contribution, with
+all fourteen/eighteen external occurrences respectively mapped.
+Neither receives exact credit. Transitive interpreter boundaries
+remain open; this graph is not a runnable original-game replacement.
