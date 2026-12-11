@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 11 integrated title dispatcher43F760/1184 now links all
+twelve actual page owners: incremental1100/1184,79/79 candidate
+external vs81 native,17 local; nonexact and no cold receipt.
+Replay-delete43B7C0/18 strict exact in fresh actual replay-save
+caller graph; all four new linked name constants byte-exact.
+See TITLE_SCENE_LIFETIME.md and REPLAY_PAUSE_STATES.md.
+
 December 11 result/replay name writes retained in the native cursor
 branches; selected relink unchanged extent1432/1392 but now all70/74
 native external occurrences; focused real-CRT test passes again.

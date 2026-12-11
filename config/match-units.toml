@@ -25167,12 +25167,11 @@ linkages = [
 [units.delete-replay-menu-slot]
 artifact_kind = "linked-pe"
 source = "src/ReplayMenuSlots.cpp"
-inputs = ["src/ReplayPauseStates.hpp"]
-support_sources = ["src/SoundEffectEnqueue.cpp", "src/SessionStateLeaves2.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "probes/replay-pause-restore-context.cpp", "src/ReplayPauseRestore.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmLookup.cpp", "probes/animation-vm-script-lookup-context.cpp", "src/AnimationVmEvents.cpp", "probes/animation-vm-events-context.cpp", "src/AnimationVmFlagBit.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/MainRuntimeMode.cpp", "src/StageTween.cpp", "src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/replay-pause-states-context.cpp", "src/ReplayPauseStates.cpp"]
-normal_support_sources = ["src/SessionStateLeaves2.cpp", "src/MenuPrimarySelection.cpp"]
-output_dir = "build/match-linked/ReplayMenuSlots"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "ReplayPauseStatesProbe@24"
+inputs = ["src/ReplayPauseStates.hpp", "src/TitleNameEntry.hpp", "src/TitleNameEntryFields.hpp"]
+support_sources = ["src/TitleReplaySavePage.cpp", "src/TitleNameEntryData.cpp", "src/ReplaySessionLifetime.cpp", "src/ReplayInputLifetime.cpp", "probes/title-replay-save-leaf-context.cpp"]
+output_dir = "build/match-linked/TitleReplaySaveLeaf"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TitleReplaySaveLeafProbe@12"
 functions = ["DeleteReplayMenuSlot"]
 symbol = "?DeleteReplayMenuSlot@@YGXPAUReplaySessionView@@@Z"
 target_address = 0x43b7c0

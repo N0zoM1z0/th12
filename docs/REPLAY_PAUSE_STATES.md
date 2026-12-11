@@ -181,3 +181,10 @@ wrapper's two affected contexts. Unused declarations/comments do not request
 replay of the historical menu/lifetime cohorts. Generated families and receipts
 may be removed together after terminal verification; the recipes and ledger
 checkpoints survive cache deletion.
+
+December 11: DeleteReplayMenuSlot remains a strict 18-byte exact
+owner in the reduced fresh title replay-save caller graph with the
+actual replay destructor and input-channel lifetime providers.
+Both relocation fields and all bytes match, and the result/replay
+page real-CRT fixture exercises overwrite and final cleanup. Earlier
+pause menu graphs were not cold replayed.

@@ -1061,3 +1061,26 @@ relinked selected candidates remain 1432/1484 and 1392/1484, now
 with all 70 and 74 native external reference occurrences respectively
 and five/six local fields. Both real-CRT page examples pass again.
 This is a reference-structure improvement, not an exact match.
+
+## Complete selected title dispatcher integration
+
+The final selected graph after the result-page branch refinement
+links the actual twelve page owners (main/options/joystick/difficulty/
+character/shot/practice/history/replay/music/result/replay-save).
+The primary UpdateTitleScene contribution is 1100/native1184 bytes,
+79/79 mapped external candidate occurrences vs 81 native and 17
+local fields. The two remaining reference-count gaps are one menu-page
+setter and one main-page call merged by code generation. This is an
+incremental graph, reusing previously compiled compatible support
+objects; it has no cold receipt. Transitive resource, rendering and
+other unresolved boundaries remain diagnostic anchors, not executable
+game implementations. No whole-game or exact-dispatch claim.
+
+All four new name-entry constants were checked at their actual linked
+public symbols: alphabet (92 bytes including terminator), blank name
+(9), result music path (16) and replay-slot format (14) are byte-exact.
+The selected replay-delete leaf at 43B7C0/18 also remains strictly exact
+in a fresh primary graph with the actual replay-save caller and real
+destructor/input lifetime providers; both fields and all bytes match.
+This strengthens existing exact provenance without adding another
+exact function. The focused integrated page fixture passes.
