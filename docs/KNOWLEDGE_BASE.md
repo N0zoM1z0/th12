@@ -6,6 +6,17 @@ ledgers, recipes and [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older sections describe that checkpoint, not an active
 assignment. Raw reports and caches may be absent.
 
+## Session host update and retained child
+
+The complete priority-25 update is now sourced at `0041E020`. Preserve the
+live renderer read for each of the two lists at each retired child slot, and
+the settings read within the selected stage case. The registered candidate
+recovers all 93 native field roles in 3,780/3,976 bytes. `0041F8D0` is the
+reviewed 10-byte exact adapter, not an extension of the preceding draw owner.
+The retained child executes its own `+18h` clock and the host advances the
+separate `+4` clock on success. See [the host update and the next interpreter
+boundary](SESSION_HOST_UPDATE.md).
+
 ## Animation VM float argument reader
 
 The [float reader](ANIMATION_VM_ARGUMENTS.md) is cold exact at 568 bytes and

@@ -354,6 +354,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041E020,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041EFB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041F040,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0041F8D0,unknown,,indeterminate,unknown,th12-session-host-update-origin-2026-12-12
 0x0041F8E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041F900,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041FBE0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

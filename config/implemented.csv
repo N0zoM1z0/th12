@@ -437,6 +437,8 @@ PrepareSessionHostDestruction
 DestroySessionHost
 CreateSessionHost
 ReleaseSessionHost
+UpdateSessionHost
+SessionHostUpdateCallback
 DestroySessionReferences
 ReleaseSessionReferences
 LoadSessionHostState
