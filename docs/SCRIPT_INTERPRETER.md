@@ -147,6 +147,13 @@ schedule. Volatile result cells did not restore the missing destinations;
 they grew the owner and added push calls. These are diagnostic controls,
 not retained code.
 
+In the archive/resource graph, writing the ordinary advance explicitly after
+opcode 87's result store alone did not change its fused destination tail.
+Doing so in 87 and 89 recovered the destination call in 89, but duplicated the
+instruction advance that native branches to. This retained-object control was
+7,202/7,194 with 196/198 fields and an unchanged selector map. Neither variant
+was selected.
+
 ## Actual-source execution
 
 ```bash
