@@ -1925,3 +1925,23 @@ graph and standalone, but retains a stack settings input instead of EDI.
 The dispatcher remains 17,684/native17,740 with the same three tables, opcode
 map and 143 ordered classes; strict extent rejects it. No harness execution or
 new exact claim.
+
+## December 12: share the laser paths' offset-X load across the origin split
+
+For 602/603/611, the native origin and actor-position arms each add to the
+same live x87 offset X. The record emitter 501 instead selects the arm before
+loading its X operands. Splitting the two source idioms restores one common
+X load for lasers without changing 501. Both laser arms still produce the full
+position sum, including the origin-path Z sum before zeroing Z. A trial with
+a separately materialized origin predicate inserted an extra test; retaining
+the ordered comparison directly in the conditional avoids that detour.
+
+The selected cold dispatcher has 415/470/389-byte intervals versus
+416/471/390 native (previously 422/477/396). The full extent is
+17,660/native17,740, with frame 338h/native308h, all 143 ordered classes,
+486 relative fields and 345 DIR32 fields on the candidate. Although the total
+byte-count gap grows, absolute per-interval deviations decrease from 473 to
+462. The four constructor bodies still reverify with zero differences after
+all reviewed bindings. The updated line boundary owner occupies 637 bytes in
+this full caller graph, versus 630 in its isolated unit and 677 native.
+Strict complete dispatcher replay still rejects extent. No exact credit.

@@ -191,6 +191,31 @@ __forceinline void SetEmissionPosition(SecondaryActorConstructionState *self,
         position = sum;
     }
 }
+// The laser paths load offset X once for both origins and accumulate from
+// that value. The record emitter above uses a different operand order.
+__forceinline void SetLaserEmissionPosition(SecondaryActorConstructionState *self,
+    int index, CameraVector &position)
+{
+    const SecondaryInstructionEmissionVectorView *selected =
+        reinterpret_cast<const SecondaryInstructionEmissionVectorView *>(
+            reinterpret_cast<const unsigned char *>(self) + static_cast<unsigned int>(index) * sizeof(CameraVector));
+    const CameraVector &offset = selected->vectors.values[0];
+    const CameraVector &origin = selected->vectors.values[SecondaryInstructionRecordVectorCount];
+    const double x = offset.x;
+    if (origin.z > 0.8999999761581421)
+    {
+        CameraVector sum = {static_cast<float>(x + origin.x), offset.y + origin.y,
+            offset.z + origin.z};
+        position = sum;
+        position.z = 0.0f;
+    }
+    else
+    {
+        CameraVector sum = {static_cast<float>(x + self->world.position.x),
+            offset.y + self->world.position.y, offset.z + self->world.position.z};
+        position = sum;
+    }
+}
 __forceinline void PairTween(SecondaryConstructionPairTween *tween, int duration,
     int mode, const SecondaryMotionPair &initial, const SecondaryMotionPair &target)
 {
@@ -1580,7 +1605,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
                 reinterpret_cast<unsigned char *>(this) + offset);
         memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x30,
             record->controls, sizeof(record->controls));
-        SetEmissionPosition(this, index, settings.position);
+        SetLaserEmissionPosition(this, index, settings.position);
         settings.descriptor = record->descriptor; settings.variant = record->variant;
         settings.angle = NormalizeAngle(record->angle);
         settings.speed = record->speed;
@@ -1603,7 +1628,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             reinterpret_cast<SecondaryActorInstructionEmissionBaseView *>(
                 reinterpret_cast<unsigned char *>(this) + offset);
         memcpy(recordSettings->controls, record->controls, sizeof(recordSettings->controls));
-        SetEmissionPosition(this, index, recordSettings->position);
+        SetLaserEmissionPosition(this, index, recordSettings->position);
         recordSettings->descriptor = record->descriptor;
         recordSettings->variant = record->variant;
         recordSettings->angle = NormalizeAngle(record->angle);
@@ -1634,7 +1659,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
                 reinterpret_cast<unsigned char *>(this) + offset);
         memcpy(reinterpret_cast<unsigned char *>(&settings) + 0x28,
             record->controls, sizeof(record->controls));
-        SetEmissionPosition(this, index, settings.position);
+        SetLaserEmissionPosition(this, index, settings.position);
         settings.descriptor = record->descriptor; settings.variant = record->variant;
         settings.angle = NormalizeAngle(record->angle);
         settings.nodeCount = record->value1e4;
