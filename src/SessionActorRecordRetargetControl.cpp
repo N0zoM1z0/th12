@@ -11,9 +11,9 @@ typedef char RetargetControlLayout[(
     offsetof(SessionActorTimedControl, magnitude) == 0x14 &&
     offsetof(SessionActorTimedControl, duration) == 0x28 &&
     offsetof(SessionActorTimedControl, count) == 0x30) ? 1 : -1];
-}
 
-int StepSessionActorRecordControl20(SessionActorFileRecordView *record)
+template<unsigned int flag>
+__forceinline int StepRetarget(SessionActorFileRecordView *record)
 {
     SessionActorRecordEmissionFields &self = EmissionFields(record);
     const int duration = self.timed[3].duration;
@@ -22,14 +22,17 @@ int StepSessionActorRecordControl20(SessionActorFileRecordView *record)
     {
         if (self.followupSound >= 0) QueueMenuSound(0, self.followupSound);
         ++self.timed[3].count;
-        self.angle = AddAngles(SecondaryActorReferenceAngle(&self.position), self.timed[3].angle);
+        if (flag == 0x20)
+            self.angle = AddAngles(SecondaryActorReferenceAngle(&self.position), self.timed[3].angle);
+        else
+            self.angle = self.timed[3].angle;
         self.speed = self.timed[3].magnitude;
         stepSpeed = self.speed;
         self.timed[3].time.SetFrame(-1);
         if (self.timed[3].count >= self.timed[3].limit)
         {
             reinterpret_cast<SessionActorRecordPolarPair *>(&self.velocity)->SetPolar(self.angle, stepSpeed);
-            self.controlFlags &= ~0x20u;
+            self.controlFlags &= ~flag;
             return 1;
         }
     }
@@ -41,4 +44,15 @@ int StepSessionActorRecordControl20(SessionActorFileRecordView *record)
     reinterpret_cast<SessionActorRecordPolarPair *>(&self.velocity)->SetPolar(self.angle, stepSpeed);
     AdvanceStageTimer(&self.timed[3].time);
     return 0;
+}
+}
+
+int StepSessionActorRecordControl20(SessionActorFileRecordView *record)
+{
+    return StepRetarget<0x20>(record);
+}
+
+int StepSessionActorRecordControl40(SessionActorFileRecordView *record)
+{
+    return StepRetarget<0x40>(record);
 }

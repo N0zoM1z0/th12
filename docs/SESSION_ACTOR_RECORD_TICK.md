@@ -68,6 +68,35 @@ angle-add, polar and timer providers. It exercises fractional deceleration,
 retarget with sound and a preserved half-rate scale, and final retarget with
 sound suppressed and no timer advance.
 
+### Control 40h: exact fixed-heading worker
+
+`StepSessionActorRecordControl40` at `0x0040BAF0` is the adjacent 297-byte
+owner. It shares control 20h's fractional deceleration, sound, timer reset
+and polar/completion order, but loads the configured heading directly and
+clears only bit 40h on completion. The sole external direct edge is the tick
+call at `0x00409D14`. The full body ends with RET at `0x0040BC18`; no external
+interior entry was found. The one raw interior address hit is a byte sequence
+straddling two renderer-constructor instructions, not a reference. The
+original authorship remains indeterminate.
+
+The two functions share one typed implementation and one cold linked
+producer. With the actual tick caller, control 40h is exact across the full
+297-byte primary PE/MAP/PDB extent, EAX record input, four direct calls and
+the time-scale field. Control 20h still differs and the exact claim covers
+neither the parent tick nor runtime equivalence. The selected full tick
+producer reaches 1,626/1,586 bytes with all 56 field roles. Its 40h support
+owner uses an eight-byte frame and is 303/297; its 20h support owner now
+uses the native eight-byte frame and is 327/329, differing in preparation
+of the two outgoing angle-add arguments. Exactness is recorded for 40h
+only in the selected primary comparison. The real-CRT fixture confirms
+that moving the target reference affects 20h but not 40h.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit step-session-actor-record-fixed-retarget-control
+scripts/repo-python scripts/compare-linked-function.py --unit step-session-actor-record-fixed-retarget-control
+scripts/repo-python scripts/compare-linked-function.py --unit step-session-actor-record-retarget-control
+```
+
 ### Control 2000000h: position tween
 
 `StepSessionActorRecordControl2000000` at `0x0040C230` is the 369-byte

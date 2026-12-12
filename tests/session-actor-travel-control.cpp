@@ -93,8 +93,11 @@ void CheckPositionTween()
     assert(fabs(self.velocity.y - sin(angle) * 2.5) < 0.00001);
 }
 
-void CheckRetargetControl()
+void CheckRetargetControl(bool useReference)
 {
+    int (*step)(SessionActorFileRecordView *) = useReference
+        ? StepSessionActorRecordControl20 : StepSessionActorRecordControl40;
+    const unsigned int activeFlags = useReference ? 0x420u : 0x440u;
     RecordStorage storage;
     memset(storage.bytes, 0, sizeof(storage.bytes));
     SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
@@ -108,7 +111,7 @@ void CheckRetargetControl()
     for (int i = 0; i < 12; ++i) g_SoundManagerQueue.effects.ids[i] = -1;
     SoundEffectRuntimeView *effects = reinterpret_cast<SoundEffectRuntimeView *>(g_SoundManagerQueue.unknown1988);
     g_SoundEffectEnqueueDescriptors[3].enqueueValue = 17;
-    self.controlFlags = 0x420u;
+    self.controlFlags = activeFlags;
     self.followupSound = 3;
     self.speed = 8.0f;
     self.velocity.z = 7.0f;
@@ -122,15 +125,15 @@ void CheckRetargetControl()
     control.time.current = 2;
     control.time.fraction = 2.5f;
 
-    assert(StepSessionActorRecordControl20(record) == 0);
+    assert(step(record) == 0);
     assert(self.velocity.x == 3.0f && self.velocity.y == 0.0f && self.velocity.z == 7.0f);
     assert(self.speed == 8.0f && control.count == 0 && control.time.current == 3);
     assert(g_SoundManagerQueue.effects.ids[0] < 0);
 
     control.time.current = 4;
     control.time.fraction = 4.0f;
-    assert(StepSessionActorRecordControl20(record) == 0);
-    assert(self.controlFlags == 0x420u && control.count == 1);
+    assert(step(record) == 0);
+    assert(self.controlFlags == activeFlags && control.count == 1);
     assert(self.speed == 3.0f && self.angle == control.angle && self.velocity.z == 7.0f);
     assert(fabs(self.velocity.x) < 0.00001 && fabs(self.velocity.y - 3.0f) < 0.00001);
     assert(control.time.previous == 0 && control.time.current == 0 && control.time.fraction == 0.5f);
@@ -143,9 +146,18 @@ void CheckRetargetControl()
     self.followupSound = -1;
     control.time.current = 4;
     control.time.flags &= ~1u;
-    assert(StepSessionActorRecordControl20(record) == 1);
-    assert(self.controlFlags == 0x400u && control.count == 2 && self.angle == 0.0f);
-    assert(self.speed == 3.0f && self.velocity.x == 3.0f && self.velocity.y == 0.0f);
+    assert(step(record) == 1);
+    assert(self.controlFlags == 0x400u && control.count == 2 && self.speed == 3.0f);
+    if (useReference)
+    {
+        assert(self.angle == 0.0f && self.velocity.x == 3.0f && self.velocity.y == 0.0f);
+    }
+    else
+    {
+        assert(self.angle == control.angle && fabs(self.velocity.x) < 0.00001);
+        assert(fabs(self.velocity.y - 3.0f) < 0.00001);
+    }
+    assert(self.velocity.z == 7.0f);
     assert(control.time.previous == -1 && control.time.current == 0 && control.time.fraction == 0.0f);
     assert(control.time.scale == &g_AnimationTimeScale && control.time.flags == 0x81);
     assert(g_SoundManagerQueue.effects.counts[0] == 1);
@@ -189,6 +201,7 @@ int main()
     CheckPositionTween();
     CheckPositionHeading(0.0001f, -0.0001f, 1.0f); // Ordered, strict threshold.
     CheckPositionHeading(0.0f, -0.0002f, -1.57079637f);
-    CheckRetargetControl();
+    CheckRetargetControl(true);
+    CheckRetargetControl(false);
     return 0;
 }
