@@ -1966,3 +1966,24 @@ this is not exact-owner acceptance. Absolute per-interval deviations drop
 from 462 to 403. The separate executable-region audit retains 486 external
 relative fields on both sides, and 345 candidate vs 350 native DIR32 fields.
 No whole-game replay or runtime fixture was used.
+
+## December 12: recover the 514/515 rank-speed block placement
+
+Spell out each band's two reads and stores rather than explicitly jumping
+between cases. VC9 now keeps the shared low and middle paths in 514, and
+emits 515's three upper reads with backward branches into 514's common
+store/read/store tail. All eleven call occurrences in the two intervals
+have the native roles and per-opcode multiplicities. Keeping the rank
+snapshot before forming the state-relative record address also recovers
+ECX for the rank tests and the native ESI field stores. The remaining
+address formation is ADD/MOV instead of LEA; argument zero still uses the
+reversed private integer-reader registers.
+
+The selected retained-support TU relink yields 160/119 bytes for 514/515
+(native159/118, previous126/158). A version that formed the record pointer
+before reading rank had matching interval lengths but changed rank to EAX
+and disturbed more instructions. The retained complete candidate is still
+17,672/native17,740 with all 143 classes; absolute interval deviations
+fall from 403 to 335 and the bounded 429/430 comparison is unchanged.
+The fully expanded count-path trial for 506/517/518 added four reader
+occurrences and was rejected despite its 17,736-byte total. No exact credit.

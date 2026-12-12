@@ -25,7 +25,9 @@ ACTOR_DISPATCHER.md and LASER_CONSTRUCTION.md.
 December 12 dispatcher rank bands: native 429's `-512` compare returns and
 430 reuses the proper backward edges. Selected relink17672/17740;
 429/430 now74/127 on both sides with intra-region branches and call roles
-verified. Whole frame and epilogue differ; no exact credit.
+verified. 514/515 now share the native backward speed tails at160/119 vs159/118;
+absolute interval deviations fall to335. Whole frame, integer ABI and
+epilogue differ; no exact credit.
 
 December 12 record tick `4099E0/1586` with actual sourced pool caller
 `40A020/265` has selected cold1634 with all56 fields and30 native calls;
