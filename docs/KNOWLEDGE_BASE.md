@@ -7,6 +7,13 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+The [actor state updater](ACTOR_STATE_UPDATE.md) snapshots the mesh reset
+position and reloads live XYZ for the displacement center after reset. On an
+empty row, it skips the radius-square calculation. The cold graph now shares
+native center, radius and denominator stack homes in that region; the full
+4,783/4,773 owner still fails strict extent. Direct probe removal did not
+recover the native hidden tween-result registers.
+
 The [actor dispatcher](ACTOR_DISPATCHER.md) captures the shared relative
 creation name from the entry instruction. This restores the native backward
 edge from 260, after its flag-18 write, into the single 256/280 creator tail.

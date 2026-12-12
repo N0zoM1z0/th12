@@ -68,15 +68,16 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     SecondaryActorConstructionState *self=reinterpret_cast<SecondaryActorConstructionState *>(state);
     if(self->flags&0x20000) return 0;
     self->flags|=0x20000;
-    self->snapshot.position=self->world.position;
-    self->snapshot.velocity=self->world.velocity;
-    self->snapshot.speed=self->world.speed;
-    self->snapshot.angle=self->world.angle;
-    self->snapshot.radius=self->world.radius;
-    self->snapshot.radialVelocity=self->world.radialVelocity;
-    self->snapshot.tilt=self->world.tilt;
-    self->snapshot.ellipseRatio=self->world.ellipseRatio;
-    self->snapshot.flags=self->world.flags;
+    const SecondaryConstructionMotion &worldMotion=self->world;
+    self->snapshot.position=worldMotion.position;
+    self->snapshot.velocity=worldMotion.velocity;
+    self->snapshot.speed=worldMotion.speed;
+    self->snapshot.angle=worldMotion.angle;
+    self->snapshot.radius=worldMotion.radius;
+    self->snapshot.radialVelocity=worldMotion.radialVelocity;
+    self->snapshot.tilt=worldMotion.tilt;
+    self->snapshot.ellipseRatio=worldMotion.ellipseRatio;
+    self->snapshot.flags=worldMotion.flags;
 
     if(self->pairTweens[0].duration)
     {
@@ -134,14 +135,14 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
         self->hitHeight=static_cast<float>(fabs(width));
     }
     double halfWidth=self->hitWidth*0.5;
-    if(self->world.position.x+halfWidth < -192.0 || self->world.position.x-halfWidth > 192.0)
+    if(worldMotion.position.x+halfWidth < -192.0 || worldMotion.position.x-halfWidth > 192.0)
     {
         if((self->flags&0x8000) && !(self->flags&4)) return -1;
     }
     else
     {
         double halfHeight=self->hitHeight*0.5;
-        if(self->world.position.y+halfHeight < 0.0 || self->world.position.y-halfHeight > 448.0)
+        if(worldMotion.position.y+halfHeight < 0.0 || worldMotion.position.y-halfHeight > 448.0)
         {
             if((self->flags&0x8000) && !(self->flags&8)) return -1;
         }
@@ -175,7 +176,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
             if(!ValidateSecondaryAnimationId(&self->animationIds[15]))
                 self->animationIds[15]=CreateSceneAnimationVmId(
                     reinterpret_cast<StateMasterAnimationView *>(g_SecondaryMaster)->file,50,10,NULL,0).value;
-            PositionSecondaryAnimationById(&self->animationIds[15],&self->world.position);
+            PositionSecondaryAnimationById(&self->animationIds[15],&worldMotion.position);
             self->extentX=self->extentY=192.0f;
         }
         else if(ValidateSecondaryAnimationId(&self->animationIds[15]))
@@ -189,7 +190,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     if(!(self->flags&0x21))
     {
         int damage=self->hook176c ? (self->*self->hook176c)() :
-            ComputeSecondaryDamage(&self->world.position,reinterpret_cast<CameraVector *>(&self->extentX));
+            ComputeSecondaryDamage(&worldMotion.position,reinterpret_cast<CameraVector *>(&self->extentX));
         if(Contact()->state==2 || Contact()->state==0) damage/=5;
         if(static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->animations) damage=0;
         unsigned int distortionActive=Distortion()->flags&1;
@@ -219,15 +220,15 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
         else
         {
             float radius=static_cast<float>(self->extentZ*0.5);
-            int contact=ClassifySecondaryContact(&self->world.position,radius);
+            int contact=ClassifySecondaryContact(&worldMotion.position,radius);
             if((self->flags&0x200) && contact==2 && self->frame.current%3==0)
                 RegisterSecondaryGraze(&Contact()->position);
         }
     }
     if(self->flags&0x80000)
     {
-        int direction=self->world.velocity.x < static_cast<double>(-0.03f) ? -1 :
-            (self->world.velocity.x > static_cast<double>(0.03f) ? 1 : 0);
+        int direction=worldMotion.velocity.x < static_cast<double>(-0.03f) ? -1 :
+            (worldMotion.velocity.x > static_cast<double>(0.03f) ? 1 : 0);
         if(self->direction!=direction)
         {
             int scriptOffset=0;
@@ -273,8 +274,8 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
             if(!vm) self->animationIds[i]=0;
             else
             {
-                CameraVector position={offsets->positions[i].x+self->world.position.x,
-                    self->world.position.y+offsets->positions[i].y,self->world.position.z+offsets->positions[i].z};
+                CameraVector position={offsets->positions[i].x+worldMotion.position.x,
+                    worldMotion.position.y+offsets->positions[i].y,worldMotion.position.z+offsets->positions[i].z};
                 int parent=static_cast<int>(self->values1e0[i]);
                 if(parent>=0)
                 {
@@ -288,7 +289,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
                 vm->offset.y=static_cast<float>(position.y+16.0);
                 vm->offset.z=position.z;
                 if(vm->flags.value&0x20000000)
-                { vm->rotation.z=self->world.angle; vm->flags.value|=4; }
+                { vm->rotation.z=worldMotion.angle; vm->flags.value|=4; }
             }
         }
     }
@@ -296,13 +297,13 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
         for(int i=0;i<14;++i)
         {
             vm=Find(self->animationIds[i]);
-            if(vm) vm->offset=self->world.position;
+            if(vm) vm->offset=worldMotion.position;
         }
     SecondaryReferenceStateView *references=reinterpret_cast<SecondaryReferenceStateView *>(g_SecondaryActorReferences);
     if(!(self->flags&0x21) && !(self->flags&0x6000000) &&
         (!references->tracked ||
         fabs(static_cast<float>(references->tracked->state.world.position.x-references->position.x)) <
-        fabs(static_cast<float>(self->world.position.x-references->position.x))))
+        fabs(static_cast<float>(worldMotion.position.x-references->position.x))))
     {
         TrackSecondaryActor(self->owner);
         references->trackingLocked=1;
@@ -329,12 +330,12 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
             vm->flags.value|=0x10000;
             vm->alternateColor=0xff0000ff;
             self->flashFrames=4;
-            if(self->unknown168c>=0) QueuePositionedSound(self->unknown168c,self->world.position.x);
+            if(self->unknown168c>=0) QueuePositionedSound(self->unknown168c,worldMotion.position.x);
             else if((self->flags&0x20400000) &&
                 (!(Distortion()->flags&1) || !(Distortion()->flags&8)) &&
                 self->owner->state.counter.unknown008 < ((Distortion()->flags&1) ? 200 : 900))
-                QueuePositionedSound(36,self->world.position.x);
-            else QueuePositionedSound(35,self->world.position.x);
+                QueuePositionedSound(36,worldMotion.position.x);
+            else QueuePositionedSound(35,worldMotion.position.x);
         }
         else if(self->frame.current%4) vm->flags.value&=~0x10000u;
         else if((self->flags&0x20400000) &&
@@ -346,24 +347,31 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     {
         float phaseX=self->meshPhaseX,phaseY=self->meshPhaseY;
         float radius=self->meshProgress;
-        CameraVector *position= reinterpret_cast<StageMeshView *>(self->mesh)->positions;
+        StageMeshView *mesh=reinterpret_cast<StageMeshView *>(self->mesh);
+        CameraVector *position=mesh->positions;
         float amplitude=Distortion()->frame==111 ? 1.0f : 8.0f;
         if(self->meshProgress<self->meshLimit) self->meshProgress=static_cast<float>(self->meshProgress+2.0);
         unsigned char alpha=255;
         if(self->meshProgress<32.0f) alpha=0;
         else if(self->meshProgress<64.0f)
             alpha=static_cast<unsigned char>((self->meshProgress-32.0)*255.0*0.03125);
+        const CameraVector &world=worldMotion.position;
+        // Mesh reset uses the pre-call position; displacement uses the live one.
+        CameraVector center=world;
         float diameter=static_cast<float>(radius*2.0+40.0);
-        ResetStageMesh(reinterpret_cast<StageMeshView *>(self->mesh),
-            static_cast<float>(self->world.position.x-radius-20.0),
-            static_cast<float>(self->world.position.y-radius-20.0),diameter,diameter);
-        CameraVector center={static_cast<float>(self->world.position.x+32.0+192.0),
-            static_cast<float>(self->world.position.y+16.0),self->world.position.z};
+        ResetStageMesh(mesh,static_cast<float>(center.x-radius-20.0),
+            static_cast<float>(center.y-radius-20.0),diameter,diameter);
+        center.x=static_cast<float>(world.x+32.0+192.0);
+        center.y=static_cast<float>(world.y+16.0);
+        center.z=world.z;
         RenderVertex *vertex=reinterpret_cast<StageMeshView *>(self->mesh)->vertices;
         for(int row=0;row<reinterpret_cast<StageMeshView *>(self->mesh)->rows;++row)
         {
+            int column=0;
+            // No per-row radius calculation until the row has a vertex.
+            if(reinterpret_cast<StageMeshView *>(self->mesh)->columns<=0) continue;
             double radiusSquared=static_cast<double>(radius)*radius;
-            for(int column=0;column<reinterpret_cast<StageMeshView *>(self->mesh)->columns;++column,++vertex,++position)
+            do
             {
                 CameraVector delta={position->x-center.x,position->y-center.y,position->z-center.z};
                 CameraVector displacement=delta;
@@ -397,7 +405,8 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
                 }
                 phaseX=NormalizeAngle(static_cast<float>(phaseX+0.09817477315664291));
                 phaseY=NormalizeAngle(static_cast<float>(phaseY-0.04908738657832146));
-            }
+                ++vertex; ++position; ++column;
+            } while(column<reinterpret_cast<StageMeshView *>(self->mesh)->columns);
         }
         self->meshPhaseX=NormalizeAngle(static_cast<float>(self->meshPhaseX+0.19634954631328583));
         self->meshPhaseY=NormalizeAngle(static_cast<float>(self->meshPhaseY+0.09817477315664291));

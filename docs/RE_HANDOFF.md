@@ -101,7 +101,9 @@ renderer loads in the updater. Selected cold is 4769/4773, 137 decoded
 fields with 135 native roles. Strict extent still rejects the owner;
 timer inlining, owner reloads and the frame remain open. A combined
 timer/owner diagnostic covers all 141 roles at 4685/4773, not retained.
-Its world-position worker `413700/306` now has the native base and
+The latest mesh reset snapshot and nonempty-row guard restore the native
+center, radius and square scratch homes. Selected cold 4,783/4,773 still
+has 137 decoded fields and fails strict extent. Its world-position worker `413700/306` now has the native base and
 flag-byte test: selected cold306/306, both fields, 25 byte differences.
 See ACTOR_STATE_UPDATE.md and ACTOR_POSITION.md.
 

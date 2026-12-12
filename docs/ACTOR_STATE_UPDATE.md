@@ -143,3 +143,26 @@ Both reset paths used EAX timer and a stacked zero; nothing remained
 unbound. The body was 4,685/4,773 with a different register/FP schedule;
 those source and provider variants are not retained. The linked diagnostic
 is not executed.
+
+## Mesh reset snapshot and row guard
+
+The mesh reloads the live world vector after `ResetStageMesh`, but passes the
+pre-reset position and captured mesh to that call. The same XYZ scratch then
+holds the displacement center. The native column check precedes the per-row
+radius square: an empty row skips that calculation as well as the vertices.
+The source now expresses that guard and the nonempty row's do/while loop.
+The per-point phases advance only after a vertex has been processed.
+
+The selected cold contribution is 4,783/4,773. The reset vector uses native
+stack homes `+50h/+54h/+58h`, the captured radius `+28h`, and the rounded
+square `+38h`; the native branch around the first denominator reload is also
+present. All 137 fields still decode with 135 native roles, including all five
+renderer reads. The aligned 5Ch native frame, private tween-result inputs and
+remaining field and FP schedules are not exact. Removing the direct tween
+probe cases did not change their selected stack-input ABI, and making the
+probe's pair write aggregate rather than scalar did not restore EBX. Strict
+extent rejects the full updater. The real stage-mesh CRT fixture and both
+affected exact cold replays pass: the seven-byte ending callback and the
+1,228-byte script viewer. The retained-object dispatcher relink still has
+17,612/17,740 bytes and 143 ordered classes; the creator's 582-byte extent
+and ordered call roles also hold. Neither large owner earns exact credit.
