@@ -46,8 +46,8 @@ SecondaryActorConstructionView *__stdcall CreateSecondaryActor(const char *name,
         reinterpret_cast<CreationDifficultyView *>(&g_SessionSettings)->index);
     memcpy(actor->state.unknown23c,parameters->values,sizeof(parameters->values));
     SetStageTimer(&actor->state.timer1690, 2);
-    actor->state.unknown234=0;
     reinterpret_cast<CreationFlags *>(&actor->state.flags)->bits.flag25=parameters->flag25;
+    actor->state.unknown234=0;
     if(parameters->counterValue>=1000)
     {
         // Apply the threshold bit to the live flags word after the flag25 write.

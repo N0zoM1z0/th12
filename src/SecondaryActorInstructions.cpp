@@ -603,6 +603,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 273:
     {
+        const CameraVector *position = &world.position;
         int script;
         SceneAnimationFileView *file;
         SceneAnimationVmView *prepared;
@@ -610,21 +611,23 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         {
             script = ReadSecondaryIntArgument(owner->current, 1);
             file = ActorFile(ReadSecondaryIntArgument(owner->current, 0));
-            prepared = PrepareActorPublication(file, &world.position, true);
+            prepared = PrepareActorPublication(file, position, true);
         }
         else
         {
             script = ReadSecondaryIntArgument(owner->current, 1);
             file = ActorFile(ReadSecondaryIntArgument(owner->current, 0));
-            prepared = PrepareActorPublication(file, &world.position, false);
+            prepared = PrepareActorPublication(file, position, false);
         }
         unsigned int id = FinishActorPublication(file, script, prepared, false).value;
         SceneAnimationVmView *vm = Animation(&id);
-        if (flags & 0x2000000)
-            vm->offset = world.position;
+        if (!(flags & 0x2000000))
+            vm->offset = *CacheActorInstructionPosition(position);
         else
-            vm->offset = *CacheActorInstructionPosition(&world.position);
-        At<float>(vm, 0x2c) = ReadSecondaryFloatArgument(owner->current, 2);
+            vm->offset = *position;
+        SecondaryVm *current = owner->current;
+        float angle = ReadSecondaryFloatArgument(current, 2);
+        At<float>(vm, 0x2c) = angle;
         vm->flags.value |= 4;
         break;
     }

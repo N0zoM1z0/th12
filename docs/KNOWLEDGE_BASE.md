@@ -7017,3 +7017,21 @@ is asserted, and the existing inline camera path is unchanged.
 The same focused item-value/cross real-CRT fixture verifies the physical
 cross-product owner with separate output, output aliasing either input,
 and all three arguments sharing the same vector. All examples pass.
+
+## Dispatcher publication and creator schedules
+
+[Opcode 273](ACTOR_DISPATCHER.md) and opcode 277 both set the animation
+angle and its dirty bit, but the native dispatcher has a separate float
+reader at each site. Keeping the explicit post-copy VM reload and the
+angle result in 273 recovers that distinction. The argument bridges
+`41A900` and `41A950` have 117 and 42 direct references, all in the same
+17,740-byte dispatcher. Changing only the integer bridge's free-function
+parameter order did not recover its EAX state and ECX index. Other caller
+hypotheses must agree with the actual dispatcher, not a synthetic entry.
+
+For the [actor creator](ACTOR_CONSTRUCTION.md), the flag25 update's native
+load/XOR is separated from its mask/final XOR by the independent +234h
+store. The selected dispatcher-context body now preserves that sequence;
+its remaining byte differences all encode the two reversed constant
+registers. The separate primary creator still fails strict linkage layout.
+Neither observation accepts the creator or dispatcher.

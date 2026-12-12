@@ -9,7 +9,7 @@ existing narrow scheduler views; they do not merge unreviewed actor behavior.
 | --- | ---: | --- | --- |
 | `004123C0` | 126 | ConstructSecondaryActorState | Exact |
 | `00413230` | 819 | ConstructSecondaryActor | Frontier: 825-byte candidate |
-| `00412990` | 582 | CreateSecondaryActor | Frontier: dispatcher support 582 bytes, 29 differences |
+| `00412990` | 582 | CreateSecondaryActor | Frontier: dispatcher support 582 bytes, 14 differences |
 
 Both complete existing extents have CFG/reference/neighbor review and no external
 interior entry. There is no new inventory gap or match-size waiver. Original
@@ -220,3 +220,20 @@ list insertion, unsigned ID wrap, and ending-script selection. The updater
 replaces the global master and returns -1; the factory still publishes to the
 captured master. Both actors then use the real destructor. This fixture does
 not execute the full state update or dispatcher.
+
+### December 12: recover flag25's copy schedule
+
+Express flag25 inheritance before clearing the independent word at state +234h.
+VC9 interleaves the zero store between the flag word's initial XOR and its
+mask/final XOR, as native does. The selected cold dispatcher graph still has
+the complete 582-byte support contribution, stack name and parameter inputs,
+`RET 8`, child constructor receiver EDI, and all 14 linked fields at their
+native offsets. The full bound comparison now has 14 differences, down from
+29: the registers carrying constant zero and one are still reversed. The
+byte map and fixed local branch targets are unchanged.
+
+The selected standalone cold owner also has 582 bytes and stack/RET8
+inputs, but omits the initial ECX save. Its decoded fields do not land
+at all the native offsets. Strict replay rejects it; equal extents do
+not grant exactness. The focused factory/constructor CRT example still
+passes with the test observer, not the actual recursive updater.

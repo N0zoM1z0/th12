@@ -2081,3 +2081,23 @@ the complete dispatcher is 17,628/native17,740, and absolute interval
 deviations fall from 244 to 230. All 143 classes and the bounded 429/430
 and 526 results remain. The code/table audit finds the same remaining
 external roles; no exact acceptance.
+
+## December 12: retain opcode 273's angle read after publication
+
+Pass the same world-position pointer to either preparation branch and use it
+for the two post-lookup offset copies. In the relative path, copy the
+position cache result first; in the absolute path, copy the world position.
+Reload the live script VM after either copy and read argument 2 into the
+angle before setting the VM's update flag.
+
+The selected cold build emits the local `ReadSecondaryFloatArgument` call with
+EAX VM, ECX index 2, ST0 angle store and flag OR, instead of jumping back
+into opcode 277's reader. This takes 273 from 503 to 510 bytes (native
+515) and preserves the 277 interval. Strict extent comparison rejects the
+dispatcher, which remains
+17,628/native17,740 with all 143 ordered classes, frame 320h/native308h,
+and total interval deviation down from 230 to 228. The code/table audit
+finds 487 external relative fields and 345 DIR32 fields, versus 486 and
+350 native. Only the 260 and 263 direct call roles now differ. The
+actor-position and ID stack homes still differ. The focused presentation
+provider fixture passes; it does not execute the dispatcher.
