@@ -375,32 +375,39 @@ in the right direction. The later control jumps backward into the first
 `fstp [esp]` before SetPolar; it does not enter the earlier timer setup.
 No explicit tail jump or synthetic caller was added.
 
-The selected `--unit update-session-actor-record-controls` now builds the
+The selected `--unit update-session-actor-record-controls` builds the
 decoder as the primary owner with the real tick caller and its providers.
-The complete cold result is 2,928/native2,932 bytes (previous tick-context
+The first cold candidate was 2,928/2,932 bytes (previous tick-context
 candidate 3,324), with native ECX input, eleven real timer calls and the same
-64-byte opcode map. The strict extent guard still rejects it. The default
-profile leaves a cookie check and merges one required menu-sound site.
-The full tick remains 1,630/native1,586 bytes, with all 56 fields and 30
-direct calls accounted for. The affected dispatcher cold build remains
-17,628/native17,740 with the same 143 ordered opcode classes. The real-CRT
-fixture passes both lock modes, including consecutive control 4 and 20000000h
-with different prepared polar arguments and both followup sounds.
+64-byte opcode map. Its cookie check merged one required menu-sound site.
+The real-CRT fixture passes both lock modes, including consecutive control
+4 and 20000000h with separate polar arguments and both followup sounds.
 
 Native review corrects the field inventory from 69 to 76: both rebind arms
 load the indexed descriptor's extent, script and cleanup mode, and the
 low-range dispatch has a separate byte-map base operand. The recursive
 emitter field continues to target 40B5E0h, under its maintained C++ name.
-The candidate's decoded absolute fields are still three native vector loads
-short and include the extra cookie operand. Table ownership remains separate
-from code and relocations.
+Table ownership remains separate from code and relocations.
 
-A retained-object profile trial reproduces the native 220h frame with no
-cookie, and two separate raw copies of the live external control vector
-restore the three missing absolute fields. This trial yields 2,916/native2,932,
-matches the 64-byte map and reproduces all 31 relative-call and 45 absolute
-field roles. It still differs in local destinations and instruction scheduling.
-Neither the trial's profile nor its typed-word copy is retained as a match.
+Control 100h writes its bounce limit at record +7FCh, clears the elapsed
+bounce count at +7F8h, and writes the wall mask at +800h. It does not touch
+the control timer or Z component. The consuming wall-reflection helpers
+confirm the roles. Control 2000000h configures the position tween using
+record-relative operands and two raw copies of the external control point.
+Two `memcpy` calls preserve the bit patterns and, under the selected profile,
+emit all six native absolute loads. The focused real-CRT relink passes with
+dirty bounce fields, signed zero and a signaling NaN control component.
+
+The standalone decoder recipe uses `/GS-` because the native decoder
+allocates its 220h frame without a cookie. Selected cold yields 2,948/2,932
+bytes, native ECX and all 31 relative-call and 45 absolute field roles, with
+the same 64-byte map and backward polar tail. The strict extent guard still
+rejects the result. In the default-profile tick producer the decoder support
+is 2,984/2,932 with the extra cookie and one merged sound site. The full tick
+remains 1,630/1,586 bytes with all 56 fields and 30 calls. A diagnostic
+dispatcher relink changed only the emission support object: 17,628/17,740,
+835/836 fields, all 143 ordered opcode classes; 429/430 and 526 audits are
+unchanged.
 
 Only the affected selectors need replay. The decoder and tick have distinct
 cold producers; the older factory and consumer recipe is separate:

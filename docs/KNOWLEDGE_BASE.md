@@ -7075,4 +7075,9 @@ The native descriptor operands in both sprite rebind arms are indexed
 DIR32 fields even though their effective addresses also depend on a
 register. The low-range opcode byte map is distinct from its jump table.
 Both must remain in the complete manifest; the prior inventory omitted
-those seven fields.
+those seven fields. The 100h bounce command uses a shared timed-control
+layout, but its duration field is an elapsed count, its limit is the
+requested bounce limit, and its count field is the wall mask. The 2000000h
+command copies the external control point twice as raw bytes. Aggregate
+assignment consolidated the native six absolute loads into three in the
+decoder; two explicit copies plus the native-frame profile recover all six.

@@ -180,6 +180,12 @@ __forceinline void FollowupSound(SessionActorRecordEmissionFields &self)
 {
     if (self.controlIndex && self.followupSound >= 0) QueueMenuSound(self.followupSound);
 }
+typedef char BounceControlSlots[(
+    offsetof(SessionActorRecordEmissionFields, timed) + 4 * sizeof(SessionActorTimedControl) +
+        offsetof(SessionActorTimedControl, duration) == 0x7f8 &&
+    offsetof(SessionActorTimedControl, limit) == 0x2c &&
+    offsetof(SessionActorTimedControl, count) == 0x30) ? 1 : -1];
+
 __forceinline void RebindRecordSprite(SessionActorFileRecordView *record,
     const SessionActorEmissionControl &command)
 {
@@ -262,9 +268,10 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
         case 0x100:
             self.controlFlags |= 0x100;
             self.timed[4].magnitude = command.values[0].real;
-            self.timed[4].duration = command.values[2].integer;
-            self.timed[4].vector.z = 0.0f;
-            self.timed[4].limit = command.values[3].integer;
+            // This slot uses duration as the elapsed bounce count and count as the wall mask.
+            self.timed[4].limit = command.values[2].integer;
+            self.timed[4].duration = 0;
+            self.timed[4].count = command.values[3].integer;
             break;
         case 0x200:
             self.filter = command.values[2].integer;
@@ -356,24 +363,25 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
         case 0x2000000:
         {
             self.controlFlags |= 0x2000000;
-            SessionActorTimedControl &control = self.timed[9];
-            control.vector.x = command.values[0].real;
-            control.vector.y = command.values[1].real;
+            self.timed[9].vector.x = command.values[0].real;
+            self.timed[9].vector.y = command.values[1].real;
             if (command.values[3].bits & 0x100)
             {
-                control.vector.x += self.position.x;
-                control.vector.y = self.position.y + control.vector.y;
-                control.vector.z = self.position.z + control.vector.z;
+                self.timed[9].vector.x += self.position.x;
+                self.timed[9].vector.y = self.position.y + self.timed[9].vector.y;
+                self.timed[9].vector.z = self.position.z + self.timed[9].vector.z;
             }
-            control.magnitude = self.speed;
-            control.vector.z = 0.0f;
-            control.duration = command.values[2].integer;
-            control.limit = command.values[3].bits & 0xff;
-            SetStageTimer(&control.time, 0);
+            self.timed[9].magnitude = self.speed;
+            self.timed[9].vector.z = 0.0f;
+            self.timed[9].duration = command.values[2].integer;
+            self.timed[9].limit = command.values[3].bits & 0xff;
+            SetStageTimer(&self.timed[9].time, 0);
             self.positionTween.initial = self.position;
-            self.positionTween.target = control.vector;
-            self.positionTween.control1 = g_AnimationExternalVector;
-            self.positionTween.control2 = g_AnimationExternalVector;
+            self.positionTween.target = self.timed[9].vector;
+            memcpy(&self.positionTween.control1, &g_AnimationExternalVector,
+                   sizeof(self.positionTween.control1));
+            memcpy(&self.positionTween.control2, &g_AnimationExternalVector,
+                   sizeof(self.positionTween.control2));
             self.positionTween.duration = command.values[2].integer;
             self.positionTween.mode = command.values[3].bits & 0xff;
             ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&self.positionTween));

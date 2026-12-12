@@ -87,8 +87,12 @@ December 12 record decoder `40AA60/2932` (the dispatcher emission chain)
 now handles the skip before the switch and restores the backward polar
 tail. Selected cold with its actual tick caller is 2928/native2932, native
 ECX and identical 64-byte map; strict extent rejects. Native field review
-corrects the ledger to 76 fields. A 2916-byte retained-object frame/vector
-trial has all 76 roles but is not exact. See SESSION_ACTOR_EMISSION.md.
+corrects the ledger to 76 fields. The follow-up fixes 100h's bounce fields
+and 2000000h's raw tween control copies. The selected native-frame profile
+cold-builds 2948/native2932, with all 76 roles and both sound sites; strict
+extent rejects. The focused real-CRT relink passes. Cold tick remains
+1630/1586, and the affected dispatcher relink stays 17628/17740 with all
+143 classes. See SESSION_ACTOR_EMISSION.md.
 
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external
