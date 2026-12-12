@@ -30,8 +30,7 @@ void SceneAnimationFileView::BindScriptAtPosition(SceneAnimationVmView *vm,
         vm->fileId = static_cast<unsigned short>(index);
         vm->flags.value &= ~0xc00u;
         vm->file = this;
-        vm->scriptStart = scripts[script];
-        vm->instruction = scripts[script];
+        vm->instruction = vm->scriptStart = scripts[script];
         vm->time.SetFrame(-1);
         vm->flags.value &= ~1u;
         ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(vm));

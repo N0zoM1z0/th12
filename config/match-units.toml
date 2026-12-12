@@ -6551,15 +6551,14 @@ linkages = [
 ]
 
 [units.bind-scene-animation-script-at-position]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationScriptBinding.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SceneAnimationFactory.hpp"]
-support_sources = ["src/MenuJoystick.cpp", "src/MenuSelection.cpp", "src/ConfigurationMenuState.cpp", "src/MenuJoystickAssignment.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/JoystickButtons.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuJoystickHighlight.cpp", "src/AnimationSpriteBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationFactory.cpp", "src/StageSceneStorage.cpp", "src/SceneAnimationRelations.cpp"]
-normal_support_sources = ["src/JoystickButtons.cpp"]
-output_dir = "build/match-linked/SceneAnimationScriptBinding"
+support_sources = ["src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/RuntimeSurfaceCapture.cpp", "probes/scene-position-binding-context.cpp"]
+normal_support_sources = ["src/RuntimeSurfaceCapture.cpp"]
+output_dir = "build/match-linked/SceneAnimationScriptBindingAtPosition"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateMenuJoystickPage@@YGHPAUMenuJoystickView@@@Z"
+entry = "ScenePositionBindingProbe@24"
 functions = ["BindSceneAnimationScriptAtPosition"]
 symbol = "?BindScriptAtPosition@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@HPBUCameraVector@@@Z"
 target_address = 0x00454DF0

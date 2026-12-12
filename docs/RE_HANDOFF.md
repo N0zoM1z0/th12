@@ -12,6 +12,12 @@ interval deviation 199. The only remaining direct-call role discrepancies
 are in 263. Strict extent still rejects; absolute stack homes and private
 reader ABIs remain open. See ACTOR_DISPATCHER.md.
 
+The positioned script binder `0x00454DF0`, used by actor state and general
+scene creation, is now cold exact at 228 bytes with all five fields. A single
+post-reset script-pointer capture and the actual surface-capture context
+retain its native private ABI. The general factory remains 373/369 in this
+graph. See SCENE_ANIMATION_FACTORY.md.
+
 The related damage owner `0x00439ED0` now keeps all three hit-animation
 replacement calls and uses the native shot/area cursor traversal. The
 selected cold owner is 1,367/1,438 with all 23 native field roles. The

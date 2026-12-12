@@ -15,8 +15,8 @@ flags, reset policy or factory signature was copied as a TH12 contract.
 | 004613D0 | PublishSceneVmSecondaryFront | 118 | 93 | frontier |
 | 004621C0 | AllocateSceneAnimationVm | 200 | 200 | exact |
 | 00454D10 | BindSceneAnimationScript | 223 | 200 | frontier |
-| 00454DF0 | BindSceneAnimationScriptAtPosition | 228 | 233 | frontier |
-| 004615A0 | CreateSceneAnimationVmId | 369 | 193 | frontier |
+| 00454DF0 | BindSceneAnimationScriptAtPosition | 228 | 228 | exact |
+| 004615A0 | CreateSceneAnimationVmId | 369 | 373 | frontier, general caller context |
 
 Each complete contiguous body was decoded and independently traversed: all
 instructions are reachable, every branch stays in its owner, and there are no
@@ -104,10 +104,24 @@ by Stage's actual 8+3 member-array constructor callbacks; see
 [SCENE_ANIMATION_LIFECYCLE.md](SCENE_ANIMATION_LIFECYCLE.md). No artificial callback
 or callee-ABI waiver was added. The standalone normal-COFF constructor and the
 linked callback producer both retain the required ECX constructor entry.
-The other seven creation-group owners remain nonexact. Publication is 116/123
-and 93/118; file binding 200/223 and 233/228; general creation 193/369. Its constant
-menu layer, null position and zero flags specialize the retained producer.
-Full interpreter/gameplay caller and original TU/profile recovery remain open.
+The four publishers and ordinary binder remain nonexact. Their early menu
+builds were 116/123, 93/118, and 200/223 respectively. The initial 193/369
+factory result specialized the layer, null position and zero flags to the
+menu caller. The current position-binder graph has a general 373/369 factory
+with all publication routes still present. It is not an exact factory.
+
+The positioned binder captures the script pointer once after `Reset` and
+writes both instruction fields from it. The second table load previously
+kept by VC9 changed extent and private argument allocation. The general
+factory and the actual normal-COFF `CaptureRuntimeSurfaces` caller keep the
+ordinary binder stack contract distinct: the positioned binder receives EDI
+file, EAX VM, EBX position and a stacked script, then `RET 4`. Selected cold
+228 bytes and all five linked fields match exactly. Its two native calls are
+`0x00414183` (actor state) and `0x00461688` (general creation); the complete
+range has no encoded absolute or interior references. The real interpreter
+CRT fixture verifies independent XYZ, reset-before-copy on an aliased
+position, script execution and missing/busy clears. This does not prove the
+full state update or game runtime.
 
 Earlier menu/sound owners were cold replayed after the shared factory declaration
 was introduced; state 82, pop 48 and sprite binding 392 remain separately accepted.

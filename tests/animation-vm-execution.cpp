@@ -397,6 +397,45 @@ void PreservingScriptBindingAndLaserSelector()
     }
     free(g_RenderBatch); g_RenderBatch = NULL;
 }
+void PositionedScriptBinding()
+{
+    Program program;
+    Command &write = program.Add(6, 0, 1);
+    write.args[0].integer = 10000;
+    write.args[1].integer = 137;
+    program.Add(2);
+    unsigned char *scripts[2] = {0, reinterpret_cast<unsigned char *>(program.commands)};
+    SceneAnimationFileView file;
+    memset(&file, 0, sizeof(file));
+    file.scripts = scripts;
+    file.index = 0x12345;
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54)); assert(g_RenderBatch);
+    SceneVmRegistryView &registry = *reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    SceneAnimationVmView vm;
+    vm.layer = 12;
+    vm.offset.x = 17.0f;
+    const CameraVector position = {-0.0f, 21.0f, -5.0f};
+    file.BindScriptAtPosition(&vm, 1, &position);
+    const Vm &body = reinterpret_cast<const Vm &>(vm);
+    assert(!memcmp(&vm.position, &position, sizeof(position)));
+    assert(vm.layer == 12 && vm.offset.x == 17.0f && vm.file == &file && vm.fileId == 0x2345);
+    assert(vm.scriptId == 1 && vm.scriptStart == scripts[1] && !vm.instruction);
+    assert(body.integers[0] == 137 && registry.executedScripts == 1);
+    // Reset precedes the input copy, even when the input is the VM's own position.
+    file.BindScriptAtPosition(&vm, 1, &vm.position);
+    assert(vm.position.x == 0 && vm.position.y == 0 && vm.position.z == 0);
+    assert(body.integers[0] == 137 && registry.executedScripts == 2);
+    for (int busy = 0; busy < 2; ++busy)
+    {
+        memset(&vm, 0xa5, sizeof(vm));
+        file.busy = busy;
+        file.BindScriptAtPosition(&vm, busy, 0);
+        const unsigned char *bytes = reinterpret_cast<const unsigned char *>(&vm);
+        for (unsigned int i = 0; i < sizeof(vm); ++i) assert(bytes[i] == 0);
+        assert(registry.executedScripts == 2);
+    }
+    free(g_RenderBatch); g_RenderBatch = NULL;
+}
 void LaserLineInitializationExamples()
 {
     struct Owner
@@ -1468,6 +1507,7 @@ int main()
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
+    PositionedScriptBinding();
     LaserLineInitializationExamples();
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();

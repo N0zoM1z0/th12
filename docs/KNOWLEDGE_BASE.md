@@ -7,6 +7,13 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+[Positioned script binding](SCENE_ANIMATION_FACTORY.md) is cold exact at
+228 bytes and five native fields. Capture one script pointer after reset for
+both instruction fields. The actual general factory caller and normal-COFF
+surface capture retain the private position binder ABI without changing the
+ordinary binder's public stack contract. The real interpreter fixture covers
+reset-before-copy for aliased XYZ and both failure clears.
+
 [Secondary damage](SECONDARY_DAMAGE.md) now preserves all three native
 animation replacement calls. Ordinary and gate-closed type 3 use `hitScript+5`;
 gate-open type 3 uses `+6` and only then adds the signed third of damage.
