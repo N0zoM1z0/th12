@@ -15874,6 +15874,88 @@ linkages = [
   { offset = 164, type = "REL32", symbol = "?BindSprite@AnimationDocumentView@@QAEHPAUAnimationVmView@@H@Z", target = 0x00454B80 },
 ]
 
+[units.secondary-ending-item-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryEndingItemPickup.cpp"
+inputs = ["src/SecondaryEndingItemPickup.hpp", "src/SecondaryEndingController.hpp", "src/SecondaryMasterLifecycle.hpp"]
+support_sources = ["probes/secondary-ending-item-pickup-context.cpp"]
+output_dir = "build/match-linked/SecondaryEndingItemPickup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryEndingItemPickupProbe@12"
+functions = ["SecondaryEndingItemAngle"]
+symbol = "?SecondaryEndingItemAngle@@YGMPBUCameraVector@@@Z"
+target_address = 0x0044AC00
+size = 158
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_SessionOwner4534@@3PAXA", target = 0x004B4534 },
+  { offset = 24, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 127, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A3E08 },
+  { offset = 141, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+]
+
+[units.collect-secondary-ending-item]
+artifact_kind = "linked-pe"
+source = "src/SecondaryEndingItemPickup.cpp"
+inputs = ["src/SecondaryEndingItemPickup.hpp", "src/SecondaryEndingController.hpp", "src/SecondaryMasterLifecycle.hpp"]
+support_sources = ["probes/secondary-ending-item-pickup-context.cpp"]
+output_dir = "build/match-linked/SecondaryEndingItemPickup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryEndingItemPickupProbe@12"
+functions = ["CollectSecondaryEndingItem"]
+symbol = "?CollectSecondaryEndingItem@@YGXH@Z"
+target_address = 0x0044ACA0
+size = 600
+frontier = true
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_SessionOwner4534@@3PAXA", target = 0x004B4534 },
+  { offset = 29, type = "DIR32", local = true, target = 0x0044AEB0 },
+  { offset = 36, type = "DIR32", local = true, target = 0x0044AEA0 },
+  { offset = 81, type = "DIR32", local = true, target = 0x0044AEBC },
+  { offset = 87, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0 },
+  { offset = 93, type = "DIR32", symbol = "__real@3f60624de0000000", target = 0x004A3FA0 },
+  { offset = 99, type = "DIR32", symbol = "__real@3fa0624de0000000", target = 0x004A4350 },
+  { offset = 149, type = "DIR32", local = true, target = 0x0044AED0 },
+  { offset = 179, type = "DIR32", local = true, target = 0x0044AEE4 },
+  { offset = 188, type = "DIR32", symbol = "__real@3fb99999a0000000", target = 0x004A3E28 },
+  { offset = 231, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x00453E20 },
+  { offset = 245, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
+  { offset = 272, type = "DIR32", symbol = "__real@400ccccd", target = 0x004A42C0 },
+  { offset = 293, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 304, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0 },
+  { offset = 314, type = "DIR32", symbol = "__real@400ccccd", target = 0x004A42C0 },
+  { offset = 336, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 347, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0 },
+  { offset = 356, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 20 },
+  { offset = 378, type = "DIR32", symbol = "__real@400ccccd", target = 0x004A42C0 },
+  { offset = 400, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 411, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0 },
+  { offset = 421, type = "DIR32", symbol = "__real@400ccccd", target = 0x004A42C0 },
+  { offset = 442, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 453, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0 },
+  { offset = 463, type = "DIR32", symbol = "__real@400ccccd", target = 0x004A42C0 },
+  { offset = 485, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 496, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0 },
+  { offset = 512, type = "DIR32", local = true, target = 0x0044ACC8 },
+  { offset = 516, type = "DIR32", local = true, target = 0x0044AD0C },
+  { offset = 520, type = "DIR32", local = true, target = 0x0044AD39 },
+  { offset = 524, type = "DIR32", local = true, target = 0x0044AD63 },
+  { offset = 540, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 544, type = "DIR32", local = true, target = 0x0044AD63 },
+  { offset = 548, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 552, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 556, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 560, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 564, type = "DIR32", local = true, target = 0x0044AD63 },
+  { offset = 568, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 572, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 576, type = "DIR32", local = true, target = 0x0044ACF5 },
+  { offset = 580, type = "DIR32", local = true, target = 0x0044AD57 },
+  { offset = 584, type = "DIR32", local = true, target = 0x0044AD63 },
+  { offset = 588, type = "DIR32", local = true, target = 0x0044AD57 },
+  { offset = 592, type = "DIR32", local = true, target = 0x0044AD57 },
+  { offset = 596, type = "DIR32", local = true, target = 0x0044AD57 },
+]
+
 [units.run-secondary-ending-controller]
 artifact_kind = "linked-pe"
 source = "src/SecondaryEndingController.cpp"

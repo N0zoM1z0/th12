@@ -1,4 +1,9 @@
 #include "SecondaryEndingControllerMath.hpp"
+#include "SecondaryEndingItemPickup.hpp"
+#include "SecondaryMasterLifecycle.hpp"
+#include "AnimationVmEvents.hpp"
+#include "SoundEffectEnqueue.hpp"
+#include <math.h>
 #include <assert.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -8,8 +13,15 @@
 extern "C" { SecondaryEndingControllerSettings EndingControllerSettings; }
 #pragma comment(linker,"/alternatename:?g_SessionSettings@@3USessionSettingsPrefixView@@A=_EndingControllerSettings")
 
+void *g_SessionOwner4534;
+SecondaryMasterView *g_SecondaryMaster;
+unsigned int g_StageVariant;
+
 namespace
 {
+int pickupSoundCalls, pickupEventCalls, spawnedType;
+SecondaryEndingControllerView *pickupController;
+
 float FromBits(unsigned int bits)
 {
     float value; memcpy(&value, &bits, 4); return value;
@@ -55,7 +67,87 @@ void Notification(int score,int first,int second,float factor,bool includeFirst,
     assert(EndingControllerSettings.score==score);
     free(actor);free(item);
 }
+
+void PickupProviders()
+{
+    SecondaryActorConstructionView *actor = static_cast<SecondaryActorConstructionView *>(calloc(1, sizeof(*actor)));
+    SecondaryActorConstructionView *other = static_cast<SecondaryActorConstructionView *>(calloc(1, sizeof(*other)));
+    SecondaryMasterView *master = static_cast<SecondaryMasterView *>(calloc(1, sizeof(*master)));
+    assert(actor && other && master);
+    SecondaryEndingControllerView controller = {0};
+    g_SessionOwner4534 = pickupController = &controller;
+    g_SecondaryMaster = master;
+    controller.actor = actor;
+    controller.animationId = 71;
+    actor->state.world.position.x = actor->state.world.position.y = 4.0f;
+    other->unknown27b4 = 5;
+    SecondaryMasterActorNodeView node = {reinterpret_cast<SecondaryActorDeleteView *>(other), 0};
+    master->first = &node;
+    CameraVector origin = {0.0f, 0.0f, 0.0f};
+    assert(SecondaryEndingItemAngle(&origin) == 0.0f);
+    controller.secondaryActorId = 6;
+    assert(SecondaryEndingItemAngle(&origin) == 0.0f);
+    controller.secondaryActorId = 5;
+    assert(fabs(SecondaryEndingItemAngle(&origin) - 0.78539816f) < 0.000001);
+    assert(SecondaryEndingItemAngle(&actor->state.world.position) == 1.57079637f);
+
+    controller.mode = -1;
+    g_StageVariant = 2;
+    CollectSecondaryEndingItem(2);
+    assert(controller.firstCount == 1 && controller.secondCount == 0);
+    assert(fabs(controller.factor - 0.028f) < 0.000001);
+    assert(!pickupSoundCalls && !pickupEventCalls && !spawnedType);
+
+    controller.mode = 1;
+    controller.factor = 0.99f;
+    CollectSecondaryEndingItem(1);
+    assert(controller.firstCount == 2 && controller.factor == 1.0f);
+    assert(pickupSoundCalls == 1 && pickupEventCalls == 1 && spawnedType == 4);
+    CollectSecondaryEndingItem(2);
+    assert(controller.secondCount == 1 && pickupSoundCalls == 1 && pickupEventCalls == 1);
+
+    controller.mode = 2;
+    controller.factor = 0.95f;
+    spawnedType = 0;
+    CollectSecondaryEndingItem(12);
+    assert(controller.factor == 1.0f && pickupSoundCalls == 2 && pickupEventCalls == 2 && !spawnedType);
+
+    controller.mode = -1;
+    controller.factor = 1.25f;
+    EndingControllerSettings.selection = 2;
+    CollectSecondaryEndingItem(13);
+    assert(controller.factor == 1.0f && pickupSoundCalls == 3 && pickupEventCalls == 3 && spawnedType == 14);
+
+    controller.factor = FromBits(0x7fc00001);
+    CollectSecondaryEndingItem(1);
+    assert(controller.secondCount == 2 && pickupSoundCalls == 3 && pickupEventCalls == 3);
+    assert(controller.factor != controller.factor);
+    g_SessionOwner4534 = pickupController = NULL;
+    g_SecondaryMaster = NULL;
+    free(master);
+    free(other);
+    free(actor);
 }
+}
+
+void __stdcall QueuePositionedSound(int sound, float x)
+{
+    assert(sound == 48 && x == 4.0f && pickupController->factor == 1.0f);
+    ++pickupSoundCalls;
+}
+void __stdcall SignalSecondaryAnimationEvent(AnimationVmId id, short event)
+{
+    assert(id.value == 71 && event == 2 && pickupSoundCalls == pickupEventCalls + 1);
+    ++pickupEventCalls;
+}
+SecondaryItemView *__stdcall CreateSecondaryItem(int type, const CameraVector *position, float angle, float speed)
+{
+    assert(pickupSoundCalls == pickupEventCalls);
+    assert(position == &pickupController->actor->state.world.position && angle == -1.57079637f && speed == 2.2f);
+    spawnedType = type;
+    return NULL;
+}
+
 int main()
 {
     assert(reinterpret_cast<void *>(&g_SessionSettings)==&EndingControllerSettings);
@@ -69,5 +161,6 @@ int main()
     Notification(1000,INT_MAX,3,1.5f,true,15);
     Notification(1000,0,INT_MAX,1.5f,false,-15);
     Notification(1000,100000000,100000000,1.5f,true,-1794967296);
+    PickupProviders();
     return 0;
 }

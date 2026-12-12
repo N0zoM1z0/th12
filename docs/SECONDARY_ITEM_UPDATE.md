@@ -54,9 +54,46 @@ item position in ESI to `0x0044AC00` and uses its x87 result as the angle for
 `SetSecondaryItemVelocity`. That helper validates the ending controller's
 secondary actor ID against the master list, but computes the angle toward the
 controller's separately stored `actor` pointer, not the matching list entry.
-The other ending service at `0x0044ACA0` still needs a full switch review.
-Existing actual providers include [power pickup](SECONDARY_ITEM_POWER_PICKUP.md), [value
-pickup](SECONDARY_ITEM_VALUE_PICKUP.md), and the ending transition. The
-lifetime fixture uses a worker observer solely to verify that the registered
-real callback suppresses or forwards updates as declared. It does not verify
-item movement, pickup or native game runtime equivalence.
+Both ending services now have source in `src/SecondaryEndingItemPickup.cpp`.
+Existing actual providers also include [power pickup](SECONDARY_ITEM_POWER_PICKUP.md),
+[value pickup](SECONDARY_ITEM_VALUE_PICKUP.md), and the ending transition.
+The lifetime fixture uses a worker observer solely to verify callback
+suppression and forwarding. It does not verify item movement, pickup, or
+native game runtime equivalence.
+
+### Ending angle and collection services
+
+The cold `secondary-ending-item-angle` owner replays all 158 bytes and four
+linked fields with zero differences. Accessing X and Y through the captured
+actor pointer retains the native displacements; the position reference form
+rebased the pointer between the loads and emitted 160 bytes. Keep the ESI
+position input, aligned rounded deltas, and the distinction between no
+validated actor (0) and coincident positions (float pi/2). The actual
+`0x004268AB` call and the two INT3 gaps were rechecked against the target;
+there are no other incoming or interior candidates in the raw pointer/branch
+scan or read-only span review. No nominal source type or authorship is proved.
+
+`CollectSecondaryEndingItem` at `0x0044ACA0` updates the appropriate counter
+before testing saturation for types 1 and 2 (the counters swap in mode -1).
+Enabled modes add `0.032f - signed(stageVariant) * 0.002f`, using double
+arithmetic over the promoted float constants. Types 10–12 add promoted
+`0.1f` without a counter change. At saturation, write factor 1, queue sound
+48, signal event 2, then reread the mode to choose the actual item creation.
+An unrecognized type still tests the existing factor. NaN does not trigger
+saturation effects. The native owner includes its selector map and four
+destination tables. Two apparent exterior pointer hits at `0x0046CA7A` and
+`0x0047ED6E` are overlapping opcode/displacement bytes of other calls.
+
+The selected collection owner is 512/600 bytes with 29/47 decoded fields:
+three native mode tables fold. Strict comparison rejects its full extent.
+The focused VC9/CRT ending-math examples pass the angle ID gate, coincident
+positions, counter selection, finite saturation and NaN, and sound/event/item
+ordering. Collection's three effect providers are fixture boundaries in that
+driver, not substitutes in maintained source.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit secondary-ending-item-angle --unit collect-secondary-ending-item
+scripts/repo-python scripts/compare-linked-function.py --unit secondary-ending-item-angle
+scripts/repo-python scripts/compare-linked-function.py --unit collect-secondary-ending-item
+scripts/repo-python scripts/test-secondary-ending-controller-math.py
+```

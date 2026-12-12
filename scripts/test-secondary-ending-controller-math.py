@@ -2,7 +2,8 @@
 """Run bounded source-semantic examples with the pinned VC9 i386 compiler.
 
 This executable contains the maintained sources, real CRT and synthetic test
-inputs. It has no diagnostic address anchors or game files. It does not prove
+inputs. The pickup's sound, VM event and item creation are observed at fixture
+boundaries. No diagnostic address anchors or game files are used. It does not prove
 original-game runtime equivalence, malformed-input safety or portability.
 """
 from pathlib import Path
@@ -15,7 +16,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/secondary-ending-controller-math'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['tests/secondary-ending-controller-math.cpp']
+    sources = ['src/SecondaryEndingItemPickup.cpp', 'tests/secondary-ending-controller-math.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
