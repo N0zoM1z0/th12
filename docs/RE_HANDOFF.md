@@ -5,6 +5,10 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 refresh leaf412610/54 remains strict exact after
+fresh selected primary cold with actual reference-update caller
+and independent owner/position inputs. See SESSION_REFERENCES_UPDATE.md.
+
 December 12 reference-update and shot-cadence real-CRT fixture passes
 five states, opening cleanup, bomb/defeat/result/respawn, last area,
 bounds, shot gates and14-frame/fractional timers. Five direction

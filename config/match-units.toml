@@ -5310,11 +5310,11 @@ linkages = [
 [units.set-secondary-reference-refresh-flags]
 artifact_kind = "linked-pe"
 source = "src/SecondaryReferencePosition.cpp"
-inputs = ["src/SecondaryReferenceState.hpp", "src/CameraVector.hpp"]
-support_sources = ["probes/secondary-reference-position-context.cpp"]
-output_dir = "build/match-linked/SecondaryReferencePosition"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryReferencePositionProbe@12"
+inputs = ["src/SecondaryReferenceState.hpp", "src/CameraVector.hpp", "src/SessionReferencesDrawing.hpp", "src/SessionReferencesLifetime.hpp", "src/SessionReferenceShotSchedule.hpp"]
+support_sources = ["src/SessionReferencesUpdate.cpp", "probes/reference-refresh-update-context.cpp"]
+output_dir = "build/match-linked/ReferenceRefreshActualUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReferenceRefreshUpdateProbe@16"
 functions = ["SetSecondaryReferenceRefreshFlags"]
 symbol = "?SetSecondaryReferenceRefreshFlags@@YGXPAUSecondaryReferenceStateView@@@Z"
 target_address = 0x00412610

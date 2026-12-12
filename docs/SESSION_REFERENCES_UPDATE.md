@@ -57,3 +57,10 @@ Three ordinary double-local direction variants preserved the
 95-byte extent. Two aligned coordinate-storage variants generated
 94-byte owners with different layouts. The original natural
 95-byte implementation remains maintained; no exact credit.
+
+The existing accepted SetSecondaryReferenceRefreshFlags owner
+412610/54 was rebuilt cold in a reduced context containing the
+new real UpdateSessionReferences caller and independent reference
+and position inputs. All 54 bytes match with zero linked fields.
+This preserves prior exact credit and strengthens its caller
+provenance; it does not accept the larger update owner.
