@@ -337,17 +337,12 @@ collectOrTick:
                 if (item->state != 4 && item->state != 3 && item->state != 6 &&
                     item->state != 7 && item->state != 8)
                 {
-                    if (reinterpret_cast<ReplayInputRepeatView &>(g_InputState).current & 8)
-                    {
-                        if (right >= bounds.lower2.x && bottom >= bounds.lower2.y &&
-                            left <= bounds.upper2.x && top <= bounds.upper2.y)
-                        {
-                            item->state = 4;
-                            HomingSpeed(*item) = static_cast<float>(ReferenceSpeed(reference) / 3.0);
-                        }
-                    }
-                    else if (right >= bounds.retainedLower2.x && bottom >= bounds.retainedLower2.y &&
-                             left <= bounds.retainedUpper2.x && top <= bounds.retainedUpper2.y)
+                    const bool focused = (reinterpret_cast<ReplayInputRepeatView &>(g_InputState).current & 8) != 0;
+                    if (focused
+                        ? right >= bounds.lower2.x && bottom >= bounds.lower2.y &&
+                          left <= bounds.upper2.x && top <= bounds.upper2.y
+                        : right >= bounds.retainedLower2.x && bottom >= bounds.retainedLower2.y &&
+                          left <= bounds.retainedUpper2.x && top <= bounds.retainedUpper2.y)
                     {
                         item->state = 4;
                         HomingSpeed(*item) = static_cast<float>(ReferenceSpeed(reference) / 3.0);

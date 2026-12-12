@@ -40,7 +40,7 @@ outputs are still present. All sizes are candidate/native.
 | --- | --- |
 | [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md) | **17,640/17,740**, all 143 ordered opcode classes and the native 486-site direct-call multiset. Opcode 263 now retains both ordinary binds and both front publishers. Three absolute fields in the second release tail still fold, and 272 tests the flag before rather than after the shared jump. The publisher VM register, projection and laser-factory registers, and frame `0x320/0x308` remain open. |
 | [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#scalar-stores-and-captured-instruction-advance) | **13,380/12,992**, 428/435 linked fields, 269/271 direct calls. Native call sites for 102's sprite bind and 97's second offset read are present. Continue with the event timer call, folded 104/105 reader, binder ABI, and VM/instruction registers and `0xFC/0xD4` aligned frame. |
-| [Retained item update `0x00425C20`](SECONDARY_ITEM_UPDATE.md) | **5,096/5,072**, complete worker source and three dispatch tables. The cold callback graph has 161/162 absolute fields and 87 calls, still missing two release roles and duplicating two event roles. Resolve the value effect continuation, EDI item cursor and `0x84/0x8C` frame. Ending angle is cold exact (158); ending collection remains 512/600. |
+| [Retained item update `0x00425C20`](SECONDARY_ITEM_UPDATE.md) | **5,064/5,072**, complete worker source and three dispatch tables. The cold callback graph has 160/162 absolute fields and 87 calls, missing two release roles and duplicating two event roles. The actual ending pair gives an EDI cursor and ESI angle argument, but the angle loses its aligned frame (149/158). Keep the independent angle recipe exact. Work on the value effect continuation and worker frame `0x84/0x8C`. |
 | [`UpdateSecondaryActorState` `0x00413840`](ACTOR_STATE_UPDATE.md) | **4,783/4,773**, 137 decoded fields, 135 native roles. The mesh center reload and nonempty-row guard are recovered, as are five real renderer loads. Two timer calls, four live-owner loads, private tween results and the aligned frame remain open. |
 | [`CreateSecondaryActor` `0x00412990`](ACTOR_CONSTRUCTION.md) | **582/582** in the dispatcher graph, all 14 fields and tables, 14 register-encoding differences. The standalone graph lacks the early ECX save and does not pass linkage validation. Update precedes publication. |
 | [`ComputeSecondaryDamage` `0x00439ED0`](SECONDARY_DAMAGE.md) | **1,375/1,438**, all 23 native field roles. Three animation replacements, both record scans, rounded shot overlap predicates, and X-before-Y area rectangle comparisons are recovered. The bottom clip is still folded; frame, area cursor, creation ABI and FP scheduling remain open. Both lock modes pass the focused fixture. |
@@ -82,6 +82,11 @@ for the unchanged dispatcher is a strict extent rejection, not a new match:
 scripts/repo-python scripts/build-match-unit.py --unit execute-secondary-actor-instruction
 scripts/repo-python scripts/compare-linked-function.py --unit execute-secondary-actor-instruction
 ```
+
+For retained-item worker changes select `update-secondary-item-pool` and run
+`scripts/repo-python scripts/test-secondary-item-update.py`. Treat the standalone
+ending angle, callback registration, and the diagnostic graph with the actual
+ending providers as distinct comparisons.
 
 For damage changes select `compute-secondary-damage`, run
 `scripts/repo-python scripts/test-secondary-damage.py`, and use the manifest to

@@ -137,8 +137,10 @@ void ReferenceTransitions()
     bounds->retainedUpper2.x = 7;
     bounds->retainedUpper2.y = 12;
     SecondaryItemView &outer = Item(1, 1, 1, 8, 10);
+    SecondaryItemView &boundary = Item(2, 1, 1, 7, 12);
     UpdateSecondaryItemPool(pool);
     assert(outer.state == 1);
+    assert(boundary.state == 4 && boundary.unknown9bc == 0x40400000);
     reinterpret_cast<ReplayInputRepeatView &>(g_InputState).current = 8;
     UpdateSecondaryItemPool(pool);
     assert(outer.state == 4 && outer.unknown9bc == 0x40400000);

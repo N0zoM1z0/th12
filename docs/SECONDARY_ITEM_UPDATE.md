@@ -70,13 +70,26 @@ effect's offset before advancing time and incrementing the pool count.
 
 The native code has 87 direct calls to 33 targets, including two calls to the
 animation VM and six each to creation and release. In the selected callback
-comparison graph, the complete worker is **5,096/5,072 bytes**, with 161/162
-absolute fields and 87/87 direct calls. The role audit still finds two folded
-release sites and two extra event calls. The state chain removes the fourth
-candidate table; explicitly sharing event 10 reduces the candidate to 5,048
-bytes but also folds two creation sites and is not selected. The aligned
-local extent is `0x84/0x8C` and the item cursor is ESI instead of EDI. Strict
-comparison rejects the extent. The address anchors are not runtime providers.
+comparison graph, the complete worker is **5,064/5,072 bytes**, with 160/162
+absolute fields and 87/87 direct calls. The input paths now share the native
+state/speed write after each tests its own rectangle: the earlier duplicated
+conversion emitted 5,096 bytes and one extra `3.0` operand. The role audit
+still finds two folded release sites and two extra event calls. Expanding
+pair selection into separate match and mismatch branches did not change the
+selected metrics. Explicitly sharing event 10 in the earlier worker folded
+two creation sites as well and is not selected. The aligned local extent is
+`0x84/0x8C` and the item cursor is ESI instead of EDI. Strict comparison
+rejects the extent. The address anchors are not runtime providers.
+
+A receipt-checked relink with the real ending angle and transition emits
+5,048 bytes and 157 absolute fields. It recovers the worker's EDI cursor
+and native ESI angle argument; the transition contribution replays all 104
+bytes and seven fields. In that graph the angle itself is 149/158 bytes:
+VC9 removes its aligned stack setup and uses EBP-relative float homes. This
+does not replace the exact independent angle recipe. Adding the actual
+primary binder, reset and script binder to the earlier worker was also a
+control: it gave EBX, not EDI, for the item cursor and 38/41 bytes for the
+binder. Keep private ABI comparisons bound to their caller graphs.
 
 The call at `0x004268AB` passes item position in ESI to `0x0044AC00` and
 uses its x87 result as the angle for `SetSecondaryItemVelocity`. That helper
