@@ -109,8 +109,9 @@ ordering rather than moving the write after reset.
 Seven explicit `-vm-context` selectors cold-build three primary-owner contexts.
 Each uses the actual VM/factory/binding SCC, without the old probe entry. The
 independent R01/R02 A recipes and their accepted producer inputs are unchanged.
-All complete contributions decode; the strict Oracle rejects all seven as
-nonexact. Primary alpha alone reaches the native full size and enters replay.
+All complete contributions decode. The float argument reader now passes
+strict replay; the other six remain nonexact. Among those, primary alpha alone
+reaches the native full size and enters replay.
 
 | Owner | Candidate/native bytes | Candidate fields | Retained finding |
 | --- | --- | --- | --- |
@@ -120,7 +121,7 @@ nonexact. Primary alpha alone reaches the native full size and enters replay.
 | Generated creator | 803/805 | 46 | All native field sites represented; EDI VM and 38h frame differ from native EBX/28h |
 | Generated update | 604/598 | 3 | Existing register/closure frontier remains |
 | Generated draw | 29/26 | 2 | Existing fan-forwarding register frontier remains |
-| Float argument reader | 544/568 | 48 | Three native post-RNG float store/reload pairs remain absent |
+| Float argument reader | 568/568 | 48 | Exact in this graph and the independent graph; see [argument owners](ANIMATION_VM_ARGUMENTS.md) |
 
 The creator's near size does not establish near exactness: full instruction
 review still finds different center-position capture/copy lowering and register
@@ -138,7 +139,7 @@ scripts/repo-python scripts/build-match-unit.py --unit configure-animation-secon
 ```
 
 Use each explicit helper selector with `compare-linked-function.py --unit` after
-its cold build. These frontier comparisons return nonzero. No historical cohort
+its cold build. Only the float reader passes these comparisons. No historical cohort
 replay is needed. Complete generated families may be removed after findings are
 retained; their next comparison requires a cold build.
 

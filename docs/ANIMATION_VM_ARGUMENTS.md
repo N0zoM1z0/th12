@@ -61,23 +61,20 @@ double while accepting the original float selector. This is a supported source
 prototype hypothesis for the actual ST0 precision, not an original symbol/type
 claim or a register-forcing ABI declaration.
 
-Float cells and literal inputs promote their existing float values. The source
-assigns each random unit/range result to the float parameter before promotion.
-Both the initial float-returning and revised double-returning candidates are
-544 instead of 568 bytes: their three native post-call FSTP/FLD pairs are absent.
-The reviewed native RNG providers already return rounded float results, so this
-remaining caller-store question is code generation in the actual provider/TU
-context, rather than a reason to narrow integer returns or invent volatile
-stores. The double declaration retains the supported precision contract, but
-does not close that 24-byte frontier by itself.
+Float cells and literal inputs promote their existing float values. The three
+random unit/range arms join at a return of a float local. On VC9 this retains
+the native post-call FSTP/FLD pairs; the earlier per-arm returns into the input
+parameter did not. For the signed range, branching around the call rather than
+around the RNG pointer makes the compiler share the call and load the float pi
+operand before the RNG address selection. The unsigned-word arm uses a float
+conversion: VC9 emits FILD and a single-precision `2^32` correction without
+storing the result as float, so all 32 bits still reach ST0. Converting directly
+to double instead selects a double correction constant.
 
-One bounded primary-TU `/fp:strict` experiment, with ordinary provider profiles,
-emitted an 868-byte float reader while leaving the three other sizes unchanged.
-It does not reproduce the native rounding placement and is not an adopted
-profile. No broad flag sweep, volatile precision storage, dummy arguments or
-padding was added to maintained source. The test separately materializes the
-returned value as float to distinguish caller narrowing from the unrounded
-integer return. The next discriminating context is the actual VM in R02 B.
+The earlier primary-TU `/fp:strict` control emitted an 868-byte reader and was
+not adopted. The exact source uses ordinary locals and control flow, without
+volatile precision storage. The test separately materializes an integer return
+as float to distinguish caller narrowing from the unrounded ST0 value.
 
 ## Ownership and validation
 
@@ -92,14 +89,16 @@ map bounds and fallback entries are retained, not merely normalized away.
 | read-animation-int-argument | 211/211 | Exact; all 21 fields |
 | animation-float-destination | 162/162 | Exact; all 14 fields |
 | animation-int-destination | 104/104 | Exact; all 11 fields |
-| read-animation-float-argument | 544/568 | Frontier; full candidate decode covers 48 fields |
+| read-animation-float-argument | 568/568 | Exact; all 48 fields in the independent caller graph |
+| read-animation-float-argument-vm-context | 568/568 | Exact; all 48 fields in the actual VM graph (ledger recipe) |
 
-The three exact owners pass complete primary PE/MAP/PDB-bound zero-difference
-replay, including all table/map bytes and fixed local destinations. The float
-reader's complete-size mismatch is rejected before exact replay; no partial
-extent or masked diagnostic receives exact credit.
+All four owners pass complete primary PE/MAP/PDB-bound zero-difference replay,
+including all table/map bytes and fixed local destinations. The additional VM
+recipe binds the float reader in the actual [interpreter](ANIMATION_VM_EXECUTION.md)
+and its recursive factory and binding graph. This does not grant exact credit
+for the interpreter itself.
 
-All four selected units use one cold VC9 RTM `/O2 /Ob1 /Gy /MT /EHsc /GL`
+The four independent units use one cold VC9 RTM `/O2 /Ob1 /Gy /MT /EHsc /GL`
 producer with actual `Random.cpp` and `AnimationRandom.cpp` plus the independent
 probe. Each owner must have a complete primary-source PDB contribution. The
 native manifests cover 48/21/14/11 decoded fields respectively, including all
@@ -114,24 +113,16 @@ replacement interpreter or random-service fixture. It is a source protocol
 check, not original/reconstructed game equivalence.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit read-animation-float-argument --unit read-animation-int-argument --unit animation-float-destination --unit animation-int-destination
+scripts/repo-python scripts/build-match-unit.py --unit read-animation-float-argument --unit read-animation-float-argument-vm-context
 scripts/repo-python scripts/compare-linked-function.py --unit read-animation-float-argument
+scripts/repo-python scripts/compare-linked-function.py --unit read-animation-float-argument-vm-context
 scripts/repo-python scripts/compare-linked-function.py --unit read-animation-int-argument
 scripts/repo-python scripts/compare-linked-function.py --unit animation-float-destination
 scripts/repo-python scripts/compare-linked-function.py --unit animation-int-destination
 scripts/repo-python scripts/test-animation-vm-arguments.py
 ```
 
-R02 A passes its source dependency gate; three owners pass exact acceptance and
-the float reader remains an explicit frontier. R02 B is next: implement the
-entire `00455630..004588EF` VM and compare all 12,992 bytes, all dispatch arms, its table and every linked field. Preserve the
-existing selected helper contexts while adding the actual VM context. R01 B/C
-frontiers have explicit revisit obligations there and in R03/R09; partial
-interpreter opcode coverage cannot pass its source dependency gate.
-
-R02 B's [actual VM context](ANIMATION_VM_EXECUTION.md#actual-helper-caller-context-replays)
-cold-replays the float reader as a complete primary owner. It remains 544/568
-with all 48 candidate fields decoded and fails the strict complete-size gate.
-The independent three exact helper producers are unchanged. Returned ST0
-precision does not prove the original nominal float/double declaration; real
-production declaration/TU convergence remains open in R09.
+R02 A's four argument owners pass exact acceptance. R02 B still needs a complete
+comparison of the interpreter at `00455630..004588EF`, including all 12,992
+bytes, its table and every linked field. Returned ST0 precision does not prove
+the original nominal float/double declaration.

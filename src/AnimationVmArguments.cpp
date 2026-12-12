@@ -16,6 +16,7 @@ __forceinline AnimationVmGlobalArgumentView &Globals()
 
 double __stdcall ReadAnimationFloatArgument(AnimationVmArgumentView *self, float value)
 {
+    float randomResult;
     switch (static_cast<int>(value))
     {
     case 10000: return self->integers[0];
@@ -29,14 +30,17 @@ double __stdcall ReadAnimationFloatArgument(AnimationVmArgumentView *self, float
     case 10008: return self->extraIntegers[0];
     case 10009: return self->extraIntegers[1];
     case 10011:
-        value = AnimationRandomUnit(RandomState(self));
-        return value;
+        randomResult = AnimationRandomUnit(RandomState(self));
+        break;
     case 10012:
-        value = AnimationRandomSignedUnit(RandomState(self));
-        return value;
+        randomResult = AnimationRandomSignedUnit(RandomState(self));
+        break;
     case 10010:
-        value = AnimationRandomSignedRange(RandomState(self), 3.1415927410125732f);
-        return value;
+        if (self->flags2 & 1)
+            randomResult = AnimationRandomSignedRange(&g_PrimaryRandomState, 3.1415927410125732f);
+        else
+            randomResult = AnimationRandomSignedRange(&g_TextRandomState, 3.1415927410125732f);
+        break;
     case 10013: return self->position.x;
     case 10014: return self->position.y;
     case 10015: return self->position.z;
@@ -49,9 +53,11 @@ double __stdcall ReadAnimationFloatArgument(AnimationVmArgumentView *self, float
     case 10019: return Globals().vector458.x;
     case 10020: return Globals().vector458.y;
     case 10021: return Globals().vector458.z;
-    case 10022: return static_cast<double>(RandomNext32(RandomState(self)));
+    // VC9's x87 unsigned-to-float conversion retains the full word in ST0.
+    case 10022: return static_cast<float>(RandomNext32(RandomState(self)));
     default: return value;
     }
+    return randomResult;
 }
 
 int __stdcall ReadAnimationIntArgument(AnimationVmArgumentView *self, int value)

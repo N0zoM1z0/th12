@@ -11547,6 +11547,7 @@ functions = ["ReadAnimationFloatArgument"]
 symbol = "?ReadAnimationFloatArgument@@YGNPAUAnimationVmArgumentView@@M@Z"
 target_address = 0x004551B0
 size = 568
+# Independent diagnostic; the VM caller graph is canonical for this owner.
 frontier = true
 linkages = [
   { offset = 10, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
@@ -12303,7 +12304,6 @@ functions = ["ReadAnimationFloatArgument"]
 symbol = "?ReadAnimationFloatArgument@@YGNPAUAnimationVmArgumentView@@M@Z"
 target_address = 0x004551B0
 size = 568
-frontier = true
 linkages = [
   { offset = 10, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
   { offset = 31, type = "DIR32", local = true, target = 0x00455380 },

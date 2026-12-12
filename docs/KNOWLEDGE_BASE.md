@@ -6,6 +6,15 @@ ledgers, recipes and [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older sections describe that checkpoint, not an active
 assignment. Raw reports and caches may be absent.
 
+## Animation VM float argument reader
+
+The [float reader](ANIMATION_VM_ARGUMENTS.md) is cold exact at 568 bytes and
+all 48 fields in both the actual interpreter/factory graph and the independent
+caller graph. A shared float-result return retains the RNG store/reloads. The
+signed-range branch selects the RNG after loading float pi, and the VC9 x87
+unsigned-to-float idiom retains the full word in ST0 with the native float
+`2^32` correction. The interpreter's full owner remains nonexact.
+
 ## Last actor-dispatch package
 
 The [actor perspective-camera selector](ACTOR_INSTRUCTIONS.md) is cold exact
