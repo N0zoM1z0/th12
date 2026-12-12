@@ -52,6 +52,12 @@ __forceinline SecondaryContactOwnerView *Contact()
 { return reinterpret_cast<SecondaryContactOwnerView *>(g_SecondaryActorReferences); }
 __forceinline SceneAnimationVmView *Find(unsigned int id)
 { return reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch,AnimationVmId(id))); }
+__forceinline int UpdateActorScripts(SecondaryActorConstructionState *self)
+{
+    const float delta=*self->frame.scale;
+    SecondaryActorConstructionView *actor=self->owner;
+    return UpdateSecondaryScripts(actor,delta);
+}
 __forceinline void SelectScript(SecondaryActorConstructionState *self,const char *name)
 {
     SetStageTimer(&self->frame,0);
@@ -101,17 +107,20 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
         AnimationFloatPair value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[3]));
         self->offset.radius=value.x; self->offset.radialVelocity=value.y;
     }
+    // Capture the motion position address before stepping, not its coordinates.
     if(self->localTween.duration)
     {
+        const CameraVector &position=self->local.position;
         CameraVector value=StepStageVectorTween(reinterpret_cast<StageVectorTween *>(&self->localTween));
-        CameraVector velocity={value.x-self->local.position.x,value.y-self->local.position.y,value.z-self->local.position.z};
+        CameraVector velocity={value.x-position.x,value.y-position.y,value.z-position.z};
         self->local.velocity=velocity;
     }
     else AdvanceSecondaryMotion(reinterpret_cast<SecondaryMotionView *>(&self->local));
     if(self->offsetTween.duration)
     {
+        const CameraVector &position=self->offset.position;
         CameraVector value=StepStageVectorTween(reinterpret_cast<StageVectorTween *>(&self->offsetTween));
-        CameraVector velocity={value.x-self->offset.position.x,value.y-self->offset.position.y,value.z-self->offset.position.z};
+        CameraVector velocity={value.x-position.x,value.y-position.y,value.z-position.z};
         self->offset.velocity=velocity;
     }
     else AdvanceSecondaryMotion(reinterpret_cast<SecondaryMotionView *>(&self->offset));
@@ -166,7 +175,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
             self->flags&=~0x10000001u;
         }
     }
-    if(UpdateSecondaryScripts(self->owner,*self->frame.scale)) return -1;
+    if(UpdateActorScripts(self)) return -1;
     if(self->hook1768 && (self->*self->hook1768)()) return -1;
     if((self->flags&0x400000) && !(self->flags&0x20))
     {
@@ -205,7 +214,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
             if(name)
             {
                 SelectScript(self,name);
-                if(UpdateSecondaryScripts(self->owner,*self->frame.scale)) return -1;
+                if(UpdateActorScripts(self)) return -1;
             }
             if(self->counter.value<=0 && !(self->flags&0x80) && EndSecondaryActor(self->owner)) return 1;
             self->flags|=0x100000;

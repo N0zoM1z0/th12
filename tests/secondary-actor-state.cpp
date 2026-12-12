@@ -50,9 +50,10 @@ SecondaryContactOwnerView *contact, *replacement;
 SessionVmOwner43c4View *selection;
 SceneAnimationVmView *primary;
 SecondaryActorConstructionView *actor;
-int schedulerCalls, resetCalls, damageCalls, referenceCalls, subtractCalls, soundCalls;
+int schedulerCalls, resetCalls, damageCalls, referenceCalls, subtractCalls, soundCalls, tweenCalls;
 int damageValue, sound, appliedDamage;
-bool replaceOwners, moveAtMeshReset, restartScript;
+bool replaceOwners, moveAtMeshReset, restartScript, stepTweens;
+float restartedScale = 0.5f;
 SecondaryInstruction initialEntry;
 
 void PublishGate(Gate *gate)
@@ -71,9 +72,9 @@ void Reset()
     memset(&after, 0, sizeof(after));
     PublishGate(&before);
     g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(contact);
-    schedulerCalls = resetCalls = damageCalls = referenceCalls = subtractCalls = soundCalls = 0;
+    schedulerCalls = resetCalls = damageCalls = referenceCalls = subtractCalls = soundCalls = tweenCalls = 0;
     damageValue = sound = appliedDamage = 0;
-    replaceOwners = moveAtMeshReset = restartScript = false;
+    replaceOwners = moveAtMeshReset = restartScript = stepTweens = false;
     actor->state.owner = actor;
     actor->state.flags = 0x2000000;
     actor->state.counter.value = 100;
@@ -134,6 +135,19 @@ void MeshRetainsAmplitudeButResamplesFrame()
     assert(actor->state.frame.current == 1 && actor->state.frame.fraction == 1.0f);
 }
 
+void TweenReadsLiveMotionCoordinates()
+{
+    Reset();
+    actor->state.flags |= 1;
+    actor->state.localTween.duration = actor->state.offsetTween.duration = 1;
+    stepTweens = true;
+    assert(Update() == 0 && tweenCalls == 2);
+    const CameraVector &local = actor->state.local.velocity;
+    const CameraVector &offset = actor->state.offset.velocity;
+    assert(local.x == 8.0f && local.y == 1.0f && local.z == 2.0f);
+    assert(offset.x == 4.0f && offset.y == 10.0f && offset.z == 5.0f);
+}
+
 void DamageSamplesAndThresholdRestart()
 {
     for (int blocked=0; blocked<2; ++blocked)
@@ -158,7 +172,8 @@ void DamageSamplesAndThresholdRestart()
     assert(Update() == 0);
     assert(schedulerCalls == 2 && appliedDamage == 10);
     assert(actor->current == &actor->main && actor->main.instruction == &initialEntry);
-    assert(actor->state.frame.previous == 0 && actor->state.frame.current == 1);
+    assert(actor->state.frame.previous == 0 && actor->state.frame.current == 0 &&
+           actor->state.frame.fraction == 0.5f);
 }
 
 void Unexpected() { assert(false); abort(); }
@@ -170,11 +185,37 @@ void __stdcall UpdateSecondaryActorPosition(SecondaryActorConstructionState *) {
 void __stdcall AdvanceSecondaryMotion(SecondaryMotionView *) {}
 void __stdcall ComposeSecondaryMotion(SecondaryMotionView *) {}
 AnimationFloatPair __stdcall StepSecondaryActorPairTween(AnimationFloatPairTween *) { Unexpected(); return AnimationFloatPair(0, 0); }
-CameraVector __stdcall StepStageVectorTween(StageVectorTween *) { Unexpected(); CameraVector zero = {0,0,0}; return zero; }
+CameraVector __stdcall StepStageVectorTween(StageVectorTween *tween)
+{
+    assert(stepTweens);
+    if (++tweenCalls == 1)
+    {
+        assert(tween == reinterpret_cast<StageVectorTween *>(&actor->state.localTween));
+        CameraVector position = {2.0f, 4.0f, 5.0f};
+        actor->state.local.position = position;
+    }
+    else
+    {
+        assert(tweenCalls == 2 && tween == reinterpret_cast<StageVectorTween *>(&actor->state.offsetTween));
+        CameraVector position = {6.0f, -5.0f, 2.0f};
+        actor->state.offset.position = position;
+    }
+    CameraVector result = {10.0f, 5.0f, 7.0f};
+    return result;
+}
 int __stdcall UpdateSecondaryScripts(SecondaryManager *owner, float delta)
 {
-    assert(owner == actor && delta == 1.0f);
-    if (++schedulerCalls == 2) assert(restartScript && owner->current->instruction == &initialEntry);
+    assert(owner == actor);
+    if (++schedulerCalls == 1)
+    {
+        assert(delta == 1.0f);
+        if (restartScript) actor->state.frame.scale = &restartedScale;
+    }
+    else
+    {
+        assert(schedulerCalls == 2 && restartScript && delta == restartedScale &&
+               owner->current->instruction == &initialEntry);
+    }
     return 0;
 }
 void __stdcall ReleaseSecondaryAuxiliaryThreads(SecondaryManager *owner) { assert(restartScript && owner == actor); }
@@ -244,6 +285,7 @@ int main()
     g_SessionOwner43e4 = Storage<SessionHostStorageView>();
     FlashThresholds();
     MeshRetainsAmplitudeButResamplesFrame();
+    TweenReadsLiveMotionCoordinates();
     DamageSamplesAndThresholdRestart();
     free(g_SessionOwner43e4);
     free(selection);

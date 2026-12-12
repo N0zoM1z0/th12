@@ -223,3 +223,30 @@ flash thresholds and exclusion bit 8, reentry, a reset that changes the mesh
 center and distortion frame, live owner reads after the reference-status
 call, and threshold reset before the second scheduler call. It does not run
 an anchored PE or compare original-game execution.
+
+### Scheduler and tween operand captures
+
+Each scheduler call captures the live float time scale before setting up the
+manager argument. In the actual-scheduler graph VC9 restores the native
+float stack spill and reload into the outgoing slot in both paths. The
+threshold restart makes a fresh capture after reset, not a reuse of the
+entry delta. Both position tween branches also capture the position address
+before calling the stepper and read its live coordinates afterwards. The
+fixture uses distinct stepper writes and changes the scheduler scale between
+calls to distinguish both orders.
+
+The selected primary updater still cold-builds at **4,783/4,773** with 137
+fields and rejects on size. In the receipt-checked dispatcher graph with
+the actual scheduler, state shrinks from **4,833 to 4,817**: the two scheduler
+prefixes recover eight native bytes each, while the tweens recover 32 bytes
+of aggregate offset/address scheduling. The scheduler's complete 142-byte
+body still agrees and the dispatcher retains 17,640 bytes and all 486 call
+roles. All three affected accepted units cold-replay with zero differences:
+the scheduler, ending update callback, and script viewer. The two callable
+timer resets, native aligned frame and private vector-return ABI remain open;
+none of these measurements is an exact
+match for the updater. Adding the real ANM interpreter to the primary
+state graph, even after removing the direct tween probes, leaves state at
+4,783 bytes, the vector step at 906/883 and the pair step at 688/673. Its
+scheduler uses a different 140-byte contribution, not the accepted actor
+caller graph's 142-byte owner.
