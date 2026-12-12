@@ -111,6 +111,11 @@ unaligned frame is unchanged and it decodes only 139 of the 141 required
 linked fields. The enclosing dispatcher remains 17,640/17,740 with the same
 486 direct-call multiset; the creator remains 582/582 with 14 differences.
 This control does not replace the selected graph or its existing acceptance.
+Adding `/Oy-` to the updater produces a conventional EBP frame, but not the
+native 8-byte realignment or ESI state register. Explicitly aligning the actual
+mesh-radius double has the same observed result: 4,508 bytes, all 141 fields,
+and an unaligned `0x68` frame instead of the native aligned `0x5C`. The field
+count is not field-by-field agreement. Neither control is selected.
 
 The address-anchor image is never executed. No whole-state runtime, recursive
 controller gate, native product or original-game equivalence is claimed.

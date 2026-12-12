@@ -227,4 +227,6 @@ size, call roster or interval deviation. An explicit dispatch loop in place
 of redispatch jumps inlined two more timer calls and grew to 13,684 bytes.
 Joining the argument and interpreter sources in one TU preserved the selected
 body size, call roster and interval deviation of the earlier checkpoint; the
-float reader still replayed zero differences.
+float reader still replayed zero differences. Retaining the real sprite-by-ID
+caller in the current VM link did not restore the binder's EDX file argument:
+the binder remained 399/392 and the interpreter audit was unchanged.
