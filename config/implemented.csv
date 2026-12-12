@@ -964,6 +964,7 @@ RandomFourSteps
 AddSecondaryGrazeValue
 ConfigureAnimationPositionTween
 DrawSecondaryItemPool
+SessionRetainedPoolUpdateCallback
 BindSecondaryItemVm
 ResetSecondaryItemPrimaryAnimation
 SignalAnimationOffsetEvent

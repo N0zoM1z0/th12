@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Run actual retained-pool construction, chains and paired VM lifetimes.
 
-The real VC9 i386 CRT owns allocation. Callback
-bodies, Win32 and free hooks are explicit fixtures. No anchor PE is executed.
+The real VC9 i386 CRT owns allocation. The item-update callback is real;
+its update worker, the draw callback, Win32 and free hooks are fixtures.
+No anchor PE is executed.
 """
 from pathlib import Path
 import os
@@ -14,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/session-retained-pool'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SessionRetainedPoolLifetime.cpp', 'src/SessionRetainedPoolRecord.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'tests/session-retained-pool.cpp']
+    sources = ['src/SessionRetainedPoolLifetime.cpp', 'src/SecondaryItemUpdateCallback.cpp', 'src/SessionRetainedPoolRecord.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'tests/session-retained-pool.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

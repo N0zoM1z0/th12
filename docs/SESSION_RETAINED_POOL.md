@@ -89,8 +89,9 @@ The dedicated real VC9 i386 CRT driver executes actual pool/record, VM and
 chain sources. It checks dirty-storage record construction, native timer
 offsets, parent defaults being overwritten, priorities, all5328 reverse VM
 frees, late pointer/global publication and independently changing manager,
-draw field and lock flags. Callback bodies, Win32 and allocator hooks are
-explicit fixtures. The actual-session driver now exercises the real pool
+draw field and lock flags. The registered [item-update callback](SECONDARY_ITEM_UPDATE.md)
+is now real and its pause/forwarding behavior is checked. Its worker, the draw
+callback, Win32 and allocator hooks are fixtures. The actual-session driver now exercises the real pool
 destructor after nested replay cleanup publishes a later owner, and checks
 retention on an actual complete pool allocation. Neither driver runs an anchor
 PE or proves original/reconstructed whole-game equivalence.

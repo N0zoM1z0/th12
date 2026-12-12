@@ -1,4 +1,5 @@
 #include "SessionRetainedPoolLifetime.hpp"
+#include "SecondaryItemUpdate.hpp"
 #include "MainRuntime.hpp"
 #include <assert.h>
 #include <stdlib.h>
@@ -10,6 +11,7 @@ extern "C" void __cdecl free(void *);
 MainRuntimeView g_MainRuntime;
 ChainManagerView *g_ChainManager;
 SessionRetainedPoolPrefixView *g_SessionRetainedPool;
+SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 float g_AnimationTimeScale;
 
 namespace
@@ -19,7 +21,7 @@ SessionRetainedPoolStorageView *owner,*replacement;
 SessionRetainedPoolRecordView *record;
 ChainElement *oldUpdate,*lateDraw;
 void *oldPrimary,*latePrimary,*ownReplacement;
-int tracking,freeCount,enterCount,leaveCount;
+int tracking,freeCount,enterCount,leaveCount,updateCalls;
 bool rootFreed,chainChanged;
 void Reset()
 {
@@ -29,7 +31,12 @@ void Reset()
     tracking=freeCount=enterCount=leaveCount=0;rootFreed=chainChanged=false;
 }
 }
-int __fastcall SessionRetainedPoolUpdateCallback(void *) { assert(false);return 0; }
+int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
+{
+    assert(pool==reinterpret_cast<SecondaryItemPoolView *>(owner));
+    ++updateCalls;
+    return 7;
+}
 int __fastcall SessionRetainedPoolDrawCallback(void *) { assert(false);return 0; }
 extern "C" void WINAPI EnterCriticalSection(LPCRITICAL_SECTION critical)
 {
@@ -100,6 +107,22 @@ int main()
     assert(g_SessionRetainedPool==reinterpret_cast<SessionRetainedPoolPrefixView *>(owner));
     assert(owner->updateChain->priority==22 && owner->drawChain->priority==27);
     assert(owner->updateChain->context==owner && owner->drawChain->context==owner);
+    ChainCallback update=owner->updateChain->callback;
+    assert(update==SessionRetainedPoolUpdateCallback);
+    assert(update(owner)==7 && updateCalls==1);
+    SecondaryDialogueSessionView dialogue;
+    memset(&dialogue,0,sizeof(dialogue));
+    g_SecondaryDialogueSession=&dialogue;
+    unsigned int &flags=*reinterpret_cast<unsigned int *>(reinterpret_cast<unsigned char *>(&dialogue)+0x60);
+    for(int bit=0;bit<11;++bit)
+    {
+        flags=1u<<bit;
+        bool paused=(flags&0x405)!=0;
+        int previousCalls=updateCalls;
+        assert(update(owner)==(paused ? 1 : 7));
+        assert(updateCalls==previousCalls+!paused);
+    }
+    g_SecondaryDialogueSession=0;
     for(int i=0;i<2664;++i)assert(!owner->records[i].primaryVm.spriteId && !owner->records[i].secondaryVm.spriteId && !owner->records[i].firstTime.flags && !owner->records[i].secondTime.flags);
     oldUpdate=owner->updateChain;lateDraw=owner->drawChain;owner->drawChain=0;
     firstManager.drawHead.link.next=0;secondManager.drawHead.link.next=&lateDraw->link;

@@ -966,6 +966,7 @@ RandomFourSteps,0x00464580,function
 AddSecondaryGrazeValue,0x00427CA0,function
 ConfigureAnimationPositionTween,0x00427B90,function
 DrawSecondaryItemPool,0x00427230,function
+SessionRetainedPoolUpdateCallback,0x00427380,function
 BindSecondaryItemVm,0x004061E0,function
 ResetSecondaryItemPrimaryAnimation,0x00427B00,function
 SignalAnimationOffsetEvent,0x00421820,function
