@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 reference-update and shot-cadence real-CRT fixture passes
+five states, opening cleanup, bomb/defeat/result/respawn, last area,
+bounds, shot gates and14-frame/fractional timers. Five direction
+alignment trials retained original95/101 body. See SESSION_REFERENCES_UPDATE.md.
+
 December 12 reference update436BA0/2652 and three helpers437730/101,
 4399D0/109,439A40/202 now sourced. Real shot/result paths, 128 damage
 areas, bounds/timers, firing cadence. Incremental2536/2652 and95/96/179

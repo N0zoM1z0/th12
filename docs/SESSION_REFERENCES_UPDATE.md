@@ -39,3 +39,21 @@ consolidated. The three helper contributions are 95/101 (two fields),
 external roles. All four remain nonexact; no cold receipt or
 original-game runtime equivalence claim. Unchanged compatible
 support objects were reused. No new ASM or explicit padding.
+
+The focused VC9 i386 real-CRT fixture runs the actual four new
+owners, reference refresh-flag leaf, damage-area allocator, motion
+composition, geometry, VM lookup/retirement, shot-update loop and
+timer providers. It covers the five states, opening radius and
+cleanup sequence, bomb gates, delayed defeat, seven item calls,
+respawn/result paths, last damage-area expiry, grace color/flags,
+bounds, adjustment clamp, shot suppression, signed descriptor
+group selection and fourteen-frame cadence including fractional
+time. The still-open action/active/defeat bodies, item and shot
+allocation, stock and other transitive services, primary VM
+execution and replay-menu entry effects are test observation
+boundaries. The test passes; no full-game runtime claim.
+
+Three ordinary double-local direction variants preserved the
+95-byte extent. Two aligned coordinate-storage variants generated
+94-byte owners with different layouts. The original natural
+95-byte implementation remains maintained; no exact credit.
