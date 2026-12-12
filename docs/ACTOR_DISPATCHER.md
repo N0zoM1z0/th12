@@ -1904,3 +1904,24 @@ into 260 rather than keeping the backward edge into 256/280. That trial
 null checks and EH states, the latter duplicated row-reader calls. The
 actual camera/presentation source fixture passes independently; it does
 not execute the complete dispatcher.
+
+## December 12: recover the laser-constructor lane inside the dispatcher
+
+The real 602/603/611 factory path initially called three register-rotated
+constructors: the dispatcher graph allocated in EAX but moved the pointer to
+EDI before each constructor. Compiling the embedded animation VM as normal
+COFF restored its ECX interface, but doing that alone introduced constructor
+unwind handlers. The already-established laser construction/factory per-TU
+profile without `/EHsc`, combined with the normal VM support, restores the
+native ctor calls with the allocation still in EAX. The dispatcher's own EH
+profile is unchanged.
+
+Selected cold PE/MAP/PDB inspection compared the complete 123/62/73/62-byte
+base/line/infinite/curve constructor extents in this actual caller graph.
+After all 3/5/6/5 reviewed field bindings, respectively, each has zero byte
+differences. These are confirmations of existing exact owners, not new
+ledger entries. The captured-predecessor factory is 207/native208 in this
+graph and standalone, but retains a stack settings input instead of EDI.
+The dispatcher remains 17,684/native17,740 with the same three tables, opcode
+map and 143 ordered classes; strict extent rejects it. No harness execution or
+new exact claim.

@@ -563,7 +563,11 @@ Named raw outputs and producer receipts below describe historical checkpoints,
 not artifacts guaranteed to remain on disk. For dispatcher stack analysis,
 normalize outstanding pushes before comparing ESP offsets: the laser base is
 84h and the creation/distortion base is 28Ch. The 100-byte decoder starts at
-the creation record base, not at its value array.
+the creation record base, not at its value array. In the dispatcher laser
+path, VM normal COFF and the independently established no-EH laser support
+profile must be combined: VM normal COFF alone introduces unwind handlers,
+whereas both together retain the native EAX allocation receiver and the four
+complete constructor matches.
 
 ## Stored-score allocation and initializer owners
 

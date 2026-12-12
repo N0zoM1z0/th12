@@ -12,6 +12,12 @@ Region audit isolates 486 relative and 345 DIR32 candidate fields; absolute
 stack homes, 260's shared creation tail and rank paths remain open. Replay
 only `--unit execute-secondary-actor-instruction`. See ACTOR_DISPATCHER.md.
 
+December 12 dispatcher laser-constructor lane: selected cold actual graph
+restores all four complete constructor bodies after 3/5/6/5 field bindings.
+Factory predecessor capture 207/native208, seven fields, EDI still open.
+Factory/callback reentry and line boundary source fixtures pass; the full
+17684-byte dispatcher still rejects extent. See LASER_CONSTRUCTION.md.
+
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external
 and seven local; actual effect-queue CRT fixture passes. Six startup
