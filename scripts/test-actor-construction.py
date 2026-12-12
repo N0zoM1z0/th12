@@ -18,7 +18,8 @@ def main() -> None:
     sources = ['src/SecondaryActorStateConstruction.cpp', 'src/SecondaryActorConstruction.cpp',
                'src/SecondaryActorDestruction.cpp', 'src/SecondaryActorDetach.cpp', 'src/VmBindings.cpp',
                'src/SecondaryScriptSupport.cpp', 'src/SecondaryManagerLifecycle.cpp',
-               'src/SecondaryProgram.cpp', 'tests/actor-construction.cpp']
+               'src/SecondaryProgram.cpp', 'src/SecondaryActorFactory.cpp', 'src/StageTween.cpp',
+               'src/StageEasing.cpp', 'tests/actor-construction.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

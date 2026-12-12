@@ -1,4 +1,8 @@
 #include "SecondaryActorLifetime.hpp"
+#include "SecondaryActorFactory.hpp"
+#include "SecondaryActorEnding.hpp"
+#include "SecondaryMasterScheduling.hpp"
+#include "RuntimeSessionLifetime.hpp"
 #include <assert.h>
 #include <new>
 #include <stdlib.h>
@@ -7,6 +11,40 @@ SecondaryMasterView *g_SecondaryMaster;
 float g_AnimationTimeScale = 1.0f;
 RenderBatchView *g_RenderBatch;
 SecondaryActorReferencesView *g_SecondaryActorReferences;
+SessionSettingsPrefixView g_SessionSettings;
+
+static SecondaryMasterView *factoryMaster, *replacementMaster;
+static const SecondaryActorCreationParameters *factoryParameters;
+static SecondaryMasterActorNodeView *firstBeforeUpdate;
+static int factoryUpdates;
+
+// A test-only update callback sees the actual prepared actor before publication.
+int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *view)
+{
+    SecondaryActorConstructionState &state = *reinterpret_cast<SecondaryActorConstructionState *>(view);
+    const SecondaryActorCreationParameters &p = *factoryParameters;
+    assert(g_SecondaryMaster == factoryMaster);
+    assert(factoryMaster->first == firstBeforeUpdate && factoryMaster->last == firstBeforeUpdate);
+    assert(factoryMaster->count == (firstBeforeUpdate ? 1 : 0));
+    assert(state.owner->main.difficulty == 4 && state.node.actor == state.owner);
+    assert(memcmp(&state.local.position, &p.position, sizeof(CameraVector)) == 0);
+    assert(state.unknown1604 == p.value1604 && state.effect.id == p.primaryDrop);
+    assert(state.counter.value == p.counterValue && state.counter.unknown004 == p.counterValue);
+    assert(memcmp(state.unknown23c, p.values, sizeof(p.values)) == 0);
+    assert(state.timer1690.current == 2 && state.timer1690.fraction == 2.0f && state.timer1690.previous == 1);
+    assert(state.timer1690.flags == 1 && state.timer1690.scale == &g_AnimationTimeScale);
+    const unsigned int expected = ((p.flag18 & 1) << 18) | ((p.flag25 & 1) << 25) |
+        (p.counterValue >= 1000 ? 0x20000000u : 0);
+    assert(state.flags == expected);
+    if (firstBeforeUpdate)
+    {
+        const int animation[] = {0, 1, 55};
+        memcpy(state.unknown220, animation, sizeof(animation));
+    }
+    ++factoryUpdates;
+    g_SecondaryMaster = replacementMaster;
+    return -1; // The creator must still publish this actor.
+}
 
 // Explicit game-global service fixtures; construction must not call them.
 int SecondaryActorConstructionView::ExecuteInstruction() { abort(); return 0; }
@@ -79,6 +117,55 @@ static void ActorExample(const char *name, SecondaryInstruction *instruction)
     }
 }
 
+static void FactoryExample(SecondaryMasterView &master)
+{
+    SecondaryMasterView replacement;
+    SecondaryActorCreationParameters parameters;
+    memset(&parameters, 0, sizeof(parameters));
+    parameters.position.x = 17.0f;
+    parameters.position.y = -12.5f;
+    parameters.position.z = 4.0f;
+    parameters.value1604 = 0x6162;
+    parameters.primaryDrop = -9;
+    parameters.counterValue = 1000;
+    parameters.flag18 = 3;
+    parameters.flag25 = 0xffffffffu;
+    for (int i = 0; i < 12; ++i) parameters.values[i] = 0x32100000u + i;
+    const unsigned int difficulty = 2;
+    memcpy(g_SessionSettings.unknown000 + 0x68, &difficulty, sizeof(difficulty));
+    factoryMaster = &master;
+    replacementMaster = &replacement;
+    factoryParameters = &parameters;
+    firstBeforeUpdate = 0;
+    g_SecondaryMaster = &master;
+    master.unknown074 = 0xffffffffu;
+    SecondaryActorConstructionView *first = CreateSecondaryActor("Entry", &parameters);
+    assert(g_SecondaryMaster == &replacement && replacement.count == 0);
+    assert(master.count == 1 && master.first == master.last);
+    assert(master.first == reinterpret_cast<SecondaryMasterActorNodeView *>(&first->state.node));
+    assert(first->unknown27b4 == 0xffffffffu && master.unknown078 == 0xffffffffu && master.unknown074 == 1);
+    const SecondaryActorEndingSettings *ending = reinterpret_cast<const SecondaryActorEndingSettings *>(first->state.unknown1678);
+    assert(ending->sound == 4 && ending->script == 84 && ending->fileIndex == 0);
+
+    firstBeforeUpdate = master.first;
+    parameters.counterValue = 999;
+    parameters.flag18 = 2;
+    parameters.flag25 = 0;
+    g_SecondaryMaster = &master;
+    SecondaryActorConstructionView *second = CreateSecondaryActor("Entry", &parameters);
+    assert(g_SecondaryMaster == &replacement && replacement.first == 0 && replacement.count == 0);
+    assert(master.count == 2 && master.first == firstBeforeUpdate);
+    assert(master.last == reinterpret_cast<SecondaryMasterActorNodeView *>(&second->state.node));
+    assert(first->state.node.next == &second->state.node && second->state.node.previous == &first->state.node);
+    assert(second->unknown27b4 == 1 && master.unknown078 == 1 && master.unknown074 == 2);
+    ending = reinterpret_cast<const SecondaryActorEndingSettings *>(second->state.unknown1678);
+    assert(ending->sound == 4 && ending->script == 81 && ending->fileIndex == 0 && factoryUpdates == 2);
+    g_SecondaryMaster = &master;
+    delete second;
+    delete first;
+    assert(master.count == 0 && !master.first && !master.last);
+}
+
 int main()
 {
     StateExample();
@@ -97,6 +184,7 @@ int main()
     g_RenderBatch = reinterpret_cast<RenderBatchView *>(lists);
     ActorExample("Entry", reinterpret_cast<SecondaryInstruction *>(body + 16));
     ActorExample("Missing", 0);
+    FactoryExample(master);
     assert(master.program == &program);
     free(lists);
     return 0;

@@ -9,7 +9,7 @@ existing narrow scheduler views; they do not merge unreviewed actor behavior.
 | --- | ---: | --- | --- |
 | `004123C0` | 126 | ConstructSecondaryActorState | Exact |
 | `00413230` | 819 | ConstructSecondaryActor | Frontier: 825-byte candidate |
-| `00412990` | 582 | CreateSecondaryActor | Frontier: 610-byte candidate |
+| `00412990` | 582 | CreateSecondaryActor | Frontier: dispatcher support 582 bytes, 29 differences |
 
 Both complete existing extents have CFG/reference/neighbor review and no external
 interior entry. There is no new inventory gap or match-size waiver. Original
@@ -96,8 +96,8 @@ constructor/profile/subobject lifetime context remains open. No padding or fake
 register declarations relax that rejection.
 
 The later [global package](ACTOR_GLOBALS.md) supplies all four real overrides
-and the exact instruction adapter. The full state instruction dispatcher remains
-declaration-only. Subsequent
+and the exact instruction adapter. The full [state instruction dispatcher](ACTOR_DISPATCHER.md)
+now has source but remains nonexact. Subsequent
 [lifetime review](ACTOR_LIFETIME.md) supplies the actual actor destructor,
 detach and binding cleanup source, now included in the construction producer.
 Its address-anchor image is never executed. Private review, RTTI/allocation records,
@@ -158,9 +158,8 @@ captures the current ID, and incremented unsigned ID zero wraps to one.
 
 The selected cold pinned VC9 producer includes actual state, its direct game
 providers, actor construction/state construction/destruction, detach, bindings,
-and independent incoming creation/construction/update inputs. Its complete
-primary PE/MAP/PDB contribution is **610 bytes**, with current receipt and full
-decoded ownership: 532 code bytes, 20 table bytes and 58 map bytes. All **14 fields**
+and independent incoming creation/construction/update inputs. The earlier
+primary PE/MAP/PDB contribution was **610 bytes**, with full decoded ownership: 532 code bytes, 20 table bytes and 58 map bytes. All **14 fields**
 are accounted: seven canonical externals with native multiplicities and seven
 owned switch/table fields. The full 58-byte byte map agrees with native.
 
@@ -192,3 +191,32 @@ instruction dispatcher, then revisit creator
 ABI in its genuine instruction/controller callers and execute the recursive
 gate. Base defaults, aborting virtuals and manual node publication do not close
 those dependencies.
+
+### December 12: actual dispatcher creation context
+
+Use actor-relative member accesses throughout the factory. This avoids the
+candidate's separately cached state base and brings back the native EBP actor
+and EBX captured master. Use the concrete `SetStageTimer` operation, which
+inlines into the creator. The difficulty shift takes the runtime count
+through i386 CL, and the `>=1000` path applies its mask to the live flags
+word after the flag25 write.
+
+The selected dispatcher graph now includes the actual constructor, state
+constructor, master base, subroutine lookup and state update. The two
+allocation/constructor TUs omit `/EHsc` in this context: neither native body
+has the compiler's EH frame. This changes the prior
+674-byte integrated creator to a complete 582-byte owner with stack name and
+parameters (`RET 8`). It also restores the child's EDI constructor receiver
+and preserves the stack state-update call. Across all 14 fields, including the
+fixed owned table destinations, the retained-object comparison finds 29 byte
+differences. The remaining differences are the zero/one registers and the
+flag25/zero-store schedule. The 58-byte map is unchanged. This is not an
+accepted exact owner, and the dispatcher itself still has an open extent.
+
+The bounded construction executable now exercises the real factory with a
+test-only updater observing the prepared actor. It checks both sides of the
+1,000 threshold, raw copied values, both flag low bits, timer initialization,
+list insertion, unsigned ID wrap, and ending-script selection. The updater
+replaces the global master and returns -1; the factory still publishes to the
+captured master. Both actors then use the real destructor. This fixture does
+not execute the full state update or dispatcher.

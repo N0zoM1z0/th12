@@ -42,6 +42,12 @@ frame320h vs308h. 522 now has the three native difficulty tests and one row
 read. Latest relink17628/17740, interval deviations230; absolute homes and
 private ABI still differ. See ACTOR_DISPATCHER.md.
 
+December 12 direct creator `412990/582`: actual constructor, lookup and
+state-update context plus actor-relative field writes. Retained integrated
+582/582, all14 fields, 29 differences, native stack/RET8 and child EDI.
+Real-CRT construction/creation example passes. Selected cold creator,
+dispatcher and viewer contexts still need review. See ACTOR_CONSTRUCTION.md.
+
 December 12 record tick `4099E0/1586` with actual sourced pool caller
 `40A020/265` has selected cold1634 with all56 fields and30 native calls;
 strict extent rejects. Pool support257/265, native ESI, nonexact. Recycle
