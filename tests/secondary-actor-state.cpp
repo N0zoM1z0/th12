@@ -1,0 +1,255 @@
+#include "SecondaryActorStateUpdate.hpp"
+#include "SecondaryActorPosition.hpp"
+#include "SecondaryActorTween.hpp"
+#include "SecondaryActorServices.hpp"
+#include "SecondaryActorThresholds.hpp"
+#include "SecondaryActorEnding.hpp"
+#include "SecondaryMotion.hpp"
+#include "SecondaryScriptCalls.hpp"
+#include "SecondaryReferenceState.hpp"
+#include "SecondaryContact.hpp"
+#include "SecondaryContactClassification.hpp"
+#include "SecondaryDamage.hpp"
+#include "SecondaryGraze.hpp"
+#include "SessionLowerCleanup.hpp"
+#include "SessionHostLifetime.hpp"
+#include "SceneAnimationFactory.hpp"
+#include "StageSceneObjects.hpp"
+#include "SoundEffectEnqueue.hpp"
+#include "MainRuntime.hpp"
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+
+MainRuntimeView g_MainRuntime;
+StageDistortionGateView *g_StageDistortionGate;
+SecondaryActorReferencesView *g_SecondaryActorReferences;
+void *g_SessionOwner43c4, *g_SessionOwner43e4;
+RenderBatchView *g_RenderBatch;
+SecondaryMasterView *g_SecondaryMaster;
+float g_AnimationTimeScale = 1.0f;
+
+namespace
+{
+struct Gate
+{
+    unsigned char opaque[0x78];
+    int frame;
+    unsigned int flags;
+};
+
+template<class T> T *Storage()
+{
+    T *ptr = static_cast<T *>(calloc(1, sizeof(T)));
+    assert(ptr);
+    return ptr;
+}
+
+Gate before, after;
+SecondaryContactOwnerView *contact, *replacement;
+SessionVmOwner43c4View *selection;
+SceneAnimationVmView *primary;
+SecondaryActorConstructionView *actor;
+int schedulerCalls, resetCalls, damageCalls, referenceCalls, subtractCalls, soundCalls;
+int damageValue, sound, appliedDamage;
+bool replaceOwners, moveAtMeshReset, restartScript;
+SecondaryInstruction initialEntry;
+
+void PublishGate(Gate *gate)
+{
+    g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(gate);
+}
+
+void Reset()
+{
+    memset(actor, 0, sizeof(*actor));
+    memset(primary, 0, sizeof(*primary));
+    memset(contact, 0, sizeof(*contact));
+    memset(replacement, 0, sizeof(*replacement));
+    memset(selection, 0, sizeof(*selection));
+    memset(&before, 0, sizeof(before));
+    memset(&after, 0, sizeof(after));
+    PublishGate(&before);
+    g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(contact);
+    schedulerCalls = resetCalls = damageCalls = referenceCalls = subtractCalls = soundCalls = 0;
+    damageValue = sound = appliedDamage = 0;
+    replaceOwners = moveAtMeshReset = restartScript = false;
+    actor->state.owner = actor;
+    actor->state.flags = 0x2000000;
+    actor->state.counter.value = 100;
+    actor->state.frame.scale = &g_AnimationTimeScale;
+    actor->state.timer1690.scale = &g_AnimationTimeScale;
+    actor->current = &actor->main;
+}
+
+int Update()
+{
+    return UpdateSecondaryActorState(reinterpret_cast<SecondaryActorStateView *>(&actor->state));
+}
+
+void FlashThresholds()
+{
+    const struct Sample { unsigned int gate; int counter, queued; } samples[] = {
+        {1, 199, 36}, {1, 200, 35}, {9, 100, 35}, {8, 899, 36}, {0, 900, 35}
+    };
+    for (unsigned int i = 0; i < sizeof(samples) / sizeof(*samples); ++i)
+    {
+        Reset();
+        before.frame = 90;
+        before.flags = samples[i].gate;
+        contact->state = 3;
+        actor->state.flags |= 0x400000;
+        actor->state.animationIds[0] = 23;
+        actor->state.unknown168c = -1;
+        actor->state.counter.unknown008 = samples[i].counter;
+        damageValue = 10;
+        assert(Update() == 0);
+        assert(appliedDamage == 10 && soundCalls == 1 && sound == samples[i].queued);
+        assert(actor->state.flashFrames == 4 && primary->alternateColor == 0xff0000ffu);
+        assert(schedulerCalls == 1 && (actor->state.flags & 0x20000));
+        assert(Update() == 0 && schedulerCalls == 1 && soundCalls == 1);
+    }
+}
+
+void MeshRetainsAmplitudeButResamplesFrame()
+{
+    Reset();
+    actor->state.flags |= 1;
+    actor->state.world.position.x = 10.0f;
+    actor->state.world.position.y = 20.0f;
+    actor->state.meshProgress = 40.0f;
+    actor->state.meshLimit = 41.0f;
+    actor->state.meshColor = 0xff808080u;
+    before.frame = 110;
+    after.frame = 111;
+    moveAtMeshReset = true;
+    RenderVertex vertex = {0}; vertex.x = 300.0f; vertex.y = 40.0f;
+    CameraVector position = {264.0f, 36.0f, 0.0f};
+    StageMeshView mesh = {1, 1, 0, 0, &vertex, &position};
+    actor->state.mesh = reinterpret_cast<VmBindingBlockView *>(&mesh);
+    assert(Update() == 0 && resetCalls == 1 && schedulerCalls == 1 && !damageCalls);
+    assert(actor->state.snapshot.position.x == 10.0f && actor->state.world.position.x == 20.0f);
+    assert(vertex.x == 303.0f && vertex.y == 40.0f && vertex.z == 0.0f);
+    assert((vertex.color >> 24) == 59 && actor->state.meshProgress == 42.0f);
+    assert(actor->state.frame.current == 1 && actor->state.frame.fraction == 1.0f);
+}
+
+void DamageSamplesAndThresholdRestart()
+{
+    for (int blocked=0; blocked<2; ++blocked)
+    {
+        Reset();
+        actor->state.flags |= 0x400000;
+        before.frame = 93; before.flags = 1;
+        after.frame = 105; after.flags = 1;
+        replacement->flags = blocked ? 4 : 0;
+        replaceOwners = true;
+        damageValue = 150;
+        assert(Update() == 0);
+        assert(referenceCalls == 1 && damageCalls == 1);
+        assert(subtractCalls == blocked && appliedDamage == (blocked ? 30 : 0));
+    }
+
+    Reset();
+    restartScript = true;
+    damageValue = 50;
+    actor->state.frame.current = 17;
+    actor->state.frame.fraction = 17.0f;
+    assert(Update() == 0);
+    assert(schedulerCalls == 2 && appliedDamage == 10);
+    assert(actor->current == &actor->main && actor->main.instruction == &initialEntry);
+    assert(actor->state.frame.previous == 0 && actor->state.frame.current == 1);
+}
+
+void Unexpected() { assert(false); abort(); }
+}
+
+// Link the actual state body. These fixtures observe its motion, script,
+// renderer and host boundaries; they do not stand in for the state dispatch.
+void __stdcall UpdateSecondaryActorPosition(SecondaryActorConstructionState *) {}
+void __stdcall AdvanceSecondaryMotion(SecondaryMotionView *) {}
+void __stdcall ComposeSecondaryMotion(SecondaryMotionView *) {}
+AnimationFloatPair __stdcall StepSecondaryActorPairTween(AnimationFloatPairTween *) { Unexpected(); return AnimationFloatPair(0, 0); }
+CameraVector __stdcall StepStageVectorTween(StageVectorTween *) { Unexpected(); CameraVector zero = {0,0,0}; return zero; }
+int __stdcall UpdateSecondaryScripts(SecondaryManager *owner, float delta)
+{
+    assert(owner == actor && delta == 1.0f);
+    if (++schedulerCalls == 2) assert(restartScript && owner->current->instruction == &initialEntry);
+    return 0;
+}
+void __stdcall ReleaseSecondaryAuxiliaryThreads(SecondaryManager *owner) { assert(restartScript && owner == actor); }
+void __stdcall ResetSecondaryMainThread(SecondaryManager *owner) { assert(restartScript && owner == actor); owner->current = &owner->main; }
+SecondaryInstruction *__stdcall FindSecondarySubroutine(SecondaryProgramView *, const char *name)
+{ assert(restartScript && strcmp(name, "threshold") == 0); return &initialEntry; }
+const char *__stdcall SelectSecondaryActorThresholdScript(SecondaryActorConstructionView *self)
+{ assert(self == actor); return restartScript && schedulerCalls == 1 ? "threshold" : 0; }
+void __stdcall SetStageTimer(StageTimerView *timer, int frame)
+{
+    assert(restartScript && timer == &actor->state.frame && frame == 0);
+    timer->current = frame; timer->previous = frame - 1; timer->fraction = static_cast<float>(frame);
+}
+int SecondaryCounterView::Subtract(int amount)
+{ assert(this == &actor->state.counter); ++subtractCalls; appliedDamage = amount; value -= amount; return value; }
+int __stdcall ComputeSecondaryDamage(const CameraVector *, const CameraVector *) { ++damageCalls; return damageValue; }
+int __stdcall SecondaryActorReferenceStatus()
+{
+    ++referenceCalls;
+    assert(replaceOwners);
+    PublishGate(&after);
+    selection->selectionGate = 1;
+    g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(replacement);
+    return 1;
+}
+int __cdecl SecondaryActorDistortionStatus() { return 0; }
+int __stdcall EndSecondaryActor(SecondaryActorConstructionView *) { Unexpected(); return 0; }
+void __fastcall TrackSecondaryActor(SecondaryActorConstructionView *) { Unexpected(); }
+int __stdcall ClassifySecondaryContact(const CameraVector *, float) { Unexpected(); return 0; }
+void __stdcall RegisterSecondaryGraze(const CameraVector *) { Unexpected(); }
+AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *, AnimationVmId id)
+{ return id.value == 23 ? reinterpret_cast<AnimationVmView *>(primary) : 0; }
+int __stdcall ValidateSecondaryAnimationId(unsigned int *id) { assert(*id == 0); return 0; }
+AnimationVmView *__stdcall ClearMissingAnimationId(unsigned int *) { Unexpected(); return 0; }
+void __stdcall ReleaseSecondaryAnimation(AnimationVmId) { Unexpected(); }
+void __stdcall RebindSecondaryAnimation(const unsigned int *, int) { Unexpected(); }
+void __stdcall PositionSecondaryAnimationById(const unsigned int *, const CameraVector *) { Unexpected(); }
+void __stdcall SignalSecondaryAnimationEvent(AnimationVmId, short) { Unexpected(); }
+AnimationVmId __stdcall CreateSceneAnimationVmId(void *, int, int, const CameraVector *, unsigned int) { Unexpected(); return 0; }
+AnimationVmId __stdcall PublishSceneVmPrimaryBack(SceneAnimationVmView *) { Unexpected(); return 0; }
+SceneAnimationVmView *AllocateSceneAnimationVm() { Unexpected(); return 0; }
+void SceneAnimationFileView::BindScriptAtPosition(SceneAnimationVmView *, int, const CameraVector *) { Unexpected(); }
+void __stdcall QueuePositionedSound(int id, float x) { ++soundCalls; sound = id; assert(x == 0.0f); }
+void __stdcall AddStageTimerOffset(StageTimerView *, float) { Unexpected(); }
+void __stdcall ResetStageMesh(StageMeshView *, float x, float y, float width, float height)
+{
+    ++resetCalls;
+    assert(moveAtMeshReset && x == -50.0f && y == -40.0f && width == 120.0f && height == 120.0f);
+    actor->state.world.position.x = 20.0f;
+    PublishGate(&after);
+}
+extern "C" CameraVector *WINAPI D3DXVec3Normalize(CameraVector *out, const CameraVector *in)
+{
+    assert(in->x == 20.0f && !in->y && !in->z);
+    out->x = 1.0f; out->y = out->z = 0.0f;
+    return out;
+}
+
+int main()
+{
+    actor = Storage<SecondaryActorConstructionView>();
+    primary = Storage<SceneAnimationVmView>();
+    contact = Storage<SecondaryContactOwnerView>();
+    replacement = Storage<SecondaryContactOwnerView>();
+    selection = Storage<SessionVmOwner43c4View>();
+    g_SessionOwner43c4 = selection;
+    g_SessionOwner43e4 = Storage<SessionHostStorageView>();
+    FlashThresholds();
+    MeshRetainsAmplitudeButResamplesFrame();
+    DamageSamplesAndThresholdRestart();
+    free(g_SessionOwner43e4);
+    free(selection);
+    free(replacement);
+    free(contact);
+    free(primary);
+    free(actor);
+    return 0;
+}

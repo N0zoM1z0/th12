@@ -117,8 +117,9 @@ mesh-radius double has the same observed result: 4,508 bytes, all 141 fields,
 and an unaligned `0x68` frame instead of the native aligned `0x5C`. The field
 count is not field-by-field agreement. Neither control is selected.
 
-The address-anchor image is never executed. No whole-state runtime, recursive
-controller gate, native product or original-game equivalence is claimed.
+The address-anchor image is never executed. The separate source fixture
+below does not establish recursive controller behavior, native product
+closure or original-game equivalence.
 The actual [00412990 creator](ACTOR_CONSTRUCTION.md) now has complete source,
 retaining its state call before node publication. All four actor global overrides
 and the instruction adapter also have source. Vtable 0049FC50 points to
@@ -194,3 +195,31 @@ affected exact cold replays pass: the seven-byte ending callback and the
 1,228-byte script viewer. The retained-object dispatcher relink still has
 17,612/17,740 bytes and 143 ordered classes; the creator's 582-byte extent
 and ordered call roles also hold. Neither large owner earns exact credit.
+
+## Actual scheduler, master caller and targeted state examples
+
+A receipt-checked dispatcher re-link retains the actual scheduler and
+interpreter. The scheduler still replays 142 bytes and all three fields,
+but the state updater remains 4,833/4,773 bytes with both reset calls inlined
+in this graph; the dispatcher remains 17,640/17,740 with its full call roster.
+Taking the interpreter's separate math providers moves state to 4,823 bytes
+and the dispatcher to 17,644, without restoring the resets. Adding the
+actual master update as the second incoming owner leaves state at 4,833
+bytes; the master itself is 116/102 here. Do not transfer its independent
+comparison to this graph.
+
+The native mesh path samples distortion once for the initial amplitude and
+again after the reset and color mix for each covered vertex. In the combined
+state graph the candidate folds two distortion-address reads across the flash
+and mesh paths. Qualifying only the later mesh read restores both address
+roles but enlarges state to 4,874 bytes and the frame to `0xA8`; the volatile
+control is not selected. Capturing the damage interval owners explicitly
+also does not justify its larger frame and changed code layout.
+
+`scripts/test-secondary-actor-state.py` compiles and runs the actual state
+body with the VC9 CRT and angle provider. The fixture observes the host,
+script, mesh, and renderer boundaries. It covers both active and ordinary
+flash thresholds and exclusion bit 8, reentry, a reset that changes the mesh
+center and distortion frame, live owner reads after the reference-status
+call, and threshold reset before the second scheduler call. It does not run
+an anchored PE or compare original-game execution.
