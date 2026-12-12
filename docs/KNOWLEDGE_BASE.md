@@ -7080,6 +7080,15 @@ angle result in 273 recovers that distinction. The argument bridges
 17,740-byte dispatcher. Changing only the integer bridge's free-function
 parameter order did not recover its EAX state and ECX index. Other caller
 hypotheses must agree with the actual dispatcher, not a synthetic entry.
+Co-locating the six accessor definitions with the dispatcher in a real-TU
+control preserved the private register mismatch and complete extent.
+
+The [publication controls](SCENE_ANIMATION_FACTORY.md#dispatcher-publication-controls)
+separate typed ID wrap from front list linking. A typed counter restores the
+native add/compare/add but not EBX for the VM. Copying a whole cleared node
+also recovers the front `InsertAfter` successor branch, at the cost of a
+stacked VM and a worse dispatcher. Do not confuse the closest publisher
+extent in this graph with matching its private ABI in opcode 263.
 
 For the [actor creator](ACTOR_CONSTRUCTION.md), the flag25 update's native
 load/XOR is separated from its mask/final XOR by the independent +234h

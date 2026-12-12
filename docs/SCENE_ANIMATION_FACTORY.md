@@ -105,7 +105,11 @@ by Stage's actual 8+3 member-array constructor callbacks; see
 or callee-ABI waiver was added. The standalone normal-COFF constructor and the
 linked callback producer both retain the required ECX constructor entry.
 The four publishers and ordinary binder remain nonexact. Their early menu
-builds were 116/123, 93/118, and 200/223 respectively. The initial 193/369
+builds were 116/123, 93/118, and 200/223 respectively. All four native
+publishers take the VM in EBX and the hidden ID output in EAX and return
+without stack cleanup. The front variants retain the successor-repair branch
+of `InsertAfter` even though the new node was cleared just before it. The
+native clear writes owner, next, then previous. The initial 193/369
 factory result specialized the layer, null position and zero flags to the
 menu caller. The current position-binder graph has a general 373/369 factory
 with all publication routes still present. It is not an exact factory.
@@ -141,6 +145,26 @@ execution and raw button acquisition remain fixtures in that integrated graph.
 The interpreter fixture attaches synthetic children; no original animation
 resources execute. These examples establish source behavior, not dual-runtime
 original-game equivalence or portability.
+
+### Dispatcher publication controls
+
+A fresh cold dispatcher graph gives 93/118 bytes for each front publisher
+and 124/123 for each back publisher. In that graph the front VM arrives in
+EDI, the back VM is stacked, and all four have the hidden ID output in EAX.
+These measurements are from the enclosing graph, not primary-owner exact
+proofs.
+
+A diagnostic based on TH11's typed `AnimationVmId` counter recovers the
+native add/compare/add wrap, the two final reloads and the hidden-result
+store. Front publishers become 100/118 while still folding the successor
+branch and receiving EDI. The dispatcher remains 17,612/17,740 with the
+same opcode-263 call discrepancy. Initializing the new node through an
+aggregate copy retains both the front successor-repair branch and the
+native owner/next/previous order, but clears with registers and stacks the
+VM. With the typed counter the front publishers become 122/118, and the
+dispatcher regresses to 17,592/17,740. Neither variant is maintained. The
+node expression and actual caller context both matter; closing only the ID
+wrap is insufficient to recover either the publisher or the caller tail.
 
 Private read-only reviews, CFG audit, comparisons and test logs live under
 `.analysis/scene-vm-factory/`; canonical outputs remain under `build/match/` and
