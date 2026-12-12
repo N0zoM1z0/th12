@@ -773,8 +773,9 @@ together or placing all three drawing sources in one private TU left their
 complete results unchanged. A shared replay position local also retained1237
 bytes. Const references to the two stage settings fields retained411/six and
 failed strict bindings. These bounded hypotheses are discarded. The masked
-duplicate scan still finds only40A20E's10-byte chain-thunk shape; its actual
-265-byte provider40A020 is unsupplied and the mask grants no exact credit.
+duplicate scan still finds only40A20E's10-byte chain-thunk shape. Its actual
+265-byte provider40A020 now has [complete source](SESSION_ACTOR_RECORD_TICK.md)
+and a nonexact full support-owner comparison; the mask grants no exact credit.
 
 ## Exact replay-save/name drawing and final owner snapshots
 

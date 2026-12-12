@@ -81,7 +81,12 @@ int __stdcall TickSessionActorRecord(SessionActorFileRecordView *record)
     SceneAnimationFileView *hitFile;
     SceneAnimationVmView *hitVm;
     int hitScript;
-    if (self.flags & 8) goto recycle;
+    if (self.flags & 8)
+    {
+    recycle:
+        RecycleSessionActorRecord(record);
+        return -1;
+    }
 
     switch (self.state)
     {
@@ -126,10 +131,10 @@ int __stdcall TickSessionActorRecord(SessionActorFileRecordView *record)
         // An opening record can run the active path on its promotion frame.
     case 1:
     {
-        for (;;)
+    stepControls:
+        UpdateSessionActorRecordControls(record);
+        if (self.controlFlags)
         {
-            UpdateSessionActorRecordControls(record);
-            if (!self.controlFlags) break;
             int finished = 0;
             if (self.controlFlags & 1) finished = StepSessionActorRecordControl01(record);
             if (self.controlFlags & 4) finished += StepSessionActorRecordControl04(record);
@@ -153,7 +158,7 @@ int __stdcall TickSessionActorRecord(SessionActorFileRecordView *record)
                 else AddStageTimerOffset(&self.timed[5].time, -1.0f);
             }
             DecrementLiveFilter(self);
-            if (!finished) break;
+            if (finished) goto stepControls;
         }
         CameraVector step = FrameVelocity(self.velocity);
         self.position.x = self.position.x + step.x;
@@ -165,7 +170,9 @@ int __stdcall TickSessionActorRecord(SessionActorFileRecordView *record)
             if (contact == 1)
             {
                 self.state = 3;
-                self.vm.Notify(1);
+                AnimationVmEventCallback callback = self.vm.callback;
+                if (callback) callback(reinterpret_cast<AnimationEventVmView *>(&self.vm), 1);
+                self.vm.event = 1;
                 hitScript = self.cleanupScript;
                 if (hitScript < 0) goto finish;
                 hitFile = reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file);
@@ -204,9 +211,6 @@ finish:
     }
     DecrementLiveFilter(self);
     if (self.protection > 0) --self.protection;
-    if (!ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&self.vm))) return 0;
-
-recycle:
-    RecycleSessionActorRecord(record);
-    return -1;
+    if (ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&self.vm))) goto recycle;
+    return 0;
 }

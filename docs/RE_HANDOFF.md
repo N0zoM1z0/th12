@@ -22,10 +22,12 @@ incremental661. Two direct free-function factory trials still used a stack
 settings pointer. Focused factory and boundary fixtures pass. See
 ACTOR_DISPATCHER.md and LASER_CONSTRUCTION.md.
 
-December 12 record tick `4099E0/1586` now has complete source and a selected
-cold1619-byte PE/MAP/PDB diagnostic. Open timed workers remain explicit
-providers; strict extent rejects. Recycle `409350/162` is newly exact with all
-2 fields in a separate cold actual tick context. See SESSION_ACTOR_RECORD_TICK.md.
+December 12 record tick `4099E0/1586` with actual sourced pool caller
+`40A020/265` has selected cold1634 with all56 fields and30 native calls;
+strict extent rejects. Pool support257/265, native ESI, nonexact. Recycle
+`409350/162` stays newly exact in fresh cold actual tick contexts (2 fields).
+Open timed workers include the 1062-byte 400h direction test. See
+SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external

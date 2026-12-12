@@ -1099,3 +1099,4 @@ BeginReferenceDefeatState
 BeginSessionBombAction
 TickSessionActorRecord
 RecycleSessionActorRecord
+UpdateSessionActorRecordPool

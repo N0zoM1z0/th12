@@ -45,8 +45,14 @@ The tail runs controls 20000h and 40000h only with a sprite present. Unless
 owner using the current sprite's width and height. A cull recycles without
 executing animation. Otherwise the tail decrements filter once more and
 positive protection once, then calls the actual embedded VM interpreter.
-A nonzero interpreter result also recycles. The caller `0x0040A020` owns the
-record-list publication and per-frame timer advancement, not this function.
+A nonzero interpreter result also recycles. The now-sourced caller
+`UpdateSessionActorRecordPool` at `0x0040A020` owns the six rebuilt draw lists
+and scans 2,000 slots. A dialogue pause with bits 2 and 400h skips the tick but
+still publishes the nonfree record and advances its first timer. Otherwise,
+a recycled record is skipped. The native timer path adds exactly one when the
+live scale is strictly in the 0.99–1.01 band; otherwise it rounds the fractional
+addition to float before truncating to the integer frame. The callback wrapper
+that invokes the pool remains a separate boundary problem.
 
 ## Selected verification
 
@@ -57,16 +63,21 @@ scripts/repo-python scripts/compare-linked-function.py --unit tick-session-actor
 
 The manifest declares all 56 native linked fields, including the two repeated
 contact forks and the shared publication tail. The native RET4 and local
-destinations are comparison obligations. The first selected cold owner is
-1,619/native1,586 bytes. Its 58 decoded fields include every native call role,
-plus a generated second decoder call and an out-of-line active-path VM notify.
-Frame reservation is already 18h on both sides; register saves and branch
-scheduling remain different. Strict comparison rejects the extent. The new context uses the actual
+destinations are comparison obligations. Inline active-state notification,
+a shared early recycle exit and explicit live redispatch remove the extra
+notify and decoder calls from the first candidate. The selected cold tick with
+the actual pool caller is 1,634/native1,586 bytes (first 1,619), with all 56
+fields decoded and all 30 external call occurrences accounted for. Both frame
+reservations are 18h; register saves and branch scheduling remain different.
+Strict comparison rejects the extent. The complete linked pool support owner
+is 257/native265 bytes with six decoded fields and the native ESI owner input;
+the upper timer threshold is currently emitted as double rather than float.
+The pool has not been accepted in a separate cold primary-owner unit. The new context uses the actual
 existing decoder, ANM interpreter, contact, graze, bounds, timer, allocation and
 publication providers where supplied. Unimplemented workers remain unresolved
 semantic dependencies. This linked diagnostic cannot be run as a game or as a
 source runtime fixture. The extent and linkage comparison do not close the
-active-list caller, worker bodies or runtime parity.
+worker bodies, the pool's callback wrapper or runtime parity.
 
 The separate selected `recycle-session-actor-record` cold context takes the
 actual tick caller and reproduces all 162 bytes at `0x00409350`, including
@@ -74,4 +85,5 @@ both time-scale fields and the private EAX input. Full replay returns zero
 differences. Independent native review confirms 29 instructions through RET,
 14 following CC bytes, the sole direct entry `0x004099F3`, and no exterior raw
 branch or absolute interior candidate. Its origin remains indeterminate.
+A fresh selected cold replay after the tick redispatch edit also passes.
 This acceptance is restricted to the slot reset; no tick bytes are credited.
