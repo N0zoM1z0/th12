@@ -162,9 +162,12 @@ same opcode-263 call discrepancy. Initializing the new node through an
 aggregate copy retains both the front successor-repair branch and the
 native owner/next/previous order, but clears with registers and stacks the
 VM. With the typed counter the front publishers become 122/118, and the
-dispatcher regresses to 17,592/17,740. Neither variant is maintained. The
-node expression and actual caller context both matter; closing only the ID
-wrap is insufficient to recover either the publisher or the caller tail.
+dispatcher regresses to 17,592/17,740. Clearing just the two links with a
+fixed-size `memset` preserves the successor branch and saves two publisher
+bytes (120/118), but the VM remains stacked and the dispatcher still has the
+same deficit. No variant is maintained. The node expression and the actual
+caller context both matter; closing only the ID wrap is insufficient to
+recover either the publisher or the caller tail.
 
 Private read-only reviews, CFG audit, comparisons and test logs live under
 `.analysis/scene-vm-factory/`; canonical outputs remain under `build/match/` and
