@@ -18851,6 +18851,27 @@ linkages = [
   { offset = 318, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
 ]
 
+[units.step-session-actor-record-additive-retarget-control]
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordRetargetControl.cpp"
+inputs = ["src/SessionActorRecordTick.hpp", "src/SessionActorEmissionFields.hpp"]
+support_sources = ["src/SessionActorRecordTick.cpp", "src/SessionActorRecordPolar.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SecondaryActorGeometry.cpp", "src/AngleMath.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-actor-record-tick-context.cpp"]
+normal_support_sources = ["src/SessionActorRecordPolar.cpp", "src/SecondaryActorGeometry.cpp"]
+output_dir = "build/match-linked/SessionActorRecordRetargetControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordTickProbe@4"
+functions = ["StepSessionActorRecordControl10"]
+symbol = "?StepSessionActorRecordControl10@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040B9C0
+size = 303
+linkages = [
+  { offset = 37, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90 },
+  { offset = 136, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+  { offset = 213, type = "REL32", symbol = "?SetPolar@SessionActorRecordPolarPair@@QAEXMM@Z", target = 0x0040D640 },
+  { offset = 283, type = "REL32", symbol = "?SetPolar@SessionActorRecordPolarPair@@QAEXMM@Z", target = 0x0040D640 },
+  { offset = 294, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+]
+
 [units.step-session-actor-record-fixed-retarget-control]
 artifact_kind = "linked-pe"
 source = "src/SessionActorRecordRetargetControl.cpp"

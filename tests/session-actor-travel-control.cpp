@@ -93,11 +93,12 @@ void CheckPositionTween()
     assert(fabs(self.velocity.y - sin(angle) * 2.5) < 0.00001);
 }
 
-void CheckRetargetControl(bool useReference)
+void CheckRetargetControl(unsigned int flag)
 {
-    int (*step)(SessionActorFileRecordView *) = useReference
-        ? StepSessionActorRecordControl20 : StepSessionActorRecordControl40;
-    const unsigned int activeFlags = useReference ? 0x420u : 0x440u;
+    int (*step)(SessionActorFileRecordView *) = flag == 0x20
+        ? StepSessionActorRecordControl20 : flag == 0x40
+        ? StepSessionActorRecordControl40 : StepSessionActorRecordControl10;
+    const unsigned int activeFlags = 0x400u | flag;
     RecordStorage storage;
     memset(storage.bytes, 0, sizeof(storage.bytes));
     SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
@@ -146,16 +147,19 @@ void CheckRetargetControl(bool useReference)
     self.followupSound = -1;
     control.time.current = 4;
     control.time.flags &= ~1u;
+    if (flag == 0x10) self.angle = 3.0f;
     assert(step(record) == 1);
     assert(self.controlFlags == 0x400u && control.count == 2 && self.speed == 3.0f);
-    if (useReference)
+    if (flag == 0x20)
     {
         assert(self.angle == 0.0f && self.velocity.x == 3.0f && self.velocity.y == 0.0f);
     }
     else
     {
-        assert(self.angle == control.angle && fabs(self.velocity.x) < 0.00001);
-        assert(fabs(self.velocity.y - 3.0f) < 0.00001);
+        const float angle = flag == 0x40 ? control.angle : 3.0f + control.angle;
+        assert(self.angle == angle);
+        assert(fabs(self.velocity.x - cos(angle) * 3.0) < 0.00001);
+        assert(fabs(self.velocity.y - sin(angle) * 3.0) < 0.00001);
     }
     assert(self.velocity.z == 7.0f);
     assert(control.time.previous == -1 && control.time.current == 0 && control.time.fraction == 0.0f);
@@ -201,7 +205,8 @@ int main()
     CheckPositionTween();
     CheckPositionHeading(0.0001f, -0.0001f, 1.0f); // Ordered, strict threshold.
     CheckPositionHeading(0.0f, -0.0002f, -1.57079637f);
-    CheckRetargetControl(true);
-    CheckRetargetControl(false);
+    CheckRetargetControl(0x10);
+    CheckRetargetControl(0x20);
+    CheckRetargetControl(0x40);
     return 0;
 }

@@ -102,7 +102,11 @@ is 1628/1586 with all 56 fields before the fixed-heading worker.
 Control 40h `40BAF0/297` is exact with the same source and real tick caller:
 five fields, zero byte differences. Selected full tick is now 1626/1586;
 the support owner for 20h restores its native frame and reaches 327/329,
-while 40h support is 303/297. See SESSION_ACTOR_RECORD_TICK.md.
+while 40h support is 303/297. Control 10h `40B9C0/303` also matches
+strictly (five fields), restoring unnormalized addition. Its shared
+cold replay reconfirms 40h, and the affected tick relink moves to 1624/1586
+with all 56 fields. The CRT fixture passes all three modes.
+See SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external

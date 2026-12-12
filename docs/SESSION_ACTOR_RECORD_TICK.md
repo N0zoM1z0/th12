@@ -79,7 +79,7 @@ interior entry was found. The one raw interior address hit is a byte sequence
 straddling two renderer-constructor instructions, not a reference. The
 original authorship remains indeterminate.
 
-The two functions share one typed implementation and one cold linked
+The retarget functions share one typed implementation and one cold linked
 producer. With the actual tick caller, control 40h is exact across the full
 297-byte primary PE/MAP/PDB extent, EAX record input, four direct calls and
 the time-scale field. Control 20h still differs and the exact claim covers
@@ -96,6 +96,22 @@ scripts/repo-python scripts/build-match-unit.py --unit step-session-actor-record
 scripts/repo-python scripts/compare-linked-function.py --unit step-session-actor-record-fixed-retarget-control
 scripts/repo-python scripts/compare-linked-function.py --unit step-session-actor-record-retarget-control
 ```
+
+### Control 10h: exact additive-heading worker
+
+`StepSessionActorRecordControl10` at `0x0040B9C0` adds the slot's offset to
+the current heading without normalization, otherwise sharing the 20h/40h
+motion, sound and timer sequence. The only direct incoming edge is the tick
+at `0x00409D02`, with no interior entry or absolute references; the complete
+body ends at the RET at `0x0040BAEE`. Original authorship remains
+indeterminate. A fresh selected `--unit step-session-actor-record-additive-retarget-control`
+matches all 303 bytes and five fields and reconfirms the 40h match from the
+same executable. The 20h primary result is still 321/329.
+
+The complete diagnostic tick relink replaces only the checked retarget
+object, dropping the tick to 1,624/1,586 with all 56 field roles; the 10h
+support owner is 309/303. The focused source fixture passes all three
+variants, including addition beyond pi with no wrap.
 
 ### Control 2000000h: position tween
 

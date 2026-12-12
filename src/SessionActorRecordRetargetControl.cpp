@@ -24,6 +24,8 @@ __forceinline int StepRetarget(SessionActorFileRecordView *record)
         ++self.timed[3].count;
         if (flag == 0x20)
             self.angle = AddAngles(SecondaryActorReferenceAngle(&self.position), self.timed[3].angle);
+        else if (flag == 0x10)
+            self.angle = self.timed[3].angle + self.angle;
         else
             self.angle = self.timed[3].angle;
         self.speed = self.timed[3].magnitude;
@@ -55,4 +57,9 @@ int StepSessionActorRecordControl20(SessionActorFileRecordView *record)
 int StepSessionActorRecordControl40(SessionActorFileRecordView *record)
 {
     return StepRetarget<0x40>(record);
+}
+
+int StepSessionActorRecordControl10(SessionActorFileRecordView *record)
+{
+    return StepRetarget<0x10>(record);
 }
