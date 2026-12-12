@@ -7104,6 +7104,18 @@ genuine viewer, ending controller or runtime-session caller separately to
 the dispatcher context does not change the creator's remaining 14
 differences.
 
+## Interpreter math argument slots
+
+In the [generic script interpreter](SCRIPT_INTERPRETER.md#outgoing-math-slots),
+81 reads and places the magnitude before the angle-read/normalize chain;
+89 places current before reading target. The observed outgoing float
+slots replace extra local spills on VC9 i386. Typed-pop examples distinguish
+the read order. In 86 the native float inputs widen to doubles only after
+rounding; the selected build recovers the X round and X-first square,
+while Y's intermediate still folds. Both selected complete owners are
+nonexact. Distinct target calls missing from the current graph cannot be
+credited through a shared destination store or matching opcode interval.
+
 ## Record position tween and live redispatch
 
 [Control 2000000h](SESSION_ACTOR_RECORD_TICK.md#control-2000000h-position-tween)

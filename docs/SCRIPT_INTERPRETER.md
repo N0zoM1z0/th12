@@ -13,7 +13,7 @@ generic execution owner.
 
 | TH12 entry | Owner | Native bytes | Cold status |
 | --- | --- | ---: | --- |
-| 00467170 | RunSecondaryScript | 7,194 | 7,202-byte frontier |
+| 00467170 | RunSecondaryScript | 7,194 | 7,170-byte frontier in both selected graphs |
 | 00468D90 | UpdateSecondaryScripts | 142 | 158-byte frontier |
 | 00406680 | SecondaryScriptSine | 31 | Exact normal COFF |
 | 00406170 | SecondaryScriptCosine | 31 | Exact normal COFF |
@@ -108,10 +108,44 @@ ownership, all linked fields and source/tool receipts remain required. All
 linked execution owners still fail strict whole-size guards. No Oracle
 implementation changed.
 
-The current interpreter receives EAX and retains the native fixed120h stack
+The interpreter receives EAX and retains the native fixed120h stack
 allocation, but caches its VM in ESI rather than native EDI. The scheduler now
 uses an aligned frame and a stack first-node flag instead of native's register
 flag. Entry shape and near-equal sizes do not close these full-body differences.
+
+### Outgoing math slots
+
+Opcode 81 writes the magnitude to its outgoing float slot before reading
+and normalizing the angle. Opcode 89 similarly places current in the
+outgoing slot before reading target. Passing the actual reads in the
+call expressions preserves this order on VC9 i386, instead of rounding
+separate locals and copying them to outgoing slots. Do not assume this
+argument-order dependency is portable. Opcode 86 reads two float
+components before promoting them for the squared-distance computation;
+VC9 now preserves the native X rounding, then squares X before Y, but
+still folds Y's separate float home into its double store.
+
+Both selected cold owners are 7,170/7,194 bytes, with all 62 destinations,
+all 90 native selector bytes and 195/198 decoded linked fields. Opcode 81
+is now 94/94, including the correct outgoing slot schedule, but its
+registers and stack offsets still differ. Opcode 86 is 67/75 (previously
+59/75). Opcode 89 has the native outgoing order but still jumps into
+opcode 82's destination-write tail, as does 87. Missing roles are the
+second `PushSecondaryValue` in 84 and two `SecondaryFloatDestination`
+calls. Strict whole-owner comparison rejects both contexts. No partial
+match is recorded. The 30-byte polar member passes its affected cold
+exact replay. The CRT fixture pops distinct values for the two readers
+in each of 81 and 89, verifies the computed result and confirms that both
+tagged cells were consumed.
+
+Expressing jumps and calls as direct `continue` edges instead of the
+advance flag did not change the baseline extent or field roles. An
+explicit two-path integer negation in 84 restored the second push but
+substituted an inline x87 conversion for `__ftol2_sse` and grew the owner
+to 7,250. Changing the push to a stack member did not change the caller
+schedule. Volatile result cells did not restore the missing destinations;
+they grew the owner and added push calls. These are diagnostic controls,
+not retained code.
 
 ## Actual-source execution
 

@@ -117,6 +117,11 @@ void ValuesAndMath()
       a[0].real=0; a[1].real=4; a[2].real=0; a[3].real=2;
       FinishOne(m,s); assert(*reinterpret_cast<float *>(m.main.stack.data+64)==2.0f);
       assert(*reinterpret_cast<float *>(m.main.stack.data+68)==0.0f); }
+    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(81,4,15));
+      a[0].real=0; a[1].real=4; a[2].real=-1; a[3].real=-1;
+      PushFloat(m,0.0f); PushFloat(m,2.5f);
+      FinishOne(m,s); assert(*reinterpret_cast<float *>(m.main.stack.data+64)==2.5f);
+      assert(*reinterpret_cast<float *>(m.main.stack.data+68)==0.0f && m.main.stack.top==0); }
     { Manager m; Stream s; m.globalReal=7.0f; Args(s.Add(82,1,1))[0].real=-2.0f;
       FinishOne(m,s); assert(Near(m.globalReal,0.7168145f)); }
     { Manager m; Stream s; SecondaryValue *a=Args(s.Add(86,3,1));
@@ -128,6 +133,11 @@ void ValuesAndMath()
     { Manager m; Stream s; SecondaryValue *a=Args(s.Add(89,3,1));
       a[0].real=0; a[1].real=0; a[2].real=4;
       FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),-2.2831855f)); }
+    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(89,3,7));
+      a[0].real=0; a[1].real=-1; a[2].real=-1;
+      PushFloat(m,2.0f); PushFloat(m,0.25f);
+      FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),1.75f));
+      assert(m.main.stack.top==0); }
 }
 void Control()
 {

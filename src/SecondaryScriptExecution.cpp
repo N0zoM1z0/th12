@@ -387,18 +387,20 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             }
             case 81:
             {
-                float magnitude = ReadSecondaryFloatArgument(self, 3);
-                float angle = NormalizeAngle(ReadSecondaryFloatArgument(self, 2));
                 SecondaryScriptPolarPair vector;
-                vector.SetPolar(angle, magnitude);
+                // VC9 i386 fills the outgoing magnitude slot before reading the angle.
+                vector.SetPolar(NormalizeAngle(ReadSecondaryFloatArgument(self, 2)),
+                                ReadSecondaryFloatArgument(self, 3));
                 *SecondaryFloatDestination(self, 0) = vector.x;
                 *SecondaryFloatDestination(self, 1) = vector.y;
                 break;
             }
             case 86:
             {
-                double x = ReadSecondaryFloatArgument(self, 1);
-                double y = ReadSecondaryFloatArgument(self, 2);
+                const float argumentX = ReadSecondaryFloatArgument(self, 1);
+                const float argumentY = ReadSecondaryFloatArgument(self, 2);
+                const double y = argumentY;
+                const double x = argumentX;
                 float *destination = SecondaryFloatDestination(self, 0);
                 *destination = static_cast<float>(x * x + y * y);
                 break;
@@ -421,9 +423,9 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             }
             case 89:
             {
-                float current = ReadSecondaryFloatArgument(self, 1);
-                float target = ReadSecondaryFloatArgument(self, 2);
-                float result = SecondaryScriptAngleDifference(target, current);
+                // The pinned compiler reads current (1) before target (2).
+                float result = SecondaryScriptAngleDifference(
+                    ReadSecondaryFloatArgument(self, 2), ReadSecondaryFloatArgument(self, 1));
                 *SecondaryFloatDestination(self, 0) = result;
                 break;
             }

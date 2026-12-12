@@ -101,8 +101,9 @@ their complete 614/147/142-byte native owners and five/three/three fields. Cold
 comparison and primary PE/MAP/PDB ownership are required independently of the
 execution examples. Historical canonical recipes and exact entries stay intact.
 
-The complete cold interpreter context is 7,202/7,194 bytes and fails the strict
-complete-size guard. Its full primary contribution decodes 195 linked fields
+The initial complete cold interpreter context was 7,202/7,194 bytes and failed
+the strict complete-size guard. The [selected math-argument update](SCRIPT_INTERPRETER.md#outgoing-math-slots)
+now has 7,170/7,194 bytes in this graph with the same 195 linked-field roles. Its full primary contribution decodes 195 linked fields
 and the entire 62-entry table/90-byte map. The 90 selector bytes agree in full;
 the native table/map offsets remain fixed requirements. The candidate has one
 fewer PushSecondaryValue call and two fewer SecondaryFloatDestination calls:
@@ -128,7 +129,7 @@ exact. The source bodies and historical producer contexts remain unchanged.
 
 | Complete owner | Native/candidate bytes | Native/candidate fields | Strict result |
 | --- | ---: | ---: | --- |
-| RunSecondaryScript | 7194/7202 | 198/195 | Complete-size rejection |
+| RunSecondaryScript | 7194/7170 | 198/195 | Complete-size rejection |
 | EnterSecondaryScriptFrame | 614/588 | 5/5 | Complete-size rejection |
 | StartSecondaryThread | 147/144 | 3/3 | Complete-size rejection |
 | UpdateSecondaryScripts | 142/158 | 3/3 | Complete-size rejection |
