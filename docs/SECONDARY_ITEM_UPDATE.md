@@ -33,7 +33,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit session-retained-p
 scripts/repo-python scripts/test-session-retained-pool.py
 ```
 
-## Full worker frontier
+## Complete worker source and codegen frontier
 
 `0x00425C20..0x00426FEF` is the 5,072-byte update worker. The native callback
 uses its stack-pool `RET 4` interface. The worker clears pool counters
@@ -54,22 +54,52 @@ is a speed in these paths, not an integer counter. The ending-homing path
 uses a separate angle provider and compares the float-rounded squared distance
 against 324 before triggering collection (sound 38 then the ending service).
 
-The worker still needs complete source. Do not substitute the callback, the
-worker declaration, or any isolated pickup helper for that owner. Its three
-reviewed dispatch tables, normal state transitions, movement/collection gates,
-and terminal cleanup all remain whole-owner obligations. The complete code
-region has 87 direct calls to 33 targets, including two calls to the animation
-VM and six each to creation and release. The call at `0x004268AB` passes
-item position in ESI to `0x0044AC00` and uses its x87 result as the angle for
-`SetSecondaryItemVelocity`. That helper validates the ending controller's
-secondary actor ID against the master list, but computes the angle toward the
-controller's separately stored `actor` pointer, not the matching list entry.
-Both ending services now have source in `src/SecondaryEndingItemPickup.cpp`.
-Existing actual providers also include [power pickup](SECONDARY_ITEM_POWER_PICKUP.md),
-[value pickup](SECONDARY_ITEM_VALUE_PICKUP.md), and the ending transition.
-The lifetime fixture uses a worker observer solely to verify callback
-suppression and forwarding. It does not verify item movement, pickup, or
-native game runtime equivalence.
+`src/SecondaryItemUpdate.cpp` supplies the complete worker. The three native
+jump tables select pickup type (18 slots at `0x00426F7C`), value-effect type
+(six at `0x00426FC4`), and ending bonus mode (five at `0x00426FDC`). Movement
+state is an ordered condition chain, not a fourth table. Reference state 2
+bypasses both contact rectangles; the outer rectangle otherwise uses live
+replay-input bit 8 and can put a falling item into state 4. State 6 has its
+own bounce, timeout and release path. For types 13–15, the 90-frame event
+and 150-frame type rotation use the secondary timer; a near item can
+subtract from both timers before that test. Equal queue partners publish
+script 211 with event 7; the other complementary pair uses event 10. Ordinary
+collection deactivates the record, queues sound 38 and signals event 1.
+The surviving path runs each enabled embedded VM and writes the separate
+effect's offset before advancing time and incrementing the pool count.
+
+The native code has 87 direct calls to 33 targets, including two calls to the
+animation VM and six each to creation and release. In the selected callback
+comparison graph, the complete worker is **5,096/5,072 bytes**, with 161/162
+absolute fields and 87/87 direct calls. The role audit still finds two folded
+release sites and two extra event calls. The state chain removes the fourth
+candidate table; explicitly sharing event 10 reduces the candidate to 5,048
+bytes but also folds two creation sites and is not selected. The aligned
+local extent is `0x84/0x8C` and the item cursor is ESI instead of EDI. Strict
+comparison rejects the extent. The address anchors are not runtime providers.
+
+The call at `0x004268AB` passes item position in ESI to `0x0044AC00` and
+uses its x87 result as the angle for `SetSecondaryItemVelocity`. That helper
+validates the ending controller's secondary actor ID against the master list,
+but computes the angle toward the controller's separately stored `actor`
+pointer, not the matching list entry. Both ending services have source in
+`src/SecondaryEndingItemPickup.cpp`. Existing actual providers include [power
+pickup](SECONDARY_ITEM_POWER_PICKUP.md), [value pickup](SECONDARY_ITEM_VALUE_PICKUP.md),
+and the ending transition.
+
+The focused VC9/CRT worker fixture uses actual timer, velocity and ending
+transition sources, with observed external effect boundaries. It covers the
+last slot, countdown rebind without same-tick motion, reference-state and
+input gates, VM offset writes, type rotation, expiry, normal and ending
+collection, and mixed ending-bonus scoring. The separate lifetime fixture
+still observes callback forwarding in isolation. Neither establishes native
+game runtime equivalence.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-item-pool
+scripts/repo-python scripts/test-secondary-item-update.py
+```
 
 ### Ending angle and collection services
 

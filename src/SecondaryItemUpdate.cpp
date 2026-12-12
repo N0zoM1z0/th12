@@ -1,0 +1,499 @@
+#include "SecondaryItemUpdate.hpp"
+#include "SecondaryItemAnimation.hpp"
+#include "SecondaryItemEndingTransition.hpp"
+#include "SecondaryItemPowerPickup.hpp"
+#include "SecondaryItemValuePickup.hpp"
+#include "SecondaryEndingItemPickup.hpp"
+#include "SecondaryEndingController.hpp"
+#include "SecondaryActorGeometry.hpp"
+#include "SecondaryGraze.hpp"
+#include "SecondaryGrazeValue.hpp"
+#include "SecondaryInstructionUi.hpp"
+#include "SecondaryProgramExtension.hpp"
+#include "SessionGrazeValue.hpp"
+#include "SessionHostLifetime.hpp"
+#include "SessionLowerCleanup.hpp"
+#include "SessionReferencesInitialization.hpp"
+#include "SessionScore.hpp"
+#include "SessionValueQueue.hpp"
+#include "AnimationVmFixedEvents.hpp"
+#include "AnimationVmOffsetEvent.hpp"
+#include "InputBackend.hpp"
+#include "ReplayInputRepeat.hpp"
+#include "SceneAnimationFactory.hpp"
+#include "SoundEffectEnqueue.hpp"
+#include "StageSceneDrawing.hpp"
+#include "StageTween.hpp"
+
+void GrantSessionLife(SessionSettingsPrefixView *settings);
+void AddSessionLifeFragments(SessionSettingsPrefixView *settings, int amount);
+void GrantSessionBomb(SessionSettingsPrefixView *settings);
+void AddSessionBombFragments(SessionSettingsPrefixView *settings);
+
+namespace
+{
+struct ItemStockView
+{
+    unsigned char unknown000[0x5c];
+    int lifeFragments;
+};
+
+template<class View> __forceinline View &Settings()
+{
+    return reinterpret_cast<View &>(g_SessionSettings);
+}
+
+__forceinline SessionReferencesLifetimePrefixView *References()
+{
+    return reinterpret_cast<SessionReferencesLifetimePrefixView *>(g_SecondaryActorReferences);
+}
+
+__forceinline SecondaryEndingControllerView *Ending()
+{
+    return static_cast<SecondaryEndingControllerView *>(g_SessionOwner4534);
+}
+
+__forceinline bool HostValueAnimationsActive()
+{
+    return static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->animations != 0;
+}
+
+__forceinline SceneAnimationFileView *ItemFile()
+{
+    return reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file);
+}
+
+__forceinline float &HomingSpeed(SecondaryItemView &item)
+{
+    return reinterpret_cast<float &>(item.unknown9bc);
+}
+
+__forceinline float ReferenceSpeed(const SessionReferencesLifetimePrefixView *reference)
+{
+    return static_cast<const SessionReferenceConfigurationValues *>(reference->data)->value08;
+}
+
+__forceinline AnimationEventVmView *EventVm(SecondaryItemView &item)
+{
+    return reinterpret_cast<AnimationEventVmView *>(&item.primaryVm);
+}
+
+__forceinline void Move(SecondaryItemView &item)
+{
+    float scale = g_AnimationTimeScale;
+    CameraVector step = {item.velocity.x * scale, item.velocity.y * scale, item.velocityZ * scale};
+    item.position.x += step.x;
+    item.position.y += step.y;
+    item.position.z += step.z;
+}
+
+__forceinline float SquaredDistance(const CameraVector &a, const CameraVector &b)
+{
+    double y = static_cast<double>(a.y) - b.y;
+    double x = static_cast<double>(a.x) - b.x;
+    return static_cast<float>(x * x + y * y);
+}
+
+__forceinline void ChangeAdjustment(int amount)
+{
+    int &adjustment = Settings<SecondaryItemPowerSettingsView>().adjustment;
+    int value = static_cast<int>(static_cast<unsigned int>(adjustment) + amount);
+    adjustment = value;
+    if (value > 1024) adjustment = 1024;
+    else if (value < -1024) adjustment = -1024;
+}
+
+__forceinline void ReleaseItemEffect(SecondaryItemView &item)
+{
+    ReleaseSecondaryAnimation(item.animationId);
+    item.animationId = 0;
+}
+
+__forceinline void StartItemEffect(SecondaryItemView &item, short event)
+{
+    if (!item.animationId)
+    {
+        AnimationVmId id = CreateSceneAnimationVmId(ItemFile(), 211, 23, 0, 0);
+        item.animationId = id.value;
+        SignalSecondaryAnimationEvent(id, event);
+    }
+}
+
+__forceinline int RoundedScore()
+{
+    return GetRoundedSessionGrazeValue(&Settings<SecondaryGrazeSettingsView>());
+}
+}
+
+int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
+{
+    SecondaryItemView *item = pool->records;
+    pool->ringIssues = 0;
+    pool->unknown666fd4 = 0;
+    for (int index = 0; index < 2664; ++index, ++item)
+    {
+        int state = item->state;
+        if (!state) continue;
+        if (state == 5)
+        {
+            if (--item->variant < 0)
+            {
+                int script = item->type + 165;
+                item->state = 2;
+                SceneAnimationFileView *file = ItemFile();
+                item->primaryVm.Reset();
+                item->primaryVm.unknown498[5] = 0x10;
+                item->primaryVm.unknown498[4] = 0x10;
+                file->BindScript(&item->primaryVm, script);
+            }
+            continue;
+        }
+
+        if (state == 1)
+        {
+            if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
+            const SessionReferencesLifetimePrefixView *reference = References();
+            if ((reference->state != 2 && reference->state != 4 &&
+                 (item->firstTime.current >= 40 || !(128.0f <= reference->position.y)) &&
+                 reference->position.y < 128.0f) || HostValueAnimationsActive())
+            {
+                HomingSpeed(*item) = ReferenceSpeed(reference);
+                item->state = 3;
+                goto referenceHoming;
+            }
+            Move(*item);
+            item->velocity.y = static_cast<float>(item->velocity.y + g_AnimationTimeScale * static_cast<double>(0.03f));
+            if (item->velocity.y > 0.0f) item->velocity.x = 0.0f;
+            if (item->velocity.y > 2.0f) item->velocity.y = 2.0f;
+            if (item->position.y > 472.0)
+            {
+                item->state = 0;
+                continue;
+            }
+        }
+        else if (state == 2)
+        {
+            Move(*item);
+            item->velocity.y = static_cast<float>(item->velocity.y + g_AnimationTimeScale * static_cast<double>(0.03f));
+            if (item->velocity.y > 0.0f)
+            {
+                HomingSpeed(*item) = ReferenceSpeed(References());
+                item->state = 3;
+                goto referenceHoming;
+            }
+            if (item->position.y > 472.0)
+            {
+                item->state = 0;
+                ChangeAdjustment(-4);
+                continue;
+            }
+        }
+        else if (state == 3)
+        {
+referenceHoming:
+            if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
+            item->velocity.Set(SecondaryActorReferenceAngle(&item->position), HomingSpeed(*item));
+            Move(*item);
+            if (HomingSpeed(*item) < 12.0f)
+                HomingSpeed(*item) = static_cast<float>(HomingSpeed(*item) + static_cast<double>(0.2f));
+            if (References()->state == 4) goto cancelHoming;
+        }
+        else if (state == 4)
+        {
+            if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
+            item->velocity.Set(SecondaryActorReferenceAngle(&item->position), HomingSpeed(*item));
+            Move(*item);
+            if (HomingSpeed(*item) < 12.0f)
+                HomingSpeed(*item) = static_cast<float>(HomingSpeed(*item) + static_cast<double>(0.2f));
+            if (References()->state == 4) goto cancelHoming;
+        }
+        else if (state == 8)
+        {
+            item->velocity.Set(SecondaryActorReferenceAngle(&item->position), item->unknown984);
+            Move(*item);
+            if (item->firstTime.current >= 60 && item->unknown984 < 12.0f)
+                item->unknown984 = static_cast<float>(item->unknown984 + static_cast<double>(0.2f));
+            if (References()->state == 4) goto cancelHoming;
+        }
+        else if (state == 6)
+        {
+            if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
+            if (HostValueAnimationsActive()) SetStageTimer(&item->firstTime, 10000);
+            if (item->type == 13 || item->type == 14 || item->type == 15)
+            {
+                if (SquaredDistance(item->position, References()->position) <= 3600.0)
+                {
+                    AddStageTimerOffset(&item->secondTime, -1.0f);
+                    AddStageTimerOffset(&item->firstTime, -1.0f);
+                    if (item->secondTime.current == 90) AddStageTimerOffset(&item->secondTime, -1.0f);
+                    if (!item->unknown9c4)
+                    {
+                        NotifyAnimationVmOffsetEvent(EventVm(*item), 0);
+                        item->unknown9c4 = 1;
+                    }
+                }
+                else if (item->unknown9c4)
+                {
+                    if (item->secondTime.current >= 90) NotifyAnimationVmEvent2(EventVm(*item));
+                    else NotifyAnimationVmEvent3(EventVm(*item));
+                    item->unknown9c4 = 0;
+                }
+                if (item->secondTime.current == 90) NotifyAnimationVmEvent2(EventVm(*item));
+                else if (item->secondTime.current >= 150)
+                {
+                    SetStageTimer(&item->secondTime, 0);
+                    item->type = (item->type - 12) % 3 + 13;
+                    BindSecondaryItemVm(&item->primaryVm, ItemFile(), item->type + 165);
+                    QueuePositionedSound(53, item->position.x);
+                    ReleaseItemEffect(*item);
+                }
+                AdvanceStageTimer(&item->secondTime);
+            }
+            Move(*item);
+            if (item->firstTime.current < 1200)
+            {
+                if ((item->position.x <= -176.0f && item->velocity.x < 0.0f) ||
+                    (item->position.x >= 176.0f && item->velocity.x > 0.0f))
+                    item->velocity.x = static_cast<float>(item->velocity.x * -1.0);
+                if ((item->position.y <= 160.0f && item->velocity.y < 0.0f) ||
+                    (item->position.y >= 370.0f && item->velocity.y > 0.0f))
+                    item->velocity.y = static_cast<float>(item->velocity.y * -1.0);
+            }
+            else if (item->position.x <= -208.0 || item->position.x >= 208.0 ||
+                     item->position.y <= -16.0f || item->position.y >= 464.0)
+            {
+                item->state = 0;
+                ChangeAdjustment(-4);
+                ReleaseItemEffect(*item);
+                continue;
+            }
+            {
+                SessionValueQueueView &queue = *reinterpret_cast<SessionValueQueueView *>(
+                    reinterpret_cast<unsigned char *>(&g_SessionSettings) + 0xc);
+                if (queue.count >= 3) ReleaseItemEffect(*item);
+                else
+                {
+                    switch (item->type)
+                    {
+                    case 10: case 13:
+                        if (queue.values[0] == 1 && queue.values[1] == 1) StartItemEffect(*item, 7);
+                        else if ((queue.values[0] == 2 && queue.values[1] == 3) ||
+                                 (queue.values[0] == 3 && queue.values[1] == 2)) StartItemEffect(*item, 10);
+                        else ReleaseItemEffect(*item);
+                        break;
+                    case 11: case 14:
+                        if (queue.values[0] == 2 && queue.values[1] == 2) StartItemEffect(*item, 7);
+                        else if ((queue.values[0] == 1 && queue.values[1] == 3) ||
+                                 (queue.values[0] == 3 && queue.values[1] == 1)) StartItemEffect(*item, 10);
+                        else ReleaseItemEffect(*item);
+                        break;
+                    case 12: case 15:
+                        if (queue.values[0] == 3 && queue.values[1] == 3) StartItemEffect(*item, 7);
+                        else if ((queue.values[0] == 1 && queue.values[1] == 2) ||
+                                 (queue.values[0] == 2 && queue.values[1] == 1)) StartItemEffect(*item, 10);
+                        else ReleaseItemEffect(*item);
+                        break;
+                    }
+                }
+            }
+        }
+        else if (state == 7)
+        {
+endingHoming:
+            if (!Ending()->unknown02c) goto cancelHoming;
+            item->velocity.Set(SecondaryEndingItemAngle(&item->position), HomingSpeed(*item));
+            Move(*item);
+            if (HomingSpeed(*item) < 6.0f)
+            {
+                HomingSpeed(*item) = static_cast<float>(Ending()->time.current / 600.0 *
+                    static_cast<double>(0.05f) + static_cast<double>(0.02f) + HomingSpeed(*item));
+            }
+            if (SquaredDistance(Ending()->actor->state.world.position, item->position) < 324.0f)
+            {
+                item->state = 0;
+                QueuePositionedSound(38, item->position.x);
+                CollectSecondaryEndingItem(item->type);
+                continue;
+            }
+        }
+        goto collectOrTick;
+cancelHoming:
+        item->velocity.x = 0.0f;
+        item->velocity.y = 0.0f;
+        item->state = 1;
+collectOrTick:
+        const SessionReferencesLifetimePrefixView *reference = References();
+        if (reference->state != 2)
+        {
+            const SessionReferencesInitializationFields &bounds =
+                reinterpret_cast<const SessionReferencesInitializationFields &>(*reference);
+            float left = static_cast<float>(item->position.x - 0.0);
+            float top = static_cast<float>(item->position.y - 0.0);
+            float right = static_cast<float>(item->position.x + 0.0);
+            float bottom = static_cast<float>(item->position.y + 0.0);
+            if (right < bounds.lower1.x || bottom < bounds.lower1.y ||
+                left > bounds.upper1.x || top > bounds.upper1.y)
+            {
+                if (item->state != 4 && item->state != 3 && item->state != 6 &&
+                    item->state != 7 && item->state != 8)
+                {
+                    if (reinterpret_cast<ReplayInputRepeatView &>(g_InputState).current & 8)
+                    {
+                        if (right >= bounds.lower2.x && bottom >= bounds.lower2.y &&
+                            left <= bounds.upper2.x && top <= bounds.upper2.y)
+                        {
+                            item->state = 4;
+                            HomingSpeed(*item) = static_cast<float>(ReferenceSpeed(reference) / 3.0);
+                        }
+                    }
+                    else if (right >= bounds.retainedLower2.x && bottom >= bounds.retainedLower2.y &&
+                             left <= bounds.retainedUpper2.x && top <= bounds.retainedUpper2.y)
+                    {
+                        item->state = 4;
+                        HomingSpeed(*item) = static_cast<float>(ReferenceSpeed(reference) / 3.0);
+                    }
+                }
+            }
+            else
+            {
+                int score;
+                unsigned int color = 0xffffff00u;
+                switch (item->type)
+                {
+                case 8:
+                    if (Settings<SecondaryItemPowerSettingsView>().power >= Settings<SecondaryItemPowerSettingsView>().powerLimit)
+                    {
+                        AddSecondaryGrazeValue(&Settings<SecondaryGrazeSettingsView>(), 100.0f);
+                        PublishActorInstructionPopup(100, &item->position, 0xff40ff40u);
+                        QueuePositionedSound(13, item->position.x);
+                    }
+                    if (AdjustSessionSettingValue(&g_SessionSettings, Settings<SecondaryItemPowerSettingsView>().powerLimit))
+                    {
+                        RefreshSecondaryReferenceEmitters(g_SecondaryActorReferences);
+                        PublishActorInstructionPopup(-1, &item->position, 0xffffff40u);
+                        QueuePositionedSound(13, item->position.x);
+                        ChangeAdjustment(12);
+                    }
+                    break;
+                case 1:
+                    item->ApplyPowerPickup();
+                    break;
+                case 3:
+                    if (Settings<SecondaryItemPowerSettingsView>().power >= Settings<SecondaryItemPowerSettingsView>().powerLimit)
+                    {
+                        AddSecondaryGrazeValue(&Settings<SecondaryGrazeSettingsView>(), 200.0f);
+                        PublishActorInstructionPopup(200, &item->position, 0xff40ff40u);
+                        QueuePositionedSound(13, item->position.x);
+                    }
+                    if (AdjustSessionSettingValue(&g_SessionSettings, Settings<SecondaryItemPowerSettingsView>().step))
+                    {
+                        RefreshSecondaryReferenceEmitters(g_SecondaryActorReferences);
+                        QueuePositionedSound(13, item->position.x);
+                        PublishActorInstructionPopup(-1, &item->position, 0xffffff40u);
+                        ChangeAdjustment(24);
+                    }
+                    break;
+                case 2:
+                {
+                    float y = reference->position.y;
+                    if (!(y <= 128.0f) && item->state != 3)
+                    {
+                        score = RoundedScore() * 3 / 4;
+                        score -= ((static_cast<int>(y) - 128) * score) / 450;
+                        score = score / 10 * 10;
+                        if (score < 1) score = 10;
+                        color = 0xffffffffu;
+                        goto showScore;
+                    }
+                    score = RoundedScore();
+                    goto roundScore;
+                }
+                case 4:
+                    AddSessionLifeFragments(&g_SessionSettings, Settings<ItemStockView>().lifeFragments ? 1 : 2);
+                    ChangeAdjustment(256);
+                    break;
+                case 6:
+                    GrantSessionLife(&g_SessionSettings);
+                    ChangeAdjustment(256);
+                    break;
+                case 5:
+                    AddSessionBombFragments(&g_SessionSettings);
+                    ChangeAdjustment(256);
+                    break;
+                case 7:
+                    GrantSessionBomb(&g_SessionSettings);
+                    ChangeAdjustment(256);
+                    break;
+                case 9:
+                    AddSecondaryGrazeValue(&Settings<SecondaryGrazeSettingsView>(), 0.1f);
+                    score = 10;
+                    goto addScore;
+                case 10: case 13:
+                    ApplySecondaryItemValuePickup(item, 0);
+                    break;
+                case 11: case 14:
+                    ApplySecondaryItemValuePickup(item, 1);
+                    break;
+                case 12: case 15:
+                    ApplySecondaryItemValuePickup(item, 2);
+                    break;
+                case 16: case 17: case 18:
+                {
+                    QueuePositionedSound(39, item->position.x);
+                    const SecondaryEndingItemFields &bonus = reinterpret_cast<const SecondaryEndingItemFields &>(item->unknown9c8);
+                    switch (bonus.mode)
+                    {
+                    case -1:
+                        for (int i = 0; i < bonus.firstCount; ++i) item->ApplyPowerPickup();
+                        score = static_cast<int>(static_cast<double>(RoundedScore() * bonus.secondCount) * bonus.factor);
+                        goto roundScore;
+                    case 1:
+                    {
+                        for (int i = 0; i < bonus.firstCount; ++i) item->ApplyPowerPickup();
+                        int base = RoundedScore();
+                        score = static_cast<int>(static_cast<double>(base * bonus.firstCount) * bonus.factor) + base * bonus.secondCount;
+                        goto minimumScore;
+                    }
+                    case 2: case 3:
+                        for (int i = 0; i < bonus.firstCount; ++i) item->ApplyPowerPickup();
+                        score = static_cast<int>(static_cast<double>(RoundedScore() * bonus.secondCount) * bonus.factor);
+                        goto roundScore;
+                    }
+                    break;
+                }
+roundScore:
+                    score = score / 10 * 10;
+minimumScore:
+                    if (score < 1) score = 10;
+showScore:
+                    PublishActorInstructionPopup(score, &item->position, color);
+addScore:
+                    Settings<SessionScoreView>().AddRawScore(score);
+                }
+                item->state = 0;
+                QueuePositionedSound(38, item->position.x);
+                SignalSecondaryAnimationEvent(item->animationId, 1);
+                continue;
+            }
+        }
+
+        if (item->primaryVm.flags.value & 1)
+            ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&item->primaryVm));
+        if (item->secondaryVm.flags.value & 1)
+            ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&item->secondaryVm));
+        if (item->animationId)
+        {
+            SceneAnimationVmView *effect = reinterpret_cast<SceneAnimationVmView *>(
+                FindAnimationVmById(g_RenderBatch, item->animationId));
+            if (effect)
+            {
+                effect->offset.x = static_cast<float>(item->position.x + 32.0 + 192.0);
+                effect->offset.y = static_cast<float>(item->position.y + 16.0);
+                effect->offset.z = item->position.z;
+            }
+        }
+        AdvanceStageTimer(&item->firstTime);
+        ++pool->unknown666fd4;
+    }
+    return 1;
+}

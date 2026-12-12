@@ -1,0 +1,269 @@
+#include "SecondaryItemUpdate.hpp"
+#include "SecondaryItemAnimation.hpp"
+#include "SecondaryItemEndingTransition.hpp"
+#include "SecondaryItemPowerPickup.hpp"
+#include "SecondaryItemValuePickup.hpp"
+#include "SecondaryEndingItemPickup.hpp"
+#include "SecondaryEndingController.hpp"
+#include "SecondaryActorGeometry.hpp"
+#include "SecondaryGrazeValue.hpp"
+#include "SecondaryInstructionUi.hpp"
+#include "SecondaryProgramExtension.hpp"
+#include "SessionGrazeValue.hpp"
+#include "SessionHostLifetime.hpp"
+#include "SessionLowerCleanup.hpp"
+#include "SessionReferencesInitialization.hpp"
+#include "SessionScore.hpp"
+#include "SessionValueQueue.hpp"
+#include "AnimationVmFixedEvents.hpp"
+#include "AnimationVmOffsetEvent.hpp"
+#include "InputBackend.hpp"
+#include "ReplayInputRepeat.hpp"
+#include "SceneAnimationFactory.hpp"
+#include "SoundEffectEnqueue.hpp"
+#include "StageTween.hpp"
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+
+extern "C" { unsigned int ItemUpdateSettings[0xc0 / 4]; }
+#pragma comment(linker,"/alternatename:?g_SessionSettings@@3USessionSettingsPrefixView@@A=_ItemUpdateSettings")
+
+float g_AnimationTimeScale = 1.0f;
+SecondaryActorReferencesView *g_SecondaryActorReferences;
+SecondaryHostFilesView *g_SecondaryActorFiles;
+RenderBatchView *g_RenderBatch;
+InputStateView g_InputState;
+void *g_SessionOwner43e4, *g_SessionOwner4534;
+SecondaryDialogueSessionView *g_SecondaryDialogueSession;
+
+namespace
+{
+SecondaryItemPoolView *pool;
+SessionReferencesLifetimePrefixView *reference;
+SessionReferencesInitializationFields *bounds;
+SecondaryEndingControllerView ending;
+SessionReferenceConfigurationValues config;
+SceneAnimationVmView *effect;
+SceneAnimationFileView file;
+int trace[32], used;
+int popupValue;
+unsigned int popupColor;
+
+void Record(int value)
+{
+    assert(used < sizeof(trace) / sizeof(*trace));
+    trace[used++] = value;
+}
+void Expect(const int *values, size_t count)
+{
+    assert(used == count && (!count || !memcmp(trace, values, count * sizeof(int))));
+    used = 0;
+}
+void Reset()
+{
+    memset(pool, 0, sizeof(*pool));
+    memset(reference, 0, sizeof(*reference));
+    memset(&g_InputState, 0, sizeof(g_InputState));
+    memset(&ending, 0, sizeof(ending));
+    memset(ItemUpdateSettings, 0, sizeof(ItemUpdateSettings));
+    reference->state = 2;
+    reference->data = &config;
+    config.value08 = 9.0f;
+    g_AnimationTimeScale = 1.0f;
+    used = 0;
+}
+SecondaryItemView &Item(int index, int state, int type, float x, float y)
+{
+    SecondaryItemView &item = pool->records[index];
+    item.state = state;
+    item.type = type;
+    item.position.x = x;
+    item.position.y = y;
+    item.firstTime.SetFrame(-1);
+    item.secondTime.SetFrame(-1);
+    return item;
+}
+
+void WalkAndDelay()
+{
+    Reset();
+    pool->ringIssues = 17;
+    pool->unknown666fd4 = 61;
+    SecondaryItemView &delay = Item(0, 5, 9, 7, 8);
+    SecondaryItemView &last = Item(2663, 1, 1, 5, 4);
+    delay.variant = 1;
+    last.velocity.x = 4;
+    last.velocity.y = -2;
+    last.velocityZ = -10;
+    last.primaryVm.flags.value = 1;
+    last.secondaryVm.flags.value = 1;
+    last.animationId = 72;
+    g_AnimationTimeScale = 0.5f;
+    assert(UpdateSecondaryItemPool(pool) == 1);
+    assert(delay.state == 5 && delay.variant == 0 && delay.firstTime.current == 0);
+    assert(last.position.x == 7 && last.position.y == 3 && last.position.z == -5);
+    assert(last.firstTime.fraction == 0.5f && pool->unknown666fd4 == 1 && pool->ringIssues == 0);
+    assert(effect->offset.x == 231 && effect->offset.y == 19 && effect->offset.z == -5);
+    const int walked[] = {61, 61, 62};
+    Expect(walked, 3);
+    UpdateSecondaryItemPool(pool);
+    assert(delay.state == 2 && delay.variant == -1 && delay.position.x == 7);
+    assert(delay.firstTime.fraction == 0 && pool->unknown666fd4 == 1);
+    assert(delay.primaryVm.scriptId == 174 && delay.primaryVm.file == &file);
+    const int rebound[] = {60, 61, 61, 62};
+    Expect(rebound, 4);
+}
+
+void ReferenceTransitions()
+{
+    Reset();
+    reference->state = 4;
+    SecondaryItemView &first = Item(0, 2, 1, 100, 100);
+    first.velocity.y = 1;
+    UpdateSecondaryItemPool(pool);
+    assert(first.position.x == 109 && first.position.y == 101);
+    assert(first.state == 1 && !first.velocity.x && !first.velocity.y);
+    // Reference state 4 prevents ordinary attraction, but the outer pickup
+    // rectangle still has its own input-dependent gate.
+    Reset();
+    reference->state = 4;
+    reference->position.y = 120;
+    bounds->lower2.x = 5;
+    bounds->lower2.y = 8;
+    bounds->upper2.x = 10;
+    bounds->upper2.y = 12;
+    bounds->retainedLower2 = bounds->lower2;
+    bounds->retainedUpper2.x = 7;
+    bounds->retainedUpper2.y = 12;
+    SecondaryItemView &outer = Item(1, 1, 1, 8, 10);
+    UpdateSecondaryItemPool(pool);
+    assert(outer.state == 1);
+    reinterpret_cast<ReplayInputRepeatView &>(g_InputState).current = 8;
+    UpdateSecondaryItemPool(pool);
+    assert(outer.state == 4 && outer.unknown9bc == 0x40400000);
+}
+
+void ValueEffectsAndExpiry()
+{
+    Reset();
+    SecondaryItemView &item = Item(9, 6, 13, 20, 10);
+    ItemUpdateSettings[3] = 2;
+    ItemUpdateSettings[4] = 3;
+    SetStageTimer(&item.secondTime, 91);
+    UpdateSecondaryItemPool(pool);
+    assert(item.animationId == 72 && item.unknown9c4 == 1);
+    assert(item.firstTime.current == 0 && item.secondTime.current == 90);
+    const int begun[] = {63, 64, 110, 62};
+    Expect(begun, 4);
+    item.position.x = 100;
+    SetStageTimer(&item.secondTime, 150);
+    UpdateSecondaryItemPool(pool);
+    assert(item.type == 14 && item.secondTime.current == 1 && item.animationId == 0);
+    const int rotate[] = {65, 60, 53, 66, 66};
+    Expect(rotate, 5);
+    item.animationId = 72;
+    item.position.x = 208;
+    SetStageTimer(&item.firstTime, 1200);
+    ItemUpdateSettings[0x8c / 4] = static_cast<unsigned int>(-1023);
+    UpdateSecondaryItemPool(pool);
+    assert(item.state == 0 && item.animationId == 0 && pool->unknown666fd4 == 0);
+    assert(static_cast<int>(ItemUpdateSettings[0x8c / 4]) == -1024);
+    const int expired[] = {66};
+    Expect(expired, 1);
+}
+
+void Collection()
+{
+    Reset();
+    reference->state = 4;
+    reference->position.y = 278.0f;
+    SecondaryItemView &point = Item(0, 1, 2, 0, 0);
+    point.animationId = 72;
+    SecondaryItemView &bonus = Item(1, 8, 17, 0, 0);
+    bonus.position.y = 0;
+    bonus.animationId = 72;
+    SecondaryEndingItemFields params = {1, 2, 3, 0.5f};
+    memcpy(bonus.unknown9c8, &params, sizeof(params));
+    UpdateSecondaryItemPool(pool);
+    assert(point.state == 0 && bonus.state == 0 && pool->unknown666fd4 == 0);
+    assert(ItemUpdateSettings[1] == 500 + 4000);
+    assert(popupValue == 4000 && popupColor == 0xffffff00u);
+    const int collected[] = {67, 68, 38, 101, 39, 69, 69, 67, 68, 38, 101};
+    Expect(collected, sizeof(collected) / sizeof(*collected));
+
+    Reset();
+    SecondaryActorConstructionView *actor = static_cast<SecondaryActorConstructionView *>(calloc(1, sizeof(*actor)));
+    assert(actor);
+    ending.unknown02c = 1;
+    ending.time.current = 60;
+    ending.actor = actor;
+    ending.mode = 1;
+    SecondaryItemView &endingItem = Item(0, 1, 1, 4, 3);
+    UpdateSecondaryItemPool(pool);
+    assert(endingItem.state == 0 && pool->unknown666fd4 == 0);
+    const int endingTrace[] = {38, 70};
+    Expect(endingTrace, 2);
+    free(actor);
+}
+}
+
+// Observe provider boundaries; the worker, the callback, timer logic, the
+// ending transition and velocity math are compiled from maintained source.
+void SceneAnimationVmView::Reset() {}
+void SceneAnimationFileView::BindScript(SceneAnimationVmView *vm, int script)
+{ assert(this == &file); vm->file = this; vm->scriptId = script; Record(60); }
+int __stdcall ExecuteAnimationVm(AnimationVmView *) { Record(61); return 0; }
+AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *, AnimationVmId id)
+{ assert(id.value == 72); Record(62); return reinterpret_cast<AnimationVmView *>(effect); }
+AnimationVmId __stdcall CreateSceneAnimationVmId(void *owner, int script, int layer, const CameraVector *position, unsigned int flags)
+{ assert(owner == &file && script == 211 && layer == 23 && !position && !flags); Record(64); return 72; }
+void __stdcall SignalSecondaryAnimationEvent(AnimationVmId id, short event)
+{ assert(id.value == 72); Record(100 + event); }
+void __stdcall ReleaseSecondaryAnimation(AnimationVmId id) { Record(66); assert(id.value <= 72); }
+void __stdcall NotifyAnimationVmOffsetEvent(AnimationEventVmView *, int selector) { assert(selector == 0); Record(63); }
+void __stdcall NotifyAnimationVmEvent2(AnimationEventVmView *) { Record(65); }
+void __stdcall NotifyAnimationVmEvent3(AnimationEventVmView *) { Record(75); }
+void __stdcall QueuePositionedSound(int id, float) { Record(id); }
+void __stdcall PublishActorInstructionPopup(int value, const CameraVector *, unsigned int color)
+{ popupValue = value; popupColor = color; Record(67); }
+void SessionScoreView::AddRawScore(int value) { score += value; Record(68); }
+void SecondaryItemView::ApplyPowerPickup() { Record(69); }
+float __fastcall SecondaryActorReferenceAngle(const CameraVector *) { return 0.0f; }
+float __stdcall SecondaryEndingItemAngle(const CameraVector *) { return 0.0f; }
+void __stdcall CollectSecondaryEndingItem(int type) { assert(type == 1); Record(70); }
+int __stdcall GetRoundedSessionGrazeValue(const SecondaryGrazeSettingsView *) { return 1000; }
+int __stdcall ApplySecondaryItemValuePickup(SecondaryItemView *, int) { assert(false); return 0; }
+void __stdcall AddSecondaryGrazeValue(SecondaryGrazeSettingsView *, float) { assert(false); }
+int __stdcall AdjustSessionSettingValue(SessionSettingsPrefixView *, int) { assert(false); return 0; }
+void __stdcall RefreshSecondaryReferenceEmitters(SecondaryActorReferencesView *) { assert(false); }
+void GrantSessionLife(SessionSettingsPrefixView *) { assert(false); }
+void AddSessionLifeFragments(SessionSettingsPrefixView *, int) { assert(false); }
+void GrantSessionBomb(SessionSettingsPrefixView *) { assert(false); }
+void AddSessionBombFragments(SessionSettingsPrefixView *) { assert(false); }
+
+int main()
+{
+    pool = static_cast<SecondaryItemPoolView *>(calloc(1, sizeof(*pool)));
+    reference = static_cast<SessionReferencesLifetimePrefixView *>(calloc(1, sizeof(*reference)));
+    bounds = reinterpret_cast<SessionReferencesInitializationFields *>(reference);
+    effect = static_cast<SceneAnimationVmView *>(calloc(1, sizeof(*effect)));
+    g_SecondaryActorFiles = static_cast<SecondaryHostFilesView *>(calloc(1, sizeof(*g_SecondaryActorFiles)));
+    g_SessionOwner43e4 = calloc(1, sizeof(SessionHostStorageView));
+    g_SessionOwner4534 = &ending;
+    assert(pool && reference && effect && g_SecondaryActorFiles && g_SessionOwner43e4);
+    g_SecondaryActorFiles->file = reinterpret_cast<AnimationFileView *>(&file);
+    g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(reference);
+    WalkAndDelay();
+    ReferenceTransitions();
+    ValueEffectsAndExpiry();
+    Collection();
+    // The real callback uses the same worker when the dialogue gate is open.
+    assert(SessionRetainedPoolUpdateCallback(pool) == 1);
+    free(g_SessionOwner43e4);
+    free(g_SecondaryActorFiles);
+    free(effect);
+    free(reference);
+    free(pool);
+    return 0;
+}

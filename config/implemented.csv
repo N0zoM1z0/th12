@@ -835,6 +835,7 @@ UpdateActorInstructionPopups
 ActorPopupUpdateCallback
 InitializeActorInstructionPopups
 CreateActorInstructionPopups
+UpdateSecondaryItemPool
 ApplySecondaryItemPowerPickup
 ConstructSessionReferences
 LoadSecondaryShotConfiguration

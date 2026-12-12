@@ -4899,6 +4899,18 @@ force private registers or remove a native path to fix sizes. The bounded
 factory source gate passes, but pool bootstrap/product/runtime equivalence and
 distribution451/ending362 remain open. Continue with actual distribution next.
 
+## The retained-item update owns three dispatch tables, not four
+
+[The complete worker](SECONDARY_ITEM_UPDATE.md) walks all 2,664 records. Use an
+ordered condition chain for movement states and retain the three narrower
+tables for pickup type, value-effect type and ending bonus mode. State 5
+rebinds and skips the live tick. State 6 uses separate motion and effect timers;
+reference mode 2 bypasses pickup rectangles but still advances enabled VMs and
+item time. Preserve distinct release and creation sites in the value-effect
+paths: a diagnostic shared event-10 tail folded two native creation sites as
+well. Bounded VC9/CRT examples exercise the complete worker with observed
+external effects, but its whole-owner comparison is still nonexact.
+
 ## Drop distribution closes its source gate and reveals the ending callback cycle
 
 [DistributeSecondaryDrops](ACTOR_DROPS.md) now has complete source using the
