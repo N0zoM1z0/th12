@@ -7060,3 +7060,19 @@ Its native inline path uses a layer-23 relative offset, ordinary BindScript
 and primary-back publication. The selected specialization restores every
 linked field role in both the cleanup and tick contexts. It does not accept
 the differing register saves, local branches or whole contribution.
+
+## Timed record decoder switch and polar tail
+
+The [control decoder](SESSION_ACTOR_EMISSION.md#decoder-in-the-actual-tick-context)
+takes the skip sentinel out of the main switch. That changes VC9's compare
+tree and restores the required out-of-line timer calls. Preparing the two
+polar calls with matching argument lifetimes recovers the backward edge
+from 20000000h into the angle store before control 4's shared polar call.
+This is a compiler-generated edge, unlike the rejected dispatcher 260
+trial that moved the common code to the later arm.
+
+The native descriptor operands in both sprite rebind arms are indexed
+DIR32 fields even though their effective addresses also depend on a
+register. The low-range opcode byte map is distinct from its jump table.
+Both must remain in the complete manifest; the prior inventory omitted
+those seven fields.

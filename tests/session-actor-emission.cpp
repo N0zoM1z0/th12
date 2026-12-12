@@ -269,6 +269,26 @@ void ControlExamples(Fixture &f, int locked)
     f.Record(); f.Run(r, 0x20000000, 9, 990, 2);
     assert(r.timed[11].magnitude == 3 && r.timed[11].angle == 0 && r.timed[11].duration == 2 && r.timed[11].vector.x == 3);
     f.Record(); f.Run(r, 0x20000000, 9, 0.25f, 0); assert(!_finite(r.timed[11].magnitude));
+
+    // Both timed polar cases run in one pass and use their own prepared arguments.
+    f.Record(); r.controlIndex = 1; r.followupSound = 17;
+    r.controls[1].type = 4;
+    r.controls[1].values[0].real = 2;
+    r.controls[1].values[1].real = -990;
+    r.controls[1].values[2].integer = 11;
+    r.controls[2].type = 0x20000000u;
+    r.controls[2].concurrent = 1;
+    r.controls[2].values[0].real = 9;
+    r.controls[2].values[1].real = 990;
+    r.controls[2].values[2].integer = 2;
+    const int soundCount = g_SoundManagerQueue.effects.counts[0];
+    UpdateSessionActorRecordControls(f.owner->records);
+    assert(r.controlIndex == 3 && r.controlFlags == 0x20000004u);
+    assert(r.timed[1].magnitude == 2 && r.timed[1].angle == 0.25f && r.timed[1].duration == 11);
+    Near(r.timed[1].vector.x, 1.93782484); Near(r.timed[1].vector.y, 0.49480792);
+    assert(r.timed[11].magnitude == 3 && r.timed[11].angle == 0 && r.timed[11].duration == 2);
+    assert(r.timed[11].vector.x == 3 && r.timed[11].vector.y == 0);
+    assert(g_SoundManagerQueue.effects.ids[0] == 17 && g_SoundManagerQueue.effects.counts[0] == soundCount + 2);
     assert(!g_MainRuntime.criticalDepth[9] && !g_MainRuntime.criticalDepth[10]);
     printf("emission controls lock %d passed\n", locked); fflush(stdout);
 }

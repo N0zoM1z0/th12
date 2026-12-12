@@ -245,9 +245,9 @@ candidate is136/native136 bytes with all four linkage targets resolved. It is
 still nonexact for the two call-field offsets described above; the matching
 extent and successful runtime examples are not exactness credit.
 
-## Complete cold comparison
+## Historical complete cold comparison
 
-The selected O2/Ob1/Oi/GL context owns all three complete public contributions
+The earlier O2/Ob1/Oi/GL context owns all three complete public contributions
 in the primary source object. Independent real service inputs retain general
 factory, binding, timer, random and sound contracts. Exact-size guards reject
 all three; no entry is added to matches.csv:
@@ -363,6 +363,52 @@ scripts/repo-python scripts/compare-linked-function.py --unit emit-session-actor
 scripts/repo-python scripts/test-animation-vm-execution.py
 ```
 
-The strict linked comparisons intentionally fail. Continue with the full
-4154D0/17740 dispatcher, then genuine-caller/private ABI and native product/
-runtime closure, without promoting source presence to exactness.
+## Decoder in the actual tick context
+
+The 2,932-byte control decoder handles `80000000h` before the main switch in
+the original, after testing concurrency and the active mask. Taking that skip
+outside the switch puts the lower range checks back in their native order.
+Angle comparisons read the command field by reference, and controls 4 and
+20000000h prepare their polar magnitude, duration and angle in native order.
+This lets VC9 merge their final argument store, polar call and followup tail
+in the right direction. The later control jumps backward into the first
+`fstp [esp]` before SetPolar; it does not enter the earlier timer setup.
+No explicit tail jump or synthetic caller was added.
+
+The selected `--unit update-session-actor-record-controls` now builds the
+decoder as the primary owner with the real tick caller and its providers.
+The complete cold result is 2,928/native2,932 bytes (previous tick-context
+candidate 3,324), with native ECX input, eleven real timer calls and the same
+64-byte opcode map. The strict extent guard still rejects it. The default
+profile leaves a cookie check and merges one required menu-sound site.
+The full tick remains 1,630/native1,586 bytes, with all 56 fields and 30
+direct calls accounted for. The affected dispatcher cold build remains
+17,628/native17,740 with the same 143 ordered opcode classes. The real-CRT
+fixture passes both lock modes, including consecutive control 4 and 20000000h
+with different prepared polar arguments and both followup sounds.
+
+Native review corrects the field inventory from 69 to 76: both rebind arms
+load the indexed descriptor's extent, script and cleanup mode, and the
+low-range dispatch has a separate byte-map base operand. The recursive
+emitter field continues to target 40B5E0h, under its maintained C++ name.
+The candidate's decoded absolute fields are still three native vector loads
+short and include the extra cookie operand. Table ownership remains separate
+from code and relocations.
+
+A retained-object profile trial reproduces the native 220h frame with no
+cookie, and two separate raw copies of the live external control vector
+restore the three missing absolute fields. This trial yields 2,916/native2,932,
+matches the 64-byte map and reproduces all 31 relative-call and 45 absolute
+field roles. It still differs in local destinations and instruction scheduling.
+Neither the trial's profile nor its typed-word copy is retained as a match.
+
+Only the affected selectors need replay. The decoder and tick have distinct
+cold producers; the older factory and consumer recipe is separate:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-session-actor-record-controls
+scripts/repo-python scripts/compare-linked-function.py --unit update-session-actor-record-controls
+scripts/repo-python scripts/test-animation-vm-execution.py
+```
+
+The complete 4154D0h dispatcher and product/runtime closure remain open.

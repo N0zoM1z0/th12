@@ -170,7 +170,7 @@ int __stdcall CreateSessionActorRecord(SessionActorFilesStorageView *owner,
 
 namespace
 {
-__forceinline float ResolveControlAngle(SessionActorRecordEmissionFields &self, float angle)
+__forceinline float ResolveControlAngle(SessionActorRecordEmissionFields &self, const float &angle)
 {
     if (angle <= -990.0) return self.angle;
     if (angle >= 990.0) return SecondaryActorReferenceAngle(&self.position);
@@ -179,10 +179,6 @@ __forceinline float ResolveControlAngle(SessionActorRecordEmissionFields &self, 
 __forceinline void FollowupSound(SessionActorRecordEmissionFields &self)
 {
     if (self.controlIndex && self.followupSound >= 0) QueueMenuSound(self.followupSound);
-}
-__forceinline void SetControlPolar(SessionActorTimedControl &control)
-{
-    reinterpret_cast<SessionActorRecordPolarPair *>(&control.vector)->SetPolar(control.angle, control.magnitude);
 }
 __forceinline void RebindRecordSprite(SessionActorFileRecordView *record,
     const SessionActorEmissionControl &command)
@@ -219,11 +215,13 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
         const SessionActorEmissionControl &command = self.controls[index];
         unsigned int type = command.type;
         if (!type || (!command.concurrent && self.controlFlags) || (type & self.controlFlags)) return;
-        switch (type)
+        if (type == 0x80000000u)
         {
-        case 0x80000000:
             self.controlIndex = index + 1;
             continue;
+        }
+        switch (type)
+        {
         case 1:
             self.controlFlags |= 1;
             SetStageTimer(&self.timed[0].time, 0);
@@ -234,9 +232,13 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             self.timed[1].magnitude = command.values[0].real;
             self.timed[1].angle = ResolveControlAngle(self, command.values[1].real);
             SetStageTimer(&self.timed[1].time, 0);
-            self.timed[1].duration = command.values[2].integer;
-            SetControlPolar(self.timed[1]);
-            FollowupSound(self);
+            {
+                float magnitude = self.timed[1].magnitude;
+                self.timed[1].duration = command.values[2].integer;
+                float angle = self.timed[1].angle;
+                reinterpret_cast<SessionActorRecordPolarPair *>(&self.timed[1].vector)->SetPolar(angle, magnitude);
+                FollowupSound(self);
+            }
             break;
         case 8:
             self.controlFlags |= 8;
@@ -275,12 +277,12 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
         case 0x800:
             RebindRecordSprite(record, command);
             break;
+        case 0x2000:
+            BeginSessionActorRecordCleanup(record);
+            break;
         case 0x1000:
             self.controlFlags |= 0x1000;
             SetStageTimer(&self.timed[5].time, command.values[2].integer);
-            break;
-        case 0x2000:
-            BeginSessionActorRecordCleanup(record);
             break;
         case 0x4000:
             QueuePositionedSound(command.values[2].integer, self.position.x);
@@ -340,6 +342,17 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             self.vm.event = 2;
             break;
         }
+        case 0x4000000:
+        {
+            float angle = command.values[0].real;
+            if (angle >= 990.0)
+                self.angle = AddAngles(SecondaryActorReferenceAngle(&self.position), static_cast<float>(angle - 999.0));
+            else if (angle >= -990.0)
+                self.angle = angle;
+            if (command.values[1].real >= -990.0) self.speed = command.values[1].real;
+            reinterpret_cast<SessionActorRecordPolarPair *>(&self.velocity)->SetPolar(self.angle, self.speed);
+            break;
+        }
         case 0x2000000:
         {
             self.controlFlags |= 0x2000000;
@@ -366,17 +379,6 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&self.positionTween));
             break;
         }
-        case 0x4000000:
-        {
-            float angle = command.values[0].real;
-            if (angle >= 990.0)
-                self.angle = AddAngles(SecondaryActorReferenceAngle(&self.position), static_cast<float>(angle - 999.0));
-            else if (angle >= -990.0)
-                self.angle = angle;
-            if (command.values[1].real >= -990.0) self.speed = command.values[1].real;
-            reinterpret_cast<SessionActorRecordPolarPair *>(&self.velocity)->SetPolar(self.angle, self.speed);
-            break;
-        }
         case 0x8000000:
             self.controlFlags |= 0x8000000;
             reinterpret_cast<SessionActorRecordPolarPair *>(&self.timed[10].vector)->SetPolar(command.values[0].real, command.values[1].real);
@@ -397,9 +399,13 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             self.timed[11].magnitude = static_cast<float>((static_cast<double>(command.values[0].real) - self.speed) / command.values[2].integer);
             self.timed[11].angle = ResolveControlAngle(self, command.values[1].real);
             SetStageTimer(&self.timed[11].time, 0);
-            self.timed[11].duration = command.values[2].integer;
-            SetControlPolar(self.timed[11]);
-            FollowupSound(self);
+            {
+                float magnitude = self.timed[11].magnitude;
+                self.timed[11].duration = command.values[2].integer;
+                float angle = self.timed[11].angle;
+                reinterpret_cast<SessionActorRecordPolarPair *>(&self.timed[11].vector)->SetPolar(angle, magnitude);
+                FollowupSound(self);
+            }
             break;
         }
         ++self.controlIndex;
