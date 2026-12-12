@@ -7094,3 +7094,10 @@ axis do not reject it. Its typed edge object and direct half-extent
 expressions preserve the native four rounding stores and remove the
 alignment frame produced by separate double temporaries. This is distinct
 from the circular and rotated contact predicates.
+
+The [ending startup](SECONDARY_ENDING_SPAWN.md) illustrates two independent
+LTCG effects: the genuine outer update restores the callee's private
+ESI/EAX and frame, but shared whole-program access to the session host lets
+VC9 remove an otherwise native stack-argument load. Normal-COFF compilation
+of the ordinary stdcall refresh provider recovers that field in each real
+caller without declaring a fake private convention.

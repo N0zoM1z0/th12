@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check ending startup with real list publication, lookup, sound and locks."""
+"""Check ending startup and retirement with real lookup, timers and sound."""
 import os
 from pathlib import Path
 from linked_image import PEImage
@@ -10,9 +10,10 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/secondary-ending-spawn'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SecondaryEndingSpawn.cpp', 'src/SceneAnimationPublishing.cpp',
+    sources = ['src/SecondaryEndingSpawn.cpp', 'src/SecondaryEndingUpdate.cpp',
+               'src/SessionValueAnimationSpriteBank.cpp', 'src/SceneAnimationPublishing.cpp',
                'src/AnimationVmLookup.cpp', 'src/SoundEffectEnqueue.cpp',
-               'tests/secondary-ending-spawn.cpp']
+               'src/StageTween.cpp', 'src/StageEasing.cpp', 'tests/secondary-ending-spawn.cpp']
     objects = []
     for source in sources:
         obj = directory / (Path(source).stem + '.obj')

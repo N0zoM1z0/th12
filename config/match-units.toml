@@ -15704,11 +15704,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryEndingSpawn.cpp"
 inputs = ["src/SecondaryEndingSpawn.hpp"]
-support_sources = ["src/SecondaryActorFactory.cpp", "src/SecondaryActorConstruction.cpp", "src/SecondaryActorStateConstruction.cpp", "src/SecondaryManagerLifecycle.cpp", "src/SecondaryActorStateUpdate.cpp", "src/SecondaryEndingController.cpp", "src/SecondaryEndingCallback.cpp", "src/SessionValueAnimationEvents.cpp", "src/SecondaryEffectFactory.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+support_sources = ["src/SecondaryActorFactory.cpp", "src/SecondaryActorConstruction.cpp", "src/SecondaryActorStateConstruction.cpp", "src/SecondaryManagerLifecycle.cpp", "src/SecondaryActorStateUpdate.cpp", "src/SecondaryEndingController.cpp", "src/SecondaryEndingCallback.cpp", "src/SessionValueAnimationEvents.cpp", "src/SecondaryEffectFactory.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SecondaryEndingUpdate.cpp", "src/SessionValueAnimationSpriteBank.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionStateLeaves.cpp", "src/AnimationVmEvents.cpp"]
 normal_support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp"]
 output_dir = "build/match-linked/SecondaryEndingSpawn"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
-entry = "?BeginSecondaryEndingController@@YAXPAUSecondaryEndingControllerView@@H@Z"
+entry = "?SessionOwner4534UpdateCallback@@YIHPAX@Z"
 functions = ["BeginSecondaryEndingController"]
 symbol = "?BeginSecondaryEndingController@@YAXPAUSecondaryEndingControllerView@@H@Z"
 target_address = 0x0044A8A0
@@ -15756,6 +15756,103 @@ linkages = [
 [units.begin-secondary-ending-controller.support_profiles]
 "src/SecondaryActorFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
 "src/SecondaryActorConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+
+[units.update-secondary-ending-controller]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryEndingUpdate.cpp"
+inputs = ["src/SecondaryEndingUpdate.hpp"]
+support_sources = ["src/SecondaryActorFactory.cpp", "src/SecondaryActorConstruction.cpp", "src/SecondaryActorStateConstruction.cpp", "src/SecondaryManagerLifecycle.cpp", "src/SecondaryActorStateUpdate.cpp", "src/SecondaryEndingController.cpp", "src/SecondaryEndingCallback.cpp", "src/SessionValueAnimationEvents.cpp", "src/SecondaryEffectFactory.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SecondaryEndingSpawn.cpp", "src/SessionValueAnimationSpriteBank.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionStateLeaves.cpp", "src/AnimationVmEvents.cpp"]
+normal_support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/SecondaryEndingUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "?SessionOwner4534UpdateCallback@@YIHPAX@Z"
+functions = ["UpdateSecondaryEndingController"]
+symbol = "?UpdateSecondaryEndingController@@YAHPAUSecondaryEndingControllerView@@@Z"
+target_address = 0x0044A2D0
+size = 537
+linkages = [
+  { offset = 46, type = "REL32", symbol = "?RefreshSessionValueAnimationSpriteBank@@YGXH@Z", target = 0x00421690 },
+  { offset = 58, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 94, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 20 },
+  { offset = 100, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
+  { offset = 106, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 12 },
+  { offset = 112, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 24 },
+  { offset = 118, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 28 },
+  { offset = 131, type = "REL32", symbol = "?RequestSoundEffectStop@@YGXH@Z", target = 0x00453F10 },
+  { offset = 136, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+  { offset = 144, type = "REL32", symbol = "?RefreshSessionValueAnimationEvents@@YGXPAUSessionHostStorageView@@H@Z", target = 0x004214B0 },
+  { offset = 153, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
+  { offset = 170, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
+  { offset = 179, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
+  { offset = 187, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+  { offset = 199, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+  { offset = 241, type = "REL32", symbol = "?HasSecondaryMasterSlot@@YAHXZ", target = 0x00449F20 },
+  { offset = 292, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 7832 },
+  { offset = 298, type = "DIR32", symbol = "__real@408f400000000000", target = 0x004A3D30 },
+  { offset = 306, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 311, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+  { offset = 327, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 335, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+  { offset = 363, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 371, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 386, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 410, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920 },
+  { offset = 469, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A3CD0 },
+  { offset = 484, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 28 },
+  { offset = 493, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 32 },
+  { offset = 500, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 36 },
+  { offset = 505, type = "REL32", symbol = "?BeginSecondaryEndingController@@YAXPAUSecondaryEndingControllerView@@H@Z", target = 0x0044A8A0 },
+  { offset = 524, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+]
+
+[units.update-secondary-ending-controller.support_profiles]
+"src/SecondaryActorFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+"src/SecondaryActorConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+
+[units.session-owner-4534-update-callback]
+artifact_kind = "linked-pe"
+source = "src/SecondaryEndingUpdate.cpp"
+inputs = ["src/SecondaryEndingUpdate.hpp"]
+support_sources = ["src/SecondaryActorFactory.cpp", "src/SecondaryActorConstruction.cpp", "src/SecondaryActorStateConstruction.cpp", "src/SecondaryManagerLifecycle.cpp", "src/SecondaryActorStateUpdate.cpp", "src/SecondaryEndingController.cpp", "src/SecondaryEndingCallback.cpp", "src/SessionValueAnimationEvents.cpp", "src/SecondaryEffectFactory.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SecondaryEndingSpawn.cpp", "src/SessionValueAnimationSpriteBank.cpp", "src/AnimationSpriteBinding.cpp", "src/SessionStateLeaves.cpp", "src/AnimationVmEvents.cpp"]
+normal_support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/SecondaryEndingUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "?SessionOwner4534UpdateCallback@@YIHPAX@Z"
+functions = ["SessionOwner4534UpdateCallback"]
+symbol = "?SessionOwner4534UpdateCallback@@YIHPAX@Z"
+target_address = 0x0044A860
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?UpdateSecondaryEndingController@@YAHPAUSecondaryEndingControllerView@@@Z", target = 0x0044A2D0 },
+]
+
+[units.session-owner-4534-update-callback.support_profiles]
+"src/SecondaryActorFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+"src/SecondaryActorConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+
+[units.refresh-session-value-animation-sprite-bank]
+artifact_kind = "linked-pe"
+source = "src/SessionValueAnimationSpriteBank.cpp"
+inputs = ["src/SecondaryEndingUpdate.hpp"]
+support_sources = ["src/SecondaryEndingUpdate.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/SessionValueAnimationSpriteBank"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "?SessionOwner4534UpdateCallback@@YIHPAX@Z"
+functions = ["RefreshSessionValueAnimationSpriteBank"]
+symbol = "?RefreshSessionValueAnimationSpriteBank@@YGXH@Z"
+target_address = 0x00421690
+size = 174
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+  { offset = 60, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 12 },
+  { offset = 67, type = "REL32", symbol = "?BindSprite@AnimationDocumentView@@QAEHPAUAnimationVmView@@H@Z", target = 0x00454B80 },
+  { offset = 109, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
+  { offset = 116, type = "REL32", symbol = "?BindSprite@AnimationDocumentView@@QAEHPAUAnimationVmView@@H@Z", target = 0x00454B80 },
+  { offset = 157, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 20 },
+  { offset = 164, type = "REL32", symbol = "?BindSprite@AnimationDocumentView@@QAEHPAUAnimationVmView@@H@Z", target = 0x00454B80 },
+]
 
 [units.run-secondary-ending-controller]
 artifact_kind = "linked-pe"

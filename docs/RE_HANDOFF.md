@@ -57,11 +57,15 @@ cold 582/582 still omits the native ECX save and fails the strict field
 manifest. Real-CRT creation example passes. See ACTOR_CONSTRUCTION.md.
 
 The actual ending startup `44A8A0/703`, another creator caller, now has
-complete source. Selected cold 677/703 with all 13 direct calls and 35 of
-37 fields. Its private top-level ABI awaits the live 44A2D0 update owner.
-Bounded CRT startup checks pass both locks and all four modes. The related
-dispatcher relink still has 17,628/17,740 and 143 classes; the creator is
-582/582 but retains its register discrepancy. See SECONDARY_ENDING_SPAWN.md.
+complete source. The live update `44A2D0/537` restores the startup's
+native ESI/EAX, 60h frame and creation home. Cold startup is 677/703 with
+36/37 fields; cold update is 520/537 with 31/32. A normal-COFF refresh
+relink yields 692/703 and 522/537 with complete field roles. Strict extents
+still reject. The registered update callback `44A860/7` and the three-slot
+sprite bank `421690/174` are strictly exact, with one and seven fields.
+The bounded CRT fixture passes both locks, all four modes, live update and
+retirement. The dispatcher does not yet gain exact credit (17,628/17,740,
+143 classes). See SECONDARY_ENDING_SPAWN.md.
 
 December 12 viewer Update `40EE80/1228` is exact in the actual creator
 context: selected cold `--unit update-script-viewer-with-factory`, all 78

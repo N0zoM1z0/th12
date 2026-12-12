@@ -29,28 +29,75 @@ last write sets the 720-frame end marker.
 
 ## Selected comparisons
 
-The complete standalone primary contribution is 677/703 bytes. The recipe
-supplies the actual creator, animation, refresh, retained-effect and sound
-providers. All 13 native direct-call roles and 22 of 24 absolute-field roles
-are present; this context folds a host and renderer global into callee inputs.
-The private top-level registers and native stack homes are not yet recovered.
-Strict extent rejects. The genuine outer update is needed to select the
-native caller context; there is no substitute private-register declaration.
+The first standalone primary contribution was 677/703 bytes. With the
+actual outer update and its registered callback, the selected cold startup
+is still 677/703 but now uses ESI/EAX and the native 60h frame and 50h
+creation-block home. It carries all 13 direct calls and 23 of 24 absolute
+field roles; LTCG folds one host load and the selected argument into the
+refresh provider. Strict extent rejects. The zero and mode registers,
+publication result storage and generic factory call ABI still differ.
 
 Adding the actual startup body to an affected retained-object dispatcher
 relink retains 17,628/17,740 bytes, all 143 ordered classes and 835/836 fields.
 The integrated creator keeps 582/582 bytes and still swaps the native
 zero and one registers. These are diagnostics, not new exact ledger entries.
 
+## Actual update and sprite bank
+
+`UpdateSecondaryEndingController` at `0x0044A2D0` owns 537 bytes. It starts
+when the value queue reaches phase 3 with a nonnegative reset field. While
+its actor exists, the update flashes the three value sprites at signed
+frame-modulo-16 residues 1 and 9, rescans the live master list after that
+call, and sets the actor's counter flag if the session host retains an
+animation. The frame-420 trigger for a newly started 720-frame countdown
+uses the live threshold or an occupied master slot to select script word
+999, and writes -999 only before the threshold when no slot is occupied.
+The active path pans sound effect 54 using the actual `SetPan` COM slot,
+follows the actor with the published marker, and rotates its script-206
+child by the current factor times `2*pi`.
+
+When the actor disappears, it clears the actor and the first five queue
+words (not the reset or last-match fields), stops effect 54, refreshes the
+host, releases the marker and sends event 1 to the two host animation IDs.
+This early return advances the timer without decrementing the notification
+countdown. The other paths decrement a positive notification duration and
+then advance the timer.
+
+The selected cold update is 520/537, native EAX input, all 13 calls and
+31 of 32 linked fields. The same host refresh folding explains its one
+missing field. A retained-object relink with a normal-COFF refresh provider
+restores both owners' complete field-role inventories: 692/703
+for startup and 522/537 for update. Adding the real release and the variable
+animation-event caller to that relink restores the signed BX event input and
+brings update to 536/537. Register saves and call scheduling still differ;
+neither larger owner earns exact credit.
+
+The registered callback at `0x0044A860` cold-matches all seven bytes:
+ECX to EAX then a tail jump to the actual update. The one linked field
+binds `0x0044A2D0`. Its only absolute entry is the initialization store at
+`0x00449FE2`; seven leading and nine following INT3 bytes separate it from
+its neighbors. The sprite bank at `0x00421690` also cold-matches all 174
+bytes, with four absolute fields and three calls bound to the real
+`BindSprite`. The existing controller update at `0x0044A2FD` is its sole
+direct caller. There are no exterior interior entries or absolute references
+to that extent. Both origins remain indeterminate.
+
 The focused real-CRT fixture runs the actual list publisher, ID lookup,
-sound queue and Win32 lock, with test-only substitutions at external actor,
-effect and animation creation boundaries. It checks both lock modes, all four
-mode/counter selections, live host replacement, callback/event order, timers,
-XYZ placement, IDs and the reentry gate. It does not execute shipped scripts
-or prove game runtime equivalence.
+controller timer, sound queue and Win32 lock, with test-only substitutions
+at the external actor, effect, animation and audio-buffer boundaries. It
+checks both lock modes, all four mode/counter selections, live host
+replacement, callback/event order, XYZ placement, IDs and the reentry gate.
+It also drives startup from the registered callback, checks the live marker,
+pan, sprite wrap and frame threshold, and verifies lost-actor cleanup order.
+It does not execute shipped scripts or prove game runtime equivalence.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit begin-secondary-ending-controller
 scripts/repo-python scripts/compare-linked-function.py --unit begin-secondary-ending-controller
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-ending-controller
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-ending-controller
+scripts/repo-python scripts/compare-linked-function.py --unit session-owner-4534-update-callback
+scripts/repo-python scripts/build-match-unit.py --unit refresh-session-value-animation-sprite-bank
+scripts/repo-python scripts/compare-linked-function.py --unit refresh-session-value-animation-sprite-bank
 scripts/repo-python scripts/test-secondary-ending-spawn.py
 ```
