@@ -3,7 +3,11 @@
 
 int SecondaryActorConstructionState::ReadIntArgument(int index)
 {
-    return ReadSecondaryIntArgument(owner->current,index);
+    // Keep the independent live owner and current-VM reads at the call boundary.
+    SecondaryActorConstructionView *volatile &liveOwner=owner;
+    SecondaryActorConstructionView *manager=liveOwner;
+    SecondaryVm *volatile &current=manager->current;
+    return ReadSecondaryIntArgument(current,index);
 }
 
 int *SecondaryActorConstructionState::IntDestination()
@@ -25,12 +29,18 @@ int *SecondaryActorConstructionState::IntDestination()
 
 float SecondaryActorConstructionState::ReadFloatArgument(int index)
 {
-    return ReadSecondaryFloatArgument(owner->current,index);
+    SecondaryActorConstructionView *volatile &liveOwner=owner;
+    SecondaryActorConstructionView *manager=liveOwner;
+    SecondaryVm *volatile &current=manager->current;
+    return ReadSecondaryFloatArgument(current,index);
 }
 
 float *SecondaryActorConstructionState::FloatDestination(int index)
 {
-    return SecondaryFloatDestination(owner->current,index);
+    SecondaryActorConstructionView *volatile &liveOwner=owner;
+    SecondaryActorConstructionView *manager=liveOwner;
+    SecondaryVm *volatile &current=manager->current;
+    return SecondaryFloatDestination(current,index);
 }
 
 int SecondaryActorConstructionState::ResolveIntArgument(int index,int value)

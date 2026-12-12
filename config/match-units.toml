@@ -16638,7 +16638,6 @@ functions = ["ActorReadIntArgument"]
 symbol = "?ReadIntArgument@SecondaryActorConstructionState@@QAEHH@Z"
 target_address = 0x0041A900
 size = 16
-frontier = true
 linkages = [
   { offset = 11, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20 },
 ]
@@ -16672,7 +16671,6 @@ functions = ["ActorReadFloatArgument"]
 symbol = "?ReadFloatArgument@SecondaryActorConstructionState@@QAEMH@Z"
 target_address = 0x0041A950
 size = 14
-frontier = true
 linkages = [
   { offset = 10, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x00468EC0 },
 ]
@@ -16689,7 +16687,6 @@ functions = ["ActorFloatDestination"]
 symbol = "?FloatDestination@SecondaryActorConstructionState@@QAEPAMH@Z"
 target_address = 0x0041A960
 size = 14
-frontier = true
 linkages = [
   { offset = 10, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x004690B0 },
 ]

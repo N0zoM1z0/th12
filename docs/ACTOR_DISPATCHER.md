@@ -2218,3 +2218,25 @@ role differences are still in 263. Strict owner comparison rejects the
 size. The 26-byte pair setter passes its affected cold exact replay, and
 the host-service source examples pass with the real CRT. No dispatcher or
 opcode slice is added to the exact ledger.
+
+### Live owner/current argument bridges
+
+The indexed integer bridge previously entered with ECX state and EAX index.
+Capturing the live owner separately from its current VM, as in the
+[reviewed argument adapters](ACTOR_INSTRUCTIONS.md#six-actual-argument-bridges),
+restores native EAX state / ECX index. The two indexed float wrappers also
+recover their exact body and tail-call setup. The three complete primary
+owners pass strict cold replay; the two supplied-value resolvers remain exact.
+A control with only the owner qualified as volatile changes inlining and
+clones a reader. Taking the volatile current reference directly from the
+volatile owner expression instead of a named owner leaves an extra address
+adjustment in the bridge. Neither is retained.
+
+The selected dispatcher's cold body is now 17,624/17,740, with all 143
+ordered opcode classes and interval deviation 182 including alignment
+(previously 198). Opcode 448 grows from 108/121 to 121/121 and recovers the
+native setup for each of its four integer reads; its stack and final owner
+register still differ. The frame stays 320h and the absolute-field count
+345/350. The same extra binding and missing front publisher remain in 263.
+Strict comparison rejects the whole dispatcher; no opcode slice earns match
+credit. The focused argument examples pass with the real VC9 CRT.

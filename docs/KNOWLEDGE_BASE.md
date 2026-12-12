@@ -7077,11 +7077,13 @@ angle and its dirty bit, but the native dispatcher has a separate float
 reader at each site. Keeping the explicit post-copy VM reload and the
 angle result in 273 recovers that distinction. The argument bridges
 `41A900` and `41A950` have 117 and 42 direct references, all in the same
-17,740-byte dispatcher. Changing only the integer bridge's free-function
-parameter order did not recover its EAX state and ECX index. Other caller
-hypotheses must agree with the actual dispatcher, not a synthetic entry.
-Co-locating the six accessor definitions with the dispatcher in a real-TU
-control preserved the private register mismatch and complete extent.
+17,740-byte dispatcher. Reordering free-function parameters or co-locating
+the accessors with the dispatcher did not recover the integer ABI. The
+[three exact indexed bridges](ACTOR_INSTRUCTIONS.md#six-actual-argument-bridges)
+instead capture the live owner, then load its current VM. They restore
+EAX state / ECX index in the real dispatcher as well as the primary cold
+comparison graph. The complete result and sole generic callee field are
+verified separately for each bridge.
 
 The [publication controls](SCENE_ANIMATION_FACTORY.md#dispatcher-publication-controls)
 separate typed ID wrap from front list linking. A typed counter restores the

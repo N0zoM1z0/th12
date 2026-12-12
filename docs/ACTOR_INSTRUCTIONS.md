@@ -46,10 +46,10 @@ destination services already have maintained source and are reused.
 
 | Native entry | Bytes | Actual service | Cold complete result |
 | --- | ---: | --- | --- |
-| 41A900 | 16 | Read indexed integer argument | 16 bytes, three register-allocation differences |
+| 41A900 | 16 | Read indexed integer argument | Exact |
 | 41A910 | 61 | Integer destination at argument zero | 61 bytes, two exchanged ADD operands |
-| 41A950 | 14 | Read indexed float argument | 14 bytes, two temporary-register differences |
-| 41A960 | 14 | Indexed float destination | 14 bytes, two temporary-register differences |
+| 41A950 | 14 | Read indexed float argument | Exact |
+| 41A960 | 14 | Indexed float destination | Exact |
 | 41A970 | 49 | Resolve supplied integer literal/reference | Exact |
 | 41A9B0 | 57 | Resolve supplied float literal/reference | Exact |
 
@@ -75,14 +75,18 @@ float store on the clear-mask path. A natural conditional result reproduces the
 full 57-byte native owner without padding, volatile temporaries, register
 annotations or manufactured returns.
 
-All six retained primary PE/MAP/PDB contributions have complete decoding and
-producer receipts verified at their recorded cold checkpoints. Caches are now
-removed; cold-build a selected unit before its next comparison. Each has its
-sole canonical generic-service field, except integer destination, whose virtual call has no link-resolved field.
-The two accepted units replay every byte and their sole REL32 with zero
-differences after boundary/origin review. The other four explicitly retain
-their full 3/2/2/2-byte mismatches. Equal sizes grant no exact credit and fixed
-call/branch destinations remain enforced.
+Separate reads of the live owner and current VM recover the EAX state and
+ECX index in all three indexed bridges. Capture the owner pointer before
+reading its named current member, as in the matching TH11 bridge shape.
+Folding these into a single volatile member expression can leave an extra
+address adjustment. No explicit register declaration is needed.
+
+One cold producer supplies all six complete primary PE/MAP/PDB owners.
+The five accepted units replay every byte and their single real generic
+service REL32 with zero differences after boundary/origin review. Integer
+destination has no linked field for its virtual call. Its two differences
+remain: a chained pointer expression and the reversed integer sum both
+produce the same exchanged ADDs. Equal sizes grant no exact credit.
 
 Whole-file raw pointer review finds no exterior interior reference for the six
 owners. Full raw text scanning finds two possible opcode starts at 41A8E1 and
@@ -114,9 +118,10 @@ owner and remain part of the later dispatcher/runtime gate; these examples do
 not substitute base defaults to execute them.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit secondary-actor-argument-read-int --unit secondary-actor-argument-int-destination --unit secondary-actor-argument-read-float --unit secondary-actor-argument-float-destination --unit secondary-actor-argument-resolve-int --unit secondary-actor-argument-resolve-float
-scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-argument-resolve-int
-scripts/repo-python scripts/compare-linked-function.py --unit secondary-actor-argument-resolve-float
+scripts/repo-python scripts/replay-exact-units.py \
+  --unit secondary-actor-argument-read-int --unit secondary-actor-argument-read-float \
+  --unit secondary-actor-argument-float-destination \
+  --unit secondary-actor-argument-resolve-int --unit secondary-actor-argument-resolve-float
 ```
 
 ## Six actual instruction setup leaves
