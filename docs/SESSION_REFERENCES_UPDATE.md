@@ -4,8 +4,8 @@ The independently reviewed owners at 436BA0/2652, 437730/101,
 4399D0/109 and 439A40/202 now have maintained source. The existing
 SessionReferencesUpdateCallback forwards to the actual main body.
 The active reference update and defeat transition now have the
-maintained bodies described below. The remaining bomb action at
-406BF0 is an ordinary logical declaration, not an executable stub.
+maintained bodies described below. The remaining direct bomb action at 406BF0 now also has the
+maintained entry body below; the individual startup owners remain open.
 
 The main owner recovers all five switch states, opening position
 and expanding cleanup area, timed active transition, bomb gating,
@@ -115,3 +115,31 @@ delayed emitter retirement, life loss, grace/contact timer reset,
 and the early/late distortion-gate branches. Animation creation
 and script binding are fixture observation boundaries; full game
 equivalence is not claimed. All assertions pass.
+
+## Bomb entry
+
+BeginSessionBombAction at 406BF0/240 now rejects duplicate activation
+with -1, otherwise sets the existing selection gate, resets the first
+timer using its native previous=-1 convention, records the distortion
+active condition at +51Ch, queues positioned sound 46, and dispatches
+the six character/shot combinations. The ordinary logical interfaces
+for six independently reviewed startup targets are retained without
+implementing or claiming their bodies. The return is zero even for
+an out-of-range selection after the preceding state changes.
+
+The real upper update and positioned-sound provider are in the
+selected graph. Initial ternary-store candidate 240/240 had merged
+the native stores. The maintained explicit-branch form is 244/240,
+all 13 native external occurrences mapped, seven local fields.
+Private EDI receiver for the mode-one startup and the remaining
+register/branch layout are open. No exact credit or cold receipt.
+
+Focused VC9 i386 real-CRT examples pass the six dispatch cases,
+duplicate gate, initialized/uninitialized timer, early/late distortion
+condition, out-of-range selection, actual effect-queue slot and pan
+calculation. The six startup calls are observation boundaries, not
+game implementations. The expanded reference-update graph now
+includes the actual bomb entry and sound producer in addition to
+active/defeat; the primary remains 2544/native2652 with 89 mapped
+candidate external occurrences and six local fields. Full runtime
+closure and exact codegen remain open.

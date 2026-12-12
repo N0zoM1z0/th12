@@ -1,6 +1,7 @@
 #include "SessionReferencesDrawing.hpp"
 #include "SessionReferenceShotSchedule.hpp"
 #include "SessionReferenceActive.hpp"
+#include "SessionBombAction.hpp"
 #include "SecondaryShotUpdate.hpp"
 #include "SecondaryReferenceState.hpp"
 #include "SessionReferencesInitialization.hpp"
@@ -20,8 +21,6 @@
 #include "AngleMath.hpp"
 #include "AnimationVmEvents.hpp"
 
-// Independently reviewed bomb action boundary; its body remains open.
-void __cdecl BeginSessionBombAction(); // 406BF0
 void __cdecl SpendSessionBomb();
 void ResetSessionBombStock(SessionSettingsPrefixView *);
 int __stdcall ReduceSessionSettingValue(int);

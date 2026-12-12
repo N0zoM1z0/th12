@@ -109,7 +109,7 @@ void CheckBounds()
 // Observation boundaries for the independently unreconstructed owners and
 // large transitive resource/actor services. The maintained update, scheduler,
 // timers, area factory, motion, shot loop, registry and refresh leaf run.
-void __cdecl BeginSessionBombAction() { ++bombs; }
+int __cdecl BeginSessionBombAction() { ++bombs; return 0; }
 int __stdcall UpdateReferenceActiveState(SessionReferencesLifetimePrefixView *input)
 { assert(input==self); ++active; return 0; }
 void __stdcall BeginReferenceDefeatState(SessionReferencesLifetimePrefixView *input)
