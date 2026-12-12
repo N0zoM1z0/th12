@@ -17,16 +17,36 @@ was identified.
 | --- | --- | ---: | --- |
 | 00466F00 | EnterSecondaryScriptFrame | 614 | 588-byte frontier |
 | 00469110 | StartSecondaryThread | 147 | 144-byte frontier |
-| 00468D90 | UpdateSecondaryScripts | 142 | 158-byte frontier with actual-root graph |
+| 00468D90 | UpdateSecondaryScripts | 142 | Exact with the actual actor-state caller and interpreter |
 | 00466EA0 | TraceSecondaryScript | 1 | Exact |
 
-Frame entry, thread start and scheduling retain strict complete-size rejections. In this
-natural linked context frame entry takes the destination in ESI and skip in EDX,
+Frame entry and thread start retain strict complete-size rejections. In this
+linked context frame entry takes the destination in ESI and skip in EDX,
 instead of native EAX destination / stack skip. Thread start consequently calls
-that different boundary. The complete interpreter source is now present. A
-diagnostic with extra helper entry paths matched the scheduler, but the final
-actual-root graph changes that context and remains nonexact. See
-[SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).
+that different boundary. The complete interpreter source is now present and
+remains a [nonexact owner](SCRIPT_INTERPRETER.md).
+
+### Scheduler caller context
+
+The complete 142-byte scheduler has 60 decoded instructions, two `RET 4`
+sites, and INT3 padding on both sides. The direct calls at `0x00413C63`
+and `0x00413F0C` come from actor state; `0x0043E916` comes from the script
+preview. The target scan found no absolute pointer or additional entry or
+interior call/jump candidate. No nominal source type or origin is inferred.
+
+The canonical actor-state probe retains the two real calls without adding
+a direct scheduler root. VC9 keeps the manager in EDI, the first-node flag
+in EBP and a fixed one-word frame without an aligned prologue. All 142 bytes
+and the interpreter call and two deallocation fields cold-replay with zero
+differences. The isolated scheduler-root resource graph is still 158 bytes
+with a dynamically aligned frame. Receipt-checked controls with the actual
+preview caller alone and with both owners also give 142 bytes and complete
+zero-difference field replays. Only the cold actor-state recipe is canonical;
+the actor-state and interpreter bodies themselves are not exact.
+
+```bash
+scripts/repo-python scripts/replay-exact-units.py --unit update-secondary-scripts-actor-context
+```
 
 ## TH12 frame metadata
 

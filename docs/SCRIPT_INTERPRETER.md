@@ -14,7 +14,7 @@ generic execution owner.
 | TH12 entry | Owner | Native bytes | Cold status |
 | --- | --- | ---: | --- |
 | 00467170 | RunSecondaryScript | 7,194 | 7,170-byte frontier in both selected graphs |
-| 00468D90 | UpdateSecondaryScripts | 142 | 158-byte frontier |
+| 00468D90 | UpdateSecondaryScripts | 142 | Exact in the actor-state caller graph |
 | 00406680 | SecondaryScriptSine | 31 | Exact normal COFF |
 | 00406170 | SecondaryScriptCosine | 31 | Exact normal COFF |
 | 00408860 | SecondaryScriptSquareRoot | 31 | Exact normal COFF |
@@ -24,7 +24,9 @@ generic execution owner.
 
 Frame entry and thread start remain 588/614 and 144/147-byte frontiers in the
 new actual caller graph. The historical one-byte trace owner remains exact.
-The scheduler remains nonexact in the final actual-root producer.
+The scheduler-root probe still emits 158 bytes. The separate canonical
+recipe uses the [native actor-state caller](SCRIPT_CALLS.md#scheduler-caller-context)
+and cold-replays all 142 scheduler bytes and three linked fields.
 
 ## Full extent and dispatch ownership
 
@@ -101,12 +103,11 @@ following the native scheduler-to-execution-to-frame/start graph.
 An earlier diagnostic that also exposed direct internal helper calls produced
 a 7,266-byte interpreter and an exact 142-byte scheduler. Removing those extra
 entry paths improves the interpreter to 7,202 bytes but changes register/frame
-generation and leaves a 158-byte scheduler. The final manifests retain the actual-root
-graph; that earlier scheduler result receives no canonical credit. No fake
-calling convention or padding reconciles the contexts. Current PE/MAP/PDB
-ownership, all linked fields and source/tool receipts remain required. All
-linked execution owners still fail strict whole-size guards. No Oracle
-implementation changed.
+generation and leaves a 158-byte scheduler. The interpreter manifests retain the scheduler-root and resource graphs;
+that earlier scheduler result receives no canonical credit. Only the later
+actor-state recipe accepts the scheduler. No fake calling convention or
+padding reconciles the contexts. The interpreter, frame entry and thread
+start still fail strict whole-size guards. No Oracle implementation changed.
 
 The interpreter receives EAX and retains the native fixed120h stack
 allocation, but caches its VM in ESI rather than native EDI. The scheduler now

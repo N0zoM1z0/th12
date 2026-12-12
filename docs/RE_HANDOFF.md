@@ -51,8 +51,11 @@ outputs are still present. All sizes are candidate/native.
 
 Related accepted checkpoints include the 62-byte camera selector, 228-byte
 positioned script binder, 185-byte preserving binder, 35-byte damage position
-translator and 1,228-byte script viewer update. The selected camera graph uses
-real variable-renderer flush callers; the actual dispatcher still specializes
+translator, 1,228-byte script viewer update and
+[142-byte script scheduler](SCRIPT_CALLS.md#scheduler-caller-context). The
+canonical scheduler graph uses the actual actor-state parent and interpreter.
+The selected camera graph uses real variable-renderer flush callers; the actual
+dispatcher still specializes
 its sole constant-input call. The seven-byte `0x0044A860` ending update callback
 is exact, not an inventory gap; see [the ending update](SECONDARY_ENDING_SPAWN.md).
 

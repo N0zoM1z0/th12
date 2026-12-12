@@ -123,9 +123,10 @@ and destination move. No fake argument or register declaration repairs this.
 Scheduler is 158/142 bytes with all three fields decoded. It retains the native
 EDI manager and next-node snapshot protocol, but introduces an EBP/aligned frame
 and stores the first-node flag on the stack instead of native EBP. None of the
-four complete primary owners passes its native size guard. Extra internal helper
-entry arms are not introduced to reproduce the historical diagnostic scheduler
-exact. The source bodies and historical producer contexts remain unchanged.
+four complete primary owners passes its native size guard in this resource
+context. The [separate actor-state graph](SCRIPT_CALLS.md#scheduler-caller-context)
+later closes the scheduler at 142 bytes without a direct scheduler or
+internal-helper probe. The resource graph is unchanged.
 
 | Complete owner | Native/candidate bytes | Native/candidate fields | Strict result |
 | --- | ---: | ---: | --- |

@@ -2849,8 +2849,12 @@ restores the extra stack-top snapshot. Real-bytecode tests now join actual
 interpreter, call frame, thread creation and scheduling. A producer with extra
 helper entry paths matched the 142-byte scheduler but produced a 7266-byte
 interpreter. The retained actual-root graph improves that to 7202 versus native
-7194 and retains all 90 selectors, while its 158-byte scheduler remains nonexact.
-See [SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).
+7194 and retains all 90 selectors, while its 158-byte scheduler remains nonexact
+in that context. Retaining the actual actor-state parent rather than calling the
+scheduler at the probe root restores the EBP first-node flag and unaligned frame.
+The [142-byte canonical scheduler](SCRIPT_CALLS.md#scheduler-caller-context)
+cold-replays with all three fields and zero differences. This does not close
+the interpreter or the actor-state caller itself.
 
 The gameplay joystick merger at 00462A80 preserves the incoming keyboard mask
 on both backends' failures. WinMM polls slot 0, maps five configured bits and

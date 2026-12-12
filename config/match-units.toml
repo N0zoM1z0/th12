@@ -14437,6 +14437,25 @@ linkages = [
 ]
 
 
+[units.update-secondary-scripts-actor-context]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScriptScheduling.cpp"
+inputs = ["src/SecondaryScriptCalls.hpp", "src/SecondaryScriptCore.hpp", "src/SecondaryScriptValues.hpp"]
+support_sources = ["src/SecondaryScriptExecution.cpp", "src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptFrame.cpp", "src/SecondaryThreadStart.cpp", "src/SecondaryScriptTrace.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryScriptValues.cpp", "src/SecondaryStackValues.cpp", "src/AngleMath.cpp", "src/SecondaryActorStateUpdate.cpp", "probes/secondary-script-actor-scheduler-context.cpp"]
+normal_support_sources = ["src/SecondaryScriptMath.cpp", "src/SecondaryScriptPolar.cpp", "src/SecondaryScriptTrace.cpp"]
+output_dir = "build/match-linked/SecondaryScriptSchedulingActorParent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ActorSchedulerProbe@4"
+functions = ["UpdateSecondaryScripts"]
+symbol = "?UpdateSecondaryScripts@@YGHPAUSecondaryManager@@M@Z"
+target_address = 0x00468D90
+size = 142
+linkages = [
+  { offset = 36, type = "REL32", symbol = "?RunSecondaryScript@@YGHPAUSecondaryVm@@M@Z", target = 0x00467170 },
+  { offset = 61, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 104, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
 [units.secondary-actor-distortion-status]
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorDistortionStatus.cpp"
