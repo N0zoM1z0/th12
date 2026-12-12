@@ -1809,7 +1809,7 @@ interval (was92). 604 remains90/native90. The full selected owner is
 17628/native17740; all143 ordered destination classes,117/42 member argument
 reads and five BindScript calls are preserved. Across142 intervals the sum
 of absolute deviations improves542->520. The frame shrinks from2D8h to2D0h
-(native2D8h) and other stack homes move; this is a retained local structural
+(native308h) and other stack homes move; this is a retained local structural
 improvement, not an exact owner. No inert storage is added to force the frame.
 Selected primary/probe incremental relink only.
 
@@ -1872,3 +1872,35 @@ retained. The remaining work is stack-home allocation and private ABI, not
 adding padding. The focused actor-construction and session-laser-factory
 real-CRT suites pass; they do not execute the complete dispatcher. No strict
 exact credit.
+
+## December 12: restore the relative creation arm order and audit its call tail
+
+In 256/280 (also reached by 265), direct XY creation now falls through
+and projected creation is the forward `jne +38h` arm, as in the original.
+Both arms still capture X before resolving argument 1 and sample Y before
+resolving argument 2. The projected path keeps camera selection before
+`D3DXVec3Project` and resets the output Z. Sharing the projection input
+with the object-position snapshot moved it closer to the native stack home
+but inflated unrelated intervals, so the dedicated vector remains.
+
+A selected canonical cold build of the retained source produces
+17,684/native17,740 bytes with all 143 ordered opcode classes and a
+386/native393-byte 256/280 interval. Strict full-owner replay still rejects
+extent. In a separate region audit, dividing the owned tail into the
+572-byte main jump table, 356-byte opcode map and two 20-byte difficulty
+tables leaves 16,716 candidate code/padding bytes and 16,772 native. The
+code prefix contains 486 external relative fields on each side and the
+owner has 345 candidate versus 350 native DIR32 fields. The generic linear
+decoder's 834 candidate fields include three spurious control fields from
+table data; neither its ``normalization_complete`` flag nor equal field
+counts establish exactness for this multi-table layout.
+
+In particular, 260 natively joins 256/280's existing creation call at
+4156CC, after its own copy and flag18 store. An explicit shared-tail trial
+restored the four static factory calls, but VC9 moved the common block
+into 260 rather than keeping the backward edge into 256/280. That trial
+(17,652 bytes) is not retained. In-place angle-constructor and explicit
+522 row-selector trials likewise regressed: the former added placement
+null checks and EH states, the latter duplicated row-reader calls. The
+actual camera/presentation source fixture passes independently; it does
+not execute the complete dispatcher.

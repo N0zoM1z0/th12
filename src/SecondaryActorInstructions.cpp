@@ -317,7 +317,13 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             *new (&scratch.creation.parameters) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         float x = world.position.x;
-        if (flags & 0x2000000)
+        if (!(flags & 0x2000000))
+        {
+            parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16)) + x;
+            float y = world.position.y;
+            parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20)) + y;
+        }
+        else
         {
             CameraVector input;
             input.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16)) + x;
@@ -331,12 +337,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             parameters.position.x = static_cast<float>(parameters.position.x - 224.0);
             parameters.position.y = static_cast<float>(parameters.position.y - 16.0);
             parameters.position.z = 0.0f;
-        }
-        else
-        {
-            parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16)) + x;
-            float y = world.position.y;
-            parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20)) + y;
         }
         parameters.counterValue = ResolveIntArgument(3, At<int>(instruction, word * 4 + 24));
         parameters.value1604 = ResolveIntArgument(4, At<int>(instruction, word * 4 + 28));
