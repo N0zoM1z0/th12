@@ -2082,6 +2082,13 @@ deviations fall from 244 to 230. All 143 classes and the bounded 429/430
 and 526 results remain. The code/table audit finds the same remaining
 external roles; no exact acceptance.
 
+On the later 17,640-byte baseline, mirroring the column selector branch for
+branch in the row selector cloned the row reader twice. Explicit jumps into
+the row read did not prevent the clones. The controls gave 165/136 and 161/136
+bytes for 522, with 488 instead of 486 direct calls in the whole owner. Keep
+the single row read until the branch joins and the post-reader record address
+calculation can be recovered together.
+
 ## December 12: retain opcode 273's angle read after publication
 
 Pass the same world-position pointer to either preparation branch and use it
