@@ -198,10 +198,20 @@ void AreaGeometry()
     assert(ComputeSecondaryDamage(&target,&extent)==5);
     Reset();Area(3,5).radius=FloatBits(0x7fc12345);
     assert(ComputeSecondaryDamage(&target,&extent)==5);
-    Reset();Shot(4,5);target.y=FloatBits(0x7fc12345);
-    assert(ComputeSecondaryDamage(&target,&extent)==5); // unordered target bottom passes
-    Reset();Shot(4,5).motion.position.y=-50;target.y=-50;
-    assert(ComputeSecondaryDamage(&target,&extent)==0);
+    const int sustainedTypes[]={2,4};
+    for(unsigned int i=0;i<sizeof(sustainedTypes)/sizeof(sustainedTypes[0]);++i)
+    {
+        int type=sustainedTypes[i];
+        Reset();Shot(type,5);target.y=FloatBits(0x7fc12345);
+        assert(ComputeSecondaryDamage(&target,&extent)==5); // unordered target bottom passes
+        Reset();SecondaryShotView &below=Shot(type,5);
+        below.motion.position.y=-50;target.y=-50;extent.x=extent.y=0;
+        assert(ComputeSecondaryDamage(&target,&extent)==0 && !below.hit && !below.signaled);
+        Reset();SecondaryShotView &touching=Shot(type,5);
+        touching.motion.position.y=0;target.y=0;extent.x=extent.y=0;
+        assert(ComputeSecondaryDamage(&target,&extent)==5 && touching.hit==1);
+        assert(touching.signaled==(type==2));
+    }
 }
 void AreaGatesAndScore()
 {

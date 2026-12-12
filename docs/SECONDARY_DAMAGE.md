@@ -223,3 +223,14 @@ shot rejection/FP cleanup and private creation scheduling still differ. The
 state and dispatcher retained-object relinks keep their extents and field roles.
 The real-CRT damage/contact fixture passes both lock modes, and the affected
 1,228-byte script viewer cold replay still has zero differences.
+
+The subsequent shot-overlap replay spells the four outside tests from the
+shot edges and keeps the native beam and ordinary bottom gates separate.
+It reproduces all four comparison and predicate sequences at native offsets
+`+0x10A..+0x154`, with different scratch slots and branch destinations. VC9
+still combines the two bottom paths into one FP comparison. The complete cold
+owner advances to **1,373/1,438**, with all 23 roles, and still fails exact
+extent. The real-CRT fixture now checks negative, zero and unordered bottom
+for both beam and nonbeam. The scoped state and dispatcher relinks preserve
+their extents and field roles; the affected 1,228-byte script viewer cold
+replay still has zero differences.

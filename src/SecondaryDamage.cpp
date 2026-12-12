@@ -51,8 +51,12 @@ int __stdcall ComputeSecondaryDamage(const CameraVector *position,const CameraVe
             boxMaximum.y=static_cast<float>(boxMaximum.y-shift);
         }
         // Only ordered outside comparisons reject a native overlap.
-        if(boxMinimum.y>targetMaximum.y || targetMaximum.x<boxMinimum.x || targetMinimum.y>boxMaximum.y ||
-            targetMinimum.x>boxMaximum.x || targetMaximum.y<0.0f) continue;
+        if(boxMinimum.y>targetMaximum.y || boxMinimum.x>targetMaximum.x || boxMaximum.y<targetMinimum.y ||
+            boxMaximum.x<targetMinimum.x) continue;
+        // The native beam and ordinary paths apply the same field-edge test
+        // at separate gates, after accepting the rounded overlap.
+        if(geometryType!=2 && targetMaximum.y<0.0f) continue;
+        if(geometryType==2 && targetMaximum.y<0.0f) continue;
         SecondaryShotHitCallback hit=descriptor->hit;
         if(hit && hit(references,shot,position)) continue;
         descriptor=shot->descriptor;
