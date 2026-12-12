@@ -329,16 +329,33 @@ all 56 fields and 30 direct call roles. The integrated calls use EDX and
 EAX respectively, with both support extents preserved. Strict extent still
 rejects: the candidate has a 1Ch dynamically
 aligned frame instead of the native 18h frame, a different record register
-and a sunk recycle exit. The real transition restores the rectangle
-support's 366-byte extent and five field roles (359/366 without it).
+and a sunk recycle exit in that earlier context. With all control workers
+present, a worker-only relink owns 1,570 bytes but specializes the direct
+VM event helper to the tick's constant event, dropping its DI input.
+The selected cold recipe also links the music-room update with both of
+its actual calls to that helper. The helper now has its native 25 bytes,
+and the record tick materializes the signed event in DI. With the full
+visible control and notification contexts, selected cold tick is
+1,630/1,586 and still has all 56 field roles and 30 calls. Its 24h aligned
+frame and EBX record are not native; the true 18h frame leaves EBP
+available for the record and EBX for the control completion count.
+Sharing the motion vectors, the publication zero vector or the ID home,
+and duplicating the publication call in both hit arms did not restore
+the frame or static exit layout. Strict extent still rejects. Replaying
+the linked support fields reconfirms zero differences in vertical wrap
+and both opening/angle acceleration workers in this graph, without
+crediting any part of the tick.
+
+The real transition restores the rectangle support's 366-byte extent
+and five field roles (359/366 without it).
 The rectangle's exact ledger entry is for its selected primary comparison. The complete linked pool support owner
 is 257/native265 bytes with six decoded fields and the native ESI owner input;
 the upper timer threshold is currently emitted as double rather than float.
 The pool has not been accepted in a separate cold primary-owner unit. The new context uses the actual
 existing decoder, ANM interpreter, contact, graze, bounds, timer, allocation and
-publication providers where supplied. Unimplemented workers remain unresolved
-semantic dependencies. This linked diagnostic cannot be run as a game or as a
-source runtime fixture. The extent and linkage comparison do not close the
+publication providers where supplied. All direct control workers now have
+source, but further transitive bindings and exactness remain open.
+This linked diagnostic cannot be run as a game or as a source runtime fixture. The extent and linkage comparison do not close the
 worker bodies, the pool's callback wrapper or runtime parity.
 
 The separate selected `recycle-session-actor-record` cold context takes the

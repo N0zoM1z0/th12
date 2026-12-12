@@ -104,7 +104,13 @@ source. Vertical wrap `40C0B0/183` is strictly exact with six fields and
 the actual tick and LTCG-visible bounds providers. Horizontal wrap
 `40C000/161` still has save/scheduling differences despite equal size;
 slot-1 `40B6F0/270` is 266/270. Both velocity workers and both wraps
-have focused VC9/CRT coverage. See SESSION_ACTOR_RECORD_TICK.md.
+have focused VC9/CRT coverage. The selected tick now binds all control
+workers and both actual title-music calls to the shared direct-event
+helper. The helper has its native 25 bytes and restores the tick's
+explicit DI event input. This exposes the remaining allocation problem:
+selected cold 1630/1586, all 56 fields and 30 calls, frame 24h vs 18h
+and record in EBX vs EBP. The worker-only 1570-byte diagnostic had
+dropped the required event input. See SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 record position control `40C230/369` now uses the actual vector
 tween and polar providers, with saved XYZ/speed on completion. Selected cold
