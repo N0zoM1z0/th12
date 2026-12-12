@@ -40,6 +40,20 @@ nonzero. Worker flags are not frozen across calls. The numeric worker names
 identify reviewed flag bindings only; they do not assert nominal names or
 provide a replacement for still-unsourced control bodies.
 
+### Control 400h: offscreen travel
+
+`StepSessionActorRecordControl400` (`0x0040C480`, 1,062 bytes) subtracts one
+through the actual stage timer service. Timed slot 12's generic `duration`
+field at record+998h acts as a mode flag here: when zero, or when the ordinary
+sprite rectangle still overlaps the field, only the countdown decides.
+Otherwise the worker builds the unit heading from the record angle and four
+rays from the record position to the sprite-expanded field corners (top left,
+top right, bottom left, bottom right). It normalizes each ray with D3DX and
+stores cross and dot projections in separate four-float arrays. Both closed
+sides of the heading must contain a forward corner; a zero cross product
+qualifies on either side. The predicate and the positive countdown must both
+hold to continue. Completion toggles only bit 400h and returns one.
+
 The tail runs controls 20000h and 40000h only with a sprite present. Unless
 400h is active or protection is positive, it asks the actual extended bounds
 owner using the current sprite's width and height. A cull recycles without
@@ -87,3 +101,22 @@ differences. Independent native review confirms 29 instructions through RET,
 branch or absolute interior candidate. Its origin remains indeterminate.
 A fresh selected cold replay after the tick redispatch edit also passes.
 This acceptance is restricted to the slot reset; no tick bytes are credited.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit step-session-actor-travel-control
+scripts/repo-python scripts/compare-linked-function.py --unit step-session-actor-travel-control
+scripts/repo-python scripts/test-session-actor-travel-control.py
+```
+
+Control 400h's separate selected cold result is 1,060/native1,062 with native
+EDI input, a 38h frame, both projection arrays at their native homes, and every
+one of the 28 external fields accounted for (seven call sites). The position
+pointer is formed only in the optional bounds check. The heading and ray
+stack homes are exchanged and x87 scheduling still differs; strict comparison
+rejects the extent. The real-CRT fixture exercises the countdown, bounds
+bypass, inward/outward and tangent headings with the actual timer, polar and
+bounds providers and Wine's D3DX normalization. The comparison PE instead
+uses diagnostic anchors and is not runnable. Adding the actual worker to the
+full tick graph changes its candidate from 1,634 to 1,632 bytes in both the
+retained-object relink and the fresh selected cold build. All 56 tick fields
+and 30 call occurrences are accounted for, but neither owner is exact.

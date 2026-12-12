@@ -1622,7 +1622,13 @@ that give them their native EAX/ECX register arguments.
 
 The record update 004099E0 dispatches the control-flag handlers 0040B670 to
 0040C480 with each record in a different register (EDX, EAX, EDI). Those ABIs
-come from the real caller. The wall-bounce helpers are an exception: top and
+come from the real caller. The 400h travel worker at 0040C480 uses that EDI
+context and projects normalized rays from the record to the four sprite-expanded
+field corners on both axes of its heading. Keep the two ordered half-plane
+reductions separate. A corner directly ahead belongs to both; an outside
+record missing a forward corner on at least one side completes immediately. See
+[record tick](SESSION_ACTOR_RECORD_TICK.md#control-400h-offscreen-travel).
+The wall-bounce helpers are an exception: top and
 bottom (0040BE50/0040BE90, ECX) and right and left (0040BDE0/0040BD70, ESI)
 are exact with a small probe. Timed control 4 holds the replacement speed,
 count, limit and wall mask (1 top, 2 bottom, 4 left, 8 right, 10h count only).

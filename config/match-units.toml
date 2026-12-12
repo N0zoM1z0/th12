@@ -18735,8 +18735,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionActorRecordTick.cpp"
 inputs = ["src/SessionActorRecordTick.hpp", "src/SessionActorEmissionFields.hpp", "src/SessionActorFilesLifetime.hpp", "src/SecondaryContactRectangle.hpp", "src/AnimationVmExecutionState.hpp", "src/MainRuntime.hpp"]
-support_sources = ["src/SessionActorRecordRecycle.cpp", "src/SessionActorRecordPoolUpdate.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryContactRectangle.cpp", "src/SecondaryGraze.cpp", "src/AnimationVmDirectEvent.cpp", "src/StageTimerOffset.cpp", "src/SessionActorRecordBounce.cpp", "src/SessionActorRecordBounds.cpp", "src/AnimationVmExecution.cpp", "probes/session-actor-record-tick-context.cpp"]
-normal_support_sources = ["src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordBounds.cpp"]
+support_sources = ["src/SessionActorRecordRecycle.cpp", "src/SessionActorRecordPoolUpdate.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryContactRectangle.cpp", "src/SecondaryGraze.cpp", "src/AnimationVmDirectEvent.cpp", "src/StageTimerOffset.cpp", "src/SessionActorRecordBounce.cpp", "src/SessionActorRecordBounds.cpp", "src/AnimationVmExecution.cpp", "probes/session-actor-record-tick-context.cpp", "src/SessionActorRecordTravelControl.cpp", "src/RecordPolarPairs.cpp"]
+normal_support_sources = ["src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordBounds.cpp", "src/RecordPolarPairs.cpp"]
 output_dir = "build/match-linked/SessionActorRecordTick"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SessionActorRecordTickProbe@4"
@@ -18818,6 +18818,51 @@ size = 162
 linkages = [
   { offset = 55, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
   { offset = 129, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.step-session-actor-travel-control]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordTravelControl.cpp"
+inputs = ["src/SessionActorRecordTick.hpp", "src/SessionActorEmissionFields.hpp", "src/SecondaryActorInstructionHooks.hpp", "src/RecordPolarPairs.hpp"]
+support_sources = ["src/SessionActorRecordTick.cpp", "src/SessionActorRecordBounds.cpp", "src/RecordPolarPairs.cpp", "src/StageTimerOffset.cpp", "probes/session-actor-record-tick-context.cpp"]
+normal_support_sources = ["src/SessionActorRecordBounds.cpp", "src/RecordPolarPairs.cpp"]
+output_dir = "build/match-linked/SessionActorRecordTravelControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordTickProbe@4"
+functions = ["StepSessionActorRecordControl400"]
+symbol = "?StepSessionActorRecordControl400@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040C480
+size = 1062
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "__real@bf800000", target = 0x004A3DA8 },
+  { offset = 21, type = "REL32", symbol = "?AddStageTimerOffset@@YGXPAUStageTimerView@@M@Z", target = 0x00464A20 },
+  { offset = 69, type = "REL32", symbol = "?IsSessionActorRectangleOutside@@YIHPBUCameraVector@@MM@Z", target = 0x00409970 },
+  { offset = 104, type = "REL32", symbol = "?SetPolar@PolarPair0040D4D0@@QAEXMM@Z", target = 0x0040D4D0 },
+  { offset = 119, type = "DIR32", symbol = "__real@c078000000000000", target = 0x004A3D90 },
+  { offset = 125, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 150, type = "DIR32", symbol = "__real@c07c000000000000", target = 0x004A4160 },
+  { offset = 162, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A40B0 },
+  { offset = 177, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x0046C6CE },
+  { offset = 245, type = "DIR32", symbol = "__real@4078000000000000", target = 0x004A3D80 },
+  { offset = 251, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 274, type = "DIR32", symbol = "__real@c07c000000000000", target = 0x004A4160 },
+  { offset = 283, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A40B0 },
+  { offset = 298, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x0046C6CE },
+  { offset = 369, type = "DIR32", symbol = "__real@c078000000000000", target = 0x004A3D90 },
+  { offset = 375, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 396, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50 },
+  { offset = 404, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A40B0 },
+  { offset = 419, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x0046C6CE },
+  { offset = 482, type = "DIR32", symbol = "__real@4078000000000000", target = 0x004A3D80 },
+  { offset = 488, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 513, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50 },
+  { offset = 525, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A40B0 },
+  { offset = 540, type = "REL32", symbol = "_D3DXVec2Normalize@8", target = 0x0046C6CE },
+  { offset = 594, type = "DIR32", symbol = "__real@c479c000", target = 0x004A4158 },
+  { offset = 623, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x004A4150 },
+  { offset = 823, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x004A4150 },
+  { offset = 996, type = "DIR32", symbol = "__real@c08f300000000000", target = 0x004A4148 },
 ]
 
 [units.execute-secondary-actor-instruction]
