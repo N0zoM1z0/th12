@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 reference update436BA0/2652 and three helpers437730/101,
+4399D0/109,439A40/202 now sourced. Real shot/result paths, 128 damage
+areas, bounds/timers, firing cadence. Incremental2536/2652 and95/96/179
+helper sizes; all candidate fields mapped. Three transitive owners
+remain open; nonexact. See SESSION_REFERENCES_UPDATE.md.
+
 December 12 result-menu fixture passes twelve cases with actual
 capture queue, lookup and sound-effect stop. EnqueueRenderCapture
 4356D0/103 remains strict exact in fresh actual result context.

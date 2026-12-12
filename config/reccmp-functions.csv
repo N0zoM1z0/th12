@@ -1091,3 +1091,7 @@ UpdateTitleOpeningPage,0x0043FCB0,function
 UpdateSecondaryShots,0x00439B10,function
 OpenReplayResultMenu,0x00433710,function
 OpenCompletedReplayResultMenu,0x00433870,function
+UpdateSessionReferences,0x00436BA0,function
+SessionReferenceAngleTo,0x00437730,function
+EmitScheduledSecondaryShots,0x004399D0,function
+UpdateSecondaryShotSchedule,0x00439A40,function

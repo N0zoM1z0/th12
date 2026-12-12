@@ -1090,3 +1090,7 @@ UpdateTitleOpeningPage
 UpdateSecondaryShots
 OpenReplayResultMenu
 OpenCompletedReplayResultMenu
+UpdateSessionReferences
+SessionReferenceAngleTo
+EmitScheduledSecondaryShots
+UpdateSecondaryShotSchedule
