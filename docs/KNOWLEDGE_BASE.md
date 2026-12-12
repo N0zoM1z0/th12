@@ -567,7 +567,11 @@ the creation record base, not at its value array. In the dispatcher laser
 path, VM normal COFF and the independently established no-EH laser support
 profile must be combined: VM normal COFF alone introduces unwind handlers,
 whereas both together retain the native EAX allocation receiver and the four
-complete constructor matches.
+complete constructor matches. The recursive emission package's outer record
+tick is now sourced: motion and contact state, live timed-control completion,
+publication and retirement are recovered separately from the timed worker
+owners. The slot reset at `409350` replays exact in its actual tick context.
+See [record tick](SESSION_ACTOR_RECORD_TICK.md).
 
 ## Stored-score allocation and initializer owners
 

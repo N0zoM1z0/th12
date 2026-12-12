@@ -1098,3 +1098,5 @@ UpdateSecondaryShotSchedule,0x00439A40,function
 UpdateReferenceActiveState,0x004364F0,function
 BeginReferenceDefeatState,0x004381E0,function
 BeginSessionBombAction,0x00406BF0,function
+TickSessionActorRecord,0x004099E0,function
+RecycleSessionActorRecord,0x00409350,function

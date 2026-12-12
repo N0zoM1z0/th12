@@ -1,4 +1,5 @@
 #include "SecondaryContactClassification.hpp"
+#include "SecondaryContactRectangle.hpp"
 #include "SecondaryContact.hpp"
 #include "RuntimeSessionLifetime.hpp"
 #include "SessionHostLifetime.hpp"
@@ -11,11 +12,6 @@ struct SecondaryContactBoxFieldsView
     unsigned char unknown000[0x9cc];
     CameraVector minimum, maximum;
 };
-struct SecondaryContactExtent
-{
-    float width, height;
-};
-
 int ClassifySecondaryContactRectangle(const CameraVector *position,
     const SecondaryContactExtent *extent)
 {

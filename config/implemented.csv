@@ -1097,3 +1097,5 @@ UpdateSecondaryShotSchedule
 UpdateReferenceActiveState
 BeginReferenceDefeatState
 BeginSessionBombAction
+TickSessionActorRecord
+RecycleSessionActorRecord

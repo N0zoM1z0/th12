@@ -286,8 +286,9 @@ native+10 and positioned-sound call field at+7E versus native+7B. The native
 function saves EDI before the angle call and restores it after sound; the current
 candidate shrink-wraps that save/restore around the row loop. This is a real
 compiler control-flow/epilogue scheduling frontier, not an unresolved target or
-missing function. Do not hide it with assembly or padding. The actual4099E0
-record tick is another updater caller, not a supplied runtime closure.
+missing function. Do not hide it with assembly or padding. The actual `4099E0`
+record tick now also has [complete source and a selected first cold comparison](SESSION_ACTOR_RECORD_TICK.md);
+its lower timed workers are not a supplied runtime closure.
 
 The initial range helper captured both float endpoints by value: full2096/2064,
 1816 differences. Keeping field references captures the span before PRNG and
