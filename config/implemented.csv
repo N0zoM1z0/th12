@@ -567,6 +567,7 @@ DrawSecondaryRibbonEmitter
 ReleaseSecondaryRibbonEmitter
 HandleSecondaryRibbonEmitterEvent
 UpdateSecondaryRibbonEmitter
+BeginSecondaryEndingController
 RunSecondaryEndingController
 SecondaryActorEndingCallback
 UpdateSecondaryActorState

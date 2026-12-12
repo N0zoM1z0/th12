@@ -56,6 +56,13 @@ with all 14 linked fields, native stack/RET8 and child EDI. Standalone
 cold 582/582 still omits the native ECX save and fails the strict field
 manifest. Real-CRT creation example passes. See ACTOR_CONSTRUCTION.md.
 
+The actual ending startup `44A8A0/703`, another creator caller, now has
+complete source. Selected cold 677/703 with all 13 direct calls and 35 of
+37 fields. Its private top-level ABI awaits the live 44A2D0 update owner.
+Bounded CRT startup checks pass both locks and all four modes. The related
+dispatcher relink still has 17,628/17,740 and 143 classes; the creator is
+582/582 but retains its register discrepancy. See SECONDARY_ENDING_SPAWN.md.
+
 December 12 viewer Update `40EE80/1228` is exact in the actual creator
 context: selected cold `--unit update-script-viewer-with-factory`, all 78
 fields and zero differences. The spawn field binds the real creator at
