@@ -26649,7 +26649,27 @@ functions = ["LaserLineInf::Slot40"]
 symbol = "?Slot40@LaserLineInf@@UAEHXZ"
 target_address = 0x00429150
 size = 677
-linkages = []
+linkages = [
+  { offset = 28, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880 },
+  { offset = 74, type = "DIR32", symbol = "__real@c068000000000000", target = 0x004A3D60 },
+  { offset = 95, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 123, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50 },
+  { offset = 251, type = "REL32", symbol = "?CreateSessionLaser@SessionLaserFactorySettingsView@@QBEIH@Z", target = 0x00428450 },
+  { offset = 281, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50 },
+  { offset = 331, type = "DIR32", symbol = "__real@408c000000000000", target = 0x004A4180 },
+  { offset = 367, type = "REL32", symbol = "?CreateSessionLaser@SessionLaserFactorySettingsView@@QBEIH@Z", target = 0x00428450 },
+  { offset = 393, type = "DIR32", symbol = "__real@c3400000", target = 0x004A3D98 },
+  { offset = 446, type = "DIR32", symbol = "__real@4078000000000000", target = 0x004A3D80 },
+  { offset = 459, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 475, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 500, type = "REL32", symbol = "?CreateSessionLaser@SessionLaserFactorySettingsView@@QBEIH@Z", target = 0x00428450 },
+  { offset = 522, type = "DIR32", symbol = "__real@43400000", target = 0x004A3D88 },
+  { offset = 572, type = "DIR32", symbol = "__real@4078000000000000", target = 0x004A3D80 },
+  { offset = 586, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A3CD8 },
+  { offset = 602, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 627, type = "REL32", symbol = "?CreateSessionLaser@SessionLaserFactorySettingsView@@QBEIH@Z", target = 0x00428450 },
+  { offset = 662, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90 },
+]
 
 [units.secondary-actor-tracking-flags]
 artifact_kind = "linked-pe"

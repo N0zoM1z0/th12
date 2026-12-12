@@ -219,12 +219,22 @@ suppressing the boundary-state cleanup. Each emitted copy reuses the stored
 method clears bit `0x100` at `+0x430` and queues the signed follow-up sound at
 settings offset `0x1e4` when it is nonnegative.
 
-The source uses the existing paired polar primitive and angle normalizer; it
-adds no assembly or padding. A focused VC9/i386 real-CRT fixture covers all four
-edges, two-edge corner fan-out, disabled emission, follow-up sound and the
-no-crossing paths. The fixture passes. `LaserLineInf::Slot40` remains a natural
-source implementation, not an exact linked-code claim: the current isolated
-member-view candidate is 568/native677 bytes.
+The source uses the existing paired polar primitive and angle normalizer.
+For each selected edge, the full three-word endpoint is copied into the live
+settings before the edge-specific reflection. Separate settings views in the
+four arms restore the four native base computations. The zero-margin test uses
+ordered exterior comparisons; an unordered coordinate neither selects an edge
+on its own axis nor masks a crossing on the other axis. The VC9/i386 real-CRT
+boundary fixture passes unordered, exact-edge, corner, suppression and sound
+cases. Its factory/sound observers are not the native effect providers.
+
+The selected cold isolated owner is 630/native677 bytes (previously 574 in the
+same graph), with 19 fields on each side. The native contract now lists every
+linked field: eight calls and eleven constant references, including distinct
+float and double edge constants. Extent still rejects strict replay. A later
+primary-only trial putting polar XY and the final endpoint at one base gives
+652/677 and the native 10h frame; it has not yet been retained or cold-replayed.
+The current frame is 18h and private factory ABI differences remain.
 
 The source models the settings record as the receiver of
 `SessionLaserFactorySettingsView::CreateSessionLaser`, with family as its explicit
@@ -233,9 +243,9 @@ but the pinned LTCG experiments do not recover the private EDI convention.
 The isolated family-0 edge graph constant-propagates the selector and produces
 a 150-byte candidate; its callsite pushes the settings pointer and the body
 returns with `RET 4`, so this is not equivalent to the native call protocol.
-The standalone factory probe produces 217 bytes versus 208 native and uses two
-stack arguments plus `RET 8`. Neither candidate is exact; no assembly or padding
-is used to force the private convention.
+The standalone factory still uses two stack arguments plus `RET 8`. Neither
+candidate is exact; no assembly or padding is used to force the private
+convention.
 
 ## Session laser factory and owner-list publication
 

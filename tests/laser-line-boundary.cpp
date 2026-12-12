@@ -3,6 +3,7 @@
 #include "SessionLaserFactory.hpp"
 #include "SoundEffectEnqueue.hpp"
 #include <assert.h>
+#include <float.h>
 #include <math.h>
 #include <string.h>
 
@@ -110,6 +111,29 @@ void ExactEdgesDoNotWrap()
     assert(g_Creatures == 0 && state.boundaryState == 0x1ff);
 }
 
+void UnorderedCoordinateDoesNotMaskOtherEdges()
+{
+    LaserLineStorage storage;
+    LaserLineInf *laser = reinterpret_cast<LaserLineInf *>(storage.bytes);
+    const unsigned int nanBits = 0x7fc12345u;
+    float nan;
+    memcpy(&nan, &nanBits, sizeof(nan));
+
+    Reset(laser, nan, 10.0f, 0.0f, 0.0f, 0xf, 4.0f);
+    assert(laser->LaserLineInf::Slot40() == 0);
+    assert(g_Creatures == 0);
+
+    Reset(laser, nan, -10.0f, 0.0f, 0.0f, 0xf, 4.0f);
+    assert(laser->LaserLineInf::Slot40() == 1);
+    assert(g_Creatures == 1 && _isnan(g_Captured[0].position.x));
+    assert(g_Captured[0].position.y == 10.0f && g_Captured[0].position.z == 0.0f);
+
+    Reset(laser, 200.0f, nan, 0.0f, 0.0f, 0xf, 4.0f);
+    assert(laser->LaserLineInf::Slot40() == 1);
+    assert(g_Creatures == 1 && _isnan(g_Captured[0].position.y));
+    assert(g_Captured[0].position.x == 184.0f && g_Captured[0].position.z == 0.0f);
+}
+
 void FourEdges()
 {
     LaserLineStorage storage;
@@ -183,6 +207,7 @@ int main()
 {
     InsideAndUnselectedEdges();
     ExactEdgesDoNotWrap();
+    UnorderedCoordinateDoesNotMaskOtherEdges();
     FourEdges();
     CornerAndSuppression();
     return 0;

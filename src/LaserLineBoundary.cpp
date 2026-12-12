@@ -23,91 +23,98 @@ typedef char LaserLineBoundaryStateLayout[(
     offsetof(LaserLineBoundaryStateView, edgeFlags) == 0x184 &&
     offsetof(LaserLineBoundaryStateView, boundaryState) == 0x430) ? 1 : -1];
 
-const float kPi = 3.1415927410125732f;
+const double kPi = 3.1415927410125732;
 const double kLeft = -192.0;
 const double kRight = 192.0;
 const double kTop = 0.0;
 const double kBottom = 448.0;
 const double kWidth = 384.0;
 const double kHeight = 896.0;
+
+__forceinline bool PointWithinBounds(const CameraVector &point, float margin)
+{
+    return !(point.x + margin <= kLeft || point.x - margin >= kRight ||
+        point.y + margin <= kTop || point.y - margin >= kBottom);
+}
 }
 
 int LaserLineInf::Slot40()
 {
     LaserLineBoundaryStateView &state =
         *reinterpret_cast<LaserLineBoundaryStateView *>(this);
-    LaserLineInitialDataView &settings =
-        *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
-
     SessionObjectPolarPair direction;
     direction.SetPolar(angle, length);
-    const float endX = position.x + direction.x;
-    const float endY = position.y + direction.y;
-    // Only strict interior points are untouched. The edge flags select which
-    // reflected/translated copy is emitted when the endpoint crosses a side.
-    if (endX > kLeft && endX < kRight && endY > kTop && endY < kBottom)
+    const CameraVector endpoint = {position.x + direction.x, position.y + direction.y, 0.0f};
+    // The endpoint has no extent. Unordered components do not by themselves
+    // place it outside the rectangle or select a side for emission.
+    if (PointWithinBounds(endpoint, 0.0f))
         return 0;
 
-    bool crossedBoundary = false;
-    if ((state.edgeFlags & 1) && endY < kTop)
+    int crossedBoundary = 0;
+    if ((state.edgeFlags & 1) && endpoint.y < kTop)
     {
         if (!(state.edgeFlags & 0x10))
         {
-            settings.position.x = endX;
-            settings.position.y = -endY;
-            settings.position.z = 0.0f;
+            LaserLineInitialDataView &settings =
+                *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
+            settings.position = endpoint;
+            settings.position.y = -settings.position.y;
             settings.angle = -angle;
             settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
-        crossedBoundary = true;
+        crossedBoundary = 1;
     }
-    if ((state.edgeFlags & 2) && endY > kBottom)
+    if ((state.edgeFlags & 2) && endpoint.y > kBottom)
     {
         if (!(state.edgeFlags & 0x10))
         {
-            settings.position.x = endX;
-            settings.position.y = static_cast<float>(kHeight - endY);
-            settings.position.z = 0.0f;
+            LaserLineInitialDataView &settings =
+                *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
+            settings.position = endpoint;
+            settings.position.y = static_cast<float>(kHeight - settings.position.y);
             settings.angle = -angle;
             settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
-        crossedBoundary = true;
+        crossedBoundary = 1;
     }
-    if ((state.edgeFlags & 4) && endX < kLeft)
+    if ((state.edgeFlags & 4) && static_cast<float>(kLeft) > endpoint.x)
     {
         if (!(state.edgeFlags & 0x10))
         {
-            settings.position.x = static_cast<float>(-endX - kWidth);
-            settings.position.y = endY;
-            settings.position.z = 0.0f;
-            settings.angle = NormalizeAngle(-angle - kPi);
+            LaserLineInitialDataView &settings =
+                *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
+            settings.position = endpoint;
+            settings.position.x = static_cast<float>(-settings.position.x - kWidth);
+            settings.angle = NormalizeAngle(static_cast<float>(-angle - kPi));
             settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
-        crossedBoundary = true;
+        crossedBoundary = 1;
     }
 
-    if ((state.edgeFlags & 8) && endX > kRight)
+    if ((state.edgeFlags & 8) && static_cast<float>(kRight) < endpoint.x)
     {
         if (!(state.edgeFlags & 0x10))
         {
-            settings.position.x = static_cast<float>(kWidth - endX);
-            settings.position.y = endY;
-            settings.position.z = 0.0f;
-            settings.angle = NormalizeAngle(-angle - kPi);
+            LaserLineInitialDataView &settings =
+                *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
+            settings.position = endpoint;
+            settings.position.x = static_cast<float>(kWidth - settings.position.x);
+            settings.angle = NormalizeAngle(static_cast<float>(-angle - kPi));
             settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
-        crossedBoundary = true;
+        crossedBoundary = 1;
     }
 
     if (!crossedBoundary)
         return 0;
 
+    int followupSound = reinterpret_cast<const LaserLineInitialDataView *>(extension.bytes)->followupSound;
     state.boundaryState &= ~0x100u;
-    if (settings.followupSound >= 0)
-        QueueMenuSound(static_cast<int>(state.edgeFlags), settings.followupSound);
+    if (followupSound >= 0)
+        QueueMenuSound(static_cast<int>(state.edgeFlags), followupSound);
     return 1;
 }
