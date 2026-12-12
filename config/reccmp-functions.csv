@@ -440,6 +440,11 @@ CreateSessionHost,0x0041DF40,function
 ReleaseSessionHost,0x0041E000,function
 UpdateSessionHost,0x0041E020,function
 SessionHostUpdateCallback,0x0041F8D0,function
+DrawSessionHostHud,0x0041EFB0,function
+DrawSessionHostOverlay,0x0041F040,function
+SessionHostDrawCallback,0x0041F8E0,function
+SessionHostOverlayCallback,0x0041F8F0,function
+ReadSessionDistortionBestTime,0x0041D0B0,function
 StartSessionRetainedCompletion,0x00421350,function
 DestroySessionReferences,0x00436270,function
 ReleaseSessionReferences,0x004364D0,function
@@ -699,6 +704,7 @@ EmitSessionActorRecords,0x0040B5E0,function
 ExecuteSecondaryActorInstruction,0x004154D0,function
 QueueAsciiText,0x004014F0,function
 FormatAsciiText,0x004015C0,function
+QueueAsciiGroupedNumber,0x00401610,function
 ClassifyRotatedSecondaryContact,0x00437A80,function
 PullNearbySessionRecords,0x0041AA70,function
 ComputeActorRingDamage,0x0041ABA0,function

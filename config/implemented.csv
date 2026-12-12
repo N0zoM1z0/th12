@@ -439,6 +439,11 @@ CreateSessionHost
 ReleaseSessionHost
 UpdateSessionHost
 SessionHostUpdateCallback
+DrawSessionHostHud
+DrawSessionHostOverlay
+SessionHostDrawCallback
+SessionHostOverlayCallback
+ReadSessionDistortionBestTime
 StartSessionRetainedCompletion
 DestroySessionReferences
 ReleaseSessionReferences
@@ -693,6 +698,7 @@ EmitSessionActorRecords
 ExecuteSecondaryActorInstruction
 QueueAsciiText
 FormatAsciiText
+QueueAsciiGroupedNumber
 ClassifyRotatedSecondaryContact
 PullNearbySessionRecords
 ComputeActorRingDamage

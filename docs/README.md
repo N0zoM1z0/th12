@@ -84,6 +84,7 @@ anchor executables are never run.
 - [Reference initialization observations](SESSION_REFERENCES_INITIALIZATION.md)
 - [Session host state loading and cache consumption](SESSION_HOST_STATE.md)
 - [Session host update and retained animation interpreter boundary](SESSION_HOST_UPDATE.md)
+- [Session host drawing and display helpers](SESSION_HOST_DRAWING.md)
 - [Session actor-file records and projectile asset lifetime](SESSION_ACTOR_FILES.md)
 - [Retained-pool records, paired VM lifetimes and caller context](SESSION_RETAINED_POOL.md)
 - [Lower session cleanup and settings notification](SESSION_LOWER_CLEANUP.md)

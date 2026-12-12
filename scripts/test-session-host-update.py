@@ -9,7 +9,9 @@ from ltcg_link import ROOT, compile_source, run, tool_environment, windows_path
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--retained-interpreter', action='store_true')
+    examples = parser.add_mutually_exclusive_group()
+    examples.add_argument('--retained-interpreter', action='store_true')
+    examples.add_argument('--host-drawing', action='store_true')
     args = parser.parse_args()
     sources = ['src/SessionRetainedCompletion.cpp', 'src/StageTween.cpp', 'src/StageEasing.cpp']
     if args.retained_interpreter:
@@ -19,6 +21,11 @@ def main() -> None:
                     'src/EndingMessageDecode.cpp', 'src/AnimationVmOffsetById.cpp',
                     'src/AnimationVmSpriteById.cpp', 'src/SessionGrazeValue.cpp',
                     'src/SessionScore.cpp', 'src/MainRuntimeMode.cpp']
+    elif args.host_drawing:
+        name = 'session-host-drawing'
+        sources = ['src/SessionHostDrawing.cpp', 'src/AsciiQueuedGroupedNumber.cpp',
+                   'src/AsciiTextQueue.cpp', 'src/SessionDistortionBestTime.cpp',
+                   'src/SessionDistortionTimingCode.cpp']
     else:
         name = 'session-host-update'
         sources.append('src/SessionHostUpdate.cpp')

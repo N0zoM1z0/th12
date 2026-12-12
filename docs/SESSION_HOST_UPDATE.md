@@ -176,6 +176,12 @@ so neither change replaces the selected registered graph. Adding the actual
 lookup and event providers to that control folds more sites (4,292 bytes,
 277/288 fields) rather than restoring the remaining three calls. Split text
 tails and a different wait-branch spelling alone also did not recover them.
+Isolating the real formatter with the real lookup and timers recovers both
+opcode-17 calls. Keeping the native live renderer reads in layouts 7–9 in
+that provider graph gives 4,324/4,468 and 286/288 field roles. Only one
+renderer operand and one lookup call then remain missing. The EDI/`0x50`
+entry and the shortened host callback are unchanged, so this is a graph
+control, not the selected interpreter or a new exact claim.
 
 ### Opcode 21 completion setup (`00421350`)
 

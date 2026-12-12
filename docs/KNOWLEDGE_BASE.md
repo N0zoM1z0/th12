@@ -6,6 +6,15 @@ ledgers, recipes and [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older sections describe that checkpoint, not an active
 assignment. Raw reports and caches may be absent.
 
+## Session host drawing and display helpers
+
+The priority-59 HUD and 2,191-byte priority-44 overlay are distinct workers.
+The overlay now retains both renderer lookups for bonus alpha, live timer
+frames and a checked best-time read, independent bar markers and the real
+ASCII request queue. The live power-row offsets recover the three native
+arithmetic constant roles. See [host drawing](SESSION_HOST_DRAWING.md) for
+complete comparisons and the ordinary-COFF adapter context.
+
 ## Session host update and retained child
 
 The complete priority-25 update is now sourced at `0041E020`. Preserve the
