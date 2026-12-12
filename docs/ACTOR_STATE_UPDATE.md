@@ -102,6 +102,16 @@ hidden result at the state call sites. The real easing provider is present;
 `StepStageVectorTween` remains 906/883 in these contexts and state remains
 4,783/4,773. This does not invalidate the separately exact tween recipe.
 
+A later retained-object dispatcher re-link separates the callable timer entry
+from the assignments that inline inside `StageTween.cpp`. With the creator's
+existing timer stores expressed directly, the state updater in that graph
+shrinks from 4,833 to 4,673 bytes against 4,773 native and restores both
+`SetStageTimer` calls. All native direct-call roles are present, but its
+unaligned frame is unchanged and it decodes only 139 of the 141 required
+linked fields. The enclosing dispatcher remains 17,640/17,740 with the same
+486 direct-call multiset; the creator remains 582/582 with 14 differences.
+This control does not replace the selected graph or its existing acceptance.
+
 The address-anchor image is never executed. No whole-state runtime, recursive
 controller gate, native product or original-game equivalence is claimed.
 The actual [00412990 creator](ACTOR_CONSTRUCTION.md) now has complete source,
