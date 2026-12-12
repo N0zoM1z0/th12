@@ -42,6 +42,17 @@ struct Manager : SecondaryManager
     virtual float ReadGlobalFloat(int reference) { assert(reference == -2); return globalReal; }
     virtual float *GlobalFloatPointer(int reference) { assert(reference == -2); return &globalReal; }
 };
+struct MathDestinationManager : Manager
+{
+    int destinationCalls;
+    MathDestinationManager() : destinationCalls(0) {}
+    virtual float *GlobalFloatPointer(int reference)
+    {
+        assert(main.stack.top == 0);
+        ++destinationCalls;
+        return Manager::GlobalFloatPointer(reference);
+    }
+};
 bool Near(float first, float second)
 { return fabs(static_cast<double>(first) - second) < 0.00001; }
 float Bits(unsigned int bits)
@@ -130,13 +141,17 @@ void ValuesAndMath()
     { Manager m; Stream s; SecondaryValue *a=Args(s.Add(87,5,1));
       a[0].real=0; a[1].real=1; a[2].real=2; a[3].real=4; a[4].real=6;
       FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),0.9272952f)); }
+    { MathDestinationManager m; Stream s; SecondaryValue *a=Args(s.Add(87,5,31));
+      a[0].real=-2; a[1].real=a[2].real=a[3].real=a[4].real=-1;
+      PushFloat(m,2.0f); PushFloat(m,1.0f); PushFloat(m,6.0f); PushFloat(m,4.0f);
+      FinishOne(m,s); assert(Near(m.globalReal,0.9272952f) && m.destinationCalls==1); }
     { Manager m; Stream s; SecondaryValue *a=Args(s.Add(89,3,1));
       a[0].real=0; a[1].real=0; a[2].real=4;
       FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),-2.2831855f)); }
-    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(89,3,7));
-      a[0].real=0; a[1].real=-1; a[2].real=-1;
+    { MathDestinationManager m; Stream s; SecondaryValue *a=Args(s.Add(89,3,7));
+      a[0].real=-2; a[1].real=-1; a[2].real=-1;
       PushFloat(m,2.0f); PushFloat(m,0.25f);
-      FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),1.75f));
+      FinishOne(m,s); assert(Near(m.globalReal,1.75f) && m.destinationCalls==1);
       assert(m.main.stack.top==0); }
 }
 void Control()

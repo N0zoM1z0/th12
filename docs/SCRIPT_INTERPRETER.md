@@ -13,7 +13,7 @@ generic execution owner.
 
 | TH12 entry | Owner | Native bytes | Cold status |
 | --- | --- | ---: | --- |
-| 00467170 | RunSecondaryScript | 7,194 | 7,170-byte frontier in both selected graphs |
+| 00467170 | RunSecondaryScript | 7,194 | 7,222-byte frontier in both selected graphs |
 | 00468D90 | UpdateSecondaryScripts | 142 | Exact in the actor-state caller graph |
 | 00406680 | SecondaryScriptSine | 31 | Exact normal COFF |
 | 00406170 | SecondaryScriptCosine | 31 | Exact normal COFF |
@@ -154,6 +154,31 @@ Doing so in 87 and 89 recovered the destination call in 89, but duplicated the
 instruction advance that native branches to. This retained-object control was
 7,202/7,194 with 196/198 fields and an unchanged selector map. Neither variant
 was selected.
+
+### Keep the angle result cells independent
+
+Opcodes 87 and 89 now use their own `SecondaryValue` result cells, then resolve
+and write the float destination. This retains the native read and outgoing-slot
+order and stops VC9 from folding both stores into opcode 82. The candidate
+again has independent destination calls and x87 result stores, each followed
+by the common instruction advance. A shared result cell merged the 89 tail
+again; reusing the 87 result storage for an input double retained the calls
+but grew the stack and the opcode interval.
+
+Both cold interpreter graphs are 7,222/7,194 bytes with 197/198 linked
+fields and the unchanged 90-byte selector map. Opcodes 87 and 89 are 120/114
+and 64/58, respectively. Their new result homes are still high in the frame
+rather than at native `ESP+0x10`, so their encodings differ. The VM pointer
+is still ESI, not EDI. The remaining missing role is the second
+`PushSecondaryValue` in 84. Strict comparison rejects the complete extent.
+Reading the stack and tag directly in split negation controls restored that
+push but substituted an inline x87 conversion for the native CRT call.
+Neither that rewrite nor the 86 volatile rounding control is selected.
+
+The typed-pop fixture now also verifies that 87 and 89 consume all their
+referenced inputs in native order before resolving the global destination,
+which is called once per opcode. Only the affected exact scheduler and
+polar helper were cold-replayed; both passed with zero differences.
 
 ## Actual-source execution
 
