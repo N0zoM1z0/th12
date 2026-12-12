@@ -2168,6 +2168,15 @@ in 256/280 for the perspective-camera selector, whose caller specializes its
 runtime and index in the current graph. Do not try to supply this load with
 an independent input that the native dispatcher does not have.
 
+The [dedicated selector](ACTOR_INSTRUCTIONS.md) now matches exactly in a
+real variable-renderer graph. Adding the same providers to the dispatcher
+still specializes both selector inputs. Factoring the existing runtime-scene
+and ASCII camera operations through the selector in a diagnostic restores the
+runtime base in ESI but uses a stacked index; the selector is 70/62 and the
+alternate callers differ from their native inlined paths. This diagnostic
+recovers the missing absolute role but leaves 17,612/17,740 and the same
+interval deviation. The factoring is not retained.
+
 Spelling out the native lock sample and both bind/publish/unlock tails removed
 the third bind, but the compiler still shared the two front publishers and
 unlock tails. This put 263 at 454/493 and the complete dispatcher at

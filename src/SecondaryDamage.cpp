@@ -19,12 +19,12 @@ int __stdcall ComputeSecondaryDamage(const CameraVector *position,const CameraVe
 {
     SecondaryActorReferencesView *references=g_SecondaryActorReferences;
     SecondaryDamageOwnerView *owner=reinterpret_cast<SecondaryDamageOwnerView *>(references);
-    if(owner->frame.current==owner->frame.previous) return 0;
     int damage=0;
+    if(owner->frame.current==owner->frame.previous) return 0;
     CameraVector targetMaximum, targetMinimum;
     const double targetHalfWidth=size->x*0.5;
-    const double targetHalfHeight=size->y*0.5;
     targetMinimum.x=static_cast<float>(position->x-targetHalfWidth);
+    const double targetHalfHeight=size->y*0.5;
     targetMinimum.y=static_cast<float>(position->y-targetHalfHeight);
     targetMaximum.x=static_cast<float>(position->x+targetHalfWidth);
     targetMaximum.y=static_cast<float>(position->y+targetHalfHeight);
@@ -33,12 +33,12 @@ int __stdcall ComputeSecondaryDamage(const CameraVector *position,const CameraVe
     {
         if(!shot->state || shot->state==2) continue;
         SecondaryMotionView &motion=shot->motion;
-        SecondaryShotDescriptor *descriptor=shot->descriptor;
-        const unsigned char geometryType=descriptor->type;
         CameraVector boxMinimum, boxMaximum;
         const double halfWidth=shot->width*0.5;
-        const double halfHeight=shot->height*0.5;
+        SecondaryShotDescriptor *descriptor=shot->descriptor;
+        const unsigned char geometryType=descriptor->type;
         boxMinimum.x=static_cast<float>(motion.position.x-halfWidth);
+        const double halfHeight=shot->height*0.5;
         boxMinimum.y=static_cast<float>(motion.position.y-halfHeight);
         boxMaximum.x=static_cast<float>(motion.position.x+halfWidth);
         boxMaximum.y=static_cast<float>(motion.position.y+halfHeight);

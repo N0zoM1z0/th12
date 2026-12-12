@@ -96,6 +96,11 @@ position arguments at the state call: the binder contribution there is
 235/228, unlike its dedicated exact graph. Capturing the animation ID by
 reference and naming the publication result also leave the state extent
 unchanged. Do not transfer the dedicated binder's ABI proof to this caller.
+Replacing the independent vector-tween probe with the real Stage script and
+record-position callers (separately and together) still leaves a stacked
+hidden result at the state call sites. The real easing provider is present;
+`StepStageVectorTween` remains 906/883 in these contexts and state remains
+4,783/4,773. This does not invalidate the separately exact tween recipe.
 
 The address-anchor image is never executed. No whole-state runtime, recursive
 controller gate, native product or original-game equivalence is claimed.

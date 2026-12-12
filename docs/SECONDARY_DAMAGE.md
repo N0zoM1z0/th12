@@ -209,3 +209,17 @@ Putting the position parameter before layer restores the factory's native
 EAX layer, ECX position and ESI allocated VM in that context. It remains
 377/369, with hidden-result homes and publisher/binder scheduling still open;
 neither diagnostic changes the maintained factory interface.
+
+## Width-first rounded bounds
+
+The target and shot now round the lower X bound before evaluating the
+half-height for the lower Y bound. In each case the width and height halves
+remain extended until the four float bounds are stored; the beam shift still
+reads height again. The shot width is sampled before its descriptor, and the
+accumulator is initialized before the equal-frame gate. The selected cold
+1,367/1,438 comparison now evaluates the initial target bounds and both lower
+shot bounds in the native order, keeping all 23 linked roles. Frame homes,
+shot rejection/FP cleanup and private creation scheduling still differ. The
+state and dispatcher retained-object relinks keep their extents and field roles.
+The real-CRT damage/contact fixture passes both lock modes, and the affected
+1,228-byte script viewer cold replay still has zero differences.

@@ -107,6 +107,15 @@ Layer traversal remains 125/126, and timer offset 106/96. Their complete
 size guards reject both frontiers. The real VM drawing producer and the native
 float-accumulation/store scheduling remain concrete follow-up leads.
 
+The exact [actor camera selector](ACTOR_INSTRUCTIONS.md) uses the real
+variable-renderer flush graph. In that context, capturing `g_RenderBatch`
+once before the conditional flush and leaving the post-transform reload
+separate reduces the perspective draft to four differences at `+0x10B..+0x10E`
+with all 12 fields bound. The remaining Y cross-product term loads the two
+multiply operands in the opposite order. Simple commutation, double
+intermediates and a scalar helper did not close it. The perspective draft
+is not retained or accepted.
+
 The initial overlay inherited TH11's animation layers 25/26; complete comparison
 exposed the TH12 immediates 26/27 and the source/test fixtures were corrected.
 Direct component assignment of the camera cross product initially produced
