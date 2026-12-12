@@ -38,8 +38,9 @@ Selected cold17612/17740, frame330h/native308h; opcode526 has four differences
 after all eight linked fields. Angle constructor reconfirms zero differences.
 Strict dispatcher extent rejects. The subsequent 256/280, 523 and 321/323
 stack-slot recovery shares the native +24h vector roles; selected relink
-frame320h vs308h and interval deviations244. Absolute homes still differ.
-See ACTOR_DISPATCHER.md.
+frame320h vs308h. 522 now has the three native difficulty tests and one row
+read. Latest relink17628/17740, interval deviations230; absolute homes and
+private ABI still differ. See ACTOR_DISPATCHER.md.
 
 December 12 record tick `4099E0/1586` with actual sourced pool caller
 `40A020/265` has selected cold1634 with all56 fields and30 native calls;

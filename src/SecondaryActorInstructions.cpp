@@ -1364,15 +1364,15 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             if (difficulty != 2) argument = 4;
         }
         unsigned short columns = static_cast<unsigned short>(ReadIntArgument(argument));
-        Request(this, index).columns = static_cast<short>(columns);
-        // Reload difficulty after the first store; keep each native selector
-        // comparison distinct, including the negative/default path.
-        difficulty = Settings().difficulty;
-        if (static_cast<unsigned int>(difficulty) > 2)
-            difficulty = 3;
-        argument = difficulty + 5;
+        SecondaryActorInstructionEmissionBaseView &record = StateRelativeRecord(this, index);
+        record.columns = static_cast<short>(columns);
+        // The row selector reads the live difficulty after writing columns.
+        int rowIndex = Settings().difficulty;
+        if (rowIndex != 0 && rowIndex != 1 && rowIndex != 2)
+            rowIndex = 3;
+        argument = rowIndex + 5;
         unsigned short rows = static_cast<unsigned short>(ReadIntArgument(argument));
-        Request(this, index).rows = static_cast<short>(rows);
+        record.rows = static_cast<short>(rows);
         break;
     }
     case 514:

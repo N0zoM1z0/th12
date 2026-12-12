@@ -2063,3 +2063,21 @@ to the publication zero vector moved the shared position nearer the native
 absolute home but worsened other branches, so that trial is not retained.
 The focused pair-tween CRT examples pass; no full dispatcher run or exact
 acceptance follows.
+
+## December 12: recover the 522 row selector tests
+
+Keep the selected state-relative emission record through the column store
+and row read. Reload difficulty after the column write and test explicitly
+for 0, 1 and 2; all other values select argument 8. VC9 now emits the three
+native comparisons without cloning the row reader, so the native index,
+column and row call roles each occur once in 522. A full split-selector
+trial gained a call and was not retained. The three tests still share the
+last addition in the candidate; native distributes it between branches.
+The 16-bit narrowing and private integer-reader register choices still
+produce different instructions.
+
+Selected retained-object comparison: 522 is 121/native136 bytes (was111),
+the complete dispatcher is 17,628/native17,740, and absolute interval
+deviations fall from 244 to 230. All 143 classes and the bounded 429/430
+and 526 results remain. The code/table audit finds the same remaining
+external roles; no exact acceptance.
