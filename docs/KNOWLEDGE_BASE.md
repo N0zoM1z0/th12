@@ -7,6 +7,13 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+The [actor perspective-camera selector](ACTOR_INSTRUCTIONS.md) is cold exact
+at 62 bytes and one field. Linking a real flush caller with an independent
+renderer (`SceneAnimationWorldState.cpp`) prevents the global-only flush
+specialization and restores ESI runtime, EBX index and EDI camera. The actual
+dispatcher still specializes its sole constant-input call; exactness in the
+standalone caller graph does not close that projection path.
+
 [Positioned script binding](SCENE_ANIMATION_FACTORY.md) is cold exact at
 228 bytes and five native fields. Capture one script pointer after reset for
 both instruction fields. The actual general factory caller and normal-COFF

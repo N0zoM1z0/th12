@@ -16987,16 +16987,15 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SecondaryInstructionPresentation.cpp"
 inputs = ["src/SecondaryInstructionPresentation.hpp", "src/StageSceneDrawing.hpp", "src/SecondaryMotion.hpp", "src/VmBindings.hpp"]
-support_sources = ["src/StagePerspectiveCamera.cpp", "src/AngleMath.cpp", "src/Random.cpp", "src/VmBindings.cpp", "probes/secondary-instruction-presentation-context.cpp"]
+support_sources = ["src/StagePerspectiveCamera.cpp", "src/AngleMath.cpp", "src/Random.cpp", "src/VmBindings.cpp", "probes/secondary-instruction-presentation-context.cpp", "src/RenderBatch.cpp", "src/SceneAnimationWorldState.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
-output_dir = "build/match-linked/SecondaryInstructionPresentation"
+output_dir = "build/match-linked/ActorInstructionCamera"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SecondaryInstructionPresentationProbe@32"
 functions = ["SelectActorInstructionCamera"]
 symbol = "?SelectActorInstructionCamera@@YGXPAUMainRuntimeView@@H@Z"
 target_address = 0x00402410
 size = 62
-frontier = true
 linkages = [
   { offset = 23, type = "REL32", symbol = "?ApplyStagePerspectiveCamera@@YGXPAUStagePerspectiveCameraView@@@Z", target = 0x00430A70 },
 ]

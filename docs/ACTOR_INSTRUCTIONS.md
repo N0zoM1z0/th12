@@ -361,7 +361,7 @@ through the existing actual camera, angle, RNG and mesh-lifetime providers.
 
 | Entry | Maintained role | Cold complete result |
 | --- | --- | --- |
-| 402410/62 | `SelectActorInstructionCamera` | 62 bytes, eight private-register differences; sole callee bound |
+| 402410/62 | `SelectActorInstructionCamera` | Exact linked owner; sole perspective-camera call |
 | 402F20/21 | `DeleteActorInstructionMeshScalar` | Exact compiler-emitted scalar deleting destructor; two real callees |
 | 4061B0/20 | `ConstructActorInstructionAngle` | Exact linked constructor; real NormalizeAngle |
 | 408910/32 | `SetActorInstructionMotionAngle` | Exact linked owner; both NormalizeAngle calls |
@@ -373,9 +373,21 @@ sets its viewport through actual COM slot+BC, then publishes index+550. This is
 a separate native owner from the existing 406550 selector, which calls
 ApplyCamera 430910. Equal 62-byte native sizes do not make them interchangeable.
 The dispatcher passes global runtime in ESI and index zero in EBX before
-D3DXVec3Project. The bounded candidate keeps EBX index but swaps ESI/EDI for
-runtime/camera; all eight differences remain visible across the complete 62-byte
-owner. Its genuine perspective callee is bound at offset 23; it is not exact.
+D3DXVec3Project. The dedicated selected cold build is now exact at all 62 bytes,
+including the perspective call field at offset 23. The actual `FlushRenderBatch`
+provider alone specializes its receiver when all callers supply the global.
+Using `SceneAnimationWorldState.cpp` supplies a real independent renderer and
+restores ESI at the flush boundary. The perspective callee then uses EDI, and
+the selector uses ESI runtime and EBX index without a source or signature change.
+Inspecting the complete body and inbound references confirms the sole decoded
+call at `0x00415618`, with no external interior entry. Original names and
+production TU remain unknown.
+
+The real-CRT source examples cover indices 0 and 2, transform order, actual
+flush, renderer offsets and reloading a viewport changed by the projection
+callback. The dispatcher itself still specializes its sole selector call with
+hardcoded runtime/index, even with the real perspective chain linked. Its
+projection path is not exact; neither is the perspective body in this graph.
 
 402F20 is the **compiler-emitted scalar deleting destructor** of the existing
 mesh block. Natural `delete mesh` emits both the ordinary guarded void helper

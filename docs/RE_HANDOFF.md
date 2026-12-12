@@ -12,6 +12,12 @@ interval deviation 199. The only remaining direct-call role discrepancies
 are in 263. Strict extent still rejects; absolute stack homes and private
 reader ABIs remain open. See ACTOR_DISPATCHER.md.
 
+The dispatcher’s perspective-camera selector `0x00402410` is cold exact at
+62 bytes and one field. The real variable-renderer flush chain recovers the
+selector’s private ESI/EBX inputs. The single-call dispatcher graph still
+specializes those arguments; adding the real chain there leaves its main
+extent at 17,612/17,740. See ACTOR_INSTRUCTIONS.md.
+
 The positioned script binder `0x00454DF0`, used by actor state and general
 scene creation, is now cold exact at 228 bytes with all five fields. A single
 post-reset script-pointer capture and the actual surface-capture context

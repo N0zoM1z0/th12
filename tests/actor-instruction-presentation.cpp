@@ -78,6 +78,16 @@ int main()
     assert(viewports == 1 && viewportSeen == &runtime.cameras[1].view.viewport);
     assert(runtime.activeCameraIndex == 0 && g_RenderBatch->cameraOffsetX == 7 && g_RenderBatch->cameraOffsetY == -3);
 
+    StagePerspectiveCameraView &otherCamera = runtime.cameras[2];
+    otherCamera = camera;
+    otherCamera.view.offsetX = -5;
+    otherCamera.view.offsetY = 8;
+    transforms = viewports = 0; replaceCamera = false;
+    SelectActorInstructionCamera(&g_MainRuntime, 2);
+    assert(viewports == 1 && runtime.activeCameraIndex == 2 && runtime.activeCamera == &otherCamera.view);
+    assert(viewportSeen == &otherCamera.view.viewport);
+    assert(g_RenderBatch->cameraOffsetX == -5 && g_RenderBatch->cameraOffsetY == 8);
+
     ActorInstructionAngle zero(-0.0f), wrapped(7.0f);
     assert(Bits(zero.value) == 0x80000000 && fabs(wrapped.value - 0.7168145f) < 0.00001f);
     SecondaryMotionView motion;
