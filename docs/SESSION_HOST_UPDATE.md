@@ -71,7 +71,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit session-host-updat
 scripts/repo-python scripts/test-session-host-update.py
 ```
 
-## Next dependency: retained animation interpreter
+## Retained animation interpreter
 
 `0041FCC0..00420E33` is a distinct 4,468-byte worker, with a 28-opcode table,
 a nested stage selector and a score selector. Its input is a stack pointer
@@ -85,8 +85,42 @@ In the interpreter, `+0x64` is a live record cursor with unsigned 16-bit
 frame, opcode byte, byte payload length and `4 + length` advance. The
 interpreter advances its own clock at child `+0x18`; its wait timer is at
 `+0x2C`.
-The declaration in the host header is an unresolved product boundary, not
-a maintained stub or an exact claim.
+`src/SessionRetainedAnimationExecution.cpp` supplies the full interpreter.
+Its selected comparison uses the actual registered host, completion setup and
+message decoder. Native has **4,468 bytes, 136 direct calls and 152 absolute
+fields**, including 40 destinations across the three tables. The first cold
+selected contribution is **4,304 bytes, 132 direct calls and 147 absolute
+fields**. Opcode 7 folds one lookup; 11 folds the two reset continuations;
+17 shares one formatter and event call. The strict extent gate rejects this
+candidate. Matching opcode coverage is not exact acceptance.
+
+The sprite-selection tables are typed external native data boundaries, not
+asset dumps. Opcode 13 indexes separate character child-script and sprite-base
+tables; opcode 14 uses stage tables and skips negative sprite bases. Stage
+5/7 entries with child index at least 2 use their own three-entry banks and
+bind using the returned ID slot. For 15/16, lookup precedes decode; for 17,
+the first line clears four text VMs once, and a `|x,spacing,text` overlay
+uses font 2 without consuming a plain line. The second plain line resets both
+counters. Both styled paths retain the two parses and comma searches.
+
+Completion first calls the setup below, releases options and refreshes
+selection. The stored clear bytes are adjacent but separate writes. On
+stage 6 the score uses the five difficulty branches and the host starts its
+finish counter unless this is replay mode 1. Stage 7 uses the fixed multiplier,
+opens the result menu and reloads the workspace for the capped clear count.
+Earlier stages request runtime mode 12 before advancing stage selection.
+
+The bounded source fixture uses the real text decoder, timers, sprite-ID
+wrappers, score arithmetic and runtime-mode provider. It checks both text
+lanes and their overlays, wait/sound/seek behavior, live-cursor replacement,
+sprite-selection variants, score and clear records, and result routing.
+It substitutes asset, VM and menu effects; no anchor image is executed.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit execute-session-retained-animation
+scripts/repo-python scripts/compare-linked-function.py --unit execute-session-retained-animation
+scripts/repo-python scripts/test-session-host-update.py --retained-interpreter
+```
 
 The ordinal table is at `00420D94`; opcode 20 selects one of seven cases at
 `00420E04`, and opcode 21 uses the five difficulty entries at `00420E20`.

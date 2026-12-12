@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Run the host update with VC9/i386, real CRT and observable boundary fixtures."""
+"""Run selected host/retained source examples with VC9/i386 and the real CRT."""
+import argparse
 import os
 from pathlib import Path
 from linked_image import PEImage
@@ -7,16 +8,29 @@ from ltcg_link import ROOT, compile_source, run, tool_environment, windows_path
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--retained-interpreter', action='store_true')
+    args = parser.parse_args()
+    sources = ['src/SessionRetainedCompletion.cpp', 'src/StageTween.cpp', 'src/StageEasing.cpp']
+    if args.retained_interpreter:
+        name = 'session-retained-animation-execution'
+        sources += ['src/SessionRetainedAnimationExecution.cpp', 'src/StageTimerOffset.cpp',
+                    'src/EndingMessageDecode.cpp', 'src/AnimationVmOffsetById.cpp',
+                    'src/AnimationVmSpriteById.cpp', 'src/SessionGrazeValue.cpp',
+                    'src/SessionScore.cpp', 'src/MainRuntimeMode.cpp']
+    else:
+        name = 'session-host-update'
+        sources.append('src/SessionHostUpdate.cpp')
+    sources.append(f'tests/{name}.cpp')
     linker, environment = tool_environment()
-    directory = ROOT / 'build/tests/session-host-update'
+    directory = ROOT / 'build/tests' / name
     directory.mkdir(parents=True, exist_ok=True)
     objects = []
-    for name in ('src/SessionHostUpdate.cpp', 'src/SessionRetainedCompletion.cpp',
-                 'src/StageTween.cpp', 'src/StageEasing.cpp', 'tests/session-host-update.cpp'):
-        output = directory / (Path(name).stem + '.obj')
-        compile_source(ROOT / name, output, ['/TP', '/O2', '/Ob1', '/Gy', '/MT', '/EHsc', '/Isrc'])
+    for source in sources:
+        output = directory / (Path(source).stem + '.obj')
+        compile_source(ROOT / source, output, ['/TP', '/O2', '/Ob1', '/Gy', '/MT', '/EHsc', '/Isrc'])
         objects.append(output)
-    executable = directory / 'session-host-update.exe'
+    executable = directory / f'{name}.exe'
     executable.unlink(missing_ok=True)
     msvc = linker.parents[2]
     wine = [str(ROOT / 'scripts/run-headless-wine.sh'), os.environ.get('WINE', 'wine')]
@@ -37,7 +51,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError(completed.stdout)
-    print('session host update source examples passed (VC9 i386, real CRT)')
+    print(f'{name}: source examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':

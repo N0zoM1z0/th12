@@ -42,7 +42,8 @@ outputs are still present. All sizes are candidate/native.
 | [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#cubic-position-operands-and-live-event-samples) | **13,348/12,992**, 428/435 linked fields, 269/271 direct calls. Opcode 100 retains nine reads with fewer spills; entry and opcode 63 carry their tested event into the scan. Continue with the event timer call, folded 104/105 reader, binder ABI, and the `0xFC/0xD4` aligned frame. |
 | [Retained item update `0x00425C20`](SECONDARY_ITEM_UPDATE.md) | **5,064/5,072**, complete worker source and three dispatch tables. The cold callback graph has 160/162 absolute fields and 87 calls, missing two release roles and duplicating two event roles. The actual ending pair gives an EDI cursor and ESI angle argument, but the angle loses its aligned frame (149/158). Keep the independent angle recipe exact. Work on the value effect continuation and worker frame `0x84/0x8C`. |
 | [`UpdateSecondaryActorState` `0x00413840`](ACTOR_STATE_UPDATE.md#scheduler-and-tween-operand-captures) | **4,783/4,773** in the cold primary graph; **4,817/4,773** in the actual-scheduler dispatcher diagnostic (was 4,833). Both scheduler calls recover the float spills; tween steps retain their live position reads. Work on the two timer resets, private tween results, live-owner loads and aligned frame. |
-| [Session host update `0x0041E020`](SESSION_HOST_UPDATE.md) | **3,780/3,976**, all 93 field roles and EDI receiver in the registered graph. The 10-byte callback at `0x0041F8D0` is exact. The aligned worker frame, native timer ABI and local layout remain open. The 4,468-byte `0x0041FCC0` retained interpreter is the next unsourced dependency. |
+| [Session host update `0x0041E020`](SESSION_HOST_UPDATE.md) | **3,780/3,976**, all 93 field roles and EDI receiver in the registered graph. The 10-byte callback at `0x0041F8D0` is exact. The aligned worker frame, native timer ABI and local layout remain open. |
+| [Retained animation interpreter `0x0041FCC0`](SESSION_HOST_UPDATE.md#retained-animation-interpreter) | **4,304/4,468**, complete 28-opcode source in the registered host graph. 279/288 fields with one folded lookup, two shared timer reset continuations, and two folded format/event calls. Original sprite-table storage and private call placement are still open. |
 | [`CreateSecondaryActor` `0x00412990`](ACTOR_CONSTRUCTION.md) | **582/582** in the dispatcher graph, all 14 fields and tables, 14 register-encoding differences. The standalone graph lacks the early ECX save and does not pass linkage validation. Update precedes publication. |
 | [`ComputeSecondaryDamage` `0x00439ED0`](SECONDARY_DAMAGE.md) | **1,375/1,438**, all 23 native field roles. Three animation replacements, both record scans, rounded shot overlap predicates, and X-before-Y area rectangle comparisons are recovered. The bottom clip is still folded; frame, area cursor, creation ABI and FP scheduling remain open. Both lock modes pass the focused fixture. |
 | [Scene factory and publishers](SCENE_ANIMATION_FACTORY.md) | General creator **373/369** in the positioned-binder graph. Front-publisher list insertion, hidden result and calling context are still open. A same-size candidate does not close the factory. |
@@ -60,11 +61,11 @@ dispatcher still specializes
 its sole constant-input call. The seven-byte `0x0044A860` ending update callback
 is exact, not an inventory gap; see [the ending update](SECONDARY_ENDING_SPAWN.md).
 
-The host update graph now has all native field roles. Its largest remaining
-child is the retained interpreter at `0x0041FCC0`; the native selector maps,
-wait behavior, and opcode-21 completion setup are in [the host update
-notes](SESSION_HOST_UPDATE.md). Replay the accepted host callback only if its
-selected source or producer graph changes.
+The host update graph has all native field roles. Its now-sourced child at
+`0x0041FCC0` needs native case placement and distinct lookup, timer and text
+tails. The native selector maps, wait behavior and completion setup are in
+[the host update notes](SESSION_HOST_UPDATE.md). Replay the accepted host
+callback only if its selected source or producer graph changes.
 
 If continuing the dispatcher package, start with `ExecuteInstruction` and the
 263/272 release-tail placement and publisher calling context. The direct
