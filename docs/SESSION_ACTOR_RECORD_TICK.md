@@ -40,6 +40,33 @@ nonzero. Worker flags are not frozen across calls. The numeric worker names
 identify reviewed flag bindings only; they do not assert nominal names or
 provide a replacement for still-unsourced control bodies.
 
+### Control 2000000h: position tween
+
+`StepSessionActorRecordControl2000000` at `0x0040C230` is the 369-byte
+worker for timed slot 9. Before its deadline, it snapshots the record
+position, steps the actual vector tween at +9A8h, and writes the float
+difference as velocity. An ordered comparison of either absolute XY
+component against the double promotion of `0.0001f` selects whether
+to refresh the heading with `atan2(y, x)`. The worker clears Z velocity,
+advances the separate slot timer, and returns zero; the tick owns position
+integration.
+
+On expiry it clears only the active 2000000h bit, copies all three saved
+target components into position, restores the slot's saved speed, and rebuilds
+XY velocity using the current heading and that speed. It clears Z velocity
+and returns one for the tick's live redispatch. This path leaves both timers
+and the vector tween unchanged.
+
+The sole direct caller is the tick at `0x00409D65`. Selected cold builds
+of the worker and the full tick graph each produce its complete 379-byte
+candidate (native 369) with the private EAX input and all five native field
+roles. The calls to the actual tween and polar helper keep their native
+register and stack protocols. The candidate still copies the aggregate
+tween result before subtracting and lacks the native dynamic frame
+alignment. Strict replay rejects the extent. The focused CRT fixture
+covers tween steps, heading threshold, saved speed and target restoration,
+and the independent countdown; it does not run the tick or the original game.
+
 ### Control 400h: offscreen travel
 
 `StepSessionActorRecordControl400` (`0x0040C480`, 1,062 bytes) subtracts one
@@ -118,5 +145,11 @@ bypass, inward/outward and tangent headings with the actual timer, polar and
 bounds providers and Wine's D3DX normalization. The comparison PE instead
 uses diagnostic anchors and is not runnable. Adding the actual worker to the
 full tick graph changes its candidate from 1,634 to 1,632 bytes in both the
-retained-object relink and the fresh selected cold build. All 56 tick fields
-and 30 call occurrences are accounted for, but neither owner is exact.
+retained-object relink and the fresh selected cold build. Adding the actual
+2000000h worker reduces the selected cold tick to 1,630/native1,586. All 56
+tick fields and 30 call occurrences remain accounted for. These owners
+are nonexact.
+
+Replay the position worker independently with `--unit step-session-actor-record-position-control`
+in both `build-match-unit.py` and `compare-linked-function.py`. The fixture
+command above covers both workers.

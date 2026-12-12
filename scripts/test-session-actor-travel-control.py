@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run control 400h with real bounds, timer, polar and Wine D3DX providers."""
+"""Run record travel and position controls with real math and timer providers."""
 import os
 from pathlib import Path
 from linked_image import PEImage
@@ -15,6 +15,10 @@ def main() -> None:
         'src/SessionActorRecordBounds.cpp',
         'src/RecordPolarPairs.cpp',
         'src/StageTimerOffset.cpp',
+        'src/SessionActorRecordPositionControl.cpp',
+        'src/SessionActorRecordPolar.cpp',
+        'src/StageTween.cpp',
+        'src/StageEasing.cpp',
         'tests/secondary-actor-hook-leaves-sdk.cpp',
         'tests/session-actor-travel-control.cpp',
     )
@@ -44,7 +48,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('record travel control source examples passed (VC9 i386, real CRT and D3DX)')
+    print('record travel and position control examples passed (VC9 i386, real CRT and D3DX)')
 
 
 if __name__ == '__main__':

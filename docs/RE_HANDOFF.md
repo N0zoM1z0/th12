@@ -68,7 +68,14 @@ strict extent rejects. Pool support257/265, native ESI, nonexact. Recycle
 The 400h direction worker `40C480/1062` now has complete source: selected
 cold1060 with all28 fields and native EDI, strict extent rejection. Its
 real-CRT D3DX fixture passes. Full tick link with the actual worker is
-1632/1586; other timed controls remain open. See SESSION_ACTOR_RECORD_TICK.md.
+1632/1586 before adding the next control.
+
+December 12 record position control `40C230/369` now uses the actual vector
+tween and polar providers, with saved XYZ/speed on completion. Selected cold
+379/369 with native EAX and all five field roles; strict extent rejects.
+The selected tick with the worker is 1630/1586, all 56 fields and 30 calls.
+The extended travel/position real-CRT fixture passes. See
+SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external

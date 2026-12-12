@@ -7038,4 +7038,18 @@ Neither observation accepts the creator or dispatcher. Their related
 [script-viewer Update caller](SCRIPT_VIEWER_UPDATE.md) is now exact:
 its cold actual-factory recipe matches the whole 1,228-byte owner and
 all 78 fields, including the spawn call to the sourced stack/RET8 creator.
-The older update graph without that provider remains nonexact.
+The older update graph without that provider remains nonexact. Adding the
+genuine viewer, ending controller or runtime-session caller separately to
+the dispatcher context does not change the creator's remaining 14
+differences.
+
+## Record position tween and live redispatch
+
+[Control 2000000h](SESSION_ACTOR_RECORD_TICK.md#control-2000000h-position-tween)
+uses two independent clocks: the vector tween advances before calculating
+the XY displacement, then the worker advances the timed slot. Reaching the
+slot's deadline takes a different path: restore all three saved position
+components and the saved speed, keep the live heading, rebuild XY velocity,
+and return one so the tick re-enters its decoder. The compiler preserves
+the native EAX worker boundary in both selected graphs; the remaining
+aggregate return copy and frame layout prevent exact acceptance.

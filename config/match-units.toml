@@ -18735,7 +18735,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionActorRecordTick.cpp"
 inputs = ["src/SessionActorRecordTick.hpp", "src/SessionActorEmissionFields.hpp", "src/SessionActorFilesLifetime.hpp", "src/SecondaryContactRectangle.hpp", "src/AnimationVmExecutionState.hpp", "src/MainRuntime.hpp"]
-support_sources = ["src/SessionActorRecordRecycle.cpp", "src/SessionActorRecordPoolUpdate.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryContactRectangle.cpp", "src/SecondaryGraze.cpp", "src/AnimationVmDirectEvent.cpp", "src/StageTimerOffset.cpp", "src/SessionActorRecordBounce.cpp", "src/SessionActorRecordBounds.cpp", "src/AnimationVmExecution.cpp", "probes/session-actor-record-tick-context.cpp", "src/SessionActorRecordTravelControl.cpp", "src/RecordPolarPairs.cpp"]
+support_sources = ["src/SessionActorRecordRecycle.cpp", "src/SessionActorRecordPoolUpdate.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryContactRectangle.cpp", "src/SecondaryGraze.cpp", "src/AnimationVmDirectEvent.cpp", "src/StageTimerOffset.cpp", "src/SessionActorRecordBounce.cpp", "src/SessionActorRecordBounds.cpp", "src/AnimationVmExecution.cpp", "probes/session-actor-record-tick-context.cpp", "src/SessionActorRecordTravelControl.cpp", "src/RecordPolarPairs.cpp", "src/SessionActorRecordPositionControl.cpp"]
 normal_support_sources = ["src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordBounds.cpp", "src/RecordPolarPairs.cpp"]
 output_dir = "build/match-linked/SessionActorRecordTick"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
@@ -18818,6 +18818,28 @@ size = 162
 linkages = [
   { offset = 55, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
   { offset = 129, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]
+
+[units.step-session-actor-record-position-control]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordPositionControl.cpp"
+inputs = ["src/SessionActorRecordTick.hpp", "src/SessionActorEmissionFields.hpp"]
+support_sources = ["src/SessionActorRecordTick.cpp", "src/SessionActorRecordPolar.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/session-actor-record-tick-context.cpp"]
+normal_support_sources = ["src/SessionActorRecordPolar.cpp"]
+output_dir = "build/match-linked/SessionActorRecordPositionControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordTickProbe@4"
+functions = ["StepSessionActorRecordControl2000000"]
+symbol = "?StepSessionActorRecordControl2000000@@YAHPAUSessionActorFileRecordView@@@Z"
+target_address = 0x0040C230
+size = 369
+linkages = [
+  { offset = 117, type = "REL32", symbol = "?SetPolar@SessionActorRecordPolarPair@@QAEXMM@Z", target = 0x0040D640 },
+  { offset = 182, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", target = 0x00405900 },
+  { offset = 266, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A3FF0 },
+  { offset = 323, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
+  { offset = 356, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
 ]
 
 [units.step-session-actor-travel-control]
