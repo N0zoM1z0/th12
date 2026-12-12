@@ -93,6 +93,50 @@ void CheckPositionTween()
     assert(fabs(self.velocity.y - sin(angle) * 2.5) < 0.00001);
 }
 
+void CheckAccelerationControls()
+{
+    RecordStorage storage;
+    memset(storage.bytes, 0, sizeof(storage.bytes));
+    SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
+    SessionActorRecordEmissionFields &self = EmissionFields(record);
+    g_AnimationTimeScale = 0.5f;
+    self.controlFlags = 0x21u;
+    self.speed = 2.0f;
+    self.velocity.z = -3.0f;
+    SessionActorTimedControl &boost = self.timed[0];
+    boost.time.scale = &g_AnimationTimeScale;
+    boost.time.current = 15;
+    boost.time.fraction = 15.5f;
+    assert(StepSessionActorRecordControl01(record) == 0);
+    assert(self.velocity.x == 2.15625f && self.velocity.y == 0.0f && self.velocity.z == -3.0f);
+    assert(self.speed == 2.0f && boost.time.current == 16 && self.controlFlags == 0x21u);
+    assert(StepSessionActorRecordControl01(record) == 0);
+    assert(self.velocity.x == 2.0f && boost.time.fraction == 16.5f);
+    assert(StepSessionActorRecordControl01(record) == 0);
+    assert(self.velocity.x == 1.84375f && boost.time.current == 17);
+    assert(StepSessionActorRecordControl01(record) == 1);
+    assert(self.controlFlags == 0x20u && boost.time.fraction == 17.0f && self.velocity.x == 1.84375f);
+
+    self.angle = 3.0f;
+    self.controlFlags |= 8u;
+    SessionActorTimedControl &angular = self.timed[2];
+    angular.time.scale = &g_AnimationTimeScale;
+    angular.angle = 0.5f;
+    angular.magnitude = -2.0f;
+    angular.duration = 1;
+    assert(StepSessionActorRecordControl08(record) == 0);
+    assert(fabs(self.angle - (3.25 - 6.2831853)) < 0.00001 && self.speed == 1.0f);
+    assert(fabs(self.velocity.x - cos(self.angle)) < 0.00001);
+    assert(fabs(self.velocity.y - sin(self.angle)) < 0.00001 && self.velocity.z == -3.0f);
+    assert(angular.time.fraction == 0.5f && angular.time.current == 0 && self.controlFlags == 0x28u);
+    assert(StepSessionActorRecordControl08(record) == 0);
+    assert(self.speed == 0.0f && angular.time.current == 1);
+    const float angle = self.angle;
+    assert(StepSessionActorRecordControl08(record) == 1);
+    assert(self.angle == angle && self.controlFlags == 0x20u && angular.time.fraction == 1.0f);
+    g_AnimationTimeScale = 1.0f;
+}
+
 void CheckVelocityControl()
 {
     RecordStorage storage;
@@ -244,6 +288,7 @@ int main()
     CheckPositionHeading(0.0001f, -0.0001f, 1.0f); // Ordered, strict threshold.
     CheckPositionHeading(0.0f, -0.0002f, -1.57079637f);
     CheckVelocityControl();
+    CheckAccelerationControls();
     CheckRetargetControl(0x10);
     CheckRetargetControl(0x20);
     CheckRetargetControl(0x40);

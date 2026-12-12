@@ -139,6 +139,32 @@ object, dropping the tick to 1,624/1,586 with all 56 field roles; the 10h
 support owner is 309/303. The focused source fixture passes all three
 variants, including addition beyond pi with no wrap.
 
+### Controls 01h and 08h: opening boost and angular acceleration
+
+`StepSessionActorRecordControl01` at `0x0040B670` temporarily adds
+`5 - 5 * fraction / 16` to the magnitude passed to the polar velocity
+setter. It does not write the record's base speed or heading. The
+comparison of the timer's integer part is inclusive at 16; after that,
+it toggles bit 01h and returns one without advancing the timer.
+`StepSessionActorRecordControl08` at `0x0040B920` adds time-scaled angular
+and speed increments from slot 2, wrapping the angle through the actual
+`AddAngles`. It writes the new base speed and heading before rebuilding
+polar XY, then advances the slot timer. At the deadline it clears only
+bit 08h. Both polar writes leave Z unchanged.
+
+Decoded direct entries are the tick's calls at `0x00409CB7` and
+`0x00409CF0`, respectively. Both spans fall between CC padding, with no
+additional relative or relocated interior entry. Origin remains
+indeterminate. Cold `--unit step-session-actor-record-opening-boost-control`
+produces both exact workers from one object: 113 bytes with four fields
+and private EDX, and 155 bytes with five fields and private EAX. The 08h
+unit selector is `step-session-actor-record-angular-acceleration-control`.
+An opaque normal-COFF polar setter leaves 01h at 116/113 and forces an
+EAX input and extra ESI save. Giving LTCG visibility of the actual polar
+setter permits EDX to stay live across the call and restores the native
+conditional save. Both exact claims are for the respective complete
+primary PE/MAP/PDB contribution, not the caller.
+
 ### Control 20000000h: velocity increment
 
 `StepSessionActorRecordControl20000000` at `0x0040B800` reads the slot-11
@@ -233,8 +259,11 @@ spill while preserving both float rounding stages. State 2 uses its position
 base for all three writes and both contact forks put the rectangle path
 first. The cold tick with those motion changes and the actual pool caller
 was 1,590/1,586. It reaches 1,588/1,586 after adding the velocity worker
-and the actual contact transition, still with all 56 fields and 30 direct
-call roles. Strict extent still rejects: the candidate has a 1Ch dynamically
+and the actual contact transition. Adding the 01h and 08h workers with the
+real LTCG-visible polar setter takes the selected tick to 1,584/1,586, with
+all 56 fields and 30 direct call roles. The integrated calls use EDX and
+EAX respectively, with both support extents preserved. Strict extent still
+rejects: the candidate has a 1Ch dynamically
 aligned frame instead of the native 18h frame, a different record register
 and a sunk recycle exit. The real transition restores the rectangle
 support's 366-byte extent and five field roles (359/366 without it).

@@ -83,8 +83,16 @@ strict extent rejects. Pool support257/265, native ESI, nonexact. Recycle
 `409350/162` stays newly exact in fresh cold actual tick contexts (2 fields).
 The 400h direction worker `40C480/1062` now has complete source: selected
 cold1060 with all28 fields and native EDI, strict extent rejection. Its
-real-CRT D3DX fixture passes. Full tick link with the actual worker is
+real-CRT D3DX fixture passes. Full tick link with the actual worker was
 1632/1586 before adding the next control.
+
+The tick's opening boost `40B670/113` and angular acceleration
+`40B920/155` are now exact from one selected cold producer (four and five
+fields). The actual polar setter must be LTCG-visible for the opening
+worker's EDX lifetime. The extended VC9/CRT fixture passes. With both
+workers, a selected full tick is 1584/1586, still with all 56 fields and
+30 call roles; its aligned frame and late recycle exit remain open.
+See SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 record position control `40C230/369` now uses the actual vector
 tween and polar providers, with saved XYZ/speed on completion. Selected cold

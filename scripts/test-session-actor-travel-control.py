@@ -17,6 +17,7 @@ def main() -> None:
         'src/StageTimerOffset.cpp',
         'src/SessionActorRecordPositionControl.cpp',
         'src/SessionActorRecordVelocityControl.cpp',
+        'src/SessionActorRecordAccelerationControl.cpp',
         'src/SessionActorRecordRetargetControl.cpp',
         'src/SecondaryActorGeometry.cpp',
         'src/AngleMath.cpp',
