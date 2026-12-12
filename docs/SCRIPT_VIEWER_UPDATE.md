@@ -1,8 +1,9 @@
 # Script viewer update and native services
 
 The full Update40EE80/1228 and registered tail callback40F650/5 now have ordinary
-source. Callback5/all1 is complete exact; Update1228/all78/full36 remains
-nonexact. This graph also supplies exact chain suspension40E810/30, reference suspension
+source and are exact in their respective selected contexts. Update with the
+actual actor factory binds all 78 fields; the callback binds its sole jump.
+This graph also supplies exact chain suspension40E810/30, reference suspension
 40EA10/31 (nonexact), exact mode selection40F720/30 and exact worker
 start464CB0/56. Native comparison
 and runtime protocols are independent gates. The complete target is still not
@@ -228,7 +229,7 @@ control. Reset436100 now has source and a separate complete comparison;
 host41D560 and emitter4385B0 remain unsourced owner obligations. Caller4227C0
 now has complete source and its own rejected989/all101/full528 comparison.
 
-## Final cold results
+## Historical cold results without the actor factory
 
 The retained scalar/selection-pointer/typed-tail source reproduces Update1228
 with all78 fields in the final complete cold PE/MAP/PDB primary contribution.
@@ -269,16 +270,32 @@ The canonical47-TU update/callback recipes are restored exactly to their prior
 checkpoint. Their historical36/zero results remain historical acceptance evidence;
 no fresh canonical replay or receipt refresh is claimed. The79-TU graph is retained
 separately as `update-script-viewer-with-factory`, output
-`build/match-linked/ScriptViewerUpdateWithFactory`. Its diagnostic was produced
-before separation at the old output path; its new path has no producer receipt.
-Cold-build this selector before any future comparison:
+`build/match-linked/ScriptViewerUpdateWithFactory`. The earlier diagnostic at
+the old output path was not used for acceptance.
+
+## Exact Update with the real creator
+
+The actor-relative creator and constructor profiles added for the dispatcher
+also restore the viewer's spawn block without changing `ScriptViewerUpdate.cpp`.
+A selected cold VC9 build of the factory context yields the complete 1,228-byte
+primary PE/MAP/PDB contribution. Strict target replay binds all 78 fields and
+reports zero differences. The call displacement at +641 resolves to the
+actual `SecondaryActorFactory.cpp` support owner, not an anchor; both name
+and parameters are on the stack, with native `RET 8`. The earlier 47-TU
+recipe without that factory remains a diagnostic baseline.
+
+The native sole direct entry is the callback's tail jump at 40F650h. Prior
+boundary review covers the full extent, including the six alignment bytes,
+and original authorship remains indeterminate. Exact Update does not accept
+the factory body or prove that all lower services execute in the reconstructed
+game. Review the selected owner with:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-script-viewer-with-factory
 scripts/repo-python scripts/compare-linked-function.py --unit update-script-viewer-with-factory
 ```
 
-The temporary79-TU comparison family is removed as a whole after recording the
-finding. Source behavior is unchanged, so the existing20-case Update CRT evidence
-is retained without recompiling that unrelated driver. The new reference reset
-driver tests its own actual source independently.
+The earlier temporary comparison family was removed after recording its
+finding. The existing 20-case Update CRT fixture uses an explicit creation
+boundary and is separate from the selected cold comparison. The real factory
+fixture also remains bounded; neither establishes full game runtime parity.

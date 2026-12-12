@@ -7034,4 +7034,8 @@ load/XOR is separated from its mask/final XOR by the independent +234h
 store. The selected dispatcher-context body now preserves that sequence;
 its remaining byte differences all encode the two reversed constant
 registers. The separate primary creator still fails strict linkage layout.
-Neither observation accepts the creator or dispatcher.
+Neither observation accepts the creator or dispatcher. Their related
+[script-viewer Update caller](SCRIPT_VIEWER_UPDATE.md) is now exact:
+its cold actual-factory recipe matches the whole 1,228-byte owner and
+all 78 fields, including the spawn call to the sourced stack/RET8 creator.
+The older update graph without that provider remains nonexact.

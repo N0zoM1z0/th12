@@ -24220,7 +24220,6 @@ linkages = [
 ]
 
 [units.update-script-viewer-with-factory]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ScriptViewerUpdate.cpp"
 inputs = ["src/ScriptViewerUpdate.hpp"]

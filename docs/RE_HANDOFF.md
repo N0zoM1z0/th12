@@ -56,6 +56,11 @@ with all 14 linked fields, native stack/RET8 and child EDI. Standalone
 cold 582/582 still omits the native ECX save and fails the strict field
 manifest. Real-CRT creation example passes. See ACTOR_CONSTRUCTION.md.
 
+December 12 viewer Update `40EE80/1228` is exact in the actual creator
+context: selected cold `--unit update-script-viewer-with-factory`, all 78
+fields and zero differences. The spawn field binds the real creator at
+412990h; the creator itself remains nonexact. See SCRIPT_VIEWER_UPDATE.md.
+
 December 12 record tick `4099E0/1586` with actual sourced pool caller
 `40A020/265` has selected cold1634 with all56 fields and30 native calls;
 strict extent rejects. Pool support257/265, native ESI, nonexact. Recycle
