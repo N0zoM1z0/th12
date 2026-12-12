@@ -19,6 +19,7 @@ def main() -> None:
         'src/SessionActorRecordVelocityControl.cpp',
         'src/SessionActorRecordAccelerationControl.cpp',
         'src/SessionActorRecordHomingControl.cpp',
+        'src/SessionActorRecordWrapControl.cpp',
         'src/AngleDifferenceCopies.cpp',
         'src/SessionActorRecordRetargetControl.cpp',
         'src/SecondaryActorGeometry.cpp',

@@ -191,15 +191,77 @@ void CheckHomingAndTranslation()
     g_AnimationTimeScale = 1.0f;
 }
 
-void CheckVelocityControl()
+void CheckWrapControl(bool vertical)
 {
+    int (*step)(SessionActorFileRecordView *) = vertical
+        ? StepSessionActorRecordControl40000 : StepSessionActorRecordControl20000;
+    const unsigned int flag = vertical ? 0x40000u : 0x20000u;
     RecordStorage storage;
     memset(storage.bytes, 0, sizeof(storage.bytes));
     SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
     SessionActorRecordEmissionFields &self = EmissionFields(record);
-    SessionActorTimedControl &control = self.timed[11];
+    AnimationSpriteView sprite;
+    memset(&sprite, 0, sizeof(sprite));
+    sprite.width = 16.0f;
+    sprite.height = 20.0f;
+    self.vm.sprite = &sprite;
+    self.controlFlags = flag | 0x20u;
+    self.position.x = 0.0f;
+    self.position.y = 224.0f;
+    self.position.z = 9.0f;
+    float &axis = vertical ? self.position.y : self.position.x;
+    float &other = vertical ? self.position.x : self.position.y;
+    const float halfOverlap = vertical ? -5.0f : -196.0f;
+    const float low = vertical ? -14.0f : -205.0f;
+    const float high = vertical ? 462.0f : 205.0f;
+    const float span = vertical ? 468.0f : 400.0f;
+    SessionActorTimedControl &wrap = self.timed[vertical ? 7 : 6];
+    wrap.time.scale = &g_AnimationTimeScale;
+    wrap.time.current = 1;
+    wrap.time.fraction = 1.0f;
+    g_AnimationTimeScale = 0.5f;
+    memset(&g_SoundManagerQueue, 0, sizeof(g_SoundManagerQueue));
+    for (int i = 0; i < 12; ++i) g_SoundManagerQueue.effects.ids[i] = -1;
+    self.followupSound = 2;
+    axis = halfOverlap;
+    assert(step(record) == 0 && axis == halfOverlap && wrap.time.fraction == 1.0f);
+    assert(g_SoundManagerQueue.effects.ids[0] == -1);
+    axis = low;
+    assert(step(record) == 1 && axis == low + span && self.position.z == 9.0f);
+    assert(wrap.time.previous == 1 && wrap.time.current == 0 && wrap.time.fraction == 0.5f);
+    assert(self.controlFlags == 0x20u && g_SoundManagerQueue.effects.ids[0] == 2);
+
+    self.controlFlags |= flag;
+    self.followupSound = -1;
+    g_SoundManagerQueue.effects.ids[0] = -1;
+    wrap.time.current = 2;
+    wrap.time.fraction = 2.0f;
+    axis = high;
+    assert(step(record) == 0 && axis == high - span && wrap.time.fraction == 1.5f);
+    assert(self.controlFlags == (flag | 0x20u) && g_SoundManagerQueue.effects.ids[0] == -1);
+
+    // An outside sprite on the other axis still takes the expiry check,
+    // but with no wrap on this axis there is no timer decrement or sound.
+    axis = vertical ? 224.0f : 0.0f;
+    other = vertical ? 300.0f : 500.0f;
+    wrap.time.current = 0;
+    wrap.time.fraction = 0.0f;
+    assert(step(record) == 1 && axis == (vertical ? 224.0f : 0.0f));
+    assert(self.controlFlags == 0x20u && wrap.time.fraction == 0.0f);
+    g_AnimationTimeScale = 1.0f;
+}
+
+void CheckVelocityControl(unsigned int flag)
+{
+    int (*step)(SessionActorFileRecordView *) = flag == 4
+        ? StepSessionActorRecordControl04 : StepSessionActorRecordControl20000000;
+    RecordStorage storage;
+    memset(storage.bytes, 0, sizeof(storage.bytes));
+    SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
+    SessionActorRecordEmissionFields &self = EmissionFields(record);
+    SessionActorTimedControl &control = self.timed[flag == 4 ? 1 : 11];
     const CameraVector velocity = {3.0f,4.0f,5.0f}, increment = {2.0f,-10.0f,4.0f};
-    self.controlFlags = 0x20000020u;
+    self.controlFlags = (flag | 0x20u);
     self.velocity = velocity;
     self.speed = 4.0f;
     control.vector = increment;
@@ -207,24 +269,24 @@ void CheckVelocityControl()
     control.duration = 1;
     control.time.scale = &g_AnimationTimeScale;
     g_AnimationTimeScale = 0.5f;
-    assert(StepSessionActorRecordControl20000000(record) == 0);
+    assert(step(record) == 0);
     assert(self.speed == 5.0f && self.velocity.x == 4.0f && self.velocity.y == -1.0f && self.velocity.z == 7.0f);
     assert(fabs(self.angle - atan2(-1.0,4.0)) < 0.00001);
-    assert(control.time.current == 0 && control.time.fraction == 0.5f && self.controlFlags == 0x20000020u);
-    assert(StepSessionActorRecordControl20000000(record) == 0);
+    assert(control.time.current == 0 && control.time.fraction == 0.5f && self.controlFlags == (flag | 0x20u));
+    assert(step(record) == 0);
     assert(self.speed == 6.0f && self.velocity.x == 5.0f && self.velocity.y == -6.0f && self.velocity.z == 9.0f);
     assert(control.time.current == 1 && control.time.fraction == 1.0f);
     const float angle = self.angle;
-    assert(StepSessionActorRecordControl20000000(record) == 1);
+    assert(step(record) == 1);
     assert(self.controlFlags == 0x20u && self.speed == 6.0f && self.angle == angle);
     assert(self.velocity.x == 5.0f && self.velocity.y == -6.0f && self.velocity.z == 9.0f);
     assert(control.time.current == 1 && control.time.fraction == 1.0f);
 
-    self.controlFlags |= 0x20000000u;
+    self.controlFlags |= flag;
     self.velocity.x = 0.0001f; self.velocity.y = -0.0001f;
     control.vector.x = control.vector.y = control.vector.z = 0.0f;
     control.time.current = 0;
-    assert(StepSessionActorRecordControl20000000(record) == 0);
+    assert(step(record) == 0);
     assert(self.angle == angle); // Ordered strict threshold, not a closed bound.
     g_AnimationTimeScale = 1.0f;
 }
@@ -341,9 +403,12 @@ int main()
     CheckPositionTween();
     CheckPositionHeading(0.0001f, -0.0001f, 1.0f); // Ordered, strict threshold.
     CheckPositionHeading(0.0f, -0.0002f, -1.57079637f);
-    CheckVelocityControl();
+    CheckVelocityControl(0x4);
+    CheckVelocityControl(0x20000000);
     CheckAccelerationControls();
     CheckHomingAndTranslation();
+    CheckWrapControl(false);
+    CheckWrapControl(true);
     CheckRetargetControl(0x10);
     CheckRetargetControl(0x20);
     CheckRetargetControl(0x40);

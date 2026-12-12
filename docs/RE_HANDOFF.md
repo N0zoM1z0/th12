@@ -99,7 +99,12 @@ Primary selected comparisons are 185/191 with all seven roles, and
 translation masks 02h/08h at expiry, not its own bit. Neither is exact.
 With both providers, selected full tick is now 1580/1586 with 56 fields
 and 30 direct call roles, but strict extent still rejects the parent.
-See SESSION_ACTOR_RECORD_TICK.md.
+The remaining sprite-wrap calls and slot-1 velocity worker now have
+source. Vertical wrap `40C0B0/183` is strictly exact with six fields and
+the actual tick and LTCG-visible bounds providers. Horizontal wrap
+`40C000/161` still has save/scheduling differences despite equal size;
+slot-1 `40B6F0/270` is 266/270. Both velocity workers and both wraps
+have focused VC9/CRT coverage. See SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 record position control `40C230/369` now uses the actual vector
 tween and polar providers, with saved XYZ/speed on completion. Selected cold

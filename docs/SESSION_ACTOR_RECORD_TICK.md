@@ -165,7 +165,7 @@ setter permits EDX to stay live across the call and restores the native
 conditional save. Both exact claims are for the respective complete
 primary PE/MAP/PDB contribution, not the caller.
 
-### Control 20000000h: velocity increment
+### Controls 04h and 20000000h: velocity increment
 
 `StepSessionActorRecordControl20000000` at `0x0040B800` reads the slot-11
 interval at +964h. Below the interval, it adds the time-scaled magnitude
@@ -186,6 +186,40 @@ full tick with this actual provider and the actual contact transition is
 1,588/1,586 with all 56 fields and 30 calls. The velocity and rectangle
 support extents are 269/273 and 366/366 respectively; the parent still fails
 the strict extent guard.
+
+Native slot 1 at `0x0040B6F0` duplicates this computation, with a
+different displacement and a shorter mask for bit 04h. Its only reviewed
+entry is the EAX call at `0x00409CC9`, and it has no interior references.
+The shared inline implementation gives selected cold 266/270 and
+269/273 respectively, with all five field roles in each worker. Passing
+the record pointer through the shared implementation preserves the
+previous 20000000h codegen extent; passing the projected field reference
+instead introduced eight extra bytes. The extended focused fixture runs
+both flag/slot combinations. Neither worker is exact.
+
+### Controls 20000h and 40000h: axis wrap
+
+The last two sprite-only control calls in this tick, `0x00409F85` and
+`0x00409F98`, wrap X and Y respectively. Both first test the complete
+sprite rectangle against the non-extended playfield. Only a center
+strictly past its own axis boundary wraps by the field span plus the
+corresponding sprite dimension. A wrap decrements its independent timer
+and can enqueue the live follow-up sound. An outside result due solely to
+the other axis still checks expiry but neither decrements nor plays
+sound. Expiry toggles only the current wrap flag.
+
+Each entry is separated by CC padding; no other decoded relative or
+relocated entries were found. Origin remains indeterminate. Cold
+`--unit step-session-actor-record-vertical-wrap-control` is exact over all
+183 bytes and six linked fields. LTCG visibility of the actual bounds
+provider preserves ECX and EDX for the position/sprite uses; expressing
+the timer and sound in both vertical direction branches recovers the
+compiler's backward tail from the high-side wrap. The same producer gives
+161/161 and eight roles for the horizontal worker, but the ESI save,
+timer compare, and two field offsets still differ. Matching size does
+not earn horizontal exact credit. The real-CRT fixture checks overlap,
+both directions, sound/no-sound, fractional decrement and the other-axis
+expiry path.
 
 ### Controls 800000h and 8000000h: homing and translation
 
