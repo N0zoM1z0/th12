@@ -68,10 +68,9 @@ window and float-rounding before the CRT integer conversion.
 
 ## Complete comparison and remaining obligations
 
-The selected recipe links all 34 direct game providers and independent incoming
-inputs. Its pinned cold VC9 primary PE/MAP/PDB contribution is **4,755 bytes**
-against all **4,773 native bytes**, with a current producer receipt and complete
-decoded ownership. Native review enumerates **141 external linked fields**,
+The earlier direct-provider recipe linked all 34 direct game providers and
+independent incoming inputs. Its historical pinned VC9 primary PE/MAP/PDB
+contribution was **4,755 bytes** against all **4,773 native bytes**. Native review enumerates **141 external linked fields**,
 including zero-filled virtual-data globals and absolute critical-section
 addresses. File-backed bytes alone do not enumerate BSS references.
 
@@ -99,8 +98,9 @@ and the instruction adapter also have source. Vtable 0049FC50 points to
 followed by the existing deleting destructor. Base defaults or test-only aborts
 cannot supply the remaining full4154D0 dispatcher. The original582-byte creator's
 20-byte switch table and58-byte index map are included in its complete comparison.
-Continue with the [actual dispatcher dependencies](ACTOR_INSTRUCTIONS.md).
-Completed comparison families and receipts were removed under the artifact policy.
+The [actual dispatcher](ACTOR_DISPATCHER.md) now has complete source but
+still fails strict comparison. Completed historical comparison families
+and receipts were removed under the artifact policy.
 
 
 ## Actual state-member callback context
@@ -115,3 +115,26 @@ positions including46 missing bytes. This supersedes the earlier4755/4773
 context; it does not add exact credit or execute the full actor cycle.
 The state constructor4123C0/126 independently remains full cold exact after
 the field-type refinement. No historical header cohort was replayed.
+
+## Renderer input in the real offset-accessor graph
+
+All calls to the binding-list lookup in the old selected graph passed the
+same global renderer. LTCG folded that input into the lookup body: the
+candidate lookup took only the ID, loaded `g_RenderBatch` internally, and
+owned 86/79 bytes. This removed all five references to the renderer from
+the state-update body. The selected probe now reaches the real
+`GetAnimationVmOffset` with its own renderer and ID. This is a native
+caller of the same lookup and does not substitute a private ABI adapter.
+The integrated lookup again receives EDX and matches 79 bytes with zero
+fields; its 27-byte caller also agrees after binding the sole direct call.
+
+The selected cold state update now owns **4,769/4,773** bytes, with all
+five native renderer loads present. The decode accounts for 137 candidate
+fields: 135 native roles and two extra time-scale loads introduced by
+inlining `SetStageTimer(0)`. Six native roles still differ (those two calls,
+two contact-owner loads, one selection-owner load and one distortion-owner
+load). The native 5Ch aligned frame and private state/motion registers
+also differ; strict extent rejects the owner. A real variable-frame timer
+caller did not preserve the two calls. Disabling inlining across the timer
+and tween TU recovered both but shrank the state to 4,628 bytes, and was
+not retained. The linked diagnostic is not executed.

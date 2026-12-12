@@ -72,6 +72,14 @@ both actual callers is 17,676/17,740, 835/836 fields and 143 ordered
 classes; the 582-byte integrated creator still has 14 bound differences.
 See SECONDARY_ENDING_SPAWN.md and ACTOR_CONSTRUCTION.md.
 
+The actual create/master state updater `413840/4773` now retains the
+real explicit-renderer offset accessor in its cold context. The
+lookup's EDX input and 79-byte owner reappear, restoring all five
+renderer loads in the updater. Selected cold is 4769/4773, 137 decoded
+fields with 135 native roles. Strict extent still rejects the owner;
+timer inlining, owner reloads and the frame remain open. See
+ACTOR_STATE_UPDATE.md.
+
 December 12 viewer Update `40EE80/1228` is exact in the actual creator
 context: selected cold `--unit update-script-viewer-with-factory`, all 78
 fields and zero differences. The spawn field binds the real creator at
