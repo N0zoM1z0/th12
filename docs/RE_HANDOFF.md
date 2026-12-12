@@ -22,6 +22,14 @@ incremental661. Two direct free-function factory trials still used a stack
 settings pointer. Focused factory and boundary fixtures pass. See
 ACTOR_DISPATCHER.md and LASER_CONSTRUCTION.md.
 
+The selected boundary now restores both native float side constants,
+the direct settings-field writes and the EDX-only sound call without the
+artificial two-input sound context. Cold is 691/677; the retained actual
+dispatcher graph has boundary 701/677 and preserves the whole dispatcher's
+17,628/17,740 and 143 classes. Both boundary contexts contain all 19 native
+roles, but the factory and exit/layout mismatches remain. The focused real-CRT
+boundary fixture passes. See LASER_CONSTRUCTION.md.
+
 December 12 dispatcher rank bands: native 429's `-512` compare returns and
 430 reuses the proper backward edges. Selected relink17672/17740;
 429/430 now74/127 on both sides with intra-region branches and call roles

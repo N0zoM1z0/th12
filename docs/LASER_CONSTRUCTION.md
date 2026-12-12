@@ -233,8 +233,8 @@ native prologue. It is filled by the polar call, then updated in place before
 writing Z and making the three-word edge copies. This restores the native 10h
 frame. A shared no-crossing exit now handles both interior points and the
 no-edge branch after the side checks. The right edge enters cleanup directly.
-The selected cold isolated owner is 653/native677 bytes (previously 652); the
-actual dispatcher relink contributes 661 for the boundary owner. Both recover
+The earlier cold isolated owner was 653/native677 bytes (previously 652); the
+corresponding dispatcher relink contributed 661 for the boundary owner. Both recover
 the native early EDI save and all 0x86 bytes up to the initial FP cleanup in a
 bounded diagnostic, after checking the polar call and rebasing the three known
 constant values. The full 19-field owner is still nonexact.
@@ -242,9 +242,18 @@ The boundary fixture also passes a corner where the first spawn changes the
 live edge flags and suppresses the second spawn.
 
 The native contract lists every linked field: eight calls and eleven constant
-references, including distinct float and double edge constants. Extent still
-rejects strict boundary replay; the FP cleanup schedule, float-vs-double
-side constants, and private factory ABI still differ. Direct free-function
+references. The latest cold recipe restores all 19 decoded roles, including
+the distinct float constants for the two horizontal side comparisons. The
+strict exterior test still uses double constants. The updated owner view
+separates the native direct settings writes (Y reflection, angle and speed)
+from the copied endpoint and the X reflection through the factory settings
+pointer. The standalone sound call now uses the real ignored-context
+provider, without the extra normal-object ABI probe; it passes only EDX as
+native does. Selected cold size is 691/677 and the real dispatcher retained
+relink is 701/677. Both include all 19 roles, but neither is exact: the
+factory argument, register scheduling, FP cleanup and no-crossing exit
+layout still differ. The focused real-CRT boundary fixture passes.
+Direct free-function
 factory trials in both logical argument orders, with all seven real callers,
 still used stack settings and `RET 8`. The incremental dispatcher relink has
 no new cold receipt.
@@ -258,7 +267,10 @@ a 150-byte candidate; its callsite pushes the settings pointer and the body
 returns with `RET 4`, so this is not equivalent to the native call protocol.
 The standalone factory still uses two stack arguments plus `RET 8`. Neither
 candidate is exact; no assembly or padding is used to force the private
-convention.
+convention. Routing creation through a natural owner method also
+constant-propagates the global owner pointer but still uses a stack
+settings pointer and RET8 in its 207-byte body. The fixture entry adds
+a forwarding wrapper; no improvement was retained.
 
 ## Session laser factory and owner-list publication
 
