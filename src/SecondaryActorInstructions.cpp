@@ -213,28 +213,29 @@ __forceinline void PairTweenWithExternalControls(SecondaryConstructionPairTween 
     memcpy(tween->target, &target, sizeof(tween->target));
     ResetActorPairTweenTime(tween);
 }
-// The distortion decoder overlays the creation-value scratch at +20h with its
-// native 100-byte name region. Laser settings and the 208h record reuse the
-// same function-scope storage because their opcode arms are mutually exclusive.
-struct ActorInstructionDistortionNameScratch
+// Creation and distortion share a base separate from the laser region.
+// All three laser families start at the same address.
+union ActorInstructionCreationScratch
 {
-    unsigned char unknown000[offsetof(SecondaryActorCreationParameters, values)];
-    char name[100];
+    SecondaryActorCreationParameters parameters;
+    char distortionName[100];
 };
-typedef char ActorInstructionDistortionNameScratchLayout[(
-    offsetof(ActorInstructionDistortionNameScratch, name) == 0x20 &&
-    sizeof(ActorInstructionDistortionNameScratch) == 0x84) ? 1 : -1];
-union ActorInstructionSettingsScratch
+union ActorInstructionLaserScratch
 {
     LaserLineInitialDataView line;
     LaserCurveInitialDataView curve;
-    SecondaryActorCreationParameters creation;
-    ActorInstructionDistortionNameScratch distortionName;
-    unsigned char storage[0x208];
+    unsigned char storage[sizeof(ActorInstructionRecord208)];
 };
-typedef char ActorInstructionSettingsScratchSize[(
+struct ActorInstructionScratch
+{
+    ActorInstructionLaserScratch laser;
+    ActorInstructionCreationScratch creation;
+};
+typedef char ActorInstructionScratchLayout[(
     sizeof(SecondaryActorCreationParameters) == 0x50 &&
-    sizeof(ActorInstructionSettingsScratch) == 0x208) ? 1 : -1];
+    sizeof(ActorInstructionCreationScratch) == 0x64 &&
+    sizeof(ActorInstructionLaserScratch) == 0x208 &&
+    offsetof(ActorInstructionScratch, creation) == 0x208) ? 1 : -1];
 __forceinline float ReflectAngle(float angle)
 {
     return NormalizeAngle(static_cast<float>(1.5707963705062866 -
@@ -291,7 +292,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
 {
     SecondaryInstruction *instruction = owner->current->instruction;
     short opcode = instruction->opcode;
-    ActorInstructionSettingsScratch settingsScratch;
+    ActorInstructionScratch scratch;
     CameraVector objectPosition;
     // The emission selection cases share their final writes after resolving
     // the first value and choosing the second argument.
@@ -313,7 +314,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
         SecondaryActorCreationParameters &parameters =
-            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
+            *new (&scratch.creation.parameters) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         float x = world.position.x;
         if (flags & 0x2000000)
@@ -352,7 +353,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
         SecondaryActorCreationParameters &parameters =
-            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
+            *new (&scratch.creation.parameters) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
         parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
@@ -371,7 +372,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
         SecondaryActorCreationParameters &parameters =
-            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
+            *new (&scratch.creation.parameters) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         parameters.position.x = static_cast<float>(ResolveFloatArgument(1,
             At<float>(instruction, word * 4 + 16)) + At<float>(&g_MainRuntime, 0x204));
@@ -393,7 +394,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
         SecondaryActorCreationParameters &parameters =
-            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
+            *new (&scratch.creation.parameters) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         float x = world.position.x;
         float first = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
@@ -417,7 +418,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         int word = Add(At<int>(instruction, 16), 4) / 4;
         SecondaryActorCreationParameters &parameters =
-            *new (&settingsScratch.creation) SecondaryActorCreationParameters;
+            *new (&scratch.creation.parameters) SecondaryActorCreationParameters;
         memset(&parameters, 0, sizeof(parameters));
         parameters.position.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16));
         parameters.position.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20));
@@ -1534,7 +1535,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 420: if (g_SecondaryMaster->slot01c) return -1; break;
     case 422: case 428: case 437: case 438: case 439:
     {
-        char *name = settingsScratch.distortionName.name;
+        char *name = scratch.creation.distortionName;
         int length = At<int>(instruction, 28);
         const unsigned char *encoded = reinterpret_cast<const unsigned char *>(instruction) + 32;
         unsigned char key = 0x77, step = 7;
@@ -1569,7 +1570,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 602:
     {
-        LaserLineInitialDataView &settings = *new (&settingsScratch.line) LaserLineInitialDataView;
+        LaserLineInitialDataView &settings = *new (&scratch.laser.line) LaserLineInitialDataView;
         memset(&settings, 0, sizeof(settings));
         int index = ReadIntArgument(0);
         unsigned int offset = static_cast<unsigned int>(index) *
@@ -1593,7 +1594,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 603:
     {
         ActorInstructionRecord208 *recordSettings =
-            reinterpret_cast<ActorInstructionRecord208 *>(settingsScratch.storage);
+            reinterpret_cast<ActorInstructionRecord208 *>(scratch.laser.storage);
         new (recordSettings) ActorInstructionRecord208;
         int index = ReadIntArgument(0);
         unsigned int offset = static_cast<unsigned int>(index) *
@@ -1623,7 +1624,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 611:
     {
-        LaserCurveInitialDataView &settings = *new (&settingsScratch.curve) LaserCurveInitialDataView;
+        LaserCurveInitialDataView &settings = *new (&scratch.laser.curve) LaserCurveInitialDataView;
         memset(&settings, 0, sizeof(settings));
         int index = ReadIntArgument(0);
         unsigned int offset = static_cast<unsigned int>(index) *

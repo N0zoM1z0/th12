@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 selected cold dispatcher baseline 17668/native17740 rejected
+strict extent. Native laser settings and creation/distortion use separate
+stack bases 208h apart. Recovered their relative layout in source; selected
+primary relink 17684/17740, frame338h/native308h, all143 ordered classes.
+Absolute stack homes and rank shared tails remain open. Replay only
+`--unit execute-secondary-actor-instruction`. See ACTOR_DISPATCHER.md.
+
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external
 and seven local; actual effect-queue CRT fixture passes. Six startup

@@ -560,7 +560,10 @@ seven other callbacks and full actor/runtime cycle remain open. Read
 [the complete dispatcher comparison](ACTOR_DISPATCHER.md) and
 [the handoff](RE_HANDOFF.md) before following directions in older entries.
 Named raw outputs and producer receipts below describe historical checkpoints,
-not artifacts guaranteed to remain on disk.
+not artifacts guaranteed to remain on disk. For dispatcher stack analysis,
+normalize outstanding pushes before comparing ESP offsets: the laser base is
+84h and the creation/distortion base is 28Ch. The 100-byte decoder starts at
+the creation record base, not at its value array.
 
 ## Stored-score allocation and initializer owners
 

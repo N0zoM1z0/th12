@@ -100,11 +100,12 @@ projection world matrix, while the selected camera0 supplies view/projection/
 viewport from the actual runtime owner. Physical field views do not manufacture
 new global storage or establish original C++ class declarations.
 
-The dispatcher source uses a100-byte local for decoded distortion names. The
-native stack map identifies a100-byte `local_80` region, also reused by the
-12-dword creation-value copy. Native decode length remains unchecked and no
-terminator is added. Stack layout, private ABI, aggregate nominal types, TU partition and
-flags remain code-generation questions until complete comparison closes them.
+The dispatcher uses a 100-byte region for decoded distortion names. After
+accounting for outgoing pushes, the native decoder and creation settings
+start at the same stack address, not at the creation-value array. Native
+length remains unchecked and no terminator is added. Absolute stack layout,
+private ABI, aggregate nominal types, TU partition and flags remain
+code-generation questions until complete comparison closes them.
 
 ## Boundary and origin review
 
@@ -1847,3 +1848,27 @@ complete size gap grows64 to72. The private integer reader ABI still
 differs. A trial placing the rank middle paths in nested blocks worsened
 the interval sum to557 and was reverted. Only the affected primary/probe
 were recompiled against retained supports, no strict exact credit.
+
+## December 12: separate the dispatcher’s laser and creation scratch regions
+
+A selected canonical cold build of the previous source produced 17,668 bytes
+with a 2D0h frame; strict comparison rejected the 17,740-byte native extent.
+The native frame reserves 308h. Normalizing outgoing pushes shows that 602,
+603 and 611 use the same body-ESP+84h settings base. The five creation arms
+and the distortion decoder instead use body-ESP+28Ch, exactly 208h later.
+The decoder overlays the whole creation record base, not its value array.
+These are two real storage regions, not one shared region for every opcode.
+
+The retained typed aggregate models that 208h separation: source builds
+place the laser and creation/distortion bases at CCh and 2D4h respectively.
+This restores the observed relative layout while leaving their absolute
+addresses 48h high. The selected primary-only rebuild against freshly
+cold-built support objects produced 17,684 bytes, a 338h frame, all 143
+ordered opcode classes and 834 decoded linkage fields (836 declared native
+fields). Absolute branch-extent deviations increased from 451 to 473, so
+this is a layout recovery rather than a uniform codegen improvement. Two
+independent locals put the bases in the reverse order; that trial was not
+retained. The remaining work is stack-home allocation and private ABI, not
+adding padding. The focused actor-construction and session-laser-factory
+real-CRT suites pass; they do not execute the complete dispatcher. No strict
+exact credit.
