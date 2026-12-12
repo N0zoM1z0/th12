@@ -189,3 +189,23 @@ retain their prior extents. These linked images are not run. The real-CRT
 fixture passes both locking modes, including the final shot and area entries,
 their damage and retirement, and a repeat call without another replacement.
 The affected 1,228-byte script viewer cold replay still has zero differences.
+
+The related `TranslateSecondaryDamagePosition` owner is now cold exact at
+35 bytes with all three fields. An input-first interface matches the native
+ECX position / EAX output contract at `0x0043A1C8`. No extra ABI parameter
+or change to the actual translation was needed. The latest damage cold
+contribution is 1,367/1,438 with all 23 roles; the integrated translator also
+agrees after binding its three constants. The timer and script viewer pass
+fresh affected exact cold replays, and the state and dispatcher retained-object
+comparisons keep their extents. This closes the leaf, not the enclosing damage
+comparison.
+
+The actual damage graph also exercises a general `CreateSceneAnimationVmId`:
+359/369 bytes, not the earlier joystick-specialized 193/369. A flat list
+selection with branch-local results attains 369/369 without exactness. In a
+separate diagnostic, the real normal-COFF surface capture retains the ordinary
+binder call while allowing LTCG to choose the position binder's private ABI.
+Putting the position parameter before layer restores the factory's native
+EAX layer, ECX position and ESI allocated VM in that context. It remains
+377/369, with hidden-result homes and publisher/binder scheduling still open;
+neither diagnostic changes the maintained factory interface.

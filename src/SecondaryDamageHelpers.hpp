@@ -12,4 +12,4 @@ typedef char SecondaryDamageTimerLayout[(sizeof(SecondaryDamageTimerView)==20 &&
     offsetof(SecondaryDamageTimerView,previous)==0 &&
     offsetof(SecondaryDamageTimerView,current)==4)?1:-1];
 
-void __stdcall TranslateSecondaryDamagePosition(CameraVector *out,const CameraVector *position);
+void __stdcall TranslateSecondaryDamagePosition(const CameraVector *position,CameraVector *out);

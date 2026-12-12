@@ -20,7 +20,7 @@ int main()
         assert(!memcmp(&copy,&time,sizeof(time)) && scale==0.5f);
     }
     CameraVector position={1.5f,2.5f,-0.0f},copy=position,out={-9,-9,-9};
-    TranslateSecondaryDamagePosition(&out,&position);
+    TranslateSecondaryDamagePosition(&position,&out);
     assert(out.x==225.5f && out.y==18.5f && !memcmp(&copy,&position,sizeof(position)));
     unsigned int bits;memcpy(&bits,&out.z,4);assert(bits==0x80000000u);
     position.x=-224;position.y=-16;position.z=123.5f;

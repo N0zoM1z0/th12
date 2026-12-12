@@ -222,14 +222,16 @@ The cold complete normal-COFF timer owner is a single 29-byte COMDAT with zero
 relocations and a valid current producer receipt. All bytes match, so this unit
 enters the canonical exact ledger after the retained boundary/origin review.
 
-The vector's cold primary PE/MAP/PDB owner is 35/native 35; exhaustive decoding
-and all three constant fields replay at native offsets. Six operand bytes
-(+1,+15,+17,+26,+29,+32) exchange EAX/ECX source/destination roles. It remains
-nonexact; no fake ABI or forced receiver swaps them. The actual damage caller
-is the next producer evidence. The real-CRT helper examples pass signed
+The input-first vector interface restores ECX input and EAX output without
+changing either operand or adding an ABI argument. The earlier output-first
+source swapped their encodings in six bytes. The new selected cold
+PE/MAP/PDB owner has all 35 bytes and all three native constant fields with
+zero differences. The sole native caller is `0x0043A1C8`; the native range has
+no absolute or interior references. The real-CRT helper examples pass signed
 period/new-frame behavior, unchanged timer fields, nonuniform translation,
-in-place aliasing and negative-zero Z. These do not establish full shot/area
-ownership, original-game runtime or product closure.
+in-place aliasing and negative-zero Z. The damage fixture also passes in both
+lock modes. The vector and timer leaves are exact, not the enclosing damage
+owner or product.
 
 Next recover the 116-byte dispatch's real subowners 4073B0/464,4079D0/94 and
 408C10/20 before 1438 damage. The raw six-entry table maps indexes 0/1/5 to zero,

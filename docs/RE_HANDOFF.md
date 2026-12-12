@@ -14,10 +14,11 @@ reader ABIs remain open. See ACTOR_DISPATCHER.md.
 
 The related damage owner `0x00439ED0` now keeps all three hit-animation
 replacement calls and uses the native shot/area cursor traversal. The
-selected cold owner is 1,368/1,438 with all 23 native field roles. The
-manifest now uses native offsets. Strict extent rejects; creation and
-translation ABI, aligned frame, and FP scheduling remain open. See
-SECONDARY_DAMAGE.md.
+selected cold owner is 1,367/1,438 with all 23 native field roles. The
+manifest now uses native offsets. The input-first damage position translator
+`0x00422C10` is cold exact at 35 bytes with all three fields. Strict damage
+extent still rejects; creation ABI, the aligned frame and FP scheduling remain
+open. See SECONDARY_DAMAGE.md.
 
 December 12 dispatcher selected cold 17684/native17740, frame338h/native308h,
 all143 ordered classes; strict extent rejected. Recovered separate laser and

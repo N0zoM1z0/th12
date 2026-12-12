@@ -12,7 +12,9 @@ animation replacement calls. Ordinary and gate-closed type 3 use `hitScript+5`;
 gate-open type 3 uses `+6` and only then adds the signed third of damage.
 Forward 256/128 record cursors keep shot EDI at `+0x18`, with a live height
 reload for the beam's second Y rounding. Cold 1,368/1,438 has all 23 roles;
-the recipe now records their native offsets. This is not an exact match.
+the recipe now records their native offsets. The related 35-byte position
+translator is strictly exact after placing the true input before the output
+in its C++ interface; the damage owner itself still rejects.
 
 The [actor state updater](ACTOR_STATE_UPDATE.md) snapshots the mesh reset
 position and reloads live XYZ for the displacement center after reset. On an

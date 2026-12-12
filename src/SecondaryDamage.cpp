@@ -106,7 +106,7 @@ int __stdcall ComputeSecondaryDamage(const CameraVector *position,const CameraVe
         motion.position.z=0.1f;
         shot->state=2;
         motion.speed=static_cast<float>(motion.speed*0.125);
-        TranslateSecondaryDamagePosition(&vm->offset,&motion.position);
+        TranslateSecondaryDamagePosition(&motion.position,&vm->offset);
     }
     damage=AddDamage(damage,ComputeSecondarySpecialDamage(position,size));
     SecondaryDamageAreaView *area=owner->areas;

@@ -14845,7 +14845,6 @@ relocations = []
 
 
 [units.translate-secondary-damage-position]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDamageHelpers.cpp"
 inputs = ["src/SecondaryDamageHelpers.hpp"]
@@ -14854,7 +14853,7 @@ output_dir = "build/match-linked/SecondaryDamageHelpers"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDamageHelpersProbe@20"
 functions = ["TranslateSecondaryDamagePosition"]
-symbol = "?TranslateSecondaryDamagePosition@@YGXPAUCameraVector@@PBU1@@Z"
+symbol = "?TranslateSecondaryDamagePosition@@YGXPBUCameraVector@@PAU1@@Z"
 target_address = 0x422c10
 size = 35
 linkages = [
@@ -15134,7 +15133,7 @@ linkages = [
   { offset = 706, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x461c50 },
   { offset = 726, type = "DIR32", symbol = "__real@3dcccccd", target = 0x4a4210 },
   { offset = 753, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x4a3ec8 },
-  { offset = 761, type = "REL32", symbol = "?TranslateSecondaryDamagePosition@@YGXPAUCameraVector@@PBU1@@Z", target = 0x422c10 },
+  { offset = 761, type = "REL32", symbol = "?TranslateSecondaryDamagePosition@@YGXPBUCameraVector@@PAU1@@Z", target = 0x422c10 },
   { offset = 810, type = "REL32", symbol = "?ComputeSecondarySpecialDamage@@YGHPBUCameraVector@@0@Z", target = 0x406de0 },
   { offset = 816, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
   { offset = 1033, type = "REL32", symbol = "__CIsin", target = 0x4938c0 },

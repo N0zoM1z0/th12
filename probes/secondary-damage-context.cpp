@@ -25,7 +25,7 @@ extern "C" int __stdcall SecondaryDamageProbe(int operation,
     case 6: SignalSecondaryAnimationEvent(id,event);return 0;
     case 7: return CreateSecondaryCircularDamage(owner,position,radius,scalar,frame,amount)!=NULL;
     case 8: return timer->IsNewMultiple(period);
-    case 9: TranslateSecondaryDamagePosition(out,position);return 0;
+    case 9: TranslateSecondaryDamagePosition(position,out);return 0;
     case 10: return ClearMissingAnimationId(idPointer)!=NULL;
     case 11: ReleaseSecondaryAnimation(id);return 0;
     case 12: return ComputeSecondarySpecialDamage(position,size);
