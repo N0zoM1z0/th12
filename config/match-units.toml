@@ -32740,3 +32740,83 @@ linkages = [
   { offset = 826, type = "DIR32", symbol = "__real@c2800000", target = 0x004A4050, addend = 0 },
   { offset = 849, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70, addend = 0 },
 ]
+
+[units.open-replay-result-menu]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayResultMenu.cpp"
+inputs = ["src/ReplayResultMenu.hpp", "src/ReplayPauseStates.hpp", "src/RuntimeSessionStart.hpp", "src/ReplayEndMenu.hpp", "src/TitleNameEntry.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/ReplayEndMenu.cpp", "src/ReplayMenuCapture.cpp", "src/RuntimeSessionHelpers.cpp", "src/MusicWaveRequest.cpp", "src/SoundQueue.cpp", "src/TitleNameEntryData.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "probes/replay-result-menu-context.cpp"]
+output_dir = "build/match-linked/ReplayResultMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReplayResultMenuProbe@36"
+functions = ["OpenReplayResultMenu"]
+symbol = "?OpenReplayResultMenu@@YAXXZ"
+target_address = 0x00433710
+size = 351
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8, addend = 0 },
+  { offset = 17, type = "DIR32", symbol = "?g_SessionOwner4510@@3PAXA", target = 0x004B4510, addend = 0 },
+  { offset = 25, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 45, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
+  { offset = 58, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004B0CE0, addend = 0 },
+  { offset = 76, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 175, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
+  { offset = 187, type = "REL32", symbol = "?CreateReplayMenuAnimation@@YG?AUAnimationVmId@@PAXH@Z", target = 0x004357C0, addend = 0 },
+  { offset = 201, type = "REL32", symbol = "?PrepareReplayMenuAnimation@@YGXUAnimationVmId@@@Z", target = 0x00435750, addend = 0 },
+  { offset = 207, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
+  { offset = 224, type = "REL32", symbol = "?StopSessionSoundEffects@@YAXXZ", target = 0x00423020, addend = 0 },
+  { offset = 229, type = "DIR32", symbol = "?g_TitleResultMusicFilename@@3QBDB", target = 0x004A1034, addend = 0 },
+  { offset = 235, type = "REL32", symbol = "?QueueMusicWaveRequest@@YGHHPBD@Z", target = 0x004300D0, addend = 0 },
+  { offset = 241, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 512 },
+  { offset = 252, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A0A20, addend = 0 },
+  { offset = 257, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 262, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
+  { offset = 270, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A0A20, addend = 0 },
+  { offset = 275, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 280, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
+  { offset = 285, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 304, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 316, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+  { offset = 325, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 338, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+]
+
+[units.open-completed-replay-result-menu]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayResultMenu.cpp"
+inputs = ["src/ReplayResultMenu.hpp", "src/ReplayPauseStates.hpp", "src/RuntimeSessionStart.hpp", "src/ReplayEndMenu.hpp", "src/TitleNameEntry.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/ReplayEndMenu.cpp", "src/ReplayMenuCapture.cpp", "src/RuntimeSessionHelpers.cpp", "src/MusicWaveRequest.cpp", "src/SoundQueue.cpp", "src/TitleNameEntryData.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "probes/replay-result-menu-context.cpp"]
+output_dir = "build/match-linked/ReplayResultMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReplayResultMenuProbe@36"
+functions = ["OpenCompletedReplayResultMenu"]
+symbol = "?OpenCompletedReplayResultMenu@@YAXXZ"
+target_address = 0x00433870
+size = 329
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8, addend = 0 },
+  { offset = 17, type = "DIR32", symbol = "?g_SessionOwner4510@@3PAXA", target = 0x004B4510, addend = 0 },
+  { offset = 25, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 45, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
+  { offset = 71, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 157, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
+  { offset = 169, type = "REL32", symbol = "?CreateReplayMenuAnimation@@YG?AUAnimationVmId@@PAXH@Z", target = 0x004357C0, addend = 0 },
+  { offset = 183, type = "REL32", symbol = "?PrepareReplayMenuAnimation@@YGXUAnimationVmId@@@Z", target = 0x00435750, addend = 0 },
+  { offset = 189, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
+  { offset = 200, type = "DIR32", symbol = "?g_TitleResultMusicFilename@@3QBDB", target = 0x004A1034, addend = 0 },
+  { offset = 212, type = "REL32", symbol = "?QueueMusicWaveRequest@@YGHHPBD@Z", target = 0x004300D0, addend = 0 },
+  { offset = 218, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 512 },
+  { offset = 229, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A0A20, addend = 0 },
+  { offset = 234, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 239, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
+  { offset = 247, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A0A20, addend = 0 },
+  { offset = 252, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 0 },
+  { offset = 257, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x00454960, addend = 0 },
+  { offset = 263, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 287, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 299, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+  { offset = 308, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 320, type = "DIR32", symbol = "?g_RuntimeSceneLoading@@3IA", target = 0x004CF468, addend = 0 },
+]

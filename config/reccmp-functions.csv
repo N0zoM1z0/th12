@@ -1089,3 +1089,5 @@ UpdateTitleState14,0x004480C0,function
 UpdateTitleState15,0x004489E0,function
 UpdateTitleOpeningPage,0x0043FCB0,function
 UpdateSecondaryShots,0x00439B10,function
+OpenReplayResultMenu,0x00433710,function
+OpenCompletedReplayResultMenu,0x00433870,function
