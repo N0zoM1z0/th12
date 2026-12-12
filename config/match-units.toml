@@ -19181,7 +19181,6 @@ linkages = [
 ]
 
 [units.step-session-actor-record-horizontal-wrap-control]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionActorRecordWrapControl.cpp"
 inputs = ["src/SessionActorRecordTick.hpp", "src/SessionActorEmissionFields.hpp"]

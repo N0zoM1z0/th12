@@ -214,12 +214,16 @@ relocated entries were found. Origin remains indeterminate. Cold
 183 bytes and six linked fields. LTCG visibility of the actual bounds
 provider preserves ECX and EDX for the position/sprite uses; expressing
 the timer and sound in both vertical direction branches recovers the
-compiler's backward tail from the high-side wrap. The same producer gives
-161/161 and eight roles for the horizontal worker, but the ESI save,
-timer compare, and two field offsets still differ. Matching size does
-not earn horizontal exact credit. The real-CRT fixture checks overlap,
+compiler's backward tail from the high-side wrap. Applying the same
+source shape to the horizontal arms recovers the native early ESI save,
+the timer compare and the distinct forward join. A fresh selected cold
+`--unit step-session-actor-record-horizontal-wrap-control` is exact over
+161 bytes and all eight linked fields, and replays vertical wrap with zero
+differences from the same producer. The real-CRT fixture checks overlap,
 both directions, sound/no-sound, fractional decrement and the other-axis
-expiry path.
+expiry path. The receipt-checked full tick relink retains the same 1,630
+code bytes apart from resolved links, with the same 56 linked field roles,
+including all nine runtime-globals addends.
 
 ### Controls 800000h and 8000000h: homing and translation
 

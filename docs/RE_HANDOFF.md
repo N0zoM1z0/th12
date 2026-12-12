@@ -100,10 +100,11 @@ translation masks 02h/08h at expiry, not its own bit. Neither is exact.
 With both providers, selected full tick is now 1580/1586 with 56 fields
 and 30 direct call roles, but strict extent still rejects the parent.
 The remaining sprite-wrap calls and slot-1 velocity worker now have
-source. Vertical wrap `40C0B0/183` is strictly exact with six fields and
-the actual tick and LTCG-visible bounds providers. Horizontal wrap
-`40C000/161` still has save/scheduling differences despite equal size;
-slot-1 `40B6F0/270` is 266/270. Both velocity workers and both wraps
+source. Vertical wrap `40C0B0/183` and horizontal wrap `40C000/161`
+are strictly exact with six and eight fields from one selected cold
+producer with the actual tick and LTCG-visible bounds providers.
+Duplicating the timer/sound in each horizontal arm restores its ESI save
+and native forward join. Slot-1 `40B6F0/270` is 266/270. Both velocity workers and both wraps
 have focused VC9/CRT coverage. The selected tick now binds all control
 workers and both actual title-music calls to the shared direct-event
 helper. The helper has its native 25 bytes and restores the tick's

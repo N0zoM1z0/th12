@@ -22,15 +22,18 @@ int StepSessionActorRecordControl20000(SessionActorFileRecordView *record)
     if (IsSessionActorRectangleOutside(&position, sprite->width, sprite->height))
     {
         if (position.x < -192.0f)
+        {
             position.x = static_cast<float>(position.x + (sprite->width + 384.0));
+            AddStageTimerOffset(&self.timed[6].time, -1.0f);
+            if (self.followupSound >= 0) QueueMenuSound(0, self.followupSound);
+        }
         else if (position.x > 192.0f)
+        {
             position.x = static_cast<float>(position.x - (sprite->width + 384.0));
-        else goto checkTimer;
+            AddStageTimerOffset(&self.timed[6].time, -1.0f);
+            if (self.followupSound >= 0) QueueMenuSound(0, self.followupSound);
+        }
 
-        AddStageTimerOffset(&self.timed[6].time, -1.0f);
-        if (self.followupSound >= 0) QueueMenuSound(0, self.followupSound);
-
-    checkTimer:
         if (self.timed[6].time.current <= 0)
         {
             self.controlFlags ^= 0x20000u;

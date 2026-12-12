@@ -2115,3 +2115,10 @@ both creation regions unchanged; a shared source label still moves the call
 to 260, the opposite of the native edge. Inlining the actual scene factory
 for 263 with flags 3 and 2 still produces 475/493 and folds PrimaryFront
 despite separate position branches. Neither variation is retained.
+
+A free `__stdcall` integer-reader trial in both parameter orders leaves
+receiver ECX and index EAX, the same as the selected member implementation
+and opposite the native reader. Each retained-object diagnostic preserves
+17,628/17,740 bytes, 835/836 fields and all 143 ordered opcode classes. A
+source-level calling-convention spelling alone does not restore the private
+register allocation; neither variation is retained.

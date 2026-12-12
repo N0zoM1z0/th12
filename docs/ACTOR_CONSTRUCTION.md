@@ -274,4 +274,7 @@ interval deviation is 252 (versus 228 in the maintained 17,628-byte
 checkpoint); 260 and 263 remain open. The integrated creator still has
 582 bytes and 14 differences after binding all 14 fields, including its
 fixed local destinations. Adding these genuine callers does not resolve
-the swapped zero/one registers. Neither diagnostic earns exact credit.
+the swapped zero/one registers. Typed assignment of the inherited words
+preserves the same 582-byte creator but does not change those registers;
+a separate typed snapshot expands it to 614/582. Neither is retained.
+No diagnostic earns exact credit.
