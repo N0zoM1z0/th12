@@ -2283,3 +2283,18 @@ publisher again (17,592 bytes, 343 DIR32 fields). Writing direct early
 returns for relative front and an early break for absolute front retains the
 486 call roles but gives 17,624 bytes and 347 fields, and increases interval
 deviation to 248. Neither changes the selected source.
+
+Passing the lock predicate as an explicit `if` at each publication site, or
+moving the test inside the inline release helper, gives the same 17,640-byte
+owner and release-field deficit. Passing the live actor to the publication
+wrapper, in either argument order, also leaves the VM in EDI and retains the
+same shared release tail. The equivalent plain-load control loses the second
+front publisher again (485 calls). These controls do not justify a new source
+or compiler profile.
+
+Opcode 610's 72/79-byte interval is a layout difference. The two reader and
+lookup pairs, slot-`0x14` virtual call, ID clear, registers and loop edges
+agree when compared by instruction and branch role. The target aligns the
+loop at `0x00418EE0`; the seven-byte `lea esp,[esp]` between the initial guard
+and loop body is emitted alignment, not missing source. Do not reproduce it
+with an inert statement.
