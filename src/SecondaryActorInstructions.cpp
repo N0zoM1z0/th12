@@ -349,6 +349,9 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     int selectedCount;
     int selectedIndex;
     int selectedRank;
+    // The relative-creation name starts after the first payload word.
+    const char *creationName = reinterpret_cast<const char *>(instruction) +
+        sizeof(SecondaryInstruction) + sizeof(int);
     switch (opcode)
     {
     case 265:
@@ -388,7 +391,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         parameters.primaryDrop = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
         memcpy(parameters.values, unknown23c, sizeof(parameters.values));
 
-        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        CreateSecondaryActor(creationName, &parameters);
         break;
     }
     case 266:
@@ -453,7 +456,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         memcpy(parameters.values, unknown23c, sizeof(parameters.values));
         parameters.flag18 = 1;
 
-        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
+        CreateSecondaryActor(creationName, &parameters);
         break;
     }
     case 268:

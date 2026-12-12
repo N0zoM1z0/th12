@@ -7,6 +7,13 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+The [actor dispatcher](ACTOR_DISPATCHER.md) captures the shared relative
+creation name from the entry instruction. This restores the native backward
+edge from 260, after its flag-18 write, into the single 256/280 creator tail.
+An explicit source label put the shared call at the wrong end. Selected cold
+17,612/17,740 preserves all 143 ordered classes. The only direct-call role
+discrepancies now occur in 263; the full body still fails strict extent.
+
 [Line laser initialization](LASER_LINE_INITIALIZATION.md) at `0x004287C0`
 reads the signed descriptor pair from the copied settings before state
 publication, then reloads the live variant before the second script bind.

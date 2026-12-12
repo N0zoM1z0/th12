@@ -2128,3 +2128,23 @@ overall, but the extra candidate field is a fourth integer-reader call,
 not a recovered missing native role. The region grows to 143/136 and the
 call graph regresses. A packed half-word view instead shortens 522 to
 117/136. Both are diagnostic only.
+
+### Shared relative-creation tail
+
+Opcodes 256/280 and 260 use the same inline script-name address: one word
+past the instruction header. Capturing it at entry lets VC9 merge the real
+creator call in 256/280 and branch backwards from 260, as native `0x00415982`
+does to `0x004156CC`, after the inherited-word copy and the flag-18 store.
+Explicit source labels chose the opposite direction or spoiled the full
+decode; neither label trial is retained.
+
+The selected cold owner is 17,612/17,740 bytes, with all 143 ordered classes.
+260 shrinks from 225 to 204 bytes (native 202); 256/280 is 383/393, and the
+sum of per-interval absolute differences drops from 228 to 199. The audit
+finds 486 external relative fields and 345 DIR32 fields (native 486 and 350).
+The only direct-call role differences now occur in 263: the missing second
+PrimaryFront publisher and the extra BindScript. The frame stays 0x320 vs
+0x308; the shared tail's stack homes and the native late add of 0x14 to the
+instruction pointer differ. Strict extent rejects the full body. The focused
+actor-construction and presentation CRT fixtures still pass; they exercise
+providers, not the anchored dispatcher image.

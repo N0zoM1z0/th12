@@ -5,6 +5,13 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+The latest cold dispatch build captures the relative-creation name once.
+260 now jumps backwards into 256/280's creator call; its interval is 204/202
+and 256/280 is 383/393. Complete 17,612/17,740, all 143 ordered classes,
+interval deviation 199. The only remaining direct-call role discrepancies
+are in 263. Strict extent still rejects; absolute stack homes and private
+reader ABIs remain open. See ACTOR_DISPATCHER.md.
+
 December 12 dispatcher selected cold 17684/native17740, frame338h/native308h,
 all143 ordered classes; strict extent rejected. Recovered separate laser and
 creation/distortion bases and 256/280's native direct-first projection branch.
