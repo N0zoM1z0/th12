@@ -2196,3 +2196,25 @@ polar and radius-target also reduces the frame from `0x320` to `0x318`, but
 shrinks 256/280 from 383/393 to 371/393 and worsens interval deviation to 223.
 Adding publication's zero vector to that same scratch no longer gives a
 complete decode. Keep the current separate object snapshot.
+
+### Opcode 411 counter stores and opaque host pair updates
+
+Native `0x00417A5F` writes the counter value at `+1608h` before its second
+slot at `+160Ch`. The chained source assignment wrote them in reverse.
+Separate assignments recover the two scheduled stores. The caller also
+clears EDX before each of the four slot updates. In the dispatcher graph,
+LTCG saw that the implementation did not overwrite EDX and retained zero
+across the last three calls instead. Compiling the existing host services
+as ordinary COFF preserves the actual pair setter's ECX/EDX/stack ABI
+without exposing its clobber set; all four native argument setups return.
+The post-call counter and flag reloads remain live.
+
+The selected cold dispatcher still owns 17,612/17,740 bytes and all 143
+ordered opcode classes, with opcode 411 now 152/152 instead of 146/152.
+The region still differs in the integer reader ABI and final register
+allocation. A complete interval audit including alignment falls from 200
+to 198; the absolute-field count is still 345/350, and the only direct-call
+role differences are still in 263. Strict owner comparison rejects the
+size. The 26-byte pair setter passes its affected cold exact replay, and
+the host-service source examples pass with the real CRT. No dispatcher or
+opcode slice is added to the exact ledger.

@@ -1140,7 +1140,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 411:
     {
         int value = ReadIntArgument(0);
-        counter.value = counter.unknown004 = value;
+        counter.value = value;
+        counter.unknown004 = value;
         if (flags & 0x400000)
         {
             SetActorInstructionHostPair(0, 0, 0.0f); SetActorInstructionHostPair(1, 0, 0.0f);
