@@ -138,3 +138,28 @@ same candidate digest as the previous two variants. Retain the simpler
 RelativeAddress member expression. No exact-ledger promotion or source
 change is justified by these trials. The variant's receipt is not current
 after restoring the baseline; regenerate the selected unit if needed.
+
+### Untracked manager-shaped forwarding entries
+
+The code between the reviewed manager default virtuals includes six
+CC-separated forwarding/accessor candidates absent from the inventory.
+Each uses a current-VM pointer at receiver `+4`, unlike the dispatcher
+actor's extra owner hop at `+174Ch`.
+
+| Entry | Bytes | Observed target/operation |
+| --- | ---: | --- |
+| `00411CC0` | 10 | INT argument call to `00468E20`; ECX receiver, EAX index |
+| `00411CD0` | 55 | Integer destination zero, including its negative-reference virtual path |
+| `00411D10` | 8 | Float argument tail jump to `00468EC0`; EAX receiver, ECX index |
+| `00411D20` | 8 | Float destination tail jump to `004690B0`; EAX receiver, ECX index |
+| `00411D30` | 43 | Int operand mask and conditional tail jump to `00468F70` |
+| `00411D60` | 51 | Float operand mask, optional call to `00468FE0` and rounded return |
+
+The preceding 15-byte candidate at `00411CA0` clears the two stack cursor
+fields (`+1000h`, `+1004h`) through EAX. Bounded `.text` E8/E9 and raw
+absolute-reference scans find no incoming sites to these starts. That is
+not proof of reachability, authorship, or complete incoming coverage. The
+edges into the shared script value owners are native; a path from the
+canonical scheduler or dispatcher to these wrappers has not been found.
+Do not invent a runtime edge to force their calling convention into a
+selected graph.
