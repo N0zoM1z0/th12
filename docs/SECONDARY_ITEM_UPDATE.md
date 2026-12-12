@@ -89,7 +89,14 @@ VC9 removes its aligned stack setup and uses EBP-relative float homes. This
 does not replace the exact independent angle recipe. Adding the actual
 primary binder, reset and script binder to the earlier worker was also a
 control: it gave EBX, not EDI, for the item cursor and 38/41 bytes for the
-binder. Keep private ABI comparisons bound to their caller graphs.
+binder. Compiling the ordinary script binder in a normal COFF TU restores
+its stack VM/script inputs and gives the item binder 39/41 bytes in the joint
+worker graph, but Reset still takes ECX instead of ESI. The worker is still
+5,048 bytes. Linking the actual release and lookup providers into the ending
+graph likewise leaves both missing release sites folded, even though the
+66-byte release contribution independently replays with zero differences
+there. The folded paths are not explained by the unresolved release anchor.
+Keep private ABI comparisons bound to their caller graphs.
 
 The call at `0x004268AB` passes item position in ESI to `0x0044AC00` and
 uses its x87 result as the angle for `SetSecondaryItemVelocity`. That helper
