@@ -2269,3 +2269,10 @@ second publisher again; globally qualifying the release flag alone also
 restores the call multiset but gives a poorer whole-body interval result.
 The real-CRT factory and record cleanup examples pass; they check the
 publication providers, not execution of the anchored dispatcher.
+
+Two receipt-checked re-links did not recover the release operands. Giving
+the release helper plain `inline` out-of-lines one call and folds a front
+publisher again (17,592 bytes, 343 DIR32 fields). Writing direct early
+returns for relative front and an early break for absolute front retains the
+486 call roles but gives 17,624 bytes and 347 fields, and increases interval
+deviation to 248. Neither changes the selected source.
