@@ -278,6 +278,12 @@ the swapped zero/one registers. Typed assignment of the inherited words
 preserves the same 582-byte creator but does not change those registers;
 a separate typed snapshot expands it to 614/582. Neither is retained.
 
+The latest selected dispatcher cold build still gives 582 bytes and all 14
+creator fields. Explicit timer flag snapshots and spelling the known frame
+as one local constant both reproduce the same 14 non-linkage differences;
+neither changes the ESI/EDI zero/one choice. Improving this body needs a
+register-lifetime change rather than further rearranging the timer stores.
+
 Two later dispatcher re-links isolated the remaining zero/one register swap.
 Capturing the publication ID in a named local before increment and wrap
 expands the creator to 590 bytes. Expressing the inlined timer stores directly

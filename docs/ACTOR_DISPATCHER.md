@@ -2089,6 +2089,13 @@ bytes for 522, with 488 instead of 486 direct calls in the whole owner. Keep
 the single row read until the branch joins and the post-reader record address
 calculation can be recovered together.
 
+Later retained-object controls confirm that a switch or volatile branch
+selector still clones two row-reader calls. Combining the 0/1 tests clones
+one fewer call (487 total instead of 488), but still violates the native
+486-site role inventory. An unsigned range selector keeps the 486 sites but
+moves the complete owner to 17,624 bytes and raises the interval deviation
+from 190 to 206. None replaces the fully audited 17,640-byte checkpoint.
+
 ## December 12: retain opcode 273's angle read after publication
 
 Pass the same world-position pointer to either preparation branch and use it

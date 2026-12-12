@@ -60,7 +60,13 @@ dispatcher still specializes
 its sole constant-input call. The seven-byte `0x0044A860` ending update callback
 is exact, not an inventory gap; see [the ending update](SECONDARY_ENDING_SPAWN.md).
 
-If continuing this package, start with `ExecuteInstruction` and the
+The host update graph now has all native field roles. Its largest remaining
+child is the retained interpreter at `0x0041FCC0`; the native selector maps,
+wait behavior, and opcode-21 completion setup are in [the host update
+notes](SESSION_HOST_UPDATE.md). Replay the accepted host callback only if its
+selected source or producer graph changes.
+
+If continuing the dispatcher package, start with `ExecuteInstruction` and the
 263/272 release-tail placement and publisher calling context. The direct
 publisher multiplicity is recovered, but neither exact ABI nor whole-owner
 layout follows. Read the topic's negative controls before changing another
