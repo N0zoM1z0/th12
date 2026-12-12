@@ -25,6 +25,7 @@ int g_Families[8];
 int g_Creatures;
 int g_Sounds[8];
 int g_SoundCount;
+unsigned int *g_DisableRightAfterSpawn;
 
 bool Near(float a, float b) { return fabsf(a - b) < 0.002f; }
 
@@ -56,6 +57,7 @@ void Reset(LaserLineInf *laser, float x, float y, float angle, float length,
     settings.followupSound = followupSound;
     g_Creatures = 0;
     g_SoundCount = 0;
+    g_DisableRightAfterSpawn = 0;
 }
 
 void CheckSpawn(int index, float x, float y, float angle, float speed)
@@ -159,6 +161,18 @@ void FourEdges()
     CheckSpawn(0, 184.0f, 100.0f, -3.14159265359f, 10.5f);
 }
 
+void CornerReloadsFlagsAfterEmission()
+{
+    LaserLineStorage storage;
+    LaserLineInf *laser = reinterpret_cast<LaserLineInf *>(storage.bytes);
+    Reset(laser, 0.0f, 20.0f, -0.78539816339f, 300.0f, 0x09, 11.5f);
+    LaserLineBoundaryStateView &state = *reinterpret_cast<LaserLineBoundaryStateView *>(laser);
+    g_DisableRightAfterSpawn = &state.edgeFlags;
+    assert(laser->LaserLineInf::Slot40() == 1);
+    assert(g_Creatures == 1 && state.edgeFlags == 1 && state.boundaryState == 0xff);
+    CheckSpawn(0, 212.132f, 192.132f, 0.78539816339f, 11.5f);
+}
+
 void CornerAndSuppression()
 {
     LaserLineStorage storage;
@@ -189,6 +203,11 @@ unsigned int SessionLaserFactorySettingsView::CreateSessionLaser(int family) con
     assert(g_Creatures < 8);
     g_Families[g_Creatures] = family;
     g_Captured[g_Creatures] = *static_cast<const LaserLineInitialDataView *>(settings);
+    if (g_DisableRightAfterSpawn)
+    {
+        *g_DisableRightAfterSpawn &= ~8u;
+        g_DisableRightAfterSpawn = 0;
+    }
     return static_cast<unsigned int>(++g_Creatures);
 }
 
@@ -209,6 +228,7 @@ int main()
     ExactEdgesDoNotWrap();
     UnorderedCoordinateDoesNotMaskOtherEdges();
     FourEdges();
+    CornerReloadsFlagsAfterEmission();
     CornerAndSuppression();
     return 0;
 }

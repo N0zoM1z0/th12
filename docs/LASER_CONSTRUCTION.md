@@ -228,13 +228,21 @@ on its own axis nor masks a crossing on the other axis. The VC9/i386 real-CRT
 boundary fixture passes unordered, exact-edge, corner, suppression and sound
 cases. Its factory/sound observers are not the native effect providers.
 
-The selected cold isolated owner is 630/native677 bytes (previously 574 in the
-same graph), with 19 fields on each side. The native contract now lists every
-linked field: eight calls and eleven constant references, including distinct
-float and double edge constants. Extent still rejects strict replay. A later
-primary-only trial putting polar XY and the final endpoint at one base gives
-652/677 and the native 10h frame; it has not yet been retained or cold-replayed.
-The current frame is 18h and private factory ABI differences remain.
+The polar pair now occupies the XY prefix of the endpoint scratch, as in the
+native prologue. It is filled by the polar call, then updated in place before
+writing Z and making the three-word edge copies. This restores the native 10h
+frame. A selected cold isolated comparison now gives 652/native677 bytes
+(previously 630), with 19 fields on each side. The actual dispatcher relink with
+this support body gives 660 bytes for the boundary function, with the dispatcher
+still at 17,660 bytes and all four constructor body comparisons unchanged.
+The boundary fixture also passes a corner where the first spawn changes the
+live edge flags and suppresses the second spawn.
+
+The native contract lists every linked field: eight calls and eleven constant
+references, including distinct float and double edge constants. Extent still
+rejects strict boundary replay; register allocation, the placement of the EDI
+save, and the private factory ABI differ. The incremental dispatcher relink
+has no new cold receipt.
 
 The source models the settings record as the receiver of
 `SessionLaserFactorySettingsView::CreateSessionLaser`, with family as its explicit

@@ -4,6 +4,7 @@
 #include "SessionLaserFactory.hpp"
 #include "AngleMath.hpp"
 #include "SoundEffectEnqueue.hpp"
+#include <string.h>
 
 namespace
 {
@@ -31,10 +32,20 @@ const double kBottom = 448.0;
 const double kWidth = 384.0;
 const double kHeight = 896.0;
 
-__forceinline bool PointWithinBounds(const CameraVector &point, float margin)
+// The polar result occupies the XY prefix of the final endpoint snapshot.
+struct LaserBoundaryEndpoint
 {
-    return !(point.x + margin <= kLeft || point.x - margin >= kRight ||
-        point.y + margin <= kTop || point.y - margin >= kBottom);
+    SessionObjectPolarPair xy;
+    float z;
+};
+typedef char LaserBoundaryEndpointLayout[(
+    sizeof(LaserBoundaryEndpoint) == sizeof(CameraVector) &&
+    offsetof(LaserBoundaryEndpoint, z) == offsetof(CameraVector, z)) ? 1 : -1];
+
+__forceinline bool PointWithinBounds(const LaserBoundaryEndpoint &point, float margin)
+{
+    return !(point.xy.x + margin <= kLeft || point.xy.x - margin >= kRight ||
+        point.xy.y + margin <= kTop || point.xy.y - margin >= kBottom);
 }
 }
 
@@ -42,22 +53,24 @@ int LaserLineInf::Slot40()
 {
     LaserLineBoundaryStateView &state =
         *reinterpret_cast<LaserLineBoundaryStateView *>(this);
-    SessionObjectPolarPair direction;
-    direction.SetPolar(angle, length);
-    const CameraVector endpoint = {position.x + direction.x, position.y + direction.y, 0.0f};
+    LaserBoundaryEndpoint endpoint;
+    endpoint.xy.SetPolar(angle, length);
+    endpoint.xy.x = position.x + endpoint.xy.x;
+    endpoint.xy.y = position.y + endpoint.xy.y;
+    endpoint.z = 0.0f;
     // The endpoint has no extent. Unordered components do not by themselves
     // place it outside the rectangle or select a side for emission.
     if (PointWithinBounds(endpoint, 0.0f))
         return 0;
 
     int crossedBoundary = 0;
-    if ((state.edgeFlags & 1) && endpoint.y < kTop)
+    if ((state.edgeFlags & 1) && endpoint.xy.y < kTop)
     {
         if (!(state.edgeFlags & 0x10))
         {
             LaserLineInitialDataView &settings =
                 *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
-            settings.position = endpoint;
+            memcpy(&settings.position, &endpoint, sizeof(endpoint));
             settings.position.y = -settings.position.y;
             settings.angle = -angle;
             settings.speed = state.boundarySpeed;
@@ -65,13 +78,13 @@ int LaserLineInf::Slot40()
         }
         crossedBoundary = 1;
     }
-    if ((state.edgeFlags & 2) && endpoint.y > kBottom)
+    if ((state.edgeFlags & 2) && endpoint.xy.y > kBottom)
     {
         if (!(state.edgeFlags & 0x10))
         {
             LaserLineInitialDataView &settings =
                 *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
-            settings.position = endpoint;
+            memcpy(&settings.position, &endpoint, sizeof(endpoint));
             settings.position.y = static_cast<float>(kHeight - settings.position.y);
             settings.angle = -angle;
             settings.speed = state.boundarySpeed;
@@ -79,13 +92,13 @@ int LaserLineInf::Slot40()
         }
         crossedBoundary = 1;
     }
-    if ((state.edgeFlags & 4) && static_cast<float>(kLeft) > endpoint.x)
+    if ((state.edgeFlags & 4) && static_cast<float>(kLeft) > endpoint.xy.x)
     {
         if (!(state.edgeFlags & 0x10))
         {
             LaserLineInitialDataView &settings =
                 *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
-            settings.position = endpoint;
+            memcpy(&settings.position, &endpoint, sizeof(endpoint));
             settings.position.x = static_cast<float>(-settings.position.x - kWidth);
             settings.angle = NormalizeAngle(static_cast<float>(-angle - kPi));
             settings.speed = state.boundarySpeed;
@@ -94,13 +107,13 @@ int LaserLineInf::Slot40()
         crossedBoundary = 1;
     }
 
-    if ((state.edgeFlags & 8) && static_cast<float>(kRight) < endpoint.x)
+    if ((state.edgeFlags & 8) && static_cast<float>(kRight) < endpoint.xy.x)
     {
         if (!(state.edgeFlags & 0x10))
         {
             LaserLineInitialDataView &settings =
                 *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
-            settings.position = endpoint;
+            memcpy(&settings.position, &endpoint, sizeof(endpoint));
             settings.position.x = static_cast<float>(kWidth - settings.position.x);
             settings.angle = NormalizeAngle(static_cast<float>(-angle - kPi));
             settings.speed = state.boundarySpeed;
