@@ -49,8 +49,13 @@ worker declaration, or any isolated pickup helper for that owner. Its three
 reviewed dispatch tables, normal state transitions, movement/collection gates,
 and terminal cleanup all remain whole-owner obligations. The complete code
 region has 87 direct calls to 33 targets, including two calls to the animation
-VM and six each to creation and release. `0x0044AC00` and `0x0044ACA0` still need
-role review. Existing actual providers include [power pickup](SECONDARY_ITEM_POWER_PICKUP.md), [value
+VM and six each to creation and release. The call at `0x004268AB` passes
+item position in ESI to `0x0044AC00` and uses its x87 result as the angle for
+`SetSecondaryItemVelocity`. That helper validates the ending controller's
+secondary actor ID against the master list, but computes the angle toward the
+controller's separately stored `actor` pointer, not the matching list entry.
+The other ending service at `0x0044ACA0` still needs a full switch review.
+Existing actual providers include [power pickup](SECONDARY_ITEM_POWER_PICKUP.md), [value
 pickup](SECONDARY_ITEM_VALUE_PICKUP.md), and the ending transition. The
 lifetime fixture uses a worker observer solely to verify that the registered
 real callback suppresses or forwards updates as declared. It does not verify
