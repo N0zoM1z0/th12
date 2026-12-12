@@ -2148,3 +2148,12 @@ PrimaryFront publisher and the extra BindScript. The frame stays 0x320 vs
 instruction pointer differ. Strict extent rejects the full body. The focused
 actor-construction and presentation CRT fixtures still pass; they exercise
 providers, not the anchored dispatcher image.
+
+### Opcode 263 staged preparation controls
+
+Sampling the lock bit before file lookup and staging the relative offset as a
+vector removed the extra bind call in a retained-object diagnostic, but still
+merged the two front publishers and shortened 263 to 443/493. Keeping direct
+relative writes and selecting the absolute copy source instead emitted 466/493
+with the original bind/publisher role discrepancy. Both controls preserved
+all 143 classes but worsened the complete interval audit; neither is retained.

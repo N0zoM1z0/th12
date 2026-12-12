@@ -78,6 +78,21 @@ retain values above one. Color is FFFFFFFF and RHW is one. Negative rows skip
 writes but still call publication. One-element dimensions retain native
 division behavior.
 
+The selected reset cold replay still has 325 bytes and all six fields, with
+eleven differing bytes. They are confined to `+0xF3..+0xF8` and
+`+0x117..+0x11B`: the native x87 code loads the current Y/X coordinate and
+adds the resident step, while the candidate loads the step and adds the memory
+coordinate. Operand spelling, named next coordinates and cached loop bounds
+did not change those bytes. Volatile-coordinate, strict/fast FP and size-tuned
+variants failed full extent. Do not treat equal size or equal arithmetic as
+exactness.
+
+In the actual actor-state context reset is 322/325 with EDI for the mesh
+instead of native EAX. Adding the real publisher, the real mesh callback and
+both stage-update callers in retained-object diagnostics did not restore the
+reset ABI. The separately exact publisher and callback are not thereby exact
+in the actor image. See [actor mesh state](ACTOR_STATE_UPDATE.md).
+
 Publication walks rows minus one and uses each row VM's +478 generated buffer.
 For each column it copies the complete current-row 28-byte vertex, then the
 matching next-row vertex, forming an interleaved triangle strip. All seven
