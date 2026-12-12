@@ -200,6 +200,25 @@ void ArithmeticAndReferences()
     assert(vm.positionTween.control2.y == 30.0f && vm.positionTween.control2.z == 40.0f);
     assert(vm.positionTween.target.x == 4.0f && vm.positionTween.target.y == 5.0f && vm.positionTween.target.z == 6.0f);
 }
+void GeneratedWidthAndCount()
+{
+    for (int opcode = 104; opcode <= 105; ++opcode)
+    {
+        Program program;
+        Command &setup = program.Add(opcode, 0, 3);
+        setup.args[0].real = 10000.0f;
+        setup.args[1].integer = 10001;
+        program.Add(2);
+        Vm vm; Start(vm, program);
+        vm.flags = 0x2f800041;
+        vm.integers[0] = 16777217;
+        vm.integers[1] = 9;
+        assert(Execute(vm) == 1 && !vm.instruction);
+        unsigned int mode = opcode == 104 ? 15 : 16;
+        assert(vm.flags == (0x20000041u | (mode << 23)));
+        assert(vm.width == 16777216.0f && vm.integers[0] == 9);
+    }
+}
 void OrderedComparisons()
 {
     union { unsigned int bits; float real; } nan;
@@ -1503,7 +1522,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); ArithmeticAndReferences(); OrderedComparisons();
+    EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); OrderedComparisons();
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();

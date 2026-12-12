@@ -34,9 +34,10 @@ __forceinline int Integer(Vm *vm, Instruction *instruction, int index)
 }
 __forceinline double Real(Vm *vm, Instruction *instruction, int index)
 {
-    float value = instruction->Operands()[index].real;
-    return (instruction->references & (1u << index)) ?
-        ReadAnimationFloatArgument(Arguments(vm), value) : value;
+    double value = instruction->Operands()[index].real;
+    if (instruction->references & (1u << index))
+        value = ReadAnimationFloatArgument(Arguments(vm), static_cast<float>(value));
+    return value;
 }
 __forceinline int *IntegerTarget(Vm *vm, Instruction *instruction)
 {
@@ -56,6 +57,11 @@ __forceinline int Multiply(int left, int right)
 { return static_cast<int>(static_cast<unsigned int>(left) * static_cast<unsigned int>(right)); }
 __forceinline void SetBits(unsigned int &flags, unsigned int mask, unsigned int value)
 { flags ^= (flags ^ value) & mask; }
+__forceinline void SetGeneratedMode(Vm *vm, unsigned int mode)
+{
+    unsigned int bits = mode << 23;
+    vm->flags = (vm->flags & ~(0x0f800000u & ~bits)) | bits;
+}
 __forceinline void ResetVector(StageVectorTween &tween)
 { ResetAnimationVectorTweenTime(reinterpret_cast<AnimationVectorTweenTimeView *>(&tween)); }
 __forceinline void ResetScalar(AnimationFloatScalarTween &tween)
@@ -104,11 +110,13 @@ __forceinline void Polar(RenderVertex &vertex, float angle, float radius)
 int __stdcall ExecuteAnimationVm(AnimationVmView *opaque)
 {
     Vm *vm = reinterpret_cast<Vm *>(opaque);
-    if (!vm->instruction) return 1;
-    if (vm->flags & 0x40000) return 0;
-    float savedScale = g_AnimationTimeScale;
-    if (vm->flags & 0x80000000u) g_AnimationTimeScale = 1.0f;
+    float savedScale;
     Instruction *instruction;
+    float width;
+    if (!vm->instruction) goto StopExecution;
+    if (vm->flags & 0x40000) return 0;
+    savedScale = g_AnimationTimeScale;
+    if (vm->flags & 0x80000000u) g_AnimationTimeScale = 1.0f;
     if (vm->event) goto HandleEvent;
 Dispatch:
     instruction = vm->instruction;
@@ -232,6 +240,7 @@ Dispatch:
     case 2:
         vm->instruction = NULL;
         g_AnimationTimeScale = savedScale;
+    StopExecution:
         return 1;
     // Properties, drawing modes and tween setup.
     case 86:
@@ -592,14 +601,14 @@ Dispatch:
     }
     case 84:
     {
-        SetBits(vm->flags, 0x0f800000, 9u << 23);
+        SetGeneratedMode(vm, 9);
         unsigned int count = static_cast<unsigned int>(Integer(vm, instruction, 0));
         vm->generated = malloc(count * (2u * sizeof(RenderVertex)));
         break;
     }
     case 101:
     {
-        SetBits(vm->flags, 0x0f800000, 13u << 23);
+        SetGeneratedMode(vm, 13);
         unsigned int count = static_cast<unsigned int>(Integer(vm, instruction, 0));
         vm->generated = malloc(count * (2u * sizeof(RenderVertex)));
         break;
@@ -618,49 +627,35 @@ Dispatch:
         SetBits(vm->flags2, 0x10, static_cast<unsigned int>(Integer(vm, instruction, 0)) << 4);
         break;
     case 103:
-        SetBits(vm->flags, 0x0f800000, 14u << 23);
+        SetGeneratedMode(vm, 14);
         vm->width = static_cast<float>(Real(vm, instruction, 0));
         vm->height = static_cast<float>(Real(vm, instruction, 1));
         break;
-    case 104:
-        SetBits(vm->flags, 0x0f800000, 15u << 23);
-        vm->width = static_cast<float>(Real(vm, instruction, 0));
-        vm->integers[0] = Integer(vm, instruction, 1);
-        break;
-    case 105:
-        SetBits(vm->flags, 0x0f800000, 16u << 23);
-        vm->width = static_cast<float>(Real(vm, instruction, 0));
-        vm->integers[0] = Integer(vm, instruction, 1);
-        break;
     case 108:
-        SetBits(vm->flags, 0x0f800000, 18u << 23);
+        SetGeneratedMode(vm, 18);
         vm->width = static_cast<float>(Real(vm, instruction, 0));
         vm->height = static_cast<float>(Real(vm, instruction, 1));
         break;
     case 109:
-        SetBits(vm->flags, 0x0f800000, 19u << 23);
+        SetGeneratedMode(vm, 19);
         vm->width = static_cast<float>(Real(vm, instruction, 0));
         vm->height = static_cast<float>(Real(vm, instruction, 1));
         break;
     case 110:
-        SetBits(vm->flags, 0x0f800000, 20u << 23);
+        SetGeneratedMode(vm, 20);
         vm->width = static_cast<float>(Real(vm, instruction, 0));
         vm->height = static_cast<float>(Real(vm, instruction, 1));
         break;
-    case 85:
-        SetBits(vm->flags, 0x40000000, static_cast<unsigned int>(instruction->Operands()[0].bytes[0]) << 30);
-        break;
-    case 68:
-        vm->layer = instruction->Operands()[0].bytes[0];
-        break;
-    case 80:
-        SetBits(vm->flags, 0x10000, static_cast<unsigned int>(instruction->Operands()[0].bytes[0]) << 16);
-        break;
-    case 82:
-        SetBits(vm->flags, 0x20000000, static_cast<unsigned int>(instruction->Operands()[0].bytes[0]) << 29);
-        break;
-    case 87:
-        SetBits(vm->flags2, 1, instruction->Operands()[0].bytes[0]);
+    case 104:
+        SetGeneratedMode(vm, 15);
+        width = static_cast<float>(Real(vm, instruction, 0));
+        goto SetWidthAndCount;
+    case 105:
+        SetGeneratedMode(vm, 16);
+        width = static_cast<float>(Real(vm, instruction, 0));
+    SetWidthAndCount:
+        vm->width = width;
+        vm->integers[0] = Integer(vm, instruction, 1);
         break;
     // Arithmetic and value services.
     case 6:
@@ -675,77 +670,6 @@ Dispatch:
         float right = static_cast<float>(Real(vm, instruction, 1));
         float *destination = RealTarget(vm, instruction);
         *destination = right;
-        break;
-    }
-    case 8:
-    {
-        int right = Integer(vm, instruction, 1);
-        int *destination = IntegerTarget(vm, instruction);
-        *destination = Add(*destination, right);
-        break;
-    }
-    case 9:
-    {
-        float right = static_cast<float>(Real(vm, instruction, 1));
-        float *destination = RealTarget(vm, instruction);
-        *destination = right + *destination;
-        break;
-    }
-    case 10:
-    {
-        int right = Integer(vm, instruction, 1);
-        int *destination = IntegerTarget(vm, instruction);
-        *destination = Subtract(*destination, right);
-        break;
-    }
-    case 11:
-    {
-        float right = static_cast<float>(Real(vm, instruction, 1));
-        float *destination = RealTarget(vm, instruction);
-        *destination = *destination - right;
-        break;
-    }
-    case 12:
-    {
-        int right = Integer(vm, instruction, 1);
-        int *destination = IntegerTarget(vm, instruction);
-        *destination = Multiply(*destination, right);
-        break;
-    }
-    case 13:
-    {
-        float right = static_cast<float>(Real(vm, instruction, 1));
-        float *destination = RealTarget(vm, instruction);
-        *destination = right * *destination;
-        break;
-    }
-    case 14:
-    {
-        int right = Integer(vm, instruction, 1);
-        int *destination = IntegerTarget(vm, instruction);
-        *destination = *destination / right;
-        break;
-    }
-    case 15:
-    {
-        float right = static_cast<float>(Real(vm, instruction, 1));
-        float *destination = RealTarget(vm, instruction);
-        *destination = *destination / right;
-        break;
-    }
-    case 16:
-    {
-        int right = Integer(vm, instruction, 1);
-        int *destination = IntegerTarget(vm, instruction);
-        *destination = *destination % right;
-        break;
-    }
-    case 17:
-    {
-        float right = static_cast<float>(Real(vm, instruction, 1));
-        float left = static_cast<float>(Real(vm, instruction, 0));
-        float result = static_cast<float>(fmod(static_cast<double>(left), static_cast<double>(right)));
-        *RealTarget(vm, instruction) = result;
         break;
     }
     case 18:
@@ -828,6 +752,77 @@ Dispatch:
         *RealTarget(vm, instruction) = result;
         break;
     }
+    case 8:
+    {
+        int right = Integer(vm, instruction, 1);
+        int *destination = IntegerTarget(vm, instruction);
+        *destination = Add(*destination, right);
+        break;
+    }
+    case 9:
+    {
+        float right = static_cast<float>(Real(vm, instruction, 1));
+        float *destination = RealTarget(vm, instruction);
+        *destination = right + *destination;
+        break;
+    }
+    case 10:
+    {
+        int right = Integer(vm, instruction, 1);
+        int *destination = IntegerTarget(vm, instruction);
+        *destination = Subtract(*destination, right);
+        break;
+    }
+    case 11:
+    {
+        float right = static_cast<float>(Real(vm, instruction, 1));
+        float *destination = RealTarget(vm, instruction);
+        *destination = *destination - right;
+        break;
+    }
+    case 12:
+    {
+        int right = Integer(vm, instruction, 1);
+        int *destination = IntegerTarget(vm, instruction);
+        *destination = Multiply(*destination, right);
+        break;
+    }
+    case 13:
+    {
+        float right = static_cast<float>(Real(vm, instruction, 1));
+        float *destination = RealTarget(vm, instruction);
+        *destination = right * *destination;
+        break;
+    }
+    case 14:
+    {
+        int right = Integer(vm, instruction, 1);
+        int *destination = IntegerTarget(vm, instruction);
+        *destination = *destination / right;
+        break;
+    }
+    case 15:
+    {
+        float right = static_cast<float>(Real(vm, instruction, 1));
+        float *destination = RealTarget(vm, instruction);
+        *destination = *destination / right;
+        break;
+    }
+    case 16:
+    {
+        int right = Integer(vm, instruction, 1);
+        int *destination = IntegerTarget(vm, instruction);
+        *destination = *destination % right;
+        break;
+    }
+    case 17:
+    {
+        float right = static_cast<float>(Real(vm, instruction, 1));
+        float left = static_cast<float>(Real(vm, instruction, 0));
+        float result = static_cast<float>(fmod(static_cast<double>(left), static_cast<double>(right)));
+        *RealTarget(vm, instruction) = result;
+        break;
+    }
     case 40:
     {
         unsigned int result;
@@ -904,6 +899,21 @@ Dispatch:
         *destination = AddAngles(input, 0.0f);
         break;
     }
+    case 85:
+        SetBits(vm->flags, 0x40000000, static_cast<unsigned int>(instruction->Operands()[0].bytes[0]) << 30);
+        break;
+    case 68:
+        vm->layer = instruction->Operands()[0].bytes[0];
+        break;
+    case 80:
+        SetBits(vm->flags, 0x10000, static_cast<unsigned int>(instruction->Operands()[0].bytes[0]) << 16);
+        break;
+    case 82:
+        SetBits(vm->flags, 0x20000000, static_cast<unsigned int>(instruction->Operands()[0].bytes[0]) << 29);
+        break;
+    case 87:
+        SetBits(vm->flags2, 1, instruction->Operands()[0].bytes[0]);
+        break;
     default:
         break;
     }
@@ -1125,7 +1135,7 @@ FrameUpdate:
                 } while (--count);
             }
         }
-        if (vm->executionHook && vm->executionHook(vm)) return 1;
+        if (vm->executionHook && vm->executionHook(vm)) goto StopExecution;
         int previous = vm->time.current;
         vm->time.previous = previous;
         if (*vm->time.scale > static_cast<double>(0.99f) && *vm->time.scale < 1.01f)

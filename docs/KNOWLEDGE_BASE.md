@@ -13,7 +13,10 @@ all 48 fields in both the actual interpreter/factory graph and the independent
 caller graph. A shared float-result return retains the RNG store/reloads. The
 signed-range branch selects the RNG after loading float pi, and the VC9 x87
 unsigned-to-float idiom retains the full word in ST0 with the native float
-`2^32` correction. The interpreter's full owner remains nonexact.
+`2^32` correction. The interpreter's full owner remains nonexact. In the [large VM body](ANIMATION_VM_EXECUTION.md#float-operand-flow-and-generated-modes),
+a wide literal-or-resolved value removes the excess acos/atan calls and fixes
+several folded reads. Native generated-mode masks and the count tail improve
+layout; the complete cold extent is 13,280/12,992 with 267/271 direct calls.
 
 ## Last actor-dispatch package
 

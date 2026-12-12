@@ -163,3 +163,50 @@ complete role-replayed old/new binding bytes have zero differences. The two
 interpreter extents/field counts also agree, without claiming full byte equality
 or exactness for the interpreter. No float/table/callee guard is relaxed.
 See [file ownership, native ABI and baseline](SPRITE_BINDING_OWNER.md).
+
+## Float operand flow and generated modes
+
+The float operand path keeps the literal or resolved value wide until the
+opcode rounds it. The generated drawing modes clear the other bits of the
+mode field and set the requested mode. In 104 and 105, decode the width in
+its own arm, then share the width store and count read. Move the arithmetic
+and generated-mode arms into native relative order. The missing-instruction
+and nonzero-hook exits share the stop return without restoring the clock;
+explicit stop opcodes still restore the scale before reaching that return.
+
+The selected cold `execute-animation-vm` contribution is **13,280/12,992**
+bytes with 425/435 linked fields and 267/271 direct calls. The preceding
+13,736-byte baseline had 421 fields and 262 calls. The dispatch table still
+has all 112 entries and the same 110 destination classes. Case-order
+inversions fell from 438 to 182; neither that measure nor the closer size
+establishes a byte match. Strict comparison still rejects the complete extent.
+Seven affected exact context units still replay with zero differences. The
+real-CRT fixture checks both generated-width masks, a referenced width of
+16,777,217 rounded at storage, and the subsequent referenced count write.
+
+Opcodes 104/105 now emit the native generated-mode masks and share the count
+read after the width write. They still share the float resolve call, which is
+separate in the native arms. Opcode 97's second read, opcode 102's binder,
+and the event marker's timer call still fold. Operand spills and the VM and
+instruction registers remain different; the frame is `0xF4` instead of
+`0xD4`. A `/fp:fast` control overshot at 11,920 bytes and lost call roles.
+Do not adopt it as a substitute for the native narrowing and ordered tests.
+
+### Retained-object controls for the next comparison
+
+Advancing from the captured instruction explicitly in opcode 102 restores
+its own sprite binder, without taking the live cursor from the sprite hook.
+Doing the same after both inherited-child offsets restores the second float
+read in 97. Together with a shared result tail for the math arms and a distinct
+random store in 41, the diagnostic owner has all 110 destination classes and
+269/271 direct calls. The extent (13,380 bytes) grows, but the per-case interval
+deviation falls from 1,278 to 1,080. The binder's file argument remains on the
+stack instead of in EDX. These trials do not establish whole-owner equality.
+
+A separate trial that captures the event at its test and compiles the timer
+provider with `/Ob0` recovers the native timer call, leaving only the folded
+float read in 104/105 (270/271 direct calls). The profile is not selected;
+its effects on timer and tween providers must be checked separately. Joining
+the argument and interpreter sources in one TU left the selected body size,
+call multiset and interval deviation unchanged; the float reader still
+replayed zero differences in that diagnostic.
