@@ -2035,5 +2035,31 @@ two stack displacements. The complete 20-byte angle constructor still
 agrees after its one NormalizeAngle binding. The emitter manifest uses
 the maintained cdecl symbol rather than the superseded stdcall spelling;
 its native target, field offset and private ESI obligation are unchanged.
-Focused presentation and stage-mesh real-CRT tests pass; neither executes
-the full dispatcher. No new exact acceptance.
+A fresh selected cold build confirms the same full extent and frame, and
+again finds just four local 526 differences after binding its eight fields.
+Strict extent comparison rejects it. Separating the opcode tables from code shows 486
+external relative fields on each side. The remaining call-count differences
+are in 260, 263 and 273. Adding the real related-animation publisher caller
+did not change 263/273's call merging. Focused presentation and stage-mesh
+real-CRT tests pass; neither executes the full dispatcher. No new exact acceptance.
+
+## December 12: share the projection, polar and radius-target slot
+
+After removing outgoing pushes, the D3DX input for projected 256/280,
+523's XY polar result, and the 321/323 radius target all begin at native
+body ESP+24h. They are disjoint live objects, so the dispatcher now uses
+one typed union rather than three independent stack allocations. The
+retained-object relink gives all three the same candidate home at +7Ch.
+The separate laser and creation bases shift to +B4h/+2BCh (native
++84h/+28Ch) without changing their separation. The full frame falls from
+330h to 320h, against native 308h.
+
+The owner remains 17,612/native17,740 with all 143 classes. Absolute
+interval deviations fall from 250 to 244; 321/323 remains 715/native715
+and 523 moves from 126 to 123/native117 bytes. The 526 slice still has
+four non-linkage differences, and the complete angle constructor and
+bounded 429/430 checks retain their previous results. Extending the union
+to the publication zero vector moved the shared position nearer the native
+absolute home but worsened other branches, so that trial is not retained.
+The focused pair-tween CRT examples pass; no full dispatcher run or exact
+acceptance follows.

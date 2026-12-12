@@ -252,6 +252,14 @@ __forceinline void PairTweenWithExternalControls(SecondaryConstructionPairTween 
     memcpy(tween->target, &target, sizeof(tween->target));
     ResetActorPairTweenTime(tween);
 }
+// These disjoint projection, polar-offset, and radius-target paths reuse
+// the same native vector slot.
+union ActorInstructionVectorScratch
+{
+    CameraVector projection;
+    ActorInstructionPair polar;
+    SecondaryMotionPair radiusTarget;
+};
 // Creation and distortion share a base separate from the laser region.
 // All three laser families start at the same address.
 union ActorInstructionCreationScratch
@@ -332,6 +340,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     SecondaryInstruction *instruction = owner->current->instruction;
     short opcode = instruction->opcode;
     ActorInstructionScratch scratch;
+    ActorInstructionVectorScratch vectorScratch;
     CameraVector objectPosition;
     // The emission selection cases share their final writes after resolving
     // the first value and choosing the second argument.
@@ -361,7 +370,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         else
         {
-            CameraVector input;
+            CameraVector &input = *new (&vectorScratch.projection) CameraVector;
             input.x = ResolveFloatArgument(1, At<float>(instruction, word * 4 + 16)) + x;
             float y = world.position.y;
             input.y = ResolveFloatArgument(2, At<float>(instruction, word * 4 + 20)) + y;
@@ -978,7 +987,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SecondaryMotionPair speedInitial = {0.0f, motion->speed};
         float targetRadial = radial > -999999.0 ? radial : motion->radialVelocity;
         float targetRadius = radius > -999999.0 ? radius : motion->radius;
-        SecondaryMotionPair radiusTarget = {targetRadius, targetRadial};
+        SecondaryMotionPair &radiusTarget = *new (&vectorScratch.radiusTarget) SecondaryMotionPair;
+        radiusTarget.x = targetRadius; radiusTarget.y = targetRadial;
         SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
         float targetRatio = ratio > -999999.0 ? ratio : motion->ellipseRatio;
         float targetTilt = tilt > -999999.0 ? tilt : motion->tilt;
@@ -1261,7 +1271,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         int index = ReadIntArgument(0);
         float angle = ReadSecondaryFloatArgument(owner->current, 1);
         float radius = ReadSecondaryFloatArgument(owner->current, 2);
-        ActorInstructionPair value; value.SetPolar(angle, radius);
+        ActorInstructionPair &value = *new (&vectorScratch.polar) ActorInstructionPair;
+        value.SetPolar(angle, radius);
         RecordVectors(this).values[index].x = value.x; RecordVectors(this).values[index].y = value.y; break;
     }
     case 524:
