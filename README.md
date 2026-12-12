@@ -95,8 +95,8 @@ copied. `bootstrap-game.py --check` verifies the pinned runtime inputs.
 
 ## Working loop
 
-Read [AGENTS.md](AGENTS.md), [the handoff](docs/RE_HANDOFF.md) and the active
-[roadmap batch](docs/RE_ROADMAP.md). Review a complete TH12 boundary and origin,
+Read [AGENTS.md](AGENTS.md), [the handoff](docs/RE_HANDOFF.md) and the
+[roadmap](docs/RE_ROADMAP.md). Review a complete TH12 boundary and origin,
 maintain natural C/C++, record an explicit unit recipe,
 then cold-build and strictly compare only the affected units:
 

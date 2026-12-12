@@ -1,11 +1,12 @@
 # TH12 knowledge base
 
-This file retains findings from successive producer contexts. Reconstruction has resumed; [the handoff](RE_HANDOFF.md) is the concise resume
-entry, and ledgers/recipes plus [generated progress](PROGRESS.md) are authoritative.
-"Next" and "current" in older checkpoint sections describe that checkpoint,
-not an instruction to resume obsolete work. Raw reports/caches may be absent.
+This is a historical reference for findings from successive producer contexts.
+Start with [the handoff](RE_HANDOFF.md) and [the topic index](README.md). The
+ledgers, recipes and [generated progress](PROGRESS.md) are authoritative.
+"Next" and "current" in older sections describe that checkpoint, not an active
+assignment. Raw reports and caches may be absent.
 
-## Latest replay and runtime-session checkpoints
+## Last actor-dispatch package
 
 The [actor perspective-camera selector](ACTOR_INSTRUCTIONS.md) is cold exact
 at 62 bytes and one field. Linking a real flush caller with an independent
@@ -25,10 +26,11 @@ reset-before-copy for aliased XYZ and both failure clears.
 animation replacement calls. Ordinary and gate-closed type 3 use `hitScript+5`;
 gate-open type 3 uses `+6` and only then adds the signed third of damage.
 Forward 256/128 record cursors keep shot EDI at `+0x18`, with a live height
-reload for the beam's second Y rounding. Cold 1,368/1,438 has all 23 roles;
-the recipe now records their native offsets. The related 35-byte position
-translator is strictly exact after placing the true input before the output
-in its C++ interface; the damage owner itself still rejects.
+reload for the beam's second Y rounding. The selected 1,375/1,438 cold owner
+has all 23 native roles, including the four slot-relative overlap comparisons.
+Both area rectangle paths finish X before evaluating Y. The related 35-byte
+position translator is strictly exact with an input-first C++ interface;
+the damage owner still fails full extent.
 
 The [actor state updater](ACTOR_STATE_UPDATE.md) snapshots the mesh reset
 position and reloads live XYZ for the displacement center after reset. On an
@@ -49,9 +51,13 @@ reads the signed descriptor pair from the copied settings before state
 publication, then reloads the live variant before the second script bind.
 Keep the VM flag writes separate and reuse the captured float length, speed
 and angle. The selected cold 758/758 owner has all 16 native field roles, but
-four are shifted, so strict replay rejects it. The real surface-capture caller
-restores the second binder's public stack inputs; the qualified initializer's
-CRT fixture covers both interpreters' event-2 paths without using the anchored PE.
+four are shifted, so strict replay rejects it. The surface-capture caller
+restores the ordinary binder's public stack inputs. The preserving binder
+still stacks the file argument in the initializer graph, unlike its dedicated
+exact unit. The qualified CRT fixture covers both event-2 paths without using
+the anchored PE.
+
+## Earlier runtime-session checkpoints
 
 The omitted422280/5 RuntimeSessionWorkerEntry now has an independently reviewed
 boundary/indeterminate origin and complete cold normal-COFF exact source, all1
@@ -95,9 +101,10 @@ initialization completes with 0, but ordinary source/context naturally retains
 the factory's complete nonzero cleanup branch; no artificial failure or ABI
 input was needed. All26 seven-TU CRT cases pass with actual animation cleanup,
 both timer-scale states, all allocation prefixes and chain locking paths.
-Callback44A860 remains an omitted inventory owner. Callbacks44A870/44A880 are
-already tracked with reviewed boundaries and indeterminate origins. All three
-remain external source declarations without body source/exact credit.
+The update callback `0x0044A860` was missing from this creation checkpoint,
+but is now independently sourced and cold exact at seven bytes; see
+[the ending update](SECONDARY_ENDING_SPAWN.md). The `0x0044A870` and `0x0044A880`
+draw callbacks have reviewed boundaries and [nonexact source](SESSION_OWNER_4534_CREATION.md).
 [Source, contracts and selected commands](SESSION_OWNER_4534_CREATION.md).
 The recurring refresh4385B0 (distinct from allocation initializer435AE0) and
 outer startup421CD0 now both have complete nonexact source.
@@ -112,11 +119,10 @@ its null check and logs through ordinary AppendLog at the distinct 49F6A8 error.
 Update/draw priorities are 20/29; owner pointers follow registration, and tail464
 becomes the sentinel only after both registrations. Actual member construction,
 initialization and cleanup bindings survive the complete comparison. All 32
-eight-TU CRT protocols pass, including chain and logger critical sections. The external
-callbacks 4283D0/92 and 428430/25 plus helper 4283A0/45 remain inventory gaps with
-no source/exact credit. [Source, contracts and selected commands](SESSION_OWNER_44F4_CREATION.md).
-The subsequent4534 and refresh/outer source checkpoints are above; the44F4
-callback/helper inventory gaps remain open.
+eight-TU CRT protocols pass, including chain and logger critical sections.
+The callbacks `0x004283D0` and `0x00428430` and draw helper `0x004283A0` now
+have reviewed [nonexact source](SECONDARY_EFFECTS.md), not inventory gaps.
+[Source, contracts and selected commands](SESSION_OWNER_44F4_CREATION.md).
 
 43D4 initialization40F940/238/all11, creation40FB00/95/all5 and both registered
 callbacks40FBC0/6/all0 and40FBD0/6/all0 now replay complete cold exact. The two

@@ -102,6 +102,7 @@ scripts/repo-python scripts/test-session-owner-44f4.py
 
 The4534 initializer/factory and worker entry are now exact; recurring refresh
 4385B0 and outer startup421CD0 have complete nonexact source. See
-[the current handoff](RE_HANDOFF.md) for their selected contexts. The callback
-inventory gaps above remain separate source obligations. Deleted generated families
-are intentional; rebuild only the selected affected unit when needed.
+[reference refresh](REFERENCE_EMITTER_REFRESH.md) and
+[runtime startup](RUNTIME_SESSION_START_REVIEW.md) for those contexts. The
+44F4 callback and traversal codegen frontiers are separate from the exact
+initializer/factory. Rebuild only the selected affected unit when needed.

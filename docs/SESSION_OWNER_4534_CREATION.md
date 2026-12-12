@@ -55,14 +55,16 @@ fields and complete bytes replay with zero differences. Logical source stdcall
 initialization naturally lowers to the native EDI receiver/plain RET in this
 context. Source syntax alone does not establish that private LTCG convention.
 
-The update callback 44A860/7 remains an inventory gap. Draw 44A870/10 and
-auxiliary 44A880/10 now have natural C++ callback wrappers and helper bodies in
+The update callback `0x0044A860` is now [cold exact](SECONDARY_ENDING_SPAWN.md)
+at seven bytes with its real ending-update tail bound. Draw 44A870/10 and
+auxiliary 44A880/10 have natural C++ callback wrappers and helper bodies in
 `SecondaryEndingControllerDrawing.cpp`. The draw helper emits both counters and
 the truncated percentage; the auxiliary helper handles the notification,
 countdown, actor lookup and VM visibility/scale/position publication. Their
 focused real-CRT fixture exercises both callbacks and passes 35 cases.
 
-Codegen remains nonexact: normal-COFF helper candidates are 223/593 bytes versus
+Draw and auxiliary codegen remain nonexact: normal-COFF helper candidates are
+223/593 bytes versus
 native 210/649, and the selected linked-PE PDB contributions are 217/592. Both
 normal and linked callback wrappers are 7 bytes versus native 10. Native wrappers
 preserve the owner in EBX across the helper call, while the ordinary C++ helpers

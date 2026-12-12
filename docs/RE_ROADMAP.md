@@ -1,15 +1,12 @@
 # TH12 reconstruction roadmap
 
 Reconstruct complete dependency groups in a stable order so each batch supplies
-the code, interfaces and ownership evidence needed by the next. The operator
-requested a transfer cleanup on 2026-12-03; no reconstruction batch remains
-running at this checkpoint. Latest work includes exact44F4/4534 creation,
-worker entry/launch and secondary-session release, plus complete nonexact
-outer-session startup and reference-refresh source across R07/R08; see
-[the handoff](RE_HANDOFF.md) before selecting a new package. R04 C actor
-construction/state/lifetime remains an open roadmap package, not the current
-execution queue. The earlier R04 A/B scoped dependency gates passed after R03 C2;
-that does not close their native codegen, complete product or runtime gates.
+the code, interfaces and ownership evidence needed by the next. This is a
+planning reference, not an active work queue; see [the handoff](RE_HANDOFF.md)
+for the last worked package and follow the operator's next assignment. The
+R04 C actor dispatcher, state and related owners have substantial source but
+remain nonexact. Earlier R04 A/B scoped dependency gates do not close their
+native codegen, product or runtime gates.
 
 This is the execution order for future reconstruction. Current totals and
 acceptance states come from [progress](PROGRESS.md) and the existing ledgers;

@@ -5,9 +5,9 @@
 Reconstruct the original Japanese TH12 1.00b executable. Read the current
 [handoff](docs/RE_HANDOFF.md), inspect `git status --short --branch` and preserve
 existing work. Use English for maintained documentation and commit messages.
-Use the commit prefix the operator assigns to the current agent (the latest was
-`gpt-6.1-sol:`, with no trailer); ask if none was given. REA skills and MCP tools
-are allowed alongside the repository-local analysis scripts. Keep the existing
+Use the commit prefix the operator assigns to the current agent; ask if none
+was given. Do not reuse an outgoing agent's prefix by default. REA skills and
+MCP tools are allowed alongside the repository-local analysis scripts. Keep the existing
 comparison scripts and acceptance rules as the authority for exact matches.
 
 The operator authorized initial publication to the public `N0zoM1z0/th12`
