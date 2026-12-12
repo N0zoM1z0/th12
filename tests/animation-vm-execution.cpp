@@ -219,6 +219,21 @@ void GeneratedWidthAndCount()
         assert(vm.width == 16777216.0f && vm.integers[0] == 9);
     }
 }
+void ScalarResultTails()
+{
+    Program program;
+    Command &mod = program.Add(27, 0, 1);
+    mod.args[0].real = 10004.0f; mod.args[1].real = -9.5f; mod.args[2].real = 4.0f;
+    Command &acosOp = program.Add(45, 0, 1);
+    acosOp.args[0].real = 10005.0f; acosOp.args[1].real = 1.0f;
+    Command &atanOp = program.Add(46, 0, 1);
+    atanOp.args[0].real = 10006.0f; atanOp.args[1].real = 0.0f;
+    program.Add(2);
+    Vm vm; Start(vm, program);
+    vm.reals[0] = vm.reals[1] = vm.reals[2] = -1.0f;
+    assert(Execute(vm) == 1 && vm.reals[0] == -1.5f);
+    assert(vm.reals[1] == 0.0f && vm.reals[2] == 0.0f);
+}
 void OrderedComparisons()
 {
     union { unsigned int bits; float real; } nan;
@@ -315,6 +330,15 @@ void SpriteBindingAndRandom()
     unsigned int primary = g_PrimaryRandomState.calls, secondary = g_TextRandomState.calls;
     assert(Execute(vm) == 1 && vm.spriteId == 8);
     assert(g_PrimaryRandomState.calls == primary && g_TextRandomState.calls == secondary + 2);
+
+    choose.args[0].integer = 4;
+    Start(vm, random); vm.file = &firstFile; vm.spriteSelector = SelectSprite;
+    int previousCalls = selectorCalls;
+    vm.time.current = 9;
+    secondary = g_TextRandomState.calls;
+    assert(Execute(vm) == 1 && !vm.instruction && selectorCalls == previousCalls + 1);
+    assert(vm.file == &secondFile && vm.spriteId == 8 && vm.spriteChangeTime == 9);
+    assert(g_PrimaryRandomState.calls == primary && g_TextRandomState.calls == secondary + 2);
 }
 void RelatedFactoryRecursion()
 {
@@ -341,6 +365,33 @@ void RelatedFactoryRecursion()
     assert(created->flags2 == 0);
     assert(reinterpret_cast<SceneAnimationVmView *>(&parent)->drawNode.next ==
         &reinterpret_cast<SceneAnimationVmView *>(created)->drawNode);
+    free(g_RenderBatch); g_RenderBatch = NULL;
+}
+void InheritedChildOffsets()
+{
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+    assert(g_RenderBatch);
+    Program child;
+    child.Add(2);
+    unsigned char *scripts[1] = {reinterpret_cast<unsigned char *>(child.commands)};
+    SceneAnimationFileView file;
+    memset(&file, 0, sizeof(file));
+    file.scripts = scripts;
+    Program program;
+    Command &create = program.Add(97, 0, 6);
+    create.args[0].integer = 0;
+    create.args[1].real = 10004.0f;
+    create.args[2].real = 10005.0f;
+    program.Add(2);
+    Vm parent; Start(parent, program); parent.file = &file; parent.layer = 9;
+    parent.position.z = 11.0f;
+    parent.reals[0] = 12.0f; parent.reals[1] = 14.0f;
+    assert(Execute(parent) == 1 && !parent.instruction);
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    assert(registry->first && registry->executedScripts == 1);
+    Vm *created = reinterpret_cast<Vm *>(registry->first->vm);
+    assert(!created->parent && created->layer == 9);
+    assert(created->extraOffset.x == 12.0f && created->extraOffset.y == 14.0f && created->extraOffset.z == 11.0f);
     free(g_RenderBatch); g_RenderBatch = NULL;
 }
 void PreservingScriptBindingAndLaserSelector()
@@ -1523,7 +1574,8 @@ int main()
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
     EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); OrderedComparisons();
-    EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
+    ScalarResultTails(); EventWaitAndRestore(); SpriteBindingAndRandom();
+    RelatedFactoryRecursion(); InheritedChildOffsets(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
     PositionedScriptBinding();

@@ -174,7 +174,7 @@ and generated-mode arms into native relative order. The missing-instruction
 and nonzero-hook exits share the stop return without restoring the clock;
 explicit stop opcodes still restore the scale before reaching that return.
 
-The selected cold `execute-animation-vm` contribution is **13,280/12,992**
+That cold `execute-animation-vm` checkpoint was **13,280/12,992**
 bytes with 425/435 linked fields and 267/271 direct calls. The preceding
 13,736-byte baseline had 421 fields and 262 calls. The dispatch table still
 has all 112 entries and the same 110 destination classes. Case-order
@@ -192,24 +192,39 @@ instruction registers remain different; the frame is `0xF4` instead of
 `0xD4`. A `/fp:fast` control overshot at 11,920 bytes and lost call roles.
 Do not adopt it as a substitute for the native narrowing and ordered tests.
 
-### Retained-object controls for the next comparison
+## Scalar stores and captured instruction advance
 
-Advancing from the captured instruction explicitly in opcode 102 restores
-its own sprite binder, without taking the live cursor from the sprite hook.
-Doing the same after both inherited-child offsets restores the second float
-read in 97. Together with a shared result tail for the math arms and a distinct
-random store in 41, the diagnostic owner has all 110 destination classes and
-269/271 direct calls. The extent (13,380 bytes) grows, but the per-case interval
-deviation falls from 1,278 to 1,080. The binder's file argument remains on the
-stack instead of in EDX. These trials do not establish whole-owner equality.
+Opcode 102 binds on its own path, then advances from the captured instruction
+instead of taking the live cursor from the sprite hook. Opcode 97 advances
+explicitly after both inherited-child offset writes. This restores 102's own
+binder and the second float read in 97. The result paths of 27, 45 and 46
+share a store. Opcode 17 joins at destination resolution only for a reference;
+its literal write and opcode 41's random write remain separate.
 
-A separate trial that captures the event at its test and compiles the timer
-provider with `/Ob0` recovers the native timer call, leaving only the folded
-float read in 104/105 (270/271 direct calls). The profile is not selected;
-its effects on timer and tween providers must be checked separately. Wrapping
-the dispatch label in an explicit loop and using `continue` instead of
-redispatch jumps did not change the table order. It folded two further timer
-calls and increased the extent to 13,684, so it was not selected. Joining the
-argument and interpreter sources in one TU left the selected body size, call
-multiset and interval deviation unchanged; the float reader still replayed
-zero differences in that diagnostic.
+The selected cold owner is **13,380/12,992** with 428/435 linked fields and
+269/271 direct calls. All 110 destination classes remain. The per-case interval
+deviation falls from 1,278 to 1,080 despite the larger extent. The frame grows
+to `0xFC` versus native `0xD4`, and the binder still stacks its file argument
+instead of passing it in EDX. The strict comparator rejects the complete owner.
+The cold VM-context float reader remains exact. Complete field replays of the
+other affected exact owners in receipt-checked diagnostic relinks have zero
+differences. The real VC9/CRT examples check the randomized selector's file
+and cursor changes, inherited XYZ writes, and the scalar math store paths.
+
+### Unselected timer, frame and TU controls
+
+Capturing the event at its test and compiling the timer provider with `/Ob0`
+restores the event timer call (270/271 direct calls), but the vector tween step
+in that graph grows from 906 to 929 bytes against 883 native. Separating the
+non-inline timer entry from its private inlined stage-tween assignments also
+restores the call and keeps the full 59-byte timer support body identical. A
+shared provider change must account for both call and inline sites in other
+native owners; neither variant is selected. The 104/105 count-only join and
+per-arm literal-load controls did not restore the last folded float read.
+
+Moving the X-motion prefix into the lexical wait region did not change the
+size, call roster or interval deviation. An explicit dispatch loop in place
+of redispatch jumps inlined two more timer calls and grew to 13,684 bytes.
+Joining the argument and interpreter sources in one TU preserved the selected
+body size, call roster and interval deviation of the earlier checkpoint; the
+float reader still replayed zero differences.

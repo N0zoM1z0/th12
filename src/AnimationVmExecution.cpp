@@ -113,6 +113,8 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *opaque)
     float savedScale;
     Instruction *instruction;
     float width;
+    float scalarResult;
+    float *realDestination;
     if (!vm->instruction) goto StopExecution;
     if (vm->flags & 0x40000) return 0;
     savedScale = g_AnimationTimeScale;
@@ -288,8 +290,10 @@ Dispatch:
         AnimationVmId id = CreateInheritedSceneAnimationVmId(vm->file, script, SceneVm(vm));
         Vm *child = reinterpret_cast<Vm *>(ClearMissingAnimationId(&id.value));
         child->extraOffset.x = static_cast<float>(Real(vm, instruction, 1));
-        child->extraOffset.y = static_cast<float>(Real(vm, instruction, 2));
-        break;
+        float y = static_cast<float>(Real(vm, instruction, 2));
+        child->extraOffset.y = y;
+        vm->instruction = instruction->Next();
+        goto Dispatch;
     }
     case 95:
     {
@@ -329,8 +333,18 @@ Dispatch:
             unsigned int word = RandomNext32(&g_TextRandomState);
             sprite = Add(first, static_cast<int>(word % count));
         }
-        BindSprite(vm, sprite);
-        break;
+        SceneAnimationFileView *file;
+        if (sprite >= 0)
+            file = vm->file;
+        else
+        {
+            file = static_cast<SceneAnimationFileView *>(g_AsciiScene->transitionFile);
+            sprite = 0x108;
+        }
+        file->BindSprite(opaque, sprite);
+        vm->spriteChangeTime = vm->time.current;
+        vm->instruction = instruction->Next();
+        goto Dispatch;
     }
     case 50:
     {
@@ -748,9 +762,8 @@ Dispatch:
     {
         float right = static_cast<float>(Real(vm, instruction, 2));
         float left = static_cast<float>(Real(vm, instruction, 1));
-        float result = static_cast<float>(fmod(static_cast<double>(left), static_cast<double>(right)));
-        *RealTarget(vm, instruction) = result;
-        break;
+        scalarResult = static_cast<float>(fmod(static_cast<double>(left), static_cast<double>(right)));
+        goto StoreScalarResult;
     }
     case 8:
     {
@@ -819,8 +832,10 @@ Dispatch:
     {
         float right = static_cast<float>(Real(vm, instruction, 1));
         float left = static_cast<float>(Real(vm, instruction, 0));
-        float result = static_cast<float>(fmod(static_cast<double>(left), static_cast<double>(right)));
-        *RealTarget(vm, instruction) = result;
+        scalarResult = static_cast<float>(fmod(static_cast<double>(left), static_cast<double>(right)));
+        realDestination = &instruction->Operands()[0].real;
+        if (instruction->references & 1) goto ResolveScalarDestination;
+        *realDestination = scalarResult;
         break;
     }
     case 40:
@@ -854,7 +869,10 @@ Dispatch:
             random = &g_TextRandomState;
         }
         float result = AnimationRandomRange(random, maximum);
-        *RealTarget(vm, instruction) = result;
+        if (instruction->references & 1)
+            *AnimationFloatDestination(Arguments(vm), &instruction->Operands()[0].real) = result;
+        else
+            instruction->Operands()[0].real = result;
         break;
     }
     case 42:
@@ -881,17 +899,23 @@ Dispatch:
     case 45:
     {
         float input = static_cast<float>(Real(vm, instruction, 1));
-        float result = static_cast<float>(acos(static_cast<double>(input)));
-        *RealTarget(vm, instruction) = result;
-        break;
+        scalarResult = static_cast<float>(acos(static_cast<double>(input)));
+        goto StoreScalarResult;
     }
     case 46:
     {
         float input = static_cast<float>(Real(vm, instruction, 1));
-        float result = static_cast<float>(atan(static_cast<double>(input)));
-        *RealTarget(vm, instruction) = result;
-        break;
+        scalarResult = static_cast<float>(atan(static_cast<double>(input)));
     }
+    StoreScalarResult:
+        realDestination = &instruction->Operands()[0].real;
+        if (instruction->references & 1)
+        {
+        ResolveScalarDestination:
+            realDestination = AnimationFloatDestination(Arguments(vm), realDestination);
+        }
+        *realDestination = scalarResult;
+        break;
     case 47:
     {
         float input = static_cast<float>(Real(vm, instruction, 0));
