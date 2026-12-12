@@ -167,7 +167,13 @@ fixed-size `memset` preserves the successor branch and saves two publisher
 bytes (120/118), but the VM remains stacked and the dispatcher still has the
 same deficit. No variant is maintained. The node expression and the actual
 caller context both matter; closing only the ID wrap is insufficient to
-recover either the publisher or the caller tail.
+recover either the publisher or the caller tail. The TH10 expression
+`vm->updateNode.InsertAfter(head)` likewise retains the branch in the TH12
+control, this time with both immediate zero stores. That body is 126/118:
+the eight-byte excess comes from the stacked VM save/load/return sequence.
+Making primary front a real VM member with the same hidden ID type leaves
+that convention unchanged. Neither call context restores the second 263
+publication.
 
 Private read-only reviews, CFG audit, comparisons and test logs live under
 `.analysis/scene-vm-factory/`; canonical outputs remain under `build/match/` and
