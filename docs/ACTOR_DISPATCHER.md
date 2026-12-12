@@ -1987,3 +1987,24 @@ and disturbed more instructions. The retained complete candidate is still
 fall from 403 to 335 and the bounded 429/430 comparison is unchanged.
 The fully expanded count-path trial for 506/517/518 added four reader
 occurrences and was rejected despite its 17,736-byte total. No exact credit.
+
+## December 12: retain the 517 calls and share only the count writes
+
+A fresh selected cold build confirms the preceding rank-speed checkpoint:
+17,672/native17,740, absolute interval deviation 335, and strict extent
+rejection. For 517/518, retain the common column-store/row-read/row-store
+sequence in 506 but express the 518 high and middle argument reads directly.
+VC9 now merges those reads into the corresponding 517 blocks, rather than
+moving both blocks after the 518 entry. All six native integer-read
+occurrences in the 517/518 intervals are present in their native intervals.
+The low and final write paths still rejoin 506 as before.
+
+The selected retained-object relink restores both backward sharing edges
+and yields 89/108 bytes for 517/518 (native97/122, previously54/179).
+The compiler still computes the record address once ahead of the branch,
+where native forms it in each selected path. The private integer-reader
+input registers remain reversed. All 143 ordered opcode classes and the
+bounded 429/430 comparison survive; absolute interval deviations fall
+from 335 to 261 despite the owner shrinking to 17,624/native17,740.
+The code/table audit retains 486 external relative fields and 345 DIR32
+fields. This is verified control-flow progress, not an exact match.

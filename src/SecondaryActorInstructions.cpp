@@ -1427,7 +1427,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         selectedRank = Settings().rank;
         if (selectedRank >= 512)
         {
-        readHighEmissionCount:
             selectedEmissionRecord = reinterpret_cast<SecondaryActorInstructionEmissionRecordView *>(
                 reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(selectedIndex) * sizeof(SecondaryConstructionRecord));
             selectedCount = ReadIntArgument(5);
@@ -1438,7 +1437,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(selectedIndex) * sizeof(SecondaryConstructionRecord));
         if (selectedRank < -512)
             goto readFirstEmissionCount;
-    readMiddleEmissionCount:
         selectedCount = ReadIntArgument(3);
         secondArgument = 4;
         goto writeEmissionCounts;
@@ -1462,11 +1460,21 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             goto writeEmissionCounts;
         }
         if (selectedRank >= -200)
-            goto readHighEmissionCount;
+        {
+            selectedEmissionRecord = reinterpret_cast<SecondaryActorInstructionEmissionRecordView *>(
+                reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(selectedIndex) * sizeof(SecondaryConstructionRecord));
+            selectedCount = ReadIntArgument(5);
+            secondArgument = 6;
+            goto writeEmissionCounts;
+        }
         selectedEmissionRecord = reinterpret_cast<SecondaryActorInstructionEmissionRecordView *>(
             reinterpret_cast<unsigned char *>(this) + static_cast<unsigned int>(selectedIndex) * sizeof(SecondaryConstructionRecord));
         if (selectedRank >= -600)
-            goto readMiddleEmissionCount;
+        {
+            selectedCount = ReadIntArgument(3);
+            secondArgument = 4;
+            goto writeEmissionCounts;
+        }
         goto readFirstEmissionCount;
     case 519:
     {
