@@ -1766,8 +1766,15 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             float *destination = FloatDestination(0);
             *destination = ReadFloatArgument(2);
         }
+        else if (rank >= -512)
+        {
+            float *destination = FloatDestination(0);
+            *destination = ReadFloatArgument(0);
+        }
         else
         {
+            // Both lower bands read argument zero. The original retains the
+            // lower threshold comparison and merges the two write paths.
             float *destination = FloatDestination(0);
             *destination = ReadFloatArgument(0);
         }

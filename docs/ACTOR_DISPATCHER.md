@@ -1945,3 +1945,24 @@ byte-count gap grows, absolute per-interval deviations decrease from 473 to
 all reviewed bindings. The updated line boundary owner occupies 637 bytes in
 this full caller graph, versus 630 in its isolated unit and 677 native.
 Strict complete dispatcher replay still rejects extent. No exact credit.
+
+## December 12: recover the three declared 429 rank bands
+
+Opcode 429 retains its `-512` boundary explicitly even though both lower
+bands resolve destination zero and then read argument zero. VC9 merges those
+identical paths but preserves the comparison, as in the native code. This
+also restores 430's natural backward jumps into the 429 argument-2 and
+argument-0 paths. Explicitly forcing the shared high branch in source did
+not reproduce the native block placement.
+
+The selected retained-support TU relink yields 17,672/native17,740 bytes and
+all 143 ordered opcode classes. The complete 429/430 intervals are 74/127
+bytes on both sides (previously 39/151). A bounded comparison verifies the
+rank-global operand, all ten named call sites and all branches within the
+two intervals. Every other byte agrees after binding these fields and
+rebasing the common zero-return epilogue branches to their semantic role.
+The epilogue itself differs with the 338h candidate frame vs native 308h;
+this is not exact-owner acceptance. Absolute per-interval deviations drop
+from 462 to 403. The separate executable-region audit retains 486 external
+relative fields on both sides, and 345 candidate vs 350 native DIR32 fields.
+No whole-game replay or runtime fixture was used.
