@@ -575,6 +575,7 @@ RunSecondaryEndingController
 SecondaryActorEndingCallback
 UpdateSecondaryActorState
 CreateSecondaryActor
+SpawnSecondaryRecordReplacements
 SecondaryActorGlobalIntPointer
 SecondaryActorGlobalFloatPointer
 SecondaryActorDistanceXY

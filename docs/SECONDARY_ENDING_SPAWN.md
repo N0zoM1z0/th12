@@ -30,12 +30,14 @@ last write sets the 720-frame end marker.
 ## Selected comparisons
 
 The first standalone primary contribution was 677/703 bytes. With the
-actual outer update and its registered callback, the selected cold startup
-is still 677/703 but now uses ESI/EAX and the native 60h frame and 50h
-creation-block home. It carries all 13 direct calls and 23 of 24 absolute
-field roles; LTCG folds one host load and the selected argument into the
-refresh provider. Strict extent rejects. The zero and mode registers,
-publication result storage and generic factory call ABI still differ.
+actual outer update and its registered callback, the 677-byte result
+recovered ESI/EAX and the native 60h frame and 50h creation-block home.
+It carried all 13 direct calls and 23 of 24 absolute roles; LTCG folded one
+host load into the refresh provider. The selected cold recipe now uses the
+ordinary stdcall refresh compiled as normal COFF, recovering the missing
+host operand and reaching 692/703 with all 37 field roles. Strict extent
+rejects. The zero and mode registers, publication result storage and
+generic factory call ABI still differ.
 
 Adding the actual startup body to an affected retained-object dispatcher
 relink retains 17,628/17,740 bytes, all 143 ordered classes and 835/836 fields.
@@ -63,14 +65,13 @@ This early return advances the timer without decrementing the notification
 countdown. The other paths decrement a positive notification duration and
 then advance the timer.
 
-The selected cold update is 520/537, native EAX input, all 13 calls and
-31 of 32 linked fields. The same host refresh folding explains its one
-missing field. A retained-object relink with a normal-COFF refresh provider
-restores both owners' complete field-role inventories: 692/703
-for startup and 522/537 for update. Adding the real release and the variable
-animation-event caller to that relink restores the signed BX event input and
-brings update to 536/537. Register saves and call scheduling still differ;
-neither larger owner earns exact credit.
+The first cold update was 520/537, native EAX input and one missing host
+load. The normal-COFF refresh relink restored all 32 field roles. Adding
+the actual release and variable animation-event caller restores the signed BX
+event input. A fresh selected cold build confirms 536/537 with all 32 fields
+and 13 direct calls; the shared producer still gives a zero-difference
+callback. Register saves and call scheduling differ in the update; neither
+larger owner earns exact credit.
 
 The registered callback at `0x0044A860` cold-matches all seven bytes:
 ECX to EAX then a tail jump to the actual update. The one linked field

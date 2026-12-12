@@ -577,6 +577,7 @@ SessionOwner4534UpdateCallback,0x0044A860,function
 RefreshSessionValueAnimationSpriteBank,0x00421690,function
 UpdateSecondaryActorState,0x00413840,function
 CreateSecondaryActor,0x00412990,function
+SpawnSecondaryRecordReplacements,0x0041AFF0,function
 SecondaryActorGlobalIntPointer,0x00419EF0,function
 SecondaryActorGlobalFloatPointer,0x0041A560,function
 SecondaryActorDistanceXY,0x0041C4C0,function

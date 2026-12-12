@@ -237,3 +237,41 @@ inputs, but omits the initial ECX save. Its decoded fields do not land
 at all the native offsets. Strict replay rejects it; equal extents do
 not grant exactness. The focused factory/constructor CRT example still
 passes with the test observer, not the actual recursive updater.
+
+### Other actual creator call sites
+
+The [ending startup](SECONDARY_ENDING_SPAWN.md) calls the shared creator at
+`0x0044A916`. The second recovered owner, `SpawnSecondaryRecordReplacements`
+at `0x0041AFF0`, passes a stack state pointer and returns zero with `RET 4`.
+Its `0x50` creation request snapshots the source actor's twelve inherited
+words once, sets counter and value to 10 and primary drop to -2, and captures
+the start of the 2,000-record pool. It walks the pool in physical order,
+selecting active-bit records in state 1 whose signed descriptor row has script
+71. The matching record supplies XYZ to a real `MBossCard2_at2` creation at
+`0x0041B08F`. Neither the host pointer nor inherited words are reloaded after
+that nested call. The sentinel after the 2,000 records is not processed. No
+external direct or valid literal incoming reference to this owner was found.
+The raw interior hit in unaligned read-only constant bytes is not a pointer
+field. Reachability and original authorship remain separate from the body.
+
+The construction fixture now exercises this path with the real creator and
+its test-only state update. It changes the actor's inherited source words and
+the global host after the first selected record, checks that the two actors
+still use the snapshot, and verifies the script lookup, complete XYZ copies,
+filtering, publication and actual destruction.
+
+The first selected candidate was 185/186 but LTCG folded the fixed script
+name into the single creator caller. With the real ending startup also in
+the selected recipe, cold `--unit spawn-secondary-record-replacements`
+owns 190/186 bytes with all five decoded fields. The record stride and
+counted-loop tail agree; the aligned 54h frame and record register differ
+from native's unaligned 50h frame. Strict extent still rejects.
+
+A retained-object dispatcher relink with both recovered creation callers,
+the real ending update and the ordinary normal-COFF refresh has complete
+decode, 143 ordered classes and 835/836 fields, at 17,676/17,740. Its local
+interval deviation is 252 (versus 228 in the maintained 17,628-byte
+checkpoint); 260 and 263 remain open. The integrated creator still has
+582 bytes and 14 differences after binding all 14 fields, including its
+fixed local destinations. Adding these genuine callers does not resolve
+the swapped zero/one registers. Neither diagnostic earns exact credit.
