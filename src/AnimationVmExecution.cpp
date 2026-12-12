@@ -39,6 +39,15 @@ __forceinline double Real(Vm *vm, Instruction *instruction, int index)
         value = ReadAnimationFloatArgument(Arguments(vm), static_cast<float>(value));
     return value;
 }
+// The cubic tween resolves each lane from the captured instruction and
+// narrows only when that lane reaches its float vector component.
+__forceinline double ReadPositionCurveOperand(Vm *vm, Instruction *instruction, int index)
+{
+    const float &value = instruction->Operands()[index].real;
+    if (instruction->references & (1u << index))
+        return ReadAnimationFloatArgument(Arguments(vm), value);
+    return value;
+}
 __forceinline int *IntegerTarget(Vm *vm, Instruction *instruction)
 {
     int *operand = &instruction->Operands()[0].integer;
@@ -119,7 +128,8 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *opaque)
     if (vm->flags & 0x40000) return 0;
     savedScale = g_AnimationTimeScale;
     if (vm->flags & 0x80000000u) g_AnimationTimeScale = 1.0f;
-    if (vm->event) goto HandleEvent;
+    short event = vm->event;
+    if (event) goto HandleEvent;
 Dispatch:
     instruction = vm->instruction;
     if (instruction->time > vm->time.current) goto FrameUpdate;
@@ -144,7 +154,8 @@ Dispatch:
     case 69:
         vm->flags &= ~1u;
     case 63:
-        if (vm->event) goto HandleEvent;
+        event = vm->event;
+        if (event) goto HandleEvent;
         vm->flags |= 0x2000;
         AddStageTimerOffset(&vm->time, -1.0f);
         goto FrameUpdate;
@@ -483,20 +494,20 @@ Dispatch:
     case 100:
     {
         CameraVector control1, control2;
-        control1.x = static_cast<float>(Real(vm, instruction, 1));
-        control1.y = static_cast<float>(Real(vm, instruction, 2));
-        control1.z = static_cast<float>(Real(vm, instruction, 3));
-        control2.x = static_cast<float>(Real(vm, instruction, 7));
-        control2.y = static_cast<float>(Real(vm, instruction, 8));
-        control2.z = static_cast<float>(Real(vm, instruction, 9));
+        control1.x = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 1));
+        control1.y = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 2));
+        control1.z = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 3));
+        control2.x = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 7));
+        control2.y = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 8));
+        control2.z = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 9));
         vm->positionTween.duration = Integer(vm, instruction, 0);
         vm->positionTween.control1 = control1;
         vm->positionTween.control2 = control2;
         vm->positionTween.mode = 8;
         vm->positionTween.initial = (vm->flags & 0x200) ? vm->extraOffset : vm->position;
-        float z = static_cast<float>(Real(vm, instruction, 6));
-        float y = static_cast<float>(Real(vm, instruction, 5));
-        float x = static_cast<float>(Real(vm, instruction, 4));
+        float z = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 6));
+        float y = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 5));
+        float x = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 4));
         CameraVector target = {x, y, z};
         vm->positionTween.target = target;
         ResetVector(vm->positionTween);
@@ -949,7 +960,6 @@ ConditionalJump:
     goto Dispatch;
 HandleEvent:
     {
-        short event = vm->event;
         Instruction *fallback = NULL;
         Instruction *marker = reinterpret_cast<Instruction *>(vm->scriptStart);
         for (;; marker = marker->Next())

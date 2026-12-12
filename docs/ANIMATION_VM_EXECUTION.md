@@ -211,6 +211,46 @@ other affected exact owners in receipt-checked diagnostic relinks have zero
 differences. The real VC9/CRT examples check the randomized selector's file
 and cursor changes, inherited XYZ writes, and the scalar math store paths.
 
+### Cubic position operands and live event samples
+
+Opcode 100 binds its operands to the captured instruction lanes and selects
+the literal or resolved double result before narrowing into each vector
+component. This drops the candidate's redundant float argument spill/reload
+pairs without collapsing any of the nine float reads. The curve controls
+still precede the duration read, and the endpoint is decoded Z, Y, X after
+the initial position selection. Where entry or opcode 63 tests the event,
+carry that signed sample into the marker search instead of loading it twice.
+
+The cold owner is **13,348/12,992** bytes with **428/435** fields and **269/271**
+direct calls. Opcode 100 is **533/460** (was 564), the event interval is
+254/206 (was 257), and the interval deviation is 1,046 (was 1,080).
+The new curve path still duplicates the literal load on the two sides of
+its branch, and the initial-vector copy, stack homes and VM register remain
+open. The independent timer and 104/105 float reads are still missing;
+strict comparison rejects the complete extent.
+
+Doing the same reference-return rewrite in every float operand loses six
+more reader sites and adds two math calls. The common-result version also
+loses those six readers despite shrinking the full owner. Keep the change
+scoped to the cubic position tween. The real VC9/CRT tests distinguish high
+mask bits, all referenced curve lanes with float rounding, the extra-offset
+initial branch, and signed event marker selection from fallback. The seven
+accepted units that include the execution TU cold-replay with zero differences:
+the float reader, both VM event owners, inherited creation, billboard draw,
+primary stage transition, and replay startup.
+
+A receipt-checked follow-up groups the two simultaneously live controls in a
+two-element vector array before their separate VM writes. It gives
+13,332/12,992 bytes, a `0xE4` frame and 515/460 for opcode 100 with the same
+call roster. It also grows the neighboring opcode-48 interval by 18 bytes;
+it needs separate whole-owner verification before selection. Replacing the
+two writes with a block copy keeps the smaller frame but gives 13,336 bytes
+and a slightly worse interval deviation. Neither array trial is selected.
+Applying the reference-lane load to opcode 48 alone gives 334/317 (was 349),
+with both sets of three reads retained. Writing its components directly after
+the three reads instead reduces the interval to 283/317 and the frame to
+`0xE4`, losing the aggregate-copy shape. Neither is selected.
+
 ### Unselected timer, frame and TU controls
 
 Capturing the event at its test and compiling the timer provider with `/Ob0`
@@ -219,8 +259,12 @@ in that graph grows from 906 to 929 bytes against 883 native. Separating the
 non-inline timer entry from its private inlined stage-tween assignments also
 restores the call and keeps the full 59-byte timer support body identical. A
 shared provider change must account for both call and inline sites in other
-native owners; neither variant is selected. The 104/105 count-only join and
-per-arm literal-load controls did not restore the last folded float read.
+native owners; neither variant is selected. Normal COFF for the whole timer
+TU in the current graph recovers the event call at 13,316 bytes and 270/271
+calls, but stacks the timer receiver instead of passing EAX. The timer grows
+from 59 to 63 bytes and the vector step shrinks to 866/883. Do not select
+that profile to satisfy the call count alone. The 104/105 count-only join
+and per-arm literal-load controls did not restore the last folded float read.
 
 Moving the X-motion prefix into the lexical wait region did not change the
 size, call roster or interval deviation. An explicit dispatch loop in place

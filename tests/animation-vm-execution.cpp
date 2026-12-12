@@ -199,6 +199,25 @@ void ArithmeticAndReferences()
     assert(vm.positionTween.control1.x == 1.0f && vm.positionTween.control2.x == 7.0f);
     assert(vm.positionTween.control2.y == 30.0f && vm.positionTween.control2.z == 40.0f);
     assert(vm.positionTween.target.x == 4.0f && vm.positionTween.target.y == 5.0f && vm.positionTween.target.z == 6.0f);
+
+    curve.header.references = 0x3ff;
+    curve.args[0].integer = 10002;
+    for (int i = 1; i < 10; ++i) curve.args[i].real = i & 1 ? 10000.0f : 10001.0f;
+    Start(vm, bezier);
+    vm.integers[0] = 16777217;
+    vm.integers[1] = -16777217;
+    vm.integers[2] = 25;
+    vm.flags |= 0x200;
+    vm.extraOffset.x = 4.0f; vm.extraOffset.y = -2.0f; vm.extraOffset.z = 9.0f;
+    assert(Execute(vm) == 1 && vm.positionTween.duration == 25 && vm.positionTween.mode == 8);
+    assert(vm.positionTween.initial.x == 4.0f && vm.positionTween.initial.y == -2.0f &&
+           vm.positionTween.initial.z == 9.0f);
+    assert(vm.positionTween.control1.x == 16777216.0f && vm.positionTween.control1.y == -16777216.0f &&
+           vm.positionTween.control1.z == 16777216.0f);
+    assert(vm.positionTween.control2.x == 16777216.0f && vm.positionTween.control2.y == -16777216.0f &&
+           vm.positionTween.control2.z == 16777216.0f);
+    assert(vm.positionTween.target.x == -16777216.0f && vm.positionTween.target.y == 16777216.0f &&
+           vm.positionTween.target.z == -16777216.0f);
 }
 void GeneratedWidthAndCount()
 {
@@ -272,6 +291,11 @@ void EventWaitAndRestore()
     assert(vm.savedTime.previous == 6 && vm.savedTime.fraction == 7.0f && vm.savedTime.flags == 5);
     assert(vm.instruction == &program.commands[0].header && vm.time.current == 7 && vm.time.fraction == 7.0f);
     assert(vm.scale.y == 3.0f && (vm.flags & 0x2000));
+
+    // Marker numbers are signed shorts promoted for the 32-bit operand test.
+    marker.args[0].integer = -3;
+    Start(vm, program); vm.event = -3;
+    assert(Execute(vm) == 0 && vm.integers[0] == 55 && !vm.event);
 
     Program fallback;
     fallback.Add(63);
