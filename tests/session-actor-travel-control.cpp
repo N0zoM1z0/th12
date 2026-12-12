@@ -93,6 +93,44 @@ void CheckPositionTween()
     assert(fabs(self.velocity.y - sin(angle) * 2.5) < 0.00001);
 }
 
+void CheckVelocityControl()
+{
+    RecordStorage storage;
+    memset(storage.bytes, 0, sizeof(storage.bytes));
+    SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
+    SessionActorRecordEmissionFields &self = EmissionFields(record);
+    SessionActorTimedControl &control = self.timed[11];
+    const CameraVector velocity = {3.0f,4.0f,5.0f}, increment = {2.0f,-10.0f,4.0f};
+    self.controlFlags = 0x20000020u;
+    self.velocity = velocity;
+    self.speed = 4.0f;
+    control.vector = increment;
+    control.magnitude = 2.0f;
+    control.duration = 1;
+    control.time.scale = &g_AnimationTimeScale;
+    g_AnimationTimeScale = 0.5f;
+    assert(StepSessionActorRecordControl20000000(record) == 0);
+    assert(self.speed == 5.0f && self.velocity.x == 4.0f && self.velocity.y == -1.0f && self.velocity.z == 7.0f);
+    assert(fabs(self.angle - atan2(-1.0,4.0)) < 0.00001);
+    assert(control.time.current == 0 && control.time.fraction == 0.5f && self.controlFlags == 0x20000020u);
+    assert(StepSessionActorRecordControl20000000(record) == 0);
+    assert(self.speed == 6.0f && self.velocity.x == 5.0f && self.velocity.y == -6.0f && self.velocity.z == 9.0f);
+    assert(control.time.current == 1 && control.time.fraction == 1.0f);
+    const float angle = self.angle;
+    assert(StepSessionActorRecordControl20000000(record) == 1);
+    assert(self.controlFlags == 0x20u && self.speed == 6.0f && self.angle == angle);
+    assert(self.velocity.x == 5.0f && self.velocity.y == -6.0f && self.velocity.z == 9.0f);
+    assert(control.time.current == 1 && control.time.fraction == 1.0f);
+
+    self.controlFlags |= 0x20000000u;
+    self.velocity.x = 0.0001f; self.velocity.y = -0.0001f;
+    control.vector.x = control.vector.y = control.vector.z = 0.0f;
+    control.time.current = 0;
+    assert(StepSessionActorRecordControl20000000(record) == 0);
+    assert(self.angle == angle); // Ordered strict threshold, not a closed bound.
+    g_AnimationTimeScale = 1.0f;
+}
+
 void CheckRetargetControl(unsigned int flag)
 {
     int (*step)(SessionActorFileRecordView *) = flag == 0x20
@@ -205,6 +243,7 @@ int main()
     CheckPositionTween();
     CheckPositionHeading(0.0001f, -0.0001f, 1.0f); // Ordered, strict threshold.
     CheckPositionHeading(0.0f, -0.0002f, -1.57079637f);
+    CheckVelocityControl();
     CheckRetargetControl(0x10);
     CheckRetargetControl(0x20);
     CheckRetargetControl(0x40);

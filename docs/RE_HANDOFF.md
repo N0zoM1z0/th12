@@ -111,6 +111,10 @@ gets the selected full tick to 1590/1586 with all 56 fields; strict extent
 still rejects. The real rectangle owner `437810/366` is exact in its primary
 selection, five fields and actual contact transition. Both boundary shapes,
 unordered-axis routing and the actual transition pass the CRT fixture.
+Control 20000000h `40B800/273` now sources scaled XYZ velocity and heading.
+Selected cold 269/273 with EAX input and all five roles, strict rejection.
+The full tick with it and the actual contact transition is 1588/1586 with
+all 56 fields; the focused real-CRT velocity fixture passes.
 See SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,

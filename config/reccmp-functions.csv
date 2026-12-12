@@ -1102,6 +1102,7 @@ BeginSessionBombAction,0x00406BF0,function
 TickSessionActorRecord,0x004099E0,function
 RecycleSessionActorRecord,0x00409350,function
 UpdateSessionActorRecordPool,0x0040A020,function
+StepSessionActorRecordControl20000000,0x0040B800,function
 StepSessionActorRecordControl10,0x0040B9C0,function
 StepSessionActorRecordControl40,0x0040BAF0,function
 StepSessionActorRecordControl20,0x0040BC20,function

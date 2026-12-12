@@ -139,6 +139,28 @@ object, dropping the tick to 1,624/1,586 with all 56 field roles; the 10h
 support owner is 309/303. The focused source fixture passes all three
 variants, including addition beyond pi with no wrap.
 
+### Control 20000000h: velocity increment
+
+`StepSessionActorRecordControl20000000` at `0x0040B800` reads the slot-11
+interval at +964h. Below the interval, it adds the time-scaled magnitude
+to speed and adds the time-scaled, float-rounded XYZ vector to velocity.
+The heading refresh uses `atan2(y, x)` only when either absolute XY
+component is ordered above `0.0001f`. Then it advances the independent
+stage timer. Once the interval is reached, it clears only bit 20000000h
+and returns one without changing motion or advancing that timer.
+
+The sole direct caller is the tick at `0x00409CDE`, passing the record in
+EAX. The selected cold primary owns 269/273 bytes and all five roles:
+two loads of the time scale, the epsilon, `__CIatan2` and the real timer
+advance. The required alignment frame, rounded heading scratch and reloads
+of the stored velocity channels still differ. The strict extent guard
+rejects it. The real-CRT fixture covers two half-rate steps, nonzero Z,
+strict XY threshold and no additional writes on completion. The selected
+full tick with this actual provider and the actual contact transition is
+1,588/1,586 with all 56 fields and 30 calls. The velocity and rectangle
+support extents are 269/273 and 366/366 respectively; the parent still fails
+the strict extent guard.
+
 ### Control 2000000h: position tween
 
 `StepSessionActorRecordControl2000000` at `0x0040C230` is the 369-byte
@@ -209,14 +231,14 @@ notify and decoder calls from the first candidate. The motion helpers now
 write into the two vectors directly, eliminating the standalone time-scale
 spill while preserving both float rounding stages. State 2 uses its position
 base for all three writes and both contact forks put the rectangle path
-first. The selected cold tick with the actual pool caller is 1,590/1,586,
-with all 56 fields and 30 direct call roles accounted for. Strict extent
-still rejects: the candidate has a 1Ch dynamically aligned frame instead of
-the native 18h frame, a different record register and a sunk recycle exit.
-The rectangle support in this larger anchored producer is 359/366 and does
-not supersede its exact primary comparison. Relinking that producer with
-the actual transition restores the rectangle's 366-byte extent and five
-field roles without changing the tick's 1,590-byte extent. The complete linked pool support owner
+first. The cold tick with those motion changes and the actual pool caller
+was 1,590/1,586. It reaches 1,588/1,586 after adding the velocity worker
+and the actual contact transition, still with all 56 fields and 30 direct
+call roles. Strict extent still rejects: the candidate has a 1Ch dynamically
+aligned frame instead of the native 18h frame, a different record register
+and a sunk recycle exit. The real transition restores the rectangle
+support's 366-byte extent and five field roles (359/366 without it).
+The rectangle's exact ledger entry is for its selected primary comparison. The complete linked pool support owner
 is 257/native265 bytes with six decoded fields and the native ESI owner input;
 the upper timer threshold is currently emitted as double rather than float.
 The pool has not been accepted in a separate cold primary-owner unit. The new context uses the actual
