@@ -2109,3 +2109,9 @@ It is not retained. Sharing one placement-constructed ID slot across 263 and
 Restoring the earlier monolithic publication helper leaves the current call
 differences unchanged. The typed creation payload trial also leaves the 260
 call in its own interval rather than joining 256/280.
+
+Reordering the primary-drop assignment around the inherited-data copy leaves
+both creation regions unchanged; a shared source label still moves the call
+to 260, the opposite of the native edge. Inlining the actual scene factory
+for 263 with flags 3 and 2 still produces 475/493 and folds PrimaryFront
+despite separate position branches. Neither variation is retained.

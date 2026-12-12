@@ -1,10 +1,15 @@
 #include "SessionActorRecordTick.hpp"
 #include "SessionActorEmissionFields.hpp"
+#include "SecondaryReferenceState.hpp"
+#include "SoundEffectEnqueue.hpp"
 #include <assert.h>
 #include <math.h>
 #include <string.h>
 
 float g_AnimationTimeScale = 1.0f;
+SecondaryActorReferencesView *g_SecondaryActorReferences;
+SoundManagerQueueView g_SoundManagerQueue;
+SoundEffectEnqueueDescriptorView g_SoundEffectEnqueueDescriptors[60];
 
 namespace
 {
@@ -88,6 +93,65 @@ void CheckPositionTween()
     assert(fabs(self.velocity.y - sin(angle) * 2.5) < 0.00001);
 }
 
+void CheckRetargetControl()
+{
+    RecordStorage storage;
+    memset(storage.bytes, 0, sizeof(storage.bytes));
+    SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
+    SessionActorRecordEmissionFields &self = EmissionFields(record);
+    SessionActorTimedControl &control = self.timed[3];
+    static SecondaryReferenceStateView reference;
+    g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(&reference);
+    reference.position.x = 10.0f;
+    reference.position.y = 0.0f;
+    memset(&g_SoundManagerQueue, 0, sizeof(g_SoundManagerQueue));
+    for (int i = 0; i < 12; ++i) g_SoundManagerQueue.effects.ids[i] = -1;
+    SoundEffectRuntimeView *effects = reinterpret_cast<SoundEffectRuntimeView *>(g_SoundManagerQueue.unknown1988);
+    g_SoundEffectEnqueueDescriptors[3].enqueueValue = 17;
+    self.controlFlags = 0x420u;
+    self.followupSound = 3;
+    self.speed = 8.0f;
+    self.velocity.z = 7.0f;
+    control.magnitude = 3.0f;
+    control.angle = 1.57079637f;
+    control.duration = 4;
+    control.limit = 2;
+    float scale = 0.5f;
+    control.time.scale = &scale;
+    control.time.flags = 0x81;
+    control.time.current = 2;
+    control.time.fraction = 2.5f;
+
+    assert(StepSessionActorRecordControl20(record) == 0);
+    assert(self.velocity.x == 3.0f && self.velocity.y == 0.0f && self.velocity.z == 7.0f);
+    assert(self.speed == 8.0f && control.count == 0 && control.time.current == 3);
+    assert(g_SoundManagerQueue.effects.ids[0] < 0);
+
+    control.time.current = 4;
+    control.time.fraction = 4.0f;
+    assert(StepSessionActorRecordControl20(record) == 0);
+    assert(self.controlFlags == 0x420u && control.count == 1);
+    assert(self.speed == 3.0f && self.angle == control.angle && self.velocity.z == 7.0f);
+    assert(fabs(self.velocity.x) < 0.00001 && fabs(self.velocity.y - 3.0f) < 0.00001);
+    assert(control.time.previous == 0 && control.time.current == 0 && control.time.fraction == 0.5f);
+    assert(control.time.scale == &scale && control.time.flags == 0x81);
+    assert(g_SoundManagerQueue.effects.ids[0] == 3 && g_SoundManagerQueue.effects.counts[0] == 1);
+    assert(effects[3].unknown004 == 17);
+
+    reference.position.x = 0.0f;
+    reference.position.y = -10.0f;
+    self.followupSound = -1;
+    control.time.current = 4;
+    control.time.flags &= ~1u;
+    assert(StepSessionActorRecordControl20(record) == 1);
+    assert(self.controlFlags == 0x400u && control.count == 2 && self.angle == 0.0f);
+    assert(self.speed == 3.0f && self.velocity.x == 3.0f && self.velocity.y == 0.0f);
+    assert(control.time.previous == -1 && control.time.current == 0 && control.time.fraction == 0.0f);
+    assert(control.time.scale == &g_AnimationTimeScale && control.time.flags == 0x81);
+    assert(g_SoundManagerQueue.effects.counts[0] == 1);
+    g_SecondaryActorReferences = 0;
+}
+
 void CheckPositionHeading(float dx, float dy, float expectedAngle)
 {
     RecordStorage storage;
@@ -125,5 +189,6 @@ int main()
     CheckPositionTween();
     CheckPositionHeading(0.0001f, -0.0001f, 1.0f); // Ordered, strict threshold.
     CheckPositionHeading(0.0f, -0.0002f, -1.57079637f);
+    CheckRetargetControl();
     return 0;
 }

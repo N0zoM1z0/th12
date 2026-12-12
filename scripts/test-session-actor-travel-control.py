@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run record travel and position controls with real math and timer providers."""
+"""Run record travel, position and retarget controls with real providers."""
 import os
 from pathlib import Path
 from linked_image import PEImage
@@ -16,6 +16,10 @@ def main() -> None:
         'src/RecordPolarPairs.cpp',
         'src/StageTimerOffset.cpp',
         'src/SessionActorRecordPositionControl.cpp',
+        'src/SessionActorRecordRetargetControl.cpp',
+        'src/SecondaryActorGeometry.cpp',
+        'src/AngleMath.cpp',
+        'src/SoundEffectEnqueue.cpp',
         'src/SessionActorRecordPolar.cpp',
         'src/StageTween.cpp',
         'src/StageEasing.cpp',
@@ -48,7 +52,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('record travel and position control examples passed (VC9 i386, real CRT and D3DX)')
+    print('record travel, position and retarget examples passed (VC9 i386, real CRT and D3DX)')
 
 
 if __name__ == '__main__':

@@ -94,6 +94,12 @@ extent rejects. The focused real-CRT relink passes. Cold tick remains
 1630/1586, and the affected dispatcher relink stays 17628/17740 with all
 143 classes. See SESSION_ACTOR_EMISSION.md.
 
+December 12 retarget worker `40BC20/329` (tick control 20h) now sources
+fractional deceleration, repeat retargeting and completion. Selected cold
+321/329, private EAX, all seven linkage roles; strict extent rejects.
+Real-CRT sound, retarget and timer cases pass. The full tick with this worker
+is 1628/1586 with all 56 fields. See SESSION_ACTOR_RECORD_TICK.md.
+
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external
 and seven local; actual effect-queue CRT fixture passes. Six startup

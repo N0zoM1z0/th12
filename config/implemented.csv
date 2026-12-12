@@ -1100,5 +1100,6 @@ BeginSessionBombAction
 TickSessionActorRecord
 RecycleSessionActorRecord
 UpdateSessionActorRecordPool
+StepSessionActorRecordControl20
 StepSessionActorRecordControl2000000
 StepSessionActorRecordControl400

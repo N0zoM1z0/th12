@@ -7081,3 +7081,9 @@ requested bounce limit, and its count field is the wall mask. The 2000000h
 command copies the external control point twice as raw bytes. Aggregate
 assignment consolidated the native six absolute loads into three in the
 decoder; two explicit copies plus the native-frame profile recover all six.
+
+[Control 20h](SESSION_ACTOR_RECORD_TICK.md#control-20h-timed-retargeting) uses
+its timer's fractional frame to decelerate **velocity**, not to overwrite
+stored speed. Reset takes a live reference angle and restores the configured
+speed. The final retarget still writes polar velocity and resets the timer
+before clearing the active bit, but leaves that reset timer unadvanced.

@@ -40,6 +40,34 @@ nonzero. Worker flags are not frozen across calls. The numeric worker names
 identify reviewed flag bindings only; they do not assert nominal names or
 provide a replacement for still-unsourced control bodies.
 
+### Control 20h: timed retargeting
+
+`StepSessionActorRecordControl20` at `0x0040BC20` owns 329 bytes. Its only
+reviewed direct caller is the live bit-20h test at `0x00409D26`, passing the
+record in EAX. Timed slot 3 starts at +79Ch. While the timer is below the
+interval, the worker computes `speed - speed * fraction / duration` with
+x87 arithmetic and uses the narrowed result for polar XY without changing
+the record's stored speed or Z velocity.
+
+On reaching the interval, it queues a nonnegative followup sound,
+increments the retarget count, adds the stored offset to the live reference
+angle, sets the saved magnitude as speed and resets the slot timer. Both
+paths write polar XY. A retarget that reaches the limit clears only bit 20h,
+returns one, and does not advance the reset timer. Other paths advance the
+timer after writing velocity and return zero. An initialized timer preserves
+its scale; a fresh reset selects the animation scale and previous frame -1.
+
+The standalone cold build with the actual tick caller owns 321/329 bytes
+with native EAX input and all seven decoded fields: six direct calls and the
+timer scale. The same 321-byte support owner in the cold tick graph
+moves the tick from 1,630 to 1,628/native1,586, retaining all 56 native
+fields and 30 direct calls. Both strict comparisons reject their extents.
+The worker uses a four-byte spill rather than the eight-byte frame and
+reserves the two angle-add arguments separately. The real-CRT fixture uses the actual sound queue, reference-angle,
+angle-add, polar and timer providers. It exercises fractional deceleration,
+retarget with sound and a preserved half-rate scale, and final retarget with
+sound suppressed and no timer advance.
+
 ### Control 2000000h: position tween
 
 `StepSessionActorRecordControl2000000` at `0x0040C230` is the 369-byte
