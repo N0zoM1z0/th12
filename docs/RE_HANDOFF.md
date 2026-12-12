@@ -16,11 +16,11 @@ December 12 dispatcher laser position and constructor lane: selected cold
 17660/native17740, strict extent rejected. Laser branches 602/603/611 shrink
 to 415/470/389 vs native416/471/390 with the shared offset-X load. Actual graph
 reverifies all four constructor owners after 3/5/6/5 field bindings. Factory
-207/native208 still lacks EDI. Boundary in-place polar XY now restores the
-10h frame: selected cold652/native677, integrated incremental660. Dispatcher
-extent and all four constructor diagnostics are unchanged in that incremental
-relink. Focused factory and boundary fixtures pass. See ACTOR_DISPATCHER.md
-and LASER_CONSTRUCTION.md.
+207/native208 still lacks EDI. Boundary in-place polar XY and shared return
+restore the 10h frame and early EDI save: selected cold653/native677, integrated
+incremental661. Two direct free-function factory trials still used a stack
+settings pointer. Focused factory and boundary fixtures pass. See
+ACTOR_DISPATCHER.md and LASER_CONSTRUCTION.md.
 
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external

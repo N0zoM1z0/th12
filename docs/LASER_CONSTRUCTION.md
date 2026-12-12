@@ -231,18 +231,23 @@ cases. Its factory/sound observers are not the native effect providers.
 The polar pair now occupies the XY prefix of the endpoint scratch, as in the
 native prologue. It is filled by the polar call, then updated in place before
 writing Z and making the three-word edge copies. This restores the native 10h
-frame. A selected cold isolated comparison now gives 652/native677 bytes
-(previously 630), with 19 fields on each side. The actual dispatcher relink with
-this support body gives 660 bytes for the boundary function, with the dispatcher
-still at 17,660 bytes and all four constructor body comparisons unchanged.
+frame. A shared no-crossing exit now handles both interior points and the
+no-edge branch after the side checks. The right edge enters cleanup directly.
+The selected cold isolated owner is 653/native677 bytes (previously 652); the
+actual dispatcher relink contributes 661 for the boundary owner. Both recover
+the native early EDI save and all 0x86 bytes up to the initial FP cleanup in a
+bounded diagnostic, after checking the polar call and rebasing the three known
+constant values. The full 19-field owner is still nonexact.
 The boundary fixture also passes a corner where the first spawn changes the
 live edge flags and suppresses the second spawn.
 
 The native contract lists every linked field: eight calls and eleven constant
 references, including distinct float and double edge constants. Extent still
-rejects strict boundary replay; register allocation, the placement of the EDI
-save, and the private factory ABI differ. The incremental dispatcher relink
-has no new cold receipt.
+rejects strict boundary replay; the FP cleanup schedule, float-vs-double
+side constants, and private factory ABI still differ. Direct free-function
+factory trials in both logical argument orders, with all seven real callers,
+still used stack settings and `RET 8`. The incremental dispatcher relink has
+no new cold receipt.
 
 The source models the settings record as the receiver of
 `SessionLaserFactorySettingsView::CreateSessionLaser`, with family as its explicit

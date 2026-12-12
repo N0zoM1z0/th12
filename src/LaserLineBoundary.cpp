@@ -61,7 +61,10 @@ int LaserLineInf::Slot40()
     // The endpoint has no extent. Unordered components do not by themselves
     // place it outside the rectangle or select a side for emission.
     if (PointWithinBounds(endpoint, 0.0f))
+    {
+    noBoundary:
         return 0;
+    }
 
     int crossedBoundary = 0;
     if ((state.edgeFlags & 1) && endpoint.xy.y < kTop)
@@ -119,11 +122,9 @@ int LaserLineInf::Slot40()
             settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
-        crossedBoundary = 1;
     }
-
-    if (!crossedBoundary)
-        return 0;
+    else if (!crossedBoundary)
+        goto noBoundary;
 
     int followupSound = reinterpret_cast<const LaserLineInitialDataView *>(extension.bytes)->followupSound;
     state.boundaryState &= ~0x100u;
