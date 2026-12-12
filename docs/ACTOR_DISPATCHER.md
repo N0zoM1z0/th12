@@ -2122,3 +2122,9 @@ and opposite the native reader. Each retained-object diagnostic preserves
 17,628/17,740 bytes, 835/836 fields and all 143 ordered opcode classes. A
 source-level calling-convention spelling alone does not restore the private
 register allocation; neither variation is retained.
+
+A later opcode 522 row split gives 836 decoded fields on both sides
+overall, but the extra candidate field is a fourth integer-reader call,
+not a recovered missing native role. The region grows to 143/136 and the
+call graph regresses. A packed half-word view instead shortens 522 to
+117/136. Both are diagnostic only.

@@ -137,4 +137,9 @@ load). The native 5Ch aligned frame and private state/motion registers
 also differ; strict extent rejects the owner. A real variable-frame timer
 caller did not preserve the two calls. Disabling inlining across the timer
 and tween TU recovered both but shrank the state to 4,628 bytes, and was
-not retained. The linked diagnostic is not executed.
+not retained. A separate diagnostic combined explicit live owner reloads
+with a callable timer provider and decoded all 141 native field roles.
+Both reset paths used EAX timer and a stacked zero; nothing remained
+unbound. The body was 4,685/4,773 with a different register/FP schedule;
+those source and provider variants are not retained. The linked diagnostic
+is not executed.

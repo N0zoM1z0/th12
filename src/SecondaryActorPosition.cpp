@@ -8,29 +8,30 @@ void __stdcall UpdateSecondaryActorPosition(SecondaryActorConstructionState *sel
         self->offset.position.y + self->local.position.y,
         self->offset.position.z + self->local.position.z
     };
+    CameraVector &world = self->world.position;
     CameraVector velocity = {
-        position.x - self->world.position.x,
-        position.y - self->world.position.y,
-        position.z - self->world.position.z
+        position.x - world.x,
+        position.y - world.y,
+        position.z - world.z
     };
     self->world.velocity = velocity;
     ComposeSecondaryMotion(reinterpret_cast<SecondaryMotionView *>(&self->world));
-    if (self->flags & 0x10000)
+    if (static_cast<unsigned char>(self->flags >> 16) & 1)
     {
         double halfWidth = self->boundWidth * 0.5;
-        if (self->world.position.x < self->boundX - halfWidth)
-            self->world.position.x = static_cast<float>(self->boundX - halfWidth);
-        else if (self->world.position.x > self->boundX + halfWidth)
-            self->world.position.x = static_cast<float>(self->boundX + halfWidth);
+        if (world.x < self->boundX - halfWidth)
+            world.x = static_cast<float>(self->boundX - halfWidth);
+        else if (world.x > self->boundX + halfWidth)
+            world.x = static_cast<float>(self->boundX + halfWidth);
         double halfHeight = self->boundHeight * 0.5;
         if (self->world.position.y < self->boundY - halfHeight)
             self->world.position.y = static_cast<float>(self->boundY - halfHeight);
         else if (self->world.position.y > self->boundY + halfHeight)
             self->world.position.y = static_cast<float>(self->boundY + halfHeight);
         CameraVector local = {
-            self->world.position.x - self->offset.position.x,
-            self->world.position.y - self->offset.position.y,
-            self->world.position.z - self->offset.position.z
+            world.x - self->offset.position.x,
+            world.y - self->offset.position.y,
+            world.z - self->offset.position.z
         };
         self->local.position = local;
     }

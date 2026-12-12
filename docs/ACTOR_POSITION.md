@@ -11,7 +11,7 @@ interior entry. No candidate boundary or inventory denominator is changed.
 | 00412610 | SetSecondaryReferenceRefreshFlags | 54 | Exact |
 | 00412660 | TrackSecondaryActor | 21 | Exact |
 | 00412690 | SecondaryActorReferenceStatus | 32 | Exact |
-| 00413700 | UpdateSecondaryActorPosition | 306 | 309-byte frontier |
+| 00413700 | UpdateSecondaryActorPosition | 306 | 306-byte frontier, 25 byte differences |
 
 ## World composition and bounds
 
@@ -32,13 +32,23 @@ local position is left alone.
 
 The actor state updater at 00413840 calls this owner after composing local and
 offset motion. The instruction dispatcher at 004154D0 also calls it after
-recomposition. These physical calls establish its role without reconstructing
-the full actor update or instruction body.
+recomposition.
 
-The complete 309-byte producer remains nonexact. It schedules component loads
-and stores differently and tests the flag as a 32-bit field, whereas native tests
-bit zero of the byte at state +16BA. No artificial flag type, volatile access,
-register declaration or padding is introduced to hide that difference.
+A shared world-position reference restores the native base for both vector
+subtractions and the rounded delta stores. Selecting the flag byte through
+ordinary integer narrowing restores the native test at +16BA without a new
+flag representation. The selected cold body is 306/306 with both linked
+fields and a matching native frame and ESI input. Strict replay still reports
+25 differing bytes: Y/Z additions select the opposite x87 operand load
+order and the final local X store precedes the Z subtraction rather than
+following it. Volatile diagnostic variants moved one discrepancy into
+another axis; none is retained. No exact credit. Affected retained-object
+relinks leave the state updater at 4,769/4,773, the standalone creator at
+582/582 and the dispatcher at 17,628/17,740 with 143 ordered classes.
+The viewer's first cold attempt timed out between link attempts. The
+resumed diagnostic using that attempt's freshly compiled objects passes
+the complete 1,228-byte, 78-field comparison with zero differences; it
+does not issue a new selected-unit receipt.
 
 ## Reference position and refresh cells
 

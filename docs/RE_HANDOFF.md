@@ -77,8 +77,11 @@ real explicit-renderer offset accessor in its cold context. The
 lookup's EDX input and 79-byte owner reappear, restoring all five
 renderer loads in the updater. Selected cold is 4769/4773, 137 decoded
 fields with 135 native roles. Strict extent still rejects the owner;
-timer inlining, owner reloads and the frame remain open. See
-ACTOR_STATE_UPDATE.md.
+timer inlining, owner reloads and the frame remain open. A combined
+timer/owner diagnostic covers all 141 roles at 4685/4773, not retained.
+Its world-position worker `413700/306` now has the native base and
+flag-byte test: selected cold306/306, both fields, 25 byte differences.
+See ACTOR_STATE_UPDATE.md and ACTOR_POSITION.md.
 
 December 12 viewer Update `40EE80/1228` is exact in the actual creator
 context: selected cold `--unit update-script-viewer-with-factory`, all 78
