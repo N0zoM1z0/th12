@@ -39,16 +39,41 @@ struct CapturedSettings
     unsigned int words[12];
 };
 CapturedSettings g_Expected;
+CapturedSettings g_Nested;
 CapturedSettings g_Observed;
+const CapturedSettings *g_ExpectedSettings = &g_Expected;
 int g_ObservedFamily = -1;
 int g_InitializerCalls;
+bool g_ReenterOnLine;
 
-void Capture(int family, const void *settings)
+unsigned int ObjectId(LaserDataInf *object)
 {
-    assert(settings != 0);
+    return *reinterpret_cast<unsigned int *>(reinterpret_cast<unsigned char *>(object) + 0x80);
+}
+
+void Capture(LaserDataInf *object, int family, const void *settings)
+{
+    assert(settings == g_ExpectedSettings);
+    FactoryOwnerFixture *owner = static_cast<FactoryOwnerFixture *>(g_SessionOwner44f4);
+    assert(owner->last == object);
+    assert(object->previous->next == object);
+    assert(object->next == 0);
+    assert(ObjectId(object) == owner->serial);
+    assert(owner->count > 0 && owner->count <= 256);
     memcpy(&g_Observed, settings, sizeof(g_Observed));
     g_ObservedFamily = family;
     ++g_InitializerCalls;
+    if (g_ReenterOnLine)
+    {
+        assert(family == 0 && owner->count == 1);
+        g_ReenterOnLine = false;
+        unsigned int serial = owner->serial;
+        g_ExpectedSettings = &g_Nested;
+        unsigned int nested = reinterpret_cast<const SessionLaserFactorySettingsView *>(&g_Nested)->CreateSessionLaser(2);
+        g_ExpectedSettings = &g_Expected;
+        assert(nested == serial + 1 && owner->count == 2);
+        assert(owner->last->previous == object && object->next == owner->last);
+    }
 }
 }
 
@@ -56,7 +81,7 @@ void Capture(int family, const void *settings)
 // are tested in their own linked units; these overrides only record the virtual
 // initializer selected by the factory.
 void LaserLineInf::Slot00() {}
-int LaserLineInf::Slot04(const void *settings) { Capture(0, settings); return 0; }
+int LaserLineInf::Slot04(const void *settings) { Capture(this, 0, settings); return 0; }
 int LaserLineInf::Slot08() { return 0; }
 int LaserLineInf::Slot0c() { return 0; }
 int LaserLineInf::Unlink() { return 0; }
@@ -69,7 +94,7 @@ int LaserLineInf::Slot34() { return 0; }
 int LaserLineInf::Slot40() { return 0; }
 
 void LaserInfiniteInf::Slot00() {}
-int LaserInfiniteInf::Slot04(const void *settings) { Capture(1, settings); return 0; }
+int LaserInfiniteInf::Slot04(const void *settings) { Capture(this, 1, settings); return 0; }
 int LaserInfiniteInf::Slot08() { return 0; }
 int LaserInfiniteInf::Slot0c() { return 0; }
 int LaserInfiniteInf::Unlink() { return 0; }
@@ -79,7 +104,7 @@ int LaserInfiniteInf::ApplyArea(const CameraVector *, float, unsigned int, int) 
 int LaserInfiniteInf::Slot24(const CameraVector *, float) { return 0; }
 
 void LaserCurveInf::Slot00() {}
-int LaserCurveInf::Slot04(const void *settings) { Capture(2, settings); return 0; }
+int LaserCurveInf::Slot04(const void *settings) { Capture(this, 2, settings); return 0; }
 int LaserCurveInf::Slot08() { return 0; }
 int LaserCurveInf::Slot0c() { return 0; }
 int LaserCurveInf::Unlink() { return 0; }
@@ -112,9 +137,7 @@ void CheckFactoryFamily(FactoryOwnerFixture &owner, int family, unsigned int exp
     assert(previous->next == owner.last);
     assert(owner.sentinel.next != 0);
     assert(owner.last->next == 0);
-    unsigned int objectId = *reinterpret_cast<unsigned int *>(
-        reinterpret_cast<unsigned char *>(owner.last) + 0x80);
-    assert(objectId == expectedSerial);
+    assert(ObjectId(owner.last) == expectedSerial);
 }
 
 void FamiliesAndListPublication()
@@ -178,6 +201,23 @@ void CapacityAllows256thThenRejects257th()
     assert(g_InitializerCalls == 1);
 }
 
+void InitializerCanObserveAndExtendPublishedList()
+{
+    FactoryOwnerFixture owner;
+    g_InitializerCalls = 0;
+    g_ReenterOnLine = true;
+    memset(&g_Nested, 0x32, sizeof(g_Nested));
+    unsigned int returned = reinterpret_cast<const SessionLaserFactorySettingsView *>(&g_Expected)->CreateSessionLaser(0);
+    // The outer factory reloads the owner's serial after the initializer,
+    // rather than returning the serial it assigned to the first object.
+    assert(!g_ReenterOnLine && g_InitializerCalls == 2 && g_ObservedFamily == 2);
+    assert(returned == 0x10001 && owner.serial == returned);
+    assert(owner.count == 2 && ObjectId(owner.last) == 0x10001);
+    assert(ObjectId(owner.sentinel.next) == 0x10000);
+    assert(owner.sentinel.next->next == owner.last);
+    assert(memcmp(&g_Observed, &g_Nested, sizeof(g_Nested)) == 0);
+}
+
 void SerialClampAfterIncrement()
 {
     FactoryOwnerFixture owner;
@@ -196,6 +236,7 @@ int main()
     FamiliesAndListPublication();
     InvalidFamilyConsumesSerialOnly();
     CapacityAllows256thThenRejects257th();
+    InitializerCanObserveAndExtendPublishedList();
     SerialClampAfterIncrement();
     return 0;
 }

@@ -42,8 +42,9 @@ unsigned int SessionLaserFactorySettingsView::CreateSessionLaser(int family) con
     reinterpret_cast<LaserFactoryIdView *>(object)->id = owner->serial;
     // Publish only after construction, then invoke the concrete virtual
     // initializer on the newly linked object.
-    object->previous = owner->last;
-    owner->last->next = object;
+    LaserDataInf *previous = owner->last;
+    object->previous = previous;
+    previous->next = object;
     ++owner->count;
     owner->last = object;
     object->Slot04(this);

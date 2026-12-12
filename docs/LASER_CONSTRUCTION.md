@@ -250,15 +250,22 @@ owner `last`, repairs both link directions, increments `count`, advances `last`,
 and invokes the selected virtual `Slot04` with the original settings record.
 
 The VC9/i386 real-CRT fixture links the actual base and concrete constructors;
-test-only virtual initializer overrides record family selection and settings
-identity without executing game-only initialization providers. All family,
-invalid-family, serial-floor, ID, list-publication and capacity cases pass.
-The four affected focused suites also pass: owner 44F4 (36 cases), owner 4534
-(35 cases), factory protocol, and line-boundary edge wrapping. The native factory
-uses settings in EDI and family on the stack, forwards EDI to `Slot04`, and
-returns with `RET 4`. The current natural member-view source instead produces a
-217-byte standalone candidate versus 208 native bytes, with stack receiver and
-family arguments plus `RET 8`; the family-0 edge-only graph is a separate
-150-byte constant-specialized candidate that pushes the receiver on the stack.
-The private EDI calling convention remains open and none of these candidates is
-claimed exact.
+test-only virtual initializer overrides witness the original settings pointer
+and the published ID, count, tail and bidirectional links at callback entry.
+One initializer reenters the real factory with a different settings record;
+the nested child follows the already-published parent, and the outer factory
+returns the reloaded serial rather than its original assigned ID. This exercises
+source ordering, not an assertion that a native game initializer reenters.
+Family, invalid-family, serial-floor and capacity cases also pass, as does the
+separate line-boundary edge-wrap fixture.
+
+The native body loads the predecessor once and uses that pointer for both
+link writes. Capturing it explicitly in the source removes the candidate's
+second tail load and restores its short invalid-family branch. The selected
+cold standalone factory is now 207/native208 bytes, with seven decoded linked
+fields. Strict comparison still rejects extent. The native factory takes
+settings in EDI and family on the stack and returns with `RET 4`; the current
+candidate still forwards a stack receiver with `RET 8`. Switching the source
+API to either argument order of a free routine did not recover EDI. The
+family-0 edge-only graph is a separate constant-specialized caller. None of
+these factory diagnostics is exact.
