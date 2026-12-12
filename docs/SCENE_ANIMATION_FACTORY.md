@@ -173,7 +173,10 @@ control, this time with both immediate zero stores. That body is 126/118:
 the eight-byte excess comes from the stacked VM save/load/return sequence.
 Making primary front a real VM member with the same hidden ID type leaves
 that convention unchanged. Neither call context restores the second 263
-publication.
+publication on its own. A registry-member control in the later two-publisher
+graph specializes the registry receiver to the live renderer global, but
+still stacks the VM. The dispatcher retains both publishers in that control
+while its interval deviation worsens; the receiver change is not maintained.
 
 Private read-only reviews, CFG audit, comparisons and test logs live under
 `.analysis/scene-vm-factory/`; canonical outputs remain under `build/match/` and
