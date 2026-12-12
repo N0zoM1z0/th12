@@ -32,8 +32,9 @@
 #include "SoundEffectEnqueue.hpp"
 #include "SceneAnimationPreservingBinding.hpp"
 #include "LaserAnimationDescriptors.hpp"
-#include "LaserDataConstruction.hpp"
+#include "LaserLineInitialization.hpp"
 #include <assert.h>
+#include <float.h>
 #include <limits.h>
 #include <math.h>
 #include <stdlib.h>
@@ -394,6 +395,100 @@ void PreservingScriptBindingAndLaserSelector()
         for (unsigned int i = 0; i < sizeof(vm); ++i) assert(bytes[i] == 0);
         assert(registry->executedScripts == 4);
     }
+    free(g_RenderBatch); g_RenderBatch = NULL;
+}
+void LaserLineInitializationExamples()
+{
+    struct Owner
+    {
+        unsigned char unknown000[0x488];
+        SceneAnimationFileView *file;
+    } owner;
+    struct LineStorage
+    {
+        unsigned char prefix[0x63c];
+        SceneAnimationVmView first, second;
+    } storage;
+    typedef char LineFixtureLayout[(sizeof(LineStorage) == sizeof(LaserLineInf) &&
+        offsetof(LineStorage, first) == 0x63c && offsetof(LineStorage, second) == 0xaf0 &&
+        offsetof(Owner, file) == 0x488) ? 1 : -1];
+    // A passive owner view with real VMs; call the qualified initializer, not a
+    // synthetic virtual replacement or a diagnostic-address-linked image.
+    LaserLineInf &line = reinterpret_cast<LaserLineInf &>(storage);
+    Program scriptsForVm[2];
+    unsigned char *scripts[0x35] = {0};
+    for (int i = 0; i < 2; ++i)
+    {
+        Program &program = scriptsForVm[i];
+        program.Add(63);
+        program.Add(64).args[0].integer = 2;
+        Command &write = program.Add(6, 0, 1);
+        write.args[0].integer = 10000; write.args[1].integer = 119 + i;
+        program.Add(2);
+        program.Add(-1);
+        scripts[i == 0 ? 4 : 0x34] = reinterpret_cast<unsigned char *>(program.commands);
+    }
+    SceneAnimationFileView file;
+    memset(&file, 0, sizeof(file));
+    file.scripts = scripts; file.index = 11;
+    owner.file = &file;
+    g_SessionOwner44f4 = &owner;
+    g_LaserAnimationDescriptors[1].script = 4;
+    g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54)); assert(g_RenderBatch);
+    SceneVmRegistryView &registry = *reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    memset(&g_SoundManagerQueue, 0, sizeof(g_SoundManagerQueue));
+    memset(g_SoundManagerQueue.effects.ids, -1, sizeof(g_SoundManagerQueue.effects.ids));
+    const SoundEffectRuntimeView *effects =
+        reinterpret_cast<const SoundEffectRuntimeView *>(g_SoundManagerQueue.unknown1988);
+    g_SoundEffectEnqueueDescriptors[3].enqueueValue = 17;
+    for (int trial = 0; trial < 3; ++trial)
+    {
+        memset(storage.prefix, 0, sizeof(storage.prefix));
+        line.firstTime.current = 71;
+        unsigned char *base = storage.prefix;
+        const float velocityZ = 18.0f;
+        memcpy(base + 0x64, &velocityZ, sizeof(velocityZ));
+        LaserLineInitialDataView settings = {};
+        settings.position.x = 10; settings.position.y = -4; settings.position.z = 8;
+        settings.length = trial == 0 ? 20.0f : -2.0f;
+        if (trial == 2)
+        {
+            const unsigned int nanBits = 0x7fc00001;
+            memcpy(&settings.length, &nanBits, sizeof(nanBits));
+        }
+        settings.value01c = 3.0f; settings.speed = 5.0f;
+        settings.descriptor = 1; settings.variant = -1;
+        settings.offsetDistance = trial == 0 ? -0.0f : 4.0f;
+        settings.sound = trial == 0 ? -1 : 3;
+        settings.followupSound = 9;
+        memset(settings.unknown030, 0x5a, sizeof(settings.unknown030));
+        assert(line.LaserLineInf::Slot04(&settings) == 0);
+        assert(memcmp(line.extension.bytes, &settings, sizeof(settings)) == 0);
+        assert(line.transitionState == 2 && line.unknown010 == 0 && line.unknown450 == 0xffff0001u);
+        const Vm &first = reinterpret_cast<const Vm &>(line.firstVm);
+        const Vm &second = reinterpret_cast<const Vm &>(line.secondVm);
+        assert(first.spriteSelector == SelectLaserLineSprite && first.unknown4b0 == reinterpret_cast<unsigned int>(&line));
+        assert(first.scriptId == 4 && second.scriptId == 0x34 && first.fileId == 11 && second.fileId == 11);
+        assert(first.integers[0] == 119 && second.integers[0] == 120);
+        assert(first.event == 0 && second.event == 0 && !first.instruction && !second.instruction);
+        assert((first.flags & 0x0f3800e0u) == 0x00000020u && (first.flags & 0xc00000u) == 0xc00000u);
+        assert((second.flags & 0x0f8000e0u) == 0x800020u);
+        assert(line.secondVm.unknown498[4] == 0 && line.secondVm.unknown498[5] == 0);
+        assert(registry.executedScripts == (trial + 1) * 2);
+        assert(line.firstTime.current == 71 && line.protectionTime.previous == 29 &&
+            line.protectionTime.current == 30 && line.protectionTime.fraction == 30.0f);
+        assert(line.secondTime.previous == -1 && line.thirdTime.previous == -1);
+        assert(line.position.x == (trial == 0 ? 10.0f : 14.0f) && line.position.y == -4.0f && line.position.z == 8.0f);
+        const float *motion = reinterpret_cast<const float *>(base + 0x5c);
+        assert(motion[0] == 5.0f && motion[1] == 0.0f && motion[2] == velocityZ);
+        assert(line.angle == 0.0f && (trial < 2 ? line.length == settings.length : _isnan(line.length)));
+        assert(motion[5] == 3.0f && motion[6] == 5.0f && motion[7] == (trial == 0 ? 0.01f : 0.0f));
+        assert(g_SoundManagerQueue.effects.counts[0] == trial);
+        if (trial > 0)
+            assert(g_SoundManagerQueue.effects.ids[0] == 3 && g_SoundManagerQueue.effects.pans[0][trial - 1] == 0 && effects[3].unknown004 == 17);
+    }
+    memset(&g_SoundManagerQueue, 0, sizeof(g_SoundManagerQueue));
+    g_SessionOwner44f4 = NULL;
     free(g_RenderBatch); g_RenderBatch = NULL;
 }
 void GeometryAndTweenPhase()
@@ -1373,6 +1468,7 @@ int main()
     EventWaitAndRestore(); SpriteBindingAndRandom(); RelatedFactoryRecursion(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
+    LaserLineInitializationExamples();
     InstructionUiStorage(); InstructionHostAnimationPublication();
     MasterCleanupPublication();
     SessionDistortionEndServices();

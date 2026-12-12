@@ -45,6 +45,7 @@ def main() -> None:
         'src/SceneAnimationScriptBinding.cpp',
         'src/SceneAnimationPreservingBinding.cpp',
         'src/LaserLineSprite.cpp',
+        'src/LaserLineInitialization.cpp',
         'src/LaserCurveSprite.cpp',
         'src/SceneAnimationPublishing.cpp',
         'src/SecondaryActorAnimation.cpp',

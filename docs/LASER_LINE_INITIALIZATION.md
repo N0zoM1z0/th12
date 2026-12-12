@@ -116,9 +116,15 @@ unresolved concrete-entry address anchors and is never executed as a game.
 Full entry/RET/adjacent boundary, actual vtable use and raw interior-reference
 review found no interior candidate for the initializer. Origin remains
 indeterminate. Its live concrete-family execution and original/rebuilt runtime
-comparison remain open. The provider driver above verifies the new lower
-services; it does not execute this nominal initializer or substitute a constructor
-or vtable for the missing concrete family bodies.
+comparison remain open. The earlier provider examples exercise the lower
+services. The expanded animation-VM CRT fixture also calls the qualified
+line initializer with a passive line view and two real VMs. Both scripts
+handle event 2 via the real interpreter; the signed variant selects the
+second script. The fixture checks the complete settings copy, preserved
+first-VM selector, second bind's reset of the two setup bytes, timers,
+optional zero-pan sound, XY offset/velocity, unchanged Z velocity, and
+positive, negative, and unordered length treatment. It is not a native
+constructor/vtable or product runtime comparison.
 
 Preserve two ordering cautions in further work. Settings after callbacks/sound
 come from the copied extension, not a cached copy of the original input. The
