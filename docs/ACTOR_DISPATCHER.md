@@ -2190,3 +2190,9 @@ shrank its 588/595 interval to 580/595 and moved other stack slots. Matching
 517/518's high-band and scaled-offset joins with explicit labels pulled
 shared writes into 518 and changed interval deviation from 199 to 361, despite
 an improved total size (17,628/17,740). Neither gets exact credit.
+
+In the current graph, placing 604/605 in the same typed scratch as projection,
+polar and radius-target also reduces the frame from `0x320` to `0x318`, but
+shrinks 256/280 from 383/393 to 371/393 and worsens interval deviation to 223.
+Adding publication's zero vector to that same scratch no longer gives a
+complete decode. Keep the current separate object snapshot.

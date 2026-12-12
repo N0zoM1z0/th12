@@ -171,10 +171,17 @@ void Burst(bool capacity)
 }
 void AreaGeometry()
 {
-    Reset();extent.x=extent.y=0;Area(1,5);target.x=1;
-    assert(ComputeSecondaryDamage(&target,&extent)==5 && owner->areas[0].accumulated==5);
-    Reset();extent.x=extent.y=0;Area(1,5);target.x=FloatBits(0x3f800001);
-    assert(ComputeSecondaryDamage(&target,&extent)==0);
+    const struct { float x,y; unsigned int outsideX,outsideY; } edges[]={
+        { -1,50,0xbf800001,0x42480000 },{ 1,50,0x3f800001,0x42480000 },
+        { 0,49,0,0x4243ffff },{ 0,51,0,0x424c0001 }};
+    for(unsigned int i=0;i<sizeof(edges)/sizeof(edges[0]);++i)
+    {
+        Reset();extent.x=extent.y=0;SecondaryDamageAreaView &box=Area(1,5);
+        target.x=edges[i].x;target.y=edges[i].y;
+        assert(ComputeSecondaryDamage(&target,&extent)==5 && box.accumulated==5);
+        target.x=FloatBits(edges[i].outsideX);target.y=FloatBits(edges[i].outsideY);
+        assert(ComputeSecondaryDamage(&target,&extent)==0 && box.accumulated==5);
+    }
     // Area bounds retain precision, unlike the rounded shot box below.
     Reset();extent.x=extent.y=0;SecondaryDamageAreaView &area=Area(1,5);
     area.motion.position.x=16777218;area.width=3;target.x=16777216;
@@ -192,6 +199,8 @@ void AreaGeometry()
     rot.width=4;rot.height=2;rot.angle=1.5707963705062866f;target.x=0.9f;target.y=51.5f;
     assert(ComputeSecondaryDamage(&target,&extent)==5);
     target.x=1.1f;assert(ComputeSecondaryDamage(&target,&extent)==0);
+    target.x=-0.9f;target.y=48.5f;assert(ComputeSecondaryDamage(&target,&extent)==5);
+    target.y=47.9f;assert(ComputeSecondaryDamage(&target,&extent)==0);
     Reset();Area(1,5).angle=0.7853981852531433f;extent.x=2;extent.y=0;target.x=2.2f;
     assert(ComputeSecondaryDamage(&target,&extent)==0); // target dimensions are not rotated
     Reset();Area(1,5).angle=FloatBits(0x7fc12345);

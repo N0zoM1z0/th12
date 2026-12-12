@@ -122,11 +122,12 @@ int __stdcall ComputeSecondaryDamage(const CameraVector *position,const CameraVe
         {
             if(area->angle==0.0f)
             {
-                double halfWidth=area->width*0.5,halfHeight=area->height*0.5;
-                if(targetMaximum.x<area->motion.position.x-halfWidth ||
-                    targetMinimum.x>area->motion.position.x+halfWidth ||
-                    targetMaximum.y<area->motion.position.y-halfHeight ||
-                    targetMinimum.y>area->motion.position.y+halfHeight) continue;
+                const double halfWidth=area->width*0.5;
+                if(area->motion.position.x-halfWidth>targetMaximum.x ||
+                    area->motion.position.x+halfWidth<targetMinimum.x) continue;
+                const double halfHeight=area->height*0.5;
+                if(area->motion.position.y-halfHeight>targetMaximum.y ||
+                    area->motion.position.y+halfHeight<targetMinimum.y) continue;
             }
             else
             {
@@ -137,8 +138,10 @@ int __stdcall ComputeSecondaryDamage(const CameraVector *position,const CameraVe
                 float cosine=static_cast<float>(cos(static_cast<double>(angle)));
                 float x=static_cast<float>(static_cast<double>(dx)*cosine-static_cast<double>(dy)*sine);
                 float y=static_cast<float>(static_cast<double>(dy)*cosine+static_cast<double>(dx)*sine);
-                if(x+size->x*0.5 < -area->width*0.5 || x-size->x*0.5 > area->width*0.5 ||
-                    y+size->y*0.5 < -area->height*0.5 || y-size->y*0.5 > area->height*0.5) continue;
+                const double halfWidth=size->x*0.5;
+                if(-area->width*0.5 > x+halfWidth || area->width*0.5 < x-halfWidth) continue;
+                const double halfHeight=size->y*0.5;
+                if(-area->height*0.5 > y+halfHeight || area->height*0.5 < y-halfHeight) continue;
             }
         }
         else

@@ -234,3 +234,23 @@ extent. The real-CRT fixture now checks negative, zero and unordered bottom
 for both beam and nonbeam. The scoped state and dispatcher relinks preserve
 their extents and field roles; the affected 1,228-byte script viewer cold
 replay still has zero differences.
+
+## Area rectangle axis order
+
+Both rectangle paths now finish the X tests before evaluating the Y
+half-extent. The unrotated tests preserve extended precision through each
+loaded area bound; the rotated path reads each live target size once per
+axis, keeping the rounded rotated coordinates and native outside-test
+polarity. The unrotated and rotated comparison sequences follow the native
+x87 order, with scratch homes and destinations still unmatched. Cold extent
+is **1,375/1,438**, with all 23 field roles. The CRT fixture covers all four
+unrotated touching and next-float outside points and both signs in the
+rotated rectangle. The circle path is unchanged. Receipt-checked relinks
+preserve the state updater and replay the accepted script viewer's complete
+1,228-byte owner and linked fields with zero differences, without another
+cold viewer build.
+
+Using an integer clock cursor changes the area loop to 1,381/1,438, but
+selects EBP for the clock and ESI for the flags instead of native EDI clock
+and EBX record. A second explicit cursor coalesces back to the maintained
+1,375-byte body. The address forms are not retained.
