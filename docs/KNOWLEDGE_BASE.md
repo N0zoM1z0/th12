@@ -7091,6 +7091,12 @@ native add/compare/add but not EBX for the VM. Copying a whole cleared node
 also recovers the front `InsertAfter` successor branch, at the cost of a
 stacked VM and a worse dispatcher. Do not confuse the closest publisher
 extent in this graph with matching its private ABI in opcode 263.
+The [263/272 release split](ACTOR_DISPATCHER.md#retain-both-opcode-263-publishers)
+recovers both primary-front calls and both ordinary binds in 263. The source
+separates the relative-front flag reload from the release shared by absolute
+front and relative back. VC9 still merges the branch suffix and introduces
+an extra test in 272. Call-role multiplicity agrees across the whole owner;
+release fields, register contracts and fixed destinations do not yet agree.
 
 For the [actor creator](ACTOR_CONSTRUCTION.md), the flag25 update's native
 load/XOR is separated from its mask/final XOR by the independent +234h

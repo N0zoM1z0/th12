@@ -38,7 +38,7 @@ outputs are still present. All sizes are candidate/native.
 
 | Owner | Last result and open issue |
 | --- | --- |
-| [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md) | **17,624/17,740**, all 143 ordered opcode classes; interval deviation 182 including alignment. The three indexed bridges now have a cold exact proof and produce the native private ABI in this graph. Opcode 448 is 121/121 but stack/register differences remain. Opcode 263 is the only direct-call role mismatch: an extra ordinary bind and a missing second front publisher. Four operands from its second unlock tail, projection and laser-factory registers, and frame `0x320/0x308` remain open. |
+| [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md) | **17,640/17,740**, all 143 ordered opcode classes and the native 486-site direct-call multiset. Opcode 263 now retains both ordinary binds and both front publishers. Three absolute fields in the second release tail still fold, and 272 tests the flag before rather than after the shared jump. The publisher VM register, projection and laser-factory registers, and frame `0x320/0x308` remain open. |
 | [`UpdateSecondaryActorState` `0x00413840`](ACTOR_STATE_UPDATE.md) | **4,783/4,773**, 137 decoded fields, 135 native roles. The mesh center reload and nonempty-row guard are recovered, as are five real renderer loads. Two timer calls, four live-owner loads, private tween results and the aligned frame remain open. |
 | [`CreateSecondaryActor` `0x00412990`](ACTOR_CONSTRUCTION.md) | **582/582** in the dispatcher graph, all 14 fields and tables, 14 register-encoding differences. The standalone graph lacks the early ECX save and does not pass linkage validation. Update precedes publication. |
 | [`ComputeSecondaryDamage` `0x00439ED0`](SECONDARY_DAMAGE.md) | **1,375/1,438**, all 23 native field roles. Three animation replacements, both record scans, rounded shot overlap predicates, and X-before-Y area rectangle comparisons are recovered. The bottom clip is still folded; frame, area cursor, creation ABI and FP scheduling remain open. Both lock modes pass the focused fixture. |
@@ -54,11 +54,11 @@ real variable-renderer flush callers; the actual dispatcher still specializes
 its sole constant-input call. The seven-byte `0x0044A860` ending update callback
 is exact, not an inventory gap; see [the ending update](SECONDARY_ENDING_SPAWN.md).
 
-If continuing this package, start with `ExecuteInstruction` and the real
-publication chain for 263. Source duplication, a normal-COFF publisher,
-shared ID scratch and staging offsets have already been tested; none recovered
-both native publishers and the complete owner. Read the topic's negative
-controls first. Otherwise keep the active work centered on a large owner and
+If continuing this package, start with `ExecuteInstruction` and the
+263/272 release-tail placement and publisher calling context. The direct
+publisher multiplicity is recovered, but neither exact ABI nor whole-owner
+layout follows. Read the topic's negative controls before changing another
+caller or sharing a stack slot. Otherwise keep the active work centered on a large owner and
 its real dependencies, not unrelated easy matches. [Roadmap](RE_ROADMAP.md),
 [topic index](README.md), [knowledge base](KNOWLEDGE_BASE.md) and
 [earlier checkpoints](RE_CHECKPOINTS.md) cover other subsystems.

@@ -315,23 +315,29 @@ __forceinline SceneAnimationVmView *PrepareActorPublication(SceneAnimationFileVi
     else vm->offset = *position;
     return vm;
 }
+__forceinline void ReleaseActorPublicationLock(bool locked)
+{
+    if (locked)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
+}
 __forceinline AnimationVmId FinishActorPublication(SceneAnimationFileView *file,
     int script, SceneAnimationVmView *vm, bool back)
 {
     file->BindScript(vm, script);
     AnimationVmId id = back ? PublishSceneVmPrimaryBack(vm) : PublishSceneVmPrimaryFront(vm);
-    if (g_MainRuntime.flags & 0x8000)
-    {
-        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
-        --g_MainRuntime.criticalDepth[9];
-    }
+    ReleaseActorPublicationLock((g_MainRuntime.flags & 0x8000) != 0);
     return id;
 }
-__forceinline AnimationVmId PublishAtActor(SceneAnimationFileView *file,
-    int script, const CameraVector *position, bool back, bool relative)
+__forceinline void BindAndPublishActorAnimation(SceneAnimationFileView *file, int script,
+    const CameraVector *position, bool back, bool relative)
 {
     SceneAnimationVmView *vm = PrepareActorPublication(file, position, relative);
-    return FinishActorPublication(file, script, vm, back);
+    file->BindScript(vm, script);
+    if (back) PublishSceneVmPrimaryBack(vm);
+    else PublishSceneVmPrimaryFront(vm);
 }
 }
 
@@ -572,14 +578,22 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(ActorFile(file), script, &world.position, false, true);
+            BindAndPublishActorAnimation(ActorFile(file), script, &world.position, false, true);
+            // The relative front path independently resamples the lock after publication.
+            const volatile unsigned int &liveFlags = g_MainRuntime.flags;
+            ReleaseActorPublicationLock((liveFlags & 0x8000) != 0);
+            break;
         }
         else
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(ActorFile(file), script, &world.position, false, false);
+            BindAndPublishActorAnimation(ActorFile(file), script, &world.position, false, false);
         }
+
+    // Absolute front and relative back share the lock release after publication.
+    unlockDetachedActorAnimation:
+        ReleaseActorPublicationLock((g_MainRuntime.flags & 0x8000) != 0);
         break;
     case 272:
     {
@@ -587,7 +601,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            PublishAtActor(ActorFile(file), script, &world.position, true, true);
+            BindAndPublishActorAnimation(ActorFile(file), script, &world.position, true, true);
+            goto unlockDetachedActorAnimation;
         }
         else
         {

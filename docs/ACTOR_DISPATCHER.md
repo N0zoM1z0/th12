@@ -2240,3 +2240,32 @@ register still differ. The frame stays 320h and the absolute-field count
 345/350. The same extra binding and missing front publisher remain in 263.
 Strict comparison rejects the whole dispatcher; no opcode slice earns match
 credit. The focused argument examples pass with the real VC9 CRT.
+
+### Retain both opcode-263 publishers
+
+Separate binding/publication from lock release for the statement-only
+publication arms. Native `0x00415FEB` rejoins the absolute-front release
+at `0x00415EDE` from the relative-back arm (272); the relative-front arm
+(263) independently samples the live runtime flag. Express those as two
+source continuations, keeping the separate flag sample after publication.
+Neither the lock-depth ordering nor opcode 273's by-value ID path changes.
+
+The selected cold owner is **17,640/17,740** bytes with all 143 ordered
+opcode classes. The complete direct-call multiset now agrees at **486**
+sites: 263 has two ordinary binds and two primary-front publishers. This
+is not agreement of call offsets or register encodings. The read-only
+interval deviation rises from 182 to 190 (including alignment), with 263
+at 472/493 and 272 at 308/296. The x87 offset and binder paths remain intact.
+
+VC9 still emits a shared conditional release tail after the separate flag
+tests. One section address, import operand and depth decrement from 263
+remain missing; 272 emits a test before its backward jump, where native
+jumps into 263 before the test. The total DIR32 count is 348/350. The
+192.0 lane still uses a private compiled constant, and comparison requires
+binding the real field rather than just checking the value. The aligned
+320h frame and publisher VM register also still differ. Strict whole-owner
+comparison rejects. An otherwise identical plain-load control folds the
+second publisher again; globally qualifying the release flag alone also
+restores the call multiset but gives a poorer whole-body interval result.
+The real-CRT factory and record cleanup examples pass; they check the
+publication providers, not execution of the anchored dispatcher.
