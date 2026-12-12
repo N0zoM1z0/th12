@@ -206,7 +206,10 @@ stack instead of in EDX. These trials do not establish whole-owner equality.
 A separate trial that captures the event at its test and compiles the timer
 provider with `/Ob0` recovers the native timer call, leaving only the folded
 float read in 104/105 (270/271 direct calls). The profile is not selected;
-its effects on timer and tween providers must be checked separately. Joining
-the argument and interpreter sources in one TU left the selected body size,
-call multiset and interval deviation unchanged; the float reader still
-replayed zero differences in that diagnostic.
+its effects on timer and tween providers must be checked separately. Wrapping
+the dispatch label in an explicit loop and using `continue` instead of
+redispatch jumps did not change the table order. It folded two further timer
+calls and increased the extent to 13,684, so it was not selected. Joining the
+argument and interpreter sources in one TU left the selected body size, call
+multiset and interval deviation unchanged; the float reader still replayed
+zero differences in that diagnostic.
