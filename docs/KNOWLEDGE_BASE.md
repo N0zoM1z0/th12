@@ -12,8 +12,9 @@ The priority-59 HUD and 2,191-byte priority-44 overlay are distinct workers.
 The overlay now retains both renderer lookups for bonus alpha, live timer
 frames and a checked best-time read, independent bar markers and the real
 ASCII request queue. The live power-row offsets recover the three native
-arithmetic constant roles. See [host drawing](SESSION_HOST_DRAWING.md) for
-complete comparisons and the ordinary-COFF adapter context.
+arithmetic constant roles. Both adapters (`0041F8E0` and `0041F8F0`) and the
+queued number formatter (`00401610`) are exact. The two larger draw bodies remain
+nonexact. See [host drawing](SESSION_HOST_DRAWING.md) for their contexts.
 
 ## Session host update and retained child
 

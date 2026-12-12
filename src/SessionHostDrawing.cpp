@@ -82,16 +82,18 @@ __forceinline int ArchivedStageScore()
 
 __declspec(noinline) int __stdcall DrawSessionHostHud(SessionHostStorageView *host)
 {
+    // Each native draw call takes the renderer live at that point in the bank.
+    RenderBatchView *const volatile &renderer = g_RenderBatch;
     for (int i = 0; i < 8; ++i)
-        DrawSceneAnimationVm(g_RenderBatch, &host->primaryVms[i]);
+        DrawSceneAnimationVm(renderer, &host->primaryVms[i]);
     for (int i = 0; i < 8; ++i)
-        DrawSceneAnimationVm(g_RenderBatch, &host->secondaryVms[i]);
+        DrawSceneAnimationVm(renderer, &host->secondaryVms[i]);
     SecondaryMasterView *master = g_SecondaryMaster;
     if (master && master->slot01c)
     {
         const SecondaryActorConstructionView *actor = reinterpret_cast<const SecondaryActorConstructionView *>(master->slot01c);
         if (!(actor->state.flags & 0x20) && !(actor->state.flags & 1))
-            DrawSceneAnimationVm(g_RenderBatch, &host->finalVm);
+            DrawSceneAnimationVm(renderer, &host->finalVm);
     }
     return 1;
 }
@@ -101,7 +103,8 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
     OverlayHostFields &overlay = *reinterpret_cast<OverlayHostFields *>(host);
     SessionHostEventFieldsView &effect = *reinterpret_cast<SessionHostEventFieldsView *>(host);
     const SessionHostLoadedFieldsView &loaded = *reinterpret_cast<const SessionHostLoadedFieldsView *>(host);
-    RenderBatchView *renderer = g_RenderBatch;
+    RenderBatchView *const volatile &liveRenderer = g_RenderBatch;
+    RenderBatchView *renderer = liveRenderer;
     AsciiSceneView *ascii;
     if (FindOverlayVm(renderer, overlay.bonusId))
     {
@@ -127,7 +130,7 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
     if (effect.effectActive)
     {
         CameraVector pos = {222.0f, 192.0f, 0.0f};
-        SceneAnimationVmView *vm = FindOverlayVm(g_RenderBatch, effect.effectId);
+        SceneAnimationVmView *vm = FindOverlayVm(liveRenderer, effect.effectId);
         const OverlayDistortionTime *distortion = reinterpret_cast<const OverlayDistortionTime *>(g_StageDistortionGate);
         if (!distortion)
         {
@@ -201,7 +204,7 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
         }
     }
     for (int i = 0; i < 4; ++i)
-        DrawSceneAnimationVm(g_RenderBatch, &host->auxiliaryVms[i]);
+        DrawSceneAnimationVm(liveRenderer, &host->auxiliaryVms[i]);
 
     ascii = g_AsciiScene;
     Font(ascii) = 3;
@@ -273,7 +276,7 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
     if (master && loaded.stateIndex0 >= 0 && master->slot01c && !(master->flags & 1) && !host->animations)
     {
         for (int i = 0; i < 2; ++i)
-            DrawSceneAnimationVm(g_RenderBatch, &host->pairedVms[i]);
+            DrawSceneAnimationVm(liveRenderer, &host->pairedVms[i]);
         ascii = g_AsciiScene;
         pos.x = 394.0f;
         pos.y = 16.0f;

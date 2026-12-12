@@ -42,27 +42,41 @@ no billion branch. `ReadSessionDistortionBestTime` at `0041D0B0` validates
 both fields against the stored checksum. An invalid result writes 999 then
 99; a valid result decodes a second sample of the same owner's encoded word.
 
-## First selected comparisons
+## Selected comparisons
 
 All sizes below are candidate/native. The primary graph keeps the real host
 registration, queued-number and time helpers, ASCII request queue and
-formatter. The focused CRT program tests the real ASCII requests and time
+formatter, VM renderer, lookup and rectangle drawing. Keep the renderer
+reads in the VM loops: with the real renderer but no live loads, VC9 binds
+it to one global and loses the three HUD renderer operands. For the bonus
+lookups, retain the opposite contract: take one renderer snapshot and use
+it for both lookups. The focused CRT program tests the real ASCII requests and time
 arithmetic; animation rendering, VM lookup and rectangle submission are
 fixture boundaries, not runtime parity claims.
 
 | Owner | Candidate | Linked roles and remaining work |
 | --- | --- | --- |
-| Overlay | 2,031/2,191 | 25/25 calls, 96/97 absolute fields. Live Y offsets recover all three `7.0` references. The native temporary 500.0 X is overwritten before submission; the candidate does not emit it. Native stack input and aligned `0x2C` frame differ from EDI and `0x40`. |
-| HUD | 127/142 | 3/3 draws, 4/4 absolute fields. Native EBX receiver and loop shape remain open. |
-| HUD adapter | 7/10 | The candidate pushes the host instead of using the private EBX receiver. |
-| Overlay adapter | **7/7 exact** with normal COFF (10/7 with LTCG) | Complete cold PE/MAP/PDB contribution with one linked field and zero differences. The 2,061-byte worker in this graph is not exact. |
-| Grouped queue | 251/260 | All twelve roles. Nested quotient control expands to 310 bytes; `/Os` in that layout shrinks to 245 with different register allocation. |
+| Overlay | 2,045/2,191 | Native stack receiver and aligned frame recovered, but frame `0x44` instead of `0x2C`. All 25 calls and 96/97 absolute roles; the 500.0 temporary X is overwritten before submission and not emitted. |
+| HUD | 125/142 | Native EBX input, three draw calls and all four absolute operands. Renderer still in ECX instead of on the stack. |
+| HUD adapter | **10/10 exact** | The real drawing graph restores the native EBX worker call. One field and zero differences in the complete cold owner. |
+| Overlay adapter | **7/7 exact** | Still exact in the independent normal-COFF recipe and zero differences in the actual rendering graph. The worker is not exact in either context. |
+| Grouped queue | **260/260 exact** | The native leading groups also take modulo 1,000. All twelve fields and zero differences in the cold primary owner and in the actual drawing graph. |
 | Best time | 196/158 | Both samples share one global linkage field. Split quotient/remainder control gives 214 bytes, or 155 with `/Os`, but the latter still passes both destinations on the stack rather than preserving EBX for hundredths. |
+
+The earlier anchored overlay moved from 2,015 to 2,031 bytes when retaining
+the live power-row offsets, recovering all three `7.0` absolute operands.
+Sharing the disjoint bonus-vector/bar rectangle home is physically justified,
+but the tested source removes the aligned frame in both graphs. It is not
+selected. Changing the grouped-number branch shape before restoring the two
+leading remainders expanded to 310 bytes (245 with `/Os`), without matching.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit draw-session-host-overlay
 scripts/repo-python scripts/compare-linked-function.py --unit draw-session-host-overlay
 scripts/repo-python scripts/build-match-unit.py --unit session-host-overlay-callback
 scripts/repo-python scripts/compare-linked-function.py --unit session-host-overlay-callback
+scripts/repo-python scripts/compare-linked-function.py --unit session-host-draw-callback
+scripts/repo-python scripts/build-match-unit.py --unit queue-ascii-grouped-number
+scripts/repo-python scripts/compare-linked-function.py --unit queue-ascii-grouped-number
 scripts/repo-python scripts/test-session-host-update.py --host-drawing
 ```

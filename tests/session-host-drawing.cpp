@@ -44,11 +44,19 @@ unsigned int rectangleColors[8];
 SceneAnimationVmView *animations[24];
 int rectangleCount, animationCount, bonusFinds, releases;
 unsigned int releasedId;
-bool hasBonus, hasEffect;
+unsigned int rendererTokens[2];
+RenderBatchView *bonusRenderer;
+bool hasBonus, hasEffect, swapOnBonusLookup, swapOnDraw;
+
+RenderBatchView *RendererToken(int index)
+{
+    return reinterpret_cast<RenderBatchView *>(&rendererTokens[index]);
+}
 
 void ClearFrame()
 {
     rectangleCount = animationCount = bonusFinds = releases = 0;
+    swapOnBonusLookup = swapOnDraw = false;
     queue.count = 0;
 }
 void AssertText(int index, const char *text, float x, float y)
@@ -63,12 +71,20 @@ void AssertText(int index, const char *text, float x, float y)
 
 AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *renderer, AnimationVmId id)
 {
-    assert(renderer == g_RenderBatch);
     if (id.value == 42)
     {
+        if (swapOnBonusLookup && !bonusFinds)
+        {
+            bonusRenderer = renderer;
+            assert(renderer == RendererToken(0));
+            g_RenderBatch = RendererToken(1);
+        }
+        else
+            assert(renderer == (swapOnBonusLookup ? bonusRenderer : g_RenderBatch));
         ++bonusFinds;
         return hasBonus ? reinterpret_cast<AnimationVmView *>(&bonusStorage.get()) : 0;
     }
+    assert(renderer == g_RenderBatch);
     if (id.value == 73 && hasEffect) return reinterpret_cast<AnimationVmView *>(&effectStorage.get());
     return 0;
 }
@@ -76,6 +92,12 @@ void __stdcall ReleaseSecondaryAnimation(AnimationVmId id) { ++releases; release
 int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer, SceneAnimationVmView *vm)
 {
     assert(renderer == g_RenderBatch && animationCount < 24);
+    if (swapOnDraw)
+    {
+        assert(renderer == RendererToken(0));
+        g_RenderBatch = RendererToken(1);
+        swapOnDraw = false;
+    }
     animations[animationCount++] = vm;
     return 0;
 }
@@ -89,6 +111,7 @@ void __stdcall DrawSceneTransitionRectangle(const SceneTransitionRectangle *rect
 int main()
 {
     g_AsciiScene = &ascii;
+    g_RenderBatch = RendererToken(0);
     g_SecondaryMaster = &masterStorage.get();
     g_SecondaryMaster->slot01c = reinterpret_cast<SecondaryActorDeleteView *>(&actorStorage.get());
     g_ReplayRecordingWorkspace = &scoreStorage.get();
@@ -106,7 +129,9 @@ int main()
     AssertText(2, "2,000,030", 9.0f, 8.0f);
     AssertText(3, "1,000,000,100", 9.0f, 8.0f);
 
+    swapOnDraw = true;
     assert(SessionHostDrawCallback(&host) == 1 && animationCount == 17);
+    assert(g_RenderBatch == RendererToken(1));
     assert(animations[0] == &host.primaryVms[0] && animations[7] == &host.primaryVms[7]);
     assert(animations[8] == &host.secondaryVms[0] && animations[15] == &host.secondaryVms[7]);
     assert(animations[16] == &host.finalVm);
@@ -158,6 +183,8 @@ int main()
     assert(ascii.scaleX == 1.0f && ascii.scaleY == 1.0f && ascii.selectedIndex == -1);
 
     ClearFrame();
+    g_RenderBatch = RendererToken(0);
+    swapOnBonusLookup = true;
     hasBonus = hasEffect = true;
     *reinterpret_cast<unsigned int *>(hostStorage.bytes + 0x6cac) = 42;
     *reinterpret_cast<int *>(hostStorage.bytes + 0x6d48) = 850000;
