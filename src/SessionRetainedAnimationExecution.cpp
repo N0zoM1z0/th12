@@ -33,11 +33,13 @@ void __cdecl AdvanceSessionStageVariant();
 
 namespace
 {
+#pragma pack(push, 1)
 struct RetainedInstruction
 {
     unsigned short frame;
     unsigned char opcode, length;
 };
+#pragma pack(pop)
 struct RetainedMasterFiles
 {
     unsigned char unknown000[0x48];
@@ -157,8 +159,13 @@ __forceinline StoredCharacterRecordView &Record(ReplayRecordingWorkspacePrefixVi
 __forceinline StoredStageCellView &ClearCell(ReplayRecordingWorkspacePrefixView *workspace, int difficulty)
 {
     // These are one-based stage numbers within each group of six cells.
-    const unsigned int cell = difficulty * 6 + g_StageVariant - 1;
-    return *reinterpret_cast<StoredStageCellView *>(reinterpret_cast<unsigned char *>(&Record(workspace)) +
+    const volatile int &primary = g_SessionHostPrimarySelection;
+    const volatile int &shot = g_SessionHostSecondarySelection;
+    const volatile unsigned int &stage = g_StageVariant;
+    const int bank = shot + primary * 2;
+    const unsigned int cell = difficulty * 6 + stage - 1;
+    StoredCharacterRecordView &record = static_cast<ScoreRecordingWorkspaceView *>(workspace)->records[bank];
+    return *reinterpret_cast<StoredStageCellView *>(reinterpret_cast<unsigned char *>(&record) +
         offsetof(StoredCharacterRecordView, stages) + cell * sizeof(StoredStageCellView));
 }
 __forceinline void CountClear(ReplayRecordingWorkspacePrefixView *workspace)
@@ -195,145 +202,8 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
     {
         switch (Instruction(self).opcode)
         {
-        case 0:
-        {
-            ActorInstructionSettingsView &settings = *reinterpret_cast<ActorInstructionSettingsView *>(&g_SessionSettings);
-            if (settings.value) settings.progress = 0;
-            settings.value = 0;
-            return -1;
-        }
-        case 1:
-        {
-            const int script = g_RetainedCharacterScripts[g_SessionHostPrimarySelection];
-            AnimationFileView *file = reinterpret_cast<SessionReferencesLifetimePrefixView *>(g_SecondaryActorReferences)->file;
-            self->animationIds[0] = CreateSceneAnimationVmId(file, script, 23, 0, 0).value;
-            break;
-        }
-        case 2:
-            if (g_StageVariant == 5 && self->index >= 2)
-                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().alternate, 10, 23, 0, 0).value;
-            else if (g_StageVariant == 7 && self->index >= 2)
-                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().alternate, 13, 23, 0, 0).value;
-            else
-                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().stage,
-                    g_RetainedStageScripts[g_StageVariant], 23, 0, 0).value;
-            break;
-        case 3:
-            self->animationIds[2] = CreateSceneAnimationVmId(Host()->attachedFile, 52, 23, 0, 0).value;
-            break;
-        case 4:
-            Notify(self, 0, 1);
-            self->animationIds[0] = 0;
-            break;
-        case 5:
-        {
-            Notify(self, 1, 1);
-            const AnimationVmId extra(self->animationIds[7]);
-            self->animationIds[1] = 0;
-            SignalSecondaryAnimationEvent(extra, 1);
-            break;
-        }
-        case 6:
-            Notify(self, 2, 1);
-            Notify(self, 3, 1);
-            Notify(self, 4, 1);
-            Notify(self, 5, 1);
-            Notify(self, 6, 1);
-            break;
-        case 7:
-            Notify(self, 1, 3);
-            Notify(self, 0, 2);
-            Notify(self, 2, 2);
-            CopyTextLayout(self, 0, true);
-            break;
-        case 8:
-            Notify(self, 0, 3);
-            Notify(self, 1, 2);
-            Notify(self, 2, 3);
-            CopyTextLayout(self, 1, false);
-            break;
-        case 9:
-            Notify(self, 1, 8);
-            Notify(self, 0, 8);
-            Notify(self, 2, 8);
-            CopyTextLayout(self, 2, true);
-            break;
-        case 10:
-            self->unknown090 = (self->unknown090 & ~1u) | (self->entry[4] & 1);
-            break;
-        case 11:
-            if (self->thirdTime.current < 1)
-                SetStageTimer(&self->thirdTime, IntOperand(self));
-            AddStageTimerOffset(&self->thirdTime, -1.0f);
-            if (!(Input().pressed & 0x80001) && self->thirdTime.current > 0)
-            {
-                if (!(self->unknown090 & 1) || !(Input().current & 0x200)) return 0;
-                SetStageTimer(&self->thirdTime, 0);
-                self->unknown094 = 0;
-                self->unknown098 = 0;
-            }
-            else
-            {
-                QueueMenuSound(0, 0);
-                SetStageTimer(&self->thirdTime, 0);
-                self->unknown094 = 0;
-                self->unknown098 = 0;
-            }
-            break;
-        case 12:
-            self->value08c = 1;
-            break;
-        case 13:
-            for (int i = 0; i < 3; ++i)
-            {
-                const int character = g_SessionHostPrimarySelection;
-                const int sprite = IntOperand(self) + g_RetainedCharacterSpriteBases[character][i];
-                const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[0],
-                    g_RetainedCharacterChildScripts[character][i]);
-                BindTextChild(id.value, sprite);
-            }
-            break;
-        case 14:
-            if (g_StageVariant == 5 && self->index >= 2)
-            {
-                for (int i = 0; i < 3; ++i)
-                {
-                    const int base = g_RetainedStage5SpriteBases[i];
-                    if (base >= 0)
-                    {
-                        const int sprite = IntOperand(self) + base;
-                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage5ChildScripts[i]);
-                        BindAnimationVmSpriteFromId(&id.value, sprite);
-                    }
-                }
-            }
-            else if (g_StageVariant == 7 && self->index >= 2)
-            {
-                for (int i = 0; i < 3; ++i)
-                {
-                    const int base = g_RetainedStage7SpriteBases[i];
-                    if (base >= 0)
-                    {
-                        const int sprite = IntOperand(self) + base;
-                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage7ChildScripts[i]);
-                        BindAnimationVmSpriteFromId(&id.value, sprite);
-                    }
-                }
-            }
-            else
-            {
-                for (int i = 0; i < 3; ++i)
-                {
-                    const unsigned int stage = g_StageVariant;
-                    const int base = g_RetainedStageSpriteBases[stage][i];
-                    if (base >= 0)
-                    {
-                        const int sprite = IntOperand(self) + base;
-                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStageChildScripts[stage][i]);
-                        BindTextChild(id.value, sprite);
-                    }
-                }
-            }
+        case 26:
+            self->unknown090 |= 2;
             break;
         case 15:
         {
@@ -396,6 +266,161 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             Notify(self, 5, 3);
             Notify(self, 6, 3);
             break;
+        case 3:
+            self->animationIds[2] = CreateSceneAnimationVmId(Host()->attachedFile, 52, 23, 0, 0).value;
+            break;
+        case 1:
+        {
+            const int script = g_RetainedCharacterScripts[g_SessionHostPrimarySelection];
+            AnimationFileView *file = reinterpret_cast<SessionReferencesLifetimePrefixView *>(g_SecondaryActorReferences)->file;
+            self->animationIds[0] = CreateSceneAnimationVmId(file, script, 23, 0, 0).value;
+            break;
+        }
+        case 2:
+            if (g_StageVariant == 5 && self->index >= 2)
+                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().alternate, 10, 23, 0, 0).value;
+            else if (g_StageVariant == 7 && self->index >= 2)
+                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().alternate, 13, 23, 0, 0).value;
+            else
+                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().stage,
+                    g_RetainedStageScripts[g_StageVariant], 23, 0, 0).value;
+            break;
+        case 25:
+        {
+            RenderBatchView *renderer = g_RenderBatch;
+            SceneAnimationVmView *vm = FindTextVm(renderer, self->animationIds[3]);
+            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            vm = FindTextVm(renderer, self->animationIds[4]);
+            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            vm = FindTextVm(renderer, self->animationIds[5]);
+            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            vm = FindTextVm(renderer, self->animationIds[6]);
+            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            break;
+        }
+        case 23:
+            Notify(self, 0, 7);
+            break;
+        case 24:
+            Notify(self, 1, 7);
+            break;
+        case 4:
+            Notify(self, 0, 1);
+            self->animationIds[0] = 0;
+            break;
+        case 5:
+        {
+            Notify(self, 1, 1);
+            const AnimationVmId extra(self->animationIds[7]);
+            self->animationIds[1] = 0;
+            SignalSecondaryAnimationEvent(extra, 1);
+            break;
+        }
+        case 6:
+            Notify(self, 2, 1);
+            Notify(self, 3, 1);
+            Notify(self, 4, 1);
+            Notify(self, 5, 1);
+            Notify(self, 6, 1);
+            break;
+        case 7:
+            Notify(self, 1, 3);
+            Notify(self, 0, 2);
+            Notify(self, 2, 2);
+            CopyTextLayout(self, 0, true);
+            break;
+        case 8:
+            Notify(self, 0, 3);
+            Notify(self, 1, 2);
+            Notify(self, 2, 3);
+            CopyTextLayout(self, 1, false);
+            break;
+        case 9:
+            Notify(self, 1, 8);
+            Notify(self, 0, 8);
+            Notify(self, 2, 8);
+            CopyTextLayout(self, 2, true);
+            break;
+        case 10:
+            self->unknown090 = (self->unknown090 & ~1u) | (self->entry[4] & 1);
+            break;
+        case 13:
+            for (int i = 0; i < 3; ++i)
+            {
+                const int character = g_SessionHostPrimarySelection;
+                const int sprite = IntOperand(self) + g_RetainedCharacterSpriteBases[character][i];
+                const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[0],
+                    g_RetainedCharacterChildScripts[character][i]);
+                BindTextChild(id.value, sprite);
+            }
+            break;
+        case 14:
+        {
+            unsigned int stage = g_StageVariant;
+            if (stage == 5 && self->index >= 2)
+            {
+                for (int i = 0; i < 3; ++i)
+                {
+                    const int base = g_RetainedStage5SpriteBases[i];
+                    if (base >= 0)
+                    {
+                        const int sprite = IntOperand(self) + base;
+                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage5ChildScripts[i]);
+                        BindAnimationVmSpriteFromId(&id.value, sprite);
+                    }
+                }
+            }
+            else if (stage == 7 && self->index >= 2)
+            {
+                for (int i = 0; i < 3; ++i)
+                {
+                    const int base = g_RetainedStage7SpriteBases[i];
+                    if (base >= 0)
+                    {
+                        const int sprite = IntOperand(self) + base;
+                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage7ChildScripts[i]);
+                        BindAnimationVmSpriteFromId(&id.value, sprite);
+                    }
+                }
+            }
+            else
+            {
+                for (int i = 0; i < 3; ++i)
+                {
+                    const int base = g_RetainedStageSpriteBases[stage][i];
+                    if (base >= 0)
+                    {
+                        const int sprite = IntOperand(self) + base;
+                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStageChildScripts[stage][i]);
+                        BindTextChild(id.value, sprite);
+                        stage = g_StageVariant;
+                    }
+                }
+            }
+            break;
+        }
+        case 11:
+            if (self->thirdTime.current < 1)
+                SetStageTimer(&self->thirdTime, IntOperand(self));
+            AddStageTimerOffset(&self->thirdTime, -1.0f);
+            if (!(Input().pressed & 0x80001) && self->thirdTime.current > 0)
+            {
+                if (!(self->unknown090 & 1) || !(Input().current & 0x200)) return 0;
+                SetStageTimer(&self->thirdTime, 0);
+                self->unknown094 = 0;
+                self->unknown098 = 0;
+            }
+            else
+            {
+                QueueMenuSound(0, 0);
+                SetStageTimer(&self->thirdTime, 0);
+                self->unknown094 = 0;
+                self->unknown098 = 0;
+            }
+            break;
+        case 12:
+            self->value08c = 1;
+            break;
         case 19:
             PlaySessionMusic(1, reinterpret_cast<int>(g_SessionHostAssetTable[14]));
             CreateSceneAnimationVmId(Host()->retainedFile, 2, 23, 0, 0);
@@ -419,10 +444,12 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             UpdateSessionOwner43c4Selection();
             const RuntimeSessionStartView *session = reinterpret_cast<const RuntimeSessionStartView *>(g_SecondaryDialogueSession);
             ReplayRecordingWorkspacePrefixView *workspace = g_ReplayRecordingWorkspace;
-            if (!session->mode && g_SecondaryActorDifficulty != 4)
+            const int difficulty = g_SecondaryActorDifficulty;
+            if (!session->mode && difficulty != 4)
             {
-                ClearCell(workspace, g_SecondaryActorDifficulty).available = 1;
-                ClearCell(workspace, g_SecondaryActorDifficulty).unknown004 = 1;
+                ClearCell(workspace, difficulty).available = 1;
+                const volatile int &liveDifficulty = g_SecondaryActorDifficulty;
+                ClearCell(workspace, liveDifficulty).unknown004 = 1;
             }
             if (g_StageResourceFlags & 0x10)
             {
@@ -483,34 +510,19 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
         case 22:
             QueueSessionMusicFade(g_StageVariant == 6 ? 8.0f : 2.0f);
             break;
-        case 23:
-            Notify(self, 0, 7);
-            break;
-        case 24:
-            Notify(self, 1, 7);
-            break;
-        case 25:
-        {
-            RenderBatchView *renderer = g_RenderBatch;
-            SceneAnimationVmView *vm = FindTextVm(renderer, self->animationIds[3]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
-            vm = FindTextVm(renderer, self->animationIds[4]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
-            vm = FindTextVm(renderer, self->animationIds[5]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
-            vm = FindTextVm(renderer, self->animationIds[6]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
-            break;
-        }
-        case 26:
-            self->unknown090 |= 2;
-            break;
         case 27:
         {
             float seconds;
             memcpy(&seconds, self->entry + sizeof(RetainedInstruction), sizeof(seconds));
             QueueSessionMusicFade(seconds);
             break;
+        }
+        case 0:
+        {
+            ActorInstructionSettingsView &settings = *reinterpret_cast<ActorInstructionSettingsView *>(&g_SessionSettings);
+            if (settings.value) settings.progress = 0;
+            settings.value = 0;
+            return -1;
         }
         }
         // Event and animation providers can replace the live cursor.

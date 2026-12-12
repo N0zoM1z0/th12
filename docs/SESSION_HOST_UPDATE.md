@@ -90,21 +90,31 @@ Its selected comparison uses the actual registered host, completion setup and
 message decoder. Native has **4,468 bytes, 136 direct calls and 152 absolute
 fields**, including 40 destinations across the three tables. The first cold
 selected contribution is **4,304 bytes, 132 direct calls and 147 absolute
-fields**. Opcode 7 folds one lookup; 11 folds the two reset continuations;
-17 shares one formatter and event call. The strict extent gate rejects this
-candidate. Matching opcode coverage is not exact acceptance.
+fields**. Ordering the cases as the native bodies and preserving the live
+stage/clear-record reads changes the selected cold build to **4,336 bytes,
+132 direct calls and all 152 absolute field roles**. All 28 body destinations
+are now ordered as in the target, and both nested tables are present. Opcode 7
+still folds one lookup, 11 merges two reset continuations, and 17 shares one
+formatter and event call. The stack argument and `0x48` local frame remain
+open: the registered candidate receives the child in ESI with a `0x50` frame.
+The strict extent gate still rejects it. The host callback and message decoder
+also compare with zero differences in the integrated graph. Their independent
+exact units are unchanged.
 
 The sprite-selection tables are typed external native data boundaries, not
 asset dumps. Opcode 13 indexes separate character child-script and sprite-base
-tables; opcode 14 uses stage tables and skips negative sprite bases. Stage
-5/7 entries with child index at least 2 use their own three-entry banks and
+tables; opcode 14 uses stage tables and skips negative sprite bases. Its
+normal path reloads the stage after a dispatched search/bind, not on a skipped
+base. Stage 5/7 entries with child index at least 2 use their own three-entry banks and
 bind using the returned ID slot. For 15/16, lookup precedes decode; for 17,
 the first line clears four text VMs once, and a `|x,spacing,text` overlay
 uses font 2 without consuming a plain line. The second plain line resets both
 counters. Both styled paths retain the two parses and comma searches.
 
 Completion first calls the setup below, releases options and refreshes
-selection. The stored clear bytes are adjacent but separate writes. On
+selection. The stored clear bytes are adjacent but separate writes, with a
+fresh bank/stage calculation for each and a fresh difficulty read for the
+second. On
 stage 6 the score uses the five difficulty branches and the host starts its
 finish counter unless this is replay mode 1. Stage 7 uses the fixed multiplier,
 opens the result menu and reloads the workspace for the capped clear count.

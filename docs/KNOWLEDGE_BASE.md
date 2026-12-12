@@ -15,9 +15,10 @@ recovers all 93 native field roles in 3,780/3,976 bytes. `0041F8D0` is the
 reviewed 10-byte exact adapter, not an extension of the preceding draw owner.
 The retained child executes its own `+18h` clock and the host advances the
 separate `+4` clock on success. The child interpreter is now sourced across
-all 28 cases, including independent text overlay and plain-line cursors and
-the stage-6/7 completion branches. Compare the full registered graph, not
-just the opcode table. See [the host and its retained interpreter](SESSION_HOST_UPDATE.md).
+all 28 cases in native order, including independent text overlay and plain
+line cursors and the stage-6/7 completion branches. Its 4,336/4,468-byte
+candidate has all 152 absolute roles after restoring live stage and clear
+record reads. Compare the full registered graph, not just the opcode table. See [the host and its retained interpreter](SESSION_HOST_UPDATE.md).
 
 ## Animation VM float argument reader
 

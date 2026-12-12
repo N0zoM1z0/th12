@@ -21,8 +21,8 @@ int g_RetainedCharacterScripts[3] = {31, 30, 27};
 int g_RetainedStageScripts[8] = {0, 11, 12, 13, 14, 15, 16, 17};
 int g_RetainedCharacterChildScripts[3][3] = {{100, 101, 102}};
 int g_RetainedCharacterSpriteBases[3][3] = {{10, 20, 30}};
-int g_RetainedStageChildScripts[8][3] = {{0}, {0}, {200, 201, 202}};
-int g_RetainedStageSpriteBases[8][3] = {{0}, {0}, {40, -1, 50}};
+int g_RetainedStageChildScripts[8][3] = {{0}, {0}, {200, 201, 202}, {210, 211, 212}};
+int g_RetainedStageSpriteBases[8][3] = {{0}, {0}, {40, -1, 50}, {-1, 60, 70}};
 int g_RetainedStage5ChildScripts[3] = {300, 301, 302}, g_RetainedStage5SpriteBases[3] = {60, -1, 70};
 int g_RetainedStage7ChildScripts[3] = {400, 401, 402}, g_RetainedStage7SpriteBases[3] = {80, 90, -1};
 
@@ -67,6 +67,7 @@ int eventCount, events[32], cleared, drawCount, created, createdScripts[20];
 void *createdFiles[20];
 int menuSound, musicIndex, musicMode, results, replayMenu, releases, refreshes, stageAdvances;
 int lookupCount, lookupScripts[12], bindingCount, boundSprites[12];
+int advanceStageAtBind;
 unsigned int lookedUp[12];
 float fades[4];
 int fadeCount;
@@ -129,6 +130,7 @@ void Start(const Script &script)
     for (int i = 0; i < 3; ++i) child.colors[i] = 0x123456 + i;
     Input().current = Input().pressed = 0;
     eventCount = cleared = drawCount = created = lookupCount = bindingCount = fadeCount = 0;
+    advanceStageAtBind = -1;
     menuSound = musicIndex = musicMode = results = replayMenu = releases = refreshes = stageAdvances = 0;
     redirect = 0;
 }
@@ -175,6 +177,7 @@ int AnimationDocumentView::BindSprite(AnimationVmView *vm, int sprite)
 {
     assert(vm == reinterpret_cast<AnimationVmView *>(&Vm(7)));
     boundSprites[bindingCount++] = sprite;
+    if (bindingCount == advanceStageAtBind) ++g_StageVariant;
     return 0;
 }
 void __cdecl SceneAnimationVmView::FormatPositionedText(int font, COLORREF foreground,
@@ -259,6 +262,12 @@ int main()
     assert(lookupCount == 5 && bindingCount == 5 && lookedUp[0] == 2000 && lookedUp[3] == 2001);
     assert(lookupScripts[3] == 200 && lookupScripts[4] == 202 && boundSprites[3] == 43 && boundSprites[4] == 53);
     Start(binding);
+    advanceStageAtBind = 4;
+    assert(!ExecuteSessionRetainedAnimation(&child));
+    assert(g_StageVariant == 3 && bindingCount == 6 && lookupCount == 6);
+    assert(lookupScripts[3] == 200 && lookupScripts[4] == 211 && lookupScripts[5] == 212);
+    assert(boundSprites[3] == 43 && boundSprites[4] == 63 && boundSprites[5] == 73);
+    Start(binding);
     child.index = 2;
     g_StageVariant = 5;
     assert(!ExecuteSessionRetainedAnimation(&child));
@@ -322,6 +331,13 @@ int main()
     g_StageVariant = 3;
     assert(!ExecuteSessionRetainedAnimation(&child) && stageAdvances == 1 && g_StageVariant == 4);
     assert(reinterpret_cast<SessionMainRuntimePrefixView *>(&g_MainRuntime)->mode == 12);
+    Start(complete);
+    g_StageVariant = 7;
+    g_SecondaryActorDifficulty = 4;
+    Settings().score = 0;
+    *reinterpret_cast<int *>(replayStorage.bytes + 0x10) = 1;
+    assert(!ExecuteSessionRetainedAnimation(&child) && replayMenu == 1 && !results);
+    assert(Settings().score == 1808200 && scoreStorage.get().records[0].difficultyCounts[4] == 0);
     Start(complete);
     g_StageResourceFlags = 0x10;
     assert(!ExecuteSessionRetainedAnimation(&child) && results == 1 && !stageAdvances && !replayMenu);
