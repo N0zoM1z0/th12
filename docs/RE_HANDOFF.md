@@ -16,7 +16,10 @@ The positioned script binder `0x00454DF0`, used by actor state and general
 scene creation, is now cold exact at 228 bytes with all five fields. A single
 post-reset script-pointer capture and the actual surface-capture context
 retain its native private ABI. The general factory remains 373/369 in this
-graph. See SCENE_ANIMATION_FACTORY.md.
+graph. Cold state is unchanged at 4,783/4,773, and the retained dispatcher
+relink preserves 17,612/17,740. Explicit lock/bind tails and a normal-COFF
+publisher control still merge 263's second publisher and unlock. See
+SCENE_ANIMATION_FACTORY.md, ACTOR_STATE_UPDATE.md and ACTOR_DISPATCHER.md.
 
 The related damage owner `0x00439ED0` now keeps all three hit-animation
 replacement calls and uses the native shot/area cursor traversal. The

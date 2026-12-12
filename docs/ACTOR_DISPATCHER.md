@@ -2157,3 +2157,27 @@ merged the two front publishers and shortened 263 to 443/493. Keeping direct
 relative writes and selecting the absolute copy source instead emitted 466/493
 with the original bind/publisher role discrepancy. Both controls preserved
 all 143 classes but worsened the complete interval audit; neither is retained.
+
+After the positioned binder match, a receipt-checked relink rebuilt only the
+changed support objects and kept the dispatcher at 17,612/17,740, all 143
+classes and interval deviation 199. Opcode 263 remains 475/493. The four
+absolute operands missing from 263 belong to the second unlock tail: the
+flags check, critical-section address, `LeaveCriticalSection` import and depth
+byte. The other missing non-EH absolute operand is the runtime base loaded
+in 256/280 for the perspective-camera selector, whose caller specializes its
+runtime and index in the current graph. Do not try to supply this load with
+an independent input that the native dispatcher does not have.
+
+Spelling out the native lock sample and both bind/publish/unlock tails removed
+the third bind, but the compiler still shared the two front publishers and
+unlock tails. This put 263 at 454/493 and the complete dispatcher at
+17,596/17,740; the normal-COFF publisher control also shared the publishers
+and shortened the dispatcher to 17,576. Neither is retained. Seek real caller
+or TU evidence for the publication split rather than duplicating source tails.
+
+Two other retained-object controls did not improve the whole dispatcher.
+Scalar target homes and interleaved endpoint copies for 305/307/329/331
+shrank its 588/595 interval to 580/595 and moved other stack slots. Matching
+517/518's high-band and scaled-offset joins with explicit labels pulled
+shared writes into 518 and changed interval deviation from 199 to 361, despite
+an improved total size (17,628/17,740). Neither gets exact credit.

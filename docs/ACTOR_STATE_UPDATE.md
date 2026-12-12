@@ -89,6 +89,14 @@ scripts/repo-python scripts/build-match-unit.py --unit update-secondary-actor-st
 scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-actor-state
 ```
 
+Cold replay after the positioned script binder match leaves state at
+4,783/4,773 with 137 linked fields and 135 native roles. Adding the general
+factory and real surface capture to this graph does not recover the private
+position arguments at the state call: the binder contribution there is
+235/228, unlike its dedicated exact graph. Capturing the animation ID by
+reference and naming the publication result also leave the state extent
+unchanged. Do not transfer the dedicated binder's ABI proof to this caller.
+
 The address-anchor image is never executed. No whole-state runtime, recursive
 controller gate, native product or original-game equivalence is claimed.
 The actual [00412990 creator](ACTOR_CONSTRUCTION.md) now has complete source,
