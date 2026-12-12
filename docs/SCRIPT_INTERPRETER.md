@@ -13,7 +13,7 @@ generic execution owner.
 
 | TH12 entry | Owner | Native bytes | Cold status |
 | --- | --- | ---: | --- |
-| 00467170 | RunSecondaryScript | 7,194 | 7,222-byte frontier in both selected graphs |
+| 00467170 | RunSecondaryScript | 7,194 | Native-size frontier, one missing linkage field |
 | 00468D90 | UpdateSecondaryScripts | 142 | Exact in the actor-state caller graph |
 | 00406680 | SecondaryScriptSine | 31 | Exact normal COFF |
 | 00406170 | SecondaryScriptCosine | 31 | Exact normal COFF |
@@ -165,7 +165,7 @@ by the common instruction advance. A shared result cell merged the 89 tail
 again; reusing the 87 result storage for an input double retained the calls
 but grew the stack and the opcode interval.
 
-Both cold interpreter graphs are 7,222/7,194 bytes with 197/198 linked
+The independent-result checkpoint was 7,222/7,194 bytes with 197/198 linked
 fields and the unchanged 90-byte selector map. Opcodes 87 and 89 are 120/114
 and 64/58, respectively. Their new result homes are still high in the frame
 rather than at native `ESP+0x10`, so their encodings differ. The VM pointer
@@ -179,6 +179,27 @@ The typed-pop fixture now also verifies that 87 and 89 consume all their
 referenced inputs in native order before resolving the global destination,
 which is called once per opcode. Only the affected exact scheduler and
 polar helper were cold-replayed; both passed with zero differences.
+
+### Share the timed jump continuation
+
+Opcodes 13 and 14 each pop and convert their own condition. A taken condition
+enters opcode 12's time and target update, using the live instruction after
+the pop. An untaken branch reaches the normal instruction advance. Previously
+VC9 placed a duplicate update in 14 and let 13 jump into that copy while
+12 used its own instruction register. The explicit source continuation
+restores the native interval sizes: 12/13/14 are **21/78/79 bytes**.
+
+The retained result homes from 87/89 still differ, but the whole interpreter now
+has the native **7,194-byte** extent in both comparison graphs. The table and
+selector map start at their native relative offsets and all selector bytes
+agree. Only 197 of 198 fields are present: opcode 84's second push is still
+absent, and the exhaustive comparator rejects the linkage set. The fixed stack
+allocation is `0x128/0x120`. All 32 native push calls supply typed tags in DL
+(23 integer, nine float). Routing raw pushes through the same source helper
+inlines the zero-tag calls but leaves both the 69-byte specialized provider
+and the missing interpreter call unchanged. The VC9/CRT conditional-jump cases distinguish a
+taken relative target from the ordinary next instruction on both opcodes,
+using float-tagged conditions converted to integer before testing.
 
 ## Actual-source execution
 

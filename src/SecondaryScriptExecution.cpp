@@ -243,33 +243,26 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 14:
             {
                 int condition; PopInt(&self->stack, &condition);
-                if (condition)
-                {
-                    self->time = static_cast<float>(Argument(self, 1)->integer);
-                    self->instruction = reinterpret_cast<SecondaryInstruction *>(
-                        reinterpret_cast<unsigned char *>(self->instruction) + Argument(self, 0)->bits);
-                    advance = false;
-                }
+                if (condition) goto TimedJump;
                 break;
             }
             case 13:
             {
                 int condition; PopInt(&self->stack, &condition);
-                if (!condition)
-                {
-                    self->time = static_cast<float>(Argument(self, 1)->integer);
-                    self->instruction = reinterpret_cast<SecondaryInstruction *>(
-                        reinterpret_cast<unsigned char *>(self->instruction) + Argument(self, 0)->bits);
-                    advance = false;
-                }
-                break;
+                if (condition) break;
             }
+            // A taken conditional jump uses the same live instruction as opcode 12.
             case 12:
-                self->time = static_cast<float>(Argument(self, 1)->integer);
+            TimedJump:
+            {
+                SecondaryInstruction *cursor = self->instruction;
+                SecondaryValue *arguments = reinterpret_cast<SecondaryValue *>(Payload(cursor));
+                self->time = static_cast<float>(arguments[1].integer);
                 self->instruction = reinterpret_cast<SecondaryInstruction *>(
-                    reinterpret_cast<unsigned char *>(self->instruction) + Argument(self, 0)->bits);
+                    reinterpret_cast<unsigned char *>(cursor) + arguments[0].bits);
                 advance = false;
                 break;
+            }
             case 83:
             {
                 double previous = self->time;

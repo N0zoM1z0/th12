@@ -165,6 +165,23 @@ void Control()
         if (opcode!=12) PushInt(m,opcode==14);
         assert(RunSecondaryScript(&m.main,0.5f)==0 && m.main.instruction==future && m.main.time==3.5f);
     }
+    for (int opcode=13; opcode<=14; ++opcode)
+        for (int taken=0; taken<2; ++taken)
+        {
+            Manager m; Stream s;
+            SecondaryInstruction *jump=s.Add(opcode,2);
+            s.Add(999);
+            SecondaryInstruction *future=s.Add(0,0,0,100);
+            Args(jump)[0].integer=reinterpret_cast<unsigned char *>(future) -
+                reinterpret_cast<unsigned char *>(jump);
+            Args(jump)[1].integer=3;
+            m.main.instruction=jump;
+            const bool nonzero = (opcode==14) == (taken!=0);
+            PushFloat(m,nonzero ? 1.75f : 0.75f);
+            assert(RunSecondaryScript(&m.main,0.5f)==0 && m.main.instruction==future);
+            assert(m.hooks==(taken ? 0 : 1) && m.main.time==(taken ? 3.5f : 0.5f));
+            assert(m.main.stack.top==0);
+        }
     { Manager m; Stream s; Args(s.Add(83,1))[0].integer=2; s.Add(0,0,0,100);
       m.main.instruction=reinterpret_cast<SecondaryInstruction *>(s.data);
       assert(RunSecondaryScript(&m.main,0.5f)==0 && m.main.time==-1.5f); }
