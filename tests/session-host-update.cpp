@@ -8,6 +8,8 @@
 #include "SessionHostEvents.hpp"
 #include "SessionHostState.hpp"
 #include "SessionRetainedAnimationConstruction.hpp"
+#include "SessionRetainedCompletion.hpp"
+#include "SessionScore.hpp"
 #include "StageTween.hpp"
 #include <assert.h>
 #include <new>
@@ -16,6 +18,7 @@
 MainRuntimeView g_MainRuntime;
 RenderBatchView *g_RenderBatch;
 SecondaryMasterView *g_SecondaryMaster;
+void *g_SessionOwner43e4;
 SecondaryDialogueSessionView *g_SecondaryDialogueSession;
 SecondaryActorReferencesView *g_SecondaryActorReferences;
 StageDistortionGateView *g_StageDistortionGate;
@@ -223,5 +226,25 @@ int main()
     assert(SessionHostUpdateCallback(&host) == 1);
     assert(!host.animations && oldChild.firstTime.fraction == 0.5f);
     assert((root.flags.value & related.flags.value & marked.flags.value) == 0x10000000);
-    puts("host finish, VM order, display, clock and retained-child retirement");
+    PrepareFrame();
+    g_SessionOwner43e4 = &host;
+    g_StageVariant = 7;
+    SessionScoreView &score = *reinterpret_cast<SessionScoreView *>(&g_SessionSettings);
+    score.score = 999990000;
+    host.time.flags = 0;
+    host.time.fraction = 21.0f;
+    StartSessionRetainedCompletion();
+    assert(creations == 1 && createdScripts[0] == 85);
+    assert(*reinterpret_cast<unsigned int *>(hostStorage.bytes + 0x6cac) == 1085);
+    assert(*reinterpret_cast<int *>(hostStorage.bytes + 0x6d48) == 7000000);
+    assert(score.score == 999999999 && (host.flags & 0x200));
+    assert(host.time.scale == &g_AnimationTimeScale && host.time.flags == 1);
+    assert(host.time.previous == -1 && host.time.current == 0 && host.time.fraction == 0.0f);
+
+    PrepareFrame();
+    g_StageVariant = 2;
+    score.score = -10;
+    StartSessionRetainedCompletion();
+    assert(creations == 1 && score.score == 199990 && host.time.previous == -1);
+    puts("host finish, VM order, display, clocks, retained-child retirement and bonus");
 }

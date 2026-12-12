@@ -34252,3 +34252,25 @@ frontier = false
 linkages = [
   { offset = 4, type = "REL32", symbol = "?UpdateSessionHost@@YGHPAUSessionHostStorageView@@@Z", target = 0x0041E020 },
 ]
+
+[units.start-session-retained-completion]
+artifact_kind = "linked-pe"
+source = "src/SessionRetainedCompletion.cpp"
+inputs = ["src/SessionRetainedCompletion.hpp", "src/SessionHostLifetime.hpp", "src/SessionScore.hpp"]
+output_dir = "build/match-linked/SessionRetainedCompletion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "?StartSessionRetainedCompletion@@YAXXZ"
+functions = ["StartSessionRetainedCompletion"]
+symbol = "?StartSessionRetainedCompletion@@YAXXZ"
+target_address = 0x00421350
+size = 210
+frontier = true
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+  { offset = 34, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
+  { offset = 50, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0 },
+  { offset = 74, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 4 },
+  { offset = 96, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 4 },
+  { offset = 104, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 4 },
+  { offset = 169, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
+]

@@ -11,8 +11,8 @@ def main() -> None:
     directory = ROOT / 'build/tests/session-host-update'
     directory.mkdir(parents=True, exist_ok=True)
     objects = []
-    for name in ('src/SessionHostUpdate.cpp', 'src/StageTween.cpp', 'src/StageEasing.cpp',
-                 'tests/session-host-update.cpp'):
+    for name in ('src/SessionHostUpdate.cpp', 'src/SessionRetainedCompletion.cpp',
+                 'src/StageTween.cpp', 'src/StageEasing.cpp', 'tests/session-host-update.cpp'):
         output = directory / (Path(name).stem + '.obj')
         compile_source(ROOT / name, output, ['/TP', '/O2', '/Ob1', '/Gy', '/MT', '/EHsc', '/Isrc'])
         objects.append(output)

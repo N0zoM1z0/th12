@@ -439,6 +439,7 @@ CreateSessionHost
 ReleaseSessionHost
 UpdateSessionHost
 SessionHostUpdateCallback
+StartSessionRetainedCompletion
 DestroySessionReferences
 ReleaseSessionReferences
 LoadSessionHostState

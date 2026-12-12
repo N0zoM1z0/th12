@@ -85,6 +85,44 @@ In the interpreter, `+0x64` is a live record cursor with unsigned 16-bit
 frame, opcode byte, byte payload length and `4 + length` advance. The
 interpreter advances its own clock at child `+0x18`; its wait timer is at
 `+0x2C`.
-Recover event IDs and preserved positions together before implementing the
-text and session-completion branches. The declaration in the host header is
-an unresolved product boundary, not a maintained stub or an exact claim.
+The declaration in the host header is an unresolved product boundary, not
+a maintained stub or an exact claim.
+
+The ordinal table is at `00420D94`; opcode 20 selects one of seven cases at
+`00420E04`, and opcode 21 uses the five difficulty entries at `00420E20`.
+Useful implementation slices, verified against the decoded instructions:
+
+| Opcode | Native action |
+| --- | --- |
+| 0 | Clear the settings value at `+0x78` and clear its `+0x80` progress only if the value was nonzero. Return -1 without advancing the cursor or the clock. |
+| 4 / 5 / 6 | Send event 1 to slot 0, slots 1 and 7, or slots 2 through 6 respectively. Opcode 4 clears slot 0 after signaling; opcode 5 captures slot 7 before clearing slot 1, then signals it. Opcode 6 does not clear any slots. |
+| 7 / 8 / 9 | Signal `(1,3),(0,2),(2,2)` / `(0,3),(1,2),(2,3)` / `(1,8),(0,8),(2,8)` as `(slot,event)`. Store layout 0/1/2, copy its position separately into slots 3 through 6, and zero each looked-up VM's `+0x440` (extra offset Y). Opcodes 7 and 9 share the renderer capture for the first two lookups; opcode 8 reloads it. Clear both text counters. Layout 2 sets flag 2; layouts 0/1 clear it. |
+| 11 | Load the operand into the `+0x2C` wait timer only when its current value is less than 1, then call `AddStageTimerOffset(-1.0f)`. If `ReplayInputRepeatView::pressed & 0x80001` is clear and the timer is still positive, suspend without advancing the cursor or main clock unless flag 1 and `current & 0x200` permit fast-forward. A button or elapsed timer plays sound 0; fast-forward alone does not. Reset the wait timer and both counters when continuing. |
+| 22 / 27 | Fade music with 8.0 on stage 6 and 2.0 otherwise (22), or with the payload float (27). Rejoin the live cursor advance. |
+| 23 / 24 | Send event 7 to slot 0 or 1 without clearing it. |
+| 25 | Write a signed integer payload converted to float into the same four `+0x440` components. This path does not copy the layout vectors. |
+
+`ReplayInputRepeatView` is a projection of the input owner at `004D48B8`:
+`current` is `+0x118` and `pressed` is `+0x124`. The interpreter's entry also
+uses flag 1 plus the current `0x200` bit to seek its own timer to the
+captured record's frame before dispatch. Retain the cursor reload after
+callbacks rather than advancing a stale address.
+
+### Opcode 21 completion setup (`00421350`)
+
+The only direct inbound call is `00420A16`, before option release and
+selection refresh. Capture the host before creating attached-file script 85
+on layer 23 and publish its ID at `+0x6CAC`. Read the stage afterwards, store
+its raw million-point bonus at `+0x6D48`, and add one tenth to the stored score
+with the native upper saturation. Set host flag `0x200` and reset `+0x6D1C`
+with the member reset (`previous = -1`, not `SetStageTimer(..., -1)`). The
+observed effect is consumed by the priority-25 update and the paired IDs
+in `ResetSessionHostTimedAnimations`.
+
+`start-session-retained-completion` cold-links the full source. The standalone
+contribution is 201/native210 bytes with seven field roles; it uses a stacked
+layer/position and reads the ID through the returned address instead of the
+native EAX layer, ECX position and stack result. The reset tail has the same
+instruction sequence. Keep the frontier until comparison in the full actual
+interpreter/creation graph. The host fixture now also verifies both sides of
+the score cap and the timer's first initialization and subsequent reset.
