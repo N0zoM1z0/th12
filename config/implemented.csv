@@ -1094,3 +1094,5 @@ UpdateSessionReferences
 SessionReferenceAngleTo
 EmitScheduledSecondaryShots
 UpdateSecondaryShotSchedule
+UpdateReferenceActiveState
+BeginReferenceDefeatState

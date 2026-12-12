@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 active reference4364F0/1606 and defeat4381E0/387
+sourced, real 72-byte direction table verified. Incremental1645/1606
+37/38 external, defeat392/387 15/16. Main actual dependency graph
+2544/2652,89 mapped and six local. Bomb action still open, nonexact.
+See SESSION_REFERENCES_UPDATE.md.
+
 December 12 refresh leaf412610/54 remains strict exact after
 fresh selected primary cold with actual reference-update caller
 and independent owner/position inputs. See SESSION_REFERENCES_UPDATE.md.

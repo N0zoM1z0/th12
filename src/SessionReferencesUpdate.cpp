@@ -1,5 +1,6 @@
 #include "SessionReferencesDrawing.hpp"
 #include "SessionReferenceShotSchedule.hpp"
+#include "SessionReferenceActive.hpp"
 #include "SecondaryShotUpdate.hpp"
 #include "SecondaryReferenceState.hpp"
 #include "SessionReferencesInitialization.hpp"
@@ -19,11 +20,8 @@
 #include "AngleMath.hpp"
 #include "AnimationVmEvents.hpp"
 
-// Independently reviewed native dependency boundaries. Their actual bodies
-// are not yet reconstructed; do not replace them with executable stubs.
+// Independently reviewed bomb action boundary; its body remains open.
 void __cdecl BeginSessionBombAction(); // 406BF0
-void __stdcall UpdateReferenceActiveState(SessionReferencesLifetimePrefixView *); // 4364F0
-void __stdcall BeginReferenceDefeatState(SessionReferencesLifetimePrefixView *); // 4381E0
 void __cdecl SpendSessionBomb();
 void ResetSessionBombStock(SessionSettingsPrefixView *);
 int __stdcall ReduceSessionSettingValue(int);

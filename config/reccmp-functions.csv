@@ -1095,3 +1095,5 @@ UpdateSessionReferences,0x00436BA0,function
 SessionReferenceAngleTo,0x00437730,function
 EmitScheduledSecondaryShots,0x004399D0,function
 UpdateSecondaryShotSchedule,0x00439A40,function
+UpdateReferenceActiveState,0x004364F0,function
+BeginReferenceDefeatState,0x004381E0,function

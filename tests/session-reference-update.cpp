@@ -110,8 +110,8 @@ void CheckBounds()
 // large transitive resource/actor services. The maintained update, scheduler,
 // timers, area factory, motion, shot loop, registry and refresh leaf run.
 void __cdecl BeginSessionBombAction() { ++bombs; }
-void __stdcall UpdateReferenceActiveState(SessionReferencesLifetimePrefixView *input)
-{ assert(input==self); ++active; }
+int __stdcall UpdateReferenceActiveState(SessionReferencesLifetimePrefixView *input)
+{ assert(input==self); ++active; return 0; }
 void __stdcall BeginReferenceDefeatState(SessionReferencesLifetimePrefixView *input)
 { assert(input==self); ++defeat; self->state=2; SetStageTimer(&self->contactTime,0); }
 void __cdecl SpendSessionBomb() { --Settings().bombs; }
