@@ -78,19 +78,19 @@ void Reset()
     g_TextRandomState.seed=0x5678;g_TextRandomState.calls=0;
     target.x=0;target.y=50;target.z=99;extent.x=extent.y=32;extent.z=-99;
 }
-SecondaryShotView &Shot(int type,int amount)
+SecondaryShotView &Shot(int type,int amount,int slot=0)
 {
     descriptor.type=static_cast<unsigned char>(type);descriptor.damage=static_cast<short>(amount);
-    memset(&owner->shots[0],0,sizeof(owner->shots[0]));
+    SecondaryShotView &shot=owner->shots[slot];
+    memset(&shot,0,sizeof(shot));
     CameraVector position={0,50,3.5f};
     assert(CreateSecondaryShot(g_SecondaryActorReferences,&position,&descriptor,0)==0);
-    SecondaryShotView &shot=owner->shots[0];
     SceneAnimationVmView *vm=registry->first->vm;vm->rotation.z=1.25f;
     assert(shot.animationId==1 && vm->id==1);return shot;
 }
-SecondaryDamageAreaView &Area(unsigned int flags,int amount)
+SecondaryDamageAreaView &Area(unsigned int flags,int amount,int slot=0)
 {
-    SecondaryDamageAreaView &area=owner->areas[0];memset(&area,0,sizeof(area));
+    SecondaryDamageAreaView &area=owner->areas[slot];memset(&area,0,sizeof(area));
     area.flags=flags;area.damage=amount;area.limit=999999;area.period=4;
     area.time.previous=0;area.time.current=1;
     area.motion.position.x=0;area.motion.position.y=50;
@@ -115,6 +115,21 @@ void Ordinary(int type,int gate,int amount,int expectedDamage)
     assert(g_SecondaryActorScore==10+(expectedDamage/10+10)/10);
     unsigned int requests=file.unknown130;
     assert(ComputeSecondaryDamage(&target,&extent)==0 && file.unknown130==requests);
+}
+void LastSlots()
+{
+    Reset();
+    SecondaryShotView &shot=Shot(3,5,255);
+    SecondaryDamageAreaView &area=Area(1,7,127);
+    area.limit=7;
+    assert(shot.state==1 && owner->shots[254].state==2 && owner->areas[126].flags==0);
+    assert(ComputeSecondaryDamage(&target,&extent)==12);
+    assert(shot.state==2 && shot.hit==1 && shot.animationId==2);
+    assert(registry->firstTail->vm->scriptId==14 && file.unknown130==2);
+    assert(area.accumulated==7 && area.damage==0 && area.flags==1);
+    assert(owner->shots[254].state==2 && owner->areas[126].flags==0);
+    assert(ComputeSecondaryDamage(&target,&extent)==0 && g_SecondaryActorScore==11);
+    assert(area.accumulated==7 && file.unknown130==2);
 }
 void Sustained()
 {
@@ -321,7 +336,7 @@ int main()
         assert(ComputeSecondaryDamage(NULL,NULL)==0 && !memcmp(before,buffer,ownerBytes));
         g_SessionOwner43c4=session;
         Ordinary(0,0,5,5);Ordinary(3,0,5,5);Ordinary(3,1,5,6);Ordinary(3,1,-5,-6);
-        Sustained();Burst(true);Burst(false);AreaGeometry();AreaGatesAndScore();Special();ActorRingHook();ActorContactHook();
+        LastSlots();Sustained();Burst(true);Burst(false);AreaGeometry();AreaGatesAndScore();Special();ActorRingHook();ActorContactHook();
         assert(!g_MainRuntime.criticalDepth[9] && !g_MainRuntime.criticalDepth[10]);
     }
     DeleteCriticalSection(&g_MainRuntime.criticalSections[10]);

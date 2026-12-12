@@ -15118,30 +15118,31 @@ functions = ["ComputeSecondaryDamage"]
 symbol = "?ComputeSecondaryDamage@@YGHPBUCameraVector@@0@Z"
 target_address = 0x439ed0
 size = 1438
-# Complete 1279-byte primary contribution: all 21 fields uniquely bound.
-# Native owner is 1438 bytes; preserve strict size rejection and no exact credit.
+# Native field offsets for the complete 1438-byte owner.
 linkages = [
-  { offset = 7, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x4b4514 },
-  { offset = 51, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
-  { offset = 130, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
-  { offset = 387, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970 },
-  { offset = 418, type = "REL32", symbol = "?IsNewMultiple@SecondaryDamageTimerView@@QAEHH@Z", target = 0x407700 },
-  { offset = 459, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x461c50 },
-  { offset = 474, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70 },
-  { offset = 495, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x4b43c4 },
-  { offset = 547, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0 },
-  { offset = 581, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x461c50 },
-  { offset = 601, type = "DIR32", symbol = "__real@3dcccccd", target = 0x4a4210 },
-  { offset = 629, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x4a3ec8 },
-  { offset = 637, type = "REL32", symbol = "?TranslateSecondaryDamagePosition@@YGXPAUCameraVector@@PBU1@@Z", target = 0x422c10 },
-  { offset = 677, type = "REL32", symbol = "?ComputeSecondarySpecialDamage@@YGHPBUCameraVector@@0@Z", target = 0x406de0 },
-  { offset = 683, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
-  { offset = 950, type = "REL32", symbol = "__CIsin", target = 0x4938c0 },
-  { offset = 963, type = "REL32", symbol = "__CIcos", target = 0x4939f0 },
-  { offset = 1027, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
-  { offset = 1229, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x4b0c44 },
-  { offset = 1251, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x4b0c44 },
-  { offset = 1259, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x4b0c44 },
+  { offset = 13, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x4b4514 },
+  { offset = 63, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
+  { offset = 152, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
+  { offset = 448, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x461970 },
+  { offset = 474, type = "REL32", symbol = "?IsNewMultiple@SecondaryDamageTimerView@@QAEHH@Z", target = 0x407700 },
+  { offset = 515, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x461c50 },
+  { offset = 530, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x461a70 },
+  { offset = 580, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0 },
+  { offset = 594, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAXA", target = 0x4b43c4 },
+  { offset = 633, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0 },
+  { offset = 695, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x4615a0 },
+  { offset = 706, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x461c50 },
+  { offset = 726, type = "DIR32", symbol = "__real@3dcccccd", target = 0x4a4210 },
+  { offset = 753, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x4a3ec8 },
+  { offset = 761, type = "REL32", symbol = "?TranslateSecondaryDamagePosition@@YGXPAUCameraVector@@PBU1@@Z", target = 0x422c10 },
+  { offset = 810, type = "REL32", symbol = "?ComputeSecondarySpecialDamage@@YGHPBUCameraVector@@0@Z", target = 0x406de0 },
+  { offset = 816, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
+  { offset = 1033, type = "REL32", symbol = "__CIsin", target = 0x4938c0 },
+  { offset = 1054, type = "REL32", symbol = "__CIcos", target = 0x4939f0 },
+  { offset = 1125, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a3cf8 },
+  { offset = 1389, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x4b0c44 },
+  { offset = 1411, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x4b0c44 },
+  { offset = 1419, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x4b0c44 },
 ]
 
 

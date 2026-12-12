@@ -160,7 +160,32 @@ scripts/repo-python scripts/compare-linked-function.py --unit compute-secondary-
 scripts/repo-python scripts/test-secondary-damage.py
 ```
 
-The comparison remains an expected strict size rejection. Complete generated
-families and the completed damage raw review are removed after the checkpoint.
-Next reconstruct the concrete ending controller/lower creator and then close the
-state/creator/ending cycle with these actual damage services.
+The initial strict size rejection was retained. Neither the controller/creator
+cycle nor original-game runtime was closed by that checkpoint.
+
+## Separate replacement sites and bounded cursors
+
+The damage owner now retains all three physical creation paths: ordinary
+`hitScript+5`, type 3 with closed selection gate `hitScript+5`, and type 3 with
+open gate `hitScript+6`. Only the third adds the signed damage/3 bonus, after
+storing the returned ID. Each replacement has its own temporary ID before the
+common second lookup. The native call sites are `0x0043A113`, `0x0043A148`, and
+`0x0043A186`.
+
+The loops use forward record cursors and independent 256/128 countdowns. The
+shot loop now uses native EDI at shot+0x18 and advances the actual shot pointer
+as well. The beam shift reloads height after the first rounded bounds, then
+rounds each shifted Y bound. Circle handling is the alternate to the two
+rectangle paths. Four original target-edge rounds and both native shot and
+area time gates remain unchanged.
+
+Selected cold **1,368/1,438 bytes** up from 1,279, with **all 23 native field
+roles** instead of 21. The linkage manifest records native offsets, not the
+old candidate offsets. Strict extent still rejects the complete contribution.
+The frame, target/shot scratch homes, x87 schedules, and private creation and
+translation ABI are not exact. In the actual-state relink the damage owner is
+1,306/1,438 with the same 23 roles; the state updater, creator, and dispatcher
+retain their prior extents. These linked images are not run. The real-CRT
+fixture passes both locking modes, including the final shot and area entries,
+their damage and retirement, and a repeat call without another replacement.
+The affected 1,228-byte script viewer cold replay still has zero differences.

@@ -12,6 +12,13 @@ interval deviation 199. The only remaining direct-call role discrepancies
 are in 263. Strict extent still rejects; absolute stack homes and private
 reader ABIs remain open. See ACTOR_DISPATCHER.md.
 
+The related damage owner `0x00439ED0` now keeps all three hit-animation
+replacement calls and uses the native shot/area cursor traversal. The
+selected cold owner is 1,368/1,438 with all 23 native field roles. The
+manifest now uses native offsets. Strict extent rejects; creation and
+translation ABI, aligned frame, and FP scheduling remain open. See
+SECONDARY_DAMAGE.md.
+
 December 12 dispatcher selected cold 17684/native17740, frame338h/native308h,
 all143 ordered classes; strict extent rejected. Recovered separate laser and
 creation/distortion bases and 256/280's native direct-first projection branch.
