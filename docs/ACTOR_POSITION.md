@@ -45,10 +45,10 @@ following it. Volatile diagnostic variants moved one discrepancy into
 another axis; none is retained. No exact credit. Affected retained-object
 relinks leave the state updater at 4,769/4,773, the standalone creator at
 582/582 and the dispatcher at 17,628/17,740 with 143 ordered classes.
-The viewer's first cold attempt timed out between link attempts. The
-resumed diagnostic using that attempt's freshly compiled objects passes
-the complete 1,228-byte, 78-field comparison with zero differences; it
-does not issue a new selected-unit receipt.
+The affected `update-script-viewer-with-factory` cold replay reconfirms
+all 1,228 bytes and 78 fields with zero differences. The first attempt
+had timed out between link attempts; the longer bounded retry produced
+and verified a new receipt.
 
 ## Reference position and refresh cells
 
