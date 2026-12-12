@@ -44,6 +44,16 @@ at item `+0x9C0` and, once it becomes negative, resets/rebinds the primary VM
 using `type + 0xA5`, sets state 2, and skips the rest of the update for that
 record. The terminal path returns 1.
 
+For the falling state-1 and state-2 paths, multiply all three velocity
+components by the live time scale and round each product to float before
+adding it to position. The falling acceleration is the double promotion of
+`0.03f`, not an exact double decimal. The state-1 homing test reads reference
+mode `+0xA28` and Y `+0x980`, or the host word `+0x6D30`; on entry into homing
+it copies the float at `reference.data + 8` into item `+0x9BC`. That item field
+is a speed in these paths, not an integer counter. The ending-homing path
+uses a separate angle provider and compares the float-rounded squared distance
+against 324 before triggering collection (sound 38 then the ending service).
+
 The worker still needs complete source. Do not substitute the callback, the
 worker declaration, or any isolated pickup helper for that owner. Its three
 reviewed dispatch tables, normal state transitions, movement/collection gates,
@@ -85,7 +95,10 @@ destination tables. Two apparent exterior pointer hits at `0x0046CA7A` and
 `0x0047ED6E` are overlapping opcode/displacement bytes of other calls.
 
 The selected collection owner is 512/600 bytes with 29/47 decoded fields:
-three native mode tables fold. Strict comparison rejects its full extent.
+three native mode tables fold. Explicit counter stores in place of the selected
+counter reference grow the diagnostic owner to 520, but do not restore those
+tables. The angle still replays zero differences in that control. Strict
+comparison rejects the selected collection extent.
 The focused VC9/CRT ending-math examples pass the angle ID gate, coincident
 positions, counter selection, finite saturation and NaN, and sound/event/item
 ordering. Collection's three effect providers are fixture boundaries in that
