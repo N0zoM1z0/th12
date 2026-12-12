@@ -2101,3 +2101,11 @@ finds 487 external relative fields and 345 DIR32 fields, versus 486 and
 350 native. Only the 260 and 263 direct call roles now differ. The
 actor-position and ID stack homes still differ. The focused presentation
 provider fixture passes; it does not execute the dispatcher.
+
+The later 263 position-capture trial removes the extra BindScript call, but
+still folds the two PrimaryFront calls into one and shrinks 263 to 452/native493.
+It is not retained. Sharing one placement-constructed ID slot across 263 and
+273 likewise shrinks the 263 region by merging a required bind and publisher.
+Restoring the earlier monolithic publication helper leaves the current call
+differences unchanged. The typed creation payload trial also leaves the 260
+call in its own interval rather than joining 256/280.

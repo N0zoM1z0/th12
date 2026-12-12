@@ -125,7 +125,7 @@ The next constructor prerequisites now have complete source in
 | Entry | Service | Cold complete result |
 | --- | --- | --- |
 | 40D560/93 | IsSessionActorPositionOutside | Normal-COFF exact; all four double fields |
-| 40C8B0/494 | BeginSessionActorRecordCleanup | 291 bytes; five bound fields; 478 differing/missing positions |
+| 40C8B0/494 | BeginSessionActorRecordCleanup | 495 bytes; all 18 field roles; strict extent rejection |
 | 40D230/96 | SweepSessionActorRecords | 95 bytes; three bound fields; 53 differing/missing positions |
 
 The boundary predicate receives a real vector in ECX and two stack floats,
@@ -144,9 +144,12 @@ position+4BC and ending script+524. The position predicate receives 8.0f for bot
 extents. No secondary record allocation or replacement VM is introduced.
 
 On the inside path it stores state 3 **before** invoking the actual VM event
-callback with event 1. It then writes VM event 1, reloads the ending script, and
-when nonnegative invokes the real actor-file general factory with layer 23,
-position+4BC and conversion flag 1. It resets the actual first timer to frame-1.
+callback with event 1. It then writes VM event 1 and reloads the ending script.
+For a nonnegative script, the inlined publication path increments the real
+actor-file reference count, allocates a VM at layer 23, copies the relative
+position (X + 224, Y + 16, unchanged Z), binds the script and appends it to
+the primary back list. Both lock decisions read the live runtime flags.
+It resets the actual first timer to frame -1.
 A callback's subsequent state write remains in effect. On the outside path the
 callback sees the old state, VM event 1 follows the callback, flags OR 8 follows,
 and state 3 is stored last; the timer and factory are untouched. The source keeps
@@ -162,13 +165,17 @@ The final slot is excluded even if prepared with active state 1.
 
 The predicate is retained as an actual normal-COFF support producer in the
 linked caller context, preserving the observed ECX/two-float/RET8 ABI. The
-transition's 291-byte PE/MAP/PDB owner has exhaustive five uniquely bound fields,
-versus 18 native fields where the factory was inlined. The complete comparison
-includes all 203 missing native bytes. The sweep's 95-byte owner has all three
-canonical fields and differs in guard/register/loop scheduling, including its
-one missing native byte. Both actual-size strict ownership checks and exhaustive
-decoding pass; native-size comparisons reject them. No masked or size-only
-exactness is assigned.
+selected transition now has a complete 495-byte PE/MAP/PDB contribution
+(native 494), with native ESI input and all 18 linked field roles. The
+previous out-of-line factory candidate had only 291 bytes and five fields.
+The normal-COFF binder preserves the actual ECX file and two stack words;
+its displacement and the primary-back call's displacement are at their
+native offsets. The 10h local frame is present, but register saves, embedded
+VM addressing and the late position/script scheduling still differ. Strict
+extent rejects the transition and the 95/native96-byte sweep, whose three
+field roles are unchanged. In the selected record-tick graph the transition
+support body is 497/native494 with all 18 roles, and the tick remains
+1,630/native1,586 with all 56 fields. No size-only exactness is assigned.
 
 All three boundaries, RET exits, adjacency, actual callers and origins were
 reviewed. Ghidra finds no exterior interior references; full raw E8/E9 and
@@ -178,13 +185,20 @@ edges, neighboring inside values, quiet-NaN comparisons, both locks, callback
 observations and writes, event ordering, real layer 23 ending animation positions,
 first-timer preservation/reset, nonzero filtering, both guard endpoints and an
 active excluded final slot. All corrected bounded examples pass without owned
-provider replacements or a claim of whole-game equivalence.
+provider replacements or a claim of whole-game equivalence. The focused
+factory fixture also exercises the actual inlined cleanup with both lock
+modes, an ordered outside-edge case, callback/event order, and independent
+timer behavior. Its interpreter observation is a fixture boundary.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit session-actor-position-outside --unit begin-session-actor-record-cleanup --unit sweep-session-actor-records
-scripts/repo-python scripts/compare-coff-function.py --unit session-actor-position-outside
-scripts/repo-python scripts/test-animation-vm-execution.py
+scripts/repo-python scripts/build-match-unit.py --unit begin-session-actor-record-cleanup
+scripts/repo-python scripts/compare-linked-function.py --unit begin-session-actor-record-cleanup
+scripts/repo-python scripts/compare-linked-function.py --unit sweep-session-actor-records
+scripts/repo-python scripts/test-scene-animation-factory.py
 ```
+
+The selected linked units share the same producer and need one cold build,
+not two.
 
 ## Retained construction checkpoint
 

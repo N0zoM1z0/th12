@@ -7053,3 +7053,10 @@ components and the saved speed, keep the live heading, rebuild XY velocity,
 and return one so the tick re-enters its decoder. The compiler preserves
 the native EAX worker boundary in both selected graphs; the remaining
 aggregate return copy and frame layout prevent exact acceptance.
+
+The related [record cleanup](ACTOR_INSTRUCTION_UI.md#session-actor-record-cleanup-chain)
+does not call the generic animation factory out of line in the original.
+Its native inline path uses a layer-23 relative offset, ordinary BindScript
+and primary-back publication. The selected specialization restores every
+linked field role in both the cleanup and tick contexts. It does not accept
+the differing register saves, local branches or whole contribution.

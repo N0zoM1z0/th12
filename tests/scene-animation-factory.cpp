@@ -2,6 +2,9 @@
 #include "SceneAnimationFactory.hpp"
 #include "AnimationVmBindings.hpp"
 #include "MainRuntime.hpp"
+#include "SessionActorRecordCleanup.hpp"
+#include "SessionActorEmissionFields.hpp"
+#include "StageSceneObjects.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
@@ -10,6 +13,8 @@
 RenderBatchView *g_RenderBatch;
 MainRuntimeView g_MainRuntime;
 float g_AnimationTimeScale=1.0f;
+SecondaryHostFilesView *g_SecondaryActorFiles;
+StageDistortionGateView *g_StageDistortionGate;
 namespace
 {
 SceneVmRegistryView *registry,*replacement;
@@ -18,6 +23,17 @@ SceneAnimationFileView file;
 unsigned char scriptData;
 unsigned char *scripts[4]={0,&scriptData,&scriptData,&scriptData};
 int executions,hook,expectedDepth;
+SessionActorFileRecordView *cleanupRecord;
+unsigned short callbackState;
+int cleanupEvents;
+
+void __fastcall OnCleanup(AnimationEventVmView *vm, int event)
+{
+    assert(vm == reinterpret_cast<AnimationEventVmView *>(&cleanupRecord->vm));
+    assert(event == 1 && cleanupRecord->vm.event == 9 && cleanupRecord->state532 == callbackState);
+    ++cleanupEvents;
+}
+
 void ClearRegistry()
 {
     registry->first=registry->firstTail=registry->second=registry->secondTail=0;
@@ -35,6 +51,55 @@ void CheckReset(const SceneAnimationVmView &vm)
     for(int i=0;i<16;++i)assert(m[i]==(i%5?0.0f:1.0f));
     assert(!vm.tween0.duration && !vm.tween1.duration && !vm.tween2.duration && !vm.tween3.duration && !vm.tween4.duration);
     assert(!vm.tween5.duration && !vm.tween6.duration && !vm.tween7.duration && !vm.tween8.duration && !vm.tween9.duration);
+}
+
+void CheckRecordCleanup()
+{
+    g_SecondaryActorFiles = static_cast<SecondaryHostFilesView *>(calloc(1, sizeof(*g_SecondaryActorFiles)));
+    cleanupRecord = static_cast<SessionActorFileRecordView *>(calloc(1, sizeof(*cleanupRecord)));
+    assert(g_SecondaryActorFiles && cleanupRecord);
+    g_SecondaryActorFiles->file = reinterpret_cast<AnimationFileView *>(&file);
+    SessionActorRecordEmissionFields &record = EmissionFields(cleanupRecord);
+    record.vm.callback = OnCleanup;
+    record.position.x = 3.5f;
+    record.position.y = 200.0f;
+    record.position.z = -2.0f;
+    record.cleanupScript = 2;
+    record.flags = 0x100u;
+    for (int locked = 0; locked != 2; ++locked)
+    {
+        record.state = 2;
+        record.vm.event = 9;
+        record.firstTime.current = 41;
+        expectedDepth = locked;
+        callbackState = 3;
+        g_MainRuntime.flags = locked ? 0x8000u : 0;
+        const int priorExecutions = executions;
+        const unsigned int refs = file.unknown130;
+        assert(BeginSessionActorRecordCleanup(cleanupRecord) == 1);
+        assert(executions == priorExecutions + 1 && cleanupEvents == locked + 1);
+        assert(record.state == 3 && record.vm.event == 1 && record.flags == 0x100u);
+        assert(record.firstTime.previous == -1 && record.firstTime.current == 0 &&
+            record.firstTime.fraction == 0.0f && record.firstTime.scale == &g_AnimationTimeScale);
+        SceneAnimationVmView *vm = registry->firstTail->vm;
+        assert(vm->file == &file && vm->layer == 23 && vm->scriptId == 2 && file.unknown130 == refs + 1);
+        assert(vm->offset.x == 227.5f && vm->offset.y == 216.0f && vm->offset.z == -2.0f);
+        assert(!g_MainRuntime.criticalDepth[9]);
+    }
+    record.state = 1;
+    record.vm.event = 9;
+    record.position.x = 200.0f; // The inner edge of the margin is exactly 192.
+    record.firstTime.current = 41;
+    callbackState = 1;
+    const int priorExecutions = executions;
+    assert(BeginSessionActorRecordCleanup(cleanupRecord) == 1);
+    assert(cleanupEvents == 3 && executions == priorExecutions);
+    assert(record.state == 3 && record.vm.event == 1 && record.flags == 0x108u && record.firstTime.current == 41);
+    assert(BeginSessionActorRecordCleanup(cleanupRecord) == 0 && cleanupEvents == 3);
+    g_MainRuntime.flags = 0;
+    free(cleanupRecord);
+    free(g_SecondaryActorFiles);
+    g_SecondaryActorFiles = 0;
 }
 }
 int __stdcall ExecuteAnimationVm(AnimationVmView *raw)
@@ -117,5 +182,6 @@ int main()
     unsigned int before=file.unknown130;AnimationVmId invalid=CreateSceneAnimationVmId(&file,0,23,&position,1);
     vm=reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch,invalid));
     assert(vm && !vm->file && vm->layer==0 && vm->offset.x==0 && vm->id==invalid.value && file.unknown130==before+1);
+    CheckRecordCleanup();
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);free(replacement);free(registry);return 0;
 }

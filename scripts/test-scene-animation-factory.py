@@ -15,7 +15,11 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/scene-animation-factory'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SceneAnimationVm.cpp', 'src/SceneAnimationPublishing.cpp', 'src/SceneAnimationPool.cpp', 'src/SceneAnimationScriptBinding.cpp', 'src/SceneAnimationFactory.cpp', 'src/AnimationVmLookup.cpp', 'tests/scene-animation-factory.cpp']
+    sources = ['src/SceneAnimationVm.cpp', 'src/SceneAnimationPublishing.cpp',
+               'src/SceneAnimationPool.cpp', 'src/SceneAnimationScriptBinding.cpp',
+               'src/SceneAnimationFactory.cpp', 'src/AnimationVmLookup.cpp',
+               'src/SessionActorRecordTransition.cpp', 'src/SessionActorRecordCleanup.cpp',
+               'tests/scene-animation-factory.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
@@ -44,7 +48,7 @@ def main() -> None:
     (directory / 'run.log').write_text(completed.stdout)
     if completed.returncode:
         raise RuntimeError('source-semantic examples failed: ' + completed.stdout)
-    print('scene animation factory source examples passed (VC9 i386, real CRT)')
+    print('scene animation factory and record cleanup examples passed (VC9 i386, real CRT)')
 
 
 if __name__ == '__main__':

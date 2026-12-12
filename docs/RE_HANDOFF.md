@@ -77,6 +77,12 @@ The selected tick with the worker is 1630/1586, all 56 fields and 30 calls.
 The extended travel/position real-CRT fixture passes. See
 SESSION_ACTOR_RECORD_TICK.md.
 
+December 12 record cleanup `40C8B0/494` now expands the actual layer-23
+publication. Selected cold 495/native494 (was 291), native ESI and all 18
+field roles. Sweep remains 95/native96 with all three fields in the same
+producer. Strict extent rejects both; the focused real-CRT factory/cleanup
+fixture passes both lock modes. See ACTOR_INSTRUCTION_UI.md.
+
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,
 positioned sound and six startup calls. Selected244/240 all13 external
 and seven local; actual effect-queue CRT fixture passes. Six startup

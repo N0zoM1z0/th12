@@ -2,6 +2,7 @@
 #include "SessionActorFilesLifetime.hpp"
 #include "StageSceneObjects.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "MainRuntime.hpp"
 
 namespace
 {
@@ -24,11 +25,46 @@ typedef char RecordCleanupLayout[(
     offsetof(RecordCleanupFields, position) == offsetof(SessionActorFileRecordView, unknown4bc) &&
     offsetof(RecordCleanupFields, script) == 0x524 &&
     offsetof(RecordCleanupGate, flags) == 0x7c) ? 1 : -1];
+
+// The cleanup path specializes the factory to layer 23, a relative offset,
+// ordinary script binding and the primary back list.
+__forceinline void PublishRecordCleanupAnimation(SceneAnimationFileView *file, int script,
+    const CameraVector *position)
+{
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
+        ++g_MainRuntime.criticalDepth[9];
+    }
+    ++file->unknown130;
+    SceneAnimationVmView *vm = AllocateSceneAnimationVm();
+    vm->flags2 |= 1;
+    vm->layer = 23;
+    if (!position)
+    {
+        CameraVector zero = {0.0f, 0.0f, 0.0f};
+        vm->offset = zero;
+    }
+    else
+    {
+        vm->offset.x = static_cast<float>(position->x + 32.0 + 192.0);
+        vm->offset.y = static_cast<float>(position->y + 16.0);
+        vm->offset.z = position->z;
+    }
+    file->BindScript(vm, script);
+    PublishSceneVmPrimaryBack(vm);
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
+}
 }
 
 int __stdcall BeginSessionActorRecordCleanup(SessionActorFileRecordView *record)
 {
-    if (record->state532 != 2 && record->state532 != 1) return 0;
+    unsigned short state = record->state532;
+    if (state != 2 && state != 1) return 0;
     RecordCleanupFields &fields = *reinterpret_cast<RecordCleanupFields *>(record);
     if (!IsSessionActorPositionOutside(&fields.position, 8.0f, 8.0f))
     {
@@ -38,8 +74,8 @@ int __stdcall BeginSessionActorRecordCleanup(SessionActorFileRecordView *record)
         record->vm.event = 1;
         int script = fields.script;
         if (script >= 0)
-            CreateSceneAnimationVmId(g_SecondaryActorFiles->file, script,
-                23, &fields.position, 1);
+            PublishRecordCleanupAnimation(reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file),
+                script, &fields.position);
         record->firstTime.SetFrame(-1);
     }
     else
