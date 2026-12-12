@@ -104,3 +104,14 @@ new bodies and the real table:2544/native2652, all89 candidate
 external roles mapped, six local fields; previous helper sizes
 remain95/96/179. These are incremental diagnostics, not a
 whole-game runnable graph.
+
+A focused VC9 i386 real-CRT fixture now executes the maintained active
+and defeat owners and actual direction table, registry lookup,
+animation events and life-indicator updater. It covers all-direction
+priority, the four horizontal transitions, focus gating and two
+movement scales, clamping, both renderer lists, the final emitter
+callback slot, offset-bank switching, interpolation threshold/snap,
+delayed emitter retirement, life loss, grace/contact timer reset,
+and the early/late distortion-gate branches. Animation creation
+and script binding are fixture observation boundaries; full game
+equivalence is not claimed. All assertions pass.

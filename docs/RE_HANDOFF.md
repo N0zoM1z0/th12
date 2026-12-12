@@ -5,6 +5,11 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 active reference and defeat real-CRT fixture passes
+direction priority, focus/movement, final emitter callback, interpolation,
+retirement, life indicators and distortion branches. See
+SESSION_REFERENCES_UPDATE.md.
+
 December 12 active reference4364F0/1606 and defeat4381E0/387
 sourced, real 72-byte direction table verified. Incremental1645/1606
 37/38 external, defeat392/387 15/16. Main actual dependency graph
