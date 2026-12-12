@@ -102,12 +102,17 @@ live. Separate VM mask writes and captured float length, speed, and angle
 retain the native x87 tail through both polar calls. The selected cold owner
 now decodes all 758 bytes; all 16 native roles are present, 12 at their native
 offsets. Real normal-COFF `CaptureRuntimeSurfaces` calls retain `BindScript`'s
-ECX file receiver and two stack arguments. The preserving bind still uses the
-native ECX/EAX/EDX inputs, and both bind call sites are at native offsets.
+ECX file receiver and two stack arguments. Both bind calls are at their native
+offsets, but the preserving bind in this initializer graph uses a stacked
+file argument and owns 193/185 bytes. Only the separately selected, exact
+preserving binder proves the native ECX/EAX/EDX inputs and zero stack cleanup.
 Strict comparison rejects the four displaced fields (two owner loads, the
 selector, and the descriptor table). The aligned frame is 0x0c against native
 0x14; VM member bases, XYZ copy scheduling and the first x87 add also differ.
-This owner remains **not exact**. The affected `ApplyAreaToSessionObjects`
+This owner remains **not exact**. Real record-emission and other laser-family
+callers do not remove the stacked file word. Natural member and reordered free
+source trials retained a stack input as well; source changes are not retained.
+The affected `ApplyAreaToSessionObjects`
 replayed cold at 95 bytes with zero differences. Checked support relinks kept
 the state updater at 4,769/4,773 and the dispatcher at 17,628/17,740 with all
 143 ordered destination classes; neither large owner is exact.
