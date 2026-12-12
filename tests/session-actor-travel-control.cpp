@@ -137,6 +137,60 @@ void CheckAccelerationControls()
     g_AnimationTimeScale = 1.0f;
 }
 
+void CheckHomingAndTranslation()
+{
+    RecordStorage storage;
+    memset(storage.bytes, 0, sizeof(storage.bytes));
+    SessionActorFileRecordView *record = reinterpret_cast<SessionActorFileRecordView *>(storage.bytes);
+    SessionActorRecordEmissionFields &self = EmissionFields(record);
+    SecondaryReferenceStateView reference;
+    memset(&reference, 0, sizeof(reference));
+    reference.position.x = 10.0f;
+    g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(&reference);
+    g_AnimationTimeScale = 0.5f;
+    self.speed = 4.0f;
+    self.velocity.z = 7.0f;
+    self.controlFlags = 0x800020u;
+    SessionActorTimedControl &homing = self.timed[8];
+    homing.angle = 1.0f;
+    homing.magnitude = 0.5f;
+    homing.duration = 1;
+    homing.time.scale = &g_AnimationTimeScale;
+    assert(StepSessionActorRecordControl800000(record) == 0);
+    assert(self.angle == 0.25f && self.speed == 4.0f && self.velocity.z == 7.0f);
+    assert(fabs(self.velocity.x - 4.0 * cos(0.25)) < 0.00001);
+    assert(fabs(self.velocity.y - 4.0 * sin(0.25)) < 0.00001);
+    assert(homing.time.current == 0 && homing.time.fraction == 0.5f);
+    reference.position.x = 0.0f;
+    reference.position.y = 10.0f;
+    assert(StepSessionActorRecordControl800000(record) == 0);
+    assert(fabs(self.angle - (0.25 + (1.57079637 + 1.0 - 0.25) * 0.25)) < 0.00001);
+    const float angle = self.angle;
+    assert(StepSessionActorRecordControl800000(record) == 1);
+    assert(self.controlFlags == 0x20u && self.angle == angle && homing.time.current == 1);
+    g_SecondaryActorReferences = 0;
+
+    self.controlFlags = 0x800002au;
+    self.position.x = 1.0f;
+    const CameraVector increment = {4.0f, -2.0f, 8.0f};
+    SessionActorTimedControl &translation = self.timed[10];
+    translation.vector = increment;
+    translation.duration = 2;
+    translation.time.current = 1;
+    translation.time.fraction = 1.5f;
+    assert(StepSessionActorRecordControl8000000(record) == 0);
+    assert(self.position.x == 3.0f && self.position.y == -1.0f && self.position.z == 4.0f);
+    assert(translation.time.previous == -1 && translation.time.current == 0 && translation.time.fraction == 0.0f);
+    assert(translation.time.scale == &g_AnimationTimeScale && (translation.time.flags & 1));
+    assert(StepSessionActorRecordControl8000000(record) == 0);
+    assert(self.position.x == 5.0f && self.position.y == -2.0f && self.position.z == 8.0f);
+    translation.time.current = 2;
+    assert(StepSessionActorRecordControl8000000(record) == 1);
+    assert(self.controlFlags == 0x8000020u && translation.time.current == 2);
+    assert(self.position.x == 5.0f && self.position.y == -2.0f && self.position.z == 8.0f);
+    g_AnimationTimeScale = 1.0f;
+}
+
 void CheckVelocityControl()
 {
     RecordStorage storage;
@@ -289,6 +343,7 @@ int main()
     CheckPositionHeading(0.0f, -0.0002f, -1.57079637f);
     CheckVelocityControl();
     CheckAccelerationControls();
+    CheckHomingAndTranslation();
     CheckRetargetControl(0x10);
     CheckRetargetControl(0x20);
     CheckRetargetControl(0x40);

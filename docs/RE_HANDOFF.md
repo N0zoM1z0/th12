@@ -92,6 +92,13 @@ fields). The actual polar setter must be LTCG-visible for the opening
 worker's EDX lifetime. The extended VC9/CRT fixture passes. With both
 workers, a selected full tick is 1584/1586, still with all 56 fields and
 30 call roles; its aligned frame and late recycle exit remain open.
+The real homing (`40C170/191`) and direct position increment
+(`40C3B0/207`) now have source and passing extended VC9/CRT coverage.
+Primary selected comparisons are 185/191 with all seven roles, and
+207/207 with nine byte differences after two field bindings. The
+translation masks 02h/08h at expiry, not its own bit. Neither is exact.
+With both providers, selected full tick is now 1580/1586 with 56 fields
+and 30 direct call roles, but strict extent still rejects the parent.
 See SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 record position control `40C230/369` now uses the actual vector

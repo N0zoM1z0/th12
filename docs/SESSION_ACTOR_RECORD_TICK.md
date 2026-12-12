@@ -187,6 +187,36 @@ full tick with this actual provider and the actual contact transition is
 support extents are 269/273 and 366/366 respectively; the parent still fails
 the strict extent guard.
 
+### Controls 800000h and 8000000h: homing and translation
+
+Slot 8's homing worker `0x0040C170` combines its angle offset with the
+live reference bearing, then uses the record-specific wrapped difference
+from the current heading. It scales that gap by the slot's gain and frame
+scale, wraps the resulting new heading, and updates XY velocity at the
+unchanged speed before advancing the timer. At expiry it clears just bit
+800000h. Its sole decoded incoming call is `0x00409D50`. Using direct
+record-relative slot accesses restores the private EAX input and keeps
+48 instructions. The selected cold owner is 185/191, with all seven
+field roles, but still reserves the first outgoing argument and local
+scratch differently. Strict extent rejects it.
+
+Slot 10's `0x0040C3B0` adds a float-rounded, time-scaled XYZ displacement
+to position. On a live update it calls the inline `SceneVmTimer::SetFrame(-1)`,
+not ordinary timer advance. At the deadline it returns one and applies
+the native mask FFFFFFF5h: this clears bits 02h and 08h but does **not** clear
+bit 8000000h. The translation worker must not be used to infer that the
+caller's redispatch terminates for an arbitrary injected slot state.
+The sole decoded incoming call is `0x00409D7A`. Both workers have native
+CC boundary separation and indeterminate origin. Selected cold translation
+has native EAX and all 207 bytes of extent. After replaying its two scale
+fields, nine bytes still differ in the Z addition's x87 operand order.
+The source fixture passes live reference movement, fractional time,
+three-axis displacement and the two completion masks. Neither worker
+earns exact credit. A selected cold full tick with both real providers
+is 1,580/1,586 with all 56 fields and 30 call roles. Both support
+extents agree with the standalone results; the tick still needs its
+native frame, register allocation and exit layout.
+
 ### Control 2000000h: position tween
 
 `StepSessionActorRecordControl2000000` at `0x0040C230` is the 369-byte

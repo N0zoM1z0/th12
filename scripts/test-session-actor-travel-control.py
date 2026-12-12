@@ -18,6 +18,8 @@ def main() -> None:
         'src/SessionActorRecordPositionControl.cpp',
         'src/SessionActorRecordVelocityControl.cpp',
         'src/SessionActorRecordAccelerationControl.cpp',
+        'src/SessionActorRecordHomingControl.cpp',
+        'src/AngleDifferenceCopies.cpp',
         'src/SessionActorRecordRetargetControl.cpp',
         'src/SecondaryActorGeometry.cpp',
         'src/AngleMath.cpp',
