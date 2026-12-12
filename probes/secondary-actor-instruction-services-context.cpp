@@ -5,6 +5,7 @@
 #include "SecondaryInstructionUi.hpp"
 #include "SessionActorRecordArea.hpp"
 #include "SessionObjectListServices.hpp"
+#include "SecondaryEffectFactory.hpp"
 
 // Retain the actual lower services with independent inputs, as required by
 // their callers outside the dispatcher. Operation zero uses the real adapter.
@@ -32,5 +33,8 @@ extern "C" int __stdcall SecondaryActorInstructionServicesProbe(
     }
     if (operation == 4) return CleanupSessionActorRecordsInCircle(position, radius, value, protection);
     if (operation == 5) return ApplyAreaToSessionObjects(position, radius, color, protection);
+    // The retained effect's 16x16 mesh is another real caller of the
+    // constructor used by opcode 526 for a 17x17 mesh.
+    if (operation == 6) return static_cast<int>(CreateSecondaryRetainedEffect(value, position).value);
     return actor->ExecuteInstruction();
 }

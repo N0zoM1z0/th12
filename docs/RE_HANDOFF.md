@@ -32,6 +32,13 @@ native intervals, restores both backward sharing edges, and drops deviations
 to261 (17624/17740 overall). Address formation, frame, integer ABI and epilogue
 differ; no exact credit.
 
+December 12 dispatcher 526 constructs both angle phases in their actor slots.
+The secondary-effect mesh caller restores the real mesh constructor ABI.
+Selected relink17612/17740, frame330h/native308h; opcode526 has 4 differences
+after all8 linked fields. Angle constructor remains exact in this graph.
+The selected canonical dispatcher replay still needs fresh review after this
+change. See ACTOR_DISPATCHER.md.
+
 December 12 record tick `4099E0/1586` with actual sourced pool caller
 `40A020/265` has selected cold1634 with all56 fields and30 native calls;
 strict extent rejects. Pool support257/265, native ESI, nonexact. Recycle

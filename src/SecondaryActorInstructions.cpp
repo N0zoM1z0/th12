@@ -39,6 +39,20 @@
 #include <math.h>
 #include <new>
 
+// The phase slots are existing float-sized angle storage in a live actor.
+// Unlike a heap allocation, placement into one of these members cannot fail.
+struct ActorMeshPhaseStorage
+{
+    float &value;
+    explicit ActorMeshPhaseStorage(float &slot) : value(slot) {}
+};
+inline void *operator new(size_t, ActorMeshPhaseStorage storage)
+{
+    float *slot = &storage.value;
+    __assume(slot != 0);
+    return slot;
+}
+
 namespace
 {
 // The opcode stores address individual bits in the observed actor flag word.
@@ -1921,7 +1935,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         if (mesh) delete mesh;
         mesh = 0; meshLimit = ReadFloatArgument(0); meshProgress = 16.0f;
         meshColor = ReadIntArgument(1);
-        meshPhaseX = ActorInstructionAngle(0.0f).value; meshPhaseY = ActorInstructionAngle(0.0f).value;
+        new (ActorMeshPhaseStorage(meshPhaseX)) ActorInstructionAngle(0.0f);
+        new (ActorMeshPhaseStorage(meshPhaseY)) ActorInstructionAngle(0.0f);
         if (meshLimit > 0.0f) mesh = reinterpret_cast<VmBindingBlockView *>(new StageScriptMesh(17, 17));
         break;
     case 527: SeekStageScriptMarker(ReadIntArgument(0)); break;

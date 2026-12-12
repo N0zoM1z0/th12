@@ -2008,3 +2008,32 @@ bounded 429/430 comparison survive; absolute interval deviations fall
 from 335 to 261 despite the owner shrinking to 17,624/native17,740.
 The code/table audit retains 486 external relative fields and 345 DIR32
 fields. This is verified control-flow progress, not an exact match.
+
+## December 12: construct both 526 phases in place
+
+The two angle constructors at 419524 and 419535 receive the actual actor
+phase slots at +1760h and +1764h, not stack temporaries. The source now
+constructs into those existing four-byte slots. Their placement allocator
+allocates nothing and has a nonnull destination because it accepts a
+member lvalue of the live actor. Telling VC9 that true storage invariant
+avoids both spurious zero-destination branches. The sole unwind-map action
+still frees the heap mesh on construction failure; the placement adds
+no unwind state.
+
+Retain the real 16x16 retained-effect mesh caller with its list insertion
+provider in the selected dispatcher context. Unlike the single 17x17
+caller, both together recover ESI receiver, EAX rows, stack columns and
+RET4 for the actual mesh constructor. Adding the stage interpreter too
+changed the deleting-destructor call into two calls and was not retained.
+The mesh constructor itself remains 239/native267 in this graph.
+
+The retained-object dispatcher link has 17,612/native17,740 bytes,
+frame330h/native308h, all 143 classes and absolute interval deviations 250
+(previously261). Opcode 526 is 184/native184 with all eight fields bound;
+four bytes still differ: the integer reader's two register encodings and
+two stack displacements. The complete 20-byte angle constructor still
+agrees after its one NormalizeAngle binding. The emitter manifest uses
+the maintained cdecl symbol rather than the superseded stdcall spelling;
+its native target, field offset and private ESI obligation are unchanged.
+Focused presentation and stage-mesh real-CRT tests pass; neither executes
+the full dispatcher. No new exact acceptance.
