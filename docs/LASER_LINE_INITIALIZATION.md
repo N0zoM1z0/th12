@@ -95,23 +95,31 @@ It reuses the actual timer, sound, interpreter, binding and polar providers.
 The base class's remaining motion storage is accessed through observed physical
 fields; no unrelated source layout or constructor profile was changed.
 
-The cold candidate is a complete673-byte primary PE/MAP/PDB owner against the
-full native758. Every candidate byte decodes; all16 external fields uniquely
-bind, with the same native target-symbol multiplicities. Full normalized
-comparison retains fixed local destinations and includes all85 missing native
-bytes:729 differing/missing positions in total. Strict native-size comparison
-rejects it. This body is source-present and **not exact**; matching field counts
-or complete lower providers do not change that result.
+The first cold candidate was 673/758 bytes with all 16 external roles;
+strict extent rejected it. The current source captures the signed descriptor
+pair after copying the settings and keeps the later variant and sound reads
+live. Separate VM mask writes and captured float length, speed, and angle
+retain the native x87 tail through both polar calls. The selected cold owner
+now decodes all 758 bytes; all 16 native roles are present, 12 at their native
+offsets. Real normal-COFF `CaptureRuntimeSurfaces` calls retain `BindScript`'s
+ECX file receiver and two stack arguments. The preserving bind still uses the
+native ECX/EAX/EDX inputs, and both bind call sites are at native offsets.
+Strict comparison rejects the four displaced fields (two owner loads, the
+selector, and the descriptor table). The aligned frame is 0x0c against native
+0x14; VM member bases, XYZ copy scheduling and the first x87 add also differ.
+This owner remains **not exact**. The affected `ApplyAreaToSessionObjects`
+replayed cold at 95 bytes with zero differences. Checked support relinks kept
+the state updater at 4,769/4,773 and the dispatcher at 17,628/17,740 with all
+143 ordered destination classes; neither large owner is exact.
 
 The diagnostic caller uses actual allocation/virtual initialization and the
-maintained Stage constructor's genuine member-array VM constructor addresses.
-That real address-escape context preserves the ordinary ECX VM constructor while
-Reset retains its native private receiver. Required caller-bound providers were
-independently replayed completely in this same image: VM construction107/all1
-relocation, VM Reset315/all1 field, preserving binding185/all4 fields and sprite
-selector59/all2 fields all match. Positioned sound in this context remains
-168/native164 and is not credited as an exact callee here. The image contains
-unresolved concrete-entry address anchors and is never executed as a game.
+maintained Stage constructor's member-array VM constructor addresses. That
+address-escape context preserves the ordinary ECX VM constructor while Reset
+retains its native private receiver. In the initial producer, VM construction
+(107 bytes), Reset (315), preserving binding (185), and the selector (59)
+matched after all their fields were bound. Positioned sound was 168/164. These
+are scoped provider checks, not recursive product exactness. This diagnostic
+image contains unresolved concrete-entry anchors and is never executed.
 
 Full entry/RET/adjacent boundary, actual vtable use and raw interior-reference
 review found no interior candidate for the initializer. Origin remains

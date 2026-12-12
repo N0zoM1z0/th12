@@ -7,6 +7,15 @@ not an instruction to resume obsolete work. Raw reports/caches may be absent.
 
 ## Latest replay and runtime-session checkpoints
 
+[Line laser initialization](LASER_LINE_INITIALIZATION.md) at `0x004287C0`
+reads the signed descriptor pair from the copied settings before state
+publication, then reloads the live variant before the second script bind.
+Keep the VM flag writes separate and reuse the captured float length, speed
+and angle. The selected cold 758/758 owner has all 16 native field roles, but
+four are shifted, so strict replay rejects it. The real surface-capture caller
+restores the second binder's public stack inputs; the qualified initializer's
+CRT fixture covers both interpreters' event-2 paths without using the anchored PE.
+
 The omitted422280/5 RuntimeSessionWorkerEntry now has an independently reviewed
 boundary/indeterminate origin and complete cold normal-COFF exact source, all1
 relocation fixed to actual outer421CD0. Whole-PE raw pointers find only430532/

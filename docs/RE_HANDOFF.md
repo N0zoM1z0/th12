@@ -30,6 +30,13 @@ dispatcher graph has boundary 701/677 and preserves the whole dispatcher's
 roles, but the factory and exit/layout mismatches remain. The focused real-CRT
 boundary fixture passes. See LASER_CONSTRUCTION.md.
 
+The related line initializer `0x004287C0` now cold-builds 758/758 with all
+16 native field roles (12 at native offsets). The actual surface capture
+keeps the ordinary binder's native ECX/stack ABI. Strict comparison still
+rejects four shifted fields; frame homes and x87/VM scheduling remain open.
+The real-CRT line fixture verifies both event-2 scripts, copy and motion,
+timers and optional sound. See LASER_LINE_INITIALIZATION.md.
+
 December 12 dispatcher rank bands: native 429's `-512` compare returns and
 430 reuses the proper backward edges. Selected relink17672/17740;
 429/430 now74/127 on both sides with intra-region branches and call roles
