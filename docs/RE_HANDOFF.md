@@ -63,7 +63,9 @@ is exact, not an inventory gap; see [the ending update](SECONDARY_ENDING_SPAWN.m
 
 The host update graph has all native field roles. Its now-sourced child at
 `0x0041FCC0` has native case order and needs distinct lookup, timer and text
-tails. The native selector maps, wait behavior and completion setup are in
+tails. The 32-byte alternate parent at `0x0041FCA0` is exact in its own
+normal-interpreter/real-timer graph, not a match for the interpreter. The native
+selector maps, wait behavior and completion setup are in
 [the host update notes](SESSION_HOST_UPDATE.md). Replay the accepted host
 callback only if its selected source or producer graph changes.
 

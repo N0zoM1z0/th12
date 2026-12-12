@@ -14,7 +14,8 @@ def main() -> None:
     sources = ['src/SessionRetainedCompletion.cpp', 'src/StageTween.cpp', 'src/StageEasing.cpp']
     if args.retained_interpreter:
         name = 'session-retained-animation-execution'
-        sources += ['src/SessionRetainedAnimationExecution.cpp', 'src/StageTimerOffset.cpp',
+        sources += ['src/SessionRetainedAnimationExecution.cpp', 'src/SessionRetainedAnimationTick.cpp',
+                    'src/StageTimerOffset.cpp',
                     'src/EndingMessageDecode.cpp', 'src/AnimationVmOffsetById.cpp',
                     'src/AnimationVmSpriteById.cpp', 'src/SessionGrazeValue.cpp',
                     'src/SessionScore.cpp', 'src/MainRuntimeMode.cpp']

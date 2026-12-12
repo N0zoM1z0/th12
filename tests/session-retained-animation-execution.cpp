@@ -1,5 +1,6 @@
 #include "SessionRetainedAnimationExecution.hpp"
 #include "SessionRetainedAnimationConstruction.hpp"
+#include "SessionRetainedAnimationTick.hpp"
 #include "AnimationVmScriptLookup.hpp"
 #include "InputBackend.hpp"
 #include "ReplayInputRepeat.hpp"
@@ -311,6 +312,15 @@ int main()
     InstructionSettings().progress = 123;
     assert(ExecuteSessionRetainedAnimation(&child) == -1 && child.entry == future);
     assert(!InstructionSettings().value && !InstructionSettings().progress && child.secondTime.current == 70);
+
+    Start(wait);
+    child.firstTime.scale = &g_AnimationTimeScale;
+    assert(TickStandaloneRetainedAnimation(&child) == 0);
+    assert(child.firstTime.current == 1 && !child.secondTime.current && child.entry == wait.bytes);
+    child.entry = future;
+    child.secondTime.current = 70;
+    assert(TickStandaloneRetainedAnimation(&child) == 1);
+    assert(child.firstTime.current == 1 && child.secondTime.current == 70 && child.entry == future);
 
     Script complete;
     complete.Add(0, 21);

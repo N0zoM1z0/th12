@@ -76,10 +76,12 @@ scripts/repo-python scripts/test-session-host-update.py
 `0041FCC0..00420E33` is a distinct 4,468-byte worker, with a 28-opcode table,
 a nested stage selector and a score selector. Its input is a stack pointer
 with `RET 4`; `0041E736` and `0041FCA4` are both actual call instructions.
-The latter belongs to an untracked `0041FCA0..0041FCBF` adapter: EAX child,
-nonzero normalized to 1, otherwise `AdvanceStageTimer` on child `+4` and
-return zero. A raw executable scan finds no direct inbound branch or literal
-address for this adapter. Do not assume it is live merely because it exists.
+The latter belongs to `TickStandaloneRetainedAnimation` at
+`0041FCA0..0041FCBF`: EAX child, nonzero normalized to 1, otherwise
+`AdvanceStageTimer` on child `+4` and return zero. Fourteen instructions and
+two returns end immediately before the interpreter. An executable direct
+reference scan and full-image raw pointer scan find no incoming site. Its
+presence does not establish runtime reachability.
 The host inlines the same child `+4` timer advance after a zero result.
 In the interpreter, `+0x64` is a live record cursor with unsigned 16-bit
 frame, opcode byte, byte payload length and `4 + length` advance. The
@@ -151,6 +153,29 @@ Useful implementation slices, verified against the decoded instructions:
 uses flag 1 plus the current `0x200` bit to seek its own timer to the
 captured record's frame before dispatch. Retain the cursor reload after
 callbacks rather than advancing a stale address.
+
+### Alternate caller (`0041FCA0`)
+
+The selected `tick-standalone-retained-animation` recipe retains the real
+registered host and the alternate caller. A normal-COFF interpreter retains
+the stack input while the real timer providers recover ESI for the child's
+`+4` timer. The cold 32-byte PE/MAP/PDB contribution and both call fields replay
+with zero differences. The CRT fixture observes that a wait still advances
+this separate clock, whereas a terminal result does not. This alternate graph
+measures the interpreter at 4,340/4,468 with a `0x4C` frame; it is not a replacement
+for the registered interpreter recipe. The timer contribution uses the right
+receiver but retains 12 body differences outside the adapter.
+
+The dual-parent LTCG control alone keeps the interpreter at 4,336 bytes with
+ESI input. Adding the real timer pair (reset and offset) gives 4,352 bytes and
+restores all five opcode-11 call sites, including both zero resets. That case
+is 141/native140 and the real `SetStageTimer` contribution replays all 59 bytes
+with one field and zero differences. The full interpreter still takes EDI
+instead of stack, and the host callback shrinks to 7/native10 in this graph,
+so neither change replaces the selected registered graph. Adding the actual
+lookup and event providers to that control folds more sites (4,292 bytes,
+277/288 fields) rather than restoring the remaining three calls. Split text
+tails and a different wait-branch spelling alone also did not recover them.
 
 ### Opcode 21 completion setup (`00421350`)
 

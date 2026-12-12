@@ -625,6 +625,7 @@ SweepSessionActorRecords
 IsSessionActorPositionOutside
 ConstructSessionRetainedAnimation
 SelectSessionRetainedAnimation
+TickStandaloneRetainedAnimation
 ExecuteSessionRetainedAnimation
 SessionObjectPolarPair::SetPolar
 LaserLineInf::Transition
