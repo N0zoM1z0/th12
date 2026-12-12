@@ -24813,11 +24813,11 @@ linkages = [
 [units.enqueue-render-capture]
 artifact_kind = "linked-pe"
 source = "src/ReplayMenuCapture.cpp"
-inputs = ["src/ReplayMenuCapture.hpp"]
-support_sources = ["src/AnimationVmLookup.cpp", "probes/replay-menu-capture-context.cpp"]
-output_dir = "build/match-linked/ReplayMenuCapture"
+inputs = ["src/ReplayMenuCapture.hpp", "src/ReplayResultMenu.hpp", "src/ReplayPauseStates.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/ReplayResultMenu.cpp", "src/TitleNameEntryData.cpp", "probes/replay-result-capture-context.cpp"]
+output_dir = "build/match-linked/ReplayResultCapture"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "ReplayMenuCaptureProbe@36"
+entry = "ReplayResultCaptureProbe@36"
 functions = ["EnqueueRenderCapture"]
 symbol = "?EnqueueRenderCapture@@YGHPAURenderBatchView@@PAUIDirect3DTexture9@@HHHHH@Z"
 target_address = 0x4356d0

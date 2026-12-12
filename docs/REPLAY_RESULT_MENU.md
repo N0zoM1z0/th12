@@ -31,3 +31,20 @@ A separate real normal-COFF script-binding trial restores the
 176-byte replay-animation factory extent (from 178), but retains
 eleven nonfield positional differences at the local stack offsets.
 The main graph is unchanged; the factory remains nonexact.
+
+The focused VC9 i386 real-CRT fixture passes twelve combinations of
+completion/practice/settings and the direct session exit paths.
+It executes the actual capture preparation, capture queue, VM lookup
+and sound-effect stop service with empty sound buffers. The observed
+capture rectangle truncation, first-free request selection, native
+timer initialization, command order, completion and saved-runtime
+cells are checked. VM creation, music and sound command delivery
+remain fixture observation boundaries. No original-game equivalence
+claim.
+
+EnqueueRenderCapture at 4356D0/103 retains its strict exact result
+after a fresh selected primary build with both new result-menu
+callers, actual lookup and independent capture inputs. Three further
+natural factory trials (copy ID, assign ID, local vector) produce
+169/183/169 bytes, respectively; none resolves the remaining local
+stack-layout differences, so the existing factory source is retained.

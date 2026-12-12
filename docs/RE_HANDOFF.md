@@ -5,6 +5,12 @@ instruction dispatcher `ExecuteInstruction` at `0x004154D0` (17,740 native
 bytes). Its natural C++ source is `src/SecondaryActorInstructions.cpp`; the
 main opcode map and 143-way destination-equivalence partition are recovered.
 
+December 12 result-menu fixture passes twelve cases with actual
+capture queue, lookup and sound-effect stop. EnqueueRenderCapture
+4356D0/103 remains strict exact in fresh actual result context.
+Replay-animation factory trials retained existing source.
+See REPLAY_RESULT_MENU.md.
+
 December 12 result entries433710/351 and433870/329 sourced:
 mode/flag/timer selection, background capture, music, completion and
 runtime restore data. Incremental342/351 and320/329, all25/23 native
