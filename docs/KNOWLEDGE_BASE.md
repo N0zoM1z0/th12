@@ -7087,3 +7087,10 @@ its timer's fractional frame to decelerate **velocity**, not to overwrite
 stored speed. Reset takes a live reference angle and restores the configured
 speed. The final retarget still writes polar velocity and resets the timer
 before clearing the active bit, but leaves that reset timer unadvanced.
+
+The [rectangle classifier](SESSION_ACTOR_RECORD_TICK.md#axis-aligned-contact)
+uses strict separation, so touching edges and unordered comparisons on an
+axis do not reject it. Its typed edge object and direct half-extent
+expressions preserve the native four rounding stores and remove the
+alignment frame produced by separate double temporaries. This is distinct
+from the circular and rotated contact predicates.

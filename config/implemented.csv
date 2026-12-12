@@ -1100,6 +1100,7 @@ BeginSessionBombAction
 TickSessionActorRecord
 RecycleSessionActorRecord
 UpdateSessionActorRecordPool
+ClassifySecondaryContactRectangle
 StepSessionActorRecordControl10
 StepSessionActorRecordControl20
 StepSessionActorRecordControl40

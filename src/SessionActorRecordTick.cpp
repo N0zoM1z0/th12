@@ -21,25 +21,28 @@ typedef char SessionActorRecordTickViewLayout[(
 
 namespace
 {
-__forceinline CameraVector FrameVelocity(const CameraVector &velocity)
+__forceinline void FrameVelocity(CameraVector &out, const CameraVector &velocity)
 {
-    float scale = g_AnimationTimeScale;
-    CameraVector scaled = {velocity.x * scale, velocity.y * scale, velocity.z * scale};
-    return scaled;
+    out.x = velocity.x * g_AnimationTimeScale;
+    out.y = velocity.y * g_AnimationTimeScale;
+    out.z = velocity.z * g_AnimationTimeScale;
 }
 
-__forceinline CameraVector HalfStep(const CameraVector &velocity)
+__forceinline void HalfStep(CameraVector &out, const CameraVector &velocity)
 {
-    CameraVector step = {static_cast<float>(velocity.x * 0.5),
-        static_cast<float>(velocity.y * 0.5), static_cast<float>(velocity.z * 0.5)};
-    return step;
+    out.x = static_cast<float>(velocity.x * 0.5);
+    out.y = static_cast<float>(velocity.y * 0.5);
+    out.z = static_cast<float>(velocity.z * 0.5);
 }
 
 __forceinline int RecordContact(SessionActorRecordEmissionFields &self)
 {
-    if (self.flags & 0x10) return ClassifySecondaryContact(&self.position, self.width);
-    const SecondaryContactExtent *extent = reinterpret_cast<const SecondaryContactExtent *>(&self.width);
-    return ClassifySecondaryContactRectangle(&self.position, extent);
+    if (!(self.flags & 0x10))
+    {
+        const SecondaryContactExtent *extent = reinterpret_cast<const SecondaryContactExtent *>(&self.width);
+        return ClassifySecondaryContactRectangle(&self.position, extent);
+    }
+    return ClassifySecondaryContact(&self.position, self.width);
 }
 
 __forceinline SceneAnimationVmView *PrepareContactAnimation(SceneAnimationFileView *file,
@@ -92,8 +95,9 @@ int __stdcall TickSessionActorRecord(SessionActorFileRecordView *record)
     {
     case 3:
     {
-        CameraVector velocity = FrameVelocity(self.velocity);
-        CameraVector step = HalfStep(velocity);
+        CameraVector velocity, step;
+        FrameVelocity(velocity, self.velocity);
+        HalfStep(step, velocity);
         self.position.x = step.x + self.position.x;
         self.position.y = step.y + self.position.y;
         self.position.z = step.z + self.position.z;
@@ -101,11 +105,13 @@ int __stdcall TickSessionActorRecord(SessionActorFileRecordView *record)
     }
     case 2:
     {
-        CameraVector velocity = FrameVelocity(self.velocity);
-        CameraVector step = HalfStep(velocity);
-        self.position.x = self.position.x + step.x;
-        self.position.y = step.y + self.position.y;
-        self.position.z = step.z + self.position.z;
+        CameraVector velocity, step;
+        FrameVelocity(velocity, self.velocity);
+        HalfStep(step, velocity);
+        CameraVector &position = self.position;
+        position.x = position.x + step.x;
+        position.y = step.y + position.y;
+        position.z = step.z + position.z;
         if (self.firstTime.current >= 8 && (self.flags & 2))
         {
             int contact = RecordContact(self);
@@ -160,7 +166,8 @@ int __stdcall TickSessionActorRecord(SessionActorFileRecordView *record)
             DecrementLiveFilter(self);
             if (finished) goto stepControls;
         }
-        CameraVector step = FrameVelocity(self.velocity);
+        CameraVector step;
+        FrameVelocity(step, self.velocity);
         self.position.x = self.position.x + step.x;
         self.position.y = step.y + self.position.y;
         self.position.z = self.position.z + step.z;

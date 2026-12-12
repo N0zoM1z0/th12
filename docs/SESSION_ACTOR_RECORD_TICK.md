@@ -29,6 +29,32 @@ and operand-width evidence takes precedence over decompiler register guesses.
   primary back list. Both preparation arms retain the runtime lock check and
   share the bind/publish/unlock tail.
 
+### Axis-aligned contact
+
+The state-2 and state-1 calls at `0x00409B42` and `0x00409E47` target the
+366-byte owner `0x00437810`. Its extent argument is a pair of float width
+and height values in EAX, with the position in ECX. It rounds the four
+half-extent edges to float, compares against the reference owner's bounds
+at +9CCh/+9D8h, and, if separated, retries with a fixed 24-unit half-extent.
+A touching edge does not separate the boxes. The original x87 parity/zero
+branches also accept an unordered comparison on that axis; an ordered
+separation on the other axis can still reject it. The inner path applies
+retained-animation, state, flag and grace-time gates before invoking the
+actual contact transition. The near path does not apply those gates.
+
+The first candidate was 376/366 and delayed some edge calculations until
+comparison. Storing the four results in one typed edge object, with the
+reference bounds first in the predicates, restores all four stores before
+either overlap test. Direct half-extent expressions remove the extra
+alignment frame introduced by named double temporaries. The selected cold
+`--unit classify-secondary-contact-rectangle` matches the full 366-byte
+primary owner and all five fields, with the real tick and transition bodies.
+The sole transition call at +219 resolves to `SecondaryContact.cpp`, not a
+stub. The two tick calls are the only direct incoming edges; no interior
+entry or literal address reference was found, and origin remains indeterminate.
+The source fixture covers all four touching edges, near-edge equality,
+separated and unordered edges, gated hit versus graze, and the real transition.
+
 ## Live providers and retirement
 
 The active pass checks live control flags in order 1, 4, 20000000h, 8, 10h,
@@ -179,11 +205,18 @@ The manifest declares all 56 native linked fields, including the two repeated
 contact forks and the shared publication tail. The native RET4 and local
 destinations are comparison obligations. Inline active-state notification,
 a shared early recycle exit and explicit live redispatch remove the extra
-notify and decoder calls from the first candidate. The selected cold tick with
-the actual pool caller is 1,634/native1,586 bytes (first 1,619), with all 56
-fields decoded and all 30 external call occurrences accounted for. Both frame
-reservations are 18h; register saves and branch scheduling remain different.
-Strict comparison rejects the extent. The complete linked pool support owner
+notify and decoder calls from the first candidate. The motion helpers now
+write into the two vectors directly, eliminating the standalone time-scale
+spill while preserving both float rounding stages. State 2 uses its position
+base for all three writes and both contact forks put the rectangle path
+first. The selected cold tick with the actual pool caller is 1,590/1,586,
+with all 56 fields and 30 direct call roles accounted for. Strict extent
+still rejects: the candidate has a 1Ch dynamically aligned frame instead of
+the native 18h frame, a different record register and a sunk recycle exit.
+The rectangle support in this larger anchored producer is 359/366 and does
+not supersede its exact primary comparison. Relinking that producer with
+the actual transition restores the rectangle's 366-byte extent and five
+field roles without changing the tick's 1,590-byte extent. The complete linked pool support owner
 is 257/native265 bytes with six decoded fields and the native ESI owner input;
 the upper timer threshold is currently emitted as double rather than float.
 The pool has not been accepted in a separate cold primary-owner unit. The new context uses the actual

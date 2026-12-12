@@ -18,14 +18,15 @@ int ClassifySecondaryContactRectangle(const CameraVector *position,
     SecondaryActorReferencesView *owner = g_SecondaryActorReferences;
     SecondaryContactOwnerView *self = reinterpret_cast<SecondaryContactOwnerView *>(owner);
     SecondaryContactBoxFieldsView *box = reinterpret_cast<SecondaryContactBoxFieldsView *>(owner);
-    double halfWidth = extent->width * 0.5;
-    float left = static_cast<float>(position->x - halfWidth);
-    double halfHeight = extent->height * 0.5;
-    float top = static_cast<float>(position->y - halfHeight);
-    float right = static_cast<float>(position->x + halfWidth);
-    float bottom = static_cast<float>(position->y + halfHeight);
-    if (right > box->minimum.x && bottom > box->minimum.y &&
-        left < box->maximum.x && top < box->maximum.y)
+    struct RectangleEdges { float right, bottom, left, top; } edges;
+    edges.left = static_cast<float>(position->x - extent->width * 0.5);
+    edges.top = static_cast<float>(position->y - extent->height * 0.5);
+    edges.right = static_cast<float>(position->x + extent->width * 0.5);
+    edges.bottom = static_cast<float>(position->y + extent->height * 0.5);
+    // Reject only on an ordered separation. Touching and unordered XY edges
+    // do not separate the boxes in the native x87 comparisons.
+    if (!(box->minimum.x > edges.right || box->minimum.y > edges.bottom ||
+          box->maximum.x < edges.left || box->maximum.y < edges.top))
     {
         if (g_SessionOwner43e4 && static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->animations)
             return 0;
@@ -34,12 +35,12 @@ int ClassifySecondaryContactRectangle(const CameraVector *position,
         if (self->graceTime.current <= 0) EnterSecondaryContactState(owner);
         return 1;
     }
-    left = static_cast<float>(position->x - 24.0);
-    top = static_cast<float>(position->y - 24.0);
-    right = static_cast<float>(position->x + 24.0);
-    bottom = static_cast<float>(position->y + 24.0);
-    if (right > box->minimum.x && bottom > box->minimum.y &&
-        left < box->maximum.x && top < box->maximum.y)
+    edges.left = static_cast<float>(position->x - 24.0);
+    edges.top = static_cast<float>(position->y - 24.0);
+    edges.right = static_cast<float>(position->x + 24.0);
+    edges.bottom = static_cast<float>(position->y + 24.0);
+    if (!(box->minimum.x > edges.right || box->minimum.y > edges.bottom ||
+          box->maximum.x < edges.left || box->maximum.y < edges.top))
         return 2;
     return 0;
 }

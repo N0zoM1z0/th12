@@ -106,6 +106,11 @@ while 40h support is 303/297. Control 10h `40B9C0/303` also matches
 strictly (five fields), restoring unnormalized addition. Its shared
 cold replay reconfirms 40h, and the affected tick relink moves to 1624/1586
 with all 56 fields. The CRT fixture passes all three modes.
+Writing the motion vectors directly and restoring rectangle-first contact
+gets the selected full tick to 1590/1586 with all 56 fields; strict extent
+still rejects. The real rectangle owner `437810/366` is exact in its primary
+selection, five fields and actual contact transition. Both boundary shapes,
+unordered-axis routing and the actual transition pass the CRT fixture.
 See SESSION_ACTOR_RECORD_TICK.md.
 
 December 12 bomb entry406BF0/240 sourced; duplicate/timer/distortion,

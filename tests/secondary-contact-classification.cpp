@@ -1,4 +1,5 @@
 #include "SecondaryContactClassification.hpp"
+#include "SecondaryContactRectangle.hpp"
 #include "SecondaryContact.hpp"
 #include "AnimationVmExecutionState.hpp"
 #include "SessionLowerCleanup.hpp"
@@ -146,6 +147,41 @@ void ActualTransition()
         assert(file.unknown130==33 && registry->executedScripts==34);
     }
 }
+void RectangleBoundaries()
+{
+    Reset();
+    CameraVector *bounds = reinterpret_cast<CameraVector *>(reinterpret_cast<unsigned char *>(owner) + 0x9cc);
+    const CameraVector minimum = {-5.0f,-4.0f,0.0f}, maximum = {5.0f,4.0f,0.0f};
+    bounds[0] = minimum; bounds[1] = maximum;
+    const SecondaryContactExtent extent = {2.0f,2.0f};
+    const float nan = FloatBits(0x7fc12345);
+    const struct { float x,y; int expected; } cases[] = {
+        {-6.0f,0.0f,1},{6.0f,0.0f,1},{0.0f,-5.0f,1},{0.0f,5.0f,1},
+        {-6.125f,0.0f,2},{0.0f,5.125f,2},{29.0f,0.0f,2},{0.0f,-28.0f,2},
+        {29.125f,0.0f,0},{0.0f,-28.125f,0},{nan,0.0f,1},{0.0f,nan,1},
+        {nan,30.0f,0},{6.0f,29.0f,0},
+    };
+    for (unsigned int i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i)
+    {
+        const CameraVector p = {cases[i].x,cases[i].y,nan};
+        assert(ClassifySecondaryContactRectangle(&p,&extent) == cases[i].expected);
+    }
+    const CameraVector inner = {-6.0f,0.0f,0.0f}, graze = {-6.125f,0.0f,0.0f};
+    assert(owner->state == 1 && !registry->executedScripts);
+    owner->state = 2;
+    assert(ClassifySecondaryContactRectangle(&inner,&extent) == 0);
+    assert(ClassifySecondaryContactRectangle(&graze,&extent) == 2);
+    owner->state = 1;
+    host->animations = &retention;
+    assert(ClassifySecondaryContactRectangle(&inner,&extent) == 0);
+    assert(ClassifySecondaryContactRectangle(&graze,&extent) == 2);
+
+    host->animations = 0;
+    owner->graceTime.current = 0;
+    assert(ClassifySecondaryContactRectangle(&inner,&extent) == 1);
+    assert(owner->state == 4 && registry->executedScripts == 34 && file.unknown130 == 33);
+}
+
 void RotatedExtents(float x,float y)
 {
     float *values=reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(owner)+0x9e4);
@@ -243,7 +279,7 @@ int main()
     for(int locking=0;locking<2;++locking)
     {
         g_MainRuntime.flags=locking?0x8000:0;Boundaries();Unordered();Gates();ActualTransition();
-        RotatedGeometry();RotatedGatesAndTransition();
+        RectangleBoundaries();RotatedGeometry();RotatedGatesAndTransition();
     }
     assert(!g_PrimaryRandomState.calls && !g_TextRandomState.calls);
     DeleteCriticalSection(&g_MainRuntime.criticalSections[9]);

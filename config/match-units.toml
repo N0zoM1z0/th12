@@ -18737,6 +18737,27 @@ linkages = [
   { offset = 123, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x00453E20, addend = 0 },
 ]
 
+[units.classify-secondary-contact-rectangle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryContactRectangle.cpp"
+inputs = ["src/SecondaryContactRectangle.hpp", "src/SecondaryContactClassification.hpp"]
+support_sources = ["src/SessionActorRecordTick.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryContact.cpp", "probes/session-actor-record-tick-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/SecondaryContactRectangle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordTickProbe@4"
+functions = ["ClassifySecondaryContactRectangle"]
+symbol = "?ClassifySecondaryContactRectangle@@YAHPBUCameraVector@@PBUSecondaryContactExtent@@@Z"
+target_address = 0x00437810
+size = 366
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 14, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
+  { offset = 142, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+  { offset = 219, type = "REL32", symbol = "?EnterSecondaryContactState@@YGXPAUSecondaryActorReferencesView@@@Z", target = 0x00438370 },
+  { offset = 237, type = "DIR32", symbol = "__real@4038000000000000", target = 0x004A4258 },
+]
+
 [units.tick-session-actor-record]
 frontier = true
 artifact_kind = "linked-pe"
