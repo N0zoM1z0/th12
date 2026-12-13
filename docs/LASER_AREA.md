@@ -346,3 +346,23 @@ infinite children, capacity rejection, sample Z versus child origin Z,
 line offscreen effects, and unordered rectangle bounds. It checks publication
 of the real allocated child before the test-only initializer is called.
 This does not establish full native-family runtime equivalence.
+
+### Recover the child publication captures and cold-validate the selected revision
+
+Both rectangle workers now use the captured count and serial members across
+allocation/constructor, read the live serial after construction, and capture
+the old list tail once for both link writes. This matches the native child
+publication sequence, rather than rereading owner->last after writing the
+child's previous pointer. The infinite worker also captures its manager after
+computing the residual position and reading descriptor/variant, before the
+remaining live parameter reads. Keep these data dependencies even though the
+compiler's extent becomes shorter rather than closer for the line worker.
+
+The final targeted cold build of both rectangle owners succeeds, with the
+complete receipt-bound primary contributions at **1,541/1,583** (line; 38/39
+native roles, only one missing security-cookie call) and **1,392/1,395**
+(infinite; 39/39 roles). Strict extent checks reject both. The aligned frames
+remain 0x35C/0x354 and 0x354/0x34C respectively. The real-CRT straight-family
+fixture passes again with both lock modes and actual child constructors.
+This supersedes the previous incremental size observations without claiming
+exactness for either large owner.

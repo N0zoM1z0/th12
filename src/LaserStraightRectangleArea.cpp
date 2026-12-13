@@ -40,14 +40,17 @@ typedef char RectangleLineLayout[(
 __forceinline bool AppendRectangleLine(RectangleLaserOwnerView *owner,
     const LaserLineInitialDataView &settings)
 {
-    if (owner->count >= 256) return false;
-    ++owner->serial;
-    if (static_cast<int>(owner->serial) < 0x10000) owner->serial = 0x10000;
+    int &count = owner->count;
+    if (count >= 256) return false;
+    unsigned int &serial = owner->serial;
+    ++serial;
+    if (static_cast<int>(serial) < 0x10000) serial = 0x10000;
     LaserLineInf *line = new LaserLineInf;
-    reinterpret_cast<RectangleLineStateView *>(line)->id = owner->serial;
-    line->previous = owner->last;
-    owner->last->next = line;
-    ++owner->count;
+    reinterpret_cast<RectangleLineStateView *>(line)->id = serial;
+    LaserDataInf *previous = owner->last;
+    line->previous = previous;
+    previous->next = line;
+    ++count;
     owner->last = line;
     line->Slot04(&settings);
     return true;
@@ -218,11 +221,11 @@ int LaserInfiniteInf::Slot18(const CameraVector *center, const CameraVector *siz
         while (index < count && !selected[index]) { ++index; ++run; }
         LaserLineInitialDataView settings;
         memset(&settings, 0, sizeof(settings));
-        RectangleLaserOwnerView *owner = static_cast<RectangleLaserOwnerView *>(g_SessionOwner44f4);
         settings.value010 = settings.length = static_cast<float>(run * 16.0);
         settings.position = RunPosition(origin, step, start);
         settings.descriptor = input.descriptor;
         settings.variant = input.variant;
+        RectangleLaserOwnerView *owner = static_cast<RectangleLaserOwnerView *>(g_SessionOwner44f4);
         settings.speed = 8.0f;
         settings.angle = angle;
         settings.value01c = state.width;
