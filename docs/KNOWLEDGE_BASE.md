@@ -45,6 +45,16 @@ arithmetic do not change. A real timer-provider split reaches 13,264 with
 all call roles in a diagnostic link, not an accepted change. See
 [the full worker](ANIMATION_VM_EXECUTION.md#default-vector-copies-and-narrow-comparison-lanes).
 
+## Dispatcher literals and mixed switch tail
+
+In the actual secondary actor dispatcher graph, private line-boundary
+constants swallowed six dispatcher operand bindings (192.0 and float-rounded
+pi). Direct boundary literals retain the public `__real` operands without
+changing the 17,640-byte dispatch extent or losing any of its 486 calls.
+The 356-byte selector followed by two difficulty tables is now verified as
+data by the linked Oracle; all selector bytes and fixed destinations still
+participate in comparison. See [the dispatcher](ACTOR_DISPATCHER.md#rebind-shared-floating-constants-without-changing-dispatcher-code).
+
 ## Title main-menu repeat and clamp ordering
 
 Read the two directional repeats independently after their pressed tests.

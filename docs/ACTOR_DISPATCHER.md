@@ -2305,3 +2305,32 @@ agree when compared by instruction and branch role. The target aligns the
 loop at `0x00418EE0`; the seven-byte `lea esp,[esp]` between the initial guard
 and loop body is emitted alignment, not missing source. Do not reproduce it
 with an inert statement.
+
+### Rebind shared floating constants without changing dispatcher code
+
+In the actual dispatcher graph, the line boundary provider's private
+`192.0` and float-rounded pi objects absorbed six operands from the
+instruction dispatcher. Express the boundary's nonzero playfield and
+reflection constants directly as literals. VC9 now exposes the native `__real` symbols at all
+six sites, with no ABI or flag change. The cold dispatcher is still
+17,640/17,740 bytes with all 486 direct calls, 348 decoded absolute fields,
+143 classes and interval deviation 190. The sole remaining extra role is
+a live-flags test; the missing roles are the second release's section
+address, import and depth decrement. No anonymous operand remains.
+
+A normal-COFF sound provider exposes a second 192.0 object without
+binding the dispatcher's operand. Normal-COFF line boundary binds all six,
+but changes unrelated intervals. The literal source change instead leaves
+the 701-byte dispatcher boundary contribution and its 19 field roles in
+place. The independent cold boundary remains 691/677 bytes, with all 19
+roles, including all six previously anonymous edge or reflection operands;
+its focused VC9/CRT example passes. Neither owner is exact.
+
+An explicit relative release depth read and write keeps both unlock tails
+and rejoins the absolute branch without the extra flag test. With the
+public constants it gives 17,656 bytes, all 350 native absolute roles and
+one extra depth operand. The extra read is not native, and the 263/272
+intervals worsen to 468/493 and 329/296. The increment/decrement-expression
+control still merges both tails. Neither control replaces the selected
+source. The mixed switch-tail proof now covers both complete candidates
+without interpreting the selector bytes as instructions.

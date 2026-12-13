@@ -290,3 +290,10 @@ expands the creator to 590 bytes. Expressing the inlined timer stores directly
 retains the complete 582-byte owner and all 14 fields, but leaves exactly the
 same 14 differing register encodings. Neither variant replaces the maintained
 creator. No diagnostic earns exact credit.
+
+Extracting the real ending setup, list publication, or the complete
+post-update tail into inline helpers does not change the 582-byte
+contribution or its 14 differences in the dispatcher graph. A size-only
+profile instead emits 444 bytes with six of the 14 native fields. Neither
+lexical extraction nor a blanket size preference is a fix for the live
+ESI/EDI assignments.

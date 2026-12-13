@@ -178,6 +178,16 @@ graph specializes the registry receiver to the live renderer global, but
 still stacks the VM. The dispatcher retains both publishers in that control
 while its interval deviation worsens; the receiver change is not maintained.
 
+Retaining the actual related/inherited creation callers and the three
+hint-publication sites in the current dispatcher graph leaves front at
+93/118 and back at 124/123.
+The general factory also writes an initial zero into the hidden output in
+the positioned-binder graph; native only writes the published ID. Direct
+conditional initialization removes that store, but gives 355/369 bytes
+with an extra four-byte reservation. Reordering the ordinary/positioned
+bind choice leaves that result; the native-shaped three-test selection is
+357/369. None of these result-storage controls is selected.
+
 Private read-only reviews, CFG audit, comparisons and test logs live under
 `.analysis/scene-vm-factory/`; canonical outputs remain under `build/match/` and
 `build/match-linked/`. No game files, toolchains or analyzer databases are

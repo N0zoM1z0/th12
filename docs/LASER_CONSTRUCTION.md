@@ -252,7 +252,11 @@ provider, without the extra normal-object ABI probe; it passes only EDX as
 native does. Selected cold size is 691/677 and the real dispatcher retained
 relink is 701/677. Both include all 19 roles, but neither is exact: the
 factory argument, register scheduling, FP cleanup and no-crossing exit
-layout still differ. The focused real-CRT boundary fixture passes.
+layout still differ. The focused real-CRT boundary fixture passes. Using the
+actual edge and reflection literals instead of private constant objects
+retains these extents and gives all eleven constant uses public symbol
+bindings. This also recovers six previously anonymous operands in the
+[dispatcher](ACTOR_DISPATCHER.md#rebind-shared-floating-constants-without-changing-dispatcher-code).
 Direct free-function
 factory trials in both logical argument orders, with all seven real callers,
 still used stack settings and `RET 8`. The incremental dispatcher relink has

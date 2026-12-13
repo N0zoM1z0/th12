@@ -27,13 +27,7 @@ typedef char LaserLineBoundaryStateLayout[(
     offsetof(LaserLineBoundaryStateView, boundaryState) == 0x430 &&
     offsetof(LaserLineBoundaryStateView, settings) == offsetof(LaserLineInf, extension)) ? 1 : -1];
 
-const double kPi = 3.1415927410125732;
-const double kLeft = -192.0;
-const double kRight = 192.0;
 const double kTop = 0.0;
-const double kBottom = 448.0;
-const double kWidth = 384.0;
-const double kHeight = 896.0;
 
 // The polar result occupies the XY prefix of the final endpoint snapshot.
 struct LaserBoundaryEndpoint
@@ -56,8 +50,8 @@ __forceinline bool AboveEdge(float point, float edge)
 
 __forceinline bool PointWithinBounds(const LaserBoundaryEndpoint &point, float margin)
 {
-    return !(point.xy.x + margin <= kLeft || point.xy.x - margin >= kRight ||
-        point.xy.y + margin <= kTop || point.xy.y - margin >= kBottom);
+    return !(point.xy.x + margin <= -192.0 || point.xy.x - margin >= 192.0 ||
+        point.xy.y + margin <= kTop || point.xy.y - margin >= 448.0);
 }
 }
 
@@ -93,14 +87,14 @@ int LaserLineInf::Slot40()
         }
         crossedBoundary = 1;
     }
-    if ((state.edgeFlags & 2) && endpoint.xy.y > kBottom)
+    if ((state.edgeFlags & 2) && endpoint.xy.y > 448.0)
     {
         if (!(state.edgeFlags & 0x10))
         {
             LaserLineInitialDataView &settings =
                 *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
             memcpy(&settings.position, &endpoint, sizeof(endpoint));
-            state.settings.position.y = static_cast<float>(kHeight - state.settings.position.y);
+            state.settings.position.y = static_cast<float>(896.0 - state.settings.position.y);
             state.settings.angle = -angle;
             state.settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
@@ -114,8 +108,8 @@ int LaserLineInf::Slot40()
             LaserLineInitialDataView &settings =
                 *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
             memcpy(&settings.position, &endpoint, sizeof(endpoint));
-            settings.position.x = static_cast<float>(-settings.position.x - kWidth);
-            state.settings.angle = NormalizeAngle(static_cast<float>(-angle - kPi));
+            settings.position.x = static_cast<float>(-settings.position.x - 384.0);
+            state.settings.angle = NormalizeAngle(static_cast<float>(-angle - static_cast<double>(3.14159265358979323846f)));
             state.settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
@@ -129,8 +123,8 @@ int LaserLineInf::Slot40()
             LaserLineInitialDataView &settings =
                 *reinterpret_cast<LaserLineInitialDataView *>(extension.bytes);
             memcpy(&settings.position, &endpoint, sizeof(endpoint));
-            settings.position.x = static_cast<float>(kWidth - settings.position.x);
-            state.settings.angle = NormalizeAngle(static_cast<float>(-angle - kPi));
+            settings.position.x = static_cast<float>(384.0 - settings.position.x);
+            state.settings.angle = NormalizeAngle(static_cast<float>(-angle - static_cast<double>(3.14159265358979323846f)));
             state.settings.speed = state.boundarySpeed;
             reinterpret_cast<const SessionLaserFactorySettingsView *>(&settings)->CreateSessionLaser(0);
         }
