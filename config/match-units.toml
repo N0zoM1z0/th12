@@ -37510,3 +37510,49 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8 },
   { offset = 34, type = "REL32", symbol = "?UpdateSessionActorRecordPool@@YAHPAUSessionActorFilesStorageView@@@Z", target = 0x0040A020 },
 ]
+
+[units.run-frame-pulse-worker]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/FramePulseWorker.cpp"
+inputs = ["src/FramePulseWorker.hpp", "src/FrameClock.hpp"]
+support_sources = ["src/FrameClock.cpp", "probes/frame-pulse-worker-context.cpp"]
+output_dir = "build/match-linked/FramePulseWorker"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "FramePulseWorkerProbe"
+functions = ["RunFramePulseWorker"]
+symbol = "?RunFramePulseWorker@@YAXXZ"
+target_address = 0x0044D190
+size = 181
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 32 },
+  { offset = 22, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 32 },
+  { offset = 34, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x00498084, addend = 0 },
+  { offset = 53, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x004508B0, addend = 0 },
+  { offset = 59, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 36 },
+  { offset = 65, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 44 },
+  { offset = 80, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 52 },
+  { offset = 88, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 52 },
+  { offset = 96, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 44 },
+  { offset = 120, type = "DIR32", symbol = "__real@3f91111111111111", target = 0x004A3DE8, addend = 0 },
+  { offset = 147, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 52 },
+  { offset = 159, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 76 },
+  { offset = 169, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 32 },
+]
+
+[units.frame-pulse-thread]
+artifact_kind = "linked-pe"
+source = "src/FramePulseWorker.cpp"
+inputs = ["src/FramePulseWorker.hpp", "src/FrameClock.hpp"]
+support_sources = ["src/FrameClock.cpp", "probes/frame-pulse-worker-context.cpp"]
+output_dir = "build/match-linked/FramePulseWorker"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "FramePulseWorkerProbe"
+functions = ["FramePulseThread"]
+symbol = "?FramePulseThread@@YGIXZ"
+target_address = 0x0044D250
+size = 18
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?RunFramePulseWorker@@YAXXZ", target = 0x0044D190, addend = 0 },
+  { offset = 7, type = "DIR32", symbol = "?g_FramePulseState@@3UFramePulseStateView@@A", target = 0x004B0CF8, addend = 12 },
+]

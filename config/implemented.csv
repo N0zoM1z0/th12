@@ -1214,3 +1214,5 @@ DrawSessionActorRecordLayer
 DrawSessionActorRecordPool
 SessionActorFilesDrawCallback
 SessionActorFilesUpdateCallback
+RunFramePulseWorker
+FramePulseThread
