@@ -247,6 +247,32 @@ void ExplicitIntegerArithmetic()
         }
     }
 }
+void ExplicitIntegerCompoundArithmetic()
+{
+    const int opcodes[] = {6, 8, 10, 12, 14, 16};
+    const int results[] = {4, -13, -21, -68, -4, -1};
+    for (int i = 0; i < 6; ++i)
+    {
+        for (int mask = 0; mask < 4; ++mask)
+        {
+            Program program;
+            Command &op = program.Add(opcodes[i], 0, static_cast<unsigned short>(mask));
+            op.args[0].integer = mask & 1 ? 10000 : -17;
+            op.args[1].integer = mask & 2 ? 10001 : 4;
+            program.Add(2);
+            Vm vm; Start(vm, program);
+            vm.integers[0] = -17;
+            vm.integers[1] = 4;
+            assert(Execute(vm) == 1 && !vm.instruction);
+            assert(vm.integers[1] == 4);
+            if (mask & 1)
+                assert(vm.integers[0] == results[i] && op.args[0].integer == 10000);
+            else
+                assert(vm.integers[0] == -17 && op.args[0].integer == results[i]);
+            assert(op.args[1].integer == (mask & 2 ? 10001 : 4));
+        }
+    }
+}
 void CapturedFloatArithmetic()
 {
     // Use an integer reference not exactly representable as float. The
@@ -1909,7 +1935,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
+    EntryAndClock(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();

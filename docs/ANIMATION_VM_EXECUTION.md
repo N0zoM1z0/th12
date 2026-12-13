@@ -625,3 +625,26 @@ the selector, unchanged inputs, two secondary RNG calls, no
 primary RNG calls, the live file replacement and the captured
 instruction advance. The fixture passes. Other historical caller
 graphs are not rebuilt for this checkpoint.
+
+### Recover the integer compound-assignment operand branches
+
+Opcodes 6, 8, 10, 12, 14 and 16 explicitly select the referenced or
+literal right operand before resolving the destination. This retains
+the native read-before-write order and all existing word arithmetic.
+The five compound-assignment intervals now have their native lengths;
+the ordinary assignment interval improves from 53 to 58 against 62.
+
+The fresh selected cold primary contribution is **13,124/12,992**
+bytes, with all 435 linked roles and 112 switch entries. Summed
+destination-interval deviation decreases from 598 to 566, although
+the whole extent grows by 28 bytes. The shared literal/random-result
+store experiment raises the deviation to 584 and is not selected.
+Scoped child-offset capture experiments also failed to improve the
+selected overall layout. The strict extent comparison rejects the
+complete owner; no exact credit.
+
+The affected real-CRT VM fixture passes after rebuilding the changed
+VM and driver and linking the maintained providers. Twenty-four new
+examples cover the six assignment opcodes and all four literal/reference
+masks, including signed division/remainder and preservation of source
+words. Other historical caller graphs are not rebuilt in this checkpoint.

@@ -733,7 +733,11 @@ Dispatch:
     // Arithmetic and value services.
     case 6:
     {
-        int right = Integer(vm, instruction, 1);
+        int right;
+        if (instruction->references & 2)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            right = instruction->Operands()[1].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = right;
         break;
@@ -866,7 +870,11 @@ Dispatch:
     }
     case 8:
     {
-        int right = Integer(vm, instruction, 1);
+        int right;
+        if (instruction->references & 2)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            right = instruction->Operands()[1].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = Add(*destination, right);
         break;
@@ -880,7 +888,11 @@ Dispatch:
     }
     case 10:
     {
-        int right = Integer(vm, instruction, 1);
+        int right;
+        if (instruction->references & 2)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            right = instruction->Operands()[1].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = Subtract(*destination, right);
         break;
@@ -894,7 +906,11 @@ Dispatch:
     }
     case 12:
     {
-        int right = Integer(vm, instruction, 1);
+        int right;
+        if (instruction->references & 2)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            right = instruction->Operands()[1].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = Multiply(*destination, right);
         break;
@@ -908,7 +924,11 @@ Dispatch:
     }
     case 14:
     {
-        int right = Integer(vm, instruction, 1);
+        int right;
+        if (instruction->references & 2)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            right = instruction->Operands()[1].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = *destination / right;
         break;
@@ -922,7 +942,11 @@ Dispatch:
     }
     case 16:
     {
-        int right = Integer(vm, instruction, 1);
+        int right;
+        if (instruction->references & 2)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            right = instruction->Operands()[1].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = *destination % right;
         break;
