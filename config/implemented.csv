@@ -1216,3 +1216,4 @@ SessionActorFilesDrawCallback
 SessionActorFilesUpdateCallback
 RunFramePulseWorker
 FramePulseThread
+StartFramePulseWorker

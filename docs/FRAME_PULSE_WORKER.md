@@ -40,3 +40,25 @@ deliberately between exact interval boundaries, avoiding an
 assumption about cumulative double rounding at an exact multiple.
 No original game thread is launched and no product linkage is
 claimed.
+
+## Pulse start owner (0044D140)
+
+The complete 70-byte entry clears the receiver's low three flags and
+tick count, then calls the maintained base RuntimeWorkerView::Stop.
+It publishes the real 0044D250 entry pointer, sets active to one and
+stopRequested to zero, and calls _beginthreadex with default security,
+zero stack size, null context, zero creation flags and the receiver's
+thread-ID slot. Store the returned handle even on failure. The callback
+has no consumed formal; the pointer conversion preserves the native
+CRT boundary without asserting a different callback body. The static
+state used by the callback is not replaced with the supplied receiver.
+No original incoming start caller is confirmed.
+
+The selected cold graph includes the actual base Stop, pulse worker,
+entry and clock providers. All four linked fields, including both
+entry-pointer occurrences, and the entire 70-byte primary owner
+replay with zero differences. The real-CRT startup fixture checks four
+combinations of old signaled handle and success/failure. It uses the
+actual base Stop and real event handles, observes the CRT start call,
+checks the full receiver projection and distinct untouched global
+state, and never creates a worker thread. All cases pass.

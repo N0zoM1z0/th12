@@ -832,6 +832,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044CFE0,unknown,PbgWinResourceMemoryFile,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x0044D020,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044D110,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0044D140,unknown,FramePulseStart,indeterminate,unknown,th12-frame-pulse-start-origin-2026-12-13
 0x0044D190,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044D250,unknown,FramePulseWorker,indeterminate,unknown,th12-frame-pulse-thread-origin-2026-12-13
 0x0044D280,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

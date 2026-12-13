@@ -1217,3 +1217,4 @@ SessionActorFilesDrawCallback,0x0040A220,function
 SessionActorFilesUpdateCallback,0x0040A1F0,function
 RunFramePulseWorker,0x0044D190,function
 FramePulseThread,0x0044D250,function
+StartFramePulseWorker,0x0044D140,function
