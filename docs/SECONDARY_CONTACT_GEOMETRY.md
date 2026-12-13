@@ -32,3 +32,27 @@ distinct explicit owner, and the transition gate. The actual transition
 is an observation boundary in this fixture, not a replacement production
 implementation. The maintained transition and its dependencies are
 included in the selected linked comparison graph.
+
+## In-place vector reuse and aligned angle storage
+
+The native rotation overwrites the original XY pair and the two bounds
+are reused between the outer and inner comparisons. Express those
+operations as in-place CameraVector XY assignments, leaving the unused Z
+members untouched. Evaluate the half-width and half-length comparisons in
+their observed order rather than precomputing both doubles. The unaligned
+vector control gives 538/555 and 663/674. Aligning just the local point or
+a returned two-component delta did not reproduce the native stack
+realignment and reduced the candidate sizes substantially.
+
+The selected control preserves the rounded negative angle in an aligned
+single-precision local, read by both float-overload trigonometric calls.
+It restores the native EBP prologue and ESP alignment, with a 3Ch rather
+than 34h local frame. Both complete cold contributions now have **557/555**
+and **682/674** bytes, all five and six external fields respectively.
+Address-normalized positional diagnostics improve from 535 to 445 and
+639 to 572 differing/missing positions. These counts are diagnostic only;
+both complete strict comparisons reject the extent. The double-overload
+control loses the native float-result staging and gives 525/555 and
+650/674; retain the float overload. The focused real-CRT geometry/gate
+fixture passes again. Remaining differences are frame allocation, local
+homes and x87 scheduling, not missing geometric paths.
