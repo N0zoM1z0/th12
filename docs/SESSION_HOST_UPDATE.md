@@ -207,20 +207,28 @@ control, not the selected interpreter or a new exact claim.
 
 Build the alternate caller, not the interpreter, as normal COFF. This
 keeps the interpreter's stack input and `RET 4` while allowing LTCG with
-the registered host, real timers and positioned formatter. With both
-layout lookup orders restored, the cold full interpreter contribution is
-**4,412/4,468 bytes**, with all **136 calls and 152 absolute roles**, no
-extra roles, and all three native tables. The 10-byte registered callback
-and 41-byte decoder still have their previous extents. The wait interval
-is 141/140: the actual timer pair retains both zero resets and the sound
-edge. The actual formatter keeps both styled output/event paths, but its
-private font input still differs, and opcode 17 is 728/709.
+the registered host, real timers and positioned formatter. That graph
+reached 4,412/4,468 bytes with all 288 roles but kept the child in EDI and
+reserved `0x4C`.
 
-The interpreter holds the stack-sourced child in EDI rather than EBP and
-reserves `0x4C` rather than `0x48`. The strict extent gate still rejects it.
-Also bringing in the real lookup folds a renderer sample and a lookup;
-that control is not selected. The exact standalone tick keeps its own
-independent recipe, in which the interpreter is normal COFF instead.
+Retaining the actual `RenderSpriteText` adapter recovers the formatter's
+EDI font input and, in the interpreter, the native EBP child, `0x48` frame,
+and early stack load before saving ESI/EDI. Put the clock on the left of
+the due-frame comparison to restore native memory-versus-register `CMP`
+and `JL`. The first `0x79` bytes now agree in a prefix diagnostic excluding
+the two bound absolute operands; the following branch target and the full
+owner still need comparison. The new cold contribution is **4,380/4,468
+bytes** with all **136 calls and 152 absolute roles**, all three tables,
+and no extra roles. Opcode 11 keeps both zero resets at 141/140 bytes;
+opcode 17 keeps both formatted event paths at 699/709. The 10-byte
+registered callback and 41-byte decoder retain their previous extents.
+
+The positioned formatter itself is 148/157, with its buffer frame and
+adapter's text-pointer ABI still open. Including both lower raster
+providers leaves these sizes and roles unchanged; adding the real lookup
+to the earlier formatter/timer graph folded a renderer sample and lookup.
+The strict extent gate still rejects the interpreter. The exact standalone
+tick keeps its own recipe, in which the interpreter is normal COFF instead.
 
 ### Opcode 21 completion setup (`00421350`)
 

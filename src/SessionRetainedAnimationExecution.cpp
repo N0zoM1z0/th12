@@ -209,7 +209,7 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
         clock.previous = frame - 1;
         clock.fraction = static_cast<float>(frame);
     }
-    while (Instruction(self).frame <= clock.current)
+    while (clock.current >= Instruction(self).frame)
     {
         switch (Instruction(self).opcode)
         {
