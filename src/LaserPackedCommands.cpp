@@ -147,8 +147,11 @@ __forceinline void DecodeLaserCommands(Laser *laser)
             QueuePositionedSound(command.values[2].integer, laser->position.x);
             break;
         case 0x20000:
+            fields.flags |= 0x20000;
+            SetStageTimer(&fields.timed[6].time, command.values[2].integer);
+            break;
         case 0x40000:
-            fields.flags |= type;
+            fields.flags |= 0x40000;
             // Both selectors really address the same +1BC timer.
             SetStageTimer(&fields.timed[6].time, command.values[2].integer);
             break;

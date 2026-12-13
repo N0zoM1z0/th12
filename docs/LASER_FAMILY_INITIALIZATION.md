@@ -373,3 +373,17 @@ reference angle and polar, timer initialization, live command mutation,
 rebind, two-record request copying, cursor jumps and high-bit transition.
 It uses the real request constructor, emission loop, timer and VM reset;
 record creation, sound, binder and virtual transition are test observers.
+
+### Retain the two native shared-timer dispatch arms
+
+Use separate constant-bit cases for 20000h and 40000h, both targeting
++1BC, instead of joining the cases before the store and call. The natural
+source now retains both native timer invocations. Selected cold complete
+owners are **1,596/1,604** (line) and **1,684/1,712** (curve), with 22/23
+and 23/24 external roles and seven local fields each. All selector bytes
+remain identical; the only missing external role in each is memset,
+replaced by the genuine separately compiled request constructor. A
+primary-only /Ob2 control did not improve the result and was discarded.
+The selected cold rebuild and both-family real-CRT fixture pass again;
+strict extent checks still reject. No exact promotion or change to the
+accepted shared request constructor is claimed.
