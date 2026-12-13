@@ -21758,7 +21758,6 @@ relocations = [
 ]
 
 [units.laser-line-deceleration-control]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserDecelerationControls.cpp"
 inputs = ["src/LaserDataConstruction.hpp", "src/SessionActorEmissionFields.hpp", "src/SessionObjectPolar.hpp", "src/SoundEffectEnqueue.hpp"]
@@ -21780,7 +21779,6 @@ linkages = [
 ]
 
 [units.laser-curve-deceleration-control]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserDecelerationControls.cpp"
 inputs = ["src/LaserDataConstruction.hpp", "src/SessionActorEmissionFields.hpp", "src/SessionObjectPolar.hpp", "src/SoundEffectEnqueue.hpp"]

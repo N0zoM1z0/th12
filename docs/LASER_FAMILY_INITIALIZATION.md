@@ -308,3 +308,26 @@ rejects; no exact promotion. The VC9 real-CRT focused fixture passes ordered
 fractional scale, all-outside removal, protection/wait countdown, live
 truncation, 16-unit threshold, graze rate and single second-VM invocation.
 Virtual/contact/ANM observers are test-only; runtime equivalence is open.
+
+## Match both family deceleration controls (`00429400`, `0042D6E0`)
+
+The existing natural slot+34 bodies for line and curve are now accepted in
+their selected, targeted cold VC9 graph. Both complete **279-byte** primary
+contributions replay all five linked fields at native offsets with zero
+byte differences. This verifies the existing source rather than inventing
+another owner or counting a size-only result. The native optional sound
+comes from line+638 or curve+630 and runs before the restart count, live
+angle addition, magnitude capture and timer reset. The expiry arm still
+publishes velocity but does not advance the reset timer. Preserve the
+unchanged velocity Z lane and unrelated control bits.
+
+The new real-CRT `test-laser-deceleration-controls.py` fixture uses the real
+polar and timer providers. It exercises fractional deceleration, restart
+sound ordering with a test observer that changes the live command fields,
+first-use timer initialization, retained alternate scale on terminal reset,
+family-specific sound offsets, silent expiry, count/flag updates and XY
+publication without overwriting Z. Both families pass. The sound observer
+is test-only; the selected comparison binds the actual sound enqueue source.
+The vector-control operand-reversal trial did not improve either 231-byte
+owner (still six differences at +106..111) and was reverted; no new source
+or exact claim for those two.
