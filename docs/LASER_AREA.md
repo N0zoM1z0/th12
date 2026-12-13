@@ -689,3 +689,32 @@ comparison reports four differing register-encoding bytes at +51/+54/
 instead of the original ECX/EDX. This is the same remaining distinction as
 the mode3 update. No source register constraints or padding, and no
 exact promotion. The already tested production source is unchanged.
+
+## Mode 1 eight-record motion (`00407B80`)
+
+The B4h record contains the VM ID, the actual 34h motion, enabled word
+at +84, timer +88, last displacement +9C, tracked actor +A8, ordinal
++AC and damage-area pointer +B0. The 798-byte record update starts
+with a new-timer-frame check. Below frame 90 it captures the reference
+position as the orbit anchor, increases radius by one, and turns by the
+float-rounded pi/30. Until (ordinal+9)*10 it still captures the anchor
+and turns without increasing radius. At launch clear both orbit flags,
+use the previous displacement's atan2 and length for direction/speed.
+Later, if the master exists, acquire the nearest eligible actor within
+512; preserve the previous target if master is absent. Reject excluded
+actors; otherwise steer by a rounded tenth of the angle difference,
+accelerate by 0.2 below pi/12 (cap 8) or decelerate by 0.7 at/above pi/4
+(floor 1). An unordered angle does not take the deceleration path. With
+no target, decay speed by 0.9 only outside the centered 320x384 rectangle.
+On every call (even the same integer frame), capture old position, advance
+and compose the actual motion, look up the VM and translate XYZ to stage
+coordinates, publish the movement delta, then advance the actual timer.
+
+Initial cold primary 780/798 had 37/38 fields; a variable renderer input
+in the lookup context prevents constant-only specialization and restores
+the global renderer load. Selected cold **786/798**, all 38 linked roles,
+no extra or anonymous fields; strict extent rejects. The real-CRT motion
+fixture uses the actual motion, polar, normalization, nearest-target,
+geometry, timer and lookup sources. It passes orbit growth, orbit hold,
+launch, speed limits, exclusion, outside decay, same-frame integration,
+missing VM and position/delta synchronization. No exact promotion.
