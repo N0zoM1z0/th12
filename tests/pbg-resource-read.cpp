@@ -1,5 +1,6 @@
 #include "PbgResFileRuntime.hpp"
 #include "PbgLowLevelFile.hpp"
+#include "PbgMemoryFile.hpp"
 #include "Archive.hpp"
 #include "ByteCipher.hpp"
 #include <assert.h>
@@ -26,6 +27,7 @@ extern const unsigned int g_PbgFileVtable[] = {
     MemberWord(&PbgLowLevelFileView::Seek)
 };
 extern const unsigned int g_PbgIFileVtable[] = {0};
+extern const unsigned int g_PbgMemFileVtable[] = {0};
 
 ArchiveCipherRule g_ArchiveCipherRules[8];
 static int traces;
@@ -99,6 +101,27 @@ void CheckArchive()
     assert(second && !memcmp(second, "AAAAAAAAAAAAA", 13));
     free(second);
     assert(stream.seeks == 2 && stream.reads == 2);
+    {
+        PbgMemoryFileView memory;
+        memory.vtable = g_PbgMemFileVtable;
+        memory.buffer = memory.cursor = 0;
+        memory.length = 0;
+        assert(memory.Open("fixture/payload.bin", "r"));
+        assert(memory.Size() == 13 && memory.Tell() == 0);
+        unsigned char output[16];
+        assert(memory.Read(output, 5) == 5 && memory.Tell() == 5);
+        assert(memory.Seek(-2, 1) && memory.Tell() == 3);
+        assert(memory.Seek(-1, 2) && memory.Tell() == 12);
+        assert(memory.Read(output, sizeof(output)) == 1 && output[0] == 'A');
+        assert(!memory.Read(output, 1) && memory.Tell() == 13);
+        assert(!memory.Seek(13, 0) && !memory.Seek(0, 1));
+        assert(memory.Seek(0, 0) && memory.Tell() == 0);
+        assert(!memory.Seek(-1, 0) && !memory.Seek(-13, 2));
+        memory.Reset();
+        assert(!memory.buffer && !memory.cursor && !memory.length);
+    }
+    assert(stream.seeks == 3 && stream.reads == 3);
+
     assert(!ReadPbgResourceByName("fixture/missing.bin") && traces == 1);
     stream.failSeek = true;
     assert(!ReadPbgResourceByName("fixture/payload.bin") && traces == 2);
@@ -124,6 +147,19 @@ void CheckDisk()
     void *bytes = ReadPbgResourceByName(path);
     assert(bytes && !memcmp(bytes, payload, sizeof(payload)));
     free(bytes);
+    {
+        PbgMemoryFileView memory;
+        memory.vtable = g_PbgMemFileVtable;
+        memory.buffer = memory.cursor = 0;
+        memory.length = 0;
+        assert(memory.Open(path, "r"));
+        unsigned char output[8];
+        assert(memory.Size() == sizeof(payload) && memory.Tell() == 0);
+        assert(memory.Read(output, sizeof(output)) == sizeof(payload));
+        assert(!memcmp(output, payload, sizeof(payload)));
+        assert(memory.Seek(-2, 2) && memory.Tell() == sizeof(payload) - 2);
+        assert(memory.Read(output, 2) == 2 && !memcmp(output, payload + sizeof(payload) - 2, 2));
+    }
     // Deletion proves that both successful wrappers released the open handle.
     assert(DeleteFileA(path));
     assert(!GetPbgResourceSizeByName(path));

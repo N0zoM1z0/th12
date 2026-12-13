@@ -32,15 +32,17 @@ with all ten field roles (including its static handler); strict extent
 rejects. Moving the result initialization earlier did not improve the
 size owner. No exact credit for that owner or for unreviewed EH data.
 
-The real-CRT fixture uses an independent, tiny LZSS literal stream
-with the actual archive lookup, cipher and decoder, the actual memory
-file opener, and a real temporary disk file with the actual maintained
-file open/IO/destructor providers. It checks archive name resolution,
-case-insensitive member lookup, missing members without disk fallback,
-the decompressed byte, read position, file contents, size and handle
-closure (deletion succeeds), and missing disk files. The fixture
+The real-CRT fixture uses a synthetic LZSS literal and overlapping
+backreference stream with the actual archive lookup, cipher and decoder,
+the actual memory-file opener, and a real temporary disk file with the
+maintained file open/IO/destructor providers. It checks both prefixed and
+unprefixed archive names, case-insensitive member lookup, missing members
+without disk fallback, decompressed bytes, seek/read failure, memory-file
+cursor movement and short final reads, reset, disk file contents, size and
+handle closure (deletion succeeds), and missing disk files. The fixture
 provides synthetic vtable and archive directory inputs; it does not
-claim original-game data equivalence. The existing native equal-packed-
+claim original-game data equivalence.
+The existing native equal-packed-
 and-unpacked-length path may return a freed allocation when no output
 buffer is provided; this reconstruction preserves that provider and
 does not exercise or claim to repair its ownership issue.

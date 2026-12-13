@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/pbg-resource-read'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/PbgResourceRead.cpp', 'src/PbgResourceLookup.cpp', 'src/PbgArchivedResourceSize.cpp', 'src/PbgLowLevelFile.cpp', 'src/PbgLowLevelFileIO.cpp', 'src/PbgFileOpen.cpp', 'src/PbgDiskPath.cpp', 'src/Archive.cpp', 'src/ArchiveLookup.cpp', 'src/ArchiveDecompress.cpp', 'src/ByteCipher.cpp', 'tests/pbg-resource-read.cpp']
+    sources = ['src/PbgResourceRead.cpp', 'src/PbgMemoryFile.cpp', 'src/PbgMemoryFileSeek.cpp', 'src/PbgResourceLookup.cpp', 'src/PbgArchivedResourceSize.cpp', 'src/PbgLowLevelFile.cpp', 'src/PbgLowLevelFileIO.cpp', 'src/PbgFileOpen.cpp', 'src/PbgDiskPath.cpp', 'src/Archive.cpp', 'src/ArchiveLookup.cpp', 'src/ArchiveDecompress.cpp', 'src/ByteCipher.cpp', 'tests/pbg-resource-read.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
