@@ -36935,3 +36935,72 @@ linkages = [
   { offset = 286, type = "REL32", symbol = "?RequestSoundEffectStop@@YGXH@Z", target = 0x00453F10, addend = 0 },
   { offset = 315, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
 ]
+
+[units.draw-text-surface-with-font]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceFontDrawing.cpp"
+inputs = ["src/TextSurfaceFont.hpp", "src/TextSurface.hpp"]
+support_sources = ["src/TextSurfaceFont.cpp", "src/TextSurfaceTemporaryFont.cpp", "src/StlStringInstances.cpp", "probes/text-surface-font-context.cpp"]
+normal_support_sources = ["src/TextSurfaceFont.cpp", "src/StlStringInstances.cpp"]
+output_dir = "build/match-linked/TextSurfaceFontDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TextSurfaceFontProbe@36"
+functions = ["DrawTextSurfaceWithFont"]
+symbol = "?DrawTextSurfaceWithFont@@YG_NPAUTextSurfaceView@@PBDHHPAUHFONT__@@KK@Z"
+target_address = 0x0044DE50
+size = 525
+linkages = [
+  { offset = 69, type = "DIR32", symbol = "__imp__SelectObject@8", target = 0x0049802C },
+  { offset = 82, type = "DIR32", symbol = "__imp__SetBkMode@8", target = 0x0049801C },
+  { offset = 95, type = "DIR32", symbol = "__imp__DrawTextA@20", target = 0x00498208 },
+  { offset = 112, type = "DIR32", symbol = "__imp__SetTextColor@8", target = 0x00498018 },
+  { offset = 437, type = "DIR32", symbol = "__imp__SetTextColor@8", target = 0x00498018 },
+  { offset = 507, type = "DIR32", symbol = "__imp__SelectObject@8", target = 0x0049802C },
+]
+
+[units.construct-text-surface-font]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceFont.cpp"
+inputs = ["src/TextSurfaceFont.hpp", "src/TextSurface.hpp"]
+support_sources = ["src/TextSurfaceFontDrawing.cpp", "src/TextSurfaceTemporaryFont.cpp", "src/StlStringInstances.cpp", "probes/text-surface-font-context.cpp"]
+normal_support_sources = ["src/StlStringInstances.cpp"]
+output_dir = "build/match-linked/TextSurfaceFontConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TextSurfaceFontProbe@36"
+functions = ["ConstructTextSurfaceFont"]
+symbol = "??0TextSurfaceFontView@@QAE@XZ"
+target_address = 0x0044D420
+size = 111
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??0TextSurfaceFontView@@QAE@XZ", target = 0x00496F7B, eh_static = true },
+  { offset = 16, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 62, type = "DIR32", symbol = "?g_FontFaceGothic@@3QBDB", target = 0x004A245C },
+  { offset = 86, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z", target = 0x0044EC80 },
+]
+
+[units.draw-text-surface-with-temporary-font]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceTemporaryFont.cpp"
+inputs = ["src/TextSurfaceFont.hpp", "src/TextSurface.hpp"]
+support_sources = ["src/TextSurfaceFontDrawing.cpp", "src/TextSurfaceFont.cpp", "src/StlStringInstances.cpp", "probes/text-surface-font-context.cpp"]
+normal_support_sources = ["src/StlStringInstances.cpp", "src/TextSurfaceFont.cpp"]
+output_dir = "build/match-linked/TextSurfaceTemporaryFont"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TextSurfaceFontProbe@36"
+functions = ["DrawTextSurfaceWithTemporaryFont"]
+symbol = "?DrawTextSurfaceWithTemporaryFont@@YG_NPAUTextSurfaceView@@PBDHHHKK@Z"
+target_address = 0x0044DD70
+size = 222
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 24, type = "REL32", symbol = "??0TextSurfaceFontView@@QAE@XZ", target = 0x0044D420 },
+  { offset = 55, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x00498030 },
+  { offset = 120, type = "DIR32", symbol = "__imp__CreateFontA@56", target = 0x00498034 },
+  { offset = 152, type = "REL32", symbol = "?DrawTextSurfaceWithFont@@YG_NPAUTextSurfaceView@@PBDHHPAUHFONT__@@KK@Z", target = 0x0044DE50 },
+  { offset = 169, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x00498030 },
+  { offset = 194, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+  { offset = 212, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]

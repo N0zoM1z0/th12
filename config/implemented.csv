@@ -1191,3 +1191,6 @@ ReadTextSurface
 WriteTextSurface
 BlendTextSurface
 UpdateSecondaryBeamShot
+DrawTextSurfaceWithFont
+DrawTextSurfaceWithTemporaryFont
+ConstructTextSurfaceFont

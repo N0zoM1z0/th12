@@ -1192,3 +1192,6 @@ ReadTextSurface,0x0044E060,function
 WriteTextSurface,0x0044E130,function
 BlendTextSurface,0x0044E210,function
 UpdateSecondaryBeamShot,0x0043A6B0,function
+DrawTextSurfaceWithFont,0x0044DE50,function
+DrawTextSurfaceWithTemporaryFont,0x0044DD70,function
+ConstructTextSurfaceFont,0x0044D420,function
