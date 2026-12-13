@@ -396,6 +396,13 @@ remain unchanged pending the other inline-site comparisons.
 
 ### Remaining frame and branch placement
 
+The nominal opcode-75 interval is 41/143 bytes, but the native subtraction
+body ends at the jump at `00456450`, making its actual path 45 bytes. The
+following bytes are the event-wait rewind and first angular-velocity arm,
+not missing subtraction work. Placing explicit rewind and X-update labels
+beside case 75 in the timer-split source still leaves the compiler's
+interval at 41 bytes with the same complete call and field rosters.
+
 The 182 body-order inversions come from moving the two stop destinations
 from after the comparisons to the end; the other 108 destination classes
 remain in native order. Sharing an explicit comparison outcome over all
