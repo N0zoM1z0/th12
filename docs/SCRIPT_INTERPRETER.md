@@ -201,6 +201,17 @@ and the missing interpreter call unchanged. The VC9/CRT conditional-jump cases d
 taken relative target from the ordinary next instruction on both opcodes,
 using float-tagged conditions converted to integer before testing.
 
+Opcode 84's native float-tag path converts through `__ftol2_sse`, negates
+that integer, and pushes from the same four-byte cell as the integer-tag
+path. The two paths have separate push calls, both passing the tag in DL.
+Volatile capture of either the float input or the converted integer restores
+both calls and the CRT role, but duplicates five unrelated push sites and
+moves the entire resource-context frame from `0x128` to `0x1A8`. Both
+controls give 7,526 bytes and 203 field roles, including all 198 native
+roles; opcode 84 is 115/107. A size-optimized split instead requests
+`__ftol2`, not `__ftol2_sse`. None is selected: keep the smaller shared
+source until the split can preserve the other arms.
+
 ## Actual-source execution
 
 ```bash

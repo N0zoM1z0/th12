@@ -86,9 +86,13 @@ fields, current source/header/tool/producer receipts and every native byte agree
 for the three exact owners. Push's candidate folds the destination addition
 into an indexed store, whereas native first adds stack base to the destination
 then stores through it. The whole-owner size guard rejects 70 versus 71 bytes.
-An explicit DWORD-assignment diagnostic has the same frontier; the maintained
-source retains the ordinary memcpy expression. No Oracle changes, size waiver,
-sliced comparison or padding are used.
+Explicit union assignment and a volatile destination DWORD both retain the
+70-byte contribution with its first difference at `+0x37`. Capturing the
+value bits in a separate local before computing the destination also stays
+70 bytes but diverges at `+0x2C`. The independent recipe recovers the native
+EAX/DL/stack ABI; the all-typed interpreter graph still stacks the tag. Keep
+the ordinary memcpy expression. No size waiver, sliced comparison or padding
+is used.
 
 The five previously exact script lookup/stop/frame helpers passed explicit cold
 regression after refining the shared physical header. New private reviews,
