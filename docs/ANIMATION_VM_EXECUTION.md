@@ -369,6 +369,18 @@ a diagnostic link. Marking the timer declaration `noinline` only in ANM
 has no effect. Do not select the provider split before reviewing its other
 native inline sites and replaying its actual affected consumers.
 
+Both scene transition starters inline the frame assignment. Their native
+scale stores are at `004058BF` (frame 60) and `00405847` (frame 30). The
+circular damage allocator also inlines the assignment, with a dynamic
+frame and a scale store at `00439173`. The green trail (frame 1), pulse
+(frame 0), and ribbon emitter (frame 0) store the scale at `0041067E`,
+`00410782`, and `0046A2B8` respectively, followed by their inlined frame
+stores. If the timer provider is made out-of-line for the animation
+interpreter, preserve the inline assignment at these sites. A recipe
+which includes `StageTween.cpp` may use such a site only through a
+support owner; a zero timer-call count in the primary manifest alone
+is not evidence that the recipe is unaffected.
+
 ### Remaining frame and branch placement
 
 The 182 body-order inversions come from moving the two stop destinations
