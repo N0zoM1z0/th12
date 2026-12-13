@@ -43,9 +43,11 @@ checkpoint was 13,312/12,992 with one missing call (the event timer) and the
 `0xE4/0xD4` frame still open. Use ordinary-COFF angle services for the
 closed-ribbon turn constant's public binding; the interpreter extent and
 arithmetic do not change. Keep the event timer assignment out-of-line and
-retain the separately identified inline assignments. The cold worker is
-13,248/12,992 with all 271 calls and 435 decoded roles, but its frame and
-fixed destinations still differ. See [the event checkpoint](ANIMATION_VM_EXECUTION.md#preserve-the-event-assignment-call).
+retain the separately identified inline assignments. The selected raw
+component snapshot and secondary bitfields for opcodes 83/87/99 recover the
+native `0xD4` frame. The cold worker is 13,192/12,992 with all 271 REL32 and
+435 decoded fields, but register layout and fixed destinations still differ.
+See [the selected checkpoint](ANIMATION_VM_EXECUTION.md#select-the-raw-offset-snapshot-and-secondary-flags).
 
 ## Scene VM publication
 
