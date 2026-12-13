@@ -220,6 +220,33 @@ void ArithmeticAndReferences()
     assert(vm.positionTween.target.x == -16777216.0f && vm.positionTween.target.y == 16777216.0f &&
            vm.positionTween.target.z == -16777216.0f);
 }
+void ExplicitIntegerArithmetic()
+{
+    const int opcodes[] = {18, 20, 22, 24, 26};
+    const int expected[] = {-13, -21, -68, -4, -1};
+    for (int i = 0; i < 5; ++i)
+    {
+        for (int mask = 0; mask < 8; ++mask)
+        {
+            Program program;
+            Command &op = program.Add(opcodes[i], 0, static_cast<unsigned short>(mask));
+            op.args[0].integer = mask & 1 ? 10002 : 0;
+            op.args[1].integer = mask & 2 ? 10000 : -17;
+            op.args[2].integer = mask & 4 ? 10001 : 4;
+            program.Add(2);
+            Vm vm; Start(vm, program);
+            vm.integers[0] = -17;
+            vm.integers[1] = 4;
+            vm.integers[2] = 99;
+            assert(Execute(vm) == 1 && !vm.instruction);
+            assert(vm.integers[0] == -17 && vm.integers[1] == 4);
+            if (mask & 1)
+                assert(vm.integers[2] == expected[i] && op.args[0].integer == 10002);
+            else
+                assert(op.args[0].integer == expected[i] && vm.integers[2] == 99);
+        }
+    }
+}
 void CapturedFloatArithmetic()
 {
     // Use an integer reference not exactly representable as float. The
@@ -1854,7 +1881,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); ArithmeticAndReferences(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
+    EntryAndClock(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();

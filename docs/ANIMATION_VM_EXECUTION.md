@@ -567,3 +567,33 @@ interpreter and test source. All existing tests and the new 19 captured
 arithmetic examples pass. They cover each of the nine opcodes with literal
 and referenced operands and a two-reference subtraction distinguishing
 single-precision rounding from wider integer arithmetic.
+
+### Recover explicit integer reference branches
+
+The original integer comparison arms resolve the first operand on a
+separate reference/literal branch before reading the second operand.
+The five three-operand integer arithmetic instructions similarly retain
+independent literal/reference paths for both source operands, with
+the first or second word captured before resolving the destination.
+Express those explicit branches in natural C++, preserving the current
+left-to-right evaluation, wrapped arithmetic and destination fallback.
+An integer spill-only control gave 13,024 bytes and interval deviation
+728. Explicit arithmetic branches instead give 13,040 bytes and
+deviation 658; adding the six comparison first-operand branches
+gives **13,072/12,992** bytes in the fresh selected cold primary graph,
+with interval deviation **630** (prior 714). All 435 linked roles,
+112 switch entries and native D4h frame remain. Cases 20/22/24/26
+now have their native 91/83/96/96-byte intervals; comparison cases
+28/30/32/34/36/38 have 52/52/52/52/52/49-byte intervals, all native.
+Case 18 is 84/93. The extra 80 bytes in the whole owner mean that
+this selection trades exact total extent for substantially more
+faithful individual branch layout; strict size comparison rejects.
+A rounded-float helper control increased deviation to 758 and was
+not selected. No exact credit is claimed.
+
+The real-CRT VM execution fixture recompiles the changed interpreter
+and test source and reuses unchanged previously built fixture support
+objects. It passes all existing examples and 40 new integer arithmetic
+cases covering the five opcodes and all eight operand/destination
+reference masks, signed division and remainder, and direct literal
+destination writes. This is source protocol verification.

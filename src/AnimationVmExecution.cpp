@@ -164,7 +164,11 @@ Dispatch:
         goto Dispatch;
     case 28:
     {
-        int left = Integer(vm, instruction, 0);
+        int left;
+        if (instruction->references & 1)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+        else
+            left = instruction->Operands()[0].integer;
         int right = Integer(vm, instruction, 1);
         if (!(left == right)) goto AdvanceInstruction;
         goto ConditionalJump;
@@ -178,7 +182,11 @@ Dispatch:
     }
     case 30:
     {
-        int left = Integer(vm, instruction, 0);
+        int left;
+        if (instruction->references & 1)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+        else
+            left = instruction->Operands()[0].integer;
         int right = Integer(vm, instruction, 1);
         if (!(left != right)) goto AdvanceInstruction;
         goto ConditionalJump;
@@ -192,7 +200,11 @@ Dispatch:
     }
     case 32:
     {
-        int left = Integer(vm, instruction, 0);
+        int left;
+        if (instruction->references & 1)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+        else
+            left = instruction->Operands()[0].integer;
         int right = Integer(vm, instruction, 1);
         if (!(left < right)) goto AdvanceInstruction;
         goto ConditionalJump;
@@ -206,7 +218,11 @@ Dispatch:
     }
     case 34:
     {
-        int left = Integer(vm, instruction, 0);
+        int left;
+        if (instruction->references & 1)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+        else
+            left = instruction->Operands()[0].integer;
         int right = Integer(vm, instruction, 1);
         if (!(left <= right)) goto AdvanceInstruction;
         goto ConditionalJump;
@@ -220,7 +236,11 @@ Dispatch:
     }
     case 36:
     {
-        int left = Integer(vm, instruction, 0);
+        int left;
+        if (instruction->references & 1)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+        else
+            left = instruction->Operands()[0].integer;
         int right = Integer(vm, instruction, 1);
         if (!(left > right)) goto AdvanceInstruction;
         goto ConditionalJump;
@@ -234,7 +254,11 @@ Dispatch:
     }
     case 38:
     {
-        int left = Integer(vm, instruction, 0);
+        int left;
+        if (instruction->references & 1)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+        else
+            left = instruction->Operands()[0].integer;
         int right = Integer(vm, instruction, 1);
         if (!(left >= right)) goto AdvanceInstruction;
         goto ConditionalJump;
@@ -707,8 +731,16 @@ Dispatch:
     }
     case 18:
     {
-        int left = Integer(vm, instruction, 1);
-        int right = Integer(vm, instruction, 2);
+        int left;
+        if (instruction->references & 2)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            left = instruction->Operands()[1].integer;
+        int right;
+        if (instruction->references & 4)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[2].integer);
+        else
+            right = instruction->Operands()[2].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = Add(left, right);
         break;
@@ -723,8 +755,16 @@ Dispatch:
     }
     case 20:
     {
-        int left = Integer(vm, instruction, 1);
-        int right = Integer(vm, instruction, 2);
+        int left;
+        if (instruction->references & 2)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            left = instruction->Operands()[1].integer;
+        int right;
+        if (instruction->references & 4)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[2].integer);
+        else
+            right = instruction->Operands()[2].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = Subtract(left, right);
         break;
@@ -739,8 +779,16 @@ Dispatch:
     }
     case 22:
     {
-        int left = Integer(vm, instruction, 1);
-        int right = Integer(vm, instruction, 2);
+        int left;
+        if (instruction->references & 2)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            left = instruction->Operands()[1].integer;
+        int right;
+        if (instruction->references & 4)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[2].integer);
+        else
+            right = instruction->Operands()[2].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = Multiply(left, right);
         break;
@@ -755,8 +803,16 @@ Dispatch:
     }
     case 24:
     {
-        int left = Integer(vm, instruction, 1);
-        int right = Integer(vm, instruction, 2);
+        int left;
+        if (instruction->references & 2)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            left = instruction->Operands()[1].integer;
+        int right;
+        if (instruction->references & 4)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[2].integer);
+        else
+            right = instruction->Operands()[2].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = left / right;
         break;
@@ -771,8 +827,16 @@ Dispatch:
     }
     case 26:
     {
-        int left = Integer(vm, instruction, 1);
-        int right = Integer(vm, instruction, 2);
+        int left;
+        if (instruction->references & 2)
+            left = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer);
+        else
+            left = instruction->Operands()[1].integer;
+        int right;
+        if (instruction->references & 4)
+            right = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[2].integer);
+        else
+            right = instruction->Operands()[2].integer;
         int *destination = IntegerTarget(vm, instruction);
         *destination = left % right;
         break;
