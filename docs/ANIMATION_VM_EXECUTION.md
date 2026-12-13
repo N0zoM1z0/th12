@@ -381,6 +381,19 @@ which includes `StageTween.cpp` may use such a site only through a
 support owner; a zero timer-call count in the primary manifest alone
 is not evidence that the recipe is unaffected.
 
+On the 13,300-byte cold owner with the new publisher source, the split
+assignment diagnostic reaches **13,248/12,992** bytes, with all **271
+calls and 435 decoded roles** and none missing, extra or anonymous. The
+206-byte event interval still differs in register choice and control
+destinations. Explicitly testing for a missing fallback only after failing
+to find the requested marker restores the native fallback branch shape;
+it keeps the same extent and role set and does not recover the out-of-line
+call without the provider split. The out-of-line provider and explicit
+inline assignment preserve the green-trail initializer (308 bytes, nine
+fields) and circular-damage allocator (194 bytes, three fields) in
+receipt-checked diagnostic re-links. The maintained VM and timer sources
+remain unchanged pending the other inline-site comparisons.
+
 ### Remaining frame and branch placement
 
 The 182 body-order inversions come from moving the two stop destinations
