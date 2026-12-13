@@ -888,11 +888,12 @@ Dispatch:
             random = &g_TextRandomState;
         }
         float result = AnimationRandomRange(random, maximum);
+        float *destination = &instruction->Operands()[0].real;
         if (instruction->references & 1)
-            *AnimationFloatDestination(Arguments(vm), &instruction->Operands()[0].real) = result;
-        else
-            instruction->Operands()[0].real = result;
-        break;
+            destination = AnimationFloatDestination(Arguments(vm), destination);
+        *destination = result;
+        vm->instruction = instruction->Next();
+        goto Dispatch;
     }
     case 42:
     {
