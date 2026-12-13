@@ -37492,3 +37492,21 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8 },
   { offset = 26, type = "REL32", symbol = "?DrawSessionActorRecordLayer@@YGHHPAUSessionActorFilesStorageView@@@Z", target = 0x0040A150 },
 ]
+
+[units.session-actor-files-update-callback]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordUpdateCallback.cpp"
+inputs = ["src/SessionActorRecordUpdateCallback.hpp", "src/RuntimeSessionLifetime.hpp"]
+support_sources = ["src/SessionActorRecordPoolUpdate.cpp", "src/SessionActorRecordTick.cpp", "probes/session-actor-record-update-callback-context.cpp"]
+output_dir = "build/match-linked/SessionActorRecordUpdateCallback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordUpdateCallbackProbe@8"
+functions = ["SessionActorFilesUpdateCallback"]
+symbol = "?SessionActorFilesUpdateCallback@@YIHPAX@Z"
+target_address = 0x0040A1F0
+size = 40
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8 },
+  { offset = 34, type = "REL32", symbol = "?UpdateSessionActorRecordPool@@YAHPAUSessionActorFilesStorageView@@@Z", target = 0x0040A020 },
+]

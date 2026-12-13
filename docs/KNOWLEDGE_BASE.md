@@ -922,7 +922,9 @@ bytes. Const references to the two stage settings fields retained411/six and
 failed strict bindings. These bounded hypotheses are discarded. The masked
 duplicate scan still finds only40A20E's10-byte chain-thunk shape. Its actual
 265-byte provider40A020 now has [complete source](SESSION_ACTOR_RECORD_TICK.md)
-and a nonexact full support-owner comparison; the mask grants no exact credit.
+and a nonexact full support-owner comparison; the mask grants no exact credit. The complete registered callback is now
+[reviewed at 0040A1F0--0040A217](SESSION_ACTOR_RECORD_DRAWING.md#complete-registered-update-callback-0040a1f0);
+0040A20E is its internal fallback destination, not a separate owner.
 
 ## Exact replay-save/name drawing and final owner snapshots
 

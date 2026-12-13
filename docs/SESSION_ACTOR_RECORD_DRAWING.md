@@ -37,3 +37,31 @@ suppression, ignored renderer result and live successor/renderer changes
 after a draw. The renderer is an observation boundary in this fixture,
 not a replacement production implementation. This is bounded source
 evidence, not an original-game runtime equivalence claim.
+
+## Complete registered update callback (0040A1F0)
+
+The native initialization at 00409530 installs 0040A1F0 at update
+priority 21. The previous 0040A20E inventory row was only the internal
+fallback tail. The two conditional branches enter that tail from within
+the complete 40-byte function, with no raw exterior interior call/jump
+or absolute reference. Replace the fragment's inventory address with
+the complete registered boundary 0040A1F0--0040A217; this does not add
+an extra function candidate.
+
+The callback loads the dialogue owner's +60h flag word and tests bit
+zero of (flags >> 2) | flags. If either bit 0 or bit 2 is present it
+returns one without touching the record owner. Otherwise it calls the
+maintained 0040A020 pool update and returns that result. The pool's
+different bit 1/bit 10 conjunction is an inner tick-suppression
+condition, not the registered callback's gate.
+
+The selected cold graph contains both actual pool and record tick
+owners and the registered callback pointer. Its complete 40-byte
+primary owner binds both native fields at their exact offsets, with
+three differing bytes (30, 32, 38): the private pool input is EDI
+instead of ESI. The pool contribution is 256/265 with all six external
+roles. No exact credit. The real-CRT callback fixture links the actual
+pool update, observes the tick boundary, checks both outer gate bits,
+the inner pause combination, the 2000-slot sentinel, list order, live
+count, and timer advancement. All examples pass. It is not a claim of
+original-game runtime equivalence.

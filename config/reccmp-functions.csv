@@ -1214,3 +1214,4 @@ OpenPbgWinResourceMemoryFile,0x0044D020,function
 DrawSessionActorRecordLayer,0x0040A150,function
 DrawSessionActorRecordPool,0x0040A130,function
 SessionActorFilesDrawCallback,0x0040A220,function
+SessionActorFilesUpdateCallback,0x0040A1F0,function

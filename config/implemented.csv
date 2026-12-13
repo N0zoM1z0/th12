@@ -1213,3 +1213,4 @@ OpenPbgWinResourceMemoryFile
 DrawSessionActorRecordLayer
 DrawSessionActorRecordPool
 SessionActorFilesDrawCallback
+SessionActorFilesUpdateCallback

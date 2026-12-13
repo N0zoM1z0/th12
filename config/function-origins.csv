@@ -121,7 +121,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040A020,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040A130,unknown,SessionActorRecordDrawing,indeterminate,unknown,th12-session-actor-record-drawing-origin-2026-12-13
 0x0040A150,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
-0x0040A20E,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040A1F0,unknown,SessionActorRecordUpdateCallback,indeterminate,unknown,th12-session-actor-update-callback-origin-2026-12-13
 0x0040A220,unknown,SessionActorRecordDrawing,indeterminate,unknown,th12-session-actor-record-drawing-origin-2026-12-13
 0x0040A250,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040AA60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
