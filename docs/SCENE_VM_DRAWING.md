@@ -112,3 +112,37 @@ a twelve-byte local allocation versus native 24, directly stores the result,
 and commutes some x87 input loads; its tested rounding behavior does not waive
 those code differences. No padding, cropped extents or artificial ABI inputs
 are used.
+
+### Restore byte alpha gates and shared geometry
+
+The native dispatcher 0045C900 tests active/visible separately and
+compares the packed alpha byte in each gated arm, before transferring
+to the corresponding drawing service. Keep the immediate failure
+return for a zero alpha, independent successful return paths, and the
+shared position, parent-position and geometry locals for the two
+primitive families. The second dispatch still samples the live flags
+and colors after ApplyAnimationVmWorldState. Primitive modes are not
+newly alpha-gated. In the same record-drawing diagnostic graph this
+reduces the dispatcher from 1296 to 1240 bytes with 58 fields (one
+extra runtime pointer); that graph lacks the actual fog/primitive
+context and is not a selected comparison.
+
+The complete actual-provider cold graph now produces **1348/1264**
+(previous 1396/1264), with all 57 native field roles and the aligned
+64h frame (native 24h). The full strict extent check rejects.
+The related position-composition owner uses separately rounded
+intermediate and final vectors, and returns the final three words
+without another floating-point computation. A volatile local preserves
+the observed result homes; the raw word projection is for the existing
+VC9 i386 representation. Its complete contribution is **115/115**
+(previous 91/115), no linked fields, and 43 differing bytes. The
+native 18h local frame is recovered, but load order and raw-copy
+scheduling remain open. The direct float reload and alternate
+operand-order controls do not give a match.
+
+The actual VC9 CRT scene-drawing fixture passed with the selected
+source. The existing 294-byte strip and 246-byte fan owners also
+replay exactly, with all 11 and ten native fields, in the same fresh
+cold graph. The separate stage-layer graph was not rebuilt because
+its artifact family is absent; no stage-layer result is asserted.
+Neither the dispatcher nor the position helper receives exact credit.

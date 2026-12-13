@@ -2,9 +2,22 @@
 
 CameraVector __stdcall GetSceneAnimationPosition(const SceneAnimationVmView *vm)
 {
+    // The intermediate and returned position are separately rounded vectors.
     CameraVector sum={vm->position.x+vm->offset.x,vm->position.y+vm->offset.y,vm->position.z+vm->offset.z};
-    CameraVector result={sum.x+vm->extraOffset.x,vm->extraOffset.y+sum.y,vm->extraOffset.z+sum.z};
-    return result;
+    union RoundedPosition
+    {
+        CameraVector position;
+        unsigned int words[3];
+    };
+    volatile RoundedPosition rounded;
+    rounded.position.x=sum.x+vm->extraOffset.x;
+    rounded.position.y=vm->extraOffset.y+sum.y;
+    rounded.position.z=vm->extraOffset.z+sum.z;
+    RoundedPosition result;
+    result.words[0]=rounded.words[0];
+    result.words[1]=rounded.words[1];
+    result.words[2]=rounded.words[2];
+    return result.position;
 }
 
 int __stdcall DrawSceneAnimationVertexStrip(RenderBatchView *renderer,SceneAnimationVmView *vm,
@@ -68,36 +81,56 @@ int __stdcall DrawSceneAnimationVertexFan(RenderBatchView *renderer,SceneAnimati
 
 int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer,SceneAnimationVmView *vm)
 {
-    if(!(vm->flags.value&1) || !(vm->flags.value&2))return -1;
+    if(!(vm->flags.value&1))return -1;
+    if(!(vm->flags.value&2))return -1;
     AnimationVmView *plain=reinterpret_cast<AnimationVmView *>(vm);
     SceneVmGeometryView &geometry=*reinterpret_cast<SceneVmGeometryView *>(vm);
+    CameraVector position, parent;
+    float angle, width, height;
     switch((vm->flags.value>>23)&31)
     {
-    case 0:if(vm->color>>24)return DrawUnrotatedAnimationVm(renderer,plain);break;
-    case 1:if(vm->color>>24)return DrawAdaptiveAnimationVm(renderer,plain);break;
-    case 4:if(vm->color>>24)return DrawBillboardAnimationVm(renderer,plain);break;
-    case 5:if(vm->color>>24)return DrawProjectedAnimationVm(renderer,plain);break;
-    case 6:if(vm->color>>24)return DrawFoggedBillboardAnimationVm(renderer,plain);break;
-    case 7:if(vm->color>>24)return DrawFoggedProjectedAnimationVm(renderer,plain);break;
-    case 8:if(vm->color>>24)return DrawWorldAnimationVm(renderer,plain);break;
+    case 0:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawUnrotatedAnimationVm(renderer,plain);
+    case 1:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawAdaptiveAnimationVm(renderer,plain);
+    case 4:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawBillboardAnimationVm(renderer,plain);
+    case 5:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawProjectedAnimationVm(renderer,plain);
+    case 6:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawFoggedBillboardAnimationVm(renderer,plain);
+    case 7:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawFoggedProjectedAnimationVm(renderer,plain);
+    case 8:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawWorldAnimationVm(renderer,plain);
     case 17:
-        if(vm->color>>24)
-        {EnableRuntimeFog(&g_MainRuntime);DrawWorldAnimationVm(renderer,plain);DisableRuntimeFog(&g_MainRuntime);return 0;}
-        break;
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        EnableRuntimeFog(&g_MainRuntime);DrawWorldAnimationVm(renderer,plain);DisableRuntimeFog(&g_MainRuntime);return 0;
     case 9:case 12:case 13:
         return DrawSceneAnimationVertexStrip(renderer,vm,geometry.vertices,static_cast<unsigned int>(geometry.pointCount)*2);
     case 11:
         return DrawSceneAnimationVertexFan(renderer,vm,geometry.vertices,static_cast<unsigned int>(geometry.pointCount)*2);
-    case 2:if(vm->color>>24)return DrawUnroundedAnimationVm(renderer,plain);break;
-    case 3:if(vm->color>>24)return DrawAdaptiveUnroundedAnimationVm(renderer,plain);break;
+    case 2:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawUnroundedAnimationVm(renderer,plain);
+    case 3:
+        if(!reinterpret_cast<AnimationDrawVmView *>(vm)->color.bytes.alpha)return -1;
+        return DrawAdaptiveUnroundedAnimationVm(renderer,plain);
     case 14:case 18:case 19:case 20:
     {
-        float angle=vm->rotation.z;
-        float width=vm->width*vm->scaleX,height=vm->height*vm->scaleY;
-        CameraVector position=GetSceneAnimationPosition(vm);
+        angle=vm->rotation.z;
+        width=vm->width*vm->scaleX; height=vm->height*vm->scaleY;
+        position=GetSceneAnimationPosition(vm);
         if(vm->parent)
         {
-            CameraVector parent=GetSceneAnimationPosition(vm->parent);
+            parent=GetSceneAnimationPosition(vm->parent);
             position.x=parent.x+position.x;position.y=parent.y+position.y;
             width=vm->parent->scaleX*width;height=vm->parent->scaleY*height;
             angle=vm->parent->rotation.z+angle;
@@ -105,28 +138,28 @@ int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer,SceneAnimationVmVie
         renderer->ApplyAnimationVmWorldState(plain);
         switch((vm->flags.value>>23)&31)
         {
-        case 14:DrawScenePrimitive14(renderer,vm->color,position.x,position.y,width,height,angle);break;
-        case 18:DrawScenePrimitive18(renderer,vm->color,vm->alternateColor,position.x,position.y,width,height,angle);break;
-        case 19:DrawScenePrimitive19(renderer,vm->color,position.x,position.y,width,height,angle);break;
-        case 20:DrawScenePrimitive20(renderer,vm->color,vm->alternateColor,position.x,position.y,width,height,angle);break;
+        case 14:DrawScenePrimitive14(renderer,vm->color,position.x,position.y,width,height,angle);return 0;
+        case 18:DrawScenePrimitive18(renderer,vm->color,vm->alternateColor,position.x,position.y,width,height,angle);return 0;
+        case 19:DrawScenePrimitive19(renderer,vm->color,position.x,position.y,width,height,angle);return 0;
+        case 20:DrawScenePrimitive20(renderer,vm->color,vm->alternateColor,position.x,position.y,width,height,angle);return 0;
         }
         return 0;
     }
     case 15:case 16:
     {
-        float angle=vm->rotation.z,width=vm->width*vm->scaleX;
-        CameraVector position=GetSceneAnimationPosition(vm);
+        angle=vm->rotation.z; width=vm->width*vm->scaleX;
+        position=GetSceneAnimationPosition(vm);
         if(vm->parent)
         {
-            CameraVector parent=GetSceneAnimationPosition(vm->parent);
+            parent=GetSceneAnimationPosition(vm->parent);
             position.x=parent.x+position.x;position.y=parent.y+position.y;
             width=vm->parent->scaleX*width;angle=vm->parent->rotation.z+angle;
         }
         renderer->ApplyAnimationVmWorldState(plain);
         switch((vm->flags.value>>23)&31)
         {
-        case 15:DrawScenePrimitive15(renderer,vm->color,position.x,position.y,width,angle,geometry.pointCount,vm->alternateColor);break;
-        case 16:DrawScenePrimitive16(renderer,position.x,position.y,width,angle,geometry.pointCount,vm->color);break;
+        case 15:DrawScenePrimitive15(renderer,vm->color,position.x,position.y,width,angle,geometry.pointCount,vm->alternateColor);return 0;
+        case 16:DrawScenePrimitive16(renderer,position.x,position.y,width,angle,geometry.pointCount,vm->color);return 0;
         }
         return 0;
     }
