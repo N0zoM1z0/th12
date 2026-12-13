@@ -37353,3 +37353,59 @@ linkages = [
 "src/RuntimeWorker.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+
+[units.read-pbg-resource-by-name]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceRead.cpp"
+inputs = ["src/PbgResFileRuntime.hpp", "src/PbgLowLevelFile.hpp", "src/Archive.hpp"]
+support_sources = ["src/PbgResourceLookup.cpp", "src/PbgArchivedResourceSize.cpp", "src/PbgLowLevelFile.cpp", "src/PbgLowLevelFileIO.cpp", "src/PbgFileOpen.cpp", "src/PbgDiskPath.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "probes/pbg-resource-read-context.cpp"]
+normal_support_sources = ["src/PbgResourceLookup.cpp", "src/PbgLowLevelFileIO.cpp", "src/PbgFileOpen.cpp"]
+support_profiles = { "src/PbgLowLevelFile.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/PbgResourceRead"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgResourceReadProbe@28"
+functions = ["ReadPbgResourceByName"]
+symbol = "?ReadPbgResourceByName@@YIPAXPBD@Z"
+target_address = 0x0044C230
+size = 218
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?ReadPbgResourceByName@@YIPAXPBD@Z", target = 0x00496FD8, eh_static = true },
+  { offset = 20, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 40, type = "REL32", symbol = "?FindPbgResourceRecord@@YIPAUPbgResResourceRecordView@@PBD@Z", target = 0x0044C130 },
+  { offset = 54, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 74, type = "REL32", symbol = "?ReadArchivedFile@@YGPAEPAUArchiveStateView@@PBDPAE@Z", target = 0x0044B7B0 },
+  { offset = 97, type = "DIR32", symbol = "?g_PbgFileVtable@@3QBIB", target = 0x004A22DC },
+  { offset = 122, type = "DIR32", symbol = "?g_PbgFileReadMode@@3QBDB", target = 0x004A2334 },
+  { offset = 140, type = "REL32", symbol = "?Open@PbgLowLevelFileView@@QAEEPBD0@Z", target = 0x0044BDA0 },
+  { offset = 162, type = "DIR32", symbol = "__imp__GetFileSize@8", target = 0x004980B0 },
+  { offset = 172, type = "REL32", symbol = "?ReadWhole@PbgLowLevelFileView@@QAEPAXI@Z", target = 0x0044BFB0 },
+  { offset = 194, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4 },
+]
+
+[units.get-pbg-resource-size-by-name]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PbgResourceRead.cpp"
+inputs = ["src/PbgResFileRuntime.hpp", "src/PbgLowLevelFile.hpp", "src/Archive.hpp"]
+support_sources = ["src/PbgResourceLookup.cpp", "src/PbgArchivedResourceSize.cpp", "src/PbgLowLevelFile.cpp", "src/PbgLowLevelFileIO.cpp", "src/PbgFileOpen.cpp", "src/PbgDiskPath.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "src/ArchiveDecompress.cpp", "src/ByteCipher.cpp", "probes/pbg-resource-read-context.cpp"]
+normal_support_sources = ["src/PbgResourceLookup.cpp", "src/PbgLowLevelFileIO.cpp", "src/PbgFileOpen.cpp"]
+support_profiles = { "src/PbgLowLevelFile.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/PbgResourceRead"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgResourceReadProbe@28"
+functions = ["GetPbgResourceSizeByName"]
+symbol = "?GetPbgResourceSizeByName@@YIIPBD@Z"
+target_address = 0x0044C310
+size = 202
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$?GetPbgResourceSizeByName@@YIIPBD@Z", target = 0x00496FA8, eh_static = true },
+  { offset = 22, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 42, type = "REL32", symbol = "?FindPbgResourceRecord@@YIPAUPbgResResourceRecordView@@PBD@Z", target = 0x0044C130 },
+  { offset = 58, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
+  { offset = 77, type = "REL32", symbol = "?GetPbgArchivedResourceSize@@YGIPAUArchiveStateView@@PBD@Z", target = 0x0044B8E0 },
+  { offset = 102, type = "DIR32", symbol = "?g_PbgFileVtable@@3QBIB", target = 0x004A22DC },
+  { offset = 123, type = "DIR32", symbol = "?g_PbgFileReadMode@@3QBDB", target = 0x004A2334 },
+  { offset = 137, type = "REL32", symbol = "?Open@PbgLowLevelFileView@@QAEEPBD0@Z", target = 0x0044BDA0 },
+  { offset = 154, type = "DIR32", symbol = "__imp__GetFileSize@8", target = 0x004980B0 },
+  { offset = 176, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4 },
+]

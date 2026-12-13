@@ -1207,3 +1207,5 @@ ConstructSoundTestMenu
 RegisterSoundTestMenu
 DestroySoundTestMenu
 CreateSoundTestMenu
+ReadPbgResourceByName
+GetPbgResourceSizeByName
