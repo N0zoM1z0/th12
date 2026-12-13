@@ -1225,3 +1225,6 @@ PollIndexedKeyboardInput,0x00463260,function
 ReadCombinedInputButtons,0x004635D0,function
 CleanupSessionActorRecordsAboveLine,0x0040CBE0,function
 DamageSecondaryActorsAboveLine,0x004150C0,function
+EnableRuntimeDepthWrite,0x00430340,function
+DisableRuntimeDepthWrite,0x00430380,function
+FlushAndSetRuntimeRenderState,0x004303C0,function

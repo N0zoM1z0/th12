@@ -554,6 +554,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00430270,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004302C0,unknown,SceneVmDrawing,indeterminate,unknown,th12-scene-vm-drawing-origin-2026-11-26
 0x00430300,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
+0x00430340,unknown,RuntimeDepthWrite,indeterminate,unknown,th12-runtime-depth-write-origin-2026-12-13
+0x00430380,unknown,RuntimeDepthWrite,indeterminate,unknown,th12-runtime-depth-write-origin-2026-12-13
+0x004303C0,unknown,RuntimeDepthWrite,indeterminate,unknown,th12-runtime-depth-write-origin-2026-12-13
 0x00430500,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004306C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00430840,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

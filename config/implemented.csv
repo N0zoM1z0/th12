@@ -1224,3 +1224,6 @@ PollIndexedKeyboardInput
 ReadCombinedInputButtons
 CleanupSessionActorRecordsAboveLine
 DamageSecondaryActorsAboveLine
+EnableRuntimeDepthWrite
+DisableRuntimeDepthWrite
+FlushAndSetRuntimeRenderState
