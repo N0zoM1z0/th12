@@ -318,3 +318,31 @@ is 39 fields per owner. Line binds 37 native roles and infinite 38; both use
 one float16 reference instead of a native double16, and line lacks one of
 three native security-cookie calls. Candidate frames are 0x364 versus native
 0x354/0x34C. All other field roles bind; no exact credit is claimed.
+
+### Restore the shared sampling vector and first length test
+
+Use the actual three-component step storage, initialize Z before the polar
+call on its XY projection, and derive the first sample threshold from the
+same distance and half-step used by the loop continuation. Both are observed
+native operations, not artificial layout fields. The step projection preserves
+its three-component arithmetic and reduces each aligned frame by eight bytes.
+The derived threshold changes the compiler's initial float16 reference to the
+native double16 field. The zero-hit exit returns the existing hit count.
+
+Incremental complete PE/MAP/PDB diagnostics now give line **1,547/1,583**,
+38/39 native roles (missing one security-cookie call); infinite **1,398/1,395**,
+all 39/39 roles, no missing, extra or anonymous fields. Frames are now
+0x35C/0x354 and 0x354/0x34C. These are incremental comparisons without a cold
+receipt; neither owner is exact. The line extent is farther from native than
+in the initial cold graph, but its field roster and stack layout improve.
+
+The focused VC9 i386 real-CRT fixture `test-laser-straight-rectangle-area.py`
+passes both lock modes. It uses the real line/infinite constructors, real
+polar and geometry providers and observes item/animation and child initializer
+protocols only in test code. Cases include protection, exact 16-unit length
+thresholds, any-nonzero item flags, leading trim, middle split preserving
+opaque extension bytes, offscreen infinite residual creation, one-sample
+infinite children, capacity rejection, sample Z versus child origin Z,
+line offscreen effects, and unordered rectangle bounds. It checks publication
+of the real allocated child before the test-only initializer is called.
+This does not establish full native-family runtime equivalence.

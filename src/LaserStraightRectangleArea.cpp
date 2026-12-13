@@ -78,15 +78,15 @@ int LaserLineInf::Slot18(const CameraVector *center, const CameraVector *size,
     float halfHeight = static_cast<float>(0.5 * size->y);
     float left = center->x - halfWidth, top = center->y - halfHeight;
     float right = center->x + halfWidth, bottom = halfHeight + center->y;
-    SessionObjectPolarPair pair;
-    pair.SetPolar(angle, 8.0f);
-    CameraVector step = {pair.x, pair.y, 0.0f};
+    CameraVector step;
+    step.z = 0.0f;
+    reinterpret_cast<SessionObjectPolarPair *>(&step)->SetPolar(angle, 8.0f);
     CameraVector at = {position.x + step.x, position.y + step.y, position.z + step.z};
     at.z = 0.0f;
     step.x += step.x;
     step.y += step.y;
     step.z += step.z;
-    if (length >= 16.0)
+    if (distance + 8.0 <= length)
     {
         do
         {
@@ -105,7 +105,7 @@ int LaserLineInf::Slot18(const CameraVector *center, const CameraVector *size,
             distance += 16.0;
         } while (distance + 8.0 <= length);
     }
-    if (!hits) return 0;
+    if (!hits) return hits;
     if (hits >= count)
     {
         state.disabled = 1;
@@ -171,15 +171,15 @@ int LaserInfiniteInf::Slot18(const CameraVector *center, const CameraVector *siz
     float halfHeight = static_cast<float>(0.5 * size->y);
     float left = center->x - halfWidth, top = center->y - halfHeight;
     float right = center->x + halfWidth, bottom = halfHeight + center->y;
-    SessionObjectPolarPair pair;
-    pair.SetPolar(angle, 8.0f);
-    CameraVector step = {pair.x, pair.y, 0.0f};
+    CameraVector step;
+    step.z = 0.0f;
+    reinterpret_cast<SessionObjectPolarPair *>(&step)->SetPolar(angle, 8.0f);
     CameraVector at = {step.x + position.x, position.y + step.y, position.z + step.z};
     at.z = 0.0f;
     step.x += step.x;
     step.y += step.y;
     step.z += step.z;
-    if (length > 16.0)
+    if (distance + 8.0 < length)
     {
         do
         {
@@ -199,7 +199,7 @@ int LaserInfiniteInf::Slot18(const CameraVector *center, const CameraVector *siz
             distance += 16.0;
         } while (distance + 8.0 < length);
     }
-    if (!hits) return 0;
+    if (!hits) return hits;
     int index = 0;
     while (index < count && selected[index]) ++index;
     if (index) length = 0.0f;
