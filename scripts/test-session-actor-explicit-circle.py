@@ -12,6 +12,8 @@ def main() -> None:
     directory.mkdir(parents=True, exist_ok=True)
     sources = (
         'src/SessionActorExplicitCircle.cpp',
+        'src/SessionActorUpperSweep.cpp',
+        'src/SecondaryActorPositionBounds.cpp',
         'src/SecondaryActorArea.cpp',
         'src/SecondaryCounter.cpp',
         'src/SessionActorRecordCleanup.cpp',

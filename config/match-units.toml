@@ -37704,3 +37704,52 @@ relocations = [
   { offset = 799, type = "REL32", symbol = "?MergeJoystickInput@@YIII@Z", target = 0x00462A80 },
   { offset = 814, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]
+
+[units.cleanup-session-actor-records-above-line]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorUpperSweep.cpp"
+inputs = ["src/SessionActorUpperSweep.hpp", "src/SessionActorRecordArea.hpp", "src/SessionActorFilesLifetime.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMasterLifecycle.hpp"]
+support_sources = ["src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SecondaryActorPositionBounds.cpp", "src/SecondaryItemFactory.cpp", "probes/session-actor-upper-sweep-context.cpp"]
+normal_support_sources = ["src/SessionActorRecordCleanup.cpp", "src/SecondaryActorPositionBounds.cpp", "src/SecondaryItemFactory.cpp"]
+output_dir = "build/match-linked/SessionActorUpperSweep"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionActorUpperSweepProbe@20"
+functions = ["CleanupSessionActorRecordsAboveLine"]
+symbol = "?CleanupSessionActorRecordsAboveLine@@YGHPAUSessionActorFilesStorageView@@PBUCameraVector@@MHH@Z"
+target_address = 0x0040CBE0
+size = 275
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC },
+  { offset = 43, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A3FD8 },
+  { offset = 155, type = "REL32", symbol = "?BeginSessionActorRecordCleanup@@YGHPAUSessionActorFileRecordView@@@Z", target = 0x0040C8B0 },
+  { offset = 161, type = "DIR32", symbol = "__real@40000000", target = 0x004A4014 },
+  { offset = 178, type = "REL32", symbol = "?IsSessionActorPositionOutside@@YIHPBUCameraVector@@MM@Z", target = 0x0040D560 },
+  { offset = 194, type = "DIR32", symbol = "__real@3f19999a", target = 0x004A41F4 },
+  { offset = 207, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 218, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0 },
+  { offset = 262, type = "REL32", symbol = "?DamageSecondaryActorsAboveLine@@YGXPBUCameraVector@@MH@Z", target = 0x004150C0 },
+]
+
+[units.damage-secondary-actors-above-line]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorUpperSweep.cpp"
+inputs = ["src/SessionActorUpperSweep.hpp", "src/SessionActorRecordArea.hpp", "src/SessionActorFilesLifetime.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryMasterLifecycle.hpp"]
+support_sources = ["src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SecondaryActorPositionBounds.cpp", "src/SecondaryItemFactory.cpp", "probes/session-actor-upper-sweep-context.cpp"]
+normal_support_sources = ["src/SessionActorRecordCleanup.cpp", "src/SecondaryActorPositionBounds.cpp", "src/SecondaryItemFactory.cpp"]
+output_dir = "build/match-linked/SessionActorUpperSweep"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionActorUpperSweepProbe@20"
+functions = ["DamageSecondaryActorsAboveLine"]
+symbol = "?DamageSecondaryActorsAboveLine@@YGXPBUCameraVector@@MH@Z"
+target_address = 0x004150C0
+size = 300
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 50, type = "DIR32", symbol = "__real@40000000", target = 0x004A4014 },
+  { offset = 233, type = "REL32", symbol = "?IsSecondaryActorPositionOutside@@YIHPBUCameraVector@@MM@Z", target = 0x0041C780 },
+  { offset = 249, type = "DIR32", symbol = "__real@3f19999a", target = 0x004A41F4 },
+  { offset = 262, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060 },
+  { offset = 273, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0 },
+]

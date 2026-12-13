@@ -1222,3 +1222,5 @@ DrawSceneDiffuseStrip
 DrawSceneDiffuseFan
 PollIndexedKeyboardInput
 ReadCombinedInputButtons
+CleanupSessionActorRecordsAboveLine
+DamageSecondaryActorsAboveLine

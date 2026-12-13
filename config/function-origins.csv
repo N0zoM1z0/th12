@@ -146,6 +146,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C480,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040C8B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040CAA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040CBE0,unknown,SessionActorUpperSweep,indeterminate,unknown,th12-upper-sweep-origin-2026-12-13
 0x0040CD00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040CE20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040CF60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
@@ -291,6 +292,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00414C60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00414DC0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00414F40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004150C0,unknown,SessionActorUpperSweep,indeterminate,unknown,th12-upper-sweep-origin-2026-12-13
 0x004151F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00415340,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004154C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
