@@ -54,3 +54,16 @@ positive/negative wraps, equality and refresh-bit transitions, the
 movement threshold, snap and two turn bands, nonzero emitter index
 and focus-indexed polar settings. It is a source protocol test, not
 an original-game runtime equivalence claim.
+
+## Direct movement adapters (00438D60 / 00438E70)
+
+Both adjacent eight-byte owners contain a direct call to their own
+movement worker, zero the integer result and return without a separate
+stack argument. Complete boundary review retains their distinct native
+addresses and found no exterior interior raw references. The original
+callback installation is still unverified; these are source-named
+adapters, not a claim of recovered registration data. The actual motion
+workers and math providers participate in the selected linked graph;
+both cold comparisons bind the sole REL32 and every byte with zero
+differences. The real-CRT fixture also calls each adapter, checks its
+zero result and observes the respective movement update.

@@ -1,4 +1,5 @@
 #include "ReferenceEmitterMotion.hpp"
+#include "ReferenceEmitterCallbacks.hpp"
 #include "SessionReferenceActive.hpp"
 #include "SecondaryReferenceState.hpp"
 #include <assert.h>
@@ -152,6 +153,16 @@ int main()
     g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(owner);
     Orbit();
     Trailing();
+    Reset();
+    assert(InvokeReferenceOrbitingEmitter(&emitter) == 0);
+    assert(emitter.position.x == 9192 && emitter.position.y == -200);
+    CheckAngle(0.10471975803375244f, Field<float>(0xa8));
+    Reset();
+    Moving(0.6f);
+    assert(InvokeReferenceTrailingEmitter(&emitter) == 0);
+    CheckAngle(0.4f, tail->angle);
+    CheckAngle(tail->angle, Field<float>(0xa8));
+
     free(owner);
     return 0;
 }

@@ -36819,3 +36819,37 @@ linkages = [
   { offset = 459, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
   { offset = 475, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
 ]
+
+[units.invoke-reference-orbiting-emitter]
+artifact_kind = "linked-pe"
+source = "src/ReferenceEmitterCallbacks.cpp"
+inputs = ["src/ReferenceEmitterCallbacks.hpp", "src/ReferenceEmitterMotion.hpp"]
+support_sources = ["src/ReferenceEmitterMotion.cpp", "src/SecondaryRibbonSegmentAngle.cpp", "src/AngleMath.cpp", "src/RecordPolarPairs.cpp", "probes/reference-emitter-callbacks-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp", "src/RecordPolarPairs.cpp"]
+output_dir = "build/match-linked/ReferenceEmitterCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReferenceEmitterCallbacksProbe@8"
+functions = ["InvokeReferenceOrbitingEmitter"]
+symbol = "?InvokeReferenceOrbitingEmitter@@YGHPAUReferenceActiveEmitter@@@Z"
+target_address = 0x00438D60
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?UpdateReferenceOrbitingEmitter@@YGXPAUReferenceActiveEmitter@@@Z", target = 0x00438D70 },
+]
+
+[units.invoke-reference-trailing-emitter]
+artifact_kind = "linked-pe"
+source = "src/ReferenceEmitterCallbacks.cpp"
+inputs = ["src/ReferenceEmitterCallbacks.hpp", "src/ReferenceEmitterMotion.hpp"]
+support_sources = ["src/ReferenceEmitterMotion.cpp", "src/SecondaryRibbonSegmentAngle.cpp", "src/AngleMath.cpp", "src/RecordPolarPairs.cpp", "probes/reference-emitter-callbacks-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp", "src/RecordPolarPairs.cpp"]
+output_dir = "build/match-linked/ReferenceEmitterCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReferenceEmitterCallbacksProbe@8"
+functions = ["InvokeReferenceTrailingEmitter"]
+symbol = "?InvokeReferenceTrailingEmitter@@YGHPAUReferenceActiveEmitter@@@Z"
+target_address = 0x00438E70
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?UpdateReferenceTrailingEmitter@@YGXPAUReferenceActiveEmitter@@@Z", target = 0x00438E80 },
+]

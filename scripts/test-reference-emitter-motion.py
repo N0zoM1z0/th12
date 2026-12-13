@@ -12,6 +12,7 @@ def main() -> None:
     directory.mkdir(parents=True, exist_ok=True)
     sources = (
         'src/ReferenceEmitterMotion.cpp',
+        'src/ReferenceEmitterCallbacks.cpp',
         'src/SecondaryRibbonSegmentAngle.cpp',
         'src/AngleMath.cpp',
         'src/RecordPolarPairs.cpp',
