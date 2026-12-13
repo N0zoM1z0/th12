@@ -204,3 +204,14 @@ wrapper 46/54, rotated quad 700/672 and mode dispatch 124/108. Complete candidat
 PDB ownership and exhaustive field inventories are retained under
 `.analysis/handoff/`. No new exact credit or whole-product claim follows from
 refreshing those receipts.
+
+### Reset the shared renderer buffer owners
+
+`ResetRenderBatchBuffers` now uses the reviewed `SceneRendererView` instead
+of a duplicate partial layout, and captures the two buffer bases before
+publishing the corresponding cursor fields. Cold canonical replay retains
+the complete 56-byte owner and its global field; differences decrease from
+23 to 20. Both zero stores now use EDX as in the target, but XOR scheduling
+remains late. A focused real-CRT fixture confirms all other renderer storage
+is unchanged and repeated reset is idempotent. The full renderer integration
+fixture was not rerun. No exact promotion.
