@@ -240,3 +240,29 @@ The VC9 real-CRT `test-laser-vector-controls.py` passes for both nominal
 families, including scaled acceleration of all three components, angle
 calculation, equality at the rounded-float threshold, timer advancement
 and expiry that clears only the active control bit.
+
+## Curve-family strip drawing (`0042CCA0`)
+
+The curve vtable +0C is a complete 911-byte owner. The retained node record
+contains XYZ, angle and segment length at offsets 0/0C/10; the vertex buffer
+at +FA0 holds two 28-byte vertices per node. `LaserCurveDrawing.cpp` recovers
+both edge normals with float-rounded pi/2, normalization, shortest-arc
+midpoint correction, another normalization and the live half-width at +464.
+It writes full white diffuse color, RHW 1, normalized longitudinal U and
+V from first-VM corners 0 and 2, planar Z zero, and the separate stage
+translation after the node-relative position has been rounded. The actual
+strip provider receives the live node count times two and the original
+buffer. Its status is ignored. After that call the owner rereads count and
+renderer and draws the second VM at the current tail when firstTime.current
+is no greater than node count. No extra native-unobserved count guard is added.
+
+Initial cold 916/911 had 36 fields (several named constants remained anonymous);
+using literal float-rounded double constants and preserving the live renderer
+read gave 920/911, 37 bound fields. Reading the previous node's angle only
+after normalizing the current edge restores the remaining two pi/2 references.
+Selected cold full primary contribution: **918/911**, **39/39** uniquely bound
+native roles; the strict extent check still rejects it. No exact promotion.
+The VC9 real-CRT strip fixture passes straight geometry, opposite edge UVs,
+white diffuse/RHW, untouched buffer guard, +/-pi seam, the live renderer read,
+tail timing and empty-list submission. It uses real normalization/polar and
+test-only renderer observations, not native runtime equivalence.
