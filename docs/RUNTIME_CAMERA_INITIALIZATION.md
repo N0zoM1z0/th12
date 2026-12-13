@@ -64,3 +64,18 @@ match after address normalization; subsequent x87 scheduling and viewport
 store interleaving differ. No cold receipt or exact credit is claimed.
 The focused real-CRT fixture passes two full-runtime sentinel comparisons
 with opposite mode flags and repeated reset, including untouched bytes.
+
+### Cold typed-storage control
+
+Move the middle viewport completion into the first camera's vector setup
+and complete the first and third viewports before their final eye copies.
+The force-inlined and explicitly scoped aggregate controls both give
+698/705 bytes, all 62 roles and 463 shifted positional differences. The
+scoped version avoids retaining a separate unused vector helper, and the
+probe now supplies the actual typed MainRuntimeView storage, rather than
+an address anchor for that global. A full selected cold build produces a
+receipt and the strict comparator rejects the extent. All 147 initial
+bytes agree after address normalization. Although the extent is one byte
+farther from native than the first incremental control, the cold selected
+graph and explicit viewport order are retained; the remaining x87 scheduling
+is still unresolved. The sentinel fixture passes again.
