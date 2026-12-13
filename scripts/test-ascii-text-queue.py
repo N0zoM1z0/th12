@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/ascii-text-queue'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/AsciiTextQueue.cpp', 'tests/ascii-text-queue.cpp']
+    sources = ['src/AsciiTextQueue.cpp', 'src/AsciiTextQueueUpdate.cpp', 'tests/ascii-text-queue.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

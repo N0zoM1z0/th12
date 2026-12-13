@@ -4,6 +4,8 @@
 #include <string.h>
 #include <stdio.h>
 
+void __stdcall AdvanceAsciiTextQueue(AsciiSceneView *self);
+
 // Physical input storage only; no scene constructor or native frame is run.
 struct Fixture
 {
@@ -32,6 +34,39 @@ struct Fixture
         free(storage);
     }
 };
+
+static void TestQueueAdvance(AsciiSceneView *scene, AsciiTextQueueFields *queue)
+{
+    // Keep the complete record, not just the rendered fields. Include a
+    // negative zero, NaN payload, the wrapping minimum counter and stale tail.
+    AsciiQueuedText before[6];
+    const unsigned int lifetimes[] = {2, 0, 1, 0xffffffffu, 0x80000000u, 0};
+    for (int i = 0; i < 6; ++i)
+    {
+        memset(&queue->requests[i], 0x20 + i, sizeof(AsciiQueuedText));
+        queue->requests[i].value12c = lifetimes[i];
+        const unsigned int bits[] = {0x80000000u, 0x7fa12345u, 0x3f800000u};
+        memcpy(&queue->requests[i].position, bits, sizeof(bits));
+        memcpy(&before[i], &queue->requests[i], sizeof(before[i]));
+        --before[i].value12c;
+    }
+    queue->count = 6;
+    unsigned int selected = scene->selectedIndex;
+    AdvanceAsciiTextQueue(scene);
+    assert(queue->count == 3 && scene->selectedIndex == selected);
+    assert(!memcmp(&queue->requests[0], &before[0], sizeof(AsciiQueuedText)));
+    assert(!memcmp(&queue->requests[1], &before[2], sizeof(AsciiQueuedText)));
+    assert(!memcmp(&queue->requests[2], &before[4], sizeof(AsciiQueuedText)));
+    for (int i = 3; i < 6; ++i)
+        assert(!memcmp(&queue->requests[i], &before[i], sizeof(AsciiQueuedText)));
+    // No reads or writes of records are required for an empty/negative count.
+    AsciiQueuedText saved = queue->requests[0];
+    queue->count = -1;
+    AdvanceAsciiTextQueue(scene);
+    assert(queue->count == 0 && !memcmp(&queue->requests[0], &saved, sizeof(saved)));
+    AdvanceAsciiTextQueue(scene);
+    assert(queue->count == 0 && !memcmp(&queue->requests[0], &saved, sizeof(saved)));
+}
 
 int main()
 {
@@ -79,6 +114,7 @@ int main()
     reinterpret_cast<AsciiSceneView *>(snapshot)->selectedIndex = 4;
     assert(queue->count == 320 && !memcmp(snapshot, scene, sizeof(AsciiSceneView)));
     free(snapshot);
+    TestQueueAdvance(scene, queue);
     puts("ASCII queue and real-CRT format ordering passed");
     return 0;
 }

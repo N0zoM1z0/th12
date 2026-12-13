@@ -7,15 +7,28 @@ void __stdcall AdvanceAsciiTextQueue(AsciiSceneView *self)
 {
     AsciiTextQueueFields &queue = *reinterpret_cast<AsciiTextQueueFields *>(self);
     int kept = 0;
-    for (int index = 0; index < queue.count; ++index)
+    int index = 0;
+    AsciiQueuedText *begin = queue.requests;
+    if (index < queue.count)
     {
-        AsciiQueuedText &request = queue.requests[index];
-        if (static_cast<int>(--request.value12c) >= 0)
+        AsciiQueuedText *destination = begin;
+        // The native loop walks the lifetime lane and complete records independently.
+        unsigned char *lifetime = reinterpret_cast<unsigned char *>(begin) + offsetof(AsciiQueuedText, value12c);
+        AsciiQueuedText *request = begin;
+        do
         {
-            if (kept != index)
-                memcpy(&queue.requests[kept], &request, sizeof(request));
-            ++kept;
+            if (static_cast<int>(--*reinterpret_cast<unsigned int *>(lifetime)) >= 0)
+            {
+                if (kept != index)
+                    memcpy(destination, request, sizeof(*request));
+                ++kept;
+                ++destination;
+            }
+            ++index;
+            ++request;
+            lifetime += sizeof(*request);
         }
+        while (index < queue.count);
     }
     queue.count = kept;
 }
