@@ -774,3 +774,18 @@ transition, sound and grace/sweep observations. Twelve cases cover both
 lock states, gate boundaries, live reference changes, all eight record
 positions, frame-zero entry, damage threshold, frame 199/200, and explicit
 exit. Motion and record lifetime have their independent real-CRT fixtures.
+
+### Bind the actual selection exit callback (`00406ED0`)
+
+The now-reconstructed mode 1 exit is the selection follow-up's actual
+callee. Complete the missing manifest with three global reads and the
+exit call. The first cold LTCG graph specialized the exit input to EBX
+and produced 39/45. The selected cold graph compiles the actual exit
+provider normally, restoring the native stack owner argument, ECX owner
+load, EDX primary selection load and EAX selector. It is **38/45** with
+all four native roles and no anonymous fields; VC9 removes the empty
+case-zero test and scratch-frame push/pop. Do not manufacture either.
+All three previously exact normal-COFF functions sharing the declaration
+TU (resume sound, reset pool and spend bomb) were cold replayed with zero
+differences after the return-type correction. No exact promotion for the
+selection callback.
