@@ -197,3 +197,23 @@ zero-duration fall-through, contact/graze branches, width calculation and
 first/second VM dispatch. Test-only virtual and contact/animation observers
 record arguments, not reconstructed game providers. It passes; no native
 runtime equivalence or exact credit is claimed.
+
+### Match the curve turn control
+
+For the curve family's +30 control at 0042D800, the original angle return is
+stored immediately in the object, then reloaded for the real polar call.
+The previous ordinary expression allowed VC9 to keep the rounded angle in a
+local temporary. Qualify the actual angle storage to preserve those observed
+memory operations, and capture the rounded updated speed independently.
+Keep the genuine control timer and both real math providers. Complete the
+formerly empty native linkage manifest with the two scale loads, AddAngles,
+SetPolar and AdvanceStageTimer calls. The selected cold primary contribution
+is **137/137 bytes**, all five fields at the native offsets and zero differences;
+add the exact ledger row. The affected existing +50 countdown also passes
+its complete 57-byte, two-field cold replay. No other exact unit is changed.
+The new VC9 real-CRT fixture uses the actual turn/wait bodies and their real
+math and timer providers; it checks scaled speed/angle and polar lanes,
+untouched Z, timer advancement, expiry-only flag clearing, and countdown
+completion. It passes. The separate infinite decoder's additional ordinary
+loop controls (163, 157 and 158 bytes) did not improve the selected 163-byte
+source and were discarded.

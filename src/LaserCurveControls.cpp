@@ -41,9 +41,11 @@ int LaserCurveInf::Slot30()
         fields.controlFlags &= ~8u;
         return 1;
     }
-    fields.angle = AddAngles(fields.angle, fields.controls[2].angle * g_AnimationTimeScale);
-    fields.speed = fields.controls[2].magnitude * g_AnimationTimeScale + fields.speed;
-    fields.velocity.SetPolar(fields.angle, fields.speed);
+    volatile float &storedAngle = fields.angle;
+    storedAngle = AddAngles(storedAngle, fields.controls[2].angle * g_AnimationTimeScale);
+    float speed = fields.controls[2].magnitude * g_AnimationTimeScale + fields.speed;
+    fields.speed = speed;
+    fields.velocity.SetPolar(storedAngle, speed);
     AdvanceStageTimer(&fields.controls[2].time);
     return 0;
 }

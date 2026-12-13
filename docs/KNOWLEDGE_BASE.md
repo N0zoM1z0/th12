@@ -1815,9 +1815,10 @@ Second leaf batch (all standard ABIs):
   magnitude, angle, vector, duration, limit, count), consistent with the
   constructor's timer clears; flags are at +430h. `Slot50` (0042D980) is exact
   when the timer is re-read through the object; a local reference lets LTCG
-  reuse ESI after the call. `Slot30` (0042D800) is still open: native stores
-  the `AddAngles` result immediately and reloads it for `SetPolar`, while every
-  tried source form keeps it in a rounded temporary.
+  reuse ESI after the call. `Slot30` (0042D800) now matches all 137 bytes and five linked fields:
+  publish `AddAngles` through the actual stored angle and reload it for
+  `SetPolar`, retaining the captured rounded speed. Both control fixtures pass;
+  see [the turn/wait checkpoint](LASER_FAMILY_INITIALIZATION.md#match-the-curve-turn-control).
 - The 43C4 selection follow-up 00406ED0 keeps a native one-word frame and an
   explicit `case 0` test that natural switch forms do not reproduce.
 
