@@ -1149,3 +1149,4 @@ LaserCurveInf::Slot00,0x0042D030,function
 DamageSecondaryActorsInRectangle,0x004151F0,function
 CleanupSessionActorRecordsInRectangle,0x0040CD00,function
 SweepSessionOwner43c4Rectangle,0x0046ABE0,function
+UpdateSessionOwner43c4Sweep,0x0046A970,function

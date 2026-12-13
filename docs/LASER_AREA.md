@@ -404,3 +404,29 @@ states/filter, inclusive and unordered record bounds, live post-cleanup
 outside test, inverse strict actor bounds and scaled counter calculation,
 and the wrapper's second live gate read. Cleanup/item and virtual laser
 observations are test-only; full native runtime equivalence is open.
+
+## Session 43C4 sweep mesh update (`0046A970`)
+
+The actual 590-byte update consumes the owner in EDI. Resolve the first
+animation id at +40, clear the id if absent, and always set contact grace
+40 before choosing the live or expired path. On expiry delete the existing
+mesh through its actual binding-block destruction protocol, clear +504,
+restore reference movement scale +825C to one, signal event one on the
+third animation id and return -1. On success set scale to one half, copy
+the live reference XYZ into +508 and the VM offset, reset the 4-row grid
+at X-60, Y=0, width128, height448. Write the two inner
+vertex rows with color FF7070A0 and independent random horizontal displacement
+from their retained positions minus/plus16. Preserve the float rounding
+at signed-unit and displacement stages and consume two RandomNext32
+calls per column. The actual reset publishes the initial strip before
+these local changes; the update then calls the rectangle sweep owner.
+
+`SessionOwner43c4SweepUpdate.cpp` uses the genuine binding destructor,
+lookup, reset/publication, event, grace and RNG providers in the bounded
+comparison context. The selected cold complete owner is **559/590**, with
+25/28 native roles, no extra or anonymous roles. Two random state address
+loads and the renderer load are absent from the candidate; exact remains
+open. `test-session-owner-43c4-sweep-update.py` passes both lock modes with
+actual RNG sequence, mesh publication, id lookup, timer and expiry event,
+real binding-block release, and a test-only sweep observer. This is a
+focused source protocol, not native runtime equivalence.

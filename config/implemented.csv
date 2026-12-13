@@ -1148,3 +1148,4 @@ LaserCurveInf::Slot00
 DamageSecondaryActorsInRectangle
 CleanupSessionActorRecordsInRectangle
 SweepSessionOwner43c4Rectangle
+UpdateSessionOwner43c4Sweep
