@@ -789,3 +789,13 @@ All three previously exact normal-COFF functions sharing the declaration
 TU (resume sound, reset pool and spend bomb) were cold replayed with zero
 differences after the return-type correction. No exact promotion for the
 selection callback.
+
+### Connect the selection exit to its actual mode-1 owner
+
+The existing 00406ED0 selection service is now linked against the actual
+mode-1 exit and record-lifetime providers, rather than an empty manifest.
+All four native external roles (owner, two selection globals, exit call)
+are recovered in the cold 38/45-byte contribution. The compiler folds
+the zero/one switch comparisons and omits the original scratch frame.
+The new real-CRT 30-case fixture covers idle, active and other gate states,
+valid/invalid selections and the live exit's gate clear. No exact credit.
