@@ -36656,3 +36656,48 @@ linkages = [
   { offset = 124, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A3E08, addend = 0 },
   { offset = 138, type = "REL32", symbol = "__CIatan2", target = 0x004937AA, addend = 0 },
 ]
+
+[units.classify-rotated-secondary-contact-geometry]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryRotatedContactGeometry.cpp"
+inputs = ["src/SecondaryRotatedContactGeometry.hpp", "src/SecondaryContact.hpp", "src/RuntimeSessionLifetime.hpp", "src/SessionHostLifetime.hpp"]
+support_sources = ["src/SecondaryContact.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-rotated-contact-geometry-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/SecondaryRotatedContactGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryRotatedContactGeometryProbe@24"
+functions = ["ClassifyRotatedSecondaryContactGeometry"]
+symbol = "?ClassifyRotatedSecondaryContactGeometry@@YGHPBUCameraVector@@MMM@Z"
+target_address = 0x00437D00
+size = 555
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514 },
+  { offset = 55, type = "REL32", symbol = "__CIsin", target = 0x004938C0 },
+  { offset = 76, type = "REL32", symbol = "__CIcos", target = 0x004939F0 },
+  { offset = 146, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 273, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+]
+
+[units.classify-centered-secondary-contact]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryRotatedContactGeometry.cpp"
+inputs = ["src/SecondaryRotatedContactGeometry.hpp", "src/SecondaryContact.hpp", "src/RuntimeSessionLifetime.hpp", "src/SessionHostLifetime.hpp"]
+support_sources = ["src/SecondaryContact.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-rotated-contact-geometry-context.cpp"]
+normal_support_sources = ["src/SceneAnimationScriptBinding.cpp"]
+output_dir = "build/match-linked/SecondaryRotatedContactGeometry"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryRotatedContactGeometryProbe@24"
+functions = ["ClassifyCenteredSecondaryContact"]
+symbol = "?ClassifyCenteredSecondaryContact@@YGHPAUSecondaryActorReferencesView@@PBUCameraVector@@MMM@Z"
+target_address = 0x00437F30
+size = 674
+linkages = [
+  { offset = 51, type = "REL32", symbol = "__CIsin", target = 0x004938C0 },
+  { offset = 72, type = "REL32", symbol = "__CIcos", target = 0x004939F0 },
+  { offset = 142, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 247, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 457, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 },
+  { offset = 538, type = "REL32", symbol = "?EnterSecondaryContactState@@YGXPAUSecondaryActorReferencesView@@@Z", target = 0x00438370 },
+]

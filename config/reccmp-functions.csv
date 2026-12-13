@@ -1180,3 +1180,5 @@ DrawReplayPauseMenu,0x00432260,function
 TransformSecondaryRecordsInMesh,0x0041B1C0,function
 AdjustSecondaryRecordMotion,0x0041AE20,function
 SecondaryEndingControllerAwayAngle,0x0044AB60,function
+ClassifyRotatedSecondaryContactGeometry,0x00437D00,function
+ClassifyCenteredSecondaryContact,0x00437F30,function

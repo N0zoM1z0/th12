@@ -1179,3 +1179,5 @@ DrawReplayPauseMenu
 TransformSecondaryRecordsInMesh
 AdjustSecondaryRecordMotion
 SecondaryEndingControllerAwayAngle
+ClassifyRotatedSecondaryContactGeometry
+ClassifyCenteredSecondaryContact
