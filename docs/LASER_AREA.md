@@ -239,3 +239,28 @@ extent, including 44 native absolute/relative linkage fields and the actual
 item, animation and geometry providers. The initial selected cold build
 compiled the primary TU and fifteen support TUs but timed out before linking;
 no exact credit or receipt is claimed. Public checkout validation passed.
+
+### Recover a single return path and test the rectangle protocol
+
+Completed the interrupted dependency compilation and linked the full extent
+without creating a receipt. The first candidate was 1,368/1,336 bytes with
+45 decoded fields, all 44 native roles present and one extra security-cookie
+call from the early protection return. Express the original common result
+continuation explicitly, using a single `hits` value initialized before
+protection. The natural source now produces **1,336/1,336** bytes and **44/44**
+uniquely bound field roles (none missing, extra or anonymous). The frame remains
+0x13C versus native 0x144, and 41 field offsets differ. Full strict replay
+rejects the exhaustive linked-field layout. The dependency-resumed and quick
+relinked artifacts are diagnostic only; no cold receipt was created and no
+exact ledger was changed.
+
+`scripts/test-laser-curve-rectangle-area.py` cold-compiles the actual worker and
+geometry provider in VC9 i386 and runs with the real CRT and Windows critical
+sections. It exercises both lock modes, protection before argument reads,
+zero-hit, inclusive full-size bounds, selected prefix shift, interior-hole
+prefix emission and right-tail shift, suffix truncation, all-hit marking,
+nonzero item flags, offscreen filtering, unordered X with independent Y rejection,
+and negative width. It checks full 20-byte node retention and the observed
+script, offset, flag and allocation/publication order through test-only
+provider observations. The test passes. These observations do not claim actual
+animation/item provider execution or native game equivalence.
