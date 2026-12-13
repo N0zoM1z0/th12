@@ -14,6 +14,14 @@ __forceinline void PushRaw(SecondaryStack *stack, unsigned int value)
         stack->top = Add(stack->top, 4);
     }
 }
+__forceinline void PushRawWord(SecondaryStack *stack, const void *word)
+{
+    if (Add(stack->top, 4) < 4096)
+    {
+        memcpy(stack->data + stack->top, word, sizeof(unsigned int));
+        stack->top = Add(stack->top, 4);
+    }
+}
 __forceinline void PopRaw(SecondaryStack *stack, unsigned int *value)
 {
     if (stack->top - 4 >= 0)
@@ -74,9 +82,9 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
     PushRaw(&self->stack, static_cast<unsigned int>(previousTop));
     if (savedTop)
     {
-        SecondaryValue time; time.real = caller->time;
-        PushRaw(&self->stack, time.bits);
-        PushRaw(&self->stack, reinterpret_cast<unsigned int>(caller->instruction));
+        // Frame metadata takes the live words only after each capacity check.
+        PushRawWord(&self->stack, &caller->time);
+        PushRawWord(&self->stack, &caller->instruction);
     }
     else
     {

@@ -102,18 +102,15 @@ comparison and primary PE/MAP/PDB ownership are required independently of the
 execution examples. Historical canonical recipes and exact entries stay intact.
 
 The initial complete cold interpreter context was 7,202/7,194 bytes and failed
-the strict complete-size guard. The [selected math-argument update](SCRIPT_INTERPRETER.md#outgoing-math-slots)
-now has 7,170/7,194 bytes in this graph with the same 195 linked-field roles. Its full primary contribution decodes 195 linked fields
-and the entire 62-entry table/90-byte map. The 90 selector bytes agree in full;
-the native table/map offsets remain fixed requirements. The candidate has one
-fewer PushSecondaryValue call and two fewer SecondaryFloatDestination calls:
-shared store tails replace the two latter sites. This accounts for 195 versus
-198 fields without treating missing calls as replayed fields. Its VM cache is
-ESI versus native EDI, with changed dispatch/loop/register scheduling despite
-the same fixed 120h stack allocation. Size and near-identical dispatch data do
-not establish a complete match.
+the strict complete-size guard. The current [live-assignment checkpoint](SCRIPT_INTERPRETER.md#pop-directly-into-the-live-assignment-destination)
+has 7,234/7,194 bytes, all 198 native field roles, and the same 90 selector
+bytes. The table/map offsets still differ; the VM register is ESI rather
+than EDI, the frame is 128h rather than 120h, and the tag is passed on the
+stack rather than in DL. Neither the semantic tests nor dispatch coverage
+establish an exact match.
 
-Frame entry is 588/614 bytes with all five candidate fields decoded. Destination
+Frame entry is 580/614 bytes with all five candidate fields decoded. Guarded
+raw metadata copies preserve the time word without an x87 round trip. Destination
 is ESI and skip EDX rather than native EAX and stack skip. Candidate uses a
 rotating reference mask and different payload-load/loop scheduling. Native
 reloads the per-iteration index for its variable shift. Thread start is 144/147
@@ -130,8 +127,8 @@ internal-helper probe. The resource graph is unchanged.
 
 | Complete owner | Native/candidate bytes | Native/candidate fields | Strict result |
 | --- | ---: | ---: | --- |
-| RunSecondaryScript | 7194/7170 | 198/195 | Complete-size rejection |
-| EnterSecondaryScriptFrame | 614/588 | 5/5 | Complete-size rejection |
+| RunSecondaryScript | 7194/7234 | 198/198 | Complete-size rejection |
+| EnterSecondaryScriptFrame | 614/580 | 5/5 | Complete-size rejection |
 | StartSecondaryThread | 147/144 | 3/3 | Complete-size rejection |
 | UpdateSecondaryScripts | 142/158 | 3/3 | Complete-size rejection |
 

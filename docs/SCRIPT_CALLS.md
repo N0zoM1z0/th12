@@ -15,7 +15,7 @@ was identified.
 
 | TH12 entry | Operation | Native bytes | Cold candidate/status |
 | --- | --- | ---: | --- |
-| 00466F00 | EnterSecondaryScriptFrame | 614 | 588-byte frontier |
+| 00466F00 | EnterSecondaryScriptFrame | 614 | 580-byte frontier |
 | 00469110 | StartSecondaryThread | 147 | 144-byte frontier |
 | 00468D90 | UpdateSecondaryScripts | 142 | Exact with the actual actor-state caller and interpreter |
 | 00466EA0 | TraceSecondaryScript | 1 | Exact |
@@ -68,7 +68,21 @@ Original top and snapshot are deliberately separate: a reference read from the
 same VM can pop typed values before the snapshot is captured. Combining them
 would corrupt the call protocol. Each metadata push retains the native strict
 top+4 < 4096 test and wrapping integer addition. Argument writes do not gain a
-new capacity check. This source is not a malformed-bytecode safety claim.
+new capacity check. Take the live time and instruction words only after each
+push's capacity check. At `004670A8` the native time read is a DWORD move,
+not an x87 load. Copying the raw word preserves its NaN payload and removes
+the candidate's unconditional load/round before the guard. The focused
+real-CRT example checks the stored time bits, the instruction pointer and
+the skipped writes when only the first metadata word fits. This source is
+not a malformed-bytecode safety claim.
+
+Both cold frame-entry graphs are 580/614 bytes and retain all five native
+field roles. The two interpreter graphs remain 7,234/7,194 with all native
+roles; the polar pair and actor-context scheduler both replay exactly. The
+resource and installed-script real-CRT fixtures pass with the typed extension
+document slot. Native entry calls at `0046734D` and `00469198` come from the
+interpreter and thread starter. The stack skip and the per-argument shift
+remain open in those actual callers' graphs.
 
 ## Typed argument transfer and context publication
 

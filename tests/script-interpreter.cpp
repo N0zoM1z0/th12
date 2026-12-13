@@ -275,6 +275,34 @@ void CallsAndThreads()
     program.subroutines=static_cast<SecondarySubroutine *>(malloc(2*sizeof(SecondarySubroutine)));
     program.subroutines[0].name="child"; program.subroutines[0].body=reinterpret_cast<unsigned char *>(child.data);
     program.subroutines[1].name="worker"; program.subroutines[1].body=reinterpret_cast<unsigned char *>(worker.data);
+    for (int nearCapacity = 0; nearCapacity < 2; ++nearCapacity)
+    {
+        Manager m; m.program = &program;
+        Stream parent;
+        SecondaryInstruction *call = parent.Add(11, 5);
+        unsigned char *payload = reinterpret_cast<unsigned char *>(call + 1);
+        *reinterpret_cast<int *>(payload) = 16;
+        strcpy(reinterpret_cast<char *>(payload + 4), "child");
+        call->arguments = 1;
+        m.main.instruction = call;
+        const unsigned int timeWord = 0x7fa12369u;
+        memcpy(&m.main.time, &timeWord, sizeof(timeWord));
+        int top = nearCapacity ? 4088 : 4;
+        const unsigned int savedFrame = 64, untouched = 0x12345678u;
+        memcpy(m.main.stack.data + top - 4, &savedFrame, sizeof(savedFrame));
+        memcpy(m.main.stack.data + 4092, &untouched, sizeof(untouched));
+        m.main.stack.top = top;
+        assert(EnterSecondaryScriptFrame(&m.main, &m.main, 0) == 0);
+        assert(m.main.instruction == reinterpret_cast<SecondaryInstruction *>(child.data + 4));
+        assert(m.current == &m.main && m.main.time == 0);
+        const unsigned int *words = reinterpret_cast<const unsigned int *>(m.main.stack.data + top - 4);
+        assert(words[0] == savedFrame && words[1] == static_cast<unsigned int>(top));
+        if (nearCapacity)
+            assert(m.main.stack.top == 4092 && words[2] == untouched);
+        else
+            assert(m.main.stack.top == 16 && words[2] == timeWord &&
+                words[3] == reinterpret_cast<unsigned int>(call));
+    }
     {
         Manager m; m.program=&program; m.main.stack.frame=0; Stream parent;
         Args(parent.Add(40,1))[0].integer=0;
