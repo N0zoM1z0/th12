@@ -532,3 +532,48 @@ inputs in the selected bounded cold graph. The complete primary owner is
 The new real-CRT test observes all six calls, live owner/flag mutation across
 pairs, sizes and centers, and the unchanged zero return. Observers are only
 in test code; no claim about whole-game equivalence.
+
+## Mode 2 and mode 3 startup/update (`00407010`, `004072D0`, `00407780`, `00407950`)
+
+The new `SessionBombModes23.cpp` reconstructs both startup and update
+pairs, using the existing nominal startup declarations. Both startups
+capture the reference owner and its XYZ into +508, initialize +514/+518
+with 32/10, and enqueue menu sound 51. Mode 2 expands the positioned
+layer-23 primary-back VM creation for script 16; mode 3 uses the actual
+general creator, script 24, layer 23, null position and flags zero. Both
+re-evaluate the distortion gate after publishing the primary ID, increment
+the master +14 counter, allocate/initialize a transition and publish the
+positioned host overlay with script 1. Mode 2 additionally sets grace 120,
+uses transition (8,3,60,240,30,70), and performs both overlay ID lookups
+with the byte alpha and full +27C target writes of E0. The original startup
+assumes successful lookup: it clears a missing ID before dereferencing the
+returned VM. This precondition is preserved, not a new graceful failure
+path. Mode 3 uses transition (8,2,60,120,30,70) and no initial grace/alpha
+changes. The actual overlay protocol keeps the two lock tests and byte
+critical-depth changes, file count, VM flags, position rounding and ID
+publication order.
+
+Mode 2 update clears missing primary ID, refreshes grace to 40, and on
+missing VM signals event 1 on the overlay and returns -1 without changing
+movement scale. At frame >300 it signals event 1 on both IDs, restores
+reference +825C to 1, returns -1. Otherwise movement scale is 0.2, position
+is refreshed and translated through the actual ID-position service before
+the exact three-part sweep. Mode 3 updates grace even on missing VM; at
+frame >=160 it signals both events, clears only the primary ID and returns
+0. Otherwise it calls the actual expanding rectangle service and captures
+the live primary VM's scaleY into +514. Event 1 is not a release operation.
+
+Initial complete cold primary extents were **624/703**, **171/194**,
+**412/457**, **99/106** respectively. After correcting the actual main
+runtime base/addends (rather than the flags-member address as base), the
+initial linked diagnostics bind all 43, 11, 26 and 6 native roles with
+no anonymous or extra fields. The corrected-manifest cold rebuild reached
+linking after compiling all support sources but timed out; no exact credit
+or current receipt is claimed for the four workers. Their actual caller
+register assignment, optional position continuation and instruction layout
+remain open. The focused `test-session-bomb-modes23.py` passes both lock
+modes and both mode startup/update paths in sixteen combinations of gate
+conditions. It retains actual ID creation, publication, lookup, event
+notification, positioning, grace timer and rectangle wrappers; allocation,
+binder, transition, item sweep and sound observers are test-only. Unrelated
+interpreter/workspace references are isolated in the test driver.

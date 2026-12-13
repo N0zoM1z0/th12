@@ -1155,3 +1155,7 @@ SweepSessionExpandingRectangle,0x00407A30,function
 SweepSessionFullRectangle,0x00408C30,function
 SweepSessionOwner43c4Circles,0x00408510,function
 SweepSessionBombMode2,0x00407580,function
+StartSessionBombMode2,0x00407010,function
+StartSessionBombMode3,0x00407780,function
+UpdateSessionBombMode2,0x004072D0,function
+UpdateSessionBombMode3,0x00407950,function
