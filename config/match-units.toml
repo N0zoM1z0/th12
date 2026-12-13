@@ -37124,3 +37124,105 @@ symbol = "?FillAnimationStripAlongV@@YGHPAUAnimationDrawVmView@@PAURenderVertex@
 target_address = 0x0045C260
 size = 264
 linkages = []
+
+[units.update-sound-test-menu]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenuUpdate.cpp"
+inputs = ["src/SoundTestMenu.hpp", "src/AsciiTextQueue.hpp", "src/InputBackend.hpp", "src/SoundEffectEnqueue.hpp"]
+support_sources = ["src/SoundTestMenuDrawing.cpp", "src/SoundTestMenuCallbacks.cpp", "src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "src/MenuSelection.cpp", "src/SoundEffectEnqueue.cpp", "probes/ascii-text-queue-context.cpp", "probes/ascii-small-text-context.cpp", "probes/sound-test-menu-context.cpp"]
+output_dir = "build/match-linked/SoundTestMenuUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SoundTestMenuProbe@28"
+functions = ["UpdateSoundTestMenu"]
+symbol = "?UpdateSoundTestMenu@@YGHPAUSoundTestMenuView@@@Z"
+target_address = 0x0043D870
+size = 376
+linkages = [
+  { offset = 151, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 159, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 170, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 178, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 186, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 197, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 219, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 238, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 255, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1368 },
+  { offset = 280, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 288, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 299, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 307, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 315, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
+  { offset = 326, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
+  { offset = 332, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 345, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 351, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
+  { offset = 364, type = "REL32", symbol = "?RequestSoundEffectStop@@YGXH@Z", target = 0x00453F10, addend = 0 },
+]
+
+[units.draw-sound-test-menu]
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenuDrawing.cpp"
+inputs = ["src/SoundTestMenu.hpp", "src/AsciiTextQueue.hpp", "src/InputBackend.hpp", "src/SoundEffectEnqueue.hpp"]
+support_sources = ["src/SoundTestMenuUpdate.cpp", "src/SoundTestMenuCallbacks.cpp", "src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "src/MenuSelection.cpp", "src/SoundEffectEnqueue.cpp", "probes/ascii-text-queue-context.cpp", "probes/ascii-small-text-context.cpp", "probes/sound-test-menu-context.cpp"]
+output_dir = "build/match-linked/SoundTestMenuDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SoundTestMenuProbe@28"
+functions = ["DrawSoundTestMenu"]
+symbol = "?DrawSoundTestMenu@@YGHPAUSoundTestMenuView@@@Z"
+target_address = 0x0043D9F0
+size = 208
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 22, type = "DIR32", symbol = "?g_SoundTestHeading@@3QBDB", target = 0x004A1628, addend = 0 },
+  { offset = 35, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x00401720, addend = 0 },
+  { offset = 56, type = "DIR32", symbol = "__real@42280000", target = 0x004A3F80, addend = 0 },
+  { offset = 68, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 78, type = "DIR32", symbol = "__real@41800000", target = 0x004A3E68, addend = 0 },
+  { offset = 88, type = "DIR32", symbol = "?g_SoundTestEffectFormat@@3QBDB", target = 0x004A1634, addend = 0 },
+  { offset = 103, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x00401720, addend = 0 },
+  { offset = 109, type = "DIR32", symbol = "__real@41d00000", target = 0x004A3F7C, addend = 0 },
+  { offset = 115, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 124, type = "DIR32", symbol = "?g_ScriptViewerQuit@@3QBDB", target = 0x0049F878, addend = 0 },
+  { offset = 129, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x00401720, addend = 0 },
+  { offset = 135, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 141, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 153, type = "DIR32", symbol = "?g_ScriptViewerCursor@@3QBDB", target = 0x0049F880, addend = 0 },
+  { offset = 159, type = "DIR32", symbol = "__real@4024000000000000", target = 0x004A3E40, addend = 0 },
+  { offset = 165, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 174, type = "REL32", symbol = "?QueueSmallTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x00401720, addend = 0 },
+  { offset = 180, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+]
+
+[units.sound-test-update-callback]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenuCallbacks.cpp"
+inputs = ["src/SoundTestMenu.hpp", "src/AsciiTextQueue.hpp", "src/InputBackend.hpp", "src/SoundEffectEnqueue.hpp"]
+support_sources = ["src/SoundTestMenuUpdate.cpp", "src/SoundTestMenuDrawing.cpp", "src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "src/MenuSelection.cpp", "src/SoundEffectEnqueue.cpp", "probes/ascii-text-queue-context.cpp", "probes/ascii-small-text-context.cpp", "probes/sound-test-menu-context.cpp"]
+output_dir = "build/match-linked/SoundTestMenuCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SoundTestMenuProbe@28"
+functions = ["SoundTestUpdateCallback"]
+symbol = "?SoundTestUpdateCallback@@YIHPAX@Z"
+target_address = 0x0043DAC0
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?UpdateSoundTestMenu@@YGHPAUSoundTestMenuView@@@Z", target = 0x0043D870, addend = 0 },
+]
+
+[units.sound-test-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenuCallbacks.cpp"
+inputs = ["src/SoundTestMenu.hpp", "src/AsciiTextQueue.hpp", "src/InputBackend.hpp", "src/SoundEffectEnqueue.hpp"]
+support_sources = ["src/SoundTestMenuUpdate.cpp", "src/SoundTestMenuDrawing.cpp", "src/AsciiSmallText.cpp", "src/AsciiTextQueue.cpp", "src/MenuSelection.cpp", "src/SoundEffectEnqueue.cpp", "probes/ascii-text-queue-context.cpp", "probes/ascii-small-text-context.cpp", "probes/sound-test-menu-context.cpp"]
+output_dir = "build/match-linked/SoundTestMenuCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SoundTestMenuProbe@28"
+functions = ["SoundTestDrawCallback"]
+symbol = "?SoundTestDrawCallback@@YIHPAX@Z"
+target_address = 0x0043DAD0
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawSoundTestMenu@@YGHPAUSoundTestMenuView@@@Z", target = 0x0043D9F0, addend = 0 },
+]

@@ -1200,3 +1200,7 @@ ResolveRuntimeShortcut,0x004517A0,function
 InspectRuntimeLaunchContext,0x00451530,function
 FillAnimationStripAlongU,0x0045C150,function
 FillAnimationStripAlongV,0x0045C260,function
+UpdateSoundTestMenu,0x0043D870,function
+DrawSoundTestMenu,0x0043D9F0,function
+SoundTestUpdateCallback,0x0043DAC0,function
+SoundTestDrawCallback,0x0043DAD0,function
