@@ -266,3 +266,45 @@ The VC9 real-CRT strip fixture passes straight geometry, opposite edge UVs,
 white diffuse/RHW, untouched buffer guard, +/-pi seam, the live renderer read,
 tail timing and empty-list submission. It uses real normalization/polar and
 test-only renderer observations, not native runtime equivalence.
+
+## Curve-family node update (`0042C770`)
+
+The curve +08 owner is 1,327 bytes with 29 direct linked fields and a live
+virtual dispatch. `LaserCurveUpdate.cpp` decodes repeatedly while control
+completions request redispatch. It calls the same ordered controls as line,
+plus flag 400h/slot+50 before flag 1000h's inline timer. Decrement the signed
+protection counter only after an active-control iteration. Retain the native
+rounded float lower scale comparison. Once decoding ends, shift all five
+words of each history node backwards, add raw velocity (not another global
+scale multiplication) to the head and publish its XYZ, angle and segment
+length. The live node count is at +470. The node field projection is shared
+with strip drawing; the lifetime layout is not changed.
+
+The protection timer at +438 counts down whenever it is positive or control
+400h remains active. Otherwise scan all live nodes against the four ordered
+screen rejections using the base width at +70. Native calls polar on the
+head angle/length in that scan, even though the visibility predicate reads
+the node coordinates. Return 1 before contact/VM work if all nodes are outside.
+The original scratch Z lane has no dominating initialization in this extent;
+the maintained source initializes it to zero rather than reproduce an
+uninitialized read. The planar contact provider reads only X/Y.
+
+The segment walk excludes the tail, computes a midpoint at half the stored
+segment length along the node angle and accumulates the lengths. Contact
+starts only after the accumulated length is strictly greater than 16.
+Class 1 dispatches +18 on a live reference position and a 32x32 rectangle
+with forced protection. Reload the count on every iteration, since the
+rectangle worker can truncate the curve. Class 2 registers graze at most
+once when secondTime.current is divisible by three. Execute only the second
+VM, then advance the second timer using its captured scale.
+
+The selected cold graph retains the actual rotated-contact and graze source
+providers and an explicit ANM execution symbol binding (the non-runnable
+linked anchor harness is not a game). Complete primary contribution:
+**1,278/1,327**, all 27 candidate fields bound uniquely, two native double
+1.0 references missing in the inline decrement paths. Strict extent check
+rejects; no exact promotion. The VC9 real-CRT focused fixture passes ordered
+11-control dispatch and redispatch, full history records, raw motion under
+fractional scale, all-outside removal, protection/wait countdown, live
+truncation, 16-unit threshold, graze rate and single second-VM invocation.
+Virtual/contact/ANM observers are test-only; runtime equivalence is open.
