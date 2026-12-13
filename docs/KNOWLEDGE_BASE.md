@@ -45,6 +45,15 @@ arithmetic do not change. A real timer-provider split reaches 13,264 with
 all call roles in a diagnostic link, not an accepted change. See
 [the full worker](ANIMATION_VM_EXECUTION.md#default-vector-copies-and-narrow-comparison-lanes).
 
+## Title main-menu repeat and clamp ordering
+
+Read the two directional repeats independently after their pressed tests.
+Normal/practice difficulty clamping writes the actor difficulty before
+selection, then writes the captured value again after selection. The
+[actual title creation graph](TITLE_SCENE_LIFETIME.md#main-menu-repeat-reads-and-difficulty-publication)
+now retains every native field role at 5,204/5,092 bytes; matching roles do
+not establish matching offsets or bytes.
+
 ## Primary animation alpha setup
 
 Actual ANM callers preserve the stack mode and both byte endpoints for

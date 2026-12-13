@@ -1271,5 +1271,33 @@ compilation and selected incremental link using compatible real
 support objects confirm all 130 external candidate occurrences
 mapped versus 132 native, no extra external roles, and 24 local
 fields. Two occurrence gaps remain: repeat input and difficulty
-write/reload. The real-CRT main page examples pass. No cold receipt
-or exact credit for this large owner.
+write/reload. The real-CRT main page examples pass. That incremental
+checkpoint does not earn exact credit.
+
+## Main-menu repeat reads and difficulty publication
+
+The cold actual creation graph confirms the 5,192/5,092-byte baseline,
+missing one directional repeat operand and one actor-difficulty store.
+The up and down paths test pressed and repeat independently; retain a
+live upward repeat sample instead of reusing the later direction's word.
+When the normal/practice difficulty is clamped, publish it before
+`SelectMenuItem` and publish the captured value again after the call, as
+at `0044108B` and `0044109A`. Do not add a post-call global read.
+
+The selected cold owner is **5,204/5,092** bytes with all 156 decoded field
+roles (132 external and 24 local), and no missing or surplus roles. Its
+field offsets and bytes still differ. A down-only qualified repeat instead
+loses one pressed operand; qualifying confirmation restored both roles at
+5,200 bytes but did not model the missing directional read directly. A
+qualified low-byte up sample retains the roles without reducing the
+extent. The opening and interactive table intervals remain 2,397/2,289
+and 1,770/1,720; the Extra setup still merges three native return paths.
+At the two opening creates, native reuses its incoming scene-argument home
+for both IDs. The candidate uses that home once, allocates a second slot
+with its entry `PUSH ECX`, and reads the returned address instead of the
+result home. Recover that real factory linkage before tuning the row loops.
+
+The focused VC9/CRT examples pass with a repeat-only navigation step and
+normal/practice difficulty clamp coverage. The affected page setter and
+selection push/pop exact units cold-replay without differences. No exact
+credit is recorded for the large owner.

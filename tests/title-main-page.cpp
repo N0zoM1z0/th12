@@ -200,6 +200,13 @@ int main()
     VerifyPair(1, 29);
     VerifyPair(2, 31);
     ClearEvents();
+    g_InputState.pressed = 0;
+    g_InputState.repeat = 0x20;
+    Step();
+    assert(scene->selection.position.previous == 0 && scene->selection.position.current == 2);
+    assert(soundCount == 1 && sounds[0] == 10 && Find(Slot(0))->event == 9);
+    ClearEvents();
+    g_InputState.repeat = 0;
     g_InputState.pressed = 0x102; Step();
     assert(menu->state == 2 && scene->selection.position.current == 7);
     assert(soundCount == 1 && sounds[0] == 9 && executeCount == 15);
@@ -229,6 +236,7 @@ int main()
         }
         else assert(Slot(106) == side && Find(side)->event == 0);
         g_InputState.pressed = 0;
+        if (option == 2) g_TitleMainDifficulty = 6;
         scene->time.current = 19; Step(); assert(menu->page == 1);
         scene->time.current = 20; Step(); assert(menu->page == pages[option]);
         assert(scene->selection.depth == (option == 7 ? 0 : 1));
@@ -236,8 +244,12 @@ int main()
             assert(SavedDifficulty() == 2 && g_SecondaryActorDifficulty == 4 &&
                 g_TitleMainDifficulty == 4 && scene->selection.position.current == 0);
         else if (option == 0 || option == 2)
-            assert(g_SecondaryActorDifficulty == 2 && scene->selection.position.current == 2 &&
+        {
+            const int difficulty = option == 2 ? 1 : 2;
+            assert(g_SecondaryActorDifficulty == difficulty && g_TitleMainDifficulty == difficulty);
+            assert(scene->selection.position.current == difficulty &&
                 !!(g_StageResourceFlags & 0x10) == (option == 2));
+        }
     }
 
     // Return to the menu with existing background VMs and saved practice

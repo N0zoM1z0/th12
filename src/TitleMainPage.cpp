@@ -216,7 +216,9 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
     {
         int sound;
         scene->selection.position.previous = scene->selection.position.current;
-        if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
+        // Sample upward repeat separately from the later downward input.
+        if ((g_InputState.pressed & 0x10) ||
+            (static_cast<const volatile unsigned int &>(g_InputState.repeat) & 0x10))
             MoveMenuSelection(&scene->selection, -1);
         if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
             MoveMenuSelection(&scene->selection, 1);
@@ -344,7 +346,8 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 {
                     difficulty = 1;
                     g_TitleMainDifficulty = difficulty;
-                    g_SecondaryActorDifficulty = difficulty;
+                    // Publish the clamp before updating the selection.
+                    static_cast<volatile int &>(g_SecondaryActorDifficulty) = difficulty;
                 }
                 SelectMenuItem(difficulty, &scene->selection.position);
                 g_SecondaryActorDifficulty = difficulty;
