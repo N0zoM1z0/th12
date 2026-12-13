@@ -265,6 +265,22 @@ diagnostic did not give DL; two orders instead merged one of the 32 calls.
 The independent push probe has the native parameter placement, but does not
 establish the reconstructed caller ABI.
 
+### Trace and frame controls after the live pop
+
+Capturing the instruction once per trace argument and selecting the literal or
+resolved value before forming the outgoing argument gives 7,178/7,194 bytes,
+the native `0x120` frame, all 198 field roles, and a 509/506-byte trace region.
+Shorter typed arithmetic intervals raise the full deviation to 109, so do not
+select on frame size alone. Combining this with in-place subtract/divide
+outputs recovers 57's 144-byte interval and brings deviation to 87; 53 still
+has a high right-operand slot. The receiver and push tag registers still differ.
+
+The word-copy distance control on the same trace graph gives the complete
+**7,194-byte** extent, both native table offsets, and all 198 decoded roles.
+The comparator still rejects the field offsets; the frame is again `0x128`
+and interval deviation rises to 135. Opcode 86 is 73/75, but its second
+operand still goes directly into a double home. Neither control is selected.
+
 ## Actual-source execution
 
 ```bash
