@@ -1174,3 +1174,5 @@ SessionOwner43c4DrawCallback
 UpdateSessionBombAction
 ResetRuntimeCameras
 SessionReplayOwnerDrawCallback
+DrawReplayNameKeyboard
+DrawReplayPauseMenu

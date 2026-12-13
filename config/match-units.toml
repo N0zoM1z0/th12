@@ -36440,3 +36440,126 @@ size = 7
 relocations = [
   { offset = 2, type = "REL32", symbol = "?DrawReplayPauseMenu@@YGHPAUSessionReplayOwnerView@@@Z", target = 0x00432260 },
 ]
+
+[units.draw-replay-name-keyboard]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayPauseDrawing.cpp"
+inputs = ["src/ReplayPauseDrawing.hpp", "src/ReplayPauseStates.hpp", "src/ReplayMenuSlotSave.hpp", "src/ScoreRecordingWorkspace.hpp", "src/AsciiSceneLifetime.hpp", "src/AnimationVmBindings.hpp", "src/RuntimeSurfaceCapture.hpp", "src/SessionHostState.hpp", "src/TitleReplayDrawingData.hpp", "src/TitleDrawingData.hpp"]
+support_sources = ["src/ReplayPauseDrawCallback.cpp", "src/AsciiTextQueue.cpp", "src/AnimationVmLookup.cpp", "src/TitleReplayDrawingData.cpp", "src/TitleNameEntryData.cpp", "src/TitleDrawingData.cpp", "probes/replay-pause-drawing-context.cpp"]
+normal_support_sources = ["src/ReplayPauseDrawCallback.cpp"]
+output_dir = "build/match-linked/ReplayPauseDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReplayPauseDrawingProbe@4"
+functions = ["DrawReplayNameKeyboard"]
+symbol = "?DrawReplayNameKeyboard@@YGXPAUSessionReplayOwnerView@@UCameraVector@@@Z"
+target_address = 0x004320F0
+size = 362
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 25, type = "DIR32", symbol = "?g_TitleNameTextFormat@@3QBDB", target = 0x004A0F40, addend = 0 },
+  { offset = 34, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 77, type = "DIR32", symbol = "__real@4022000000000000", target = 0x004A3F18, addend = 0 },
+  { offset = 87, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 92, type = "DIR32", symbol = "?g_TitleNameCursorFormat@@3QBDB", target = 0x004A0F44, addend = 0 },
+  { offset = 111, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 117, type = "DIR32", symbol = "__real@42400000", target = 0x004A3F50, addend = 0 },
+  { offset = 123, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 143, type = "DIR32", symbol = "__real@42e00000", target = 0x004A3F28, addend = 0 },
+  { offset = 158, type = "DIR32", symbol = "__real@43a00000", target = 0x004A3EF0, addend = 0 },
+  { offset = 178, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 220, type = "DIR32", symbol = "?g_TitleNameCharacters@@3QBDB", target = 0x004A0E88, addend = 0 },
+  { offset = 248, type = "DIR32", symbol = "?g_TitleNameCharacterFormat@@3QBDB", target = 0x004A0F48, addend = 0 },
+  { offset = 257, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 288, type = "DIR32", symbol = "__real@42e00000", target = 0x004A3F28, addend = 0 },
+  { offset = 302, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 318, type = "DIR32", symbol = "__real@4032000000000000", target = 0x004A3F08, addend = 0 },
+  { offset = 338, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+]
+
+[units.draw-replay-pause-menu]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayPauseDrawing.cpp"
+inputs = ["src/ReplayPauseDrawing.hpp", "src/ReplayPauseStates.hpp", "src/ReplayMenuSlotSave.hpp", "src/ScoreRecordingWorkspace.hpp", "src/AsciiSceneLifetime.hpp", "src/AnimationVmBindings.hpp", "src/RuntimeSurfaceCapture.hpp", "src/SessionHostState.hpp", "src/TitleReplayDrawingData.hpp", "src/TitleDrawingData.hpp"]
+support_sources = ["src/ReplayPauseDrawCallback.cpp", "src/AsciiTextQueue.cpp", "src/AnimationVmLookup.cpp", "src/TitleReplayDrawingData.cpp", "src/TitleNameEntryData.cpp", "src/TitleDrawingData.cpp", "probes/replay-pause-drawing-context.cpp"]
+normal_support_sources = ["src/ReplayPauseDrawCallback.cpp"]
+output_dir = "build/match-linked/ReplayPauseDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "ReplayPauseDrawingProbe@4"
+functions = ["DrawReplayPauseMenu"]
+symbol = "?DrawReplayPauseMenu@@YGHPAUSessionReplayOwnerView@@@Z"
+target_address = 0x00432260
+size = 1169
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 19, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 43, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 71, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 131, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 452 },
+  { offset = 164, type = "DIR32", local = true, target = 0x004326E0, addend = 0 },
+  { offset = 171, type = "DIR32", local = true, target = 0x004326D0, addend = 0 },
+  { offset = 177, type = "DIR32", symbol = "__real@42400000", target = 0x004A3F50, addend = 0 },
+  { offset = 195, type = "DIR32", symbol = "__real@42800000", target = 0x004A3E04, addend = 0 },
+  { offset = 258, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4, addend = 0 },
+  { offset = 268, type = "DIR32", symbol = "?g_TitleReplayStageNames@@3QBQBDB", target = 0x004AEE88, addend = 0 },
+  { offset = 279, type = "DIR32", symbol = "?g_TitleReplayDifficultyNames@@3QBQBDB", target = 0x004AEE38, addend = 20 },
+  { offset = 296, type = "DIR32", symbol = "?g_TitleReplayPlayerNames@@3QBQBDB", target = 0x004AEE20, addend = 0 },
+  { offset = 330, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 336, type = "DIR32", symbol = "?g_PauseReplaySlotFormat@@3QBDB", target = 0x004A0F4C, addend = 0 },
+  { offset = 341, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 353, type = "DIR32", symbol = "?g_PauseReplayEmptySlotFormat@@3QBDB", target = 0x004A0F70, addend = 0 },
+  { offset = 362, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 383, type = "DIR32", symbol = "__real@402e000000000000", target = 0x004A3EF8, addend = 0 },
+  { offset = 389, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 439, type = "DIR32", symbol = "__real@402e000000000000", target = 0x004A3EF8, addend = 0 },
+  { offset = 445, type = "DIR32", symbol = "__real@4050000000000000", target = 0x004A3E88, addend = 0 },
+  { offset = 451, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A40B0, addend = 0 },
+  { offset = 463, type = "DIR32", symbol = "__real@4024000000000000", target = 0x004A3E40, addend = 0 },
+  { offset = 473, type = "DIR32", symbol = "__real@43600000", target = 0x004A40D4, addend = 0 },
+  { offset = 487, type = "DIR32", symbol = "__real@42cc0000", target = 0x004A40D0, addend = 0 },
+  { offset = 518, type = "REL32", symbol = "?DrawReplayNameKeyboard@@YGXPAUSessionReplayOwnerView@@UCameraVector@@@Z", target = 0x004320F0, addend = 0 },
+  { offset = 524, type = "DIR32", symbol = "__real@42400000", target = 0x004A3F50, addend = 0 },
+  { offset = 529, type = "DIR32", symbol = "?g_ReplaySession@@3PAUReplaySessionView@@A", target = 0x004B4518, addend = 0 },
+  { offset = 545, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4, addend = 0 },
+  { offset = 551, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0, addend = 0 },
+  { offset = 558, type = "DIR32", symbol = "?g_TitleReplayStageNames@@3QBQBDB", target = 0x004AEE88, addend = 0 },
+  { offset = 569, type = "DIR32", symbol = "?g_TitleReplayDifficultyNames@@3QBQBDB", target = 0x004AEE38, addend = 20 },
+  { offset = 586, type = "DIR32", symbol = "?g_TitleReplayPlayerNames@@3QBQBDB", target = 0x004AEE20, addend = 0 },
+  { offset = 613, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 625, type = "DIR32", symbol = "?g_PauseReplayCurrentFormat@@3QBDB", target = 0x004A0F98, addend = 0 },
+  { offset = 630, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 636, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 650, type = "DIR32", symbol = "__real@42400000", target = 0x004A3F50, addend = 0 },
+  { offset = 662, type = "DIR32", symbol = "?g_PauseScoreHeading@@3QBDB", target = 0x004A0FC4, addend = 0 },
+  { offset = 682, type = "DIR32", symbol = "__real@42800000", target = 0x004A3E04, addend = 0 },
+  { offset = 691, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 711, type = "DIR32", symbol = "__real@4032000000000000", target = 0x004A3F08, addend = 0 },
+  { offset = 717, type = "DIR32", symbol = "__real@4058000000000000", target = 0x004A40C8, addend = 0 },
+  { offset = 727, type = "DIR32", symbol = "__real@42960000", target = 0x004A40C4, addend = 0 },
+  { offset = 764, type = "REL32", symbol = "?DrawReplayNameKeyboard@@YGXPAUSessionReplayOwnerView@@UCameraVector@@@Z", target = 0x004320F0, addend = 0 },
+  { offset = 780, type = "DIR32", symbol = "__real@42400000", target = 0x004A3F50, addend = 0 },
+  { offset = 792, type = "DIR32", symbol = "__real@42c00000", target = 0x004A40C0, addend = 0 },
+  { offset = 802, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 808, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 841, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x004B0C94, addend = 0 },
+  { offset = 847, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90, addend = 0 },
+  { offset = 855, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 912, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4, addend = 0 },
+  { offset = 918, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x004B0C94, addend = 0 },
+  { offset = 924, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90, addend = 0 },
+  { offset = 933, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
+  { offset = 945, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
+  { offset = 974, type = "DIR32", symbol = "?g_TitleStageNames@@3QBQBDB", target = 0x004AEE60, addend = 0 },
+  { offset = 1005, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 1026, type = "DIR32", symbol = "?g_PauseScoreDatedFormat@@3QBDB", target = 0x004A0FE0, addend = 0 },
+  { offset = 1031, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 1056, type = "DIR32", symbol = "?g_PauseScoreUndatedFormat@@3QBDB", target = 0x004A1004, addend = 0 },
+  { offset = 1065, type = "REL32", symbol = "?QueueTextFormat@AsciiSceneView@@QAAXPBUCameraVector@@PBDZZ", target = 0x004015C0, addend = 0 },
+  { offset = 1081, type = "DIR32", symbol = "__real@4032000000000000", target = 0x004A3F08, addend = 0 },
+  { offset = 1097, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
+  { offset = 1136, type = "DIR32", local = true, target = 0x0043230F, addend = 0 },
+  { offset = 1140, type = "DIR32", local = true, target = 0x004323F8, addend = 0 },
+  { offset = 1144, type = "DIR32", local = true, target = 0x004324E8, addend = 0 },
+  { offset = 1148, type = "DIR32", local = true, target = 0x004326B7, addend = 0 },
+]
