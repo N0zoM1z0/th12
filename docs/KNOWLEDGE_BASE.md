@@ -1678,6 +1678,31 @@ new shared header or register convention. Select all four acquisition units
 when changing their TU; do not replay the historical sound/VM cohort merely
 because this graph uses those unchanged providers.
 
+### Recover the actual stock sound-call boundary
+
+The native sound producer already has its reviewed two-input fastcall
+declaration, with the sound ID in EDX and an ignored context in ECX.
+At the successful stock-award calls, ECX holds the updated stock count.
+Use that captured count rather than the one-input compatibility wrapper
+or a new artificial ABI. The constant-zero context control emitted an
+extra two-byte ECX clear; the captured-count source restores the observed
+call sequence. Retain the existing independent normal-COFF ABI anchor.
+
+In the complete fresh selected cold graph GrantSessionBomb and
+AddSessionBombFragments are **56/56 and 112/112 exact**, with all five
+and nine native fields and zero differences. The prior one-byte
+sound-register discrepancies are resolved. GrantSessionLife remains
+76/76 with seven linked roles but shifted field offsets; the fragment
+owner remains 61/64. Neither receives exact credit. The separate score
+caller graphs have not been rebuilt.
+
+The focused real-CRT bomb fixture executes the actual stock, sound
+queue and host-counter providers. Six cases cover a grant and clamp,
+fragment accumulation/exchange, the cap early return, discarded
+excess fragments, distinct passed/global settings, one queued sound
+and one or two complete host refreshes. The existing actual score
+fixture also passes with the updated sound-context observation.
+
 ## Complete memory-file seek source
 
 `PbgMemoryFileView::Seek` (0044CE10/109) now has its missing definition in a

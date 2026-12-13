@@ -86,9 +86,9 @@ struct ScoreCase {int target,shown,step,wanted,wantedStep;};
 SessionSettingsPrefixView *GetRuntimeScoreSettings()
 {return reinterpret_cast<SessionSettingsPrefixView *>(&storage.value);}
 
-void __stdcall QueueMenuSound(int sound)
+void __fastcall QueueMenuSound(int context, int sound)
 {
-    assert(sound==18 && !sounds++ && !dispatches && !uiCalls);
+    assert(context==At<int>(&storage.value,0x58) && sound==18 && !sounds++ && !dispatches && !uiCalls);
     if(mutate){g_SessionOwner43e4=hosts[1];storage.value.extendIndex=2;}
 }
 void __stdcall DispatchSessionHostEvent(SessionHostStorageView *host,int code,int value)

@@ -22712,7 +22712,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionStockAcquisition.cpp"
 inputs = ["src/RuntimeSessionLifetime.hpp", "src/SessionHostEvents.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+support_sources = ["probes/queue-menu-sound-abi-anchor.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = ["probes/queue-menu-sound-abi-anchor.cpp"]
 support_profiles = { "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/SessionStockAcquisition"
 entry = "SessionStockAcquisitionProbe@32"
@@ -22722,7 +22723,7 @@ symbol = "?GrantSessionLife@@YAXPAUSessionSettingsPrefixView@@@Z"
 target_address = 0x00422CE0
 size = 76
 linkages = [
-  { offset = 27, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 27, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
   { offset = 33, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
   { offset = 45, type = "REL32", symbol = "?DispatchSessionHostEvent@@YGXPAUSessionHostStorageView@@HH@Z", target = 0x00420F90, addend = 0 },
   { offset = 50, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 92 },
@@ -22736,7 +22737,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionStockAcquisition.cpp"
 inputs = ["src/RuntimeSessionLifetime.hpp", "src/SessionHostEvents.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+support_sources = ["probes/queue-menu-sound-abi-anchor.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = ["probes/queue-menu-sound-abi-anchor.cpp"]
 support_profiles = { "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/SessionStockAcquisition"
 entry = "SessionStockAcquisitionProbe@32"
@@ -22754,11 +22756,11 @@ linkages = [
 ]
 
 [units.grant-session-bomb]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionStockAcquisition.cpp"
 inputs = ["src/RuntimeSessionLifetime.hpp", "src/SessionHostEvents.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+support_sources = ["probes/queue-menu-sound-abi-anchor.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = ["probes/queue-menu-sound-abi-anchor.cpp"]
 support_profiles = { "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/SessionStockAcquisition"
 entry = "SessionStockAcquisitionProbe@32"
@@ -22768,7 +22770,7 @@ symbol = "?GrantSessionBomb@@YAXPAUSessionSettingsPrefixView@@@Z"
 target_address = 0x00422DD0
 size = 56
 linkages = [
-  { offset = 26, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 26, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
   { offset = 31, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 100 },
   { offset = 37, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 96 },
   { offset = 43, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
@@ -22776,11 +22778,11 @@ linkages = [
 ]
 
 [units.add-session-bomb-fragments]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionStockAcquisition.cpp"
 inputs = ["src/RuntimeSessionLifetime.hpp", "src/SessionHostEvents.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+support_sources = ["probes/queue-menu-sound-abi-anchor.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-stock-acquisition-context.cpp", "src/SessionHostEvents.cpp", "probes/session-host-events-context.cpp", "src/SessionSettingValue.cpp", "src/AnimationVmFlagBit.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmBindingOps.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = ["probes/queue-menu-sound-abi-anchor.cpp"]
 support_profiles = { "src/SceneAnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/SessionStockAcquisition"
 entry = "SessionStockAcquisitionProbe@32"
@@ -22790,7 +22792,7 @@ symbol = "?AddSessionBombFragments@@YAXPAUSessionSettingsPrefixView@@@Z"
 target_address = 0x00422E10
 size = 112
 linkages = [
-  { offset = 57, type = "REL32", symbol = "?QueueMenuSound@@YGXH@Z", target = 0x00453D90, addend = 0 },
+  { offset = 57, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
   { offset = 62, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 100 },
   { offset = 68, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 96 },
   { offset = 74, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },

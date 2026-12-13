@@ -26,11 +26,12 @@ void __stdcall UpdateSessionHostBombs(void *host, int bombs, int fragments);
 
 void GrantSessionLife(SessionSettingsPrefixView *settings)
 {
-    if (++Stock(settings).lives > 8)
+    const int lives = ++Stock(settings).lives;
+    if (lives > 8)
         Stock(settings).lives = 8;
     else
     {
-        QueueMenuSound(18);
+        QueueMenuSound(lives, 18);
         DispatchSessionHostEvent(static_cast<SessionHostStorageView *>(g_SessionOwner43e4), 4, 0);
     }
     UpdateSessionHostLives(g_SessionOwner43e4,
@@ -56,10 +57,11 @@ void AddSessionLifeFragments(SessionSettingsPrefixView *settings, int amount)
 
 void GrantSessionBomb(SessionSettingsPrefixView *settings)
 {
-    if (++Stock(settings).bombs > 9)
+    const int bombs = ++Stock(settings).bombs;
+    if (bombs > 9)
         Stock(settings).bombs = 9;
     else
-        QueueMenuSound(48);
+        QueueMenuSound(bombs, 48);
     UpdateSessionHostBombs(g_SessionOwner43e4,
         Stock(&g_SessionSettings).bombs, Stock(&g_SessionSettings).bombFragments);
 }
@@ -81,7 +83,7 @@ void AddSessionBombFragments(SessionSettingsPrefixView *settings)
         if (bombs > 9)
             Stock(settings).bombs = 9;
         else
-            QueueMenuSound(48);
+            QueueMenuSound(bombs, 48);
         UpdateSessionHostBombs(g_SessionOwner43e4,
             Stock(&g_SessionSettings).bombs, Stock(&g_SessionSettings).bombFragments);
     }

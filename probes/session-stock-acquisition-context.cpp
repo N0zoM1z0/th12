@@ -22,7 +22,7 @@ extern "C" void __stdcall SessionStockAcquisitionProbe(
     case 1: AddSessionLifeFragments(settings, amount); break;
     case 2: GrantSessionBomb(settings); break;
     case 3: AddSessionBombFragments(settings); break;
-    case 4: QueueMenuSound(amount); break;
+    case 4: QueueMenuSound(code, amount); break;
     default: SessionHostEventsProbe(operation - 5, host, code, value, position, flags); break;
     }
 }
