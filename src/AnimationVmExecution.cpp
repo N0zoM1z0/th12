@@ -631,18 +631,18 @@ Dispatch:
     }
     case 93:
     {
-        float target = static_cast<float>(Real(vm, instruction, 2));
+        float target = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         vm->uVelocityTween.duration = Integer(vm, instruction, 0);
         vm->uVelocityTween.control1 = vm->uVelocityTween.control2 = 0.0f;
-        vm->uVelocityTween.mode = instruction->Operands()[1].integer;
         vm->uVelocityTween.initial = vm->uvVelocity.x;
+        vm->uVelocityTween.mode = instruction->Operands()[1].integer;
         vm->uVelocityTween.target = target;
         ResetScalar(vm->uVelocityTween);
         break;
     }
     case 94:
     {
-        float target = static_cast<float>(Real(vm, instruction, 2));
+        float target = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         vm->vVelocityTween.duration = Integer(vm, instruction, 0);
         vm->vVelocityTween.control1 = vm->vVelocityTween.control2 = 0.0f;
         vm->vVelocityTween.mode = instruction->Operands()[1].integer;
@@ -653,9 +653,11 @@ Dispatch:
     }
     case 67:
         SetBits(vm->flags, 0x0f800000, instruction->Operands()[0].bits << 23);
-        if ((vm->flags & 0x0f800000) == 0x05000000)
-            CreateGeneratedAnimation(reinterpret_cast<GeneratedAnimationVmView *>(vm));
-        break;
+        if ((vm->flags & 0x0f800000) != 0x05000000)
+            goto AdvanceInstruction;
+        CreateGeneratedAnimation(reinterpret_cast<GeneratedAnimationVmView *>(vm));
+        vm->instruction = instruction->Next();
+        goto Dispatch;
     case 83:
     {
         const CameraVector oldOffset = vm->offset;

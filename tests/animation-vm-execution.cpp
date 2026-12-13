@@ -1,5 +1,6 @@
 #include "AnimationVmExecutionState.hpp"
 #include "AnimationRandom.hpp"
+#include "GeneratedAnimation.hpp"
 #include "MainRuntime.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "Random.hpp"
@@ -959,6 +960,78 @@ void ScaleTweenOperandOrder()
         assert(tween.time.previous == -1 && tween.time.current == 0 && tween.time.fraction == 0.0f);
         assert((vm.flags & 0x18) == (secondary ? 0x10 : 8));
         assert(!memcmp(&g_TextRandomState, &expected, sizeof(expected)));
+    }
+    g_TextRandomState = saved;
+}
+void UvTweenCapturesAndGeneratedContinuation()
+{
+    for (int opcode = 93; opcode <= 94; ++opcode)
+    {
+        for (int mask = 0; mask < 8; ++mask)
+        {
+            Program program;
+            Command &setup = program.Add(opcode, 0, static_cast<unsigned short>(mask));
+            setup.args[0].integer = mask & 1 ? 10001 : 23;
+            // The mode is a raw word even when its reference bit is present.
+            setup.args[1].integer = 10002;
+            setup.args[2].real = mask & 4 ? 10000.0f : -0.0f;
+            program.Add(2);
+            Vm vm; Start(vm, program);
+            vm.integers[0] = 16777217;
+            vm.integers[1] = 23;
+            vm.integers[2] = 3;
+            vm.uvVelocity.x = 0.25f;
+            vm.uvVelocity.y = -0.75f;
+            AnimationFloatScalarTween &selected = opcode == 93 ? vm.uVelocityTween : vm.vVelocityTween;
+            AnimationFloatScalarTween &other = opcode == 93 ? vm.vVelocityTween : vm.uVelocityTween;
+            selected.control1 = 2; selected.control2 = 3;
+            other.duration = 99; other.control1 = 12;
+            assert(Execute(vm) == 1 && !vm.instruction);
+            assert(selected.duration == 23 && selected.mode == 10002);
+            assert(selected.initial == (opcode == 93 ? 0.25f : -0.75f));
+            unsigned int target;
+            memcpy(&target, &selected.target, sizeof(target));
+            assert(target == (mask & 4 ? 0x4b800000u : 0x80000000u));
+            assert(selected.control1 == 0 && selected.control2 == 0);
+            assert(selected.time.current == 0 && selected.time.previous == -1 &&
+                selected.time.fraction == 0 && selected.time.scale == &g_AnimationTimeScale);
+            assert(other.duration == 99 && other.control1 == 12);
+            assert(vm.integers[0] == 16777217 && vm.integers[1] == 23 && vm.integers[2] == 3);
+        }
+    }
+    const RandomStateView saved = g_TextRandomState;
+    for (int generated = 0; generated < 2; ++generated)
+    {
+        Program program;
+        Command &mode = program.Add(67);
+        mode.args[0].integer = generated ? 10 : 9;
+        Command &mark = program.Add(6, 0, 1);
+        mark.args[0].integer = 10000; mark.args[1].integer = 123;
+        program.Add(2);
+        Vm vm; Start(vm, program);
+        vm.flags = 0x20000041u;
+        vm.position.x = 12; vm.position.y = 13; vm.position.z = 14;
+        vm.offset.x = 2; vm.offset.y = 3; vm.offset.z = 4;
+        void *old = malloc(sizeof(GeneratedAnimationStorage));
+        assert(old);
+        vm.generated = old;
+        unsigned int before = g_TextRandomState.calls;
+        assert(Execute(vm) == 1 && !vm.instruction && vm.integers[0] == 123);
+        assert((vm.flags & 0x0f800000u) == (static_cast<unsigned int>(mode.args[0].integer) << 23));
+        GeneratedAnimationVmView &view = *reinterpret_cast<GeneratedAnimationVmView *>(&vm);
+        if (generated)
+        {
+            assert(view.generated && view.updateCallback == &GeneratedAnimationVmView::UpdateGeneratedVertices &&
+                view.drawCallback == &GeneratedAnimationVmView::DrawGeneratedVertices);
+            assert(view.generated->vertices[0].position.x == 14 && view.generated->vertices[0].position.y == 16 &&
+                view.generated->vertices[0].z == 18 && view.generated->vertices[0].rhw == 1);
+            assert(g_TextRandomState.calls == before + 130);
+        }
+        else
+        {
+            assert(vm.generated == old && g_TextRandomState.calls == before);
+        }
+        free(vm.generated);
     }
     g_TextRandomState = saved;
 }
@@ -1939,7 +2012,7 @@ int main()
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();
-    ScaleTweenOperandOrder(); GeometryAndTweenPhase();
+    ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
     PositionedScriptBinding();

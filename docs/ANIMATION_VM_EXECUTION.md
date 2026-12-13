@@ -648,3 +648,36 @@ VM and driver and linking the maintained providers. Twenty-four new
 examples cover the six assignment opcodes and all four literal/reference
 masks, including signed division/remainder and preservation of source
 words. Other historical caller graphs are not rebuilt in this checkpoint.
+
+### Recover UV tween captures and generated-mode continuation
+
+Opcodes 93 and 94 resolve the target using the captured float lane
+before reading duration, then clear both controls. The U branch
+writes its initial value before the raw mode word, while the V
+branch retains its mode-before-initial sequence. Both preserve the
+native single-precision target storage. Opcode 67 branches directly
+to ordinary instruction advance for modes other than ten; the
+generated-mode path invokes the actual geometry creation owner and
+advances from the captured instruction separately.
+
+The selected fresh cold primary graph produces **13,120/12,992**
+bytes (previous 13,124), all 435 linked roles, 112 switch entries,
+and summed destination-interval deviation **558** (previous 566).
+The UV intervals improve from 123/115 and 127/119 to 120/115 and
+124/119. The generated-mode interval still has its six-byte excess;
+the explicit continuation improves the complete interval metric.
+The strict extent guard rejects the complete owner; no exact credit.
+Shared Z capture, explicit related-VM advances, captured width
+reads, direct local UV target reads and the fmod capture trial
+either grow deviation or lose/add linked calls; none are selected.
+Explicit maximum branches in opcode 40 give unchanged code and
+are not retained.
+
+The affected real-CRT VM fixture was rebuilt for the changed source
+and driver and relinked with maintained providers. It passes sixteen
+additional UV tween examples (both opcodes, all eight masks,
+ignored mode reference bit, rounded integer target and negative
+zero) and two generated-mode continuation examples. The latter
+verify the real allocation and callback installation, vertex center,
+RNG consumption, unchanged non-generated pointer and execution of
+the following marker. Historical caller graphs are not rebuilt.
