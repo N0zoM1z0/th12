@@ -740,9 +740,9 @@ the hundreds/tens visibility bit at thresholds 10 and 100. Related
 script IDs are resolved again using the captured renderer, preserving
 the original unchecked mandatory-VM accesses.
 
-Fresh selected VC9 cold primary linked context with real animation
-lookup, sprite binding, VM execution (normal COFF), sound queue and
-the actual options page/independent caller yielded:
+The initial VC9 cold primary linked context with real animation lookup,
+sprite binding, VM execution (normal COFF), sound queue and the actual
+options page/independent caller yielded:
 highlight 4883/native4476 bytes with exactly 61/61 external fields
 role-bound; apply 4169/native3836, 115/115 candidate fields vs110 native
 (five additional lookup calls). Both strict size guards reject; no
@@ -750,6 +750,27 @@ exact credit. The main frame and options page recipes now include the
 real display bodies; their revised primary comparisons are pending.
 No original game runtime claim.
 
+### Join the final visible tens lookup
+
+For volumes 10–99 and at least 100, native keeps distinct related-script
+walks for the last tens digit but shares the renderer-ID lookup and bit-set
+continuation. The music paths join at `00442FF6`/`00442FF8`; the effects
+paths have the analogous final join. Keep the below-ten clear separate.
+Resolve the last related VM on each path, then read its ID and apply the
+shared visibility store using the already captured renderer.
+
+The complete cold `ApplyTitleOptions` owner moves from 4,169 to
+**4,122/3,836 bytes** and from five to two extra lookup calls. All 36
+related-script comparisons remain, with all 110 native linked roles and
+no unresolved operand. Sharing the entire lookup shrinks the owner to
+3,989/3,836 but drops two native related walks. A direct ID-returning loop
+also changes their schedule; an additional real joystick root does not
+restore the sprite binder's private argument order. None of those controls
+replaces the selected source. `HighlightTitleOptions` retains its 4,883-byte
+extent and 61 linked roles. The options page and title dispatcher cold
+review remain nonexact at 828/860 and 1,100/1,184 bytes. The focused real-CRT
+options fixture checks both volume groups across 9/10 and 99/100 in
+addition to the normal page flow.
 
 ### Exact title animation-slot query
 

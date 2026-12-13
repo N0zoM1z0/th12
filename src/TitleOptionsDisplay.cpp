@@ -120,21 +120,30 @@ __forceinline void LeadingDigits(TitleSceneView *scene, RenderBatchView *rendere
         Visible(scene, renderer, first + 1, false);
         Visible(scene, renderer, second, false);
         Visible(scene, renderer, second + 1, false);
+        return;
     }
-    else if (volume < 100)
+
+    SceneAnimationVmView *lastChild;
+    if (volume < 100)
     {
         Visible(scene, renderer, first, false);
         Visible(scene, renderer, first + 1, true);
         Visible(scene, renderer, second, false);
-        Visible(scene, renderer, second + 1, true);
+        lastChild = ChildByLookup(scene, renderer, second + 1);
     }
     else
     {
         Visible(scene, renderer, first, true);
         Visible(scene, renderer, first + 1, true);
         Visible(scene, renderer, second, true);
-        Visible(scene, renderer, second + 1, true);
+        lastChild = ChildByLookup(scene, renderer, second + 1);
     }
+    // Share the final ID lookup and visibility store, not the related-script walks.
+    AnimationVmId lastId(0);
+    if (lastChild) lastId.value = lastChild->id;
+    SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(
+        FindAnimationVmById(renderer, lastId));
+    vm->flags.value |= 2;
 }
 }
 

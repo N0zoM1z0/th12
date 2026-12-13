@@ -219,6 +219,16 @@ int main()
     assert(FixtureOptionsSound.attenuation == -10000);
     Setting(0x1e9) = 5; ApplyTitleOptions(scene);
     assert(FixtureOptionsSound.attenuation == 0);
+
+    const signed char thresholds[] = {9, 10, 99, 100};
+    for (int i = 0; i < 4; ++i)
+    {
+        Setting(0x1e8) = thresholds[i];
+        Setting(0x1e9) = thresholds[3 - i];
+        ApplyTitleOptions(scene);
+        ExpectVolume(0x1d, thresholds[i]);
+        ExpectVolume(0x25, thresholds[3 - i]);
+    }
     for (int row = 0; row < 5; ++row) CheckHighlight(row);
 
     Reset(); menu->state = 0; scene->selection.position.current = 4; RootId() = 0;
