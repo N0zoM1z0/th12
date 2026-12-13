@@ -37804,3 +37804,24 @@ linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
   { offset = 8, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0 },
 ]
+
+[units.count-session-actor-corners-in-circle]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorCornerCount.cpp"
+inputs = ["src/SessionActorCornerCount.hpp", "src/SessionActorRecordArea.hpp"]
+support_sources = ["probes/session-actor-corner-count-context.cpp"]
+output_dir = "build/match-linked/SessionActorCornerCount"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionActorCornerCountProbe@12"
+functions = ["CountSessionActorCornersInCircle"]
+symbol = "?CountSessionActorCornersInCircle@@YGHPAUSessionActorFilesStorageView@@PBUCameraVector@@M@Z"
+target_address = 0x0040D290
+size = 407
+linkages = [
+  { offset = 34, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8 },
+  { offset = 40, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54 },
+  { offset = 46, type = "DIR32", symbol = "__real@41800000", target = 0x004A3E68 },
+  { offset = 367, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78 },
+  { offset = 388, type = "DIR32", symbol = "__real@42800000", target = 0x004A3E04 },
+]
