@@ -67,3 +67,19 @@ workers and math providers participate in the selected linked graph;
 both cold comparisons bind the sole REL32 and every byte with zero
 differences. The real-CRT fixture also calls each adapter, checks its
 zero result and observes the respective movement update.
+
+## Worker replay with the actual adapters
+
+The primary worker recipes now select the actual two adapter source
+owners and their independent probe, rather than the direct worker
+probe. The fresh primary cold graph gives 255/255 and 465/495, with
+all ten orbiting roles and 19/20 trailing roles. The trailing prologue
+recovers the native EBP/ESP realignment and 14h local frame. The
+orbiting graph has the native radius selection and save schedule but
+retains a 0Ch frame instead of 10h, and moves the live reference reload
+ahead of the first CRT conversion (three shifted field offsets).
+Strict comparison rejects the orbiting field layout and trailing
+extent. Using a three-component local or rescheduling the quantized
+assignments did not improve the orbiting layout; volatile step captures
+reduced the trailing extent to 454 with no additional role. Preserve
+the prior natural source and the better actual caller context.
