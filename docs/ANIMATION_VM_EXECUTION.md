@@ -345,4 +345,23 @@ vector and fog steppers gives 13,264 bytes, all 271 call roles, the native
 literal remains. The timer itself retains the native 59-byte EAX/stack shape
 with just the scale operand relocated; the vector step remains 906/883.
 This retained-object diagnostic does not replace the selected source or recipe.
-A shared timer-provider change needs review of its affected exact callers.
+
+### Bind the closed-ribbon turn constant
+
+With the same maintained angle source built as normal COFF, the VM's
+`fdivr` operand names the compiler's public `__real@401921fb60000000`.
+In the all-LTCG recipe, the exact same float-rounded double was pooled at
+an anonymous address with the angle providers. Normal COFF leaves the
+complete VM extent, frame, call count and interval deviation unchanged and
+retains both angle service extents. This native-ABI provider mode is now
+selected for `execute-animation-vm` only. All native absolute roles resolve;
+the remaining extra scale reference belongs to the inlined event timer.
+
+The split timer diagnostic retains the eight exact standalone stage/timer
+contributions and six of seven sampled exact consumer graphs. It shrinks
+`BeginPrimaryStageSceneTransition` from its native 103 bytes to 29 by making
+its assignment an out-of-line call. Using the real inline assignment at
+that native inline site restores all 103 bytes and three bound fields in
+a diagnostic link. Marking the timer declaration `noinline` only in ANM
+has no effect. Do not select the provider split before reviewing its other
+native inline sites and replaying its actual affected consumers.

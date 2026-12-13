@@ -11717,6 +11717,7 @@ artifact_kind = "linked-pe"
 source = "src/AnimationVmExecution.cpp"
 inputs = []
 support_sources = ["src/AnimationVmArguments.cpp", "src/AnimationVmTimers.cpp", "src/AnimationVmTweenSetup.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AnimationRandom.cpp", "src/Random.cpp", "src/SecondaryScriptMath.cpp", "src/CameraMath.cpp", "src/AngleMath.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationDrawingMath.cpp", "src/AnimationGeometryMode.cpp", "src/AnimationGeometry.cpp", "src/AnimationVmRotation.cpp", "src/AnimationVmPolar.cpp", "src/GeneratedAnimation.cpp", "src/GeneratedAnimationPolar.cpp", "src/SceneAnimationVmDrawing.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmLookup.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/AnimationVmExecution"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z"
