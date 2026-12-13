@@ -608,3 +608,46 @@ private EBX record-center ABI leaves a stacked center, and the extent guard
 rejects the candidate. Focused VC9/CRT fixture covers both ramps, phase
 boundaries, fractional timer, live gate mutation and ignored service results.
 No exact promotion.
+
+## Mode 4/5 update (`00408B90`, `00408F00`)
+
+Mode 4 captures the primary VM, clears a missing ID, refreshes grace 40
+and returns -1 on lookup failure. Before frame 240 it calls the full
+rectangle wrapper and copies the live scaleY into +514. From frame 240
+it signals event 1 on both IDs, clears the primary ID and enqueues menu
+sound 46, returning zero. The missing path does not signal the overlay.
+Mode 5 instead signals the overlay on missing primary and returns -1.
+At frame 180 it enqueues sound 6 and initializes the newly allocated
+transition (8,4,1,60,10,70). The independent damage-area branch allocates
+at frame 0 (radius16, scalar float 0.355555564, timer180, damage13) and
+frame180 (radius80, scalar20, timer100, damage80). It reads the live timer
+after the first phase-specific calls.
+
+At 30..249 a single effect uses a rounded unsigned random unit, live
+primary scaleX, the actual random-angle and polar providers, rounded
+node-relative XY and a subsequent stage translation. Preserve the owner Z
+plus the native zero constant. From 250 onward it takes two random draws
+for screen-wide X/Y and Z zero, then the same stage translation. Both
+paths create effect type5 and set the VM mode bits (clear C0, set20).
+The native assumes the effect lookup succeeds. The >=400 exit occurs
+*after* this effect, signals both IDs and clears primary ID, with no
+area sweep or scale capture. Before expiry it uses the mode5 expanding
+circle owner and captures primary scaleY. These routines do not free VMs
+or signal events in lieu of actual providers.
+
+Initial cold mode5 was 613/765, 32/47 matched field roles and three
+anonymous double conversion constants; mode4 104/112, six/seven. Preserve
+the normal float-rounded unsigned conversion and independent variable
+provider inputs in the probe, including lookup, random, damage creation,
+effect creation, area and event/sound. This restores both effect bodies,
+all three random-state loads and the original unsigned conversion constants.
+Selected cold mode5 **764/765**, all 47 linked roles; mode4 **110/112**,
+all seven. The mode5 private EDI owner is still passed on the stack in
+this graph, with a 0C rather than 14h local frame and displaced linkage
+positions; mode4 lacks a two-byte constant grace push. Strict extent
+checks reject both; no exact claim. The VC9/CRT focused fixture exercises
+11 frame boundaries in both lock modes and the missing primary path, using
+actual random, angle/polar, damage allocation, lookup/publication, event
+notification, timer and both sweep wrappers. Test-only observers capture
+retained effects, sound, transition and lower area service inputs. Mode4
+expiry and missing cases also pass. No full-game runtime equivalence claim.
