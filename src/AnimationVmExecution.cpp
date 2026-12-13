@@ -166,85 +166,85 @@ Dispatch:
     {
         int left = Integer(vm, instruction, 0);
         int right = Integer(vm, instruction, 1);
-        if (left == right) goto ConditionalJump;
-        break;
+        if (!(left == right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 29:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (left == right) goto ConditionalJump;
-        break;
+        if (!(left == right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 30:
     {
         int left = Integer(vm, instruction, 0);
         int right = Integer(vm, instruction, 1);
-        if (left != right) goto ConditionalJump;
-        break;
+        if (!(left != right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 31:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (left != right) goto ConditionalJump;
-        break;
+        if (!(left != right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 32:
     {
         int left = Integer(vm, instruction, 0);
         int right = Integer(vm, instruction, 1);
-        if (left < right) goto ConditionalJump;
-        break;
+        if (!(left < right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 33:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (left < right) goto ConditionalJump;
-        break;
+        if (!(left < right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 34:
     {
         int left = Integer(vm, instruction, 0);
         int right = Integer(vm, instruction, 1);
-        if (left <= right) goto ConditionalJump;
-        break;
+        if (!(left <= right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 35:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (left <= right) goto ConditionalJump;
-        break;
+        if (!(left <= right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 36:
     {
         int left = Integer(vm, instruction, 0);
         int right = Integer(vm, instruction, 1);
-        if (left > right) goto ConditionalJump;
-        break;
+        if (!(left > right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 37:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (left > right) goto ConditionalJump;
-        break;
+        if (!(left > right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 38:
     {
         int left = Integer(vm, instruction, 0);
         int right = Integer(vm, instruction, 1);
-        if (left >= right) goto ConditionalJump;
-        break;
+        if (!(left >= right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case 39:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (left >= right) goto ConditionalJump;
-        break;
+        if (!(left >= right)) goto AdvanceInstruction;
+        goto ConditionalJump;
     }
     case -1:
     case 1:
@@ -961,6 +961,7 @@ Dispatch:
     default:
         break;
     }
+AdvanceInstruction:
     vm->instruction = instruction->Next();
     goto Dispatch;
 ConditionalJump:

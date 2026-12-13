@@ -518,3 +518,24 @@ unchanged role multiplicities. The strict extent check still rejects the
 owner. The earlier comparison-arm trial grew to 13,216 bytes and the opcode
 48 branch reorder did not improve the complete extent; both were reverted.
 No exact promotion; the full VM real-CRT fixture has not been rerun.
+
+### Recover the common comparison failure advance
+
+Native opcodes 28--39 branch to the shared instruction-advance
+destination when their comparison fails and to the common conditional
+jump otherwise. Express those two continuations explicitly, using the
+negation of the original predicate (not an inverted ordered relation,
+which would change unordered float behavior). The integer-only control
+gives 13,096/12,992 bytes and preserves the complete linked field
+roster. Applying the same continuation to the float arms gives
+**13,024/12,992** in the complete fresh selected cold graph, down
+144 bytes from the prior 13,168. All 435 native linked roles (271
+relative and 164 absolute), 112 switch entries and the D4h stack frame
+are retained. Summed destination-interval deviation falls from 830
+to 746 bytes (the metric includes native tails between destinations).
+The six float comparison arms shrink by 72 bytes in total; their
+remaining excess is 12 bytes per interval. A direct local float
+operand capture experiment instead gave 13,200 and was reverted.
+Strict extent comparison still rejects this entire owner; no exact
+credit. The earlier ordered-comparison fixture covers NaN and rounded
+integer references; it has not been reexecuted in this checkpoint.
