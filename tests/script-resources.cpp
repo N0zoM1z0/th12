@@ -112,8 +112,6 @@ HRESULT WINAPI DeviceTexture(IDirect3DDevice9 *,UINT width,UINT height,UINT leve
     assert(format==D3DFMT_X8R8G8B8 && pool==D3DPOOL_DEFAULT && !shared);
     ++creates;*out=reinterpret_cast<IDirect3DTexture9 *>(&texture);return S_OK;
 }
-AnimationDocumentView *&Document(SecondaryMasterView &master)
-{return *reinterpret_cast<AnimationDocumentView **>(master.unknown044);}
 AnimationDocumentSlotsView &Slots()
 {return *reinterpret_cast<AnimationDocumentSlotsView *>(renderer);}
 unsigned int Literals(unsigned char *out,const void *input,unsigned int size)
@@ -212,19 +210,21 @@ void Examples(bool locking)
     assert(reads==3 && seeks==3 && !creates && !descriptions && !g_RuntimeLog.hasError);
     assert(!memcmp(program->files[0],parent.bytes,sizeof(parent)) && !memcmp(program->files[1],child.bytes,sizeof(child)));
     assert(!strcmp(g_SecondaryProgramFilename,"child.ecl") && g_SecondaryMaster==&replacement && !replacementMaster);
-    assert(!Document(original) && Document(replacement)==Slots().files[8] && Document(replacement)->busy==1);
+    assert(!original.firstExtensionDocument && replacement.firstExtensionDocument==Slots().files[8] &&
+        replacement.firstExtensionDocument->busy==1);
     assert(program->subroutines[0].body==static_cast<unsigned char *>(program->files[1])+0x100);
     assert(program->subroutines[1].body==static_cast<unsigned char *>(program->files[0])+0x100);
     assert(!strcmp(program->subroutines[2].name,"Beta") && !strcmp(program->subroutines[3].name,"Zulu"));
-    assert(UpdateAnimationDocumentSlots()==0 && !Document(replacement)->busy && creates==1 && descriptions==1);
+    assert(UpdateAnimationDocumentSlots()==0 && !replacement.firstExtensionDocument->busy && creates==1 && descriptions==1);
     References(program);unsigned int before=reads;
-    assert(AcquireAnimationDocument(8,"still-absent.anm")==Document(replacement) && reads==before);
+    assert(AcquireAnimationDocument(8,"still-absent.anm")==replacement.firstExtensionDocument && reads==before);
     DeleteProgram(program);FreeAnimationDocumentSlot(g_RenderBatch,8);assert(!Slots().files[8] && releases==1);
 
     replacementMaster=0;g_RuntimeLog.buffer.text[0]=0;g_RuntimeLog.buffer.end=g_RuntimeLog.buffer.text;
-    program=new SecondaryProgramWithExtensions;replacement.program=program;Document(replacement)=reinterpret_cast<AnimationDocumentView *>(1);
+    program=new SecondaryProgramWithExtensions;replacement.program=program;
+    replacement.firstExtensionDocument=reinterpret_cast<AnimationDocumentView *>(1);
     before=reads;assert(program->LoadFile("missing.ecl")==0 && program->fileCount==1 && program->subroutineCount==2);
-    assert(reads==before+1 && !Document(replacement) && Slots().files[8] && !Slots().files[8]->data);
+    assert(reads==before+1 && !replacement.firstExtensionDocument && Slots().files[8] && !Slots().files[8]->data);
     assert(!g_RuntimeLog.hasError && strstr(g_RuntimeLog.buffer.text,"extension animation error"));
     DeleteProgram(program);FreeAnimationDocumentSlot(g_RenderBatch,8);assert(!Slots().files[8] && releases==1);
 
