@@ -207,3 +207,35 @@ Other concrete virtual bodies and canonical descriptor data still prevent live
 line split construction and native-family runtime closure. Diagnostic PE address
 anchors are never executed. Ordinary shared-header declarations do not warrant
 replaying an unrelated historical exact cohort.
+
+## Curve rectangle area: slot +18 (0042D9C0)
+
+The curve vtable at 004A06AC contains 0042D9C0 at +18, directly before the
+circular +1C owner. The native ECX receiver, four stack words, EAX count and
+RET16 are explicit. The second word is a pointer: its first two float lanes
+are each multiplied by the double constant 0.5 at 004A3CF8 and rounded before
+forming the four float bounds. The first word points to the center. Native
+x87 comparisons reject only lower > point or upper < point in X then Y;
+equality and unordered comparisons are admitted. Node Z is copied unchanged.
+
+The complete natural `LaserCurveInf::Slot18` implementation in
+`LaserCurveRectangleArea.cpp` walks the same 20-byte records and 256-byte
+selection marks as the circular owner, without adding a count clamp. It
+respects protection, counts each selected node, emits only every third index,
+and emits an item only when the flag word is nonzero and the position is
+inside the actual geometry provider. The native compares the flag word with
+the remainder (zero in this branch). Effects retain the real allocation,
+script, lock and publication sequence in `LaserAreaEmission.hpp`.
+
+All-hit selection marks +7C without changing count. A leading selected run
+shifts the live right tail, preserving the opaque eight bytes of each record.
+An interior island reaching the end truncates to the kept prefix. Otherwise
+emit the prefix with the same every-third policy and shift the surviving
+right tail to the front. The returned count is the original number of hits.
+The two native copy loops remain distinct in the source.
+
+The new `area-laser-curve-rectangle` frontier recipe covers the full 1,336-byte
+extent, including 44 native absolute/relative linkage fields and the actual
+item, animation and geometry providers. The initial selected cold build
+compiled the primary TU and fifteen support TUs but timed out before linking;
+no exact credit or receipt is claimed. Public checkout validation passed.
