@@ -368,3 +368,25 @@ that native inline site restores all 103 bytes and three bound fields in
 a diagnostic link. Marking the timer declaration `noinline` only in ANM
 has no effect. Do not select the provider split before reviewing its other
 native inline sites and replaying its actual affected consumers.
+
+### Remaining frame and branch placement
+
+The 182 body-order inversions come from moving the two stop destinations
+from after the comparisons to the end; the other 108 destination classes
+remain in native order. Sharing an explicit comparison outcome over all
+12 arms shortens the worker to 13,248 bytes but moves the integer 28 arm
+from 59 to 79 bytes (native 52) and raises interval deviation to 1,012.
+Using a named advance continuation or reversing the condition at the join
+leaves that result unchanged. A float-only join reproduces the baseline.
+Separate plain returns and a common exit label outside dispatch both leave
+the 182 inversions. The split stop intervals remain 7/7 and 35/34 bytes.
+
+The high local slots serve returned child IDs in 88/90/91/92/95 and the
+56/60 vectors in the current graph. Applying captured float lanes to the
+scale tween pair (60/107) leaves the `0xE4` frame but improves their
+intervals to 134/136 and 125/124, and total extent to 13,300 bytes. Direct
+component stores give 13,284, and sharing one pair gives 13,280 with a
+`0xDC` frame. The shared pair does not preserve the two separate native
+homes; its narrower frame is not a reason to select it. The first pair
+also has a real call in `PublishReadyHints` at `004237E0`. That larger
+caller is a more useful next ABI control than collapsing the two homes.
