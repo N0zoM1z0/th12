@@ -49,7 +49,21 @@ struct AnimationVmExecutionView
     int extraIntegers[2];
     CameraVector position, offset, extraOffset, drawnCorners[4];
     void *generated;
-    unsigned int flags, flags2, unknown484;
+    unsigned int flags;
+    union
+    {
+        unsigned int flags2;
+        struct
+        {
+            unsigned int primaryRandom : 1;
+            unsigned int pointFilter : 1;
+            unsigned int unknownBit2 : 1;
+            unsigned int solidText : 1;
+            unsigned int frameUv : 1;
+            unsigned int remainingFlags : 27;
+        } secondaryFlags;
+    };
+    unsigned int unknown484;
     SceneVmUpdateCallback updateCallback;
     AnimationVmExecutionHook drawCallback;
     SceneVmReleaseCallback releaseCallback;
@@ -78,6 +92,7 @@ typedef char AnimationVmExecutionLayout[
      offsetof(AnimationVmExecutionView, integers) == 0x3fc &&
      offsetof(AnimationVmExecutionView, position) == 0x424 &&
      offsetof(AnimationVmExecutionView, generated) == 0x478 &&
+     offsetof(AnimationVmExecutionView, flags2) == 0x480 &&
      offsetof(AnimationVmExecutionView, executionHook) == 0x4a8 &&
      offsetof(AnimationVmExecutionView, spriteSelector) == 0x4ac &&
      offsetof(AnimationVmExecutionGlobals, additiveOffset) == 0x524) ? 1 : -1];

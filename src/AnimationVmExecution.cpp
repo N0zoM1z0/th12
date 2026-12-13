@@ -618,10 +618,14 @@ Dispatch:
         break;
     case 83:
     {
-        CameraVector oldOffset = vm->offset;
-        CameraVector zero = {0.0f, 0.0f, 0.0f};
-        vm->offset = zero;
-        vm->position = oldOffset;
+        const CameraVector oldOffset = vm->offset;
+        // Preserve the raw float payloads, including signed zero and NaNs.
+        vm->offset.x = 0.0f;
+        memcpy(&vm->position.x, &oldOffset.x, sizeof(oldOffset.x));
+        vm->offset.y = 0.0f;
+        memcpy(&vm->position.y, &oldOffset.y, sizeof(oldOffset.y));
+        vm->offset.z = 0.0f;
+        memcpy(&vm->position.z, &oldOffset.z, sizeof(oldOffset.z));
         break;
     }
     case 84:
@@ -649,7 +653,7 @@ Dispatch:
         break;
     }
     case 99:
-        SetBits(vm->flags2, 0x10, static_cast<unsigned int>(Integer(vm, instruction, 0)) << 4);
+        vm->secondaryFlags.frameUv = static_cast<unsigned int>(Integer(vm, instruction, 0));
         break;
     case 103:
         SetGeneratedMode(vm, 14);
@@ -951,7 +955,7 @@ Dispatch:
         SetBits(vm->flags, 0x20000000, static_cast<unsigned int>(instruction->Operands()[0].bytes[0]) << 29);
         break;
     case 87:
-        SetBits(vm->flags2, 1, instruction->Operands()[0].bytes[0]);
+        vm->secondaryFlags.primaryRandom = instruction->Operands()[0].bytes[0];
         break;
     default:
         break;

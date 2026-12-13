@@ -40,7 +40,7 @@ as diagnostics are not selected recipes.
 | Owner | Last result and open issue |
 | --- | --- |
 | [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md#retain-the-recovered-publisher-bodies) | **17,624/17,740**, 143 ordered classes and all 486 direct-call roles after matching the publishers in the separate title graph. All 348 decoded absolute fields bind. Relative release, publisher VM placement, projection and laser-factory ABI, and the `0x320/0x308` frame remain open. |
-| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#preserve-the-event-assignment-call) | **13,248/12,992**, all 271 direct-call roles and 435 decoded fields. The event assignment call and fallback are restored; the frame is still `0xE4/0xD4`. The independent opcode 83/87/99 diagnostic reaches **13,192/12,992** and the native frame, but is not selected. |
+| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#select-the-raw-offset-snapshot-and-secondary-flags) | **13,192/12,992**, all 271 REL32 and 435 decoded fields; native `0xD4` frame restored by selected opcode 83/87/99 source. The event call is retained; register and branch layout remain open. |
 | [Generic script interpreter `0x00467170`](SCRIPT_INTERPRETER.md#pop-directly-into-the-live-assignment-destination) | **7,234/7,194** in both graphs, all 198 native field roles and all selector bytes. Direct typed assignments restore opcode 43/45's 76/82-byte intervals and reduce interval deviation from 138 to 80. The frame is `0x128/0x120`, with ESI VM and stack tags rather than native EDI/DL. A 7,194-byte diagnostic still fails exhaustive field comparison. |
 | [Title main-menu update `0x0043FDE0`](TITLE_SCENE_LIFETIME.md#main-menu-repeat-reads-and-difficulty-publication) | **5,204/5,092**, all 156 field roles. Both repeat loads and both actor-difficulty publications are present. The opening and interactive intervals are still 2,397/2,289 and 1,770/1,720; the Extra return paths merge. |
 | [Title options display](TITLE_SCENE_LIFETIME.md#join-the-final-visible-tens-lookup) | `ApplyTitleOptions` is **4,122/3,836**, all 110 native roles plus two lookup calls. Join the final visibility lookup without dropping either related-script walk. `HighlightTitleOptions` is **4,883/4,476**, all 61 roles. The sprite binder ABI and lookup branch layout remain open. |
@@ -82,9 +82,9 @@ There are three well-bounded places to resume. Choose one per package:
 - **Actor dispatcher:** work on 263/272's shared release continuation and
   the real publisher caller graph. Read the reviewed inbound sites and
   rejected controls before changing a caller or sharing a stack slot.
-- **Animation VM:** try the raw offset copy and bitfield join from
-  [the 83/87/99 control](ANIMATION_VM_EXECUTION.md#diagnose-the-opcode-83-frame-spill).
-  Keep the event call, current field roster and existing exact consumers.
+- **Animation VM:** preserve the selected raw offset copy and bitfield join,
+  native frame, event call and field roster. Review opcode register and branch
+  placement against the complete native body.
 - **Script interpreter:** preserve the direct assignments and both opcode-84
   pushes. Recover DL tag placement and low operand homes. The
   [frame helper](SCRIPT_CALLS.md#th12-frame-metadata) now stores raw caller

@@ -444,6 +444,25 @@ and interval deviation 854 rather than 936 for the outlined event alone.
 The VM/instruction registers and branch locations still differ. These arm
 changes need their own cold replay before selection.
 
+### Select the raw offset snapshot and secondary flags
+
+Cold-built the canonical `execute-animation-vm` with the reviewed opcode
+83/87/99 changes selected. The offset snapshot uses three raw component
+copies, preserving signed zero and NaN payloads. The secondary flag word
+has a four-byte union projection with the primary RNG and frame UV bits;
+its offset remains `0x480` and the full allocation remains `0x4B4`.
+The original raw word remains available to existing consumers.
+
+The receipt-checked full-owner diagnostic reports **13,192/12,992** bytes
+(previous 13,248), a native `0xD4` stack frame (previous `0xE4`), and
+435/435 decoded fields including 271 REL32 and 164 DIR32 fields. Strict
+comparison still rejects the owner on size; the extra 200 bytes and
+register/branch scheduling remain open. The first build timed out during
+support compilation; the second cold producer completed. The existing
+`OffsetSnapshotAndSecondaryFlagWrites` fixture covers payload preservation,
+bit truncation and unrelated flags; it was not rerun in this checkpoint.
+No exact status or accepted ledger entry is changed.
+
 ### Remaining frame and branch placement
 
 The nominal opcode-75 interval is 41/143 bytes, but the native subtraction
