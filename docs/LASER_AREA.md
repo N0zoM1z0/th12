@@ -517,3 +517,18 @@ worker still fails strict field-position comparison; the accepted 119-byte
 owner is independently cold-replayed in this same changed graph with zero
 differences. The whole-sweep real-CRT fixture passes, including scaled and
 ordinary counters. Neither worker gains exact credit.
+
+## Mode 2 three-part rectangle sweep (`00407580`)
+
+The 384-byte private EBX-owner routine captures the actual +508 XYZ before
+each of three pairs of record/laser sweep calls. The full sizes are (32,480,0),
+(128,448,0), (256,416,0). The Y centers are respectively the rounded Y+32
+minus 240, Y minus 224, and the rounded Y-32 minus 208. Preserve the rounded
+intermediate in the first/third case rather than collapse the arithmetic.
+Each call separately reads and inverts the distortion gate's low flag bit.
+The existing real record and laser providers retain the private register
+inputs in the selected bounded cold graph. The complete primary owner is
+**384/384**, all 23 linked fields at native offsets, zero differences.
+The new real-CRT test observes all six calls, live owner/flag mutation across
+pairs, sizes and centers, and the unchanged zero return. Observers are only
+in test code; no claim about whole-game equivalence.

@@ -35650,3 +35650,42 @@ linkages = [
   { offset = 67, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
   { offset = 90, type = "REL32", symbol = "?ApplyAreaToSessionObjects@@YGHPBUCameraVector@@MIH@Z", target = 0x004286F0, addend = 0 },
 ]
+
+[units.sweep-session-bomb-mode2]
+artifact_kind = "linked-pe"
+source = "src/SessionBombMode2Sweep.cpp"
+inputs = ["src/SessionBombMode2Sweep.hpp"]
+support_sources = ["src/SessionActorRectangleSweep.cpp", "src/SessionObjectRectangleAreaService.cpp", "probes/session-bomb-mode2-sweep-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/SessionBombMode2Sweep"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionBombMode2SweepProbe@4"
+functions = ["SweepSessionBombMode2"]
+symbol = "?SweepSessionBombMode2@@YGHPAUSessionVmOwner43c4View@@@Z"
+target_address = 0x00407580
+size = 384
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 27, type = "DIR32", symbol = "__real@43f00000", target = 0x004A3EC0, addend = 0 },
+  { offset = 52, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 69, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 95, type = "DIR32", symbol = "__real@406e000000000000", target = 0x004A3EE0, addend = 0 },
+  { offset = 113, type = "REL32", symbol = "?CleanupSessionActorRecordsInRectangle@@YGHPBUCameraVector@@0H@Z", target = 0x0040CD00, addend = 0 },
+  { offset = 118, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 140, type = "REL32", symbol = "?ApplyRectangleToSessionObjects@@YGHPBUCameraVector@@0I@Z", target = 0x004285F0, addend = 0 },
+  { offset = 146, type = "DIR32", symbol = "__real@43000000", target = 0x004A3DB8, addend = 0 },
+  { offset = 162, type = "DIR32", symbol = "__real@43e00000", target = 0x004A434C, addend = 0 },
+  { offset = 192, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A40B0, addend = 0 },
+  { offset = 202, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 229, type = "REL32", symbol = "?CleanupSessionActorRecordsInRectangle@@YGHPBUCameraVector@@0H@Z", target = 0x0040CD00, addend = 0 },
+  { offset = 235, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 249, type = "REL32", symbol = "?ApplyRectangleToSessionObjects@@YGHPBUCameraVector@@0I@Z", target = 0x004285F0, addend = 0 },
+  { offset = 255, type = "DIR32", symbol = "__real@43800000", target = 0x004A3FC8, addend = 0 },
+  { offset = 271, type = "DIR32", symbol = "__real@43d00000", target = 0x004A3EBC, addend = 0 },
+  { offset = 301, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 323, type = "DIR32", symbol = "__real@406a000000000000", target = 0x004A43A0, addend = 0 },
+  { offset = 333, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 352, type = "REL32", symbol = "?CleanupSessionActorRecordsInRectangle@@YGHPBUCameraVector@@0H@Z", target = 0x0040CD00, addend = 0 },
+  { offset = 358, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 372, type = "REL32", symbol = "?ApplyRectangleToSessionObjects@@YGHPBUCameraVector@@0I@Z", target = 0x004285F0, addend = 0 },
+]
