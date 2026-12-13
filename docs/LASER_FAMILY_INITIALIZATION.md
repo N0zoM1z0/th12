@@ -128,3 +128,26 @@ scripts/repo-python scripts/test-animation-vm-execution.py
 The two initializer comparisons intentionally reject retained frontiers. Continue
 the remaining dispatcher direct-callee register in producer/consumer order;
 retain concrete virtual/data/native-family execution as the separate R06 gate.
+
+## Infinite-family command decoder (0042C1A0)
+
+The +00 virtual entry consumes the 18 packed 18h-byte control records starting
+at +4AC, using the signed cursor at +42C and active flags at +430. Stop at
+cursor >=18, a zero type, or a nonconcurrent instruction while any active
+flag is set. Type 80000000h advances without action, 200h copies the raw
+third 32-bit word to protection +44C, 2000h selects state 3, and 10000000h
+changes first-VM flags at +ADC using the raw third word's zero/nonzero test.
+Unknown types advance without a side effect. Neither the concurrency word
+nor the third operand is interpreted as a float in this family.
+
+`LaserInfiniteCommands.cpp` supplies the complete natural member source.
+The selected cold normal-COFF contribution is 163/179 bytes, without
+relocations; the strict size check rejects it. The native decoder compares
+four explicit types and has separate memory increments in both VM-mode
+arms, followed by the live cursor comparison. VC9 combines the advances
+in the ordinary source. The explicit switch and volatile cursor controls
+produced 155, 193 and 175 bytes and did not recover the full layout; keep the
+ordinary typed source instead of imposing artificial qualifiers. The focused
+real-CRT command fixture passes concurrency/stop, unknown and sentinel types,
+raw negative-zero and NaN payloads, both VM masks, and the 18-record limit.
+No exact ledger promotion.

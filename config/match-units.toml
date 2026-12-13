@@ -35101,3 +35101,16 @@ linkages = [
   { offset = 77, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
   { offset = 85, type = "REL32", symbol = "?UpdateSessionOwner44f4Nodes@@YAHPAUSessionListOwner44f4View@@@Z", target = 0x00428270, addend = 0 },
 ]
+
+[units.laser-infinite-commands]
+artifact_kind = "coff"
+source = "src/LaserInfiniteCommands.cpp"
+inputs = ["src/LaserInfiniteControlFields.hpp", "src/LaserDataConstruction.hpp"]
+object = "build/match/LaserInfiniteCommands.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["LaserInfiniteInf::Slot00"]
+symbol = "?Slot00@LaserInfiniteInf@@UAEXXZ"
+target_address = 0x0042C1A0
+size = 179
+frontier = true
+relocations = []
