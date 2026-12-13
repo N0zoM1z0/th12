@@ -1,4 +1,5 @@
-#include "SoundTestMenu.hpp"
+#include "SoundTestMenuLifetime.hpp"
+#include "SessionHostState.hpp"
 #include "AsciiTextQueue.hpp"
 #include "InputBackend.hpp"
 #include "RuntimeSessionLifetime.hpp"
@@ -8,6 +9,11 @@
 #include <string.h>
 
 MainRuntimeView g_MainRuntime;
+ChainManagerView *g_ChainManager;
+SoundTestMenuView *g_SoundTestMenu;
+const char **g_SessionHostAssetTable;
+const char *g_SessionHostAssetTables[8][16];
+unsigned int g_StageVariant, g_NextStageVariant;
 InputStateView g_InputState;
 AsciiSceneView *g_AsciiScene;
 SoundManagerQueueView g_SoundManagerQueue;
@@ -125,6 +131,47 @@ void InputAndSound()
     Update();
     assert(menu->state == 7 && menu->sounds.position.current == previous);
 }
+void Lifetime(bool locking)
+{
+    Reset();
+    ChainManagerView manager;
+    memset(&manager, 0, sizeof(manager));
+    manager.updateHead.link.element = &manager.updateHead;
+    manager.drawHead.link.element = &manager.drawHead;
+    g_ChainManager = &manager;
+    InitializeCriticalSection(&g_MainRuntime.criticalSections[0]);
+    g_MainRuntime.flags = locking ? 0x8000 : 0;
+    g_SessionHostAssetTable = g_SessionHostAssetTables[1];
+    g_StageVariant = 5;
+    g_NextStageVariant = 6;
+    SoundTestMenuView *created = CreateSoundTestMenu();
+    assert(created && g_SoundTestMenu == created);
+    assert(created->stateFlags == 2 && created->state == 0);
+    assert(!created->worker.thread && !created->choices.position.count &&
+           !created->sounds.position.count && !created->unusedSelection.position.count);
+    assert(g_SessionHostAssetTable == g_SessionHostAssetTables[0]);
+    assert(!g_StageVariant && !g_NextStageVariant);
+    assert(manager.updateHead.link.next == &created->updateChain->link);
+    assert(manager.drawHead.link.next == &created->drawChain->link);
+    assert(created->updateChain->priority == 7 && created->drawChain->priority == 68);
+    assert(created->updateChain->context == created && created->drawChain->context == created);
+    assert(created->updateChain->callback == SoundTestUpdateCallback);
+    assert(created->drawChain->callback == SoundTestDrawCallback);
+    assert(!g_MainRuntime.criticalDepth[0]);
+    assert(manager.ExecuteUpdateChain() == 1 && created->state == 1);
+    assert(ExecuteDrawChain() == 1 && queue->count == 4);
+    Text(1, "S.E. 0", 42, 16);
+    SoundEffectRuntimeView *effects =
+        reinterpret_cast<SoundEffectRuntimeView *>(g_SoundManagerQueue.unknown1988);
+    for (int i = 0; i < 60; ++i) effects[i].wasPlaying = 1;
+    delete created;
+    assert(!g_SoundTestMenu && !manager.updateHead.link.next && !manager.drawHead.link.next);
+    assert(!g_MainRuntime.criticalDepth[0]);
+    for (int i = 0; i < 60; ++i) assert(!effects[i].wasPlaying);
+    DeleteCriticalSection(&g_MainRuntime.criticalSections[0]);
+    g_ChainManager = 0;
+    g_MainRuntime.flags = 0;
+}
 }
 int main()
 {
@@ -135,6 +182,7 @@ int main()
     runtime = reinterpret_cast<SessionMainRuntimePrefixView *>(&g_MainRuntime);
     Drawing();
     InputAndSound();
+    Lifetime(false); Lifetime(true);
     free(g_AsciiScene); free(menu);
     return 0;
 }

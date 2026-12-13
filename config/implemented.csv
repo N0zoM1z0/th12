@@ -1203,3 +1203,7 @@ UpdateSoundTestMenu
 DrawSoundTestMenu
 SoundTestUpdateCallback
 SoundTestDrawCallback
+ConstructSoundTestMenu
+RegisterSoundTestMenu
+DestroySoundTestMenu
+CreateSoundTestMenu

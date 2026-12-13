@@ -1204,3 +1204,7 @@ UpdateSoundTestMenu,0x0043D870,function
 DrawSoundTestMenu,0x0043D9F0,function
 SoundTestUpdateCallback,0x0043DAC0,function
 SoundTestDrawCallback,0x0043DAD0,function
+ConstructSoundTestMenu,0x0043D570,function
+RegisterSoundTestMenu,0x0043D600,function
+DestroySoundTestMenu,0x0043D6D0,function
+CreateSoundTestMenu,0x0043D7E0,function

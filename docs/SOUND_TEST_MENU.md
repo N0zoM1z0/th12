@@ -46,3 +46,46 @@ unhandled state. The worker and chain storage are physical test inputs
 without invoking an unsourced lifetime; the two shared string values
 are fixture definitions. The actual constructor, registration and
 destructor are separate restoration obligations.
+
+## Construction, registration and destruction
+
+The complete 2BCh owner now has its actual constructor-bearing fields
+and lifetime in SoundTestMenuLifetime.cpp. Its ordinary worker and
+selection constructors run before the native whole-owner clear.
+Set stateFlags bit 1 and publish the singleton. Registration selects
+the first host asset table, zeros both stage variants, allocates the
+two 24h chain nodes, installs the actual update and drawing callbacks
+with priorities 7 and 68, and publishes their links on the owner.
+The factory allocates the owner, calls its constructor and registration,
+and destroys/frees the owner on nonzero registration result.
+
+Destruction captures each chain element and the current chain manager
+independently, unregisters under the native optional critical section,
+clears the singleton, requests the immediate stop-all-sounds path,
+and runs the real embedded worker destructor. The original enclosing
+main-loop call site and the adjacent compiler-generated deletion
+helpers remain open; do not invent an incoming factory edge.
+
+The selected cold primary graph uses the previously established
+RuntimeWorkerLifetime /Ob2 and /EHsc support profile, the actual
+worker-stop and chain services, and independent variable chain
+registration/removal operands. This restores the native inline worker
+construction and the separate constructor/registration/destruction
+conventions. The complete constructor is 142/142 with all three
+linked fields, but has 14 differing bytes in the selection store
+schedule. RegisterTasks is **195/195 exact** with ten linked fields;
+the destructor is **260/260 exact** with 25 linked fields including
+the compiler-generated EH handler; the factory is **68/68 exact**
+with five linked fields. Strict cold replay confirms zero differences
+for those three owners. Initial graph controls gave 131/142, 175/195,
+268/260 and 69/68 respectively; no extra base constructor remains.
+
+The extended real-CRT fixture runs actual creation, update and draw
+chain dispatch, and deletion in both lock modes. It verifies the
+owner publication, initial fields, priorities and contexts, stage
+reset, four queued text requests, removal of both chain nodes,
+balanced lock depth, singleton clearing, and all 60 stop-state
+records. The test worker has no live thread. The two previously
+exact drawing owners were cold rebuilt after adding the lifetime
+declarations and both remain exact. The update and its adapter
+were also cold rebuilt and retain nonexact status.

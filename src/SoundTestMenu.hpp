@@ -5,6 +5,9 @@
 
 struct SoundTestMenuView
 {
+    SoundTestMenuView();
+    ~SoundTestMenuView();
+    int RegisterTasks();
     unsigned int stateFlags, unknown004;
     ChainElement *updateChain, *drawChain;
     RuntimeWorkerView worker;
