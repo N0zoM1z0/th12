@@ -151,3 +151,49 @@ ordinary typed source instead of imposing artificial qualifiers. The focused
 real-CRT command fixture passes concurrency/stop, unknown and sentinel types,
 raw negative-zero and NaN payloads, both VM masks, and the 18-record limit.
 No exact ledger promotion.
+
+## Infinite-family update (0042ADA0)
+
+The complete slot+08 owner first dispatches virtual +00, then processes the
+1000h wait at +188 and decrements the protection word only while the initial
+active-control flags are nonzero. It grows length towards the live target at
++474, turns by the scaled +470 angle delta, conditionally copies the tracked
+actor's raw position (+1074), and applies the three separately rounded motion
+components at +460. The native four-entry switch implements startup (3),
+fade in (4), active (2), and fade out (5). Startup only enters fade in; the
+fade-in completion falls into the active expiry test, which in turn falls
+into the fade-out test after resetting the timer. A zero fade-out duration
+can terminate the same update. No additional tick of firstTime is invented:
+the outer list owner advances it.
+
+The active and fade-in phases classify rotated contact only for length >16.
+The contact width is half the live width below 32, otherwise width minus
+(16+width)/3. Classification 1 invokes virtual +18 on the reference position
+with full 32x32 bounds, flags 0 and protection 1. Classification 2 registers
+graze only when firstTime.current is divisible by three. The primary VM
+gets X/Y scales from live width/length and sprite dimensions with the two
+observed flag-bit updates; the secondary VM runs only when +78 is ordered
+zero. Expiry returns 1 without executing either VM.
+
+The first cold graph produced 848/native852 bytes but specialized the frame
+argument of SetStageTimer to zero. Retain the actual family initializer
+(which assigns frame 30) alongside the actual command, timer, angle, contact
+and graze providers. The aligned-vector and aligned-scalar controls were
+880 bytes with excess 0x18 scratch storage and were discarded. Reusing the
+real scalar/vector scratch lifetimes without artificial alignment, and
+retaining the two native flag writes without intermediate float spills,
+produces **856/852** in the final selected cold graph. All 22 external field
+roles bind and all five local switch fields exist in order; their offsets
+and branch destinations are not all identical. The candidate has an
+unaligned 0x10 frame instead of the native aligned 0x10 frame. Strict extent
+comparison rejects it. ExecuteAnimationVm remains an external named anchor
+in this bounded comparison, not an executable surrogate or exact provider.
+The actual timer contribution retains the 59-byte general frame assignment.
+
+The independent VC9 real-CRT source fixture exercises the actual command
+member, timers and angle helper, including wait/expiry and protection gates,
+length clamp, scaled displacement, follow-position capture, all four phases,
+zero-duration fall-through, contact/graze branches, width calculation and
+first/second VM dispatch. Test-only virtual and contact/animation observers
+record arguments, not reconstructed game providers. It passes; no native
+runtime equivalence or exact credit is claimed.

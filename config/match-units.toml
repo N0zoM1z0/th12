@@ -35114,3 +35114,47 @@ target_address = 0x0042C1A0
 size = 179
 frontier = true
 relocations = []
+
+[units.laser-infinite-update]
+artifact_kind = "linked-pe"
+source = "src/LaserInfiniteUpdate.cpp"
+inputs = ["src/LaserInfiniteControlFields.hpp"]
+support_sources = ["src/LaserInfiniteCommands.cpp", "src/LaserFamilyInitialization.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageTimerOffset.cpp", "src/AngleMath.cpp", "src/SecondaryRotatedContact.cpp", "src/SecondaryGraze.cpp", "probes/laser-infinite-update-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/LaserInfiniteUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "LaserInfiniteUpdateProbe@4"
+functions = ["LaserInfiniteInf::Slot08"]
+symbol = "?Slot08@LaserInfiniteInf@@UAEHXZ"
+target_address = 0x0042ADA0
+size = 852
+frontier = true
+linkages = [
+  { offset = 60, type = "DIR32", symbol = "__real@bf800000", target = 0x004A3DA8, addend = 0 },
+  { offset = 75, type = "REL32", symbol = "?AddStageTimerOffset@@YGXPAUStageTimerView@@M@Z", target = 0x00464A20, addend = 0 },
+  { offset = 119, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 172, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 195, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00464640, addend = 0 },
+  { offset = 212, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC, addend = 0 },
+  { offset = 251, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 337, type = "DIR32", local = true, target = 0x0042B0E4 },
+  { offset = 362, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x004067E0, addend = 0 },
+  { offset = 399, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x004067E0, addend = 0 },
+  { offset = 436, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x004067E0, addend = 0 },
+  { offset = 527, type = "DIR32", symbol = "__real@41800000", target = 0x004A3E68, addend = 0 },
+  { offset = 547, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 587, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 598, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 606, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A3FD8, addend = 0 },
+  { offset = 645, type = "REL32", symbol = "?ClassifyRotatedSecondaryContact@@YGHPBUCameraVector@@MMM@Z", target = 0x00437A80, addend = 0 },
+  { offset = 656, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 662, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 729, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 741, type = "REL32", symbol = "?RegisterSecondaryGraze@@YGXPBUCameraVector@@@Z", target = 0x004391C0, addend = 0 },
+  { offset = 800, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 824, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x00455630, addend = 0 },
+  { offset = 836, type = "DIR32", local = true, target = 0x0042AF43 },
+  { offset = 840, type = "DIR32", local = true, target = 0x0042AEF5 },
+  { offset = 844, type = "DIR32", local = true, target = 0x0042AF1A },
+  { offset = 848, type = "DIR32", local = true, target = 0x0042AF5F },
+]

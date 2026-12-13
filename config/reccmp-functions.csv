@@ -1140,3 +1140,4 @@ ApplyRectangleToSessionObjects,0x004285F0,function
 LaserLineInf::Slot18,0x00429BC0,function
 LaserInfiniteInf::Slot18,0x0042B1D0,function
 LaserInfiniteInf::Slot00,0x0042C1A0,function
+LaserInfiniteInf::Slot08,0x0042ADA0,function
