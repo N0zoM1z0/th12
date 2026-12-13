@@ -2,7 +2,7 @@
 #include "SecondaryActorLookup.hpp"
 #include "SecondaryMasterLifecycle.hpp"
 #include "SessionHostLifetime.hpp"
-#include "StageSceneObjects.hpp"
+#include "SessionDistortion.hpp"
 #include "AnimationVmBindings.hpp"
 #include <assert.h>
 #include <stdlib.h>
@@ -94,15 +94,21 @@ int main()
     vm.id = 9; vm.flags = 0x20; vm.related = &childNode;
     child.flags = 0x40;
     animations->first = &vmNode;
-    unsigned int gate[0xc0 / 4] = { 0 };
-    g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(gate);
-    gate[0x20 / 4] = 9; gate[0x7c / 4] = 0x80000001;
+    SessionDistortionFields gate = { 0 };
+    g_StageDistortionGate = reinterpret_cast<StageDistortionGateView *>(&gate);
+    gate.primaryId = 0x101;
+    gate.animationIds[0] = 0x102;
+    gate.animationIds[1] = 0x103;
+    gate.animationIds[2] = 0x104;
+    gate.positionId = 9; gate.flags = 0x80000001;
     ReleaseActorInstructionDistortion();
-    assert(gate[0x7c / 4] == 0x80000011 && gate[0x20 / 4] == 0);
+    assert(gate.flags == 0x80000011 && gate.positionId == 0);
     assert(vm.flags == 0x10000020 && child.flags == 0x10000040);
-    gate[0x20 / 4] = 99;
+    gate.positionId = 99;
     ReleaseActorInstructionDistortion();
-    assert(gate[0x20 / 4] == 0 && gate[0x7c / 4] == 0x80000011);
+    assert(gate.positionId == 0 && gate.flags == 0x80000011);
+    assert(gate.primaryId == 0x101 && gate.animationIds[0] == 0x102 &&
+        gate.animationIds[1] == 0x103 && gate.animationIds[2] == 0x104);
     free(animations); free(host); free(actors); free(g_SecondaryMaster);
     return 0;
 }

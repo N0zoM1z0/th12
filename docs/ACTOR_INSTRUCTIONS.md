@@ -309,6 +309,16 @@ the candidate loads the ID before OR. Both operations precede the release, but
 seven complete byte positions differ. The inferred decompiler parameter was
 spurious. No exact credit is assigned for equal size or source-level behavior.
 
+The actor release now uses the shared `SessionDistortionFields` owner,
+including its named `positionId` rather than a second opaque gate projection.
+The native +20 field is the position animation released by `EndSessionDistortion`
+and updated by `UpdateSessionDistortion`. The other four ID slots are independent;
+the extended real-CRT fixture checks they survive both found and missing
+position IDs. Cold normal-COFF replay still reports seven scheduling differences
+and both bound relocations. All three exact siblings in the same object replay
+with zero differences. Separate `/Os` and `/O1` diagnostics produce 25-byte
+release bodies and regress siblings; keep the selected `/O2` profile.
+
 412960 first reads 44F4+18, then rejects zero ID. It follows each object's+8
 next link and compares its+80 ID. `SessionInstructionObjectView` extends the
 existing actual intrusive-node projection; creator 428450 assigns+80 and joins

@@ -1,6 +1,6 @@
 #include "SecondaryInstructionHosts.hpp"
 #include "SessionHostLifetime.hpp"
-#include "StageSceneObjects.hpp"
+#include "SessionDistortion.hpp"
 #include "AnimationVmBindings.hpp"
 
 namespace
@@ -20,19 +20,12 @@ struct InstructionRetentionView
     unsigned char unknown000[0x8c];
     int value;
 };
-struct InstructionDistortionView
-{
-    unsigned char unknown000[0x20];
-    AnimationVmId animation;
-    unsigned char unknown024[0x7c - 0x24];
-    unsigned int flags;
-};
 typedef char InstructionHostLayouts[(
     offsetof(InstructionHostPairsView, pairs) == 0x6cf8 &&
     sizeof(InstructionHostPairsView) == offsetof(SessionHostStorageView, flags) &&
     offsetof(InstructionRetentionView, value) == 0x8c &&
-    offsetof(InstructionDistortionView, animation) == 0x20 &&
-    offsetof(InstructionDistortionView, flags) == 0x7c) ? 1 : -1];
+    offsetof(SessionDistortionFields, positionId) == 0x20 &&
+    offsetof(SessionDistortionFields, flags) == 0x7c) ? 1 : -1];
 }
 
 void __fastcall SetActorInstructionHostPair(int index, int integer, float real)
@@ -51,11 +44,11 @@ int __cdecl ReadActorInstructionRetentionValue()
 
 void __cdecl ReleaseActorInstructionDistortion()
 {
-    InstructionDistortionView *gate =
-        reinterpret_cast<InstructionDistortionView *>(g_StageDistortionGate);
+    SessionDistortionFields *gate =
+        reinterpret_cast<SessionDistortionFields *>(g_StageDistortionGate);
     gate->flags |= 0x10;
-    ReleaseSecondaryAnimation(gate->animation);
-    gate->animation.value = 0;
+    ReleaseSecondaryAnimation(AnimationVmId(gate->positionId));
+    gate->positionId = 0;
 }
 
 SessionInstructionObjectView *__fastcall FindSessionInstructionObject(unsigned int id)
