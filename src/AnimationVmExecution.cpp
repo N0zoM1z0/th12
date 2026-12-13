@@ -700,7 +700,7 @@ Dispatch:
     }
     case 7:
     {
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         float *destination = RealTarget(vm, instruction);
         *destination = right;
         break;
@@ -715,8 +715,8 @@ Dispatch:
     }
     case 19:
     {
-        float left = static_cast<float>(Real(vm, instruction, 1));
-        float right = static_cast<float>(Real(vm, instruction, 2));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         float *destination = RealTarget(vm, instruction);
         *destination = right + left;
         break;
@@ -731,8 +731,8 @@ Dispatch:
     }
     case 21:
     {
-        float left = static_cast<float>(Real(vm, instruction, 1));
-        float right = static_cast<float>(Real(vm, instruction, 2));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         float *destination = RealTarget(vm, instruction);
         *destination = left - right;
         break;
@@ -747,8 +747,8 @@ Dispatch:
     }
     case 23:
     {
-        float left = static_cast<float>(Real(vm, instruction, 1));
-        float right = static_cast<float>(Real(vm, instruction, 2));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         float *destination = RealTarget(vm, instruction);
         *destination = right * left;
         break;
@@ -763,8 +763,8 @@ Dispatch:
     }
     case 25:
     {
-        float left = static_cast<float>(Real(vm, instruction, 1));
-        float right = static_cast<float>(Real(vm, instruction, 2));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         float *destination = RealTarget(vm, instruction);
         *destination = left / right;
         break;
@@ -793,7 +793,7 @@ Dispatch:
     }
     case 9:
     {
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         float *destination = RealTarget(vm, instruction);
         *destination = right + *destination;
         break;
@@ -807,7 +807,7 @@ Dispatch:
     }
     case 11:
     {
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         float *destination = RealTarget(vm, instruction);
         *destination = *destination - right;
         break;
@@ -821,7 +821,7 @@ Dispatch:
     }
     case 13:
     {
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         float *destination = RealTarget(vm, instruction);
         *destination = right * *destination;
         break;
@@ -835,7 +835,7 @@ Dispatch:
     }
     case 15:
     {
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         float *destination = RealTarget(vm, instruction);
         *destination = *destination / right;
         break;

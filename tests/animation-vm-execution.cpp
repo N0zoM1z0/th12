@@ -220,6 +220,52 @@ void ArithmeticAndReferences()
     assert(vm.positionTween.target.x == -16777216.0f && vm.positionTween.target.y == 16777216.0f &&
            vm.positionTween.target.z == -16777216.0f);
 }
+void CapturedFloatArithmetic()
+{
+    // Use an integer reference not exactly representable as float. The
+    // native arithmetic rounds each input before applying the operation.
+    const int opcodes[] = {7, 9, 11, 13, 15, 19, 21, 23, 25};
+    for (unsigned int k = 0; k < sizeof(opcodes) / sizeof(opcodes[0]); ++k)
+    {
+        int opcode = opcodes[k];
+        for (int literal = 0; literal < 2; ++literal)
+        {
+            Program program;
+            Command &op = program.Add(opcode, 0,
+                static_cast<unsigned short>(literal ? 1 : opcode >= 19 ? 7 : 3));
+            op.args[0].real = 10004.0f;
+            op.args[1].real = literal ? (opcode >= 19 ? 16777216.0f : 2.0f) : (opcode >= 19 ? 10000.0f : 10001.0f);
+            op.args[2].real = literal ? 2.0f : 10001.0f;
+            program.Add(2);
+            Vm vm; Start(vm, program);
+            vm.integers[0] = 16777217;
+            vm.integers[1] = 2;
+            vm.reals[0] = 16777216.0f;
+            float expected;
+            switch (opcode)
+            {
+            case 7: expected = 2.0f; break;
+            case 9: case 19: expected = 16777218.0f; break;
+            case 11: case 21: expected = 16777214.0f; break;
+            case 13: case 23: expected = 33554432.0f; break;
+            default: expected = 8388608.0f; break;
+            }
+            assert(Execute(vm) == 1 && !vm.instruction);
+            assert(vm.reals[0] == expected && vm.integers[0] == 16777217 && vm.integers[1] == 2);
+        }
+    }
+    // Subtract two rounded references to distinguish the native float
+    // lanes from wide arithmetic on the unrounded integer values.
+    Program program;
+    Command &difference = program.Add(21, 0, 7);
+    difference.args[0].real = 10004.0f;
+    difference.args[1].real = 10000.0f;
+    difference.args[2].real = 10001.0f;
+    program.Add(2);
+    Vm vm; Start(vm, program);
+    vm.integers[0] = 16777217; vm.integers[1] = 16777216;
+    assert(Execute(vm) == 1 && vm.reals[0] == 0.0f);
+}
 void GeneratedWidthAndCount()
 {
     for (int opcode = 104; opcode <= 105; ++opcode)
@@ -1808,7 +1854,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
+    EntryAndClock(); ArithmeticAndReferences(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();

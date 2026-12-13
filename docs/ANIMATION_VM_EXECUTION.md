@@ -544,3 +544,26 @@ references. Each branch checks the selected write and whether the
 instruction timer stays at zero or jumps to frame seven. The full
 affected VM execution fixture passed, including the earlier NaN and
 rounded integer-reference cases.
+
+### Recover captured float arithmetic lanes
+
+The native arithmetic arms load a literal float before an optional reference
+resolution, and round the resolved operand before arithmetic or destination
+storage. Use the existing captured-float reader for opcodes 7, 9, 11, 13,
+15, 19, 21, 23 and 25 rather than the wide-local general reader.
+No operand evaluation order or destination fallback changes.
+
+The selected fresh cold primary graph is now **12,992/12,992** bytes,
+down 32 bytes from the common comparison-advance checkpoint. All 435
+linked field roles (271 relative and 164 absolute) and 112 switch entries
+remain, with the native D4h frame. Destination-interval deviation drops
+from 746 to 714 bytes; four binary float arithmetic intervals shrink
+from 113 to 107 bytes (native 101). The strict comparator rejects the
+exhaustive field offsets despite equal extent. This is not a byte match.
+
+The affected real-CRT execution fixture was rebuilt using the unchanged
+support objects from the preceding full fixture, and recompiling the
+interpreter and test source. All existing tests and the new 19 captured
+arithmetic examples pass. They cover each of the nine opcodes with literal
+and referenced operands and a two-reference subtraction distinguishing
+single-precision rounding from wider integer arithmetic.
