@@ -98,17 +98,7 @@ template<int Op> __forceinline void FloatOperation(SecondaryStack *stack)
     PopFloat(stack, &right);
     PopFloat(stack, &left);
     if (Op == 51) PushFloat(stack, left + right);
-    else if (Op == 53)
-    {
-        left -= right;
-        PushSecondaryValue(stack, 'f', &left);
-    }
     else if (Op == 55) PushFloat(stack, left * right);
-    else if (Op == 57)
-    {
-        left /= right;
-        PushSecondaryValue(stack, 'f', &left);
-    }
     else if (Op == 60) PushInt(stack, left == right);
     else if (Op == 62) PushInt(stack, left != right);
     else if (Op == 64) PushInt(stack, left < right);
@@ -120,9 +110,10 @@ template<int Op> __forceinline void FloatOperation(SecondaryStack *stack)
 template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     int argument, int typeOffset, int valueWord)
 {
-    unsigned char *payload = Payload(self->instruction);
-    int length = *reinterpret_cast<int *>(payload);
-    char type = payload[length + 4 + typeOffset];
+    SecondaryInstruction *instruction = self->instruction;
+    int length = *reinterpret_cast<int *>(Payload(instruction));
+    int tagIndex = length + typeOffset;
+    char type = reinterpret_cast<char *>(instruction)[tagIndex + sizeof(*instruction) + 4];
     if (type == 'f' || type == 'g')
     {
         float value = reinterpret_cast<SecondaryValue *>(self->instruction)[length / 4 + valueWord].real;
@@ -182,6 +173,8 @@ __forceinline void TraceInstruction(SecondaryVm *self)
 
 int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
 {
+    // Reuse the incoming operand home for the two in-place float operations.
+    float arithmeticRight;
     if (!self->instruction) return -1;
     while (static_cast<double>(self->instruction->time) <= self->time)
     {
@@ -300,9 +293,25 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 56: IntegerOperation<56>(&self->stack); break;
             case 58: IntegerOperation<58>(&self->stack); break;
             case 51: FloatOperation<51>(&self->stack); break;
-            case 53: FloatOperation<53>(&self->stack); break;
+            case 53:
+            {
+                float arithmeticLeft;
+                PopFloat(&self->stack, &arithmeticRight);
+                PopFloat(&self->stack, &arithmeticLeft);
+                arithmeticLeft -= arithmeticRight;
+                PushSecondaryValue(&self->stack, 'f', &arithmeticLeft);
+                break;
+            }
             case 55: FloatOperation<55>(&self->stack); break;
-            case 57: FloatOperation<57>(&self->stack); break;
+            case 57:
+            {
+                float arithmeticLeft;
+                PopFloat(&self->stack, &arithmeticRight);
+                PopFloat(&self->stack, &arithmeticLeft);
+                arithmeticLeft /= arithmeticRight;
+                PushSecondaryValue(&self->stack, 'f', &arithmeticLeft);
+                break;
+            }
             case 59: IntegerOperation<59>(&self->stack); break;
             case 61: IntegerOperation<61>(&self->stack); break;
             case 63: IntegerOperation<63>(&self->stack); break;

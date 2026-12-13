@@ -168,6 +168,60 @@ void InPlaceFloatResults()
         assert(word == 0x80000000u);
     }
 }
+void ConsecutiveInPlaceFloatResults()
+{
+    Manager manager; Stream stream;
+    stream.Add(53);
+    Args(stream.Add(42,1))[0].integer=5;
+    stream.Add(57);
+    Args(stream.Add(44,1))[0].real=1.5f;
+    stream.Add(53);
+    Args(stream.Add(42,1))[0].integer=2;
+    stream.Add(57);
+    PushInt(manager,0x12345678);
+    PushFloat(manager,24.0f);
+    PushInt(manager,4);
+    FinishOne(manager,stream);
+    assert(manager.main.stack.top==16 && manager.main.stack.data[8]=='f');
+    assert(PopFloat(manager)==1.25f);
+    assert(PopInt(manager)==0x12345678 && !manager.main.stack.top);
+}
+
+struct TraceReadManager : Manager
+{
+    int reads;
+    TraceReadManager() : reads(0) {}
+    virtual int ReadGlobalInt(int reference)
+    {
+        assert(reference==-2 && reads==0 && main.stack.top==24);
+        ++reads; return 7;
+    }
+    virtual float ReadGlobalFloat(int reference)
+    {
+        assert(reference==-2 && reads==1 && main.stack.top==16);
+        ++reads; return 3.25f;
+    }
+};
+
+void TraceTypedArgumentOffsets()
+{
+    TraceReadManager manager; Stream stream;
+    SecondaryInstruction *trace=stream.Add(30,13,30);
+    trace->arguments=5;
+    unsigned char *p=reinterpret_cast<unsigned char *>(trace+1);
+    *reinterpret_cast<int *>(p)=16;
+    strcpy(reinterpret_cast<char *>(p+4),"%f/%d/%%/%d/%f");
+    p[20]='i'; *reinterpret_cast<int *>(p+24)=-2;
+    p[28]='g'; *reinterpret_cast<float *>(p+32)=-1.0f;
+    p[36]='f'; *reinterpret_cast<float *>(p+40)=-2.0f;
+    p[44]='i'; *reinterpret_cast<int *>(p+48)=-1;
+    PushInt(manager,0x34567812);
+    PushInt(manager,19);
+    PushFloat(manager,2.75f);
+    FinishOne(manager,stream);
+    assert(manager.reads==2 && manager.main.stack.top==8);
+    assert(PopInt(manager)==0x34567812 && !manager.main.stack.top);
+}
 void ValuesAndMath()
 {
     { Manager m; Stream s; Args(s.Add(42,1))[0].integer=17; FinishOne(m,s); assert(PopInt(m)==17); }
@@ -375,6 +429,6 @@ void CallsAndThreads()
 }
 int main()
 {
-    Arithmetic(); InPlaceFloatResults(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
+    Arithmetic(); InPlaceFloatResults(); ConsecutiveInPlaceFloatResults(); TraceTypedArgumentOffsets(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
     return 0;
 }

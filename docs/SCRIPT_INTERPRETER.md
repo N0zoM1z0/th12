@@ -326,3 +326,39 @@ checkpoint. The affected real CRT interpreter fixture passes with
 nine additional mixed-tag subtraction/division examples, including
 single-precision rounding, preserved lower stack words, float result
 tags and a negative-zero division result.
+
+### Recover the native frame with in-place float operand reuse
+
+The 53 and 57 arms both pop the right operand, pop the left operand,
+update the latter in place, and push its float word. Keep their left
+result slots scoped independently and reuse an incoming right-operand
+temporary in the interpreter. The trace arm captures the instruction
+for the format length/tag read and combines the variable tag offset
+before adding the fixed header/length-word displacement.
+
+The fresh selected scheduler cold graph produces **7,202/7,194**
+bytes (previous 7,234), with the native **0x120** frame (previous
+0x128), all 198 native field roles, and all 90 selector bytes.
+The subtract and divide intervals both have their native 144-byte
+lengths; the trace interval is 514/506 (previous 521/506).
+This is a frame/extent recovery, not a uniformly better interval
+layout: the summed destination-interval deviation rises from 56
+to 74, principally because 59, 64 and 70 change their temporary
+placements. The strict complete-extent guard still rejects.
+
+The comparison controls included sharing both operand slots,
+sharing the right operand in all float operations, adding opcode 64
+to the shared slot, and using the tagged word projection for the
+distance arguments. The opcode-64 control reached 7,194/7,194 and
+the native frame but raised interval deviation to 90; the all-float
+and distance controls raised it to 194 and 150. They are not selected.
+The chosen source removes the unused template subtraction/division
+arms rather than maintaining duplicate implementations. The private
+VM and push-tag placement remain open. The resource-context graph
+has not been rebuilt for this checkpoint.
+
+The full real VC9 CRT interpreter fixture passes, including new
+consecutive mixed-tag subtract/divide operations and a packed trace
+with four typed references, both global reference types, stack
+pops, escaped percent, and preserved lower stack word. These examples
+verify the source protocols, not original-game runtime equivalence.
