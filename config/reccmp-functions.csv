@@ -1144,3 +1144,5 @@ LaserInfiniteInf::Slot08,0x0042ADA0,function
 LaserLineInf::Slot08,0x00429610,function
 LaserCurveInf::Slot0c,0x0042CCA0,function
 LaserCurveInf::Slot08,0x0042C770,function
+LaserLineInf::Slot00,0x00428B00,function
+LaserCurveInf::Slot00,0x0042D030,function

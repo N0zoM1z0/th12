@@ -331,3 +331,45 @@ is test-only; the selected comparison binds the actual sound enqueue source.
 The vector-control operand-reversal trial did not improve either 231-byte
 owner (still six differences at +106..111) and was reverted; no new source
 or exact claim for those two.
+
+## Line and curve packed command decoders (`00428B00`, `0042D030`)
+
+The complete +00 virtual bodies are 1,604 and 1,712 bytes, respectively.
+`LaserPackedCommands.cpp` shares their typed command/control projection,
+with compile-time family distinctions. The line command array begins at
++484 and curve at +47C; both have eighteen 24-byte records and a signed
+cursor at +42C. The third and concurrency words are raw integers where
+used as such. Both stop on zero type or nonconcurrent work with active
+flags; only curve rejects a type overlapping an already active flag.
+The common controls initialize the observed timer, magnitude, angle,
+vector and count members. Control 4 resolves -990/990 sentinels and
+preserves vector Z. 10h/20h/40h share the decrement control storage and
+use a speed fallback at -999. Control 100h mutates the command count
+in place after a positive signed-count test. Curve alone accepts 400h,
+using its actual slot+50 timer. 20000h and 40000h both address +1BC,
+not two adjacent timers. The 1000h countdown has native first-use init.
+
+The 800h rebind captures the actor document and indexed descriptor
+script before resetting the first VM and writing bytes +49D/+49C. The
+80000h request uses the head endpoint XY, forces Z to zero, clears the
+full 214h record with followupSound -1, and copies both command records'
+payloads and the entire 18-record control array. Packed descriptor and
+variant are both unsigned bytes, pattern excludes the high transition
+bit, and firstControl is the low byte. The cursor advances before
+emission and again after return; the high bit calls virtual transition
+with both arguments zero and advances once more. Preserve signed cursor
+jumps, raw id/protection, positioned sound and VM flag masks.
+
+The initial selected cold graph includes the real timer, geometry,
+polar, VM reset/binder, sound and emission source. Complete primary
+contributions are **1,564/1,604** and **1,652/1,712**. The external role
+counts are 21/23 and 22/24; both retain all seven decoded local switch
+fields and the native 16/32-byte selector maps. The missing roles are
+one of two calls to the shared +1BC timer and the inline memset replaced
+by the genuine request constructor. Strict extent checks reject both;
+no exact promotion. The real-CRT fixture `test-laser-packed-commands.py`
+passes both family protocols, raw bit payloads, control concurrency,
+reference angle and polar, timer initialization, live command mutation,
+rebind, two-record request copying, cursor jumps and high-bit transition.
+It uses the real request constructor, emission loop, timer and VM reset;
+record creation, sound, binder and virtual transition are test observers.
