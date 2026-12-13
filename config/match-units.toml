@@ -37004,3 +37004,32 @@ linkages = [
   { offset = 194, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
   { offset = 212, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]
+
+[units.draw-scene-transition-gradient]
+artifact_kind = "linked-pe"
+source = "src/SceneTransitionGradient.cpp"
+inputs = ["src/SceneTransitionGradient.hpp", "src/SceneTransitionDrawing.hpp"]
+support_sources = ["src/RenderBatch.cpp", "src/SceneTransitionDrawing.cpp", "probes/scene-transition-gradient-context.cpp"]
+output_dir = "build/match-linked/SceneTransitionGradient"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneTransitionGradientProbe@28"
+functions = ["DrawSceneTransitionGradient"]
+symbol = "?DrawSceneTransitionGradient@@YGXPBUSceneTransitionRectangle@@IIII@Z"
+target_address = 0x00452140
+size = 517
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 11, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0, addend = 0 },
+  { offset = 228, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 257, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 278, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 298, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 318, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 338, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 356, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 383, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 429, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 448, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 469, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+  { offset = 490, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+]

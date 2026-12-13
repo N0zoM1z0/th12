@@ -1,4 +1,5 @@
 #include "SceneTransitionDrawing.hpp"
+#include "SceneTransitionGradient.hpp"
 #include "SceneRendererConstruction.hpp"
 #include "MainRuntime.hpp"
 #include "ChainRegistration.hpp"
@@ -112,6 +113,51 @@ void Direct()
     Quad(-2,-3,10,12,0xabcdef01);Cache(0,false);Cache(1,false);Cache(2,true);
     assert(events[7].device==devices+2 && events[8].device==devices+1 && g_MainRuntime.d3dDevice==devices+1);
 }
+void Gradient()
+{
+    const unsigned int colors[] = {0x11223344, 0x55667788, 0x99aabbcc, 0xddeeff00};
+    SceneTransitionRectangle rectangle = {-2, -3, 10, 12};
+    const float xs[] = {-2, 10, -2, 10}, ys[] = {-3, -3, 12, 12};
+    const Event expected[] = {{'T',4,2,0},{'T',1,2,0},{'T',5,0,0},{'T',2,0,0},
+        {'R',20,6,0},{'F',0x44,0,0},{'D',5,20,0},{'T',4,4,0},{'T',1,4,0},{'T',5,2,0},{'T',2,2,0}};
+    for (int mode = 0; mode < 3; ++mode)
+    {
+        Reset();
+        afterDraw = atRestore = mode == 1;
+        if (mode == 2)
+        {
+            atBatch = true;
+            renderers[0]->quadCount = 1;
+            renderers[0]->nextVertex = renderers[0]->vertices + 6;
+        }
+        DrawSceneTransitionGradient(&rectangle, colors[0], colors[1], colors[2], colors[3]);
+        assert(rectangles == 1 && !viewports);
+        for (int i = 0; i < 4; ++i)
+            assert(submitted[i].position.x == xs[i] && submitted[i].position.y == ys[i] &&
+                submitted[i].position.z == 0 && submitted[i].rhw == 1 && submitted[i].color == colors[i]);
+        int start = eventCount - 11;
+        assert(start >= 0);
+        for (int i = 0; i < 11; ++i)
+            assert(events[start+i].kind == expected[i].kind &&
+                events[start+i].key == expected[i].key && events[start+i].value == expected[i].value);
+        if (mode == 0)
+        {
+            assert(eventCount == 11 && !batches); Cache(0,true);
+        }
+        else if (mode == 1)
+        {
+            Cache(0,false); Cache(1,false); Cache(2,true);
+            assert(events[start+7].device == devices+2 && events[start+8].device == devices+1);
+        }
+        else
+        {
+            assert(batches == 1 && !renderers[0]->quadCount);
+            assert(renderers[0]->batchStart == renderers[0]->nextVertex);
+            Cache(0,false,true); Cache(1,true);
+            assert(events[start].device == devices+1);
+        }
+    }
+}
 void Callbacks()
 {
     ChainCallback callbacks[]={DrawSceneTransitionViewportCallback,DrawSceneTransitionInsetCallback,
@@ -157,5 +203,5 @@ int main()
     void *storage=operator new(sizeof(SceneTransitionView));memset(storage,0,sizeof(SceneTransitionView));transition=new(storage) SceneTransitionView;
     methods[57]=reinterpret_cast<void *>(State);methods[67]=reinterpret_cast<void *>(Stage);
     methods[89]=reinterpret_cast<void *>(Fvf);methods[83]=reinterpret_cast<void *>(Draw);methods[47]=reinterpret_cast<void *>(Viewport);
-    Direct();Callbacks();Registered(false);Registered(true);delete transition;for(int i=0;i<3;++i)free(renderers[i]);return 0;
+    Direct();Gradient();Callbacks();Registered(false);Registered(true);delete transition;for(int i=0;i<3;++i)free(renderers[i]);return 0;
 }

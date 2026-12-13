@@ -1194,3 +1194,4 @@ UpdateSecondaryBeamShot
 DrawTextSurfaceWithFont
 DrawTextSurfaceWithTemporaryFont
 ConstructTextSurfaceFont
+DrawSceneTransitionGradient

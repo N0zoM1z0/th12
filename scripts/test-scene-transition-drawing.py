@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/scene-transition-drawing'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SceneTransitionDrawing.cpp', 'src/RenderBatch.cpp', 'src/SceneTransitionLifetime.cpp', 'src/ChainRemove.cpp', 'src/ChainRegistration.cpp', 'src/ChainDispatch.cpp', 'tests/scene-transition-drawing.cpp']
+    sources = ['src/SceneTransitionDrawing.cpp', 'src/SceneTransitionGradient.cpp', 'src/RenderBatch.cpp', 'src/SceneTransitionLifetime.cpp', 'src/ChainRemove.cpp', 'src/ChainRegistration.cpp', 'src/ChainDispatch.cpp', 'tests/scene-transition-drawing.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')
