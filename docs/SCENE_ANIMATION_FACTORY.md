@@ -9,10 +9,10 @@ flags, reset policy or factory signature was copied as a TH12 contract.
 | --- | --- | ---: | ---: | --- |
 | 004027E0 | ConstructSceneAnimationVm | 107 | 107 | exact |
 | 00402520 | ResetSceneAnimationVm | 315 | 315 | exact |
-| 00461250 | PublishSceneVmPrimaryBack | 123 | 116 | frontier |
-| 004612D0 | PublishSceneVmPrimaryFront | 118 | 93 | frontier |
-| 00461350 | PublishSceneVmSecondaryBack | 123 | 116 | frontier |
-| 004613D0 | PublishSceneVmSecondaryFront | 118 | 93 | frontier |
+| 00461250 | PublishSceneVmPrimaryBack | 123 | 123 | exact, title caller graph |
+| 004612D0 | PublishSceneVmPrimaryFront | 118 | 118 | exact, title caller graph |
+| 00461350 | PublishSceneVmSecondaryBack | 123 | 123 | exact, title caller graph |
+| 004613D0 | PublishSceneVmSecondaryFront | 118 | 118 | exact, title caller graph |
 | 004621C0 | AllocateSceneAnimationVm | 200 | 200 | exact |
 | 00454D10 | BindSceneAnimationScript | 223 | 200 | frontier |
 | 00454DF0 | BindSceneAnimationScriptAtPosition | 228 | 228 | exact |
@@ -104,8 +104,9 @@ by Stage's actual 8+3 member-array constructor callbacks; see
 [SCENE_ANIMATION_LIFECYCLE.md](SCENE_ANIMATION_LIFECYCLE.md). No artificial callback
 or callee-ABI waiver was added. The standalone normal-COFF constructor and the
 linked callback producer both retain the required ECX constructor entry.
-The four publishers and ordinary binder remain nonexact. Their early menu
-builds were 116/123, 93/118, and 200/223 respectively. All four native
+The ordinary binder remains nonexact. The early menu
+builds were 116/123 for back publication, 93/118 for front publication,
+and 200/223 for the binder. All four native
 publishers take the VM in EBX and the hidden ID output in EAX and return
 without stack cleanup. The front variants retain the successor-repair branch
 of `InsertAfter` even though the new node was cleared just before it. The
@@ -187,6 +188,46 @@ conditional initialization removes that store, but gives 355/369 bytes
 with an extra four-byte reservation. Reordering the ordinary/positioned
 bind choice leaves that result; the native-shaped three-test selection is
 357/369. None of these result-storage controls is selected.
+
+### Match all four publishers in the actual title graph
+
+Write the node's owner, next, and previous fields in native order. The
+shared increment and zero check retain the native add, memory comparison
+and wrap add, followed by independent loads for the VM ID and returned ID.
+In the front path, sample the successor even after clearing the new node:
+that live read preserves the original repair branch and the second lookup
+after changing the old head's link. Keep the actual `UpdateTitleState1`
+creation path with its real allocation, reset, binding and related VM
+providers; no extra receiver or artificial call site is introduced.
+
+Both append publishers cold-replay **123 bytes** each, and both front
+publishers **118 bytes** each, with one renderer field and zero differences
+per owner. All four receive the VM in EBX and hidden output in EAX, returning
+with plain `RET`. The factory fixture checks ID wrap and clearing stale
+links on both lists, including the subsequent front insertion. All
+exact source-dependent units and the separate stage-mesh canary passed
+the targeted cold replay. These are canonical title-context matches, not
+a claim that the four private ABIs agree in the enclosing actor dispatcher.
+
+### Keep the binder ABI and factory ID storage distinct
+
+Adding the actual normal-COFF `CaptureRuntimeSurfaces` caller to the
+publisher graph restores the ordinary bind's native ECX file, stack VM
+and script, and `RET 8`. It has 221/223 bytes with two reads of the script
+entry; using one post-reset capture gives 212/223 while keeping that ABI.
+Neither has the native eight-byte aligned frame and unconditional ESI
+save. Spelling the zero fraction as a local `double` still does not align
+the frame. The positioned bind and all four publishers remain independent
+matching requirements.
+
+The factory is 363/369 bytes in the canonical publisher graph. With the
+actual surface caller and a single capture it is 365/369; constructing
+its result directly from the selected publication removes the premature
+zero store but shortens it to 353/369. Reversing the binder branch source
+order leaves that result unchanged. Both controls retain all four exact
+publisher bodies in diagnostic links, but the factory still receives
+position in EAX and layer in ECX, opposite to the native calling register
+assignment. None of the binder or factory controls is selected.
 
 Private read-only reviews, CFG audit, comparisons and test logs live under
 `.analysis/scene-vm-factory/`; canonical outputs remain under `build/match/` and

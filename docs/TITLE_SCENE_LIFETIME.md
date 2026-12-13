@@ -1301,3 +1301,10 @@ The focused VC9/CRT examples pass with a repeat-only navigation step and
 normal/practice difficulty clamp coverage. The affected page setter and
 selection push/pop exact units cold-replay without differences. No exact
 credit is recorded for the large owner.
+
+After restoring all four scene publishers, the selected cold title owner
+stays at 5,204/5,092 bytes with the same 156 field roles. Explicit Extra
+selection returns improve that interval from 97/126 to 110/126 but leave
+one native return folded, increase the whole body to 5,216, and do not
+change the opening or interactive sizes. Qualifying the empty-count store
+gives the same result. Neither control is selected.

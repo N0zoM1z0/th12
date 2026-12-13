@@ -45,6 +45,15 @@ arithmetic do not change. A real timer-provider split reaches 13,264 with
 all call roles in a diagnostic link, not an accepted change. See
 [the full worker](ANIMATION_VM_EXECUTION.md#default-vector-copies-and-narrow-comparison-lanes).
 
+## Scene VM publication
+
+Ordered owner/next/previous stores, a live front successor read, and an
+independent registry-ID wrap check preserve all four publishers in the
+actual title caller graph. Both 123-byte append and both 118-byte front
+owners cold-replay exactly with one renderer field each. The title graph
+recovers EBX VM and EAX result; other actual callers can specialize the
+private ABI differently. See [scene factory and publishers](SCENE_ANIMATION_FACTORY.md#match-all-four-publishers-in-the-actual-title-graph).
+
 ## Dispatcher literals and mixed switch tail
 
 In the actual secondary actor dispatcher graph, private line-boundary

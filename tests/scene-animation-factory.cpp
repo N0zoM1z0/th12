@@ -150,6 +150,33 @@ int main()
     assert(inserted.updateNode.next==&successor.updateNode && successor.updateNode.previous==&inserted.updateNode);
     ClearRegistry();PublishSceneVmPrimaryFront(&a);PublishSceneVmSecondaryBack(&b);
     assert(registry->first==registry->firstTail && registry->second==registry->secondTail);
+    for (int secondary = 0; secondary != 2; ++secondary)
+    {
+        ClearRegistry();
+        registry->nextId = 0xffffffffu;
+        a.updateNode.vm = &b;
+        a.updateNode.next = &b.updateNode;
+        a.updateNode.previous = &c.updateNode;
+        AnimationVmId id = secondary ? PublishSceneVmSecondaryBack(&a) : PublishSceneVmPrimaryBack(&a);
+        assert(id.value == 1 && a.id == 1 && registry->nextId == 1);
+        assert(a.updateNode.vm == &a && !a.updateNode.next && !a.updateNode.previous);
+        if (secondary)
+            assert(!registry->first && registry->second == &a.updateNode && registry->secondTail == &a.updateNode);
+        else
+            assert(!registry->second && registry->first == &a.updateNode && registry->firstTail == &a.updateNode);
+
+        b.updateNode.vm = &c;
+        b.updateNode.next = &c.updateNode;
+        b.updateNode.previous = &d.updateNode;
+        id = secondary ? PublishSceneVmSecondaryFront(&b) : PublishSceneVmPrimaryFront(&b);
+        assert(id.value == 2 && b.id == 2 && registry->nextId == 2);
+        assert(b.updateNode.vm == &b && b.updateNode.next == &a.updateNode && !b.updateNode.previous);
+        assert(!a.updateNode.next && a.updateNode.previous == &b.updateNode);
+        if (secondary)
+            assert(!registry->first && registry->second == &b.updateNode && registry->secondTail == &a.updateNode);
+        else
+            assert(!registry->second && registry->first == &b.updateNode && registry->firstTail == &a.updateNode);
+    }
     // Missing/busy script clears the entire object, including preserved fields.
     memset(vm,0xa5,sizeof(*vm));file.BindScript(vm,0);memset(expected,0,sizeof(expected));assert(memcmp(vm,expected,sizeof(expected))==0);
     file.busy=1;memset(vm,0xa5,sizeof(*vm));file.BindScriptAtPosition(vm,1,0);assert(memcmp(vm,expected,sizeof(expected))==0);file.busy=0;

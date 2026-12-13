@@ -2334,3 +2334,19 @@ intervals worsen to 468/493 and 329/296. The increment/decrement-expression
 control still merges both tails. Neither control replaces the selected
 source. The mixed switch-tail proof now covers both complete candidates
 without interpreting the selector bytes as instructions.
+
+### Retain the recovered publisher bodies
+
+The ordered field stores and live successor in the canonical title graph
+match all four list publishers. In the dispatcher graph the new front
+bodies are 126/118 and the back bodies 131/123; the eight extra bytes
+save/load/restore the stacked VM, rather than taking it in EBX. Cold
+`execute-secondary-actor-instruction` keeps all 486 direct-call roles
+and 348 decoded absolute fields at **17,624/17,740** bytes. Opcode 263
+is 474/493 and 272 remains 308/296. Whole-owner interval deviation rises
+to 200, and strict comparison still rejects the extent. The publication
+and release paths remain separate issues. Keeping the actual title worker
+and its creation dependencies as an additional root, with or without the
+real animation interpreter, leaves this dispatcher at the same extent,
+call roster, and publisher stack inputs. The title-context match does not
+carry over just by adding the title caller.
