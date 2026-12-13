@@ -1289,3 +1289,24 @@ code bytes. The 92-byte update callback is referenced by the initializer at
 the draw traversal. All three read-only spans have complete instruction decoding,
 no external interior references, and adjacent INT3 separation. Origin remains
 indeterminate for each; boundary review does not grant exactness.
+
+### Match the draw traversal and correct both callback flag reads
+
+The actual draw callback and its traversal are now built together in their
+own small VC9 LTCG context, with the real callback as entry. This recovers
+EAX as the traversal's owner input without any artificial ABI declaration.
+The traversal's complete 45-byte primary contribution matches with no
+linked fields and zero differences. The first callback control was 24/25
+bytes: it tested byte +0 rather than +60. Although the earlier native notes
+identified +60, the maintained source used the lifetime projection's first
+word. Both callbacks now access the existing `RuntimeSessionUpdateView`
+flags member (offset +60); do not change the accepted lifetime layout.
+The corrected draw callback cold-compiles to all 25 native bytes, including
+its global load at +4 and actual traversal tail jump at +21, with zero
+replayed differences. Both enter the exact ledger. The update callback and
+worker are still separate frontiers.
+
+The real-CRT owner test now uses the independent runtime-update projection
+and sets unrelated state flags at +0 to 0x407 while exercising all update
+and draw gates at +60. All 36 cases pass. This correction affects actual
+source behavior, not merely an encoding preference.

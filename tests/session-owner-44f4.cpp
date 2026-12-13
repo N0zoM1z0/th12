@@ -1,4 +1,5 @@
 #include "SessionOwner44f4Initialization.hpp"
+#include "RuntimeSessionUpdate.hpp"
 #include "SessionLowerCleanup.hpp"
 #include "ErrorLog.hpp"
 #include "MainRuntime.hpp"
@@ -29,7 +30,7 @@ namespace
 {
 union RawOwner {double align;unsigned char bytes[0x490];} raw,snapshot;
 ChainManagerView managers[2];AnimationDocumentView document;
-SecondaryDialogueSessionView session;
+RuntimeSessionUpdateView session;
 SessionListOwner44f4View *target;
 void *allocations[4];bool deleted[4];int allocationCount,allocationCalls,deleteCalls,failAllocation,acquireCalls,cases;
 bool tracking,createMode,failLoad,throwLoad,replaceRoot;
@@ -44,7 +45,7 @@ void Reset(bool create,bool locks)
     memset(&raw,0xa5,sizeof(raw));Existing()->updateChain=Existing()->drawChain=0;Existing()->sentinel.next=0;
     memset(managers,0,sizeof(managers));g_ChainManager=&managers[0];
     memset(&g_MainRuntime,0,sizeof(g_MainRuntime));g_MainRuntime.flags=locks?0x8000:0;
-    memset(&session,0,sizeof(session));g_SecondaryDialogueSession=&session;
+    memset(&session,0,sizeof(session));g_SecondaryDialogueSession=reinterpret_cast<SecondaryDialogueSessionView *>(&session);
     InitializeCriticalSection(&g_MainRuntime.criticalSections[0]);InitializeCriticalSection(&g_MainRuntime.criticalSections[3]);
     memset(&g_RuntimeLog,0xa5,sizeof(g_RuntimeLog));g_RuntimeLog.buffer.text[0]=0;
     g_RuntimeLog.buffer.end=g_RuntimeLog.buffer.text;g_RuntimeLog.hasError=0x73;
@@ -216,23 +217,24 @@ void CallbackPauseAndGates()
     node->firstTime.fraction=0.5f;node->firstTime.scale=&g_AnimationTimeScale;
     TestLaserNode *nodes[]={node};LinkLaserNodes(nodes,1);
     g_AnimationTimeScale=1.0f;
-    g_SecondaryDialogueSession->flags=1;
+    session.stateFlags=0x407; // The lifetime word at +0 is not the callback gate.
+    session.flags=1;
     assert(SessionOwner44f4UpdateCallback(Existing())==1 && node->firstTime.current==3 && !laserUpdateCalls);
-    g_SecondaryDialogueSession->flags=4;
+    session.flags=4;
     assert(SessionOwner44f4UpdateCallback(Existing())==1 && node->firstTime.current==3 && !laserUpdateCalls);
-    g_SecondaryDialogueSession->flags=0x400;
+    session.flags=0x400;
     assert(SessionOwner44f4UpdateCallback(Existing())==1 && node->firstTime.current==3 && !laserUpdateCalls);
-    g_SecondaryDialogueSession->flags=2;
+    session.flags=2;
     assert(SessionOwner44f4UpdateCallback(Existing())==1);
     assert(node->firstTime.previous==3 && node->firstTime.current==0);
     assert(node->firstTime.fraction==0.5f && node->tweens[0].unknown00d==1);
     assert(g_AnimationTimeScale==1.0f && laserUpdateCalls==1);
-    g_SecondaryDialogueSession->flags=0;
+    session.flags=0;
     node->firstTime.current=8;node->firstTime.fraction=0.0f;
     assert(SessionOwner44f4UpdateCallback(Existing())==1 && node->firstTime.current==9);
-    g_SecondaryDialogueSession->flags=4;
+    session.flags=4;
     assert(SessionOwner44f4DrawCallback(Existing())==1 && !laserDrawCalls);
-    g_SecondaryDialogueSession->flags=0;
+    session.flags=0;
     assert(SessionOwner44f4DrawCallback(Existing())==1 && laserDrawCalls==1);
     delete node;Finish();
 }

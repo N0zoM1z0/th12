@@ -1,5 +1,5 @@
 #include "SessionOwner44f4Initialization.hpp"
-#include "RuntimeSessionLifetime.hpp"
+#include "RuntimeSessionUpdate.hpp"
 #include <new>
 
 namespace
@@ -84,7 +84,7 @@ __declspec(noinline) int __cdecl DrawSessionOwner44f4Nodes(SessionListOwner44f4V
 int __fastcall SessionOwner44f4UpdateCallback(void *context)
 {
     SessionListOwner44f4View *self=static_cast<SessionListOwner44f4View *>(context);
-    const unsigned int flags=g_SecondaryDialogueSession->flags;
+    const unsigned int flags=reinterpret_cast<RuntimeSessionUpdateView *>(g_SecondaryDialogueSession)->flags;
     if(((flags>>2)|flags)&1u)return 1;
     if(flags&0x400u)return 1;
     if(flags&2u)
@@ -101,6 +101,6 @@ int __fastcall SessionOwner44f4UpdateCallback(void *context)
 int __fastcall SessionOwner44f4DrawCallback(void *context)
 {
     SessionListOwner44f4View *self=static_cast<SessionListOwner44f4View *>(context);
-    if(g_SecondaryDialogueSession->flags&4u)return 1;
+    if(reinterpret_cast<RuntimeSessionUpdateView *>(g_SecondaryDialogueSession)->flags&4u)return 1;
     return DrawSessionOwner44f4Nodes(self);
 }
