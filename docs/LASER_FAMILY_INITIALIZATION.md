@@ -217,3 +217,26 @@ untouched Z, timer advancement, expiry-only flag clearing, and countdown
 completion. It passes. The separate infinite decoder's additional ordinary
 loop controls (163, 157 and 158 bytes) did not improve the selected 163-byte
 source and were discarded.
+
+### Recover vector-control temporary storage
+
+The line and curve slot+2C implementations at 00429520 and 0042D890 both
+have the native aligned 0x14 frame, three rounded scaled-vector components
+and one reused scalar slot for the two absolute-value tests and the angle
+return. Their earlier natural source produced 225/231 bytes. Aligning the
+actual scaled vector restored 231 bytes but placed the vector and scalar
+four bytes too low (12 displaced bytes). Instead capture the float scalar
+explicitly for both comparisons and the angle assignment and give that
+actual local its observed eight-byte alignment. The vector remains an
+ordinary three-component value. Both selected cold contributions are now
+**231/231**, all five linked fields at the native offsets, with only six
+byte differences at +106..111: the X addition uses the scaled operand as
+its initial x87 load instead of the live X. Operand spelling, implicit
+vector temporaries, by-value parameter and qualifier controls did not
+recover this last order; do not force it with artificial qualifiers.
+Neither owner enters the exact ledger.
+
+The VC9 real-CRT `test-laser-vector-controls.py` passes for both nominal
+families, including scaled acceleration of all three components, angle
+calculation, equality at the rounded-float threshold, timer advancement
+and expiry that clears only the active control bit.

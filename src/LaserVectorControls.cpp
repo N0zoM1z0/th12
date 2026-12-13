@@ -47,10 +47,15 @@ int LaserLineInf::Slot2c()
     fields.speed = fields.controls[1].magnitude * g_AnimationTimeScale + fields.speed;
     const LaserControlVector &acceleration =
         reinterpret_cast<const LaserControlVector &>(fields.controls[1].vector);
-    fields.velocity += acceleration * g_AnimationTimeScale;
-    if (fabs(fields.velocity.x) > static_cast<double>(0.0001f) ||
-        fabs(fields.velocity.y) > static_cast<double>(0.0001f))
-        fields.angle = atan2f(fields.velocity.y, fields.velocity.x);
+    LaserControlVector scaled = acceleration * g_AnimationTimeScale;
+    fields.velocity += scaled;
+    __declspec(align(8)) float scalar = static_cast<float>(fabs(fields.velocity.x));
+    if (scalar > static_cast<double>(0.0001f) ||
+        (scalar = static_cast<float>(fabs(fields.velocity.y))) > static_cast<double>(0.0001f))
+    {
+        scalar = atan2f(fields.velocity.y, fields.velocity.x);
+        fields.angle = scalar;
+    }
     AdvanceStageTimer(&fields.controls[1].time);
     return 0;
 }
@@ -66,10 +71,15 @@ int LaserCurveInf::Slot2c()
     fields.speed = fields.controls[1].magnitude * g_AnimationTimeScale + fields.speed;
     const LaserControlVector &acceleration =
         reinterpret_cast<const LaserControlVector &>(fields.controls[1].vector);
-    fields.velocity += acceleration * g_AnimationTimeScale;
-    if (fabs(fields.velocity.x) > static_cast<double>(0.0001f) ||
-        fabs(fields.velocity.y) > static_cast<double>(0.0001f))
-        fields.angle = atan2f(fields.velocity.y, fields.velocity.x);
+    LaserControlVector scaled = acceleration * g_AnimationTimeScale;
+    fields.velocity += scaled;
+    __declspec(align(8)) float scalar = static_cast<float>(fabs(fields.velocity.x));
+    if (scalar > static_cast<double>(0.0001f) ||
+        (scalar = static_cast<float>(fabs(fields.velocity.y))) > static_cast<double>(0.0001f))
+    {
+        scalar = atan2f(fields.velocity.y, fields.velocity.x);
+        fields.angle = scalar;
+    }
     AdvanceStageTimer(&fields.controls[1].time);
     return 0;
 }
