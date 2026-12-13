@@ -288,6 +288,64 @@ void ScalarResultTails()
     assert(Execute(vm) == 1 && vm.reals[0] == -1.5f);
     assert(vm.reals[1] == 0.0f && vm.reals[2] == 0.0f);
 }
+void ComparisonContinuations()
+{
+    // Independently specify the outcome table by relation (less/equal/greater)
+    // for the six integer and six floating-point conditional instructions.
+    const bool outcomes[6][3] = {
+        {false, true, false}, {true, false, true},
+        {true, false, false}, {true, true, false},
+        {false, false, true}, {false, true, true}
+    };
+    for (int opcode = 28; opcode <= 39; ++opcode)
+    {
+        for (int mask = 0; mask < 4; ++mask)
+        {
+            for (int relation = 0; relation < 3; ++relation)
+            {
+                Program program;
+                Command &branch = program.Add(opcode, 0, static_cast<unsigned short>(mask));
+                branch.args[2].integer = program.Offset(3);
+                branch.args[3].integer = 7;
+                // The fallthrough retains the live clock. The taken path
+                // jumps to a marker at frame seven, bypassing the first write.
+                Command &fallthrough = program.Add(6, 0, 1);
+                fallthrough.args[0].integer = 10002;
+                fallthrough.args[1].integer = 11;
+                program.Add(2);
+                Command &taken = program.Add(6, 7, 1);
+                taken.args[0].integer = 10002;
+                taken.args[1].integer = 22;
+                program.Add(2, 7);
+                Vm vm;
+                Start(vm, program);
+                int left = relation == 0 ? INT_MIN : relation == 1 ? INT_MAX : INT_MAX;
+                int right = relation == 0 ? INT_MAX : relation == 1 ? INT_MAX : INT_MIN;
+                if (opcode & 1)
+                {
+                    float x = relation == 0 ? -3.5f : 2.25f;
+                    float y = relation == 2 ? -3.5f : 2.25f;
+                    vm.reals[0] = x;
+                    vm.reals[1] = y;
+                    branch.args[0].real = mask & 1 ? 10004.0f : x;
+                    branch.args[1].real = mask & 2 ? 10005.0f : y;
+                }
+                else
+                {
+                    vm.integers[0] = left;
+                    vm.integers[1] = right;
+                    branch.args[0].integer = mask & 1 ? 10000 : left;
+                    branch.args[1].integer = mask & 2 ? 10001 : right;
+                }
+                const bool jumps = outcomes[(opcode - 28) / 2][relation];
+                assert(Execute(vm) == 1 && !vm.instruction);
+                assert(vm.integers[2] == (jumps ? 22 : 11));
+                assert(vm.time.current == (jumps ? 7 : 0));
+                assert(vm.time.fraction == (jumps ? 7.0f : 0.0f));
+            }
+        }
+    }
+}
 void OrderedComparisons()
 {
     union { unsigned int bits; float real; } nan;
@@ -1750,7 +1808,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); DirectPositionLanes(); OrderedComparisons();
+    EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();

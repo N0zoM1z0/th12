@@ -537,5 +537,10 @@ The six float comparison arms shrink by 72 bytes in total; their
 remaining excess is 12 bytes per interval. A direct local float
 operand capture experiment instead gave 13,200 and was reverted.
 Strict extent comparison still rejects this entire owner; no exact
-credit. The earlier ordered-comparison fixture covers NaN and rounded
-integer references; it has not been reexecuted in this checkpoint.
+credit. The real-CRT execution fixture now also tests all twelve comparison
+opcodes with three ordered relations and all four literal/reference
+masks (144 cases), using signed integer extremes and mixed float
+references. Each branch checks the selected write and whether the
+instruction timer stays at zero or jumps to frame seven. The full
+affected VM execution fixture passed, including the earlier NaN and
+rounded integer-reference cases.
