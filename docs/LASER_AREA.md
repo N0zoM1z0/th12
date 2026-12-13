@@ -676,3 +676,16 @@ publication bodies, with test-only allocation, binder, sound and transition
 observers. Sixteen combinations of mode, lock state, gate conditions and
 live owner position mutation pass, including transition ordering, both
 file counters, nonzero IDs and critical-depth balance.
+
+### Preserve the variable grace input in mode 4 update
+
+Retain an independent variable call to the actual grace timer provider in
+the mode4 probe, as well as the variable renderer/event/sound inputs. The
+constant-only grace specialization no longer drops the two-byte frame
+argument. The selected complete cold mode4 contribution is **112/112**;
+all seven linked fields replay at their exact native offsets. The strict
+comparison reports four differing register-encoding bytes at +51/+54/
++66/+68, from loading and pushing the two live animation IDs via EAX
+instead of the original ECX/EDX. This is the same remaining distinction as
+the mode3 update. No source register constraints or padding, and no
+exact promotion. The already tested production source is unchanged.
