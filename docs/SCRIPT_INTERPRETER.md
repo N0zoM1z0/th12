@@ -304,3 +304,25 @@ The test manager supplies explicit virtual service fixtures, and program loader
 overrides abort if invoked. No game files or original actor virtual bodies are
 substituted. Original-game runtime/exception-path equivalence, exact full
 interpreter codegen, complete actor services and portability remain open.
+
+### Preserve the subtract and divide operand slots
+
+In the native 53/57 arms the float arithmetic result overwrites the
+rounded left operand before that same word is pushed. Express both
+updates directly rather than constructing a separate outgoing value.
+With this spelling the selected scheduler cold graph retains
+**7,234/7,194** bytes, all 198 linked roles and the complete matching
+90-byte selector map. Summed destination-interval deviation improves
+from 80 to 56 bytes, recovering the native lengths of 1, 57 and 64;
+the 53 interval remains 156/144, and trace grows by two bytes. The
+128h frame and private tag/VM register issues remain. This is not
+a complete byte match; the strict extent guard still rejects.
+
+A volatile distance Y capture enlarged the interpreter to 7,558
+and introduced five extra pushes, so it was discarded. Capturing
+the trace instruction pointer alone did not improve the selected
+result. The resource-context graph has not been rebuilt for this
+checkpoint. The affected real CRT interpreter fixture passes with
+nine additional mixed-tag subtraction/division examples, including
+single-precision rounding, preserved lower stack words, float result
+tags and a negative-zero division result.

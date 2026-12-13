@@ -138,6 +138,36 @@ void Arithmetic()
     // Native opcode85 negates the stored word, rather than numeric float sign.
     { Manager m; Stream s; s.Add(85); PushFloat(m,1.0f); FinishOne(m,s); assert(PopFloat(m)==-4.0f); }
 }
+void InPlaceFloatResults()
+{
+    // The two native arithmetic arms overwrite the rounded left operand
+    // and push its float word. Preserve both mixed tags and the lower cell.
+    const int opcodes[] = {53, 57};
+    for (int op = 0; op < 2; ++op)
+        for (int mask = 0; mask < 4; ++mask)
+        {
+            Manager manager; Stream stream; stream.Add(opcodes[op]);
+            PushInt(manager, 0x12345678);
+            if (mask & 1) PushInt(manager, -16777217);
+            else PushFloat(manager, -16777216.0f);
+            if (mask & 2) PushInt(manager, 2);
+            else PushFloat(manager, 2.0f);
+            FinishOne(manager, stream);
+            assert(manager.main.stack.top == 16);
+            assert(manager.main.stack.data[8] == 'f');
+            assert(PopFloat(manager) == (op == 0 ? -16777218.0f : -8388608.0f));
+            assert(PopInt(manager) == 0x12345678 && !manager.main.stack.top);
+        }
+    {
+        Manager manager; Stream stream; stream.Add(57);
+        PushFloat(manager, Bits(0x80000000u)); PushInt(manager, 2);
+        FinishOne(manager, stream);
+        float result = PopFloat(manager);
+        unsigned int word;
+        memcpy(&word, &result, sizeof(word));
+        assert(word == 0x80000000u);
+    }
+}
 void ValuesAndMath()
 {
     { Manager m; Stream s; Args(s.Add(42,1))[0].integer=17; FinishOne(m,s); assert(PopInt(m)==17); }
@@ -345,6 +375,6 @@ void CallsAndThreads()
 }
 int main()
 {
-    Arithmetic(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
+    Arithmetic(); InPlaceFloatResults(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
     return 0;
 }

@@ -98,9 +98,17 @@ template<int Op> __forceinline void FloatOperation(SecondaryStack *stack)
     PopFloat(stack, &right);
     PopFloat(stack, &left);
     if (Op == 51) PushFloat(stack, left + right);
-    else if (Op == 53) PushFloat(stack, left - right);
+    else if (Op == 53)
+    {
+        left -= right;
+        PushSecondaryValue(stack, 'f', &left);
+    }
     else if (Op == 55) PushFloat(stack, left * right);
-    else if (Op == 57) PushFloat(stack, left / right);
+    else if (Op == 57)
+    {
+        left /= right;
+        PushSecondaryValue(stack, 'f', &left);
+    }
     else if (Op == 60) PushInt(stack, left == right);
     else if (Op == 62) PushInt(stack, left != right);
     else if (Op == 64) PushInt(stack, left < right);
