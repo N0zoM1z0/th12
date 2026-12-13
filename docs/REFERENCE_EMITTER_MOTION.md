@@ -1,0 +1,56 @@
+# Reference emitter motion workers
+
+The separate orbiting worker 00438D70 and trailing worker 00438E80
+operate on an individual emitter at the +8 physical projection already
+established by SessionReferenceActive. Their shared global owner is
+4B4514. The nominal class and callback installation remain open; the
+preceding small wrappers call the complete workers.
+
+## Orbiting emitter (00438D70)
+
+The owner tail's offsetSet selects a radius of 64 or 24. Calculate a
+polar pair using the current emitter angle, truncate each component
+multiplied by -128, and subtract it from the live reference's quantized
+position. Advance the angle by the native float-derived double constant
+0.10471975803375244, rounding before normalization. X below -6600h or
+above 6600h is wrapped by CC00h once, sets refresh, and sets wrap flag
+bit zero. A return inside the interval after wrapping refreshes the
+position and clears only that bit; equality is inside. Other flag bits
+remain unchanged.
+
+The newly reviewed complete 255-byte extent has four return paths,
+the direct 00438D60 wrapper and adjacent INT3. The raw exterior
+absolute/direct-relative review found no interior inbound candidates.
+Origin remains indeterminate. Selected cold comparison has a 258-byte
+candidate and all ten native linked fields; radius branch ordering,
+the live reference reload and register save/restore schedule differ.
+Strict extent rejects.
+
+## Trailing emitter (00438E80)
+
+Only emitter index zero, non-focused owner state and an ordered
+absolute current X or Y velocity greater than 0.001f update the shared
+angle. The target comes from atan2 of the previous velocity, not the
+current velocity. Normalize the native angle difference; below pi/16
+snap to the target. Otherwise recompute the difference and use a third
+of the step below pi/4 or a fifth otherwise. Normalize the step, add
+the shared angle, and normalize again. All emitters then add the live
+indexed polar angle to the shared angle, normalize, store it at A8h,
+and compute their quantized X/Y using the matching radius. The
+trailing worker does not update the orbit wrap/refresh flags.
+
+The 495-byte native worker has 20 fields, including two distinct
+branch-local normalization sites. The selected cold candidate is
+459/495 with 19 native roles, no extra roles, and real private EDI
+receiver. The two branch-local calls merge and the native aligned
+frame is absent. The 487-byte diagnostic used an inline x87 integer
+conversion instead of one native CRT call; the selected source
+retains both rounded integer captures. The initial 448-byte control
+had the same merged normalization. Neither worker is exact.
+
+The focused real-CRT test links the maintained angle difference,
+normalization, and unchanged polar provider. It covers both radii,
+positive/negative wraps, equality and refresh-bit transitions, the
+movement threshold, snap and two turn bands, nonzero emitter index
+and focus-indexed polar settings. It is a source protocol test, not
+an original-game runtime equivalence claim.
