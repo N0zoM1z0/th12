@@ -2,7 +2,12 @@
 
 void __stdcall AppendSecondaryEffectNode(SecondaryEffectNodeView *head,SecondaryEffectNodeView *node)
 {
-    while(head->next) head=head->next;
+    SecondaryEffectNodeView **link = &head->next;
+    while (*link)
+    {
+        head = *link;
+        link = &head->next;
+    }
     if(head->next)
     {
         node->next=head->next;

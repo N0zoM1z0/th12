@@ -80,6 +80,17 @@ scripts/repo-python scripts/compare-linked-function.py --unit append-secondary-e
 scripts/repo-python scripts/test-secondary-effect-list.py
 ```
 
+The selected explicit next-link cursor is now 39/native50 bytes in the same
+cold probe graph. It recovers the native EAX head/EDX node private convention
+and the complete post-loop insertion sequence (23 identical trailing bytes,
+including the second successor read). The loop still caches the successor in
+ECX instead of its field address. Testing the loop condition through the node
+instead of the link reverted to 38 bytes and ECX node input; a volatile-link
+control emitted 52 bytes with an extra ESI save/restore. Neither is selected.
+The ordinary pointer cursor has no volatile qualifier or artificial padding.
+The real-CRT list fixture passes again; the strict owner-size guard continues
+to reject exactness.
+
 The comparison is an expected complete-size rejection. Completed list families
 are removed after checkpointing; the pending controller/callback review remains
 private until its useful findings and source are retained. Next supply the real
