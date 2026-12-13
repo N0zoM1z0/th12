@@ -42,6 +42,12 @@ snapshots, analysis logs and repository Python bytecode. That reclaimed about
 Private inputs and operational state were preserved. For the last reconstruction
 results and replay scope see [the handoff](RE_HANDOFF.md).
 
+The 2026-12-13 transfer removed the accumulated `build/` families,
+private experiment outputs and Python bytecode again, after the affected
+replays and fixtures finished. It reclaimed about 439 MiB of allocated
+storage. Source checkpoints and ledgers were retained; no Git repack or
+history maintenance was part of this cleanup.
+
 Do not expire reflogs, prune unreachable history, rewrite refs, or push as part
 of cleanup.
 Never use `git clean -fdx`.

@@ -134,9 +134,10 @@ missing. Read [shared tools](SHARED_TOOLS.md) before changing environment state.
 
 ## Transfer and storage
 
-Under the [artifact policy](RE_ARTIFACTS.md), discarded comparison families
-include their receipts. Missing receipts are expected; recreate only the next
-selected family. Do not omit `--unit` merely to restore caches. Historical
+This transfer removed `build/` and private experiment outputs under the
+[artifact policy](RE_ARTIFACTS.md), after the selected replays and fixtures
+finished. Missing receipts are expected; recreate only the next selected
+family. Do not omit `--unit` merely to restore caches. Historical
 report paths in topic notes refer to earlier runs. The target, game, manuals,
 analyzer project, toolchain, operational Java state and both Wine prefixes
 remain private and in place. Commits remain local unless the operator
