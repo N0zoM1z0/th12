@@ -1164,3 +1164,5 @@ UpdateSessionBombMode5
 StartSessionBombMode4
 StartSessionBombMode5
 UpdateSessionBombMode1Record
+InitializeSessionBombMode1Record
+FinishSessionBombMode1Record

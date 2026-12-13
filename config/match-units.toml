@@ -36111,3 +36111,68 @@ linkages = [
   { offset = 699, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
   { offset = 785, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80, addend = 0 },
 ]
+
+[units.initialize-session-bomb-mode1-record]
+artifact_kind = "linked-pe"
+source = "src/SessionBombMode1RecordLifetime.cpp"
+inputs = ["src/SessionBombMode1Records.hpp"]
+support_sources = ["src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SecondaryDamageAreas.cpp", "src/SessionActorRecordArea.cpp", "src/SessionObjectAreaService.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmIdOffsetEvent.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-bomb-mode1-record-lifetime-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/SessionBombMode1RecordLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionBombMode1RecordLifetimeProbe@40"
+functions = ["InitializeSessionBombMode1Record"]
+symbol = "?InitializeSessionBombMode1Record@@YGXPAUSessionBombMode1Record@@PBUCameraVector@@H@Z"
+target_address = 0x00407EA0
+size = 392
+frontier = true
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 29, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 47, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 53, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 59, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 71, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 148, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 154, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 169, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 194, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 203, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461250, addend = 0 },
+  { offset = 209, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 223, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 229, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 235, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 298, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0, addend = 0 },
+  { offset = 319, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 349, type = "DIR32", symbol = "__real@42600000", target = 0x004A42D0, addend = 0 },
+  { offset = 374, type = "REL32", symbol = "?CreateSecondaryCircularDamage@@YGPAUSecondaryDamageAreaView@@PAUSecondaryActorReferencesView@@PBUCameraVector@@MMHH@Z", target = 0x004390F0, addend = 0 },
+]
+
+[units.finish-session-bomb-mode1-record]
+artifact_kind = "linked-pe"
+source = "src/SessionBombMode1RecordLifetime.cpp"
+inputs = ["src/SessionBombMode1Records.hpp"]
+support_sources = ["src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SecondaryDamageAreas.cpp", "src/SessionActorRecordArea.cpp", "src/SessionObjectAreaService.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmIdOffsetEvent.cpp", "src/SoundEffectEnqueue.cpp", "probes/session-bomb-mode1-record-lifetime-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/SessionBombMode1RecordLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionBombMode1RecordLifetimeProbe@40"
+functions = ["FinishSessionBombMode1Record"]
+symbol = "?FinishSessionBombMode1Record@@YGXPAUSessionBombMode1Record@@@Z"
+target_address = 0x00408030
+size = 190
+frontier = true
+linkages = [
+  { offset = 24, type = "REL32", symbol = "?QueuePositionedSound@@YGXHM@Z", target = 0x00453E20, addend = 0 },
+  { offset = 30, type = "DIR32", symbol = "__real@43000000", target = 0x004A3DB8, addend = 0 },
+  { offset = 35, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 57, type = "REL32", symbol = "?CleanupSessionActorRecordsInCircle@@YGHPBUCameraVector@@MHH@Z", target = 0x0040CAA0, addend = 0 },
+  { offset = 63, type = "DIR32", symbol = "__real@43000000", target = 0x004A3DB8, addend = 0 },
+  { offset = 69, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 92, type = "REL32", symbol = "?ApplyAreaToSessionObjects@@YGHPBUCameraVector@@MIH@Z", target = 0x004286F0, addend = 0 },
+  { offset = 98, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54, addend = 0 },
+  { offset = 103, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 120, type = "DIR32", symbol = "__real@42800000", target = 0x004A3E04, addend = 0 },
+  { offset = 129, type = "REL32", symbol = "?CreateSecondaryCircularDamage@@YGPAUSecondaryDamageAreaView@@PAUSecondaryActorReferencesView@@PBUCameraVector@@MMHH@Z", target = 0x004390F0, addend = 0 },
+  { offset = 142, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+]

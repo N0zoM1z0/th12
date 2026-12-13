@@ -718,3 +718,28 @@ fixture uses the actual motion, polar, normalization, nearest-target,
 geometry, timer and lookup sources. It passes orbit growth, orbit hold,
 launch, speed limits, exclusion, outside decay, same-frame integration,
 missing VM and position/delta synchronization. No exact promotion.
+
+### Record lifetime (`00407EA0`, `00408030`)
+
+Initialization copies the incoming reference position to the velocity/orbit
+anchor, not the current position. Create the layer-23 VM at the current
+position with script 24, using the reference file, file count, lock/depth
+protocol and primary-back publication. Mark enabled, initialize/reset the
+actual timer to frame zero and store the ordinal before creating the
+56-radius, scalar-zero, 9999-frame, damage-10 area. Preserve the live
+reference owner read after publication. Cleanup with nonzero ID plays
+positioned sound 28, performs radius-128 record/laser sweeps (reload gate
+flags between calls, OR 2 for the laser flags, protection 1), then allocates
+radius-64 scalar-8 frame-11 damage-60 area. Signal event 1 even on zero ID;
+clear ID and enabled before clearing only bit 0 of the original area's
+flags and nulling its pointer. The newly allocated area remains active.
+
+Initial cold 400/392 and 173/190 both lost a reference-owner read through
+constant-only specialization. Adding an independent real area input to the
+comparison graph restores those reads: **405/392** and **178/190**, all
+19 and 12 native linked roles, no extra/anonymous fields; nonexact. The
+real-CRT fixture covers both lock modes and both initialized/uninitialized
+timers, actual publication and lookup, the area allocator, event delivery,
+position distinction, gate mutation between sweeps, and zero-ID cleanup.
+Only the unrelated allocation/bind/sound/area sweep boundaries are observed
+by test providers.
