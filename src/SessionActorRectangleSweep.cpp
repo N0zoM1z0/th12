@@ -29,7 +29,16 @@ __declspec(noinline) void __stdcall DamageSecondaryActorsInRectangle(const Camer
                 center->y - size->y * 0.5 > position->y &&
                 position->y > center->y + size->y * 0.5)
             {
-                actor->state.counter.Subtract(99999);
+                SecondaryCounterView &counter = actor->state.counter;
+                if (counter.flags & 1)
+                {
+                    int baseline = counter.baseline;
+                    counter.scaled = static_cast<int>(static_cast<unsigned int>(counter.scaled) - 99999u);
+                    int difference = static_cast<int>(static_cast<unsigned int>(counter.scaled) -
+                        static_cast<unsigned int>(baseline) * 7u);
+                    counter.value = static_cast<int>(static_cast<unsigned int>(difference / 7) + baseline);
+                }
+                else counter.value = static_cast<int>(static_cast<unsigned int>(counter.value) - 99999u);
                 if (!IsSecondaryActorPositionOutside(position, 2.0f, 2.0f) && emitItems)
                     CreateSecondaryItem(9, position, -1.5707963705062866f, 0.6000000238418579f);
             }

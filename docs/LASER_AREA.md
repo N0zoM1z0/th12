@@ -504,3 +504,16 @@ also differs. The strict extent guard rejects the owner. The focused
 real-CRT fixture verifies eight-record limit, zero/negative enable
 values, live mutation of a later record and both flag reloads using
 test-only service observers. No exact promotion.
+
+### Recover the inline secondary actor rectangle counter
+
+Expand the observed `SecondaryCounterView::Subtract` operation in the actual
+rectangle continuation, retaining unsigned wrapping for subtraction and the
+scaled baseline product, signed division by seven, and the separate unscaled
+branch. This is the native inline arithmetic, not an alternate counter rule.
+The complete selected cold worker grows from 229 to **328/331** bytes with
+all seven native linked roles and no extra counter call. The 273-byte record
+worker still fails strict field-position comparison; the accepted 119-byte
+owner is independently cold-replayed in this same changed graph with zero
+differences. The whole-sweep real-CRT fixture passes, including scaled and
+ordinary counters. Neither worker gains exact credit.
