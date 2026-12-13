@@ -35,5 +35,16 @@ runtime validation awaits the reconstructed native product.
 VC9's bounded byte-index switch tails receive structural data classification
 only after the guard, register flow, complete tail extent, relocated address
 references/destinations and every index are validated. The entire byte map stays
-in the final comparison; fixed local code destinations remain mandatory. See
-[animation pixels](ANIMATION_PIXELS.md) for the real motivating owner and controls.
+in the final comparison; fixed local code destinations remain mandatory.
+
+A byte selector can contain more than 256 entries; the byte width limits the
+number of distinct destinations, not the guard's index range. Its suffix can
+also contain direct switch tables. Each such table must be referenced by its
+own contiguous unsigned guard and scaled jump, with a valid code destination
+and relocation for every slot. The direct tables must fill the suffix with no
+gap or overlap. The mixed-table test compares the final selector byte and
+rejects wrong guards, registers, reference or entry relocations, and unowned
+tail ranges. The actor dispatcher smoke recognizes 356 selector bytes, 143
+main destinations and its two five-entry tables, including in the re-link that
+previously stopped decoding in the selector. Strict extent rejection remains
+in place for both dispatcher candidates.

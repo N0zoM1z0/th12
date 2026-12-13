@@ -49,6 +49,11 @@ class ByteMapControls(unittest.TestCase):
         self.e.contributions = [(0, len(self.code), CODE, 0)]
         self.e.write()
         data = bytearray(self.e.image.read_bytes())
+        # Keep the synthetic CodeView record outside the large selector fixture.
+        if len(self.code) > 0x100:
+            data[0x500:0x580] = data[0x300:0x380]
+            struct.pack_into('<II', data, 0x98 + 96 + 6 * 8, 0x1300, 28)
+            struct.pack_into('<II', data, 0x500 + 20, 0x1340, 0x540)
         data[0x200:0x200 + len(self.code)] = self.code
         records = [0x3000 | at for at in self.relocations]
         if len(records) % 2:
@@ -108,6 +113,59 @@ class ByteMapControls(unittest.TestCase):
             with self.subTest(missing=missing):
                 self.assertEqual(self.decode()['indexed_byte_maps'], [])
                 self.assertFalse(self.decode()['normalization_complete'])
+
+    def mixed_switch_tail(self):
+        base, table, index, tail = 0x401000, 64, 76, 336
+        first = bytes.fromhex('3d 03 01 00 00 77 26 0f b6 88') + struct.pack('<I', base + index)
+        first += bytes.fromhex('ff 24 8d') + struct.pack('<I', base + table)
+        direct = bytes.fromhex('83 fa 01 77 13 ff 24 95') + struct.pack('<I', base + tail)
+        direct += bytes.fromhex('83 fa 01 77 07 ff 24 95') + struct.pack('<I', base + tail + 8)
+        prefix = (first + direct + b'\xc3' * 3).ljust(table, b'\x90')
+        index_map = bytes([0, 1] + [2] * 257 + [1])
+        self.code = bytearray(prefix + struct.pack('<3I', base+21, base+33, base+45)
+                              + index_map + struct.pack('<4I', base+46, base+45, base+47, base+45))
+        self.relocations = [10, 17, 29, 41, 64, 68, 72, 336, 340, 344, 348]
+        self.unit['size'] = len(self.code)
+        self.unit['linkages'] = [dict(offset=at, type='DIR32', local=True,
+                                      target=struct.unpack_from('<I', self.code, at)[0])
+                                 for at in self.relocations]
+        self.write()
+
+    def test_large_selector_and_two_guarded_direct_tables(self):
+        self.mixed_switch_tail()
+        decoded = self.decode()
+        self.assertTrue(decoded['normalization_complete'])
+        self.assertEqual(decoded['indexed_byte_maps'], [dict(
+            table_offset=64, index_offset=76, index_count=260, destination_count=3)])
+        self.assertEqual(self.replay()['result'], 'exact')
+
+        # Proving the mixed tail is data must not ignore the selector bytes.
+        target = bytearray(self.target.read_bytes())
+        target[0x200 + 335] = 2
+        self.target.write_bytes(target)
+        result = self.replay()
+        self.assertEqual(result['result'], 'mismatch')
+        self.assertEqual(result['first_differences'], [335])
+
+    def test_mixed_tail_requires_guards_relocations_and_complete_partition(self):
+        self.mixed_switch_tail()
+        original = self.code[:]
+        # Signed branch, wrong index register, wider bound, hole/overlap,
+        # out-of-code destination, and an out-of-range byte selector.
+        for at, value in [(36, 0x7f), (40, 0x8d), (35, 2), (41, 0x4c),
+                          (344, 0x64), (335, 3)]:
+            self.code = original[:]
+            self.code[at] = value
+            self.write()
+            with self.subTest(offset=at):
+                self.assertEqual(self.decode()['indexed_byte_maps'], [])
+        self.code = original
+        relocations = self.relocations[:]
+        for at in [29, 41, 336, 348]:
+            self.relocations = [r for r in relocations if r != at]
+            self.write()
+            with self.subTest(relocation=at):
+                self.assertEqual(self.decode()['indexed_byte_maps'], [])
 
     def test_pdb_tail_cannot_be_cropped_or_extended(self):
         for size in [len(self.code) - 1, len(self.code) + 1]:

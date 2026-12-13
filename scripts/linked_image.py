@@ -642,14 +642,57 @@ def _static_function(image: PEImage, publics: list[dict[str, object]],
     }
 
 
+def _direct_switch_tail(code: bytes, address: int, prefix: list,
+                        start: int, starts: set[int], relocation_bytes: set[int]) -> bool:
+    """Prove any direct switch tables following a byte-indexed selector."""
+    from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
+
+    tables: dict[int, int] = {}
+    for compare, guard, jump in zip(prefix, prefix[1:], prefix[2:]):
+        if (compare.mnemonic, guard.mnemonic, jump.mnemonic) != ('cmp', 'ja', 'jmp'):
+            continue
+        if (compare.address + compare.size != guard.address
+                or guard.address + guard.size != jump.address
+                or len(compare.operands) != 2 or len(guard.operands) != 1 or len(jump.operands) != 1):
+            continue
+        source, bound = compare.operands
+        branch = jump.operands[0]
+        if (source.type != X86_OP_REG or source.size != 4
+                or bound.type != X86_OP_IMM or bound.imm < 0
+                or guard.operands[0].type != X86_OP_IMM
+                or (guard.operands[0].imm & 0xFFFFFFFF) not in starts
+                or branch.type != X86_OP_MEM or branch.size != 4
+                or branch.mem.segment or branch.mem.base
+                or branch.mem.index != source.reg or branch.mem.scale != 4 or jump.disp_size != 4):
+            continue
+        lo = (branch.mem.disp & 0xFFFFFFFF) - address
+        hi = lo + (bound.imm + 1) * 4
+        if not start <= lo < hi <= len(code):
+            continue
+        ref = jump.address - address + jump.disp_offset
+        if not (set(range(ref, ref + 4)) | set(range(lo, hi))) <= relocation_bytes:
+            continue
+        if any(target not in starts for (target,) in struct.iter_unpack('<I', code[lo:hi])):
+            continue
+        if lo in tables and tables[lo] != hi:
+            return False
+        tables[lo] = hi
+    cursor = start
+    for lo, hi in sorted(tables.items()):
+        if lo != cursor:
+            return False
+        cursor = hi
+    return cursor == len(code)
+
+
 def _indexed_byte_maps(code: bytes, address: int, instructions: list,
                        relocation_bytes: set[int]) -> list[dict[str, int]]:
     """Recognize VC9's bounded byte-index/absolute-destination switch tail.
 
-    Only the contiguous table tail is classified as data. Its two references
-    and every destination must have PE relocation evidence; the unsigned guard,
-    register flow, index bounds and code destinations must independently agree.
-    These bytes are still compared in full by the caller.
+    Only a contiguous, independently verified switch tail is classified as
+    data. Its references and every destination must have PE relocation evidence;
+    the unsigned guards, register flow, index bounds and code destinations must
+    independently agree. These bytes are still compared in full by the caller.
     """
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
@@ -668,7 +711,7 @@ def _indexed_byte_maps(code: bytes, address: int, instructions: list,
         result, byte = lookup.operands
         branch = jump.operands[0]
         if (source.type != X86_OP_REG or source.size != 4
-                or bound.type != X86_OP_IMM or not 0 <= bound.imm <= 255
+                or bound.type != X86_OP_IMM or bound.imm < 0
                 or guard.operands[0].type != X86_OP_IMM
                 or result.type != X86_OP_REG or result.size != 4
                 or byte.type != X86_OP_MEM or byte.size != 1
@@ -681,16 +724,16 @@ def _indexed_byte_maps(code: bytes, address: int, instructions: list,
         table = (branch.mem.disp & 0xFFFFFFFF) - address
         index = (byte.mem.disp & 0xFFFFFFFF) - address
         count = index - table
-        if (not jump.address + jump.size - address <= table < index < len(code)
-                or count % 4 or not 1 <= count // 4 <= 256
-                or index + bound.imm + 1 != len(code)):
+        index_end = index + bound.imm + 1
+        if (not jump.address + jump.size - address <= table < index < index_end <= len(code)
+                or count % 4 or not 1 <= count // 4 <= 256):
             continue
         references = [lookup.address - address + lookup.disp_offset,
                       jump.address - address + jump.disp_offset]
         references.extend(range(table, index, 4))
         if not all(set(range(at, at + 4)) <= relocation_bytes for at in references):
             continue
-        if set(range(index, len(code))) & relocation_bytes:
+        if set(range(index, index_end)) & relocation_bytes:
             continue
         destinations = struct.unpack_from("<" + "I" * (count // 4), code, table)
         prefix = [i for i in instructions if i.address < address + table]
@@ -699,7 +742,10 @@ def _indexed_byte_maps(code: bytes, address: int, instructions: list,
         starts = {i.address for i in prefix}
         if (any(d not in starts for d in destinations)
                 or (guard.operands[0].imm & 0xFFFFFFFF) not in destinations
-                or any(value >= len(destinations) for value in code[index:])):
+                or any(value >= len(destinations) for value in code[index:index_end])):
+            continue
+        if index_end < len(code) and not _direct_switch_tail(code, address, prefix,
+                                                            index_end, starts, relocation_bytes):
             continue
         return [{"table_offset": table, "index_offset": index,
                  "index_count": bound.imm + 1, "destination_count": len(destinations)}]
