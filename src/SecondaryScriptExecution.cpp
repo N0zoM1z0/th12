@@ -338,9 +338,22 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 77: IntegerOperation<77>(&self->stack); break;
             case 84:
             {
-                int value; PopInt(&self->stack, &value);
-                value = static_cast<int>(0u - static_cast<unsigned int>(value));
-                PushSecondaryValue(&self->stack, 'i', &value);
+                SecondaryValue value;
+                SecondaryStack *stack = &self->stack;
+                if (PopRaw(stack, &value))
+                {
+                    stack->top -= 4;
+                    if (stack->data[stack->top] == 'f')
+                    {
+                        // Truncate before negating; the resulting stack cell is one word.
+                        const int integer = static_cast<int>(value.real);
+                        value.integer = static_cast<int>(-static_cast<__int64>(integer));
+                        PushSecondaryValue(stack, 'i', &value);
+                        break;
+                    }
+                }
+                value.bits = 0u - value.bits;
+                PushSecondaryValue(stack, 'i', &value);
                 break;
             }
             case 85:

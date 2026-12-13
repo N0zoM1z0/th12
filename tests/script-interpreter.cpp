@@ -1,5 +1,6 @@
 #include "SecondaryScriptInterpreter.hpp"
 #include <assert.h>
+#include <limits.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -107,7 +108,20 @@ void Arithmetic()
       FinishOne(m,s); assert(PopInt(m)==10); }
     { Manager m; Stream s; s.Add(71); PushInt(m,0); FinishOne(m,s); assert(PopInt(m)==1); }
     { Manager m; Stream s; s.Add(72); PushFloat(m,0.0f); FinishOne(m,s); assert(PopInt(m)==1); }
-    { Manager m; Stream s; s.Add(84); PushFloat(m,3.75f); FinishOne(m,s); assert(PopInt(m)==-3); }
+    for (int trial = 0; trial != 4; ++trial)
+    {
+        Manager manager; Stream stream; stream.Add(84);
+        PushInt(manager, 37);
+        if (trial == 0) PushFloat(manager, 3.75f);
+        else if (trial == 1) PushFloat(manager, -2147483648.0f);
+        else if (trial == 2) PushInt(manager, INT_MIN);
+        else PushInt(manager, -7);
+        FinishOne(manager, stream);
+        assert(manager.main.stack.top == 16 && manager.main.stack.data[8] == 'i');
+        const int expected[] = {-3, INT_MIN, INT_MIN, 7};
+        assert(PopInt(manager) == expected[trial] && PopInt(manager) == 37);
+        assert(manager.main.stack.top == 0);
+    }
     // Native opcode85 negates the stored word, rather than numeric float sign.
     { Manager m; Stream s; s.Add(85); PushFloat(m,1.0f); FinishOne(m,s); assert(PopFloat(m)==-4.0f); }
 }

@@ -209,8 +209,35 @@ both calls and the CRT role, but duplicates five unrelated push sites and
 moves the entire resource-context frame from `0x128` to `0x1A8`. Both
 controls give 7,526 bytes and 203 field roles, including all 198 native
 roles; opcode 84 is 115/107. A size-optimized split instead requests
-`__ftol2`, not `__ftol2_sse`. None is selected: keep the smaller shared
-source until the split can preserve the other arms.
+`__ftol2`, not `__ftol2_sse`. Those controls are not selected.
+
+### Keep opcode 84's typed conversion and both pushes
+
+Read the value word and its tag once. In the float-tag path, truncate to a
+signed integer before negating. Widen that integer for the negation, then
+narrow the result to the stack word: this preserves the native `INT_MIN`
+result without signed overflow. The integer-tag path negates the word
+modulo 2^32. Keep the two outgoing pushes separate. Applying unsigned
+word arithmetic directly to the float conversion was previously enough
+for VC9 to replace the CRT conversion with an inline x87 sequence.
+
+Both selected cold graphs are now **7,222/7,194** bytes. The audit resolves
+all **198** field roles (134 calls and 64 absolute operands), and all 90
+selector bytes agree. The field offsets are not exact.
+Opcode 84 is **107/107** with `__ftol2_sse` and both real push calls. The
+frame is still `0x128/0x120`, and the tag still goes on the stack rather
+than in DL. The candidate tables moved by 28 bytes; the full owner is not
+exact. The focused fixture exercises negative and positive typed inputs,
+the `INT_MIN` result from both paths, and the untouched lower stack word.
+
+A copied Y word in 86 restores the float spill but puts it high in the
+frame (81/75 bytes and frame `0x130`). Sharing the rounded-Y/widened-X home
+produces 73/75 with the same larger frame. Retain the selected calculation
+until both the separate rounding and the frame match. Reusing the left
+result cell in the float arithmetic arms leaves the large 53/57 intervals
+and increases the total extent. Returning the second typed pop directly to
+54/58 folds five other push sites; doing so for all five integer arithmetic
+arms adds three push sites. Neither variant is selected.
 
 ## Actual-source execution
 
