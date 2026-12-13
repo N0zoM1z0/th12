@@ -1187,3 +1187,6 @@ UpdateReferenceOrbitingEmitter
 UpdateReferenceTrailingEmitter
 InvokeReferenceOrbitingEmitter
 InvokeReferenceTrailingEmitter
+ReadTextSurface
+WriteTextSurface
+BlendTextSurface

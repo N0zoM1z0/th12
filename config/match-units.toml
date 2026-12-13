@@ -36853,3 +36853,53 @@ size = 8
 linkages = [
   { offset = 1, type = "REL32", symbol = "?UpdateReferenceTrailingEmitter@@YGXPAUReferenceActiveEmitter@@@Z", target = 0x00438E80 },
 ]
+
+[units.read-text-surface]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceTransfer.cpp"
+inputs = ["src/TextSurfaceTransfer.hpp", "src/TextSurface.hpp"]
+support_sources = ["probes/text-surface-transfer-context.cpp"]
+output_dir = "build/match-linked/TextSurfaceTransfer"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TextSurfaceTransferProbe@28"
+functions = ["ReadTextSurface"]
+symbol = "?ReadTextSurface@@YG_NPAUTextSurfaceView@@PAUIDirect3DSurface9@@@Z"
+target_address = 0x0044E060
+size = 201
+linkages = [
+  { offset = 148, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+]
+
+[units.write-text-surface]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceTransfer.cpp"
+inputs = ["src/TextSurfaceTransfer.hpp", "src/TextSurface.hpp"]
+support_sources = ["probes/text-surface-transfer-context.cpp"]
+output_dir = "build/match-linked/TextSurfaceTransfer"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TextSurfaceTransferProbe@28"
+functions = ["WriteTextSurface"]
+symbol = "?WriteTextSurface@@YG_NPAUTextSurfaceView@@PAUIDirect3DSurface9@@@Z"
+target_address = 0x0044E130
+size = 217
+linkages = [
+  { offset = 164, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+]
+
+[units.blend-text-surface]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceTransfer.cpp"
+inputs = ["src/TextSurfaceTransfer.hpp", "src/TextSurface.hpp"]
+support_sources = ["probes/text-surface-transfer-context.cpp"]
+output_dir = "build/match-linked/TextSurfaceTransfer"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "TextSurfaceTransferProbe@28"
+functions = ["BlendTextSurface"]
+symbol = "?BlendTextSurface@@YG_NPAUTextSurfaceView@@HPAUIDirect3DSurface9@@HHH@Z"
+target_address = 0x0044E210
+size = 657
+linkages = [
+]

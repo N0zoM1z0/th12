@@ -1188,3 +1188,6 @@ UpdateReferenceOrbitingEmitter,0x00438D70,function
 UpdateReferenceTrailingEmitter,0x00438E80,function
 InvokeReferenceOrbitingEmitter,0x00438D60,function
 InvokeReferenceTrailingEmitter,0x00438E70,function
+ReadTextSurface,0x0044E060,function
+WriteTextSurface,0x0044E130,function
+BlendTextSurface,0x0044E210,function
