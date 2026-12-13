@@ -35628,3 +35628,25 @@ linkages = [
   { offset = 83, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
   { offset = 105, type = "REL32", symbol = "?ApplyRectangleToSessionObjects@@YGHPBUCameraVector@@0I@Z", target = 0x004285F0, addend = 0 },
 ]
+
+[units.sweep-session-owner-43c4-circles]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionOwner43c4CircleSweep.cpp"
+inputs = ["src/SessionLowerCleanup.hpp", "src/SessionActorRecordArea.hpp", "src/SessionObjectListServices.hpp"]
+support_sources = ["src/SessionActorRecordArea.cpp", "src/SessionObjectAreaService.cpp", "probes/session-owner-43c4-circle-sweep-context.cpp"]
+output_dir = "build/match-linked/SessionOwner43c4CircleSweep"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionOwner43c4CircleSweepProbe@20"
+functions = ["SweepSessionOwner43c4Circles"]
+symbol = "?SweepSessionOwner43c4Circles@@YGHPAUSessionVmOwner43c4View@@@Z"
+target_address = 0x00408510
+size = 111
+linkages = [
+  { offset = 28, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 34, type = "DIR32", symbol = "__real@42800000", target = 0x004A3E04, addend = 0 },
+  { offset = 56, type = "REL32", symbol = "?CleanupSessionActorRecordsInCircle@@YGHPBUCameraVector@@MHH@Z", target = 0x0040CAA0, addend = 0 },
+  { offset = 62, type = "DIR32", symbol = "__real@42800000", target = 0x004A3E04, addend = 0 },
+  { offset = 67, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 },
+  { offset = 90, type = "REL32", symbol = "?ApplyAreaToSessionObjects@@YGHPBUCameraVector@@MIH@Z", target = 0x004286F0, addend = 0 },
+]

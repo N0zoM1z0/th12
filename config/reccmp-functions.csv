@@ -1153,3 +1153,4 @@ UpdateSessionOwner43c4Sweep,0x0046A970,function
 InitializeSessionOwner43c4Sweep,0x0046A5F0,function
 SweepSessionExpandingRectangle,0x00407A30,function
 SweepSessionFullRectangle,0x00408C30,function
+SweepSessionOwner43c4Circles,0x00408510,function

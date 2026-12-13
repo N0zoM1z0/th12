@@ -487,3 +487,20 @@ Both focused VC9 source fixtures pass threshold, fractional-time, full
 height and live flag reload examples with test-only sweep observers.
 No exact promotion; the source avoids artificial qualifiers and
 uninitialized storage to force the missing instructions.
+
+## Eight-record circle sweep (`00408510`)
+
+The 111-byte private EAX owner scans precisely eight B4h records from
+43C4+500. Their XYZ is at +4 and enable word at +84. For each nonzero
+word, call the real record circle service with radius64, inverted low
+distortion bit and filter1; reload that bit before the actual laser
+area call, OR in bit2 and pass protection1. Both results are ignored.
+The first cold graph produces 104/111 with all six roles but specializes
+away fixed filter/protection arguments. Preserve independent variable
+service inputs in the diagnostic probe; the final cold contribution is
+**108/111**, all six native roles, no extra or anonymous fields. Record
+center still travels on stack rather than native EBX; loop scheduling
+also differs. The strict extent guard rejects the owner. The focused
+real-CRT fixture verifies eight-record limit, zero/negative enable
+values, live mutation of a later record and both flag reloads using
+test-only service observers. No exact promotion.
