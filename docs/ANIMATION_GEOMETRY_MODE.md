@@ -90,6 +90,25 @@ rounded and unrounded owners, versus native 40/1141/1041. Adding the real caller
 alone does not close their frame and argument-allocation differences. Previously
 accepted drawing units have unchanged source and producer inputs.
 
+### Paired reduction in the actual VM graph
+
+A diagnostic uses the genuine x87 `FSINCOS` primitive on the rounded angle,
+with separate cosine then sine float stores. This removes both CRT calls.
+Ordering the rounded anchor captures as in the native builder brings that
+candidate to **678/672** bytes. Writing the final Z values fourth-to-first
+recovers the observed store order without changing the extent. The builder
+still reserves `0x28/0x34` and returns with `RET 8` instead of `RET 4`;
+one corner pointer remains on the stack rather than in a private register.
+
+The whole mode selector is 124/108 and the ANM interpreter is 13,304/12,992
+with its prior 270 call roles. Keeping the actual scratch-corner draw
+wrappers and the actual secondary-shot caller does not change those sizes
+or private inputs. Combining the paired builder with the outlined event
+timer and explicit fallback test gives a 13,252/12,992-byte VM with all
+271 calls and 435 field roles; the 206-byte event interval remains intact.
+The paired math and anchor-order variants are diagnostics; no rotated
+source/profile or exact ledger entry changes here.
+
 Canonical acceptance remains separate from boundary/source review. It requires
 a current cold receipt, full primary-source public PDB contribution, PE/MAP/PDB
 identity and every decoded linked field over the complete owner. The rotated
