@@ -382,11 +382,22 @@ Separate plain returns and a common exit label outside dispatch both leave
 the 182 inversions. The split stop intervals remain 7/7 and 35/34 bytes.
 
 The high local slots serve returned child IDs in 88/90/91/92/95 and the
-56/60 vectors in the current graph. Applying captured float lanes to the
-scale tween pair (60/107) leaves the `0xE4` frame but improves their
-intervals to 134/136 and 125/124, and total extent to 13,300 bytes. Direct
+56/60 vectors. The selected captured float lanes for both scale tween arms
+(60/107) retain independent pairs and bring their intervals to 134/136 and
+125/124, and the whole extent to 13,300/12,992 bytes. The `0xE4` frame,
+435 decoded fields and 270 direct calls remain. The source fixture observes
+Y-before-X RNG consumption and the independent tween flags, mode and clocks.
+Direct
 component stores give 13,284, and sharing one pair gives 13,280 with a
 `0xDC` frame. The shared pair does not preserve the two separate native
 homes; its narrower frame is not a reason to select it. The first pair
 also has a real call in `PublishReadyHints` at `004237E0`. That larger
-caller is a more useful next ABI control than collapsing the two homes.
+caller was retained in a diagnostic link. It left the primary scale setup
+142/138 bytes (stack receiver instead of EAX), and the then-current VM grew
+13,312 to 13,328 bytes. Neither real caller layout nor shared-pair storage is
+selected as an ABI fix. The related primary alpha initializer now passes full
+exact replay in the actual interpreter graph; see
+[the tween setup checkpoint](ANIMATION_VM_TWEEN_SETUP.md#match-primary-alpha-through-the-actual-interpreter).
+Applying a size preference to the entire VM instead collapses 15 native
+calls, emits 11,224 bytes and widens the frame to `0xFC`; keep the preference
+scoped to the alpha helper.

@@ -1,4 +1,5 @@
 #include "AnimationVmExecutionState.hpp"
+#include "AnimationRandom.hpp"
 #include "MainRuntime.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "Random.hpp"
@@ -702,6 +703,40 @@ void DefaultTweenControlCopies()
         }
     }
     g_AnimationExternalVector = oldDefaults;
+}
+void ScaleTweenOperandOrder()
+{
+    const RandomStateView saved = g_TextRandomState;
+    const RandomStateView seed = {0x1234, 0, 0};
+    for (int secondary = 0; secondary <= 1; ++secondary)
+    {
+        Program program;
+        Command &command = program.Add(secondary ? 107 : 60, 0, 0x0d);
+        command.args[0].integer = 10002;
+        command.args[1].bytes[0] = 0x83;
+        command.args[2].real = 10011.0f;
+        command.args[3].real = 10011.0f;
+        program.Add(2);
+        Vm vm; Start(vm, program);
+        vm.integers[2] = 23;
+        vm.scale = AnimationFloatPair(2.0f, 3.0f);
+        vm.secondaryScale = AnimationFloatPair(4.0f, 5.0f);
+        g_TextRandomState = seed;
+        RandomStateView expected = seed;
+        const float y = AnimationRandomUnit(&expected);
+        const float x = AnimationRandomUnit(&expected);
+        assert(x != y && Execute(vm) == 1);
+        const AnimationFloatPairTween &tween = secondary ? vm.secondaryScaleTween : vm.scaleTween;
+        const AnimationFloatPairTween &other = secondary ? vm.scaleTween : vm.secondaryScaleTween;
+        assert(tween.initial.x == (secondary ? 4.0f : 2.0f));
+        assert(tween.initial.y == (secondary ? 5.0f : 3.0f));
+        assert(tween.target.x == x && tween.target.y == y);
+        assert(tween.duration == 23 && tween.mode == 0x83 && !other.duration);
+        assert(tween.time.previous == -1 && tween.time.current == 0 && tween.time.fraction == 0.0f);
+        assert((vm.flags & 0x18) == (secondary ? 0x10 : 8));
+        assert(!memcmp(&g_TextRandomState, &expected, sizeof(expected)));
+    }
+    g_TextRandomState = saved;
 }
 void GeometryAndTweenPhase()
 {
@@ -1678,7 +1713,8 @@ int main()
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
     EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); DirectPositionLanes(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); SpriteBindingAndRandom();
-    RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies(); GeometryAndTweenPhase();
+    RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();
+    ScaleTweenOperandOrder(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
     PositionedScriptBinding();

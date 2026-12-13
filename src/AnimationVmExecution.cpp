@@ -570,8 +570,8 @@ Dispatch:
     }
     case 60:
     {
-        float y = static_cast<float>(Real(vm, instruction, 3));
-        float x = static_cast<float>(Real(vm, instruction, 2));
+        float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 3));
+        float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         AnimationFloatPair target(x, y);
         int duration = Integer(vm, instruction, 0);
         ConfigureAnimationScaleTween(Tweens(vm), duration, instruction->Operands()[1].bytes[0], &vm->scale, &target);
@@ -580,8 +580,8 @@ Dispatch:
     }
     case 107:
     {
-        float y = static_cast<float>(Real(vm, instruction, 3));
-        float x = static_cast<float>(Real(vm, instruction, 2));
+        float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 3));
+        float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         AnimationFloatPair target(x, y);
         int duration = Integer(vm, instruction, 0);
         ConfigureAnimationSecondaryScaleTween(Tweens(vm), duration, instruction->Operands()[1].bytes[0],

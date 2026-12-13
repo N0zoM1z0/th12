@@ -59,7 +59,12 @@ void CheckScalar(ScalarSetup configure,
     float alternateScale = 2.0f;
     tween.time.scale = &alternateScale;
     tween.time.flags = 0x41;
+    tween.time.previous = 23;
+    tween.time.current = 24;
+    tween.time.fraction = 24.25f;
     configure(&vm, -1, 255, 0, 1);
+    assert(tween.duration == -1 && tween.mode == 255);
+    assert(tween.initial == 0 && tween.target == 1);
     CheckTimer(tween.time, &alternateScale, 0x41);
 }
 void CheckColor(ColorSetup configure,

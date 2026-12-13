@@ -31,7 +31,7 @@ credit. Source presence, a matching extent, decoded field roles and bounded
 VC9/CRT fixture results are separate facts. The exactness of a leaf in one
 selected graph does not prove its private ABI in other callers' graphs.
 
-## Last worked package: secondary actor dispatch and its dependencies
+## Current large-owner frontiers
 
 The table records the last selected observations, not a claim that the producer
 outputs are still present. All sizes are candidate/native.
@@ -39,7 +39,7 @@ outputs are still present. All sizes are candidate/native.
 | Owner | Last result and open issue |
 | --- | --- |
 | [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md) | **17,640/17,740**, all 143 ordered opcode classes and the native 486-site direct-call multiset. Opcode 263 now retains both ordinary binds and both front publishers. Three absolute fields in the second release tail still fold, and 272 tests the flag before rather than after the shared jump. The publisher VM register, projection and laser-factory registers, and frame `0x320/0x308` remain open. |
-| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#default-vector-copies-and-narrow-comparison-lanes) | **13,312/12,992**, 435 decoded fields but 270/271 calls. Both default-vector copies retain independent loads; comparison results round before testing. Frame is `0xE4/0xD4`. Normal-COFF angle services bind the closed-ribbon two-pi operand. Split timer diagnostic reaches 13,264 and all 271 calls, but needs separate inline caller review. Continue with the event timer, shared compare advance, and binder file ABI. |
+| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#remaining-frame-and-branch-placement) | **13,300/12,992**, 435 decoded fields but 270/271 calls. The 60/107 scale arms retain independent rounded pairs; the 132-byte primary alpha initializer is exact in the real interpreter graph. Frame is `0xE4/0xD4`. Continue with the event timer, shared compare advance, and binder file ABI. |
 | [Retained item update `0x00425C20`](SECONDARY_ITEM_UPDATE.md) | **5,064/5,072**, complete worker source and three dispatch tables. The cold callback graph has 160/162 absolute fields and 87 calls, missing two release roles and duplicating two event roles. The actual ending pair gives an EDI cursor and ESI angle argument, but the angle loses its aligned frame (149/158). Keep the independent angle recipe exact. Work on the value effect continuation and worker frame `0x84/0x8C`. |
 | [`UpdateSecondaryActorState` `0x00413840`](ACTOR_STATE_UPDATE.md#scheduler-and-tween-operand-captures) | **4,783/4,773** in the cold primary graph; **4,817/4,773** in the actual-scheduler dispatcher diagnostic (was 4,833). Both scheduler calls recover the float spills; tween steps retain their live position reads. Work on the two timer resets, private tween results, live-owner loads and aligned frame. |
 | [Session host update `0x0041E020`](SESSION_HOST_UPDATE.md) | **3,780/3,976**, all 93 field roles and EDI receiver in the registered graph. The 10-byte callback at `0x0041F8D0` is exact. The aligned worker frame, native timer ABI and local layout remain open. |
@@ -50,7 +50,7 @@ outputs are still present. All sizes are candidate/native.
 | [Scene factory and publishers](SCENE_ANIMATION_FACTORY.md) | General creator **373/369** in the positioned-binder graph. Front-publisher list insertion, hidden result and calling context are still open. A same-size candidate does not close the factory. |
 | [Laser initialization](LASER_LINE_INITIALIZATION.md) and [factory/boundary](LASER_CONSTRUCTION.md) | Line Slot04 **758/758**, 16 roles, 12 native offsets; integrated preserving binder still stacks the file argument. Factory **207/208** with a stacked settings pointer instead of native EDI. Slot40 **691/677** standalone, **701/677** in the dispatcher. All are nonexact. |
 | [Session record tick](SESSION_ACTOR_RECORD_TICK.md) and [decoder](SESSION_ACTOR_EMISSION.md) | Tick **1,630/1,586** with 56 fields/30 calls. Decoder **2,948/2,932** in the selected `/GS-` graph. Live redispatch and many workers are implemented; frame, private registers, stores and branch placement remain open. |
-| [Generic script interpreter](SCRIPT_INTERPRETER.md#share-the-timed-jump-continuation) | **7,194/7,194** in the scheduler-root and resource graphs, but 197/198 fields. The shared timed jump restores the 12/13/14 intervals and native table offsets; 87/89 retain independent destination calls. Work on their stack homes, the EDI VM and opcode 84's second push. |
+| [Generic script interpreter](SCRIPT_INTERPRETER.md#keep-opcode-84s-typed-conversion-and-both-pushes) | **7,222/7,194** in both graphs, all 198 decoded fields and all selector bytes. Opcode 84 restores both pushes and `__ftol2_sse` at 107/107 bytes. The VM still uses ESI rather than EDI, the tags stack rather than use DL, and frame is `0x128/0x120`. Continue with the push ABI and independent operand homes. |
 
 Related accepted checkpoints include the 62-byte camera selector, 228-byte
 positioned script binder, 185-byte preserving binder, 35-byte damage position

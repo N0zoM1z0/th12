@@ -37,13 +37,23 @@ count write. A narrow float payload copy in 104 avoids both a folded reader
 and a volatile-local expansion of the interpreter frame. Paired controls in
 100 and captured position lanes in 48 retain the aggregate writes. The
 56/59 raw default-vector copies recover six independent absolute reads, and
-the captured comparison lanes keep the native narrow results. The selected
-ANM graph is 13,312/12,992 with one missing call (the event timer) and the
+the captured comparison lanes keep the native narrow results. This
+checkpoint was 13,312/12,992 with one missing call (the event timer) and the
 `0xE4/0xD4` frame still open. Use ordinary-COFF angle services for the
 closed-ribbon turn constant's public binding; the interpreter extent and
 arithmetic do not change. A real timer-provider split reaches 13,264 with
 all call roles in a diagnostic link, not an accepted change. See
 [the full worker](ANIMATION_VM_EXECUTION.md#default-vector-copies-and-narrow-comparison-lanes).
+
+## Primary animation alpha setup
+
+Actual ANM callers preserve the stack mode and both byte endpoints for
+`004599B0`. A scoped size preference recovers the ordered prefix; publish
+the final previous-frame reset as a store, not a read-modify-write. The
+complete 132-byte primary alpha setup is exact with its scale field.
+The 60/107 scale pair callers separately capture Y then X before duration;
+the selected VM is 13,300/12,992 and still lacks its event timer call.
+See [tween setup](ANIMATION_VM_TWEEN_SETUP.md#match-primary-alpha-through-the-actual-interpreter).
 
 ## Animation VM float argument reader
 

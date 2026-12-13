@@ -13,7 +13,7 @@ reviews precede this source package; all six origins remain indeterminate.
 | ConfigureAnimationSecondaryAlphaTween `004595C0` | +270 / +280 | 118 | 118 | Exact |
 | ConfigureAnimationSecondaryColorTween `00459640` | +224 / +254 | 216 | 216 | Frontier |
 | ConfigureAnimationColorTween `00459830` | +E8 / +118 | 216 | 216 | Frontier |
-| ConfigureAnimationAlphaTween `004599B0` | +134 / +144 | 132 | 130 | Frontier |
+| ConfigureAnimationAlphaTween `004599B0` | +134 / +144 | 132 | 132 | Exact in actual ANM graph |
 
 ## Stores, capture and interfaces
 
@@ -54,7 +54,8 @@ The diagnostic address-anchor image is never executed.
 The two pair owners and secondary alpha have complete primary-source PDB
 contributions of the native size. Every decoded field (one scale address per
 owner), PE/MAP/PDB ownership, producer receipt and fixed local destination passes
-zero-difference replay. Only these three enter the exact ledger.
+zero-difference replay. These three were the exact results in the initial
+independent graph.
 
 Each color candidate owns a complete 216-byte contribution and its scale field
 binds correctly. Secondary/primary color retain 50/46 differing bytes, beginning
@@ -66,8 +67,8 @@ recovered the native prefix; introducing an inline three-argument vector factory
 did not recover the remaining capture schedule and was removed. Matching size
 and correct external binding do not establish exactness.
 
-Primary alpha is a complete 130-byte candidate versus 132 native bytes. The
-independent producer retains mode in DL with RET8, while native uses its stack
+The original independent primary-alpha contribution was 130 bytes versus
+132 native. That producer retained mode in DL with RET8, while native uses its stack
 slot with RET12. The final scale field and timer branch are consequently two
 bytes earlier. All parameters are real; changing the nominal ABI or adding an
 unused parameter to reserve EDX is not an acceptable remedy.
@@ -110,6 +111,30 @@ R02 B's [actual VM contexts](ANIMATION_VM_EXECUTION.md#actual-helper-caller-cont
 now replay the three retained frontiers as complete primary owners. Both colors
 are 220/216 with one fully decoded field. Primary alpha is 132/132: real caller
 information restores stack mode and RET12, but full strict replay still finds
-35 differing bytes in mode/initial capture scheduling. The independent 130-byte
-DL-mode context is retained. No source or existing exact producer input changes;
-remaining convergence belongs to actual production TU/type evidence in R09.
+35 differing bytes in mode/initial capture scheduling. These were the initial
+actual-caller observations before the primary-alpha source change below.
+
+## Match primary alpha through the actual interpreter
+
+Both native primary-alpha call sites in `ExecuteAnimationVm` supply stack
+mode and the two alpha bytes. Keep that actual caller graph; the independent
+probe did not establish the private ABI. A scoped VC9 size preference restores
+the ordered duration, mode and initial stores and their load registers. By
+itself it emits a 129-byte contribution: the final previous-frame reset folds
+to a read-modify-write `OR`. The native reset writes fraction, current and
+previous in order without reading the old previous frame. A qualified final
+store retains that boundary while sharing first-use initialization with the
+other setup owners. The preference is local to primary alpha; its presence
+in the original source or compiler profile is not claimed.
+
+Cold `configure-animation-alpha-tween-vm-context` now passes all **132 bytes**,
+including the one scale field at `+0x61`, with zero differences. The native
+receiver is EAX, duration ECX, and the return pops 12 bytes. The refreshed
+independent setup family also compares with zero differences; the actual VM
+recipe is canonical. This does not close `ExecuteAnimationVm` or either color
+setup. In the color controls,
+explicit target-first capture and interleaved native lane stores left the
+standalone bodies at 216 bytes with 41/46 differing positions. The actual VM
+contributions were 210/216 and still stacked the receiver; making the lane
+reads volatile enlarged the independent contributions instead. No color
+variant is selected.

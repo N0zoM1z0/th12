@@ -12210,7 +12210,7 @@ functions = ["ConfigureAnimationAlphaTween"]
 symbol = "?ConfigureAnimationAlphaTween@@YGXPAUAnimationVmTweenSetupView@@HEEE@Z"
 target_address = 0x004599B0
 size = 132
-frontier = true
+frontier = false
 linkages = [
   { offset = 97, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 },
 ]

@@ -2,7 +2,7 @@
 
 namespace
 {
-__forceinline void ResetTweenTime(StageTimerView &time)
+__forceinline void InitializeTweenTime(StageTimerView &time)
 {
     if (!(time.flags & 1))
     {
@@ -12,6 +12,10 @@ __forceinline void ResetTweenTime(StageTimerView &time)
         time.scale = &g_AnimationTimeScale;
         time.flags |= 1;
     }
+}
+__forceinline void ResetTweenTime(StageTimerView &time)
+{
+    InitializeTweenTime(time);
     time.current = 0;
     time.previous = -1;
     time.fraction = 0.0f;
@@ -45,6 +49,7 @@ void __stdcall ConfigureAnimationSecondaryScaleTween(AnimationVmTweenSetupView *
     ResetTweenTime(self->secondaryScale.time);
 }
 
+#pragma optimize("s", on)
 void __stdcall ConfigureAnimationAlphaTween(AnimationVmTweenSetupView *self,
     int duration, unsigned char mode, unsigned char initial, unsigned char target)
 {
@@ -54,8 +59,14 @@ void __stdcall ConfigureAnimationAlphaTween(AnimationVmTweenSetupView *self,
     self->alpha.control1 = 0;
     self->alpha.control2 = 0;
     self->alpha.target = target;
-    ResetTweenTime(self->alpha.time);
+    StageTimerView &time = self->alpha.time;
+    InitializeTweenTime(time);
+    time.fraction = 0.0f;
+    time.current = 0;
+    // Publish the previous frame with a store, not a read-modify-write.
+    static_cast<volatile int &>(time.previous) = -1;
 }
+#pragma optimize("", on)
 
 void __stdcall ConfigureAnimationSecondaryAlphaTween(AnimationVmTweenSetupView *self,
     int duration, unsigned char mode, unsigned char initial, unsigned char target)
