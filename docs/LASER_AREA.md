@@ -651,3 +651,28 @@ actual random, angle/polar, damage allocation, lookup/publication, event
 notification, timer and both sweep wrappers. Test-only observers capture
 retained effects, sound, transition and lower area service inputs. Mode4
 expiry and missing cases also pass. No full-game runtime equivalence claim.
+
+## Mode 4/5 startup (`004089C0`, `00408CB0`)
+
+Both startup bodies capture the reference position and set +514/+518 to
+32/10. Mode4 queues menu sound51 and invokes the real general creator
+with script19/layer23/null position/flags0. Mode5 queues sound31 and
+expands the positioned primary-back creator with script21. Following
+primary ID publication, both process the live distortion gate, including
+the >=60 score clear/bit mask and the early selection-dependent bit20,
+then increment the master +14 counter. Only mode4 allocates and initializes
+a transition (8,2,180,60,1,70). Both publish the host overlay script1 from
+the live owner position, with actual file count, independent lock tests,
+layer23, flags2 bit1, stage coordinate translation and primary-back ID.
+Neither startup resets grace or changes overlay alpha as mode2 does.
+
+Selected cold complete primary contributions: **429/460** and **524/584**,
+all 26 and 36 decoded linked field roles, with no extra/unbound fields.
+The optional null-position continuation of the expanded creators is
+optimized differently; private factory ABI, local frame and layout remain
+open. Strict extent rejects both; no exact promotion. The focused
+`test-session-bomb-modes45-start.py` uses the actual general factory and
+publication bodies, with test-only allocation, binder, sound and transition
+observers. Sixteen combinations of mode, lock state, gate conditions and
+live owner position mutation pass, including transition ordering, both
+file counters, nonzero IDs and critical-depth balance.

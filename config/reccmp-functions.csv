@@ -1162,3 +1162,5 @@ UpdateSessionBombMode3,0x00407950,function
 SweepSessionBombMode5,0x00409220,function
 UpdateSessionBombMode4,0x00408B90,function
 UpdateSessionBombMode5,0x00408F00,function
+StartSessionBombMode4,0x004089C0,function
+StartSessionBombMode5,0x00408CB0,function
