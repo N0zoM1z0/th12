@@ -42,9 +42,10 @@ the captured comparison lanes keep the native narrow results. This
 checkpoint was 13,312/12,992 with one missing call (the event timer) and the
 `0xE4/0xD4` frame still open. Use ordinary-COFF angle services for the
 closed-ribbon turn constant's public binding; the interpreter extent and
-arithmetic do not change. A real timer-provider split reaches 13,264 with
-all call roles in a diagnostic link, not an accepted change. See
-[the full worker](ANIMATION_VM_EXECUTION.md#default-vector-copies-and-narrow-comparison-lanes).
+arithmetic do not change. Keep the event timer assignment out-of-line and
+retain the separately identified inline assignments. The cold worker is
+13,248/12,992 with all 271 calls and 435 decoded roles, but its frame and
+fixed destinations still differ. See [the event checkpoint](ANIMATION_VM_EXECUTION.md#preserve-the-event-assignment-call).
 
 ## Scene VM publication
 

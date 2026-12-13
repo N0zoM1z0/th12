@@ -328,7 +328,7 @@ control reaches 13,300 bytes and interval deviation 988, but its 29/37 arms
 are still 98 versus 68/65: the literal loads and ordinary-advance tail are
 duplicated. The local-float and pair-array controls both give 13,328 bytes.
 
-The selected cold worker with both refinements is **13,312/12,992** bytes,
+The cold worker at this checkpoint was **13,312/12,992** bytes,
 `0xE4/0xD4` frame, and interval deviation 996. Its 56/59 intervals are
 322/327 and 294/282, respectively. There are 435 decoded fields, but they
 are not the native set: the event `SetStageTimer` call is still inlined,
@@ -353,15 +353,15 @@ With the same maintained angle source built as normal COFF, the VM's
 In the all-LTCG recipe, the exact same float-rounded double was pooled at
 an anonymous address with the angle providers. Normal COFF leaves the
 complete VM extent, frame, call count and interval deviation unchanged and
-retains both angle service extents. This native-ABI provider mode is now
-selected for `execute-animation-vm` only. All native absolute roles resolve;
-the remaining extra scale reference belongs to the inlined event timer.
+retains both angle service extents. This native-ABI provider mode is selected for `execute-animation-vm` only.
+All native absolute roles resolve. At this checkpoint the remaining extra
+scale reference belonged to the inlined event timer.
 Combining normal angle objects with the timer split gives 435 decoded roles
 with no missing or extra absolute or direct-call roles at 13,264 bytes.
 This is a semantic operand audit, not matching native field offsets.
 
-The split timer diagnostic retains the eight exact standalone stage/timer
-contributions and six of seven sampled exact consumer graphs. It shrinks
+The initial split timer diagnostic retained the eight exact standalone
+stage/timer contributions and six of seven sampled exact consumer graphs. It shrinks
 `BeginPrimaryStageSceneTransition` from its native 103 bytes to 29 by making
 its assignment an out-of-line call. Using the real inline assignment at
 that native inline site restores all 103 bytes and three bound fields in
@@ -391,8 +391,27 @@ it keeps the same extent and role set and does not recover the out-of-line
 call without the provider split. The out-of-line provider and explicit
 inline assignment preserve the green-trail initializer (308 bytes, nine
 fields) and circular-damage allocator (194 bytes, three fields) in
-receipt-checked diagnostic re-links. The maintained VM and timer sources
-remain unchanged pending the other inline-site comparisons.
+receipt-checked diagnostic re-links. That diagnostic preceded the
+cold replay of the inline consumers.
+
+### Preserve the event assignment call
+
+The source keeps `SetStageTimer` as the out-of-line entry and uses
+`AssignStageTimerFrame` at reviewed inline sites. The VM confirms the
+requested marker or falls back to the last wildcard; a missing fallback
+rewinds the active timer without modifying the saved timer or cursor.
+The bounded VC9 fixture checks a negative matching frame, first-use flags,
+fallback priority and the saved state when no marker exists.
+
+Cold `execute-animation-vm` is **13,248/12,992** bytes with all 271 calls and
+435 decoded roles, 110 destination classes and interval deviation 936. Its
+59-byte timer provider also matches the native body with the scale field
+bound in this graph. Opcode 63 has the native 206-byte interval, but its
+registers and destinations still differ. The VM frame stays at `0xE4`
+(native `0xD4`), and the strict complete-size check still rejects the VM.
+All 61 affected exact units pass targeted cold replay, and both the animation
+VM and stage-drawing real-CRT fixtures pass. The 83/87/99 frame and flag
+controls below are separate, unselected trials.
 
 ### Diagnose the opcode-83 frame spill
 

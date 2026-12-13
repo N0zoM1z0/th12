@@ -974,18 +974,20 @@ HandleEvent:
         }
         vm->flags &= ~0x2000u;
         vm->event = 0;
-        if (marker->opcode != 64) marker = fallback;
-        if (marker)
+        if (marker->opcode != 64)
         {
-            vm->savedTime = vm->time;
-            vm->savedInstruction = vm->instruction;
-            SetStageTimer(&vm->time, marker->time);
-            vm->instruction = marker->Next();
-            vm->flags |= 1;
-            goto Dispatch;
+            if (!fallback) goto RewindAfterEvent;
+            marker = fallback;
         }
-        AddStageTimerOffset(&vm->time, -1.0f);
+        vm->savedTime = vm->time;
+        vm->savedInstruction = vm->instruction;
+        SetStageTimer(&vm->time, marker->time);
+        vm->instruction = marker->Next();
+        vm->flags |= 1;
+        goto Dispatch;
     }
+RewindAfterEvent:
+    AddStageTimerOffset(&vm->time, -1.0f);
 FrameUpdate:
     {
         if (vm->angularVelocity.x != 0.0f)

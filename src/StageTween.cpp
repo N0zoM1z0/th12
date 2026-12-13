@@ -1,4 +1,5 @@
 #include "StageTween.hpp"
+#include "StageTimerFrame.hpp"
 
 int __stdcall AdvanceStageTimer(StageTimerView *self)
 {
@@ -16,23 +17,13 @@ int __stdcall AdvanceStageTimer(StageTimerView *self)
     return self->current;
 }
 
-// SetStageTimer, Pack and the fog operators are inline only in this TU; other
-// TUs see the plain header declarations and call the out-of-line copies.
-inline void __stdcall SetStageTimer(StageTimerView *self, int frame)
+void __stdcall SetStageTimer(StageTimerView *self, int frame)
 {
-    if (!(self->flags & 1))
-    {
-        self->fraction = 0.0f;
-        self->current = 0;
-        self->previous = -999999;
-        self->scale = &g_AnimationTimeScale;
-        self->flags |= 1;
-    }
-    self->current = frame;
-    self->previous = static_cast<int>(static_cast<unsigned int>(frame) - 1);
-    self->fraction = static_cast<float>(frame);
+    AssignStageTimerFrame(self, frame);
 }
 
+// Pack and the fog operators are inline only in this TU; other TUs see
+// the plain header declarations and call the out-of-line copies.
 __declspec(noinline) inline void StageFogView::Pack()
 {
     unsigned char *bytes = reinterpret_cast<unsigned char *>(&packed);
@@ -134,7 +125,7 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
         AdvanceStageTimer(&self->time);
         if (self->time.current >= self->duration)
         {
-            SetStageTimer(&self->time, self->duration);
+            AssignStageTimerFrame(&self->time, self->duration);
             self->duration = 0;
             if (self->mode != 7)
                 return self->target;
@@ -191,7 +182,7 @@ StageFogView __stdcall StepStageFogTween(StageFogTween *self)
         AdvanceStageTimer(&self->time);
         if (self->time.current >= self->duration)
         {
-            SetStageTimer(&self->time, self->duration);
+            AssignStageTimerFrame(&self->time, self->duration);
             self->duration = 0;
             if (self->mode != 7)
                 return self->target;

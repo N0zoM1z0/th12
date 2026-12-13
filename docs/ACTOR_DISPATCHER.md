@@ -2357,4 +2357,6 @@ in actor animation creation, `004616CA` in general scene creation, and
 `004617D8` in related scene creation. The dispatcher recipe already includes
 the actor and general creators; related creation is a separate native caller
 not present in that recipe. This is evidence for testing a real caller context,
-not proof that adding it will recover EBX input.
+not proof that adding it will recover EBX input. A cold audit after the Stage
+assignment split still reports 17,624/17,740 bytes, all 486 calls, 348 absolute
+fields, and interval deviation 200.

@@ -1,6 +1,6 @@
 #include "StageSceneControl.hpp"
 #include "StageSceneObjects.hpp"
-#include "StageTween.hpp"
+#include "StageTimerFrame.hpp"
 #include "SceneTransitionCreation.hpp"
 
 void __cdecl ActivateStageSceneStorage()
@@ -36,13 +36,13 @@ void __cdecl BeginRetainedStageSceneTransition()
 {
     StageSceneStorageView *self=reinterpret_cast<StageSceneStorageView *>(g_StageSecondary);
     CreateStageTransition(2,30,0,0,0,11);
-    SetStageTimer(&self->timer35c0,30);
+    AssignStageTimerFrame(&self->timer35c0,30);
     self->scriptFlags|=2;
 }
 
 void __cdecl BeginPrimaryStageSceneTransition()
 {
     StageSceneStorageView *self=reinterpret_cast<StageSceneStorageView *>(g_StagePrimary);
-    SetStageTimer(&self->timer35c0,60);
+    AssignStageTimerFrame(&self->timer35c0,60);
     self->scriptFlags|=4;
 }

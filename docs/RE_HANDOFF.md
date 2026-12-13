@@ -40,7 +40,7 @@ as diagnostics are not selected recipes.
 | Owner | Last result and open issue |
 | --- | --- |
 | [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md#retain-the-recovered-publisher-bodies) | **17,624/17,740**, 143 ordered classes and all 486 direct-call roles after matching the publishers in the separate title graph. All 348 decoded absolute fields bind. Relative release, publisher VM placement, projection and laser-factory ABI, and the `0x320/0x308` frame remain open. |
-| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#bind-the-closed-ribbon-turn-constant) | **13,300/12,992**, 435 decoded fields but 270/271 calls. The timer split and native fallback test reach **13,248/12,992** with all 271 calls and 435 roles in a diagnostic; finish the affected inline consumers before selecting it. The 132-byte alpha initializer stays exact and the worker frame is `0xE4/0xD4`. |
+| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#preserve-the-event-assignment-call) | **13,248/12,992**, all 271 direct-call roles and 435 decoded fields. The event assignment call and fallback are restored; the frame is still `0xE4/0xD4`. The independent opcode 83/87/99 diagnostic reaches **13,192/12,992** and the native frame, but is not selected. |
 | [Generic script interpreter `0x00467170`](SCRIPT_INTERPRETER.md#pop-directly-into-the-live-assignment-destination) | **7,234/7,194** in both graphs, all 198 native field roles and all selector bytes. Direct typed assignments restore opcode 43/45's 76/82-byte intervals and reduce interval deviation from 138 to 80. The frame is `0x128/0x120`, with ESI VM and stack tags rather than native EDI/DL. A 7,194-byte diagnostic still fails exhaustive field comparison. |
 | [Title main-menu update `0x0043FDE0`](TITLE_SCENE_LIFETIME.md#main-menu-repeat-reads-and-difficulty-publication) | **5,204/5,092**, all 156 field roles. Both repeat loads and both actor-difficulty publications are present. The opening and interactive intervals are still 2,397/2,289 and 1,770/1,720; the Extra return paths merge. |
 | [Title options display](TITLE_SCENE_LIFETIME.md#join-the-final-visible-tens-lookup) | `ApplyTitleOptions` is **4,122/3,836**, all 110 native roles plus two lookup calls. Join the final visibility lookup without dropping either related-script walk. `HighlightTitleOptions` is **4,883/4,476**, all 61 roles. The sprite binder ABI and lookup branch layout remain open. |
@@ -64,9 +64,8 @@ matches as support in the cold animation VM, actor state, and retained
 interpreter graphs. It is distinct from the assignment provider
 `SetStageTimer` in the event-timer split. The canonical scheduler graph
 uses the actual actor-state parent and interpreter.
-The selected camera graph uses real variable-renderer flush callers; the actual
-dispatcher still specializes
-its sole constant-input call. The seven-byte `0x0044A860` ending update callback
+The selected camera graph uses real variable-renderer flush callers; the
+dispatcher still specializes its sole constant-input call. The seven-byte `0x0044A860` ending update callback
 is exact, not an inventory gap; see [the ending update](SECONDARY_ENDING_SPAWN.md).
 
 The host update graph has all native field roles. Its now-sourced child at
@@ -78,14 +77,21 @@ selector maps, wait behavior and completion setup are in
 [the host update notes](SESSION_HOST_UPDATE.md). Replay the accepted host
 callback only if its selected source or producer graph changes.
 
-If continuing the dispatcher package, start with `ExecuteInstruction` and the
-263/272 release-tail placement and publisher calling context. The direct
-publisher multiplicity is recovered, but neither exact ABI nor whole-owner
-layout follows. Read the topic's negative controls before changing another
-caller or sharing a stack slot. Otherwise keep the active work centered on a large owner and
-its real dependencies, not unrelated easy matches. [Roadmap](RE_ROADMAP.md),
-[topic index](README.md), [knowledge base](KNOWLEDGE_BASE.md) and
-[earlier checkpoints](RE_CHECKPOINTS.md) cover other subsystems.
+There are three well-bounded places to resume. Choose one per package:
+
+- **Actor dispatcher:** work on 263/272's shared release continuation and
+  the real publisher caller graph. Read the reviewed inbound sites and
+  rejected controls before changing a caller or sharing a stack slot.
+- **Animation VM:** try the raw offset copy and bitfield join from
+  [the 83/87/99 control](ANIMATION_VM_EXECUTION.md#diagnose-the-opcode-83-frame-spill).
+  Keep the event call, current field roster and existing exact consumers.
+- **Script interpreter:** preserve the direct assignments and both opcode-84
+  pushes. Recover DL tag placement and low operand homes. The
+  [frame helper](SCRIPT_CALLS.md#th12-frame-metadata) now stores raw caller
+  metadata; its native per-argument shift and stack skip are still open.
+
+The [roadmap](RE_ROADMAP.md), [topic index](README.md) and
+[knowledge base](KNOWLEDGE_BASE.md) cover other owners.
 
 ## Resume and replay only affected owners
 
@@ -128,10 +134,11 @@ missing. Read [shared tools](SHARED_TOOLS.md) before changing environment state.
 
 ## Transfer and storage
 
-Build caches and private experiment outputs were removed as complete families
-under [the artifact policy](RE_ARTIFACTS.md). Missing receipts are expected;
-recreate only the next selected family. Historical report paths in topic notes
-refer to earlier runs. The target, game, manuals, analyzer project, toolchain,
-operational Java state and both Wine prefixes remain private and in place.
-Commits remain local unless the operator explicitly authorizes a push. Ask the
-operator for the incoming agent's commit prefix if none was assigned.
+Under the [artifact policy](RE_ARTIFACTS.md), discarded comparison families
+include their receipts. Missing receipts are expected; recreate only the next
+selected family. Do not omit `--unit` merely to restore caches. Historical
+report paths in topic notes refer to earlier runs. The target, game, manuals,
+analyzer project, toolchain, operational Java state and both Wine prefixes
+remain private and in place. Commits remain local unless the operator
+explicitly authorizes a push. Ask for the incoming agent's commit prefix if
+none was assigned.

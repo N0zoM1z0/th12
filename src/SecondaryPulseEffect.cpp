@@ -1,4 +1,5 @@
 #include "SecondaryPulseEffect.hpp"
+#include "StageTimerFrame.hpp"
 #include <stdlib.h>
 #include <string.h>
 
@@ -10,7 +11,7 @@ int __fastcall InitializeSecondaryPulseEffect(SceneAnimationVmView *vm,const Cam
     effect->position.x=static_cast<float>(position->x+32.0+192.0);
     effect->position.y=static_cast<float>(position->y+16.0);
     effect->position.z=position->z;
-    SetStageTimer(&effect->time,0);
+    AssignStageTimerFrame(&effect->time,0);
     effect->radius=128.0f;
     effect->center.value=0x40ff0000;
     effect->edge.value=0x00ff00ff;

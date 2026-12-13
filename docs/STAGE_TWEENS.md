@@ -32,6 +32,10 @@ The timer stores previous/current integer frames, a fractional float, a float
 scale pointer and flags. Initialization chooses `g_AnimationTimeScale` at
 `0x004B2ED0`, marks flag bit 0, and sets the previous sentinel to -999999.
 Setting a frame preserves the native wrapping previous-frame arithmetic.
+`SetStageTimer` is an out-of-line entry. `StageTimerFrame.hpp` supplies the
+same assignment for the reviewed inline tween completions, scene transition
+starters and damage/effect initializers. Keeping those source paths distinct
+preserves the out-of-line animation event call.
 Advancement tests the scale against double(float(0.99)) and float(1.01),
 increments at near-unit scale, and otherwise accumulates and converts the
 fraction. Its source is retained without an exact claim.

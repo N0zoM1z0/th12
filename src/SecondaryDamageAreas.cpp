@@ -1,5 +1,5 @@
 #include "SecondaryDamageAreas.hpp"
-#include "StageTween.hpp"
+#include "StageTimerFrame.hpp"
 #include <string.h>
 
 SecondaryDamageAreaView *__stdcall CreateSecondaryCircularDamage(
@@ -18,7 +18,7 @@ SecondaryDamageAreaView *__stdcall CreateSecondaryCircularDamage(
         area->motion.position=*position;
         area->radius=radius;
         area->scalar=scalar;
-        SetStageTimer(&area->time,frame);
+        AssignStageTimerFrame(&area->time,frame);
         area->damage=damage;
         area->accumulated=0;
         area->limit=999999;

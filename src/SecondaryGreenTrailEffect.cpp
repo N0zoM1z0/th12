@@ -1,4 +1,5 @@
 #include "SecondaryGreenTrailEffect.hpp"
+#include "StageTimerFrame.hpp"
 #include "StageSceneObjects.hpp"
 #include <stdlib.h>
 #include <string.h>
@@ -13,7 +14,7 @@ int __fastcall InitializeSecondaryGreenTrailEffect(SceneAnimationVmView *vm,cons
     float signedUnit=static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState))*
         (1.0/2147483648.0)-1.0);
     effect->angle=static_cast<float>(signedUnit*static_cast<double>(3.14159265358979323846f));
-    SetStageTimer(&effect->time,1);
+    AssignStageTimerFrame(&effect->time,1);
     int fade=0;
     for(int index=0;index<16;++index)
     {

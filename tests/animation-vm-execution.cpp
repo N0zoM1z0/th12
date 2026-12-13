@@ -352,10 +352,49 @@ void EventWaitAndRestore()
     Start(vm, fallback); vm.event = 123;
     assert(Execute(vm) == 1 && vm.integers[0] == 2 && !vm.event);
 
+    // An exact match bypasses even an earlier fallback, with a signed timer frame.
+    last.args[0].integer = 123;
+    last.header.time = selected.header.time = fallback.commands[6].header.time = -4;
+    Start(vm, fallback); vm.event = 123; vm.flags = 0x2000;
+    vm.time.flags = 0x80; vm.time.scale = NULL;
+    assert(Execute(vm) == 1 && vm.integers[0] == 2 && !vm.event);
+    assert((vm.flags & 0x2001) == 1 && vm.savedTime.flags == 0x80 && !vm.savedTime.scale);
+    assert(vm.time.current == -4 && vm.time.previous == -5 && vm.time.fraction == -4.0f);
+    assert(vm.time.flags == 0x81 && vm.time.scale == &g_AnimationTimeScale);
+
     Program missing;
     missing.Add(63); missing.Add(-1);
-    Start(vm, missing); vm.event = 99; vm.uvVelocity.x = 2.25f;
+    Start(vm, missing); vm.event = 99; vm.flags = 0x2000; vm.uvVelocity.x = 2.25f;
+    vm.savedTime.current = 29; vm.savedInstruction = &fallback.commands[1].header;
     assert(Execute(vm) == 0 && !vm.event && vm.time.current == 0 && vm.uvOffset.x == 1.25f);
+    assert(!(vm.flags & 0x2001) && vm.savedTime.current == 29);
+    assert(vm.savedInstruction == &fallback.commands[1].header);
+}
+void OffsetSnapshotAndSecondaryFlagWrites()
+{
+    Program program;
+    program.Add(83);
+    Command &randomFlag = program.Add(87);
+    Command &uvFlag = program.Add(99, 0, 1);
+    uvFlag.args[0].integer = 10000;
+    program.Add(2);
+
+    // Copy payloads, including a signaling NaN, without an x87 round trip.
+    const unsigned int words[] = {0x80000000u, 0x7fa12345u, 0xff800000u};
+    const unsigned int zeros[] = {0, 0, 0};
+    const unsigned int unrelatedFlags = 0xa5a5a5aeu;
+    for (int bit = 0; bit <= 1; ++bit)
+    {
+        Vm vm; Start(vm, program);
+        memcpy(&vm.offset, words, sizeof(words));
+        vm.flags2 = unrelatedFlags | (bit ? 0x10u : 1u);
+        randomFlag.args[0].bytes[0] = static_cast<unsigned char>(0xa0 | bit);
+        vm.integers[0] = bit ? 2 : -1;
+        assert(Execute(vm) == 1);
+        assert(memcmp(&vm.position, words, sizeof(words)) == 0);
+        assert(memcmp(&vm.offset, zeros, sizeof(zeros)) == 0);
+        assert(vm.flags2 == (unrelatedFlags | (bit ? 1u : 0x10u)));
+    }
 }
 SceneAnimationFileView firstFile, secondFile;
 AnimationChunkHeaderView data;
@@ -1712,7 +1751,8 @@ int main()
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
     EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); DirectPositionLanes(); OrderedComparisons();
-    ScalarResultTails(); EventWaitAndRestore(); SpriteBindingAndRandom();
+    ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
+    SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();
     ScaleTweenOperandOrder(); GeometryAndTweenPhase();
     ActorFactoryPublication();
