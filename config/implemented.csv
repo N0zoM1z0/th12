@@ -1145,3 +1145,6 @@ LaserCurveInf::Slot0c
 LaserCurveInf::Slot08
 LaserLineInf::Slot00
 LaserCurveInf::Slot00
+DamageSecondaryActorsInRectangle
+CleanupSessionActorRecordsInRectangle
+SweepSessionOwner43c4Rectangle

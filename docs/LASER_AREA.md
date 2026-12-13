@@ -366,3 +366,41 @@ remain 0x35C/0x354 and 0x354/0x34C respectively. The real-CRT straight-family
 fixture passes again with both lock modes and actual child constructors.
 This supersedes the previous incremental size observations without claiming
 exactness for either large owner.
+
+## Session owner rectangle sweep chain (`0040CD00`, `004151F0`, `0046ABE0`)
+
+The actual 43C4 owner at +508 supplies the X coordinate for a rectangle
+centered at (X,224,0), full size (160,448,0). The 119-byte owner at
+0046ABE0 calls the record sweep followed by the existing protected laser
+list service. It reloads the distortion gate's flags at +7C before each
+call and passes the inverted low bit as the item argument. The two
+native callers at 00406E81 and 0046ABB2 pass the owner in EAX. The natural
+`SweepSessionOwner43c4Rectangle` is exact in the bounded cold actual
+record/laser caller graph: all seven fields and every byte replay, with
+zero differences. No special source register declarations are used.
+
+`CleanupSessionActorRecordsInRectangle` at 0040CD00 visits exactly 2000
+9F8h records. It rejects state 0/3 and nonzero filter, tests center and
+full size using unrounded half-extent expressions, and admits equality
+and unordered comparisons. It calls actual cleanup before the 2x2
+outside test and optional item creation, then the secondary actor
+continuation with the original inputs. `DamageSecondaryActorsInRectangle`
+at 004151F0 captures the successor and requires actor flag 800h. Its four
+strict comparisons are the inverse of ordinary intersection: on each
+axis position must be strictly less than center-minus-half and strictly
+greater than center-plus-half. This surprising native branch behavior is
+preserved, including the negative-size case. Counter decrement 99999
+uses the existing real `SecondaryCounterView::Subtract` operation; optional
+items follow the actual secondary actor bounds provider.
+
+The initial cold graph yields 273/273 for the record sweep (all nine
+roles, displaced linkage fields) and 229/331 for the secondary actor
+continuation (all seven native roles plus the genuine counter call,
+which native inlines). Neither worker is promoted. The focused real-CRT
+`test-session-actor-rectangle-sweep.py` passes the actual wrapper, record
+and actor workers, actual counter, both geometry providers and actual
+protected laser list service. It checks the 2000-record limit, skipped
+states/filter, inclusive and unordered record bounds, live post-cleanup
+outside test, inverse strict actor bounds and scaled counter calculation,
+and the wrapper's second live gate read. Cleanup/item and virtual laser
+observations are test-only; full native runtime equivalence is open.
