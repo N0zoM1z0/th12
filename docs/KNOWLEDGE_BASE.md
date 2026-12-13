@@ -36,8 +36,12 @@ Preserve the independent 104/105 generated-width reads and share only the
 count write. A narrow float payload copy in 104 avoids both a folded reader
 and a volatile-local expansion of the interpreter frame. Paired controls in
 100 and captured position lanes in 48 retain the aggregate writes. The
-selected ANM graph is now 13,336/12,992 with one missing native call (the event
-timer) and the `0xE4/0xD4` frame still open. See [the full worker](ANIMATION_VM_EXECUTION.md#independent-generated-width-and-position-staging).
+56/59 raw default-vector copies recover six independent absolute reads, and
+the captured comparison lanes keep the native narrow results. The selected
+ANM graph is 13,312/12,992 with one missing call (the event timer) and the
+`0xE4/0xD4` frame still open. A real timer-provider split reaches 13,264 with
+all call roles in a diagnostic link, not an accepted change. See
+[the full worker](ANIMATION_VM_EXECUTION.md#default-vector-copies-and-narrow-comparison-lanes).
 
 ## Animation VM float argument reader
 

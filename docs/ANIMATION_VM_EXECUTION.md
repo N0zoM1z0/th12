@@ -300,18 +300,49 @@ The source fixture covers signed-zero literal widths, referenced width
 rounding and shared count writes, and both opcode-48 position destinations
 with referenced values at the float rounding boundary.
 
-For 29/31/33/35/37/39, the native reads round both operands into separate
-float homes. The typed reference-lane control keeps all twelve calls and
-ordered predicates, cuts the complete contribution to 13,300 bytes and
-reduces interval deviation to 988. Its 29/37 intervals remain 98 bytes
-against 68/65: it duplicates literal loads and the normal-advance tail.
-The local-float and pair-array comparison controls both give 13,328 bytes
-instead. These post-checkpoint controls are not selected. Also, the reported
-75 interval includes the native wait continuation and X-motion prefix;
-its 102-byte deviation is not missing opcode-75 logic.
+The reported 75 interval includes the native wait continuation and X-motion
+prefix; its 102-byte deviation is not missing opcode-75 logic.
 
 Re-linking through actual host registration and its retained interpreter
 keeps the 13,336-byte ANM extent, `0xE4` frame and 270 call roles. The native
 event path marks flag bit 0 before publishing the next instruction; a control
 with that source order changes the local code but does not recover the timer
 call or reduce the full extent. Neither control replaces the selected recipe.
+
+### Default-vector copies and narrow comparison lanes
+
+The 56 and 59 setup paths each read the external default vector twice,
+writing all three words of the first control before writing the second.
+Plain aggregate assignment reused the first three reads. Two raw
+vector copies restore all six missing absolute operands without widening
+the frame. Volatile component reads also restore the operands, but enlarge
+the frame to `0x16C`. Narrow the target components only after the captured
+float resolver returns, preserving the 56/59 operand order and both initial
+position sources for 56. An explicit branch for the initial copy widened
+56 to 340 bytes; keep the common initial copy.
+
+For 29/31/33/35/37/39, read the captured literal lane without widening and
+round each resolver result into its own float home before the comparison.
+This retains all twelve calls and all six predicates. The comparison-only
+control reaches 13,300 bytes and interval deviation 988, but its 29/37 arms
+are still 98 versus 68/65: the literal loads and ordinary-advance tail are
+duplicated. The local-float and pair-array controls both give 13,328 bytes.
+
+The selected cold worker with both refinements is **13,312/12,992** bytes,
+`0xE4/0xD4` frame, and interval deviation 996. Its 56/59 intervals are
+322/327 and 294/282, respectively. There are 435 decoded fields, but they
+are not the native set: the event `SetStageTimer` call is still inlined,
+adding a scale reference in its place. The closed-ribbon double two-pi
+literal has the native value but no public label for its operand. The strict
+comparison rejects the extent. The fixture covers bit-exact default-vector
+copies (signed zero and NaN payload), both 56 baselines, and the comparison
+rounding boundary for all six predicates. All seven affected exact units
+cold-replay with zero differences.
+
+Splitting the real timer assignment from its private inline uses in the
+vector and fog steppers gives 13,264 bytes, all 271 call roles, the native
+206-byte event interval, and no extra absolute role. The anonymous two-pi
+literal remains. The timer itself retains the native 59-byte EAX/stack shape
+with just the scale operand relocated; the vector step remains 906/883.
+This retained-object diagnostic does not replace the selected source or recipe.
+A shared timer-provider change needs review of its affected exact callers.

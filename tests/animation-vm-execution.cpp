@@ -305,6 +305,15 @@ void OrderedComparisons()
         program.Add(2);
         Vm vm; Start(vm, program);
         assert(Execute(vm) == 1 && vm.integers[0] == (opcode == 31 ? 2 : 1));
+
+        // The resolver can hold an integer wide until the comparison lane stores it.
+        branch.header.references = 3;
+        branch.args[0].real = 10000.0f; branch.args[1].real = 10001.0f;
+        Start(vm, program);
+        vm.integers[0] = 16777217;
+        vm.integers[1] = 16777216;
+        const bool acceptsEqual = opcode == 29 || opcode == 35 || opcode == 39;
+        assert(Execute(vm) == 1 && vm.integers[0] == (acceptsEqual ? 2 : 1));
     }
 }
 void EventWaitAndRestore()
@@ -657,6 +666,42 @@ void LaserLineInitializationExamples()
     memset(&g_SoundManagerQueue, 0, sizeof(g_SoundManagerQueue));
     g_SessionOwner44f4 = NULL;
     free(g_RenderBatch); g_RenderBatch = NULL;
+}
+void DefaultTweenControlCopies()
+{
+    const CameraVector oldDefaults = g_AnimationExternalVector;
+    const unsigned int defaults[] = {0x80000000u, 0x7fc23456u, 0x40400000u};
+    memcpy(&g_AnimationExternalVector, defaults, sizeof(defaults));
+    for (int opcode = 56; opcode <= 59; opcode += 3)
+    {
+        Program program;
+        Command &tween = program.Add(opcode, 0, 0x1c);
+        tween.args[0].integer = 19;
+        tween.args[1].integer = 3;
+        tween.args[2].real = 10000.0f;
+        tween.args[3].real = 10001.0f;
+        tween.args[4].real = 10002.0f;
+        program.Add(2);
+        for (int extra = 0; extra <= 1; ++extra)
+        {
+            Vm vm; Start(vm, program);
+            vm.integers[0] = 16777217;
+            vm.integers[1] = -16777217;
+            vm.integers[2] = 31;
+            vm.position.x = 20.0f;
+            vm.extraOffset.x = 21.0f;
+            vm.rotation.x = 22.0f;
+            if (extra) vm.flags |= 0x200;
+            assert(Execute(vm) == 1);
+            const StageVectorTween &selected = opcode == 56 ? vm.positionTween : vm.rotationTween;
+            assert(selected.duration == 19 && selected.mode == 3);
+            assert(selected.initial.x == (opcode == 59 ? 22.0f : extra ? 21.0f : 20.0f));
+            assert(selected.target.x == 16777216.0f && selected.target.y == -16777216.0f && selected.target.z == 31.0f);
+            assert(!memcmp(&selected.control1, defaults, sizeof(defaults)));
+            assert(!memcmp(&selected.control2, defaults, sizeof(defaults)));
+        }
+    }
+    g_AnimationExternalVector = oldDefaults;
 }
 void GeometryAndTweenPhase()
 {
@@ -1633,7 +1678,7 @@ int main()
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
     EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); DirectPositionLanes(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); SpriteBindingAndRandom();
-    RelatedFactoryRecursion(); InheritedChildOffsets(); GeometryAndTweenPhase();
+    RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
     PositionedScriptBinding();

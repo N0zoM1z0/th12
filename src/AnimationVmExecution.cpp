@@ -39,8 +39,8 @@ __forceinline double Real(Vm *vm, Instruction *instruction, int index)
         value = ReadAnimationFloatArgument(Arguments(vm), static_cast<float>(value));
     return value;
 }
-// Resolve the captured position lane; narrow only at its float component.
-__forceinline double ReadPositionOperand(Vm *vm, Instruction *instruction, int index)
+// Resolve the captured float lane without rounding the resolver's result.
+__forceinline double ReadCapturedFloatOperand(Vm *vm, Instruction *instruction, int index)
 {
     const float &value = instruction->Operands()[index].real;
     if (instruction->references & (1u << index))
@@ -171,8 +171,8 @@ Dispatch:
     }
     case 29:
     {
-        float left = static_cast<float>(Real(vm, instruction, 0));
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         if (left == right) goto ConditionalJump;
         break;
     }
@@ -185,8 +185,8 @@ Dispatch:
     }
     case 31:
     {
-        float left = static_cast<float>(Real(vm, instruction, 0));
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         if (left != right) goto ConditionalJump;
         break;
     }
@@ -199,8 +199,8 @@ Dispatch:
     }
     case 33:
     {
-        float left = static_cast<float>(Real(vm, instruction, 0));
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         if (left < right) goto ConditionalJump;
         break;
     }
@@ -213,8 +213,8 @@ Dispatch:
     }
     case 35:
     {
-        float left = static_cast<float>(Real(vm, instruction, 0));
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         if (left <= right) goto ConditionalJump;
         break;
     }
@@ -227,8 +227,8 @@ Dispatch:
     }
     case 37:
     {
-        float left = static_cast<float>(Real(vm, instruction, 0));
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         if (left > right) goto ConditionalJump;
         break;
     }
@@ -241,8 +241,8 @@ Dispatch:
     }
     case 39:
     {
-        float left = static_cast<float>(Real(vm, instruction, 0));
-        float right = static_cast<float>(Real(vm, instruction, 1));
+        float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
+        float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
         if (left >= right) goto ConditionalJump;
         break;
     }
@@ -432,17 +432,17 @@ Dispatch:
     {
         if (vm->flags & 0x200)
         {
-            float z = static_cast<float>(ReadPositionOperand(vm, instruction, 2));
-            float y = static_cast<float>(ReadPositionOperand(vm, instruction, 1));
-            float x = static_cast<float>(ReadPositionOperand(vm, instruction, 0));
+            float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
+            float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+            float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
             CameraVector position = {x, y, z};
             vm->extraOffset = position;
         }
         else
         {
-            float z = static_cast<float>(ReadPositionOperand(vm, instruction, 2));
-            float y = static_cast<float>(ReadPositionOperand(vm, instruction, 1));
-            float x = static_cast<float>(ReadPositionOperand(vm, instruction, 0));
+            float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
+            float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+            float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
             CameraVector position = {x, y, z};
             vm->position = position;
         }
@@ -478,13 +478,14 @@ Dispatch:
     case 56:
     {
         vm->positionTween.duration = Integer(vm, instruction, 0);
-        vm->positionTween.control1 = g_AnimationExternalVector;
-        vm->positionTween.control2 = g_AnimationExternalVector;
+        // The native defaults are two independent three-word copies.
+        memcpy(&vm->positionTween.control1, &g_AnimationExternalVector, sizeof(CameraVector));
+        memcpy(&vm->positionTween.control2, &g_AnimationExternalVector, sizeof(CameraVector));
         vm->positionTween.mode = instruction->Operands()[1].integer;
         vm->positionTween.initial = (vm->flags & 0x200) ? vm->extraOffset : vm->position;
-        float z = static_cast<float>(Real(vm, instruction, 4));
-        float y = static_cast<float>(Real(vm, instruction, 3));
-        float x = static_cast<float>(Real(vm, instruction, 2));
+        float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 4));
+        float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 3));
+        float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         CameraVector target = {x, y, z};
         vm->positionTween.target = target;
         ResetVector(vm->positionTween);
@@ -493,20 +494,20 @@ Dispatch:
     case 100:
     {
         CameraVector controls[2];
-        controls[0].x = static_cast<float>(ReadPositionOperand(vm, instruction, 1));
-        controls[0].y = static_cast<float>(ReadPositionOperand(vm, instruction, 2));
-        controls[0].z = static_cast<float>(ReadPositionOperand(vm, instruction, 3));
-        controls[1].x = static_cast<float>(ReadPositionOperand(vm, instruction, 7));
-        controls[1].y = static_cast<float>(ReadPositionOperand(vm, instruction, 8));
-        controls[1].z = static_cast<float>(ReadPositionOperand(vm, instruction, 9));
+        controls[0].x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+        controls[0].y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
+        controls[0].z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 3));
+        controls[1].x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 7));
+        controls[1].y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 8));
+        controls[1].z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 9));
         vm->positionTween.duration = Integer(vm, instruction, 0);
         vm->positionTween.control1 = controls[0];
         vm->positionTween.control2 = controls[1];
         vm->positionTween.mode = 8;
         vm->positionTween.initial = (vm->flags & 0x200) ? vm->extraOffset : vm->position;
-        float z = static_cast<float>(ReadPositionOperand(vm, instruction, 6));
-        float y = static_cast<float>(ReadPositionOperand(vm, instruction, 5));
-        float x = static_cast<float>(ReadPositionOperand(vm, instruction, 4));
+        float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 6));
+        float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 5));
+        float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 4));
         CameraVector target = {x, y, z};
         vm->positionTween.target = target;
         ResetVector(vm->positionTween);
@@ -553,12 +554,12 @@ Dispatch:
     }
     case 59:
     {
-        float z = static_cast<float>(Real(vm, instruction, 4));
-        float y = static_cast<float>(Real(vm, instruction, 3));
-        float x = static_cast<float>(Real(vm, instruction, 2));
+        float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 4));
+        float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 3));
+        float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
         vm->rotationTween.duration = Integer(vm, instruction, 0);
-        vm->rotationTween.control1 = g_AnimationExternalVector;
-        vm->rotationTween.control2 = g_AnimationExternalVector;
+        memcpy(&vm->rotationTween.control1, &g_AnimationExternalVector, sizeof(CameraVector));
+        memcpy(&vm->rotationTween.control2, &g_AnimationExternalVector, sizeof(CameraVector));
         vm->rotationTween.mode = instruction->Operands()[1].integer;
         vm->rotationTween.initial = vm->rotation;
         CameraVector target = {x, y, z};
