@@ -80,3 +80,23 @@ squared expressions without rounding radius squared separately. The
 selected cold candidate is **446/452**, all eight roles bind, and the
 real-CRT fixture passes again. Native stack slot placement and final
 x87/loop scheduling remain open; strict extent rejects.
+
+### Recover the VM-tail cursor and unrounded XY comparison
+
+The native loop advances the record base and a separate cursor at
+record+49Ch (the VM event callback). The typed cursor now names its
+actual selector/context, position, extent, state, conversion marker and
+descriptor/variant offsets. Both reset calls use the VM at cursor-494h;
+the post-binding event reads the callback from the same live cursor.
+This is a projection of the existing record, not an additional object.
+
+A float-local difference control gives 728/720 but rounds XY separately
+and expands the frame to 10h. Double-local controls restore unrounded
+differences but retain an aligned prologue (712/720). The direct squared
+expression, captured radius/extent and shared case destinations restore
+the actual unaligned 8-byte frame and EBP record / EDI VM-tail / ESI VM
+register roles. Selected cold **708/720**, all 21 external roles and
+12 local fields. The native unordered-aware x87 comparison branch also
+agrees. Case placement and scalar/counter stack homes remain different;
+strict extent rejects. The real-CRT fixture passes the complete
+conversion and motion protocol again.

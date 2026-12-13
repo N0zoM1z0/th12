@@ -7,14 +7,42 @@
 
 namespace
 {
-__forceinline void AttachRecordSelector(SessionActorRecordEmissionFields &fields,
-    SessionActorFileRecordView *record)
+// The native scan advances a record cursor together with the VM tail that
+// contains its callback, sprite selector and adjacent motion fields.
+struct MeshRecordCursor
 {
-    AnimationVmExecutionView &vm =
-        *reinterpret_cast<AnimationVmExecutionView *>(&fields.vm);
-    vm.spriteSelector = SelectSessionActorRecordSprite;
-    vm.unknown4b0 = reinterpret_cast<unsigned int>(record);
-}
+    AnimationVmEventCallback callback;
+    unsigned char unknown004[0x14];
+    AnimationVmSpriteSelector spriteSelector;
+    unsigned int recordContext;
+    CameraVector position, velocity;
+    float speed, angle, width, height;
+    SceneVmTimer firstTime, secondTime;
+    int value50c;
+    unsigned char unknown074[0x10];
+    int protection, cleanupScript;
+    unsigned int controlFlags, initialControlFlags;
+    short unknown094;
+    unsigned short state;
+    unsigned char unknown098[0xc];
+    int converted;
+    unsigned char unknown0a8[0x558 - 0xa8];
+    short descriptor, variant;
+
+    __forceinline SceneAnimationVmView *Vm()
+    {
+        return reinterpret_cast<SceneAnimationVmView *>(
+            reinterpret_cast<unsigned char *>(this) - offsetof(SceneAnimationVmView, callback));
+    }
+};
+typedef char MeshRecordCursorLayout[(
+    offsetof(MeshRecordCursor, spriteSelector) == 0x18 &&
+    offsetof(MeshRecordCursor, position) == 0x20 &&
+    offsetof(MeshRecordCursor, cleanupScript) == 0x88 &&
+    offsetof(MeshRecordCursor, state) == 0x96 &&
+    offsetof(MeshRecordCursor, converted) == 0xa4 &&
+    offsetof(MeshRecordCursor, descriptor) == 0x558 &&
+    sizeof(MeshRecordCursor) + 0x49c == sizeof(SessionActorFileRecordView)) ? 1 : -1];
 }
 
 int __stdcall TransformSecondaryRecordsInMesh(SecondaryActorConstructionState *state)
@@ -23,80 +51,93 @@ int __stdcall TransformSecondaryRecordsInMesh(SecondaryActorConstructionState *s
         reinterpret_cast<SessionActorFilesStorageView *>(g_SecondaryActorFiles)->records;
     ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(
         reinterpret_cast<RuntimeSurfaceCaptureView *>(&g_MainRuntime)->primaryVm));
-    for (int remaining = 2000; remaining; --remaining, ++record)
+    MeshRecordCursor *cursor = reinterpret_cast<MeshRecordCursor *>(&record->vm.callback);
+    for (int remaining = 2000; remaining; --remaining, ++record,
+        cursor = reinterpret_cast<MeshRecordCursor *>(
+            reinterpret_cast<unsigned char *>(cursor) + sizeof(SessionActorFileRecordView)))
     {
         SessionActorRecordEmissionFields &fields = EmissionFields(record);
-        if (!(fields.flags & 1) || fields.state != 1)
+        if (!(fields.flags & 1) || cursor->state != 1)
             continue;
 
-        double dy = static_cast<double>(fields.position.y) - state->world.position.y;
-        double dx = static_cast<double>(fields.position.x) - state->world.position.x;
         float radius = static_cast<float>(state->meshProgress - 32.0);
-        float extent;
-        if (dx * dx + dy * dy >= radius * radius)
+        SceneAnimationVmView *vm;
+        // Compare the squared XY differences without separately rounding them.
+        if (radius * radius <=
+            (cursor->position.x - state->world.position.x) *
+            (cursor->position.x - state->world.position.x) +
+            (cursor->position.y - state->world.position.y) *
+            (cursor->position.y - state->world.position.y))
         {
-            if (!fields.value540)
+            if (!cursor->converted)
                 continue;
-            fields.value540 = 0;
-            fields.vm.Reset();
-            AttachRecordSelector(fields, record);
-            fields.descriptor = 3;
-            fields.variant = fields.variant == 1 ? 6 : fields.variant == 3 ? 13 : 2;
+            cursor->converted = 0;
+            vm = cursor->Vm();
+            vm->Reset();
+            cursor->spriteSelector = SelectSessionActorRecordSprite;
+            cursor->recordContext = reinterpret_cast<unsigned int>(record);
+            cursor->descriptor = 3;
+            cursor->variant = cursor->variant == 1 ? 6 : cursor->variant == 3 ? 13 : 2;
             fields.flags &= ~0x10u;
-            fields.width = fields.height = EmissionDescriptor(3).extent;
+            radius = EmissionDescriptor(3).extent;
+            cursor->height = radius;
+            cursor->width = radius;
             BindSceneAnimationScriptPreservingVm(
                 reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file),
-                &fields.vm, EmissionDescriptor(3).script);
-            switch (EmissionDescriptor(fields.descriptor).cleanupMode)
+                vm, EmissionDescriptor(3).script);
+            switch (EmissionDescriptor(cursor->descriptor).cleanupMode)
             {
             case 0: goto variantCleanup;
-            case 1: goto tableCleanup;
-            case 2: fields.flags |= 0x10u; fields.cleanupScript = -1; break;
+            case 1:
+            tableCleanup:
+                cursor->cleanupScript = g_SessionActorCleanupScripts[cursor->variant];
+                break;
+            case 2: fields.flags |= 0x10u; cursor->cleanupScript = -1; break;
             case 3: goto fixedCleanup16;
             case 4: goto fixedCleanup6;
             }
         }
         else
         {
-            if (fields.value540)
+            if (cursor->converted)
                 continue;
-            QueuePositionedSound(40, fields.position.x);
-            fields.value540 = 1;
-            fields.vm.Reset();
-            AttachRecordSelector(fields, record);
-            fields.descriptor = 27;
-            fields.variant = fields.variant == 6 ? 1 : fields.variant == 13 ? 3 : 0;
-            extent = static_cast<float>(EmissionDescriptor(27).extent * 1.2000000476837158);
-            fields.width = fields.height = extent;
+            QueuePositionedSound(40, cursor->position.x);
+            cursor->converted = 1;
+            vm = cursor->Vm();
+            vm->Reset();
+            cursor->spriteSelector = SelectSessionActorRecordSprite;
+            cursor->recordContext = reinterpret_cast<unsigned int>(record);
+            cursor->descriptor = 27;
+            cursor->variant = cursor->variant == 6 ? 1 : cursor->variant == 13 ? 3 : 0;
+            radius = static_cast<float>(EmissionDescriptor(27).extent * 1.2000000476837158);
+            cursor->height = radius;
+            cursor->width = radius;
             BindSceneAnimationScriptPreservingVm(
                 reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file),
-                &fields.vm, EmissionDescriptor(27).script);
+                vm, EmissionDescriptor(27).script);
             fields.flags &= ~0x10u;
-            switch (EmissionDescriptor(fields.descriptor).cleanupMode)
+            switch (EmissionDescriptor(cursor->descriptor).cleanupMode)
             {
             case 0:
             variantCleanup:
-                fields.cleanupScript = fields.variant * 2 + 4;
+                cursor->cleanupScript = cursor->variant * 2 + 4;
                 break;
-            case 1:
-            tableCleanup:
-                fields.cleanupScript = g_SessionActorCleanupScripts[fields.variant];
-                break;
-            case 2: fields.cleanupScript = -1; fields.flags |= 0x10u; break;
+            case 1: goto tableCleanup;
+            case 2: cursor->cleanupScript = -1; fields.flags |= 0x10u; break;
             case 3:
             fixedCleanup16:
-                fields.cleanupScript = 16;
+                cursor->cleanupScript = 16;
                 break;
             case 4:
             fixedCleanup6:
-                fields.cleanupScript = 6;
+                cursor->cleanupScript = 6;
                 break;
             }
         }
-        AnimationVmEventCallback callback = fields.vm.callback;
+        AnimationVmEventCallback callback = cursor->callback;
         if (callback)
-            callback(reinterpret_cast<AnimationEventVmView *>(&fields.vm), 2);
-        fields.vm.event = 2;
+            callback(reinterpret_cast<AnimationEventVmView *>(vm), 2);
+        vm->event = 2;
     }
     return 0;
 }
