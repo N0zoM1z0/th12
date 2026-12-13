@@ -1195,3 +1195,5 @@ DrawTextSurfaceWithFont
 DrawTextSurfaceWithTemporaryFont
 ConstructTextSurfaceFont
 DrawSceneTransitionGradient
+ResolveRuntimeShortcut
+InspectRuntimeLaunchContext

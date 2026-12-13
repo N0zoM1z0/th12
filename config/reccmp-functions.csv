@@ -1196,3 +1196,5 @@ DrawTextSurfaceWithFont,0x0044DE50,function
 DrawTextSurfaceWithTemporaryFont,0x0044DD70,function
 ConstructTextSurfaceFont,0x0044D420,function
 DrawSceneTransitionGradient,0x00452140,function
+ResolveRuntimeShortcut,0x004517A0,function
+InspectRuntimeLaunchContext,0x00451530,function
