@@ -8,6 +8,11 @@
 
 namespace
 {
+__forceinline CameraVector Difference(const CameraVector &left, const CameraVector &right)
+{
+    CameraVector result = {left.x - right.x, left.y - right.y, left.z - right.z};
+    return result;
+}
 struct RecordMotionHookParameters
 {
     int moveReference;
@@ -25,18 +30,18 @@ int __stdcall AdjustSecondaryRecordMotion(SecondaryActorConstructionState *state
 {
     const RecordMotionHookParameters &parameters =
         *reinterpret_cast<const RecordMotionHookParameters *>(state->unknown23c);
+    float magnitude;
     if (parameters.moveReference == 1)
     {
         CameraVector position =
             reinterpret_cast<SecondaryReferenceStateView *>(g_SecondaryActorReferences)->position;
-        CameraVector difference = {state->world.position.x - position.x,
-            state->world.position.y - position.y, state->world.position.z - position.z};
+        CameraVector difference = Difference(state->world.position, position);
         difference.z = 0.0f;
-        float movement = parameters.motion;
+        magnitude = parameters.motion;
         D3DXVec3Normalize(&difference, &difference);
-        difference.x *= movement;
-        difference.y *= movement;
-        difference.z *= movement;
+        difference.x *= magnitude;
+        difference.y *= magnitude;
+        difference.z *= magnitude;
         position.x += difference.x;
         position.y += difference.y;
         position.z += difference.z;
@@ -51,12 +56,13 @@ int __stdcall AdjustSecondaryRecordMotion(SecondaryActorConstructionState *state
         if (!(fields.flags & 1) || fields.state != 1 ||
             EmissionDescriptor(fields.descriptor).script != 38)
             continue;
-        fields.angle = -parameters.motion;
-        reinterpret_cast<ActorInstructionPair *>(&fields.velocity)->SetPolar(fields.angle, fields.speed);
+        magnitude = -parameters.motion;
+        fields.speed = magnitude;
+        reinterpret_cast<ActorInstructionPair *>(&fields.velocity)->SetPolar(fields.angle, magnitude);
         float dx = state->world.position.x - fields.position.x;
         float dy = state->world.position.y - fields.position.y;
-        float radius = parameters.radius;
-        if (radius * radius * 0.25 > dx * dx + dy * dy)
+        magnitude = parameters.radius;
+        if (dx * dx + dy * dy < magnitude * magnitude * 0.25)
             BeginSessionActorRecordCleanup(record);
     }
     return 0;

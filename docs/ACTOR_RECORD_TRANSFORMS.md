@@ -39,8 +39,8 @@ reference position, forms the actor-minus-reference vector, sets its Z to
 zero, normalizes in place, scales by the motion scalar and quantizes the
 result through the real reference service. It then scans the same 2000
 records. Active state-one records whose descriptor's live script is 38
-get the negated motion angle and a velocity pair of their existing speed;
-Z and speed remain unchanged. The ordinary cleanup service is called
+get the negated motion speed at 4D4h and a velocity pair of their existing
+angle at 4D8h; Z and angle remain unchanged. The ordinary cleanup service is called
 only within the strict squared half-radius threshold.
 
 The selected graph uses actual quantizer, polar pair and record cleanup
@@ -62,3 +62,21 @@ repeated updates, inactive/state-two records, the last live record and
 untouched sentinel. Motion checks the reference gate, quantized
 coordinates, velocity, descriptor filter and strict half-radius boundary.
 This is not an original-game runtime equivalence claim.
+
+### Preserve speed, angle and vector snapshots
+
+The negative scalar is stored at record+4D4h (speed), not +4D8h (angle).
+The two pushed arguments to the existing polar pair confirm the captured
+negative speed and live original angle. The revised fixture exercises
+three distinct angles and checks both generated components, negative
+speed, unchanged Z and the untouched filtered records.
+
+An ordinary by-value vector subtraction helper recovers the native
+225-byte reference-motion interval, including the intermediate Z
+subtraction followed by the explicit zero. The initial helper and
+float-rounded radius-square control gave 458/452. Retain one scalar
+local for movement, negative speed and radius, and compare the two
+squared expressions without rounding radius squared separately. The
+selected cold candidate is **446/452**, all eight roles bind, and the
+real-CRT fixture passes again. Native stack slot placement and final
+x87/loop scheduling remain open; strict extent rejects.

@@ -152,6 +152,7 @@ void Motion()
     Active(4, 3, 4, false, 6); Record(4).state = 2;
     Active(1999, 3, 5, false, 6);
     Active(2000, 3, 5, false, 6);
+    for (int i = 0; i < 3; ++i) Record(i).angle = 0.5f + i * 0.25f;
     assert(AdjustSecondaryRecordMotion(state) == 0);
     assert(reference->quantizedX == 153 && reference->quantizedY == 204);
     assert(reference->position.x == 153.0f / 128 && reference->position.y == 204.0f / 128);
@@ -160,12 +161,12 @@ void Motion()
     assert(Record(1).state == 1 && Record(2).state == 1 && Record(2000).state == 1);
     for (int i = 0; i < 3; ++i)
     {
-        assert(Record(i).angle == -2.0f);
-        assert(fabs(Record(i).velocity.x - 4.0 * cos(-2.0)) < 1e-5);
-        assert(fabs(Record(i).velocity.y - 4.0 * sin(-2.0)) < 1e-5);
+        assert(Record(i).speed == -2.0f && Record(i).angle == 0.5f + i * 0.25f);
+        assert(fabs(Record(i).velocity.x - (-2.0 * cos(Record(i).angle))) < 1e-5);
+        assert(fabs(Record(i).velocity.y - (-2.0 * sin(Record(i).angle))) < 1e-5);
         assert(Record(i).velocity.z == 7);
     }
-    assert(Record(3).angle == 0 && Record(4).angle == 0 && Record(2000).angle == 0);
+    assert(Record(3).speed == 4 && Record(4).speed == 4 && Record(2000).speed == 4);
     At<int>(state, 0x23c) = 0;
     reference->refresh0 = 0;
     assert(AdjustSecondaryRecordMotion(state) == 0 && !reference->refresh0);
