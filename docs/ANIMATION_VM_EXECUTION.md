@@ -502,3 +502,19 @@ exact replay in the actual interpreter graph; see
 Applying a size preference to the entire VM instead collapses 15 native
 calls, emits 11,224 bytes and widens the frame to `0xFC`; keep the preference
 scoped to the alpha helper.
+
+### Recover the random floating-point destination continuation
+
+Opcode 41 selects its random state and resolves the maximum before generating
+the float. The native store resolves a destination pointer, writes once and
+advances from the captured instruction. Using the general RealTarget helper
+with a switch break folded a native call into a shared arithmetic tail:
+13,128 bytes and only 434 fields. Explicit destination resolution with the
+captured operand reader retained all calls but added a primary RNG reference
+(13,172 bytes, 436 fields). Keep the original two maximum-read paths, and
+resolve the destination once before explicitly advancing. Cold canonical
+producer: **13,168/12,992** bytes, all 271 REL32 and 435 decoded fields with
+unchanged role multiplicities. The strict extent check still rejects the
+owner. The earlier comparison-arm trial grew to 13,216 bytes and the opcode
+48 branch reorder did not improve the complete extent; both were reverted.
+No exact promotion; the full VM real-CRT fixture has not been rerun.
