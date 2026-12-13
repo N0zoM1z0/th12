@@ -394,6 +394,37 @@ fields) and circular-damage allocator (194 bytes, three fields) in
 receipt-checked diagnostic re-links. The maintained VM and timer sources
 remain unchanged pending the other inline-site comparisons.
 
+### Diagnose the opcode-83 frame spill
+
+At `00456E41`, opcode 83 reads the three old offset words as integer
+payloads, then alternates clearing an offset lane and storing the captured
+word to position. The maintained aggregate assignment constructs a second,
+zero-valued `CameraVector`; VC9 materializes all three zero lanes and copies
+through that stack temporary. Snapshot the old vector, clear each lane
+individually, and copy the corresponding captured word with `memcpy` to keep
+raw payloads rather than round trips through x87. Three word locals and one
+captured vector give the same extents and frame, but schedule the loads
+differently.
+
+In the outlined-event graph, this reduces the interval from 97/73 to 73/73
+bytes and the whole frame from `0xE4` to native `0xD4`. The owner is
+13,200/12,992 bytes, with all 271 calls and 435 decoded field roles. The
+three clears no longer use stack homes; the register choice and load/store
+schedule still differ. This is a receipt-checked diagnostic, not a match.
+
+Opcode 99 computes a bit-4 XOR delta and jumps into opcode 87's bit-0
+read-modify-write at `00457C8B`. A shared nonvolatile delta tail on top of
+83 gives 13,184/12,992 bytes, keeps the `0xD4` frame and both complete field
+rosters, and changes 99 from 55/33 to 35/33 bytes. Opcode 87 still uses a
+register for the full flags word; making the final XOR volatile recovers
+33/33 and 19/19 intervals but grows the frame to `0x174`. Use the native
+bitfield representation instead: with unsigned one-bit fields at 0 and 4,
+VC9 emits the common memory XOR and the branch into 87 while retaining the
+`0xD4` frame. Combined with 83, this gives 13,192/12,992 bytes, all 435 roles,
+and interval deviation 854 rather than 936 for the outlined event alone.
+The VM/instruction registers and branch locations still differ. These arm
+changes need their own cold replay before selection.
+
 ### Remaining frame and branch placement
 
 The nominal opcode-75 interval is 41/143 bytes, but the native subtraction
