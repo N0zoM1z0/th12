@@ -308,3 +308,17 @@ candidate still forwards a stack receiver with `RET 8`. Switching the source
 API to either argument order of a free routine did not recover EDI. The
 family-0 edge-only graph is a separate constant-specialized caller. None of
 these factory diagnostics is exact.
+
+### Correct the adjacent rectangle virtual interface
+
+The curve table's +18 entry is `0042D9C0`, separate from circular +1C.
+It reads the first stack word as a center pointer and the second as a pointer
+whose X/Y lanes are multiplied by the native double 0.5; the third and fourth
+words govern emission and protection. Its return is the selected-node count
+(EAX, RET16). Correct the inherited +18 declaration and all family overrides
+to two vector pointers, an unsigned flag word and an integer protection input.
+The concrete rectangle implementations are separate work; the other family
+argument details have not yet been independently reviewed. The unchanged native
+base implementation cold-compiles to the exact five bytes with the corrected
+mangled symbol, zero differences and no relocations. This is a real interface
+correction, not new exact-function credit.

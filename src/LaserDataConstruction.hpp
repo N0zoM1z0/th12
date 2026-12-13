@@ -21,7 +21,7 @@ public:
     virtual int Slot0c();
     virtual int Unlink();
     virtual int Transition(int emitItems, int respectProtection);
-    virtual int Slot18(const CameraVector *, float, unsigned int, int);
+    virtual int Slot18(const CameraVector *, const CameraVector *, unsigned int, int);
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
     // Only the four incoming words are currently established for this default.
     virtual int Slot20(unsigned int, unsigned int, unsigned int, unsigned int);
@@ -70,7 +70,7 @@ public:
     virtual int Slot0c();
     virtual int Unlink();
     virtual int Transition(int, int);
-    virtual int Slot18(const CameraVector *, float, unsigned int, int);
+    virtual int Slot18(const CameraVector *, const CameraVector *, unsigned int, int);
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
     virtual int Slot24(const CameraVector *, float);
     virtual int Slot2c();
@@ -92,7 +92,7 @@ public:
     virtual int Slot0c();
     virtual int Unlink();
     virtual int Transition(int, int);
-    virtual int Slot18(const CameraVector *, float, unsigned int, int);
+    virtual int Slot18(const CameraVector *, const CameraVector *, unsigned int, int);
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
     virtual int Slot24(const CameraVector *, float);
 
@@ -113,7 +113,7 @@ public:
     virtual int Slot0c();
     virtual int Unlink();
     virtual int Transition(int, int);
-    virtual int Slot18(const CameraVector *, float, unsigned int, int);
+    virtual int Slot18(const CameraVector *, const CameraVector *, unsigned int, int);
     virtual int ApplyArea(const CameraVector *, float, unsigned int, int);
     virtual int Slot24(const CameraVector *, float);
     virtual int Slot2c();

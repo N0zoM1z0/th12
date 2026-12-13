@@ -13,7 +13,7 @@ int LaserDataInf::Unlink()
     return 0;
 }
 int LaserDataInf::Transition(int, int) { return 0; }
-int LaserDataInf::Slot18(const CameraVector *, float, unsigned int, int) { return 0; }
+int LaserDataInf::Slot18(const CameraVector *, const CameraVector *, unsigned int, int) { return 0; }
 int LaserDataInf::ApplyArea(const CameraVector *, float, unsigned int, int) { return 0; }
 int LaserDataInf::Slot20(unsigned int, unsigned int, unsigned int, unsigned int) { return 0; }
 int LaserDataInf::Slot24(const CameraVector *, float) { return 0; }

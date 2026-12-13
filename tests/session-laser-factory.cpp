@@ -86,7 +86,7 @@ int LaserLineInf::Slot08() { return 0; }
 int LaserLineInf::Slot0c() { return 0; }
 int LaserLineInf::Unlink() { return 0; }
 int LaserLineInf::Transition(int, int) { return 0; }
-int LaserLineInf::Slot18(const CameraVector *, float, unsigned int, int) { return 0; }
+int LaserLineInf::Slot18(const CameraVector *, const CameraVector *, unsigned int, int) { return 0; }
 int LaserLineInf::ApplyArea(const CameraVector *, float, unsigned int, int) { return 0; }
 int LaserLineInf::Slot24(const CameraVector *, float) { return 0; }
 int LaserLineInf::Slot2c() { return 0; }
@@ -99,7 +99,7 @@ int LaserInfiniteInf::Slot08() { return 0; }
 int LaserInfiniteInf::Slot0c() { return 0; }
 int LaserInfiniteInf::Unlink() { return 0; }
 int LaserInfiniteInf::Transition(int, int) { return 0; }
-int LaserInfiniteInf::Slot18(const CameraVector *, float, unsigned int, int) { return 0; }
+int LaserInfiniteInf::Slot18(const CameraVector *, const CameraVector *, unsigned int, int) { return 0; }
 int LaserInfiniteInf::ApplyArea(const CameraVector *, float, unsigned int, int) { return 0; }
 int LaserInfiniteInf::Slot24(const CameraVector *, float) { return 0; }
 
@@ -109,7 +109,7 @@ int LaserCurveInf::Slot08() { return 0; }
 int LaserCurveInf::Slot0c() { return 0; }
 int LaserCurveInf::Unlink() { return 0; }
 int LaserCurveInf::Transition(int, int) { return 0; }
-int LaserCurveInf::Slot18(const CameraVector *, float, unsigned int, int) { return 0; }
+int LaserCurveInf::Slot18(const CameraVector *, const CameraVector *, unsigned int, int) { return 0; }
 int LaserCurveInf::ApplyArea(const CameraVector *, float, unsigned int, int) { return 0; }
 int LaserCurveInf::Slot24(const CameraVector *, float) { return 0; }
 int LaserCurveInf::Slot2c() { return 0; }
