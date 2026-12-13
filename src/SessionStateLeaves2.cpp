@@ -3,6 +3,7 @@
 #include "RuntimeSessionLifetime.hpp"
 #include "SessionHostState.hpp"
 #include "SessionLowerCleanup.hpp"
+#include "SessionBombMode1Records.hpp"
 #include <string.h>
 
 // Counterpart of StopSessionSoundEffects (00423010): restarts every effect
@@ -28,10 +29,8 @@ void __cdecl ResetSessionRetainedPool()
     pool->cursor = 0;
 }
 
-void __stdcall EnterSessionOwner43c4Selection(SessionVmOwner43c4View *owner);
-
 // Selection follow-up of the 43C4 owner: only the second combined selection
-// value starts the owner's selection state (00408580).
+// value finishes the mode-1 records (00408580).
 void __cdecl UpdateSessionOwner43c4Selection()
 {
     SessionVmOwner43c4View *owner = static_cast<SessionVmOwner43c4View *>(g_SessionOwner43c4);

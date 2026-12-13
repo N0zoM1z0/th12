@@ -1166,3 +1166,6 @@ StartSessionBombMode5
 UpdateSessionBombMode1Record
 InitializeSessionBombMode1Record
 FinishSessionBombMode1Record
+StartSessionBombMode1
+UpdateSessionBombMode1
+EnterSessionOwner43c4Selection

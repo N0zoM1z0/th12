@@ -278,7 +278,7 @@ SessionVmOwner43c4View::~SessionVmOwner43c4View() {assert(false);}
 SessionRetainedPoolStorageView::~SessionRetainedPoolStorageView() {assert(false);}
 SessionVmOwner4524PrefixView::~SessionVmOwner4524PrefixView() {assert(false);}
 void __stdcall DestroySecondaryMaster(SecondaryMasterView *) {assert(false);}
-void __stdcall EnterSessionOwner43c4Selection(SessionVmOwner43c4View *) {assert(false);}
+int __stdcall EnterSessionOwner43c4Selection(SessionVmOwner43c4View *) {assert(false);return 0;}
 void __stdcall UpdateSessionHostBombs(void *,int,int) {assert(false);}
 
 int main()

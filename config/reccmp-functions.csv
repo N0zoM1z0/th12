@@ -1167,3 +1167,6 @@ StartSessionBombMode5,0x00408CB0,function
 UpdateSessionBombMode1Record,0x00407B80,function
 InitializeSessionBombMode1Record,0x00407EA0,function
 FinishSessionBombMode1Record,0x00408030,function
+StartSessionBombMode1,0x00408120,function
+UpdateSessionBombMode1,0x004082E0,function
+EnterSessionOwner43c4Selection,0x00408580,function

@@ -743,3 +743,34 @@ timers, actual publication and lookup, the area allocator, event delivery,
 position distinction, gate mutation between sweeps, and zero-ID cleanup.
 Only the unrelated allocation/bind/sound/area sweep boundaries are observed
 by test providers.
+
+### Mode 1 owner startup, update and exit (`00408120`, `004082E0`, `00408580`)
+
+The owner startup captures the reference position and initializes the two
+float settings, queues menu sound 51, updates the distortion gate and
+increments the master +14 count. Free existing +500 data, then allocate
+and clear eight B4h records (5A0h bytes). Publish host overlay script 1
+using the actual layer-23 positioned lock/file/VM/publication protocol.
+The update always refreshes grace to 40. At a new frame zero initialize
+each of the eight records from the live reference (not a cached vector),
+set orbit flag, zero radius, double-normalize its angle, set radial speed
+to the float-rounded pi/64, and set the area's limit to 300. Advance the
+angle by the float-rounded pi/4 between records. Enabled records execute
+the actual motion worker; accumulated damage below 300 updates the area
+position, otherwise finish the record, play the additional positioned
+sound 28 and create transition (1,8,6,6,0,70). After the walk call the
+existing eight-record circle sweep. At frame >=200 finish all eight,
+signal overlay event 1, free the live data and create the same transition,
+returning -1. Explicit exit uses the same terminal protocol but clears the
+selection gate and returns zero. It does not refresh grace. Correct the
+previous void declaration at the selection caller to the observed int
+return; the unrelated script-viewer fixture's unreachable stub agrees.
+
+Selected cold **452/433**, **502/518**, **137/138** with all 25, 22 and 6
+native roles respectively, no extra/anonymous fields; strict extent checks
+reject all three. The owner fixture uses actual CRT allocation, publication,
+lookup, notification and angle math, with test-only record worker,
+transition, sound and grace/sweep observations. Twelve cases cover both
+lock states, gate boundaries, live reference changes, all eight record
+positions, frame-zero entry, damage threshold, frame 199/200, and explicit
+exit. Motion and record lifetime have their independent real-CRT fixtures.
