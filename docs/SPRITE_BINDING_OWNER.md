@@ -87,6 +87,16 @@ fields. The399-byte support protocol is therefore an existing context frontier,
 not a regression introduced by meaningful file membership. This does not
 prove equality of the entire VM primary or native product closure.
 
+In the newer 13,312-byte VM graph, force-retaining the actual menu page,
+actual ASCII initializer, or both together retains the same 399-byte
+binder and VM extent. The independent binder and ASCII initializer both
+cold-replay exact. The combined diagnostic adds no surrogate argument caller.
+In opcode 102, explicitly separating reference and literal integer paths
+recovers a distinct load in three of four operand splits and changes the
+interval from 212 to 241 bytes (native 240). The count still uses a stack
+slot, native EBX; the file receiver still stacks, native EDX. Both lexical
+operand-home forms give 13,360 bytes and 270 direct calls. Neither is selected.
+
 The successful current VM family was preserved whole with its receipt while
 that one old-interface baseline occupied the same fixed output. Restoring the
 exact new inputs and complete current family keeps the original provenance;

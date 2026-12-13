@@ -356,6 +356,9 @@ complete VM extent, frame, call count and interval deviation unchanged and
 retains both angle service extents. This native-ABI provider mode is now
 selected for `execute-animation-vm` only. All native absolute roles resolve;
 the remaining extra scale reference belongs to the inlined event timer.
+Combining normal angle objects with the timer split gives 435 decoded roles
+with no missing or extra absolute or direct-call roles at 13,264 bytes.
+This is a semantic operand audit, not matching native field offsets.
 
 The split timer diagnostic retains the eight exact standalone stage/timer
 contributions and six of seven sampled exact consumer graphs. It shrinks
