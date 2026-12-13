@@ -1210,3 +1210,4 @@ DestroySoundTestMenu,0x0043D6D0,function
 CreateSoundTestMenu,0x0043D7E0,function
 ReadPbgResourceByName,0x0044C230,function
 GetPbgResourceSizeByName,0x0044C310,function
+OpenPbgWinResourceMemoryFile,0x0044D020,function

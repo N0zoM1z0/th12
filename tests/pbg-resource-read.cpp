@@ -1,6 +1,7 @@
 #include "PbgResFileRuntime.hpp"
 #include "PbgLowLevelFile.hpp"
 #include "PbgMemoryFile.hpp"
+#include "PbgWinResourceMemoryFile.hpp"
 #include "Archive.hpp"
 #include "ByteCipher.hpp"
 #include <assert.h>
@@ -27,7 +28,7 @@ extern const unsigned int g_PbgFileVtable[] = {
     MemberWord(&PbgLowLevelFileView::Seek)
 };
 extern const unsigned int g_PbgIFileVtable[] = {0};
-extern const unsigned int g_PbgMemFileVtable[] = {0};
+extern const unsigned int g_PbgMemFileVtable[] = {0, MemberWord(&PbgMemoryFileView::Reset)};
 
 ArchiveCipherRule g_ArchiveCipherRules[8];
 static int traces;
@@ -130,6 +131,24 @@ void CheckArchive()
     g_PbgResFileCount = 0;
 }
 
+void CheckWinResource()
+{
+    PbgWinResourceMemoryFileView memory;
+    memory.vtable = g_PbgMemFileVtable;
+    memory.buffer = memory.cursor = static_cast<unsigned char *>(malloc(2));
+    assert(memory.buffer);
+    memory.size = 2;
+    const unsigned char expected[] = {0x00, 0x7f, 0x80, 0xfe, 0x42};
+    assert(memory.OpenResource(MAKEINTRESOURCEA(101), "ignored") == 1);
+    assert(memory.size == sizeof(expected) && memory.cursor == memory.buffer);
+    assert(!memcmp(memory.buffer, expected, sizeof(expected)));
+    memory.buffer[0] = 0xff; // The buffer is an independent allocated copy.
+    assert(memory.OpenResource(MAKEINTRESOURCEA(101), 0) == 1);
+    assert(memory.size == sizeof(expected) && memory.cursor == memory.buffer);
+    assert(!memcmp(memory.buffer, expected, sizeof(expected)));
+    assert(memory.OpenResource(MAKEINTRESOURCEA(102), 0) == 1);
+    assert(!memory.buffer && !memory.cursor && !memory.size);
+}
 void CheckDisk()
 {
     char path[MAX_PATH];
@@ -170,5 +189,6 @@ int main()
 {
     CheckArchive();
     CheckDisk();
+    CheckWinResource();
     return 0;
 }

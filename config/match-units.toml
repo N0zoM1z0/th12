@@ -37409,3 +37409,25 @@ linkages = [
   { offset = 154, type = "DIR32", symbol = "__imp__GetFileSize@8", target = 0x004980B0 },
   { offset = 176, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x004980A4 },
 ]
+
+[units.open-pbg-win-resource-memory-file]
+frontier = true
+artifact_kind = "coff"
+source = "src/PbgWinResourceOpen.cpp"
+inputs = ["src/PbgWinResourceMemoryFile.hpp"]
+object = "build/match/PbgWinResourceOpen.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["OpenPbgWinResourceMemoryFile"]
+symbol = "?OpenResource@PbgWinResourceMemoryFileView@@QAEEPBD0@Z"
+target_address = 0x0044D020
+size = 169
+relocations = [
+  { offset = 24, type = "DIR32", symbol = "__imp__FindResourceA@12", target = 0x004980C0 },
+  { offset = 39, type = "DIR32", symbol = "__imp__LoadResource@8", target = 0x004980C4 },
+  { offset = 52, type = "DIR32", symbol = "__imp__LockResource@4", target = 0x004980C8 },
+  { offset = 65, type = "DIR32", symbol = "__imp__FreeResource@4", target = 0x004980CC },
+  { offset = 92, type = "DIR32", symbol = "__imp__SizeofResource@8", target = 0x004980D0 },
+  { offset = 101, type = "REL32", symbol = "_malloc", target = 0x0046D04A },
+  { offset = 140, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+  { offset = 156, type = "DIR32", symbol = "__imp__FreeResource@4", target = 0x004980CC },
+]

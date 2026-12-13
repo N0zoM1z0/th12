@@ -46,3 +46,26 @@ The existing native equal-packed-
 and-unpacked-length path may return a freed allocation when no output
 buffer is provided; this reconstruction preserves that provider and
 does not exercise or claim to repair its ownership issue.
+
+## Win32 RCDATA memory-file opener (0044D020)
+
+The separate 169-byte virtual member calls slot 1 to reset the memory
+owner, finds an RCDATA resource in the current executable, loads and locks
+it, captures its size, allocates a separate buffer and copies the resource
+bytes. It initializes the cursor and calls FreeResource on the success
+path. A failed lock calls FreeResource with the null lock result and
+resets; the other failures reset without that call. Every native exit
+returns AL=1, including failures. Preserve these original semantics,
+including the allocation-failure path, rather than hardening the API.
+
+The selected cold VC9 normal-COFF owner is 169/169 bytes with all eight
+native relocation roles. The first six offsets agree; memcpy and the
+second FreeResource move earlier by 18 bytes, because the final reset
+block is placed after the successful copy. A shared goto failure control
+merged the two reset blocks and produced 151/169, so it was rejected.
+The strict relocation comparison rejects the selected equal-size owner;
+no exact credit. The real-CRT fixture links a synthetic ordinal RCDATA
+resource into its own PE, uses the actual Win32 APIs and actual memory
+reset/destructor provider, verifies the allocated copy and reopening,
+and verifies that a missing resource returns one while clearing the
+owner. Forced API/allocation failure and original-game data are untested.
