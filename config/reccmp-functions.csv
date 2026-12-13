@@ -1211,3 +1211,6 @@ CreateSoundTestMenu,0x0043D7E0,function
 ReadPbgResourceByName,0x0044C230,function
 GetPbgResourceSizeByName,0x0044C310,function
 OpenPbgWinResourceMemoryFile,0x0044D020,function
+DrawSessionActorRecordLayer,0x0040A150,function
+DrawSessionActorRecordPool,0x0040A130,function
+SessionActorFilesDrawCallback,0x0040A220,function

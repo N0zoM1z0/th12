@@ -1210,3 +1210,6 @@ CreateSoundTestMenu
 ReadPbgResourceByName
 GetPbgResourceSizeByName
 OpenPbgWinResourceMemoryFile
+DrawSessionActorRecordLayer
+DrawSessionActorRecordPool
+SessionActorFilesDrawCallback

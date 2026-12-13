@@ -37431,3 +37431,64 @@ relocations = [
   { offset = 140, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
   { offset = 156, type = "DIR32", symbol = "__imp__FreeResource@4", target = 0x004980CC },
 ]
+
+[units.draw-session-actor-record-layer]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordDrawing.cpp"
+inputs = ["src/SessionActorRecordDrawing.hpp", "src/SessionActorEmissionFields.hpp", "src/RuntimeSessionLifetime.hpp", "src/StageSceneDrawing.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "src/AngleMath.cpp", "probes/session-actor-record-drawing-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordDrawingProbe@20"
+functions = ["DrawSessionActorRecordLayer"]
+symbol = "?DrawSessionActorRecordLayer@@YGHHPAUSessionActorFilesStorageView@@@Z"
+target_address = 0x0040A150
+size = 151
+linkages = [
+  { offset = 24, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 30, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28 },
+  { offset = 48, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 84, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A3E08 },
+  { offset = 105, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00464640 },
+  { offset = 121, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC },
+  { offset = 130, type = "REL32", symbol = "?DrawSceneAnimationVm@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@@Z", target = 0x0045C900 },
+]
+
+[units.draw-session-actor-record-pool]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordDrawing.cpp"
+inputs = ["src/SessionActorRecordDrawing.hpp", "src/SessionActorEmissionFields.hpp", "src/RuntimeSessionLifetime.hpp", "src/StageSceneDrawing.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "src/AngleMath.cpp", "probes/session-actor-record-drawing-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordDrawingProbe@20"
+functions = ["DrawSessionActorRecordPool"]
+symbol = "?DrawSessionActorRecordPool@@YGHPAUSessionActorFilesStorageView@@@Z"
+target_address = 0x0040A130
+size = 25
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?DrawSessionActorRecordLayer@@YGHHPAUSessionActorFilesStorageView@@@Z", target = 0x0040A150 },
+]
+
+[units.session-actor-files-draw-callback]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordDrawing.cpp"
+inputs = ["src/SessionActorRecordDrawing.hpp", "src/SessionActorEmissionFields.hpp", "src/RuntimeSessionLifetime.hpp", "src/StageSceneDrawing.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/SceneAnimationVmDrawing.cpp", "src/AngleMath.cpp", "probes/session-actor-record-drawing-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SessionActorRecordDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordDrawingProbe@20"
+functions = ["SessionActorFilesDrawCallback"]
+symbol = "?SessionActorFilesDrawCallback@@YIHPAX@Z"
+target_address = 0x0040A220
+size = 44
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004B44E8 },
+  { offset = 26, type = "REL32", symbol = "?DrawSessionActorRecordLayer@@YGHHPAUSessionActorFilesStorageView@@@Z", target = 0x0040A150 },
+]
