@@ -592,3 +592,19 @@ The corrected startup/other update graph also completes its cold rebuild:
 624/703, 412/457, 171/194 with respectively 43, 26, 11 bound fields and no
 anonymous or extra roles. These cold results supersede the earlier
 link-timeout observation. No further exact credit is claimed.
+
+## Mode 5 expanding circle (`00409220`)
+
+The private EAX owner uses its integer first timer for phase selection and
+its fractional timer for the two radius ramps: 16+48*t/180 before 180,
+64+416*(t-180)/20 through 199, and 480 from 200. The float radius is
+captured once and passed to both the record and laser area providers with
+live center +508 and independent inverted gate bit reads. Both calls use
+protection/filter 1; unlike the mode 1 circle helper, no additional flag 2
+is ORed into the laser call. Initial cold candidate 150/157 specialized the
+record filter; variable service inputs restore its actual stack argument.
+Selected cold 154/157 retains all twelve linked field roles. The missing
+private EBX record-center ABI leaves a stacked center, and the extent guard
+rejects the candidate. Focused VC9/CRT fixture covers both ramps, phase
+boundaries, fractional timer, live gate mutation and ignored service results.
+No exact promotion.

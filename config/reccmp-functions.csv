@@ -1159,3 +1159,4 @@ StartSessionBombMode2,0x00407010,function
 StartSessionBombMode3,0x00407780,function
 UpdateSessionBombMode2,0x004072D0,function
 UpdateSessionBombMode3,0x00407950,function
+SweepSessionBombMode5,0x00409220,function
