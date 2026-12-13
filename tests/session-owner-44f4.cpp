@@ -199,6 +199,19 @@ void UpdateFractionalTimer()
     assert(Existing()->count==1 && Existing()->last==node);
     assert(node->firstTime.previous==7 && node->firstTime.current==0);
     assert(node->firstTime.fraction==0.75f && node->tweens[0].unknown00d==1);
+    // The lower bound is the rounded float promoted to double, not 0.99 as a double.
+    const float scales[]={0.99f,0.995f,1.01f};
+    for(int i=0;i<3;++i)
+    {
+        node->firstTime.current=7;node->firstTime.fraction=0.25f;
+        node->tweens[0].unknown00c=0xff;
+        g_AnimationTimeScale=scales[i];
+        assert(UpdateSessionOwner44f4Nodes(Existing())==1);
+        assert(node->tweens[0].unknown00c==0 && Existing()->count==1);
+        assert(node->firstTime.previous==7);
+        assert(node->firstTime.current==(i==1?8:1));
+        assert(node->firstTime.fraction==(i==1?1.25f:scales[i]+0.25f));
+    }
     delete node;Finish();
 }
 void DrawNodeIteration()

@@ -1310,3 +1310,31 @@ The real-CRT owner test now uses the independent runtime-update projection
 and sets unrelated state flags at +0 to 0x407 while exercising all update
 and draw gates at +60. All 36 cases pass. This correction affects actual
 source behavior, not merely an encoding preference.
+
+### Recover the live removal links and rounded timer threshold
+
+The actual update-callback entry context establishes the EDI worker input.
+After capturing the delay byte and successor, increment the byte only if it
+is nonzero and branch on the incremented value. This retains the unsigned
+0xFF-to-zero rollover. The two removal paths reload node->next after writing
+previous->next, and reload node->previous for the successor and owner tail
+updates, matching the observed native memory reads rather than reusing old
+snapshots. The timer lower comparison uses the native double representation
+of **0.99f** (0.9900000095367432), not the distinct double literal 0.99.
+The upper endpoint remains 1.01f. Both equality cases follow the fractional
+path. Forward the actual worker result through the callback's ordinary and
+paused branches, restoring the global scale before returning in the latter.
+
+The final selected cold actual-entry graph gives **292/296** for the worker
+(initial linked control 274 bytes) and **87/92** for its callback (initial
+linked control 89 bytes). Both complete owners bind all six native roles,
+with no extra or anonymous fields. Strict size checks still reject both;
+removal branch placement, register choices and the callback flag-load
+schedule remain open. An explicit nested early-removal/for-loop control gave
+the same extent and field roster and was discarded. Both accepted draw
+owners were independently cold-rebuilt after the update changes and remain
+45/45 and 25/25 with zero differences.
+
+The existing 36-case real-CRT fixture passes with additional observations
+at 0.99f, 0.995f and 1.01f, and delay rollover. No new exact credit for the
+update owners.
