@@ -36337,19 +36337,16 @@ linkages = [
 ]
 
 [units.session-bomb-draw-callback]
-artifact_kind = "linked-pe"
+artifact_kind = "coff"
 source = "src/SessionBombDispatch.cpp"
-inputs = ["src/SessionOwner43c4Initialization.hpp"]
-support_sources = ["src/SessionOwner43c4SweepUpdate.cpp", "src/SessionBombMode1Owner.cpp", "src/SessionBombModes23.cpp", "src/SessionBombModes45Update.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/session-bomb-dispatch-context.cpp"]
-output_dir = "build/match-linked/SessionBombDispatch"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
-entry = "SessionBombDispatchProbe@8"
+inputs = ["src/SessionOwner43c4Initialization.hpp", "src/SessionOwner43c4Sweep.hpp", "src/SessionBombMode1Records.hpp", "src/SessionBombMode2Sweep.hpp", "src/SessionBombModes45Update.hpp", "src/SessionHostState.hpp", "src/StageTween.hpp"]
+object = "build/match/SessionBombDispatchDraw.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi"]
 functions = ["SessionOwner43c4DrawCallback"]
 symbol = "?SessionOwner43c4DrawCallback@@YIHPAX@Z"
 target_address = 0x00406BC0
 size = 6
-frontier = true
-linkages = [
+relocations = [
 ]
 
 [units.reset-runtime-cameras]

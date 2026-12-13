@@ -828,3 +828,12 @@ complete diagnostic PE/MAP/PDB and real dispatcher binding. The
 real-CRT source fixture passes all 18 mode/result combinations and the
 inactive/invalid gate cases. These are incremental diagnostics, not
 cold receipt-backed exact ledger entries.
+
+The ignored-context draw callback has a conventional fastcall ABI and
+no outgoing linked fields. Its independent normal-COFF selected recipe
+therefore checks the complete function without requiring the bomb worker
+graph. Cold VC9 compilation and exhaustive relocation replay compare all
+six bytes with zero differences; this callback is now exact in the
+repository ledger. The update callback's private EAX tail transfer still
+requires its linked context and remains a diagnostic-only zero-difference
+result until a complete selected cold replay succeeds.
