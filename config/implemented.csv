@@ -1197,3 +1197,5 @@ ConstructTextSurfaceFont
 DrawSceneTransitionGradient
 ResolveRuntimeShortcut
 InspectRuntimeLaunchContext
+FillAnimationStripAlongU
+FillAnimationStripAlongV

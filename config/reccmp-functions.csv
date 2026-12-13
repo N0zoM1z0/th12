@@ -1198,3 +1198,5 @@ ConstructTextSurfaceFont,0x0044D420,function
 DrawSceneTransitionGradient,0x00452140,function
 ResolveRuntimeShortcut,0x004517A0,function
 InspectRuntimeLaunchContext,0x00451530,function
+FillAnimationStripAlongU,0x0045C150,function
+FillAnimationStripAlongV,0x0045C260,function
