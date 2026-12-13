@@ -154,6 +154,26 @@ uses flag 1 plus the current `0x200` bit to seek its own timer to the
 captured record's frame before dispatch. Retain the cursor reload after
 callbacks rather than advancing a stale address.
 
+### Keep the final layout renderer sample
+
+Opcodes 7 and 8 sample the fourth lookup's renderer (`004203FE` and
+`0042050A`) after the third lookup returns but before writing its VM's Y
+offset. Opcode 9 does the opposite: it resets Y at `00420609` and samples
+the renderer at `00420612`. Retain both orders, without changing the
+initial shared capture for 7/9 or the first pair's separate reads in 8.
+
+The cold registered graph now keeps the fourth lookup in opcode 7. The
+complete contribution is **4,384/4,468 bytes**, with **133/136 calls and
+all 152 absolute roles**, no extra roles, and unchanged body order. The
+layout intervals are 265/259, 266/266, and 262/257 bytes. The wait reset
+and overlay formatter/event calls still fold. The frame remains `0x50`
+with ESI input, so strict extent comparison still rejects the worker.
+The standalone 32-byte tick adapter cold-replays exactly. The real-CRT
+fixture observes both offset-copy and Y-reset lookups: all four resets
+are separate, layouts 7/9 retain the first capture across a renderer
+replacement, and the fourth lookup sees the renderer installed by the
+third with its Y reset already stored.
+
 ### Alternate caller (`0041FCA0`)
 
 The selected `tick-standalone-retained-animation` recipe retains the real

@@ -122,8 +122,19 @@ __forceinline void CopyTextLayout(SessionRetainedAnimationStorageView *self, int
     FindTextVm(shareRenderer ? renderer : g_RenderBatch, self->animationIds[4])->extraOffset.y = 0.0f;
     CopyAnimationVmOffsetFromId(&self->animationIds[5], &self->vectors[self->unknown09c]);
     CopyAnimationVmOffsetFromId(&self->animationIds[6], &self->vectors[self->unknown09c]);
-    FindTextVm(g_RenderBatch, self->animationIds[5])->extraOffset.y = 0.0f;
-    FindTextVm(g_RenderBatch, self->animationIds[6])->extraOffset.y = 0.0f;
+    SceneAnimationVmView *third = FindTextVm(g_RenderBatch, self->animationIds[5]);
+    RenderBatchView *lastRenderer;
+    if (layout == 2)
+    {
+        third->extraOffset.y = 0.0f;
+        lastRenderer = g_RenderBatch;
+    }
+    else
+    {
+        lastRenderer = g_RenderBatch;
+        third->extraOffset.y = 0.0f;
+    }
+    FindTextVm(lastRenderer, self->animationIds[6])->extraOffset.y = 0.0f;
     if (layout == 2) self->unknown090 |= 2;
     else self->unknown090 &= ~2u;
     self->unknown094 = 0;

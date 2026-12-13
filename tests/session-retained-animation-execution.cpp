@@ -70,6 +70,10 @@ int menuSound, musicIndex, musicMode, results, replayMenu, releases, refreshes, 
 int lookupCount, lookupScripts[12], bindingCount, boundSprites[12];
 int advanceStageAtBind;
 unsigned int lookedUp[12];
+unsigned int rendererMarkers[3];
+RenderBatchView *layoutRenderers[4];
+int layoutLookups[4];
+bool observeLayout;
 float fades[4];
 int fadeCount;
 
@@ -114,6 +118,8 @@ struct Script
 };
 
 SceneAnimationVmView &Vm(int index) { return vmStorage.get()[index]; }
+RenderBatchView *RendererMarker(int index)
+{ return reinterpret_cast<RenderBatchView *>(&rendererMarkers[index]); }
 ReplayInputRepeatView &Input() { return *reinterpret_cast<ReplayInputRepeatView *>(&g_InputState); }
 ActorInstructionSettingsView &InstructionSettings()
 { return *reinterpret_cast<ActorInstructionSettingsView *>(&g_SessionSettings); }
@@ -137,10 +143,25 @@ void Start(const Script &script)
 }
 }
 
-AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *, AnimationVmId id)
+AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *renderer, AnimationVmId id)
 {
     if (id.value < 2000 || id.value >= 2008) return 0;
-    return reinterpret_cast<AnimationVmView *>(&Vm(id.value - 2000));
+    const int slot = id.value - 2000;
+    if (observeLayout)
+    {
+        assert(slot >= 3 && slot <= 6);
+        // The first lookup is in the offset-copy service; observe the second.
+        int &calls = layoutLookups[slot - 3];
+        assert(++calls <= 2);
+        if (calls == 2)
+        {
+            layoutRenderers[slot - 3] = renderer;
+            if (slot == 3) g_RenderBatch = RendererMarker(1);
+            if (slot == 5) g_RenderBatch = RendererMarker(2);
+            if (slot == 6) assert(Vm(5).extraOffset.y == 0.0f);
+        }
+    }
+    return reinterpret_cast<AnimationVmView *>(&Vm(slot));
 }
 AnimationVmView *__stdcall ClearMissingAnimationId(unsigned int *id)
 {
@@ -254,6 +275,35 @@ int main()
     assert(draws[8].slot == 6 && draws[8].x == 9 && !strcmp(draws[8].text, "tail"));
     assert(!child.unknown094 && !child.unknown098);
     for (int i = 3; i < 7; ++i) assert(Vm(i).offset.x == 76.0f && Vm(i).extraOffset.y == -42.0f);
+
+    for (int layout = 0; layout < 3; ++layout)
+    {
+        Script geometry;
+        geometry.Add(0, static_cast<unsigned char>(7 + layout));
+        future = geometry.Add(10, 0);
+        Start(geometry);
+        child.vectors[layout].x = 20.0f + layout;
+        child.unknown094 = child.unknown098 = 1;
+        child.unknown090 = 2;
+        for (int slot = 3; slot < 7; ++slot) Vm(slot).extraOffset.y = 30.0f + slot;
+        memset(layoutRenderers, 0, sizeof(layoutRenderers));
+        memset(layoutLookups, 0, sizeof(layoutLookups));
+        g_RenderBatch = RendererMarker(0);
+        observeLayout = true;
+        assert(!ExecuteSessionRetainedAnimation(&child) && child.entry == future);
+        observeLayout = false;
+        g_RenderBatch = 0;
+        assert(layoutRenderers[0] == RendererMarker(0));
+        assert(layoutRenderers[1] == RendererMarker(layout == 1 ? 1 : 0));
+        assert(layoutRenderers[2] == RendererMarker(1) && layoutRenderers[3] == RendererMarker(2));
+        assert(child.unknown09c == layout && !child.unknown094 && !child.unknown098);
+        assert(child.unknown090 == (layout == 2 ? 2u : 0u));
+        for (int slot = 3; slot < 7; ++slot)
+        {
+            assert(layoutLookups[slot - 3] == 2);
+            assert(Vm(slot).offset.x == 20.0f + layout && Vm(slot).extraOffset.y == 0.0f);
+        }
+    }
 
     Script binding;
     binding.Integer(0, 13, 2); binding.Integer(0, 14, 3); binding.Add(1, 0);
