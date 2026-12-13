@@ -286,3 +286,35 @@ empty list, raw-bit copies including NaNs and signed zero, nonzero byte gate,
 state exclusion, original argument pointers, forced protection, accumulated
 returns and mutation of a visited node's next pointer. The virtual observer
 exists only in the test; no concrete-family runtime equivalence is asserted.
+
+## Straight-family rectangle owners (`00429BC0`, `0042B1D0`)
+
+The native line and infinite RTTI tables have distinct slot+18 entries at
+00429BC0 (1,583 bytes) and 0042B1D0 (1,395 bytes). Both use ECX receiver,
+center and full-size pointers, item flags and protection on stack, EAX hit
+count and RET16. Their complete natural C++ implementations now live in
+`LaserStraightRectangleArea.cpp`. The rectangle path rounds half-width and
+half-height before capturing all four bounds. X then Y are inclusive and
+admit unordered comparisons; sampling begins 8 units along the live angle,
+forces Z to zero and advances by the doubled step. The line uses inclusive
+16-unit length thresholds, the infinite family strict ones. Both accept
+any nonzero item flags through the real 42E820 geometry provider. Line
+emits effects even offscreen; infinite checks the provider again before
+publishing, without the circular owner's second squared-distance test.
+
+The line retains its first unselected run and copies the full 1E8h extension
+for every later run longer than 24. After trimming a leading prefix, it
+updates position, length, extension+10 and base+78 unless disabled. Infinite
+sets length to zero after a selected leading prefix or to its first retained
+run's length. Later infinite runs use fully zero-initialized line settings
+with live descriptor, variant, angle, width and remaining distance, even for
+an offscreen child start (unlike the circular worker). Both publish children
+through the real constructor/list/Slot04 sequence; the capacity limit is 256.
+
+The selected bounded cold producer compiles both complete primary functions
+and the real direct providers. Strict comparison rejects the extents:
+line **1,552/1,583**, infinite **1,400/1,395**. The full decoded native roster
+is 39 fields per owner. Line binds 37 native roles and infinite 38; both use
+one float16 reference instead of a native double16, and line lacks one of
+three native security-cookie calls. Candidate frames are 0x364 versus native
+0x354/0x34C. All other field roles bind; no exact credit is claimed.

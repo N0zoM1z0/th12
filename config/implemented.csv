@@ -1136,3 +1136,5 @@ StepSessionActorRecordControl800000
 StepSessionActorRecordControl8000000
 LaserCurveInf::Slot18
 ApplyRectangleToSessionObjects
+LaserLineInf::Slot18
+LaserInfiniteInf::Slot18

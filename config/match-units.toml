@@ -34914,3 +34914,115 @@ size = 114
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
 ]
+
+[units.area-laser-line-rectangle]
+artifact_kind = "linked-pe"
+source = "src/LaserStraightRectangleArea.cpp"
+inputs = ["src/LaserDataConstruction.hpp", "src/LaserLineInitialization.hpp"]
+support_sources = ["src/SessionObjectPolar.cpp", "src/SessionObjectGeometry.cpp", "src/SecondaryItemFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/LaserLineConstruction.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/SceneAnimationVm.cpp", "probes/laser-straight-rectangle-area-context.cpp"]
+normal_support_sources = ["src/SessionObjectPolar.cpp", "src/SessionObjectGeometry.cpp", "src/SceneAnimationVm.cpp"]
+output_dir = "build/match-linked/LaserStraightRectangleArea"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "LaserStraightRectangleAreaProbe@24"
+functions = ["LaserLineInf::Slot18"]
+symbol = "?Slot18@LaserLineInf@@UAEHPBUCameraVector@@0IH@Z"
+target_address = 0x00429BC0
+size = 1583
+frontier = true
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 75, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+  { offset = 90, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54, addend = 0 },
+  { offset = 135, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 150, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 231, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54, addend = 0 },
+  { offset = 246, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880, addend = 0 },
+  { offset = 358, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 385, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 505, type = "REL32", symbol = "?IsSessionObjectPositionOutside@@YIHPBUCameraVector@@MM@Z", target = 0x0042E820, addend = 0 },
+  { offset = 515, type = "DIR32", symbol = "__real@3f19999a", target = 0x004A41F4, addend = 0 },
+  { offset = 530, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060, addend = 0 },
+  { offset = 541, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0, addend = 0 },
+  { offset = 551, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 568, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 589, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 595, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 601, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 612, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 622, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 641, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 668, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 689, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 700, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461250, addend = 0 },
+  { offset = 706, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 717, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 723, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 729, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 798, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 816, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004A4078, addend = 0 },
+  { offset = 881, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+  { offset = 893, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00, addend = 0 },
+  { offset = 1089, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+  { offset = 1188, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 1196, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 1484, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 1496, type = "REL32", symbol = "??0LaserLineInf@@QAE@XZ", target = 0x00428520, addend = 0 },
+  { offset = 1552, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00, addend = 0 },
+  { offset = 1558, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+]
+
+[units.area-laser-infinite-rectangle]
+artifact_kind = "linked-pe"
+source = "src/LaserStraightRectangleArea.cpp"
+inputs = ["src/LaserDataConstruction.hpp", "src/LaserLineInitialization.hpp"]
+support_sources = ["src/SessionObjectPolar.cpp", "src/SessionObjectGeometry.cpp", "src/SecondaryItemFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/LaserLineConstruction.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/SceneAnimationVm.cpp", "probes/laser-straight-rectangle-area-context.cpp"]
+normal_support_sources = ["src/SessionObjectPolar.cpp", "src/SessionObjectGeometry.cpp", "src/SceneAnimationVm.cpp"]
+output_dir = "build/match-linked/LaserStraightRectangleArea"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "LaserStraightRectangleAreaProbe@24"
+functions = ["LaserInfiniteInf::Slot18"]
+symbol = "?Slot18@LaserInfiniteInf@@UAEHPBUCameraVector@@0IH@Z"
+target_address = 0x0042B1D0
+size = 1395
+frontier = true
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
+  { offset = 71, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+  { offset = 86, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54, addend = 0 },
+  { offset = 135, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 150, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A3CF8, addend = 0 },
+  { offset = 231, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54, addend = 0 },
+  { offset = 246, type = "REL32", symbol = "?SetPolar@SessionObjectPolarPair@@QAEXMM@Z", target = 0x0042E880, addend = 0 },
+  { offset = 354, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 375, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 490, type = "REL32", symbol = "?IsSessionObjectPositionOutside@@YIHPBUCameraVector@@MM@Z", target = 0x0042E820, addend = 0 },
+  { offset = 500, type = "DIR32", symbol = "__real@3f19999a", target = 0x004A41F4, addend = 0 },
+  { offset = 515, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x004A4060, addend = 0 },
+  { offset = 526, type = "REL32", symbol = "?CreateSecondaryItem@@YGPAUSecondaryItemView@@HPBUCameraVector@@MM@Z", target = 0x004273F0, addend = 0 },
+  { offset = 536, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78, addend = 0 },
+  { offset = 555, type = "REL32", symbol = "?IsSessionObjectPositionOutside@@YIHPBUCameraVector@@MM@Z", target = 0x0042E820, addend = 0 },
+  { offset = 569, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 586, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 607, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 613, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x00498088, addend = 0 },
+  { offset = 619, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 630, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YAPAUSceneAnimationVmView@@XZ", target = 0x004621C0, addend = 0 },
+  { offset = 640, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 },
+  { offset = 659, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 686, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 707, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10, addend = 0 },
+  { offset = 716, type = "REL32", symbol = "?PublishSceneVmPrimaryBack@@YG?AUAnimationVmId@@PAUSceneAnimationVmView@@@Z", target = 0x00461250, addend = 0 },
+  { offset = 722, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1424 },
+  { offset = 733, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2280 },
+  { offset = 739, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049808C, addend = 0 },
+  { offset = 745, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
+  { offset = 808, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 826, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004A4078, addend = 0 },
+  { offset = 925, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
+  { offset = 1025, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 1035, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 },
+  { offset = 1189, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+  { offset = 1203, type = "DIR32", symbol = "__real@41000000", target = 0x004A3E54, addend = 0 },
+  { offset = 1308, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 },
+  { offset = 1320, type = "REL32", symbol = "??0LaserLineInf@@QAE@XZ", target = 0x00428520, addend = 0 },
+]
