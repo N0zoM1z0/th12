@@ -577,3 +577,18 @@ conditions. It retains actual ID creation, publication, lookup, event
 notification, positioning, grace timer and rectangle wrappers; allocation,
 binder, transition, item sweep and sound observers are test-only. Unrelated
 interpreter/workspace references are isolated in the test driver.
+
+### Preserve the variable event caller in the mode 3 update graph
+
+Use the existing 00421820 offset-event adapter with an independent variable
+event input, rather than allowing the comparison graph's constant event-1
+callers to specialize the notification provider. This restores the native
+ESI owner and EBX event setup in 00407950. The selected cold 106/106-byte
+owner replays all six fields at their native offsets; only four byte
+differences remain at +51/+54/+66/+68 (EAX instead of ECX/EDX when loading
+and pushing the two live IDs). Explicit local ID captures retained the same
+encoding and were reverted. No artificial register constraints are used.
+The corrected startup/other update graph also completes its cold rebuild:
+624/703, 412/457, 171/194 with respectively 43, 26, 11 bound fields and no
+anonymous or extra roles. These cold results supersede the earlier
+link-timeout observation. No further exact credit is claimed.
