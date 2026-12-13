@@ -1170,3 +1170,6 @@ FinishSessionBombMode1Record,0x00408030,function
 StartSessionBombMode1,0x00408120,function
 UpdateSessionBombMode1,0x004082E0,function
 EnterSessionOwner43c4Selection,0x00408580,function
+SessionOwner43c4UpdateCallback,0x00406BB0,function
+SessionOwner43c4DrawCallback,0x00406BC0,function
+UpdateSessionBombAction,0x00406CE0,function

@@ -36286,3 +36286,68 @@ linkages = [
   { offset = 99, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
   { offset = 122, type = "REL32", symbol = "?InitializeSceneTransition@@YGXPAUSceneTransitionView@@HHHHHH@Z", target = 0x00452A60, addend = 0 },
 ]
+
+[units.session-bomb-update-dispatch]
+artifact_kind = "linked-pe"
+source = "src/SessionBombDispatch.cpp"
+inputs = ["src/SessionOwner43c4Initialization.hpp"]
+support_sources = ["src/SessionOwner43c4SweepUpdate.cpp", "src/SessionBombMode1Owner.cpp", "src/SessionBombModes23.cpp", "src/SessionBombModes45Update.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/session-bomb-dispatch-context.cpp"]
+output_dir = "build/match-linked/SessionBombDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionBombDispatchProbe@8"
+functions = ["UpdateSessionBombAction"]
+symbol = "?UpdateSessionBombAction@@YGHPAUSessionVmOwner43c4View@@@Z"
+target_address = 0x00406CE0
+size = 232
+frontier = true
+linkages = [
+  { offset = 28, type = "DIR32", symbol = "?g_SessionHostSecondarySelection@@3HA", target = 0x004B0C94 },
+  { offset = 34, type = "DIR32", symbol = "?g_SessionHostPrimarySelection@@3HA", target = 0x004B0C90 },
+  { offset = 53, type = "DIR32", local = true, target = 0x00406DB0 },
+  { offset = 60, type = "REL32", symbol = "?UpdateSessionOwner43c4Sweep@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x0046A970 },
+  { offset = 82, type = "REL32", symbol = "?UpdateSessionBombMode1@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x004082E0 },
+  { offset = 104, type = "REL32", symbol = "?UpdateSessionBombMode2@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x004072D0 },
+  { offset = 125, type = "REL32", symbol = "?UpdateSessionBombMode3@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x00407950 },
+  { offset = 146, type = "REL32", symbol = "?UpdateSessionBombMode4@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x00408B90 },
+  { offset = 169, type = "REL32", symbol = "?UpdateSessionBombMode5@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x00408F00 },
+  { offset = 193, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },
+  { offset = 208, type = "DIR32", local = true, target = 0x00406D19 },
+  { offset = 212, type = "DIR32", local = true, target = 0x00406D30 },
+  { offset = 216, type = "DIR32", local = true, target = 0x00406D46 },
+  { offset = 220, type = "DIR32", local = true, target = 0x00406D5C },
+  { offset = 224, type = "DIR32", local = true, target = 0x00406D71 },
+  { offset = 228, type = "DIR32", local = true, target = 0x00406D86 },
+]
+
+[units.session-bomb-update-callback]
+artifact_kind = "linked-pe"
+source = "src/SessionBombDispatch.cpp"
+inputs = ["src/SessionOwner43c4Initialization.hpp"]
+support_sources = ["src/SessionOwner43c4SweepUpdate.cpp", "src/SessionBombMode1Owner.cpp", "src/SessionBombModes23.cpp", "src/SessionBombModes45Update.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/session-bomb-dispatch-context.cpp"]
+output_dir = "build/match-linked/SessionBombDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionBombDispatchProbe@8"
+functions = ["SessionOwner43c4UpdateCallback"]
+symbol = "?SessionOwner43c4UpdateCallback@@YIHPAX@Z"
+target_address = 0x00406BB0
+size = 7
+frontier = true
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?UpdateSessionBombAction@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x00406CE0 },
+]
+
+[units.session-bomb-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/SessionBombDispatch.cpp"
+inputs = ["src/SessionOwner43c4Initialization.hpp"]
+support_sources = ["src/SessionOwner43c4SweepUpdate.cpp", "src/SessionBombMode1Owner.cpp", "src/SessionBombModes23.cpp", "src/SessionBombModes45Update.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "probes/session-bomb-dispatch-context.cpp"]
+output_dir = "build/match-linked/SessionBombDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionBombDispatchProbe@8"
+functions = ["SessionOwner43c4DrawCallback"]
+symbol = "?SessionOwner43c4DrawCallback@@YIHPAX@Z"
+target_address = 0x00406BC0
+size = 6
+frontier = true
+linkages = [
+]

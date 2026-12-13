@@ -1169,3 +1169,6 @@ FinishSessionBombMode1Record
 StartSessionBombMode1
 UpdateSessionBombMode1
 EnterSessionOwner43c4Selection
+SessionOwner43c4UpdateCallback
+SessionOwner43c4DrawCallback
+UpdateSessionBombAction

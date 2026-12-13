@@ -799,3 +799,21 @@ are recovered in the cold 38/45-byte contribution. The compiler folds
 the zero/one switch comparisons and omits the original scratch frame.
 The new real-CRT 30-case fixture covers idle, active and other gate states,
 valid/invalid selections and the live exit's gate clear. No exact credit.
+
+### Registered bomb action update (00406CE0)
+
+The registration at 004068C2 binds the 7-byte update callback 00406BB0;
+0040690F binds the 6-byte draw callback 00406BC0. The latter returns one
+without touching the owner. The former dispatches to 00406CE0 with the
+receiver in EAX. The complete worker includes the six-entry jump table
+through 00406DC7. Gate zero returns immediately. Gate one selects
+secondary + 2 * primary; each nonzero worker result clears the gate and
+returns one without advancing the timer. Other gates, an out-of-range
+selection and a zero worker result advance the timer at owner+14h once.
+The natural source and actual worker graph are recorded in
+SessionBombDispatch.cpp and the three session-bomb-* recipes. The first
+selected cold build compiled all eight source inputs but timed out before
+linking. The new protocol fixture tests both callbacks, all six modes,
+positive/negative completion, inactive gate, other gates and invalid
+selection. Native private register placement and complete comparison
+remain open; no exact credit is claimed.
