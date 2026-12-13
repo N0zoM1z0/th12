@@ -181,3 +181,32 @@ was recompiled and relinked into that same actual-provider driver and passed
 again. Completed comparison/test/experiment families and private raw review
 outputs are removed after retaining these findings. Rebuild only the selected
 unit before its next cold comparison.
+
+## Explicit-owner circle pair (0040CE20 / 00415340)
+
+The separate 318-byte record sweep receives a record-pool owner in EAX,
+rather than reading the global pool, and a center in EBX. It retains the
+same distortion-radius division, first 2000 records, nonzero/non-three
+state and optional filter, rounded distance test with unordered inclusion,
+cleanup before live screen clipping, and optional type-nine item. The
+continuation is the distinct 00415340 actor-circle owner, not 00414F40.
+Both actor versions have the same geometric and counter semantics; the
+native differences are the empty-list branch/save schedule and distinct
+address ownership. Capture each actor's successor before the item call.
+
+The selected explicit-owner graph compiles the real cleanup, position
+bounds and item factory. The actor's early empty-list exit, XY vector
+storage, expanded integer counter arithmetic and ordered outside
+rejections reproduce all 369 native bytes and 11 linked fields with
+zero differences on cold replay. This is a new exact owner. The earlier
+positive inside comparisons had six x87 comparison-encoding differences.
+The record sweep has a complete 320/318-byte contribution and ten linked
+roles, but retains a stack center, a 0Ch instead of 10h local frame and
+a decrement/test loop. It is not exact.
+
+The real-CRT source fixture uses a separate explicit and global pool,
+2000th/2001st boundary, filtered and invalid states, NaN and equality
+cases, distortion phases 95..100, live post-cleanup positions, scaled
+and unscaled actor damage, clipping and captured successor. Cleanup and
+item creation are observation boundaries in this fixture; their real
+maintained implementations participate in the linked comparison graph.
