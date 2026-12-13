@@ -463,3 +463,27 @@ parameters through test-only boundaries. It covers gate disabled, early
 with/without selection, late threshold, old row release, color endpoints,
 master increments and timer/publication order. Native runtime equivalence
 remains open.
+
+## Time-expanding and full-playfield rectangle wrappers (`00407A30`, `00408C30`)
+
+The first owner uses the real 43C4 first timer at +18/+1C. Before integer
+frame 30 it returns without sweeping. Until frame 90 the top edge is
+448-(fraction-30)*448/60, rounded to float; afterwards it is zero.
+Pass width384, height448-top and center (0,(448+top)/2,0) to both real
+sweep services. The second owner passes the full 384x448 playfield. Each
+reads the inverted low distortion bit separately for record and laser
+sweeps, and ignores both return values. The native wrappers leave the
+size vector's Z lane uninitialized; the maintained source explicitly
+sets it to zero, rather than reproduce undefined C++ reads. Both service
+predicates use XY; the laser service also copies the complete vector.
+The unused saved Z value therefore is not a claim of raw native state
+identity.
+
+Targeted cold primary owners: **170/167**, all nine external roles, and
+**112/117**, five of seven native roles with equivalent constant-folded
+center/height replacing native double448 and half. A second expression
+using center.y as the intermediate top gave 171/167 and was discarded.
+Both focused VC9 source fixtures pass threshold, fractional-time, full
+height and live flag reload examples with test-only sweep observers.
+No exact promotion; the source avoids artificial qualifiers and
+uninitialized storage to force the missing instructions.

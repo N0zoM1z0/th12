@@ -1150,3 +1150,5 @@ CleanupSessionActorRecordsInRectangle
 SweepSessionOwner43c4Rectangle
 UpdateSessionOwner43c4Sweep
 InitializeSessionOwner43c4Sweep
+SweepSessionExpandingRectangle
+SweepSessionFullRectangle

@@ -1151,3 +1151,5 @@ CleanupSessionActorRecordsInRectangle,0x0040CD00,function
 SweepSessionOwner43c4Rectangle,0x0046ABE0,function
 UpdateSessionOwner43c4Sweep,0x0046A970,function
 InitializeSessionOwner43c4Sweep,0x0046A5F0,function
+SweepSessionExpandingRectangle,0x00407A30,function
+SweepSessionFullRectangle,0x00408C30,function
