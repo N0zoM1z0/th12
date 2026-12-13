@@ -2687,6 +2687,9 @@ the VM's frame-relative stack, not element indexes. Float offsets and global
 references pass through native float-to-integer conversion. Negative -1 pops
 for reads; other negative values use global read slots +4/+C. Every negative
 write target, including -1, uses global pointer slots +8/+10 instead of popping.
+Opcodes 43/45 perform the typed pop into that destination. The raw store
+precedes the top/tag update, and conversion reinterprets the live destination
+without an intermediate float spill. See [the alias cases](SCRIPT_INTERPRETER.md#pop-directly-into-the-live-assignment-destination).
 
 Empty-pop fallback differs by owner: standalone readers retain the incoming -1,
 integer argument reads retain the index, and float argument reads retain the

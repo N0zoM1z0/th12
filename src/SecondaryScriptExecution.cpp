@@ -276,28 +276,14 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 43:
             {
                 int *destination = SecondaryIntDestination(self);
-                SecondaryValue value;
-                if (PopRaw(&self->stack, &value))
-                {
-                    *destination = value.integer;
-                    self->stack.top = Add(self->stack.top, -4);
-                    if (self->stack.data[self->stack.top] == 'f')
-                        { SecondaryValue current; current.integer = *destination; *destination = static_cast<int>(current.real); }
-                }
+                PopValue(&self->stack, 'i', destination);
                 break;
             }
             case 44: PushFloat(&self->stack, ReadSecondaryFloatArgument(self, 0)); break;
             case 45:
             {
                 float *destination = SecondaryFloatDestination(self, 0);
-                SecondaryValue value;
-                if (PopRaw(&self->stack, &value))
-                {
-                    *destination = value.real;
-                    self->stack.top = Add(self->stack.top, -4);
-                    if (self->stack.data[self->stack.top] == 'i')
-                        { SecondaryValue current; current.real = *destination; *destination = static_cast<float>(current.integer); }
-                }
+                PopValue(&self->stack, 'f', destination);
                 break;
             }
             case 50: IntegerOperation<50>(&self->stack); break;

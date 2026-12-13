@@ -43,6 +43,19 @@ struct Manager : SecondaryManager
     virtual float ReadGlobalFloat(int reference) { assert(reference == -2); return globalReal; }
     virtual float *GlobalFloatPointer(int reference) { assert(reference == -2); return &globalReal; }
 };
+struct AliasedDestinationManager : Manager
+{
+    virtual int *GlobalIntPointer(int reference)
+    {
+        assert(reference == -2 && main.stack.top == 8);
+        return &main.stack.top;
+    }
+    virtual float *GlobalFloatPointer(int reference)
+    {
+        assert(reference == -2 && main.stack.top == 8);
+        return reinterpret_cast<float *>(main.stack.data);
+    }
+};
 struct MathDestinationManager : Manager
 {
     int destinationCalls;
@@ -168,6 +181,35 @@ void ValuesAndMath()
       FinishOne(m,s); assert(Near(m.globalReal,1.75f) && m.destinationCalls==1);
       assert(m.main.stack.top==0); }
 }
+void AliasedAssignments()
+{
+    {
+        AliasedDestinationManager m; Stream s;
+        Args(s.Add(43, 1, 1))[0].integer = -2;
+        PushInt(m, 20);
+        m.main.stack.data[16] = 'f';
+        // The destination write changes top before the tag is popped.
+        FinishOne(m, s);
+        assert(m.main.stack.top == 0 && m.main.stack.data[0] == 'i');
+    }
+    for (int convert = 0; convert < 2; ++convert)
+    {
+        AliasedDestinationManager m; Stream s;
+        Args(s.Add(45, 1, 1))[0].real = -2.0f;
+        // The low byte becomes the tag before conversion. The upper bytes
+        // would form a signaling NaN if read through an x87 float load.
+        unsigned int word = convert ? 0x7fa12369u : 0x7fa12366u;
+        assert(PushSecondaryValue(&m.main.stack, convert ? 'f' : 'i', &word) == 0);
+        FinishOne(m, s);
+        assert(m.main.stack.top == 0);
+        SecondaryValue actual;
+        memcpy(&actual.bits, m.main.stack.data, sizeof(actual.bits));
+        // Compare stored bits: VC9 may keep a cast-to-float operand wide
+        // inside a comparison instead of rounding it to binary32.
+        const unsigned int expected = convert ? 0x4eff4247u : word;
+        assert(actual.bits == expected);
+    }
+}
 void Control()
 {
     for (int opcode=12;opcode<=14;++opcode)
@@ -275,6 +317,6 @@ void CallsAndThreads()
 }
 int main()
 {
-    Arithmetic(); ValuesAndMath(); Control(); CallsAndThreads();
+    Arithmetic(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
     return 0;
 }

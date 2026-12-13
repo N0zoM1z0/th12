@@ -239,6 +239,32 @@ and increases the total extent. Returning the second typed pop directly to
 54/58 folds five other push sites; doing so for all five integer arithmetic
 arms adds three push sites. Neither variant is selected.
 
+### Pop directly into the live assignment destination
+
+Opcodes 43 and 45 resolve the destination first and inline the ordinary
+typed pop at `00467478` and `004674E5`. The value word is stored before the
+live top is decremented for the tag. The conversion then reads that same
+destination as float (43) or integer (45), without reinterpreting a rounded
+x87 copy. If the destination aliases the stack top or the tag byte, the
+tag operation sees the preceding store. A real-CRT fixture exercises both
+aliases, the unconverted NaN word, and the rounded integer-to-float word.
+
+Both cold interpreter graphs now have the direct destination `FLD`/`FILD`,
+43/45 intervals of 76/76 and 82/82 bytes, and all 198 native field roles.
+The overall extent rises from 7,222 to 7,234 (native 7,194), but summed
+absolute case-interval deviation drops from 138 to 80 bytes, including
+smaller errors in 54/56/58 and exact-length 59/70 paths. The `0x128/0x120`
+frame and the VM/push register differences remain. Strict comparison still
+rejects the complete owner; matched interval lengths grant no exact credit.
+The two affected exact units (polar pair and actor-context scheduler) both
+pass strict cold replay.
+
+The native push has 32 direct inbound calls, all in this interpreter, and
+no absolute reference. Reordering the real type/value parameters in a
+diagnostic did not give DL; two orders instead merged one of the 32 calls.
+The independent push probe has the native parameter placement, but does not
+establish the reconstructed caller ABI.
+
 ## Actual-source execution
 
 ```bash
