@@ -264,3 +264,25 @@ and negative width. It checks full 20-byte node retention and the observed
 script, offset, flag and allocation/publication order through test-only
 provider observations. The test passes. These observations do not claim actual
 animation/item provider execution or native game equivalence.
+
+### Protected rectangle list service (`0x004285F0`)
+
+The 114-byte sibling of the circular list service captures the head at master
++18, then copies all three words of each original vector to master+470 and
++47C. It captures each successor before dispatch, excludes transition state 1
+and a zero byte at node+7D, passes the original two pointers and item flags to
+virtual slot+18 with protection fixed to 1, and sums the returned counts.
+The nominal `__stdcall` C++ source and the real curve rectangle worker in the
+small linked context recover the native private EDI/ESI pointer ABI and RET4.
+The native direct-call references include 40760B, 407678, 4076F3, 407ACA,
+408C98 and 46AC4A. The boundary is reviewed and the origin remains indeterminate.
+
+The targeted cold build and strict linked comparison of
+`apply-rectangle-to-session-objects` prove a full primary 114-byte PE/MAP/PDB
+contribution, one uniquely replayed DIR32 at offset 1, and zero differences.
+Only this list owner gains exact credit; the curve worker remains a frontier.
+`test-session-object-rectangle-area-service.py` passes with the VC9 real CRT:
+empty list, raw-bit copies including NaNs and signed zero, nonzero byte gate,
+state exclusion, original argument pointers, forced protection, accumulated
+returns and mutation of a visited node's next pointer. The virtual observer
+exists only in the test; no concrete-family runtime equivalence is asserted.

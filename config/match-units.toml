@@ -34898,3 +34898,19 @@ linkages = [
   { offset = 1167, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 2361 },
   { offset = 1323, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
 ]
+
+[units.apply-rectangle-to-session-objects]
+artifact_kind = "linked-pe"
+source = "src/SessionObjectRectangleAreaService.cpp"
+inputs = ["src/SessionObjectRectangleAreaService.hpp", "src/LaserDataConstruction.hpp"]
+support_sources = ["src/LaserCurveRectangleArea.cpp", "probes/session-object-rectangle-area-service-context.cpp"]
+output_dir = "build/match-linked/SessionObjectRectangleAreaService"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
+entry = "SessionObjectRectangleAreaServiceProbe@16"
+functions = ["ApplyRectangleToSessionObjects"]
+symbol = "?ApplyRectangleToSessionObjects@@YGHPBUCameraVector@@0I@Z"
+target_address = 0x004285F0
+size = 114
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SessionOwner44f4@@3PAXA", target = 0x004B44F4, addend = 0 },
+]

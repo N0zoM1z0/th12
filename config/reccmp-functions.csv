@@ -1136,3 +1136,4 @@ StepSessionActorRecordControl2000000,0x0040C230,function
 StepSessionActorRecordControl8000000,0x0040C3B0,function
 StepSessionActorRecordControl400,0x0040C480,function
 LaserCurveInf::Slot18,0x0042D9C0,function
+ApplyRectangleToSessionObjects,0x004285F0,function
