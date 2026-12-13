@@ -74,6 +74,10 @@ unsigned int rendererMarkers[3];
 RenderBatchView *layoutRenderers[4];
 int layoutLookups[4];
 bool observeLayout;
+const unsigned char *heightRecord;
+unsigned char *liveHeightOperand;
+const int heightValues[4] = {-16777217, 16777217, -5, 7};
+int heightLookups;
 float fades[4];
 int fadeCount;
 
@@ -147,6 +151,12 @@ AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *renderer, Animat
 {
     if (id.value < 2000 || id.value >= 2008) return 0;
     const int slot = id.value - 2000;
+    if (liveHeightOperand && child.entry == heightRecord)
+    {
+        assert(heightLookups < 4 && slot == 3 + heightLookups);
+        memcpy(liveHeightOperand, &heightValues[heightLookups], sizeof(int));
+        ++heightLookups;
+    }
     if (observeLayout)
     {
         assert(slot >= 3 && slot <= 6);
@@ -304,6 +314,22 @@ int main()
             assert(Vm(slot).offset.x == 20.0f + layout && Vm(slot).extraOffset.y == 0.0f);
         }
     }
+
+    Script height;
+    height.Text(0, 15, "ab"); // Seven bytes, so the following operand is unaligned.
+    int originalHeight = 42;
+    heightRecord = height.Add(0, 25, sizeof(originalHeight), &originalHeight);
+    future = height.Add(10, 0);
+    Start(height);
+    liveHeightOperand = height.bytes + (heightRecord - height.bytes) + 4;
+    assert((reinterpret_cast<size_t>(liveHeightOperand) & 3u) != 0);
+    heightLookups = 0;
+    assert(!ExecuteSessionRetainedAnimation(&child) && child.entry == future);
+    liveHeightOperand = 0;
+    heightRecord = 0;
+    assert(heightLookups == 4);
+    assert(Vm(3).extraOffset.y == -16777216.0f && Vm(4).extraOffset.y == 16777216.0f);
+    assert(Vm(5).extraOffset.y == -5.0f && Vm(6).extraOffset.y == 7.0f);
 
     Script binding;
     binding.Integer(0, 13, 2); binding.Integer(0, 14, 3); binding.Add(1, 0);

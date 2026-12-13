@@ -39,6 +39,11 @@ struct RetainedInstruction
     unsigned short frame;
     unsigned char opcode, length;
 };
+struct RetainedIntegerInstruction
+{
+    RetainedInstruction header;
+    int operand;
+};
 #pragma pack(pop)
 struct RetainedMasterFiles
 {
@@ -64,6 +69,7 @@ struct RetainedReplayMode
     int mode;
 };
 typedef char RetainedExecutionLayout[(sizeof(RetainedInstruction) == 4 &&
+    offsetof(RetainedIntegerInstruction, operand) == 4 &&
     offsetof(SessionRetainedAnimationStorageView, unknown090) == 0x90 &&
     offsetof(SessionRetainedAnimationStorageView, unknown09c) == 0x9c &&
     offsetof(SceneAnimationVmView, extraOffset) + offsetof(CameraVector, y) == 0x440 &&
@@ -81,6 +87,10 @@ __forceinline int IntOperand(const SessionRetainedAnimationStorageView *self)
     int operand;
     memcpy(&operand, self->entry + sizeof(RetainedInstruction), sizeof(operand));
     return operand;
+}
+__forceinline float HeightOperand(const SessionRetainedAnimationStorageView *self)
+{
+    return static_cast<float>(reinterpret_cast<const RetainedIntegerInstruction *>(self->entry)->operand);
 }
 __forceinline SessionHostStorageView *Host()
 {
@@ -300,13 +310,13 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
         {
             RenderBatchView *renderer = g_RenderBatch;
             SceneAnimationVmView *vm = FindTextVm(renderer, self->animationIds[3]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            vm->extraOffset.y = HeightOperand(self);
             vm = FindTextVm(renderer, self->animationIds[4]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            vm->extraOffset.y = HeightOperand(self);
             vm = FindTextVm(renderer, self->animationIds[5]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            vm->extraOffset.y = HeightOperand(self);
             vm = FindTextVm(renderer, self->animationIds[6]);
-            vm->extraOffset.y = static_cast<float>(IntOperand(self));
+            vm->extraOffset.y = HeightOperand(self);
             break;
         }
         case 23:

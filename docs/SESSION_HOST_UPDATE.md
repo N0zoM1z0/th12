@@ -215,9 +215,9 @@ Retaining the actual `RenderSpriteText` adapter recovers the formatter's
 EDI font input and, in the interpreter, the native EBP child, `0x48` frame,
 and early stack load before saving ESI/EDI. Put the clock on the left of
 the due-frame comparison to restore native memory-versus-register `CMP`
-and `JL`. The first `0x79` bytes now agree in a prefix diagnostic excluding
-the two bound absolute operands; the following branch target and the full
-owner still need comparison. The new cold contribution is **4,380/4,468
+and `JL`. The first `0x79` bytes agree after binding the input-state and
+scale operands in a prefix diagnostic. The following branch target and
+the full owner still differ. The cold adapter contribution is **4,380/4,468
 bytes** with all **136 calls and 152 absolute roles**, all three tables,
 and no extra roles. Opcode 11 keeps both zero resets at 141/140 bytes;
 opcode 17 keeps both formatted event paths at 699/709. The 10-byte
@@ -229,6 +229,28 @@ providers leaves these sizes and roles unchanged; adding the real lookup
 to the earlier formatter/timer graph folded a renderer sample and lookup.
 The strict extent gate still rejects the interpreter. The exact standalone
 tick keeps its own recipe, in which the interpreter is normal COFF instead.
+
+### Read each text height from the packed instruction
+
+Opcode 25 rereads the signed value at live entry `+4` after each of its
+four lookups. Use the packed integer record for the float conversion so
+VC9 emits four `FILD [reg+4]` loads instead of moving the operand through
+an integer stack temporary. The focused fixture puts the record at an
+unaligned address and changes the signed payload at each lookup. It
+checks the four independent stores, including rounding on both sides of
+`2^24`.
+
+The selected cold interval is **129/133** instead of 161/133. All four
+lookup calls remain. The full **4,348/4,468** owner keeps all **288 field
+roles**, the native frame and receiver, and the same zero-difference
+121-byte prefix diagnostic. Its complete extent is still unequal. The
+32-byte exact standalone tick and the retained real-CRT fixture pass.
+
+Adding the real child-script lookup to this graph produces 4,464/4,468
+bytes with all 288 roles. It restores a 122/125-byte opcode 13, but expands
+14 to 361/298 and replaces the native `0x48` frame with `0x50`. Adding the
+real registry lookup and sprite bind providers as well folds a renderer
+sample and one lookup again. Do not choose either control on extent alone.
 
 ### Opcode 21 completion setup (`00421350`)
 
