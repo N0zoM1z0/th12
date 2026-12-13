@@ -274,3 +274,44 @@ body size, call roster and interval deviation of the earlier checkpoint; the
 float reader still replayed zero differences. Retaining the real sprite-by-ID
 caller in the current VM link did not restore the binder's EDX file argument:
 the binder remained 399/392 and the interpreter audit was unchanged.
+
+### Independent generated width and position staging
+
+Keep opcode 104's narrowed width as a distinct float payload before joining
+opcode 105's count read. The four-byte copy preserves the narrowed bits
+without a second floating-point store. This restores the missing float
+reader in the 104 interval without widening the stack frame. Applying a
+volatile temporary or readback only to 104 also separated the calls, but
+expanded the frame to `0x184`; applying it to both arms folded them again.
+
+Pair the two live cubic control vectors while retaining the per-lane read
+order and separate VM stores. Apply the captured-lane decode to opcode 48
+but keep its two aggregate position writes. This recovers part of the
+neighboring interval lost by the two-vector-only control. Combined with the
+separate 104 capture, the selected cold worker is **13,336/12,992** bytes,
+**429/435 fields**, and **270/271 direct calls**. Its frame is `0xE4` instead
+of `0xFC` (native `0xD4`), interval deviation 1,024 instead of 1,046,
+104/105 are 63/52 and 94/94, and the 100/48 intervals are 515/460 and
+352/317. All 110 destination classes are retained. The event marker timer
+still inlines. The equal-size 105 interval and call roster give no exact
+credit; strict whole-owner comparison still rejects the extent.
+
+The source fixture covers signed-zero literal widths, referenced width
+rounding and shared count writes, and both opcode-48 position destinations
+with referenced values at the float rounding boundary.
+
+For 29/31/33/35/37/39, the native reads round both operands into separate
+float homes. The typed reference-lane control keeps all twelve calls and
+ordered predicates, cuts the complete contribution to 13,300 bytes and
+reduces interval deviation to 988. Its 29/37 intervals remain 98 bytes
+against 68/65: it duplicates literal loads and the normal-advance tail.
+The local-float and pair-array comparison controls both give 13,328 bytes
+instead. These post-checkpoint controls are not selected. Also, the reported
+75 interval includes the native wait continuation and X-motion prefix;
+its 102-byte deviation is not missing opcode-75 logic.
+
+Re-linking through actual host registration and its retained interpreter
+keeps the 13,336-byte ANM extent, `0xE4` frame and 270 call roles. The native
+event path marks flag bit 0 before publishing the next instruction; a control
+with that source order changes the local code but does not recover the timer
+call or reduce the full extent. Neither control replaces the selected recipe.

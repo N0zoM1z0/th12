@@ -236,6 +236,40 @@ void GeneratedWidthAndCount()
         unsigned int mode = opcode == 104 ? 15 : 16;
         assert(vm.flags == (0x20000041u | (mode << 23)));
         assert(vm.width == 16777216.0f && vm.integers[0] == 9);
+
+        Program literal;
+        Command &literalSetup = literal.Add(opcode);
+        literalSetup.args[0].integer = static_cast<int>(0x80000000u);
+        literalSetup.args[1].integer = 11;
+        literal.Add(2);
+        Start(vm, literal);
+        assert(Execute(vm) == 1 && vm.integers[0] == 11);
+        unsigned int widthBits;
+        memcpy(&widthBits, &vm.width, sizeof(widthBits));
+        assert(widthBits == 0x80000000u);
+    }
+}
+void DirectPositionLanes()
+{
+    Program program;
+    Command &position = program.Add(48, 0, 7);
+    position.args[0].real = 10000.0f;
+    position.args[1].real = 10001.0f;
+    position.args[2].real = 10002.0f;
+    program.Add(2);
+    for (int extra = 0; extra <= 1; ++extra)
+    {
+        Vm vm; Start(vm, program);
+        vm.integers[0] = 16777217;
+        vm.integers[1] = -16777217;
+        vm.integers[2] = 31;
+        vm.position.x = 120.0f;
+        vm.extraOffset.x = 121.0f;
+        if (extra) vm.flags |= 0x200;
+        assert(Execute(vm) == 1);
+        const CameraVector &selected = extra ? vm.extraOffset : vm.position;
+        assert(selected.x == 16777216.0f && selected.y == -16777216.0f && selected.z == 31.0f);
+        assert(extra ? vm.position.x == 120.0f : vm.extraOffset.x == 121.0f);
     }
 }
 void ScalarResultTails()
@@ -1597,7 +1631,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); OrderedComparisons();
+    EntryAndClock(); ArithmeticAndReferences(); GeneratedWidthAndCount(); DirectPositionLanes(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); GeometryAndTweenPhase();
     ActorFactoryPublication();

@@ -39,9 +39,8 @@ __forceinline double Real(Vm *vm, Instruction *instruction, int index)
         value = ReadAnimationFloatArgument(Arguments(vm), static_cast<float>(value));
     return value;
 }
-// The cubic tween resolves each lane from the captured instruction and
-// narrows only when that lane reaches its float vector component.
-__forceinline double ReadPositionCurveOperand(Vm *vm, Instruction *instruction, int index)
+// Resolve the captured position lane; narrow only at its float component.
+__forceinline double ReadPositionOperand(Vm *vm, Instruction *instruction, int index)
 {
     const float &value = instruction->Operands()[index].real;
     if (instruction->references & (1u << index))
@@ -433,17 +432,17 @@ Dispatch:
     {
         if (vm->flags & 0x200)
         {
-            float z = static_cast<float>(Real(vm, instruction, 2));
-            float y = static_cast<float>(Real(vm, instruction, 1));
-            float x = static_cast<float>(Real(vm, instruction, 0));
+            float z = static_cast<float>(ReadPositionOperand(vm, instruction, 2));
+            float y = static_cast<float>(ReadPositionOperand(vm, instruction, 1));
+            float x = static_cast<float>(ReadPositionOperand(vm, instruction, 0));
             CameraVector position = {x, y, z};
             vm->extraOffset = position;
         }
         else
         {
-            float z = static_cast<float>(Real(vm, instruction, 2));
-            float y = static_cast<float>(Real(vm, instruction, 1));
-            float x = static_cast<float>(Real(vm, instruction, 0));
+            float z = static_cast<float>(ReadPositionOperand(vm, instruction, 2));
+            float y = static_cast<float>(ReadPositionOperand(vm, instruction, 1));
+            float x = static_cast<float>(ReadPositionOperand(vm, instruction, 0));
             CameraVector position = {x, y, z};
             vm->position = position;
         }
@@ -493,21 +492,21 @@ Dispatch:
     }
     case 100:
     {
-        CameraVector control1, control2;
-        control1.x = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 1));
-        control1.y = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 2));
-        control1.z = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 3));
-        control2.x = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 7));
-        control2.y = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 8));
-        control2.z = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 9));
+        CameraVector controls[2];
+        controls[0].x = static_cast<float>(ReadPositionOperand(vm, instruction, 1));
+        controls[0].y = static_cast<float>(ReadPositionOperand(vm, instruction, 2));
+        controls[0].z = static_cast<float>(ReadPositionOperand(vm, instruction, 3));
+        controls[1].x = static_cast<float>(ReadPositionOperand(vm, instruction, 7));
+        controls[1].y = static_cast<float>(ReadPositionOperand(vm, instruction, 8));
+        controls[1].z = static_cast<float>(ReadPositionOperand(vm, instruction, 9));
         vm->positionTween.duration = Integer(vm, instruction, 0);
-        vm->positionTween.control1 = control1;
-        vm->positionTween.control2 = control2;
+        vm->positionTween.control1 = controls[0];
+        vm->positionTween.control2 = controls[1];
         vm->positionTween.mode = 8;
         vm->positionTween.initial = (vm->flags & 0x200) ? vm->extraOffset : vm->position;
-        float z = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 6));
-        float y = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 5));
-        float x = static_cast<float>(ReadPositionCurveOperand(vm, instruction, 4));
+        float z = static_cast<float>(ReadPositionOperand(vm, instruction, 6));
+        float y = static_cast<float>(ReadPositionOperand(vm, instruction, 5));
+        float x = static_cast<float>(ReadPositionOperand(vm, instruction, 4));
         CameraVector target = {x, y, z};
         vm->positionTween.target = target;
         ResetVector(vm->positionTween);
@@ -672,14 +671,18 @@ Dispatch:
         vm->height = static_cast<float>(Real(vm, instruction, 1));
         break;
     case 104:
+    {
         SetGeneratedMode(vm, 15);
-        width = static_cast<float>(Real(vm, instruction, 0));
-        goto SetWidthAndCount;
+        const float narrowed = static_cast<float>(Real(vm, instruction, 0));
+        // Keep this width capture separate before joining the count read.
+        memcpy(&vm->width, &narrowed, sizeof(narrowed));
+        goto SetCount;
+    }
     case 105:
         SetGeneratedMode(vm, 16);
         width = static_cast<float>(Real(vm, instruction, 0));
-    SetWidthAndCount:
         vm->width = width;
+    SetCount:
         vm->integers[0] = Integer(vm, instruction, 1);
         break;
     // Arithmetic and value services.

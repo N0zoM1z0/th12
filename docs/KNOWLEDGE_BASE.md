@@ -30,6 +30,15 @@ line cursors and the stage-6/7 completion branches. Its 4,336/4,468-byte
 candidate has all 152 absolute roles after restoring live stage and clear
 record reads. Compare the full registered graph, not just the opcode table. See [the host and its retained interpreter](SESSION_HOST_UPDATE.md).
 
+## Animation VM width capture and curve controls
+
+Preserve the independent 104/105 generated-width reads and share only the
+count write. A narrow float payload copy in 104 avoids both a folded reader
+and a volatile-local expansion of the interpreter frame. Paired controls in
+100 and captured position lanes in 48 retain the aggregate writes. The
+selected ANM graph is now 13,336/12,992 with one missing native call (the event
+timer) and the `0xE4/0xD4` frame still open. See [the full worker](ANIMATION_VM_EXECUTION.md#independent-generated-width-and-position-staging).
+
 ## Animation VM float argument reader
 
 The [float reader](ANIMATION_VM_ARGUMENTS.md) is cold exact at 568 bytes and
