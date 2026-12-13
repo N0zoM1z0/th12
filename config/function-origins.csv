@@ -985,6 +985,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045C150,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0045C260,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0045C3A0,unknown,SceneVmDrawing,indeterminate,unknown,th12-scene-vm-drawing-origin-2026-11-26
+0x0045C4D0,unknown,SceneRawPrimitiveDrawing,indeterminate,unknown,th12-scene-raw-primitives-origin-2026-12-13
+0x0045C560,unknown,SceneRawPrimitiveDrawing,indeterminate,unknown,th12-scene-raw-primitives-origin-2026-12-13
+0x0045C6B0,unknown,SceneRawPrimitiveDrawing,indeterminate,unknown,th12-scene-raw-primitives-origin-2026-12-13
 0x0045C800,unknown,SceneVmDrawing,indeterminate,unknown,th12-scene-vm-drawing-origin-2026-11-26
 0x0045C900,unknown,SceneVmDrawing,indeterminate,unknown,th12-scene-vm-drawing-origin-2026-11-26
 0x0045CDF0,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-mode-origin-2026-11-25

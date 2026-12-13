@@ -1217,3 +1217,6 @@ SessionActorFilesUpdateCallback
 RunFramePulseWorker
 FramePulseThread
 StartFramePulseWorker
+SubmitSceneAnimationQuad
+DrawSceneDiffuseStrip
+DrawSceneDiffuseFan
