@@ -30,12 +30,13 @@ int LaserLineInf::Slot08()
 {
     LineUpdateFields &fields = *reinterpret_cast<LineUpdateFields *>(this);
     LaserLineInitialDataView &settings = *reinterpret_cast<LaserLineInitialDataView *>(&extension);
-    CameraVector scratch = {0.0f, 0.0f, 0.0f};
+    CameraVector scratch;
+    scratch.z = 0.0f;
     float scalar;
-    do
+Decode:
+    Slot00();
+    if (fields.controlFlags)
     {
-        Slot00();
-        if (!fields.controlFlags) break;
         int completed = 0;
         if (fields.controlFlags & 1) completed = Slot28();
         if (fields.controlFlags & 4) completed += Slot2c();
@@ -69,8 +70,8 @@ int LaserLineInf::Slot08()
             }
         }
         if (protection) --protection;
-        if (!completed) break;
-    } while (true);
+        if (completed) goto Decode;
+    }
 
     if (settings.value010 > length)
     {
@@ -90,7 +91,8 @@ int LaserLineInf::Slot08()
         if (settings.value018 > 0.0f && settings.value018 < length + fields.removedLength)
         {
             scalar = settings.value018 - fields.removedLength;
-            length = settings.value010 = scalar;
+            length = scalar;
+            settings.value010 = scalar;
             if (length <= 0.0f) return 1;
         }
     }

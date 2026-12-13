@@ -191,3 +191,35 @@ The XY-only contact and screen predicates do not read the scratch Z lane.
 cold producer gives **1,237/1,233** bytes, 30/32 native linkage roles bound,
 with a missing double1 and an animation-scale read. Strict extent comparison
 rejects the worker. This is source progress, not exact promotion.
+
+### Retain the single control redispatch entry
+
+The initial C++ do/while spelling duplicated the virtual decoder call at the
+loop tail. Retain one explicit decode continuation so completion goes back
+to the same live virtual call and flags test, as in the native function.
+Keep the separate length store before the settings target update on exhaustion.
+The endpoint and contact use scratch XY set by the polar provider; initialize
+only the otherwise unspecified scratch Z lane, which the actual geometry
+providers do not consume. No uninitialized C++ reads or artificial alignment
+padding are introduced. Alignment controls on the real scalar, vector and
+rectangle temporary produced 1247, 1222 and 1209 bytes, with a 0x28 aligned
+frame rather than the native 0x20; they are not selected.
+
+The final selected cold primary contribution is **1,206/1,233**, all 12
+native indirect call sites (the earlier candidate had a duplicate decoder)
+and 30/32 external linkage roles, with no additional or anonymous fields.
+The two missing native reads are the double-one multiplier of the rounded
+wait decrement and a branch-specific scale load; the compiler folds the
+identity multiply and shares one scale computation. The final frame is
+unaligned 0x20, so exact codegen remains open. The shorter length is not
+claimed as a closer match by itself. Strict full-owner extent comparison
+rejects this frontier.
+
+The focused `test-laser-line-update.py` fixture passes with the actual
+worker, polar, geometry and timer code. A compiler-generated test vtable
+observes ten live control calls, flag clearing and redispatch, wait and
+protection clocks, length growth versus movement, the separate total limit
+at +46C, exhaustion, endpoint culling, collision rectangle, graze cadence,
+width threshold, VM scales and secondary VM suppression. The actual contact,
+graze and VM call arguments are observed by test-only providers; full game
+runtime equivalence remains open. No exact promotion.
