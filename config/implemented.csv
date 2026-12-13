@@ -1190,3 +1190,4 @@ InvokeReferenceTrailingEmitter
 ReadTextSurface
 WriteTextSurface
 BlendTextSurface
+UpdateSecondaryBeamShot

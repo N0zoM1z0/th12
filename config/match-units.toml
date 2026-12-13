@@ -36903,3 +36903,35 @@ target_address = 0x0044E210
 size = 657
 linkages = [
 ]
+
+[units.update-secondary-beam-shot]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotBeamUpdate.cpp"
+inputs = ["src/SecondaryShotBeamUpdate.hpp", "src/SecondaryShotFactory.hpp", "src/SessionReferencesLifetime.hpp", "src/SoundEffectEnqueue.hpp"]
+support_sources = ["src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-shot-beam-update-context.cpp"]
+output_dir = "build/match-linked/SecondaryShotBeamUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryShotBeamUpdateProbe@24"
+functions = ["UpdateSecondaryBeamShot"]
+symbol = "?UpdateSecondaryBeamShot@@YIHPAUSecondaryActorReferencesView@@PAUSecondaryShotView@@@Z"
+target_address = 0x0043A6B0
+size = 331
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 34, type = "DIR32", symbol = "__real@3f80000000000000", target = 0x004A3D40, addend = 0 },
+  { offset = 110, type = "DIR32", symbol = "__real@408f400000000000", target = 0x004A3D30, addend = 0 },
+  { offset = 117, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004CF4E8, addend = 7040 },
+  { offset = 125, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 },
+  { offset = 130, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 146, type = "DIR32", symbol = "__real@407c000000000000", target = 0x004A3D50, addend = 0 },
+  { offset = 162, type = "DIR32", symbol = "__real@403c000000000000", target = 0x004A4140, addend = 0 },
+  { offset = 182, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 212, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4, addend = 0 },
+  { offset = 230, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC, addend = 0 },
+  { offset = 248, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 257, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+  { offset = 269, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004B4514, addend = 0 },
+  { offset = 286, type = "REL32", symbol = "?RequestSoundEffectStop@@YGXH@Z", target = 0x00453F10, addend = 0 },
+  { offset = 315, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
+]
