@@ -1107,6 +1107,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00462A80,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
 0x00462DB0,unknown,InputState,indeterminate,unknown,th12-linked-core-origin-2026-11-25
 0x00462EC0,authored_game,InputState,authored,high,th12-borrowed-core-review-2026-11-25
+0x00463260,unknown,KeyboardInputVariants,indeterminate,unknown,th12-keyboard-input-variants-origin-2026-12-13
+0x004635D0,unknown,KeyboardInputVariants,indeterminate,unknown,th12-keyboard-input-variants-origin-2026-12-13
 0x00463910,unknown,MenuInput,indeterminate,unknown,th12-menu-input-origin-2026-11-26
 0x00463980,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004639D0,unknown,ArchiveCodecs,indeterminate,unknown,th12-archive-codecs-origin-2026-11-25

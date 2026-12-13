@@ -1221,3 +1221,5 @@ StartFramePulseWorker,0x0044D140,function
 SubmitSceneAnimationQuad,0x0045C4D0,function
 DrawSceneDiffuseStrip,0x0045C560,function
 DrawSceneDiffuseFan,0x0045C6B0,function
+PollIndexedKeyboardInput,0x00463260,function
+ReadCombinedInputButtons,0x004635D0,function

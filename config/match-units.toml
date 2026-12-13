@@ -7,7 +7,7 @@ target_sha256 = "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad671782762
 [units.poll-keyboard-input]
 artifact_kind = "coff"
 source = "src/KeyboardInput.cpp"
-inputs = ["src/InputBackend.hpp", "src/InputState.hpp"]
+inputs = ["src/InputBackend.hpp", "src/InputState.hpp", "src/KeyboardButtonMapping.hpp"]
 object = "build/match/KeyboardInput.obj"
 profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
 functions = ["PollKeyboardInput"]
@@ -5750,7 +5750,7 @@ linkages = [
 [units.merge-joystick-input]
 artifact_kind = "linked-pe"
 source = "src/JoystickInput.cpp"
-inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp"]
+inputs = ["src/JoystickInput.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/KeyboardButtonMapping.hpp"]
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 functions = ["MergeJoystickInput"]
 symbol = "?MergeJoystickInput@@YIII@Z"
@@ -31044,7 +31044,7 @@ frontier = true
 artifact_kind = "linked-pe"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 source = "src/RuntimeSceneUpdate.cpp"
-inputs = ["src/RuntimeSceneStartup.hpp", "src/RuntimeSessionLifetime.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/MainWindow.hpp", "src/InputBackend.hpp", "src/SoundQueue.hpp", "src/AnimationDocument.hpp"]
+inputs = ["src/RuntimeSceneStartup.hpp", "src/RuntimeSessionLifetime.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/MainWindow.hpp", "src/InputBackend.hpp", "src/SoundQueue.hpp", "src/AnimationDocument.hpp", "src/KeyboardButtonMapping.hpp"]
 support_sources = ["src/RuntimeSoundUpdates.cpp", "src/SoundQueue.cpp", "src/KeyboardInput.cpp", "src/AnimationDocumentSlots.cpp", "src/RuntimeModeTransition.cpp", "src/RuntimeSecondarySessionCreation.cpp", "src/DebugTraces.cpp", "probes/runtime-scene-update-context.cpp"]
 normal_support_sources = ["src/DebugTraces.cpp"]
 output_dir = "build/match-linked/RuntimeSceneUpdate"
@@ -37658,4 +37658,49 @@ linkages = [
   { offset = 265, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
   { offset = 287, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
   { offset = 309, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 8 },
+]
+
+[units.poll-indexed-keyboard-input]
+frontier = true
+artifact_kind = "coff"
+source = "src/KeyboardInputVariants.cpp"
+inputs = ["src/KeyboardInputVariants.hpp", "src/KeyboardButtonMapping.hpp", "src/InputBackend.hpp", "src/InputState.hpp"]
+object = "build/match/KeyboardInputVariants.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["PollIndexedKeyboardInput"]
+symbol = "?PollIndexedKeyboardInput@@YGIH@Z"
+target_address = 0x00463260
+size = 867
+relocations = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 37, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8 },
+  { offset = 46, type = "DIR32", symbol = "?g_KeyboardPollingEnabled@@3HA", target = 0x004CF3FC },
+  { offset = 58, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 79, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x00498244 },
+  { offset = 419, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 455, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 820, type = "REL32", symbol = "?MergeJoystickInput@@YIII@Z", target = 0x00462A80 },
+  { offset = 836, type = "REL32", symbol = "?UpdateInputRepeatState@@YIXPAUInputStateView@@@Z", target = 0x00465440 },
+  { offset = 854, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
+]
+
+[units.read-combined-input-buttons]
+artifact_kind = "coff"
+source = "src/KeyboardInputVariants.cpp"
+inputs = ["src/KeyboardInputVariants.hpp", "src/KeyboardButtonMapping.hpp", "src/InputBackend.hpp", "src/InputState.hpp"]
+object = "build/match/KeyboardInputVariants.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["ReadCombinedInputButtons"]
+symbol = "?ReadCombinedInputButtons@@YAIXZ"
+target_address = 0x004635D0
+size = 825
+relocations = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138 },
+  { offset = 25, type = "DIR32", symbol = "?g_KeyboardPollingEnabled@@3HA", target = 0x004CF3FC },
+  { offset = 37, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x004CEE78 },
+  { offset = 58, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x00498244 },
+  { offset = 398, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 434, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x004CE908 },
+  { offset = 799, type = "REL32", symbol = "?MergeJoystickInput@@YIII@Z", target = 0x00462A80 },
+  { offset = 814, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]

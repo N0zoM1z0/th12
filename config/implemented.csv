@@ -1220,3 +1220,5 @@ StartFramePulseWorker
 SubmitSceneAnimationQuad
 DrawSceneDiffuseStrip
 DrawSceneDiffuseFan
+PollIndexedKeyboardInput
+ReadCombinedInputButtons
