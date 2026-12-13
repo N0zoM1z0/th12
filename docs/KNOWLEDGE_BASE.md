@@ -4121,10 +4121,13 @@ initialization preserves other flags and an initialized timer's scale pointer.
 
 Frame subtraction wraps integer NEG before conversion to float, including
 INT_MIN. The real-CRT i386 examples cover this edge, both reset branches and
-scaled offset behavior. The called offset provider remains the independent
-106/96-byte frontier; its supported ABI permits the two new helper dependency
-gates to close without granting it exact credit. Existing provider contexts
-are unchanged. R01 B's six tween initializers are the next source package.
+scaled offset behavior. The called offset provider was a 106/96-byte
+frontier at this checkpoint; its supported ABI allowed the two helper
+bindings without granting the provider exact credit. It later matched in the
+[Stage drawing graph](STAGE_DRAWING.md#exact-timer-offset-at-00464a20): both
+paths must reread the published float before truncation, and the near-unit
+addition must load the fraction first. R01 B's six tween initializers were
+the next source package.
 
 ## R01 B typed tween setup and capture frontiers
 

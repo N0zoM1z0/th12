@@ -148,6 +148,28 @@ void TimerAndOverlayExamples()
     Reset();StageTimerView timer={9,3,3.5f,&g_AnimationTimeScale,0x80};g_AnimationTimeScale=1.005f;
     AddStageTimerOffset(&timer,-1);assert(timer.previous==3 && timer.current==2 && timer.fraction==2.5f && timer.flags==0x80);
     g_AnimationTimeScale=0.5f;timer.fraction=0.25f;AddStageTimerOffset(&timer,-1);assert(timer.previous==2 && timer.current==0 && timer.fraction==-0.25f);
+
+    g_AnimationTimeScale = 1.0f;
+    timer.fraction = 16777216.0f;
+    AddStageTimerOffset(&timer, 1.0f);
+    assert(timer.previous == 0 && timer.current == 16777216 && timer.fraction == 16777216.0f);
+
+    g_AnimationTimeScale = 1.5f;
+    timer.fraction = -25165820.0f;
+    AddStageTimerOffset(&timer, 16777215.0f);
+    assert(timer.previous == 16777216 && timer.current == 2 && timer.fraction == 2.0f);
+    assert(timer.scale == &g_AnimationTimeScale && timer.flags == 0x80);
+
+    g_AnimationTimeScale = 0.99f;
+    timer.fraction = 0.0f;
+    AddStageTimerOffset(&timer, 100.0f);
+    assert(timer.previous == 2 && timer.current == 99);
+    g_AnimationTimeScale = 1.01f;
+    timer.fraction = 0.0f;
+    AddStageTimerOffset(&timer, 100.0f);
+    assert(timer.previous == 99 && timer.current == 101);
+    g_AnimationTimeScale = 0.5f;
+
     SceneAnimationVmView a,b;a.Reset();b.Reset();a.id=26;b.id=27;
     renderer->layers[26].nextInDrawLayer=&a;renderer->layers[27].nextInDrawLayer=&b;
     stage->scriptFlags=1;StageRuntime(&g_MainRuntime).fogEnabled=1;StagePresentation(stage).accent=1;

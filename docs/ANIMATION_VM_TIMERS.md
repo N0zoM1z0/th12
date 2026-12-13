@@ -34,12 +34,11 @@ preserves INT_MIN without introducing signed-overflow UB. Negating the float
 instead would produce the wrong sign for INT_MIN. Actual VM call `0045643B`
 passes its timer at +68 in ESI and the resolved integer in EAX.
 
-`AddStageTimerOffset` remains owned source in `StageTimerOffset.cpp` and a
-separate code-generation frontier: this selected context emits 106 bytes versus
-96 native bytes. Its ESI timer / stack float / RET4 interface is preserved.
-Exactness of the 20-byte caller establishes its complete callee binding, not
-exact acceptance of that provider. Existing `set-stage-timer` and
-`add-stage-timer-offset` producer inputs are unchanged and were not replayed.
+The offset provider originally emitted 106 of the native 96 bytes in this
+graph. Exactness of the 20-byte caller established the callee binding, not
+exactness of that provider. A later [Stage drawing comparison](STAGE_DRAWING.md#exact-timer-offset-at-00464a20)
+closed the 96-byte offset owner and all four fields by recovering the live
+fraction reads. Its ESI timer / stack float / `RET 4` interface is unchanged.
 No RNG/vector aliases are consumed by these owners; their established contracts
 remain in architecture without speculative or duplicate storage declarations.
 

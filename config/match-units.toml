@@ -7255,7 +7255,7 @@ linkages = [
 ]
 
 [units.add-stage-timer-offset]
-frontier = true
+frontier = false
 artifact_kind = "linked-pe"
 source = "src/StageTimerOffset.cpp"
 inputs = ["src/StageSceneDrawing.hpp"]

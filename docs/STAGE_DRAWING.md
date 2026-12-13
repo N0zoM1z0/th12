@@ -13,7 +13,7 @@ priority eleven. R03 C2 corrected the earlier incomplete five-word declaration.
 | 00406550 | SelectRuntimeCamera | 62 | 70 | frontier |
 | 00430A70 | ApplyStagePerspectiveCamera | 361 | 361 | frontier: fifteen differences |
 | 004611D0 | DrawSceneAnimationLayer | 126 | 125 | frontier |
-| 00464A20 | AddStageTimerOffset | 96 | 106 | frontier |
+| 00464A20 | AddStageTimerOffset | 96 | 96 | exact |
 
 All six complete native extents have contiguous instruction/CFG coverage with
 no external interior references or inline tables. Every decoded instruction is
@@ -90,6 +90,26 @@ both calls, so mutations can skip or replace following VMs. The renderer
 receiver remains captured. MainRuntime flag 8000 is reloaded before unlock;
 clearing it during a callback leaves the lock/depth held, matching native.
 
+## Exact timer offset at `00464A20`
+
+Publish the rounded fraction before converting it to the integer frame.
+Read the live fraction first in the near-unit path; in the scaled path,
+round the product through the incoming amount's float home before adding
+the previous fraction. Both paths convert a fresh read of the stored
+fraction. This gives the native ESI timer, stack amount and `RET 4`.
+A reload-only control gets the full 96-byte extent but commutes the first
+x87 addition. A qualified store in both paths folds the separate returns.
+
+Cold `add-stage-timer-offset` in the Stage drawing graph matches the
+complete 96-byte PE/MAP/PDB contribution: both bound constants and both
+`__ftol2_sse` calls replay with zero differences. The real-CRT Stage fixture
+checks both strict near-unit endpoints, addition at `2^24`, and scaled
+cancellation that would differ without the intermediate float rounding.
+Separate support audits bind the same four fields and match all 96 bytes
+inside the cold animation VM, actor state, and retained interpreter graphs.
+Those enclosing owners still fail their complete-extent checks. All 13
+previously exact source-dependent units passed targeted cold replay.
+
 ## Compiler and source examples
 
 All fourteen affected units have complete cold reports and current input/tool/
@@ -103,9 +123,9 @@ After R03 C2's required sixth argument, the primary drawing entry retains a
 selection is 70/62. Perspective owns all 361 bytes and replays every native field,
 but fifteen bytes differ because VC9 commutes x87 addition/multiplication
 operands. Their floating-point and instruction-order differences are not waived.
-Layer traversal remains 125/126, and timer offset 106/96. Their complete
-size guards reject both frontiers. The real VM drawing producer and the native
-float-accumulation/store scheduling remain concrete follow-up leads.
+Layer traversal remains 125/126. The earlier timer-offset comparison was
+106/96: it kept the private timer ABI but forwarded a stack temporary instead
+of reloading the fraction from the timer after storing it.
 
 The exact [actor camera selector](ACTOR_INSTRUCTIONS.md) uses the real
 variable-renderer flush graph. In that context, capturing `g_RenderBatch`

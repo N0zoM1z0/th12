@@ -58,7 +58,11 @@ Related accepted checkpoints include the 62-byte camera selector, 228-byte
 positioned script binder, 185-byte preserving binder, 35-byte damage position
 translator, 1,228-byte script viewer update and
 [142-byte script scheduler](SCRIPT_CALLS.md#scheduler-caller-context). The
-canonical scheduler graph uses the actual actor-state parent and interpreter.
+[96-byte timer offset](STAGE_DRAWING.md#exact-timer-offset-at-00464a20) also
+matches as support in the cold animation VM, actor state, and retained
+interpreter graphs. It is distinct from the assignment provider
+`SetStageTimer` in the event-timer split. The canonical scheduler graph
+uses the actual actor-state parent and interpreter.
 The selected camera graph uses real variable-renderer flush callers; the actual
 dispatcher still specializes
 its sole constant-input call. The seven-byte `0x0044A860` ending update callback
