@@ -2350,3 +2350,11 @@ and its creation dependencies as an additional root, with or without the
 real animation interpreter, leaves this dispatcher at the same extent,
 call roster, and publisher stack inputs. The title-context match does not
 carry over just by adding the title caller.
+
+The verified direct inbound sites to primary-front at `004612D0` are
+`00415DF9`, `00415ED9`, and `004161C8` in the dispatcher, `0041C723`
+in actor animation creation, `004616CA` in general scene creation, and
+`004617D8` in related scene creation. The dispatcher recipe already includes
+the actor and general creators; related creation is a separate native caller
+not present in that recipe. This is evidence for testing a real caller context,
+not proof that adding it will recover EBX input.

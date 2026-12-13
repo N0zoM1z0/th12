@@ -20,6 +20,11 @@ it neither adds new proof nor removes a previous acceptance in `matches.csv`.
 
 ## Discard as complete families
 
+Before deleting a cache, verify that no TH12 build, test, replay, or analysis
+job is using it. Do not kill another checkout's processes. Check that the
+paths are ignored and contain no tracked files; keep unfinished source work
+and durable findings before removing its scratch evidence.
+
 `build/` contains rebuildable comparison outputs, PE/MAP/PDB/COFF files,
 support objects, test executables and receipts. Delete a generated family
 with its receipts, not a subset of files. Private experiment sources, raw

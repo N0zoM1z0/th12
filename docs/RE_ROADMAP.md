@@ -8,8 +8,8 @@ R04 C actor dispatcher, state and related owners have substantial source but
 remain nonexact. Earlier R04 A/B scoped dependency gates do not close their
 native codegen, product or runtime gates.
 
-This is the execution order for future reconstruction. Current totals and
-acceptance states come from [progress](PROGRESS.md) and the existing ledgers;
+The dependency order below is a planning default. Current totals and
+acceptance states come from [progress](PROGRESS.md) and the ledgers;
 batch planning does not change those states. The tracked candidate review is
 complete, while executable gaps, indeterminate provenance and whole-product
 ownership remain open. `config/build.toml` is still a skeleton, and `build.py`

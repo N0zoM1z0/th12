@@ -4,12 +4,10 @@ Read [agent rules](../AGENTS.md) and [the compact handoff](RE_HANDOFF.md) first.
 [Checkpoint history](RE_CHECKPOINTS.md) provides context rather than an
 active task queue. The handoff records the latest transfer and its cache policy.
 [Progress](PROGRESS.md) is generated from the ledgers. Topic documents retain
-batch evidence and failed hypotheses; their historical codegen results must
-be read with the named producer context. The handoff identifies the latest
-results and storage policy. Historical raw reports/private scripts under
-`.analysis/` and generated comparison caches under `build/` were intentionally
-removed at the operator's request; paths in topic notes label past experiments.
-Recreate a selected owner from its maintained recipe before comparing it.
+batch evidence and failed hypotheses; read historical codegen results with
+their named producer context. Scratch paths in topic notes label past
+experiments, not files needed for setup. Recreate only the selected owner's
+generated family before comparing it; see the [artifact policy](RE_ARTIFACTS.md).
 A source test is separate from original-game runtime validation, and diagnostic
 anchor executables are never run.
 

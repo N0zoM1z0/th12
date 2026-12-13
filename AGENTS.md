@@ -7,15 +7,12 @@ Reconstruct the original Japanese TH12 1.00b executable. Read the current
 existing work. Use English for maintained documentation and commit messages.
 Use the commit prefix the operator assigns to the current agent; ask if none
 was given. Do not reuse an outgoing agent's prefix by default. REA skills and
-MCP tools are allowed alongside the repository-local analysis scripts. Keep the existing
-comparison scripts and acceptance rules as the authority for exact matches.
+MCP tools are allowed alongside the repository-local analysis scripts. The
+existing comparison scripts and acceptance rules govern exact matches.
 
-The operator authorized initial publication to the public `N0zoM1z0/th12`
-repository, using TH10's README and GitHub metadata template, followed by
-removal of machine-specific paths from Git history and a force push. This
-supersedes the earlier local-only instruction for those publications. Subsequent
-reconstruction work and local commits do not imply permission to push again;
-keep later commits local unless the operator explicitly requests a push.
+Keep commits local unless the operator explicitly requests a push.
+Past publication and history-cleanup authorizations do not carry over to
+future commits or transfers.
 
 Prioritize exact reconstruction and useful knowledge. Inspect the relevant
 owner, write natural C/C++, compile early, compare the complete affected extent,

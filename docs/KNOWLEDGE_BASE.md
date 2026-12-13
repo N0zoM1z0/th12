@@ -26,9 +26,10 @@ reviewed 10-byte exact adapter, not an extension of the preceding draw owner.
 The retained child executes its own `+18h` clock and the host advances the
 separate `+4` clock on success. The child interpreter is now sourced across
 all 28 cases in native order, including independent text overlay and plain
-line cursors and the stage-6/7 completion branches. Its 4,336/4,468-byte
-candidate has all 152 absolute roles after restoring live stage and clear
-record reads. Compare the full registered graph, not just the opcode table. See [the host and its retained interpreter](SESSION_HOST_UPDATE.md).
+line cursors and the stage-6/7 completion branches. The selected retained
+interpreter is 4,348/4,468 bytes with all 136 calls and 152 absolute roles.
+Its native `0x48` frame and live operand reads do not make the whole owner
+exact. See [the host and its retained interpreter](SESSION_HOST_UPDATE.md).
 
 ## Animation VM width capture and curve controls
 
@@ -79,8 +80,9 @@ Actual ANM callers preserve the stack mode and both byte endpoints for
 `004599B0`. A scoped size preference recovers the ordered prefix; publish
 the final previous-frame reset as a store, not a read-modify-write. The
 complete 132-byte primary alpha setup is exact with its scale field.
-The 60/107 scale pair callers separately capture Y then X before duration;
-the selected VM is 13,300/12,992 and still lacks its event timer call.
+The 60/107 scale pair callers separately capture Y then X before duration.
+The 13,300-byte checkpoint preceding the event timer split still lacked that
+call.
 See [tween setup](ANIMATION_VM_TWEEN_SETUP.md#match-primary-alpha-through-the-actual-interpreter).
 
 ## Animation VM float argument reader

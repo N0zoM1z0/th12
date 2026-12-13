@@ -1,11 +1,10 @@
 # TH12 reconstruction handoff
 
-Transfer checkpoint: 2026-12-12. No active task or publication permission is
-assigned by this document. Start with [agent rules](../AGENTS.md), the working
-tree, and the selected owner's source, recipe and topic notes. The last
-reconstruction commit before cleanup was `9602186`. Its longer checkpoint log
-is available with `git show 9602186:docs/RE_HANDOFF.md`; it contains historical
-results and superseded work queues, not instructions to resume them.
+Transfer checkpoint: 2026-12-13. This document does not assign an active task,
+commit prefix or publication permission. Start with [agent rules](../AGENTS.md),
+the live Git status, and the chosen owner's source and recipe. The
+[checkpoint history](RE_CHECKPOINTS.md) records earlier rounds; it is not a
+work queue.
 
 ## Status and authority
 
@@ -33,13 +32,16 @@ selected graph does not prove its private ABI in other callers' graphs.
 
 ## Current large-owner frontiers
 
-The table records the last selected observations, not a claim that the producer
-outputs are still present. All sizes are candidate/native.
+The table records selected observations, not a claim that the producer outputs
+are still present. Sizes are candidate/native. Start with a large owner and
+its real callers or providers; historical topic sections explicitly labeled
+as diagnostics are not selected recipes.
 
 | Owner | Last result and open issue |
 | --- | --- |
 | [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md#retain-the-recovered-publisher-bodies) | **17,624/17,740**, 143 ordered classes and all 486 direct-call roles after matching the publishers in the separate title graph. All 348 decoded absolute fields bind. Relative release, publisher VM placement, projection and laser-factory ABI, and the `0x320/0x308` frame remain open. |
 | [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#bind-the-closed-ribbon-turn-constant) | **13,300/12,992**, 435 decoded fields but 270/271 calls. The timer split and native fallback test reach **13,248/12,992** with all 271 calls and 435 roles in a diagnostic; finish the affected inline consumers before selecting it. The 132-byte alpha initializer stays exact and the worker frame is `0xE4/0xD4`. |
+| [Generic script interpreter `0x00467170`](SCRIPT_INTERPRETER.md#pop-directly-into-the-live-assignment-destination) | **7,234/7,194** in both graphs, all 198 native field roles and all selector bytes. Direct typed assignments restore opcode 43/45's 76/82-byte intervals and reduce interval deviation from 138 to 80. The frame is `0x128/0x120`, with ESI VM and stack tags rather than native EDI/DL. A 7,194-byte diagnostic still fails exhaustive field comparison. |
 | [Title main-menu update `0x0043FDE0`](TITLE_SCENE_LIFETIME.md#main-menu-repeat-reads-and-difficulty-publication) | **5,204/5,092**, all 156 field roles. Both repeat loads and both actor-difficulty publications are present. The opening and interactive intervals are still 2,397/2,289 and 1,770/1,720; the Extra return paths merge. |
 | [Title options display](TITLE_SCENE_LIFETIME.md#join-the-final-visible-tens-lookup) | `ApplyTitleOptions` is **4,122/3,836**, all 110 native roles plus two lookup calls. Join the final visibility lookup without dropping either related-script walk. `HighlightTitleOptions` is **4,883/4,476**, all 61 roles. The sprite binder ABI and lookup branch layout remain open. |
 | [Retained item update `0x00425C20`](SECONDARY_ITEM_UPDATE.md) | **5,064/5,072**, complete worker source and three dispatch tables. The cold callback graph has 160/162 absolute fields and 87 calls, missing two release roles and duplicating two event roles. The actual ending pair gives an EDI cursor and ESI angle argument, but the angle loses its aligned frame (149/158). Keep the independent angle recipe exact. Work on the value effect continuation and worker frame `0x84/0x8C`. |
@@ -52,7 +54,6 @@ outputs are still present. All sizes are candidate/native.
 | [Scene factory and publishers](SCENE_ANIMATION_FACTORY.md#match-all-four-publishers-in-the-actual-title-graph) | The actual title graph matches both **123-byte** back publishers and both **118-byte** front publishers. The general creator, caller-specific publisher registers, and publication release tails remain open in the large dispatcher. |
 | [Laser initialization](LASER_LINE_INITIALIZATION.md) and [factory/boundary](LASER_CONSTRUCTION.md) | Line Slot04 **758/758**, 16 roles, 12 native offsets; integrated preserving binder still stacks the file argument. Factory **207/208** with a stacked settings pointer instead of native EDI. Slot40 **691/677** standalone, **701/677** in the dispatcher. All are nonexact. |
 | [Session record tick](SESSION_ACTOR_RECORD_TICK.md) and [decoder](SESSION_ACTOR_EMISSION.md) | Tick **1,630/1,586** with 56 fields/30 calls. Decoder **2,948/2,932** in the selected `/GS-` graph. Live redispatch and many workers are implemented; frame, private registers, stores and branch placement remain open. |
-| [Generic script interpreter](SCRIPT_INTERPRETER.md#pop-directly-into-the-live-assignment-destination) | **7,234/7,194** in both graphs, all 198 native field roles and all selector bytes. Direct typed assignments restore opcode 43/45's 76/82-byte intervals and reduce interval deviation from 138 to 80. Opcode 84 keeps both pushes and `__ftol2_sse`. The VM still uses ESI rather than EDI, tags stack rather than use DL, and frame is `0x128/0x120`. |
 
 Related accepted checkpoints include the 62-byte camera selector, 228-byte
 positioned script binder, 185-byte preserving binder, 35-byte damage position
