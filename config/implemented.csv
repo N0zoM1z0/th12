@@ -1176,3 +1176,5 @@ ResetRuntimeCameras
 SessionReplayOwnerDrawCallback
 DrawReplayNameKeyboard
 DrawReplayPauseMenu
+TransformSecondaryRecordsInMesh
+AdjustSecondaryRecordMotion
