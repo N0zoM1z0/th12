@@ -130,3 +130,14 @@ The script viewer Draw40F350/768 now has complete source and its callback40F660/
 is exact with the actual EDI receiver context. The drawing owner retains its
 strictly rejected scheduling frontier; see [drawing contracts](SCRIPT_VIEWER_DRAWING.md).
 No private-ABI annotation is justified by this dependency's exact result alone.
+
+## Queue compaction cursors
+
+`AdvanceAsciiTextQueue` (004022A0) decrements each record's +12C word with
+unsigned wrapping arithmetic and retains the record if the resulting signed
+value is nonnegative. The selected independent record, destination and
+lifetime cursors recover the native EBP owner, ESI retained count, EAX index,
+EBX input and EDI output. The cold owner is 125/native124 bytes; the former
+indexed loop was 100 bytes. Exact-size rejection remains. The new real-CRT
+fixture checks stable compaction, signed minimum wrap, raw float payloads,
+stale records and zero/negative counts. It passes. No exact credit.
