@@ -162,8 +162,8 @@ offset. Opcode 9 does the opposite: it resets Y at `00420609` and samples
 the renderer at `00420612`. Retain both orders, without changing the
 initial shared capture for 7/9 or the first pair's separate reads in 8.
 
-The cold registered graph now keeps the fourth lookup in opcode 7. The
-complete contribution is **4,384/4,468 bytes**, with **133/136 calls and
+The cold registered-only graph now keeps the fourth lookup in opcode 7.
+The complete contribution is **4,384/4,468 bytes**, with **133/136 calls and
 all 152 absolute roles**, no extra roles, and unchanged body order. The
 layout intervals are 265/259, 266/266, and 262/257 bytes. The wait reset
 and overlay formatter/event calls still fold. The frame remains `0x50`
@@ -202,6 +202,25 @@ that provider graph gives 4,324/4,468 and 286/288 field roles. Only one
 renderer operand and one lookup call then remain missing. The EDI/`0x50`
 entry and the shortened host callback are unchanged, so this is a graph
 control, not the selected interpreter or a new exact claim.
+
+### Selected dual-parent interpreter graph
+
+Build the alternate caller, not the interpreter, as normal COFF. This
+keeps the interpreter's stack input and `RET 4` while allowing LTCG with
+the registered host, real timers and positioned formatter. With both
+layout lookup orders restored, the cold full interpreter contribution is
+**4,412/4,468 bytes**, with all **136 calls and 152 absolute roles**, no
+extra roles, and all three native tables. The 10-byte registered callback
+and 41-byte decoder still have their previous extents. The wait interval
+is 141/140: the actual timer pair retains both zero resets and the sound
+edge. The actual formatter keeps both styled output/event paths, but its
+private font input still differs, and opcode 17 is 728/709.
+
+The interpreter holds the stack-sourced child in EDI rather than EBP and
+reserves `0x4C` rather than `0x48`. The strict extent gate still rejects it.
+Also bringing in the real lookup folds a renderer sample and a lookup;
+that control is not selected. The exact standalone tick keeps its own
+independent recipe, in which the interpreter is normal COFF instead.
 
 ### Opcode 21 completion setup (`00421350`)
 
