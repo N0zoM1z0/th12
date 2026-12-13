@@ -162,3 +162,32 @@ scripts/repo-python scripts/compare-linked-function.py --unit initialize-laser-l
 ```
 
 The final strict initializer comparison intentionally rejects its complete frontier.
+
+## Line family update (`00429610`)
+
+The native +08 slot runs virtual +00 before every control pass. When active
+flags are nonzero, dispatch the ten indicated virtual workers in native order
+(1,4,8,10h,40h,20h,100h,20000h,40000h,800000h), rereading the live flags.
+The wait at +188 decrements its fraction using the rounded-float near-unit
+bounds; expiry clears 1000h and contributes to the completed count. Decrement
+nonzero protection only on such a pass. Repeat decoding when any worker
+completed; do not impose a fixed iteration limit.
+
+Once controls settle, grow length toward settings+10 or move the origin by
+scaled velocity and accumulate removed length at +78. In the latter case a
+positive total limit at settings+18 bounds the remaining length and may
+terminate the laser. (The physical settings offsets are +10 and +18 relative
+to the embedded record.) The separate protection clock at +438 postpones the
+both-endpoints-offscreen test. Contact requires length >16 and width >3; use
+an origin offset of length/10, contact length length*4/5 and half-width below
+32 or width-(16+width)/2 otherwise. Classification 1 dispatches rectangle
+slot+18 with 32x32 size and protection 1; classification 2 registers every
+third graze-clock frame and advances that clock. The VM scales are refreshed
+from current width/length and sprite dimensions, the second VM runs only
+when removed length is ordered zero, and the third timer advances last.
+The XY-only contact and screen predicates do not read the scratch Z lane.
+
+`LaserLineUpdate.cpp` supplies the complete natural member. Initial selected
+cold producer gives **1,237/1,233** bytes, 30/32 native linkage roles bound,
+with a missing double1 and an animation-scale read. Strict extent comparison
+rejects the worker. This is source progress, not exact promotion.
