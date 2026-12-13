@@ -23,11 +23,15 @@ void __stdcall DrawReplayNameKeyboard(SessionReplayOwnerView *self, CameraVector
     ascii->QueueTextFormat(&position, g_TitleNameCursorFormat);
     ascii = g_AsciiScene;
     ascii->selectedIndex = -1;
+    // Native cursor cleanup restores the escaped by-value position before
+    // constructing the independent keyboard grid coordinates.
+    position.x = 48.0f;
 
     CameraVector keyPosition = {112.0f, 320.0f, 0.0f};
-    for (unsigned int key = 0; key < 91; ++key)
+    for (int key = 0; key < 91; ++key)
     {
-        ascii->selectedIndex = fields.second.position.current == static_cast<int>(key) ?
+        ascii = g_AsciiScene;
+        ascii->selectedIndex = fields.second.position.current == key ?
             0xffffff00u : 0xff808080u;
         int character;
         if (key < 88)
@@ -37,16 +41,17 @@ void __stdcall DrawReplayNameKeyboard(SessionReplayOwnerView *self, CameraVector
         else
             character = key == 89 ? 0x7f : 0x80;
         ascii->QueueTextFormat(&keyPosition, g_TitleNameCharacterFormat, character);
-        if (key % 13 == 12)
+        const unsigned int column = static_cast<unsigned int>(key) % 13;
+        if (column == 12)
         {
             keyPosition.x = 112.0f;
             keyPosition.y = static_cast<float>(keyPosition.y + 16.0);
         }
         else
             keyPosition.x = static_cast<float>(keyPosition.x + 18.0);
-        ascii = g_AsciiScene;
     }
-    g_AsciiScene->selectedIndex = -1;
+    ascii = g_AsciiScene;
+    ascii->selectedIndex = -1;
 }
 
 extern int g_SecondaryActorDifficulty;
@@ -70,12 +75,6 @@ namespace
 __forceinline unsigned int &TextStyle(AsciiSceneView *ascii)
 {
     return *reinterpret_cast<unsigned int *>(ascii->unknown18f94);
-}
-__forceinline StoredScoreEntryView &ScoreAt(int row)
-{
-    return reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-        records[g_SessionHostSecondarySelection + 2 * g_SessionHostPrimarySelection].
-        entries[g_SecondaryActorDifficulty][row];
 }
 }
 
@@ -185,20 +184,29 @@ int __stdcall DrawReplayPauseMenu(SessionReplayOwnerView *self)
         for (int row = 0; row < 10; )
         {
             ascii = g_AsciiScene;
+            ScoreRecordingWorkspaceView *workspace = reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);
             ascii->selectedIndex = row == selected ? 0xffffff00u : 0xff808080u;
-            StoredScoreEntryView *entry = &ScoreAt(row);
-            if (entry->timestamp)
+            StoredCharacterRecordView &bank =
+                workspace->records[g_SessionHostSecondarySelection + 2 * g_SessionHostPrimarySelection];
+            int difficulty = g_SecondaryActorDifficulty;
+            if (bank.entries[difficulty][row].timestamp)
             {
-                tm *date = _localtime64(&entry->timestamp);
-                entry = &ScoreAt(row);
+                tm *date = _localtime64(&bank.entries[difficulty][row].timestamp);
+                StoredCharacterRecordView &liveBank =
+                    reinterpret_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
+                        records[g_SessionHostSecondarySelection + 2 * g_SessionHostPrimarySelection];
+                StoredScoreEntryView &entry = liveBank.entries[g_SecondaryActorDifficulty][row];
                 ascii = g_AsciiScene;
                 ascii->QueueTextFormat(&position, g_PauseScoreDatedFormat, ++row,
-                    entry->name, static_cast<long>(entry->score), entry->rank, date->tm_year % 100,
-                    date->tm_mon + 1, date->tm_mday, g_TitleStageNames[entry->stage]);
+                    entry.name, static_cast<long>(entry.score), entry.rank, date->tm_year % 100,
+                    date->tm_mon + 1, date->tm_mday, g_TitleStageNames[entry.stage]);
             }
             else
+            {
+                StoredScoreEntryView &entry = bank.entries[difficulty][row];
                 ascii->QueueTextFormat(&position, g_PauseScoreUndatedFormat, ++row,
-                    entry->name, static_cast<long>(entry->score), entry->rank);
+                    entry.name, static_cast<long>(entry.score), entry.rank);
+            }
             position.y = static_cast<float>(position.y + 18.0);
         }
         ascii = g_AsciiScene;

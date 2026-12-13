@@ -42,3 +42,30 @@ colors, the animated and terminal name coordinates, both ranking paths,
 a nonzero score bank, and the valid/missing background and tint cases.
 This is a bounded source fixture, not a runtime comparison with the original
 game.
+
+### Recover the native keyboard loop and live score bank
+
+The 48.0f write targets the escaped by-value position passed to the
+formatter; keep that real store before creating the separate keyboard
+vector. A signed loop index and an ASCII scene reload at the loop head
+recover the native entry/backedge arrangement and the final independent
+global reload. The explicit unsigned column and direct column-expression
+controls agree. The selected cold graph now has a complete **362/362**
+keyboard, all 19 native field offsets and destinations, and exactly
+five differing bytes (275, 277, 282, 337, 346): ECX versus EAX in the
+column remainder and EDX versus ECX in the final color store. Strict
+receipt-bound comparison returns mismatch, not exact.
+
+The ranking path retains the captured bank before the timestamp gate
+and resamples the character, difficulty and workspace after localtime.
+The direct bank and inlined entry accessor controls both give a
+1161/1169 worker. In the selected explicit bank source the first three
+candidate case starts are 174/407/647 versus native 175/408/648; both
+initial case intervals have native lengths. The final case's default
+exit is at 1103 versus native 1111. All 64 external field roles and six
+local table fields are still decoded, and all 17 selector bytes agree.
+Native null-lookup register allocation, score address formation and
+epilogue placement remain open. Moving the child selection outside the
+lookup branch gives no improvement; retain the direct native-shaped
+branch. Fresh selected cold build and the real-CRT fixture pass
+compilation and state checks; strict worker comparison rejects extent.
