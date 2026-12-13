@@ -430,3 +430,36 @@ open. `test-session-owner-43c4-sweep-update.py` passes both lock modes with
 actual RNG sequence, mesh publication, id lookup, timer and expiry event,
 real binding-block release, and a test-only sweep observer. This is a
 focused source protocol, not native runtime equivalence.
+
+## Session 43C4 sweep mesh initialization (`0046A5F0`)
+
+The native 891-byte initializer takes the owner in ECX. Write +514=32,
++518=10 before creating retained effect type 4 at the live reference
+position. Save the first animation id, destroy any old +504 binding block,
+clear the pointer and create the genuine 4x17 stage mesh. Reset at
+reference X-95, Y=0, width190, height448; color the two inner vertex rows
+FF000080 except the last column, which remains white. Preserve the two
+actual distortion gate checks around grace timer 200, first master+14
+increment, XYZ capture and second master+14 increment. Each gate checks
+bit one (mask 1); at elapsed >=60 clear mask 22h and raw score, otherwise
+set mask 20h only when the global 43C4 selection gate is nonzero. Then
+queue positioned sound 33h and publish layer23 script1 from the host
+attached file at owner XYZ translated by (224,16,0). Use the actual
+file counter, allocation, flag and lock protocol. Store the third id
+before constructing the 44h transition and calling its initializer with
+(8,2,60,240,30,70). No synthetic animation or mesh owner is introduced.
+
+The selected targeted cold PE/MAP/PDB contribution is **888/891**, with
+38 of 39 ordinary native linked roles and an actual generated static EH
+entry. The candidate merges one repeated global 43C4 pointer load; the
+strict extent check rejects it and no EH or exact credit is asserted.
+The ordinary role diagnostic does not bind the private EH label via MAP;
+this is distinct from a missing ordinary dependency. The source fixture
+`test-session-owner-43c4-sweep-initialize.py` passes both lock modes, using
+real mesh construction, row setup, reset/publication, lookup, binding
+cleanup and primary list publication. It observes actual retained-effect,
+row animation creation, sound, overlay allocation/bind and transition
+parameters through test-only boundaries. It covers gate disabled, early
+with/without selection, late threshold, old row release, color endpoints,
+master increments and timer/publication order. Native runtime equivalence
+remains open.
