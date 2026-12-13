@@ -102,3 +102,16 @@ scripts/repo-python scripts/build-match-unit.py --unit refresh-session-value-ani
 scripts/repo-python scripts/compare-linked-function.py --unit refresh-session-value-animation-sprite-bank
 scripts/repo-python scripts/test-secondary-ending-spawn.py
 ```
+
+## Controller-relative away angle (0044AB60)
+
+The complete 155-byte owner validates the controller's ID in the secondary
+master's active actor list. A match uses the controller's own live actor
+position, not the validating list entry. The supplied point minus that
+position forms the two rounded deltas; coincident XY returns pi/2, and
+zero or missing IDs return zero. The aligned local float pair and rounded
+atan2 result reproduce the original private EDX/ESI inputs in the selected
+VC9 LTCG graph. The complete cold receipt-bound replay passes all three
+fields and 155 bytes with zero differences. The real-CRT controller math
+fixture additionally checks the opposite item-angle direction, independent
+validation actor, coincident point, cardinal directions and missing IDs.

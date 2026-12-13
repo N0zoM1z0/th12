@@ -1179,3 +1179,4 @@ DrawReplayNameKeyboard,0x004320F0,function
 DrawReplayPauseMenu,0x00432260,function
 TransformSecondaryRecordsInMesh,0x0041B1C0,function
 AdjustSecondaryRecordMotion,0x0041AE20,function
+SecondaryEndingControllerAwayAngle,0x0044AB60,function

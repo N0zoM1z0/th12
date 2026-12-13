@@ -16,7 +16,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/secondary-ending-controller-math'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SecondaryEndingItemPickup.cpp', 'tests/secondary-ending-controller-math.cpp']
+    sources = ['src/SecondaryEndingItemPickup.cpp', 'src/SecondaryEndingControllerAngle.cpp', 'tests/secondary-ending-controller-math.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

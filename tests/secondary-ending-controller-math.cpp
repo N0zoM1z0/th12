@@ -1,4 +1,5 @@
 #include "SecondaryEndingControllerMath.hpp"
+#include "SecondaryEndingControllerAngle.hpp"
 #include "SecondaryEndingItemPickup.hpp"
 #include "SecondaryMasterLifecycle.hpp"
 #include "AnimationVmEvents.hpp"
@@ -90,6 +91,23 @@ void PickupProviders()
     controller.secondaryActorId = 5;
     assert(fabs(SecondaryEndingItemAngle(&origin) - 0.78539816f) < 0.000001);
     assert(SecondaryEndingItemAngle(&actor->state.world.position) == 1.57079637f);
+    // Away-angle uses the opposite displacement and the passed controller,
+    // while the list only validates its ID.
+    assert(fabs(SecondaryEndingControllerAwayAngle(&controller, &origin) + 2.35619449f) < 0.000001);
+    assert(SecondaryEndingControllerAwayAngle(&controller, &actor->state.world.position) == 1.57079637f);
+    CameraVector east = {8.0f, 4.0f, 0.0f};
+    CameraVector north = {4.0f, 8.0f, 0.0f};
+    assert(SecondaryEndingControllerAwayAngle(&controller, &east) == 0.0f);
+    assert(SecondaryEndingControllerAwayAngle(&controller, &north) == 1.57079637f);
+    controller.secondaryActorId = 6;
+    assert(SecondaryEndingControllerAwayAngle(&controller, &origin) == 0.0f);
+    controller.secondaryActorId = 0;
+    assert(SecondaryEndingControllerAwayAngle(&controller, &origin) == 0.0f);
+    controller.secondaryActorId = 5;
+    master->first = 0;
+    assert(SecondaryEndingControllerAwayAngle(&controller, &origin) == 0.0f);
+    master->first = &node;
+
 
     controller.mode = -1;
     g_StageVariant = 2;
