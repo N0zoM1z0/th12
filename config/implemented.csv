@@ -1228,3 +1228,5 @@ EnableRuntimeDepthWrite
 DisableRuntimeDepthWrite
 FlushAndSetRuntimeRenderState
 CountSessionActorCornersInCircle
+StartRuntimeLoadingPresentation
+StopRuntimeSessionWorker

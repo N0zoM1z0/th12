@@ -37825,3 +37825,48 @@ linkages = [
   { offset = 367, type = "DIR32", symbol = "__real@42000000", target = 0x004A3D78 },
   { offset = 388, type = "DIR32", symbol = "__real@42800000", target = 0x004A3E04 },
 ]
+
+[units.start-runtime-loading-presentation]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeLoadingPresentationStart.cpp"
+inputs = ["src/RuntimeLoadingPresentationStart.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmBindings.hpp"]
+support_sources = ["src/RuntimeWorker.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/StageSceneStorage.cpp", "src/SceneAnimationRelations.cpp", "probes/runtime-loading-presentation-start-context.cpp"]
+output_dir = "build/match-linked/RuntimeLoadingPresentationStart"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeLoadingPresentationStartProbe@40"
+functions = ["StartRuntimeLoadingPresentation"]
+symbol = "?StartRuntimeLoadingPresentation@@YGXPAUMainRuntimeView@@PBUCameraVector@@@Z"
+target_address = 0x004305A0
+size = 281
+linkages = [
+  { offset = 41, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 59, type = "DIR32", symbol = "?g_RuntimeLoadingAnimations@@3PAUAnimationVmId@@A", target = 0x004B44FC, addend = 0 },
+  { offset = 79, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 97, type = "DIR32", symbol = "?g_RuntimeLoadingAnimations@@3PAUAnimationVmId@@A", target = 0x004B44FC, addend = 4 },
+  { offset = 117, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 127, type = "DIR32", symbol = "?g_RuntimeLoadingAnimations@@3PAUAnimationVmId@@A", target = 0x004B44FC, addend = 8 },
+  { offset = 142, type = "DIR32", symbol = "?g_RuntimeLoadingAnimations@@3PAUAnimationVmId@@A", target = 0x004B44FC, addend = 0 },
+  { offset = 148, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 },
+  { offset = 156, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 192, type = "DIR32", symbol = "?g_RuntimeLoadingAnimations@@3PAUAnimationVmId@@A", target = 0x004B44FC, addend = 4 },
+  { offset = 200, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+  { offset = 236, type = "DIR32", symbol = "?g_RuntimeLoadingAnimations@@3PAUAnimationVmId@@A", target = 0x004B44FC, addend = 8 },
+  { offset = 244, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 },
+]
+
+[units.stop-runtime-session-worker]
+artifact_kind = "linked-pe"
+source = "src/RuntimeLoadingPresentationStart.cpp"
+inputs = ["src/RuntimeLoadingPresentationStart.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmBindings.hpp"]
+support_sources = ["src/RuntimeWorker.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/StageSceneStorage.cpp", "src/SceneAnimationRelations.cpp", "probes/runtime-loading-presentation-start-context.cpp"]
+output_dir = "build/match-linked/RuntimeLoadingPresentationStart"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeLoadingPresentationStartProbe@40"
+functions = ["StopRuntimeSessionWorker"]
+symbol = "?StopRuntimeSessionWorker@@YGXPAUMainRuntimeView@@@Z"
+target_address = 0x00430590
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40, addend = 0 },
+]
