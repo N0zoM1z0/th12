@@ -817,3 +817,14 @@ linking. The new protocol fixture tests both callbacks, all six modes,
 positive/negative completion, inactive gate, other gates and invalid
 selection. Native private register placement and complete comparison
 remain open; no exact credit is claimed.
+
+The resumed link of the eight already compiled inputs gives dispatch
+224/232, with the native private EAX receiver and complete selector
+table. Its sweep and mode-2 providers use EAX instead of native EDI and
+stack respectively; mode 5 inherits ESI instead of native EDI. The
+zero register and epilogue layout also differ. Both registered callback
+contributions (7 and 6 bytes) compare with zero differences using the
+complete diagnostic PE/MAP/PDB and real dispatcher binding. The
+real-CRT source fixture passes all 18 mode/result combinations and the
+inactive/invalid gate cases. These are incremental diagnostics, not
+cold receipt-backed exact ledger entries.

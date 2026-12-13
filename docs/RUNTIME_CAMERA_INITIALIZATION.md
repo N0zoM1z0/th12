@@ -44,3 +44,23 @@ camera initializer and pause timing owners with the real VC9 CRT. Both
 receiver flag variants are checked against independent full-runtime byte
 expectations, including untouched fields and a deliberately different
 global flag. The fixture passes without graphics or original game files.
+
+## Unconditional default reset (00430F10)
+
+The separate complete 705-byte cdecl owner restores the same three global
+camera records without inspecting a receiver or the runtime mode flag.
+The middle camera has tag one; the first and third have tag zero. Unlike
+00430BE0, only the third position has Z=1000; first and middle positions
+are zero. All three viewports are unconditionally 0,0,640,480. Vector,
+field-of-view and depth defaults agree with the earlier initializer.
+Direction/right vectors, matrices, active-camera selection, flags, and
+all unrelated bytes remain untouched.
+
+The initial selected compile timed out during the anchor link. Reusing
+only the already compiled inputs gives a complete 699/705-byte
+diagnostic owner; all 62 absolute field occurrences bind to the native
+global offsets and the two floating constants. The first 34 instructions
+match after address normalization; subsequent x87 scheduling and viewport
+store interleaving differ. No cold receipt or exact credit is claimed.
+The focused real-CRT fixture passes two full-runtime sentinel comparisons
+with opposite mode flags and repeated reset, including untouched bytes.

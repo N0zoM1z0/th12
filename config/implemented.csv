@@ -1172,3 +1172,4 @@ EnterSessionOwner43c4Selection
 SessionOwner43c4UpdateCallback
 SessionOwner43c4DrawCallback
 UpdateSessionBombAction
+ResetRuntimeCameras
