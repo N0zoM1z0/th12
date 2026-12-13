@@ -1,4 +1,5 @@
 #include "SessionActorExplicitCircle.hpp"
+#include "SecondaryActorArea.hpp"
 #include "SessionActorRecordArea.hpp"
 #include "SessionActorFilesLifetime.hpp"
 #include "SecondaryActorConstruction.hpp"
@@ -110,25 +111,25 @@ void OwnedRecordSweep()
     assert(CleanupSessionActorRecordsInOwnedCircle(owner, &center, 10, 1, 0) == 0);
     assert(cleanupCalls == 1 && !itemCalls);
 }
-void ActorSweep()
+void ActorSweep(void (__stdcall *sweep)(const CameraVector *, float, int))
 {
     Reset();
     CameraVector center = {0, 100, 0};
     actors[0]->state.world.position.x = 26;
     actors[1]->state.world.position.x = 26.125f;
-    DamageSecondaryActorsInOwnedCircle(&center, 10, 1);
+    sweep(&center, 10, 1);
     assert(actors[0]->state.counter.value == 100001 && actors[1]->state.counter.scaled == 700000);
     assert(itemCalls == 1 && items[0].x == 26);
     Reset(); actors[0]->state.world.position.x = NaN();
-    DamageSecondaryActorsInOwnedCircle(&center, 10, 0);
+    sweep(&center, 10, 0);
     assert(actors[0]->state.counter.value == 200000 && actors[1]->state.counter.scaled == 600001);
     Reset(); center.x = -194; actors[0]->state.world.position.x = -194;
     actors[1]->state.world.position.x = -193.875f;
-    DamageSecondaryActorsInOwnedCircle(&center, 10, 1);
+    sweep(&center, 10, 1);
     assert(actors[0]->state.counter.value == 100001 && actors[1]->state.counter.scaled == 600001);
     assert(itemCalls == 1 && items[0].x == -193.875f);
     Reset(); center.x = 0; unlinkAfterItem = true;
-    DamageSecondaryActorsInOwnedCircle(&center, 10, 1);
+    sweep(&center, 10, 1);
     assert(itemCalls == 2 && actors[1]->state.counter.scaled == 600001);
 }
 }
@@ -164,7 +165,8 @@ int main()
         assert(actors[i]);
     }
     OwnedRecordSweep();
-    ActorSweep();
+    ActorSweep(DamageSecondaryActorsInOwnedCircle);
+    ActorSweep(DamageSecondaryActorsInCircle);
     for (int i = 0; i < 3; ++i) free(actors[i]);
     free(g_SecondaryMaster); free(otherOwner); free(owner);
     return 0;

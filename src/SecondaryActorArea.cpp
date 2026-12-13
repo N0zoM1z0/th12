@@ -5,11 +5,6 @@
 
 namespace
 {
-struct ActorAreaDelta
-{
-    float x, y;
-};
-
 __forceinline bool OutsideActorAreaItemScreen(const CameraVector &at)
 {
     return at.x + 2.0 <= -192.0 || at.x - 2.0 >= 192.0 ||
@@ -28,15 +23,17 @@ void __stdcall DamageSecondaryActorsInCircle(const CameraVector *center,
         SecondaryMasterActorNodeView *next = node->next;
         if (actor->state.flags & 0x800)
         {
-            const CameraVector &position = actor->state.world.position;
-            ActorAreaDelta delta = {position.x - center->x, position.y - center->y};
+            const CameraVector *position = &actor->state.world.position;
+            CameraVector delta;
+            delta.x = position->x - center->x;
+            delta.y = position->y - center->y;
             float reach = radius + 16.0;
             float squared = delta.x * delta.x + delta.y * delta.y;
             if (squared <= reach * reach)
             {
                 actor->state.counter.Subtract(99999);
-                if (!OutsideActorAreaItemScreen(position) && emitItems)
-                    CreateSecondaryItem(9, &position,
+                if (!OutsideActorAreaItemScreen(*position) && emitItems)
+                    CreateSecondaryItem(9, position,
                         -1.5707963705062866f, 0.6000000238418579f);
             }
         }

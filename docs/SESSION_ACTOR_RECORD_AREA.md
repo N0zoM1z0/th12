@@ -210,3 +210,27 @@ cases, distortion phases 95..100, live post-cleanup positions, scaled
 and unscaled actor damage, clipping and captured successor. Cleanup and
 item creation are observation boundaries in this fixture; their real
 maintained implementations participate in the linked comparison graph.
+
+### Restore the global-circle vector result homes
+
+The distinct 00414F40 circle continuation shares its numerical body
+with the already exact 00415340 owner, but not its native save/empty-list
+schedule. Rebuild the selected actual-provider graph rather than using
+the sibling's comparison. The original two-float delta source gives
+369/369, eleven bound roles with ten fixed offsets, 25 normalized byte
+differences and a 0Ch local frame in this graph. Use a CameraVector
+delta with only its two consumed coordinates assigned, matching the
+native vector projection without inventing a Z calculation. The
+selected cold result is 369/369 with the native 10h frame and twenty
+normalized differing bytes, all confined to the entry and final save
+schedule. All eleven field roles bind; ten have their native offsets.
+The strict field check still rejects the constant at the shifted
+entry offset. The separate inlined-counter, guarded do-loop and early
+successor controls did not improve the result.
+
+The shared real-CRT circle fixture now executes both independent
+continuations, with the maintained counter provider for the global
+one. It checks ordered reach equality, NaN exclusion, screen bounds,
+scaled and unscaled counter paths, and the captured successor after
+an item callback changes the current link. Both pass. The existing
+exact sibling source and recipe remain unchanged. No new exact credit.
