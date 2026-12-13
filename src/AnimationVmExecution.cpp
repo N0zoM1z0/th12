@@ -354,16 +354,32 @@ Dispatch:
         int sprite;
         if (vm->spriteSelector)
         {
-            int first = Integer(vm, instruction, 0);
-            unsigned int count = static_cast<unsigned int>(Integer(vm, instruction, 1));
+            int first;
+            if (instruction->references & 1)
+                first = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+            else
+                first = instruction->Operands()[0].integer;
+            unsigned int count;
+            if (instruction->references & 2)
+                count = static_cast<unsigned int>(ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer));
+            else
+                count = static_cast<unsigned int>(instruction->Operands()[1].integer);
             unsigned int word = RandomNext32(&g_TextRandomState);
             int input = Add(first, static_cast<int>(word % count));
             sprite = vm->spriteSelector(vm, input);
         }
         else
         {
-            int first = Integer(vm, instruction, 0);
-            unsigned int count = static_cast<unsigned int>(Integer(vm, instruction, 1));
+            int first;
+            if (instruction->references & 1)
+                first = ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[0].integer);
+            else
+                first = instruction->Operands()[0].integer;
+            unsigned int count;
+            if (instruction->references & 2)
+                count = static_cast<unsigned int>(ReadAnimationIntArgument(Arguments(vm), instruction->Operands()[1].integer));
+            else
+                count = static_cast<unsigned int>(instruction->Operands()[1].integer);
             unsigned int word = RandomNext32(&g_TextRandomState);
             sprite = Add(first, static_cast<int>(word % count));
         }

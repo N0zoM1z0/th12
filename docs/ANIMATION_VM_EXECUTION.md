@@ -597,3 +597,31 @@ objects. It passes all existing examples and 40 new integer arithmetic
 cases covering the five opcodes and all eight operand/destination
 reference masks, signed division and remainder, and direct literal
 destination writes. This is source protocol verification.
+
+### Recover the two random-sprite operand branches
+
+In opcode 102 the selector and non-selector paths each decode their
+own first sprite and unsigned range. Keep the reference and literal
+arms explicit for both inputs rather than using the generic integer
+capture. This preserves the separate argument reads and RNG calls,
+the live file selection after the selector returns, and advancement
+from the captured instruction.
+
+The fresh selected cold primary graph gives **13,096/12,992** bytes,
+all 435 native linked roles and 112 switch entries. Opcode 102's
+destination interval is now **240/240**, previously 212/240. Summed
+destination-interval deviation decreases from 630 to 598, even
+though the entire extent grows by 24 bytes. The native D4h frame
+and prior integer and captured-float arithmetic changes remain.
+Strict extent comparison still rejects the complete owner; no
+exact credit. Explicit comparison-float arms and a general wide
+reader for the cubic controls increased the deviation to 630 and
+626 respectively and were reverted.
+
+The affected real-CRT fixture was relinked with the updated VM,
+test driver and changed providers. Eight additional random-sprite
+examples cover all four literal/reference masks with and without
+the selector, unchanged inputs, two secondary RNG calls, no
+primary RNG calls, the live file replacement and the captured
+instruction advance. The fixture passes. Other historical caller
+graphs are not rebuilt for this checkpoint.

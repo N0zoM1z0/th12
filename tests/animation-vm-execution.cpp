@@ -577,6 +577,34 @@ void SpriteBindingAndRandom()
     assert(Execute(vm) == 1 && !vm.instruction && selectorCalls == previousCalls + 1);
     assert(vm.file == &secondFile && vm.spriteId == 8 && vm.spriteChangeTime == 9);
     assert(g_PrimaryRandomState.calls == primary && g_TextRandomState.calls == secondary + 2);
+    // Exercise the literal/reference decisions independently in both
+    // native random-sprite paths. The count of one makes the selected
+    // sprite deterministic without bypassing the actual RNG call.
+    for (int selector = 0; selector < 2; ++selector)
+    {
+        for (int mask = 0; mask < 4; ++mask)
+        {
+            choose.header.references = static_cast<unsigned short>(mask);
+            const int first = selector ? 4 : 8;
+            choose.args[0].integer = mask & 1 ? 10000 : first;
+            choose.args[1].integer = mask & 2 ? 10001 : 1;
+            Start(vm, random);
+            vm.file = &firstFile;
+            vm.spriteSelector = selector ? SelectSprite : NULL;
+            vm.integers[0] = first;
+            vm.integers[1] = 1;
+            vm.time.current = 11;
+            previousCalls = selectorCalls;
+            secondary = g_TextRandomState.calls;
+            assert(Execute(vm) == 1 && !vm.instruction);
+            assert(vm.spriteId == 8 && vm.spriteChangeTime == 11);
+            assert(vm.file == (selector ? &secondFile : &firstFile));
+            assert(selectorCalls == previousCalls + selector);
+            assert(g_PrimaryRandomState.calls == primary &&
+                g_TextRandomState.calls == secondary + 2);
+            assert(vm.integers[0] == first && vm.integers[1] == 1);
+        }
+    }
 }
 void RelatedFactoryRecursion()
 {
