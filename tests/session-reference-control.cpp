@@ -1,5 +1,6 @@
 #include "SessionReferenceControl.hpp"
 #include "SessionLowerCleanup.hpp"
+#include "SessionReferencesLifetime.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -38,6 +39,19 @@ int main()
         SetSecondaryReferenceMovementScale(scale);
         assert(memcmp(memory, expected, bytes) == 0);
     }
+    // The file getter follows the current owner, not cached file storage.
+    unsigned char *second = static_cast<unsigned char *>(calloc(1, bytes));
+    assert(second);
+    SessionReferencesLifetimePrefixView *firstOwner = reinterpret_cast<SessionReferencesLifetimePrefixView *>(memory);
+    SessionReferencesLifetimePrefixView *secondOwner = reinterpret_cast<SessionReferencesLifetimePrefixView *>(second);
+    firstOwner->file = reinterpret_cast<AnimationFileView *>(memory + 0x100);
+    secondOwner->file = reinterpret_cast<AnimationFileView *>(second + 0x200);
+    assert(GetSecondaryReferenceAnimationFile() == firstOwner->file);
+    g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(second);
+    assert(GetSecondaryReferenceAnimationFile() == secondOwner->file);
+    secondOwner->file = 0;
+    assert(GetSecondaryReferenceAnimationFile() == 0);
+    free(second);
     free(memory);
     free(expected);
     return 0;

@@ -1235,3 +1235,4 @@ SessionDistortionRecord::IncrementClears,0x0040D7F0,function
 SessionDistortionRecord::IncrementAttempts,0x0040D810,function
 HasSessionBombSelectionGate,0x00406F20,function
 SetSecondaryReferenceMovementScale,0x00406F30,function
+GetSecondaryReferenceAnimationFile,0x00406F50,function

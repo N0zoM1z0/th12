@@ -30,3 +30,19 @@ scripts/repo-python scripts/compare-coff-function.py --unit has-session-bomb-sel
 scripts/repo-python scripts/compare-coff-function.py --unit set-secondary-reference-movement-scale
 scripts/repo-python scripts/test-session-reference-control.py
 ```
+
+## Live reference animation file getter
+
+The adjacent 00406F50 entry is a complete nine-byte, three-instruction
+owner between INT3 padding. It loads the current reference owner at
+4B4514 and returns its animation file at +10h, using the already checked
+SessionReferencesLifetimePrefixView layout. The retained animation
+interpreter independently reads that same field; its existing inline
+read is not replaced with an unverified call. The original standalone
+caller and attribution remain unknown. Raw whole-image address and
+executable E8/E9 scans found no entry/interior reference candidates.
+
+The complete cold COFF comparison passes all nine bytes and the sole
+relocation. Both previous control entries replay unchanged in the same
+object. The real CRT fixture additionally verifies switching the global
+owner and returning a null file from a valid owner.

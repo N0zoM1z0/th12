@@ -1,5 +1,6 @@
 #include "SessionReferenceControl.hpp"
 #include "SessionLowerCleanup.hpp"
+#include "SessionReferencesLifetime.hpp"
 
 int __cdecl HasSessionBombSelectionGate()
 {
@@ -10,4 +11,9 @@ int __cdecl HasSessionBombSelectionGate()
 void __stdcall SetSecondaryReferenceMovementScale(float scale)
 {
     reinterpret_cast<SessionReferenceMovementScaleView *>(g_SecondaryActorReferences)->movementScale = scale;
+}
+
+AnimationFileView *__cdecl GetSecondaryReferenceAnimationFile()
+{
+    return reinterpret_cast<SessionReferencesLifetimePrefixView *>(g_SecondaryActorReferences)->file;
 }

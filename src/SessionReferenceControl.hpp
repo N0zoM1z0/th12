@@ -12,3 +12,6 @@ typedef char SessionReferenceMovementScaleLayout[
 
 int __cdecl HasSessionBombSelectionGate();
 void __stdcall SetSecondaryReferenceMovementScale(float scale);
+
+struct AnimationFileView;
+AnimationFileView *__cdecl GetSecondaryReferenceAnimationFile();
