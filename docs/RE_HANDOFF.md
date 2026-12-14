@@ -279,3 +279,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - Independent [runtime session start queries](RUNTIME_SESSION_START_QUERIES.md):
   004230C0/00423220/00423230 cold exact 4/4, 6/6 and 12/12; real CRT
   signed mode and global word patterns pass. Original callers unknown.
+
+- [Independent session resource flag controls](SESSION_RESOURCE_FLAG_CONTROLS.md):
+  004230E0, 00423100/20/40/60 cold exact 23/19/22/12/8 bytes;
+  242 CRT cases pass, no standalone original callers recovered.

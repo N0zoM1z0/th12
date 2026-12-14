@@ -1382,3 +1382,8 @@ ClearSessionSettingsTransition,0x00423210,function
 GetRuntimeSessionStartMode,0x004230C0,function
 GetRuntimeNewSessionValue,0x00423220,function
 IsRuntimeNewSessionValueClear,0x00423230,function
+SetSessionResourceFlagBit3,0x004230E0,function
+SetSessionResourceFlagBit1,0x00423100,function
+SetSessionResourceFlagBit0,0x00423120,function
+GetSessionResourceFlagBit1,0x00423140,function
+ClearSessionResourceFlagBit2,0x00423160,function

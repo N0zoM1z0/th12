@@ -1381,3 +1381,8 @@ ClearSessionSettingsTransition
 GetRuntimeSessionStartMode
 GetRuntimeNewSessionValue
 IsRuntimeNewSessionValueClear
+SetSessionResourceFlagBit3
+SetSessionResourceFlagBit1
+SetSessionResourceFlagBit0
+GetSessionResourceFlagBit1
+ClearSessionResourceFlagBit2

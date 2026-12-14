@@ -7434,13 +7434,13 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   the complete diagnostic remains 1880/1856, 93/93 fields and 1216
   differences. No exact credit. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).
 
-- Replay slot writer 0043BC10: capture the compressor's returned length
-  once after free, keep it through both gather transforms and the disk
-  write. The changed real CRT fixture passes all 16 cases, including
-  a replaced output-slot value; complete diagnostic unchanged
-  1880/1856 and all 93 roles. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).
-
 - Independent runtime session start queries 004230C0/00423220/00423230:
   mode and newSession word/zero predicate, cold exact 4/4, 6/6, 12/12
   with both real global field bindings. Real CRT 13 input patterns
   preserve all storage. See [RUNTIME_SESSION_START_QUERIES.md](RUNTIME_SESSION_START_QUERIES.md).
+
+- Independent session resource flags at settings +A0h: 004230E0,
+  00423100/20/40/60 cold exact (84 bytes). Unsigned one-bit member
+  assignments recover native ABI and XOR-memory sequence for bits 3/1;
+  all 242 CRT input/flag combinations preserve unrelated storage.
+  See [SESSION_RESOURCE_FLAG_CONTROLS.md](SESSION_RESOURCE_FLAG_CONTROLS.md).
