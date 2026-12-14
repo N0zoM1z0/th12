@@ -26,3 +26,9 @@ the original game or the comparison image.
     scripts/repo-python scripts/build-match-unit.py --unit get-replay-user-name --unit get-replay-runtime-flags --unit reset-replay-random-calls --unit get-replay-random-seed --unit unlink-replay-input-chunk
     scripts/repo-python scripts/compare-linked-function.py --unit unlink-replay-input-chunk
     scripts/repo-python scripts/test-replay-independent-controls.py
+
+Whole-image DWORD-window and mapped executable E8/E9 scans found no direct
+entry references. One unaligned apparent interior pointer to 0043C8C1 at file
+offset 110Ch crosses the immediate of an unrelated instruction (the aligned
+ADD ECX,43C8h at 00401D0B), rather than a code pointer. No original standalone
+caller is established.

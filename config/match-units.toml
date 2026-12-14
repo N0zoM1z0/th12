@@ -25317,7 +25317,6 @@ linkages = [
 ]
 
 [units.allocate-replay-input-chunk]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ReplaySessionPreparation.cpp"
 inputs = ["src/ReplaySessionPreparation.hpp"]

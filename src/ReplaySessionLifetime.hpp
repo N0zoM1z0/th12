@@ -41,7 +41,9 @@ struct ReplayInputChunkView
     {
         memset(this,0,sizeof(*this));
         ReplayInputRecordView **cursor=&recordEnd;
-        *cursor=records;cursor18a0=storage151c;
+        unsigned char **sampleCursor=&cursor18a0;
+        *cursor=records;
+        *sampleCursor=storage151c;
         link.value=this;link.next=0;link.previous=0;
     }
     ~ReplayInputChunkView() {}

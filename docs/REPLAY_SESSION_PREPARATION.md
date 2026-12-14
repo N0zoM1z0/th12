@@ -204,3 +204,20 @@ and sample append owners (83 and 37 bytes). The complete real CRT replay
 preparation fixture passes, including recording mutation, allocation failure,
 playback and cursor preservation. No original game or address-anchor image
 is executed.
+
+## Complete the actual input-chunk allocation owner
+
+The chunk constructor initializes two independently typed cursors, the record
+end and the sample end. Express both stores through the corresponding actual
+member pointers, retaining the native initialization order and the existing
+intrusive link initialization. This restores the cursor-store-before-stack-
+cleanup schedule in the inlined new/constructor path. Reversing the source
+stores produced nine different instruction bytes and was discarded.
+
+The selected complete cold producer now yields **150/150 exact** for
+0043CBB0, both native linked fields and zero byte differences. The actual
+83-byte record append and 37-byte sample append remain cold exact in the same
+graph. Preparation remains 410/415 with all 27 roles and strict extent
+rejection; no exact claim for that owner. The bounded real VC9 CRT preparation
+and lifetime fixtures both pass. Only the affected comparison graph was cold
+rebuilt, not every historical context that includes the shared layout.
