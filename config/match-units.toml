@@ -38125,3 +38125,46 @@ symbol = "?ClearStageFogTweenDuration@@YGXPAUStageFogTween@@@Z"
 target_address = 0x00406080
 size = 11
 linkages = []
+
+[units.get-secondary-reference-position]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPositionAccess.cpp"
+inputs = ["src/SecondaryPositionAccess.hpp", "src/SecondaryReferenceState.hpp", "src/SecondaryActorConstruction.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-position-access-context.cpp"]
+output_dir = "build/match-linked/SecondaryPositionAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPositionAccessProbe@24"
+functions = ["GetSecondaryReferencePosition"]
+symbol = "?GetSecondaryReferencePosition@@YGPAUCameraVector@@PAUSecondaryReferenceStateView@@@Z"
+target_address = 0x00406830
+size = 6
+linkages = []
+
+[units.get-secondary-actor-world-position]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPositionAccess.cpp"
+inputs = ["src/SecondaryPositionAccess.hpp", "src/SecondaryReferenceState.hpp", "src/SecondaryActorConstruction.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-position-access-context.cpp"]
+output_dir = "build/match-linked/SecondaryPositionAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPositionAccessProbe@24"
+functions = ["GetSecondaryActorWorldPosition"]
+symbol = "?GetSecondaryActorWorldPosition@@YGPAUCameraVector@@PAUSecondaryActorConstructionView@@@Z"
+target_address = 0x00407B50
+size = 6
+linkages = []
+
+[units.subtract-camera-vectors]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPositionAccess.cpp"
+inputs = ["src/SecondaryPositionAccess.hpp", "src/SecondaryReferenceState.hpp", "src/SecondaryActorConstruction.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-position-access-context.cpp"]
+output_dir = "build/match-linked/SecondaryPositionAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPositionAccessProbe@24"
+functions = ["SubtractCameraVectors"]
+symbol = "?SubtractCameraVectors@@YGXPAUCameraVector@@PBU1@1@Z"
+target_address = 0x00406610
+size = 25
+linkages = []
