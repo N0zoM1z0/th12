@@ -1065,6 +1065,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045A380,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
 0x0045A3C0,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x0045A4A0,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
+0x0045A530,unknown,RenderBatchCursor,indeterminate,unknown,th12-render-batch-cursor-origin-2026-12-14
+0x0045A550,unknown,RenderBatchCursor,indeterminate,unknown,th12-render-batch-cursor-origin-2026-12-14
 0x0045A570,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
 0x0045A9F0,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
 0x0045AA30,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
@@ -1081,6 +1083,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045BCE0,unknown,WorldVmDrawing,indeterminate,unknown,th12-world-vm-drawing-origin-2026-11-26
 0x0045C150,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0045C260,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0045C370,unknown,RenderBatchCursor,indeterminate,unknown,th12-render-batch-cursor-origin-2026-12-14
 0x0045C3A0,unknown,SceneVmDrawing,indeterminate,unknown,th12-scene-vm-drawing-origin-2026-11-26
 0x0045C4D0,unknown,SceneRawPrimitiveDrawing,indeterminate,unknown,th12-scene-raw-primitives-origin-2026-12-13
 0x0045C560,unknown,SceneRawPrimitiveDrawing,indeterminate,unknown,th12-scene-raw-primitives-origin-2026-12-13

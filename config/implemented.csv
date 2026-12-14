@@ -1323,3 +1323,6 @@ SetSceneAnimationRotationZ
 GetSecondaryMotionSpeed
 GetSecondaryMotionAngleAddress
 CopySecondaryMotionVelocity
+ReserveRenderQuad
+UndoRenderQuadReservation
+FillSceneAnimationVertexColors

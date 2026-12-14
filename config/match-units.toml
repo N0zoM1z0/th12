@@ -39268,3 +39268,45 @@ symbol = "?CopySecondaryMotionVelocity@@YGXPAUSecondaryMotionView@@PBUCameraVect
 target_address = 0x00408980
 size = 18
 linkages = []
+
+[units.reserve-render-quad]
+artifact_kind = "linked-pe"
+source = "src/RenderBatchCursor.cpp"
+inputs = ["src/RenderBatchCursor.hpp", "src/RenderBatch.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/render-batch-cursor-context.cpp"]
+output_dir = "build/match-linked/RenderBatchCursor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RenderBatchCursorProbe@20"
+functions = ["ReserveRenderQuad"]
+symbol = "?ReserveRenderQuad@@YGPAURenderVertex@@PAURenderBatchView@@@Z"
+target_address = 0x0045A530
+size = 25
+linkages = []
+
+[units.undo-render-quad-reservation]
+artifact_kind = "linked-pe"
+source = "src/RenderBatchCursor.cpp"
+inputs = ["src/RenderBatchCursor.hpp", "src/RenderBatch.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/render-batch-cursor-context.cpp"]
+output_dir = "build/match-linked/RenderBatchCursor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RenderBatchCursorProbe@20"
+functions = ["UndoRenderQuadReservation"]
+symbol = "?UndoRenderQuadReservation@@YGXPAURenderBatchView@@@Z"
+target_address = 0x0045A550
+size = 17
+linkages = []
+
+[units.fill-scene-animation-vertex-colors]
+artifact_kind = "linked-pe"
+source = "src/RenderBatchCursor.cpp"
+inputs = ["src/RenderBatchCursor.hpp", "src/RenderBatch.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/render-batch-cursor-context.cpp"]
+output_dir = "build/match-linked/RenderBatchCursor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RenderBatchCursorProbe@20"
+functions = ["FillSceneAnimationVertexColors"]
+symbol = "?FillSceneAnimationVertexColors@@YGHPAUSceneAnimationVmView@@PAURenderVertex@@H@Z"
+target_address = 0x0045C370
+size = 36
+linkages = []

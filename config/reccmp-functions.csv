@@ -1324,3 +1324,6 @@ SetSceneAnimationRotationZ,0x00462120,function
 GetSecondaryMotionSpeed,0x00408790,function
 GetSecondaryMotionAngleAddress,0x004087A0,function
 CopySecondaryMotionVelocity,0x00408980,function
+ReserveRenderQuad,0x0045A530,function
+UndoRenderQuadReservation,0x0045A550,function
+FillSceneAnimationVertexColors,0x0045C370,function
