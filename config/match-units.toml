@@ -39062,3 +39062,102 @@ linkages = [
   { offset = 208, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 120 },
   { offset = 216, type = "DIR32", symbol = "?g_SessionTransitionValue0@@3IA", target = 0x004B0CBC },
 ]
+
+[units.set-stage-vector-tween-initial]
+artifact_kind = "linked-pe"
+source = "src/StageVectorTweenControls.cpp"
+inputs = ["src/StageVectorTweenControls.hpp", "src/StageTween.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/stage-vector-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageVectorTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageVectorTweenControlsProbe@16"
+functions = ["SetStageVectorTweenInitial"]
+symbol = "?SetStageVectorTweenInitial@@YGXPAUStageVectorTween@@PBUCameraVector@@@Z"
+target_address = 0x004063A0
+size = 17
+linkages = []
+
+[units.set-stage-vector-tween-target]
+artifact_kind = "linked-pe"
+source = "src/StageVectorTweenControls.cpp"
+inputs = ["src/StageVectorTweenControls.hpp", "src/StageTween.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/stage-vector-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageVectorTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageVectorTweenControlsProbe@16"
+functions = ["SetStageVectorTweenTarget"]
+symbol = "?SetStageVectorTweenTarget@@YGXPAUStageVectorTween@@PBUCameraVector@@@Z"
+target_address = 0x00406380
+size = 18
+linkages = []
+
+[units.set-stage-vector-tween-control1]
+artifact_kind = "linked-pe"
+source = "src/StageVectorTweenControls.cpp"
+inputs = ["src/StageVectorTweenControls.hpp", "src/StageTween.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/stage-vector-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageVectorTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageVectorTweenControlsProbe@16"
+functions = ["SetStageVectorTweenControl1"]
+symbol = "?SetStageVectorTweenControl1@@YGXPAUStageVectorTween@@PBUCameraVector@@@Z"
+target_address = 0x00406230
+size = 18
+linkages = []
+
+[units.set-stage-vector-tween-control2]
+artifact_kind = "linked-pe"
+source = "src/StageVectorTweenControls.cpp"
+inputs = ["src/StageVectorTweenControls.hpp", "src/StageTween.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/stage-vector-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageVectorTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageVectorTweenControlsProbe@16"
+functions = ["SetStageVectorTweenControl2"]
+symbol = "?SetStageVectorTweenControl2@@YGXPAUStageVectorTween@@PBUCameraVector@@@Z"
+target_address = 0x00406210
+size = 18
+linkages = []
+
+[units.set-stage-vector-tween-mode]
+artifact_kind = "linked-pe"
+source = "src/StageVectorTweenControls.cpp"
+inputs = ["src/StageVectorTweenControls.hpp", "src/StageTween.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/stage-vector-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageVectorTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageVectorTweenControlsProbe@16"
+functions = ["SetStageVectorTweenMode"]
+symbol = "?SetStageVectorTweenMode@@YGXPAUStageVectorTween@@H@Z"
+target_address = 0x004063C0
+size = 4
+linkages = []
+
+[units.set-stage-vector-tween-duration]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageVectorTweenControls.cpp"
+inputs = ["src/StageVectorTweenControls.hpp", "src/StageTween.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/stage-vector-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageVectorTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageVectorTweenControlsProbe@16"
+functions = ["SetStageVectorTweenDuration"]
+symbol = "?SetStageVectorTweenDuration@@YGXPAUStageVectorTween@@H@Z"
+target_address = 0x004063D0
+size = 4
+linkages = []
+
+[units.get-stage-vector-tween-duration]
+artifact_kind = "linked-pe"
+source = "src/StageVectorTweenControls.cpp"
+inputs = ["src/StageVectorTweenControls.hpp", "src/StageTween.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/stage-vector-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageVectorTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageVectorTweenControlsProbe@16"
+functions = ["GetStageVectorTweenDuration"]
+symbol = "?GetStageVectorTweenDuration@@YGHPBUStageVectorTween@@@Z"
+target_address = 0x00405C80
+size = 4
+linkages = []

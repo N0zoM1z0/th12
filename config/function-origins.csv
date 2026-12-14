@@ -48,6 +48,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004057E0,unknown,StageControl,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00405890,unknown,StageControl,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00405900,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
+0x00405C80,unknown,StageVectorTweenControls,indeterminate,unknown,th12-stage-vector-tween-controls-origin-2026-12-14
 0x00405C90,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00405F80,unknown,StageFogTweenControls,indeterminate,unknown,th12-stage-fog-tween-controls-origin-2026-12-14
 0x00405FC0,unknown,StageFogTweenControls,indeterminate,unknown,th12-stage-fog-tween-controls-origin-2026-12-14
@@ -64,8 +65,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004061B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004061D0,unknown,AnimationVmExecutionControls,indeterminate,unknown,th12-vm-execution-controls-origin-2026-12-14
 0x004061E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00406210,unknown,StageVectorTweenControls,indeterminate,unknown,th12-stage-vector-tween-controls-origin-2026-12-14
+0x00406230,unknown,StageVectorTweenControls,indeterminate,unknown,th12-stage-vector-tween-controls-origin-2026-12-14
 0x00406250,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00406340,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00406380,unknown,StageVectorTweenControls,indeterminate,unknown,th12-stage-vector-tween-controls-origin-2026-12-14
+0x004063A0,unknown,StageVectorTweenControls,indeterminate,unknown,th12-stage-vector-tween-controls-origin-2026-12-14
+0x004063C0,unknown,StageVectorTweenControls,indeterminate,unknown,th12-stage-vector-tween-controls-origin-2026-12-14
+0x004063D0,unknown,StageVectorTweenControls,indeterminate,unknown,th12-stage-vector-tween-controls-origin-2026-12-14
 0x004063E0,unknown,SceneAnimationControls,indeterminate,unknown,th12-scene-animation-controls-origin-2026-12-14
 0x00406400,unknown,SceneAnimationControls,indeterminate,unknown,th12-scene-animation-controls-origin-2026-12-14
 0x00406420,unknown,SceneRendererControls,indeterminate,unknown,th12-scene-renderer-controls-origin-2026-12-14
