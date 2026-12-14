@@ -1281,3 +1281,4 @@ AddCameraVectors
 SetCameraVectorComponents
 AccumulateCameraVector
 MultiplyCameraVectorInPlace
+SteerStartupInfiniteLasers
