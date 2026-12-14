@@ -38691,3 +38691,32 @@ symbol = "?GetSessionEmissionExtent@@YGMH@Z"
 target_address = 0x00409460
 size = 13
 linkages = [{ offset = 8, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 196 }]
+
+[units.update-secondary-alignment-shot]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryShotAlignmentUpdate.cpp"
+inputs = ["src/SecondaryShotAlignmentUpdate.hpp", "src/SecondaryShots.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryActorNearest.hpp", "src/SecondaryActorLookup.hpp", "src/SecondaryMasterLifecycle.hpp", "src/AnimationVmEvents.hpp", "src/AngleMath.hpp", "src/StageTween.hpp"]
+support_sources = ["src/SecondaryActorNearest.cpp", "src/SecondaryActorLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "probes/secondary-shot-alignment-update-context.cpp"]
+normal_support_sources = ["src/SecondaryActorLookup.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryShotAlignmentUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryShotAlignmentUpdateProbe@20"
+functions = ["UpdateSecondaryAlignmentShot"]
+symbol = "?UpdateSecondaryAlignmentShot@@YIHPAUSecondaryActorReferencesView@@PAUSecondaryShotView@@@Z"
+target_address = 0x0043A810
+size = 293
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC },
+  { offset = 59, type = "DIR32", symbol = "__real@43400000", target = 0x004A3D88 },
+  { offset = 72, type = "REL32", symbol = "?FindNearestSecondaryActor@@YGPAUSecondaryActorConstructionView@@PBUCameraVector@@M@Z", target = 0x0041A9F0 },
+  { offset = 97, type = "REL32", symbol = "?SecondaryActorIdExists@@YIHI@Z", target = 0x00412500 },
+  { offset = 129, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68 },
+  { offset = 153, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70 },
+  { offset = 187, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
+  { offset = 199, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x004067E0 },
+  { offset = 226, type = "DIR32", symbol = "__real@40490fdb", target = 0x004A4098 },
+  { offset = 257, type = "DIR32", symbol = "__real@41c00000", target = 0x004A3E00 },
+  { offset = 272, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+  { offset = 281, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
+]

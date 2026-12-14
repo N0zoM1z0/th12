@@ -1289,3 +1289,4 @@ SetSharedAnimationTimeScale,0x004066A0,function
 GetSessionDistortionIndex,0x00409440,function
 GetSessionEmissionScript,0x00409450,function
 GetSessionEmissionExtent,0x00409460,function
+UpdateSecondaryAlignmentShot,0x0043A810,function
