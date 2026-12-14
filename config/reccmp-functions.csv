@@ -1309,3 +1309,4 @@ IsQuantizedCameraPairNonzero,0x004394B0,function
 SubtractQuantizedCameraPairs,0x004394D0,function
 MultiplyQuantizedCameraPair,0x004394F0,function
 DivideQuantizedCameraPairBy100,0x00439510,function
+CreateRecordedHint,0x00424BD0,function

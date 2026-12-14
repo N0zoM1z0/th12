@@ -39038,3 +39038,27 @@ symbol = "?DivideQuantizedCameraPairBy100@@YGPAUSecondaryQuantizedReferencePosit
 target_address = 0x00439510
 size = 51
 linkages = []
+
+[units.create-recorded-hint]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintDataCreation.cpp"
+inputs = ["src/HintDataCreation.hpp", "src/HintData.hpp", "src/CameraVector.hpp", "src/RuntimeSessionLifetime.hpp"]
+support_sources = ["src/HintDataLifetime.cpp", "probes/hint-data-creation-context.cpp"]
+output_dir = "build/match-linked/HintDataCreation"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "HintDataCreationProbe@12"
+functions = ["CreateRecordedHint"]
+symbol = "?CreateRecordedHint@@YGPAUHintDataView@@PAUHintOwnerView@@PBUCameraVector@@PBD@Z"
+target_address = 0x00424BD0
+size = 229
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
+  { offset = 29, type = "REL32", symbol = "_memset", target = 0x00477420 },
+  { offset = 82, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0 },
+  { offset = 178, type = "REL32", symbol = "_strncpy", target = 0x0046D290 },
+  { offset = 191, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 120 },
+  { offset = 199, type = "DIR32", symbol = "?g_SessionTransitionValue1@@3IA", target = 0x004B0CC0 },
+  { offset = 208, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 120 },
+  { offset = 216, type = "DIR32", symbol = "?g_SessionTransitionValue0@@3IA", target = 0x004B0CBC },
+]

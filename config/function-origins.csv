@@ -490,6 +490,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00424A20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00424B00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00424B50,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00424BD0,unknown,HintDataCreation,indeterminate,unknown,th12-hint-data-creation-origin-2026-12-14
 0x00424CC0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00425790,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00425890,unknown,SessionRetainedPoolLifetime,indeterminate,unknown,th12-session-retained-pool-origin-2026-11-26

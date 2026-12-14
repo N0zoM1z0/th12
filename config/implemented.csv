@@ -1308,3 +1308,4 @@ IsQuantizedCameraPairNonzero
 SubtractQuantizedCameraPairs
 MultiplyQuantizedCameraPair
 DivideQuantizedCameraPairBy100
+CreateRecordedHint
