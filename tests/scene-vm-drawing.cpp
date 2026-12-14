@@ -14,6 +14,7 @@ AnimationSpriteView sprite;AnimationDocumentTextureView texture;RenderVertex ver
 void *methods[119];struct Device {void **methods;} device;
 struct Event {char kind;const void *receiver;unsigned int key,value;};Event events[256];int eventCount;
 int basic,shape,callbacks;bool flipGlobal,changeMode,changeGeometry;
+int newShapeMode;
 unsigned int firstColor,secondColor,primitiveCount;D3DPRIMITIVETYPE primitiveType;const void *primitiveVertices;
 float px,py,pw,ph,pa;int pointCount;
 void Log(char kind,const void *receiver=0,unsigned int key=0,unsigned int value=0)
@@ -28,7 +29,7 @@ void Reset()
     memset(&g_DrawTestRuntime,0,sizeof(g_DrawTestRuntime));g_MainRuntime.d3dDevice=&device;
     sprite.texture=&texture;texture.texture=reinterpret_cast<IDirect3DTexture9 *>(0x1234);
     vm->sprite=&sprite;vm->color=0xff112233;vm->flags.value=3;Geometry(vm).vertices=vertices;Geometry(vm).pointCount=3;
-    g_RenderBatch=b;eventCount=callbacks=0;basic=shape=-1;flipGlobal=changeMode=changeGeometry=false;
+    g_RenderBatch=b;eventCount=callbacks=0;basic=shape=-1;flipGlobal=changeMode=changeGeometry=false;newShapeMode=18;
 }
 HRESULT WINAPI SetState(IDirect3DDevice9 *,D3DRENDERSTATETYPE key,DWORD value)
 {Log('S',0,key,value);if(key==D3DRS_FOGENABLE)assert(StageRuntime(&g_MainRuntime).fogEnabled==static_cast<int>(value));return value==TRUE && key==D3DRS_FOGENABLE?S_FALSE:S_OK;}
@@ -100,6 +101,24 @@ void PositionAndShapes()
     }
     Reset();Mode(14);vm->color=0;vm->width=2;vm->height=4;vm->scaleX=vm->scaleY=1;changeMode=true;
     assert(DrawSceneAnimationVm(a,vm)==0 && shape==18 && pw==2 && ph==4 && firstColor==0x01020304 && secondColor==0x05060708);
+
+    // Position, dimensions and angle are local snapshots before world-state
+    // application, whereas the second mode and color reads are live.
+    for(int i=0;i<6;++i)
+    {
+        Reset();Mode(modes[i]);vm->parent=0;
+        vm->position.x=2;vm->position.y=3;
+        vm->offset.x=4;vm->offset.y=5;vm->extraOffset.x=6;vm->extraOffset.y=7;
+        vm->width=2;vm->height=4;vm->scaleX=-3;vm->scaleY=2;vm->rotation.z=0.25f;
+        Geometry(vm).pointCount=12;
+        changeMode=true;newShapeMode=i<4?modes[(i+1)%4]:modes[9-i];
+        assert(DrawSceneAnimationVm(a,vm)==0 && shape==newShapeMode);
+        assert(px==12 && py==15 && pw==-6 && pa==0.25f && firstColor==0x01020304);
+        if(i<4)assert(ph==8);
+        else assert(pointCount==17);
+        if(newShapeMode==15 || newShapeMode==18 || newShapeMode==20)assert(secondColor==0x05060708);
+        assert(eventCount==2 && events[0].kind=='A' && events[1].kind=='P');
+    }
 }
 void Dispatch()
 {
@@ -155,7 +174,7 @@ void Shape(int mode,RenderBatchView *renderer,unsigned int color,unsigned int ot
 // strip/fan, position, fog and layer owners are linked into this program.
 void __stdcall FlushRenderBatch(RenderBatchView *renderer){Log('F',renderer);renderer->quadCount=0;if(changeGeometry)State(a).geometry=1;}
 void RenderBatchView::ApplyAnimationVmWorldState(AnimationVmView *input)
-{assert(this==a && input==reinterpret_cast<AnimationVmView *>(vm));Log('A');if(changeMode){Mode(18);vm->color=0x01020304;vm->alternateColor=0x05060708;vm->width=99;}}
+{assert(this==a && input==reinterpret_cast<AnimationVmView *>(vm));Log('A');if(changeMode){Mode(newShapeMode);vm->color=0x01020304;vm->alternateColor=0x05060708;vm->width=99;vm->height=101;vm->rotation.z=2;vm->position.x=999;vm->position.y=999;Geometry(vm).pointCount=17;}}
 #define BASIC(name,mode) int __stdcall name(RenderBatchView *r,AnimationVmView *v){return Basic(mode,r,v);}
 BASIC(DrawUnrotatedAnimationVm,0) BASIC(DrawAdaptiveAnimationVm,1) BASIC(DrawUnroundedAnimationVm,2)
 BASIC(DrawAdaptiveUnroundedAnimationVm,3) BASIC(DrawBillboardAnimationVm,4) BASIC(DrawProjectedAnimationVm,5)

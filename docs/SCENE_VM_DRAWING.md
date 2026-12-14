@@ -248,3 +248,32 @@ The 294-byte strip and 246-byte fan both replay exactly, with all
 eleven and ten native fields respectively. Other independent historical
 caller/provider graphs were not rebuilt in this scoped round; no exact
 credit for the dispatcher, position or outline is assigned.
+
+### Scope primitive parameters and capture the live parent
+
+Both the rectangle and radial primitive families have their own
+position/parent result vectors and rounded angle/width locals, with
+height only in the rectangular family. After the actual position
+queries, each family reloads the parent once for the remaining scale
+and rotation reads. The world-state application is followed by a live
+second mode selection and color/point-count reads; it must not replace
+the previously captured geometry.
+
+The scoped locals and explicit parent pointer capture retain the full
+1264-byte contribution, all 57 linked roles (30 local, 27 external),
+the native aligned frame and external field-offset deviation 8.
+The complete retained-provider positional comparison improves from
+425 to 415 differing bytes. A separate scoped compound-assignment
+control has the same metrics; retain the original operand order and
+named parent capture. This is a diagnostic improvement, not an exact
+receipt. The position helper is unchanged at 115 bytes and 20
+differences.
+
+The actual CRT drawing fixture passes six additional no-parent
+primitive cases: the world-state boundary changes the mode, colors,
+position, width, height, rotation and point count. All six retain the
+previous geometry captures, consume the live mode and colors, and
+use the live point count for radial primitives. Existing parent,
+alias, strip/fan and layer cases still pass. The changed drawing
+owner and fixture were recompiled with retained unchanged providers.
+No original game execution or new cold receipt is claimed.

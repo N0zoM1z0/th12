@@ -89,8 +89,6 @@ int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer,SceneAnimationVmVie
     if(!(vm->flags.value&2))return -1;
     AnimationVmView *plain=reinterpret_cast<AnimationVmView *>(vm);
     SceneVmGeometryView &geometry=*reinterpret_cast<SceneVmGeometryView *>(vm);
-    CameraVector position, parent;
-    float angle, width, height;
     switch((vm->flags.value>>23)&31)
     {
     case 0:
@@ -129,15 +127,18 @@ int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer,SceneAnimationVmVie
         return DrawAdaptiveUnroundedAnimationVm(renderer,plain);
     case 14:case 18:case 19:case 20:
     {
-        angle=vm->rotation.z;
-        width=vm->width*vm->scaleX; height=vm->height*vm->scaleY;
+        CameraVector position, parent;
+        float angle=vm->rotation.z;
+        float width=vm->width*vm->scaleX;
+        float height=vm->height*vm->scaleY;
         GetSceneAnimationPosition(&position,vm);
         if(vm->parent)
         {
             GetSceneAnimationPosition(&parent,vm->parent);
             position.x=parent.x+position.x;position.y=parent.y+position.y;
-            width=vm->parent->scaleX*width;height=vm->parent->scaleY*height;
-            angle=vm->parent->rotation.z+angle;
+            const SceneAnimationVmView *parentVm = vm->parent;
+            width=parentVm->scaleX*width;height=parentVm->scaleY*height;
+            angle=parentVm->rotation.z+angle;
         }
         renderer->ApplyAnimationVmWorldState(plain);
         switch((vm->flags.value>>23)&31)
@@ -151,13 +152,16 @@ int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer,SceneAnimationVmVie
     }
     case 15:case 16:
     {
-        angle=vm->rotation.z; width=vm->width*vm->scaleX;
+        CameraVector position, parent;
+        float angle=vm->rotation.z;
+        float width=vm->width*vm->scaleX;
         GetSceneAnimationPosition(&position,vm);
         if(vm->parent)
         {
             GetSceneAnimationPosition(&parent,vm->parent);
             position.x=parent.x+position.x;position.y=parent.y+position.y;
-            width=vm->parent->scaleX*width;angle=vm->parent->rotation.z+angle;
+            const SceneAnimationVmView *parentVm = vm->parent;
+            width=parentVm->scaleX*width;angle=parentVm->rotation.z+angle;
         }
         renderer->ApplyAnimationVmWorldState(plain);
         switch((vm->flags.value>>23)&31)

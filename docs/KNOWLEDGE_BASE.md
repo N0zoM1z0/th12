@@ -7481,3 +7481,10 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   cold exact 18/18, 18/18, 17/17, all five actual destructor/delete/loader
   bindings. Real CRT Stage fixture adds five lifetime/load cases.
   See [STAGE_SCENE_INDEPENDENT_LIFETIME.md](STAGE_SCENE_INDEPENDENT_LIFETIME.md).
+
+- Scene VM dispatcher 0045C900: scope rounded geometry separately for
+  rectangular/radial primitive families and capture the reloaded parent
+  for scale/rotation. Complete retained-provider diagnostic 1264/1264,
+  57/57 roles, 425 to 415 differences; external offset deviation 8.
+  Six added world-state reselect/captured-geometry cases pass with the
+  actual CRT fixture. Nonexact. See [SCENE_VM_DRAWING.md](SCENE_VM_DRAWING.md).
