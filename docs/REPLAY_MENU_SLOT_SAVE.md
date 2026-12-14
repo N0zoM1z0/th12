@@ -224,3 +224,36 @@ record counts, reset of dataBytes only for an unsaved replay, preservation
 of the saved stage counters on a second save, empty/eight-character names
 and preservation of both unknown disk-header regions. Reader and writer
 fixtures both pass under the pinned VC9 toolchain.
+
+## Keep the captured packed length across the encoder and file writes
+
+The native sequence at 0043BF87 loads the packed output length after
+freeing the uncompressed allocation. It retains that value in EDI for
+both GatherXorBlocks calls, the packed-size header store, and the
+compressed WriteFile call. The USER offset still derives from the
+freshly published header field. Keep the compression output word
+separate from the captured packed length in ordinary C++.
+
+The complete retained-provider diagnostic preserves the selected
+1880/1856-byte extent, all 93 linked fields, the 11Ch stack frame,
+1216 differing bytes and linked-offset deviation 1533. Separate
+serialization slot/list cursors give 1871 bytes, 1418 differences and
+deviation 785; a running byte pointer gives 1840 bytes, 1260
+differences and deviation 1605. Neither is selected. No new cold
+receipt or exact credit is claimed for the writer.
+
+A new real CRT writer fixture retains the compressor's live output
+pointer, changes the original output word from 16 to 8 during the
+first cipher observation, and requires both cipher calls, the actual
+file payload, packed header and USER offset to keep the captured 16.
+The previous source fails this specific assertion in the separate
+normal-COFF fixture; the changed source passes all 16 cases. This
+boundary observation fixture verifies the native capture protocol,
+not a claim that the original compressor mutates the output later.
+
+The affected actual-file integration fixture was relinked with the
+changed writer and the previously compiled unchanged providers; all
+six replay-menu file/compression/decompression round trips pass,
+including multi-chunk, rollover, repeat-save and menu-load cases.
+This resolves the earlier interrupted integration test. The original
+game and diagnostic anchor images were not executed.

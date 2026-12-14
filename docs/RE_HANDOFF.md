@@ -236,7 +236,7 @@ none was assigned.
 
 Replay USER header: [0043C910](REPLAY_USER_BLOCK.md) cold exact, with 256-pattern real CRT fixture.
 
-Replay slot writer 43BC10: [native initial summary state and typed disk boundary](REPLAY_MENU_SLOT_SAVE.md#recover-the-native-initial-summary-state-and-typed-disk-boundary); 15 CRT cases, incremental diagnostic 1880/1856, 93/93 fields, 1216 differences, first eleven field offsets and 11Ch stack frame restored. Later offsets regress; not exact. Next selected cold command: `scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot`.
+Replay slot writer 43BC10: [native initial summary state and typed disk boundary](REPLAY_MENU_SLOT_SAVE.md#recover-the-native-initial-summary-state-and-typed-disk-boundary); 16 CRT cases and six actual-file integration round trips pass, incremental diagnostic 1880/1856, 93/93 fields, 1216 differences, first eleven field offsets and 11Ch stack frame restored. Captured packed length preserved across both ciphers and file writes; later offsets regress, not exact. Next selected cold command: `scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot`.
 
 Independent replay timestamp conversion 0043C900: [cold 10/10 exact](REPLAY_LOCAL_TIME.md), one CRT call field; eight real CRT timestamp cases pass. Original standalone caller unverified.
 
@@ -263,8 +263,8 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Replay slot reader exact closure](REPLAY_MENU_SLOT_READ.md): 0043C350
   cold 441/441, all 18 linked fields, zero differences. Independent
   allocation and cipher-size captures remove the last six register
-  differences; all 14 CRT reader cases pass. The larger integrated
-  replay-menu-file fixture was interrupted during build, not marked pass.
+  differences; all 14 CRT reader cases pass. The previously interrupted integrated replay-menu-file fixture was subsequently
+  completed; six actual-file codec round trips pass.
 
 - [Score workspace reader capture recovery](SCORE_RECORDING_WORKSPACE.md#capture-the-live-decoder-inputs-and-chunk-extent):
   0043D140 diagnostic 388/405, all eight fields, 274 differences

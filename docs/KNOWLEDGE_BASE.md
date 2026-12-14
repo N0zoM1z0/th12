@@ -7425,3 +7425,11 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   view, with unchanged storage layout and compiler profile. All ten
   owners now cold exact (89 bytes) and 113 CRT cases pass. The wrappers
   are not additional native matches.
+
+- Replay writer 0043BC10: the native packed-length capture after freeing
+  the uncompressed allocation stays live through both cipher calls, the
+  packed header store and compressed file write. An output-word replacement
+  fixture fails the former source and passes the explicit capture.
+  All 16 writer CRT cases and six actual-file codec round trips pass;
+  the complete diagnostic remains 1880/1856, 93/93 fields and 1216
+  differences. No exact credit. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).

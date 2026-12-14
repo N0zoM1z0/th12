@@ -118,11 +118,14 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
             }
         }
     }
-    int compressedSize;unsigned char *packed=CompressReplayData(data,offset,&compressedSize);free(data);
-    GatherXorBlocks(packed,compressedSize,0x7d,0x3a,0x40,compressedSize);
-    GatherXorBlocks(packed,compressedSize,0x5e,0xe1,0x800,compressedSize);
+    int compressedSize;
+    unsigned char *packed=CompressReplayData(data,offset,&compressedSize);
+    free(data);
+    const int packedBytes=compressedSize;
+    GatherXorBlocks(packed,packedBytes,0x7d,0x3a,0x40,packedBytes);
+    GatherXorBlocks(packed,packedBytes,0x5e,0xe1,0x800,packedBytes);
     static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->unpackedSize=offset;
-    static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->packedSize=compressedSize;
+    static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->packedSize=packedBytes;
     static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->userBlockOffset=
         static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->packedSize+0x24;
     OpenSharedFileForWrite(path);
@@ -131,7 +134,7 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     {
         WriteToHandle(output,self->metadata,0x24);
         output=g_SharedFile;
-        if(output!=INVALID_HANDLE_VALUE)WriteToHandle(output,packed,compressedSize);
+        if(output!=INVALID_HANDLE_VALUE)WriteToHandle(output,packed,packedBytes);
     }
     if(packed)free(packed);
     ReplayUserBlockHeaderView *user=static_cast<ReplayUserBlockHeaderView *>(malloc(0xffff));

@@ -28,6 +28,8 @@ namespace
 union Storage{double align;unsigned char bytes[0x2e0];} owner,other;
 ReplaySavePayloadHeaderView payload;ReplaySlotDiskHeaderView disk;ReplaySlotStageHeaderView stages[8];
 ReplayInputChunkView *chunks[8],*extra;unsigned char *serialized;int serializedSize,gathers,allocations,allocatedStage,cases;
+int *compressionSizeOutput;
+bool replaceCompressionSize;
 #pragma pack(push,4)
 struct Timing{unsigned char unknown[0x24];double numerator,denominator;} timing;
 #pragma pack(pop)
@@ -38,6 +40,7 @@ void Setup(int mask,int variant)
     payload.timestamp=123456789;payload.variant=variant;payload.primarySelection=1;payload.secondarySelection=1;payload.difficulty=2;
     disk.signature=0x72323174;disk.version=4;timing.numerator=1;timing.denominator=4;g_PauseRecordTiming=reinterpret_cast<PauseRecordTimingView *>(&timing);
     memset(&g_MainRuntime,0,sizeof(g_MainRuntime));g_InputRuntimeFlags=0;g_FileCriticalDepth=0;extra=0;gathers=allocations=0;allocatedStage=-1;
+    compressionSizeOutput=0;replaceCompressionSize=false;
     for(int i=0;i<8;++i)
     {
         chunks[i]=0;if(!(mask&(1<<i)))continue;
@@ -158,6 +161,17 @@ void EmptyStageExample()
     CheckFile("test.rpy","Stage 5");
     free(serialized);serialized=0;
 }
+void PackedSizeCaptureExample()
+{
+    Setup(1<<4,0);
+    replaceCompressionSize=true;
+    ++cases;assert(!SaveReplayMenuSlot("test.rpy","ABC",0));
+    assert(gathers==2 && !compressionSizeOutput);
+    assert(disk.packedSize==16 && disk.userBlockOffset==52);
+    assert(disk.unpackedSize==static_cast<unsigned int>(serializedSize));
+    CheckFile("test.rpy","Stage 4");
+    delete chunks[4];free(serialized);serialized=0;
+}
 void RolloverExample()
 {
     Setup(1<<3,0);
@@ -204,11 +218,23 @@ ReplayLinkView<ReplayInputChunkView> *ReplaySessionView::AllocateInputChunk(int 
 unsigned char *__stdcall CompressReplayData(const unsigned char *data,int size,int *packedSize)
 {
     assert(gathers==0);free(serialized);serialized=static_cast<unsigned char *>(malloc(size));memcpy(serialized,data,size);serializedSize=size;
+    if(replaceCompressionSize)compressionSizeOutput=packedSize;
     *packedSize=16;unsigned char *out=static_cast<unsigned char *>(malloc(16));memset(out,0x5a,16);return out;
 }
 unsigned char *__stdcall GatherXorBlocks(unsigned char *data,int size,unsigned char key,unsigned char step,int block,int limit)
 {
-    ++gathers;assert(size==16 && limit==16 && key==(gathers==1?0x7d:0x5e) && step==(gathers==1?0x3a:0xe1) && block==(gathers==1?0x40:0x800));return data;
+    ++gathers;assert(size==16 && limit==16 && key==(gathers==1?0x7d:0x5e) && step==(gathers==1?0x3a:0xe1) && block==(gathers==1?0x40:0x800));
+    if(replaceCompressionSize && gathers==1)
+    {
+        assert(compressionSizeOutput && *compressionSizeOutput==16);
+        *compressionSizeOutput=8;
+    }
+    if(replaceCompressionSize && gathers==2)
+    {
+        assert(compressionSizeOutput && *compressionSizeOutput==8);
+        compressionSizeOutput=0;
+    }
+    return data;
 }
 int main()
 {
@@ -218,5 +244,6 @@ int main()
     MultiChunkExample();
     RolloverExample();
     EmptyStageExample();
+    PackedSizeCaptureExample();
     printf("Replay slot save serialization/USER/file/state protocols passed (%d cases)\n",cases);return 0;
 }
