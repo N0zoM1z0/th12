@@ -141,3 +141,20 @@ different call register, and the joystick gate uses a register test rather
 than the native memory test followed by a reload. Strict size comparison
 still rejects setup; its source fixture remains passing. The same selected
 cold producer is reused for the two wrappers and the release member.
+
+### Capture the instance before testing the configuration
+
+The native setup loads the current instance between the configuration test
+and its branch. Capturing the instance once at entry, before the C++ test,
+restores that exact scheduling under VC9 without changing the API contract.
+The selected cold owner remains 438/440 bytes with all 28 linked roles.
+Only two instruction regions still differ: keyboard format call register
+selection and the joystick presence test/reload. Explicit method-pointer
+and slot-reference controls do not improve them and are not selected.
+No volatile storage or register forcing was introduced.
+
+The release owner and both availability wrappers replay again with zero
+differences in the freshly built graph. An additional real CRT case
+changes the instance and invokes setup/release on an independent owner
+while checking that the runtime root's device slots remain untouched.
+This is a source-context test, not evidence of an original extra caller.

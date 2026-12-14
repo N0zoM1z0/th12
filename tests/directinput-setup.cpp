@@ -175,6 +175,16 @@ int main()
     Reset();offerPad=true;assert(InitializeDirectInputDevices(owner)==0);
     Expect("ikfcaepFCbor","keyboard acquire\njoystick enumerated\n");
     assert(g_DirectInputCapabilities.unknown004[0]==0x5a);
+    // A receiver-taking call must use that owner's slots, not the runtime root.
+    Reset(); InputDeviceOwnerView independentOwner;
+    memset(&independentOwner,0,sizeof(independentOwner)); owner=&independentOwner;
+    g_InputInstance=reinterpret_cast<HINSTANCE>(0x7654);
+    assert(InitializeDirectInputDevices(owner)==0);Expect("ikfcae","keyboard acquire\n");
+    assert(independentOwner.directInput8==&input && independentOwner.keyboard==&keyboard);
+    assert(!reinterpret_cast<InputDeviceOwnerView *>(&g_MainRuntime)->directInput8);
+    assert(!reinterpret_cast<InputDeviceOwnerView *>(&g_MainRuntime)->keyboard);
+    independentOwner.ReleaseDirectInput8();
+    assert(!independentOwner.directInput8);Expect("ikfcaeI","keyboard acquire\n");
     // Device callback ignores HRESULT, preserves continuation after success,
     // and stops before creating again when the only slot is occupied.
     unsigned char description[20]={0};

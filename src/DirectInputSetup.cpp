@@ -12,9 +12,10 @@ __declspec(noinline) void InputDeviceOwnerView::ReleaseDirectInput8()
 
 __declspec(noinline) int InitializeDirectInputDevices(InputDeviceOwnerView *owner)
 {
+    HINSTANCE instance = g_InputInstance;
     if ((owner->configurationFlags & 8) != 0)
         return -1;
-    if (DirectInput8Create(g_InputInstance, 0x800, g_DirectInputIID,
+    if (DirectInput8Create(instance, 0x800, g_DirectInputIID,
         reinterpret_cast<void **>(&owner->directInput8), NULL) < 0)
     {
         owner->directInput8 = NULL;
