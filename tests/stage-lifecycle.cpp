@@ -1,4 +1,5 @@
 #include "StageSceneLifecycle.hpp"
+#include "StageSceneIndependentLifetime.hpp"
 #include "ChainRegistration.hpp"
 #include "MainRuntime.hpp"
 #include "ErrorLog.hpp"
@@ -114,6 +115,45 @@ void InitializationAndDestruction()
     assert(vm.flags.value&0x10000000u);assert(!g_StagePrimary && !g_StageSecondary && !chains.updateHead.link.next && !chains.drawHead.link.next);
     assert(!reinterpret_cast<AnimationDocumentSlotsView *>(renderer)->files[4]);assert(!g_MainRuntime.criticalDepth[0] && !g_MainRuntime.criticalDepth[3]);
 }
+void IndependentLifetimeExamples()
+{
+    Reset();
+    StageSceneStorageView *stage=new StageSceneStorageView;
+    observed=stage;
+    assert(!LoadStageSceneStorageChecked(stage,"independent.std"));
+    CheckLoaded(stage);
+    const size_t address=reinterpret_cast<size_t>(stage);
+    g_StagePrimary=g_StageSecondary=reinterpret_cast<StageResourceView *>(stage);
+    assert(reinterpret_cast<size_t>(DeleteStageSceneStorage(stage))==address);
+    assert(!g_StagePrimary && !g_StageSecondary &&
+        !reinterpret_cast<AnimationDocumentSlotsView *>(renderer)->files[3]);
+
+    Reset();
+    StageSceneStorageView *other=reinterpret_cast<StageSceneStorageView *>(0x12340000);
+    g_StagePrimary=reinterpret_cast<StageResourceView *>(other);
+    ReleaseStageSceneStorage(0);
+    assert(g_StagePrimary==reinterpret_cast<StageResourceView *>(other) &&
+        !resourceCalls && !acquireCalls);
+    g_StagePrimary=0;
+
+    stage=CreateStageSceneStorage("independent-release.std");
+    assert(stage && g_StagePrimary==reinterpret_cast<StageResourceView *>(stage));
+    ReleaseStageSceneStorage(stage);
+    assert(!g_StagePrimary && !chains.updateHead.link.next && !chains.drawHead.link.next &&
+        !reinterpret_cast<AnimationDocumentSlotsView *>(renderer)->files[3]);
+
+    Reset(); resourceFailure=1;
+    stage=new StageSceneStorageView;
+    assert(LoadStageSceneStorageChecked(stage,"independent-missing.std")==-1);
+    assert(!stage->source && !stage->data && !acquireCalls);
+    ReleaseStageSceneStorage(stage);
+
+    Reset(); animationFailure=1;
+    stage=new StageSceneStorageView;
+    assert(LoadStageSceneStorageChecked(stage,"independent-animation-failure.std")==-1);
+    assert(stage->source && stage->data && !stage->objectVms);
+    ReleaseStageSceneStorage(stage);
+}
 void FailureAndOwnershipExamples()
 {
     Reset();resourceFailure=1;MakeDocument(3);StageResourceView *other=reinterpret_cast<StageResourceView *>(0x12340000);g_StageSecondary=other;
@@ -155,6 +195,6 @@ int main()
 {
     renderer=static_cast<SceneVmRegistryView *>(calloc(1,sizeof(*renderer)));assert(renderer);g_RenderBatch=reinterpret_cast<RenderBatchView *>(renderer);
     for(int i=0;i<12;++i)InitializeCriticalSection(&g_MainRuntime.criticalSections[i]);
-    LoaderExamples();InitializationAndDestruction();FailureAndOwnershipExamples();
+    LoaderExamples();InitializationAndDestruction();FailureAndOwnershipExamples();IndependentLifetimeExamples();
     for(int i=0;i<12;++i)DeleteCriticalSection(&g_MainRuntime.criticalSections[i]);free(renderer);return 0;
 }

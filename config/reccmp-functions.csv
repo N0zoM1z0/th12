@@ -1397,3 +1397,6 @@ SetSceneAnimationAlpha,0x00402330,function
 SetSceneAnimationColor,0x00402340,function
 GetSceneAnimationSprite,0x00402350,function
 SetSceneAnimationDimensions,0x00402360,function
+DeleteStageSceneStorage,0x00402FE0,function
+ReleaseStageSceneStorage,0x00403000,function
+LoadStageSceneStorageChecked,0x00403EF0,function

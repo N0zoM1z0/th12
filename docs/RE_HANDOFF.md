@@ -308,3 +308,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Independent VM appearance controls](SCENE_ANIMATION_APPEARANCE_CONTROLS.md):
   00402330/40/50/60 cold exact 45 bytes in total; 387 real CRT cases
   pass. Original standalone callers remain unverified.
+
+- [Independent Stage lifetime and loader entries](STAGE_SCENE_INDEPENDENT_LIFETIME.md):
+  00402FE0/00403000/00403EF0 cold exact 53 bytes in total, all five
+  linked fields. Five added real CRT Stage lifecycle cases pass.

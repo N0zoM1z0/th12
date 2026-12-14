@@ -7476,3 +7476,8 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   sprite getter, and dimension/flag publication. The real CRT fixture
   preserves complete VM storage/guards across 387 cases.
   See [SCENE_ANIMATION_APPEARANCE_CONTROLS.md](SCENE_ANIMATION_APPEARANCE_CONTROLS.md).
+
+- Independent Stage lifecycle 00402FE0/00403000/00403EF0:
+  cold exact 18/18, 18/18, 17/17, all five actual destructor/delete/loader
+  bindings. Real CRT Stage fixture adds five lifetime/load cases.
+  See [STAGE_SCENE_INDEPENDENT_LIFETIME.md](STAGE_SCENE_INDEPENDENT_LIFETIME.md).

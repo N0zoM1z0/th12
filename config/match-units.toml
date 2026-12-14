@@ -40353,3 +40353,53 @@ symbol = "?SetSceneAnimationDimensions@@YGXPAUAnimationDrawVmView@@MM@Z"
 target_address = 0x00402360
 size = 24
 linkages = []
+
+[units.delete-stage-scene-storage]
+artifact_kind = "linked-pe"
+source = "src/StageSceneIndependentLifetime.cpp"
+inputs = ["src/StageSceneIndependentLifetime.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["src/StageSceneLoad.cpp", "src/StageSceneStorage.cpp", "src/StageSceneLifecycle.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp", "probes/stage-scene-independent-lifetime-context.cpp"]
+output_dir = "build/match-linked/StageSceneIndependentLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneIndependentLifetimeProbe@20"
+functions = ["DeleteStageSceneStorage"]
+symbol = "?DeleteStageSceneStorage@@YGPAUStageSceneStorageView@@PAU1@@Z"
+target_address = 0x00402FE0
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1StageSceneStorageView@@QAE@XZ", target = 0x00402CC0 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.release-stage-scene-storage]
+artifact_kind = "linked-pe"
+source = "src/StageSceneIndependentLifetime.cpp"
+inputs = ["src/StageSceneIndependentLifetime.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["src/StageSceneLoad.cpp", "src/StageSceneStorage.cpp", "src/StageSceneLifecycle.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp", "probes/stage-scene-independent-lifetime-context.cpp"]
+output_dir = "build/match-linked/StageSceneIndependentLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneIndependentLifetimeProbe@20"
+functions = ["ReleaseStageSceneStorage"]
+symbol = "?ReleaseStageSceneStorage@@YGXPAUStageSceneStorageView@@@Z"
+target_address = 0x00403000
+size = 18
+linkages = [
+  { offset = 6, type = "REL32", symbol = "??1StageSceneStorageView@@QAE@XZ", target = 0x00402CC0 },
+  { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.load-stage-scene-storage-checked]
+artifact_kind = "linked-pe"
+source = "src/StageSceneIndependentLifetime.cpp"
+inputs = ["src/StageSceneIndependentLifetime.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["src/StageSceneLoad.cpp", "src/StageSceneStorage.cpp", "src/StageSceneLifecycle.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp", "probes/stage-scene-independent-lifetime-context.cpp"]
+output_dir = "build/match-linked/StageSceneIndependentLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageSceneIndependentLifetimeProbe@20"
+functions = ["LoadStageSceneStorageChecked"]
+symbol = "?LoadStageSceneStorageChecked@@YGHPAUStageSceneStorageView@@PBD@Z"
+target_address = 0x00403EF0
+size = 17
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?LoadStageSceneStorage@@YGHPAUStageSceneStorageView@@PBD@Z", target = 0x004044F0 },
+]

@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/stage-lifecycle'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/StageSceneStorage.cpp', 'src/StageSceneLifecycle.cpp', 'src/StageSceneLoad.cpp', 'src/StageSceneCallbacks.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'src/LogBuffer.cpp', 'src/ErrorLog.cpp', 'tests/stage-lifecycle.cpp']
+    sources = ['src/StageSceneStorage.cpp', 'src/StageSceneLifecycle.cpp', 'src/StageSceneIndependentLifetime.cpp', 'src/StageSceneLoad.cpp', 'src/StageSceneCallbacks.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/AnimationDocumentDestructor.cpp', 'src/AnimationDocumentMark.cpp', 'src/LogBuffer.cpp', 'src/ErrorLog.cpp', 'tests/stage-lifecycle.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

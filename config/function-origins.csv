@@ -33,12 +33,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402CC0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00402F20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00402F40,unknown,SceneAnimationLifecycle,indeterminate,unknown,th12-scene-animation-lifecycle-origin-2026-11-26
+0x00402FE0,unknown,StageSceneIndependentLifetime,indeterminate,unknown,th12-stage-scene-independent-lifetime-origin-2026-12-14
+0x00403000,unknown,StageSceneIndependentLifetime,indeterminate,unknown,th12-stage-scene-independent-lifetime-origin-2026-12-14
 0x00403020,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
 0x004036F0,unknown,StageDrawing,indeterminate,unknown,th12-stage-drawing-origin-2026-11-26
 0x00403B60,unknown,StageDrawing,indeterminate,unknown,th12-stage-drawing-origin-2026-11-26
 0x00403EC0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00403ED0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00403EE0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
+0x00403EF0,unknown,StageSceneIndependentLifetime,indeterminate,unknown,th12-stage-scene-independent-lifetime-origin-2026-12-14
 0x00403F10,unknown,StageCulling,indeterminate,unknown,th12-stage-culling-origin-2026-11-26
 0x004044F0,unknown,StageLifecycle,indeterminate,unknown,th12-stage-lifecycle-origin-2026-11-26
 0x00404620,unknown,StageObjects,indeterminate,unknown,th12-stage-objects-origin-2026-11-26
