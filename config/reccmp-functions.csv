@@ -1283,3 +1283,6 @@ SetCameraVectorComponents,0x004066E0,function
 AccumulateCameraVector,0x00406760,function
 MultiplyCameraVectorInPlace,0x00406780,function
 SteerStartupInfiniteLasers,0x0042C260,function
+EnableSceneLayerRenderFlag,0x00406420,function
+EnableSceneRendererTint,0x00406590,function
+SetSharedAnimationTimeScale,0x004066A0,function

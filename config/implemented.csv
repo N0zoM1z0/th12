@@ -1282,3 +1282,6 @@ SetCameraVectorComponents
 AccumulateCameraVector
 MultiplyCameraVectorInPlace
 SteerStartupInfiniteLasers
+EnableSceneLayerRenderFlag
+EnableSceneRendererTint
+SetSharedAnimationTimeScale
