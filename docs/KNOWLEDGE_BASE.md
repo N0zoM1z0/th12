@@ -7412,3 +7412,10 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   388/405, eight fields, 274 differences (prior 286). Ten real CRT
   reader cases with actual checksum pass. Nonexact; see
   [SCORE_RECORDING_WORKSPACE.md](SCORE_RECORDING_WORKSPACE.md).
+
+- Independent session settings owners 00423150–0042321B: ten typed
+  operations, three strict cold exact (15-byte signed power clamp,
+  25-byte scaled value setter and 12-byte transition reset). Seven direct
+  setters have one receiver/value register byte mismatch apiece.
+  Real CRT full-storage fixture passes 110 cases. See
+  [SESSION_SETTINGS_CONTROLS.md](SESSION_SETTINGS_CONTROLS.md).

@@ -39952,3 +39952,162 @@ symbol = "?SetSceneAnimationOffsetX@@YGXPAUSceneAnimationVmView@@M@Z"
 target_address = 0x0043E350
 size = 13
 linkages = []
+
+[units.set-session-settings-adjustment]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsAdjustment"]
+symbol = "?SetSessionSettingsAdjustment@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+target_address = 0x00423150
+size = 7
+linkages = [
+]
+
+[units.clamp-session-settings-power-minimum]
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["ClampSessionSettingsPowerMinimum"]
+symbol = "?ClampSessionSettingsPowerMinimum@@YGXPAURuntimeSessionStartSettingsView@@@Z"
+target_address = 0x00423170
+size = 15
+linkages = [
+]
+
+[units.set-session-settings-lives]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsLives"]
+symbol = "?SetSessionSettingsLives@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+target_address = 0x00423180
+size = 4
+linkages = [
+]
+
+[units.set-session-settings-life-fragments]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsLifeFragments"]
+symbol = "?SetSessionSettingsLifeFragments@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+target_address = 0x00423190
+size = 4
+linkages = [
+]
+
+[units.set-session-settings-scaled-value38]
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsScaledValue38"]
+symbol = "?SetSessionSettingsScaledValue38@@YGXPAURuntimeSessionStartSettingsView@@M@Z"
+target_address = 0x004231A0
+size = 25
+linkages = [
+    { offset = 6, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A3CE8 },
+    { offset = 11, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
+]
+
+[units.set-session-settings-bomb-fragments]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsBombFragments"]
+symbol = "?SetSessionSettingsBombFragments@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+target_address = 0x004231C0
+size = 4
+linkages = [
+]
+
+[units.set-session-settings-score]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsScore"]
+symbol = "?SetSessionSettingsScore@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+target_address = 0x004231D0
+size = 4
+linkages = [
+]
+
+[units.set-session-settings-value9c]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsValue9c"]
+symbol = "?SetSessionSettingsValue9c@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+target_address = 0x004231E0
+size = 7
+linkages = [
+]
+
+[units.set-session-settings-continue-count]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["SetSessionSettingsContinueCount"]
+symbol = "?SetSessionSettingsContinueCount@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+target_address = 0x004231F0
+size = 7
+linkages = [
+]
+
+[units.clear-session-settings-transition]
+artifact_kind = "linked-pe"
+source = "src/SessionSettingsControls.cpp"
+inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
+support_sources = ["probes/session-settings-controls-context.cpp"]
+output_dir = "build/match-linked/SessionSettingsControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSettingsControlsProbe@16"
+functions = ["ClearSessionSettingsTransition"]
+symbol = "?ClearSessionSettingsTransition@@YGXPAURuntimeSessionStartSettingsView@@@Z"
+target_address = 0x00423210
+size = 12
+linkages = [
+]
