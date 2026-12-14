@@ -15,7 +15,7 @@ was identified.
 
 | TH12 entry | Operation | Native bytes | Cold candidate/status |
 | --- | --- | ---: | --- |
-| 00466F00 | EnterSecondaryScriptFrame | 614 | 616-byte frontier in the selected cold scheduler graph |
+| 00466F00 | EnterSecondaryScriptFrame | 614 | Native-size cold primary frontier; field offsets differ |
 | 00469110 | StartSecondaryThread | 147 | Exact (primary cold graph) |
 | 00468D90 | UpdateSecondaryScripts | 142 | Exact with the actual actor-state caller and interpreter |
 | 00466EA0 | TraceSecondaryScript | 1 | Exact |
@@ -253,3 +253,37 @@ script-polar-pair (30 bytes) and update-secondary-scripts-actor-context
 differences. The independent resource graph and standalone frame primary
 recipe were not rebuilt. Thread start has its separate complete cold
 primary exact comparison.
+
+### Capture and publish the final guarded frame word
+
+The native existing-frame and fresh-frame paths check capacity separately
+for the time word and final instruction word, and converge on the final
+word publication. Preserve the two paths, read the instruction pointer
+only after its own capacity check, and capture the actual destination
+slot in each path before writing the selected pointer or zero and
+advancing top. A capacity miss proceeds directly to subroutine lookup,
+not a frame rollback. This is an ordinary typed pointer and live stack
+slot capture, not a new call or artificial padding.
+
+The independent enter-secondary-script-frame cold primary build now
+produces the complete native **614-byte** extent (prior 616 in the
+scheduler graph), all five linked roles and native 10h local frame
+and stacked skip. The final two fields match their original offsets
+537 and 568; the first three remain at 154, 228 and 259 instead of
+169, 244 and 275. Summed field-offset deviation decreases from 51 to
+47. Strict comparison rejects the exhaustive field manifest; no exact
+credit. The same primary graph retains the 147-byte thread provider
+with all three native offsets. Retained-provider scheduler diagnostics
+retain the 7,174-byte interpreter, all 198 roles, native 120h frame,
+EDI receiver, 90 selector bytes and interval deviation 43. Various
+loop and metadata controls did not improve this result.
+
+Four new real CRT nested-frame capacity cases (initial top 4080, 4084,
+4088 and 4092) check all three independent metadata guards, preservation
+of the old frame word and untouched final stack word, lookup and restored
+current context. The first test run exposed an incorrect fixture
+assumption after the preceding deliberate lookup failure: reset current
+before each independent trial. With that correction the call and full
+interpreter fixtures pass. Original-game runtime equivalence remains
+open. A fresh selected interpreter and exact dependent replay are
+still required.

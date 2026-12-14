@@ -551,3 +551,13 @@ bytes and all 32 native DL tag sites. Opcode 11 is 21/21 and trace
 strict complete-extent comparison still rejects the unequal size. Both
 directly affected exact polar and actor-scheduler units pass independent
 cold regression. No exact interpreter credit is assigned.
+
+### Recover the final guarded frame metadata publication
+
+The actual frame provider now reaches its native 614-byte extent in a
+fresh independent primary build; the last two linked offsets agree
+and the first three do not. See [frame publication](SCRIPT_CALLS.md#capture-and-publish-the-final-guarded-frame-word).
+The retained-provider scheduler diagnostic preserves 7,174/7,194,
+198 roles, 90 selector bytes, 120h frame, EDI receiver and interval
+deviation 43. The full real CRT fixture passes. This does not establish
+a new cold interpreter result or exact frame/interpreter credit.

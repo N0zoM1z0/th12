@@ -89,17 +89,27 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
     else
         self->stack.top = 4;
     PushRaw(&self->stack, static_cast<unsigned int>(previousTop));
+    // Capture the live return word and slot only after the final capacity check.
+    // Both fresh and existing frames publish the last metadata word here.
+    SecondaryInstruction *word;
+    unsigned char *slot;
     if (savedTop)
     {
-        // Frame metadata takes the live words only after each capacity check.
         PushRawWord(&self->stack, &caller->time);
-        PushRawWord(&self->stack, &caller->instruction);
+        if (Add(self->stack.top, 4) >= 4096) goto Lookup;
+        word = caller->instruction;
+        slot = self->stack.data + self->stack.top;
     }
     else
     {
         PushRaw(&self->stack, 0);
-        PushRaw(&self->stack, 0);
+        if (Add(self->stack.top, 4) >= 4096) goto Lookup;
+        word = 0;
+        slot = self->stack.data + self->stack.top;
     }
+    memcpy(slot, &word, sizeof(word));
+    self->stack.top = Add(self->stack.top, 4);
+Lookup:
     SecondaryManager *owner = caller->owner;
     SecondaryVm *previous = owner->current;
     owner->current = self;

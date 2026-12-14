@@ -233,6 +233,29 @@ int main()
     assert(destination.instruction == 0 && destination.time == 0.0f);
     assert(manager.main.instruction == 0 && manager.current == &destination);
 
+    // The final metadata word uses a common publication, but each preceding
+    // push retains its own capacity test. Exercise all four boundary tops.
+    packet.Initialize(0);
+    const int boundaryTops[] = {4080, 4084, 4088, 4092};
+    for (unsigned int i = 0; i < sizeof(boundaryTops) / sizeof(boundaryTops[0]); ++i)
+    {
+        InitializeVm(manager.main, manager, packet);
+        InitializeVm(destination, manager, packet);
+        // The preceding failed call intentionally leaves the destination current.
+        manager.current = &manager.main;
+        int top = boundaryTops[i];
+        destination.stack.top = top;
+        Word(destination, top - 4) = 0x11223344u;
+        assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+        assert(destination.stack.top == 4092 && destination.instruction == entry);
+        assert(Word(destination, top - 4) == 0x11223344u);
+        if (top < 4092) assert(Word(destination, top) == static_cast<unsigned int>(top));
+        if (top < 4088) assert(RealWord(destination, top + 4) == 4.5f);
+        if (top < 4084) assert(Word(destination, top + 8) == reinterpret_cast<unsigned int>(&packet.instruction));
+        assert(Word(destination, 4092) == 0xa5a5a5a5u);
+        assert(manager.current == &manager.main);
+    }
+
     // Actual allocation, difficulty inheritance, head insertion and cleanup.
     packet.Initialize(0);
     InitializeVm(manager.main, manager, packet);
