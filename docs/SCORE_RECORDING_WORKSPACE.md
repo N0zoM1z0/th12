@@ -261,3 +261,40 @@ The natural indexed C++ loop and bounded page-count caller reproduce the
 private EDX input, EAX count and all 25 bytes with the single DIR32 field
 replayed. The external table is not replaced or fabricated; its final
 product placement remains a separate data obligation.
+
+## Capture the live decoder inputs and chunk extent
+
+The score reader's native prefix at 0043D16C captures packed length once
+for both cipher arguments. After the transform it loads the current file
+header again, captures its interior packed pointer and allocation length,
+then captures the returned allocation and reloads the header for the
+decompressor. The allocation multiplication uses the target's 32-bit word
+arithmetic. The post-decode chunk traversal still loads the live decoded
+length and payload. Capture each chunk's extent once, use it for the
+remaining-byte subtraction, and then advance by that same captured word.
+The checksum and version gates, copy-before-remaining-sign test, unknown
+tag early return and default header path are unchanged.
+
+In the retained-provider diagnostic, the complete previous 388-byte
+candidate reproduces 286 differences against the 405-byte target. The
+selected capture form preserves the same extent and all eight linked
+roles but reduces the differences to 274. Its native input publication
+and allocation/cipher/decode register schedule is restored through the
+first three call fields. The subsequent loop entry/exit layout remains
+open; an explicit early return and do-while form gives 387 bytes and
+279 differences, with worse checksum/copy offsets. That form is not
+retained. These are complete incremental comparisons, not new cold
+receipts or exact credit. The writer's dependent comparison graph is not
+rebuilt in this round.
+
+The new focused real VC9 CRT fixture links the maintained reader and
+actual payload checksum. Ten cases verify the default header on null,
+bad signature and bad version, both record kinds, checksum/version
+rejection, duplicate record overwrite, unknown tag termination,
+copy-before-remaining-sign ordering, and replacement of the file header
+by the cipher boundary followed by a fresh logical length at decode.
+Full workspace shadows preserve all unrelated bytes. Cipher/decompressor
+boundaries are explicit observation fixtures, not executions of the
+original game or a claim of malformed-input safety.
+
+    scripts/repo-python scripts/test-score-recording-reader.py

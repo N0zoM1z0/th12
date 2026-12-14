@@ -14,19 +14,17 @@ int __stdcall ReadScoreRecordingWorkspace(ScoreRecordingWorkspaceView *self)
             static_cast<StoredScoreFileHeaderView *>(self->header);
         if (file->signature == 0x31324854 && file->version == 2)
         {
-            ScatterXorBlocks(static_cast<unsigned char *>(self->header) + sizeof(*file),
-                file->packedBytes, 0xac, 0x35, 16, file->packedBytes);
-            unsigned char *packed =
-                static_cast<unsigned char *>(self->header) + sizeof(*file);
-            self->payload = malloc(
-                static_cast<StoredScoreFileHeaderView *>(self->header)->decodedBytes * 4);
-            DecompressArchiveData(
-                static_cast<StoredScoreFileHeaderView *>(self->header)->decodedBytes,
-                packed,
-                static_cast<StoredScoreFileHeaderView *>(self->header)->packedBytes,
-                static_cast<unsigned char *>(self->payload));
-            int remaining =
-                static_cast<StoredScoreFileHeaderView *>(self->header)->decodedBytes;
+            const int packedBytes = file->packedBytes;
+            ScatterXorBlocks(reinterpret_cast<unsigned char *>(file) + sizeof(*file),
+                packedBytes, 0xac, 0x35, 16, packedBytes);
+            file = static_cast<StoredScoreFileHeaderView *>(self->header);
+            unsigned char *packed = reinterpret_cast<unsigned char *>(file) + sizeof(*file);
+            const int allocationBytes = static_cast<int>(static_cast<unsigned int>(file->decodedBytes) * 4u);
+            unsigned char *decoded = static_cast<unsigned char *>(malloc(allocationBytes));
+            file = static_cast<StoredScoreFileHeaderView *>(self->header);
+            self->payload = decoded;
+            DecompressArchiveData(file->decodedBytes, packed, file->packedBytes, decoded);
+            int remaining = static_cast<StoredScoreFileHeaderView *>(self->header)->decodedBytes;
             StoredScoreChunkHeaderView *chunk =
                 static_cast<StoredScoreChunkHeaderView *>(self->payload);
             while (remaining > 0)
@@ -53,11 +51,12 @@ int __stdcall ReadScoreRecordingWorkspace(ScoreRecordingWorkspaceView *self)
                 }
                 else
                     return 0;
-                remaining -= chunk->bytes;
+                const unsigned int chunkBytes = chunk->bytes;
+                remaining -= chunkBytes;
                 if (remaining < 0)
                     return 0;
                 chunk = reinterpret_cast<StoredScoreChunkHeaderView *>(
-                    reinterpret_cast<unsigned char *>(chunk) + chunk->bytes);
+                    reinterpret_cast<unsigned char *>(chunk) + chunkBytes);
             }
             return 0;
         }

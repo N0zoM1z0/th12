@@ -265,3 +265,8 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   allocation and cipher-size captures remove the last six register
   differences; all 14 CRT reader cases pass. The larger integrated
   replay-menu-file fixture was interrupted during build, not marked pass.
+
+- [Score workspace reader capture recovery](SCORE_RECORDING_WORKSPACE.md#capture-the-live-decoder-inputs-and-chunk-extent):
+  0043D140 diagnostic 388/405, all eight fields, 274 differences
+  (previous 286), ten real CRT reader cases pass. Cold selected
+  reader and dependent writer comparisons remain open.

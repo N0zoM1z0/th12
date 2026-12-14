@@ -7406,3 +7406,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   residual register differences without changing its live decode/cleanup
   protocol. The 14-case real CRT reader fixture passes; the larger
   integration fixture was interrupted. See [REPLAY_MENU_SLOT_READ.md](REPLAY_MENU_SLOT_READ.md).
+
+- Score workspace reader 0043D140: explicit decoder input and chunk
+  extent captures restore native prefix scheduling, complete diagnostic
+  388/405, eight fields, 274 differences (prior 286). Ten real CRT
+  reader cases with actual checksum pass. Nonexact; see
+  [SCORE_RECORDING_WORKSPACE.md](SCORE_RECORDING_WORKSPACE.md).
