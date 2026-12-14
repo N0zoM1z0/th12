@@ -561,3 +561,12 @@ The retained-provider scheduler diagnostic preserves 7,174/7,194,
 198 roles, 90 selector bytes, 120h frame, EDI receiver and interval
 deviation 43. The full real CRT fixture passes. This does not establish
 a new cold interpreter result or exact frame/interpreter credit.
+
+The selected cold interpreter confirms the complete 7,174-byte extent,
+all 198 roles, 90 selector bytes, 120h frame and EDI receiver, interval
+deviation 43 and all 32 native DL tags. Frame and thread providers
+reproduce the independent cold lengths and field offsets above. The
+receipt verifies; the strict interpreter extent guard rejects the
+20-byte gap. All three affected exact thread, polar and actor-scheduler
+primary recipes pass cold regression. No exact interpreter or frame
+credit is assigned.

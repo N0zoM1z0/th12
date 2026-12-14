@@ -287,3 +287,11 @@ before each independent trial. With that correction the call and full
 interpreter fixtures pass. Original-game runtime equivalence remains
 open. A fresh selected interpreter and exact dependent replay are
 still required.
+
+The selected run-secondary-script cold producer also reproduces the
+614-byte frame with the same five native roles and offsets
+154/228/259/537/568, and the 147-byte thread provider with all three
+native offsets. The independent primary start-secondary-thread,
+script-polar-pair and update-secondary-scripts-actor-context recipes
+all pass scoped cold regression at 147, 30 and 142 bytes with zero
+differences. The independent resource graph was not rebuilt.
