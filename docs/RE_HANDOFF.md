@@ -336,3 +336,8 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   1973 differing positions (was 2007), 204 candidate fields and
   202 role-bound, native aligned 12Ch frame. 128 actual helper CRT
   cases pass. Fresh selected cold main-loop graph remains pending.
+
+- [Independent frame clock and power owners](FRAME_CLOCK_INDEPENDENT.md):
+  00450020/004509C0 cold exact 62/124 bytes, all 16 fields.
+  Eleven actual CRT source cases pass; API observers avoid changes
+  to host settings. Standalone original callers remain unknown.

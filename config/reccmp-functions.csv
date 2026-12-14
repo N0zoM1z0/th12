@@ -1408,3 +1408,5 @@ ConstructActorPopupStorage,0x0043DAF0,function
 GetSceneVmDocumentSprite,0x00402380,function
 InitializeSceneVmMatrix,0x00402480,function
 ClearSceneVmPairTween,0x004024D0,function
+RestoreFrameClockPowerSettings,0x00450020,function
+GetUnlockedFrameClockSeconds,0x004509C0,function

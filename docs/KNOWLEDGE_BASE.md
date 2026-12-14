@@ -7515,3 +7515,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   Actual reset helpers pass 128 real CRT parameter/guard examples.
   Nonexact; selected cold receipt pending.
   See [RUNTIME_MAIN_LOOP.md](RUNTIME_MAIN_LOOP.md).
+
+- Independent frame clock/power owners 00450020 and 004509C0:
+  cold exact 62-byte linked-PE and 124-byte normal-COFF contributions,
+  all 5/11 fields. Non-LTCG clock recipe restores native unaligned
+  frame; eleven real CRT cases with explicit API observers pass.
+  See [FRAME_CLOCK_INDEPENDENT.md](FRAME_CLOCK_INDEPENDENT.md).

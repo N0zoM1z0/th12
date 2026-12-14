@@ -1035,6 +1035,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F560,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0044FE00,unknown,MainWindow,indeterminate,unknown,th12-linked-core-origin-2026-11-25
 0x0044FFB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00450020,unknown,FrameClockIndependent,indeterminate,unknown,th12-frame-clock-independent-origin-2026-12-14
 0x00450080,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004501E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004503F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
@@ -1043,6 +1044,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00450720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00450810,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004508B0,unknown,TextClock,indeterminate,unknown,th12-text-clock-origin-2026-11-25
+0x004509C0,unknown,FrameClockIndependent,indeterminate,unknown,th12-frame-clock-independent-origin-2026-12-14
 0x00450A70,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00450CC0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00451200,unknown,RuntimeDeviceState,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
