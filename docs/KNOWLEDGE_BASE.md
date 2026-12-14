@@ -7394,3 +7394,8 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   strict exact with all six linked fields. The placement-new wrapper
   itself is not the selected native constructor. See
   [REPLAY_SESSION_INDEPENDENT_LIFETIME.md](REPLAY_SESSION_INDEPENDENT_LIFETIME.md).
+
+- Independent animation VM offset setters 0043E340 and 0043E350: actual
+  Y/X float lane stores at +434h/+430h with no flag updates, cold exact
+  13/13 each. The real CRT full-storage fixture passes 90 cases.
+  See [SCENE_ANIMATION_OFFSET_CONTROLS.md](SCENE_ANIMATION_OFFSET_CONTROLS.md).

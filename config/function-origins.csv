@@ -817,6 +817,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043E230,unknown,ActorPopupUpdateCallback,indeterminate,unknown,th12-popup-update-origin-2026-12-02
 0x0043E240,unknown,ActorPopupDrawingCallback,indeterminate,unknown,th12-popup-drawing-callback-origin-2026-12-02
 0x0043E250,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043E340,unknown,SceneAnimationOffsetControls,indeterminate,unknown,th12-scene-animation-offset-controls-origin-2026-12-14
+0x0043E350,unknown,SceneAnimationOffsetControls,indeterminate,unknown,th12-scene-animation-offset-controls-origin-2026-12-14
 0x0043E380,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043E3E0,unknown,SessionScriptPreviewLifetime,indeterminate,unknown,th12-script-preview-lifetime-origin-2026-12-11
 0x0043E470,unknown,SessionScriptPreviewLifetime,indeterminate,unknown,th12-script-preview-lifetime-origin-2026-12-11

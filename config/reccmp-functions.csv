@@ -1367,3 +1367,5 @@ GetPauseRecordTimingRate,0x0043AE40,function
 GetReplayUpdateInterval,0x0043BAE0,function
 ConstructReplaySessionStorage,0x0043AE50,function
 DeleteReplaySessionStorage,0x0043B6D0,function
+SetSceneAnimationOffsetY,0x0043E340,function
+SetSceneAnimationOffsetX,0x0043E350,function

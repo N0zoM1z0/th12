@@ -39925,3 +39925,31 @@ linkages = [
     { offset = 2, type = "REL32", symbol = "??1ReplaySessionView@@QAE@XZ", target = 0x0043B450 },
     { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
 ]
+
+[units.set-scene-animation-offset-y]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationOffsetControls.cpp"
+inputs = ["src/SceneAnimationOffsetControls.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-animation-offset-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationOffsetControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationOffsetControlsProbe@12"
+functions = ["SetSceneAnimationOffsetY"]
+symbol = "?SetSceneAnimationOffsetY@@YGXPAUSceneAnimationVmView@@M@Z"
+target_address = 0x0043E340
+size = 13
+linkages = []
+
+[units.set-scene-animation-offset-x]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationOffsetControls.cpp"
+inputs = ["src/SceneAnimationOffsetControls.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-animation-offset-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationOffsetControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationOffsetControlsProbe@12"
+functions = ["SetSceneAnimationOffsetX"]
+symbol = "?SetSceneAnimationOffsetX@@YGXPAUSceneAnimationVmView@@M@Z"
+target_address = 0x0043E350
+size = 13
+linkages = []

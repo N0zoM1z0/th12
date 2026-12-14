@@ -255,3 +255,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   0043AE50 and 0043B6D0 cold exact 45/45 and 18/18; separate /Ob0 actual
   constructor and /Ob1 deleting graphs, real CRT lifetime fixture passes.
   Standalone callers remain unverified.
+
+- Independent [animation VM offset controls](SCENE_ANIMATION_OFFSET_CONTROLS.md):
+  0043E340/0043E350 cold exact 13/13 each; real CRT 90 payload/flag/axis
+  combinations pass. Standalone original callers remain unknown.

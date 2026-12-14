@@ -1366,3 +1366,5 @@ GetPauseRecordTimingRate
 GetReplayUpdateInterval
 ConstructReplaySessionStorage
 DeleteReplaySessionStorage
+SetSceneAnimationOffsetY
+SetSceneAnimationOffsetX
