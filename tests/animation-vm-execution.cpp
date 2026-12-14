@@ -191,6 +191,44 @@ void FrameMotionPrecision()
     assert((vm.flags & 0xc) == 4 && vm.time.fraction == 0.5f);
     g_AnimationTimeScale = 1.0f;
 }
+void FrameUvWrapBoundaries()
+{
+    Program program;
+    program.Add(0, 30000);
+    const float savedScale = g_AnimationTimeScale;
+    g_AnimationTimeScale = 1.0f;
+    struct WrapCase { float offset, velocity, expected; };
+    const WrapCase cases[] = {
+        {0.0f, 0.0f, 0.0f}, {1.0f, 0.0f, 0.0f},
+        {-1.0f, 0.0f, 0.0f}, {2.25f, 0.0f, 1.25f},
+        {-2.25f, 0.0f, -1.25f}, {0.75f, 0.5f, 0.25f},
+        {-0.25f, -0.5f, 0.25f},
+        {0.9999999403953552f, 0.0000000298023223876953125f, 0.0f}
+    };
+    for (unsigned int i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i)
+    {
+        Vm vm; Start(vm, program);
+        vm.uvOffset.x = vm.uvOffset.y = cases[i].offset;
+        vm.uvVelocity.x = vm.uvVelocity.y = cases[i].velocity;
+        assert(Execute(vm) == 0);
+        assert(vm.uvOffset.x == cases[i].expected && vm.uvOffset.y == cases[i].expected);
+        assert(vm.time.current == 1 && vm.time.previous == 0);
+    }
+    // Both ordered comparisons leave an unordered rounded result unwrapped.
+    const unsigned int payloads[] = {0x7fc12345u, 0xffc23456u};
+    for (unsigned int i = 0; i < sizeof(payloads) / sizeof(payloads[0]); ++i)
+    {
+        Vm vm; Start(vm, program);
+        memcpy(&vm.uvOffset.x, &payloads[i], sizeof(float));
+        memcpy(&vm.uvOffset.y, &payloads[i], sizeof(float));
+        assert(Execute(vm) == 0);
+        unsigned int x, y;
+        memcpy(&x, &vm.uvOffset.x, sizeof(x));
+        memcpy(&y, &vm.uvOffset.y, sizeof(y));
+        assert(x == payloads[i] && y == payloads[i]);
+    }
+    g_AnimationTimeScale = savedScale;
+}
 void ArithmeticAndReferences()
 {
     Program program;
@@ -2214,7 +2252,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); FrameMotionPrecision(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
+    EntryAndClock(); FrameMotionPrecision(); FrameUvWrapBoundaries(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); RoundedChildOffsets(); DefaultTweenControlCopies();

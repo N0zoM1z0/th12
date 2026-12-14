@@ -1151,11 +1151,9 @@ FrameUpdate:
         if (vm->uvOffset.x >= 1.0f) vm->uvOffset.x -= 1.0f;
         else if (vm->uvOffset.x < 0.0f) vm->uvOffset.x += 1.0f;
         vm->uvOffset.y = vm->uvVelocity.y * g_AnimationTimeScale + vm->uvOffset.y;
-        if (vm->uvOffset.y < 1.0f)
-        {
-            if (vm->uvOffset.y < 0.0f) vm->uvOffset.y += 1.0f;
-        }
-        else vm->uvOffset.y -= 1.0f;
+        // The native upper-bound test is ordered: unordered values do not wrap.
+        if (vm->uvOffset.y >= 1.0f) vm->uvOffset.y -= 1.0f;
+        else if (vm->uvOffset.y < 0.0f) vm->uvOffset.y += 1.0f;
         if (vm->flags & 0x4000)
         {
             AnimationVmExecutionGlobals &globals =

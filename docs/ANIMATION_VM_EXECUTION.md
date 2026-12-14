@@ -846,3 +846,32 @@ with a verified producer receipt. It reproduces the 13,096-byte primary
 PDB extent, all 435 field roles, 112 switch entries and interval deviation
 476. The aligned local frame is still CCh (native D4h), and strict
 complete-extent comparison rejects the unequal size. No exact credit.
+
+### Restore the ordered Y UV wrap predicate
+
+The native frame update at 457D9Dh rounds the updated V coordinate to
+a single-precision word, publishes it, and compares it with one. Its
+`TEST AH,1; JNE` takes the lower-bound path for less-than or unordered
+results, rather than subtracting one for an unordered result. The lower
+comparison also excludes unordered results. Express the upper test as
+ordered greater-or-equal, followed by ordered less-than zero, instead of
+negating the less-than-one case. The one-step wrap, rounding point and
+subsequent tween/update ordering remain unchanged.
+
+The selected retained-provider diagnostic restores the native status
+mask, branch sense and add/subtract path ordering throughout the 68-byte
+Y wrap region, with only register, stack-home and address placement
+differences in that region. Complete extent remains 13,096/12,992, all
+435 linked roles, 112 switch entries and interval deviation 476.
+This is a localized source and instruction-flow correction, not new
+exact credit or a fresh cold receipt. Six early position-operand capture
+variants and five integer/fmod result controls were also evaluated;
+none improved both the complete and local layout and field roster.
+They are not retained.
+
+The affected real VC9 CRT fixture passes ten new frame UV examples:
+zero, exact +/-1, single wraps beyond +/-2, positive/negative motion,
+rounding to exactly one, and two signed quiet-NaN payloads. Both axes
+and the frame tick are checked. The NaN examples establish source
+behavior, not a standalone proof of the internal branch; that distinction
+is independently attested by the decoded x87 instructions.
