@@ -467,3 +467,10 @@ three operations, all four integer/float tag combinations, both signs
 of the left operand, and wrapped multiplication at INT_MIN. Each case
 checks the result tag, lower stack word and final cursor. A fresh
 selected cold build remains necessary.
+
+The selected cold run-secondary-script producer now reproduces the
+7,190-byte extent, 198 linked roles, 90 selector bytes and interval
+deviation 57. Receipt provenance verifies. All 32 typed push sites
+retain the native DL tag contract (23 integer and nine float). Strict
+complete-extent comparison rejects the four-byte size gap. The separate
+resource graph is unchanged and was not cold rebuilt; no exact credit.
