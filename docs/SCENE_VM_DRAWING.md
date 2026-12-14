@@ -277,3 +277,13 @@ use the live point count for radial primitives. Existing parent,
 alias, strip/fan and layer cases still pass. The changed drawing
 owner and fixture were recompiled with retained unchanged providers.
 No original game execution or new cold receipt is claimed.
+
+The selected 28-TU cold drawing producer subsequently completed; the
+outer tool connection timed out, but the full build log, PE/MAP/PDB
+family and verified receipt are present. It reproduces 1264/1264,
+all 57 linked fields and 415 differing positions; strict comparison
+still rejects the field manifest. The position helper remains 115/115
+with 20 differences. Both canonical strip and fan contributions
+replay exactly, 294/294 (11 fields) and 246/246 (10 fields).
+Only this shared affected graph was rebuilt. Other historical caller
+graphs remain unverified.

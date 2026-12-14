@@ -316,7 +316,8 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Scene VM primitive capture recovery](SCENE_VM_DRAWING.md#scope-primitive-parameters-and-capture-the-live-parent):
   0045C900 diagnostic 1264/1264, all 57 roles, 415 differences (was
   425), external offset deviation 8. Six added CRT shape capture
-  cases pass. Selected cold dispatcher and strip/fan regressions remain open.
+  cases pass. Fresh selected cold graph reproduces the diagnostic; strip
+  294/294 and fan 246/246 exact regressions pass.
 
 - [Independent sound-test menu deleting entries](SOUND_TEST_MENU_INDEPENDENT_LIFETIME.md):
   0043D830/0043D850 cold exact 18/18 each; all four genuine linked
