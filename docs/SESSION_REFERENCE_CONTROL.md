@@ -1,0 +1,32 @@
+# Standalone session reference controls
+
+Two previously unlisted adjacent native entries have complete natural C++
+source and independent exact comparison units:
+
+- 00406F20, 15 bytes: load the live owner at 4B43C4, compare the signed
+  selection gate at +3Ch with zero and return a normalized integer boolean.
+  This is the existing SessionVmOwner43c4View::selectionGate field.
+- 00406F30, 18 bytes: read the ordinary stack float, load the live reference
+  owner at 4B4514, store the float at +825Ch, and return with RET4. This is
+  the movement scale already reviewed in the bomb and reference movement
+  owners. The independent physical projection checks that field offset.
+
+Both entries have complete straight-line instruction extents and terminal
+returns, with INT3 immediately adjacent. Full mapped executable-section
+E8/E9 scans and whole-image raw absolute scans found no external entry or
+interior reference candidate. The original standalone callers and nominal
+source names remain unestablished. Existing inlined accesses are unchanged;
+no unsupported call-site association is introduced.
+
+The pinned VC9 normal COFF producer gives 15/15 and 18/18 exact bytes, with
+all relocations replayed (one each). The real CRT fixture checks zero and
+nonzero signed gate values, live float storage including signed zero,
+infinity and a quiet NaN, and preservation of every other byte in the
+movement projection and its following guard bytes.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit has-session-bomb-selection-gate
+scripts/repo-python scripts/compare-coff-function.py --unit has-session-bomb-selection-gate
+scripts/repo-python scripts/compare-coff-function.py --unit set-secondary-reference-movement-scale
+scripts/repo-python scripts/test-session-reference-control.py
+```

@@ -1232,3 +1232,5 @@ StartRuntimeLoadingPresentation
 StopRuntimeSessionWorker
 SessionDistortionRecord::IncrementClears
 SessionDistortionRecord::IncrementAttempts
+HasSessionBombSelectionGate
+SetSecondaryReferenceMovementScale
