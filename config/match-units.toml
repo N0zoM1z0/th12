@@ -6828,14 +6828,13 @@ linkages = [
 ]
 
 [units.initialize-stage-scene-storage]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneLifecycle.cpp"
 inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]
-support_sources = ["src/StageSceneStorage.cpp", "src/StageSceneLoad.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp"]
-output_dir = "build/match-linked/StageSceneLifecycle"
+support_sources = ["src/StageSceneStorage.cpp", "src/StageSceneLoad.cpp", "src/StageSceneCallbacks.cpp", "src/SceneAnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentMark.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp", "src/AnimationDocument.cpp", "probes/animation-document-trace-context.cpp", "probes/resource-file-context.cpp", "probes/stage-lifecycle-registration-context.cpp"]
+output_dir = "build/match-linked/StageSceneLifecycleRegistration"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?CreateStageSceneStorage@@YGPAUStageSceneStorageView@@PBD@Z"
+entry = "StageLifecycleRegistrationProbe@24"
 functions = ["InitializeStageSceneStorage"]
 symbol = "?InitializeStageSceneStorage@@YGHPAUStageSceneStorageView@@PBD@Z"
 target_address = 0x00402A40

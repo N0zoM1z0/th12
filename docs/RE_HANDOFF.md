@@ -293,3 +293,9 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Independent menu selection controls](MENU_SELECTION_CONTROLS.md):
   six strict cold exact owners, 68 bytes and two movement call bindings;
   40 real CRT cases pass. Lower MoveMenuSelection remains nonexact.
+
+- [Stage initializer exact closure](STAGE_LIFECYCLE.md#exact-initializer-closure-retain-the-dynamic-registration-priority):
+  00402A40 cold 630/630, 21/21 fields, zero differences. Dynamic chain
+  registration input restores the missing native priority load in
+  the small lifecycle graph. The destructor's exact graph is unchanged;
+  larger resource graphs remain open.

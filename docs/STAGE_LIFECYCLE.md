@@ -14,7 +14,7 @@ cleanup order were verified directly.
 
 | Entry | Owner | Native bytes | Candidate bytes | Result |
 | --- | --- | ---: | ---: | --- |
-| 00402A40 | InitializeStageSceneStorage | 630 | 625 | frontier |
+| 00402A40 | InitializeStageSceneStorage | 630 | 630 | exact (registration input graph) |
 | 00402CC0 | DestroyStageSceneStorage | 603 | 603 | exact (selected lifecycle graph) |
 | 004044F0 | LoadStageSceneStorage | 297 | 297 | frontier: seventeen differences |
 | 00403EC0 | StageSceneUpdateCallback | 10 | 7 | frontier |
@@ -191,3 +191,24 @@ fields and creator 159/159 with all seven, zero differences. The sibling
 initializer still has a 625/630 complete primary extent in the lifecycle
 producer and is not exact. The larger historical resource graphs remain
 unrebuilt; only these directly related selected recipes were replayed.
+
+## Exact initializer closure: retain the dynamic registration priority
+
+The smaller lifecycle producer had only one call to AddToUpdateChain,
+with priority 12. LTCG specialized away the genuine priority argument
+and removed its five-byte EBX initialization in the Stage initializer.
+All remaining native instructions, including the camera copies, three
+chain constructors, callback setup and timer/reset tail, agreed.
+The new independent lifecycle caller retains real factory, update/draw
+registration and dynamic resource-load inputs without artificial ABI
+parameters. It is a separate selected producer for the initializer; the
+603-byte exact destructor's existing graph is unchanged.
+
+The fresh selected cold producer matches all 630 bytes and all 21 linked
+fields, zero differences. This is closure of the existing natural C++
+initializer by recovery of its surrounding call contract, not a change
+to the initializer's instruction-level implementation. The already
+passing actual Stage lifecycle CRT fixture uses the unchanged source.
+The unchanged destructor receipt still verifies 603/603 and all 47
+fields. The larger resource-context recipes remain historical nonexact
+observations and are not claimed to close.

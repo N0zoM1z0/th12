@@ -7457,3 +7457,10 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   call bindings. Member count assignment recovers native ABI; defaults
   preserve saved state and previous selection. All 40 CRT cases pass.
   See [MENU_SELECTION_CONTROLS.md](MENU_SELECTION_CONTROLS.md).
+
+- Stage initializer 00402A40 closes cold at 630/630, all 21 linked
+  fields. Retaining an ordinary dynamic update-chain registration
+  consumer in the small lifecycle graph restores the genuine priority
+  argument and five-byte EBX load. No owned source or compiler options
+  changed; use its separate selected registration graph.
+  See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).
