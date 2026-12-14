@@ -117,6 +117,33 @@ int main()
     assert(static_cast<int>(Word(destination, 24)) == -3 && RealWord(destination, 28) == 2.5f);
     assert(manager.current == &manager.main && destination.flags == 0xa5a5a5a5);
 
+    // Tags remain byte-addressed even when a format length is not word aligned.
+    // Each value is read from the aligned word selected by the advancing index.
+    const int lengths[] = {12, 13, 14, 16, 17, 18, 20, 21, 22};
+    for (unsigned int trial = 0; trial < sizeof(lengths) / sizeof(lengths[0]); ++trial)
+    {
+        for (int skip = 0; skip <= 1; ++skip)
+        {
+            packet.Initialize(2, skip);
+            int length = lengths[trial];
+            memcpy(packet.payload, &length, sizeof(length));
+            int offset = length + 4 + skip * 4;
+            packet.payload[offset] = 'i'; packet.payload[offset + 1] = 'f';
+            int integer = -37;
+            memcpy(packet.payload + ((offset + 4) & ~3), &integer, sizeof(integer));
+            packet.payload[offset + 8] = 'g'; packet.payload[offset + 9] = 'i';
+            float real = -3.75f;
+            memcpy(packet.payload + ((offset + 12) & ~3), &real, sizeof(real));
+            InitializeVm(manager.main, manager, packet);
+            InitializeVm(destination, manager, packet);
+            assert(EnterSecondaryScriptFrame(&destination, &manager.main, skip) == 0);
+            assert(RealWord(destination, 16) == -37.0f);
+            assert(static_cast<int>(Word(destination, 20)) == -3);
+            assert(destination.stack.top == 16 && destination.instruction == entry);
+            assert(Word(destination, 24) == 0xa5a5a5a5u && manager.current == &manager.main);
+        }
+    }
+
     // Nested calls retain three metadata words before their argument area.
     packet.Initialize(1); packet.Integer(0, 'i', 'i', 42);
     InitializeVm(destination, manager, packet);

@@ -45,29 +45,30 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
         destination = 16;
     }
     unsigned int *output = reinterpret_cast<unsigned int *>(self->stack.data + destination);
+    // Tags are byte-addressed, but value cells use the advancing word index.
+    unsigned int wordOffset = static_cast<unsigned int>(Add(offset, 4));
     for (int i = Add(skip, 1); i < caller->instruction->arguments;
-        i = Add(i, 1), offset = Add(offset, 8), ++output)
+        i = Add(i, 1), offset = Add(offset, 8), wordOffset += 8, ++output)
     {
         unsigned char *payload = Payload(caller->instruction);
         char sourceType = payload[offset];
-        SecondaryValue value = *reinterpret_cast<SecondaryValue *>(payload + (Add(offset, 4) & ~3));
         if (sourceType == 'f' || sourceType == 'g')
         {
-            if (caller->instruction->references & (1u << i))
-                value.real = ReadSecondaryFloatReference(caller, value.real);
+            float value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].real;
+            float resolved = (caller->instruction->references & (1u << i)) ? ReadSecondaryFloatReference(caller, value) : value;
             if (Payload(caller->instruction)[offset + 1] == 'f')
-                *reinterpret_cast<float *>(output) = value.real;
+                *reinterpret_cast<float *>(output) = resolved;
             else
-                *reinterpret_cast<int *>(output) = static_cast<int>(value.real);
+                *reinterpret_cast<int *>(output) = static_cast<int>(resolved);
         }
         else
         {
-            if (caller->instruction->references & (1u << i))
-                value.integer = ReadSecondaryIntReference(caller, value.integer);
+            int value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].integer;
+            int resolved = (caller->instruction->references & (1u << i)) ? ReadSecondaryIntReference(caller, value) : value;
             if (Payload(caller->instruction)[offset + 1] == 'f')
-                *reinterpret_cast<float *>(output) = static_cast<float>(value.integer);
+                *reinterpret_cast<float *>(output) = static_cast<float>(resolved);
             else
-                *output = value.bits;
+                *output = static_cast<unsigned int>(resolved);
         }
     }
     int previousTop = self->stack.top;
@@ -94,8 +95,11 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
     SecondaryManager *owner = caller->owner;
     SecondaryVm *previous = owner->current;
     owner->current = self;
-    owner->current->instruction = FindSecondarySubroutine(owner->program,
+    // Capture the lookup owner again after publishing the destination.
+    owner = caller->owner;
+    SecondaryInstruction *instruction = FindSecondarySubroutine(owner->program,
         reinterpret_cast<const char *>(Payload(caller->instruction) + 4));
+    owner->current->instruction = instruction;
     owner->current->time = 0.0f;
     if (!owner->current->instruction)
     {

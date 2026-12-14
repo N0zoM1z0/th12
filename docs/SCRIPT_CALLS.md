@@ -167,3 +167,36 @@ typed-pop snapshot capture, blocked metadata pushes, lookup miss publication,
 allocation/list insertion/difficulty inheritance, main versus auxiliary failure,
 next-node snapshot behavior and actual lifetime cleanup. Whole-interpreter,
 original-game runtime, exception-path and portability equivalence remain open.
+
+### Separate byte-tag and word cursors and recapture the lookup owner
+
+The native frame transfer advances a byte offset for each pair of tags
+and a separate unsigned byte cursor divided by four for the aligned
+value word. The source now chooses the stored type before loading its
+word, captures the resolved scalar, and rereads the destination tag
+after the reference callback. Keep both cursor increments and the
+original skip calculation. After publishing the destination as
+manager.current, reload caller.owner before the real subroutine lookup
+and publish the result and zero time through that captured manager's
+live current VM. This preserves the native lookup and publication
+sequence without introducing a fake calling convention.
+
+In the retained-provider scheduler/dynamic-stack graph, the complete
+frame owner improves from 580 to **618/614** bytes, all five native
+field roles; thread start improves from 144 to **146/147**, all three
+roles. The native 10h frame versus candidate 18h and the private
+frame parameter placement remain open. The same graph restores the
+large interpreter's EDI VM receiver and four register-save prologue;
+its extent remains 7,174/7,194, 120h frame, all 198 fields, 90 selector
+bytes and interval deviation 45. Word-index-only, scalar/union and
+owner-only controls were compared; the combined separate-cursor
+form preserves the native source captures and improves the two
+provider lengths while restoring the interpreter receiver. This is a
+retained-provider diagnostic, not new cold evidence or exact credit.
+
+The real CRT call fixture now checks 18 mixed-alignment and skip
+examples (nine format lengths, both skip counts), with independent
+byte tags, aligned words, both conversion directions and untouched
+following argument storage. The existing callback replacement,
+metadata, failure and thread cases and the full interpreter fixture
+pass. No target-runtime equivalence is claimed.

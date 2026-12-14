@@ -510,3 +510,16 @@ frame and interval deviation 45. Receipt provenance verifies. All
 nine float). Strict complete-extent comparison rejects the twenty-byte
 size gap; no exact credit. The independent resource graph is unchanged
 and was not rebuilt.
+
+### Restore the VM receiver through the actual frame provider
+
+The frame transfer's separate tag/word cursor and live lookup-owner
+recovery change the natural LTCG register assignment in the actual
+scheduler/dynamic-stack graph. The large interpreter now captures
+its incoming EAX VM in EDI rather than ESI, with the original
+four-register-save 120h prologue. The native instruction cursor and
+individual operand homes are still open. Full extent remains
+7,174/7,194, all 198 linked roles and 90 selector bytes, interval
+deviation 45. Frame and thread providers improve to 618/614 and
+146/147; see [frame recovery](SCRIPT_CALLS.md#separate-byte-tag-and-word-cursors-and-recapture-the-lookup-owner).
+No cold receipt or exact credit is claimed for this diagnostic.
