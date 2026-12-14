@@ -40104,3 +40104,45 @@ target_address = 0x00423210
 size = 12
 linkages = [
 ]
+
+[units.get-runtime-session-start-mode]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionStartQueries.cpp"
+inputs = ["src/RuntimeSessionStartQueries.hpp", "src/RuntimeSessionStart.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/runtime-session-start-queries-context.cpp"]
+output_dir = "build/match-linked/RuntimeSessionStartQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSessionStartQueriesProbe@8"
+functions = ["GetRuntimeSessionStartMode"]
+symbol = "?GetRuntimeSessionStartMode@@YGHPBURuntimeSessionStartView@@@Z"
+target_address = 0x004230C0
+size = 4
+linkages = []
+
+[units.get-runtime-new-session-value]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionStartQueries.cpp"
+inputs = ["src/RuntimeSessionStartQueries.hpp", "src/RuntimeSessionStart.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/runtime-session-start-queries-context.cpp"]
+output_dir = "build/match-linked/RuntimeSessionStartQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSessionStartQueriesProbe@8"
+functions = ["GetRuntimeNewSessionValue"]
+symbol = "?GetRuntimeNewSessionValue@@YAIXZ"
+target_address = 0x00423220
+size = 6
+linkages = [{ offset = 1, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1380 }]
+
+[units.is-runtime-new-session-value-clear]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionStartQueries.cpp"
+inputs = ["src/RuntimeSessionStartQueries.hpp", "src/RuntimeSessionStart.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/runtime-session-start-queries-context.cpp"]
+output_dir = "build/match-linked/RuntimeSessionStartQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSessionStartQueriesProbe@8"
+functions = ["IsRuntimeNewSessionValueClear"]
+symbol = "?IsRuntimeNewSessionValueClear@@YAHXZ"
+target_address = 0x00423230
+size = 12
+linkages = [{ offset = 4, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1380 }]

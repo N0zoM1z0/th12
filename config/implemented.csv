@@ -1378,3 +1378,6 @@ SetSessionSettingsScore
 SetSessionSettingsValue9c
 SetSessionSettingsContinueCount
 ClearSessionSettingsTransition
+GetRuntimeSessionStartMode
+GetRuntimeNewSessionValue
+IsRuntimeNewSessionValueClear

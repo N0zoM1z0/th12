@@ -275,3 +275,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   all ten cold exact (89 bytes); ordinary member functions restore the
   seven scalar setters' EAX receiver/ECX value. Both scaled-setter fields
   bind; real CRT full-storage/guard fixture passes 113 cases.
+
+- Independent [runtime session start queries](RUNTIME_SESSION_START_QUERIES.md):
+  004230C0/00423220/00423230 cold exact 4/4, 6/6 and 12/12; real CRT
+  signed mode and global word patterns pass. Original callers unknown.

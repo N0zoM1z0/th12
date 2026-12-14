@@ -481,6 +481,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00422F60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00423020,unknown,RuntimeSessionHelpers,indeterminate,unknown,th12-runtime-session-lifetime-origin-2026-11-26
 0x004230A0,unknown,RuntimeSessionHelpers,indeterminate,unknown,th12-runtime-session-lifetime-origin-2026-11-26
+0x004230C0,unknown,RuntimeSessionStartQueries,indeterminate,unknown,th12-runtime-session-start-queries-origin-2026-12-14
 0x00423150,unknown,SessionSettingsControls,indeterminate,unknown,th12-session-settings-controls-origin-2026-12-14
 0x00423170,unknown,SessionSettingsControls,indeterminate,unknown,th12-session-settings-controls-origin-2026-12-14
 0x00423180,unknown,SessionSettingsControls,indeterminate,unknown,th12-session-settings-controls-origin-2026-12-14
@@ -491,6 +492,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004231E0,unknown,SessionSettingsControls,indeterminate,unknown,th12-session-settings-controls-origin-2026-12-14
 0x004231F0,unknown,SessionSettingsControls,indeterminate,unknown,th12-session-settings-controls-origin-2026-12-14
 0x00423210,unknown,SessionSettingsControls,indeterminate,unknown,th12-session-settings-controls-origin-2026-12-14
+0x00423220,unknown,RuntimeSessionStartQueries,indeterminate,unknown,th12-runtime-session-start-queries-origin-2026-12-14
+0x00423230,unknown,RuntimeSessionStartQueries,indeterminate,unknown,th12-runtime-session-start-queries-origin-2026-12-14
 0x00423250,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00423340,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00423380,unknown,HintDisplayLifetime,indeterminate,unknown,th12-hint-display-lifetime-origin-2026-12-11

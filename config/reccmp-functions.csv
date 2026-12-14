@@ -1379,3 +1379,6 @@ SetSessionSettingsScore,0x004231D0,function
 SetSessionSettingsValue9c,0x004231E0,function
 SetSessionSettingsContinueCount,0x004231F0,function
 ClearSessionSettingsTransition,0x00423210,function
+GetRuntimeSessionStartMode,0x004230C0,function
+GetRuntimeNewSessionValue,0x00423220,function
+IsRuntimeNewSessionValueClear,0x00423230,function

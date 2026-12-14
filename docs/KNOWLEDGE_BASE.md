@@ -7439,3 +7439,8 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   write. The changed real CRT fixture passes all 16 cases, including
   a replaced output-slot value; complete diagnostic unchanged
   1880/1856 and all 93 roles. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).
+
+- Independent runtime session start queries 004230C0/00423220/00423230:
+  mode and newSession word/zero predicate, cold exact 4/4, 6/6, 12/12
+  with both real global field bindings. Real CRT 13 input patterns
+  preserve all storage. See [RUNTIME_SESSION_START_QUERIES.md](RUNTIME_SESSION_START_QUERIES.md).
