@@ -1239,3 +1239,5 @@ SetStagePresentationAccentVectors
 BeginStagePresentationCount
 EndStagePresentationCount
 GetSessionHostAttachedAnimationFile
+ClearAnimationVmExecutionBit
+SetAnimationVmModeOne

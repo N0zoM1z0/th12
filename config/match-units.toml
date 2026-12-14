@@ -37984,3 +37984,31 @@ symbol = "?GetSessionHostAttachedAnimationFile@@YAPAUAnimationDocumentView@@XZ"
 target_address = 0x00406FC0
 size = 12
 relocations = [{ offset = 1, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 }]
+
+[units.clear-animation-vm-execution-bit]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmExecutionControls.cpp"
+inputs = ["src/AnimationVmExecutionControls.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/animation-vm-execution-controls-context.cpp"]
+output_dir = "build/match-linked/AnimationVmExecutionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmExecutionControlsProbe@8"
+functions = ["ClearAnimationVmExecutionBit"]
+symbol = "?ClearAnimationVmExecutionBit@@YGXPAUSceneAnimationVmView@@@Z"
+target_address = 0x004061D0
+size = 8
+linkages = []
+
+[units.set-animation-vm-mode-one]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmExecutionControls.cpp"
+inputs = ["src/AnimationVmExecutionControls.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/animation-vm-execution-controls-context.cpp"]
+output_dir = "build/match-linked/AnimationVmExecutionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmExecutionControlsProbe@8"
+functions = ["SetAnimationVmModeOne"]
+symbol = "?SetAnimationVmModeOne@@YGXPAUSceneAnimationVmView@@@Z"
+target_address = 0x004092C0
+size = 22
+linkages = []

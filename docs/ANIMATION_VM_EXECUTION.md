@@ -771,3 +771,33 @@ primary/secondary color reference-mask examples, including signed and
 wide integer truncation, ignored mode reference bit and literal
 reference-looking words, two random B/G/R order examples, and one
 rotation Z/Y/X random-target example. Existing cases also pass.
+
+### Cold verification and independent execution flag controls
+
+The selected 13,104-byte animation interpreter was rebuilt from cold
+using only the execute-animation-vm unit and its declared providers.
+Receipt provenance verifies and the complete decoded comparison repeats
+all 435 field roles, 112 switch entries and interval deviation 484.
+The aligned local frame is CCh rather than native D4h, and the whole
+extent still fails the strict size guard. The previous diagnostic-only
+checkpoint is now supported by a fresh cold producer, not an exact match.
+
+Two previously unlisted independent entries have also been reconstructed
+using the checked SceneAnimationVmView flags word at +47Ch:
+
+| Address | Physical operation | Cold candidate/native | Result |
+| --- | --- | --- | --- |
+| 004061D0 | Clear bit 0 | 8/8 | Exact |
+| 004092C0 | Set the three-bit field at bits 5–7 to one | 22/22 | Exact |
+
+The latter keeps the native mask-and-OR expression, preserving every
+unrelated bit. The same three-bit field is written by interpreter opcode
+66; the independent native entries have no established original caller
+and are not inserted into existing inline code. Both have complete
+straight-line extents between INT3 bytes. Raw mapped E8/E9 and whole-image
+absolute reference scans found no entry/interior candidates. Original
+nominal names and attribution remain indeterminate. The real dynamic
+VM-input producer yields the native EAX receiver and both complete
+primary PDB extents, without any linked fields. The focused real CRT
+fixture verifies all eight starting modes with four unrelated-bit
+patterns, idempotence and preservation of every other VM byte.
