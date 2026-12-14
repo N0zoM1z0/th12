@@ -161,9 +161,22 @@ void Run()
     assert(contactCalls == 2 && grazeCalls == 0 && curve.secondTime.current == 2);
 
     Reset(fixture);
-    // Equality at the accumulated 16-unit threshold does not test contact.
+    // Native ordered comparison includes exactly 16 units.
     FloatAt(curve, 0x74) = 8; history[0].segmentLength = 8;
+    assert(curve.LaserCurveInf::Slot08() == 0 && contactCalls == 2);
+
+    Reset(fixture);
+    FloatAt(curve, 0x74) = 8; history[0].segmentLength = 7.999f;
     assert(curve.LaserCurveInf::Slot08() == 0 && contactCalls == 1);
+
+    Reset(fixture);
+    FloatAt(curve, 0x74) = 8; history[0].segmentLength = 8.001f;
+    assert(curve.LaserCurveInf::Slot08() == 0 && contactCalls == 2);
+
+    Reset(fixture);
+    unsigned int nanBits = 0x7fc00000u;
+    memcpy(&history[0].segmentLength, &nanBits, sizeof(nanBits));
+    assert(curve.LaserCurveInf::Slot08() == 0 && contactCalls == 0 && vmCalls == 1);
 }
 }
 int __stdcall ClassifyRotatedSecondaryContact(const CameraVector *position, float angle, float width, float length)

@@ -120,7 +120,7 @@ Decode:
 
     LaserCurveNodeView *node = reinterpret_cast<LaserCurveNodeView *>(nodes);
     float traversed = 0.0f;
-    bool grazed = false;
+    int grazed = 0;
     for (int index = 0; index < geometry.nodeCount - 1; ++index, ++node)
     {
         scalar = static_cast<float>(node->segmentLength * 0.5);
@@ -129,7 +129,7 @@ Decode:
         scratch.y = node->position.y + scratch.y;
         scratch.z = node->position.z + scratch.z;
         traversed += node->segmentLength;
-        if (traversed > 16.0f)
+        if (traversed >= 16.0f)
         {
             scalar = static_cast<float>(fields.width * 0.5);
             int contact = ClassifyRotatedSecondaryContact(&scratch, node->angle, scalar, node->segmentLength);
@@ -142,7 +142,7 @@ Decode:
             else if (contact == 2 && !grazed && secondTime.current % 3 == 0)
             {
                 RegisterSecondaryGraze(&reinterpret_cast<SecondaryReferenceStateView *>(g_SecondaryActorReferences)->position);
-                grazed = true;
+                grazed = 1;
             }
         }
     }

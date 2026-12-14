@@ -312,7 +312,10 @@ uninitialized read. The planar contact provider reads only X/Y.
 
 The segment walk excludes the tail, computes a midpoint at half the stored
 segment length along the node angle and accumulates the lengths. Contact
-starts only after the accumulated length is strictly greater than 16.
+starts when the accumulated length is at least 16, with unordered values
+excluded. Native `FCOMP` against the accumulated length followed by
+`TEST AH,41h; JP` rejects greater and unordered outcomes for the
+constant-side comparison, but accepts equality.
 Class 1 dispatches +18 on a live reference position and a 32x32 rectangle
 with forced protection. Reload the count on every iteration, since the
 rectangle worker can truncate the curve. Class 2 registers graze at most
@@ -322,12 +325,16 @@ VM, then advance the second timer using its captured scale.
 The selected cold graph retains the actual rotated-contact and graze source
 providers and an explicit ANM execution symbol binding (the non-runnable
 linked anchor harness is not a game). Complete primary contribution:
-**1,278/1,327**, all 27 candidate fields bound uniquely, two native double
+**1,281/1,327** (previously 1,278), all 27 candidate fields bound uniquely, two native double
 1.0 references missing in the inline decrement paths. Strict extent check
 rejects; no exact promotion. The VC9 real-CRT focused fixture passes ordered
 11-control dispatch and redispatch, full history records, raw motion under
 fractional scale, all-outside removal, protection/wait countdown, live
-truncation, 16-unit threshold, graze rate and single second-VM invocation.
+truncation, below/equal/above-16 thresholds, unordered accumulated length,
+graze rate and single second-VM invocation. The selected cold owner now
+uses the native 41h status mask and a full-word graze latch. The two unit
+scale multiplications remain folded by VC9, and the frame remains aligned
+unlike native.
 Virtual/contact/ANM observers are test-only; runtime equivalence is open.
 
 ## Match both family deceleration controls (`00429400`, `0042D6E0`)
