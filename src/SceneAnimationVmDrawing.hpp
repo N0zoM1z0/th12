@@ -11,7 +11,7 @@ struct SceneVmGeometryView
     RenderVertex *vertices;
 };
 typedef char SceneVmGeometryLayout[(offsetof(SceneVmGeometryView,vertices)==0x478)?1:-1];
-CameraVector __stdcall GetSceneAnimationPosition(const SceneAnimationVmView *);
+CameraVector *__stdcall GetSceneAnimationPosition(CameraVector *, const SceneAnimationVmView *);
 HRESULT __stdcall EnableRuntimeFog(MainRuntimeView *);
 int __stdcall DrawSceneAnimationVertexStrip(RenderBatchView *,SceneAnimationVmView *,const RenderVertex *,unsigned int);
 int __stdcall DrawSceneAnimationVertexFan(RenderBatchView *,SceneAnimationVmView *,const RenderVertex *,unsigned int);

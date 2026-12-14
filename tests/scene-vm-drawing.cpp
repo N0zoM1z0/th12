@@ -43,7 +43,30 @@ HRESULT WINAPI DrawUp(IDirect3DDevice9 *,D3DPRIMITIVETYPE type,UINT count,const 
 void PositionAndShapes()
 {
     Reset();vm->position.x=16777216;vm->offset.x=1;vm->extraOffset.x=-16777216;
-    CameraVector rounded=GetSceneAnimationPosition(vm);assert(rounded.x==0);
+    CameraVector rounded;
+    assert(GetSceneAnimationPosition(&rounded,vm)==&rounded && rounded.x==0);
+    // The caller owns the result. Both separately rounded stages must finish
+    // before publishing its three words, including when the result aliases a VM vector.
+    for(int alias=0;alias<4;++alias)
+    {
+        Reset();
+        vm->position.x=16777216.0f;vm->offset.x=1.0f;vm->extraOffset.x=-16777216.0f;
+        vm->position.y=-16777216.0f;vm->offset.y=-1.0f;vm->extraOffset.y=16777216.0f;
+        vm->position.z=2.0f;vm->offset.z=3.0f;vm->extraOffset.z=-4.0f;
+        unsigned char saved[sizeof(*vm)];memcpy(saved,vm,sizeof(saved));
+        struct GuardedPosition {unsigned int before;CameraVector value;unsigned int after;} guarded;
+        memset(&guarded,0xa5,sizeof(guarded));
+        CameraVector *out=alias==0?&guarded.value:alias==1?&vm->position:alias==2?&vm->offset:&vm->extraOffset;
+        assert(GetSceneAnimationPosition(out,vm)==out);
+        assert(out->x==0.0f && out->y==0.0f && out->z==1.0f);
+        if(alias!=0)
+        {
+            size_t offset=alias==1?offsetof(SceneAnimationVmView,position):alias==2?offsetof(SceneAnimationVmView,offset):offsetof(SceneAnimationVmView,extraOffset);
+            memcpy(saved+offset,out,sizeof(*out));
+        }
+        assert(!memcmp(vm,saved,sizeof(saved)));
+        assert(guarded.before==0xa5a5a5a5u && guarded.after==0xa5a5a5a5u);
+    }
     const int modes[]={14,18,19,20,15,16};
     for(int i=0;i<6;++i)
     {

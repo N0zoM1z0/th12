@@ -1,6 +1,6 @@
 #include "SceneAnimationVmDrawing.hpp"
 
-CameraVector __stdcall GetSceneAnimationPosition(const SceneAnimationVmView *vm)
+CameraVector *__stdcall GetSceneAnimationPosition(CameraVector *output, const SceneAnimationVmView *vm)
 {
     // The intermediate and returned position are separately rounded vectors.
     CameraVector sum={vm->position.x+vm->offset.x,vm->position.y+vm->offset.y,vm->position.z+vm->offset.z};
@@ -13,11 +13,11 @@ CameraVector __stdcall GetSceneAnimationPosition(const SceneAnimationVmView *vm)
     rounded.position.x=sum.x+vm->extraOffset.x;
     rounded.position.y=vm->extraOffset.y+sum.y;
     rounded.position.z=vm->extraOffset.z+sum.z;
-    RoundedPosition result;
-    result.words[0]=rounded.words[0];
-    result.words[1]=rounded.words[1];
-    result.words[2]=rounded.words[2];
-    return result.position;
+    unsigned int *words = reinterpret_cast<unsigned int *>(output);
+    words[0]=rounded.words[0];
+    words[1]=rounded.words[1];
+    words[2]=rounded.words[2];
+    return output;
 }
 
 int __stdcall DrawSceneAnimationVertexStrip(RenderBatchView *renderer,SceneAnimationVmView *vm,
@@ -127,10 +127,10 @@ int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer,SceneAnimationVmVie
     {
         angle=vm->rotation.z;
         width=vm->width*vm->scaleX; height=vm->height*vm->scaleY;
-        position=GetSceneAnimationPosition(vm);
+        GetSceneAnimationPosition(&position,vm);
         if(vm->parent)
         {
-            parent=GetSceneAnimationPosition(vm->parent);
+            GetSceneAnimationPosition(&parent,vm->parent);
             position.x=parent.x+position.x;position.y=parent.y+position.y;
             width=vm->parent->scaleX*width;height=vm->parent->scaleY*height;
             angle=vm->parent->rotation.z+angle;
@@ -148,10 +148,10 @@ int __stdcall DrawSceneAnimationVm(RenderBatchView *renderer,SceneAnimationVmVie
     case 15:case 16:
     {
         angle=vm->rotation.z; width=vm->width*vm->scaleX;
-        position=GetSceneAnimationPosition(vm);
+        GetSceneAnimationPosition(&position,vm);
         if(vm->parent)
         {
-            parent=GetSceneAnimationPosition(vm->parent);
+            GetSceneAnimationPosition(&parent,vm->parent);
             position.x=parent.x+position.x;position.y=parent.y+position.y;
             width=vm->parent->scaleX*width;angle=vm->parent->rotation.z+angle;
         }

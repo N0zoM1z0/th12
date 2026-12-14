@@ -7746,16 +7746,16 @@ linkages = [
   { offset = 384, type = "REL32", target = 0x0045C800, symbol = "?DrawSceneAnimationVertexFan@@YGHPAURenderBatchView@@PAUSceneAnimationVmView@@PBURenderVertex@@I@Z", addend = 0 },
   { offset = 416, type = "REL32", target = 0x0045AE50, symbol = "?DrawUnroundedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z", addend = 0 },
   { offset = 449, type = "REL32", target = 0x0045B1E0, symbol = "?DrawAdaptiveUnroundedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z", addend = 0 },
-  { offset = 496, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YG?AUCameraVector@@PBUSceneAnimationVmView@@@Z", addend = 0 },
-  { offset = 512, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YG?AUCameraVector@@PBUSceneAnimationVmView@@@Z", addend = 0 },
+  { offset = 496, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YGPAUCameraVector@@PAU1@PBUSceneAnimationVmView@@@Z", addend = 0 },
+  { offset = 512, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YGPAUCameraVector@@PAU1@PBUSceneAnimationVmView@@@Z", addend = 0 },
   { offset = 583, type = "REL32", target = 0x00459A60, symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@Z", addend = 0 },
   { offset = 614, type = "DIR32", target = 0x0045CDD4, local = true },
   { offset = 667, type = "REL32", target = 0x0045CE60, symbol = "?DrawScenePrimitive14@@YGHPAURenderBatchView@@IMMMMM@Z", addend = 0 },
   { offset = 737, type = "REL32", target = 0x0045D0A0, symbol = "?DrawScenePrimitive18@@YGHPAURenderBatchView@@IIMMMMM@Z", addend = 0 },
   { offset = 803, type = "REL32", target = 0x0045D2E0, symbol = "?DrawScenePrimitive19@@YGHPAURenderBatchView@@IMMMMM@Z", addend = 0 },
   { offset = 875, type = "REL32", target = 0x0045D380, symbol = "?DrawScenePrimitive20@@YGHPAURenderBatchView@@IIMMMMM@Z", addend = 0 },
-  { offset = 914, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YG?AUCameraVector@@PBUSceneAnimationVmView@@@Z", addend = 0 },
-  { offset = 930, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YG?AUCameraVector@@PBUSceneAnimationVmView@@@Z", addend = 0 },
+  { offset = 914, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YGPAUCameraVector@@PAU1@PBUSceneAnimationVmView@@@Z", addend = 0 },
+  { offset = 930, type = "REL32", target = 0x0045D8C0, symbol = "?GetSceneAnimationPosition@@YGPAUCameraVector@@PAU1@PBUSceneAnimationVmView@@@Z", addend = 0 },
   { offset = 990, type = "REL32", target = 0x00459A60, symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@Z", addend = 0 },
   { offset = 1066, type = "REL32", target = 0x0045D710, symbol = "?DrawScenePrimitive16@@YGHPAURenderBatchView@@MMMMHI@Z", addend = 0 },
   { offset = 1136, type = "REL32", target = 0x0045D430, symbol = "?DrawScenePrimitive15@@YGHPAURenderBatchView@@IMMMMHI@Z", addend = 0 },
@@ -7801,7 +7801,7 @@ output_dir = "build/match-linked/SceneVmDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SceneVmDrawingProbe@28"
 functions = ["GetSceneAnimationPosition"]
-symbol = "?GetSceneAnimationPosition@@YG?AUCameraVector@@PBUSceneAnimationVmView@@@Z"
+symbol = "?GetSceneAnimationPosition@@YGPAUCameraVector@@PAU1@PBUSceneAnimationVmView@@@Z"
 target_address = 0x0045D8C0
 size = 115
 linkages = [

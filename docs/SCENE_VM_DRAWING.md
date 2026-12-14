@@ -146,3 +146,40 @@ replay exactly, with all 11 and ten native fields, in the same fresh
 cold graph. The separate stage-layer graph was not rebuilt because
 its artifact family is absent; no stage-layer result is asserted.
 Neither the dispatcher nor the position helper receives exact credit.
+
+### Publish rounded positions into the actual caller-owned result
+
+The native position owner at 0045D8C0 receives the VM and an output
+address, computes the intermediate and final rounded vectors, publishes
+three raw words and returns with EAX still holding the output. Both
+primitive families pass their actual position and parent-position locals
+straight to this owner. The previous structure-return source instead
+materialized two additional result temporaries in each caller and
+copied their three words after the call. Ordinary direct local
+initialization did not eliminate those copies with the pinned compiler.
+
+Use a natural explicit result-pointer interface, returning the written
+address. Preserve both separately rounded vector stages and publish
+their final raw words directly to the supplied output. Both primitive
+families and the existing independent probe now use that actual output
+interface. The nominal historical declaration remains unverified. The
+real owner and its four linked call roles are retained, not inlined or
+replaced by a diagnostic stub.
+
+The retained-provider drawing graph improves from 1,348 to **1,268/1,264**
+bytes, retaining all 57 fields (30 local, 27 external) and the native
+EBX VM receiver. Its aligned local frame is now the native **24h**
+(previous 64h). The direct pointer publication keeps the helper at
+115/115 with its 18h frame and 43 differing bytes. A separate aggregate
+return-copy control grows it to 119, and wide sum captures do not
+improve it. The two same-TU strip/fan contributions retain 294 and 246
+bytes in this diagnostic; strict cold regression is still required.
+No exact dispatcher or position credit is assigned.
+
+The full VC9 CRT drawing fixture passes four new cases: independent
+output and output aliases to the VM position, offset and extra offset.
+Both 2^24 rounding discriminators, the Z value, result pointer identity,
+all other VM bytes and adjacent output guards are checked. The first
+test link exposed an accidental fixture constructor dependency; replacing
+it with a raw byte snapshot resolved the fixture issue. No target
+runtime equivalence is claimed. A fresh selected cold build is pending.
