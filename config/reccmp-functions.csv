@@ -1253,3 +1253,5 @@ ClearStageFogTweenDuration,0x00406080,function
 SubtractCameraVectors,0x00406610,function
 GetSecondaryReferencePosition,0x00406830,function
 GetSecondaryActorWorldPosition,0x00407B50,function
+ScaleCameraVector,0x00406150,function
+SecondaryMotionPairLengthSquared,0x004065F0,function

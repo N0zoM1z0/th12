@@ -38167,3 +38167,31 @@ symbol = "?SubtractCameraVectors@@YGPAUCameraVector@@PAU1@PBU1@1@Z"
 target_address = 0x00406610
 size = 25
 linkages = []
+
+[units.scale-camera-vector]
+artifact_kind = "linked-pe"
+source = "src/SecondaryVectorArithmetic.cpp"
+inputs = ["src/SecondaryVectorArithmetic.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-vector-arithmetic-context.cpp"]
+output_dir = "build/match-linked/SecondaryVectorArithmetic"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryVectorArithmeticProbe@20"
+functions = ["ScaleCameraVector"]
+symbol = "?ScaleCameraVector@@YGPAUCameraVector@@PAU1@PBU1@M@Z"
+target_address = 0x00406150
+size = 31
+linkages = []
+
+[units.secondary-motion-pair-length-squared]
+artifact_kind = "linked-pe"
+source = "src/SecondaryVectorArithmetic.cpp"
+inputs = ["src/SecondaryVectorArithmetic.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-vector-arithmetic-context.cpp"]
+output_dir = "build/match-linked/SecondaryVectorArithmetic"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryVectorArithmeticProbe@20"
+functions = ["SecondaryMotionPairLengthSquared"]
+symbol = "?SecondaryMotionPairLengthSquared@@YGMPBUSecondaryMotionPair@@@Z"
+target_address = 0x004065F0
+size = 22
+linkages = []
