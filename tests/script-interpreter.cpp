@@ -138,6 +138,34 @@ void Arithmetic()
     // Native opcode85 negates the stored word, rather than numeric float sign.
     { Manager m; Stream s; s.Add(85); PushFloat(m,1.0f); FinishOne(m,s); assert(PopFloat(m)==-4.0f); }
 }
+void InPlaceIntegerResults()
+{
+    const int opcodes[] = {54, 56, 58};
+    for (int op = 0; op < 3; ++op)
+        for (int mask = 0; mask < 4; ++mask)
+            for (int sign = 0; sign < 2; ++sign)
+            {
+                Manager manager; Stream stream; stream.Add(opcodes[op]);
+                const int left = sign ? 7 : -7;
+                PushInt(manager, 0x12345678);
+                if (mask & 1) PushFloat(manager, sign ? 7.75f : -7.75f);
+                else PushInt(manager, left);
+                if (mask & 2) PushFloat(manager, 3.75f);
+                else PushInt(manager, 3);
+                FinishOne(manager, stream);
+                assert(manager.main.stack.top == 16 && manager.main.stack.data[8] == 'i');
+                const int expected = op == 0 ? left * 3 : op == 1 ? left / 3 : left % 3;
+                assert(PopInt(manager) == expected);
+                assert(PopInt(manager) == 0x12345678 && !manager.main.stack.top);
+            }
+    // Multiplication wraps the converted integer word without widening the stack cell.
+    Manager manager; Stream stream; stream.Add(54);
+    PushInt(manager, 0x12345678);
+    PushFloat(manager, -2147483648.0f); PushInt(manager, 3);
+    FinishOne(manager, stream);
+    assert(PopInt(manager) == INT_MIN);
+    assert(PopInt(manager) == 0x12345678 && !manager.main.stack.top);
+}
 void InPlaceFloatResults()
 {
     // The two native arithmetic arms overwrite the rounded left operand
@@ -503,6 +531,6 @@ void CallsAndThreads()
 }
 int main()
 {
-    Arithmetic(); InPlaceFloatResults(); ConsecutiveInPlaceFloatResults(); TraceTypedArgumentOffsets(); TraceLiveArguments(); PostDecrementOriginalValue(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
+    Arithmetic(); InPlaceIntegerResults(); InPlaceFloatResults(); ConsecutiveInPlaceFloatResults(); TraceTypedArgumentOffsets(); TraceLiveArguments(); PostDecrementOriginalValue(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
     return 0;
 }

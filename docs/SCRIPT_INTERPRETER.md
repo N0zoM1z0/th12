@@ -437,3 +437,33 @@ The independent real CRT stack fixture additionally verifies reading a
 source word aliased to the just-written tag and reading the live top after
 tag advancement; both examples pass. The previous interpreter fixture is
 unchanged. The historical resource graph is not rebuilt.
+
+### Consume converted left operands before publishing arithmetic results
+
+The native integer multiply, divide and remainder arms (54, 56, 58)
+first pop the right operand using the existing tagged conversion. The
+second pop stores the raw left word, consumes its tag and, if float,
+uses the signed CRT conversion return directly in the arithmetic. It
+does not write the converted integer back to the left cell until the
+actual arithmetic result is ready to push. Preserve this data flow
+with a natural inline value-returning pop, keeping the same first
+underflow test, tag semantics and original word home. Other arithmetic
+and predicate arms retain their own reviewed pop behavior. No malformed
+stack behavior is asserted beyond the native initial guard.
+
+The selected retained-provider diagnostic is **7,190/7,194** bytes
+(previous 7,198), all 198 linked roles, 90 selector bytes and native
+120h frame. All three integer result intervals now match the native
+lengths 141/153/141 respectively, versus 143/155/143 before. The
+complete interval deviation falls from 65 to 57. The trace interval
+also shrinks one byte and the termination interval matches its native
+length. Register choices and stack homes still differ; the four-byte
+whole-function extent gap is not exact credit. Extending the same
+helper to all arithmetic gives deviation 65, and early-return special
+arms give 59, so neither control is selected.
+
+The full real VC9 CRT interpreter fixture passes with 25 new cases:
+three operations, all four integer/float tag combinations, both signs
+of the left operand, and wrapped multiplication at INT_MIN. Each case
+checks the result tag, lower stack word and final cursor. A fresh
+selected cold build remains necessary.

@@ -58,21 +58,39 @@ __forceinline void PushFloat(SecondaryStack *stack, float value)
 namespace
 {
 
+// Multiplication, division and remainder consume the converted left value
+// directly and replace its original word only when publishing the result.
+__forceinline int PopIntOperand(SecondaryStack *stack, int &value)
+{
+    if (stack->top - 4 >= 0)
+    {
+        stack->top -= 4;
+        SecondaryValue *word = reinterpret_cast<SecondaryValue *>(&value);
+        word->bits = *reinterpret_cast<unsigned int *>(stack->data + stack->top);
+        stack->top -= 4;
+        if (stack->data[stack->top] == 'f')
+            return static_cast<int>(word->real);
+    }
+    return value;
+}
+
 // Each operation owns its operand temporaries, as in the native dispatch arms.
 template<int Op> __forceinline void IntegerOperation(SecondaryStack *stack)
 {
     int right, left;
     PopInt(stack, &right);
-    PopInt(stack, &left);
+    int operand;
+    if (Op == 54 || Op == 56 || Op == 58) operand = PopIntOperand(stack, left);
+    else { PopInt(stack, &left); operand = left; }
     // Native arithmetic pushes the updated left operand; predicates/bitwise
     // operations publish a distinct result object.
     if (Op <= 58)
     {
-        if (Op == 50) left = Add(left, right);
-        else if (Op == 52) left = static_cast<int>(static_cast<unsigned int>(left) - right);
-        else if (Op == 54) left = static_cast<int>(static_cast<unsigned int>(left) * right);
-        else if (Op == 56) left = left / right;
-        else if (Op == 58) left = left % right;
+        if (Op == 50) left = Add(operand, right);
+        else if (Op == 52) left = static_cast<int>(static_cast<unsigned int>(operand) - right);
+        else if (Op == 54) left = static_cast<int>(static_cast<unsigned int>(operand) * right);
+        else if (Op == 56) left = operand / right;
+        else if (Op == 58) left = operand % right;
         PushSecondaryValue(stack, 'i', &left);
     }
     else
