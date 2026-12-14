@@ -102,3 +102,27 @@ not established by these examples. Historical cohorts were not cold-replayed.
 The [sourced file services are now integrated](REPLAY_MENU_FILES.md) with the
 actual menu caller, including real codec/file round trips. Startup43AE80 and later state bands
 remain source obligations. Whole-product runtime and portability remain open.
+
+## Typed USER extent and per-chunk copy checkpoint
+
+The independent [USER header owner](REPLAY_USER_BLOCK.md) supplies the
+typed 12-byte trailer prefix. The writer now stores the signature and
+type through that view; FinishUserBlock computes the signed remainder,
+rounds the end including the terminating zero, stores the resulting
+length and returns that same value for the write. This follows the two
+native sequences at 43C1F1-43C21A and 43C283-43C2AD without introducing
+an extra standalone initializer call. Both chunk serialization loops
+capture the chunk before memcpy, then reread that same chunk's cursor
+for the offset increment, as at 43BEB4-43BF03 and 43BF10-43BF4A.
+
+All 11 real CRT file-protocol cases pass, including a new multi-chunk
+stage with unequal record/sample counts, records preceding all sample
+bytes, exact length checks, zero reserved bytes and zero tail padding
+in both USER blocks. The selected 22-TU cold command timed out after
+the primary and 19 support objects; the remaining two were compiled
+and the same graph linked in a private diagnostic without writing an
+acceptance receipt. Complete PE/MAP/PDB ownership and exhaustive
+normalization give candidate/native 1856/1856, 93/93 bound fields,
+1286 differing bytes versus the previous cold 1390 including a missing
+byte. This is a nonexact improvement, not an uninterrupted cold result.
+The next affected cold replay must recreate the producer and receipt.

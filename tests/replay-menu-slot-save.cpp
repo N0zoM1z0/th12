@@ -1,4 +1,5 @@
 #include "ReplayMenuSlotSave.hpp"
+#include "ReplayUserBlock.hpp"
 #include "PauseRecordRelease.hpp"
 #include "SharedFile.hpp"
 #include "ByteCipher.hpp"
@@ -52,10 +53,28 @@ void CheckFile(const char *filename,const char *stageText)
     char path[256];sprintf(path,g_ReplaySlotDiskPath,filename);FILE *file=fopen(path,"rb");assert(file);
     unsigned char data[4096];size_t n=fread(data,1,sizeof(data),file);fclose(file);assert(n>40);
     assert(!memcmp(data,&disk,0x24));for(int i=0;i<16;++i)assert(data[0x24+i]==0x5a);
-    unsigned int first=*reinterpret_cast<unsigned int *>(data+56);assert(!(first%4) && *reinterpret_cast<unsigned int *>(data+52)==0x52455355 && !data[60]);
-    assert(strstr(reinterpret_cast<char *>(data+64),stageText) && strstr(reinterpret_cast<char *>(data+64),"Player P3") && strstr(reinterpret_cast<char *>(data+64),"Rank D2"));
-    assert(*reinterpret_cast<unsigned int *>(data+52+first)==0x52455355 && data[60+first]==1 && !strcmp(reinterpret_cast<char *>(data+64+first),"Comment"));
-    assert(n==52+first+*reinterpret_cast<unsigned int *>(data+56+first));remove(path);
+    size_t offset=52;
+    for(unsigned int type=0;type<2;++type)
+    {
+        ReplayUserBlockHeaderView block;
+        assert(offset+sizeof(block)<=n);
+        memcpy(&block,data+offset,sizeof(block));
+        assert(block.signature==0x52455355u && block.type==type);
+        assert(!block.reserved[0] && !block.reserved[1] && !block.reserved[2]);
+        assert(block.size>=sizeof(block)+1 && !(block.size%4) && block.size<=n-offset);
+        const char *text=reinterpret_cast<const char *>(data+offset+sizeof(block));
+        const char *terminator=static_cast<const char *>(memchr(text,0,block.size-sizeof(block)));
+        assert(terminator);
+        size_t used=sizeof(block)+(terminator-text)+1;
+        assert(block.size==(used+3u)/4u*4u);
+        for(size_t i=used;i<block.size;++i)assert(data[offset+i]==0);
+        if(type==0)
+            assert(strstr(text,stageText) && strstr(text,"Player P3") && strstr(text,"Rank D2"));
+        else
+            assert(!strcmp(text,"Comment"));
+        offset+=block.size;
+    }
+    assert(n==offset);remove(path);
 }
 void Example(int mask,int variant,const char *stageText,bool repeat=false,bool failure=false,bool finish=false)
 {
@@ -90,6 +109,27 @@ void Example(int mask,int variant,const char *stageText,bool repeat=false,bool f
     for(int i=0;i<8;++i)delete chunks[i];delete extra;
     free(serialized);serialized=0;
 }
+void MultiChunkExample()
+{
+    Setup(1,0);
+    ReplayInputChunkView *first=chunks[0];
+    extra=new ReplayInputChunkView;
+    first->link.next=&extra->link;extra->link.previous=&first->link;
+    extra->records[0].input=201;extra->records[0].word2=202;extra->records[0].word4=203;
+    extra->records[1].input=211;extra->records[1].word2=212;extra->records[1].word4=213;
+    extra->recordEnd+=2;
+    *extra->cursor18a0++=31;*extra->cursor18a0++=32;
+    ++cases;assert(!SaveReplayMenuSlot("test.rpy","ABC",0));
+    assert(stages[0].recordCount==3 && stages[0].dataBytes==21);
+    assert(serializedSize==0x70+0xa0+21);
+    const unsigned char *stream=serialized+0x70+0xa0;
+    assert(!memcmp(stream,first->records,6));
+    assert(!memcmp(stream+6,extra->records,12));
+    assert(stream[18]==20 && stream[19]==31 && stream[20]==32);
+    CheckFile("test.rpy","Stage 0");
+    first->link.next=0;extra->link.previous=0;
+    delete first;delete extra;free(serialized);serialized=0;
+}
 }
 void __cdecl InputAcquireHook(const char *,...){ }
 ReplayLinkView<ReplayInputChunkView> *ReplaySessionView::AllocateInputChunk(int)
@@ -108,5 +148,6 @@ int main()
     _set_abort_behavior(0,_CALL_REPORTFAULT);
     Example(0,0,"Stage 0");Example(5,0,"Stage 2",true);Example(128,8,"ExtraClear");Example(10,8,"AllClear");
     Example(128,0,"Extra\n");Example(10,0,"Stage 1-3");Example(1,0,"Stage 0",false,true);Example(1,0,"Stage 0",true,false,true);
+    MultiChunkExample();
     printf("Replay slot save serialization/USER/file/state protocols passed (%d cases)\n",cases);return 0;
 }

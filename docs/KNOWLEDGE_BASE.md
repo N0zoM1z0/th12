@@ -7341,3 +7341,9 @@ at 0043CC90 uses the actual intrusive-link destructor and CRT operator delete;
 The independent [replay USER header initializer](REPLAY_USER_BLOCK.md)
 0043C910 is a complete 7-byte exact owner; it only writes the signature,
 preserving length, type and reserved bytes.
+
+The [replay slot writer checkpoint](REPLAY_MENU_SLOT_SAVE.md#typed-user-extent-and-per-chunk-copy-checkpoint)
+uses the typed USER trailer prefix and preserves each captured chunk across
+its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
+93/93 bound fields and 1286 normalized differences (previously 1390);
+11 real CRT cases pass. Uninterrupted cold validation remains open.

@@ -235,3 +235,5 @@ explicitly authorizes a push. Ask for the incoming agent's commit prefix if
 none was assigned.
 
 Replay USER header: [0043C910](REPLAY_USER_BLOCK.md) cold exact, with 256-pattern real CRT fixture.
+
+Replay slot writer 43BC10: [typed USER and chunk checkpoint](REPLAY_MENU_SLOT_SAVE.md#typed-user-extent-and-per-chunk-copy-checkpoint); 11 CRT cases, resumed diagnostic 1856/1856 and 1286 differences, not exact. Next selected cold command: `scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot`.

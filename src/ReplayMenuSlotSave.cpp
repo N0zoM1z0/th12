@@ -1,4 +1,5 @@
 #include "ReplayMenuSlotSave.hpp"
+#include "ReplayUserBlock.hpp"
 #include "ReplayInputRecording.hpp"
 #include "ReplayCompression.hpp"
 #include "SharedFile.hpp"
@@ -38,11 +39,14 @@ inline int Records(ReplayInputChunkView *chunk)
 {return static_cast<int>(chunk->recordEnd-chunk->records);}
 inline int Samples(ReplayInputChunkView *chunk)
 {return static_cast<int>(chunk->cursor18a0-chunk->storage151c);}
-inline void PadUser(unsigned char *buffer,char *&end)
+inline unsigned int FinishUserBlock(ReplayUserBlockHeaderView *header,char *end)
 {
-    int remainder=static_cast<int>(reinterpret_cast<unsigned char *>(end)-buffer)%4;
+    char *buffer=reinterpret_cast<char *>(header);
+    int remainder=static_cast<int>(end-buffer)%4;
     if(remainder)end+=4-remainder;
-    *reinterpret_cast<unsigned int *>(buffer+4)=static_cast<unsigned int>(reinterpret_cast<unsigned char *>(end)-buffer);
+    unsigned int size=static_cast<unsigned int>(end-buffer);
+    header->size=size;
+    return size;
 }
 }
 int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int finish)
@@ -95,9 +99,17 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     {
         memcpy(data+offset,self->channelBuffers[i],0xa0);offset+=0xa0;
         for(ReplayLinkView<ReplayInputChunkView> *node=self->channels[i].next;node;node=node->next)
-        {memcpy(data+offset,node->value->records,Records(node->value)*6);offset+=Records(node->value)*6;}
+        {
+            ReplayInputChunkView *chunk=node->value;
+            memcpy(data+offset,chunk->records,Records(chunk)*6);
+            offset+=Records(chunk)*6;
+        }
         for(ReplayLinkView<ReplayInputChunkView> *node=self->channels[i].next;node;node=node->next)
-        {memcpy(data+offset,node->value->storage151c,Samples(node->value));offset+=Samples(node->value);}
+        {
+            ReplayInputChunkView *chunk=node->value;
+            memcpy(data+offset,chunk->storage151c,Samples(chunk));
+            offset+=Samples(chunk);
+        }
     }
     int compressedSize;unsigned char *packed=CompressReplayData(data,offset,&compressedSize);free(data);
     GatherXorBlocks(packed,compressedSize,0x7d,0x3a,0x40,compressedSize);
@@ -109,9 +121,10 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     OpenSharedFileForWrite(path);
     Write(self->metadata,0x24);Write(packed,compressedSize);
     if(packed)free(packed);
-    unsigned char *user=static_cast<unsigned char *>(malloc(0xffff));memset(user,0,0xffff);
-    *reinterpret_cast<unsigned int *>(user)=0x52455355;user[8]=0;
-    char *begin=reinterpret_cast<char *>(user+12),*end=begin;
+    ReplayUserBlockHeaderView *user=static_cast<ReplayUserBlockHeaderView *>(malloc(0xffff));
+    memset(user,0,0xffff);
+    char *begin=reinterpret_cast<char *>(user+1),*end=begin;
+    user->signature=0x52455355u;user->type=0;
     end+=sprintf(end,g_ReplaySaveTitle);
     end+=sprintf(end,g_ReplaySaveVersionFormat,g_ReplaySaveVersion);
     end+=sprintf(end,g_ReplaySaveNameFormat,static_cast<ReplaySavePayloadHeaderView *>(self->payload)->name);
@@ -127,10 +140,13 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     else end+=sprintf(end,g_ReplaySaveRangeFormat,first,last);
     end+=sprintf(end,g_ReplaySaveScoreFormat,static_cast<ReplaySavePayloadHeaderView *>(self->payload)->score);
     end+=sprintf(end,g_ReplaySaveSlowFormat,static_cast<double>(static_cast<ReplaySavePayloadHeaderView *>(self->payload)->slowRate));
-    ++end;PadUser(user,end);Write(user,static_cast<unsigned int>(reinterpret_cast<unsigned char *>(end)-user));
-    memset(user,0,0xffff);*reinterpret_cast<unsigned int *>(user)=0x52455355;user[8]=1;
-    end=begin+sprintf(begin,g_ReplaySaveComment)+1;PadUser(user,end);
-    Write(user,static_cast<unsigned int>(reinterpret_cast<unsigned char *>(end)-user));
+    ++end;
+    unsigned int userSize=FinishUserBlock(user,end);
+    Write(user,userSize);
+    memset(user,0,0xffff);user->signature=0x52455355u;user->type=1;
+    end=begin+sprintf(begin,g_ReplaySaveComment)+1;
+    userSize=FinishUserBlock(user,end);
+    Write(user,userSize);
     HANDLE file=g_SharedFile;free(user);
     if(file!=INVALID_HANDLE_VALUE){CloseHandle(file);Unlock();}
     state.flags|=1u;
