@@ -25971,6 +25971,7 @@ artifact_kind = "linked-pe"
 source = "src/ReplayMenuSlotSave.cpp"
 inputs = ["src/ReplayMenuSlotSave.hpp", "src/ReplayUserBlock.hpp"]
 support_sources = ["src/ScoreRecordingReader.cpp", "src/SharedFile.cpp", "probes/shared-file-worker-context.cpp", "probes/shared-file-context.cpp", "src/ErrorLog.cpp", "probes/error-log-context.cpp", "src/ReplayPayloadChecksum.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/Archive.cpp", "src/ArchiveLookup.cpp", "probes/archive-read-context.cpp", "probes/byte-cipher-context.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/ReplayCompression.cpp", "src/ReplayInputLifetime.cpp", "src/ReplaySessionLifetime.cpp", "src/ReplaySessionPreparation.cpp", "probes/replay-menu-slot-save-context.cpp"]
+normal_support_sources = ["probes/replay-menu-slot-save-context.cpp"]
 output_dir = "build/match-linked/ReplayMenuSlotSave"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "ReplayMenuSlotSaveProbe@12"

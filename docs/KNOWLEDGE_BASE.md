@@ -7356,3 +7356,11 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   `_time64` forwarding and captured replay payload timestamp/variant
   publication, cold 10/10 and 44/44 with four bound fields total. See
   [REPLAY_TIMESTAMP.md](REPLAY_TIMESTAMP.md).
+
+
+- Replay writer 0043BC10: normal COFF caller retains the native external
+  fastcall (ECX filename, EDX name, stack finish, RET4), unlike the all-LTCG
+  independent caller's RET8 and actual title caller's constant-finish
+  specialization. Incremental diagnostic 1856/1856, all 93 fields, 1276
+  differences; the frame and code layout remain nonexact. See
+  [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).

@@ -161,3 +161,27 @@ The dual-cursor source worsened both extent and alignment and is not retained.
 The grouped guard is retained for its native control flow, not an exactness
 claim. The affected cold build was interrupted before receipt generation;
 no strict exact credit is added and no historical cohort was replayed.
+
+
+## Restore the writer's native external fastcall boundary
+
+The selected all-LTCG independent caller had silently specialized the writer's
+ABI: the name arrived on the stack and the complete owner returned with RET8,
+whereas the target uses ECX filename, EDX name, stack finish and RET4. An
+actual `UpdateTitleState15` caller graph was also tried; its constant finish=0
+specialized away the finish-record path, resulting in only 1745/1856 bytes
+and 92/93 linked fields. It cannot be the complete writer comparison graph.
+
+Retain the existing ordinary C++ caller, compiled as a normal COFF support
+TU (without /GL), so its actual declared fastcall boundary remains external
+to LTCG. No source ABI or artificial register parameter was changed. The
+incremental diagnostic now receives both register arguments and returns with
+RET4, retaining all branches and all 93 native linked fields. Its complete
+extent is 1856/1856; normalized differing bytes decrease 1286 -> 1276 and
+sum of corresponding field-offset deviations 455 -> 448. The 120h candidate
+frame is still larger than the native 11Ch frame; copy-loop register ownership,
+stack homes and remaining instruction scheduling remain open.
+
+This selected recipe is provisional until an uninterrupted affected cold
+build produces a fresh receipt. The ordinary source fixture still has 13
+passing real CRT cases; no exact ledger credit or full historical replay.
