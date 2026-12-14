@@ -39710,3 +39710,17 @@ symbol = "?UnlinkReplayInputChunk@@YGXPAUReplayInputChunkView@@@Z"
 target_address = 0x0043CC50
 size = 55
 linkages = []
+
+[units.get-replay-input-held-frames]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputHeldFrames.cpp"
+inputs = ["src/ReplayInputHeldFrames.hpp", "src/ReplayInputRepeat.hpp"]
+support_sources = ["probes/replay-input-held-frames-context.cpp"]
+output_dir = "build/match-linked/ReplayInputHeldFrames"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputHeldFramesProbe@8"
+functions = ["GetReplayInputHeldFrames"]
+symbol = "?GetReplayInputHeldFrames@@YGIPBUReplayInputRepeatView@@I@Z"
+target_address = 0x0043CA40
+size = 29
+linkages = []

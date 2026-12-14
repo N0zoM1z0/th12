@@ -1353,3 +1353,4 @@ GetReplayRuntimeFlags
 ResetReplayRandomCalls
 GetReplayRandomSeed
 UnlinkReplayInputChunk
+GetReplayInputHeldFrames

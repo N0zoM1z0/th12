@@ -767,6 +767,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043C970,0x0043C999,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
 0x0043C9B0,0x0043CA02,reviewed,high,th12-inventory-boundary-review-2026-11-27,Canonical-byte recursive CFG accounts for 21 instructions/83 code bytes and 0 internal alignment bytes; no unknown bytes or external interior references. docs/ORIGIN_BOUNDARY_REVIEW.md.
 0x0043CA10,0x0043CA34,reviewed,high,th12-replay-preparation-boundary-2026-12-02,Complete ten-instruction/37-byte byte-sample cursor owner;13 preceding/11 following INT3 bytes; next getter43CA40 independent. Whole-file exterior references reviewed separately in docs/REPLAY_SESSION_PREPARATION.md.
+0x0043CA40,0x0043CA5C,reviewed,high,th12-replay-input-held-frames-boundary-2026-12-14,"Complete two-return 29-byte native owner, adjacent INT3. docs/REPLAY_INPUT_HELD_FRAMES.md."
 0x0043CAA0,0x0043CAB2,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
 0x0043CAD0,0x0043CAD5,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.
 0x0043CAE0,0x0043CAEA,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.

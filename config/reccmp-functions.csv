@@ -1354,3 +1354,4 @@ GetReplayRuntimeFlags,0x0043CAD0,function
 ResetReplayRandomCalls,0x0043CAE0,function
 GetReplayRandomSeed,0x0043CAF0,function
 UnlinkReplayInputChunk,0x0043CC50,function
+GetReplayInputHeldFrames,0x0043CA40,function

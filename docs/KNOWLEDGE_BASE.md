@@ -7327,3 +7327,6 @@ ESI/EAX and frame, but shared whole-program access to the session host lets
 VC9 remove an otherwise native stack-argument load. Normal-COFF compilation
 of the ordinary stdcall refresh provider recovers that field in each real
 caller without declaring a fake private convention.
+
+- [Independent replay input held-frame query](REPLAY_INPUT_HELD_FRAMES.md):
+  native input mask selects a live held-frame word or sentinel 999.
