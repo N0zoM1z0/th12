@@ -15,7 +15,7 @@ was identified.
 
 | TH12 entry | Operation | Native bytes | Cold candidate/status |
 | --- | --- | ---: | --- |
-| 00466F00 | EnterSecondaryScriptFrame | 614 | 580-byte frontier |
+| 00466F00 | EnterSecondaryScriptFrame | 614 | 616-byte frontier in the selected cold scheduler graph |
 | 00469110 | StartSecondaryThread | 147 | Exact (primary cold graph) |
 | 00468D90 | UpdateSecondaryScripts | 142 | Exact with the actual actor-state caller and interpreter |
 | 00466EA0 | TraceSecondaryScript | 1 | Exact |
@@ -241,3 +241,15 @@ wrapping, raw integer outputs, callback counts and untouched following
 argument storage. These are pinned x86 source behavior examples, not
 a portable C++ shift or malformed-input safety claim. Existing call and
 full interpreter fixtures pass.
+
+The selected run-secondary-script cold producer reproduces the 616-byte
+frame and 147-byte thread-start providers, with all five and three
+native linked roles. Its receipt verifies; the frame retains the native
+10h local frame and RET4 exits, but remains nonexact. The large primary
+interpreter retains the 21-byte opcode 11 call interval, native VM
+receiver and 120h frame. Both directly affected historical exact units,
+script-polar-pair (30 bytes) and update-secondary-scripts-actor-context
+(142 bytes and three fields), pass independent cold replay with zero
+differences. The independent resource graph and standalone frame primary
+recipe were not rebuilt. Thread start has its separate complete cold
+primary exact comparison.

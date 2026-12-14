@@ -543,3 +543,11 @@ passed in EAX/EDI. The retained-provider scheduler graph retains
 thread-start primary owner passes cold 147/147 exact with all three
 fields. See [the frame and thread recovery](SCRIPT_CALLS.md#recover-the-stacked-skip-and-common-integer-publication).
 No exact interpreter credit is claimed.
+
+The selected interpreter cold build confirms 7,174/7,194 bytes, native
+120h local frame and EDI VM receiver, all 198 linked roles, 90 selector
+bytes and all 32 native DL tag sites. Opcode 11 is 21/21 and trace
+505/506; complete interval deviation is 43. Receipt provenance verifies;
+strict complete-extent comparison still rejects the unequal size. Both
+directly affected exact polar and actor-scheduler units pass independent
+cold regression. No exact interpreter credit is assigned.
