@@ -584,6 +584,10 @@ The selected cold producer receipt verifies; the complete interpreter
 remains 7,174/7,194 bytes, with all 198 linked roles, 90 selector bytes,
 the 120h frame and EDI receiver. Interval deviation improves from 43 to
 41. Strict extent comparison rejects the remaining twenty-byte gap.
-No exact credit is assigned. The existing 16:59 owned CRT fixture binary
-contains the expanded test; a subsequent full fixture rebuild did not
-finish within the command timeout.
+Opcode 30 now occupies its native 506-byte interval (previous 505),
+and opcode 1 its native 20-byte interval (previous 21). The full
+real-CRT fixture including the thirteen replacement lengths passed after
+retrying the initial timed-out build. Three directly affected exact
+primary units passed independent cold replay: thread start 147/147,
+polar pair 30/30 and actor scheduler 142/142. No exact interpreter
+credit is assigned.
