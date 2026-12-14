@@ -7351,3 +7351,8 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
 - Independent replay timestamp conversion 0043C900: ordinary `_localtime64`
   wrapper retains its native EAX pointer/return, cold 10/10 and one bound
   call field with zero differences. See [REPLAY_LOCAL_TIME.md](REPLAY_LOCAL_TIME.md).
+
+- Independent replay timestamp owners 0043C9A0 and 0043BBE0: native
+  `_time64` forwarding and captured replay payload timestamp/variant
+  publication, cold 10/10 and 44/44 with four bound fields total. See
+  [REPLAY_TIMESTAMP.md](REPLAY_TIMESTAMP.md).

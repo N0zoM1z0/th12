@@ -39768,3 +39768,35 @@ symbol = "?GetReplayLocalTime@@YGPAUtm@@PB_J@Z"
 target_address = 0x0043C900
 size = 10
 linkages = [{ offset = 2, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4 }]
+
+[units.write-replay-timestamp]
+artifact_kind = "linked-pe"
+source = "src/ReplayTimestamp.cpp"
+inputs = ["src/ReplayTimestamp.hpp", "src/ReplayMenuSlotSave.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["probes/replay-timestamp-write-context.cpp"]
+output_dir = "build/match-linked/ReplayTimestampWrite"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayTimestampWriteProbe@4"
+functions = ["WriteReplayTimestamp"]
+symbol = "?WriteReplayTimestamp@@YG_JPA_J@Z"
+target_address = 0x0043C9A0
+size = 10
+linkages = [{ offset = 2, type = "REL32", symbol = "__time64", target = 0x0046D5B7 }]
+
+[units.capture-replay-save-timestamp]
+artifact_kind = "linked-pe"
+source = "src/ReplayTimestamp.cpp"
+inputs = ["src/ReplayTimestamp.hpp", "src/ReplayMenuSlotSave.hpp", "src/StageSceneLifecycle.hpp"]
+support_sources = ["probes/replay-timestamp-capture-context.cpp"]
+output_dir = "build/match-linked/ReplayTimestampCapture"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayTimestampCaptureProbe@4"
+functions = ["CaptureReplaySaveTimestamp"]
+symbol = "?CaptureReplaySaveTimestamp@@YGHH@Z"
+target_address = 0x0043BBE0
+size = 44
+linkages = [
+    { offset = 3, type = "DIR32", symbol = "?g_ReplaySession@@3PAUReplaySessionView@@A", target = 0x004B4518 },
+    { offset = 15, type = "REL32", symbol = "__time64", target = 0x0046D5B7 },
+    { offset = 30, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004B0CB0 },
+]

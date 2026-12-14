@@ -1358,3 +1358,5 @@ GetReplayInputHeldFrames,0x0043CA40,function
 DeleteReplayInputChunk,0x0043CC90,function
 InitializeReplayUserBlockSignature,0x0043C910,function
 GetReplayLocalTime,0x0043C900,function
+WriteReplayTimestamp,0x0043C9A0,function
+CaptureReplaySaveTimestamp,0x0043BBE0,function
