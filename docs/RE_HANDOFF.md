@@ -241,3 +241,8 @@ Replay slot writer 43BC10: [native external fastcall boundary](REPLAY_MENU_SLOT_
 Independent replay timestamp conversion 0043C900: [cold 10/10 exact](REPLAY_LOCAL_TIME.md), one CRT call field; eight real CRT timestamp cases pass. Original standalone caller unverified.
 
 Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 exact](REPLAY_TIMESTAMP.md), four native linked fields; actual CRT clock and five selection/guard cases pass. Original standalone callers unverified.
+
+- Independent [score recording cleanup](SCORE_RECORDING_CLEANUP.md):
+  0043D020/0043D0B0/0043D100 cold exact 45/45, 76/76 and 56/56;
+  real CRT buffer combinations, deletion order, null and guard cases pass.
+  Standalone original callers remain unverified.

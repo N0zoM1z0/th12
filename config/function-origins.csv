@@ -790,7 +790,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043CE00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043CEB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043CF90,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043D020,unknown,ScoreRecordingCleanup,indeterminate,unknown,th12-score-recording-cleanup-origin-2026-12-14
 0x0043D050,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043D0B0,unknown,ScoreRecordingCleanup,indeterminate,unknown,th12-score-recording-cleanup-origin-2026-12-14
+0x0043D100,unknown,ScoreRecordingCleanup,indeterminate,unknown,th12-score-recording-cleanup-origin-2026-12-14
 0x0043D140,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043D2E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043D570,unknown,SoundTestMenuLifetime,indeterminate,unknown,th12-sound-test-lifetime-origin-2026-12-13

@@ -7364,3 +7364,8 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   specialization. Incremental diagnostic 1856/1856, all 93 fields, 1276
   differences; the frame and code layout remain nonexact. See
   [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).
+
+- Independent score workspace cleanup 0043D020/0043D0B0/0043D100:
+  typed buffer release, global destruction and deleting owner are cold
+  exact 45/45, 76/76 and 56/56 through actual CRT free/delete; all ten
+  linked fields agree. See [SCORE_RECORDING_CLEANUP.md](SCORE_RECORDING_CLEANUP.md).
