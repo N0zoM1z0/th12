@@ -531,3 +531,15 @@ typed push calls retain their DL tag ABI. Receipt provenance verifies;
 strict complete-extent comparison still rejects the twenty-byte gap.
 The two directly affected exact polar and actor-scheduler recipes
 pass cold regression. No exact interpreter credit is assigned.
+
+### Recover the actual stacked frame skip
+
+The frame provider's per-index reference-bit test and common integer
+output restore its 10h local frame and native stacked skip ABI. Opcode
+11 now has its native 21-byte interval with the skip pushed and the VM
+passed in EAX/EDI. The retained-provider scheduler graph retains
+7,174/7,194 bytes, the 120h frame, EDI VM receiver, all 198 roles and
+90 selector bytes; interval deviation is 43 (prior 45). The independent
+thread-start primary owner passes cold 147/147 exact with all three
+fields. See [the frame and thread recovery](SCRIPT_CALLS.md#recover-the-stacked-skip-and-common-integer-publication).
+No exact interpreter credit is claimed.

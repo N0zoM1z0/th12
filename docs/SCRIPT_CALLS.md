@@ -16,7 +16,7 @@ was identified.
 | TH12 entry | Operation | Native bytes | Cold candidate/status |
 | --- | --- | ---: | --- |
 | 00466F00 | EnterSecondaryScriptFrame | 614 | 580-byte frontier |
-| 00469110 | StartSecondaryThread | 147 | 144-byte frontier |
+| 00469110 | StartSecondaryThread | 147 | Exact (primary cold graph) |
 | 00468D90 | UpdateSecondaryScripts | 142 | Exact with the actual actor-state caller and interpreter |
 | 00466EA0 | TraceSecondaryScript | 1 | Exact |
 
@@ -209,3 +209,35 @@ script-polar-pair (30 bytes) and update-secondary-scripts-actor-context
 (142 bytes, all three fields) also pass independent cold replay with
 zero differences. The independent resource graph and standalone
 frame/thread primary recipes were not rebuilt.
+
+### Recover the stacked skip and common integer publication
+
+Select the current reference bit by shifting the zero-extended mask
+right and testing its low bit. The pinned VC9 i386 hardware masks the
+count, as in the native left-shift predicate. This natural equivalent
+prevents rolling-mask induction from taking the argument-index register
+and restores the native 10h frame and stacked skip parameter. The two
+integer destination conversions join one common raw-word store, while
+float destinations keep their separate typed stores and live tag reload.
+No dummy arguments or register declarations are used.
+
+The retained-provider scheduler/dynamic-stack graph gives frame entry
+**616/614**, all five roles, and thread start **147/147** with all three
+fields at native offsets. The independent start-secondary-thread cold
+primary build passes strict comparison with zero differences. Its actual
+frame provider also has 616 bytes. This accepts the complete thread-start
+owner, not the still-nonexact frame provider. The interpreter has the
+native 21-byte opcode 11 call interval (stack skip, EAX/EDI arguments),
+7,174/7,194 bytes, all 198 roles and 90 selector bytes, original 120h
+frame and EDI receiver. Interval deviation falls from 45 to 43. A fresh
+selected interpreter cold build is still required. The right-bit-only
+control produces 625 bytes for frame entry; explicit masking produces
+a different frame and thread call ABI. The common integer-tail form is
+selected because it also retains the native result-publication structure.
+
+The real VC9 CRT call fixture passes four new 34-argument packets
+covering integer/float sources, mask boundaries and hardware count
+wrapping, raw integer outputs, callback counts and untouched following
+argument storage. These are pinned x86 source behavior examples, not
+a portable C++ shift or malformed-input safety claim. Existing call and
+full interpreter fixtures pass.

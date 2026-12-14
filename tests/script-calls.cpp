@@ -14,7 +14,7 @@ struct FixtureProgram : SecondaryProgramView
 struct Packet
 {
     SecondaryInstruction instruction;
-    unsigned char payload[128];
+    unsigned char payload[320];
     void Initialize(int count, int skip = 0, const char *name = "child")
     {
         memset(this, 0, sizeof(*this));
@@ -143,6 +143,40 @@ int main()
             assert(Word(destination, 24) == 0xa5a5a5a5u && manager.current == &manager.main);
         }
     }
+
+    // The native x86 bit selection masks the count even beyond 31. Test
+    // the first, last and wrapped reference positions with both source types.
+    const unsigned short masks[] = {0, 0x8003, 0x5555, 0xffff};
+    for (unsigned int trial = 0; trial < sizeof(masks) / sizeof(masks[0]); ++trial)
+    {
+        packet.Initialize(34);
+        packet.instruction.references = masks[trial];
+        int expectedIntegerCalls = 0, expectedFloatCalls = 0;
+        for (int i = 1; i <= 34; ++i)
+        {
+            if (i & 1) packet.Integer(i - 1, 'i', 'i', -2);
+            else packet.Real(i - 1, 'g', 'i', -2.0f);
+            if (masks[trial] & (1u << (i & 31)))
+            {
+                if (i & 1) ++expectedIntegerCalls;
+                else ++expectedFloatCalls;
+            }
+        }
+        manager.integerCalls = manager.floatCalls = 0;
+        InitializeVm(manager.main, manager, packet);
+        InitializeVm(destination, manager, packet);
+        assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+        for (int i = 1; i <= 34; ++i)
+        {
+            const bool reference = (masks[trial] & (1u << (i & 31))) != 0;
+            const int expected = reference ? ((i & 1) ? 7 : 2) : -2;
+            assert(static_cast<int>(Word(destination, 16 + (i - 1) * 4)) == expected);
+        }
+        assert(manager.integerCalls == expectedIntegerCalls && manager.floatCalls == expectedFloatCalls);
+        assert(destination.stack.top == 16 && Word(destination, 16 + 34 * 4) == 0xa5a5a5a5u);
+        assert(manager.current == &manager.main && destination.instruction == entry);
+    }
+    manager.integerCalls = manager.floatCalls = 0;
 
     // Nested calls retain three metadata words before their argument area.
     packet.Initialize(1); packet.Integer(0, 'i', 'i', 42);

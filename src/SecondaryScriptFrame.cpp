@@ -47,29 +47,37 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
     unsigned int *output = reinterpret_cast<unsigned int *>(self->stack.data + destination);
     // Tags are byte-addressed, but value cells use the advancing word index.
     unsigned int wordOffset = static_cast<unsigned int>(Add(offset, 4));
+    // VC9 i386 uses the native hardware-masked shift count for the reference bit.
     for (int i = Add(skip, 1); i < caller->instruction->arguments;
         i = Add(i, 1), offset = Add(offset, 8), wordOffset += 8, ++output)
     {
         unsigned char *payload = Payload(caller->instruction);
         char sourceType = payload[offset];
+        int result;
         if (sourceType == 'f' || sourceType == 'g')
         {
             float value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].real;
-            float resolved = (caller->instruction->references & (1u << i)) ? ReadSecondaryFloatReference(caller, value) : value;
+            float resolved = ((static_cast<unsigned int>(caller->instruction->references) >> i) & 1u) ? ReadSecondaryFloatReference(caller, value) : value;
             if (Payload(caller->instruction)[offset + 1] == 'f')
+            {
                 *reinterpret_cast<float *>(output) = resolved;
-            else
-                *reinterpret_cast<int *>(output) = static_cast<int>(resolved);
+                continue;
+            }
+            result = static_cast<int>(resolved);
         }
         else
         {
             int value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].integer;
-            int resolved = (caller->instruction->references & (1u << i)) ? ReadSecondaryIntReference(caller, value) : value;
+            int resolved = ((static_cast<unsigned int>(caller->instruction->references) >> i) & 1u) ? ReadSecondaryIntReference(caller, value) : value;
             if (Payload(caller->instruction)[offset + 1] == 'f')
+            {
                 *reinterpret_cast<float *>(output) = static_cast<float>(resolved);
-            else
-                *output = static_cast<unsigned int>(resolved);
+                continue;
+            }
+            result = resolved;
         }
+        // Both integer destinations join the same raw-word publication.
+        *output = static_cast<unsigned int>(result);
     }
     int previousTop = self->stack.top;
     if (savedTop)

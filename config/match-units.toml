@@ -5404,7 +5404,6 @@ functions = ["StartSecondaryThread"]
 symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z"
 target_address = 0x00469110
 size = 147
-frontier = true
 linkages = [
   { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
   { offset = 45, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA },
