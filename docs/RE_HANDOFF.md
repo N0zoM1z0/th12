@@ -317,3 +317,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   0045C900 diagnostic 1264/1264, all 57 roles, 415 differences (was
   425), external offset deviation 8. Six added CRT shape capture
   cases pass. Selected cold dispatcher and strip/fan regressions remain open.
+
+- [Independent sound-test menu deleting entries](SOUND_TEST_MENU_INDEPENDENT_LIFETIME.md):
+  0043D830/0043D850 cold exact 18/18 each; all four genuine linked
+  fields, six real CRT lifecycle cases including guarded null release.

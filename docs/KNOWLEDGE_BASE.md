@@ -7488,3 +7488,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   57/57 roles, 425 to 415 differences; external offset deviation 8.
   Six added world-state reselect/captured-geometry cases pass with the
   actual CRT fixture. Nonexact. See [SCENE_VM_DRAWING.md](SCENE_VM_DRAWING.md).
+
+- Independent sound-test menu deleting entries 0043D830/0043D850:
+  both 18/18 strict cold exact with actual destructor and scalar
+  delete fields. Distinct original-pointer return and guarded void
+  deletion; six real CRT lifetime cases under both lock modes pass.
+  See [SOUND_TEST_MENU_INDEPENDENT_LIFETIME.md](SOUND_TEST_MENU_INDEPENDENT_LIFETIME.md).

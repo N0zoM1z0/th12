@@ -1400,3 +1400,5 @@ SetSceneAnimationDimensions,0x00402360,function
 DeleteStageSceneStorage,0x00402FE0,function
 ReleaseStageSceneStorage,0x00403000,function
 LoadStageSceneStorageChecked,0x00403EF0,function
+DeleteSoundTestMenu,0x0043D830,function
+ReleaseSoundTestMenu,0x0043D850,function

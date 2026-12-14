@@ -835,6 +835,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D600,unknown,SoundTestMenuLifetime,indeterminate,unknown,th12-sound-test-lifetime-origin-2026-12-13
 0x0043D6D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043D7E0,unknown,SoundTestMenuLifetime,indeterminate,unknown,th12-sound-test-lifetime-origin-2026-12-13
+0x0043D830,unknown,SoundTestMenuIndependentLifetime,indeterminate,unknown,th12-sound-test-independent-lifetime-origin-2026-12-14
+0x0043D850,unknown,SoundTestMenuIndependentLifetime,indeterminate,unknown,th12-sound-test-independent-lifetime-origin-2026-12-14
 0x0043D870,unknown,SoundTestMenu,indeterminate,unknown,th12-sound-test-menu-origin-2026-12-13
 0x0043D9F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043DAC0,unknown,SoundTestMenu,indeterminate,unknown,th12-sound-test-menu-origin-2026-12-13

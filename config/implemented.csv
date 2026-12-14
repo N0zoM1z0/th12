@@ -1399,3 +1399,5 @@ SetSceneAnimationDimensions
 DeleteStageSceneStorage
 ReleaseStageSceneStorage
 LoadStageSceneStorageChecked
+DeleteSoundTestMenu
+ReleaseSoundTestMenu

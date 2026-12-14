@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/sound-test-menu'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SoundTestMenuLifetime.cpp', 'src/RuntimeWorker.cpp', 'src/RuntimeWorkerLifetime.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'src/ChainDispatch.cpp', 'src/SoundTestMenuUpdate.cpp', 'src/SoundTestMenuDrawing.cpp', 'src/SoundTestMenuCallbacks.cpp', 'src/AsciiSmallText.cpp', 'src/AsciiTextQueue.cpp', 'src/MenuSelection.cpp', 'src/SoundEffectEnqueue.cpp', 'tests/sound-test-menu.cpp']
+    sources = ['src/SoundTestMenuLifetime.cpp', 'src/SoundTestMenuIndependentLifetime.cpp', 'src/RuntimeWorker.cpp', 'src/RuntimeWorkerLifetime.cpp', 'src/ChainRegistration.cpp', 'src/ChainRemove.cpp', 'src/ChainDispatch.cpp', 'src/SoundTestMenuUpdate.cpp', 'src/SoundTestMenuDrawing.cpp', 'src/SoundTestMenuCallbacks.cpp', 'src/AsciiSmallText.cpp', 'src/AsciiTextQueue.cpp', 'src/MenuSelection.cpp', 'src/SoundEffectEnqueue.cpp', 'tests/sound-test-menu.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

@@ -40403,3 +40403,37 @@ size = 17
 linkages = [
   { offset = 6, type = "REL32", symbol = "?LoadStageSceneStorage@@YGHPAUStageSceneStorageView@@PBD@Z", target = 0x004044F0 },
 ]
+
+[units.delete-sound-test-menu]
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenuIndependentLifetime.cpp"
+inputs = ["src/SoundTestMenuIndependentLifetime.hpp", "src/SoundTestMenuLifetime.hpp"]
+support_sources = ["src/SoundTestMenuLifetime.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/ChainRemove.cpp", "src/SoundEffectEnqueue.cpp", "probes/sound-test-menu-independent-lifetime-context.cpp"]
+output_dir = "build/match-linked/SoundTestMenuIndependentLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SoundTestMenuIndependentLifetimeProbe@8"
+functions = ["DeleteSoundTestMenu"]
+symbol = "?DeleteSoundTestMenu@@YGPAUSoundTestMenuView@@PAU1@@Z"
+target_address = 0x0043D830
+size = 18
+linkages = [
+    { offset = 2, type = "REL32", symbol = "??1SoundTestMenuView@@QAE@XZ", target = 0x0043D6D0 },
+    { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]
+
+[units.release-sound-test-menu]
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenuIndependentLifetime.cpp"
+inputs = ["src/SoundTestMenuIndependentLifetime.hpp", "src/SoundTestMenuLifetime.hpp"]
+support_sources = ["src/SoundTestMenuLifetime.cpp", "src/RuntimeWorker.cpp", "src/RuntimeWorkerLifetime.cpp", "src/ChainRemove.cpp", "src/SoundEffectEnqueue.cpp", "probes/sound-test-menu-independent-lifetime-context.cpp"]
+output_dir = "build/match-linked/SoundTestMenuIndependentLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SoundTestMenuIndependentLifetimeProbe@8"
+functions = ["ReleaseSoundTestMenu"]
+symbol = "?ReleaseSoundTestMenu@@YGXPAUSoundTestMenuView@@@Z"
+target_address = 0x0043D850
+size = 18
+linkages = [
+    { offset = 6, type = "REL32", symbol = "??1SoundTestMenuView@@QAE@XZ", target = 0x0043D6D0 },
+    { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F },
+]

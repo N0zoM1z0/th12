@@ -1,4 +1,4 @@
-#include "SoundTestMenuLifetime.hpp"
+#include "SoundTestMenuIndependentLifetime.hpp"
 #include "SessionHostState.hpp"
 #include "AsciiTextQueue.hpp"
 #include "InputBackend.hpp"
@@ -131,7 +131,7 @@ void InputAndSound()
     Update();
     assert(menu->state == 7 && menu->sounds.position.current == previous);
 }
-void Lifetime(bool locking)
+void Lifetime(bool locking, int deletion)
 {
     Reset();
     ChainManagerView manager;
@@ -164,7 +164,21 @@ void Lifetime(bool locking)
     SoundEffectRuntimeView *effects =
         reinterpret_cast<SoundEffectRuntimeView *>(g_SoundManagerQueue.unknown1988);
     for (int i = 0; i < 60; ++i) effects[i].wasPlaying = 1;
-    delete created;
+    // The guarded null deletion must not destroy or unpublish a live menu.
+    ReleaseSoundTestMenu(0);
+    assert(g_SoundTestMenu == created &&
+        manager.updateHead.link.next == &created->updateChain->link &&
+        manager.drawHead.link.next == &created->drawChain->link);
+    for (int i = 0; i < 60; ++i) assert(effects[i].wasPlaying);
+    if (deletion == 1)
+    {
+        const size_t original = reinterpret_cast<size_t>(created);
+        assert(reinterpret_cast<size_t>(DeleteSoundTestMenu(created)) == original);
+    }
+    else if (deletion == 2)
+        ReleaseSoundTestMenu(created);
+    else
+        delete created;
     assert(!g_SoundTestMenu && !manager.updateHead.link.next && !manager.drawHead.link.next);
     assert(!g_MainRuntime.criticalDepth[0]);
     for (int i = 0; i < 60; ++i) assert(!effects[i].wasPlaying);
@@ -182,7 +196,11 @@ int main()
     runtime = reinterpret_cast<SessionMainRuntimePrefixView *>(&g_MainRuntime);
     Drawing();
     InputAndSound();
-    Lifetime(false); Lifetime(true);
+    for (int deletion = 0; deletion < 3; ++deletion)
+    {
+        Lifetime(false, deletion);
+        Lifetime(true, deletion);
+    }
     free(g_AsciiScene); free(menu);
     return 0;
 }
