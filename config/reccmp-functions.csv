@@ -1296,3 +1296,4 @@ BindSceneAnimationBatch,0x00458990,function
 SubtractNormalizedSecondaryAngle,0x00406630,function
 AddNormalizedSecondaryAngle,0x00406650,function
 RuntimeOptionsDialog,0x004518C0,function
+CopyAnimationTextureRect,0x00460B10,function

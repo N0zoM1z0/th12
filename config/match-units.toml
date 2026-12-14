@@ -38841,3 +38841,21 @@ linkages = [
   { offset = 408, type = "DIR32", local = true, target = 0x00451A12 },
   { offset = 412, type = "DIR32", local = true, target = 0x00451A22 },
 ]
+
+[units.copy-animation-texture-rect]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationTextureCopy.cpp"
+inputs = ["src/AnimationTextureCopy.hpp", "src/AnimationTexture.hpp", "src/AnimationDocument.hpp", "src/RenderBatch.hpp"]
+support_sources = ["src/RenderBatch.cpp", "probes/animation-texture-copy-context.cpp"]
+output_dir = "build/match-linked/AnimationTextureCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "AnimationTextureCopyProbe@28"
+functions = ["CopyAnimationTextureRect"]
+symbol = "?CopyAnimationTextureRect@@YGXPAURenderBatchView@@HHHHPBUtagRECT@@1@Z"
+target_address = 0x00460B10
+size = 285
+linkages = [
+  { offset = 78, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0 },
+  { offset = 218, type = "REL32", symbol = "_D3DXLoadSurfaceFromSurface@32", target = 0x0046C71C },
+]

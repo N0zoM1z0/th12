@@ -1107,6 +1107,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00460800,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004608F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004609D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00460B10,unknown,AnimationTextureCopy,indeterminate,unknown,th12-animation-texture-copy-origin-2026-12-14
 0x00460C30,unknown,SceneAnimationLifecycle,indeterminate,unknown,th12-scene-animation-lifecycle-origin-2026-11-26
 0x00460C40,unknown,SceneAnimationLifecycle,indeterminate,unknown,th12-scene-animation-lifecycle-origin-2026-11-26
 0x00460C50,unknown,SceneRendererCallbacks,indeterminate,unknown,th12-scene-renderer-callback-origin-2026-11-26
