@@ -38859,3 +38859,45 @@ linkages = [
   { offset = 78, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0045A3C0 },
   { offset = 218, type = "REL32", symbol = "_D3DXLoadSurfaceFromSurface@32", target = 0x0046C71C },
 ]
+
+[units.subtract-marked-secondary-actor-counters]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorMarkedBatch.cpp"
+inputs = ["src/SecondaryActorMarkedBatch.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryActorGlobals.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryCounter.hpp"]
+support_sources = ["probes/secondary-actor-marked-batch-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorMarkedBatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorMarkedBatchProbe@4"
+functions = ["SubtractMarkedSecondaryActorCounters"]
+symbol = "?SubtractMarkedSecondaryActorCounters@@YAHXZ"
+target_address = 0x0041AD00
+size = 132
+linkages = [{ offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC }]
+
+[units.request-marked-secondary-actor-state]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorMarkedBatch.cpp"
+inputs = ["src/SecondaryActorMarkedBatch.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryActorGlobals.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryCounter.hpp"]
+support_sources = ["probes/secondary-actor-marked-batch-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorMarkedBatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorMarkedBatchProbe@4"
+functions = ["RequestMarkedSecondaryActorState"]
+symbol = "?RequestMarkedSecondaryActorState@@YAHXZ"
+target_address = 0x0041AD90
+size = 54
+linkages = [{ offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC }]
+
+[units.transition-marked-secondary-actors]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorMarkedBatch.cpp"
+inputs = ["src/SecondaryActorMarkedBatch.hpp", "src/SecondaryActorConstruction.hpp", "src/SecondaryActorGlobals.hpp", "src/SecondaryMasterLifecycle.hpp", "src/SecondaryCounter.hpp"]
+support_sources = ["probes/secondary-actor-marked-batch-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorMarkedBatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorMarkedBatchProbe@4"
+functions = ["TransitionMarkedSecondaryActors"]
+symbol = "?TransitionMarkedSecondaryActors@@YAHXZ"
+target_address = 0x0041ADD0
+size = 67
+linkages = [{ offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC }]

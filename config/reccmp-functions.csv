@@ -1297,3 +1297,6 @@ SubtractNormalizedSecondaryAngle,0x00406630,function
 AddNormalizedSecondaryAngle,0x00406650,function
 RuntimeOptionsDialog,0x004518C0,function
 CopyAnimationTextureRect,0x00460B10,function
+SubtractMarkedSecondaryActorCounters,0x0041AD00,function
+RequestMarkedSecondaryActorState,0x0041AD90,function
+TransitionMarkedSecondaryActors,0x0041ADD0,function

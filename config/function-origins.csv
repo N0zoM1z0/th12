@@ -372,6 +372,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041A9F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041AA70,unknown,SecondaryActorInstructionHooks,indeterminate,unknown,th12-actor-instruction-hooks-origin-2026-11-28
 0x0041ABA0,unknown,SecondaryActorInstructionHooks,indeterminate,unknown,th12-actor-instruction-hooks-origin-2026-11-28
+0x0041AD00,unknown,SecondaryActorMarkedBatch,indeterminate,unknown,th12-marked-actor-batch-origin-2026-12-14
+0x0041AD90,unknown,SecondaryActorMarkedBatch,indeterminate,unknown,th12-marked-actor-batch-origin-2026-12-14
+0x0041ADD0,unknown,SecondaryActorMarkedBatch,indeterminate,unknown,th12-marked-actor-batch-origin-2026-12-14
 0x0041AE20,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041AFF0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0041B1C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

@@ -1296,3 +1296,6 @@ SubtractNormalizedSecondaryAngle
 AddNormalizedSecondaryAngle
 RuntimeOptionsDialog
 CopyAnimationTextureRect
+SubtractMarkedSecondaryActorCounters
+RequestMarkedSecondaryActorState
+TransitionMarkedSecondaryActors
