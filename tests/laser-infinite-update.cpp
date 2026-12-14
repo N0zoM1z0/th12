@@ -213,6 +213,34 @@ void Run()
     assert(laser.firstVm.scaleX == 8.0f);
     CheckVms(laser, 2);
 
+    // The contact expression stays wide until the float call argument, and
+    // the two scale quotients round only when published to the VM.
+    const float widths[] = {-0.0f, 31.999998092651367f, 32.000003814697266f, 33.125f, 100.5f};
+    sprite.width = 7.0f;
+    sprite.height = 11.0f;
+    for (unsigned int i = 0; i < sizeof(widths) / sizeof(widths[0]); ++i)
+    {
+        Reset(fixture);
+        laser.transitionState = 2;
+        laser.length = 23.75f;
+        FloatAt(laser, 0x474) = 23.75f;
+        FloatAt(laser, 0x70) = widths[i];
+        laser.firstVm.flags.value = 0x40000001u;
+        const float expectedWidth = static_cast<float>(widths[i] < 32.0f ?
+            widths[i] * 0.5 : widths[i] - (16.0 + widths[i]) / 3.0);
+        const float expectedX = static_cast<float>(static_cast<double>(widths[i]) / sprite.width);
+        const float expectedY = static_cast<float>(23.75 / sprite.height);
+        assert(laser.LaserInfiniteInf::Slot08() == 0);
+        assert(contactCalls == 1 && observedLength == 23.75f);
+        assert(!memcmp(&observedWidth, &expectedWidth, sizeof(float)));
+        assert(!memcmp(&laser.firstVm.scaleX, &expectedX, sizeof(float)));
+        assert(!memcmp(&laser.firstVm.scaleY, &expectedY, sizeof(float)));
+        assert(laser.firstVm.flags.value == 0x40000009u);
+        CheckVms(laser, 2);
+    }
+    sprite.width = 4;
+    sprite.height = 8;
+
     Reset(fixture);
     laser.transitionState = 4;
     IntAt(laser, 0x488) = IntAt(laser, 0x48c) = IntAt(laser, 0x490) = 0;

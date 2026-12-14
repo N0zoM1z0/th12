@@ -119,10 +119,10 @@ int LaserInfiniteInf::Slot08()
     if ((transitionState == 4 || transitionState == 2) && length > 16.0f)
     {
         scratch = position;
-        float contactWidth;
-        if (fields.width < 32.0f) contactWidth = static_cast<float>(fields.width * 0.5);
-        else contactWidth = static_cast<float>(fields.width - (16.0 + fields.width) / 3.0);
-        int contact = ClassifyRotatedSecondaryContact(&scratch, angle, contactWidth, length);
+        double contactWidth;
+        if (fields.width < 32.0f) contactWidth = fields.width * 0.5;
+        else contactWidth = fields.width - (16.0 + fields.width) / 3.0;
+        int contact = ClassifyRotatedSecondaryContact(&scratch, angle, static_cast<float>(contactWidth), length);
         if (contact == 1)
         {
             scratch.x = 32.0f;
@@ -136,10 +136,12 @@ int LaserInfiniteInf::Slot08()
     }
     SceneAnimationVmView *vm = &firstVm;
     volatile unsigned int &vmFlags = vm->flags.value;
+    double scale = static_cast<double>(fields.width) / vm->sprite->width;
     vmFlags |= 8;
-    vm->scaleX = fields.width / vm->sprite->width;
+    vm->scaleX = static_cast<float>(scale);
+    scale = static_cast<double>(length) / vm->sprite->height;
     vmFlags |= 8;
-    vm->scaleY = length / vm->sprite->height;
+    vm->scaleY = static_cast<float>(scale);
     ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(vm));
     if (fields.secondVmGate == 0.0f)
         ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&secondVm));

@@ -297,6 +297,28 @@ scripts/repo-python scripts/compare-linked-function.py --unit laser-infinite-upd
 scripts/repo-python scripts/test-laser-infinite-update.py
 ```
 
+### Keep contact and VM scale quotients wide until publication
+
+The native contact-width expression remains on the x87 stack until the
+float argument is written, and the VM scaling quotient precedes the
+corresponding dirty-bit publication. Keep the actual intermediate values
+wide, then round only at the call or field store. The independent
+retained-provider controls reduce the normalized differing byte count
+from 122 to 112 (contact) and 100 (scale). Combining both yields a
+complete **852/852** owner with all 27 native fields at their exact
+offsets and **90 differing bytes** in strict cold comparison.
+The aligned 10h frame, saved ESI/EDI, and switch targets are retained.
+A float motion-scale capture grew to 864 bytes; a separate motion
+vector retained 852 bytes but 108 differences. Neither is selected.
+The remaining differences chiefly concern the early phase load, x87
+motion instruction scheduling, and sprite operand registers. No exact
+credit is assigned.
+
+The recompiled real CRT fixture passes five additional width/scale
+examples, including signed zero, both float neighbors of 32, fractional
+width, rounded quotient publication and preservation of unrelated VM
+flags. It retains all prior motion, phase, contact and graze examples.
+
 ## Curve-family strip drawing (`0042CCA0`)
 
 The curve vtable +0C is a complete 911-byte owner. The retained node record
