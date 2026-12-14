@@ -27,13 +27,15 @@ inline void Unlock()
 {
     if(g_InputRuntimeFlags&0x8000u){LeaveCriticalSection(&g_FileCriticalSection);--g_FileCriticalDepth;}
 }
+inline void WriteToHandle(HANDLE file,const void *data,unsigned int size)
+{
+    DWORD written;WriteFile(file,data,size,&written,0);
+    if(written!=size){CloseHandle(g_SharedFile);Unlock();}
+}
 inline void Write(const void *data,unsigned int size)
 {
-    if(g_SharedFile!=INVALID_HANDLE_VALUE)
-    {
-        DWORD written;WriteFile(g_SharedFile,data,size,&written,0);
-        if(written!=size){CloseHandle(g_SharedFile);Unlock();}
-    }
+    HANDLE file=g_SharedFile;
+    if(file!=INVALID_HANDLE_VALUE)WriteToHandle(file,data,size);
 }
 inline int Records(ReplayInputChunkView *chunk)
 {return static_cast<int>(chunk->recordEnd-chunk->records);}
@@ -119,7 +121,13 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     *reinterpret_cast<unsigned int *>(static_cast<unsigned char *>(self->metadata)+0x0c)=
         static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->packedSize+0x24;
     OpenSharedFileForWrite(path);
-    Write(self->metadata,0x24);Write(packed,compressedSize);
+    HANDLE output=g_SharedFile;
+    if(output!=INVALID_HANDLE_VALUE)
+    {
+        WriteToHandle(output,self->metadata,0x24);
+        output=g_SharedFile;
+        if(output!=INVALID_HANDLE_VALUE)WriteToHandle(output,packed,compressedSize);
+    }
     if(packed)free(packed);
     ReplayUserBlockHeaderView *user=static_cast<ReplayUserBlockHeaderView *>(malloc(0xffff));
     memset(user,0,0xffff);

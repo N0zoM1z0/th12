@@ -27,7 +27,7 @@ namespace
 {
 union Storage{double align;unsigned char bytes[0x2e0];} owner,other;
 ReplaySavePayloadHeaderView payload;ReplaySlotDiskHeaderView disk;ReplaySlotStageHeaderView stages[8];
-ReplayInputChunkView *chunks[8],*extra;unsigned char *serialized;int serializedSize,gathers,allocations,cases;
+ReplayInputChunkView *chunks[8],*extra;unsigned char *serialized;int serializedSize,gathers,allocations,allocatedStage,cases;
 #pragma pack(push,4)
 struct Timing{unsigned char unknown[0x24];double numerator,denominator;} timing;
 #pragma pack(pop)
@@ -37,7 +37,7 @@ void Setup(int mask,int variant)
     g_ReplaySession=reinterpret_cast<ReplaySessionView *>(owner.bytes);g_ReplaySession->payload=&payload;g_ReplaySession->metadata=&disk;
     payload.timestamp=123456789;payload.variant=variant;payload.primarySelection=1;payload.secondarySelection=1;payload.difficulty=2;
     disk.signature=0x72323174;disk.version=4;timing.numerator=1;timing.denominator=4;g_PauseRecordTiming=reinterpret_cast<PauseRecordTimingView *>(&timing);
-    memset(&g_MainRuntime,0,sizeof(g_MainRuntime));g_InputRuntimeFlags=0;g_FileCriticalDepth=0;extra=0;gathers=allocations=0;
+    memset(&g_MainRuntime,0,sizeof(g_MainRuntime));g_InputRuntimeFlags=0;g_FileCriticalDepth=0;extra=0;gathers=allocations=0;allocatedStage=-1;
     for(int i=0;i<8;++i)
     {
         chunks[i]=0;if(!(mask&(1<<i)))continue;
@@ -130,10 +130,49 @@ void MultiChunkExample()
     first->link.next=0;extra->link.previous=0;
     delete first;delete extra;free(serialized);serialized=0;
 }
+void RolloverExample()
+{
+    Setup(1<<3,0);
+    ReplayInputChunkView *first=chunks[3];
+    for(int i=1;i<899;++i)
+    {
+        first->records[i].input=static_cast<unsigned short>(i);
+        first->records[i].word2=static_cast<unsigned short>(i+1);
+        first->records[i].word4=static_cast<unsigned short>(i+2);
+    }
+    first->recordEnd=first->records+899;
+    ReplayPreparationFieldsView *fields=reinterpret_cast<ReplayPreparationFieldsView *>(g_ReplaySession);
+    fields->activeStage=3;fields->currentFrameLink=&first->link;
+    ReplaySaveFlagsView *flags=reinterpret_cast<ReplaySaveFlagsView *>(g_ReplaySession);
+    flags->flags=0x20;
+    stages[3].recordCount=5;stages[3].dataBytes=777;
+    ++cases;assert(!SaveReplayMenuSlot("test.rpy","ABC",1));
+    assert(allocations==1 && allocatedStage==3 && extra && fields->currentFrameLink==&extra->link);
+    assert(first->recordEnd==first->records+900 && first->records[899].input==0xffff);
+    assert(first->records[899].word2==0xffff && first->records[899].word4==0xffff);
+    assert(extra->recordEnd==extra->records && extra->cursor18a0==extra->storage151c);
+    assert(first->link.next==&extra->link && extra->link.previous==&first->link);
+    assert(stages[3].recordCount==905 && stages[3].dataBytes==5401 && flags->flags==0x21);
+    assert(serializedSize==0x70+0xa0+5401 && payload.stageCount==1);
+    assert(!memcmp(serialized+0x70+0xa0,first->records,5400));
+    assert(serialized[serializedSize-1]==23);
+    CheckFile("test.rpy","Stage 3");
+    ++cases;gathers=0;assert(!SaveReplayMenuSlot("test.rpy","DEF",1));
+    assert(allocations==1 && stages[3].recordCount==905 && stages[3].dataBytes==5401);
+    assert(extra->recordEnd==extra->records && flags->flags==0x21);
+    CheckFile("test.rpy","Stage 3");
+    delete extra;delete first;free(serialized);serialized=0;
+}
 }
 void __cdecl InputAcquireHook(const char *,...){ }
-ReplayLinkView<ReplayInputChunkView> *ReplaySessionView::AllocateInputChunk(int)
-{++allocations;extra=new ReplayInputChunkView;return &extra->link;}
+ReplayLinkView<ReplayInputChunkView> *ReplaySessionView::AllocateInputChunk(int index)
+{
+    ++allocations;allocatedStage=index;extra=new ReplayInputChunkView;
+    ReplayLinkView<ReplayInputChunkView> *tail=&channels[index];
+    while(tail->next)tail=tail->next;
+    tail->Insert(&extra->link);++chunkCount;
+    return &extra->link;
+}
 unsigned char *__stdcall CompressReplayData(const unsigned char *data,int size,int *packedSize)
 {
     assert(gathers==0);free(serialized);serialized=static_cast<unsigned char *>(malloc(size));memcpy(serialized,data,size);serializedSize=size;
@@ -149,5 +188,6 @@ int main()
     Example(0,0,"Stage 0");Example(5,0,"Stage 2",true);Example(128,8,"ExtraClear");Example(10,8,"AllClear");
     Example(128,0,"Extra\n");Example(10,0,"Stage 1-3");Example(1,0,"Stage 0",false,true);Example(1,0,"Stage 0",true,false,true);
     MultiChunkExample();
+    RolloverExample();
     printf("Replay slot save serialization/USER/file/state protocols passed (%d cases)\n",cases);return 0;
 }

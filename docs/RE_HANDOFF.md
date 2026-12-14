@@ -236,6 +236,6 @@ none was assigned.
 
 Replay USER header: [0043C910](REPLAY_USER_BLOCK.md) cold exact, with 256-pattern real CRT fixture.
 
-Replay slot writer 43BC10: [typed USER and chunk checkpoint](REPLAY_MENU_SLOT_SAVE.md#typed-user-extent-and-per-chunk-copy-checkpoint); 11 CRT cases, resumed diagnostic 1856/1856 and 1286 differences, not exact. Next selected cold command: `scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot`.
+Replay slot writer 43BC10: [native grouped write guard and rollover](REPLAY_MENU_SLOT_SAVE.md#group-the-native-metadata-and-compressed-writes); 13 CRT cases, incremental diagnostic 1856/1856, 93/93 fields and 1286 differences, not exact. Next selected cold command: `scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot`.
 
 Independent replay timestamp conversion 0043C900: [cold 10/10 exact](REPLAY_LOCAL_TIME.md), one CRT call field; eight real CRT timestamp cases pass. Original standalone caller unverified.

@@ -127,16 +127,37 @@ normalization give candidate/native 1856/1856, 93/93 bound fields,
 byte. This is a nonexact improvement, not an uninterrupted cold result.
 The next affected cold replay must recreate the producer and receipt.
 
-## Typed USER trailer and multi-chunk regression
 
-Use the shared `ReplayUserBlockHeaderView` for both trailers, including the
-four-byte rounded size and reserved bytes. The chunk traversal retains separate
-record and sample passes and explicitly names the current chunk. The real CRT
-fixture now checks both USER extents, the zero terminators and alignment bytes,
-and two chunks with distinct record and sample streams (11 cases pass).
+## Group the native metadata and compressed writes
 
-An incremental diagnostic on this source produced 1856/1856 bytes, all 93
-linked fields bound and 1286 normalized differing bytes (previous 1390 including
-one missing byte). This is not exact. The selected cold rebuild was interrupted
-before linking/receipt creation; the incremental diagnostic is not a cold
-acceptance result. No exact ledger entry is added.
+The native initial INVALID_HANDLE_VALUE guard at 43BFD1-43BFD9 bypasses
+both metadata and compressed writes. Only after the first write does
+43C026 reload the shared handle and conditionally attempt the compressed
+bytes. Keep the two writes grouped under the initial valid-handle branch;
+use the same short-write close and unlock helper, with the handle captured
+for each WriteFile and freshly reloaded for CloseHandle. USER writes remain
+independent. This restores the observed source-level control flow, although
+the selected compiler currently emits the same comparison code as before.
+
+The writer fixture now covers 899 existing records followed by the native
+three-word FFFF terminator and rollover at 900, allocation on nonzero stage
+3, the new empty linked chunk, recordCount accumulation from a preexisting
+5, dataBytes reset, non-saved flags preservation, and a repeated save that
+must not append or allocate again. All 13 real CRT cases pass. The allocator
+at this test boundary observes the requested stage and uses the intrusive
+link protocol; production comparison still uses the actual allocator.
+
+Isolated source experiments on the affected graph (incremental diagnostic,
+not cold acceptance) gave the following complete normalized results:
+
+| Variant | Candidate/native | Bound fields | Differences | Field-offset deviation |
+| --- | ---: | ---: | ---: | ---: |
+| Typed USER baseline | 1856/1856 | 93/93 | 1286 | 455 |
+| Joined stage-summary length | 1856/1856 | 93/93 | 1286 | 455 |
+| Dual header/list cursor loops | 1871/1856 | 93/93 | 1399 | 785 |
+| Grouped native write guard (retained) | 1856/1856 | 93/93 | 1286 | 455 |
+
+The dual-cursor source worsened both extent and alignment and is not retained.
+The grouped guard is retained for its native control flow, not an exactness
+claim. The affected cold build was interrupted before receipt generation;
+no strict exact credit is added and no historical cohort was replayed.
