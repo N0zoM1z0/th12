@@ -1271,3 +1271,5 @@ GetSecondaryHostAnimationFile,0x00409430,function
 AddSecondaryMotionAngle,0x00408950,function
 SetNormalizedSecondaryAngle,0x00408730,function
 OffsetNormalizedSecondaryAngle,0x00408750,function
+StageTimerPredicateView::IsAtOrBefore,0x004064E0,function
+StageTimerPredicateView::IsAtOrAfter,0x00406740,function

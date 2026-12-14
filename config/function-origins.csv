@@ -65,10 +65,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004061E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00406250,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00406340,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004064E0,unknown,StageTimerPredicates,indeterminate,unknown,th12-inclusive-timer-predicates-origin-2026-12-14
 0x00406550,unknown,StageDrawing,indeterminate,unknown,th12-stage-drawing-origin-2026-11-26
 0x004065F0,unknown,SecondaryVectorArithmetic,indeterminate,unknown,th12-vector-arithmetic-origin-2026-12-14
 0x00406610,unknown,SecondaryPositionAccess,indeterminate,unknown,th12-secondary-position-access-origin-2026-12-14
 0x00406680,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
+0x00406740,unknown,StageTimerPredicates,indeterminate,unknown,th12-inclusive-timer-predicates-origin-2026-12-14
 0x004067E0,unknown,StageTweens,indeterminate,unknown,th12-stage-tween-origin-2026-11-25
 0x00406830,unknown,SecondaryPositionAccess,indeterminate,unknown,th12-secondary-position-access-origin-2026-12-14
 0x00406850,unknown,,indeterminate,unknown,th12-owner43c4-construction-origin-2026-12-02

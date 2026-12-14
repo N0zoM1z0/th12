@@ -43,3 +43,19 @@ The complete cold primary owner matches all 13 bytes with zero fields
 and zero differences. All three existing timer predicates replay exactly
 from the same cold image. The real CRT fixture verifies all 36 signed
 frame pairs and complete timer preservation.
+
+### Inclusive frame predicates
+
+The independent 004064E0 and 00406740 entries compare the signed current
+frame at +4 with the stacked frame argument, returning normalized <= and
+>= respectively. Each complete five-instruction 15-byte extent ends in
+RET4 between INT3 bytes. Mapped executable E8/E9 and whole-image absolute
+scans find no external entry or interior reference candidates. Original
+standalone callers and nominal declarations remain unverified.
+
+The existing member view and dynamic timer context recover the native
+ECX receiver and EDX current value. Both complete cold contributions
+match 15/15 bytes with zero linked fields and zero differences. All four
+previous timer owners replay exactly from the same cold image. The real
+CRT fixture verifies both new predicates for all 36 signed frame pairs,
+including minimum, maximum and equality, and preserves the whole timer.

@@ -1270,3 +1270,5 @@ GetSecondaryHostAnimationFile
 AddSecondaryMotionAngle
 SetNormalizedSecondaryAngle
 OffsetNormalizedSecondaryAngle
+StageTimerPredicateView::IsAtOrBefore
+StageTimerPredicateView::IsAtOrAfter

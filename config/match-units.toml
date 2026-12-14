@@ -38424,3 +38424,33 @@ symbol = "?OffsetNormalizedSecondaryAngle@@YGPAUSecondaryAngleValue@@PAU1@PBU1@M
 target_address = 0x00408750
 size = 30
 linkages = [{ offset = 19, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 }]
+
+
+[units.stage-timer-is-at-or-before]
+artifact_kind = "linked-pe"
+source = "src/StageTimerPredicates.cpp"
+inputs = ["src/StageTimerPredicates.hpp", "src/StageScript.hpp"]
+support_sources = ["probes/stage-timer-predicates-context.cpp"]
+output_dir = "build/match-linked/StageTimerPredicates"
+entry = "StageTimerPredicatesProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["StageTimerPredicateView::IsAtOrBefore"]
+symbol = "?IsAtOrBefore@StageTimerPredicateView@@QBEHH@Z"
+target_address = 0x004064E0
+size = 15
+linkages = []
+
+
+[units.stage-timer-is-at-or-after]
+artifact_kind = "linked-pe"
+source = "src/StageTimerPredicates.cpp"
+inputs = ["src/StageTimerPredicates.hpp", "src/StageScript.hpp"]
+support_sources = ["probes/stage-timer-predicates-context.cpp"]
+output_dir = "build/match-linked/StageTimerPredicates"
+entry = "StageTimerPredicatesProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["StageTimerPredicateView::IsAtOrAfter"]
+symbol = "?IsAtOrAfter@StageTimerPredicateView@@QBEHH@Z"
+target_address = 0x00406740
+size = 15
+linkages = []

@@ -17,3 +17,12 @@ int __stdcall HasStageTimerFrameChanged(const StageTimerView *self)
 {
     return self->current != self->previous;
 }
+
+int StageTimerPredicateView::IsAtOrBefore(int frame) const
+{
+    return current <= frame;
+}
+int StageTimerPredicateView::IsAtOrAfter(int frame) const
+{
+    return current >= frame;
+}

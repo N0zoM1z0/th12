@@ -26,6 +26,8 @@ int main()
             assert(timer.IsAfter(values[j]) == (values[i] > values[j]));
             assert(timer.IsBefore(values[j]) == (values[i] < values[j]));
             assert(timer.IsAt(values[j]) == (values[i] == values[j]));
+            assert(timer.IsAtOrBefore(values[j]) == (values[i] <= values[j]));
+            assert(timer.IsAtOrAfter(values[j]) == (values[i] >= values[j]));
             assert(HasStageTimerFrameChanged(&timer) == (values[i] != values[j]));
             assert(!memcmp(&timer, &saved, sizeof(timer)));
         }
