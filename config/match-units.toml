@@ -39585,3 +39585,59 @@ symbol = "?SaveReplayFrameCursorBeforeStart@@YGXPAUReplayFrameCursorView@@@Z"
 target_address = 0x0043CAA0
 size = 19
 linkages = []
+
+[units.initialize-replay-stage-record]
+artifact_kind = "linked-pe"
+source = "src/ReplayRecordInitialization.cpp"
+inputs = ["src/ReplayRecordInitialization.hpp", "src/ReplayStartup.hpp", "src/ReplaySessionLifetime.hpp", "src/ReplaySettingsSnapshot.hpp"]
+support_sources = ["src/ReplaySettingsSnapshot.cpp", "probes/replay-record-initialization-context.cpp"]
+output_dir = "build/match-linked/ReplayRecordInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRecordInitializationProbe@24"
+functions = ["InitializeReplayStageRecord"]
+symbol = "?InitializeReplayStageRecord@@YGPAUReplayStartupStageView@@PAU1@@Z"
+target_address = 0x0043CB00
+size = 19
+linkages = [{ offset = 9, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 }]
+
+[units.initialize-replay-payload-record]
+artifact_kind = "linked-pe"
+source = "src/ReplayRecordInitialization.cpp"
+inputs = ["src/ReplayRecordInitialization.hpp", "src/ReplayStartup.hpp", "src/ReplaySessionLifetime.hpp", "src/ReplaySettingsSnapshot.hpp"]
+support_sources = ["src/ReplaySettingsSnapshot.cpp", "probes/replay-record-initialization-context.cpp"]
+output_dir = "build/match-linked/ReplayRecordInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRecordInitializationProbe@24"
+functions = ["InitializeReplayPayloadRecord"]
+symbol = "?InitializeReplayPayloadRecord@@YGPAUReplayStartupPayloadView@@PAU1@@Z"
+target_address = 0x0043CB20
+size = 26
+linkages = [{ offset = 5, type = "REL32", symbol = "?Initialize@ReplaySettingsSnapshotView@@QAEXXZ", target = 0x00423250, addend = 0 }, { offset = 15, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 }]
+
+[units.initialize-replay-metadata-record]
+artifact_kind = "linked-pe"
+source = "src/ReplayRecordInitialization.cpp"
+inputs = ["src/ReplayRecordInitialization.hpp", "src/ReplayStartup.hpp", "src/ReplaySessionLifetime.hpp", "src/ReplaySettingsSnapshot.hpp"]
+support_sources = ["src/ReplaySettingsSnapshot.cpp", "probes/replay-record-initialization-context.cpp"]
+output_dir = "build/match-linked/ReplayRecordInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRecordInitializationProbe@24"
+functions = ["InitializeReplayMetadataRecord"]
+symbol = "?InitializeReplayMetadataRecord@@YGPAUReplayStartupMetadataView@@PAU1@@Z"
+target_address = 0x0043CB40
+size = 46
+linkages = []
+
+[units.initialize-replay-input-chunk]
+artifact_kind = "linked-pe"
+source = "src/ReplayRecordInitialization.cpp"
+inputs = ["src/ReplayRecordInitialization.hpp", "src/ReplayStartup.hpp", "src/ReplaySessionLifetime.hpp", "src/ReplaySettingsSnapshot.hpp"]
+support_sources = ["src/ReplaySettingsSnapshot.cpp", "probes/replay-record-initialization-context.cpp"]
+output_dir = "build/match-linked/ReplayRecordInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRecordInitializationProbe@24"
+functions = ["InitializeReplayInputChunk"]
+symbol = "?InitializeReplayInputChunk@@YGPAUReplayInputChunkView@@PAU1@@Z"
+target_address = 0x0043CB70
+size = 63
+linkages = [{ offset = 9, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 }]

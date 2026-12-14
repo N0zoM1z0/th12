@@ -1344,3 +1344,7 @@ GetReplayInputTotalBytes
 SaveReplayFrameCursor
 SaveReplayFrameCursorBeforeStart
 StartRuntimeLoadingPresentationB
+InitializeReplayStageRecord
+InitializeReplayPayloadRecord
+InitializeReplayMetadataRecord
+InitializeReplayInputChunk
