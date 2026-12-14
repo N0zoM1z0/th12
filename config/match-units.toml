@@ -38454,3 +38454,48 @@ symbol = "?IsAtOrAfter@StageTimerPredicateView@@QBEHH@Z"
 target_address = 0x00406740
 size = 15
 linkages = []
+
+
+[units.set-scene-animation-scale-y]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationControls.cpp"
+inputs = ["src/SceneAnimationControls.hpp"]
+support_sources = ["probes/scene-animation-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationControls"
+entry = "SceneAnimationControlsProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["SetSceneAnimationScaleY"]
+symbol = "?SetSceneAnimationScaleY@@YGXPAUSceneAnimationVmView@@M@Z"
+target_address = 0x004063E0
+size = 17
+linkages = []
+
+
+[units.set-scene-animation-scale-x]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationControls.cpp"
+inputs = ["src/SceneAnimationControls.hpp"]
+support_sources = ["probes/scene-animation-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationControls"
+entry = "SceneAnimationControlsProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["SetSceneAnimationScaleX"]
+symbol = "?SetSceneAnimationScaleX@@YGXPAUSceneAnimationVmView@@M@Z"
+target_address = 0x00406400
+size = 17
+linkages = []
+
+
+[units.has-scene-animation-instruction]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationControls.cpp"
+inputs = ["src/SceneAnimationControls.hpp"]
+support_sources = ["probes/scene-animation-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationControls"
+entry = "SceneAnimationControlsProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["SceneAnimationInstructionView::HasInstruction"]
+symbol = "?HasInstruction@SceneAnimationInstructionView@@QBEHXZ"
+target_address = 0x00406430
+size = 12
+linkages = []

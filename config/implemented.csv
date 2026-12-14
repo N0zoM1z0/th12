@@ -1272,3 +1272,6 @@ SetNormalizedSecondaryAngle
 OffsetNormalizedSecondaryAngle
 StageTimerPredicateView::IsAtOrBefore
 StageTimerPredicateView::IsAtOrAfter
+SetSceneAnimationScaleY
+SetSceneAnimationScaleX
+SceneAnimationInstructionView::HasInstruction
