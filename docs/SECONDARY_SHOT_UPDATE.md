@@ -100,3 +100,11 @@ interior neighbors, and five unordered X/Y combinations, including
 a NaN coordinate paired with an ordered rejected edge. Each checks
 retention, animation ID, timer advancement and the release bit.
 This is source behavior evidence, not target-runtime equivalence.
+
+The selected update-secondary-shots cold primary producer reproduces
+the complete 910-byte extent, all 25 native linked roles and summed
+field-offset deviation 269. Receipt provenance verifies. Strict
+complete-extent comparison rejects the seven-byte size difference.
+No exact primary recipe directly depends on this source; the separate
+reference-update frontier graphs were not rebuilt. No exact credit
+is assigned.
