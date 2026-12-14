@@ -1318,3 +1318,6 @@ SetStageVectorTweenMode,0x004063C0,function
 SetStageVectorTweenDuration,0x004063D0,function
 GetStageVectorTweenDuration,0x00405C80,function
 LoadAnimationDocumentMap,0x004550C0,function
+SetSceneAnimationRotationX,0x004620E0,function
+SetSceneAnimationRotationY,0x00462100,function
+SetSceneAnimationRotationZ,0x00462120,function

@@ -39184,3 +39184,45 @@ linkages = [
   { offset = 180, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
   { offset = 213, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932 },
 ]
+
+[units.set-scene-animation-rotation-x]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationRotationControls.cpp"
+inputs = ["src/SceneAnimationRotationControls.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-animation-rotation-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationRotationControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationRotationControlsProbe@12"
+functions = ["SetSceneAnimationRotationX"]
+symbol = "?SetSceneAnimationRotationX@@YGXPAUSceneAnimationVmView@@M@Z"
+target_address = 0x004620E0
+size = 17
+linkages = []
+
+[units.set-scene-animation-rotation-y]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationRotationControls.cpp"
+inputs = ["src/SceneAnimationRotationControls.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-animation-rotation-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationRotationControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationRotationControlsProbe@12"
+functions = ["SetSceneAnimationRotationY"]
+symbol = "?SetSceneAnimationRotationY@@YGXPAUSceneAnimationVmView@@M@Z"
+target_address = 0x00462100
+size = 17
+linkages = []
+
+[units.set-scene-animation-rotation-z]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationRotationControls.cpp"
+inputs = ["src/SceneAnimationRotationControls.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-animation-rotation-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationRotationControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationRotationControlsProbe@12"
+functions = ["SetSceneAnimationRotationZ"]
+symbol = "?SetSceneAnimationRotationZ@@YGXPAUSceneAnimationVmView@@M@Z"
+target_address = 0x00462120
+size = 17
+linkages = []
