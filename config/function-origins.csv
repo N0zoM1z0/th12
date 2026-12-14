@@ -1030,6 +1030,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00454DF0,unknown,SceneAnimationFactory,indeterminate,unknown,th12-scene-animation-factory-origin-2026-11-26
 0x00454EE0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00454FA0,unknown,AnimationRebinding,indeterminate,unknown,th12-actor-lower-services-origin-2026-11-28
+0x004550C0,unknown,AnimationDocumentMap,indeterminate,unknown,th12-animation-document-map-origin-2026-12-14
 0x004551B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004553F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004554D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

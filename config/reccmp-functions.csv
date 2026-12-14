@@ -1317,3 +1317,4 @@ SetStageVectorTweenControl2,0x00406210,function
 SetStageVectorTweenMode,0x004063C0,function
 SetStageVectorTweenDuration,0x004063D0,function
 GetStageVectorTweenDuration,0x00405C80,function
+LoadAnimationDocumentMap,0x004550C0,function

@@ -1316,3 +1316,4 @@ SetStageVectorTweenControl2
 SetStageVectorTweenMode
 SetStageVectorTweenDuration
 GetStageVectorTweenDuration
+LoadAnimationDocumentMap
