@@ -108,7 +108,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004082E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408510,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408580,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00408610,unknown,SecondaryVectorUtilities,indeterminate,unknown,th12-vector-utilities-origin-2026-12-14
 0x004086B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00408770,unknown,SecondaryVectorUtilities,indeterminate,unknown,th12-vector-utilities-origin-2026-12-14
 0x004087B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408820,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408860,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26

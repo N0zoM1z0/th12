@@ -1255,3 +1255,5 @@ GetSecondaryReferencePosition,0x00406830,function
 GetSecondaryActorWorldPosition,0x00407B50,function
 ScaleCameraVector,0x00406150,function
 SecondaryMotionPairLengthSquared,0x004065F0,function
+CopyCameraVector,0x00408610,function
+AbsoluteSecondaryFloat,0x00408770,function

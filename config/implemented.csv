@@ -1254,3 +1254,5 @@ GetSecondaryReferencePosition
 GetSecondaryActorWorldPosition
 ScaleCameraVector
 SecondaryMotionPairLengthSquared
+CopyCameraVector
+AbsoluteSecondaryFloat

@@ -38195,3 +38195,31 @@ symbol = "?SecondaryMotionPairLengthSquared@@YGMPBUSecondaryMotionPair@@@Z"
 target_address = 0x004065F0
 size = 22
 linkages = []
+
+[units.copy-camera-vector]
+artifact_kind = "linked-pe"
+source = "src/SecondaryVectorUtilities.cpp"
+inputs = ["src/SecondaryVectorUtilities.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-vector-utilities-context.cpp"]
+output_dir = "build/match-linked/SecondaryVectorUtilities"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryVectorUtilitiesProbe@16"
+functions = ["CopyCameraVector"]
+symbol = "?CopyCameraVector@@YGXPAUCameraVector@@PBU1@@Z"
+target_address = 0x00408610
+size = 17
+linkages = []
+
+[units.absolute-secondary-float]
+artifact_kind = "linked-pe"
+source = "src/SecondaryVectorUtilities.cpp"
+inputs = ["src/SecondaryVectorUtilities.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-vector-utilities-context.cpp"]
+output_dir = "build/match-linked/SecondaryVectorUtilities"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryVectorUtilitiesProbe@16"
+functions = ["AbsoluteSecondaryFloat"]
+symbol = "?AbsoluteSecondaryFloat@@YGMM@Z"
+target_address = 0x00408770
+size = 17
+linkages = []
