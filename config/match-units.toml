@@ -38068,3 +38068,60 @@ symbol = "?IsAt@StageTimerPredicateView@@QBEHH@Z"
 target_address = 0x00408940
 size = 15
 linkages = []
+
+[units.set-stage-fog-tween-mode]
+artifact_kind = "linked-pe"
+source = "src/StageFogTweenControls.cpp"
+inputs = ["src/StageFogTweenControls.hpp", "src/StageTween.hpp"]
+support_sources = ["probes/stage-fog-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageFogTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "StageFogTweenControlsProbe@12"
+functions = ["SetStageFogTweenMode"]
+symbol = "?SetStageFogTweenMode@@YGXPAUStageFogTween@@H@Z"
+target_address = 0x00405F80
+size = 7
+linkages = []
+
+[units.set-stage-fog-tween-duration]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageFogTweenControls.cpp"
+inputs = ["src/StageFogTweenControls.hpp", "src/StageTween.hpp"]
+support_sources = ["probes/stage-fog-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageFogTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "StageFogTweenControlsProbe@12"
+functions = ["SetStageFogTweenDuration"]
+symbol = "?SetStageFogTweenDuration@@YGXPAUStageFogTween@@H@Z"
+target_address = 0x00405FC0
+size = 7
+linkages = []
+
+[units.get-stage-fog-tween-duration]
+artifact_kind = "linked-pe"
+source = "src/StageFogTweenControls.cpp"
+inputs = ["src/StageFogTweenControls.hpp", "src/StageTween.hpp"]
+support_sources = ["probes/stage-fog-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageFogTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "StageFogTweenControlsProbe@12"
+functions = ["GetStageFogTweenDuration"]
+symbol = "?GetStageFogTweenDuration@@YGHPBUStageFogTween@@@Z"
+target_address = 0x00406010
+size = 7
+linkages = []
+
+[units.clear-stage-fog-tween-duration]
+artifact_kind = "linked-pe"
+source = "src/StageFogTweenControls.cpp"
+inputs = ["src/StageFogTweenControls.hpp", "src/StageTween.hpp"]
+support_sources = ["probes/stage-fog-tween-controls-context.cpp"]
+output_dir = "build/match-linked/StageFogTweenControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "StageFogTweenControlsProbe@12"
+functions = ["ClearStageFogTweenDuration"]
+symbol = "?ClearStageFogTweenDuration@@YGXPAUStageFogTween@@@Z"
+target_address = 0x00406080
+size = 11
+linkages = []

@@ -1246,3 +1246,7 @@ GetSessionSelectionIndex,0x00406F00,function
 StageTimerPredicateView::IsAfter,0x00407720,function
 StageTimerPredicateView::IsBefore,0x00407B20,function
 StageTimerPredicateView::IsAt,0x00408940,function
+SetStageFogTweenMode,0x00405F80,function
+SetStageFogTweenDuration,0x00405FC0,function
+GetStageFogTweenDuration,0x00406010,function
+ClearStageFogTweenDuration,0x00406080,function

@@ -1245,3 +1245,7 @@ GetSessionSelectionIndex
 StageTimerPredicateView::IsAfter
 StageTimerPredicateView::IsBefore
 StageTimerPredicateView::IsAt
+SetStageFogTweenMode
+SetStageFogTweenDuration
+GetStageFogTweenDuration
+ClearStageFogTweenDuration
