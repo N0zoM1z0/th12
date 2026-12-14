@@ -31,12 +31,12 @@ int __stdcall CreateSecondaryShot(SecondaryActorReferencesView *owner,
     if(descriptor->type==2 && SecondaryShotBeamActive(owner,descriptor->emitter)) return 0;
     SecondaryShotView *shot=self->records;
     int index = 0;
-    while (shot->state)
+    do
     {
-        ++index;
+        if (!shot->state) break;
         ++shot;
-        if (index >= 256) return 0;
-    }
+    } while (++index < 256);
+    if (index == 256) return 0;
 
     shot->state=1;
     shot->descriptor=descriptor;
@@ -64,9 +64,10 @@ int __stdcall CreateSecondaryShot(SecondaryActorReferencesView *owner,
     }
     else
     {
-        float angle = (descriptor->angle >= 995.0 && descriptor->emitter)
-            ? SecondaryShotEmitter(owner,descriptor->emitter).angle : descriptor->angle;
-        shot->motion.angle=NormalizeAngle(NormalizeAngle(angle));
+        if (descriptor->angle >= 995.0 && descriptor->emitter)
+            shot->motion.angle = NormalizeAngle(NormalizeAngle(SecondaryShotEmitter(owner,descriptor->emitter).angle));
+        else
+            shot->motion.angle = NormalizeAngle(NormalizeAngle(descriptor->angle));
     }
     // This is the actual inlined motion protocol. Retained radial/flag state
     // is not replaced with newly constructed motion or zeroed velocity.
@@ -86,8 +87,9 @@ int __stdcall CreateSecondaryShot(SecondaryActorReferencesView *owner,
         shot->motion.velocity.x+shot->motion.position.x);
     shot->motion.position.y=static_cast<float>(static_cast<double>(descriptor->offsetY)-
         shot->motion.velocity.y+shot->motion.position.y);
-    shot->animationId=CreateSceneAnimationVmId(file,descriptor->script+5,23,NULL,0).value;
-    SceneAnimationVmView *vm = FindCreatedShotVm(shot->animationId);
+    AnimationVmId created = CreateSceneAnimationVmId(file,descriptor->script+5,23,NULL,0);
+    shot->animationId = created.value;
+    SceneAnimationVmView *vm = FindCreatedShotVm(created.value);
     if(!vm) shot->animationId=0;
     if(vm->flags.value&0x20000000u)
     {
@@ -95,7 +97,10 @@ int __stdcall CreateSecondaryShot(SecondaryActorReferencesView *owner,
         vm->flags.value|=4;
     }
     if(descriptor->type==2)
-        shot->auxiliaryAnimationId=CreateSceneAnimationVmId(self->file,8,23,NULL,0).value;
+    {
+        AnimationVmId auxiliary = CreateSceneAnimationVmId(self->file,8,23,NULL,0);
+        shot->auxiliaryAnimationId = auxiliary.value;
+    }
     else shot->auxiliaryAnimationId=0;
     SecondaryShotCreateCallback create=descriptor->create;
     if(create) create(owner,shot,argument);

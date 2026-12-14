@@ -592,6 +592,28 @@ original cases, plus eight cases immediately around the 995/1000 angle
 boundaries (four added cases in each lock mode).
 
 
+### Recover the shot scan and returned animation-ID homes
+
+The selected next cold graph is **926/928** with all **30/30** native
+field roles, no extra or unbound fields, and summed absolute field
+offset deviation **46** (prior 138). A do-while over the actual bounded
+256-record scan restores the native compare/increment/advance/back-edge
+instruction sequence at offsets 30h--3Eh. Explicit direct branches for
+the emitter angle choice and named by-value AnimationVmId results retain
+the native conditional and result-capture structure. The selected
+source uses no new ABI declarations, artificial alignment, or assembly.
+
+The diagnostic do-while alone was 924/928, deviation 61; direct angle
+branches kept that extent and reduced deviation to 56. The named return
+values reduce it to 46 at 926 bytes. A different loop with a return inside
+gave the prior 917/138; expanding the registry for-loops into separate
+do-while blocks left 926/46 unchanged, so it is not selected. The full
+affected cold build and receipt reproduce 926/46; strict extent comparison
+still rejects. The remaining frame, argument registers, and early exits
+require further work; no exact credit. Recompiled factory and relinked
+the preceding real CRT fixture with its retained support objects. All
+existing cases, including the angle-boundary and capacity checks, pass.
+
 ## Actual burst-shot update closes exact
 
 `UpdateSecondaryBurstShot` supplies 43AA50/100 with the real two-input fastcall
