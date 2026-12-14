@@ -38950,3 +38950,91 @@ symbol = "?NormalizeAndScaleCameraVector@@YGXPAUCameraVector@@PBU1@M@Z"
 target_address = 0x004065C0
 size = 38
 linkages = [{ offset = 3, type = "REL32", symbol = "_D3DXVec3Normalize@8", target = 0x0046C6BC }]
+
+[units.convert-quantized-camera-pair]
+artifact_kind = "linked-pe"
+source = "src/QuantizedCameraPairOperations.cpp"
+inputs = ["src/QuantizedCameraPairOperations.hpp", "src/SecondaryQuantizedReferencePosition.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/quantized-camera-pair-operations-context.cpp"]
+output_dir = "build/match-linked/QuantizedCameraPairOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "QuantizedCameraPairOperationsProbe@24"
+functions = ["ConvertQuantizedCameraPair"]
+symbol = "?ConvertQuantizedCameraPair@@YGXPAUCameraVector@@PBUSecondaryQuantizedReferencePosition@@@Z"
+target_address = 0x00439470
+size = 26
+linkages = [{ offset = 4, type = "DIR32", symbol = "__real@3f80000000000000", target = 0x004A3D40 }]
+
+[units.accumulate-quantized-camera-pair]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/QuantizedCameraPairOperations.cpp"
+inputs = ["src/QuantizedCameraPairOperations.hpp", "src/SecondaryQuantizedReferencePosition.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/quantized-camera-pair-operations-context.cpp"]
+output_dir = "build/match-linked/QuantizedCameraPairOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "QuantizedCameraPairOperationsProbe@24"
+functions = ["AccumulateQuantizedCameraPair"]
+symbol = "?AccumulateQuantizedCameraPair@@YGPAUSecondaryQuantizedReferencePosition@@PAU1@0PBU1@@Z"
+target_address = 0x00439490
+size = 23
+linkages = []
+
+[units.is-quantized-camera-pair-nonzero]
+artifact_kind = "linked-pe"
+source = "src/QuantizedCameraPairOperations.cpp"
+inputs = ["src/QuantizedCameraPairOperations.hpp", "src/SecondaryQuantizedReferencePosition.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/quantized-camera-pair-operations-context.cpp"]
+output_dir = "build/match-linked/QuantizedCameraPairOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "QuantizedCameraPairOperationsProbe@24"
+functions = ["IsQuantizedCameraPairNonzero"]
+symbol = "?IsQuantizedCameraPairNonzero@@YGHPBUSecondaryQuantizedReferencePosition@@@Z"
+target_address = 0x004394B0
+size = 20
+linkages = []
+
+[units.subtract-quantized-camera-pairs]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/QuantizedCameraPairOperations.cpp"
+inputs = ["src/QuantizedCameraPairOperations.hpp", "src/SecondaryQuantizedReferencePosition.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/quantized-camera-pair-operations-context.cpp"]
+output_dir = "build/match-linked/QuantizedCameraPairOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "QuantizedCameraPairOperationsProbe@24"
+functions = ["SubtractQuantizedCameraPairs"]
+symbol = "?SubtractQuantizedCameraPairs@@YGPAUSecondaryQuantizedReferencePosition@@PAU1@PBU1@1@Z"
+target_address = 0x004394D0
+size = 18
+linkages = []
+
+[units.multiply-quantized-camera-pair]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/QuantizedCameraPairOperations.cpp"
+inputs = ["src/QuantizedCameraPairOperations.hpp", "src/SecondaryQuantizedReferencePosition.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/quantized-camera-pair-operations-context.cpp"]
+output_dir = "build/match-linked/QuantizedCameraPairOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "QuantizedCameraPairOperationsProbe@24"
+functions = ["MultiplyQuantizedCameraPair"]
+symbol = "?MultiplyQuantizedCameraPair@@YGPAUSecondaryQuantizedReferencePosition@@PAU1@PBU1@H@Z"
+target_address = 0x004394F0
+size = 19
+linkages = []
+
+[units.divide-quantized-camera-pair-by-100]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/QuantizedCameraPairOperations.cpp"
+inputs = ["src/QuantizedCameraPairOperations.hpp", "src/SecondaryQuantizedReferencePosition.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/quantized-camera-pair-operations-context.cpp"]
+output_dir = "build/match-linked/QuantizedCameraPairOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "QuantizedCameraPairOperationsProbe@24"
+functions = ["DivideQuantizedCameraPairBy100"]
+symbol = "?DivideQuantizedCameraPairBy100@@YGPAUSecondaryQuantizedReferencePosition@@PAU1@PBU1@@Z"
+target_address = 0x00439510
+size = 51
+linkages = []

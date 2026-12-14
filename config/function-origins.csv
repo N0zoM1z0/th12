@@ -705,6 +705,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004393A0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004393D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00439440,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00439470,unknown,QuantizedCameraPairOperations,indeterminate,unknown,th12-quantized-pair-origin-2026-12-14
+0x00439490,unknown,QuantizedCameraPairOperations,indeterminate,unknown,th12-quantized-pair-origin-2026-12-14
+0x004394B0,unknown,QuantizedCameraPairOperations,indeterminate,unknown,th12-quantized-pair-origin-2026-12-14
+0x004394D0,unknown,QuantizedCameraPairOperations,indeterminate,unknown,th12-quantized-pair-origin-2026-12-14
+0x004394F0,unknown,QuantizedCameraPairOperations,indeterminate,unknown,th12-quantized-pair-origin-2026-12-14
+0x00439510,unknown,QuantizedCameraPairOperations,indeterminate,unknown,th12-quantized-pair-origin-2026-12-14
 0x00439630,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004399D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00439A40,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
