@@ -1338,3 +1338,9 @@ RegisterDisabledRuntimeDraw,0x00462990,function
 CopyAnimationVmOffsetFromIdB,0x00461E00,function
 PositionSecondaryAnimationVmB,0x00461E70,function
 FindRelatedAnimationVmFromId,0x004620B0,function
+GetReplayInputSampleBytes,0x0043C920,function
+GetReplayInputRecordBytes,0x0043C930,function
+GetReplayInputRecordCount,0x0043C950,function
+GetReplayInputTotalBytes,0x0043C970,function
+SaveReplayFrameCursor,0x0043C8E0,function
+SaveReplayFrameCursorBeforeStart,0x0043CAA0,function

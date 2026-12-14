@@ -39472,3 +39472,87 @@ symbol = "?FindRelatedAnimationVmFromId@@YGPAUSceneAnimationVmView@@PAIH@Z"
 target_address = 0x004620B0
 size = 38
 linkages = [{ offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 }, { offset = 13, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 }, { offset = 30, type = "REL32", symbol = "?FindRelatedAnimationVmByScript@@YGPAUSceneAnimationVmView@@PAU1@H@Z", target = 0x00462020, addend = 0 }]
+
+[units.get-replay-input-sample-bytes]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputMetrics.cpp"
+inputs = ["src/ReplayInputMetrics.hpp", "src/ReplaySessionLifetime.hpp"]
+support_sources = ["probes/replay-input-metrics-context.cpp"]
+output_dir = "build/match-linked/ReplayInputMetrics"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputMetricsProbe@12"
+functions = ["GetReplayInputSampleBytes"]
+symbol = "?GetReplayInputSampleBytes@@YGHPBUReplayInputChunkView@@@Z"
+target_address = 0x0043C920
+size = 14
+linkages = []
+
+[units.get-replay-input-record-bytes]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputMetrics.cpp"
+inputs = ["src/ReplayInputMetrics.hpp", "src/ReplaySessionLifetime.hpp"]
+support_sources = ["probes/replay-input-metrics-context.cpp"]
+output_dir = "build/match-linked/ReplayInputMetrics"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputMetricsProbe@12"
+functions = ["GetReplayInputRecordBytes"]
+symbol = "?GetReplayInputRecordBytes@@YGHPBUReplayInputChunkView@@@Z"
+target_address = 0x0043C930
+size = 28
+linkages = []
+
+[units.get-replay-input-record-count]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputMetrics.cpp"
+inputs = ["src/ReplayInputMetrics.hpp", "src/ReplaySessionLifetime.hpp"]
+support_sources = ["probes/replay-input-metrics-context.cpp"]
+output_dir = "build/match-linked/ReplayInputMetrics"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputMetricsProbe@12"
+functions = ["GetReplayInputRecordCount"]
+symbol = "?GetReplayInputRecordCount@@YGHPBUReplayInputChunkView@@@Z"
+target_address = 0x0043C950
+size = 23
+linkages = []
+
+[units.get-replay-input-total-bytes]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputMetrics.cpp"
+inputs = ["src/ReplayInputMetrics.hpp", "src/ReplaySessionLifetime.hpp"]
+support_sources = ["probes/replay-input-metrics-context.cpp"]
+output_dir = "build/match-linked/ReplayInputMetrics"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputMetricsProbe@12"
+functions = ["GetReplayInputTotalBytes"]
+symbol = "?GetReplayInputTotalBytes@@YGHPBUReplayInputChunkView@@@Z"
+target_address = 0x0043C970
+size = 42
+linkages = []
+
+[units.save-replay-frame-cursor]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputMetrics.cpp"
+inputs = ["src/ReplayInputMetrics.hpp", "src/ReplaySessionLifetime.hpp"]
+support_sources = ["probes/replay-input-metrics-context.cpp"]
+output_dir = "build/match-linked/ReplayInputMetrics"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputMetricsProbe@12"
+functions = ["SaveReplayFrameCursor"]
+symbol = "?SaveReplayFrameCursor@@YGXPAUReplayFrameCursorView@@@Z"
+target_address = 0x0043C8E0
+size = 19
+linkages = []
+
+[units.save-replay-frame-cursor-before-start]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputMetrics.cpp"
+inputs = ["src/ReplayInputMetrics.hpp", "src/ReplaySessionLifetime.hpp"]
+support_sources = ["probes/replay-input-metrics-context.cpp"]
+output_dir = "build/match-linked/ReplayInputMetrics"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputMetricsProbe@12"
+functions = ["SaveReplayFrameCursorBeforeStart"]
+symbol = "?SaveReplayFrameCursorBeforeStart@@YGXPAUReplayFrameCursorView@@@Z"
+target_address = 0x0043CAA0
+size = 19
+linkages = []

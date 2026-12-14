@@ -1337,3 +1337,9 @@ RegisterDisabledRuntimeDraw
 CopyAnimationVmOffsetFromIdB
 PositionSecondaryAnimationVmB
 FindRelatedAnimationVmFromId
+GetReplayInputSampleBytes
+GetReplayInputRecordBytes
+GetReplayInputRecordCount
+GetReplayInputTotalBytes
+SaveReplayFrameCursor
+SaveReplayFrameCursorBeforeStart

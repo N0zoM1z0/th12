@@ -758,8 +758,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043C570,unknown,ReplayPresentation,indeterminate,unknown,th12-replay-presentation-origin-review-2026-12-02
 0x0043C590,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043C730,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043C8E0,unknown,ReplayInputMetrics,indeterminate,unknown,th12-replay-input-metrics-origin-2026-12-14
+0x0043C920,unknown,ReplayInputMetrics,indeterminate,unknown,th12-replay-input-metrics-origin-2026-12-14
+0x0043C930,unknown,ReplayInputMetrics,indeterminate,unknown,th12-replay-input-metrics-origin-2026-12-14
+0x0043C950,unknown,ReplayInputMetrics,indeterminate,unknown,th12-replay-input-metrics-origin-2026-12-14
+0x0043C970,unknown,ReplayInputMetrics,indeterminate,unknown,th12-replay-input-metrics-origin-2026-12-14
 0x0043C9B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043CA10,unknown,ReplaySessionPreparation,indeterminate,unknown,th12-replay-preparation-origin-2026-12-02
+0x0043CAA0,unknown,ReplayInputMetrics,indeterminate,unknown,th12-replay-input-metrics-origin-2026-12-14
 0x0043CBB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043CCD0,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26
 0x0043CD40,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26
