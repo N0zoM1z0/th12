@@ -1348,3 +1348,8 @@ InitializeReplayStageRecord
 InitializeReplayPayloadRecord
 InitializeReplayMetadataRecord
 InitializeReplayInputChunk
+GetReplayUserName
+GetReplayRuntimeFlags
+ResetReplayRandomCalls
+GetReplayRandomSeed
+UnlinkReplayInputChunk

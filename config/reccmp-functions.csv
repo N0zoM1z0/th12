@@ -1349,3 +1349,8 @@ InitializeReplayStageRecord,0x0043CB00,function
 InitializeReplayPayloadRecord,0x0043CB20,function
 InitializeReplayMetadataRecord,0x0043CB40,function
 InitializeReplayInputChunk,0x0043CB70,function
+GetReplayUserName,0x0043C8C0,function
+GetReplayRuntimeFlags,0x0043CAD0,function
+ResetReplayRandomCalls,0x0043CAE0,function
+GetReplayRandomSeed,0x0043CAF0,function
+UnlinkReplayInputChunk,0x0043CC50,function

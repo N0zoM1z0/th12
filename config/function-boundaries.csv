@@ -759,6 +759,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043C570,0x0043C589,reviewed,high,th12-replay-presentation-boundary-review-2026-12-02,Target-attested read-only span and independent canonical recursive CFG cover 8 instructions/26 code bytes with no alignment or external interior references. Startup pointer publications and adjacent INT3 separation reviewed. docs/REPLAY_PRESENTATION.md.
 0x0043C590,0x0043C72E,reviewed,high,th12-inventory-boundary-review-2026-11-27,Canonical-byte recursive CFG accounts for 109 instructions/415 code bytes and 0 internal alignment bytes; no unknown bytes or external interior references. docs/ORIGIN_BOUNDARY_REVIEW.md.
 0x0043C730,0x0043C8BB,reviewed,high,th12-inventory-boundary-review-2026-11-27,Canonical-byte recursive CFG accounts for 98 instructions/396 code bytes and 0 internal alignment bytes; no unknown bytes or external interior references. docs/ORIGIN_BOUNDARY_REVIEW.md.
+0x0043C8C0,0x0043C8D8,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.
 0x0043C8E0,0x0043C8F2,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
 0x0043C920,0x0043C92D,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
 0x0043C930,0x0043C94B,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
@@ -767,11 +768,15 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043C9B0,0x0043CA02,reviewed,high,th12-inventory-boundary-review-2026-11-27,Canonical-byte recursive CFG accounts for 21 instructions/83 code bytes and 0 internal alignment bytes; no unknown bytes or external interior references. docs/ORIGIN_BOUNDARY_REVIEW.md.
 0x0043CA10,0x0043CA34,reviewed,high,th12-replay-preparation-boundary-2026-12-02,Complete ten-instruction/37-byte byte-sample cursor owner;13 preceding/11 following INT3 bytes; next getter43CA40 independent. Whole-file exterior references reviewed separately in docs/REPLAY_SESSION_PREPARATION.md.
 0x0043CAA0,0x0043CAB2,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
+0x0043CAD0,0x0043CAD5,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.
+0x0043CAE0,0x0043CAEA,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.
+0x0043CAF0,0x0043CAF6,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.
 0x0043CB00,0x0043CB12,reviewed,high,th12-replay-record-initialization-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_RECORD_INITIALIZATION.md.
 0x0043CB20,0x0043CB39,reviewed,high,th12-replay-record-initialization-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_RECORD_INITIALIZATION.md.
 0x0043CB40,0x0043CB6D,reviewed,high,th12-replay-record-initialization-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_RECORD_INITIALIZATION.md.
 0x0043CB70,0x0043CBAE,reviewed,high,th12-replay-record-initialization-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_RECORD_INITIALIZATION.md.
 0x0043CBB0,0x0043CC45,reviewed,high,th12-inventory-boundary-review-2026-11-27,Canonical-byte recursive CFG accounts for 40 instructions/150 code bytes and 0 internal alignment bytes; no unknown bytes or external interior references. docs/ORIGIN_BOUNDARY_REVIEW.md.
+0x0043CC50,0x0043CC86,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.
 0x0043CCD0,0x0043CD2C,reviewed,high,th12-replay-session-lifetime-boundary-2026-11-26,Complete 93-byte native extent; all 33 instructions reachable; RET and CC neighbors; no external interior references. docs/REPLAY_SESSION_LIFETIME.md.
 0x0043CD40,0x0043CD72,reviewed,high,th12-replay-session-lifetime-boundary-2026-11-26,Complete 51-byte native extent; all 19 instructions reachable; RET and CC neighbors; no external interior references. docs/REPLAY_SESSION_LIFETIME.md.
 0x0043CD80,0x0043CDA4,reviewed,high,th12-replay-session-lifetime-boundary-2026-11-26,Complete 37-byte native extent; all 16 instructions reachable; RET and CC neighbors; no external interior references. docs/REPLAY_SESSION_LIFETIME.md.
