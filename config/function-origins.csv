@@ -21,8 +21,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402340,unknown,SceneAnimationAppearanceControls,indeterminate,unknown,th12-scene-animation-appearance-controls-origin-2026-12-14
 0x00402350,unknown,SceneAnimationAppearanceControls,indeterminate,unknown,th12-scene-animation-appearance-controls-origin-2026-12-14
 0x00402360,unknown,SceneAnimationAppearanceControls,indeterminate,unknown,th12-scene-animation-appearance-controls-origin-2026-12-14
+0x00402380,unknown,SceneVmIndependentGeometry,indeterminate,unknown,th12-scene-vm-independent-geometry-origin-2026-12-14
 0x00402390,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00402410,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00402480,unknown,SceneVmIndependentGeometry,indeterminate,unknown,th12-scene-vm-independent-geometry-origin-2026-12-14
+0x004024D0,unknown,SceneVmIndependentGeometry,indeterminate,unknown,th12-scene-vm-independent-geometry-origin-2026-12-14
 0x00402520,unknown,SceneAnimationFactory,indeterminate,unknown,th12-scene-animation-factory-origin-2026-11-26
 0x004026E0,unknown,SceneAnimationLifecycle,indeterminate,unknown,th12-scene-animation-lifecycle-origin-2026-11-26
 0x00402790,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

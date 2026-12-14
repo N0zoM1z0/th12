@@ -1405,3 +1405,6 @@ ReleaseSoundTestMenu,0x0043D850,function
 DeleteActorPopupStorage,0x0043DDD0,function
 ConstructActorPopupSlot,0x0043DB30,function
 ConstructActorPopupStorage,0x0043DAF0,function
+GetSceneVmDocumentSprite,0x00402380,function
+InitializeSceneVmMatrix,0x00402480,function
+ClearSceneVmPairTween,0x004024D0,function

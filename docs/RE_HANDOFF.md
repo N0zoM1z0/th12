@@ -326,3 +326,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Independent actor popup lifetime](ACTOR_POPUP_INDEPENDENT_LIFETIME.md):
   0043DAF0/0043DB30/0043DDD0 cold exact 58/7/18, all five linked
   fields. Actual parent/slot construction and deletion tests pass.
+
+- [Independent scene VM geometry](SCENE_VM_INDEPENDENT_GEOMETRY.md):
+  00402380/00402480/004024D0 cold exact 13/52/8 bytes; real CRT
+  matrix, tween and sprite guard/preservation cases pass.

@@ -7501,3 +7501,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   constructor and deleting entry match the small lifetime graph.
   Nine additional guarded/lock-mode CRT cases pass.
   See [ACTOR_POPUP_INDEPENDENT_LIFETIME.md](ACTOR_POPUP_INDEPENDENT_LIFETIME.md).
+
+- Independent scene VM geometry 00402380/00402480/004024D0: cold
+  exact 13/52/8 bytes using existing document sprite, matrix identity
+  and pair-width tween duration contracts. Three guard patterns and
+  seven sprite indexes pass real CRT storage preservation tests. See
+  [SCENE_VM_INDEPENDENT_GEOMETRY.md](SCENE_VM_INDEPENDENT_GEOMETRY.md).

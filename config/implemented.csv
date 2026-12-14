@@ -1404,3 +1404,6 @@ ReleaseSoundTestMenu
 DeleteActorPopupStorage
 ConstructActorPopupSlot
 ConstructActorPopupStorage
+GetSceneVmDocumentSprite
+InitializeSceneVmMatrix
+ClearSceneVmPairTween

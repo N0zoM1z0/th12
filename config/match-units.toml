@@ -40487,3 +40487,45 @@ linkages = [
     { offset = 39, type = "REL32", symbol = "_memset", target = 0x00477420 },
     { offset = 51, type = "DIR32", symbol = "?g_SessionOwner4524@@3PAXA", target = 0x004B4524 },
 ]
+
+[units.initialize-scene-vm-matrix]
+artifact_kind = "linked-pe"
+source = "src/SceneVmIndependentGeometry.cpp"
+inputs = ["src/SceneVmIndependentGeometry.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-vm-independent-geometry-context.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+output_dir = "build/match-linked/SceneVmIndependentGeometry"
+entry = "SceneVmIndependentGeometryProbe@20"
+functions = ["InitializeSceneVmMatrix"]
+symbol = "?InitializeSceneVmMatrix@@YGXPAU_D3DMATRIX@@@Z"
+target_address = 0x00402480
+size = 52
+linkages = []
+
+[units.clear-scene-vm-pair-tween]
+artifact_kind = "linked-pe"
+source = "src/SceneVmIndependentGeometry.cpp"
+inputs = ["src/SceneVmIndependentGeometry.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-vm-independent-geometry-context.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+output_dir = "build/match-linked/SceneVmIndependentGeometry"
+entry = "SceneVmIndependentGeometryProbe@20"
+functions = ["ClearSceneVmPairTween"]
+symbol = "?ClearSceneVmPairTween@@YGXPAU?$SceneVmTweenView@$0CA@@@@Z"
+target_address = 0x004024D0
+size = 8
+linkages = []
+
+[units.get-scene-vm-document-sprite]
+artifact_kind = "linked-pe"
+source = "src/SceneVmIndependentGeometry.cpp"
+inputs = ["src/SceneVmIndependentGeometry.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["probes/scene-vm-independent-geometry-context.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+output_dir = "build/match-linked/SceneVmIndependentGeometry"
+entry = "SceneVmIndependentGeometryProbe@20"
+functions = ["GetSceneVmDocumentSprite"]
+symbol = "?GetSceneVmDocumentSprite@@YGPAUAnimationSpriteView@@PAUAnimationDocumentView@@H@Z"
+target_address = 0x00402380
+size = 13
+linkages = []
