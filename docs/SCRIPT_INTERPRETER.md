@@ -492,8 +492,8 @@ to 45. The complete extent gap grows from four to twenty bytes; selection
 is based on improved local intervals with the native frame and full
 field roster, not just total length. The common union capture reaches
 deviation 34 but enlarges the aligned local frame to 128h. Explicit
-angle coordinate captures and scalar-result alternatives do not improve
-the selected layout or merge native destination roles. They are not
+angle coordinate captures do not improve the selected layout, and
+scalar-result alternatives merge native destination roles. They are not
 selected. Strict complete-extent comparison remains open.
 
 The full real VC9 CRT fixture passes four additional trace examples
@@ -502,3 +502,11 @@ format length (12, 16, 20, 24). The remaining original format scan uses
 the live replacement's type, mask and value word and advances the live
 instruction after tracing. The guard stack word remains unchanged.
 Fresh cold verification is pending; no exact credit.
+
+The selected cold run-secondary-script producer reproduces the
+7,174-byte extent, all 198 roles, 90 selector bytes, native 120h
+frame and interval deviation 45. Receipt provenance verifies. All
+32 typed push sites retain the native DL tag contract (23 integer,
+nine float). Strict complete-extent comparison rejects the twenty-byte
+size gap; no exact credit. The independent resource graph is unchanged
+and was not rebuilt.
