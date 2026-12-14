@@ -7369,3 +7369,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   typed buffer release, global destruction and deleting owner are cold
   exact 45/45, 76/76 and 56/56 through actual CRT free/delete; all ten
   linked fields agree. See [SCORE_RECORDING_CLEANUP.md](SCORE_RECORDING_CLEANUP.md).
+
+- Replay writer 0043BC10: early first/last-stage initialization restores
+  the native 11Ch frame and first eleven linked offsets. Typed disk USER
+  offset and captured stage copy verified by 15 CRT cases. Incremental
+  diagnostic 1880/1856, all93 roles, 1216 differences; later offsets regress,
+  nonexact. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).

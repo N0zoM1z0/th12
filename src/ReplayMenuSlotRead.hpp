@@ -5,7 +5,9 @@ struct ReplaySlotDiskHeaderView
 {
     unsigned int signature;
     unsigned short version;
-    unsigned char unknown006[0x1c-6];
+    unsigned char unknown006[0x0c-6];
+    unsigned int userBlockOffset;
+    unsigned char unknown010[0x1c-0x10];
     unsigned int packedSize,unpackedSize;
 };
 struct ReplaySlotStageHeaderView
@@ -28,6 +30,7 @@ struct ReplaySlotReaderFieldsView
     char filename[256];
 };
 typedef char ReplaySlotReaderLayout[(sizeof(ReplaySlotDiskHeaderView)==0x24 &&
+    offsetof(ReplaySlotDiskHeaderView,userBlockOffset)==0x0c &&
     sizeof(ReplaySlotStageHeaderView)==0xa0 &&
     sizeof(ReplaySlotReaderFieldsView)==sizeof(ReplaySessionView) &&
     offsetof(ReplaySlotReaderFieldsView,unpackedBuffer)==0x1c8 &&

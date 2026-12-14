@@ -55,6 +55,7 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
 {
     ReplaySessionView *self=g_ReplaySession;
     ReplaySaveFlagsView &state=*reinterpret_cast<ReplaySaveFlagsView *>(self);
+    int first=0,last=0;
     strcpy(static_cast<char *>(self->payload),name);
     for(int i=static_cast<int>(strlen(name));i<8;++i)static_cast<char *>(self->payload)[i]=' ';
     if(!(state.flags&1u) && finish)
@@ -68,7 +69,7 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     }
     _mkdir(g_ReplaySaveDirectory);
     char path[256];sprintf(path,g_ReplaySlotDiskPath,filename);
-    int first=0,last=0,count=0,total=0x70;
+    int count=0,total=0x70;
     for(int i=0;i<8;++i)
     {
         ReplaySlotStageHeaderView *stage=static_cast<ReplaySlotStageHeaderView *>(self->channelBuffers[i]);
@@ -97,20 +98,24 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     static_cast<ReplaySavePayloadHeaderView *>(self->payload)->slowRate=rate;
     unsigned char *data=static_cast<unsigned char *>(malloc(total));
     memcpy(data,self->payload,0x70);int offset=0x70;
-    for(int i=0;i<8;++i)if(self->channelBuffers[i])
+    for(int i=0;i<8;++i)
     {
-        memcpy(data+offset,self->channelBuffers[i],0xa0);offset+=0xa0;
-        for(ReplayLinkView<ReplayInputChunkView> *node=self->channels[i].next;node;node=node->next)
+        ReplaySlotStageHeaderView *stage=static_cast<ReplaySlotStageHeaderView *>(self->channelBuffers[i]);
+        if(stage)
         {
-            ReplayInputChunkView *chunk=node->value;
-            memcpy(data+offset,chunk->records,Records(chunk)*6);
-            offset+=Records(chunk)*6;
-        }
-        for(ReplayLinkView<ReplayInputChunkView> *node=self->channels[i].next;node;node=node->next)
-        {
-            ReplayInputChunkView *chunk=node->value;
-            memcpy(data+offset,chunk->storage151c,Samples(chunk));
-            offset+=Samples(chunk);
+            memcpy(data+offset,stage,sizeof(*stage));offset+=sizeof(*stage);
+            for(ReplayLinkView<ReplayInputChunkView> *node=self->channels[i].next;node;node=node->next)
+            {
+                ReplayInputChunkView *chunk=node->value;
+                memcpy(data+offset,chunk->records,Records(chunk)*static_cast<int>(sizeof(ReplayInputRecordView)));
+                offset+=Records(chunk)*static_cast<int>(sizeof(ReplayInputRecordView));
+            }
+            for(ReplayLinkView<ReplayInputChunkView> *node=self->channels[i].next;node;node=node->next)
+            {
+                ReplayInputChunkView *chunk=node->value;
+                memcpy(data+offset,chunk->storage151c,Samples(chunk));
+                offset+=Samples(chunk);
+            }
         }
     }
     int compressedSize;unsigned char *packed=CompressReplayData(data,offset,&compressedSize);free(data);
@@ -118,7 +123,7 @@ int __fastcall SaveReplayMenuSlot(const char *filename,const char *name,int fini
     GatherXorBlocks(packed,compressedSize,0x5e,0xe1,0x800,compressedSize);
     static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->unpackedSize=offset;
     static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->packedSize=compressedSize;
-    *reinterpret_cast<unsigned int *>(static_cast<unsigned char *>(self->metadata)+0x0c)=
+    static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->userBlockOffset=
         static_cast<ReplaySlotDiskHeaderView *>(self->metadata)->packedSize+0x24;
     OpenSharedFileForWrite(path);
     HANDLE output=g_SharedFile;

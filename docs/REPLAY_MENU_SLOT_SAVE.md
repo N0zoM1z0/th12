@@ -185,3 +185,42 @@ stack homes and remaining instruction scheduling remain open.
 This selected recipe is provisional until an uninterrupted affected cold
 build produces a fresh receipt. The ordinary source fixture still has 13
 passing real CRT cases; no exact ledger credit or full historical replay.
+
+## Recover the native initial summary state and typed disk boundary
+
+The native function initializes the first/last stage summary words before
+the name copy, keeps both words across the optional finish-record allocation,
+and reuses the zero register before the stage enumeration. Retaining those
+initializations at function entry restores the actual 11Ch stack frame and
+the first eleven linked field offsets (through the initial malloc). The
+record and sample serialization now captures the stage header and uses the
+actual record/stage sizes rather than repeated numeric extents. The disk
+header names the 32-bit USER-block offset at +0Ch, whose value is the packed
+payload length plus the complete 24h-byte disk header, not the total file
+length including the trailers.
+
+Complete incremental PE/MAP/PDB diagnostics, with the normal COFF caller,
+show the following alternatives:
+
+| Source form | Candidate/native | Bound fields | Differences | Offset deviation |
+| --- | ---: | ---: | ---: | ---: |
+| Previous selected source | 1856/1856 | 93/93 | 1276 | 448 |
+| Early summary state | 1880/1856 | 93/93 | 1216 | 1533 |
+| Explicit name copy | 1880/1856 | 93/93 | 1212 | 1533 |
+| Separate serialization cursors | 1871/1856 | 93/93 | 1418 | 785 |
+| Captured stage and typed disk header (retained) | 1880/1856 | 93/93 | 1216 | 1533 |
+
+Keep ordinary strcpy rather than hand-expanding its copy loop; the native
+inlined loop does not prove a handwritten original. The selected source
+recovers the initial frame and prefix offsets, but the copy-loop layout
+and later field offsets are worse than the former candidate. This is a
+frontier improvement in the initial region and source semantics, not an
+unqualified global codegen improvement. The diagnostic relink did not
+produce a new cold receipt; strict exactness is not claimed.
+
+The real CRT save fixture now covers fifteen cases, including a nonzero
+stage with a present header but no chunks, preservation of preexisting
+record counts, reset of dataBytes only for an unsaved replay, preservation
+of the saved stage counters on a second save, empty/eight-character names
+and preservation of both unknown disk-header regions. Reader and writer
+fixtures both pass under the pinned VC9 toolchain.

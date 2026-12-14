@@ -88,7 +88,7 @@ void Example(int mask,int variant,const char *stageText,bool repeat=false,bool f
     ++cases;assert(SaveReplayMenuSlot(failure?"missing/sub.rpy":"test.rpy","ABC",finish?1:0)==0);
     assert(payload.stageCount==count && payload.score==7654321 && payload.slowRate==75.0f && !memcmp(payload.name,"ABC     ",8));
     assert(serializedSize==0x70+count*0xa0+expectedRecords*6+expectedSamples && disk.packedSize==16 && disk.unpackedSize==static_cast<unsigned int>(serializedSize));
-    assert(*reinterpret_cast<unsigned int *>(reinterpret_cast<unsigned char *>(&disk)+12)==52);
+    assert(disk.userBlockOffset==52);
     assert(reinterpret_cast<ReplaySaveFlagsView *>(g_ReplaySession)->flags==1 && gathers==2 && !allocations);
     int offset=0x70;
     for(int i=0;i<8;++i)if(chunks[i])
@@ -129,6 +129,34 @@ void MultiChunkExample()
     CheckFile("test.rpy","Stage 0");
     first->link.next=0;extra->link.previous=0;
     delete first;delete extra;free(serialized);serialized=0;
+}
+void EmptyStageExample()
+{
+    Setup(0,0);
+    const int index=5;
+    g_ReplaySession->channelBuffers[index]=&stages[index];
+    stages[index].index=index;
+    stages[index].recordCount=11;stages[index].dataBytes=777;
+    memset(disk.unknown006,0x5a,sizeof(disk.unknown006));
+    memset(disk.unknown010,0xa5,sizeof(disk.unknown010));
+    disk.userBlockOffset=0xdeadbeefu;
+    ++cases;assert(!SaveReplayMenuSlot("test.rpy","ABCDEFGH",0));
+    assert(!memcmp(payload.name,"ABCDEFGH",9));
+    assert(payload.stageCount==1 && stages[index].recordCount==11 && stages[index].dataBytes==0);
+    assert(serializedSize==0x70+0xa0 && disk.unpackedSize==static_cast<unsigned int>(serializedSize));
+    assert(!memcmp(serialized+0x70,&stages[index],sizeof(stages[index])));
+    assert(disk.userBlockOffset==sizeof(disk)+disk.packedSize);
+    for(size_t j=0;j<sizeof(disk.unknown006);++j)assert(disk.unknown006[j]==0x5a);
+    for(size_t j=0;j<sizeof(disk.unknown010);++j)assert(disk.unknown010[j]==0xa5);
+    CheckFile("test.rpy","Stage 5");
+    // Saved flag preserves the existing stage counters on subsequent writes.
+    stages[index].dataBytes=123;
+    ++cases;gathers=0;assert(!SaveReplayMenuSlot("test.rpy","",1));
+    assert(!memcmp(payload.name,"        ",8));
+    assert(stages[index].recordCount==11 && stages[index].dataBytes==123);
+    assert(serializedSize==0x70+0xa0 && !memcmp(serialized+0x70,&stages[index],sizeof(stages[index])));
+    CheckFile("test.rpy","Stage 5");
+    free(serialized);serialized=0;
 }
 void RolloverExample()
 {
@@ -189,5 +217,6 @@ int main()
     Example(128,0,"Extra\n");Example(10,0,"Stage 1-3");Example(1,0,"Stage 0",false,true);Example(1,0,"Stage 0",true,false,true);
     MultiChunkExample();
     RolloverExample();
+    EmptyStageExample();
     printf("Replay slot save serialization/USER/file/state protocols passed (%d cases)\n",cases);return 0;
 }

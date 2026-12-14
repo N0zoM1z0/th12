@@ -236,7 +236,7 @@ none was assigned.
 
 Replay USER header: [0043C910](REPLAY_USER_BLOCK.md) cold exact, with 256-pattern real CRT fixture.
 
-Replay slot writer 43BC10: [native external fastcall boundary](REPLAY_MENU_SLOT_SAVE.md#restore-the-writers-native-external-fastcall-boundary); 13 CRT cases, incremental diagnostic 1856/1856, 93/93 fields, 1276 differences and RET4 restored, not exact. Next selected cold command: `scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot`.
+Replay slot writer 43BC10: [native initial summary state and typed disk boundary](REPLAY_MENU_SLOT_SAVE.md#recover-the-native-initial-summary-state-and-typed-disk-boundary); 15 CRT cases, incremental diagnostic 1880/1856, 93/93 fields, 1216 differences, first eleven field offsets and 11Ch stack frame restored. Later offsets regress; not exact. Next selected cold command: `scripts/repo-python scripts/build-match-unit.py --unit save-replay-menu-slot`.
 
 Independent replay timestamp conversion 0043C900: [cold 10/10 exact](REPLAY_LOCAL_TIME.md), one CRT call field; eight real CRT timestamp cases pass. Original standalone caller unverified.
 
