@@ -7381,3 +7381,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   all three linked fields. Unlike the registered auxiliary callback,
   the interval owner has no runtime flags gate. See
   [REPLAY_INDEPENDENT_PRESENTATION.md](REPLAY_INDEPENDENT_PRESENTATION.md).
+
+- Script interpreter 00467170: the timed jump payload is a signed
+  relative displacement and signed script time. Nine backward-target CRT
+  examples pass; complete retained-provider diagnostic preserves all
+  198 roles, 90 selector bytes, 120h frame and interval deviation 41.
+  See [SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).

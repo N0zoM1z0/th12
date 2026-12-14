@@ -12,6 +12,15 @@ __forceinline SecondaryValue *Argument(SecondaryVm *self, int index)
 // Pinned VC9/x86 lowers the variable count to the target hardware-masked CL shift.
 __forceinline unsigned int ReferenceMask(int index) { return 1u << index; }
 __forceinline int Add(int a, int b) { return static_cast<int>(static_cast<unsigned int>(a) + b); }
+
+// The timed-jump payload contains a signed displacement from the
+// instruction start, followed by the new signed script time.
+struct TimedJumpArguments
+{
+    int displacement;
+    int time;
+};
+typedef char TimedJumpArgumentsSize[(sizeof(TimedJumpArguments)==8)?1:-1];
 }
 
 inline int __stdcall PopValue(SecondaryStack *stack, char requested, void *output)
@@ -278,10 +287,10 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             TimedJump:
             {
                 SecondaryInstruction *cursor = self->instruction;
-                SecondaryValue *arguments = reinterpret_cast<SecondaryValue *>(Payload(cursor));
-                self->time = static_cast<float>(arguments[1].integer);
+                const TimedJumpArguments *arguments = reinterpret_cast<const TimedJumpArguments *>(Payload(cursor));
+                self->time = static_cast<float>(arguments->time);
                 self->instruction = reinterpret_cast<SecondaryInstruction *>(
-                    reinterpret_cast<unsigned char *>(cursor) + arguments[0].bits);
+                    reinterpret_cast<unsigned char *>(cursor) + arguments->displacement);
                 advance = false;
                 break;
             }

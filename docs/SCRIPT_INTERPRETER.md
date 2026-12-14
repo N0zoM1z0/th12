@@ -591,3 +591,33 @@ retrying the initial timed-out build. Three directly affected exact
 primary units passed independent cold replay: thread start 147/147,
 polar pair 30/30 and actor scheduler 142/142. No exact interpreter
 credit is assigned.
+
+### Type the relative branch payload and exercise backward targets
+
+The shared timed-jump arm (opcodes 12, 13 and 14) uses two consecutive
+signed words: an instruction-relative byte displacement at +10h and a
+new script time at +14h. Represent the payload with those named fields,
+rather than performing pointer arithmetic with the unsigned raw-word
+view. The target still publishes time before the relative destination,
+and a taken conditional uses the same live instruction as opcode 12.
+The negative displacement must point backwards within the instruction
+stream, not represent a huge positive C++ array offset.
+
+The affected retained-provider diagnostic retains the complete
+7,174/7,194-byte owner, all 198 linked roles, 90 selector bytes, native
+120h frame, EDI receiver and interval deviation 41. The compiler still
+merges the final pointer-add/store with the ordinary advance tail, so
+opcode 12 remains 16/21 bytes. Direct continue does not change this
+layout. Reusing the arithmetic-right home in opcode 89 reduces its
+interval but changes the frame to 118h and raises summed deviation to
+97; using a scalar result in opcode 87 loses a destination call.
+Neither experiment is selected.
+
+The changed interpreter and test driver were recompiled against the
+retained CRT fixture providers. The complete fixture passes nine new
+backward-branch cases (12/13/14, negative/positive/large new time),
+including float-tag conditional conversion, lower stack-word
+preservation and binary32 rounding at 16777217. The first test version
+compared an excess-precision computed expected value; the corrected
+fixture compares the explicitly expected stored float values. No
+uninterrupted cold interpreter receipt or new exact credit is claimed.

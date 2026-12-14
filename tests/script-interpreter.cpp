@@ -469,6 +469,30 @@ void Control()
             assert(m.hooks==(taken ? 0 : 1) && m.main.time==(taken ? 3.5f : 0.5f));
             assert(m.main.stack.top==0);
         }
+    // A relative branch can point backwards within the same instruction stream.
+    // The new signed time is applied before the target's time gate is tested.
+    const int targetTimes[] = {-5, 3, 16777217};
+    const float expectedTimes[] = {-4.5f, 3.5f, 16777216.0f};
+    for (int opcode=12; opcode<=14; ++opcode)
+        for (unsigned int j=0; j<sizeof(targetTimes)/sizeof(*targetTimes); ++j)
+        {
+            Manager m; Stream s;
+            SecondaryInstruction *target=s.Add(999,0,0,INT_MAX);
+            s.Add(999);
+            SecondaryInstruction *jump=s.Add(opcode,2);
+            SecondaryInstruction *next=s.Add(0,0,0,INT_MAX);
+            Args(jump)[0].integer=reinterpret_cast<unsigned char *>(target) -
+                reinterpret_cast<unsigned char *>(jump);
+            Args(jump)[1].integer=targetTimes[j];
+            assert(Args(jump)[0].integer<0);
+            m.main.instruction=jump;
+            PushInt(m,0x12345678);
+            if (opcode!=12) PushFloat(m,opcode==14 ? 1.75f : 0.75f);
+            assert(RunSecondaryScript(&m.main,0.5f)==0);
+            assert(m.main.instruction==target && m.main.instruction!=next);
+            assert(m.main.time==expectedTimes[j] && m.hooks==0);
+            assert(m.main.stack.top==8 && PopInt(m)==0x12345678 && !m.main.stack.top);
+        }
     { Manager m; Stream s; Args(s.Add(83,1))[0].integer=2; s.Add(0,0,0,100);
       m.main.instruction=reinterpret_cast<SecondaryInstruction *>(s.data);
       assert(RunSecondaryScript(&m.main,0.5f)==0 && m.main.time==-1.5f); }
