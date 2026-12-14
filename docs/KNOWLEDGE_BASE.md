@@ -7419,3 +7419,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   setters have one receiver/value register byte mismatch apiece.
   Real CRT full-storage fixture passes 113 cases. See
   [SESSION_SETTINGS_CONTROLS.md](SESSION_SETTINGS_CONTROLS.md).
+
+- Session settings scalar setters: the seven prior one-byte ABI
+  differences close using ordinary members of the established settings
+  view, with unchanged storage layout and compiler profile. All ten
+  owners now cold exact (89 bytes) and 113 CRT cases pass. The wrappers
+  are not additional native matches.

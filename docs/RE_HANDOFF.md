@@ -272,6 +272,6 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   reader and dependent writer comparisons remain open.
 
 - [Independent session settings controls](SESSION_SETTINGS_CONTROLS.md):
-  ten complete source owners; 00423170/004231A0/00423210 cold exact
-  15/15, 25/25 and 12/12. Seven integer setters each differ by one
-  register byte. Real CRT full-storage/guard fixture passes 113 cases.
+  all ten cold exact (89 bytes); ordinary member functions restore the
+  seven scalar setters' EAX receiver/ECX value. Both scaled-setter fields
+  bind; real CRT full-storage/guard fixture passes 113 cases.

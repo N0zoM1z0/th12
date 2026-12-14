@@ -42,3 +42,22 @@ storage are checked for each case.
 
 The selected cold comparison recipes are the ten SessionSettingsControls
 units in config/match-units.toml. Only three are in the exact ledger.
+
+## Exact closure using ordinary member functions
+
+The original free-function source and two ordinary argument-order probes
+gave ECX receiver/EAX value for seven setters. Expressing these seven
+operations as actual nonvirtual members of the existing settings view
+restores EAX receiver/ECX value under the same pinned VC9 /O2 /Ob1 /GL
+profile. The existing layout is unchanged. The comparison probe calls
+the members directly, and the existing free-function API forwards to
+them for source-semantic use; those forwarding wrappers are not claimed
+as native entries. This is a source-level ownership choice, not proof
+of the original nominal declaration or production TU.
+
+A fresh shared cold producer verifies all ten complete contributions:
+the seven setters (37 bytes) now match exactly, and the three previous
+exact owners (52 bytes) remain exact, including both scaled-setter
+link fields. All 113 real CRT fixture cases pass again with the member
+implementations. Original standalone callers remain unverified. No
+fake register parameters, assembly or padding were introduced.

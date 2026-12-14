@@ -39954,7 +39954,6 @@ size = 13
 linkages = []
 
 [units.set-session-settings-adjustment]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionSettingsControls.cpp"
 inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
@@ -39963,7 +39962,7 @@ output_dir = "build/match-linked/SessionSettingsControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SessionSettingsControlsProbe@16"
 functions = ["SetSessionSettingsAdjustment"]
-symbol = "?SetSessionSettingsAdjustment@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+symbol = "?AdjustmentValue@RuntimeSessionStartSettingsView@@QAEXH@Z"
 target_address = 0x00423150
 size = 7
 linkages = [
@@ -39985,7 +39984,6 @@ linkages = [
 ]
 
 [units.set-session-settings-lives]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionSettingsControls.cpp"
 inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
@@ -39994,14 +39992,13 @@ output_dir = "build/match-linked/SessionSettingsControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SessionSettingsControlsProbe@16"
 functions = ["SetSessionSettingsLives"]
-symbol = "?SetSessionSettingsLives@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+symbol = "?LivesValue@RuntimeSessionStartSettingsView@@QAEXH@Z"
 target_address = 0x00423180
 size = 4
 linkages = [
 ]
 
 [units.set-session-settings-life-fragments]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionSettingsControls.cpp"
 inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
@@ -40010,7 +40007,7 @@ output_dir = "build/match-linked/SessionSettingsControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SessionSettingsControlsProbe@16"
 functions = ["SetSessionSettingsLifeFragments"]
-symbol = "?SetSessionSettingsLifeFragments@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+symbol = "?LifeFragmentsValue@RuntimeSessionStartSettingsView@@QAEXH@Z"
 target_address = 0x00423190
 size = 4
 linkages = [
@@ -40034,7 +40031,6 @@ linkages = [
 ]
 
 [units.set-session-settings-bomb-fragments]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionSettingsControls.cpp"
 inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
@@ -40043,14 +40039,13 @@ output_dir = "build/match-linked/SessionSettingsControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SessionSettingsControlsProbe@16"
 functions = ["SetSessionSettingsBombFragments"]
-symbol = "?SetSessionSettingsBombFragments@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+symbol = "?BombFragmentsValue@RuntimeSessionStartSettingsView@@QAEXH@Z"
 target_address = 0x004231C0
 size = 4
 linkages = [
 ]
 
 [units.set-session-settings-score]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionSettingsControls.cpp"
 inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
@@ -40059,14 +40054,13 @@ output_dir = "build/match-linked/SessionSettingsControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SessionSettingsControlsProbe@16"
 functions = ["SetSessionSettingsScore"]
-symbol = "?SetSessionSettingsScore@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+symbol = "?ScoreValue@RuntimeSessionStartSettingsView@@QAEXH@Z"
 target_address = 0x004231D0
 size = 4
 linkages = [
 ]
 
 [units.set-session-settings-value9c]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionSettingsControls.cpp"
 inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
@@ -40075,14 +40069,13 @@ output_dir = "build/match-linked/SessionSettingsControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SessionSettingsControlsProbe@16"
 functions = ["SetSessionSettingsValue9c"]
-symbol = "?SetSessionSettingsValue9c@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+symbol = "?Value9cValue@RuntimeSessionStartSettingsView@@QAEXH@Z"
 target_address = 0x004231E0
 size = 7
 linkages = [
 ]
 
 [units.set-session-settings-continue-count]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionSettingsControls.cpp"
 inputs = ["src/SessionSettingsControls.hpp", "src/RuntimeSessionStart.hpp"]
@@ -40091,7 +40084,7 @@ output_dir = "build/match-linked/SessionSettingsControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SessionSettingsControlsProbe@16"
 functions = ["SetSessionSettingsContinueCount"]
-symbol = "?SetSessionSettingsContinueCount@@YGXPAURuntimeSessionStartSettingsView@@H@Z"
+symbol = "?ContinueCountValue@RuntimeSessionStartSettingsView@@QAEXH@Z"
 target_address = 0x004231F0
 size = 7
 linkages = [

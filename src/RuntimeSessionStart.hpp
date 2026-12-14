@@ -40,6 +40,16 @@ struct RuntimeSessionStartSettingsView
     int continueCount,highScoreContinueCount,adjustment,powerLimit,step,extendIndex,value9c;
     unsigned char unknown0a0[0x0c];
     int livesSetting,valueb0,valueb4;
+
+    // Independent scalar settings operations.
+    void AdjustmentValue(int value);
+    void LivesValue(int value);
+    void LifeFragmentsValue(int value);
+    void BombFragmentsValue(int value);
+    void ScoreValue(int value);
+    void Value9cValue(int value);
+    void ContinueCountValue(int value);
+
 };
 #pragma pack(push,4)
 struct RuntimeSessionStartPauseView
