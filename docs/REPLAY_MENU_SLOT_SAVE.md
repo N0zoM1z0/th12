@@ -126,3 +126,17 @@ normalization give candidate/native 1856/1856, 93/93 bound fields,
 1286 differing bytes versus the previous cold 1390 including a missing
 byte. This is a nonexact improvement, not an uninterrupted cold result.
 The next affected cold replay must recreate the producer and receipt.
+
+## Typed USER trailer and multi-chunk regression
+
+Use the shared `ReplayUserBlockHeaderView` for both trailers, including the
+four-byte rounded size and reserved bytes. The chunk traversal retains separate
+record and sample passes and explicitly names the current chunk. The real CRT
+fixture now checks both USER extents, the zero terminators and alignment bytes,
+and two chunks with distinct record and sample streams (11 cases pass).
+
+An incremental diagnostic on this source produced 1856/1856 bytes, all 93
+linked fields bound and 1286 normalized differing bytes (previous 1390 including
+one missing byte). This is not exact. The selected cold rebuild was interrupted
+before linking/receipt creation; the incremental diagnostic is not a cold
+acceptance result. No exact ledger entry is added.
