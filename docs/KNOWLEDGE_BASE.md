@@ -7464,3 +7464,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   argument and five-byte EBX load. No owned source or compiler options
   changed; use its separate selected registration graph.
   See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).
+
+- Stage loader 004044F0 closes cold at 297/297, all 11 fields:
+  explicitly capture allocation size, returned working buffer, live
+  copy size/source, post-acquisition header and signed VM count.
+  All 17 former register-byte differences disappear; affected actual
+  CRT Stage lifecycle fixture passes. See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).

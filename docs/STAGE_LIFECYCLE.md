@@ -16,7 +16,7 @@ cleanup order were verified directly.
 | --- | --- | ---: | ---: | --- |
 | 00402A40 | InitializeStageSceneStorage | 630 | 630 | exact (registration input graph) |
 | 00402CC0 | DestroyStageSceneStorage | 603 | 603 | exact (selected lifecycle graph) |
-| 004044F0 | LoadStageSceneStorage | 297 | 297 | frontier: seventeen differences |
+| 004044F0 | LoadStageSceneStorage | 297 | 297 | exact (selected loader graph) |
 | 00403EC0 | StageSceneUpdateCallback | 10 | 7 | frontier |
 | 00403ED0 | StageSceneDrawCallback | 7 | 7 | exact |
 | 00403EE0 | StageSceneOverlayCallback | 7 | 7 | exact |
@@ -212,3 +212,24 @@ passing actual Stage lifecycle CRT fixture uses the unchanged source.
 The unchanged destructor receipt still verifies 603/603 and all 47
 fields. The larger resource-context recipes remain historical nonexact
 observations and are not claimed to close.
+
+## Exact loader closure: capture allocation and live copy inputs
+
+The native loader captures the cached source size for allocation, reads
+the live copy size and source after allocation, publishes the returned
+working allocation before memcpy, and then reacquires the working header
+after animation acquisition. The three object/instance/script pointer
+publications use that header. The VM allocation uses the signed short
+count promoted to int and native 32-bit size arithmetic. Express these
+lifetimes directly with ordinary typed C++ locals, leaving the per-object
+fixup loop and error behavior unchanged.
+
+The retained-provider baseline reproduced 297 bytes and seventeen
+differences. The explicit captures close all seventeen; a fresh selected
+cold primary PE/MAP/PDB comparison verifies 297/297 bytes and all eleven
+linked fields, zero differences. The real Stage lifecycle fixture was
+recompiled for the changed loader and relinked with its unchanged
+providers; all existing loading, cached-source, error and lifetime cases
+pass. Other selected lifecycle comparison receipts include the loader
+as a support input and need refresh before their next strict replay.
+The much larger resource-context recipes have not been rebuilt.

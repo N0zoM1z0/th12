@@ -6926,7 +6926,6 @@ linkages = [
 ]
 
 [units.load-stage-scene-storage]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneLoad.cpp"
 inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]

@@ -13,19 +13,25 @@ int __stdcall LoadStageSceneStorage(StageSceneStorageView *self, const char *fil
         self->source=LoadResourceFile(g_SecondaryProgramFilename,&self->sourceSize,0);
         if (!self->source) return -1;
     }
-    self->data=static_cast<StageSceneBlobHeaderView *>(malloc(self->sourceSize));
-    memcpy(self->data,self->source,self->sourceSize);
+    const unsigned int allocationSize = self->sourceSize;
+    StageSceneBlobHeaderView *data = static_cast<StageSceneBlobHeaderView *>(malloc(allocationSize));
+    const unsigned int copySize = self->sourceSize;
+    const unsigned char *source = self->source;
+    self->data = data;
+    memcpy(data, source, copySize);
     self->animation=AcquireAnimationDocument((self->variant & 1)+3,self->data->animationFilename);
     if (!self->animation)
     {
         AppendLog(&g_RuntimeLog.buffer,g_StageAnimationLoadError);
         return -1;
     }
-    self->objects=reinterpret_cast<StageSceneObjectView **>(self->data+1);
-    self->instances=reinterpret_cast<unsigned char *>(self->data)+self->data->instancesOffset;
-    self->scriptBase=reinterpret_cast<unsigned char *>(self->data)+self->data->scriptOffset;
+    StageSceneBlobHeaderView *header = self->data;
+    self->objects = reinterpret_cast<StageSceneObjectView **>(header+1);
+    self->instances = reinterpret_cast<unsigned char *>(header)+header->instancesOffset;
+    self->scriptBase = reinterpret_cast<unsigned char *>(header)+header->scriptOffset;
     for (int i=0;i<self->data->objectCount;++i)
         self->objects[i]=reinterpret_cast<StageSceneObjectView *>(reinterpret_cast<unsigned char *>(self->data)+reinterpret_cast<size_t>(self->objects[i]));
-    self->objectVms=static_cast<SceneAnimationVmView *>(malloc(self->data->vmCount*sizeof(SceneAnimationVmView)));
+    const int vmCount = self->data->vmCount;
+    self->objectVms=static_cast<SceneAnimationVmView *>(malloc(vmCount*sizeof(SceneAnimationVmView)));
     return 0;
 }
