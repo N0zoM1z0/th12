@@ -59,3 +59,16 @@ entry extent without a verified standalone caller. No existing inline
 read is changed. The real CRT fixture distinguishes the two files,
 changes the live host, and tests a null attached file. All three existing
 control owners also replay exactly from the same object.
+
+## Live secondary host animation file
+
+The separate 00409430 entry loads the current secondary actor-files
+owner at 4B43C8 and returns its +4DEBDCh animation-file pointer. The
+checked SecondaryHostFilesView establishes this field independently
+from the reference and session host owners above. All twelve bytes
+and the single relocation replay exactly in the cold normal COFF
+producer. Adjacent INT3 bytes and mapped E8/E9 and whole-image
+absolute scans establish the independent extent without a verified
+standalone caller. Existing inline reads remain unchanged. The real
+CRT fixture replaces the owner and checks a null file; all four
+previous control owners replay exactly from the same object.

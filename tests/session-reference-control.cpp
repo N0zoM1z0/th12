@@ -2,6 +2,7 @@
 #include "SessionLowerCleanup.hpp"
 #include "SessionReferencesLifetime.hpp"
 #include "SessionHostLifetime.hpp"
+#include "SecondaryProgramExtension.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -9,6 +10,7 @@
 
 void *g_SessionOwner43c4, *g_SessionOwner43e4;
 SecondaryActorReferencesView *g_SecondaryActorReferences;
+SecondaryHostFilesView *g_SecondaryActorFiles;
 
 int main()
 {
@@ -66,6 +68,19 @@ int main()
     assert(GetSessionHostAttachedAnimationFile() == other->attachedFile);
     other->attachedFile = 0;
     assert(GetSessionHostAttachedAnimationFile() == 0);
+    // The separate actor-files owner is live and distinct from both reference files.
+    SecondaryHostFilesView *files = static_cast<SecondaryHostFilesView *>(calloc(1, sizeof(*files)));
+    SecondaryHostFilesView *newFiles = static_cast<SecondaryHostFilesView *>(calloc(1, sizeof(*newFiles)));
+    assert(files && newFiles);
+    files->file = reinterpret_cast<AnimationFileView *>(memory + 0x600);
+    newFiles->file = reinterpret_cast<AnimationFileView *>(memory + 0x700);
+    g_SecondaryActorFiles = files;
+    assert(GetSecondaryHostAnimationFile() == files->file);
+    g_SecondaryActorFiles = newFiles;
+    assert(GetSecondaryHostAnimationFile() == newFiles->file);
+    newFiles->file = 0;
+    assert(GetSecondaryHostAnimationFile() == 0);
+    free(files); free(newFiles);
     free(host); free(other);
     free(memory);
     free(expected);

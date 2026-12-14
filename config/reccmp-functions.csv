@@ -1267,3 +1267,4 @@ HasStageTimerFrameChanged,0x004089A0,function
 SetSecondaryMotionVelocityVector,0x00408670,function
 AdvanceAndComposeSecondaryMotion,0x00408690,function
 ClearSecondaryMotionPolarFlags,0x00408930,function
+GetSecondaryHostAnimationFile,0x00409430,function

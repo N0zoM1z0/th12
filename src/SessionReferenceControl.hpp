@@ -18,3 +18,5 @@ AnimationFileView *__cdecl GetSecondaryReferenceAnimationFile();
 
 struct AnimationDocumentView;
 AnimationDocumentView *__cdecl GetSessionHostAttachedAnimationFile();
+
+AnimationFileView *__cdecl GetSecondaryHostAnimationFile();

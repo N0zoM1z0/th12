@@ -3,6 +3,7 @@
 #include "SessionReferencesLifetime.hpp"
 #include "SessionHostLifetime.hpp"
 #include "RuntimeSessionLifetime.hpp"
+#include "SecondaryProgramExtension.hpp"
 
 int __cdecl HasSessionBombSelectionGate()
 {
@@ -23,4 +24,9 @@ AnimationFileView *__cdecl GetSecondaryReferenceAnimationFile()
 AnimationDocumentView *__cdecl GetSessionHostAttachedAnimationFile()
 {
     return static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->attachedFile;
+}
+
+AnimationFileView *__cdecl GetSecondaryHostAnimationFile()
+{
+    return g_SecondaryActorFiles->file;
 }
