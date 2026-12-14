@@ -1,4 +1,6 @@
 #include "RuntimeMainLoop.hpp"
+#include "RuntimeLaunchContext.hpp"
+#include "RuntimeSceneStartup.hpp"
 #include "RuntimeFrameSchedule.hpp"
 #include "RuntimeWindowStartup.hpp"
 #include "RuntimeDeviceCreation.hpp"
@@ -152,7 +154,10 @@ int WINAPI RunMainRuntime(HINSTANCE instance, HINSTANCE, LPSTR, int)
     ComputeRuntimeImageChecksum();
 
 restart:
-    g_ChainManager = new RuntimeChainManagerStorage;
+    {
+        void *storage = operator new(sizeof(RuntimeChainManagerStorage));
+        g_ChainManager = storage ? new (storage) RuntimeChainManagerStorage : 0;
+    }
     g_MainRuntime.d3dInterface = Direct3DCreate9(D3D_SDK_VERSION);
     if (!g_MainRuntime.d3dInterface)
     {

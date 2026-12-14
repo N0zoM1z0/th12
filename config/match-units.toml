@@ -30347,8 +30347,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeMainLoop.cpp"
 inputs = ["src/RuntimeMainLoop.hpp", "src/RuntimeFrameSchedule.hpp", "src/RuntimeWindowStartup.hpp", "src/RuntimeDeviceCreation.hpp", "src/RuntimeChainLifetime.hpp", "src/MainRuntimeShutdown.hpp", "src/SceneRendererConstruction.hpp"]
-support_sources = ["src/RuntimeFrameSchedule.cpp", "src/RuntimeWindowStartup.cpp", "src/RuntimeLogSaving.cpp", "src/RuntimeDeviceCreation.cpp", "src/RuntimeChainLifetime.cpp", "src/RuntimeSurfaces.cpp", "src/AnimationRenderTargets.cpp", "src/RuntimeSurfaceCapture.cpp", "src/RuntimeDeviceState.cpp", "src/MainRuntimeShutdown.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/RuntimeWorker.cpp", "src/FrameClock.cpp", "src/FrameClockStartup.cpp", "src/JoystickCapabilities.cpp", "src/KeyboardStateReset.cpp", "src/DirectInputSetup.cpp", "src/SoundManagerStartup.cpp", "src/SoundManagerShutdown.cpp", "src/SoundManagerRelease.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/WholeFile.cpp", "probes/runtime-main-loop-context.cpp", "probes/runtime-main-entry-context.cpp", "src/RuntimeConfiguration.cpp", "src/RuntimeImageChecksum.cpp", "src/ReplaySettingsSnapshot.cpp", "src/ResourceFile.cpp"]
-normal_support_sources = ["probes/runtime-main-entry-context.cpp"]
+support_sources = ["src/RuntimeFrameSchedule.cpp", "src/RuntimeWindowStartup.cpp", "src/RuntimeLogSaving.cpp", "src/RuntimeDeviceCreation.cpp", "src/RuntimeChainLifetime.cpp", "src/RuntimeSurfaces.cpp", "src/AnimationRenderTargets.cpp", "src/RuntimeSurfaceCapture.cpp", "src/RuntimeDeviceState.cpp", "src/MainRuntimeShutdown.cpp", "src/SceneRendererConstruction.cpp", "src/SceneRendererDestruction.cpp", "src/RuntimeWorker.cpp", "src/FrameClock.cpp", "src/FrameClockStartup.cpp", "src/JoystickCapabilities.cpp", "src/KeyboardStateReset.cpp", "src/DirectInputSetup.cpp", "src/SoundManagerStartup.cpp", "src/SoundManagerShutdown.cpp", "src/SoundManagerRelease.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/WholeFile.cpp", "probes/runtime-main-loop-context.cpp", "probes/runtime-main-entry-context.cpp", "src/RuntimeConfiguration.cpp", "src/RuntimeImageChecksum.cpp", "src/ReplaySettingsSnapshot.cpp", "src/ResourceFile.cpp", "src/RuntimeLaunchContext.cpp", "src/RuntimeOptionsDialog.cpp", "src/RuntimeSceneStartup.cpp", "src/FileSystem.cpp", "src/ChainRegistration.cpp", "src/RuntimeSceneDraw.cpp", "src/RuntimeSceneUpdate.cpp", "src/RuntimeSceneResources.cpp", "src/RuntimeGameArchive.cpp", "src/RuntimeSoundUpdates.cpp"]
+normal_support_sources = ["probes/runtime-main-entry-context.cpp", "src/FileSystem.cpp"]
 output_dir = "build/match-linked/RuntimeMainLoop"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/Oi", "/GL"]
 entry = "RuntimeMainLoopProbe@44"
@@ -30591,6 +30591,14 @@ linkages = [
 "src/RuntimeImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 "src/ReplaySettingsSnapshot.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeLaunchContext.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeSceneStartup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeSceneDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeSceneUpdate.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeSceneResources.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeGameArchive.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+"src/RuntimeSoundUpdates.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 
 
 [units.load-runtime-configuration]

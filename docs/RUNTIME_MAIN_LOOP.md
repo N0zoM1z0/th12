@@ -98,3 +98,34 @@ RuntimeOptionsDialog4518C0 now has a complete independent **416-byte exact**
 owner and 22 replayed linked fields; see RUNTIME_OPTIONS_DIALOG.md. The
 selected main-loop comparison graph has not yet been refreshed with this
 actual callback body.
+
+
+## Cold integrate all five direct startup providers
+
+The selected main-loop recipe now links the maintained actual owners for
+InspectRuntimeLaunchContext, LoadRuntimeConfiguration,
+ComputeRuntimeImageChecksum, RuntimeOptionsDialog and InitializeRuntimeScene.
+Add the real normal-COFF FileExists provider and the existing chain registration,
+scene draw, scene update, resource initialization, archive and sound-update
+source bodies to support the scene initializer. The restart chain manager
+allocation explicitly separates the raw allocation from placement construction,
+as the native null branch at +154h--+195h does. No new error handling is
+introduced, and the downstream diagnostic anchors are not executable surrogates.
+
+The complete affected cold build emits 2128/native 2117 bytes, 205 decoded
+fields versus 202 native, 203 role-bound fields, and the native aligned 12Ch
+frame. The tool call reached its outer deadline but the finished PE/MAP/PDB
+and linked receipt are present and the strict comparator reaches extent
+rejection. This is the same extent as the earlier incremental graph; it
+does not establish any reduction in codegen differences. The independently
+named launch inspector (356 bytes), shortcut reader (264), options dialog
+(416), scene initialization (713), resource callback (327), update callback
+(164), configuration loader (542) and checksum (246) are real PDB contributions
+from their corresponding maintained TUs. The real FileExists (141 bytes)
+and two chain registration owners (147 bytes each) also exist. The independent
+exact receipts are separate from these size observations.
+
+The existing real CRT launch-context and options-dialog fixtures are rerun
+successfully. No full main/window/game execution is attempted, and no exact
+credit for the main loop is assigned. Remaining transitive anchors, primary
+register allocation, field layout and the full executable remain open.
