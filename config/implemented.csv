@@ -1235,3 +1235,6 @@ SessionDistortionRecord::IncrementAttempts
 HasSessionBombSelectionGate
 SetSecondaryReferenceMovementScale
 GetSecondaryReferenceAnimationFile
+SetStagePresentationAccentVectors
+BeginStagePresentationCount
+EndStagePresentationCount
