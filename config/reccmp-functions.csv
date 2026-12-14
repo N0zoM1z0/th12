@@ -1331,3 +1331,7 @@ ReleaseAnimationDocumentTexture,0x004605E0,function
 StopAndClearRuntimeChains,0x004627B0,function
 AllocateRuntimeChainElement,0x004627E0,function
 RemoveRuntimeChainElementLocked,0x00462840,function
+RegisterEnabledRuntimeUpdate,0x00462930,function
+RegisterEnabledRuntimeDraw,0x00462950,function
+RegisterDisabledRuntimeUpdate,0x00462970,function
+RegisterDisabledRuntimeDraw,0x00462990,function

@@ -1211,6 +1211,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x004627E0,0x00462831,reviewed,high,th12-runtime-chain-operations-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/RUNTIME_CHAIN_OPERATIONS.md.
 0x00462840,0x0046288B,reviewed,high,th12-runtime-chain-operations-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/RUNTIME_CHAIN_OPERATIONS.md.
 0x00462890,0x00462901,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.
+0x00462930,0x0046294E,reviewed,high,th12-runtime-chain-registration-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/RUNTIME_CHAIN_REGISTRATION.md.
+0x00462950,0x0046296E,reviewed,high,th12-runtime-chain-registration-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/RUNTIME_CHAIN_REGISTRATION.md.
+0x00462970,0x0046298E,reviewed,high,th12-runtime-chain-registration-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/RUNTIME_CHAIN_REGISTRATION.md.
+0x00462990,0x004629AE,reviewed,high,th12-runtime-chain-registration-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/RUNTIME_CHAIN_REGISTRATION.md.
 0x004629B0,0x00462A18,reviewed,high,th12-input-merge-boundary-2026-11-26,"Complete body, CFG, returns and neighboring padding reviewed; no external interior entries. docs/JOYSTICK_INPUT.md."
 0x00462A80,0x00462DAB,reviewed,high,th12-input-merge-boundary-2026-11-26,"Complete body, CFG, returns and neighboring padding reviewed; no external interior entries. docs/JOYSTICK_INPUT.md."
 0x00462DB0,0x00462EBA,reviewed,high,th12-linked-core-review-2026-11-25,Complete min/max span and its internal alignment inspected; no external interior entry. Terminal flow and following owner/padding reviewed. docs/LINKED_SHARED_CORE.md.

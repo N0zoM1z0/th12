@@ -1211,6 +1211,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004627E0,unknown,RuntimeChainOperations,indeterminate,unknown,th12-runtime-chain-operations-origin-2026-12-14
 0x00462840,unknown,RuntimeChainOperations,indeterminate,unknown,th12-runtime-chain-operations-origin-2026-12-14
 0x00462890,unknown,Chain,indeterminate,unknown,th12-linked-core-origin-2026-11-25
+0x00462930,unknown,RuntimeChainRegistration,indeterminate,unknown,th12-runtime-chain-registration-origin-2026-12-14
+0x00462950,unknown,RuntimeChainRegistration,indeterminate,unknown,th12-runtime-chain-registration-origin-2026-12-14
+0x00462970,unknown,RuntimeChainRegistration,indeterminate,unknown,th12-runtime-chain-registration-origin-2026-12-14
+0x00462990,unknown,RuntimeChainRegistration,indeterminate,unknown,th12-runtime-chain-registration-origin-2026-12-14
 0x004629B0,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
 0x00462A80,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
 0x00462DB0,unknown,InputState,indeterminate,unknown,th12-linked-core-origin-2026-11-25

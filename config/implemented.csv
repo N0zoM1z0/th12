@@ -1330,3 +1330,7 @@ ReleaseAnimationDocumentTexture
 StopAndClearRuntimeChains
 AllocateRuntimeChainElement
 RemoveRuntimeChainElementLocked
+RegisterEnabledRuntimeUpdate
+RegisterEnabledRuntimeDraw
+RegisterDisabledRuntimeUpdate
+RegisterDisabledRuntimeDraw
