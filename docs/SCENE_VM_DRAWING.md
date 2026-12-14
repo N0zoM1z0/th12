@@ -183,3 +183,18 @@ all other VM bytes and adjacent output guards are checked. The first
 test link exposed an accidental fixture constructor dependency; replacing
 it with a raw byte snapshot resolved the fixture issue. No target
 runtime equivalence is claimed. A fresh selected cold build is pending.
+
+The selected cold drawing producer completed and its receipt verifies.
+It reproduces 1,268/1,264 bytes, all 57 linked fields (27 external and
+30 local), the 24h aligned frame and EBX VM receiver. The summed external
+field-offset deviation falls from 570 to 10. The four position call
+fields are 496/512/915/931 versus native 496/512/914/930. The outer
+dispatch table begins four bytes later than native. The strict whole
+extent comparison rejects the four-byte size difference. The position
+helper remains 115/115 with 43 differing bytes. The same complete cold
+image independently replays the canonical strip (294 bytes, eleven
+fields) and fan (246 bytes, ten fields) with zero differences. The
+initial tool call timed out, but the build log, complete outputs and
+receipt attest the completed build. Other historical stage, world and
+resource contexts were not cold rebuilt; no whole-product closure or
+exact dispatcher/position credit is claimed.
