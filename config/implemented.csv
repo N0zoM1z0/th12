@@ -1289,3 +1289,6 @@ GetSessionDistortionIndex
 GetSessionEmissionScript
 GetSessionEmissionExtent
 UpdateSecondaryAlignmentShot
+NotifySceneAnimationBatch
+ExecuteSceneAnimationBatch
+BindSceneAnimationBatch

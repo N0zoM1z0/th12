@@ -1013,6 +1013,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00455580,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004555F0,unknown,AnimationDrawing,indeterminate,unknown,th12-animation-drawing-origin-2026-11-25
 0x00455630,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004588F0,unknown,SceneAnimationBatch,indeterminate,unknown,th12-scene-animation-batch-origin-2026-12-14
+0x00458960,unknown,SceneAnimationBatch,indeterminate,unknown,th12-scene-animation-batch-origin-2026-12-14
+0x00458990,unknown,SceneAnimationBatch,indeterminate,unknown,th12-scene-animation-batch-origin-2026-12-14
 0x004589E0,unknown,AnimationMath,indeterminate,unknown,th12-animation-math-origin-2026-11-25
 0x00458CF0,unknown,AnimationMath,indeterminate,unknown,th12-animation-math-origin-2026-11-25
 0x00458E40,unknown,AnimationMath,indeterminate,unknown,th12-animation-math-origin-2026-11-25
