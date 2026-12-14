@@ -52,22 +52,25 @@ int __stdcall TransformSecondaryRecordsInMesh(SecondaryActorConstructionState *s
     ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(
         reinterpret_cast<RuntimeSurfaceCaptureView *>(&g_MainRuntime)->primaryVm));
     MeshRecordCursor *cursor = reinterpret_cast<MeshRecordCursor *>(&record->vm.callback);
-    for (int remaining = 2000; remaining; --remaining, ++record,
+    int remaining = 2000;
+    for (; remaining; ++record,
         cursor = reinterpret_cast<MeshRecordCursor *>(
-            reinterpret_cast<unsigned char *>(cursor) + sizeof(SessionActorFileRecordView)))
+            reinterpret_cast<unsigned char *>(cursor) + sizeof(SessionActorFileRecordView)), --remaining)
     {
         SessionActorRecordEmissionFields &fields = EmissionFields(record);
         if (!(fields.flags & 1) || cursor->state != 1)
             continue;
 
-        float radius = static_cast<float>(state->meshProgress - 32.0);
-        SceneAnimationVmView *vm;
-        // Compare the squared XY differences without separately rounding them.
-        if (radius * radius <=
-            (cursor->position.x - state->world.position.x) *
-            (cursor->position.x - state->world.position.x) +
+        // The native comparison rounds the complete squared distance, not
+        // the individual deltas or the radius-minus-margin expression.
+        float scalar = static_cast<float>(
             (cursor->position.y - state->world.position.y) *
-            (cursor->position.y - state->world.position.y))
+            (cursor->position.y - state->world.position.y) +
+            (cursor->position.x - state->world.position.x) *
+            (cursor->position.x - state->world.position.x));
+
+        SceneAnimationVmView *vm;
+        if (scalar >= (state->meshProgress - 32.0) * (state->meshProgress - 32.0))
         {
             if (!cursor->converted)
                 continue;
@@ -79,9 +82,9 @@ int __stdcall TransformSecondaryRecordsInMesh(SecondaryActorConstructionState *s
             cursor->descriptor = 3;
             cursor->variant = cursor->variant == 1 ? 6 : cursor->variant == 3 ? 13 : 2;
             fields.flags &= ~0x10u;
-            radius = EmissionDescriptor(3).extent;
-            cursor->height = radius;
-            cursor->width = radius;
+            scalar = EmissionDescriptor(3).extent;
+            cursor->height = scalar;
+            cursor->width = scalar;
             BindSceneAnimationScriptPreservingVm(
                 reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file),
                 vm, EmissionDescriptor(3).script);
@@ -109,21 +112,23 @@ int __stdcall TransformSecondaryRecordsInMesh(SecondaryActorConstructionState *s
             cursor->recordContext = reinterpret_cast<unsigned int>(record);
             cursor->descriptor = 27;
             cursor->variant = cursor->variant == 6 ? 1 : cursor->variant == 13 ? 3 : 0;
-            radius = static_cast<float>(EmissionDescriptor(27).extent * 1.2000000476837158);
-            cursor->height = radius;
-            cursor->width = radius;
+            scalar = static_cast<float>(EmissionDescriptor(27).extent * 1.2000000476837158);
+            cursor->height = scalar;
+            cursor->width = scalar;
             BindSceneAnimationScriptPreservingVm(
                 reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file),
                 vm, EmissionDescriptor(27).script);
+            int cleanupMode = EmissionDescriptor(cursor->descriptor).cleanupMode;
             fields.flags &= ~0x10u;
-            switch (EmissionDescriptor(cursor->descriptor).cleanupMode)
+            unsigned int flags = fields.flags;
+            switch (cleanupMode)
             {
             case 0:
             variantCleanup:
                 cursor->cleanupScript = cursor->variant * 2 + 4;
                 break;
             case 1: goto tableCleanup;
-            case 2: cursor->cleanupScript = -1; fields.flags |= 0x10u; break;
+            case 2: cursor->cleanupScript = -1; fields.flags = flags | 0x10u; break;
             case 3:
             fixedCleanup16:
                 cursor->cleanupScript = 16;

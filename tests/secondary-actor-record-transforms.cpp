@@ -137,6 +137,58 @@ void Transform()
         assert(g_SoundManagerQueue.effects.counts[0] == 4);
     }
 }
+void MeshRounding()
+{
+    ResetRecords();
+    Descriptor(3).cleanupMode = Descriptor(27).cleanupMode = 0;
+    // The unrounded XY sum is slightly below 100, but its float
+    // publication is 100. The native outside branch includes equality.
+    Active(0, 9.999999046325684f, 0.0042f, true, 1);
+    Active(1, 9.999999046325684f, 0.0042f, false, 6);
+    assert(TransformSecondaryRecordsInMesh(state) == 0);
+    Converted(0, false, 6, 0);
+    assert(Record(1).value540 == 0 && Record(1).cleanupScript == 91);
+    assert(bindingCalls == 1 && eventCalls == 1);
+
+    ResetRecords();
+    // Rounding radius-minus-32 to float first would produce -32 exactly.
+    // The native wide radius instead puts x=32 strictly inside.
+    state->meshProgress = -0.000001f;
+    Active(0, 32, 0, false, 6);
+    assert(TransformSecondaryRecordsInMesh(state) == 0);
+    Converted(0, true, 1, 0);
+    assert(bindingCalls == 1 && eventCalls == 1);
+}
+void DistanceRounding()
+{
+    ResetRecords();
+    Descriptor(3).cleanupMode = Descriptor(27).cleanupMode = 0;
+    // Both wide distances are below 100; only the second rounds to 100.
+    const float x = 9.999999046325684f;
+    const float yInside = 0.0038f, yBoundary = 0.004f;
+    const double inside = static_cast<double>(x)*x + static_cast<double>(yInside)*yInside;
+    const double boundary = static_cast<double>(x)*x + static_cast<double>(yBoundary)*yBoundary;
+    volatile float roundedInside = static_cast<float>(inside);
+    volatile float roundedBoundary = static_cast<float>(boundary);
+    assert(inside < 100 && boundary < 100 && roundedInside < 100 && roundedBoundary == 100);
+    Active(0, x, yInside, true, 1);
+    Active(1, x, yBoundary, true, 1);
+    Active(2, x, yInside, false, 6);
+    Active(3, x, yBoundary, false, 6);
+    assert(TransformSecondaryRecordsInMesh(state) == 0);
+    assert(Record(0).value540 == 1 && Record(3).value540 == 0);
+    Converted(1, false, 6, 0);
+    Converted(2, true, 1, 0);
+    assert(bindingCalls == 2 && eventCalls == 2);
+
+    // A NaN radius makes the ordered outside predicate false.
+    ResetRecords();
+    unsigned int nan = 0x7fc12345u;
+    memcpy(&state->meshProgress, &nan, sizeof(nan));
+    Active(0, 100, 0, false, 6);
+    assert(TransformSecondaryRecordsInMesh(state) == 0);
+    Converted(0, true, 1, 0);
+}
 void Motion()
 {
     ResetRecords();
@@ -230,7 +282,7 @@ int main()
     Descriptor(3).script = 38; Descriptor(3).extent = 6;
     Descriptor(27).script = 163; Descriptor(27).extent = 14;
     for (int i = 0; i < 16; ++i) g_SessionActorCleanupScripts[i] = 200 + i;
-    Transform(); Motion();
+    Transform(); MeshRounding(); Motion();
     free(file); free(primary); free(renderer); free(reference); free(state); free(files);
     return 0;
 }

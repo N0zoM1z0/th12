@@ -5,8 +5,9 @@
 The complete reviewed 720-byte state hook first executes the primary runtime
 VM (global runtime+1BCh). It captures the record pool at files+64h and scans
 exactly 2000 records with stride 9F8h, not the final sentinel. Only active
-records in state one participate. The radius is the float-rounded
-meshProgress minus 32.0 (the native constant is an eight-byte double).
+records in state one participate. The complete squared XY distance is rounded to float, while meshProgress
+minus 32.0 and its square retain wide x87 precision (the constant is an
+eight-byte double).
 Outside includes the squared-distance equality case; the inside/outside
 marker is the record word at 540h.
 
@@ -100,3 +101,34 @@ register roles. Selected cold **708/720**, all 21 external roles and
 agrees. Case placement and scalar/counter stack homes remain different;
 strict extent rejects. The real-CRT fixture passes the complete
 conversion and motion protocol again.
+
+
+### Correct the distance rounding and recover the positioned-sound ABI
+
+The native FPU sequence at 0041B20A–0041B248 loads Y and X deltas
+without individual float publication, computes their squared sum, and
+stores that sum to a float before comparing against the wide squared
+radius. The previous source instead rounded the radius before squaring.
+Use the native rounding point and retain the scalar for the later extent
+publication. The source fixture now distinguishes a squared sum just
+below 100 which rounds to 100, and a wide negative radius just beyond
+-32 which must not round to -32 before squaring.
+
+Keep the actual UpdateSessionActorRecordControls caller of
+QueuePositionedSound in the selected graph so that sound 40 is not
+constant-specialized away. Its native EAX sound-ID and stacked horizontal
+offset return in the complete mesh owner. Capture the post-binding
+descriptor cleanup mode and cleared live flags for the inside case two;
+advance both record cursors before decrementing the loop counter. These
+are ordinary C++ changes.
+
+The previous rounding variant reached 720/720 after adding the actual
+sound caller and capturing live flags, but it still had the wrong
+rounding point. The selected corrected cold candidate is **716/720**;
+all 21 external roles and 12 local table fields decode with none missing
+or extra. The native 8-byte frame, scalar float publication and wide
+radius comparison are recovered, along with the memory decrement at
+the loop tail. Remaining differences include the scalar/counter stack
+homes and the placement of the shared cleanup table case. Strict extent
+comparison rejects; no exact credit. The full real-CRT transformation
+and motion fixture, including both new rounding edge cases, passes.
