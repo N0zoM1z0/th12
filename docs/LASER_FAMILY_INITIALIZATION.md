@@ -190,6 +190,27 @@ comparison rejects it. ExecuteAnimationVm remains an external named anchor
 in this bounded comparison, not an executable surrogate or exact provider.
 The actual timer contribution retains the 59-byte general frame assignment.
 
+### Restore native extent and phase-tail order
+
+The next selected cold VC9 build is **852/852** bytes. Reverse the fade-in
+predicate to put the timer reset and active-state transition on the primary
+path and the width computation on the shared tail, matching the native
+case layout. Give the contact-width value its own scope and publish the
+rectangle's X and Y in the native order. Keep the first VM as the explicit
+receiver for both flag writes, scale assignments and execution; this yields
+the native receiver-relative flag and scale fields rather than laser-relative
+stores. The diagnostic phase-only and phase/contact variants were 856 bytes;
+the explicit receiver reduced the complete body to 852. The scale-local and
+aligned-aggregate variants grew to 880 and 864 bytes, so they were discarded.
+
+All 22 external linked roles and five local switch fields are retained with
+complete decoding and no unbound fields. The sum of absolute external field
+offset deviations fell from 94 to 64. The native aligned frame and remaining
+register/branch scheduling are still different; the strict linked-field
+manifest rejects the candidate. No exact credit is assigned. The new source
+fixture also covers the width boundary at 32, negative-zero second-VM gate,
+contact rectangle and preservation of unrelated primary VM flags.
+
 The independent VC9 real-CRT source fixture exercises the actual command
 member, timers and angle helper, including wait/expiry and protection gates,
 length clamp, scaled displacement, follow-position capture, all four phases,

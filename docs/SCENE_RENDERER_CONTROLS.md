@@ -15,8 +15,9 @@ control stores enable=1 before the caller's complete packed color into
 
 Cold pinned VC9 normal COFF compares every byte and the three real global
 relocations. The tint color arrives in ECX and the scale is a stacked float
-with RET4. Original nominal declarations, standalone callers and provenance
-remain unverified; no speculative caller is added.
+with RET4. Mapped executable relative call/jump and whole-image absolute reference
+scans found no entry or interior references. Original nominal declarations,
+standalone callers and provenance remain unverified; no speculative caller is added.
 
 The VC9 CRT fixture checks the full renderer allocation for unintended
 changes, repeated tint updates (including zero), and ordinary, negative,

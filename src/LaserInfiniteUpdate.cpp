@@ -92,14 +92,17 @@ int LaserInfiniteInf::Slot08()
         }
         break;
     case 4:
-        if (firstTime.current < fields.fadeIn)
+        if (firstTime.current >= fields.fadeIn)
+        {
+            SetStageTimer(&firstTime, 0);
+            fields.width = fields.targetWidth;
+            transitionState = 2;
+        }
+        else
         {
             fields.width = fields.targetWidth * firstTime.fraction / fields.fadeIn;
             break;
         }
-        SetStageTimer(&firstTime, 0);
-        fields.width = fields.targetWidth;
-        transitionState = 2;
         // Entering the active state also performs its first expiry test.
     case 2:
         if (firstTime.current < fields.active) break;
@@ -115,12 +118,14 @@ int LaserInfiniteInf::Slot08()
     if ((transitionState == 4 || transitionState == 2) && length > 16.0f)
     {
         scratch = position;
-        if (fields.width < 32.0f) scalar = static_cast<float>(fields.width * 0.5);
-        else scalar = static_cast<float>(fields.width - (16.0 + fields.width) / 3.0);
-        int contact = ClassifyRotatedSecondaryContact(&scratch, angle, scalar, length);
+        float contactWidth;
+        if (fields.width < 32.0f) contactWidth = static_cast<float>(fields.width * 0.5);
+        else contactWidth = static_cast<float>(fields.width - (16.0 + fields.width) / 3.0);
+        int contact = ClassifyRotatedSecondaryContact(&scratch, angle, contactWidth, length);
         if (contact == 1)
         {
-            scratch.x = scratch.y = 32.0f;
+            scratch.x = 32.0f;
+            scratch.y = 32.0f;
             scratch.z = 0.0f;
             Slot18(&reinterpret_cast<SecondaryReferenceStateView *>(g_SecondaryActorReferences)->position,
                 &scratch, 0, 1);
@@ -128,12 +133,13 @@ int LaserInfiniteInf::Slot08()
         else if (contact == 2 && firstTime.current % 3 == 0)
             RegisterSecondaryGraze(&reinterpret_cast<SecondaryReferenceStateView *>(g_SecondaryActorReferences)->position);
     }
-    volatile unsigned int &vmFlags = firstVm.flags.value;
+    SceneAnimationVmView *vm = &firstVm;
+    volatile unsigned int &vmFlags = vm->flags.value;
     vmFlags |= 8;
-    firstVm.scaleX = fields.width / firstVm.sprite->width;
+    vm->scaleX = fields.width / vm->sprite->width;
     vmFlags |= 8;
-    firstVm.scaleY = length / firstVm.sprite->height;
-    ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&firstVm));
+    vm->scaleY = length / vm->sprite->height;
+    ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(vm));
     if (fields.secondVmGate == 0.0f)
         ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&secondVm));
     return 0;

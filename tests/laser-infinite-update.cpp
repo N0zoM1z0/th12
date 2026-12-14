@@ -182,6 +182,20 @@ void Run()
     SetStageTimer(&laser.firstTime, 4);
     assert(laser.LaserInfiniteInf::Slot08() == 1 && !contactCalls && !vmCalls);
 
+    // At the width boundary the wider formula applies. Preserve the VM's
+    // unrelated flags, and accept a negative-zero gate as ordered zero.
+    Reset(fixture);
+    laser.transitionState = 2;
+    FloatAt(laser, 0x70) = 32.0f;
+    FloatAt(laser, 0x78) = -0.0f;
+    laser.firstVm.flags.value = 0x10000u;
+    contactResult = 1;
+    assert(laser.LaserInfiniteInf::Slot08() == 0);
+    assert(contactCalls == 1 && rectangleCalls == 1 && observedWidth == 16.0f);
+    assert(laser.firstVm.flags.value == 0x10008u);
+    assert(laser.firstVm.scaleX == 8.0f);
+    CheckVms(laser, 2);
+
     Reset(fixture);
     laser.transitionState = 4;
     IntAt(laser, 0x488) = IntAt(laser, 0x48c) = IntAt(laser, 0x490) = 0;
