@@ -1320,3 +1320,6 @@ LoadAnimationDocumentMap
 SetSceneAnimationRotationX
 SetSceneAnimationRotationY
 SetSceneAnimationRotationZ
+GetSecondaryMotionSpeed
+GetSecondaryMotionAngleAddress
+CopySecondaryMotionVelocity

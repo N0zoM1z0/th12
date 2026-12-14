@@ -144,6 +144,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408730,unknown,SecondaryAngleValues,indeterminate,unknown,th12-secondary-angle-values-origin-2026-12-14
 0x00408750,unknown,SecondaryAngleValues,indeterminate,unknown,th12-secondary-angle-values-origin-2026-12-14
 0x00408770,unknown,SecondaryVectorUtilities,indeterminate,unknown,th12-vector-utilities-origin-2026-12-14
+0x00408790,unknown,SecondaryMotionAccess,indeterminate,unknown,th12-secondary-motion-access-origin-2026-12-14
+0x004087A0,unknown,SecondaryMotionAccess,indeterminate,unknown,th12-secondary-motion-access-origin-2026-12-14
 0x004087B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408820,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408860,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
@@ -156,6 +158,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408940,unknown,StageTimerPredicates,indeterminate,unknown,th12-selection-timer-predicate-origin-2026-12-14
 0x00408950,unknown,SecondaryMotionAngleControl,indeterminate,unknown,th12-motion-angle-control-origin-2026-12-14
 0x00408970,unknown,SecondaryMotionControls,indeterminate,unknown,th12-secondary-motion-controls-origin-2026-12-14
+0x00408980,unknown,SecondaryMotionAccess,indeterminate,unknown,th12-secondary-motion-access-origin-2026-12-14
 0x004089A0,unknown,StageTimerPredicates,indeterminate,unknown,th12-timer-frame-changed-origin-2026-12-14
 0x004089C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408B90,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

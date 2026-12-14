@@ -39226,3 +39226,45 @@ symbol = "?SetSceneAnimationRotationZ@@YGXPAUSceneAnimationVmView@@M@Z"
 target_address = 0x00462120
 size = 17
 linkages = []
+
+[units.get-secondary-motion-speed]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp", "src/SecondaryMotion.hpp"]
+support_sources = ["probes/secondary-motion-access-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionAccessProbe@16"
+functions = ["GetSecondaryMotionSpeed"]
+symbol = "?GetSecondaryMotionSpeed@@YGMPBUSecondaryMotionView@@@Z"
+target_address = 0x00408790
+size = 4
+linkages = []
+
+[units.get-secondary-motion-angle-address]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp", "src/SecondaryMotion.hpp"]
+support_sources = ["probes/secondary-motion-access-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionAccessProbe@16"
+functions = ["GetSecondaryMotionAngleAddress"]
+symbol = "?GetSecondaryMotionAngleAddress@@YGPAMPAUSecondaryMotionView@@@Z"
+target_address = 0x004087A0
+size = 4
+linkages = []
+
+[units.copy-secondary-motion-velocity]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp", "src/SecondaryMotion.hpp"]
+support_sources = ["probes/secondary-motion-access-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionAccessProbe@16"
+functions = ["CopySecondaryMotionVelocity"]
+symbol = "?CopySecondaryMotionVelocity@@YGXPAUSecondaryMotionView@@PBUCameraVector@@@Z"
+target_address = 0x00408980
+size = 18
+linkages = []

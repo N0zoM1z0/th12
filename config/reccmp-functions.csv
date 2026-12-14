@@ -1321,3 +1321,6 @@ LoadAnimationDocumentMap,0x004550C0,function
 SetSceneAnimationRotationX,0x004620E0,function
 SetSceneAnimationRotationY,0x00462100,function
 SetSceneAnimationRotationZ,0x00462120,function
+GetSecondaryMotionSpeed,0x00408790,function
+GetSecondaryMotionAngleAddress,0x004087A0,function
+CopySecondaryMotionVelocity,0x00408980,function
