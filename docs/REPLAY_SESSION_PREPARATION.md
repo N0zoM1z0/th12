@@ -176,3 +176,31 @@ All14 cases pass with the final source; the existing four-TU replay-session
 lifetime driver also passes after the shared chunk-layout change. These bounded
 examples remain separate from whole-game equivalence, malformed input safety
 and portability.
+
+
+## Retain the recording index and reload the live playback stage
+
+Native recording captures the stage index once before clearing the frame
+counter and publishing activeStage; the same captured index selects the
+header for the retained reference word. Playback instead captures the
+initial stage to find its header, then separately reloads the live stage
+for the completion test and the subsequent cursor snapshot. The previous
+source allowed LTCG to eliminate both latter loads, since the selected
+position setter has no visible stage mutation. Retain the actual live
+reads and the single recording capture explicitly.
+
+The complete selected cold preparation contribution is **410/415**,
+all **27/27** native external field roles (previously 25/27), no unbound
+fields and summed field-offset deviation 21. The first live-stage-only
+control gave 416 bytes with one redundant recording read; explicit
+recording capture removes that extra field. A separate qualified reference
+pointer control produced 409 bytes with deviation 26 and was not selected.
+The current frame/exit scheduling and five-byte extent gap remain open.
+Strict extent rejects; no exact promotion.
+
+The same affected cold producer confirms the 150-byte allocation owner
+with its unchanged nine instruction differences and both exact record
+and sample append owners (83 and 37 bytes). The complete real CRT replay
+preparation fixture passes, including recording mutation, allocation failure,
+playback and cursor preservation. No original game or address-anchor image
+is executed.
