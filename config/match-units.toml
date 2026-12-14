@@ -38774,3 +38774,33 @@ linkages = [
   { offset = 19, type = "REL32", symbol = "?Reset@SceneAnimationVmView@@QAEXXZ", target = 0x00402520 },
   { offset = 42, type = "REL32", symbol = "?BindScript@SceneAnimationFileView@@QAEXPAUSceneAnimationVmView@@H@Z", target = 0x00454D10 },
 ]
+
+[units.subtract-normalized-secondary-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryAngleInPlace.cpp"
+inputs = ["src/SecondaryAngleInPlace.hpp", "src/SecondaryAngleValues.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/AngleMath.cpp", "probes/secondary-angle-in-place-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryAngleInPlace"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryAngleInPlaceProbe@12"
+functions = ["SubtractNormalizedSecondaryAngle"]
+symbol = "?SubtractNormalizedSecondaryAngle@@YGPAUSecondaryAngleValue@@PAU1@M@Z"
+target_address = 0x00406630
+size = 30
+linkages = [{ offset = 19, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 }]
+
+[units.add-normalized-secondary-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryAngleInPlace.cpp"
+inputs = ["src/SecondaryAngleInPlace.hpp", "src/SecondaryAngleValues.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/AngleMath.cpp", "probes/secondary-angle-in-place-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryAngleInPlace"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryAngleInPlaceProbe@12"
+functions = ["AddNormalizedSecondaryAngle"]
+symbol = "?AddNormalizedSecondaryAngle@@YGPAUSecondaryAngleValue@@PAU1@M@Z"
+target_address = 0x00406650
+size = 30
+linkages = [{ offset = 19, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 }]

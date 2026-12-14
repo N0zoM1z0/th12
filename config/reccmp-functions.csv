@@ -1293,3 +1293,5 @@ UpdateSecondaryAlignmentShot,0x0043A810,function
 NotifySceneAnimationBatch,0x004588F0,function
 ExecuteSceneAnimationBatch,0x00458960,function
 BindSceneAnimationBatch,0x00458990,function
+SubtractNormalizedSecondaryAngle,0x00406630,function
+AddNormalizedSecondaryAngle,0x00406650,function

@@ -1292,3 +1292,5 @@ UpdateSecondaryAlignmentShot
 NotifySceneAnimationBatch
 ExecuteSceneAnimationBatch
 BindSceneAnimationBatch
+SubtractNormalizedSecondaryAngle
+AddNormalizedSecondaryAngle

@@ -77,6 +77,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406590,unknown,SceneRendererControls,indeterminate,unknown,th12-scene-renderer-controls-origin-2026-12-14
 0x004065F0,unknown,SecondaryVectorArithmetic,indeterminate,unknown,th12-vector-arithmetic-origin-2026-12-14
 0x00406610,unknown,SecondaryPositionAccess,indeterminate,unknown,th12-secondary-position-access-origin-2026-12-14
+0x00406630,unknown,SecondaryAngleInPlace,indeterminate,unknown,th12-angle-in-place-origin-2026-12-14
+0x00406650,unknown,SecondaryAngleInPlace,indeterminate,unknown,th12-angle-in-place-origin-2026-12-14
 0x00406680,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x004066A0,unknown,SceneRendererControls,indeterminate,unknown,th12-scene-renderer-controls-origin-2026-12-14
 0x004066E0,unknown,CameraVectorOperations,indeterminate,unknown,th12-camera-vector-operations-origin-2026-12-14
