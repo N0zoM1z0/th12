@@ -174,3 +174,10 @@ check every emitted vertex against actual polar and angle helpers,
 the original submission count, buffer cursor, draw counter, and
 untouched following guard vertex. All existing immediate primitive
 fixture cases pass.
+
+The selected draw-scene-animation-vm cold graph reproduces the
+378-byte outline provider, all eleven linked roles, field-offset
+deviation 12 and the native stacked renderer/RET28 boundary. The
+separate outline primary recipe was not rebuilt. The dispatcher
+reproduces 1264/1264 but fails the exhaustive linked-field check;
+strip and fan remain exact in that graph.

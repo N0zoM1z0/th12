@@ -236,3 +236,15 @@ The complete position helper remains 115/115 with 20 differences,
 and the strip and fan contributions remain 294 and 246 bytes.
 No exact dispatcher credit is claimed; the native extent alone is
 insufficient and fresh cold comparison is pending.
+
+The selected draw-scene-animation-vm cold producer reproduces the
+complete 1264-byte dispatcher, all 57 linked roles and external
+field-offset deviation 8. Strict comparison reaches the exhaustive
+linked-field check but rejects the differing field manifest. The
+position helper's strict comparison confirms 115 bytes and 20
+differences. The same cold graph retains the 378-byte outline provider
+with all eleven roles and deviation 12. Receipt provenance verifies.
+The 294-byte strip and 246-byte fan both replay exactly, with all
+eleven and ten native fields respectively. Other independent historical
+caller/provider graphs were not rebuilt in this scoped round; no exact
+credit for the dispatcher, position or outline is assigned.
