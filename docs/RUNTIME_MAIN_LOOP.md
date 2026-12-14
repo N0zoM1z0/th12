@@ -162,3 +162,13 @@ the D3D reset, GetWindowRect or the original game. A fresh selected
 cold main-loop build remains pending; no new exact credit.
 
     scripts/repo-python scripts/test-runtime-reset-presentation.py
+
+The selected cold run-main-runtime producer subsequently completed with
+a verified receipt. The outer tool connection timed out, but the complete
+PE/MAP/PDB family, build log and comparison outputs were recovered and
+checked. The full diagnostic reproduces 2115/2117, 204 decoded fields,
+202 role-bound, 1973 differing/missing positions, deviation 5226 and the
+aligned 12Ch frame. Strict comparison still rejects the two-byte extent
+gap; the two ambiguous fields and missing/extra field occurrences
+remain unresolved. Only the selected main-runtime graph was rebuilt.
+No new exact credit or complete executable/runtime equivalence is claimed.
