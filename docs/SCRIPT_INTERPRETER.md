@@ -389,3 +389,29 @@ with a double-precision square/sum boundary, a global input aliased to
 the output with a second stack operand, and signed-zero coordinates.
 The scheduler graph was cold rebuilt after the initial build timed out;
 the resource graph was not rerun. Original-game equivalence remains open.
+
+### Capture the original post-decrement word and live trace operands
+
+Opcode 78 stores the original integer before resolving its destination,
+updates a separate working value, and pushes the original typed word.
+Keeping both natural locals restores the native decrement and 44-byte
+interval (previous 46). For each trace argument capture the live
+instruction once and select the resolved or literal typed operand before
+converting it for the output format. A reference callback can change the
+next argument, so do not retain the instruction snapshot across arguments.
+
+The selected cold scheduler graph is **7,198/7,194** bytes (previous
+7,218), with the native 120h frame, all 198 linked roles and the complete
+90-byte selector map. Summed interval deviation is 65 (previous 72);
+opcodes 53, 57, 78 and 86 have native interval lengths. The trace region
+grows to 522/506 and the shared jump interval shrinks; this is not a
+uniformly better layout or an exact interpreter. The strict whole-owner
+extent comparison rejects. Separate original-value capture, union capture,
+typed trace selection and integer pop-return controls were compared; the
+combined original-value and typed selection is retained.
+
+The real VC9 CRT fixture passes new post-decrement examples with a
+mutating global destination callback, signed wraparound and a preserved
+lower stack cell, plus a trace reference callback which changes the next
+argument's type and reference mask. The selected scheduler was cold
+rebuilt; the resource graph and original-game behavior remain open.

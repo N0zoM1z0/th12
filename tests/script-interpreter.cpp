@@ -222,6 +222,66 @@ void TraceTypedArgumentOffsets()
     assert(manager.reads==2 && manager.main.stack.top==8);
     assert(PopInt(manager)==0x34567812 && !manager.main.stack.top);
 }
+struct TraceMutationManager : Manager
+{
+    SecondaryInstruction *trace;
+    int reads;
+    TraceMutationManager() : trace(0), reads(0) {}
+    virtual int ReadGlobalInt(int reference)
+    {
+        assert(reference == -2 && reads == 0 && main.stack.top == 16);
+        ++reads;
+        // The next trace argument samples the updated reference mask and tag.
+        trace->references |= 4;
+        reinterpret_cast<unsigned char *>(trace + 1)[20] = 'g';
+        return 11;
+    }
+};
+void TraceLiveArguments()
+{
+    TraceMutationManager manager; Stream stream;
+    manager.trace = stream.Add(30, 7, 2);
+    manager.trace->arguments = 3;
+    unsigned char *payload = reinterpret_cast<unsigned char *>(manager.trace + 1);
+    *reinterpret_cast<int *>(payload) = 8;
+    strcpy(reinterpret_cast<char *>(payload + 4), "%d/%f");
+    payload[12] = 'i'; *reinterpret_cast<int *>(payload + 16) = -2;
+    payload[20] = 'i'; *reinterpret_cast<float *>(payload + 24) = -1.0f;
+    PushInt(manager, 0x13572468);
+    PushFloat(manager, 3.5f);
+    FinishOne(manager, stream);
+    assert(manager.reads == 1 && manager.main.stack.top == 8);
+    assert(PopInt(manager) == 0x13572468 && !manager.main.stack.top);
+}
+struct PostDecrementManager : Manager
+{
+    int destinationCalls;
+    PostDecrementManager() : destinationCalls(0) {}
+    virtual int *GlobalIntPointer(int reference)
+    {
+        assert(reference == -2 && main.stack.top == 8);
+        ++destinationCalls;
+        globalInteger = 123;
+        return &globalInteger;
+    }
+};
+void PostDecrementOriginalValue()
+{
+    const int values[] = {0, -3, INT_MIN, INT_MAX};
+    for (unsigned int i = 0; i < sizeof(values) / sizeof(values[0]); ++i)
+    {
+        PostDecrementManager manager; Stream stream;
+        manager.globalInteger = values[i];
+        Args(stream.Add(78, 1, 1))[0].integer = -2;
+        PushInt(manager, 0x13572468);
+        FinishOne(manager, stream);
+        assert(manager.destinationCalls == 1);
+        assert(manager.globalInteger == static_cast<int>(static_cast<unsigned int>(values[i]) - 1u));
+        assert(manager.main.stack.top == 16 && manager.main.stack.data[8] == 'i');
+        assert(PopInt(manager) == values[i]);
+        assert(PopInt(manager) == 0x13572468 && !manager.main.stack.top);
+    }
+}
 void ValuesAndMath()
 {
     { Manager m; Stream s; Args(s.Add(42,1))[0].integer=17; FinishOne(m,s); assert(PopInt(m)==17); }
@@ -443,6 +503,6 @@ void CallsAndThreads()
 }
 int main()
 {
-    Arithmetic(); InPlaceFloatResults(); ConsecutiveInPlaceFloatResults(); TraceTypedArgumentOffsets(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
+    Arithmetic(); InPlaceFloatResults(); ConsecutiveInPlaceFloatResults(); TraceTypedArgumentOffsets(); TraceLiveArguments(); PostDecrementOriginalValue(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
     return 0;
 }

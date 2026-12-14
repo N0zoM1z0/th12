@@ -110,25 +110,26 @@ template<int Op> __forceinline void FloatOperation(SecondaryStack *stack)
 template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     int argument, int typeOffset, int valueWord)
 {
+    // Each argument samples the live instruction before any reference callback.
     SecondaryInstruction *instruction = self->instruction;
     int length = *reinterpret_cast<int *>(Payload(instruction));
     int tagIndex = length + typeOffset;
     char type = reinterpret_cast<char *>(instruction)[tagIndex + sizeof(*instruction) + 4];
     if (type == 'f' || type == 'g')
     {
-        float value = reinterpret_cast<SecondaryValue *>(self->instruction)[length / 4 + valueWord].real;
-        if (self->instruction->references & ReferenceMask(argument))
-            value = ReadSecondaryFloatReference(self, value);
-        if (RealOutput) TraceSecondaryScript(static_cast<double>(value));
-        else TraceSecondaryScript(static_cast<int>(value));
+        float value = reinterpret_cast<SecondaryValue *>(instruction)[length / 4 + valueWord].real;
+        float resolved = (instruction->references & ReferenceMask(argument)) ?
+            ReadSecondaryFloatReference(self, value) : value;
+        if (RealOutput) TraceSecondaryScript(static_cast<double>(resolved));
+        else TraceSecondaryScript(static_cast<int>(resolved));
     }
     else
     {
-        int value = reinterpret_cast<SecondaryValue *>(self->instruction)[length / 4 + valueWord].integer;
-        if (self->instruction->references & ReferenceMask(argument))
-            value = ReadSecondaryIntReference(self, value);
-        if (RealOutput) TraceSecondaryScript(static_cast<double>(value));
-        else TraceSecondaryScript(value);
+        int value = reinterpret_cast<SecondaryValue *>(instruction)[length / 4 + valueWord].integer;
+        int resolved = (instruction->references & ReferenceMask(argument)) ?
+            ReadSecondaryIntReference(self, value) : value;
+        if (RealOutput) TraceSecondaryScript(static_cast<double>(resolved));
+        else TraceSecondaryScript(resolved);
     }
 }
 __forceinline void TraceInstruction(SecondaryVm *self)
@@ -369,8 +370,12 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 78:
             {
                 int value = ReadSecondaryIntArgument(self, 0);
-                *SecondaryIntDestination(self) = Add(value, -1);
-                PushInt(&self->stack, value);
+                // A destination callback must not replace the value being pushed.
+                int original = value;
+                int *destination = SecondaryIntDestination(self);
+                value = Add(value, -1);
+                *destination = value;
+                PushSecondaryValue(&self->stack, 'i', &original);
                 break;
             }
             case 79:
