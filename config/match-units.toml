@@ -38649,3 +38649,45 @@ symbol = "?SetSharedAnimationTimeScale@@YGXM@Z"
 target_address = 0x004066A0
 size = 13
 relocations = [{ offset = 6, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004B2ED0 }]
+
+[units.get-session-distortion-index]
+artifact_kind = "linked-pe"
+source = "src/SessionDescriptorQueries.cpp"
+inputs = ["src/SessionDescriptorQueries.hpp", "src/SessionDistortion.hpp", "src/SessionActorEmissionFields.hpp", "src/StageSceneObjects.hpp"]
+support_sources = ["probes/session-descriptor-queries-context.cpp"]
+output_dir = "build/match-linked/SessionDescriptorQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionDescriptorQueriesProbe@12"
+functions = ["GetSessionDistortionIndex"]
+symbol = "?GetSessionDistortionIndex@@YGHXZ"
+target_address = 0x00409440
+size = 9
+linkages = [{ offset = 1, type = "DIR32", symbol = "?g_StageDistortionGate@@3PAUStageDistortionGateView@@A", target = 0x004B43CC, addend = 0 }]
+
+[units.get-session-emission-script]
+artifact_kind = "linked-pe"
+source = "src/SessionDescriptorQueries.cpp"
+inputs = ["src/SessionDescriptorQueries.hpp", "src/SessionDistortion.hpp", "src/SessionActorEmissionFields.hpp", "src/StageSceneObjects.hpp"]
+support_sources = ["probes/session-descriptor-queries-context.cpp"]
+output_dir = "build/match-linked/SessionDescriptorQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionDescriptorQueriesProbe@12"
+functions = ["GetSessionEmissionScript"]
+symbol = "?GetSessionEmissionScript@@YGHH@Z"
+target_address = 0x00409450
+size = 13
+linkages = [{ offset = 8, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 0 }]
+
+[units.get-session-emission-extent]
+artifact_kind = "linked-pe"
+source = "src/SessionDescriptorQueries.cpp"
+inputs = ["src/SessionDescriptorQueries.hpp", "src/SessionDistortion.hpp", "src/SessionActorEmissionFields.hpp", "src/StageSceneObjects.hpp"]
+support_sources = ["probes/session-descriptor-queries-context.cpp"]
+output_dir = "build/match-linked/SessionDescriptorQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionDescriptorQueriesProbe@12"
+functions = ["GetSessionEmissionExtent"]
+symbol = "?GetSessionEmissionExtent@@YGMH@Z"
+target_address = 0x00409460
+size = 13
+linkages = [{ offset = 8, type = "DIR32", symbol = "?g_LaserAnimationDescriptors@@3PAULaserAnimationDescriptorView@@A", target = 0x004AF280, addend = 196 }]

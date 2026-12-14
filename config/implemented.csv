@@ -1285,3 +1285,6 @@ SteerStartupInfiniteLasers
 EnableSceneLayerRenderFlag
 EnableSceneRendererTint
 SetSharedAnimationTimeScale
+GetSessionDistortionIndex
+GetSessionEmissionScript
+GetSessionEmissionExtent
