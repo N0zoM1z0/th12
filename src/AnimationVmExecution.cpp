@@ -47,6 +47,14 @@ __forceinline double ReadCapturedFloatOperand(Vm *vm, Instruction *instruction, 
         return ReadAnimationFloatArgument(Arguments(vm), value);
     return value;
 }
+// Child offsets capture the resolved value in a single-precision lane before publication.
+__forceinline float ReadRoundedFloatOperand(Vm *vm, Instruction *instruction, int index)
+{
+    float value = instruction->Operands()[index].real;
+    if (instruction->references & (1u << index))
+        value = static_cast<float>(ReadAnimationFloatArgument(Arguments(vm), value));
+    return value;
+}
 __forceinline int *IntegerTarget(Vm *vm, Instruction *instruction)
 {
     int *operand = &instruction->Operands()[0].integer;
@@ -296,8 +304,8 @@ Dispatch:
         int script = Integer(vm, instruction, 0);
         AnimationVmId id = CreateRelatedSceneAnimationVmId(vm->file, script, SceneVm(vm), 0);
         Vm *child = reinterpret_cast<Vm *>(ClearMissingAnimationId(&id.value));
-        child->extraOffset.x = static_cast<float>(Real(vm, instruction, 1));
-        child->extraOffset.y = static_cast<float>(Real(vm, instruction, 2));
+        child->extraOffset.x = static_cast<float>(ReadRoundedFloatOperand(vm, instruction, 1));
+        child->extraOffset.y = static_cast<float>(ReadRoundedFloatOperand(vm, instruction, 2));
         break;
     }
     case 91:
@@ -323,8 +331,8 @@ Dispatch:
         int script = Integer(vm, instruction, 0);
         AnimationVmId id = CreateInheritedSceneAnimationVmId(vm->file, script, SceneVm(vm));
         Vm *child = reinterpret_cast<Vm *>(ClearMissingAnimationId(&id.value));
-        child->extraOffset.x = static_cast<float>(Real(vm, instruction, 1));
-        float y = static_cast<float>(Real(vm, instruction, 2));
+        child->extraOffset.x = static_cast<float>(ReadRoundedFloatOperand(vm, instruction, 1));
+        float y = static_cast<float>(ReadRoundedFloatOperand(vm, instruction, 2));
         child->extraOffset.y = y;
         vm->instruction = instruction->Next();
         goto Dispatch;

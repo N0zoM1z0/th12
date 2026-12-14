@@ -687,6 +687,53 @@ void InheritedChildOffsets()
     assert(created->extraOffset.x == 12.0f && created->extraOffset.y == 14.0f && created->extraOffset.z == 11.0f);
     free(g_RenderBatch); g_RenderBatch = NULL;
 }
+void RoundedChildOffsets()
+{
+    for (int opcode = 96; opcode <= 97; ++opcode)
+    {
+        for (int mask = 0; mask < 4; ++mask)
+        {
+            g_RenderBatch = static_cast<RenderBatchView *>(calloc(1, 0x88ed54));
+            assert(g_RenderBatch);
+            Program child;
+            child.Add(2);
+            unsigned char *scripts[1] = {reinterpret_cast<unsigned char *>(child.commands)};
+            SceneAnimationFileView file;
+            memset(&file, 0, sizeof(file));
+            file.scripts = scripts;
+            Program program;
+            Command &create = program.Add(opcode, 0, mask << 1);
+            create.args[0].integer = 0;
+            create.args[1].real = (mask & 1) ? 10000.0f : -0.0f;
+            create.args[2].real = 10001.0f; // A clear reference bit preserves the literal.
+            Command &marker = program.Add(6, 0, 1);
+            marker.args[0].integer = 10002;
+            marker.args[1].integer = 1234;
+            program.Add(2);
+            Vm parent;
+            Start(parent, program);
+            parent.file = &file;
+            parent.layer = 9;
+            parent.position.z = 11.0f;
+            parent.integers[0] = 16777217;
+            parent.integers[1] = -16777217;
+            assert(Execute(parent) == 1 && !parent.instruction);
+            SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+            assert(registry->first && registry->executedScripts == 1);
+            Vm *created = reinterpret_cast<Vm *>(registry->first->vm);
+            assert(created->parent == (opcode == 96 ? &parent : NULL));
+            assert(created->layer == 9);
+            assert(created->extraOffset.x == ((mask & 1) ? 16777216.0f : 0.0f));
+            assert(created->extraOffset.y == ((mask & 2) ? -16777216.0f : 10001.0f));
+            unsigned int xBits;
+            memcpy(&xBits, &created->extraOffset.x, sizeof(xBits));
+            if (!(mask & 1)) assert(xBits == 0x80000000u);
+            assert(parent.integers[0] == 16777217 && parent.integers[1] == -16777217);
+            assert(parent.integers[2] == 1234);
+            free(g_RenderBatch); g_RenderBatch = NULL;
+        }
+    }
+}
 void PreservingScriptBindingAndLaserSelector()
 {
     struct Owner
@@ -2011,7 +2058,7 @@ int main()
     EntryAndClock(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
-    RelatedFactoryRecursion(); InheritedChildOffsets(); DefaultTweenControlCopies();
+    RelatedFactoryRecursion(); InheritedChildOffsets(); RoundedChildOffsets(); DefaultTweenControlCopies();
     ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();

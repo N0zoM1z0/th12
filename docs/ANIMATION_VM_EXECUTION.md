@@ -681,3 +681,31 @@ zero) and two generated-mode continuation examples. The latter
 verify the real allocation and callback installation, vertex center,
 RNG consumption, unchanged non-generated pointer and execution of
 the following marker. Historical caller graphs are not rebuilt.
+
+### Capture each child offset as a single-precision result
+
+The related and inherited creation arms 96/97 each read the two child
+offset operands from the captured parent instruction after actual creation
+and lookup. Native stores each resolved result to a single-precision
+stack word before reloading it for the child field store. Keep the
+reference selection and float result in a narrowly scoped operand helper
+rather than letting the wide result flow directly into the child fields.
+The X publication still precedes the Y read and the existing independent
+advance in 97 is preserved.
+
+The complete retained-object linked diagnostic is 13,152/12,992 bytes,
+with all 435 linked roles and 112 switch entries, no missing or extra
+roles, and interval deviation 540 (previous 558). Opcodes 96/97 are
+148/145 and 146/142 (previous 132/145 and 130/142). This recovers the
+result stores/reloads, although the outgoing argument still has an extra
+spill and the full extent grows. Scope the helper to these two child
+arms: applying it to 48, 100 or the six float predicates raises interval
+deviation to 590, 642 or 582. The global by-value operand control also
+worsens the whole layout. None is selected. These are retained-object
+diagnostics, not new cold receipts or exact claims.
+
+The real-CRT fixture was relinked with rebuilt changed sources and the
+existing maintained providers. Eight new examples exercise both actual
+child factories and all four offset reference masks, rounding large
+signed integers, preserving signed zero and a reference-looking literal,
+and continuing to the following parent marker. All pass.
