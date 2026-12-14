@@ -38922,3 +38922,31 @@ linkages = [
   { offset = 176, type = "REL32", symbol = "?EmitSessionActorRecords@@YAHPBUSessionActorEmissionRequest@@@Z", target = 0x0040B5E0 },
   { offset = 184, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
 ]
+
+[units.get-camera-vector-z]
+artifact_kind = "linked-pe"
+source = "src/CameraVectorNormalization.cpp"
+inputs = ["src/CameraVectorNormalization.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-normalization-context.cpp"]
+output_dir = "build/match-linked/CameraVectorNormalization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorNormalizationProbe@16"
+functions = ["GetCameraVectorZ"]
+symbol = "?GetCameraVectorZ@@YGMPBUCameraVector@@@Z"
+target_address = 0x00406190
+size = 4
+linkages = []
+
+[units.normalize-and-scale-camera-vector]
+artifact_kind = "linked-pe"
+source = "src/CameraVectorNormalization.cpp"
+inputs = ["src/CameraVectorNormalization.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-normalization-context.cpp"]
+output_dir = "build/match-linked/CameraVectorNormalization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorNormalizationProbe@16"
+functions = ["NormalizeAndScaleCameraVector"]
+symbol = "?NormalizeAndScaleCameraVector@@YGXPAUCameraVector@@PBU1@M@Z"
+target_address = 0x004065C0
+size = 38
+linkages = [{ offset = 3, type = "REL32", symbol = "_D3DXVec3Normalize@8", target = 0x0046C6BC }]

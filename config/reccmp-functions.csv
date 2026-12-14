@@ -1301,3 +1301,5 @@ SubtractMarkedSecondaryActorCounters,0x0041AD00,function
 RequestMarkedSecondaryActorState,0x0041AD90,function
 TransitionMarkedSecondaryActors,0x0041ADD0,function
 EmitSecondaryRecordsFromMatchingActors,0x0041B0B0,function
+GetCameraVectorZ,0x00406190,function
+NormalizeAndScaleCameraVector,0x004065C0,function
