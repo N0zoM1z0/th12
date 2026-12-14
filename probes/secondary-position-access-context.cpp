@@ -6,6 +6,5 @@ extern "C" CameraVector *__stdcall SecondaryPositionAccessProbe(int operation,
 {
     if (operation == 0) return GetSecondaryReferencePosition(references);
     if (operation == 1) return GetSecondaryActorWorldPosition(actor);
-    SubtractCameraVectors(result, first, second);
-    return result;
+    return SubtractCameraVectors(result, first, second);
 }

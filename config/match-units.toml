@@ -38155,7 +38155,6 @@ size = 6
 linkages = []
 
 [units.subtract-camera-vectors]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPositionAccess.cpp"
 inputs = ["src/SecondaryPositionAccess.hpp", "src/SecondaryReferenceState.hpp", "src/SecondaryActorConstruction.hpp", "src/CameraVector.hpp"]
@@ -38164,7 +38163,7 @@ output_dir = "build/match-linked/SecondaryPositionAccess"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryPositionAccessProbe@24"
 functions = ["SubtractCameraVectors"]
-symbol = "?SubtractCameraVectors@@YGXPAUCameraVector@@PBU1@1@Z"
+symbol = "?SubtractCameraVectors@@YGPAUCameraVector@@PAU1@PBU1@1@Z"
 target_address = 0x00406610
 size = 25
 linkages = []

@@ -4,4 +4,4 @@
 
 CameraVector *__stdcall GetSecondaryReferencePosition(SecondaryReferenceStateView *self);
 CameraVector *__stdcall GetSecondaryActorWorldPosition(SecondaryActorConstructionView *self);
-void __stdcall SubtractCameraVectors(CameraVector *result, const CameraVector *first, const CameraVector *second);
+CameraVector *__stdcall SubtractCameraVectors(CameraVector *result, const CameraVector *first, const CameraVector *second);
