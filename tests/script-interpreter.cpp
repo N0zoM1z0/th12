@@ -297,7 +297,7 @@ struct TraceReplacementManager : Manager
 };
 void TraceReplacementArguments()
 {
-    for (int length = 12; length <= 24; length += 4)
+    for (int length = 12; length <= 24; ++length)
     {
         TraceReplacementManager manager;
         Stream original, replacement;
@@ -308,12 +308,14 @@ void TraceReplacementArguments()
         strcpy(reinterpret_cast<char *>(payload + 4), "%d/%f");
         payload[12] = 'i'; *reinterpret_cast<int *>(payload + 16) = -2;
         payload[20] = 'i'; *reinterpret_cast<int *>(payload + 24) = 123;
-        manager.replacement = replacement.Add(30, (length + 20) / 4, 4);
+        manager.replacement = replacement.Add(30, (length + 23) / 4, 4);
         manager.replacement->arguments = 3;
         unsigned char *live = reinterpret_cast<unsigned char *>(manager.replacement + 1);
         *reinterpret_cast<int *>(live) = length;
         live[length + 12] = 'g';
-        *reinterpret_cast<float *>(live + length + 16) = -1.0f;
+        // The tag keeps the byte offset; the value uses the truncated word offset.
+        // Exercise every remainder, not only the aligned format lengths.
+        *reinterpret_cast<float *>(live + (length / 4) * 4 + 16) = -1.0f;
         SecondaryInstruction *future = replacement.Add(0, 0, 0, 100);
         PushInt(manager, 0x13572468);
         PushFloat(manager, 3.5f);

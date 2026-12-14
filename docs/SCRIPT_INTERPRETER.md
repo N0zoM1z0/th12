@@ -570,3 +570,20 @@ receipt verifies; the strict interpreter extent guard rejects the
 20-byte gap. All three affected exact thread, polar and actor-scheduler
 primary recipes pass cold regression. No exact interpreter or frame
 credit is assigned.
+
+### Keep the trace tag and value indices in their native units
+
+The trace tag uses a byte offset while the value array uses a signed
+length divided by four plus the argument word index. Express the word
+index before indexing the live instruction, rather than retaining an
+intermediate pointer to the array base. The callback replacement fixture
+now covers every length from 12 through 24, including each nonzero
+remainder, and encodes the value at the truncated word offset.
+
+The selected cold producer receipt verifies; the complete interpreter
+remains 7,174/7,194 bytes, with all 198 linked roles, 90 selector bytes,
+the 120h frame and EDI receiver. Interval deviation improves from 43 to
+41. Strict extent comparison rejects the remaining twenty-byte gap.
+No exact credit is assigned. The existing 16:59 owned CRT fixture binary
+contains the expanded test; a subsequent full fixture rebuild did not
+finish within the command timeout.

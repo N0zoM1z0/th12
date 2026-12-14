@@ -132,12 +132,12 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     SecondaryInstruction *instruction = self->instruction;
     int length = *reinterpret_cast<int *>(Payload(instruction));
     int tagIndex = length + typeOffset;
-    // The live length selects the word-array base independently of the tag offset.
-    SecondaryValue *values = reinterpret_cast<SecondaryValue *>(instruction) + length / 4;
+    // Tags are byte-indexed; value records use the native word index.
+    int wordIndex = length / 4 + valueWord;
     char type = reinterpret_cast<char *>(instruction)[tagIndex + sizeof(*instruction) + 4];
     if (type == 'f' || type == 'g')
     {
-        float value = values[valueWord].real;
+        float value = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].real;
         float resolved = (instruction->references & ReferenceMask(argument)) ?
             ReadSecondaryFloatReference(self, value) : value;
         if (RealOutput) TraceSecondaryScript(static_cast<double>(resolved));
@@ -145,7 +145,7 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     }
     else
     {
-        int value = values[valueWord].integer;
+        int value = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].integer;
         int resolved = (instruction->references & ReferenceMask(argument)) ?
             ReadSecondaryIntReference(self, value) : value;
         if (RealOutput) TraceSecondaryScript(static_cast<double>(resolved));
