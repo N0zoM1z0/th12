@@ -184,3 +184,10 @@ rebuilt at this checkpoint.
     scripts/repo-python scripts/build-match-unit.py --unit destroy-stage-scene-storage
     scripts/repo-python scripts/compare-linked-function.py --unit destroy-stage-scene-storage
     scripts/repo-python scripts/test-stage-lifecycle.py
+
+The two directly affected StageSceneStorage primary regressions also pass
+a fresh selected cold producer: constructor 186/186 with all nine linked
+fields and creator 159/159 with all seven, zero differences. The sibling
+initializer still has a 625/630 complete primary extent in the lifecycle
+producer and is not exact. The larger historical resource graphs remain
+unrebuilt; only these directly related selected recipes were replayed.
