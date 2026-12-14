@@ -259,3 +259,9 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - Independent [animation VM offset controls](SCENE_ANIMATION_OFFSET_CONTROLS.md):
   0043E340/0043E350 cold exact 13/13 each; real CRT 90 payload/flag/axis
   combinations pass. Standalone original callers remain unknown.
+
+- [Replay slot reader exact closure](REPLAY_MENU_SLOT_READ.md): 0043C350
+  cold 441/441, all 18 linked fields, zero differences. Independent
+  allocation and cipher-size captures remove the last six register
+  differences; all 14 CRT reader cases pass. The larger integrated
+  replay-menu-file fixture was interrupted during build, not marked pass.

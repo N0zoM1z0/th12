@@ -7399,3 +7399,10 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   Y/X float lane stores at +434h/+430h with no flag updates, cold exact
   13/13 each. The real CRT full-storage fixture passes 90 cases.
   See [SCENE_ANIMATION_OFFSET_CONTROLS.md](SCENE_ANIMATION_OFFSET_CONTROLS.md).
+
+- Replay reader 0043C350 closes cold at 441/441 with all 18 linked fields:
+  capture the allocation length and returned pointer, then independently
+  capture packed size once for each cipher call. This resolves the six
+  residual register differences without changing its live decode/cleanup
+  protocol. The 14-case real CRT reader fixture passes; the larger
+  integration fixture was interrupted. See [REPLAY_MENU_SLOT_READ.md](REPLAY_MENU_SLOT_READ.md).

@@ -25931,7 +25931,6 @@ linkages = [
 ]
 
 [units.read-replay-menu-slot]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ReplayMenuSlotRead.cpp"
 inputs = ["src/ReplayMenuSlotRead.hpp"]

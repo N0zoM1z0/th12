@@ -104,3 +104,25 @@ synthetic ABI arguments or inert stack words are added to close the remaining6.
 The actual integrated caller contexts and original nominal types remain open.
 The [save writer now has separate source](REPLAY_MENU_SLOT_SAVE.md); startup
 remains unsourced.
+
+## Exact closure: independent allocation and cipher-size captures
+
+The native allocation at 0043C40C first loads the unpacked length, calls
+malloc, then reloads metadata and publishes the returned pointer. Each
+cipher call consumes one freshly captured packed size for both its size
+and limit arguments. Preserve the two distinct captures across the cipher
+calls instead of retaining one header or size snapshot throughout decoding.
+The decompressor continues to read the live header and destination after
+both transforms; the final payload publication remains unchanged.
+
+The ordinary C++ locals for allocation size, returned allocation, and
+first/second cipher sizes reproduce the native register schedule. The
+fresh selected 20-TU cold producer has a verified receipt and full
+441-byte primary PE/MAP/PDB ownership. Strict complete comparison binds
+all 18 linked fields and reports zero byte differences, closing the
+previous six register-byte differences at 192/194/201/213/236/239.
+No compiler recipe change, inline assembly, artificial padding or
+register-forcing declaration is used. All 14 existing real CRT reader
+fixtures pass, including live size reloads and cleanup ownership. The
+larger integrated replay-menu-file fixture was interrupted during its
+build in this round and is not claimed as a passing result.

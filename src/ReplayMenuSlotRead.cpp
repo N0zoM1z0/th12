@@ -36,9 +36,13 @@ int __stdcall ReadReplayMenuSlot(ReplaySessionView *replay,const char *filename)
         self.metadata=reinterpret_cast<ReplaySlotDiskHeaderView *>(LoadResourceFile(filename,&fileSize,0));
         packed=reinterpret_cast<unsigned char *>(self.metadata)+0x24;
     }
-    self.unpackedBuffer=static_cast<unsigned char *>(malloc(self.metadata->unpackedSize));
-    ScatterXorBlocks(packed,self.metadata->packedSize,0x5e,0xe1,0x800,self.metadata->packedSize);
-    ScatterXorBlocks(packed,self.metadata->packedSize,0x7d,0x3a,0x40,self.metadata->packedSize);
+    const unsigned int unpackedSize = self.metadata->unpackedSize;
+    unsigned char *unpacked = static_cast<unsigned char *>(malloc(unpackedSize));
+    self.unpackedBuffer = unpacked;
+    const unsigned int firstPackedSize = self.metadata->packedSize;
+    ScatterXorBlocks(packed,firstPackedSize,0x5e,0xe1,0x800,firstPackedSize);
+    const unsigned int secondPackedSize = self.metadata->packedSize;
+    ScatterXorBlocks(packed,secondPackedSize,0x7d,0x3a,0x40,secondPackedSize);
     DecompressArchiveData(self.metadata->unpackedSize,packed,self.metadata->packedSize,self.unpackedBuffer);
     self.payload=self.unpackedBuffer;
     ReplaySlotStageHeaderView *stage=reinterpret_cast<ReplaySlotStageHeaderView *>(self.payload+0x70);
