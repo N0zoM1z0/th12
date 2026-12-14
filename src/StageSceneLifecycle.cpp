@@ -89,10 +89,12 @@ StageSceneStorageView::~StageSceneStorageView()
         if (index >= 0 && static_cast<unsigned int>(index) < 32)
         {
             AnimationDocumentView **slot=&reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch)->files[index];
-            if (*slot)
+            AnimationDocumentView *document = *slot;
+            if (document)
             {
-                DestroyAnimationDocument(*slot);
-                ::operator delete(*slot);
+                DestroyAnimationDocument(document);
+                AnimationDocumentView *released = *slot;
+                ::operator delete(released);
                 *slot=0;
             }
         }

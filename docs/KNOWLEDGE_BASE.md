@@ -7444,3 +7444,10 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   assignments recover native ABI and XOR-memory sequence for bits 3/1;
   all 242 CRT input/flag combinations preserve unrelated storage.
   See [SESSION_RESOURCE_FLAG_CONTROLS.md](SESSION_RESOURCE_FLAG_CONTROLS.md).
+
+- Stage destruction 00402CC0 closes strict cold 603/603 with all 47
+  linked fields. Explicitly capture the document before destruction and
+  reload the same slot for scalar deallocation. This natural C++ change
+  removes the four residual register differences, including generated
+  member cleanup register allocation. Actual CRT Stage lifecycle fixture
+  passes. See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).

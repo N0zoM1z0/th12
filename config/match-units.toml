@@ -6865,7 +6865,6 @@ linkages = [
 ]
 
 [units.destroy-stage-scene-storage]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageSceneLifecycle.cpp"
 inputs = ["src/StageSceneStorage.hpp", "src/StageSceneLifecycle.hpp"]

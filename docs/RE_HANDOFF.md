@@ -283,3 +283,8 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Independent session resource flag controls](SESSION_RESOURCE_FLAG_CONTROLS.md):
   004230E0, 00423100/20/40/60 cold exact 23/19/22/12/8 bytes;
   242 CRT cases pass, no standalone original callers recovered.
+
+- [Stage destructor exact closure](STAGE_LIFECYCLE.md#exact-closure-capture-the-document-and-reload-the-released-slot):
+  00402CC0 strict cold 603/603 with all 47 fields, four former register
+  differences eliminated. Actual CRT lifecycle fixture passes; separate
+  large resource-context recipes not rebuilt.

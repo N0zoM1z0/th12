@@ -15,7 +15,7 @@ cleanup order were verified directly.
 | Entry | Owner | Native bytes | Candidate bytes | Result |
 | --- | --- | ---: | ---: | --- |
 | 00402A40 | InitializeStageSceneStorage | 630 | 625 | frontier |
-| 00402CC0 | DestroyStageSceneStorage | 603 | 603 | frontier: four differences |
+| 00402CC0 | DestroyStageSceneStorage | 603 | 603 | exact (selected lifecycle graph) |
 | 004044F0 | LoadStageSceneStorage | 297 | 297 | frontier: seventeen differences |
 | 00403EC0 | StageSceneUpdateCallback | 10 | 7 | frontier |
 | 00403ED0 | StageSceneDrawCallback | 7 | 7 | exact |
@@ -163,3 +163,24 @@ Private reviews, CFG/operand audits, logs and complete comparisons are under
 `.analysis/stage-lifecycle/`. Superseded compiled snapshots were pruned during
 handoff cleanup; see [artifact retention](RE_ARTIFACTS.md). Commits stay local
 under the operator's no-push instruction.
+
+## Exact closure: capture the document and reload the released slot
+
+The native destructor loads the reserved animation document before testing
+for null, calls the actual document destruction owner, then reloads the
+same captured slot before scalar deallocation. Express both document
+lifetimes explicitly in ordinary C++; do not retain the destroyed document
+for the final free, or reload the renderer to choose another slot.
+
+The fresh selected lifecycle producer verifies the entire 603-byte primary
+PE/MAP/PDB contribution, including all 47 linked fields and EH/vector cleanup
+operands. The former four register-byte differences disappear, with no
+compiler recipe change. The real VC9 CRT Stage lifecycle fixture passes its
+loader, initialization, destruction and error/ownership examples. This
+closes the selected destructor, not the separate historical resource-context
+recipes or the complete Stage product. The latter contexts have not been
+rebuilt at this checkpoint.
+
+    scripts/repo-python scripts/build-match-unit.py --unit destroy-stage-scene-storage
+    scripts/repo-python scripts/compare-linked-function.py --unit destroy-stage-scene-storage
+    scripts/repo-python scripts/test-stage-lifecycle.py
