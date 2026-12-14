@@ -1300,3 +1300,4 @@ CopyAnimationTextureRect,0x00460B10,function
 SubtractMarkedSecondaryActorCounters,0x0041AD00,function
 RequestMarkedSecondaryActorState,0x0041AD90,function
 TransitionMarkedSecondaryActors,0x0041ADD0,function
+EmitSecondaryRecordsFromMatchingActors,0x0041B0B0,function

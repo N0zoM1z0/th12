@@ -1299,3 +1299,4 @@ CopyAnimationTextureRect
 SubtractMarkedSecondaryActorCounters
 RequestMarkedSecondaryActorState
 TransitionMarkedSecondaryActors
+EmitSecondaryRecordsFromMatchingActors
