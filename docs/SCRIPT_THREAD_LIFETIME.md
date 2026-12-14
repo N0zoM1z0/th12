@@ -111,3 +111,9 @@ frame save. Thread examples check selective reset, root/auxiliary lookup,
 stop-before-release, release-then-reset and an empty release. These are owned
 source examples, not original-game dual-runtime equivalence or malformed-stack
 safety. Address-anchor comparison images are never executed.
+
+The selected scheduler graph now also retains the existing variable-tag
+stack probe. All 32 actual interpreter push calls recover the native DL
+tag and stack-pointer argument contract; the 70-byte push owner remains
+nonexact. The real CRT stack fixture covers tag-before-source and
+live-top-before-source aliasing as well. See [interpreter context](SCRIPT_INTERPRETER.md#preserve-the-dynamic-typed-stack-calling-context).

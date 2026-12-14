@@ -31,6 +31,18 @@ static void StackExamples()
     assert(PopSecondaryValue(&stack, 0, &output) == 0);
     assert(output.bits == input.bits && stack.top == 0);
 
+    // A dynamic typed push stores its tag and advances top before reading
+    // the source word. The source can be a live word in the same stack.
+    stack.top = 0;
+    memset(stack.data, 0xa5, 8);
+    assert(PushSecondaryValue(&stack, 'i', stack.data) == 0);
+    assert(stack.top == 8 && stack.data[0] == 'i');
+    assert(PopSecondaryValue(&stack, 'i', &output) == 0);
+    assert(output.bits == 0xa5a5a569u && stack.top == 0);
+    assert(PushSecondaryValue(&stack, 'i', &stack.top) == 0);
+    assert(PopSecondaryValue(&stack, 'i', &output) == 0);
+    assert(output.integer == 4 && stack.top == 0);
+
     stack.top = 4088;
     assert(PushSecondaryValue(&stack, 'i', &input) == 0);
     assert(stack.top == 4096);

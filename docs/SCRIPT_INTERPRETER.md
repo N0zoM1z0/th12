@@ -415,3 +415,25 @@ mutating global destination callback, signed wraparound and a preserved
 lower stack cell, plus a trace reference callback which changes the next
 argument's type and reference mask. The selected scheduler was cold
 rebuilt; the resource graph and original-game behavior remain open.
+
+### Preserve the dynamic typed-stack calling context
+
+The previous scheduler-only LTCG graph specialized PushSecondaryValue to
+its two constant type tags and passed each tag on the stack. The original
+interpreter instead uses EAX for its stack, DL for the tag and one stacked
+value pointer; the independent generic push recipe retains that contract.
+Add the existing secondary-stack-values-context producer to the actual
+scheduler graph. It exercises the genuine variable-tag stack API, without
+changing any source declaration, adding fake parameters or forcing a
+register. The selected cold interpreter now passes DL at **all 32** push
+sites (23 integer, nine float), versus none in the scheduler-only graph.
+The push body is 70/71 bytes and uses native RET4 rather than RET8; its
+remaining indexed-store encoding still prevents exact acceptance. The
+interpreter retains 7,198/7,194 bytes, the 120h frame, all 198 linked roles,
+the complete 90-byte selector and interval deviation 65. Strict complete
+extent comparison still rejects. No exact credit is assigned.
+
+The independent real CRT stack fixture additionally verifies reading a
+source word aliased to the just-written tag and reading the live top after
+tag advancement; both examples pass. The previous interpreter fixture is
+unchanged. The historical resource graph is not rebuilt.
