@@ -1362,3 +1362,5 @@ CaptureReplaySaveTimestamp
 ReleaseScoreRecordingBuffers
 DestroyScoreRecordingWorkspace
 DeleteScoreRecordingWorkspace
+GetPauseRecordTimingRate
+GetReplayUpdateInterval

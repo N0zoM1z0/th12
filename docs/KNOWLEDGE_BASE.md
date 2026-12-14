@@ -7375,3 +7375,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   offset and captured stage copy verified by 15 CRT cases. Incremental
   diagnostic 1880/1856, all93 roles, 1216 differences; later offsets regress,
   nonexact. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).
+
+- Independent replay presentation 0043AE40 and 0043BAE0: typed live rate
+  query and direct replay update interval, cold exact 9/9 and 53/53,
+  all three linked fields. Unlike the registered auxiliary callback,
+  the interval owner has no runtime flags gate. See
+  [REPLAY_INDEPENDENT_PRESENTATION.md](REPLAY_INDEPENDENT_PRESENTATION.md).

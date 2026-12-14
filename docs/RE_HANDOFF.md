@@ -246,3 +246,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   0043D020/0043D0B0/0043D100 cold exact 45/45, 76/76 and 56/56;
   real CRT buffer combinations, deletion order, null and guard cases pass.
   Standalone original callers remain unverified.
+
+- Independent [replay presentation queries](REPLAY_INDEPENDENT_PRESENTATION.md):
+  0043AE40/0043BAE0 cold exact 9/9 and 53/53; seven float payloads and
+  900 signed-frame/input/mode/flags CRT cases pass. Standalone callers unknown.

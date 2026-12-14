@@ -1363,3 +1363,5 @@ CaptureReplaySaveTimestamp,0x0043BBE0,function
 ReleaseScoreRecordingBuffers,0x0043D020,function
 DestroyScoreRecordingWorkspace,0x0043D0B0,function
 DeleteScoreRecordingWorkspace,0x0043D100,function
+GetPauseRecordTimingRate,0x0043AE40,function
+GetReplayUpdateInterval,0x0043BAE0,function
