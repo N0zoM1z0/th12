@@ -99,6 +99,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004079D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00407A30,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00407B20,unknown,StageTimerPredicates,indeterminate,unknown,th12-selection-timer-predicate-origin-2026-12-14
+0x00407B30,unknown,SecondaryActorStateTrackingFlags,indeterminate,unknown,th12-state-tracking-flags-origin-2026-12-14
 0x00407B50,unknown,SecondaryPositionAccess,indeterminate,unknown,th12-secondary-position-access-origin-2026-12-14
 0x00407B60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00407B80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

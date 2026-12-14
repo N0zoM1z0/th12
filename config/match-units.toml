@@ -38223,3 +38223,17 @@ symbol = "?AbsoluteSecondaryFloat@@YGMM@Z"
 target_address = 0x00408770
 size = 17
 linkages = []
+
+[units.secondary-actor-state-tracking-exclusion-flags]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorStateTrackingFlags.cpp"
+inputs = ["src/SecondaryActorStateTrackingFlags.hpp", "src/SecondaryActorConstruction.hpp"]
+support_sources = ["probes/secondary-actor-state-tracking-flags-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorStateTrackingFlags"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorStateTrackingFlagsProbe@8"
+functions = ["SecondaryActorStateHasTrackingExclusionFlags"]
+symbol = "?SecondaryActorStateHasTrackingExclusionFlags@@YGHPBUSecondaryActorConstructionState@@@Z"
+target_address = 0x00407B30
+size = 26
+linkages = []
