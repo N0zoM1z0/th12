@@ -257,3 +257,27 @@ six replay-menu file/compression/decompression round trips pass,
 including multi-chunk, rollover, repeat-save and menu-load cases.
 This resolves the earlier interrupted integration test. The original
 game and diagnostic anchor images were not executed.
+
+## Keep the captured compressed byte count across transforms
+
+At 0043BF87 the native writer reads the compressor output length once
+after freeing the uncompressed allocation. Both gather transforms and
+the subsequent disk-header packed length and compressed write use that
+same captured integer. Preserve this lifetime explicitly rather than
+re-reading the address-escaped compressor size local between calls.
+The header's USER offset still uses its freshly published packedSize.
+
+The retained-provider complete diagnostic stays at 1880/1856 bytes,
+all 93 linked fields and 1216 differing positions. Offset deviation
+remains 1533; this is a source-contract recovery, not a new codegen
+match. Pointer-walking serialization controls reached 1871/1856
+(deviation 785, 1418 differences) and 1840/1856 (deviation 1605,
+1260 differences). Neither is retained. The selected source continues
+to require a fresh cold receipt.
+
+The real VC9 CRT fixture now passes sixteen cases, including a cipher
+observation hook that changes the still-live compressor output slot
+after the first gather. The second gather, disk header and actual file
+length must all retain the original compressed byte count. This is a
+bounded source-contract fixture, not evidence that the actual cipher
+modifies the slot.

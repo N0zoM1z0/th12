@@ -7433,3 +7433,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   All 16 writer CRT cases and six actual-file codec round trips pass;
   the complete diagnostic remains 1880/1856, 93/93 fields and 1216
   differences. No exact credit. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).
+
+- Replay slot writer 0043BC10: capture the compressor's returned length
+  once after free, keep it through both gather transforms and the disk
+  write. The changed real CRT fixture passes all 16 cases, including
+  a replaced output-slot value; complete diagnostic unchanged
+  1880/1856 and all 93 roles. See [REPLAY_MENU_SLOT_SAVE.md](REPLAY_MENU_SLOT_SAVE.md).
