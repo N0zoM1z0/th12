@@ -37,10 +37,11 @@ void Reset()
     }
     File()=&files[0];calls=0;missing=-1;
 }
-void CheckStart(int omitted)
+typedef void (__stdcall *StartOwner)(MainRuntimeView *, const CameraVector *);
+void CheckStart(StartOwner start, int omitted)
 {
     Reset();missing=omitted;
-    StartRuntimeLoadingPresentation(Runtime(),&offset);
+    start(Runtime(),&offset);
     assert(calls==3 && loading.state==1);
     for(int i=0;i<3;++i)
     {
@@ -48,7 +49,7 @@ void CheckStart(int omitted)
         if(i==omitted)assert(vms[i].offset.x==-99.0f && vms[i].offset.y==-99.0f && vms[i].offset.z==-99.0f);
         else assert(!memcmp(&vms[i].offset,&offset,sizeof(offset)));
     }
-    StartRuntimeLoadingPresentation(Runtime(),0);
+    start(Runtime(),0);
     assert(calls==3 && loading.state==1);
 }
 }
@@ -77,10 +78,14 @@ int main()
 {
     lists=static_cast<AnimationBindingListsView *>(calloc(1,sizeof(*lists)));
     assert(lists);g_RenderBatch=reinterpret_cast<RenderBatchView *>(lists);
-    for(int i=-1;i<3;++i)CheckStart(i);
-    Reset();loading.state=-1;
-    StartRuntimeLoadingPresentation(Runtime(),0);
-    assert(!calls && loading.state==-1 && g_RuntimeLoadingAnimations[0].value==0x100);
+    const StartOwner starts[] = {StartRuntimeLoadingPresentation, StartRuntimeLoadingPresentationB};
+    for (unsigned int j=0;j<sizeof(starts)/sizeof(starts[0]);++j)
+    {
+        for(int i=-1;i<3;++i)CheckStart(starts[j],i);
+        Reset();loading.state=-1;
+        starts[j](Runtime(),0);
+        assert(!calls && loading.state==-1 && g_RuntimeLoadingAnimations[0].value==0x100);
+    }
 
     Reset();
     HANDLE old=CreateEventA(0,TRUE,TRUE,0);

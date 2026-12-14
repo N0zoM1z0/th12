@@ -38,3 +38,31 @@ gating and real event-handle closure by Stop. The selected native
 comparison includes the actual factory rather than that observer.
 No original-game runtime equivalence or complete loading caller
 closure is claimed.
+
+
+## Independently emitted second loading-start owner
+
+The previously unlisted complete native entry 00430720--00430838 has
+the same 281-byte instruction and data layout as 004305A0, with exactly
+six relative call displacements adjusted for its address. All six decoded
+targets and seven absolute field roles agree. Adjacent INT3 bytes delimit
+the whole owner; executable E8/E9 and whole-image absolute scans find
+no entry/interior reference candidates. The standalone caller, nominal
+source declaration and provenance remain unknown.
+
+The shared natural implementation now exposes two independent entry
+functions through an inline body, not a call to the other native entry.
+Both complete primary contributions in the selected cold graph occupy
+distinct addresses, each **275/281** with all 13 linked roles and no
+unbound fields (summed field-offset deviation 78). Independent probe
+controls consuming the actual factory return or performing a subsequent
+lookup did not change the previous 275-byte contribution. The remaining
+factory register assignment and hidden-result staging differ; neither
+loading entry is exact. The existing 16-byte worker-stop unit passes
+strict cold regression.
+
+The real CRT fixture now executes both start owners with all three
+independent missing-VM cases, live file replacement, partial ID
+publication, raw offsets and positive/negative state gates. The real
+worker-stop regression also passes. No original-game execution or
+whole-product closure is claimed.

@@ -1344,3 +1344,4 @@ GetReplayInputRecordCount,0x0043C950,function
 GetReplayInputTotalBytes,0x0043C970,function
 SaveReplayFrameCursor,0x0043C8E0,function
 SaveReplayFrameCursorBeforeStart,0x0043CAA0,function
+StartRuntimeLoadingPresentationB,0x00430720,function

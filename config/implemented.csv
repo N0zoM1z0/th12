@@ -1343,3 +1343,4 @@ GetReplayInputRecordCount
 GetReplayInputTotalBytes
 SaveReplayFrameCursor
 SaveReplayFrameCursorBeforeStart
+StartRuntimeLoadingPresentationB

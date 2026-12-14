@@ -11,9 +11,8 @@ struct LoadingFileView
     void *file;
 };
 typedef char LoadingFileOffset[offsetof(LoadingFileView,file)==0x58c ? 1 : -1];
-}
 
-void __stdcall StartRuntimeLoadingPresentation(MainRuntimeView *runtime,
+__forceinline void StartPresentation(MainRuntimeView *runtime,
     const CameraVector *offset)
 {
     RuntimeLoadingPresentationView *loading =
@@ -45,6 +44,22 @@ void __stdcall StartRuntimeLoadingPresentation(MainRuntimeView *runtime,
     vm = reinterpret_cast<AnimationBindingVmView *>(
         FindAnimationVmById(renderer, g_RuntimeLoadingAnimations[2]));
     if (vm) vm->offset = *offset;
+}
+
+}
+
+// Two independently emitted complete native start owners have the same
+// control flow and field bindings, with different relative displacements.
+void __stdcall StartRuntimeLoadingPresentation(MainRuntimeView *runtime,
+    const CameraVector *offset)
+{
+    StartPresentation(runtime, offset);
+}
+
+void __stdcall StartRuntimeLoadingPresentationB(MainRuntimeView *runtime,
+    const CameraVector *offset)
+{
+    StartPresentation(runtime, offset);
 }
 
 void __stdcall StopRuntimeSessionWorker(MainRuntimeView *runtime)

@@ -5,4 +5,6 @@
 
 void __stdcall StartRuntimeLoadingPresentation(MainRuntimeView *runtime,
     const CameraVector *offset);
+void __stdcall StartRuntimeLoadingPresentationB(MainRuntimeView *runtime,
+    const CameraVector *offset);
 void __stdcall StopRuntimeSessionWorker(MainRuntimeView *runtime);

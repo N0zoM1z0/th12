@@ -13,6 +13,7 @@ extern "C" void __stdcall RuntimeLoadingPresentationStartProbe(MainRuntimeView *
     case 1: StopRuntimeSessionWorker(runtime); break;
     case 2: worker->Stop(); break;
     case 3: CreateSceneAnimationVmId(file, script, layer, offset, flags); break;
+    case 4: StartRuntimeLoadingPresentationB(runtime, offset); break;
     default: FindAnimationVmById(renderer, id); break;
     }
 }

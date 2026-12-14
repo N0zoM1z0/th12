@@ -639,6 +639,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00430590,unknown,RuntimeLoadingPresentationStart,indeterminate,unknown,th12-runtime-loading-start-origin-2026-12-13
 0x004305A0,unknown,RuntimeLoadingPresentationStart,indeterminate,unknown,th12-runtime-loading-start-origin-2026-12-13
 0x004306C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00430720,unknown,RuntimeLoadingPresentationStart,indeterminate,unknown,th12-runtime-loading-presentation-b-origin-2026-12-14
 0x00430840,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00430910,unknown,RenderDevice,indeterminate,unknown,th12-render-device-origin-2026-11-25
 0x00430A70,unknown,StageDrawing,indeterminate,unknown,th12-stage-drawing-origin-2026-11-26
