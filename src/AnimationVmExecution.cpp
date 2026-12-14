@@ -1119,28 +1119,30 @@ FrameUpdate:
         if (vm->angularVelocity.y != 0.0f)
         {
             float delta = vm->angularVelocity.y * g_AnimationTimeScale;
-            float angle = AddAngles(vm->rotation.y, delta);
+            // Retain the returned angle until the flag update and final float store.
+            double angle = AddAngles(vm->rotation.y, delta);
             vm->flags |= 4;
             vm->rotation.y = angle;
         }
         if (vm->angularVelocity.z != 0.0f)
         {
             float delta = vm->angularVelocity.z * g_AnimationTimeScale;
-            float angle = AddAngles(vm->rotation.z, delta);
+            double angle = AddAngles(vm->rotation.z, delta);
             vm->flags |= 4;
             vm->rotation.z = angle;
         }
         if (vm->scaleVelocity.y != 0.0f)
         {
-            float delta = vm->scaleVelocity.y * g_AnimationTimeScale;
+            // The native product stays wide until the final scale addition.
+            double delta = static_cast<double>(vm->scaleVelocity.y) * g_AnimationTimeScale;
             vm->flags |= 8;
-            vm->scale.y = delta + vm->scale.y;
+            vm->scale.y = static_cast<float>(delta + vm->scale.y);
         }
         if (vm->scaleVelocity.x != 0.0f)
         {
-            float delta = vm->scaleVelocity.x * g_AnimationTimeScale;
+            double delta = static_cast<double>(vm->scaleVelocity.x) * g_AnimationTimeScale;
             vm->flags |= 0xc;
-            vm->scale.x = delta + vm->scale.x;
+            vm->scale.x = static_cast<float>(delta + vm->scale.x);
         }
         vm->uvOffset.x = vm->uvVelocity.x * g_AnimationTimeScale + vm->uvOffset.x;
         if (vm->uvOffset.x >= 1.0f) vm->uvOffset.x -= 1.0f;

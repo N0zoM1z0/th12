@@ -709,3 +709,31 @@ existing maintained providers. Eight new examples exercise both actual
 child factories and all four offset reference masks, rounding large
 signed integers, preserving signed zero and a reference-looking literal,
 and continuing to the following parent marker. All pass.
+
+### Retain wide angular results and scale motion until final publication
+
+The native Y/Z rotation updates write the flag after calling AddAngles
+and store the returned x87 value directly. A double result capture
+retains that order without the extra single-word spill/reload. The
+scale Y/X paths likewise multiply velocity by the live time scale,
+set the flag, add the old scale, then narrow once. The old float delta
+rounded the product too early. Explicit wide product captures restore
+both native instruction sequences without changing the time input or
+axis ordering.
+
+The full retained-object diagnostic is 13,120/12,992 bytes (previous
+13,152), all 435 native linked roles and 112 table entries, with no
+missing or extra roles. Interval deviation improves from 540 to 508;
+the final frame interval is 2,751/2,719 (previous 2,783). The angular
+result-only control gives 13,136 bytes and deviation 524. Sharing the
+angular input delta has no effect; a separate position Z input capture
+worsens the interval audit. Neither is selected. The native complete
+extent remains unmatched; the diagnostic reuses unchanged provider
+objects and is not a new cold receipt.
+
+The affected real VC9 CRT source fixture recompiles the interpreter
+and test driver and passes all examples, including signed scale
+products at the single-precision rounding boundary (4097 squared
+plus one, and its negative counterpart), simultaneous XYZ angular
+motion, flags and fractional clock advancement. No original-game
+runtime equivalence or new exact credit is claimed.

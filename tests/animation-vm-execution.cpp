@@ -164,6 +164,33 @@ void EntryAndClock()
     assert(Execute(vm) == 0 && vm.time.current == 0 && vm.time.fraction == 0.25f);
     g_AnimationTimeScale = 1.0f;
 }
+void FrameMotionPrecision()
+{
+    Program program;
+    program.Add(0, 30000);
+    Vm vm;
+    Start(vm, program);
+    // 4097 * 4097 = 16785409. Rounding the product before adding 1
+    // would produce 16785408 instead of the native final 16785410.
+    g_AnimationTimeScale = 4097.0f;
+    vm.scale.x = 1.0f;
+    vm.scale.y = -1.0f;
+    vm.scaleVelocity.x = 4097.0f;
+    vm.scaleVelocity.y = -4097.0f;
+    assert(Execute(vm) == 0);
+    assert(vm.scale.x == 16785410.0f && vm.scale.y == -16785410.0f);
+    assert((vm.flags & 0xc) == 0xc && vm.time.current == 4097);
+    assert(g_AnimationTimeScale == 4097.0f);
+
+    Start(vm, program);
+    g_AnimationTimeScale = 0.5f;
+    vm.rotation.x = 0.25f; vm.rotation.y = -0.5f; vm.rotation.z = 1.0f;
+    vm.angularVelocity.x = 0.5f; vm.angularVelocity.y = 0.5f; vm.angularVelocity.z = -1.0f;
+    assert(Execute(vm) == 0);
+    assert(vm.rotation.x == 0.5f && vm.rotation.y == -0.25f && vm.rotation.z == 0.5f);
+    assert((vm.flags & 0xc) == 4 && vm.time.fraction == 0.5f);
+    g_AnimationTimeScale = 1.0f;
+}
 void ArithmeticAndReferences()
 {
     Program program;
@@ -2055,7 +2082,7 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
+    EntryAndClock(); FrameMotionPrecision(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); RoundedChildOffsets(); DefaultTweenControlCopies();
