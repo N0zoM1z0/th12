@@ -737,3 +737,37 @@ products at the single-precision rounding boundary (4097 squared
 plus one, and its negative counterpart), simultaneous XYZ angular
 motion, flags and fractional clock advancement. No original-game
 runtime equivalence or new exact credit is claimed.
+
+### Capture full color operands and the pre-duration rotation target
+
+The native primary and secondary color tween arms capture their current
+B/G/R bytes, resolve the integer B/G/R target operands in reverse index
+order and pack them into three bytes before the duration read. Retain the
+full integer values in the source until packing, rather than truncating
+each local at declaration. For the rotation tween, form the rounded
+three-component target before reading the duration, as the native stack
+vector at 456B4Ah precedes that resolver call. The initial rotation and
+both independent external control-vector copies remain live after the
+duration read.
+
+The selected retained-provider diagnostic relink is **13,104/12,992**
+bytes (previous 13,120), all 435 linked roles and 112 switch entries, with
+no missing or extra roles. Summed destination-interval deviation decreases
+from 508 to 484. The rotation interval no longer appears among the
+nonmatching interval lengths; the cubic-position interval is 479/460
+(previous 491/460). The primary color interval is still 159/168. The
+whole result reflects frame/local allocation effects, not a claim of
+matching individual instruction encodings. Single color-arm changes
+were unchanged, the two color arms together gave deviation 492, and
+rotation-only gave 500. Explicit per-channel reference branches were
+also tested; the best such control reached deviation 482 but grew the
+extent to 13,120 and overshot the primary color interval to 177/168.
+The combined capture form is selected. No new cold receipt or exact
+credit is claimed; the complete extent remains unequal.
+
+The affected real VC9 CRT fixture recompiles the changed interpreter
+and test driver and relinks maintained providers. It passes 32 new
+primary/secondary color reference-mask examples, including signed and
+wide integer truncation, ignored mode reference bit and literal
+reference-looking words, two random B/G/R order examples, and one
+rotation Z/Y/X random-target example. Existing cases also pass.

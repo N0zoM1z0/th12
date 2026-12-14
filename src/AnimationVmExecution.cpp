@@ -564,10 +564,12 @@ Dispatch:
     case 57:
     {
         unsigned char initial[3] = {vm->color.bytes.blue, vm->color.bytes.green, vm->color.bytes.red};
-        unsigned char blue = static_cast<unsigned char>(Integer(vm, instruction, 4));
-        unsigned char green = static_cast<unsigned char>(Integer(vm, instruction, 3));
-        unsigned char red = static_cast<unsigned char>(Integer(vm, instruction, 2));
-        unsigned char target[3] = {blue, green, red};
+        // Resolve full integer lanes in B/G/R order before packing the target.
+        int blue = Integer(vm, instruction, 4);
+        int green = Integer(vm, instruction, 3);
+        int red = Integer(vm, instruction, 2);
+        unsigned char target[3] = {static_cast<unsigned char>(blue),
+            static_cast<unsigned char>(green), static_cast<unsigned char>(red)};
         int duration = Integer(vm, instruction, 0);
         ConfigureAnimationColorTween(Tweens(vm), duration, instruction->Operands()[1].bytes[0], initial, target);
         break;
@@ -584,10 +586,11 @@ Dispatch:
     {
         unsigned char initial[3] = {vm->secondaryColor.bytes.blue, vm->secondaryColor.bytes.green,
             vm->secondaryColor.bytes.red};
-        unsigned char blue = static_cast<unsigned char>(Integer(vm, instruction, 4));
-        unsigned char green = static_cast<unsigned char>(Integer(vm, instruction, 3));
-        unsigned char red = static_cast<unsigned char>(Integer(vm, instruction, 2));
-        unsigned char target[3] = {blue, green, red};
+        int blue = Integer(vm, instruction, 4);
+        int green = Integer(vm, instruction, 3);
+        int red = Integer(vm, instruction, 2);
+        unsigned char target[3] = {static_cast<unsigned char>(blue),
+            static_cast<unsigned char>(green), static_cast<unsigned char>(red)};
         int duration = Integer(vm, instruction, 0);
         ConfigureAnimationSecondaryColorTween(Tweens(vm), duration, instruction->Operands()[1].bytes[0], initial, target);
         break;
@@ -605,12 +608,13 @@ Dispatch:
         float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 4));
         float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 3));
         float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
+        // The native rotation target is captured before the duration read.
+        CameraVector target = {x, y, z};
         vm->rotationTween.duration = Integer(vm, instruction, 0);
         memcpy(&vm->rotationTween.control1, &g_AnimationExternalVector, sizeof(CameraVector));
         memcpy(&vm->rotationTween.control2, &g_AnimationExternalVector, sizeof(CameraVector));
         vm->rotationTween.mode = instruction->Operands()[1].integer;
         vm->rotationTween.initial = vm->rotation;
-        CameraVector target = {x, y, z};
         vm->rotationTween.target = target;
         ResetVector(vm->rotationTween);
         vm->flags |= 4;

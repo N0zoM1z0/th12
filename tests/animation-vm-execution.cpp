@@ -1003,6 +1003,84 @@ void DefaultTweenControlCopies()
     }
     g_AnimationExternalVector = oldDefaults;
 }
+void ColorTweenOperandCaptures()
+{
+    const RandomStateView saved = g_TextRandomState;
+    const RandomStateView seed = {0x1234, 0, 0};
+    for (int secondary = 0; secondary <= 1; ++secondary)
+    {
+        for (unsigned int mask = 0; mask < 16; ++mask)
+        {
+            Program program;
+            Command &command = program.Add(secondary ? 78 : 57, 0,
+                static_cast<unsigned short>((mask & 1) | ((mask & 14) << 1) | 2));
+            command.args[0].integer = (mask & 1) ? 10003 : 19;
+            command.args[1].bytes[0] = 0x83;
+            command.args[2].integer = (mask & 2) ? 10000 : 10022;
+            command.args[3].integer = (mask & 4) ? 10001 : -3;
+            command.args[4].integer = (mask & 8) ? 10002 : 0x1234;
+            program.Add(2);
+            Vm vm; Start(vm, program);
+            vm.integers[0] = -1; vm.integers[1] = 0x3456;
+            vm.integers[2] = INT_MIN + 0x78; vm.integers[3] = 23;
+            vm.color.value = 0x11223344; vm.secondaryColor.value = 0x55667788;
+            g_TextRandomState = seed;
+            assert(Execute(vm) == 1);
+            const AnimationIntVectorTween &tween = secondary ? vm.secondaryColorTween : vm.colorTween;
+            const AnimationIntVectorTween &other = secondary ? vm.colorTween : vm.secondaryColorTween;
+            assert(tween.duration == ((mask & 1) ? 23 : 19) && tween.mode == 0x83);
+            assert(tween.initial.x == (secondary ? 0x88 : 0x44));
+            assert(tween.initial.y == (secondary ? 0x77 : 0x33));
+            assert(tween.initial.z == (secondary ? 0x66 : 0x22));
+            assert(tween.target.x == ((mask & 8) ? 0x78 : 0x34));
+            assert(tween.target.y == ((mask & 4) ? 0x56 : 0xfd));
+            assert(tween.target.z == ((mask & 2) ? 0xff : (10022 & 255)));
+            assert(!other.duration && !memcmp(&g_TextRandomState, &seed, sizeof(seed)));
+        }
+        Program program;
+        Command &command = program.Add(secondary ? 78 : 57, 0, 0x1c);
+        command.args[0].integer = 19;
+        command.args[2].integer = command.args[3].integer = command.args[4].integer = 10022;
+        program.Add(2);
+        Vm vm; Start(vm, program);
+        g_TextRandomState = seed;
+        RandomStateView expected = seed;
+        unsigned int blue = RandomNext32(&expected) & 255u;
+        unsigned int green = RandomNext32(&expected) & 255u;
+        unsigned int red = RandomNext32(&expected) & 255u;
+        assert(Execute(vm) == 1);
+        const AnimationIntVectorTween &tween = secondary ? vm.secondaryColorTween : vm.colorTween;
+        assert(tween.target.x == blue && tween.target.y == green && tween.target.z == red);
+        assert(!memcmp(&g_TextRandomState, &expected, sizeof(expected)));
+    }
+    g_TextRandomState = saved;
+}
+void RotationTweenTargetCapture()
+{
+    const RandomStateView saved = g_TextRandomState;
+    const RandomStateView seed = {0x1234, 0, 0};
+    Program program;
+    Command &command = program.Add(59, 0, 0x1d);
+    command.args[0].integer = 10003;
+    command.args[1].integer = 3;
+    command.args[2].real = command.args[3].real = command.args[4].real = 10011.0f;
+    program.Add(2);
+    Vm vm; Start(vm, program);
+    vm.integers[3] = 23;
+    vm.rotation.x = 1.0f; vm.rotation.y = 2.0f; vm.rotation.z = 3.0f;
+    g_TextRandomState = seed;
+    RandomStateView expected = seed;
+    float z = AnimationRandomUnit(&expected);
+    float y = AnimationRandomUnit(&expected);
+    float x = AnimationRandomUnit(&expected);
+    assert(Execute(vm) == 1);
+    assert(vm.rotationTween.duration == 23 && vm.rotationTween.mode == 3);
+    assert(vm.rotationTween.initial.x == 1.0f && vm.rotationTween.initial.y == 2.0f && vm.rotationTween.initial.z == 3.0f);
+    assert(vm.rotationTween.target.x == x && vm.rotationTween.target.y == y && vm.rotationTween.target.z == z);
+    assert(vm.flags & 4);
+    assert(!memcmp(&g_TextRandomState, &expected, sizeof(expected)));
+    g_TextRandomState = saved;
+}
 void ScaleTweenOperandOrder()
 {
     const RandomStateView saved = g_TextRandomState;
@@ -2086,7 +2164,7 @@ int main()
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); RoundedChildOffsets(); DefaultTweenControlCopies();
-    ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); GeometryAndTweenPhase();
+    ColorTweenOperandCaptures(); RotationTweenTargetCapture(); ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
     PositionedScriptBinding();
