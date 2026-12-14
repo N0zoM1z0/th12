@@ -30,14 +30,21 @@ int __stdcall DrawScenePrimitive16(RenderBatchView *renderer,float x,float y,flo
     ScenePrimitiveVertex *v=buffer->next;
     if(v+count+1<reinterpret_cast<ScenePrimitiveVertex *>(&buffer->next))
     {
+        // Preserve the original submission count and a separate live angle.
+        float currentAngle=angle;
         float step=static_cast<float>(static_cast<double>(6.28318530717958647692f)/count);
-        for(int remaining=count+1;remaining>0;--remaining,++v)
+        int remaining=count+1;
+        if(remaining>0)
         {
-            v->position.SetPolar(angle,radius);
-            v->color=color;
-            v->position.x=x+v->position.x;v->position.y=v->position.y+y;
-            v->z=0;v->rhw=1;
-            angle=AddAngles(angle,step);
+            do
+            {
+                v->position.SetPolar(currentAngle,radius);
+                v->color=color;
+                v->position.x=x+v->position.x;v->position.y=v->position.y+y;
+                v->z=0;v->rhw=1;
+                ++v;
+                currentAngle=AddAngles(currentAngle,step);
+            }while(--remaining);
         }
         SelectDiffuse(renderer);
         Device()->DrawPrimitiveUP(D3DPT_LINESTRIP,count,buffer->next,sizeof(ScenePrimitiveVertex));

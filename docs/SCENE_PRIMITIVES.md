@@ -145,3 +145,32 @@ billboard wrapper 39/33. Projected wrapper remains 48/48 with seven byte
 differences at offsets 1/2/3/9/10/12/14. No nonexact owner receives partial
 credit. Full reports for all 22 owners and the frozen candidate ownership/field
 summary remain in the private analysis directory.
+
+### Restore the outline angle local and fixed countdown
+
+The native outline retains its incoming primitive count for capacity,
+submission and final vertex cursor advancement. The drawing loop uses
+a separately captured live angle, a rounded angular step and count+1
+iterations, advancing the vertex cursor before updating the live angle
+and decrementing the loop count. Preserve these natural locals and
+the shared countdown tail instead of updating the incoming angle and
+testing a signed for-loop counter after every vertex. The strict capacity
+guard and live device and buffer accesses remain unchanged.
+
+In the actual retained-provider scene drawing graph, the outline is
+**378/375** bytes (prior 364), all eleven external field roles, and
+field-offset deviation falls from 186 to 12. It restores the native
+stacked renderer input and RET28. A separate wide-coordinate variant
+produces 373 bytes but deviation 62; advancing after the angle call
+gives 377 bytes and deviation 24. The selected version preserves the
+actual native iteration order rather than selecting on size alone.
+The native dispatcher benefits from the real ABI and now has
+1264/1264 bytes, all 57 roles and external offset deviation 8.
+No exact credit for either owner is assigned. Fresh cold verification
+is required.
+
+Five additional real CRT outline examples (counts 1, 2, 3, 7, 9)
+check every emitted vertex against actual polar and angle helpers,
+the original submission count, buffer cursor, draw counter, and
+untouched following guard vertex. All existing immediate primitive
+fixture cases pass.

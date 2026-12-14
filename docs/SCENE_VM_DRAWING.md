@@ -222,3 +222,17 @@ Four additional real CRT cases check the Z first-stage 2^24 rounding
 boundary with independent output and all three VM-vector aliases. The
 full fixture passes, including all primitive dispatch and prior alias
 examples. No target-runtime equivalence or exact credit is claimed.
+
+### Restore native dispatcher extent through the real outline caller
+
+The actual outline provider's separate live angle and countdown
+recover the native stacked renderer and RET28 call boundary. The
+retained-provider dispatcher now produces **1264/1264** bytes with
+all 57 roles (30 local, 27 external), native aligned 24h frame and
+EBX VM receiver. External field-offset deviation improves from 10
+to 8. The outline has 378/375 bytes and all eleven roles, with
+field-offset deviation 12 (previous 186). See the [outline recovery](SCENE_PRIMITIVES.md#restore-the-outline-angle-local-and-fixed-countdown).
+The complete position helper remains 115/115 with 20 differences,
+and the strip and fan contributions remain 294 and 246 bytes.
+No exact dispatcher credit is claimed; the native extent alone is
+insufficient and fresh cold comparison is pending.

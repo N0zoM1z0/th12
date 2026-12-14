@@ -80,6 +80,26 @@ void Circles()
     Reset();ScenePrimitiveVertex *end=reinterpret_cast<ScenePrimitiveVertex *>(&Buffer(a).next);Buffer(a).next=end-5;
     assert(DrawScenePrimitive16(a,0,0,1,0,4,7)==0 && !draws && !eventCount && Buffer(a).next==end-5 && !a->drawCalls);
     Buffer(a).next=end-6;DrawScenePrimitive16(a,0,0,1,0,4,7);assert(draws==1 && Buffer(a).next==end-1);
+    const int counts[]={1,2,3,7,9};
+    for(unsigned int i=0;i<sizeof(counts)/sizeof(counts[0]);++i)
+    {
+        Reset();
+        int count=counts[i];
+        float angle=0.375f;
+        float step=static_cast<float>(static_cast<double>(6.28318530717958647692f)/count);
+        memset(base,0xa5,(count+2)*sizeof(*base));
+        ScenePrimitiveVertex guard;memcpy(&guard,base+count+1,sizeof(guard));
+        assert(DrawScenePrimitive16(a,7.25f,-2.5f,3.0f,angle,count,0xaabbccdd)==0);
+        assert(draws==1 && submissions[0].count==static_cast<unsigned int>(count));
+        assert(submissions[0].pointer==base && Buffer(a).next==base+count+1 && a->drawCalls==1);
+        for(int j=0;j<=count;++j)
+        {
+            ScenePrimitivePoint expected;expected.SetPolar(angle,3.0f);
+            Vertex(base[j],7.25f+expected.x,expected.y-2.5f,0xaabbccdd);
+            angle=AddAngles(angle,step);
+        }
+        assert(!memcmp(base+count+1,&guard,sizeof(guard)));
+    }
     ScenePrimitivePoint point;point.SetPolar(0,-3);Near(point.x,-3);Near(point.y,0);
     point.SetPolar(1.5707963267948966f,3);Near(point.x,0);Near(point.y,3);
 }
