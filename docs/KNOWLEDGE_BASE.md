@@ -7333,3 +7333,7 @@ caller without declaring a fake private convention.
 - [Replay preparation conditional stage reload](REPLAY_SESSION_PREPARATION.md#restore-conditional-playback-stage-reload):
   completion at stage 3 causes a second live index read; other stages reuse
   the captured index for the frame cursor.
+
+The independently emitted [replay input chunk deleting owner](REPLAY_INPUT_CHUNK_DELETION.md)
+at 0043CC90 uses the actual intrusive-link destructor and CRT operator delete;
+64/64 bytes and its sole native linked field match cold.

@@ -39724,3 +39724,19 @@ symbol = "?GetReplayInputHeldFrames@@YGIPBUReplayInputRepeatView@@I@Z"
 target_address = 0x0043CA40
 size = 29
 linkages = []
+
+[units.delete-replay-input-chunk]
+artifact_kind = "linked-pe"
+source = "src/ReplayInputChunkDeletion.cpp"
+inputs = ["src/ReplayInputChunkDeletion.hpp", "src/ReplaySessionLifetime.hpp", "src/Chain.hpp"]
+support_sources = ["probes/replay-input-chunk-deletion-context.cpp"]
+output_dir = "build/match-linked/ReplayInputChunkDeletion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayInputChunkDeletionProbe@4"
+functions = ["DeleteReplayInputChunk"]
+symbol = "?DeleteReplayInputChunk@@YGPAUReplayInputChunkView@@PAU1@@Z"
+target_address = 0x0043CC90
+size = 64
+linkages = [
+  { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
+]

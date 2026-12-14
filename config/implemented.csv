@@ -1354,3 +1354,4 @@ ResetReplayRandomCalls
 GetReplayRandomSeed
 UnlinkReplayInputChunk
 GetReplayInputHeldFrames
+DeleteReplayInputChunk

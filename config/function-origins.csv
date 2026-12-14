@@ -778,6 +778,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043CB70,unknown,ReplayRecordInitialization,indeterminate,unknown,th12-replay-record-initialization-origin-2026-12-14
 0x0043CBB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043CC50,unknown,ReplayIndependentControls,indeterminate,unknown,th12-replay-independent-controls-origin-2026-12-14
+0x0043CC90,unknown,ReplayInputChunkDeletion,indeterminate,unknown,th12-replay-input-chunk-deletion-origin-2026-12-14
 0x0043CCD0,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26
 0x0043CD40,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26
 0x0043CD80,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26
