@@ -14,7 +14,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/session-lower-cleanup'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SessionLowerCleanup.cpp', 'src/SessionSettingValue.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationDocumentMark.cpp', 'tests/session-lower-cleanup.cpp']
+    sources = ['src/SessionLowerCleanup.cpp', 'src/ActorPopupIndependentLifetime.cpp', 'src/SessionSettingValue.cpp', 'src/SceneAnimationVm.cpp', 'src/ChainRemove.cpp', 'src/VmBindings.cpp', 'src/AnimationVmBindingOps.cpp', 'src/AnimationVmLookup.cpp', 'src/AnimationDocumentMark.cpp', 'tests/session-lower-cleanup.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

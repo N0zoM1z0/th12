@@ -1402,3 +1402,6 @@ ReleaseStageSceneStorage,0x00403000,function
 LoadStageSceneStorageChecked,0x00403EF0,function
 DeleteSoundTestMenu,0x0043D830,function
 ReleaseSoundTestMenu,0x0043D850,function
+DeleteActorPopupStorage,0x0043DDD0,function
+ConstructActorPopupSlot,0x0043DB30,function
+ConstructActorPopupStorage,0x0043DAF0,function

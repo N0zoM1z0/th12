@@ -1,4 +1,6 @@
 #include "SessionLowerCleanup.hpp"
+#include "ActorPopupIndependentLifetime.hpp"
+#include <new>
 #include "SessionHostLifetime.hpp"
 #include "MainRuntime.hpp"
 #include <assert.h>
@@ -22,6 +24,8 @@ namespace
 {
 ChainManagerView manager,lateManager;
 int mode,enters,leaves,notified,releasedNodes,freeStage;
+int popupDeletes;
+bool observePopupDelete;
 ChainElement *firstChain,*lateDraw;
 SessionListOwner44f4PrefixView *listOwner;
 SessionFileOwner43d4PrefixView *fileOwner;
@@ -66,6 +70,7 @@ ChainElement *Attach(ChainNode &head)
 void Reset(int which)
 {
     mode=which;enters=leaves=notified=releasedNodes=freeStage=0;
+    popupDeletes=0;observePopupDelete=false;
     firstChain=lateDraw=0;listOwner=0;fileOwner=0;vmOwner=0;fullOwner=0;capturedBlock=0;
     firstBuffer=replacementBuffer=oldData=lateData=0;
     block010=block014=block00c=blockIds=0;
@@ -113,6 +118,12 @@ void __cdecl operator delete(void *pointer)
         fullOwner->data=lateData;fullOwner->vm.generatedVertices=firstBuffer;
         g_SessionOwner43c4=reinterpret_cast<void *>(4);
         ++freeStage;
+    }
+    if(observePopupDelete && pointer==vmOwner)
+    {
+        assert(mode==2 && freeStage==1 && g_SessionOwner4524==reinterpret_cast<void *>(5));
+        assert(!vmOwner->vm.generatedVertices);
+        ++popupDeletes;
     }
     free(pointer);
 }
@@ -193,6 +204,54 @@ int main()
     g_SessionOwner4524=vmOwner;vmOwner->~SessionVmOwner4524PrefixView();
     assert(freeStage==1 && !vmOwner->vm.generatedVertices && g_SessionOwner4524==reinterpret_cast<void *>(5));
     operator delete(vmOwner);free(replacementBuffer);
+
+    // The standalone popup slot constructor changes only timer flag bit 0.
+    const unsigned int timerWords[]={0,1,2,3,0xffffffffu,0x80000001u};
+    for(unsigned int i=0;i<sizeof(timerWords)/sizeof(*timerWords);++i)
+    {
+        union { double alignment; unsigned char bytes[sizeof(ActorInstructionPopup)+8]; } guarded;
+        memset(guarded.bytes,0xa5,sizeof(guarded.bytes));
+        ActorInstructionPopup *slot=reinterpret_cast<ActorInstructionPopup *>(guarded.bytes+4);
+        slot->time.flags=timerWords[i];
+        unsigned char expected[sizeof(guarded.bytes)];
+        memcpy(expected,guarded.bytes,sizeof(expected));
+        const unsigned int flags=timerWords[i]&~1u;
+        memcpy(expected+4+offsetof(ActorInstructionPopup,time)+offsetof(SceneVmTimer,flags),&flags,4);
+        assert(new(slot) ActorInstructionPopup==slot);
+        assert(!memcmp(guarded.bytes,expected,sizeof(expected)));
+    }
+    Reset(0);
+    union { double alignment; unsigned char bytes[sizeof(SessionVmOwner4524PrefixView)+8]; } guarded;
+    memset(guarded.bytes,0xa5,sizeof(guarded.bytes));
+    SessionVmOwner4524PrefixView *popupStorage=reinterpret_cast<SessionVmOwner4524PrefixView *>(guarded.bytes+4);
+    assert(ConstructActorPopupStorage(popupStorage)==popupStorage && g_SessionOwner4524==popupStorage);
+    const unsigned char *body=reinterpret_cast<const unsigned char *>(popupStorage);
+    assert(popupStorage->stateFlags==2);
+    for(size_t i=4;i<sizeof(*popupStorage);++i)assert(!body[i]);
+    popupStorage->~SessionVmOwner4524PrefixView();
+    assert(!g_SessionOwner4524);
+    for(int i=0;i<4;++i)assert(guarded.bytes[i]==0xa5 && guarded.bytes[sizeof(guarded.bytes)-1-i]==0xa5);
+
+    // Invoke the independent deleting owner through the actual destructor,
+    // including both registered chains and the member free observation.
+    for(int locking=0;locking<2;++locking)
+    {
+        Reset(2);
+        vmOwner=ConstructActorPopupStorage(static_cast<SessionVmOwner4524PrefixView *>(operator new(sizeof(*vmOwner))));
+        vmOwner->updateChain=Attach(manager.updateHead.link);
+        vmOwner->drawChain=Attach(manager.drawHead.link);
+        g_MainRuntime.flags=locking?0x8000:0;
+        firstBuffer=vmOwner->vm.generatedVertices=malloc(4);
+        replacementBuffer=malloc(4);
+        observePopupDelete=true;
+        const size_t address=reinterpret_cast<size_t>(vmOwner);
+        assert(reinterpret_cast<size_t>(DeleteActorPopupStorage(vmOwner))==address);
+        observePopupDelete=false;
+        assert(popupDeletes==1 && freeStage==1 && g_SessionOwner4524==reinterpret_cast<void *>(5));
+        assert(!manager.updateHead.link.next && !manager.drawHead.link.next);
+        assert(enters==2*locking && leaves==2*locking && !g_MainRuntime.criticalDepth[0]);
+        free(replacementBuffer);
+    }
 
     Reset(3);
     SessionFileOwner43d4PrefixView file;memset(&file,0,sizeof(file));fileOwner=&file;

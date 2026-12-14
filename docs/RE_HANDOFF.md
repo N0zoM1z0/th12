@@ -322,3 +322,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Independent sound-test menu deleting entries](SOUND_TEST_MENU_INDEPENDENT_LIFETIME.md):
   0043D830/0043D850 cold exact 18/18 each; all four genuine linked
   fields, six real CRT lifecycle cases including guarded null release.
+
+- [Independent actor popup lifetime](ACTOR_POPUP_INDEPENDENT_LIFETIME.md):
+  0043DAF0/0043DB30/0043DDD0 cold exact 58/7/18, all five linked
+  fields. Actual parent/slot construction and deletion tests pass.

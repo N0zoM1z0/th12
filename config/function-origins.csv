@@ -841,9 +841,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D9F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043DAC0,unknown,SoundTestMenu,indeterminate,unknown,th12-sound-test-menu-origin-2026-12-13
 0x0043DAD0,unknown,SoundTestMenu,indeterminate,unknown,th12-sound-test-menu-origin-2026-12-13
+0x0043DAF0,unknown,ActorPopupIndependentLifetime,indeterminate,unknown,th12-actor-popup-independent-lifetime-origin-2026-12-14
+0x0043DB30,unknown,ActorPopupIndependentLifetime,indeterminate,unknown,th12-actor-popup-independent-lifetime-origin-2026-12-14
 0x0043DB40,unknown,ActorPopupInitialization,indeterminate,unknown,th12-popup-initialization-origin-2026-12-02
 0x0043DC30,unknown,SessionLowerCleanup,indeterminate,unknown,th12-session-lower-cleanup-origin-2026-11-26
 0x0043DD50,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043DDD0,unknown,ActorPopupIndependentLifetime,indeterminate,unknown,th12-actor-popup-independent-lifetime-origin-2026-12-14
 0x0043DDF0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043DE10,unknown,ActorPopupUpdate,indeterminate,unknown,th12-popup-update-origin-2026-12-02
 0x0043DEC0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

@@ -1401,3 +1401,6 @@ ReleaseStageSceneStorage
 LoadStageSceneStorageChecked
 DeleteSoundTestMenu
 ReleaseSoundTestMenu
+DeleteActorPopupStorage
+ConstructActorPopupSlot
+ConstructActorPopupStorage

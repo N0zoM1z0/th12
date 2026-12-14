@@ -7494,3 +7494,10 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   delete fields. Distinct original-pointer return and guarded void
   deletion; six real CRT lifetime cases under both lock modes pass.
   See [SOUND_TEST_MENU_INDEPENDENT_LIFETIME.md](SOUND_TEST_MENU_INDEPENDENT_LIFETIME.md).
+
+- Independent actor popup lifetime 0043DAF0/0043DB30/0043DDD0:
+  cold exact 58/7/18 bytes. Parent matches with the actual VM
+  constructor compiled as normal COFF; actual implicit slot
+  constructor and deleting entry match the small lifetime graph.
+  Nine additional guarded/lock-mode CRT cases pass.
+  See [ACTOR_POPUP_INDEPENDENT_LIFETIME.md](ACTOR_POPUP_INDEPENDENT_LIFETIME.md).
