@@ -1187,6 +1187,60 @@ void UvTweenCapturesAndGeneratedContinuation()
     }
     g_TextRandomState = saved;
 }
+void RibbonParentAndCursorCaptures()
+{
+    Program program;
+    program.Add(0, 100);
+    for (int mode = 9; mode <= 13; mode += 4)
+    {
+        for (int relation = 0; relation < 3; ++relation)
+        {
+            Vm vm, parent, grandparent;
+            Start(vm, program); Start(parent, program); Start(grandparent, program);
+            vm.flags = (static_cast<unsigned int>(mode) << 23) | 0x10000u;
+            vm.scale.x = 2.0f; vm.scale.y = 4.0f;
+            vm.position.x = 16777216.0f; vm.extraOffset.x = 1.0f; vm.offset.x = -16777216.0f;
+            vm.position.y = 20.0f; vm.extraOffset.y = 2.0f; vm.offset.y = 5.0f;
+            vm.position.z = 30.0f; vm.extraOffset.z = 3.0f; vm.offset.z = 6.0f;
+            parent.position.x = 100.0f; parent.extraOffset.x = -10.0f; parent.offset.x = 2.0f;
+            parent.position.y = 200.0f; parent.extraOffset.y = 11.0f; parent.offset.y = -3.0f;
+            parent.position.z = 300.0f; parent.extraOffset.z = -12.0f; parent.offset.z = 4.0f;
+            parent.parent = &grandparent;
+            grandparent.position.x = 1000.0f;
+            vm.parent = relation == 0 ? 0 : relation == 1 ? &parent : &vm;
+            vm.integers[0] = 4; vm.integers[1] = 3;
+            vm.secondaryColor.value = 0x12345678;
+            vm.uvCorners[0].x = 0.25f; vm.uvCorners[1].x = 0.5f;
+            vm.uvOffset.x = 0.25f; vm.uvOffset.y = 0.125f;
+            RenderVertex guarded[10], before;
+            memset(guarded, 0xa5, sizeof(guarded));
+            memcpy(&before, guarded, sizeof(before));
+            RenderVertex *vertices = guarded + 1;
+            vm.generated = vertices;
+            const float x = relation == 1 ? 92.0f : 0.0f;
+            const float y = relation == 0 ? 27.0f : relation == 1 ? 235.0f : 54.0f;
+            const float z = relation == 0 ? 39.0f : relation == 1 ? 331.0f : 78.0f;
+            assert(Execute(vm) == 0 && vm.generated == vertices);
+            assert(vertices[0].x == x + 5.0f && vertices[1].x == x + 3.0f);
+            assert(vertices[0].y == y && vertices[1].y == y);
+            for (int i = 0; i < 8; ++i)
+            {
+                assert(vertices[i].z == z && vertices[i].rhw == 1.0f);
+                assert(vertices[i].color == 0x12345678u);
+                assert(vertices[i].u == ((i & 1) ? 0.75f : 0.5f));
+                assert(vertices[i].v == static_cast<float>(i / 2) + 0.125f);
+            }
+            if (mode == 9)
+            {
+                assert(vertices[6].x == vertices[0].x && vertices[7].x == vertices[1].x);
+                assert(vertices[6].y == vertices[0].y && vertices[7].y == vertices[1].y);
+            }
+            assert(memcmp(&guarded[0], &before, sizeof(before)) == 0);
+            assert(memcmp(&guarded[9], &before, sizeof(before)) == 0);
+            assert(parent.parent == &grandparent && grandparent.position.x == 1000.0f);
+        }
+    }
+}
 void GeometryAndTweenPhase()
 {
     Program program; program.Add(0, 100);
@@ -2164,7 +2218,7 @@ int main()
     ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); RoundedChildOffsets(); DefaultTweenControlCopies();
-    ColorTweenOperandCaptures(); RotationTweenTargetCapture(); ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); GeometryAndTweenPhase();
+    ColorTweenOperandCaptures(); RotationTweenTargetCapture(); ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); RibbonParentAndCursorCaptures(); GeometryAndTweenPhase();
     ActorFactoryPublication();
     PreservingScriptBindingAndLaserSelector();
     PositionedScriptBinding();

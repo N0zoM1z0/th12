@@ -813,3 +813,30 @@ width shared-tail control gives 13,092 bytes but loses one float
 resolver occurrence, so is not selected. The most recent experimental
 linked outputs are not new cold receipts. These trials are not exact
 credit and do not change the maintained source.
+
+### Capture the ribbon parent and generated cursor before composition
+
+Both generated ribbon paths (modes 9 and 13) load the parent VM and
+the generated-vertex cursor before computing the child and parent
+position sums. The native blocks at 4581BBh and 458467h attest these
+loads. Keep both pointer captures at the caller and pass the captured
+parent to the shared inline coordinate helper. Do not reload the parent
+inside the helper. The separate rounded child sum, parent sum and
+one-level composition, color selection and closure remain unchanged.
+
+The retained-provider diagnostic gives **13,096/12,992** bytes (prior
+13,104), all 435 linked roles and 112 switch entries, no unbound or
+extra roles. The final interval decreases from 2,751 to 2,743 bytes
+(native 2,719), reducing summed interval deviation from 484 to 476.
+The early generated-pointer-only controls are unchanged. Sequential
+vertex-cursor controls grow the whole extent, and an independent
+geometry-probe context does not restore the quad builder's native
+input ABI. Those alternatives are not selected. The full owner remains
+nonexact; a fresh cold build is still required.
+
+The real VC9 CRT fixture recompiles the changed VM and test driver
+and relinks the maintained providers. Six additional cases cover both
+ribbon modes with null, distinct and self parent pointers; separately
+rounded coordinates, ignored grandparent, colors, UVs, closure, and
+unchanged guard vertices around the generated allocation. The full
+fixture passes. No target-game runtime equivalence is claimed.

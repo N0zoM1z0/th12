@@ -101,14 +101,13 @@ __forceinline void FrameUv(AnimationFloatPair &uv, const CameraVector &point)
     if (uv.x < 0.0f) uv.x = 0.0f;
     if (uv.y < 0.0f) uv.y = 0.0f;
 }
-__forceinline CameraVector RibbonPosition(const Vm *vm)
+__forceinline CameraVector RibbonPosition(const Vm *vm, const Vm *parent)
 {
     CameraVector sum = {vm->position.x + vm->extraOffset.x,
         vm->position.y + vm->extraOffset.y, vm->position.z + vm->extraOffset.z};
     CameraVector result = {sum.x + vm->offset.x, vm->offset.y + sum.y, vm->offset.z + sum.z};
-    if (vm->parent)
+    if (parent)
     {
-        const Vm *parent = vm->parent;
         CameraVector parentSum = {parent->position.x + parent->extraOffset.x,
             parent->position.y + parent->extraOffset.y, parent->position.z + parent->extraOffset.z};
         CameraVector parentPosition = {parentSum.x + parent->offset.x,
@@ -1223,9 +1222,11 @@ FrameUpdate:
             float angleStep = static_cast<float>(6.2831854820251465 / divisor);
             float textureV = 0.0f;
             float textureStep = static_cast<float>(vm->integers[1]) / divisor;
-            CameraVector position = RibbonPosition(vm);
-            unsigned int color = (vm->flags & 0x10000) ? vm->secondaryColor.value : vm->color.value;
+            // Capture both live pointers before composing the child and parent positions.
+            const Vm *parent = vm->parent;
             RenderVertex *vertex = static_cast<RenderVertex *>(vm->generated);
+            CameraVector position = RibbonPosition(vm, parent);
+            unsigned int color = (vm->flags & 0x10000) ? vm->secondaryColor.value : vm->color.value;
             if (count > 0)
             {
                 float z = static_cast<float>(position.z + 0.0);
@@ -1268,13 +1269,14 @@ FrameUpdate:
             float angleStep = vm->rotation.x / divisor;
             float textureV = 0.0f;
             float textureStep = static_cast<float>(vm->integers[1]) / divisor;
-            CameraVector position = RibbonPosition(vm);
+            const Vm *parent = vm->parent;
+            RenderVertex *vertex = static_cast<RenderVertex *>(vm->generated);
+            CameraVector position = RibbonPosition(vm, parent);
             unsigned int color = (vm->flags & 0x10000) ? vm->secondaryColor.value : vm->color.value;
             int count = vm->integers[0];
             if (count > 0)
             {
                 float z = static_cast<float>(position.z + 0.0);
-                RenderVertex *vertex = static_cast<RenderVertex *>(vm->generated);
                 do
                 {
                     vertex[0].color = color;
