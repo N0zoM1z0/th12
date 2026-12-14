@@ -474,3 +474,31 @@ deviation 57. Receipt provenance verifies. All 32 typed push sites
 retain the native DL tag contract (23 integer and nine float). Strict
 complete-extent comparison rejects the four-byte size gap. The separate
 resource graph is unchanged and was not cold rebuilt; no exact credit.
+
+### Recover the live trace argument array base
+
+Each numeric trace argument samples the current instruction and its signed
+format length independently. Keep the byte-tag offset separate from the
+base of the word array, then use the advancing word index to retrieve
+the literal or reference operand. A callback may replace the current
+instruction entirely; only the format scan cursor remains associated
+with the original format string. The source does not retain the sampled
+argument array across callbacks.
+
+The retained-provider diagnostic yields **7,174/7,194** bytes, native
+120h frame, all 198 linked roles and 90 selector bytes. The trace interval
+improves from 521/506 to 504/506, and summed interval deviation from 57
+to 45. The complete extent gap grows from four to twenty bytes; selection
+is based on improved local intervals with the native frame and full
+field roster, not just total length. The common union capture reaches
+deviation 34 but enlarges the aligned local frame to 128h. Explicit
+angle coordinate captures and scalar-result alternatives do not improve
+the selected layout or merge native destination roles. They are not
+selected. Strict complete-extent comparison remains open.
+
+The full real VC9 CRT fixture passes four additional trace examples
+where the first reference callback replaces the instruction and its
+format length (12, 16, 20, 24). The remaining original format scan uses
+the live replacement's type, mask and value word and advances the live
+instruction after tracing. The guard stack word remains unchanged.
+Fresh cold verification is pending; no exact credit.

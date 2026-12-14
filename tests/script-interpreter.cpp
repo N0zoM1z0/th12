@@ -281,6 +281,49 @@ void TraceLiveArguments()
     assert(manager.reads == 1 && manager.main.stack.top == 8);
     assert(PopInt(manager) == 0x13572468 && !manager.main.stack.top);
 }
+struct TraceReplacementManager : Manager
+{
+    SecondaryInstruction *replacement;
+    int reads;
+    TraceReplacementManager() : replacement(0), reads(0) {}
+    virtual int ReadGlobalInt(int reference)
+    {
+        assert(reference == -2 && reads == 0 && main.stack.top == 16);
+        ++reads;
+        // Preserve the original format scan, but replace the live argument source.
+        main.instruction = replacement;
+        return 17;
+    }
+};
+void TraceReplacementArguments()
+{
+    for (int length = 12; length <= 24; length += 4)
+    {
+        TraceReplacementManager manager;
+        Stream original, replacement;
+        SecondaryInstruction *trace = original.Add(30, 7, 2);
+        trace->arguments = 3;
+        unsigned char *payload = reinterpret_cast<unsigned char *>(trace + 1);
+        *reinterpret_cast<int *>(payload) = 8;
+        strcpy(reinterpret_cast<char *>(payload + 4), "%d/%f");
+        payload[12] = 'i'; *reinterpret_cast<int *>(payload + 16) = -2;
+        payload[20] = 'i'; *reinterpret_cast<int *>(payload + 24) = 123;
+        manager.replacement = replacement.Add(30, (length + 20) / 4, 4);
+        manager.replacement->arguments = 3;
+        unsigned char *live = reinterpret_cast<unsigned char *>(manager.replacement + 1);
+        *reinterpret_cast<int *>(live) = length;
+        live[length + 12] = 'g';
+        *reinterpret_cast<float *>(live + length + 16) = -1.0f;
+        SecondaryInstruction *future = replacement.Add(0, 0, 0, 100);
+        PushInt(manager, 0x13572468);
+        PushFloat(manager, 3.5f);
+        manager.main.instruction = trace;
+        assert(RunSecondaryScript(&manager.main, 0.5f) == 0);
+        assert(manager.main.instruction == future && manager.main.time == 0.5f);
+        assert(manager.reads == 1 && manager.main.stack.top == 8);
+        assert(PopInt(manager) == 0x13572468 && !manager.main.stack.top);
+    }
+}
 struct PostDecrementManager : Manager
 {
     int destinationCalls;
@@ -531,6 +574,6 @@ void CallsAndThreads()
 }
 int main()
 {
-    Arithmetic(); InPlaceIntegerResults(); InPlaceFloatResults(); ConsecutiveInPlaceFloatResults(); TraceTypedArgumentOffsets(); TraceLiveArguments(); PostDecrementOriginalValue(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
+    Arithmetic(); InPlaceIntegerResults(); InPlaceFloatResults(); ConsecutiveInPlaceFloatResults(); TraceTypedArgumentOffsets(); TraceLiveArguments(); TraceReplacementArguments(); PostDecrementOriginalValue(); ValuesAndMath(); AliasedAssignments(); Control(); CallsAndThreads();
     return 0;
 }
