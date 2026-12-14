@@ -7507,3 +7507,11 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   and pair-width tween duration contracts. Three guard patterns and
   seven sprite indexes pass real CRT storage preservation tests. See
   [SCENE_VM_INDEPENDENT_GEOMETRY.md](SCENE_VM_INDEPENDENT_GEOMETRY.md).
+
+- Main runtime 0044F560: recover the low option snapshot, fullscreen
+  post-window-rect reload and four presentation-field publications.
+  Complete retained-provider diagnostic 2128 to 2115/2117,
+  2007 to 1973 differences, 204 candidate fields/202 role-bound.
+  Actual reset helpers pass 128 real CRT parameter/guard examples.
+  Nonexact; selected cold receipt pending.
+  See [RUNTIME_MAIN_LOOP.md](RUNTIME_MAIN_LOOP.md).

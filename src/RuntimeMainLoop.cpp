@@ -1,4 +1,5 @@
 #include "RuntimeMainLoop.hpp"
+#include "RuntimeResetPresentation.hpp"
 #include "RuntimeLaunchContext.hpp"
 #include "RuntimeSceneStartup.hpp"
 #include "RuntimeFrameSchedule.hpp"
@@ -205,7 +206,7 @@ restart:
             continue;
         }
         HRESULT cooperative = DeviceRuntime().device->TestCooperativeLevel();
-        unsigned int options = LoopWindow().resizeFlags;
+        const unsigned char options = static_cast<unsigned char>(LoopWindow().resizeFlags);
         if (cooperative == D3D_OK && !(options & 2))
         {
             RuntimeFramePacingView *pacing = reinterpret_cast<RuntimeFramePacingView *>(&g_InputWindow);
@@ -226,18 +227,13 @@ restart:
             {
                 GetWindowRect(g_InputWindow, &LoopDevice().windowRect);
                 LoopDevice().savedPresentation = parameters;
-                parameters.PresentationInterval = (LoopWindow().resizeFlags & 0x10) ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
-                parameters.FullScreen_RefreshRateInHz = 60;
-                parameters.Windowed = FALSE;
-                parameters.BackBufferFormat = LoopConfiguration().colorDepth ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
+                const unsigned char liveOptions = static_cast<unsigned char>(LoopWindow().resizeFlags);
+                PrepareFullscreenResetPresentation(parameters, liveOptions,
+                    LoopConfiguration().colorDepth);
             }
             else
             {
-                parameters.BackBufferFormat = LoopDevice().mode.Format;
-                parameters.FullScreen_RefreshRateInHz = 0;
-                if (LoopWindow().resizeFlags & 0x10) parameters.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
-                else parameters.PresentationInterval = LoopDevice().mode.RefreshRate == 60 ? D3DPRESENT_INTERVAL_ONE : D3DPRESENT_INTERVAL_IMMEDIATE;
-                parameters.Windowed = TRUE;
+                PrepareWindowedResetPresentation(parameters, LoopDevice().mode, options);
             }
         }
         ReleaseRuntimeSurfaces();

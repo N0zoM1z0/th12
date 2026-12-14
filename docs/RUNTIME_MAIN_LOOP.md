@@ -129,3 +129,36 @@ The existing real CRT launch-context and options-dialog fixtures are rerun
 successfully. No full main/window/game execution is attempted, and no exact
 credit for the main loop is assigned. Remaining transitive anchors, primary
 register allocation, field layout and the full executable remain open.
+
+## Retain the reset option byte and presentation publication
+
+The native cooperative-level result at 0044F868 captures the low option
+byte. The no-resize frame selection and the windowed reset branch use
+that same value. The fullscreen branch instead reloads the low byte
+after GetWindowRect and the saved presentation copy. It derives the
+interval and color format, publishes 60 Hz, the interval, Windowed=0
+and the format. The windowed branch uses the captured bit 10h, the
+display format and the 60 Hz test, without another option load. Retain
+these actual value lifetimes and the four-field updates. The inline
+reset-presentation helpers are used directly by the main owner; they
+are not additional native owners or claims of independent exact code.
+
+The complete retained-provider diagnostic improves from 2128/2117
+to 2115/2117, 205 to 204 decoded fields (203 to 202 role-bound),
+2007 to 1973 differing/missing positions and corresponding external
+field-offset deviation 5681 to 5226. The aligned 12Ch frame is
+unchanged. The redundant MainRuntime+B40h field is gone. The two
+ambiguous anchor-address fields and other missing/extra field
+occurrences remain; the diagnostic is not a strict replay. Extracting
+the inline helpers preserves all these metrics. No compiler flag,
+ABI declaration or anchor manifest is changed.
+
+The real VC9 CRT fixture calls these exact production helpers for
+32 fullscreen and 96 windowed parameter combinations, including
+noncanonical option/color bytes, refresh rates on either side of
+60, complete parameter/guard shadows and display mode preservation.
+All 128 cases pass. This does not execute the main message loop,
+the D3D reset, GetWindowRect or the original game. A fresh selected
+cold main-loop build remains pending; no new exact credit.
+
+    scripts/repo-python scripts/test-runtime-reset-presentation.py

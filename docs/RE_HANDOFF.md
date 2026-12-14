@@ -330,3 +330,9 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - [Independent scene VM geometry](SCENE_VM_INDEPENDENT_GEOMETRY.md):
   00402380/00402480/004024D0 cold exact 13/52/8 bytes; real CRT
   matrix, tween and sprite guard/preservation cases pass.
+
+- [Main runtime reset presentation recovery](RUNTIME_MAIN_LOOP.md#retain-the-reset-option-byte-and-presentation-publication):
+  0044F560 retained-provider diagnostic 2115/2117 (was 2128),
+  1973 differing positions (was 2007), 204 candidate fields and
+  202 role-bound, native aligned 12Ch frame. 128 actual helper CRT
+  cases pass. Fresh selected cold main-loop graph remains pending.
