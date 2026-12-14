@@ -1231,3 +1231,5 @@ FlushAndSetRuntimeRenderState,0x004303C0,function
 CountSessionActorCornersInCircle,0x0040D290,function
 StartRuntimeLoadingPresentation,0x004305A0,function
 StopRuntimeSessionWorker,0x00430590,function
+SessionDistortionRecord::IncrementClears,0x0040D7F0,function
+SessionDistortionRecord::IncrementAttempts,0x0040D810,function

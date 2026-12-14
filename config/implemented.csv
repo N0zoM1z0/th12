@@ -1230,3 +1230,5 @@ FlushAndSetRuntimeRenderState
 CountSessionActorCornersInCircle
 StartRuntimeLoadingPresentation
 StopRuntimeSessionWorker
+SessionDistortionRecord::IncrementClears
+SessionDistortionRecord::IncrementAttempts

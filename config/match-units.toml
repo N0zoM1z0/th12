@@ -37866,3 +37866,27 @@ size = 16
 linkages = [
   { offset = 10, type = "REL32", symbol = "?Stop@RuntimeWorkerView@@QAEXXZ", target = 0x00464C40, addend = 0 },
 ]
+
+[units.increment-session-distortion-clears]
+artifact_kind = "coff"
+source = "src/SessionDistortionRecordCounters.cpp"
+inputs = ["src/SessionDistortion.hpp"]
+object = "build/match/SessionDistortionRecordCounters.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SessionDistortionRecord::IncrementClears"]
+symbol = "?IncrementClears@SessionDistortionRecord@@QAEXXZ"
+target_address = 0x0040D7F0
+size = 21
+relocations = []
+
+[units.increment-session-distortion-attempts]
+artifact_kind = "coff"
+source = "src/SessionDistortionRecordCounters.cpp"
+inputs = ["src/SessionDistortion.hpp"]
+object = "build/match/SessionDistortionRecordCounters.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["SessionDistortionRecord::IncrementAttempts"]
+symbol = "?IncrementAttempts@SessionDistortionRecord@@QAEXXZ"
+target_address = 0x0040D810
+size = 21
+relocations = []

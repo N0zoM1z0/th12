@@ -162,6 +162,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D6E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040D710,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040D770,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0040D7F0,unknown,SessionDistortionRecordCounters,indeterminate,unknown,th12-distortion-record-counter-origin-2026-12-14
+0x0040D810,unknown,SessionDistortionRecordCounters,indeterminate,unknown,th12-distortion-record-counter-origin-2026-12-14
 0x0040D840,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040D880,unknown,SessionDistortionGateLifetime,indeterminate,unknown,th12-session-child-lifetimes-origin-2026-11-26
 0x0040D990,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

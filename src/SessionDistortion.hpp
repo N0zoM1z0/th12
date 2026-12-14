@@ -23,6 +23,9 @@ struct SessionDistortionRecord
     char name[0x80];
     int clears, attempts;
     unsigned char unknown088[8];
+
+    void IncrementClears();
+    void IncrementAttempts();
 };
 typedef char SessionDistortionFieldLayout[(
     sizeof(SessionDistortionFields) == sizeof(SessionDistortionGateStorageView) &&
