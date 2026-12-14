@@ -1275,3 +1275,9 @@ StageTimerPredicateView::IsAtOrAfter
 SetSceneAnimationScaleY
 SetSceneAnimationScaleX
 SceneAnimationInstructionView::HasInstruction
+DivideCameraVector
+CameraVectorLengthSquared
+AddCameraVectors
+SetCameraVectorComponents
+AccumulateCameraVector
+MultiplyCameraVectorInPlace

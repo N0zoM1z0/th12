@@ -1276,3 +1276,9 @@ StageTimerPredicateView::IsAtOrAfter,0x00406740,function
 SetSceneAnimationScaleY,0x004063E0,function
 SetSceneAnimationScaleX,0x00406400,function
 SceneAnimationInstructionView::HasInstruction,0x00406430,function
+DivideCameraVector,0x00406460,function
+CameraVectorLengthSquared,0x00406490,function
+AddCameraVectors,0x004064C0,function
+SetCameraVectorComponents,0x004066E0,function
+AccumulateCameraVector,0x00406760,function
+MultiplyCameraVectorInPlace,0x00406780,function

@@ -38499,3 +38499,89 @@ symbol = "?HasInstruction@SceneAnimationInstructionView@@QBEHXZ"
 target_address = 0x00406430
 size = 12
 linkages = []
+
+[units.divide-camera-vector]
+artifact_kind = "linked-pe"
+source = "src/CameraVectorOperations.cpp"
+inputs = ["src/CameraVectorOperations.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-operations-context.cpp"]
+output_dir = "build/match-linked/CameraVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorOperationsProbe@28"
+functions = ["DivideCameraVector"]
+symbol = "?DivideCameraVector@@YGPAUCameraVector@@PAU1@PBU1@M@Z"
+target_address = 0x00406460
+size = 43
+linkages = []
+
+[units.camera-vector-length-squared]
+artifact_kind = "linked-pe"
+source = "src/CameraVectorOperations.cpp"
+inputs = ["src/CameraVectorOperations.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-operations-context.cpp"]
+output_dir = "build/match-linked/CameraVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorOperationsProbe@28"
+functions = ["CameraVectorLengthSquared"]
+symbol = "?CameraVectorLengthSquared@@YGMPBUCameraVector@@@Z"
+target_address = 0x00406490
+size = 33
+linkages = []
+
+[units.add-camera-vectors]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/CameraVectorOperations.cpp"
+inputs = ["src/CameraVectorOperations.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-operations-context.cpp"]
+output_dir = "build/match-linked/CameraVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorOperationsProbe@28"
+functions = ["AddCameraVectors"]
+symbol = "?AddCameraVectors@@YGPAUCameraVector@@PAU1@PBU1@1@Z"
+target_address = 0x004064C0
+size = 25
+linkages = []
+
+[units.set-camera-vector-components]
+artifact_kind = "linked-pe"
+source = "src/CameraVectorOperations.cpp"
+inputs = ["src/CameraVectorOperations.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-operations-context.cpp"]
+output_dir = "build/match-linked/CameraVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorOperationsProbe@28"
+functions = ["SetCameraVectorComponents"]
+symbol = "?SetCameraVectorComponents@@YGXPAUCameraVector@@MMM@Z"
+target_address = 0x004066E0
+size = 23
+linkages = []
+
+[units.accumulate-camera-vector]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/CameraVectorOperations.cpp"
+inputs = ["src/CameraVectorOperations.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-operations-context.cpp"]
+output_dir = "build/match-linked/CameraVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorOperationsProbe@28"
+functions = ["AccumulateCameraVector"]
+symbol = "?AccumulateCameraVector@@YGXPAUCameraVector@@PBU1@@Z"
+target_address = 0x00406760
+size = 25
+linkages = []
+
+[units.multiply-camera-vector-in-place]
+artifact_kind = "linked-pe"
+source = "src/CameraVectorOperations.cpp"
+inputs = ["src/CameraVectorOperations.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/camera-vector-operations-context.cpp"]
+output_dir = "build/match-linked/CameraVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "CameraVectorOperationsProbe@28"
+functions = ["MultiplyCameraVectorInPlace"]
+symbol = "?MultiplyCameraVectorInPlace@@YGXPAUCameraVector@@M@Z"
+target_address = 0x00406780
+size = 31
+linkages = []
