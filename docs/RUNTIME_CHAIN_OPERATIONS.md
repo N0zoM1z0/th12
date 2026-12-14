@@ -26,7 +26,7 @@ manager receiver.
 
 | Native entry | Complete candidate/native | Strict status |
 | --- | --- | --- |
-| 004627B0 | 43/46 | Nonexact; all five linked roles, native EBX manager versus candidate EDI |
+| 004627B0 | 46/46 | Nonexact; all five linked fields, four differing instruction bytes |
 | 004627E0 | 82/82 | Exact; one actual scalar operator new linked field |
 | 00462840 | 76/76 | Exact; all nine linked fields and zero differing bytes |
 
@@ -45,8 +45,11 @@ and nine fields with zero differences; the 82-byte allocator regresses
 exact. The independent accepted unregister context is unchanged.
 A null manager with a nonnull element is not a supported native
 guard path; the fixture no longer invents one.
-The stop-and-clear owner retains all five native roles, but its private
-manager register and save/restore sequence differ; extent rejects.
+The stop-and-clear owner originally retained five native roles but used EDI
+for its manager. The recovered exact update executor now selects native EBX
+and restores the 46-byte extent and all five field offsets. Only four bytes
+at +34..37 differ, because the second head-address calculation and push
+are scheduled in opposite order. No exact promotion.
 
 The real VC9 CRT fixture uses real heap allocation/deallocation and
 Win32 critical sections in both locking modes. It checks initialized

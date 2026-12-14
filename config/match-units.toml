@@ -12536,7 +12536,6 @@ functions = ["ExecuteUpdateChain"]
 symbol = "?ExecuteUpdateChain@ChainManagerView@@QAEHXZ"
 target_address = 0x4624c0
 size = 352
-frontier = true
 linkages = [
   { offset = 5, type = "DIR32", target = 5040360, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 1424 },
   { offset = 16, type = "DIR32", target = 4817032, symbol = "__imp__EnterCriticalSection@4", addend = 0 },

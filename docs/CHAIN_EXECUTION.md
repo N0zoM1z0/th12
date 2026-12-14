@@ -8,7 +8,7 @@ independent accepted producer inputs are unchanged.
 
 | Owner | Native extent | Candidate/native bytes | Complete result |
 | --- | --- | --- | --- |
-| ExecuteUpdateChain | `004624C0..0046261F` | 312/352 | Frontier; all 27 candidate fields decoded |
+| ExecuteUpdateChain | `004624C0..0046261F` | 352/352 | Cold exact; all 26 fields and nine-entry table |
 | ExecuteDrawChain | `00462620..0046273B` | 284/284 | Cold exact; all 24 fields and six-entry table |
 
 Existing target-bound boundary/origin review includes the nine-entry update
@@ -83,3 +83,28 @@ cold-build selected units before replay after cleanup. R03 A1's source gate
 passes. R03 A2 now integrates renderer state/buffers and lifecycle/callbacks with
 the actual chain and R02 VM owners. This does not close the native product or
 original/reconstructed runtime comparison.
+
+
+## Preserve the actual callback traversal stack homes
+
+The native executor keeps two live four-byte homes across callback dispatch:
+the saved successor at +10h after the saved registers, and the accumulated
+count at +0Ch. Preserve these actual locals explicitly as volatile storage;
+no dummy locals, ABI declarations, padding or assembly are used. The original
+loop and switch remain unchanged. The retained-provider diagnostics show that
+the label-oriented equivalent alone retains 312 bytes, and either single
+local alone does not restore the native graph. Both homes in the original
+loop recover the native EBX manager, two-word frame, reused critical-section
+import and all control-flow destinations.
+
+The complete primary cold replay now reaches **352/352, zero differences,
+all 26 fields** including the nine-entry switch table. The shared draw
+executor remains 284/284 exact with all 24 fields. The separate real chain
+operations producer also now selects a 352-byte update body; its stop-and-clear
+caller advances from 43/46 to 46/46 with all five fields at native offsets,
+four instruction bytes different (second head calculation versus push order).
+The allocator 82/82, locked removal 76/76 and clear-runtime-chain-list 106/106
+all pass their selected cold regressions. The larger chain destructor was
+rebuilt in the same affected graph, but is not promoted. Both the complete
+chain execution and chain operations real CRT fixtures pass. Other independent
+historical caller graphs have not been replayed.
