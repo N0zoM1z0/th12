@@ -343,6 +343,30 @@ per-component stores and the named wide first product.
 The full affected real CRT fixture passes, including the rounding and
 width/scale cases from the preceding checkpoints.
 
+### Preserve ordered live position accesses
+
+The native motion block reads each live XYZ coordinate and publishes its
+separately rounded sum before reading the phase selector. The prior C++
+version allowed the phase read and selector subtraction to be hoisted into
+the first x87 product, and exchanged the Y addition operands. Qualifying the
+actual position access retains the three coordinate read/store pairs and
+the following phase read in native order. The selected complete cold
+contribution is **852/852** with all 27 linked fields at the native offsets,
+and only **seven differing bytes**, offsets 256--262 (prior 67).
+The sole remaining instruction difference is the first velocity product:
+native duplicates the live x87 scale before multiplying by the X memory
+operand; the candidate loads X and multiplies by the retained scale.
+No exact credit is assigned.
+
+An independent qualified phase read alone gave 13 differing bytes.
+The selected position access gives seven, with or without that separate
+phase qualification. Commuting the Y operands and several ordinary
+first-product captures or multiply assignments gave no further improvement.
+Keep the actual position accesses, not the redundant phase qualification
+or unsuccessful product variants. Full real CRT update regression passes,
+including the separately rounded products, signed zero, followed position,
+contact and both VM scale publications.
+
 ## Curve-family strip drawing (`0042CCA0`)
 
 The curve vtable +0C is a complete 911-byte owner. The retained node record

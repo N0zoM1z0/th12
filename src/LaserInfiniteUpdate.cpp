@@ -80,9 +80,10 @@ int LaserInfiniteInf::Slot08()
     scratch.x = static_cast<float>(firstProduct);
     scratch.y = static_cast<float>(fields.velocity.y * motionScale);
     scratch.z = static_cast<float>(motionScale * fields.velocity.z);
-    position.x += scratch.x;
-    position.y += scratch.y;
-    position.z += scratch.z;
+    volatile CameraVector &livePosition = position;
+    livePosition.x = livePosition.x + scratch.x;
+    livePosition.y = livePosition.y + scratch.y;
+    livePosition.z = livePosition.z + scratch.z;
 
     switch (transitionState)
     {
