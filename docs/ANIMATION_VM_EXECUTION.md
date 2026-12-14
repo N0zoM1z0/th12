@@ -753,9 +753,8 @@ duration read.
 The selected retained-provider diagnostic relink is **13,104/12,992**
 bytes (previous 13,120), all 435 linked roles and 112 switch entries, with
 no missing or extra roles. Summed destination-interval deviation decreases
-from 508 to 484. The rotation interval no longer appears among the
-nonmatching interval lengths; the cubic-position interval is 479/460
-(previous 491/460). The primary color interval is still 159/168. The
+from 508 to 484. The rotation interval improves to 286/282 (previous
+294/282); the cubic-position interval is 479/460 (previous 491/460). The primary color interval is still 159/168. The
 whole result reflects frame/local allocation effects, not a claim of
 matching individual instruction encodings. Single color-arm changes
 were unchanged, the two color arms together gave deviation 492, and
