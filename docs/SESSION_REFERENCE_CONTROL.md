@@ -46,3 +46,16 @@ The complete cold COFF comparison passes all nine bytes and the sole
 relocation. Both previous control entries replay unchanged in the same
 object. The real CRT fixture additionally verifies switching the global
 owner and returning a null file from a valid owner.
+
+## Live session host attached animation file
+
+The separate 00406FC0 entry loads the current session host at 4B43E4
+and returns its +6D44h attached animation document. The checked
+SessionHostStorageView already establishes this field independently from
+the retained file at +6CE4h. All twelve bytes and the single relocation
+replay exactly in the cold normal COFF producer. Adjacent INT3 bytes and
+raw mapped E8/E9 and whole-image address scans establish the independent
+entry extent without a verified standalone caller. No existing inline
+read is changed. The real CRT fixture distinguishes the two files,
+changes the live host, and tests a null attached file. All three existing
+control owners also replay exactly from the same object.

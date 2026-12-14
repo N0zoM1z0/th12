@@ -77,6 +77,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406F30,unknown,SessionReferenceControl,indeterminate,unknown,th12-session-reference-control-origin-2026-12-14
 0x00406F50,unknown,SessionReferenceControl,indeterminate,unknown,th12-reference-file-getter-origin-2026-12-14
 0x00406F60,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00406FC0,unknown,SessionReferenceControl,indeterminate,unknown,th12-host-file-getter-origin-2026-12-14
 0x00407010,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004072D0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x004073B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

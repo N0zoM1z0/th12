@@ -1238,3 +1238,4 @@ GetSecondaryReferenceAnimationFile
 SetStagePresentationAccentVectors
 BeginStagePresentationCount
 EndStagePresentationCount
+GetSessionHostAttachedAnimationFile

@@ -1,12 +1,13 @@
 #include "SessionReferenceControl.hpp"
 #include "SessionLowerCleanup.hpp"
 #include "SessionReferencesLifetime.hpp"
+#include "SessionHostLifetime.hpp"
 #include <assert.h>
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 
-void *g_SessionOwner43c4;
+void *g_SessionOwner43c4, *g_SessionOwner43e4;
 SecondaryActorReferencesView *g_SecondaryActorReferences;
 
 int main()
@@ -52,6 +53,20 @@ int main()
     secondOwner->file = 0;
     assert(GetSecondaryReferenceAnimationFile() == 0);
     free(second);
+    // Host attached-file storage is distinct from its retained file and the reference file.
+    SessionHostStorageView *host = static_cast<SessionHostStorageView *>(calloc(1, sizeof(*host)));
+    SessionHostStorageView *other = static_cast<SessionHostStorageView *>(calloc(1, sizeof(*other)));
+    assert(host && other);
+    host->attachedFile = reinterpret_cast<AnimationDocumentView *>(memory + 0x300);
+    host->retainedFile = reinterpret_cast<AnimationFileView *>(memory + 0x400);
+    other->attachedFile = reinterpret_cast<AnimationDocumentView *>(memory + 0x500);
+    g_SessionOwner43e4 = host;
+    assert(GetSessionHostAttachedAnimationFile() == host->attachedFile);
+    g_SessionOwner43e4 = other;
+    assert(GetSessionHostAttachedAnimationFile() == other->attachedFile);
+    other->attachedFile = 0;
+    assert(GetSessionHostAttachedAnimationFile() == 0);
+    free(host); free(other);
     free(memory);
     free(expected);
     return 0;

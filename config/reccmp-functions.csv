@@ -1239,3 +1239,4 @@ GetSecondaryReferenceAnimationFile,0x00406F50,function
 SetStagePresentationAccentVectors,0x00405650,function
 BeginStagePresentationCount,0x004056A0,function
 EndStagePresentationCount,0x004056B0,function
+GetSessionHostAttachedAnimationFile,0x00406FC0,function

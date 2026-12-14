@@ -15,3 +15,6 @@ void __stdcall SetSecondaryReferenceMovementScale(float scale);
 
 struct AnimationFileView;
 AnimationFileView *__cdecl GetSecondaryReferenceAnimationFile();
+
+struct AnimationDocumentView;
+AnimationDocumentView *__cdecl GetSessionHostAttachedAnimationFile();

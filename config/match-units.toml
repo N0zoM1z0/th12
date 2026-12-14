@@ -37894,7 +37894,7 @@ relocations = []
 [units.has-session-bomb-selection-gate]
 artifact_kind = "coff"
 source = "src/SessionReferenceControl.cpp"
-inputs = ["src/SessionReferenceControl.hpp", "src/SessionLowerCleanup.hpp", "src/SecondaryReferenceState.hpp", "src/SessionReferencesLifetime.hpp"]
+inputs = ["src/SessionReferenceControl.hpp", "src/SessionLowerCleanup.hpp", "src/SecondaryReferenceState.hpp", "src/SessionReferencesLifetime.hpp", "src/SessionHostLifetime.hpp", "src/RuntimeSessionLifetime.hpp"]
 object = "build/match/SessionReferenceControl.obj"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
 functions = ["HasSessionBombSelectionGate"]
@@ -37906,7 +37906,7 @@ relocations = [{ offset = 2, type = "DIR32", symbol = "?g_SessionOwner43c4@@3PAX
 [units.set-secondary-reference-movement-scale]
 artifact_kind = "coff"
 source = "src/SessionReferenceControl.cpp"
-inputs = ["src/SessionReferenceControl.hpp", "src/SessionLowerCleanup.hpp", "src/SecondaryReferenceState.hpp", "src/SessionReferencesLifetime.hpp"]
+inputs = ["src/SessionReferenceControl.hpp", "src/SessionLowerCleanup.hpp", "src/SecondaryReferenceState.hpp", "src/SessionReferencesLifetime.hpp", "src/SessionHostLifetime.hpp", "src/RuntimeSessionLifetime.hpp"]
 object = "build/match/SessionReferenceControl.obj"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
 functions = ["SetSecondaryReferenceMovementScale"]
@@ -37918,7 +37918,7 @@ relocations = [{ offset = 5, type = "DIR32", symbol = "?g_SecondaryActorReferenc
 [units.get-secondary-reference-animation-file]
 artifact_kind = "coff"
 source = "src/SessionReferenceControl.cpp"
-inputs = ["src/SessionReferenceControl.hpp", "src/SessionLowerCleanup.hpp", "src/SecondaryReferenceState.hpp", "src/SessionReferencesLifetime.hpp"]
+inputs = ["src/SessionReferenceControl.hpp", "src/SessionLowerCleanup.hpp", "src/SecondaryReferenceState.hpp", "src/SessionReferencesLifetime.hpp", "src/SessionHostLifetime.hpp", "src/RuntimeSessionLifetime.hpp"]
 object = "build/match/SessionReferenceControl.obj"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
 functions = ["GetSecondaryReferenceAnimationFile"]
@@ -37972,3 +37972,15 @@ linkages = [
   { offset = 18, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
   { offset = 30, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
 ]
+
+[units.get-session-host-attached-animation-file]
+artifact_kind = "coff"
+source = "src/SessionReferenceControl.cpp"
+inputs = ["src/SessionReferenceControl.hpp", "src/SessionLowerCleanup.hpp", "src/SecondaryReferenceState.hpp", "src/SessionReferencesLifetime.hpp", "src/SessionHostLifetime.hpp", "src/RuntimeSessionLifetime.hpp"]
+object = "build/match/SessionReferenceControl.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi"]
+functions = ["GetSessionHostAttachedAnimationFile"]
+symbol = "?GetSessionHostAttachedAnimationFile@@YAPAUAnimationDocumentView@@XZ"
+target_address = 0x00406FC0
+size = 12
+relocations = [{ offset = 1, type = "DIR32", symbol = "?g_SessionOwner43e4@@3PAXA", target = 0x004B43E4 }]
