@@ -34,6 +34,22 @@ int __fastcall UpdateShot(SecondaryActorReferencesView *input, SecondaryShotView
     return 0;
 }
 
+int visits[256], visitCount;
+int __fastcall VisitShot(SecondaryActorReferencesView *input, SecondaryShotView *shot)
+{
+    assert(input == owner && shot->hit == 0);
+    int index = static_cast<int>(shot - storage->records);
+    assert(index >= 0 && index < 256 && visitCount < 256);
+    visits[visitCount++] = index;
+    if (index == 0)
+    {
+        storage->records[1].state = 1;
+        storage->records[2].state = 0;
+    }
+    shot->hit = index + 1;
+    return 0;
+}
+
 SceneAnimationVmView *MakeVm(float x, float y, bool secondList = false)
 {
     assert(used < 32);
@@ -194,6 +210,42 @@ int main()
     Near(radial.motion.position.y, 2); Near(radial.motion.position.z, 3);
     Near(vm->offset.x, 235); Near(vm->offset.y, 18);
     assert(radial.time.current == 10 && radial.time.fraction == 10.5f);
+
+    // Each continue reaches the common countdown tail. A callback can make
+    // later records live or inactive before their individual state tests.
+    Reset(); visitCount = 0;
+    descriptors[0].update = VisitShot;
+    descriptors[2].update = VisitShot;
+    SecondaryShotView &first = Shot(0, 0, 0, 10);
+    SecondaryShotView &activated = Shot(1, 2, MakeVm(0, 0), 20);
+    SecondaryShotView &deactivated = Shot(2, 2, MakeVm(0, 0), 30);
+    SecondaryShotView &culled = Shot(3, 0, MakeVm(0, 0), 10);
+    SecondaryShotView &last = Shot(255, 2, MakeVm(0, 0), 40);
+    activated.state = 0;
+    storage->records[254].hit = 456;
+    Step();
+    assert(visitCount == 4 && visits[0] == 0 && visits[1] == 1 && visits[2] == 3 && visits[3] == 255);
+    assert(!first.state && !first.animationId && first.hit == 1 && first.time.current == 10);
+    assert(activated.state == 1 && activated.hit == 2 && activated.time.current == 21);
+    assert(!deactivated.state && deactivated.hit == 99 && deactivated.time.current == 30);
+    assert(!culled.state && !culled.animationId && culled.hit == 4 && culled.time.current == 10);
+    assert(last.state == 1 && last.hit == 256 && last.time.current == 41);
+    assert(storage->records[254].hit == 456);
+
+    // All 256 live entries also reach the tail exactly once.
+    Reset(); visitCount = 0;
+    descriptors[2].update = VisitShot;
+    vm = MakeVm(0, 0);
+    for (int index = 0; index < 256; ++index) Shot(index, 2, vm, index);
+    // VisitShot intentionally deactivates slot 2 when visiting slot 0.
+    Step();
+    assert(visitCount == 255);
+    for (int index = 0; index < 256; ++index)
+    {
+        const SecondaryShotView &record = storage->records[index];
+        assert(record.time.current == (index == 2 ? index : index + 1));
+        if (index != 2) assert(visits[index < 2 ? index : index - 1] == index);
+    }
 
     free(vms); free(registry); free(storage);
     return 0;

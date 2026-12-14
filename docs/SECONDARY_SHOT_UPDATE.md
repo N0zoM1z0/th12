@@ -44,3 +44,31 @@ cleanup, related-node release gating, radial motion and fractional
 time scale. The descriptor callback and VM allocations are fixture
 inputs. The test passes; this does not establish whole-game
 equivalence or malformed-input safety.
+
+## Restore the fixed record countdown tail
+
+The native loop advances its two record cursors and decrements the fixed
+256-entry count at the common tail, including inactive, missing-primary
+and offscreen records. Express the traversal as a do/while whose condition
+advances the record and decrements the count. Every existing continue
+path therefore goes through the same iteration boundary; no active-state
+snapshot or new guard is introduced.
+
+A fresh selected cold VC9 primary PE/MAP/PDB contribution is **917/903**
+bytes (previous cold baseline 923/903), all 25 external roles mapped,
+with no extra or unbound fields. A nonzero for-loop countdown alone
+gave 921 bytes; late motion-pointer capture and explicit zero/flag
+locals did not improve the selected result. The native unaligned 40h
+frame still differs from the aligned 3Ch frame, and the full extent
+comparison rejects. No exact credit is assigned. The first cold retry
+timed out during dependency compilation; the separate selected cold
+build completed and its receipt verifies.
+
+The real VC9 CRT fixture passes the additional live-record mutation
+case: slot zero activates slot one and deactivates slot two, missing
+primary and culling paths advance, the final slot is visited, and
+inactive state remains untouched. An initially full 256-entry bank
+visits each still-active record once in order, with the deliberate
+callback-deactivated slot skipped. Existing motion, geometry, release
+and timer cases also pass. Original-game runtime equivalence remains
+open.

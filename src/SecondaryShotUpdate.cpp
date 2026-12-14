@@ -54,7 +54,10 @@ __forceinline void UpdateShotAnimationPosition(SceneAnimationVmView *vm,
 int __stdcall UpdateSecondaryShots(SecondaryActorReferencesView *owner)
 {
     SecondaryShotView *shot = reinterpret_cast<SecondaryShotOwnerView *>(owner)->records;
-    for (int remaining = 256; remaining > 0; --remaining, ++shot)
+    // The native traversal advances the fixed record bank and decrements
+    // its count at the common tail, including every skipped record.
+    int remaining = 256;
+    do
     {
         if (!shot->state) continue;
         shot->hit = 0;
@@ -118,6 +121,6 @@ int __stdcall UpdateSecondaryShots(SecondaryActorReferencesView *owner)
             vm->flags.value |= 4u;
         }
         AdvanceStageTimer(&shot->time);
-    }
+    } while (++shot, --remaining);
     return 0;
 }

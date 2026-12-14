@@ -800,3 +800,16 @@ VM-input producer yields the native EAX receiver and both complete
 primary PDB extents, without any linked fields. The focused real CRT
 fixture verifies all eight starting modes with four unrelated-bit
 patterns, idempotence and preservation of every other VM byte.
+
+### Unselected comparison, frame and generated-width controls
+
+The selected 13,104-byte cold source remains unchanged. Explicit
+float comparison captures, separate or shared UV locals, component
+publication of tween results, existing independent tween producer
+contexts, and corner/control-vector lifetime changes were evaluated
+using retained-provider diagnostic links. None improves the complete
+484 interval-deviation baseline with all 435 roles. The generated
+width shared-tail control gives 13,092 bytes but loses one float
+resolver occurrence, so is not selected. The most recent experimental
+linked outputs are not new cold receipts. These trials are not exact
+credit and do not change the maintained source.
