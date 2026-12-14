@@ -39725,6 +39725,20 @@ target_address = 0x0043CA40
 size = 29
 linkages = []
 
+[units.initialize-replay-user-block-signature]
+artifact_kind = "linked-pe"
+source = "src/ReplayUserBlock.cpp"
+inputs = ["src/ReplayUserBlock.hpp"]
+support_sources = ["probes/replay-user-block-context.cpp"]
+output_dir = "build/match-linked/ReplayUserBlock"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayUserBlockProbe@4"
+functions = ["InitializeReplayUserBlockSignature"]
+symbol = "?InitializeReplayUserBlockSignature@@YGXPAUReplayUserBlockHeaderView@@@Z"
+target_address = 0x0043C910
+size = 7
+linkages = []
+
 [units.delete-replay-input-chunk]
 artifact_kind = "linked-pe"
 source = "src/ReplayInputChunkDeletion.cpp"

@@ -7337,3 +7337,7 @@ caller without declaring a fake private convention.
 The independently emitted [replay input chunk deleting owner](REPLAY_INPUT_CHUNK_DELETION.md)
 at 0043CC90 uses the actual intrusive-link destructor and CRT operator delete;
 64/64 bytes and its sole native linked field match cold.
+
+The independent [replay USER header initializer](REPLAY_USER_BLOCK.md)
+0043C910 is a complete 7-byte exact owner; it only writes the signature,
+preserving length, type and reserved bytes.

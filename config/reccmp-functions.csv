@@ -1356,3 +1356,4 @@ GetReplayRandomSeed,0x0043CAF0,function
 UnlinkReplayInputChunk,0x0043CC50,function
 GetReplayInputHeldFrames,0x0043CA40,function
 DeleteReplayInputChunk,0x0043CC90,function
+InitializeReplayUserBlockSignature,0x0043C910,function

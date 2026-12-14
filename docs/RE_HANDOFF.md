@@ -233,3 +233,5 @@ analyzer project, toolchain, operational Java state and both Wine prefixes
 remain private and in place. Commits remain local unless the operator
 explicitly authorizes a push. Ask for the incoming agent's commit prefix if
 none was assigned.
+
+Replay USER header: [0043C910](REPLAY_USER_BLOCK.md) cold exact, with 256-pattern real CRT fixture.
