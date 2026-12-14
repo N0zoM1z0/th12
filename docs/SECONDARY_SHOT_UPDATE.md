@@ -72,3 +72,31 @@ visits each still-active record once in order, with the deliberate
 callback-deactivated slot skipped. Existing motion, geometry, release
 and timer cases also pass. Original-game runtime equivalence remains
 open.
+
+## Separate the ordered edge rejection paths
+
+The native four-corner test rejects an individual point at either X
+edge, then at either Y edge. Unordered coordinate comparisons do not
+reject a point unless another ordered component is outside. Express
+these independent ordered tests with explicit early false returns,
+rather than a single conjunction of negated relations. The caller
+still tests all four corners with the same short-circuit order, and
+the grace period, type-2 bypass and type-3 retention remain unchanged.
+
+The retained-provider primary diagnostic gives **910/903** bytes
+(previous cold 917), all 25 native linked roles, and no extras or
+unbound fields. Summed occurrence-wise field-offset deviation falls
+from 308 to 269; the four later world bounds/release fields are now
+at 803/818/831/854 rather than 810/825/838/861 (native
+798/813/826/849). The aligned 3Ch frame still differs from the native
+40h frame. Rounded-angle capture, primary-ID capture, two natural
+list-walk forms and late position capture were also tested; they
+retain the previous 917-byte extent. None is selected. The complete
+910-byte owner is nonexact; a new cold receipt is pending.
+
+The full real VC9 CRT fixture passes thirteen additional cases using
+the actual unrounded quad provider: four exact boundaries, four
+interior neighbors, and five unordered X/Y combinations, including
+a NaN coordinate paired with an ordered rejected edge. Each checks
+retention, animation ID, timer advancement and the release bit.
+This is source behavior evidence, not target-runtime equivalence.

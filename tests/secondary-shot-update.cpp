@@ -147,6 +147,35 @@ int main()
     assert(vm->flags.value == 0x10000000u && !aux->flags.value);
     assert(outside.time.current == 10);
 
+    // Unrounded zero-size quads isolate each strict edge, then use the
+    // actual geometry provider to exercise unordered component comparisons.
+    unsigned int nanWord = 0x7fc12345u;
+    float nan;
+    memcpy(&nan, &nanWord, sizeof(nan));
+    struct CullCase { float x, y; bool retained; };
+    const CullCase edges[] = {
+        {32.0f, 100.0f, false}, {32.125f, 100.0f, true},
+        {416.0f, 100.0f, false}, {415.875f, 100.0f, true},
+        {224.0f, 16.0f, false}, {224.0f, 16.125f, true},
+        {224.0f, 464.0f, false}, {224.0f, 463.875f, true},
+        {nan, 100.0f, true}, {nan, 16.0f, false},
+        {224.0f, nan, true}, {416.0f, nan, false}, {nan, nan, true}
+    };
+    for (unsigned int i = 0; i < sizeof(edges) / sizeof(edges[0]); ++i)
+    {
+        Reset();
+        vm = MakeVm(edges[i].x, edges[i].y);
+        vm->width = vm->height = 0.0f;
+        vm->flags.value = 2u << 23;
+        SecondaryShotView &tested = Shot(0, 0, vm, 10);
+        unsigned int id = vm->id;
+        Step();
+        assert(tested.state == (edges[i].retained ? 1 : 0));
+        assert(tested.animationId == (edges[i].retained ? id : 0));
+        assert(tested.time.current == (edges[i].retained ? 11 : 10));
+        assert((vm->flags.value & 0x10000000u) == (edges[i].retained ? 0u : 0x10000000u));
+    }
+
     // Grace period and type 2 are separate native retention paths.
     Reset();
     vm = MakeVm(0, 0);

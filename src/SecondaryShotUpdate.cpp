@@ -38,8 +38,10 @@ __forceinline void MarkAuxiliaryForRelease(RenderBatchView *renderer, unsigned i
 // are outside; an unordered comparison does not reject an individual bound.
 __forceinline bool CornerInPlayfield(const CameraVector &corner)
 {
-    return !(corner.x <= 32.0f) && !(corner.x >= 416.0) &&
-        !(corner.y <= 16.0f) && !(corner.y >= 464.0);
+    // Each ordered edge rejection leaves unordered coordinates eligible.
+    if (corner.x <= 32.0f || corner.x >= 416.0) return false;
+    if (corner.y <= 16.0f || corner.y >= 464.0) return false;
+    return true;
 }
 
 __forceinline void UpdateShotAnimationPosition(SceneAnimationVmView *vm,
