@@ -119,6 +119,23 @@ void Run()
     assert(laser.firstVm.scaleX == 2 && laser.firstVm.scaleY == 2.75f && (laser.firstVm.flags.value & 8));
     CheckVms(laser, 2);
 
+    // Each motion product rounds to a float before the separate position sum.
+    // 4097 * 4097 is exactly 16785409, which rounds to 16785408.
+    Reset(fixture);
+    laser.position.x = -16785408.0f;
+    laser.position.y = 16785408.0f;
+    laser.position.z = -0.0f;
+    FloatAt(laser, 0x460) = 4097.0f;
+    FloatAt(laser, 0x464) = -4097.0f;
+    FloatAt(laser, 0x468) = -0.0f;
+    g_AnimationTimeScale = 4097.0f;
+    assert(laser.LaserInfiniteInf::Slot08() == 0);
+    assert(laser.position.x == 0.0f && laser.position.y == 0.0f);
+    unsigned int zWord;
+    memcpy(&zWord, &laser.position.z, sizeof(zWord));
+    assert(zWord == 0x80000000u);
+    CheckVms(laser, 2);
+
     Reset(fixture);
     Controls(laser).controlFlags = 0x1000;
     SetStageTimer(&Wait(laser), 1);

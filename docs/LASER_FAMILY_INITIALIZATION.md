@@ -262,6 +262,41 @@ families, including scaled acceleration of all three components, angle
 calculation, equality at the rounded-float threshold, timer advancement
 and expiry that clears only the active control bit.
 
+
+### Restore the shared wide motion-scale capture
+
+The native update loads the shared animation time scale once before
+computing the three velocity products, retains it in the x87 stack,
+and rounds each product to its own single-precision coordinate before
+adding that coordinate to the position. Express the captured scale as
+a natural double local; this does not widen the stored coordinate
+products. The selected cold pinned VC9 primary contribution is
+**852/852**, with all 27 linked fields (22 external and five local)
+at their native offsets and with the native aligned 10h frame and
+ESI/EDI entry saves restored. External field-offset deviation falls
+from 64 to **0**.
+
+The strict complete replay now reaches the byte comparison and reports
+**122 differing bytes**, rather than rejecting the linked-field
+layout. The remaining differences are localized to the movement
+instruction scheduling, contact-width argument staging and first
+animation VM scale/flag publication. No exact credit is assigned.
+A separate wide contact-width control grew the retained-provider
+candidate to 856 bytes with deviation 69 and was not selected.
+
+The actual VC9 CRT fixture passes the previous update cases and a new
+4097-by-4097 per-coordinate rounding discriminator, cancelling
+position sums and signed-zero Z. The fixture uses the existing real
+command and timer providers, with contact/graze/VM observations at
+their established test boundaries. No target-runtime equivalence is
+claimed.
+
+```sh
+scripts/repo-python scripts/build-match-unit.py --unit laser-infinite-update
+scripts/repo-python scripts/compare-linked-function.py --unit laser-infinite-update
+scripts/repo-python scripts/test-laser-infinite-update.py
+```
+
 ## Curve-family strip drawing (`0042CCA0`)
 
 The curve vtable +0C is a complete 911-byte owner. The retained node record

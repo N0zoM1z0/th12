@@ -75,9 +75,10 @@ int LaserInfiniteInf::Slot08()
         SecondaryActorDeleteView *actor = g_SecondaryMaster->slot01c;
         if (actor) position = reinterpret_cast<FollowActorPositionView *>(actor)->position;
     }
-    scratch.x = g_AnimationTimeScale * fields.velocity.x;
-    scratch.y = fields.velocity.y * g_AnimationTimeScale;
-    scratch.z = g_AnimationTimeScale * fields.velocity.z;
+    const double motionScale = g_AnimationTimeScale;
+    scratch.x = static_cast<float>(motionScale * fields.velocity.x);
+    scratch.y = static_cast<float>(fields.velocity.y * motionScale);
+    scratch.z = static_cast<float>(motionScale * fields.velocity.z);
     position.x += scratch.x;
     position.y += scratch.y;
     position.z += scratch.z;
