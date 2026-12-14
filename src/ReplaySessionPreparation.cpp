@@ -87,10 +87,8 @@ void __cdecl PrepareRuntimeSessionReplay()
         fields.activeStage=activeStage;
         const unsigned int referenceValue = reinterpret_cast<ReplayPreparationReferences *>(references)->value;
         static_cast<ReplayPreparationStageView *>(self->channelBuffers[activeStage])->referenceValue=referenceValue;
-        fields.frameCounter=0;
-        return;
     }
-    if(fields.mode==1)
+    else if(fields.mode==1)
     {
         const volatile unsigned int &liveStage = g_StageVariant;
         unsigned int initialStage = liveStage;
@@ -99,8 +97,13 @@ void __cdecl PrepareRuntimeSessionReplay()
         fields.activeStage=initialStage;
         SetQuantizedSecondaryReferencePosition(&stage->position);
         reinterpret_cast<ReplayPreparationReferences *>(g_SecondaryActorReferences)->value=stage->referenceValue;
-        if(liveStage==3)fields.completed=1;
-        ReplayFrameCursorView &cursor=self->cursors[liveStage];
+        unsigned int cursorStage=liveStage;
+        if(cursorStage==3)
+        {
+            fields.completed=1;
+            cursorStage=liveStage;
+        }
+        ReplayFrameCursorView &cursor=self->cursors[cursorStage];
         cursor.savedFrame=cursor.frame;cursor.savedOffset=cursor.offset;
         cursor.unknown014=0;
     }

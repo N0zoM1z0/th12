@@ -221,3 +221,26 @@ graph. Preparation remains 410/415 with all 27 roles and strict extent
 rejection; no exact claim for that owner. The bounded real VC9 CRT preparation
 and lifetime fixtures both pass. Only the affected comparison graph was cold
 rebuilt, not every historical context that includes the shared layout.
+
+## Restore conditional playback stage reload
+
+The target reads the live stage once after restoring the reference value.
+When this captured index is 3, it sets the completion flag and reads the
+live stage again; otherwise the original capture directly selects the
+cursor. The earlier unconditional second read was not equivalent to the
+observed native control flow. Use a local index and reload only within
+the completion branch. Express the final frame counter clear as shared
+source after the mode dispatch (the compiler emits separate native exits).
+
+The selected cold complete contribution is **409/415**, all 27 linked
+field roles in native order, with summed field-offset deviation 26
+(previously 21). The total extent gap grows by one byte, but the native
+reference publication order, conditional stage load, indexed cursor
+calculation and snapshot sequence now agree instruction for instruction
+from the post-position call through the final snapshot store. The
+entry save set and recording publication scheduling remain open.
+Strict extent comparison rejects; no exact credit.
+
+Actual allocation 150/150 and record/sample append 83/83 and 37/37
+remain strict cold exact. The real VC9 CRT replay preparation and lifetime
+fixtures both pass. Only the selected shared graph was rebuilt.

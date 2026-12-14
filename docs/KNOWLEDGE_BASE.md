@@ -7330,3 +7330,6 @@ caller without declaring a fake private convention.
 
 - [Independent replay input held-frame query](REPLAY_INPUT_HELD_FRAMES.md):
   native input mask selects a live held-frame word or sentinel 999.
+- [Replay preparation conditional stage reload](REPLAY_SESSION_PREPARATION.md#restore-conditional-playback-stage-reload):
+  completion at stage 3 causes a second live index read; other stages reuse
+  the captured index for the frame cursor.
