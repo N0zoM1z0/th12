@@ -5876,15 +5876,14 @@ relocations = [
 ]
 
 [units.release-directinput8]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/DirectInputSetup.cpp"
 inputs = ["src/DirectInputSetup.hpp", "src/InputBackend.hpp", "src/InputState.hpp", "src/MainRuntime.hpp", "src/ErrorLog.hpp", "src/LogBuffer.hpp"]
-support_sources = ["src/LogBuffer.cpp", "src/DirectInputEnumeration.cpp"]
+support_sources = ["src/LogBuffer.cpp", "src/DirectInputEnumeration.cpp", "probes/directinput-owner-context.cpp"]
 normal_support_sources = ["src/DirectInputEnumeration.cpp"]
-output_dir = "build/match-linked/DirectInputSetup"
+output_dir = "build/match-linked/DirectInputOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?InitializeInputDevices@@YAIXZ"
+entry = "DirectInputOwnerProbe@8"
 functions = ["ReleaseDirectInput8"]
 symbol = "?ReleaseDirectInput8@InputDeviceOwnerView@@QAEXXZ"
 target_address = 0x004318F0

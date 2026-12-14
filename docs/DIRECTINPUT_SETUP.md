@@ -113,3 +113,14 @@ Fixtures explicitly mirror device pointers between these declarations and the
 partial receiver. This does not establish same-storage aliases in a complete
 product link. Original SDK data-format/GUID ownership, physical hardware,
 original-game runtime equivalence and full product closure remain open.
+
+### Retain the receiver-taking setup context
+
+The availability-only producer specializes both setup and release to the
+fixed runtime address. A separate selected producer enters the maintained
+receiver-taking setup and the actual availability wrapper. The release
+member now receives its owner in ESI, as in the target, with the complete
+23-byte extent and zero differences. The selected release recipe has no
+linked fields. This does not assert that setup or either wrapper matches;
+their earlier independent diagnostic recipes are unchanged. The existing
+real VC9 CRT setup and idempotent parent-release examples pass.
