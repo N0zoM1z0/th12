@@ -304,3 +304,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   004044F0 strict cold 297/297, 11/11 fields, zero differences.
   Changed-loader CRT lifecycle fixture passes. Other selected graphs
   include the loader as support and require refreshed receipts.
+
+- [Independent VM appearance controls](SCENE_ANIMATION_APPEARANCE_CONTROLS.md):
+  00402330/40/50/60 cold exact 45 bytes in total; 387 real CRT cases
+  pass. Original standalone callers remain unverified.

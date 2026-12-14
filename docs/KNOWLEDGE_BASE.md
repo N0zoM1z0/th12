@@ -7470,3 +7470,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   copy size/source, post-acquisition header and signed VM count.
   All 17 former register-byte differences disappear; affected actual
   CRT Stage lifecycle fixture passes. See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).
+
+- Independent VM appearance controls 00402330/40/50/60 cold exact
+  7/7, 7/7, 7/7 and 24/24 bytes. Ordinary member alpha/color writes,
+  sprite getter, and dimension/flag publication. The real CRT fixture
+  preserves complete VM storage/guards across 387 cases.
+  See [SCENE_ANIMATION_APPEARANCE_CONTROLS.md](SCENE_ANIMATION_APPEARANCE_CONTROLS.md).

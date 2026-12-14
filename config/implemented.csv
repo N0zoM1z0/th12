@@ -1392,3 +1392,7 @@ MoveMenuSelectionNext
 SetMenuSelectionCount
 GetMenuSelectionCurrent
 ResetMenuSelectionDefaults
+SetSceneAnimationAlpha
+SetSceneAnimationColor
+GetSceneAnimationSprite
+SetSceneAnimationDimensions

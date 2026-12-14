@@ -1393,3 +1393,7 @@ MoveMenuSelectionNext,0x0040F7E0,function
 SetMenuSelectionCount,0x0040F7F0,function
 GetMenuSelectionCurrent,0x0040F800,function
 ResetMenuSelectionDefaults,0x0040F840,function
+SetSceneAnimationAlpha,0x00402330,function
+SetSceneAnimationColor,0x00402340,function
+GetSceneAnimationSprite,0x00402350,function
+SetSceneAnimationDimensions,0x00402360,function

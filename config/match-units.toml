@@ -40297,3 +40297,59 @@ symbol = "?ResetMenuSelectionDefaults@@YGXPAUMenuSelectionView@@@Z"
 target_address = 0x0040F840
 size = 34
 linkages = []
+
+[units.set-scene-animation-alpha]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationAppearanceControls.cpp"
+inputs = ["src/SceneAnimationAppearanceControls.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["probes/scene-animation-appearance-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationAppearanceControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationAppearanceControlsProbe@20"
+functions = ["SetSceneAnimationAlpha"]
+symbol = "?SetAlpha@SceneAnimationAppearanceView@@QAEXE@Z"
+target_address = 0x00402330
+size = 7
+linkages = []
+
+[units.set-scene-animation-color]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationAppearanceControls.cpp"
+inputs = ["src/SceneAnimationAppearanceControls.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["probes/scene-animation-appearance-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationAppearanceControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationAppearanceControlsProbe@20"
+functions = ["SetSceneAnimationColor"]
+symbol = "?SetColor@SceneAnimationAppearanceView@@QAEXI@Z"
+target_address = 0x00402340
+size = 7
+linkages = []
+
+[units.get-scene-animation-sprite]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationAppearanceControls.cpp"
+inputs = ["src/SceneAnimationAppearanceControls.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["probes/scene-animation-appearance-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationAppearanceControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationAppearanceControlsProbe@20"
+functions = ["GetSceneAnimationSprite"]
+symbol = "?GetSceneAnimationSprite@@YGPAUAnimationSpriteView@@PBUAnimationDrawVmView@@@Z"
+target_address = 0x00402350
+size = 7
+linkages = []
+
+[units.set-scene-animation-dimensions]
+artifact_kind = "linked-pe"
+source = "src/SceneAnimationAppearanceControls.cpp"
+inputs = ["src/SceneAnimationAppearanceControls.hpp", "src/AnimationDrawingViews.hpp"]
+support_sources = ["probes/scene-animation-appearance-controls-context.cpp"]
+output_dir = "build/match-linked/SceneAnimationAppearanceControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneAnimationAppearanceControlsProbe@20"
+functions = ["SetSceneAnimationDimensions"]
+symbol = "?SetSceneAnimationDimensions@@YGXPAUAnimationDrawVmView@@MM@Z"
+target_address = 0x00402360
+size = 24
+linkages = []
