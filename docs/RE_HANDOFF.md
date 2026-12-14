@@ -288,3 +288,7 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
   00402CC0 strict cold 603/603 with all 47 fields, four former register
   differences eliminated. Actual CRT lifecycle fixture passes; separate
   large resource-context recipes not rebuilt.
+
+- [Independent menu selection controls](MENU_SELECTION_CONTROLS.md):
+  six strict cold exact owners, 68 bytes and two movement call bindings;
+  40 real CRT cases pass. Lower MoveMenuSelection remains nonexact.

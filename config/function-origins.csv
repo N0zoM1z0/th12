@@ -264,6 +264,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040F690,unknown,ReplayInput,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
 0x0040F720,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040F790,unknown,ConfigurationMenu,indeterminate,unknown,th12-borrowed-core-review-2026-11-25
+0x0040F7C0,unknown,MenuSelectionControls,indeterminate,unknown,th12-menu-selection-controls-origin-2026-12-14
+0x0040F7D0,unknown,MenuSelectionControls,indeterminate,unknown,th12-menu-selection-controls-origin-2026-12-14
+0x0040F7E0,unknown,MenuSelectionControls,indeterminate,unknown,th12-menu-selection-controls-origin-2026-12-14
+0x0040F7F0,unknown,MenuSelectionControls,indeterminate,unknown,th12-menu-selection-controls-origin-2026-12-14
+0x0040F800,unknown,MenuSelectionControls,indeterminate,unknown,th12-menu-selection-controls-origin-2026-12-14
+0x0040F840,unknown,MenuSelectionControls,indeterminate,unknown,th12-menu-selection-controls-origin-2026-12-14
 0x0040F940,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0040FA30,unknown,SessionLowerCleanup,indeterminate,unknown,th12-session-lower-cleanup-origin-2026-11-26
 0x0040FB00,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

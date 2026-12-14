@@ -7451,3 +7451,9 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   removes the four residual register differences, including generated
   member cleanup register allocation. Actual CRT Stage lifecycle fixture
   passes. See [STAGE_LIFECYCLE.md](STAGE_LIFECYCLE.md).
+
+- Menu selection independent controls 0040F7C0/7D0/7E0/7F0/800/840:
+  six strict cold exact owners (68 bytes), two actual MoveMenuSelection
+  call bindings. Member count assignment recovers native ABI; defaults
+  preserve saved state and previous selection. All 40 CRT cases pass.
+  See [MENU_SELECTION_CONTROLS.md](MENU_SELECTION_CONTROLS.md).

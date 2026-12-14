@@ -40215,3 +40215,87 @@ symbol = "?ClearSessionResourceFlagBit2@@YGXPAUSessionResourceFlagView@@@Z"
 target_address = 0x00423160
 size = 8
 linkages = []
+
+[units.enable-menu-selection-wrap]
+artifact_kind = "linked-pe"
+source = "src/MenuSelectionControls.cpp"
+inputs = ["src/MenuSelectionControls.hpp", "src/MenuSelection.hpp"]
+support_sources = ["src/MenuSelection.cpp", "probes/menu-selection-controls-context.cpp"]
+output_dir = "build/match-linked/MenuSelectionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuSelectionControlsProbe@12"
+functions = ["EnableMenuSelectionWrap"]
+symbol = "?EnableMenuSelectionWrap@@YGXPAUMenuSelectionView@@@Z"
+target_address = 0x0040F7C0
+size = 11
+linkages = []
+
+[units.move-menu-selection-previous]
+artifact_kind = "linked-pe"
+source = "src/MenuSelectionControls.cpp"
+inputs = ["src/MenuSelectionControls.hpp", "src/MenuSelection.hpp"]
+support_sources = ["src/MenuSelection.cpp", "probes/menu-selection-controls-context.cpp"]
+output_dir = "build/match-linked/MenuSelectionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuSelectionControlsProbe@12"
+functions = ["MoveMenuSelectionPrevious"]
+symbol = "?MoveMenuSelectionPrevious@@YGHPAUMenuSelectionView@@@Z"
+target_address = 0x0040F7D0
+size = 8
+linkages = [{ offset = 3, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970 }]
+
+[units.move-menu-selection-next]
+artifact_kind = "linked-pe"
+source = "src/MenuSelectionControls.cpp"
+inputs = ["src/MenuSelectionControls.hpp", "src/MenuSelection.hpp"]
+support_sources = ["src/MenuSelection.cpp", "probes/menu-selection-controls-context.cpp"]
+output_dir = "build/match-linked/MenuSelectionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuSelectionControlsProbe@12"
+functions = ["MoveMenuSelectionNext"]
+symbol = "?MoveMenuSelectionNext@@YGHPAUMenuSelectionView@@@Z"
+target_address = 0x0040F7E0
+size = 8
+linkages = [{ offset = 3, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970 }]
+
+[units.set-menu-selection-count]
+artifact_kind = "linked-pe"
+source = "src/MenuSelectionControls.cpp"
+inputs = ["src/MenuSelectionControls.hpp", "src/MenuSelection.hpp"]
+support_sources = ["src/MenuSelection.cpp", "probes/menu-selection-controls-context.cpp"]
+output_dir = "build/match-linked/MenuSelectionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuSelectionControlsProbe@12"
+functions = ["SetMenuSelectionCount"]
+symbol = "?SetCount@MenuSelectionView@@QAEXH@Z"
+target_address = 0x0040F7F0
+size = 4
+linkages = []
+
+[units.get-menu-selection-current]
+artifact_kind = "linked-pe"
+source = "src/MenuSelectionControls.cpp"
+inputs = ["src/MenuSelectionControls.hpp", "src/MenuSelection.hpp"]
+support_sources = ["src/MenuSelection.cpp", "probes/menu-selection-controls-context.cpp"]
+output_dir = "build/match-linked/MenuSelectionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuSelectionControlsProbe@12"
+functions = ["GetMenuSelectionCurrent"]
+symbol = "?GetMenuSelectionCurrent@@YGHPBUMenuSelectionView@@@Z"
+target_address = 0x0040F800
+size = 3
+linkages = []
+
+[units.reset-menu-selection-defaults]
+artifact_kind = "linked-pe"
+source = "src/MenuSelectionControls.cpp"
+inputs = ["src/MenuSelectionControls.hpp", "src/MenuSelection.hpp"]
+support_sources = ["src/MenuSelection.cpp", "probes/menu-selection-controls-context.cpp"]
+output_dir = "build/match-linked/MenuSelectionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuSelectionControlsProbe@12"
+functions = ["ResetMenuSelectionDefaults"]
+symbol = "?ResetMenuSelectionDefaults@@YGXPAUMenuSelectionView@@@Z"
+target_address = 0x0040F840
+size = 34
+linkages = []

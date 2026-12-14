@@ -1387,3 +1387,9 @@ SetSessionResourceFlagBit1,0x00423100,function
 SetSessionResourceFlagBit0,0x00423120,function
 GetSessionResourceFlagBit1,0x00423140,function
 ClearSessionResourceFlagBit2,0x00423160,function
+EnableMenuSelectionWrap,0x0040F7C0,function
+MoveMenuSelectionPrevious,0x0040F7D0,function
+MoveMenuSelectionNext,0x0040F7E0,function
+SetMenuSelectionCount,0x0040F7F0,function
+GetMenuSelectionCurrent,0x0040F800,function
+ResetMenuSelectionDefaults,0x0040F840,function

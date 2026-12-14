@@ -11,6 +11,8 @@ struct MenuSelectionView
     int depth;
     int excluded[16];
     int wrapEnabled, excludedCount;
+
+    void SetCount(int count);
 };
 typedef char MenuSelectionSize[(sizeof(MenuSelectionView) == 0xd8) ? 1 : -1];
 typedef char MenuSelectionDepth[(offsetof(MenuSelectionView, depth) == 0x8c) ? 1 : -1];

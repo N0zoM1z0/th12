@@ -1386,3 +1386,9 @@ SetSessionResourceFlagBit1
 SetSessionResourceFlagBit0
 GetSessionResourceFlagBit1
 ClearSessionResourceFlagBit2
+EnableMenuSelectionWrap
+MoveMenuSelectionPrevious
+MoveMenuSelectionNext
+SetMenuSelectionCount
+GetMenuSelectionCurrent
+ResetMenuSelectionDefaults
