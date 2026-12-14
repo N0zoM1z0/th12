@@ -1207,6 +1207,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004624C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00462620,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00462740,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004627B0,unknown,RuntimeChainOperations,indeterminate,unknown,th12-runtime-chain-operations-origin-2026-12-14
+0x004627E0,unknown,RuntimeChainOperations,indeterminate,unknown,th12-runtime-chain-operations-origin-2026-12-14
+0x00462840,unknown,RuntimeChainOperations,indeterminate,unknown,th12-runtime-chain-operations-origin-2026-12-14
 0x00462890,unknown,Chain,indeterminate,unknown,th12-linked-core-origin-2026-11-25
 0x004629B0,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26
 0x00462A80,unknown,InputJoystick,indeterminate,unknown,th12-input-merge-origin-2026-11-26

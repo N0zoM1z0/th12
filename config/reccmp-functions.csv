@@ -1328,3 +1328,6 @@ ReserveRenderQuad,0x0045A530,function
 UndoRenderQuadReservation,0x0045A550,function
 FillSceneAnimationVertexColors,0x0045C370,function
 ReleaseAnimationDocumentTexture,0x004605E0,function
+StopAndClearRuntimeChains,0x004627B0,function
+AllocateRuntimeChainElement,0x004627E0,function
+RemoveRuntimeChainElementLocked,0x00462840,function

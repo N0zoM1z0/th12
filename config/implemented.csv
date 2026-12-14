@@ -1327,3 +1327,6 @@ ReserveRenderQuad
 UndoRenderQuadReservation
 FillSceneAnimationVertexColors
 ReleaseAnimationDocumentTexture
+StopAndClearRuntimeChains
+AllocateRuntimeChainElement
+RemoveRuntimeChainElementLocked
