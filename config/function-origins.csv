@@ -116,6 +116,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408670,unknown,SecondaryMotionControls,indeterminate,unknown,th12-motion-control-continuation-origin-2026-12-14
 0x00408690,unknown,SecondaryMotionStep,indeterminate,unknown,th12-motion-control-continuation-origin-2026-12-14
 0x004086B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00408730,unknown,SecondaryAngleValues,indeterminate,unknown,th12-secondary-angle-values-origin-2026-12-14
+0x00408750,unknown,SecondaryAngleValues,indeterminate,unknown,th12-secondary-angle-values-origin-2026-12-14
 0x00408770,unknown,SecondaryVectorUtilities,indeterminate,unknown,th12-vector-utilities-origin-2026-12-14
 0x004087B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408820,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

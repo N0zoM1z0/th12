@@ -1268,3 +1268,5 @@ AdvanceAndComposeSecondaryMotion
 ClearSecondaryMotionPolarFlags
 GetSecondaryHostAnimationFile
 AddSecondaryMotionAngle
+SetNormalizedSecondaryAngle
+OffsetNormalizedSecondaryAngle

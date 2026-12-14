@@ -1269,3 +1269,5 @@ AdvanceAndComposeSecondaryMotion,0x00408690,function
 ClearSecondaryMotionPolarFlags,0x00408930,function
 GetSecondaryHostAnimationFile,0x00409430,function
 AddSecondaryMotionAngle,0x00408950,function
+SetNormalizedSecondaryAngle,0x00408730,function
+OffsetNormalizedSecondaryAngle,0x00408750,function

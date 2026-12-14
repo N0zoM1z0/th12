@@ -38394,3 +38394,33 @@ symbol = "?AddSecondaryMotionAngle@@YGXPAUSecondaryMotionView@@M@Z"
 target_address = 0x00408950
 size = 30
 linkages = [{ offset = 20, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 }]
+
+[units.set-normalized-secondary-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryAngleValues.cpp"
+inputs = ["src/SecondaryAngleValues.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/AngleMath.cpp", "probes/secondary-angle-values-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryAngleValues"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryAngleValuesProbe@16"
+functions = ["SetNormalizedSecondaryAngle"]
+symbol = "?SetNormalizedSecondaryAngle@@YGPAUSecondaryAngleValue@@PAU1@M@Z"
+target_address = 0x00408730
+size = 20
+linkages = [{ offset = 9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 }]
+
+[units.offset-normalized-secondary-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryAngleValues.cpp"
+inputs = ["src/SecondaryAngleValues.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/AngleMath.cpp", "probes/secondary-angle-values-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryAngleValues"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SecondaryAngleValuesProbe@16"
+functions = ["OffsetNormalizedSecondaryAngle"]
+symbol = "?OffsetNormalizedSecondaryAngle@@YGPAUSecondaryAngleValue@@PAU1@PBU1@M@Z"
+target_address = 0x00408750
+size = 30
+linkages = [{ offset = 19, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 }]
