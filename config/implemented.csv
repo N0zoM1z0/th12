@@ -1262,3 +1262,4 @@ SetSecondaryMotionRadius
 EnableSecondaryMotionRadialMode
 SetSecondaryMotionSpeed
 AddSecondaryMotionRadius
+HasStageTimerFrameChanged

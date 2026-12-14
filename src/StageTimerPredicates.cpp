@@ -12,3 +12,8 @@ int StageTimerPredicateView::IsAt(int frame) const
 {
     return current == frame;
 }
+
+int __stdcall HasStageTimerFrameChanged(const StageTimerView *self)
+{
+    return self->current != self->previous;
+}

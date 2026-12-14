@@ -38306,3 +38306,17 @@ symbol = "?AddSecondaryMotionRadius@@YGXPAUSecondaryMotionView@@M@Z"
 target_address = 0x00408970
 size = 13
 linkages = []
+
+[units.has-stage-timer-frame-changed]
+artifact_kind = "linked-pe"
+source = "src/StageTimerPredicates.cpp"
+inputs = ["src/StageTimerPredicates.hpp", "src/StageScript.hpp"]
+support_sources = ["probes/stage-timer-predicates-context.cpp"]
+output_dir = "build/match-linked/StageTimerPredicates"
+entry = "StageTimerPredicatesProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["HasStageTimerFrameChanged"]
+symbol = "?HasStageTimerFrameChanged@@YGHPBUStageTimerView@@@Z"
+target_address = 0x004089A0
+size = 13
+linkages = []

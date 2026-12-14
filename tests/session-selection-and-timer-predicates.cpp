@@ -21,10 +21,12 @@ int main()
             StageTimerPredicateView timer, saved;
             memset(&timer, 0xa5, sizeof(timer));
             timer.current = values[i];
+            timer.previous = values[j];
             saved = timer;
             assert(timer.IsAfter(values[j]) == (values[i] > values[j]));
             assert(timer.IsBefore(values[j]) == (values[i] < values[j]));
             assert(timer.IsAt(values[j]) == (values[i] == values[j]));
+            assert(HasStageTimerFrameChanged(&timer) == (values[i] != values[j]));
             assert(!memcmp(&timer, &saved, sizeof(timer)));
         }
     return 0;

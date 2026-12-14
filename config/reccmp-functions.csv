@@ -1263,3 +1263,4 @@ SetSecondaryMotionRadius,0x00408640,function
 EnableSecondaryMotionRadialMode,0x00408650,function
 SetSecondaryMotionSpeed,0x004088B0,function
 AddSecondaryMotionRadius,0x00408970,function
+HasStageTimerFrameChanged,0x004089A0,function

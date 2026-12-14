@@ -125,6 +125,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408910,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408940,unknown,StageTimerPredicates,indeterminate,unknown,th12-selection-timer-predicate-origin-2026-12-14
 0x00408970,unknown,SecondaryMotionControls,indeterminate,unknown,th12-secondary-motion-controls-origin-2026-12-14
+0x004089A0,unknown,StageTimerPredicates,indeterminate,unknown,th12-timer-frame-changed-origin-2026-12-14
 0x004089C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408B90,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408C10,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

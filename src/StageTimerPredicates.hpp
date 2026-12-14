@@ -9,3 +9,5 @@ struct StageTimerPredicateView : StageTimerView
     int IsAt(int frame) const;
 };
 typedef char StageTimerPredicateLayout[(sizeof(StageTimerPredicateView) == sizeof(StageTimerView) && offsetof(StageTimerView, current) == 4) ? 1 : -1];
+
+int __stdcall HasStageTimerFrameChanged(const StageTimerView *self);

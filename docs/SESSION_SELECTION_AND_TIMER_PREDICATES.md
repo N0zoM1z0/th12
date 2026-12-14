@@ -30,3 +30,16 @@ The bounded real VC9 CRT test covers all 36 pairs from signed minimum,
 -1, zero, 1, 2 and signed maximum, checking arithmetic wraparound,
 signed predicates, normalized results and whole-object preservation.
 This is source protocol evidence, not original-game runtime equivalence.
+
+### Current versus previous frame
+
+The independent 004089A0 owner compares the current (+4) and previous
+(+0) frame words and returns normalized inequality. Its six instructions
+occupy 13 bytes between INT3 boundaries; whole-image absolute and mapped
+E8/E9 scans find no external entry/interior candidates. Original callers
+and nominal declaration remain unknown. The existing dynamic timer probe
+now retains this ordinary pointer-taking function as another operation.
+The complete cold primary owner matches all 13 bytes with zero fields
+and zero differences. All three existing timer predicates replay exactly
+from the same cold image. The real CRT fixture verifies all 36 signed
+frame pairs and complete timer preservation.
