@@ -45,8 +45,8 @@ void PositionAndShapes()
     Reset();vm->position.x=16777216;vm->offset.x=1;vm->extraOffset.x=-16777216;
     CameraVector rounded;
     assert(GetSceneAnimationPosition(&rounded,vm)==&rounded && rounded.x==0);
-    // The caller owns the result. Both separately rounded stages must finish
-    // before publishing its three words, including when the result aliases a VM vector.
+    // The caller owns the result. Capture the source components before
+    // publishing their corresponding words, including aliased output vectors.
     for(int alias=0;alias<4;++alias)
     {
         Reset();
@@ -66,6 +66,24 @@ void PositionAndShapes()
         }
         assert(!memcmp(vm,saved,sizeof(saved)));
         assert(guarded.before==0xa5a5a5a5u && guarded.after==0xa5a5a5a5u);
+    }
+    for(int alias=0;alias<4;++alias)
+    {
+        Reset();
+        vm->position.x=1.25f;vm->offset.x=2.5f;vm->extraOffset.x=4.0f;
+        vm->position.y=-1.25f;vm->offset.y=-2.5f;vm->extraOffset.y=-4.0f;
+        vm->position.z=16777216.0f;vm->offset.z=1.0f;vm->extraOffset.z=-16777216.0f;
+        CameraVector local;
+        CameraVector *out=alias==0?&local:alias==1?&vm->position:alias==2?&vm->offset:&vm->extraOffset;
+        unsigned char saved[sizeof(*vm)];memcpy(saved,vm,sizeof(saved));
+        assert(GetSceneAnimationPosition(out,vm)==out);
+        assert(out->x==7.75f && out->y==-7.75f && out->z==0.0f);
+        if(alias)
+        {
+            size_t offset=alias==1?offsetof(SceneAnimationVmView,position):alias==2?offsetof(SceneAnimationVmView,offset):offsetof(SceneAnimationVmView,extraOffset);
+            memcpy(saved+offset,out,sizeof(*out));
+        }
+        assert(!memcmp(vm,saved,sizeof(saved)));
     }
     const int modes[]={14,18,19,20,15,16};
     for(int i=0;i<6;++i)

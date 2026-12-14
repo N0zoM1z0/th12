@@ -198,3 +198,27 @@ initial tool call timed out, but the build log, complete outputs and
 receipt attest the completed build. Other historical stage, world and
 resource contexts were not cold rebuilt; no whole-product closure or
 exact dispatcher/position credit is claimed.
+
+### Capture the final Z sum before publishing the rounded XY words
+
+The native position helper rounds the first three component sums, then
+rounds the final X and Y values. It captures the raw Y word, loads the
+remaining extra-Z component and completes its wide sum, publishes the
+raw X and Y result words and only then rounds and publishes Z. Preserve
+this computation and publication order with a captured Y word and wide
+Z local. No new alias assumption, extra call or artificial padding is
+introduced.
+
+The retained-provider complete owner remains **115/115**, native 18h
+frame and no linked fields. Differing bytes fall from 43 to **20**. The
+final publication sequence now follows the native tail; the first
+component sums and final X operand order still differ. A wide-initial
+control grows the owner to 121 bytes; reversed operands and individual
+wide casts do not improve it. The actual dispatcher remains 1268/1264,
+24h frame, all 57 roles and external field-offset deviation 10. Strip
+and fan remain 294 and 246 bytes. Fresh cold verification is required.
+
+Four additional real CRT cases check the Z first-stage 2^24 rounding
+boundary with independent output and all three VM-vector aliases. The
+full fixture passes, including all primitive dispatch and prior alias
+examples. No target-runtime equivalence or exact credit is claimed.

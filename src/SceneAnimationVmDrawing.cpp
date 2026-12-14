@@ -12,10 +12,14 @@ CameraVector *__stdcall GetSceneAnimationPosition(CameraVector *output, const Sc
     volatile RoundedPosition rounded;
     rounded.position.x=sum.x+vm->extraOffset.x;
     rounded.position.y=vm->extraOffset.y+sum.y;
-    rounded.position.z=vm->extraOffset.z+sum.z;
+    // Capture the rounded Y word and wide Z result before publishing X/Y.
+    unsigned int yWord=rounded.words[1];
+    double zResult = static_cast<double>(vm->extraOffset.z)+sum.z;
     unsigned int *words = reinterpret_cast<unsigned int *>(output);
-    words[0]=rounded.words[0];
-    words[1]=rounded.words[1];
+    unsigned int xWord=rounded.words[0];
+    words[0]=xWord;
+    words[1]=yWord;
+    rounded.position.z=static_cast<float>(zResult);
     words[2]=rounded.words[2];
     return output;
 }
