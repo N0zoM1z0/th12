@@ -76,7 +76,8 @@ int LaserInfiniteInf::Slot08()
         if (actor) position = reinterpret_cast<FollowActorPositionView *>(actor)->position;
     }
     const double motionScale = g_AnimationTimeScale;
-    scratch.x = static_cast<float>(motionScale * fields.velocity.x);
+    const double firstProduct = motionScale * fields.velocity.x;
+    scratch.x = static_cast<float>(firstProduct);
     scratch.y = static_cast<float>(fields.velocity.y * motionScale);
     scratch.z = static_cast<float>(motionScale * fields.velocity.z);
     position.x += scratch.x;
@@ -136,10 +137,12 @@ int LaserInfiniteInf::Slot08()
     }
     SceneAnimationVmView *vm = &firstVm;
     volatile unsigned int &vmFlags = vm->flags.value;
-    double scale = static_cast<double>(fields.width) / vm->sprite->width;
+    const AnimationSpriteView *sprite = firstVm.sprite;
+    double scale = static_cast<double>(fields.width) / sprite->width;
     vmFlags |= 8;
     vm->scaleX = static_cast<float>(scale);
-    scale = static_cast<double>(length) / vm->sprite->height;
+    sprite = firstVm.sprite;
+    scale = static_cast<double>(length) / sprite->height;
     vmFlags |= 8;
     vm->scaleY = static_cast<float>(scale);
     ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(vm));

@@ -319,6 +319,30 @@ examples, including signed zero, both float neighbors of 32, fractional
 width, rounded quotient publication and preservation of unrelated VM
 flags. It retains all prior motion, phase, contact and graze examples.
 
+### Capture the live sprite operands independently
+
+The native scale paths load the sprite pointer from the embedded first
+VM separately for the two quotients, while keeping the explicit VM
+receiver for dirty-bit publication. Express both pointer captures
+directly from the embedded VM. Capture the wide first velocity product
+before its single-precision store, preserving the per-coordinate
+rounding contract. The selected complete cold graph is **852/852**,
+all 27 linked fields at native offsets, with **67 differing bytes**
+(previously 90). The sprite tail now agrees in native instruction order
+and operand registers; the remaining differences concern movement
+scheduling and the early phase load. No exact promotion.
+
+In retained-provider diagnostics, independent sprite capture alone
+reduced the count to 68. A separate first product or consumption of
+the motion scale in the Z product gave 67 with sprite capture. Reversing
+the first product's operands did not improve it. Aggregate position
+publication and an explicit old-position snapshot each grew to 876
+bytes; a separate phase local and explicitly spelled additions did
+not improve the 68-byte difference. Retain the straightforward
+per-component stores and the named wide first product.
+The full affected real CRT fixture passes, including the rounding and
+width/scale cases from the preceding checkpoints.
+
 ## Curve-family strip drawing (`0042CCA0`)
 
 The curve vtable +0C is a complete 911-byte owner. The retained node record
