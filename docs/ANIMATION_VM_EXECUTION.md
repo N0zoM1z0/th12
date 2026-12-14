@@ -840,3 +840,9 @@ ribbon modes with null, distinct and self parent pointers; separately
 rounded coordinates, ignored grandparent, colors, UVs, closure, and
 unchanged guard vertices around the generated allocation. The full
 fixture passes. No target-game runtime equivalence is claimed.
+
+The subsequent selected cold build of execute-animation-vm completed,
+with a verified producer receipt. It reproduces the 13,096-byte primary
+PDB extent, all 435 field roles, 112 switch entries and interval deviation
+476. The aligned local frame is still CCh (native D4h), and strict
+complete-extent comparison rejects the unequal size. No exact credit.
