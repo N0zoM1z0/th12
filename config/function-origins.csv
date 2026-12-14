@@ -1191,11 +1191,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461D40,unknown,AnimationVmFlagBit,indeterminate,unknown,th12-session-host-events-origin-2026-11-26
 0x00461D80,unknown,AnimationVmFlagBit,indeterminate,unknown,th12-session-host-events-origin-2026-11-26
 0x00461DD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00461E00,unknown,AnimationVmPositionQueries,indeterminate,unknown,th12-animation-vm-position-queries-origin-2026-12-14
 0x00461E30,unknown,ActorServices,indeterminate,unknown,th12-actor-lower-services-origin-2026-11-28
+0x00461E70,unknown,AnimationVmPositionQueries,indeterminate,unknown,th12-animation-vm-position-queries-origin-2026-12-14
 0x00461EA0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00461F40,unknown,ActorServices,indeterminate,unknown,th12-actor-lower-services-origin-2026-11-28
 0x00462020,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00462060,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x004620B0,unknown,AnimationVmPositionQueries,indeterminate,unknown,th12-animation-vm-position-queries-origin-2026-12-14
 0x004620E0,unknown,SceneAnimationRotationControls,indeterminate,unknown,th12-scene-animation-rotation-controls-origin-2026-12-14
 0x00462100,unknown,SceneAnimationRotationControls,indeterminate,unknown,th12-scene-animation-rotation-controls-origin-2026-12-14
 0x00462120,unknown,SceneAnimationRotationControls,indeterminate,unknown,th12-scene-animation-rotation-controls-origin-2026-12-14

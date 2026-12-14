@@ -1335,3 +1335,6 @@ RegisterEnabledRuntimeUpdate,0x00462930,function
 RegisterEnabledRuntimeDraw,0x00462950,function
 RegisterDisabledRuntimeUpdate,0x00462970,function
 RegisterDisabledRuntimeDraw,0x00462990,function
+CopyAnimationVmOffsetFromIdB,0x00461E00,function
+PositionSecondaryAnimationVmB,0x00461E70,function
+FindRelatedAnimationVmFromId,0x004620B0,function

@@ -39430,3 +39430,45 @@ symbol = "?RegisterDisabledRuntimeDraw@@YGPAUChainElement@@P6IHPAX@ZH0@Z"
 target_address = 0x00462990
 size = 31
 linkages = [{ offset = 3, type = "REL32", symbol = "?AllocateRuntimeChainElement@@YGPAUChainElement@@P6IHPAX@Z@Z", target = 0x004627E0, addend = 0 }, { offset = 21, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00462420, addend = 0 }]
+
+[units.copy-animation-vm-offset-from-id-b]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPositionQueries.cpp"
+inputs = ["src/AnimationVmPositionQueries.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmRelatedScript.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmRelatedScript.cpp", "probes/animation-vm-position-queries-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPositionQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmPositionQueriesProbe@24"
+functions = ["CopyAnimationVmOffsetFromIdB"]
+symbol = "?CopyAnimationVmOffsetFromIdB@@YGXPBIPBUCameraVector@@@Z"
+target_address = 0x00461E00
+size = 45
+linkages = [{ offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 }, { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 }]
+
+[units.position-secondary-animation-vm-b]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPositionQueries.cpp"
+inputs = ["src/AnimationVmPositionQueries.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmRelatedScript.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmRelatedScript.cpp", "probes/animation-vm-position-queries-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPositionQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmPositionQueriesProbe@24"
+functions = ["PositionSecondaryAnimationVmB"]
+symbol = "?PositionSecondaryAnimationVmB@@YGXPAUAnimationVmView@@PBUCameraVector@@@Z"
+target_address = 0x00461E70
+size = 45
+linkages = [{ offset = 4, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A3D70, addend = 0 }, { offset = 10, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A3D28, addend = 0 }, { offset = 25, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A3D68, addend = 0 }]
+
+[units.find-related-animation-vm-from-id]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmPositionQueries.cpp"
+inputs = ["src/AnimationVmPositionQueries.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmRelatedScript.hpp", "src/SceneAnimationVm.hpp"]
+support_sources = ["src/AnimationVmLookup.cpp", "src/AnimationVmRelatedScript.cpp", "probes/animation-vm-position-queries-context.cpp"]
+output_dir = "build/match-linked/AnimationVmPositionQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmPositionQueriesProbe@24"
+functions = ["FindRelatedAnimationVmFromId"]
+symbol = "?FindRelatedAnimationVmFromId@@YGPAUSceneAnimationVmView@@PAIH@Z"
+target_address = 0x004620B0
+size = 38
+linkages = [{ offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004CE8CC, addend = 0 }, { offset = 13, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x00461920, addend = 0 }, { offset = 30, type = "REL32", symbol = "?FindRelatedAnimationVmByScript@@YGPAUSceneAnimationVmView@@PAU1@H@Z", target = 0x00462020, addend = 0 }]
