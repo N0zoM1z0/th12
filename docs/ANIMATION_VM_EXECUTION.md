@@ -875,3 +875,9 @@ rounding to exactly one, and two signed quiet-NaN payloads. Both axes
 and the frame tick are checked. The NaN examples establish source
 behavior, not a standalone proof of the internal branch; that distinction
 is independently attested by the decoded x87 instructions.
+
+The selected execute-animation-vm cold build subsequently reproduced the
+13,096-byte extent, all 435 roles, 112 table entries and deviation 476.
+The producer receipt verifies, and the complete cold disassembly retains
+the native ordered Y wrap status tests and branch ordering. Strict
+comparison rejects the unequal whole-function size; no exact credit.
