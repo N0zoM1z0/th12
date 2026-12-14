@@ -93,3 +93,8 @@ new direct providers generate540 and238 bytes in this different LTCG
 graph; their independent strict matching receipts remain separate.
 Three direct startup owners remain open. This is incremental diagnostic
 evidence, not fresh complete cold acceptance or executable closure.
+
+RuntimeOptionsDialog4518C0 now has a complete independent **416-byte exact**
+owner and 22 replayed linked fields; see RUNTIME_OPTIONS_DIALOG.md. The
+selected main-loop comparison graph has not yet been refreshed with this
+actual callback body.
