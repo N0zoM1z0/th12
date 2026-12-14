@@ -523,3 +523,11 @@ individual operand homes are still open. Full extent remains
 deviation 45. Frame and thread providers improve to 618/614 and
 146/147; see [frame recovery](SCRIPT_CALLS.md#separate-byte-tag-and-word-cursors-and-recapture-the-lookup-owner).
 No cold receipt or exact credit is claimed for this diagnostic.
+
+The selected cold interpreter build reproduces the native EDI
+receiver and entry saves, 7,174/7,194-byte extent, 120h frame, all
+198 roles, 90 selector bytes and interval deviation 45. All 32
+typed push calls retain their DL tag ABI. Receipt provenance verifies;
+strict complete-extent comparison still rejects the twenty-byte gap.
+The two directly affected exact polar and actor-scheduler recipes
+pass cold regression. No exact interpreter credit is assigned.

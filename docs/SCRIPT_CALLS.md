@@ -200,3 +200,12 @@ byte tags, aligned words, both conversion directions and untouched
 following argument storage. The existing callback replacement,
 metadata, failure and thread cases and the full interpreter fixture
 pass. No target-runtime equivalence is claimed.
+
+The selected cold run-secondary-script graph now reproduces the
+618-byte frame and 146-byte thread-start provider extents, with
+all five and three native linked roles respectively. The receipt
+verifies; neither provider is exact. The directly affected canonical
+script-polar-pair (30 bytes) and update-secondary-scripts-actor-context
+(142 bytes, all three fields) also pass independent cold replay with
+zero differences. The independent resource graph and standalone
+frame/thread primary recipes were not rebuilt.
