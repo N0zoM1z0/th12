@@ -43,6 +43,31 @@ frontiers. Their presence in this comparison image is not a claim of
 exactness for either provider. No handwritten alignment or padding is
 added; the execute-loop alignment is produced by the pinned compiler.
 
+### Restore the native script binder call contract
+
+The normal-COFF script binder control gave 81/79 bytes: the stacked
+file/count and binder ABI were correct, but its normal reference to
+Reset forced the VM receiver into ECX rather than the native ESI.
+Keep Reset and BindScript both as their real LTCG owners and retain
+the existing normal-COFF CaptureRuntimeSurfaces caller. Its three
+actual script bindings preserve the binder's public ECX + two-stack-word
+contract without forcing Reset to a public receiver. The interpreter
+remains normal COFF. The selected fresh cold graph now yields:
+
+| Entry | Candidate/native | Linked roles | Result |
+| --- | ---: | ---: | --- |
+| 004588F0 | 102/110 | 2/2 | Nonexact |
+| 00458960 | 46/46 | 1/1 | Exact regression |
+| 00458990 | 79/79 | 2/2 | Exact |
+
+Both complete primary owners pass strict linked-field replay with zero
+differences. The batch binder now has the real ESI Reset receiver, ECX
+file, stacked VM/script, and RET8. No source-level fake calling convention
+or added padding is required. The surface caller is a genuine maintained
+owner but is not claimed to be an original caller of the batch functions.
+The earlier 77-byte candidate describes the interpreter-only normal
+support graph, not the selected graph above.
+
 ## Focused source-semantic fixture
 
 The VC9 real-CRT test links actual VM reset and script-binding sources

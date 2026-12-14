@@ -38726,8 +38726,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationBatch.cpp"
 inputs = ["src/SceneAnimationBatch.hpp", "src/SceneAnimationVm.hpp", "src/AnimationDocument.hpp", "src/AnimationVmEvents.hpp"]
-support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "probes/scene-animation-batch-context.cpp"]
-normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/RuntimeSurfaceCapture.cpp", "probes/scene-animation-batch-context.cpp"]
+normal_support_sources = ["src/AnimationVmExecution.cpp", "src/RuntimeSurfaceCapture.cpp"]
 output_dir = "build/match-linked/SceneAnimationBatch"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SceneAnimationBatchProbe@24"
@@ -38744,8 +38744,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationBatch.cpp"
 inputs = ["src/SceneAnimationBatch.hpp", "src/SceneAnimationVm.hpp", "src/AnimationDocument.hpp", "src/AnimationVmEvents.hpp"]
-support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "probes/scene-animation-batch-context.cpp"]
-normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/RuntimeSurfaceCapture.cpp", "probes/scene-animation-batch-context.cpp"]
+normal_support_sources = ["src/AnimationVmExecution.cpp", "src/RuntimeSurfaceCapture.cpp"]
 output_dir = "build/match-linked/SceneAnimationBatch"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SceneAnimationBatchProbe@24"
@@ -38758,12 +38758,11 @@ linkages = [
 ]
 
 [units.bind-scene-animation-batch]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationBatch.cpp"
 inputs = ["src/SceneAnimationBatch.hpp", "src/SceneAnimationVm.hpp", "src/AnimationDocument.hpp", "src/AnimationVmEvents.hpp"]
-support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "probes/scene-animation-batch-context.cpp"]
-normal_support_sources = ["src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp"]
+support_sources = ["src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/RuntimeSurfaceCapture.cpp", "probes/scene-animation-batch-context.cpp"]
+normal_support_sources = ["src/AnimationVmExecution.cpp", "src/RuntimeSurfaceCapture.cpp"]
 output_dir = "build/match-linked/SceneAnimationBatch"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SceneAnimationBatchProbe@24"
