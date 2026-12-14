@@ -1357,3 +1357,4 @@ UnlinkReplayInputChunk,0x0043CC50,function
 GetReplayInputHeldFrames,0x0043CA40,function
 DeleteReplayInputChunk,0x0043CC90,function
 InitializeReplayUserBlockSignature,0x0043C910,function
+GetReplayLocalTime,0x0043C900,function

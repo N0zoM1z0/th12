@@ -761,6 +761,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043C730,0x0043C8BB,reviewed,high,th12-inventory-boundary-review-2026-11-27,Canonical-byte recursive CFG accounts for 98 instructions/396 code bytes and 0 internal alignment bytes; no unknown bytes or external interior references. docs/ORIGIN_BOUNDARY_REVIEW.md.
 0x0043C8C0,0x0043C8D8,reviewed,high,th12-replay-independent-controls-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INDEPENDENT_CONTROLS.md.
 0x0043C8E0,0x0043C8F2,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
+0x0043C900,0x0043C909,reviewed,high,th12-replay-local-time-boundary-2026-12-14,"Complete 10-byte native owner, adjacent INT3, no genuine absolute or direct relative references; raw unaligned float coincidence 4A4191. docs/REPLAY_LOCAL_TIME.md."
 0x0043C910,0x0043C916,reviewed,high,th12-replay-user-block-boundary-2026-12-14,"Complete two-instruction owner, RET at 0043C916; adjacent INT3; no mapped entry/interior references."
 0x0043C920,0x0043C92D,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.
 0x0043C930,0x0043C94B,reviewed,high,th12-replay-input-metrics-boundary-2026-12-14,Complete native owner with adjacent INT3; docs/REPLAY_INPUT_METRICS.md.

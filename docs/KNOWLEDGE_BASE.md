@@ -7347,3 +7347,7 @@ uses the typed USER trailer prefix and preserves each captured chunk across
 its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
 93/93 bound fields and 1286 normalized differences (previously 1390);
 11 real CRT cases pass. Uninterrupted cold validation remains open.
+
+- Independent replay timestamp conversion 0043C900: ordinary `_localtime64`
+  wrapper retains its native EAX pointer/return, cold 10/10 and one bound
+  call field with zero differences. See [REPLAY_LOCAL_TIME.md](REPLAY_LOCAL_TIME.md).

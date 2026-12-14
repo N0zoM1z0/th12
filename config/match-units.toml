@@ -39754,3 +39754,17 @@ size = 64
 linkages = [
   { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0046CA4F, addend = 0 },
 ]
+
+[units.get-replay-local-time]
+artifact_kind = "linked-pe"
+source = "src/ReplayLocalTime.cpp"
+inputs = ["src/ReplayLocalTime.hpp"]
+support_sources = ["probes/replay-local-time-context.cpp"]
+output_dir = "build/match-linked/ReplayLocalTime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayLocalTimeProbe@4"
+functions = ["GetReplayLocalTime"]
+symbol = "?GetReplayLocalTime@@YGPAUtm@@PB_J@Z"
+target_address = 0x0043C900
+size = 10
+linkages = [{ offset = 2, type = "REL32", symbol = "__localtime64", target = 0x0046D8E4 }]
