@@ -1264,3 +1264,6 @@ EnableSecondaryMotionRadialMode,0x00408650,function
 SetSecondaryMotionSpeed,0x004088B0,function
 AddSecondaryMotionRadius,0x00408970,function
 HasStageTimerFrameChanged,0x004089A0,function
+SetSecondaryMotionVelocityVector,0x00408670,function
+AdvanceAndComposeSecondaryMotion,0x00408690,function
+ClearSecondaryMotionPolarFlags,0x00408930,function

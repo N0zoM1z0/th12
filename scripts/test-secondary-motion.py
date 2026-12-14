@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/secondary-motion'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/SecondaryMotion.cpp', 'src/SecondaryMotionMath.cpp', 'src/SecondaryMotionAngle.cpp', 'src/SecondaryMotionPolar.cpp', 'src/AngleMath.cpp', 'tests/secondary-motion.cpp']
+    sources = ['src/SecondaryMotionStep.cpp', 'src/SecondaryMotion.cpp', 'src/SecondaryMotionMath.cpp', 'src/SecondaryMotionAngle.cpp', 'src/SecondaryMotionPolar.cpp', 'src/AngleMath.cpp', 'tests/secondary-motion.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

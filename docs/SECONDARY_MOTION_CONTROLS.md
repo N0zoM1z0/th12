@@ -39,3 +39,42 @@ scripts/repo-python scripts/compare-linked-function.py --unit set-secondary-moti
 scripts/repo-python scripts/compare-linked-function.py --unit add-secondary-motion-radius
 scripts/repo-python scripts/test-secondary-motion-controls.py
 ```
+
+### Velocity vector, polar flags and combined motion step
+
+The independent 00408670 entry copies the three raw words to the
+existing +0Ch velocity/center vector. Aggregate assignment preserves
+all float payloads and self-copy behavior. The adjacent 00408690
+entry calls AdvanceSecondaryMotion and then ComposeSecondaryMotion
+with the same record. The separate 00408930 entry clears only flag
+bits 0 and 1. Its immediately preceding reviewed 00408910 owner
+ends at 0040892F with RET8, so the preceding zero byte belongs to
+that return immediate rather than the new entry. Whole-image raw
+absolute and mapped executable E8/E9 scans find no external entry
+or interior reference candidates for any of these three owners.
+Original standalone callers and declarations remain unknown.
+
+| Entry | Operation | Cold candidate/native | Result |
+| --- | --- | --- | --- |
+| 00408670 | Copy velocity/center vector | 18/18 | Exact |
+| 00408690 | Advance and compose | 19/21 | Nonexact |
+| 00408930 | Clear both polar-mode bits | 5/5 | Exact |
+
+The controls share a dynamic typed pointer/float/vector context. All
+seven complete primary contributions replay with zero differences.
+The step has its own natural C++ owner and actual maintained motion
+providers, with the existing independent motion probe included in
+the graph. Both decoded linked roles bind to their native providers
+in the correct order; the provider receivers are ESI and EBX. The
+step still lacks the native ECX save/restore, giving 19 rather than
+21 bytes. The strict comparator rejects it. No stack padding or
+artificial register manipulation is introduced. The real VC9 CRT
+fixtures check raw signed-zero, signaling-NaN and infinity words,
+self and same-record vector aliases, all 32 flag positions,
+idempotence and full-record preservation, and compare the actual
+combined motion step against the sequential maintained providers
+for all four low flag combinations. Both full fixtures pass.
+
+The separate 00408980 entry has the same raw vector-copy sequence
+as 00408670; its nominal distinction is not established and it is
+not credited by this checkpoint.

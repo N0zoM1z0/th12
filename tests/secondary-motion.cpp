@@ -1,4 +1,5 @@
 #include "SecondaryMotion.hpp"
+#include "SecondaryMotionStep.hpp"
 #include "SecondaryActorConstruction.hpp"
 #include "AngleMath.hpp"
 #include <assert.h>
@@ -129,5 +130,20 @@ int main()
     float result = SecondaryMotionAngleDifference(nan, 1.0f);
     assert(result != result);
     assert(guarded.before == 0xa5a5a5a5 && guarded.after == 0x5a5a5a5a);
+    // The complete step advances velocity/angle first, then composes and quantizes.
+    for (unsigned int mode = 0; mode < 4; ++mode)
+    {
+        SecondaryMotionView actual = {0}, expected;
+        actual.position.x = -1.231f; actual.position.y = 1.239f; actual.position.z = 9.25f;
+        actual.velocity.x = 1.0f; actual.velocity.y = 2.0f; actual.velocity.z = 3.0f;
+        actual.speed = 0.5f; actual.angle = 0.25f; actual.radius = 3.0f;
+        actual.radialVelocity = 0.5f; actual.tilt = 0.125f; actual.ellipseRatio = 2.0f;
+        actual.flags = 0x80 | mode;
+        expected = actual;
+        AdvanceSecondaryMotion(&expected);
+        ComposeSecondaryMotion(&expected);
+        AdvanceAndComposeSecondaryMotion(&actual);
+        assert(!memcmp(&actual, &expected, sizeof(actual)));
+    }
     return 0;
 }

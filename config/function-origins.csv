@@ -113,6 +113,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408630,unknown,SecondaryMotionControls,indeterminate,unknown,th12-secondary-motion-controls-origin-2026-12-14
 0x00408640,unknown,SecondaryMotionControls,indeterminate,unknown,th12-secondary-motion-controls-origin-2026-12-14
 0x00408650,unknown,SecondaryMotionControls,indeterminate,unknown,th12-secondary-motion-controls-origin-2026-12-14
+0x00408670,unknown,SecondaryMotionControls,indeterminate,unknown,th12-motion-control-continuation-origin-2026-12-14
+0x00408690,unknown,SecondaryMotionStep,indeterminate,unknown,th12-motion-control-continuation-origin-2026-12-14
 0x004086B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408770,unknown,SecondaryVectorUtilities,indeterminate,unknown,th12-vector-utilities-origin-2026-12-14
 0x004087B0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
@@ -123,6 +125,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004088C0,unknown,ScriptInterpreter,indeterminate,unknown,th12-script-interpreter-origin-2026-11-26
 0x004088F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x00408910,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x00408930,unknown,SecondaryMotionControls,indeterminate,unknown,th12-motion-control-continuation-origin-2026-12-14
 0x00408940,unknown,StageTimerPredicates,indeterminate,unknown,th12-selection-timer-predicate-origin-2026-12-14
 0x00408970,unknown,SecondaryMotionControls,indeterminate,unknown,th12-secondary-motion-controls-origin-2026-12-14
 0x004089A0,unknown,StageTimerPredicates,indeterminate,unknown,th12-timer-frame-changed-origin-2026-12-14

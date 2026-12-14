@@ -38244,7 +38244,7 @@ inputs = ["src/SecondaryMotionControls.hpp", "src/SecondaryMotion.hpp", "src/Cam
 support_sources = ["probes/secondary-motion-controls-context.cpp"]
 output_dir = "build/match-linked/SecondaryMotionControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryMotionControlsProbe@12"
+entry = "SecondaryMotionControlsProbe@16"
 functions = ["SetSecondaryMotionRadialVelocity"]
 symbol = "?SetSecondaryMotionRadialVelocity@@YGXPAUSecondaryMotionView@@M@Z"
 target_address = 0x00408630
@@ -38258,7 +38258,7 @@ inputs = ["src/SecondaryMotionControls.hpp", "src/SecondaryMotion.hpp", "src/Cam
 support_sources = ["probes/secondary-motion-controls-context.cpp"]
 output_dir = "build/match-linked/SecondaryMotionControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryMotionControlsProbe@12"
+entry = "SecondaryMotionControlsProbe@16"
 functions = ["SetSecondaryMotionRadius"]
 symbol = "?SetSecondaryMotionRadius@@YGXPAUSecondaryMotionView@@M@Z"
 target_address = 0x00408640
@@ -38272,7 +38272,7 @@ inputs = ["src/SecondaryMotionControls.hpp", "src/SecondaryMotion.hpp", "src/Cam
 support_sources = ["probes/secondary-motion-controls-context.cpp"]
 output_dir = "build/match-linked/SecondaryMotionControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryMotionControlsProbe@12"
+entry = "SecondaryMotionControlsProbe@16"
 functions = ["EnableSecondaryMotionRadialMode"]
 symbol = "?EnableSecondaryMotionRadialMode@@YGXPAUSecondaryMotionView@@@Z"
 target_address = 0x00408650
@@ -38286,7 +38286,7 @@ inputs = ["src/SecondaryMotionControls.hpp", "src/SecondaryMotion.hpp", "src/Cam
 support_sources = ["probes/secondary-motion-controls-context.cpp"]
 output_dir = "build/match-linked/SecondaryMotionControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryMotionControlsProbe@12"
+entry = "SecondaryMotionControlsProbe@16"
 functions = ["SetSecondaryMotionSpeed"]
 symbol = "?SetSecondaryMotionSpeed@@YGXPAUSecondaryMotionView@@M@Z"
 target_address = 0x004088B0
@@ -38300,7 +38300,7 @@ inputs = ["src/SecondaryMotionControls.hpp", "src/SecondaryMotion.hpp", "src/Cam
 support_sources = ["probes/secondary-motion-controls-context.cpp"]
 output_dir = "build/match-linked/SecondaryMotionControls"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryMotionControlsProbe@12"
+entry = "SecondaryMotionControlsProbe@16"
 functions = ["AddSecondaryMotionRadius"]
 symbol = "?AddSecondaryMotionRadius@@YGXPAUSecondaryMotionView@@M@Z"
 target_address = 0x00408970
@@ -38320,3 +38320,50 @@ symbol = "?HasStageTimerFrameChanged@@YGHPBUStageTimerView@@@Z"
 target_address = 0x004089A0
 size = 13
 linkages = []
+
+[units.set-secondary-motion-velocity-vector]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionControls.cpp"
+inputs = ["src/SecondaryMotionControls.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-motion-controls-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionControlsProbe@16"
+functions = ["SetSecondaryMotionVelocityVector"]
+symbol = "?SetSecondaryMotionVelocityVector@@YGXPAUSecondaryMotionView@@PBUCameraVector@@@Z"
+target_address = 0x00408670
+size = 18
+linkages = []
+
+[units.clear-secondary-motion-polar-flags]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionControls.cpp"
+inputs = ["src/SecondaryMotionControls.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["probes/secondary-motion-controls-context.cpp"]
+output_dir = "build/match-linked/SecondaryMotionControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionControlsProbe@16"
+functions = ["ClearSecondaryMotionPolarFlags"]
+symbol = "?ClearSecondaryMotionPolarFlags@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x00408930
+size = 5
+linkages = []
+
+[units.advance-and-compose-secondary-motion]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionStep.cpp"
+inputs = ["src/SecondaryMotionStep.hpp", "src/SecondaryMotion.hpp", "src/CameraVector.hpp"]
+support_sources = ["src/SecondaryMotion.cpp", "src/SecondaryMotionPolar.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionAngle.cpp", "src/AngleMath.cpp", "probes/secondary-motion-context.cpp", "probes/secondary-motion-step-context.cpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp"]
+output_dir = "build/match-linked/SecondaryMotionStep"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionStepProbe@24"
+functions = ["AdvanceAndComposeSecondaryMotion"]
+symbol = "?AdvanceAndComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x00408690
+size = 21
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?AdvanceSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00464D50 },
+  { offset = 13, type = "REL32", symbol = "?ComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00464DB0 },
+]

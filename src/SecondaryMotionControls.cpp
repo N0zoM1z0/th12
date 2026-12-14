@@ -24,3 +24,13 @@ void __stdcall AddSecondaryMotionRadius(SecondaryMotionView *self, float value)
 {
     self->radius += value;
 }
+
+void __stdcall SetSecondaryMotionVelocityVector(SecondaryMotionView *self, const CameraVector *value)
+{
+    self->velocity = *value;
+}
+
+void __stdcall ClearSecondaryMotionPolarFlags(SecondaryMotionView *self)
+{
+    self->flags &= ~3u;
+}

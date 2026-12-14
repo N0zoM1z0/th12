@@ -49,5 +49,29 @@ int main()
         AddSecondaryMotionRadius(&motion, cases[i].delta);
         assert(!memcmp(&motion, &expected, sizeof(motion)));
     }
+    const unsigned int words[] = {0x80000000u, 0x7fa12345u, 0xff800000u};
+    CameraVector vector;
+    memcpy(&vector, words, sizeof(vector));
+    SecondaryMotionView motion, expected;
+    memset(&motion, 0xa5, sizeof(motion));
+    memcpy(&expected, &motion, sizeof(motion));
+    memcpy(&expected.velocity, words, sizeof(vector));
+    SetSecondaryMotionVelocityVector(&motion, &vector);
+    assert(!memcmp(&motion, &expected, sizeof(motion)));
+    SetSecondaryMotionVelocityVector(&motion, &motion.velocity);
+    assert(!memcmp(&motion, &expected, sizeof(motion)));
+    SetSecondaryMotionVelocityVector(&motion, &motion.position);
+    memcpy(&expected.velocity, &expected.position, sizeof(vector));
+    assert(!memcmp(&motion, &expected, sizeof(motion)));
+    for (unsigned int bit = 0; bit < 32; ++bit)
+    {
+        motion.flags = (1u << bit) | 3u;
+        memcpy(&expected, &motion, sizeof(motion));
+        expected.flags &= ~3u;
+        ClearSecondaryMotionPolarFlags(&motion);
+        assert(!memcmp(&motion, &expected, sizeof(motion)));
+        ClearSecondaryMotionPolarFlags(&motion);
+        assert(!memcmp(&motion, &expected, sizeof(motion)));
+    }
     return 0;
 }
