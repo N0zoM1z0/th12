@@ -15,7 +15,7 @@ def main() -> None:
     linker, environment = tool_environment()
     directory = ROOT / 'build/tests/replay-session-lifetime'
     directory.mkdir(parents=True, exist_ok=True)
-    sources = ['src/ReplayInputLifetime.cpp', 'src/ReplaySessionLifetime.cpp', 'src/ChainRemove.cpp', 'tests/replay-session-lifetime.cpp']
+    sources = ['src/ReplayInputLifetime.cpp', 'src/ReplaySessionLifetime.cpp', 'src/ReplaySessionIndependentLifetime.cpp', 'src/ChainRemove.cpp', 'tests/replay-session-lifetime.cpp']
     objects = []
     for source in sources:
         output = directory / (Path(source).stem + '.obj')

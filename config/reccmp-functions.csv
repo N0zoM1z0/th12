@@ -1365,3 +1365,5 @@ DestroyScoreRecordingWorkspace,0x0043D0B0,function
 DeleteScoreRecordingWorkspace,0x0043D100,function
 GetPauseRecordTimingRate,0x0043AE40,function
 GetReplayUpdateInterval,0x0043BAE0,function
+ConstructReplaySessionStorage,0x0043AE50,function
+DeleteReplaySessionStorage,0x0043B6D0,function

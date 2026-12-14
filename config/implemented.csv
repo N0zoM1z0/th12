@@ -1364,3 +1364,5 @@ DestroyScoreRecordingWorkspace
 DeleteScoreRecordingWorkspace
 GetPauseRecordTimingRate
 GetReplayUpdateInterval
+ConstructReplaySessionStorage
+DeleteReplaySessionStorage

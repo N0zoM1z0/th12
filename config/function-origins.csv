@@ -744,9 +744,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043ADB0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043ADD0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043AE40,unknown,ReplayIndependentPresentation,indeterminate,unknown,th12-replay-independent-presentation-origin-2026-12-14
+0x0043AE50,unknown,ReplaySessionIndependentLifetime,indeterminate,unknown,th12-replay-session-independent-lifetime-origin-2026-12-14
 0x0043AE80,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043B450,unknown,ReplaySessionLifetime,indeterminate,unknown,th12-replay-session-lifetime-origin-2026-11-26
 0x0043B600,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
+0x0043B6D0,unknown,ReplaySessionIndependentLifetime,indeterminate,unknown,th12-replay-session-independent-lifetime-origin-2026-12-14
 0x0043B6F0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043B7C0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27
 0x0043B7E0,unknown,,indeterminate,unknown,th12-inventory-origin-review-2026-11-27

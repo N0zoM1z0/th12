@@ -7387,3 +7387,10 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   examples pass; complete retained-provider diagnostic preserves all
   198 roles, 90 selector bytes, 120h frame and interval deviation 41.
   See [SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).
+
+- Independent replay lifetime 0043AE50/0043B6D0: actual inline constructor
+  emitted as a 45-byte primary owner under /Ob0; deleting entry retains
+  /Ob1 /EHs, actual destructor and scalar deletion, cold 18/18. Both
+  strict exact with all six linked fields. The placement-new wrapper
+  itself is not the selected native constructor. See
+  [REPLAY_SESSION_INDEPENDENT_LIFETIME.md](REPLAY_SESSION_INDEPENDENT_LIFETIME.md).

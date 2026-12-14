@@ -250,3 +250,8 @@ Independent replay timestamp capture 0043C9A0/0043BBE0: [cold 10/10 and 44/44 ex
 - Independent [replay presentation queries](REPLAY_INDEPENDENT_PRESENTATION.md):
   0043AE40/0043BAE0 cold exact 9/9 and 53/53; seven float payloads and
   900 signed-frame/input/mode/flags CRT cases pass. Standalone callers unknown.
+
+- Independent [replay session construction and deletion](REPLAY_SESSION_INDEPENDENT_LIFETIME.md):
+  0043AE50 and 0043B6D0 cold exact 45/45 and 18/18; separate /Ob0 actual
+  constructor and /Ob1 deleting graphs, real CRT lifetime fixture passes.
+  Standalone callers remain unverified.

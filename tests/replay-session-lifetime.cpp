@@ -1,4 +1,5 @@
 #include "ReplaySessionLifetime.hpp"
+#include "ReplaySessionIndependentLifetime.hpp"
 #include "MainRuntime.hpp"
 #include <assert.h>
 #include <new>
@@ -51,6 +52,24 @@ void CursorExample()
     assert(cursorHead.next==&cursorTail && cursorTail.previous==&cursorHead);
     for(int i=0;i<4;++i) assert(storage.bytes[i]==0xa5 && storage.bytes[sizeof(storage.bytes)-1-i]==0xa5);
 }
+void SessionStorageExample()
+{
+    union { double align; unsigned char bytes[sizeof(ReplaySessionView)+8]; } storage;
+    memset(storage.bytes,0xa5,sizeof(storage.bytes));
+    ReplaySessionView *session=reinterpret_cast<ReplaySessionView *>(storage.bytes+4);
+    ReplaySessionView *previousGlobal=g_ReplaySession;
+    assert(ConstructReplaySessionStorage(session)==session);
+    assert(g_ReplaySession==previousGlobal);
+    const unsigned char *body=reinterpret_cast<const unsigned char *>(session);
+    for(size_t i=0;i<sizeof(*session);++i) assert(body[i]==0);
+    for(int i=0;i<4;++i)
+        assert(storage.bytes[i]==0xa5 && storage.bytes[sizeof(storage.bytes)-1-i]==0xa5);
+    g_ReplaySession=session;
+    session->~ReplaySessionView();
+    assert(!g_ReplaySession);
+    for(int i=0;i<4;++i)
+        assert(storage.bytes[i]==0xa5 && storage.bytes[sizeof(storage.bytes)-1-i]==0xa5);
+}
 void ChannelExample()
 {
     owner=new ReplaySessionView; owner->chunkCount=17;
@@ -86,7 +105,10 @@ void OwnerExample()
         node->value=&owner->cursors[i]; previous->next=node; node->previous=previous; previous=node;
     }
     previous->next=&cursorTail; cursorTail.previous=previous;
-    g_ReplaySession=other; count=0; mode=2; delete owner; mode=0;
+    g_ReplaySession=other; count=0; mode=2;
+    const size_t originalAddress=reinterpret_cast<size_t>(owner);
+    assert(reinterpret_cast<size_t>(DeleteReplaySessionStorage(owner))==originalAddress);
+    mode=0;
     assert(!strcmp(events,"MCP01234567EUADLO"));
     assert(!g_ReplaySession && cursorHead.next==&cursorTail && cursorTail.previous==&cursorHead);
     assert(!managers[0].updateHead.link.next && !managers[1].updateHead.link.next && !managers[2].updateHead.link.next);
@@ -96,7 +118,10 @@ void OwnerExample()
 void ConditionalGlobalExample()
 {
     owner=new ReplaySessionView; other=new ReplaySessionView; g_ReplaySession=other;
-    mode=3; nullDeletes=0; delete owner; mode=0;
+    mode=3; nullDeletes=0;
+    const size_t originalAddress=reinterpret_cast<size_t>(owner);
+    assert(reinterpret_cast<size_t>(DeleteReplaySessionStorage(owner))==originalAddress);
+    mode=0;
     assert(nullDeletes==10 && g_ReplaySession==other);
     owner=0; delete other; other=0; assert(!g_ReplaySession);
 }
@@ -154,5 +179,5 @@ void __cdecl operator delete(void *memory)
 }
 int main()
 {
-    CursorExample(); ChannelExample(); OwnerExample(); ConditionalGlobalExample(); return 0;
+    CursorExample(); SessionStorageExample(); ChannelExample(); OwnerExample(); ConditionalGlobalExample(); return 0;
 }
