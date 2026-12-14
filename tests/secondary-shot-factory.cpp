@@ -182,6 +182,11 @@ int main()
         Example(255,1,4,1000,false,false,true,false,false,false,-1);
         Example(0,1,0,994.5f,false,true,true,false,true,false,40);
         Example(0,1,0,999,true,true,false,true,true,false,-1);
+        // Float neighbors of the two emitter angle mode boundaries.
+        Example(1,1,4,994.99993896484375f,false,false,false,false,false,false,-1);
+        Example(2,1,4,999.99993896484375f,true,false,false,false,false,false,-1);
+        Example(254,1,4,1000.00006103515625f,true,false,true,false,false,false,-1);
+        Example(255,1,2,1000.0f,false,true,false,false,false,false,-1);
         Example(0,0,0,1000,false,false,true,false,false,false,-1);
         Example(0,0,0,-0.5f,true,false,false,false,false,true,40);
         Capacity();

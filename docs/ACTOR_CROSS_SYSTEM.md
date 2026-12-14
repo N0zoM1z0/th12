@@ -19,7 +19,7 @@ now have complete owner source. Damage now has complete owner source. Ending con
 | 004079D0 | 94 | SecondarySpecialDamageView::SweepDamage; full86/native94 with all3 constants, independent frame/fraction |
 | 00408C10 | 20 | SecondaryNonnegativeYDamage; complete cold linked-PE exact, zero fields |
 | 004390F0 | 194 | CreateSecondaryCircularDamage; complete cold linked-PE exact with all3 fields |
-| 00439630 | 928 | CreateSecondaryShot; full877/native928 source, all31 fields decoded and28 bindings resolved; three constants stay open |
+| 00439630 | 928 | CreateSecondaryShot; cold917/native928, all30 native fields uniquely bound, no extra lookup call; strict extent rejects |
 | 0043A470 | 11 | InitializeSecondaryShotTracking; complete cold normal-COFF exact with zero relocations |
 | 0043ACC0 | 30 | SecondaryShotOffset::Set; exact inline-asm FSINCOS primitive |
 | 0043A950 | 243 | EmitSecondaryShotHitBurst; complete241/native243 with all15 fields decoded, real six/partial/full capacity and update-to-area graph |
@@ -567,6 +567,30 @@ bootstrap, original runtime and full damage execution remain explicit product
 obligations. Next implement actual 43AA50 update using exact 194 producer, then
 43A950 hit burst with this real factory and mutable descriptor, then 1438 damage.
 Completed factory families and raw reviews are removed after retaining findings.
+
+### Restore inline animation lookup and native random constants
+
+The native 928-byte owner performs both registry walks inline, and reads the
+renderer only for a nonzero ID. Restore that structure, the single bounded
+256-record scan, the aggregate coordinate capture, and the native RNG scaling
+expression. Under the pinned VC9 x87 producer the unsigned random conversion
+uses the native single-precision 2^32 correction constants and double scaling;
+there is no added intermediate rounding in the generated path. The actual
+AngleMath support TU in normal COFF gives the float-rounded pi constant an
+unambiguous symbol.
+
+The first inline-lookup build was 965/928 with 29/30 native roles bound. The
+selected cold graph now emits **917/928** with **30/30** native linked roles,
+no unbound or extra fields, and summed absolute field-offset deviation 138.
+The earlier 877-byte context had an extra lookup call and three unbound
+constants. The recipe's old field offsets are replaced by independently
+decoded native offsets; no candidate offset is used as a target binding.
+The strict comparison rejects the 11-byte extent mismatch: no exact credit.
+The real VC9 CRT factory fixture passes both lock modes, full capacity and
+beam gates, duplicate-ID selection, retained timer/motion state and all
+original cases, plus eight cases immediately around the 995/1000 angle
+boundaries (four added cases in each lock mode).
+
 
 ## Actual burst-shot update closes exact
 

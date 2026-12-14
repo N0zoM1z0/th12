@@ -6,16 +6,37 @@
 #include "AngleMath.hpp"
 #include "SoundEffectEnqueue.hpp"
 
+namespace
+{
+// The native factory expands both registry walks rather than calling the
+// standalone ID lookup. Sample the renderer only for a nonzero ID.
+__forceinline SceneAnimationVmView *FindCreatedShotVm(unsigned int id)
+{
+    if (id)
+    {
+        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+        for (SceneVmNodeView *node = registry->first; node; node = node->next)
+            if (node->vm->id == id) return node->vm;
+        for (SceneVmNodeView *node = registry->second; node; node = node->next)
+            if (node->vm->id == id) return node->vm;
+    }
+    return 0;
+}
+}
+
 int __stdcall CreateSecondaryShot(SecondaryActorReferencesView *owner,
     const CameraVector *position,SecondaryShotDescriptor *descriptor,int argument)
 {
     SecondaryShotOwnerView *self=reinterpret_cast<SecondaryShotOwnerView *>(owner);
     if(descriptor->type==2 && SecondaryShotBeamActive(owner,descriptor->emitter)) return 0;
     SecondaryShotView *shot=self->records;
-    int index;
-    for(index=0;index<256;++index,++shot)
-        if(!shot->state) break;
-    if(index==256) return 0;
+    int index = 0;
+    while (shot->state)
+    {
+        ++index;
+        ++shot;
+        if (index >= 256) return 0;
+    }
 
     shot->state=1;
     shot->descriptor=descriptor;
@@ -27,26 +48,24 @@ int __stdcall CreateSecondaryShot(SecondaryActorReferencesView *owner,
     else
     {
         SecondaryShotEmitterView &emitter=SecondaryShotEmitter(owner,descriptor->emitter);
-        shot->motion.position.x=static_cast<float>(static_cast<double>(emitter.x)*(1.0/128.0));
-        shot->motion.position.y=static_cast<float>(static_cast<double>(emitter.y)*(1.0/128.0));
-        shot->motion.position.z=0;
+        CameraVector converted = {static_cast<float>(static_cast<double>(emitter.x)*(1.0/128.0)),
+            static_cast<float>(static_cast<double>(emitter.y)*(1.0/128.0)), 0.0f};
+        shot->motion.position = converted;
     }
     if(descriptor->type==2) SecondaryShotBeamActive(owner,descriptor->emitter)=1;
     shot->motion.speed=descriptor->speed;
     if(descriptor->angle>=1000.0 && descriptor->emitter)
     {
-        float unit=static_cast<float>(static_cast<double>(RandomNext32(&g_TextRandomState))*(1.0/2147483648.0)-1.0);
-        const double pi=static_cast<double>(3.14159265358979323846f);
-        float angle=static_cast<float>(SecondaryShotEmitter(owner,descriptor->emitter).angle+unit*pi/12.0);
+        float unit=static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState))*(1.0/2147483648.0)-1.0);
+        float angle=static_cast<float>(SecondaryShotEmitter(owner,descriptor->emitter).angle+unit*3.1415927410125732/12.0);
         shot->motion.angle=NormalizeAngle(NormalizeAngle(angle));
-        unit=static_cast<float>(static_cast<double>(RandomNext32(&g_TextRandomState))*(1.0/2147483648.0)-1.0);
+        unit=static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState))*(1.0/2147483648.0)-1.0);
         shot->motion.speed=static_cast<float>(unit+unit+descriptor->speed);
     }
     else
     {
-        float angle=descriptor->angle;
-        if(descriptor->angle>=995.0 && descriptor->emitter)
-            angle=SecondaryShotEmitter(owner,descriptor->emitter).angle;
+        float angle = (descriptor->angle >= 995.0 && descriptor->emitter)
+            ? SecondaryShotEmitter(owner,descriptor->emitter).angle : descriptor->angle;
         shot->motion.angle=NormalizeAngle(NormalizeAngle(angle));
     }
     // This is the actual inlined motion protocol. Retained radial/flag state
@@ -68,8 +87,7 @@ int __stdcall CreateSecondaryShot(SecondaryActorReferencesView *owner,
     shot->motion.position.y=static_cast<float>(static_cast<double>(descriptor->offsetY)-
         shot->motion.velocity.y+shot->motion.position.y);
     shot->animationId=CreateSceneAnimationVmId(file,descriptor->script+5,23,NULL,0).value;
-    SceneAnimationVmView *vm=reinterpret_cast<SceneAnimationVmView *>(
-        FindAnimationVmById(g_RenderBatch,AnimationVmId(shot->animationId)));
+    SceneAnimationVmView *vm = FindCreatedShotVm(shot->animationId);
     if(!vm) shot->animationId=0;
     if(vm->flags.value&0x20000000u)
     {
