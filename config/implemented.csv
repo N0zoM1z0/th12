@@ -1241,3 +1241,7 @@ EndStagePresentationCount
 GetSessionHostAttachedAnimationFile
 ClearAnimationVmExecutionBit
 SetAnimationVmModeOne
+GetSessionSelectionIndex
+StageTimerPredicateView::IsAfter
+StageTimerPredicateView::IsBefore
+StageTimerPredicateView::IsAt

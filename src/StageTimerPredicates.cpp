@@ -1,0 +1,14 @@
+#include "StageTimerPredicates.hpp"
+
+int StageTimerPredicateView::IsAfter(int frame) const
+{
+    return current > frame;
+}
+int StageTimerPredicateView::IsBefore(int frame) const
+{
+    return current < frame;
+}
+int StageTimerPredicateView::IsAt(int frame) const
+{
+    return current == frame;
+}

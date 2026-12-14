@@ -38012,3 +38012,59 @@ symbol = "?SetAnimationVmModeOne@@YGXPAUSceneAnimationVmView@@@Z"
 target_address = 0x004092C0
 size = 22
 linkages = []
+
+[units.get-session-selection-index]
+artifact_kind = "linked-pe"
+source = "src/SessionSelectionIndex.cpp"
+inputs = ["src/SessionSelectionIndex.hpp"]
+support_sources = ["probes/session-selection-index-context.cpp"]
+output_dir = "build/match-linked/SessionSelectionIndex"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SessionSelectionIndexProbe@4"
+functions = ["GetSessionSelectionIndex"]
+symbol = "?GetSessionSelectionIndex@@YGHPBUSessionSelectionIndexView@@@Z"
+target_address = 0x00406F00
+size = 10
+linkages = []
+
+[units.stage-timer-is-after]
+artifact_kind = "linked-pe"
+source = "src/StageTimerPredicates.cpp"
+inputs = ["src/StageTimerPredicates.hpp", "src/StageScript.hpp"]
+support_sources = ["probes/stage-timer-predicates-context.cpp"]
+output_dir = "build/match-linked/StageTimerPredicates"
+entry = "StageTimerPredicatesProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["StageTimerPredicateView::IsAfter"]
+symbol = "?IsAfter@StageTimerPredicateView@@QBEHH@Z"
+target_address = 0x00407720
+size = 15
+linkages = []
+
+[units.stage-timer-is-before]
+artifact_kind = "linked-pe"
+source = "src/StageTimerPredicates.cpp"
+inputs = ["src/StageTimerPredicates.hpp", "src/StageScript.hpp"]
+support_sources = ["probes/stage-timer-predicates-context.cpp"]
+output_dir = "build/match-linked/StageTimerPredicates"
+entry = "StageTimerPredicatesProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["StageTimerPredicateView::IsBefore"]
+symbol = "?IsBefore@StageTimerPredicateView@@QBEHH@Z"
+target_address = 0x00407B20
+size = 15
+linkages = []
+
+[units.stage-timer-is-at]
+artifact_kind = "linked-pe"
+source = "src/StageTimerPredicates.cpp"
+inputs = ["src/StageTimerPredicates.hpp", "src/StageScript.hpp"]
+support_sources = ["probes/stage-timer-predicates-context.cpp"]
+output_dir = "build/match-linked/StageTimerPredicates"
+entry = "StageTimerPredicatesProbe@12"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+functions = ["StageTimerPredicateView::IsAt"]
+symbol = "?IsAt@StageTimerPredicateView@@QBEHH@Z"
+target_address = 0x00408940
+size = 15
+linkages = []
