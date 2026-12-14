@@ -32,7 +32,7 @@ ChainElement *__stdcall AllocateRuntimeChainElement(ChainCallback callback)
 
 void __stdcall RemoveRuntimeChainElementLocked(ChainManagerView *manager, ChainElement *element)
 {
-    if (!manager) return;
+    if (!element) return;
     if (g_MainRuntime.flags & 0x8000)
     {
         EnterCriticalSection(&g_MainRuntime.criticalSections[0]);

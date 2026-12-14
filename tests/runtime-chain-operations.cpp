@@ -84,7 +84,7 @@ void Removal(bool locking)
         Append(manager.updateHead, elements[i]);
     }
     ChainElement before = elements[1];
-    RemoveRuntimeChainElementLocked(0, &elements[1]);
+    RemoveRuntimeChainElementLocked(0, 0);
     assert(!memcmp(&before, &elements[1], sizeof(before)));
     RemoveRuntimeChainElementLocked(&manager, &elements[1]);
     assert(elements[0].link.next == &elements[2].link);

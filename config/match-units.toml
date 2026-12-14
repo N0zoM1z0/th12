@@ -39363,7 +39363,6 @@ size = 82
 linkages = [{ offset = 3, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0046C9EA, addend = 0 }]
 
 [units.remove-runtime-chain-element-locked]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeChainOperations.cpp"
 inputs = ["src/RuntimeChainOperations.hpp", "src/Chain.hpp", "src/RuntimeChainLifetime.hpp", "src/RuntimeSessionWorkerLaunch.hpp", "src/MainRuntime.hpp"]

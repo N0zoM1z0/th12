@@ -12,7 +12,7 @@ the priority, flag bit zero, callback fields and self-linked node, then
 sets the ownership bit and installs the supplied callback. The remaining
 flag bits and context are not initialized by this owner. Native allocation
 failure behavior is not replaced by a new defensive protocol. The locked
-unregister skips a null manager; otherwise it conditionally enters the
+unregister skips a null element; otherwise it conditionally enters the
 first runtime critical section, updates the corresponding byte depth,
 calls the actual unregister body, and samples the flag again before
 leaving and decrementing the depth.
@@ -28,22 +28,30 @@ manager receiver.
 | --- | --- | --- |
 | 004627B0 | 43/46 | Nonexact; all five linked roles, native EBX manager versus candidate EDI |
 | 004627E0 | 82/82 | Exact; one actual scalar operator new linked field |
-| 00462840 | 76/76 | Nonexact; all nine linked fields at native offsets, two register bytes |
+| 00462840 | 76/76 | Exact; all nine linked fields and zero differing bytes |
 
 The selected pinned VC9 cold linked graph retains the actual worker,
 chain dispatcher, list-clear and unregister source bodies. The allocator
 matches its full PDB contribution and linked field with zero differences.
-The locked removal wrapper has native ESI receiver and stacked element,
-but the actual lower unregister provider in this graph selects the
-opposite ECX/EDX argument assignment compared with this native call.
-The existing independent accepted unregister context is not changed.
+The first wrapper source incorrectly interpreted the native ESI value
+as the manager and the stack value as the element. Re-reading the
+actual 00462890 lower unregister body proves ECX is the element and
+EDX the manager, consistent with its node comparison and head offsets.
+The wrapper tests ESI and then copies ESI to ECX: its null guard must
+therefore test the element, not the manager. Correcting this semantic
+error naturally yields the native ESI element, stacked manager and
+ECX/EDX lower call. The selected full cold graph matches all 76 bytes
+and nine fields with zero differences; the 82-byte allocator regresses
+exact. The independent accepted unregister context is unchanged.
+A null manager with a nonnull element is not a supported native
+guard path; the fixture no longer invents one.
 The stop-and-clear owner retains all five native roles, but its private
 manager register and save/restore sequence differ; extent rejects.
 
 The real VC9 CRT fixture uses real heap allocation/deallocation and
 Win32 critical sections in both locking modes. It checks initialized
 fields, heap-owned and externally retained elements, middle removal,
-null/absent inputs, actual signaled worker handle shutdown, paused
+null-element/absent inputs, actual signaled worker handle shutdown, paused
 auxiliary callbacks before list removal, both list heads and an unrelated
 global manager, repeated cleanup and depth balance. It does not execute
 the comparison image or original game.
