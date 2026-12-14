@@ -7417,5 +7417,5 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   operations, three strict cold exact (15-byte signed power clamp,
   25-byte scaled value setter and 12-byte transition reset). Seven direct
   setters have one receiver/value register byte mismatch apiece.
-  Real CRT full-storage fixture passes 110 cases. See
+  Real CRT full-storage fixture passes 113 cases. See
   [SESSION_SETTINGS_CONTROLS.md](SESSION_SETTINGS_CONTROLS.md).

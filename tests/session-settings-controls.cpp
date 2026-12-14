@@ -1,6 +1,7 @@
 #include "SessionSettingsControls.hpp"
 #include <assert.h>
 #include <limits.h>
+#include <stdio.h>
 #include <string.h>
 
 namespace
@@ -83,5 +84,6 @@ int main()
         ClearSessionSettingsTransition(View(actual));
         assert(!memcmp(&actual,&expected,sizeof(actual)));
     }
+    puts("Session settings controls passed (113 cases, four repeated reset patterns)");
     return 0;
 }
