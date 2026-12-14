@@ -39310,3 +39310,17 @@ symbol = "?FillSceneAnimationVertexColors@@YGHPAUSceneAnimationVmView@@PAURender
 target_address = 0x0045C370
 size = 36
 linkages = []
+
+[units.release-animation-document-texture]
+artifact_kind = "linked-pe"
+source = "src/AnimationTextureLifetime.cpp"
+inputs = ["src/AnimationTextureLifetime.hpp", "src/AnimationDocument.hpp"]
+support_sources = ["probes/animation-texture-lifetime-context.cpp"]
+output_dir = "build/match-linked/AnimationTextureLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTextureLifetimeProbe@4"
+functions = ["ReleaseAnimationDocumentTexture"]
+symbol = "?ReleaseAnimationDocumentTexture@@YGXPAUAnimationDocumentTextureView@@@Z"
+target_address = 0x004605E0
+size = 44
+linkages = [{ offset = 29, type = "REL32", symbol = "_free", target = 0x0046C941 }]

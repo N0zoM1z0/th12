@@ -1327,3 +1327,4 @@ CopySecondaryMotionVelocity,0x00408980,function
 ReserveRenderQuad,0x0045A530,function
 UndoRenderQuadReservation,0x0045A550,function
 FillSceneAnimationVertexColors,0x0045C370,function
+ReleaseAnimationDocumentTexture,0x004605E0,function
