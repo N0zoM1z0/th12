@@ -837,3 +837,13 @@ six bytes with zero differences; this callback is now exact in the
 repository ledger. The update callback's private EAX tail transfer still
 requires its linked context and remains a diagnostic-only zero-difference
 result until a complete selected cold replay succeeds.
+
+### Cold closure of the registered bomb update adapter
+
+The actual six-mode dispatch graph has been cold rebuilt with the pinned
+VC9 toolchain. The registered 00406BB0 callback is a complete seven-byte
+primary PDB owner: the ECX context is transferred to EAX and the only
+relative field tail-jumps to the maintained 00406CE0 dispatcher. Strict
+receipt-bound comparison reports zero differences. The dispatcher itself
+remains a separate nonexact owner; the earlier bounded source fixture
+checks its six-mode gate and time protocol.

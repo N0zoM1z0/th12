@@ -36330,7 +36330,6 @@ functions = ["SessionOwner43c4UpdateCallback"]
 symbol = "?SessionOwner43c4UpdateCallback@@YIHPAX@Z"
 target_address = 0x00406BB0
 size = 7
-frontier = true
 linkages = [
   { offset = 3, type = "REL32", symbol = "?UpdateSessionBombAction@@YGHPAUSessionVmOwner43c4View@@@Z", target = 0x00406CE0 },
 ]
