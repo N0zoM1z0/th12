@@ -173,7 +173,7 @@ __forceinline void TraceInstruction(SecondaryVm *self)
 
 int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
 {
-    // Reuse the incoming operand home for the two in-place float operations.
+    // Reuse the float operand home for arithmetic and coordinate capture.
     float arithmeticRight;
     if (!self->instruction) return -1;
     while (static_cast<double>(self->instruction->time) <= self->time)
@@ -407,8 +407,9 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 86:
             {
                 const float argumentX = ReadSecondaryFloatArgument(self, 1);
-                const float argumentY = ReadSecondaryFloatArgument(self, 2);
-                const double y = argumentY;
+                // Capture each argument as a float before widening either coordinate.
+                arithmeticRight = ReadSecondaryFloatArgument(self, 2);
+                const double y = arithmeticRight;
                 const double x = argumentX;
                 float *destination = SecondaryFloatDestination(self, 0);
                 *destination = static_cast<float>(x * x + y * y);

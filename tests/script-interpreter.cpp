@@ -249,6 +249,20 @@ void ValuesAndMath()
     { Manager m; Stream s; SecondaryValue *a=Args(s.Add(86,3,1));
       a[0].real=0; a[1].real=3; a[2].real=4;
       FinishOne(m,s); assert(*reinterpret_cast<float *>(m.main.stack.data+64)==25.0f); }
+    { MathDestinationManager m; Stream s; SecondaryValue *a=Args(s.Add(86,3,7));
+      a[0].real=-2; a[1].real=a[2].real=-1;
+      // X is popped first, then Y; both reads precede destination resolution.
+      // Squaring 4097 in single precision first would lose the low bit.
+      PushFloat(m,1.0f); PushInt(m,4097);
+      FinishOne(m,s); assert(m.globalReal==16785410.0f && m.destinationCalls==1);
+      assert(m.main.stack.top==0); }
+    { MathDestinationManager m; Stream s; SecondaryValue *a=Args(s.Add(86,3,7));
+      a[0].real=-2; a[1].real=-2; a[2].real=-1;
+      m.globalReal=3.0f; PushFloat(m,-4.0f);
+      FinishOne(m,s); assert(m.globalReal==25.0f && m.destinationCalls==1); }
+    { Manager m; Stream s; SecondaryValue *a=Args(s.Add(86,3,1));
+      a[0].real=0; a[1].real=-0.0f; a[2].real=0.0f;
+      FinishOne(m,s); assert(*reinterpret_cast<unsigned int *>(m.main.stack.data+64)==0u); }
     { Manager m; Stream s; SecondaryValue *a=Args(s.Add(87,5,1));
       a[0].real=0; a[1].real=1; a[2].real=2; a[3].real=4; a[4].real=6;
       FinishOne(m,s); assert(Near(*reinterpret_cast<float *>(m.main.stack.data+64),0.9272952f)); }

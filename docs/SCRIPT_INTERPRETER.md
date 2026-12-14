@@ -362,3 +362,30 @@ consecutive mixed-tag subtract/divide operations and a packed trace
 with four typed references, both global reference types, stack
 pops, escaped percent, and preserved lower stack word. These examples
 verify the source protocols, not original-game runtime equivalence.
+
+### Recover both single-precision coordinate captures in opcode 86
+
+The native squared-distance arm reads X and then Y, stores each return
+through a 32-bit floating home, widens both rounded coordinates, resolves
+the destination, and sums the double-precision squares. The previous
+spelling allowed VC9 to store Y directly to a double home. Reusing the
+interpreter's existing float operand home for Y restores both single-word
+captures and the native **75-byte** destination interval (previous 67).
+The cold scheduler graph is **7,218/7,194**, retains the native 120h frame,
+all 198 linked roles and all 90 selector bytes, and preserves the two
+144-byte subtract/divide intervals. Total interval deviation is 72
+(previous 74); the overall extent is farther from native and the trace
+interval grows. The strict comparator rejects the complete extent. This
+is a local capture/precision recovery, not an exact interpreter.
+
+Controls with separate union coordinates, a coordinate pair, and shared
+angle result homes were compared. The first two increase overall interval
+deviation; shared angle homes recover individual interval lengths but
+lose the native frame or merge distinct destination calls. Explicit
+comparison branches also merge native push sites. None is selected.
+
+Three additional real-CRT source cases pass: mixed tagged stack operands
+with a double-precision square/sum boundary, a global input aliased to
+the output with a second stack operand, and signed-zero coordinates.
+The scheduler graph was cold rebuilt after the initial build timed out;
+the resource graph was not rerun. Original-game equivalence remains open.
