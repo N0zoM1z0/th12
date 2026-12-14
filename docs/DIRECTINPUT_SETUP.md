@@ -124,3 +124,20 @@ member now receives its owner in ESI, as in the target, with the complete
 linked fields. This does not assert that setup or either wrapper matches;
 their earlier independent diagnostic recipes are unchanged. The existing
 real VC9 CRT setup and idempotent parent-release examples pass.
+
+### Recover the two availability wrappers in the same owner graph
+
+The receiver-taking setup graph also retains the two actual availability
+wrappers as distinct PDB contributions. Both 00451C20 and 00451D20 now have
+complete **79-byte** extents, all seven native linked fields and zero
+differences on strict receipt-bound replay. The former remains a separate
+physical duplicate with unknown incoming use. Neither is replaced by an
+artificial argument setup or hand-written wrapper.
+
+The 440-byte setup owner itself improves from 424 to **438** bytes. The
+native EAX receiver and ESI saved owner are restored. The initial instance
+load is sunk across the configuration test, keyboard SetDataFormat uses a
+different call register, and the joystick gate uses a register test rather
+than the native memory test followed by a reload. Strict size comparison
+still rejects setup; its source fixture remains passing. The same selected
+cold producer is reused for the two wrappers and the release member.
