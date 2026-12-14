@@ -78,3 +78,24 @@ for all four low flag combinations. Both full fixtures pass.
 The separate 00408980 entry has the same raw vector-copy sequence
 as 00408670; its nominal distinction is not established and it is
 not credited by this checkpoint.
+
+### Rounded angle increment with the real normalization provider
+
+The independent 00408950 owner reads the motion angle at +1Ch, adds
+the incoming float, rounds the sum to one float word and calls the
+actual NormalizeAngle owner at 004646E0. It then publishes the returned
+angle. The complete nine-instruction 30-byte extent ends in RET4
+between INT3 bytes. Mapped executable E8/E9 and whole-image absolute
+scans find no external entry/interior reference candidates; original
+standalone caller and nominal declaration remain unverified.
+
+The dynamic real motion caller uses the native ESI receiver and stacked
+delta. Ordinary float sum expressions load the delta before the old
+angle; capturing the old angle as a wide intermediate and rounding
+the sum before normalization restores the native x87 operand order.
+The cold primary PE/MAP/PDB comparison matches **30/30 bytes**, one
+linked field at +20 and zero differences, with the actual maintained
+normal-COFF normalization provider. No assembly or inert padding
+is introduced. The real VC9 CRT fixture checks nine ordinary, wrap,
+large-value and signed-zero cases and two signed quiet-NaN cases,
+with full motion object preservation outside the angle.
