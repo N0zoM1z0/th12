@@ -109,6 +109,21 @@ timer and explicit fallback test gives a 13,252/12,992-byte VM with all
 The paired math and anchor-order variants are diagnostics; no rotated
 source/profile or exact ledger entry changes here.
 
+### Compare per-corner parent reloads in the current VM graph
+
+The current rounded builder's candidate retains the parent pointer from the
+first corner when composing the second; the native block at `0045A862`
+reloads it between those stores. A diagnostic takes a live slot sample per
+corner. Applying it to both axis-aligned builders gives the mode selector
+its native EAX VM and ECX corner-array inputs and shortens it from 128 to
+112 bytes (native 108). Its builder calls still use different private
+arguments, and the complete rounded/unrounded bodies grow from 1,116/1,029
+to 1,158/1,069 (native 1,141/1,041). The VM retains its full field roles:
+interval deviation falls from 406 to 404, but field-bound differences rise
+by 64. Sharing two rounded sum vectors, including alternating their roles
+across corner writes, does not resolve that tradeoff. No selector or
+geometry source change is selected.
+
 Canonical acceptance remains separate from boundary/source review. It requires
 a current cold receipt, full primary-source public PDB contribution, PE/MAP/PDB
 identity and every decoded linked field over the complete owner. The rotated
