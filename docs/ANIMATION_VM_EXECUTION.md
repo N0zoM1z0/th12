@@ -472,6 +472,14 @@ not missing subtraction work. Placing explicit rewind and X-update labels
 beside case 75 in the timer-split source still leaves the compiler's
 interval at 41 bytes with the same complete call and field rosters.
 
+A control on the selected opcode-67 graph also moves the event scan into
+case 63 and tries the rewind label with and without the first angular axis
+beside case 75. All four combinations remain 13,092/12,992 with the `0xCC`
+frame, interval deviation 476, and all 435 roles. The rewind/first-axis
+block still does not follow the subtraction in the linked extent. Moving
+source labels alone does not reproduce the native placement; no trial
+replaces the selected source.
+
 The 182 body-order inversions come from moving the two stop destinations
 from after the comparisons to the end; the other 108 destination classes
 remain in native order. Sharing an explicit comparison outcome over all

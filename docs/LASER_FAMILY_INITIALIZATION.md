@@ -387,8 +387,12 @@ factor and adds a temporary vector copy (884 bytes). Splitting motion and
 contact scratch storage retains the size but moves the motion homes and
 worsens the byte comparison. These observations constrain the remaining
 work to preserving the live scale and the current result homes while
-recovering the memory multiply. None of the controls replaces the selected
-source or receives exact credit.
+recovering the memory multiply. The vector multiplication operator from the
+related laser controls, tested with a direct scratch initializer, reproduces
+the 856-byte duplicate/multiply-pop shape with a float factor and the
+852-byte seven-byte frontier with a double factor. A primary-only `/fp:fast`
+control shrinks unrelated code as well (816 bytes), not a local solution.
+None of the controls replaces the selected source or receives exact credit.
 
 ## Curve-family strip drawing (`0042CCA0`)
 

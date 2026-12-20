@@ -1379,3 +1379,18 @@ horizontal root behind an unrelated entry in the second list. It verifies
 the first-list miss, the eventual root notification and both related row
 updates. The page setter, selection push/pop and four publishers all
 cold-replay with zero differences.
+
+### Check the slot creator against the file-member ABI
+
+The actual main-page graph produces the shared slot helper at `0043EFA0`
+with the native EDI scene and ESI slot inputs and plain `RET`, but gives
+35/37 bytes. The remaining discrepancy is before the factory call. Routing
+the opening calls and the slot helper through the diagnostic file-member
+creator gives 37/37 bytes and zero role-bound differences in the slot
+helper, including its sole `REL32` at +21 to the actual creator body. The
+large caller stays at 5,016/5,092 with all 156 roles.
+
+This is a retained-provider control, not a cold receipt or accepted slot
+match. Before selecting it, bind the member body as the native owner and
+account for the existing free-function references in the other creator
+recipes. Do not substitute the convenience wrapper for the native callee.
