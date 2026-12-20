@@ -47,6 +47,7 @@ SessionReferenceConfigurationValues config;
 SceneAnimationVmView *effect;
 SceneAnimationFileView file;
 SecondaryItemView *effectCallbackItem;
+SecondaryItemView *releaseCallbackItem;
 RenderBatchView *effectLookupRenderer;
 unsigned int effectCallbackId;
 int trace[32], used;
@@ -75,7 +76,7 @@ void Reset()
     config.value08 = 9.0f;
     g_AnimationTimeScale = 1.0f;
     g_RenderBatch = effectLookupRenderer = 0;
-    effectCallbackItem = 0;
+    effectCallbackItem = releaseCallbackItem = 0;
     effectCallbackId = 0;
     releasedEffectId = ~0u;
     used = 0;
@@ -210,6 +211,34 @@ void ReferenceHomingMotion()
         }
 }
 
+void ReferenceHomingRoundsVelocity()
+{
+    for (int state = 3; state <= 4; ++state)
+        for (int sign = -1; sign <= 1; sign += 2)
+        {
+            Reset();
+            g_AnimationTimeScale = 0.75f;
+            reference->position.x = 100.0f;
+            reference->position.y = 180.0f;
+            SecondaryItemView &item = Item(11, state, 1, 100.0f, 120.0f);
+            const float speedLimit = 12.0f;
+            memcpy(&item.unknown9bc, &speedLimit, sizeof(speedLimit));
+            item.unknown984 = 2.0f;
+            // The exact Z product ends in .5. Round it to even before
+            // cancellation with position, not after the addition.
+            item.velocityZ = sign * 16777218.0f;
+            item.position.z = sign * -12582914.0f;
+            assert(UpdateSecondaryItemPool(pool) == 1);
+            assert(item.state == state && item.position.z == 0.0f);
+            assert(item.position.x == 100.0f && item.position.y == 129.0f);
+            float speed;
+            memcpy(&speed, &item.unknown9bc, sizeof(speed));
+            assert(speed == speedLimit && item.unknown984 == 2.0f);
+            assert(item.firstTime.fraction == 0.75f && pool->unknown666fd4 == 1);
+            Expect(NULL, 0);
+        }
+}
+
 void ValueEffectsAndExpiry()
 {
     Reset();
@@ -298,6 +327,7 @@ void MismatchedValueQueueEffects()
                 SecondaryItemView &item = Item(9, 6, type, 100, 100);
                 const unsigned int id = live ? 72u : 0u;
                 item.animationId = id;
+                releaseCallbackItem = &item;
                 SessionValueQueueView &queue = *reinterpret_cast<SessionValueQueueView *>(ItemUpdateSettings + 3);
                 queue.values[0] = mismatches[p][0];
                 queue.values[1] = mismatches[p][1];
@@ -372,7 +402,12 @@ AnimationVmId SceneAnimationFileView::CreateVmId(int script, const CameraVector 
 void __stdcall SignalSecondaryAnimationEvent(AnimationVmId id, short event)
 { assert(id.value == 72); Record(100 + event); }
 void __stdcall ReleaseSecondaryAnimation(AnimationVmId id)
-{ Record(66); assert(id.value <= 72); releasedEffectId = id.value; }
+{
+    Record(66);
+    assert(id.value <= 72);
+    releasedEffectId = id.value;
+    if (releaseCallbackItem) releaseCallbackItem->animationId = 71;
+}
 void __stdcall NotifyAnimationVmOffsetEvent(AnimationEventVmView *, int selector) { assert(selector == 0); Record(63); }
 void __stdcall NotifyAnimationVmEvent2(AnimationEventVmView *) { Record(65); }
 void __stdcall NotifyAnimationVmEvent3(AnimationEventVmView *) { Record(75); }
@@ -409,6 +444,7 @@ int main()
     EffectLookupAfterEmbeddedUpdates();
     ReferenceTransitions();
     ReferenceHomingMotion();
+    ReferenceHomingRoundsVelocity();
     ValueEffectsAndExpiry();
     EqualValueQueueEffects();
     ComplementaryValueQueueEffects();

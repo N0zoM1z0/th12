@@ -199,8 +199,45 @@ but grows the worker to 5,092 bytes. Linking the setter, advance, offset
 and easing providers retains EDI at 5,116 bytes. In that retained-object
 graph the complete 59-byte setter and 96-byte offset bodies compare
 with zero differences, while the 83-byte advance retains twelve differing
-bytes in its fast path. These timer graphs do not replace the selected
-worker recipe.
+bytes in its fast path. Those timer-only graphs were not selected.
+
+### Recover the live item cursor and separate queue rejection
+
+States 3 and 4 capture the position address for the angle call and reuse it
+for the subsequent movement. The movement helper rounds each scaled
+velocity component to binary32 before adding it to position. In the revised
+caller graph the separate homing speed comparisons and steps retain both
+native `12.0f`/promoted `0.2f` operand pairs instead of sharing one pair.
+
+The worker now calls the actual `AdvanceStageTimer` for both the effect
+and item timers. This restores the native ESI timer input and leaves the
+record cursor in EDI. The ordinary binder sees the actual normal-COFF
+`CaptureRuntimeSurfaces` caller: it takes ECX file with the VM and script
+on the stack. This does not make its entire worker-context body exact.
+The dynamic factory route still preserves all six creation sites and event
+10 is still shared.
+
+Capture the ID in the invalid-pair arm, call release, then clear the item
+slot even if the callback has published a replacement. The selected layout
+retains the mismatch `PUSH`/release/immediate-zero sequence separately from
+the full-queue release. The three mismatch arms still share that sequence;
+native has one for each pair. Timer-only, ending-singleton reload, standalone
+binder and per-pair release controls either enlarge the worker or lose
+linked roles; they do not replace the combined graph.
+
+The cold graph reproduces the retained **5,076/5,072**-byte worker, with
+**85/87** direct calls and **159/162** decoded absolute fields. Two releases
+and two reference loads still fold; one ending-singleton load is also
+missing. The first height test uses an unbound double `128.0` rather than
+the native float operand. Role-bound differences fall from 4,645 to 4,545,
+while the frame remains `84h/8Ch`. The strict extent check still rejects.
+Complete in-graph lookups and homing providers remain **79/79**, **106/106**,
+and **30/30** with no differences. The positioned binder is **228/228**
+with all five fields exact; regular binding is **212/223**, and timer
+advance is **83/83** with twelve differing bytes. These comparisons do not
+change standalone acceptance. The VC9/CRT fixture checks states 3 and 4 at
+the speed limit with both signs of a half-way Z product, and verifies that
+rejection discards the ID published by a release callback.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool

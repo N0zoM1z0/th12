@@ -5091,8 +5091,12 @@ paths: an early shared event-10 control folded two native creation sites,
 while the selected worker retains all six. [Capturing the typed ID after the
 embedded VM runs](SECONDARY_ITEM_UPDATE.md#capture-the-effect-id-after-both-embedded-vms)
 restores the live renderer read and the exact 79-byte lookup in the actual
-worker graph. Bounded VC9/CRT examples exercise the worker, but its complete
-comparison is still nonexact.
+worker graph. [The actual timer and surface-capture caller](SECONDARY_ITEM_UPDATE.md#recover-the-live-item-cursor-and-separate-queue-rejection)
+restore the EDI cursor and ordinary binder call boundary; capturing the
+mismatched effect ID before release keeps its zero store separate from the
+full-queue path. The three mismatch releases still share one site. Bounded
+VC9/CRT examples exercise the worker, but its complete comparison is still
+nonexact.
 
 ## Drop distribution closes its source gate and reveals the ending callback cycle
 

@@ -87,6 +87,16 @@ __forceinline void Move(SecondaryItemView &item)
     item.position.z += step.z;
 }
 
+__forceinline void MoveReferenceHoming(SecondaryItemView &item, CameraVector &position)
+{
+    const SecondaryItemVelocity &velocity = item.velocity;
+    const float scale = g_AnimationTimeScale;
+    const CameraVector step = {velocity.x * scale, velocity.y * scale, item.velocityZ * scale};
+    position.x = step.x + position.x;
+    position.y = position.y + step.y;
+    position.z = step.z + position.z;
+}
+
 __forceinline float SquaredDistance(const CameraVector &a, const CameraVector &b)
 {
     double y = static_cast<double>(a.y) - b.y;
@@ -107,6 +117,14 @@ __forceinline void ReleaseItemEffect(SecondaryItemView &item)
 {
     ReleaseSecondaryAnimation(item.animationId);
     item.animationId = 0;
+}
+
+__forceinline void ReleaseRejectedItemEffect(SecondaryItemView &item)
+{
+    const AnimationVmId id(item.animationId);
+    ReleaseSecondaryAnimation(id);
+    // Rejection clears the slot even if the release callback repopulates it.
+    static_cast<volatile unsigned int &>(item.animationId) = 0;
 }
 
 __forceinline void StartItemEffect(SecondaryItemView &item, short event)
@@ -192,8 +210,9 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
         {
 referenceHoming:
             if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
-            item->velocity.Set(SecondaryActorReferenceAngle(&item->position), HomingSpeed(*item));
-            Move(*item);
+            CameraVector &position = item->position;
+            item->velocity.Set(SecondaryActorReferenceAngle(&position), HomingSpeed(*item));
+            MoveReferenceHoming(*item, position);
             if (HomingSpeed(*item) < 12.0f)
                 HomingSpeed(*item) = static_cast<float>(HomingSpeed(*item) + static_cast<double>(0.2f));
             if (References()->state == 4) goto cancelHoming;
@@ -201,8 +220,9 @@ referenceHoming:
         else if (state == 4)
         {
             if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
-            item->velocity.Set(SecondaryActorReferenceAngle(&item->position), HomingSpeed(*item));
-            Move(*item);
+            CameraVector &position = item->position;
+            item->velocity.Set(SecondaryActorReferenceAngle(&position), HomingSpeed(*item));
+            MoveReferenceHoming(*item, position);
             if (HomingSpeed(*item) < 12.0f)
                 HomingSpeed(*item) = static_cast<float>(HomingSpeed(*item) + static_cast<double>(0.2f));
             if (References()->state == 4) goto cancelHoming;
@@ -281,7 +301,7 @@ referenceHoming:
                         if (first == 1 && queue.values[1] == first) StartItemEffect(*item, 7);
                         else if ((first == 2 && queue.values[1] == 3) ||
                                  (first == 3 && queue.values[1] == 2)) StartItemEffect(*item, 10);
-                        else ReleaseItemEffect(*item);
+                        else ReleaseRejectedItemEffect(*item);
                         break;
                     }
                     case 11: case 14:
@@ -290,7 +310,7 @@ referenceHoming:
                         if (first == 2 && queue.values[1] == first) StartItemEffect(*item, 8);
                         else if ((first == 1 && queue.values[1] == 3) ||
                                  (first == 3 && queue.values[1] == 1)) StartItemEffect(*item, 10);
-                        else ReleaseItemEffect(*item);
+                        else ReleaseRejectedItemEffect(*item);
                         break;
                     }
                     case 12: case 15:
@@ -299,7 +319,7 @@ referenceHoming:
                         if (first == 3 && queue.values[1] == first) StartItemEffect(*item, 9);
                         else if ((first == 1 && queue.values[1] == 2) ||
                                  (first == 2 && queue.values[1] == 1)) StartItemEffect(*item, 10);
-                        else ReleaseItemEffect(*item);
+                        else ReleaseRejectedItemEffect(*item);
                         break;
                     }
                     }
