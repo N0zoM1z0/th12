@@ -312,7 +312,9 @@ assignment restored, the standalone control returns to **582/582** with
 all 14 field roles; the absent ECX reservation still shifts field offsets.
 The actual dispatcher provider returns from **522/582** to **582/582**,
 with all 14 field positions, fixed table destinations, and only the 14
-previously isolated ESI/EDI constant-register differences. The complete
-dispatcher body and field roles are unchanged by this provider change.
-These retained links do not earn exact credit. The affected script-viewer
-update cold replay still matches its full 1,228-byte owner and all 78 fields.
+previously isolated ESI/EDI constant-register differences. A scoped cold
+dispatcher build reproduces that complete creator contribution, including
+all 14 native field positions. The dispatcher body and field roles are
+unchanged by the provider change. The creator remains nonexact. The
+affected script-viewer update cold replay still matches its full 1,228-byte
+owner and all 78 fields.

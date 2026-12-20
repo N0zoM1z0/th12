@@ -2489,12 +2489,14 @@ graphs do not resolve the motion ABI and do not replace the selected recipe.
 ### Test the live runtime lock directly in opcode 273
 
 After the primary-front publisher, test bit `0x8000` of the runtime flags
-word directly in the shared 273 helper. The retained relink restores the
-native memory `TEST`, then loads the published ID before the conditional
-release branch. The previous boolean argument emitted a load, shift and
-byte test. Eight non-link bytes and one moved flags field account for the
-entire change in the 17,624-byte owner. The other intervals and all 486
-call roles are unchanged. This does not fix the separate 263/272 release.
+word directly in the shared 273 helper. A scoped cold build reproduces
+all non-link bytes and bound field positions of the retained relink. It
+restores the native memory `TEST`, then loads the published ID before the
+conditional release branch. The previous boolean argument emitted a load,
+shift and byte test. Eight non-link bytes and one moved flags field account
+for the entire change in the 17,624-byte owner. The other intervals and all
+486 call roles are unchanged. Strict extent still rejects the dispatcher;
+its separate 263/272 release remains open.
 
 Putting the full publication in the case instead can move the returned ID
 into a new stack home. Using a typed ID at the lookup in that layout folds
