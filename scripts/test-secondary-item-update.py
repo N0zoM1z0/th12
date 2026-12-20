@@ -17,7 +17,8 @@ def main() -> None:
     sources = [
         'src/SecondaryItemUpdate.cpp', 'src/SecondaryItemUpdateCallback.cpp',
         'src/SecondaryItemAnimation.cpp', 'src/SecondaryItemEndingTransition.cpp',
-        'src/SecondaryDropMath.cpp', 'src/StageTween.cpp', 'src/StageTimerOffset.cpp',
+        'src/SecondaryActorGeometry.cpp', 'src/SecondaryDropMath.cpp',
+        'src/StageTween.cpp', 'src/StageTimerOffset.cpp',
         'src/StageEasing.cpp',
         'tests/secondary-item-update.cpp',
     ]

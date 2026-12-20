@@ -119,6 +119,8 @@ void ReferenceTransitions()
 {
     Reset();
     reference->state = 4;
+    reference->position.x = 150.0f;
+    reference->position.y = 101.0f;
     SecondaryItemView &first = Item(0, 2, 1, 100, 100);
     first.velocity.y = 1;
     UpdateSecondaryItemPool(pool);
@@ -144,6 +146,32 @@ void ReferenceTransitions()
     reinterpret_cast<ReplayInputRepeatView &>(g_InputState).current = 8;
     UpdateSecondaryItemPool(pool);
     assert(outer.state == 4 && outer.unknown9bc == 0x40400000);
+}
+
+void ReferenceHomingMotion()
+{
+    const int states[] = {3, 4, 8};
+    for (int i = 0; i < 3; ++i)
+        for (int sign = -1; sign <= 1; sign += 2)
+        {
+            Reset();
+            g_AnimationTimeScale = 0.5f;
+            reference->position.x = 100.0f;
+            reference->position.y = 120.0f + sign * 60.0f;
+            SecondaryItemView &item = Item(11, states[i], 1, 100.0f, 120.0f);
+            const float initialSpeed = 3.0f;
+            memcpy(&item.unknown9bc, &initialSpeed, sizeof(initialSpeed));
+            item.unknown984 = initialSpeed;
+            SetStageTimer(&item.firstTime, 60);
+            assert(UpdateSecondaryItemPool(pool) == 1);
+            assert(item.state == states[i]);
+            assert(item.position.x == 100.0f && item.position.y == 120.0f + sign * 1.5f);
+            float speed;
+            memcpy(&speed, &item.unknown9bc, sizeof(speed));
+            assert(speed == (states[i] == 8 ? 3.0f : 3.2f));
+            assert(item.unknown984 == (states[i] == 8 ? 3.2f : 3.0f));
+            Expect(NULL, 0);
+        }
 }
 
 void ValueEffectsAndExpiry()
@@ -256,7 +284,7 @@ void Collection()
 }
 
 // Observe provider boundaries; the worker, the callback, timer logic, the
-// ending transition and velocity math are compiled from maintained source.
+// ending transition and reference homing math use the maintained sources.
 void SceneAnimationVmView::Reset() {}
 void SceneAnimationFileView::BindScript(SceneAnimationVmView *vm, int script)
 { assert(this == &file); vm->file = this; vm->scriptId = script; Record(60); }
@@ -276,7 +304,6 @@ void __stdcall PublishActorInstructionPopup(int value, const CameraVector *, uns
 { popupValue = value; popupColor = color; Record(67); }
 void SessionScoreView::AddRawScore(int value) { score += value; Record(68); }
 void SecondaryItemView::ApplyPowerPickup() { Record(69); }
-float __fastcall SecondaryActorReferenceAngle(const CameraVector *) { return 0.0f; }
 float __stdcall SecondaryEndingItemAngle(const CameraVector *) { return 0.0f; }
 void __stdcall CollectSecondaryEndingItem(int type) { assert(type == 1); Record(70); }
 int __stdcall GetRoundedSessionGrazeValue(const SecondaryGrazeSettingsView *) { return 1000; }
@@ -303,6 +330,7 @@ int main()
     g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(reference);
     WalkAndDelay();
     ReferenceTransitions();
+    ReferenceHomingMotion();
     ValueEffectsAndExpiry();
     EqualValueQueueEffects();
     ComplementaryValueQueueEffects();

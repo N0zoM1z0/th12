@@ -142,6 +142,27 @@ remains ESI rather than EDI. Lookup specialization also drops a renderer
 read; adding another dynamic lookup caller restores the read in controls but
 increases the complete extent. No exact credit is assigned to the worker.
 
+### Link the actual reference homing math in the worker
+
+Use the normal-COFF geometry and drop-math objects in the selected worker
+recipe. The three reference-angle sites and the four velocity-setter sites
+now call their real bodies. The current cold PE/MAP/PDB contributes the
+complete **106-byte** angle and **30-byte** setter, each with zero
+normalized differences and all reviewed fields. The worker still measures
+**5,064/5,072** with 84 calls and 159 absolute fields; its exact ledger
+status does not change. The VC9/CRT worker fixture uses both actual
+providers and passes vertical homing in both directions for states 3, 4
+and 8 at half time scale, checking which speed field advances.
+
+In warm controls, linking the actual ending transition preserves all four
+transition calls and recovers its 104-byte body, but changes unrelated
+cached reference reads and shrinks the worker to 5,012 bytes. Adding the
+ending angle collapses fewer releases but adds two event calls and moves
+the worker to 5,060 bytes even with both actual math objects. Neither
+ending-provider graph replaces the selected recipe. Splitting state 3's
+speed check to mirror the native shared tail also leaves the worker's
+layout unchanged.
+
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool
 scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-item-pool
