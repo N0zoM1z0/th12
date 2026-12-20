@@ -2356,7 +2356,35 @@ The verified direct inbound sites to primary-front at `004612D0` are
 in actor animation creation, `004616CA` in general scene creation, and
 `004617D8` in related scene creation. The dispatcher recipe already includes
 the actor and general creators; related creation is a separate native caller
-not present in that recipe. This is evidence for testing a real caller context,
-not proof that adding it will recover EBX input. A cold audit after the Stage
-assignment split still reports 17,624/17,740 bytes, all 486 calls, 348 absolute
-fields, and interval deviation 200.
+not present in that recipe. A cold audit after the Stage assignment split
+still reports 17,624/17,740 bytes, all 486 calls, 348 absolute fields, and
+interval deviation 200.
+
+### Test the actual related creator and both release continuations
+
+A fresh cold `execute-secondary-actor-instruction` reproduces the selected
+17,624/17,740 extent, all 143 ordered classes and 486 calls, 348/350 absolute
+fields, and 320h/308h frame. The unmatched absolute roles are one extra
+runtime-flags read, and the absent second section address, import call and
+depth decrement. The candidate 272 branch tests before jumping into the
+release body; native `00415FEB` jumps to `00415EDE` before the test.
+
+A retained-object diagnostic adds the actual animation interpreter and
+its missing providers, including the concrete `CreateRelatedSceneAnimationVmInternal`
+body. The actor recipe's objects remain in place for sources common to both
+graphs. The candidate MAP and PDB retain the actual interpreter and related
+creator. This graph does not restore the publisher's EBX VM input or recover
+a release operand: complete extent, class order, 486 call roles, 348 absolute
+fields and interval deviation 200 all remain unchanged. Adding this caller
+alone is not an ABI solution.
+
+Qualifying the counter in the relative release while preserving the live
+flag sample does not split the tails. Qualifying just the counter and
+using a direct flag test recovers the relative branch's `TEST [flags],8000h`
+through the final depth decrement, but the absolute and back paths still
+join after testing, with the same missing roles. Inlining the common test
+as a plain condition gives 272 its native 296-byte interval but folds a
+front publisher (485 calls). An early relative return removes the extra flag
+read, but does not recover the missing operands and changes interval deviation
+to 244. None of these variants is selected. Strict extent comparison still
+rejects the whole dispatcher; no source, recipe or exact ledger is changed.

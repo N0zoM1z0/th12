@@ -65,6 +65,11 @@ actual title caller graph. Both 123-byte append and both 118-byte front
 owners cold-replay exactly with one renderer field each. The title graph
 recovers EBX VM and EAX result; other actual callers can specialize the
 private ABI differently. See [scene factory and publishers](SCENE_ANIMATION_FACTORY.md#match-all-four-publishers-in-the-actual-title-graph).
+Adding the actual animation interpreter and related-child creator to the
+[dispatcher diagnostic graph](ACTOR_DISPATCHER.md#test-the-actual-related-creator-and-both-release-continuations)
+keeps that graph's stacked VM input and release-field deficit. The missing
+second release is separate from the publisher ABI; a native-size back arm
+alone can conceal a folded front publication.
 
 ## Dispatcher literals and mixed switch tail
 
