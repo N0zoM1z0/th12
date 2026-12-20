@@ -2441,3 +2441,11 @@ selector reused by both counts adds two. Copying 523's polar pair as raw
 words shortens the interval to 120/117 but replaces the native x87
 component copies with integer stores. Neither the selector controls nor
 the raw copy replaces the maintained source.
+
+Rebuilding the shared-timer damage provider preserves the dispatcher's
+extent, role inventory and interval deviation. In 517/518 the baseline already
+shares the high-band reader, but hoists the record address instead of
+recomputing it per rank band. Explicit high- and low-band joins preserve
+all 486 call roles but increase interval deviation from 192 to 230 and
+288 respectively; doing both gives 356. The low join also moves part of
+506's shared continuation. None is selected.

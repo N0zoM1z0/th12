@@ -1452,7 +1452,9 @@ instead of 4,788. VC9 still merges the positive and zero Extra exits,
 and the opening vertical ID still needs a separate result home. The
 real-CRT title fixture passes five Extra count cases, the complete
 selection snapshot, both difficulty publications and the existing
-practice and main-menu routes.
+practice and main-menu routes. All ten affected accepted units passed
+cold replay: the page setter and selection stack pair, the four
+publishers, both binders and the actual slot creator.
 
 Reusing the named result object or assigning just its value leaves both
 opening result homes. A placement construction control introduced CRT
