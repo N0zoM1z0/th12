@@ -580,8 +580,11 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             int file = ReadSecondaryIntArgument(owner->current, 0);
             BindAndPublishActorAnimation(ActorFile(file), script, &world.position, false, true);
             // The relative front path independently resamples the lock after publication.
-            const volatile unsigned int &liveFlags = g_MainRuntime.flags;
-            ReleaseActorPublicationLock((liveFlags & 0x8000) != 0);
+            if (g_MainRuntime.flags & 0x8000)
+            {
+                LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+                --g_MainRuntime.criticalDepth[9];
+            }
             break;
         }
         else

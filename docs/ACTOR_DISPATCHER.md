@@ -2388,3 +2388,25 @@ front publisher (485 calls). An early relative return removes the extra flag
 read, but does not recover the missing operands and changes interval deviation
 to 244. None of these variants is selected. Strict extent comparison still
 rejects the whole dispatcher; no source, recipe or exact ledger is changed.
+
+### Recover the direct relative-front lock test
+
+Test the live runtime word directly after the relative-front publisher in
+263, then conditionally leave the section and decrement its byte depth.
+The former volatile read and boolean helper generated a load, shift, and
+byte mask. The cold owner now emits the native memory `TEST` and the
+following conditional release sequence for that path, retaining both front
+publishers and both preceding binds. It remains **17,624/17,740** with frame `0x320/0x308`,
+all 143 ordered classes and 486 call roles. Interval deviation falls from
+200 to 196. The absolute-front and relative-back paths still test before
+joining; the same three native absolute operands are missing and one
+extra flag read remains. Strict extent still rejects.
+
+Routing the absolute 272 create through the same file-member signature
+that gives the title slot helper its native ABI changes its stack order
+but still stacks the layer here. It does not restore the dispatcher ABI
+or the second unlock. Mirroring the column ladder in 522 still clones
+the row reader even when the record address is recalculated. Qualifying both narrowed
+count locals keeps all calls and comes within two bytes for 522, but adds
+stack stores and reloads not present in the native arm. That control is
+not selected.
