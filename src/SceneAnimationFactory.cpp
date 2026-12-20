@@ -2,15 +2,15 @@
 #include "SceneAnimationVm.hpp"
 #include "MainRuntime.hpp"
 
-AnimationVmId __stdcall CreateSceneAnimationVmId(void *owner, int script,
-    int layer, const CameraVector *position, unsigned int flags)
+AnimationVmId SceneAnimationFileView::CreateVmId(int script,
+    const CameraVector *position, int layer, unsigned int flags)
 {
     if (g_MainRuntime.flags & 0x8000)
     {
         EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
         ++g_MainRuntime.criticalDepth[9];
     }
-    SceneAnimationFileView *file = reinterpret_cast<SceneAnimationFileView *>(owner);
+    SceneAnimationFileView *file = this;
     ++file->unknown130;
     SceneAnimationVmView *vm = AllocateSceneAnimationVm();
     if (layer >= 0) vm->layer = layer;
@@ -40,4 +40,10 @@ AnimationVmId __stdcall CreateSceneAnimationVmId(void *owner, int script,
         --g_MainRuntime.criticalDepth[9];
     }
     return id;
+}
+
+AnimationVmId __stdcall CreateSceneAnimationVmId(void *owner, int script,
+    int layer, const CameraVector *position, unsigned int flags)
+{
+    return static_cast<SceneAnimationFileView *>(owner)->CreateVmId(script, position, layer, flags);
 }

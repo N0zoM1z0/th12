@@ -93,7 +93,9 @@ loads both results from their stack homes; the second home and private ABI
 are still open in the maintained graph. [Joining the inlined registry walks at
 the node](TITLE_SCENE_LIFETIME.md#join-the-inlined-main-menu-registry-walks-at-the-found-node)
 brings the opening interval within seven bytes and the full owner to
-5,016/5,092, retaining all linked roles.
+5,016/5,092, retaining all linked roles. [The title slot helper](TITLE_SCENE_LIFETIME.md#match-the-slot-helper-through-the-actual-factory-body)
+is now cold-exact at 37 bytes through the actual file-member creator;
+that does not make the creator body or title handler exact.
 
 ## Primary animation alpha setup
 

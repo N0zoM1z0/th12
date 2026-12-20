@@ -3,7 +3,7 @@
 #include "ReplaySessionPreparation.hpp"
 #include "PauseRecordTimingLifetime.hpp"
 #include "AsciiSceneLifetime.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "title-animation-factory-stub.hpp"
 #include "MainRuntime.hpp"
 #include "RuntimeSessionLifetime.hpp"
 #include <assert.h>

@@ -3,7 +3,7 @@
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "AsciiSceneLifetime.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "title-animation-factory-stub.hpp"
 #include "AnimationVmPositionTweenSetup.hpp"
 #include "RuntimeSessionLifetime.hpp"
 #include "MainRuntime.hpp"

@@ -3,7 +3,7 @@
 #include "MenuJoystick.hpp"
 #include "TitleAnimationSlotCreation.hpp"
 #include "TitleAnimationSlotEvents.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "AnimationVmRelatedScript.hpp"
 #include "AnimationVmBindings.hpp"
 #include "GameplaySceneLifetime.hpp"
@@ -155,12 +155,12 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
     case 1:
         if (scene->time.current == 180)
         {
-            AnimationVmId rootId = CreateSceneAnimationVmId(fields->file, 0, 23, 0, 0);
+            AnimationVmId rootId = static_cast<SceneAnimationFileView *>(fields->file)->CreateVmId(0, 0, 23, 0);
             Slot(scene, 0) = rootId.value;
             if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(fields->verticalVmId)))
             {
                 fields->verticalVmId = 0;
-                AnimationVmId verticalId = CreateSceneAnimationVmId(fields->verticalFile, 0, 23, 0, 0);
+                AnimationVmId verticalId = static_cast<SceneAnimationFileView *>(fields->verticalFile)->CreateVmId(0, 0, 23, 0);
                 fields->verticalVmId = verticalId.value;
             }
             int item = 0;

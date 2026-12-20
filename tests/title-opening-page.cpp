@@ -1,7 +1,7 @@
 #include "TitleOpeningPage.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "title-animation-factory-stub.hpp"
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>

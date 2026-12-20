@@ -3,7 +3,7 @@
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
 #include "ScoreRecordingWorkspace.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "title-animation-factory-stub.hpp"
 #include "SceneTransitionCreation.hpp"
 #include "RuntimeSessionLifetime.hpp"
 #include "MainRuntime.hpp"

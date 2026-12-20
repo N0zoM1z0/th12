@@ -147,6 +147,8 @@ struct SceneAnimationFileView : AnimationDocumentView
     void BindScript(SceneAnimationVmView *vm, int script);
     void BindScriptAtPosition(SceneAnimationVmView *vm, int script, const CameraVector *position);
     void RebindScript(SceneAnimationVmView *vm, int script);
+    AnimationVmId CreateVmId(int script, const CameraVector *position,
+        int layer, unsigned int flags);
 };
 typedef char SceneVmLayout[(sizeof(SceneAnimationVmView) == 0x4b4 &&
     offsetof(SceneAnimationVmView, parent) == 0x3c &&

@@ -1,7 +1,7 @@
 #include "TitleMainPage.hpp"
 #include "TitleSceneLifetime.hpp"
 #include "MenuJoystick.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "title-animation-factory-stub.hpp"
 #include "AnimationVmRelatedScript.hpp"
 #include "GameplaySceneLifetime.hpp"
 #include "RuntimeSessionLifetime.hpp"

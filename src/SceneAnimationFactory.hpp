@@ -4,8 +4,8 @@
 
 struct SceneAnimationVmView;
 
-// Five actual source inputs and a by-value ID result. Private native register
-// assignment is left to the real caller/callee compiler context.
+// Compatibility entry for callers not yet using the typed file member.
+// The factory body itself is SceneAnimationFileView::CreateVmId.
 AnimationVmId __stdcall CreateSceneAnimationVmId(void *file, int script,
     int layer, const CameraVector *position, unsigned int flags);
 SceneAnimationVmView *__cdecl AllocateSceneAnimationVm();

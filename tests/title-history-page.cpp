@@ -6,7 +6,7 @@
 #include "MenuKeyboardSnapshot.hpp"
 #include "ScoreRecordingWorkspace.hpp"
 #include "SessionDistortion.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "title-animation-factory-stub.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "MainRuntime.hpp"
 #include "StoredCardCategoryCount.hpp"

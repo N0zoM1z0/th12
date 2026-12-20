@@ -1408,3 +1408,27 @@ general creator with all 18 fields; the role-bound diagnostic falls from
 zero differences. The positioned binder register and publication/return
 layout still diverge. This control does not select a default ID
 constructor or a binder partition for the maintained graph.
+
+### Match the slot helper through the actual factory body
+
+`CreateTitleAnimationSlot` and the two main-menu roots call the file member
+`SceneAnimationFileView::CreateVmId`. Its implementation is the existing
+general creator body; the free function forwards for callers not yet
+migrated. This is a source projection of the native inputs, not a claim
+about the original class declaration. The slot helper passes its slot as
+script, layer 23, null position, and flags zero, then writes the returned
+ID into the indexed title bank.
+
+The selected cold `create-title-animation-slot` graph retains the real
+main-page caller and the actual allocation/publication/binding graph. The
+complete 37-byte primary contribution at `0043EFA0` and its sole linked
+field at +21 compare with zero differences. The callee resolves to the
+363-byte member implementation, not the 22-byte free-function adapter
+or an anchor. EDI/ESI inputs and the plain return are verified in this
+graph. The focused main-page VC9/CRT fixture passes with the typed entry,
+including returned ID publication and missing, stale and live secondary
+roots. The cold main-page owner remains 5,016/5,092 with all 156 roles;
+both opening `REL32` roles now name the member. Its strict extent check
+still rejects. The general factory is also a separate frontier, and
+legacy recipes that still call the adapter have not recovered that
+private register linkage.

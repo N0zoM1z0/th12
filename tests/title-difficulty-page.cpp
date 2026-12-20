@@ -3,7 +3,7 @@
 #include "MenuJoystick.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "ScoreRecordingWorkspace.hpp"
-#include "SceneAnimationFactory.hpp"
+#include "title-animation-factory-stub.hpp"
 #include "AnimationVmFlagBit.hpp"
 #include "AnimationVmRelatedScript.hpp"
 #include "SoundEffectEnqueue.hpp"
