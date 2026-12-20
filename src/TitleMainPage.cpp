@@ -98,12 +98,6 @@ __forceinline bool ExtraLocked()
         !(stored->flags[2] & 0x10) && !(stored->flags[3] & 0x10) &&
         !(stored->flags[4] & 0x10) && !(stored->flags[5] & 0x10);
 }
-__forceinline void SetSelection(MenuSelectionView &selection, int value)
-{
-    int count = selection.position.count;
-    if (count && value >= count) value = count - 1;
-    selection.position.current = value;
-}
 __forceinline void RetireMainSideAnimations(TitleSceneView *scene, MainMenuFields *fields)
 {
     SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 106)), 1);
@@ -265,7 +259,15 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 goto ExitMain;
             }
             QueueMenuSound(0, 9);
-            SetSelection(scene->selection, 7);
+            // Cancel publishes the Exit row without the normal lower clamp.
+            const int count = scene->selection.position.count;
+            volatile int &choice = scene->selection.position.current;
+            if (count)
+            {
+                if (count <= 7) choice = static_cast<int>(static_cast<unsigned int>(count) - 1);
+                else choice = 7;
+            }
+            else choice = 7;
             SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 0)), 3);
             SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 0)),
                 static_cast<short>(scene->selection.position.current + 7));

@@ -263,6 +263,22 @@ int main()
     scene->time.current = 19; Step(); assert(menu->page == 1);
     scene->time.current = 20; Step(); assert(menu->page == 2);
 
+    // Cancel uses the configured upper bound and publishes count - 1
+    // for a nonzero count no larger than the Exit row.
+    const int cancelCounts[] = {0, 1, 7, 8, -3};
+    const int cancelChoices[] = {7, 0, 6, 7, -4};
+    for (unsigned int i = 0; i < sizeof(cancelCounts) / sizeof(cancelCounts[0]); ++i)
+    {
+        Reset(); stored[0x1e9d0] = 0x10; Open();
+        scene->selection.position.count = cancelCounts[i];
+        g_InputState.pressed = 0x102;
+        Step();
+        assert(menu->state == 2 && scene->selection.position.count == cancelCounts[i]);
+        assert(scene->selection.position.current == cancelChoices[i]);
+        assert(soundCount == 1 && sounds[0] == 9);
+        assert(Find(Slot(0))->event == cancelChoices[i] + 7);
+    }
+
     // All eight confirmation routes, including the double sound for the
     // music page and nonretirement for configuration/exit.
     const int pages[8] = {5,5,5,11,10,13,3,2};

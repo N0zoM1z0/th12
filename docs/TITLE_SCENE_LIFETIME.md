@@ -1461,3 +1461,47 @@ opening result homes. A placement construction control introduced CRT
 exception/security references absent from the native owner. An explicit
 post-tested related lookup preserves all roles but moves the opening
 farther from the native intervals. Do not select these controls.
+
+### Restore the cancel-row branch and the selection call boundary
+
+The back action at `00440A23` reads the live row count after queuing sound
+9. A nonzero count at or below row 7 uses `count - 1`; an empty or larger
+count selects row 7 directly. Publish the choice on its branch before
+signaling the root; this is not a call to the general selector.
+The separate route for a current choice of 7 still exits without doing
+this assignment. The candidate now has the native count test, compare,
+decrement, and store, and retains the two nearby related-VM continuations.
+Its zero and above-limit branches still share the row-7 store.
+
+In delayed Normal/Practice, compile the real `SelectMenuItem` as the same
+normal-COFF provider used by its accepted unit. The caller now retains
+its captured difficulty in EDI across the call, passes the native ECX/EDX
+arguments, and publishes the preserved value after the call. A private LTCG
+build produced the same provider bytes but let this caller keep the value
+in volatile ECX. This is evidence for a call boundary in this context, not
+a claim about the original overall TU partition.
+
+The full cold main-page graph remains **5,044/5,092** with all 156 roles
+and the **2,290/2,289** opening. Role offset deviation falls from 1,901 to
+1,744 and role-bound differences from 2,923 to 2,870. The two post-cancel
+root call fields move from 27 bytes early to 10 bytes early. The bound
+selector is **33/33** with no differing bytes. The title contribution still fails
+the strict extent check; the opening result homes and Extra's combined
+exits are unchanged. The VC9/CRT fixture checks all five cancel cases:
+zero, one, count equal to the Exit row, count above it, and a negative
+count. It observes the selected row, root event, sound, and retained state.
+The cold title image leaves the slot helper and its actual file-member
+provider unchanged. A separate retained-object factory replay also keeps
+its complete 369-byte owner and all 18 fields unchanged. All eleven
+scoped cold replays pass: the selector, page setter, selection push/pop,
+four publishers, two binders, and slot creator.
+
+The zero-first cancel branches lower role offset deviation to 1,720 but
+reorder the zero store and shift the earlier lookup continuations. That
+control has 30 more role-bound differing positions than the selected
+variant. Combining the cancel change with a shared practice assignment
+reaches 5,052 bytes, but also has more differing positions. Retaining VM
+locals in both inlined registry walks moved the opening farther from native.
+Restricting that control to the late cancel rows leaves the opening unchanged
+but worsens the field offsets. Splitting the related-script predicate also
+worsens the opening. No registry or practice-path change is selected.

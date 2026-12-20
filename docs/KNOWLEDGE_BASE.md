@@ -100,7 +100,12 @@ the node](TITLE_SCENE_LIFETIME.md#join-the-inlined-main-menu-registry-walks-at-t
 brings the opening interval within seven bytes and the full owner to
 5,016/5,092, retaining all linked roles. [Ordered practice/Extra stores](TITLE_SCENE_LIFETIME.md#restore-the-practice-and-extra-selection-publication-order)
 subsequently bring the cold opening within one byte and the complete
-owner to 5,044/5,092, still with all 156 roles. [The title slot helper](TITLE_SCENE_LIFETIME.md#match-the-slot-helper-through-the-actual-factory-body)
+owner to 5,044/5,092, still with all 156 roles. The [cancel-row clamp and
+actual normal-COFF selector](TITLE_SCENE_LIFETIME.md#restore-the-cancel-row-branch-and-the-selection-call-boundary)
+retain that extent while recovering the count/decrement sequence and EDI
+across the delayed difficulty call. The EDI preservation depends on the
+caller seeing the native call boundary, even though both selector builds
+match the same 33 bytes. [The title slot helper](TITLE_SCENE_LIFETIME.md#match-the-slot-helper-through-the-actual-factory-body)
 is now cold-exact at 37 bytes through the actual file-member creator;
 that does not make the creator body or title handler exact.
 
