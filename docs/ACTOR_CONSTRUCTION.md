@@ -317,4 +317,7 @@ dispatcher build reproduces that complete creator contribution, including
 all 14 native field positions. The dispatcher body and field roles are
 unchanged by the provider change. The creator remains nonexact. The
 affected script-viewer update cold replay still matches its full 1,228-byte
-owner and all 78 fields.
+owner and all 78 fields. The standalone cold producer also restores the
+same 582-byte extent and 14 roles as its retained control; strict comparison
+rejects the field positions. The VC9/CRT actor-construction fixture and the
+scoped exact ending-controller callback replay pass.
