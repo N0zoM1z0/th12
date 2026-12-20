@@ -328,7 +328,11 @@ __forceinline AnimationVmId FinishActorPublication(SceneAnimationFileView *file,
 {
     file->BindScript(vm, script);
     AnimationVmId id = back ? PublishSceneVmPrimaryBack(vm) : PublishSceneVmPrimaryFront(vm);
-    ReleaseActorPublicationLock((g_MainRuntime.flags & 0x8000) != 0);
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
     return id;
 }
 __forceinline void BindAndPublishActorAnimation(SceneAnimationFileView *file, int script,

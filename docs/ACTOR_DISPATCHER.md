@@ -2485,3 +2485,21 @@ actual motion math TU increase the dispatcher to 17,664 bytes at the same
 frame, 486 calls and deviation 198; including the motion-angle TU alone
 leaves the complete owner at 17,624 bytes and deviation 192. These provider
 graphs do not resolve the motion ABI and do not replace the selected recipe.
+
+### Test the live runtime lock directly in opcode 273
+
+After the primary-front publisher, test bit `0x8000` of the runtime flags
+word directly in the shared 273 helper. The retained relink restores the
+native memory `TEST`, then loads the published ID before the conditional
+release branch. The previous boolean argument emitted a load, shift and
+byte test. Eight non-link bytes and one moved flags field account for the
+entire change in the 17,624-byte owner. The other intervals and all 486
+call roles are unchanged. This does not fix the separate 263/272 release.
+
+Putting the full publication in the case instead can move the returned ID
+into a new stack home. Using a typed ID at the lookup in that layout folds
+two calls, as does qualifying the lock read. Neither control is selected.
+Keeping the actual title root alongside the dispatcher also preserves all
+143 classes and all 486 calls at 17,624 bytes, but the publishers still
+stack the VM. Front/back are 126/131 bytes in that graph, not the native
+118/123. The title-only ABI does not transfer.

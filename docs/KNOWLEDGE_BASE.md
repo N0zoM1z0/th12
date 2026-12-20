@@ -7298,6 +7298,10 @@ separates the relative-front flag reload from the release shared by absolute
 front and relative back. VC9 still merges the branch suffix and introduces
 an extra test in 272. Call-role multiplicity agrees across the whole owner;
 release fields, register contracts and fixed destinations do not yet agree.
+For [273's separate publication tail](ACTOR_DISPATCHER.md#test-the-live-runtime-lock-directly-in-opcode-273),
+a direct flags test after publication restores the native memory operand
+and lets the ID load sit between `TEST` and the conditional release.
+This does not fix the distinct 263/272 releases or publisher registers.
 The [309/311 pair setup](ACTOR_DISPATCHER.md#reset-the-speed-tween-before-the-radius-tween-in-309311)
 initializes and resets the speed tween before the radius tween, just as
 its nonpositive-duration exit clears speed before radius. The second
