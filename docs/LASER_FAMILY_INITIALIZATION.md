@@ -367,6 +367,29 @@ or unsuccessful product variants. Full real CRT update regression passes,
 including the separately rounded products, signed zero, followed position,
 contact and both VM scale publications.
 
+#### Isolate the first multiply from temporary placement
+
+A fresh selected `laser-infinite-update` replay reproduces **852/852**,
+27 linked fields at the native offsets, and exactly seven differing bytes
+at `+100h..+106h`. This is a single x87 stack scheduling difference, not
+an unbound constant, missing rounding point or different VM ABI. Native
+loads the global scale, duplicates ST(0) and multiplies by `[EDI+460h]`.
+The candidate loads the same scale, then loads X and multiplies by ST(1).
+Both store the first rounded product at `[ESP+0Ch]` and agree from there.
+
+Retained-provider controls with a qualified live scale, qualified velocity,
+a float first-result capture, and an in-place wide result constructor leave
+those seven bytes unchanged. Two separate source scale captures recover the
+leading ST(0) duplicate but add a register multiply-pop/exchange sequence,
+giving 856 bytes instead of 852. A float-scale constructor with a separate
+result can produce the native memory multiply, but spills and reloads the
+factor and adds a temporary vector copy (884 bytes). Splitting motion and
+contact scratch storage retains the size but moves the motion homes and
+worsens the byte comparison. These observations constrain the remaining
+work to preserving the live scale and the current result homes while
+recovering the memory multiply. None of the controls replaces the selected
+source or receives exact credit.
+
 ## Curve-family strip drawing (`0042CCA0`)
 
 The curve vtable +0C is a complete 911-byte owner. The retained node record
