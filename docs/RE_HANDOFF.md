@@ -40,7 +40,7 @@ as diagnostics are not selected recipes.
 | Owner | Last result and open issue |
 | --- | --- |
 | [`ExecuteInstruction` `0x004154D0`](ACTOR_DISPATCHER.md#retain-the-recovered-publisher-bodies) | **17,624/17,740**, 143 ordered classes and all 486 direct-call roles after matching the publishers in the separate title graph. All 348 decoded absolute fields bind. Relative release, publisher VM placement, projection and laser-factory ABI, and the `0x320/0x308` frame remain open. |
-| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#restore-the-ordered-y-uv-wrap-predicate) | Cold **13,096/12,992**, all 435 roles and 112 switch entries, deviation 476. Y UV wrap restores native ordered status-mask/branch sequence; ten new real-CRT boundary cases pass. CCh/D4h frame and extent differ; strict extent rejects, nonexact. |
+| [`ExecuteAnimationVm` `0x00455630`](ANIMATION_VM_EXECUTION.md#publish-opcode-67-through-the-native-generated-mode-field) | Cold **13,092/12,992**, all 435 roles and 112 switch entries, deviation 476. Opcode 67 restores the native mode memory update/reload; 64 real-CRT cases pass. CCh/D4h frame, private caller registers and switch layout remain open; strict extent rejects. |
 | [Generic script interpreter `0x00467170`](SCRIPT_INTERPRETER.md#keep-the-trace-tag-and-value-indices-in-their-native-units) | Cold **7,174/7,194**, 120h/EDI, all 198 roles/90 selector bytes, deviation 41. Trace 506/506 and exit opcode 1 20/20 interval lengths; thirteen aligned/unaligned replacement cases and nine backward relative-jump cases pass. The latest typed-jump diagnostic retains the cold baseline layout. Frame entry **614/614 cold primary and scheduler provider**, final two field offsets match, first three differ; nonexact. Four capacity cases and full CRT fixtures pass. Thread 147/147, polar 30/30 and actor scheduler 142/142 exact cold regressions pass. |
 | [Title main-menu update `0x0043FDE0`](TITLE_SCENE_LIFETIME.md#main-menu-repeat-reads-and-difficulty-publication) | **5,204/5,092**, all 156 field roles. Both repeat loads and both actor-difficulty publications are present. The opening and interactive intervals are still 2,397/2,289 and 1,770/1,720; the Extra return paths merge. |
 | [Title options display](TITLE_SCENE_LIFETIME.md#join-the-final-visible-tens-lookup) | `ApplyTitleOptions` is **4,122/3,836**, all 110 native roles plus two lookup calls. Join the final visibility lookup without dropping either related-script walk. `HighlightTitleOptions` is **4,883/4,476**, all 61 roles. The sprite binder ABI and lookup branch layout remain open. |
@@ -172,9 +172,10 @@ There are three well-bounded places to resume. Choose one per package:
 - **Actor dispatcher:** work on 263/272's shared release continuation and
   the real publisher caller graph. Read the reviewed inbound sites and
   rejected controls before changing a caller or sharing a stack slot.
-- **Animation VM:** preserve the selected raw offset copy and bitfield join,
-  native frame, event call and field roster. Review opcode register and branch
-  placement against the complete native body.
+- **Animation VM:** preserve the selected raw offset copy, secondary bitfield
+  join, generated-mode reload, event call and field roster. Recover the D4h
+  frame and private register placement against the complete native body; the
+  frame-only rounded-position variant grows the owner and is not selected.
 - **Script interpreter:** preserve the direct assignments and both opcode-84
   pushes. Recover DL tag placement and low operand homes. The
   [frame helper](SCRIPT_CALLS.md#th12-frame-metadata) now stores raw caller

@@ -49,6 +49,14 @@ native `0xD4` frame. The cold worker is 13,192/12,992 with all 271 REL32 and
 435 decoded fields, but register layout and fixed destinations still differ.
 See [the selected checkpoint](ANIMATION_VM_EXECUTION.md#select-the-raw-offset-snapshot-and-secondary-flags).
 
+The later [opcode 67 checkpoint](ANIMATION_VM_EXECUTION.md#publish-opcode-67-through-the-native-generated-mode-field)
+retains the five-bit generated mode as a projection of VM+47Ch. The raw
+operand updates the physical word before the mode-10 test reloads it;
+only mode 10 calls the generated creator. Cold 13,092/12,992 retains all
+435 roles, but the private call registers and CCh/D4h frame still differ.
+The position-rounding control attains D4h at worse full-owner layout and is
+not selected.
+
 ## Scene VM publication
 
 Ordered owner/next/previous stores, a live front successor read, and an

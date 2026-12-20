@@ -663,8 +663,8 @@ Dispatch:
         break;
     }
     case 67:
-        SetBits(vm->flags, 0x0f800000, instruction->Operands()[0].bits << 23);
-        if ((vm->flags & 0x0f800000) != 0x05000000)
+        vm->primaryFlags.generatedMode = instruction->Operands()[0].bits;
+        if (vm->primaryFlags.generatedMode != 10)
             goto AdvanceInstruction;
         CreateGeneratedAnimation(reinterpret_cast<GeneratedAnimationVmView *>(vm));
         vm->instruction = instruction->Next();

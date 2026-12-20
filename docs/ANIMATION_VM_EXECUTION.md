@@ -899,6 +899,37 @@ linked field roles, 112 switch entries and interval deviation 476; its
 aligned frame remains `0xCC` against native `0xD4`. In the actual interpreter
 graph, the related helper contributes 280 bytes against the native 282. The
 separate factory context contributes 284/282. Neither helper comparison is
-exact. Native call sites supply file in EDI and flags in EAX, while the
-maintained `__stdcall` source uses the ordinary compiler stack/register ABI.
+exact. Native call sites supply file in EDI and flags in EAX. The selected
+LTCG interpreter graph passes file in EAX and stacks flags with the hidden
+result, script and parent; it emits `RET 16` rather than native `RET 12`.
 The source remains natural C++; no hand-written assembly or padding is used.
+
+### Publish opcode 67 through the native generated-mode field
+
+At `00456DFB`–`00456E23`, the interpreter takes the raw operand, updates
+bits 23–27 of VM+47Ch with a memory XOR, and reloads the full flags word
+before testing for mode 10. Model this as a checked five-bit projection of
+the existing flags word. Other consumers still have the raw word; no VM
+fields move. The reload matters for code shape: the prior helper kept the
+whole new flags word in a register and tested that instead.
+
+The selected cold interpreter is **13,092/12,992** bytes and retains all
+435 roles (113 local fields and 322 external fields) and 112 switch slots.
+The opcode interval shrinks from 76 to 72 bytes (native 70) and now has the
+native 11-instruction write/reload/test prefix, with VM and instruction
+registers still different. The real generated creator and both paths to
+instruction advance remain. The frame stays CCh/D4h; summed interval
+length deviation remains 476. The raw same-offset difference count after
+field binding rises from 11,985 to 12,018, including the downstream layout
+shift. Strict extent comparison rejects the whole owner; no exact credit.
+
+The VC9 real-CRT fixture recompiles the changed VM, related owner and test
+with retained support. All 64 mode cases pass, covering every five-bit mode
+with literal and reference-marked words, preservation of unrelated flags,
+65 RNG draws only on mode 10, and the dispatch continuation. This does not establish original-game runtime
+behavior. The separate operand-load and exit-layout controls did not improve
+the whole layout. In particular, rounding the position operands through the
+child-offset helper restores D4h but grows the VM to 13,232 bytes and worsens
+interval deviation to 620; a native frame extent is not enough to select it. Selected cold regressions for
+`read-animation-float-argument-vm-context` (568/568) and
+`create-inherited-scene-animation-vm-id` (216/216) both remain exact.

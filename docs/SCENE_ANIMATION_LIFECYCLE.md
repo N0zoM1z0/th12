@@ -220,6 +220,6 @@ factory context is 284/native282 bytes, while the actual interpreter graph
 produces a 280-byte helper contribution. The five native call sites at
 `00455BAC`, `00455BE4`, `00455C7B`, `00455CB9` and `00455CF7` pass the file
 through EDI and the flags through EAX, with hidden result/script/parent on
-the stack and `RET 12`. The maintained natural `__stdcall` C++ helper still
-uses a different register/stack assignment. No assembly bridge or padding
-is used; exact ABI recovery remains open.
+the stack and `RET 12`. In the actual interpreter graph, VC9 instead uses
+EAX for file and passes flags on the stack, making the helper `RET 16`.
+No assembly bridge or padding is used; exact ABI recovery remains open.

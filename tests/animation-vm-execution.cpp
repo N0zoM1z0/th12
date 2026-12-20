@@ -1190,38 +1190,46 @@ void UvTweenCapturesAndGeneratedContinuation()
         }
     }
     const RandomStateView saved = g_TextRandomState;
-    for (int generated = 0; generated < 2; ++generated)
+    const unsigned int generatedModeMask = 0x0f800000u;
+    const unsigned int unrelatedFlags[] = {0x20000041u, 0xd077fbffu & ~0x40000u};
+    for (unsigned int mode = 0; mode < 32; ++mode)
     {
-        Program program;
-        Command &mode = program.Add(67);
-        mode.args[0].integer = generated ? 10 : 9;
-        Command &mark = program.Add(6, 0, 1);
-        mark.args[0].integer = 10000; mark.args[1].integer = 123;
-        program.Add(2);
-        Vm vm; Start(vm, program);
-        vm.flags = 0x20000041u;
-        vm.position.x = 12; vm.position.y = 13; vm.position.z = 14;
-        vm.offset.x = 2; vm.offset.y = 3; vm.offset.z = 4;
-        void *old = malloc(sizeof(GeneratedAnimationStorage));
-        assert(old);
-        vm.generated = old;
-        unsigned int before = g_TextRandomState.calls;
-        assert(Execute(vm) == 1 && !vm.instruction && vm.integers[0] == 123);
-        assert((vm.flags & 0x0f800000u) == (static_cast<unsigned int>(mode.args[0].integer) << 23));
-        GeneratedAnimationVmView &view = *reinterpret_cast<GeneratedAnimationVmView *>(&vm);
-        if (generated)
+        for (unsigned int pattern = 0; pattern < 2; ++pattern)
         {
-            assert(view.generated && view.updateCallback == &GeneratedAnimationVmView::UpdateGeneratedVertices &&
-                view.drawCallback == &GeneratedAnimationVmView::DrawGeneratedVertices);
-            assert(view.generated->vertices[0].position.x == 14 && view.generated->vertices[0].position.y == 16 &&
-                view.generated->vertices[0].z == 18 && view.generated->vertices[0].rhw == 1);
-            assert(g_TextRandomState.calls == before + 130);
+            Program program;
+            Command &setMode = program.Add(67, 0, static_cast<unsigned short>(pattern));
+            // The mode is a raw five-bit field even with the reference bit set.
+            setMode.args[0].bits = mode | (pattern ? 10016u : 0u);
+            Command &mark = program.Add(6, 0, 1);
+            mark.args[0].integer = 10000; mark.args[1].integer = 123;
+            program.Add(2);
+            Vm vm; Start(vm, program);
+            const unsigned int flags = unrelatedFlags[pattern] & ~generatedModeMask;
+            vm.flags = flags | ((31u - mode) << 23);
+            vm.position.x = 12; vm.position.y = 13; vm.position.z = 14;
+            vm.offset.x = 2; vm.offset.y = 3; vm.offset.z = 4;
+            void *old = malloc(sizeof(GeneratedAnimationStorage));
+            assert(old);
+            vm.generated = old;
+            const unsigned int before = g_TextRandomState.calls;
+            const unsigned int expectedMode = setMode.args[0].bits & 31u;
+            assert(Execute(vm) == 1 && !vm.instruction && vm.integers[0] == 123);
+            assert(vm.flags == (flags | (expectedMode << 23)));
+            GeneratedAnimationVmView &view = *reinterpret_cast<GeneratedAnimationVmView *>(&vm);
+            if (expectedMode == 10)
+            {
+                assert(view.generated && view.updateCallback == &GeneratedAnimationVmView::UpdateGeneratedVertices &&
+                    view.drawCallback == &GeneratedAnimationVmView::DrawGeneratedVertices);
+                assert(view.generated->vertices[0].position.x == 14 && view.generated->vertices[0].position.y == 16 &&
+                    view.generated->vertices[0].z == 18 && view.generated->vertices[0].rhw == 1);
+                assert(g_TextRandomState.calls == before + 130);
+            }
+            else
+            {
+                assert(vm.generated == old && g_TextRandomState.calls == before);
+            }
+            free(vm.generated);
         }
-        else
-        {
-            assert(vm.generated == old && g_TextRandomState.calls == before);
-        }
-        free(vm.generated);
     }
     g_TextRandomState = saved;
 }

@@ -49,7 +49,16 @@ struct AnimationVmExecutionView
     int extraIntegers[2];
     CameraVector position, offset, extraOffset, drawnCorners[4];
     void *generated;
-    unsigned int flags;
+    union
+    {
+        unsigned int flags;
+        struct
+        {
+            unsigned int lowFlags : 23;
+            unsigned int generatedMode : 5;
+            unsigned int highFlags : 4;
+        } primaryFlags;
+    };
     union
     {
         unsigned int flags2;
@@ -92,6 +101,7 @@ typedef char AnimationVmExecutionLayout[
      offsetof(AnimationVmExecutionView, integers) == 0x3fc &&
      offsetof(AnimationVmExecutionView, position) == 0x424 &&
      offsetof(AnimationVmExecutionView, generated) == 0x478 &&
+     offsetof(AnimationVmExecutionView, flags) == 0x47c &&
      offsetof(AnimationVmExecutionView, flags2) == 0x480 &&
      offsetof(AnimationVmExecutionView, executionHook) == 0x4a8 &&
      offsetof(AnimationVmExecutionView, spriteSelector) == 0x4ac &&
