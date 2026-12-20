@@ -4242,6 +4242,12 @@ draw remain full 775/805, 604/598 and 29/26 frontiers. Their next discriminating
 contexts are the actual VM in R02 B and fan-provider callers/TU in R03, followed
 by R09 convergence where still unresolved. R02 A is the next source package.
 
+In the actual interpreter graph, the native generated creator uses one
+rounded position snapshot for both the center and the ring-point update.
+Writing that snapshot by reference removes a second return temporary and
+recovers the native 28h local frame without changing the interpreter or
+callback bytes. See [the current creator frontier](GENERATED_ANIMATION.md#retain-one-position-snapshot-across-generated-creation).
+
 ## R02 A selector maps, writable fallback and x87 return precision
 
 [Animation VM arguments](ANIMATION_VM_ARGUMENTS.md) now have four complete owners.

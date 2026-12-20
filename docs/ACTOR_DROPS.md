@@ -272,8 +272,18 @@ script-binding support TUs emitted 348/all 20 fields. It restores those two nati
 entry conventions, but also forces sound and VM-publication calls to ordinary
 stack contracts, unlike their native private calls. It is not adopted: a smaller
 size gap does not establish the original TU partition or all required callee
-contracts. The final selected all-/GL context is cold rebuilt. Do not repeat
-source/flag variants before the actual state/creator caller provides more evidence.
+contracts. The final selected all-/GL context is cold rebuilt.
+
+In the current cold actor-state graph, the ending provider is **346/362**
+and still receives the actor on the stack. Dropping the probe's extra
+direct call leaves both state call sites and the ending layout unchanged;
+a member declaration likewise does not recover ESI. A typed zero vector
+and an earlier capture of the actor position restore the zero-offset
+copy shape and give a 364-byte warm contribution. Adding the real drop
+and item creation providers brings that control to 363 bytes with all
+20 roles, but does not recover the complete private ABI or field layout.
+The actor-state owner retains its 139 roles. These are controls in a
+real caller graph, not selected changes to the ending source.
 
 The 50-provider real-CRT driver passes both lock modes for empty direct paths,
 distinct indexed ANM files, translated publication, positioned sound, primary

@@ -337,7 +337,8 @@ All seventeen affected accepted graphs passed the prior opcode-48 scoped
 cold replay. Replacing only their interpreter object with this source in
 retained-object relinks keeps all seventeen complete owners at zero
 differences. These relinks do not refresh producer receipts or assign new
-exact credit.
+exact credit. The new cubic-target source also cold-replays the actual
+float reader and both batch entries with zero differences.
 
 Re-linking through actual host registration and its retained interpreter
 keeps the 13,336-byte ANM extent, `0xE4` frame and 270 call roles. The native

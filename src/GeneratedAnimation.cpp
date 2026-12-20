@@ -9,11 +9,11 @@ __forceinline float SignedRandomUnit()
     return static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
         (1.0 / 2147483648.0) - 1.0);
 }
-__forceinline CameraVector Position(const GeneratedAnimationVmView *vm)
+__forceinline void CapturePosition(CameraVector &position, const GeneratedAnimationVmView *vm)
 {
-    CameraVector result = {vm->position.x + vm->offset.x,
-        vm->offset.y + vm->position.y, vm->offset.z + vm->position.z};
-    return result;
+    position.x = vm->position.x + vm->offset.x;
+    position.y = vm->offset.y + vm->position.y;
+    position.z = vm->offset.z + vm->position.z;
 }
 __forceinline void ShiftTextureU(GeneratedAnimationStorage *storage)
 {
@@ -42,7 +42,8 @@ int __stdcall CreateGeneratedAnimation(GeneratedAnimationVmView *self)
     storage->secondaryTextureDrift = static_cast<float>(SignedRandomUnit() *
         static_cast<double>(1.0f / 120.0f));
     float angle = -3.1415927410125732f;
-    CameraVector position = Position(self);
+    CameraVector position;
+    CapturePosition(position, self);
     storage->vertices[0].position.x = position.x;
     storage->vertices[0].position.y = position.y;
     storage->vertices[0].z = position.z;
@@ -70,7 +71,7 @@ int __stdcall CreateGeneratedAnimation(GeneratedAnimationVmView *self)
         if (radiusChange < -1.0f / 15.0f) radiusChange = -1.0f / 15.0f;
         else if (radiusChange > 1.0f / 15.0f) radiusChange = 1.0f / 15.0f;
         vertex.position.SetPolar(angle, storage->radii[i]);
-        position = Position(self);
+        CapturePosition(position, self);
         vertex.position.x += position.x;
         vertex.position.y += position.y;
         vertex.z += position.z;
@@ -83,7 +84,8 @@ int GeneratedAnimationVmView::UpdateGeneratedVertices()
 {
     float angle = -3.1415927410125732f;
     GeneratedAnimationStorage *storage = generated;
-    CameraVector currentPosition = Position(this);
+    CameraVector currentPosition;
+    CapturePosition(currentPosition, this);
     storage->vertices[0].position.x = currentPosition.x;
     storage->vertices[0].position.y = currentPosition.y;
     storage->vertices[0].z = currentPosition.z;
@@ -103,7 +105,7 @@ int GeneratedAnimationVmView::UpdateGeneratedVertices()
         reinterpret_cast<unsigned char *>(&vertex.color)[3] = 0;
         storage->radii[i] += storage->radiusChanges[i];
         vertex.position.SetPolar(angle, storage->radii[i]);
-        currentPosition = Position(this);
+        CapturePosition(currentPosition, this);
         vertex.position.x += currentPosition.x;
         vertex.position.y += currentPosition.y;
         vertex.z += currentPosition.z;

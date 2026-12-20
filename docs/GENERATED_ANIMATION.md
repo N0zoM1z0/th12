@@ -165,3 +165,26 @@ lowering. Update/draw remain 604/598 and 29/26, with all 3/2 candidate fields.
 All three fail strict complete acceptance. These retained contexts inform R03
 rendering callers and R09 convergence; neither size nor field-count agreement
 grants partial exact credit.
+
+### Retain one position snapshot across generated creation
+
+The creator uses the same three float homes for the center snapshot and
+for the position sampled after each polar call. Write into the local
+snapshot directly rather than assigning a second returned vector in the
+loop. The update path can use the same capture helper without changing its
+complete emitted body.
+
+The current cold interpreter graph reproduces the retained-object result:
+the creator remains **803/805** with all 46 roles, its local frame shrinks
+from 38h to the native 28h, and role-bound differences drop from 600 to 589. The VM
+receiver still uses EDI rather than EBX, and the snapshot has an 8-byte
+stack-home displacement. The complete interpreter and both generated
+callbacks are byte-identical to the previous selected graph in the
+retained-object comparison, and the cold run reproduces all four complete
+contributions. The VC9/CRT generated-animation fixture passes; the
+creator is not exact.
+
+Ordered center stores, a raw-copy control, explicit loop cursors and
+member-call controls do not recover the missing layout. In
+particular, the cursor controls preserve every role but grow the creator
+to 829 bytes. Keep the original indexed loop.
