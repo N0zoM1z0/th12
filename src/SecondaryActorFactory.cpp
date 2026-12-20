@@ -2,6 +2,7 @@
 #include "SecondaryActorStateUpdate.hpp"
 #include "SecondaryActorEnding.hpp"
 #include "RuntimeSessionLifetime.hpp"
+#include "StageTimerFrame.hpp"
 
 namespace
 {
@@ -45,7 +46,7 @@ SecondaryActorConstructionView *__stdcall CreateSecondaryActor(const char *name,
     actor->main.difficulty=static_cast<unsigned char>(1u <<
         reinterpret_cast<CreationDifficultyView *>(&g_SessionSettings)->index);
     memcpy(actor->state.unknown23c,parameters->values,sizeof(parameters->values));
-    SetStageTimer(&actor->state.timer1690, 2);
+    AssignStageTimerFrame(&actor->state.timer1690, 2);
     reinterpret_cast<CreationFlags *>(&actor->state.flags)->bits.flag25=parameters->flag25;
     actor->state.unknown234=0;
     if(parameters->counterValue>=1000)

@@ -297,3 +297,21 @@ contribution or its 14 differences in the dispatcher graph. A size-only
 profile instead emits 444 bytes with six of the 14 native fields. Neither
 lexical extraction nor a blanket size preference is a fix for the live
 ESI/EDI assignments.
+
+### Restore the creator's in-body timer assignment
+
+The out-of-line `SetStageTimer` selected for animation event callers had
+also introduced a call in this creator. The native body instead assigns
+frame 2 in place. Call the existing inline `AssignStageTimerFrame` here
+without changing the out-of-line timer entry used by the VM.
+
+A retained-object control with the former world-position source gives the
+same **518/582** standalone creator as the new position source, so the
+loss of the in-body timer was independent of that provider. With the inline
+assignment restored, the standalone control returns to **582/582** with
+all 14 field roles; the absent ECX reservation still shifts field offsets.
+The actual dispatcher provider returns from **522/582** to **582/582**,
+with all 14 field positions, fixed table destinations, and only the 14
+previously isolated ESI/EDI constant-register differences. The complete
+dispatcher body and field roles are unchanged by this provider change.
+These retained links do not earn exact credit.

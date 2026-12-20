@@ -7318,9 +7318,13 @@ primary contribution. Its Z calculation still adds double positive zero;
 signed zero in the source center survives. Other callers can still choose
 a different private register assignment for the same source.
 
-For the [actor creator](ACTOR_CONSTRUCTION.md), the flag25 update's native
-load/XOR is separated from its mask/final XOR by the independent +234h
-store. The selected dispatcher-context body now preserves that sequence;
+For the [actor creator](ACTOR_CONSTRUCTION.md#restore-the-creators-in-body-timer-assignment),
+frame 2 belongs to an in-body timer assignment. Keep the actual out-of-line
+`SetStageTimer` for callers such as the animation event path, but use the
+inline assignment in the creator to recover both native constant fields
+instead of a call. The flag25 update's native load/XOR is separated from
+its mask/final XOR by the independent +234h store. The selected
+dispatcher-context body preserves that sequence;
 its remaining byte differences all encode the two reversed constant
 registers. The separate primary creator still fails strict linkage layout.
 Neither observation accepts the creator or dispatcher. Their related
