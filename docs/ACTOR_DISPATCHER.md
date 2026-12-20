@@ -2412,9 +2412,10 @@ not transfer its private register convention here.
 
 ### Recheck the release continuations with the current providers
 
-With the current binder and general factory objects, a retained-object
-relink keeps the dispatcher at **17,624/17,740** with 143 ordered classes,
-486 calls and interval deviation 192. The 272 interval is 304/296 bytes;
+With the current binder and general factory sources, a cold build
+reproduces the retained-object relink: **17,624/17,740**, with 143 ordered
+classes, 486 calls and interval deviation 192. Strict comparison rejects
+the extent. The 272 interval is 304/296 bytes;
 its member call still stacks the layer. The two release paths still have
 the same missing and extra roles.
 
