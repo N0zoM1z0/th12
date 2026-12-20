@@ -1434,3 +1434,28 @@ reproduces 363/369 with all 18 roles; legacy recipes that still call the
 adapter have not recovered that private linkage. The seven affected title
 fixtures and the scoped cold replay of nine accepted caller/provider
 units passed after the member migration.
+
+### Restore the practice and Extra selection publication order
+
+At `0043FE2C`, the state-0 practice path stores the restored choice before
+clearing bit `0x10`. The shared selection helper previously let VC9 clear
+that bit first. Keep the choice tests and the two ordered stores in the
+main-page path. In Extra's delayed transition at `00441002`, save the
+old actor difficulty before publishing the two difficulty globals, then
+handle zero, positive and negative counts. The negative arm decrements
+as a 32-bit word, including wrap at the signed minimum.
+
+The cold actual main-page graph gives **5,044/5,092**, all 156 roles,
+and a **2,290/2,289** opening. Strict extent comparison still rejects. Role offset deviation drops
+from 4,094 to 1,901; the role-bound diagnostic reports 2,923 differences
+instead of 4,788. VC9 still merges the positive and zero Extra exits,
+and the opening vertical ID still needs a separate result home. The
+real-CRT title fixture passes five Extra count cases, the complete
+selection snapshot, both difficulty publications and the existing
+practice and main-menu routes.
+
+Reusing the named result object or assigning just its value leaves both
+opening result homes. A placement construction control introduced CRT
+exception/security references absent from the native owner. An explicit
+post-tested related lookup preserves all roles but moves the opening
+farther from the native intervals. Do not select these controls.

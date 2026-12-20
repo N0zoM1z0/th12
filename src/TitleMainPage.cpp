@@ -126,8 +126,13 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
             scene->selection.excluded[scene->selection.excludedCount++] = 1;
         if (g_StageResourceFlags & 0x10)
         {
-            SetSelection(scene->selection, 2);
-            g_StageResourceFlags &= ~0x10u;
+            // Publish the restored choice before consuming the practice flag.
+            int count = scene->selection.position.count;
+            volatile int &choice = scene->selection.position.current;
+            if (!count) choice = 2;
+            else if (count > 2) choice = 2;
+            else choice = count - 1;
+            static_cast<volatile unsigned int &>(g_StageResourceFlags) &= ~0x10u;
         }
         SetConfigurationMenuState(menu, 1);
         if (fields->flags & 2)
@@ -328,15 +333,30 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
             g_StageResourceFlags &= ~0x10u;
             goto StartNormal;
         case 1:
+        {
             g_StageResourceFlags &= ~0x10u;
             SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 3);
             SetConfigurationMenuPage(menu, 5);
             PushMenuSelection(&scene->selection);
-            fields->savedDifficulty = g_SecondaryActorDifficulty;
-            g_TitleMainDifficulty = 4;
-            g_SecondaryActorDifficulty = 4;
-            SetSelection(scene->selection, 0);
-            break;
+            // Save the actor difficulty before publishing the Extra settings.
+            static_cast<volatile int &>(fields->savedDifficulty) = g_SecondaryActorDifficulty;
+            static_cast<volatile int &>(g_TitleMainDifficulty) = 4;
+            static_cast<volatile int &>(g_SecondaryActorDifficulty) = 4;
+            const int count = scene->selection.position.count;
+            if (!count)
+            {
+                static_cast<volatile int &>(scene->selection.position.current) = 0;
+                return 1;
+            }
+            if (count < 0)
+            {
+                static_cast<volatile int &>(scene->selection.position.current) =
+                    static_cast<int>(static_cast<unsigned int>(count) - 1);
+                return 1;
+            }
+            static_cast<volatile int &>(scene->selection.position.current) = 0;
+            return 1;
+        }
         case 2:
             g_StageResourceFlags |= 0x10;
         StartNormal:

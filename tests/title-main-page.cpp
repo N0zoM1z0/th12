@@ -9,6 +9,7 @@
 #include "StageTween.hpp"
 #include "SoundEffectEnqueue.hpp"
 #include <assert.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -295,6 +296,27 @@ int main()
             assert(scene->selection.position.current == difficulty &&
                 !!(g_StageResourceFlags & 0x10) == (option == 2));
         }
+    }
+
+    // Extra keeps the selection snapshot and handles positive, zero and
+    // negative counts separately before leaving the main page.
+    const int extraCounts[] = {8, 1, 0, -3, INT_MIN};
+    const int extraSelections[] = {0, 0, 0, -4, INT_MAX};
+    for (unsigned int i = 0; i < sizeof(extraCounts) / sizeof(extraCounts[0]); ++i)
+    {
+        Reset();
+        menu->state = 4;
+        scene->time.current = 20;
+        scene->selection.position.current = 1;
+        scene->selection.position.count = extraCounts[i];
+        g_StageResourceFlags = 0x30;
+        Step();
+        assert(menu->page == 5 && scene->selection.depth == 1);
+        assert(scene->selection.savedCurrent[0] == 1 &&
+            scene->selection.savedCount[0] == extraCounts[i]);
+        assert(scene->selection.position.current == extraSelections[i]);
+        assert(SavedDifficulty() == 2 && g_SecondaryActorDifficulty == 4 &&
+            g_TitleMainDifficulty == 4 && g_StageResourceFlags == 0x20);
     }
 
     // Return to the menu with existing background VMs and saved practice
