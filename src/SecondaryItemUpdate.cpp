@@ -282,13 +282,13 @@ referenceHoming:
                         else ReleaseItemEffect(*item);
                         break;
                     case 11: case 14:
-                        if (queue.values[0] == 2 && queue.values[1] == 2) StartItemEffect(*item, 7);
+                        if (queue.values[0] == 2 && queue.values[1] == 2) StartItemEffect(*item, 8);
                         else if ((queue.values[0] == 1 && queue.values[1] == 3) ||
                                  (queue.values[0] == 3 && queue.values[1] == 1)) StartItemEffect(*item, 10);
                         else ReleaseItemEffect(*item);
                         break;
                     case 12: case 15:
-                        if (queue.values[0] == 3 && queue.values[1] == 3) StartItemEffect(*item, 7);
+                        if (queue.values[0] == 3 && queue.values[1] == 3) StartItemEffect(*item, 9);
                         else if ((queue.values[0] == 1 && queue.values[1] == 2) ||
                                  (queue.values[0] == 2 && queue.values[1] == 1)) StartItemEffect(*item, 10);
                         else ReleaseItemEffect(*item);

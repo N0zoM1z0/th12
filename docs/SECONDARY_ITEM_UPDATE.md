@@ -63,7 +63,8 @@ replay-input bit 8 and can put a falling item into state 4. State 6 has its
 own bounce, timeout and release path. For types 13–15, the 90-frame event
 and 150-frame type rotation use the secondary timer; a near item can
 subtract from both timers before that test. Equal queue partners publish
-script 211 with event 7; the other complementary pair uses event 10. Ordinary
+script 211 with events 7, 8 or 9 for value classes 1, 2 or 3; the other
+complementary pair uses event 10. Ordinary
 collection deactivates the record, queues sound 38 and signals event 1.
 The surviving path runs each enabled embedded VM and writes the separate
 effect's offset before advancing time and incrementing the pool count.
@@ -114,6 +115,13 @@ input gates, VM offset writes, type rotation, expiry, normal and ending
 collection, and mixed ending-bonus scoring. The separate lifetime fixture
 still observes callback forwarding in isolation. Neither establishes native
 game runtime equivalence.
+
+The equal-partner paths at `00426617`, `004266EA` and `004267B9` pass
+signed events 7, 8 and 9. Do not reuse event 7 for classes 2 and 3. The
+focused CRT fixture now checks all six item types, retention of an
+existing effect without republishing, and release when the queue fills.
+The corrected cold worker remains 5,064/5,072 with the same full field
+and call layout. The complete extent still fails strict comparison.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool

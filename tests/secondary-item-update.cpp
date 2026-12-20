@@ -175,6 +175,32 @@ void ValueEffectsAndExpiry()
     Expect(expired, 1);
 }
 
+void EqualValueQueueEffects()
+{
+    // Both the base and rotating variants select the event for their value.
+    for (int type = 10; type <= 15; ++type)
+    {
+        Reset();
+        SecondaryItemView &item = Item(9, 6, type, 100, 100);
+        SessionValueQueueView &queue = *reinterpret_cast<SessionValueQueueView *>(ItemUpdateSettings + 3);
+        const int value = (type - 10) % 3 + 1;
+        queue.values[0] = queue.values[1] = value;
+        queue.count = 2;
+        UpdateSecondaryItemPool(pool);
+        assert(item.animationId == 72);
+        const int begun[] = {64, 106 + value, 62};
+        Expect(begun, 3);
+        UpdateSecondaryItemPool(pool);
+        const int retained[] = {62};
+        Expect(retained, 1);
+        queue.count = 3;
+        UpdateSecondaryItemPool(pool);
+        assert(!item.animationId);
+        const int released[] = {66};
+        Expect(released, 1);
+    }
+}
+
 void Collection()
 {
     Reset();
@@ -259,6 +285,7 @@ int main()
     WalkAndDelay();
     ReferenceTransitions();
     ValueEffectsAndExpiry();
+    EqualValueQueueEffects();
     Collection();
     // The real callback uses the same worker when the dialogue gate is open.
     assert(SessionRetainedPoolUpdateCallback(pool) == 1);
