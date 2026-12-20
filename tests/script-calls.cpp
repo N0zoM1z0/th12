@@ -117,6 +117,35 @@ int main()
     assert(static_cast<int>(Word(destination, 24)) == -3 && RealWord(destination, 28) == 2.5f);
     assert(manager.current == &manager.main && destination.flags == 0xa5a5a5a5);
 
+    // An empty transfer still publishes the full frame metadata but must
+    // not touch the first argument slot or evaluate its reference bit.
+    for (int skip = 0; skip <= 1; ++skip)
+    {
+        for (int top = 0; top <= 20; top += 20)
+        {
+            packet.Initialize(0, skip);
+            packet.Integer(0, 'i', 'i', -2);
+            packet.instruction.references = static_cast<unsigned short>(1u << (skip + 1));
+            InitializeVm(manager.main, manager, packet);
+            InitializeVm(destination, manager, packet);
+            destination.stack.top = top;
+            const int firstMetadata = top ? top : 4;
+            const unsigned int metadata[] = {
+                static_cast<unsigned int>(firstMetadata), top ? 0x40900000u : 0u,
+                top ? reinterpret_cast<unsigned int>(&packet.instruction) : 0u
+            };
+            unsigned char expected[sizeof(destination.stack.data)];
+            memcpy(expected, destination.stack.data, sizeof(expected));
+            if (!top) memset(expected, 0, sizeof(unsigned int));
+            memcpy(expected + firstMetadata, metadata, sizeof(metadata));
+            assert(EnterSecondaryScriptFrame(&destination, &manager.main, skip) == 0);
+            assert(destination.stack.top == firstMetadata + sizeof(metadata));
+            assert(!memcmp(expected, destination.stack.data, sizeof(expected)));
+            assert(manager.integerCalls == 0 && manager.floatCalls == 0);
+            assert(manager.current == &manager.main && destination.instruction == entry);
+        }
+    }
+
     // Tags remain byte-addressed even when a format length is not word aligned.
     // Each value is read from the aligned word selected by the advancing index.
     const int lengths[] = {12, 13, 14, 16, 17, 18, 20, 21, 22};
@@ -196,16 +225,28 @@ int main()
     assert(EnterSecondaryScriptFrame(&destination, &manager.main, 1) == 0);
     assert(RealWord(destination, 16) == 11.0f);
 
-    // The virtual read can change the caller's instruction. Destination tags
-    // are loaded after that read, rather than cached from the old packet.
+    // The virtual read can change the caller's instruction. The destination
+    // tag and the next loop test both use the live replacement packet.
     Packet replacement;
-    packet.Initialize(1); packet.Integer(0, 'i', 'i', -2); packet.instruction.references = 2;
-    replacement.Initialize(1); replacement.Integer(0, 'i', 'f', -2);
-    manager.replacement = &replacement;
-    InitializeVm(manager.main, manager, packet);
-    InitializeVm(destination, manager, packet);
-    assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
-    assert(RealWord(destination, 16) == 7.0f && manager.integerCalls == 1);
+    for (int extend = 0; extend <= 1; ++extend)
+    {
+        packet.Initialize(extend ? 1 : 2);
+        packet.Integer(0, 'i', 'i', -2);
+        packet.Integer(1, 'i', 'i', 89);
+        packet.instruction.references = 2;
+        replacement.Initialize(extend ? 2 : 0);
+        replacement.Integer(0, 'i', 'f', -2);
+        replacement.Integer(1, 'i', 'i', -53);
+        manager.replacement = &replacement;
+        manager.integerCalls = 0;
+        InitializeVm(manager.main, manager, packet);
+        InitializeVm(destination, manager, packet);
+        assert(EnterSecondaryScriptFrame(&destination, &manager.main, 0) == 0);
+        assert(RealWord(destination, 16) == 7.0f && manager.integerCalls == 1);
+        assert(Word(destination, 20) == (extend ? static_cast<unsigned int>(-53) : 0xa5a5a5a5u));
+        assert(Word(destination, 24) == 0xa5a5a5a5u && destination.stack.top == 16);
+        assert(manager.current == &manager.main && destination.instruction == entry);
+    }
     manager.replacement = 0;
     packet.Initialize(1); packet.Real(0, 'g', 'i', -2.0f); packet.instruction.references = 2;
     InitializeVm(manager.main, manager, packet); InitializeVm(destination, manager, packet);

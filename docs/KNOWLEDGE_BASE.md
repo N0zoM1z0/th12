@@ -2552,6 +2552,13 @@ subroutine lookup passes full canonical comparison; see
 [SCRIPT_SUPPORT.md](SCRIPT_SUPPORT.md). The wider interpreter and nominal class
 layout remain open.
 
+The distinct typed script-call transfer at `00466F00` uses two incoming
+skip reads, a count guard before creating the transfer cursors, and a
+live argument count after callbacks. Keep the checked integer stack index
+until the joined last-word store. The [cold frame record](SCRIPT_CALLS.md#guard-the-transfer-cursors-and-retain-the-checked-metadata-index)
+confirms the physical suffix without granting slice credit or accepting the
+nonexact transfer or interpreter.
+
 ## TH12 parent geometry and drawing tables
 
 TH12 quad geometry uses parent +3C, scale +40/+44, size +58/+5C, position +424,

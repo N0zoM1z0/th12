@@ -295,3 +295,34 @@ native offsets. The independent primary start-secondary-thread,
 script-polar-pair and update-secondary-scripts-actor-context recipes
 all pass scoped cold regression at 147, 30 and 142 bytes with zero
 differences. The independent resource graph was not rebuilt.
+
+### Guard the transfer cursors and retain the checked metadata index
+
+At `00466F03` and `00466F4D` the frame entry reads the incoming skip slot
+separately for the tag byte offset and the first argument index. Keep those
+samples around the initial frame setup. The native bound test precedes the
+argument output and word cursor setup; each iteration then captures the
+active instruction for the source tag, word and reference mask, but reads
+the destination tag and next argument bound after the callback. For the
+last metadata word, both capacity paths share the indexed store, using the
+stack index tested before the instruction pointer/zero selection.
+
+The selected cold frame primary and the provider in `run-secondary-script`
+are both **614/614** bytes, with the native 10h local frame and stacked skip.
+All five roles bind, at **156/230/261/537/568**, versus native
+169/244/275/537/568. In a full role-bound diagnostic the equal suffix
+starts at +1CCh, up from 115 to 154 consecutive bytes. Summed field-offset
+deviation improves from 47 to 41; same-offset differing bytes rise from
+431 to 436. The first three call fields move closer, but strict field-layout
+comparison still rejects the owner. The large interpreter's extent, frame
+and field roster do not change.
+
+The real VC9 CRT call fixture passes four empty-transfer cases (fresh or
+existing frame with skip zero or one), comparing all stack bytes and the
+lookup result. Two replacement cases verify that a reference callback can
+shrink or extend the remaining transfer while changing the current
+argument's destination tag. The complete interpreter fixture also passes.
+Scoped cold replay retains `start-secondary-thread` (147/147),
+`script-polar-pair` (30/30) and `update-secondary-scripts-actor-context`
+(142/142) with zero differences. No original-game runtime equivalence or
+exact frame/interpreter credit is claimed.

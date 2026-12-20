@@ -13,7 +13,7 @@ generic execution owner.
 
 | TH12 entry | Owner | Native bytes | Cold status |
 | --- | --- | ---: | --- |
-| 00467170 | RunSecondaryScript | 7,194 | Native-size frontier, one missing linkage field |
+| 00467170 | RunSecondaryScript | 7,194 | 7,174-byte frontier; all 198 linked roles |
 | 00468D90 | UpdateSecondaryScripts | 142 | Exact in the actor-state caller graph |
 | 00406680 | SecondaryScriptSine | 31 | Exact normal COFF |
 | 00406170 | SecondaryScriptCosine | 31 | Exact normal COFF |
@@ -22,9 +22,10 @@ generic execution owner.
 | 00469200 | SecondaryScriptAngleDifference | 101 | Exact normal COFF |
 | 00469270 | SecondaryScriptPolarPair::SetPolar | 30 | Exact (inline-asm FSINCOS) |
 
-Frame entry and thread start remain 588/614 and 144/147-byte frontiers in the
-new actual caller graph. The historical one-byte trace owner remains exact.
-The scheduler-root probe still emits 158 bytes. The separate canonical
+Frame entry has a complete 614-byte candidate but differing field offsets.
+Thread start and the historical one-byte trace owner are exact in their
+selected primary graphs. The scheduler-root probe still emits 158 bytes.
+The separate canonical
 recipe uses the [native actor-state caller](SCRIPT_CALLS.md#scheduler-caller-context)
 and cold-replays all 142 scheduler bytes and three linked fields.
 
@@ -621,3 +622,30 @@ preservation and binary32 rounding at 16777217. The first test version
 compared an excess-precision computed expected value; the corrected
 fixture compares the explicitly expected stored float values. No
 uninterrupted cold interpreter receipt or new exact credit is claimed.
+
+### Audit the five remaining dispatch interval gaps
+
+The selected interpreter, cold-built with the updated
+[frame transfer](SCRIPT_CALLS.md#guard-the-transfer-cursors-and-retain-the-checked-metadata-index),
+reproduces **7,174/7,194** bytes, the EDI receiver and 120h frame, all 198
+linked roles, and the complete 90-byte selector map. There are five differing
+case-interval lengths. Outside the intervals the candidate is three bytes
+shorter before the first case. The full diagnostic byte count stays at 6,687
+unequal positions; the strict extent check rejects, not an exact match.
+
+| Opcode | Candidate/native interval | Decoded difference |
+| --- | ---: | --- |
+| 12 | 16/21 | The timed path shares the ordinary advance's pointer add/store. |
+| 59 | 159/171 | The left operand uses 7Ch instead of 80h, shortening four stack displacements. |
+| 70 | 171/183 | The left operand uses 78h instead of 84h, shortening four stack displacements. |
+| 87 | 120/114 | The result store/reload use 124h instead of 10h. |
+| 89 | 64/58 | The result store/reload use 120h instead of 10h. |
+
+Raw copying the timed destination or restructuring the recheck loop leaves
+its shared add/store. A volatile cursor store breaks other intervals and
+clones five pushes. Explicit comparison cells did not recover the 59/70
+operand homes. Scalar angle results can fold a destination call; naming
+the call inputs separately in 89 retains the calls but adds outgoing stack
+copies that native does not have. No tested interpreter edit is selected.
+Recover the physical lifetimes and independent stores, not only the owner
+size.

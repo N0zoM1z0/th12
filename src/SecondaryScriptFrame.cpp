@@ -32,7 +32,9 @@ __forceinline void PopRaw(SecondaryStack *stack, unsigned int *value)
 }
 }
 
-int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, int skip)
+// The native frame reads the incoming skip slot for the byte offset and
+// reloads it for the first argument index after first-frame setup.
+int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, volatile int skip)
 {
     int savedTop = self->stack.top;
     int offset = Add(*reinterpret_cast<int *>(Payload(caller->instruction)),
@@ -44,40 +46,49 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
         PushRaw(&self->stack, 0);
         destination = 16;
     }
-    unsigned int *output = reinterpret_cast<unsigned int *>(self->stack.data + destination);
-    // Tags are byte-addressed, but value cells use the advancing word index.
-    unsigned int wordOffset = static_cast<unsigned int>(Add(offset, 4));
-    // VC9 i386 uses the native hardware-masked shift count for the reference bit.
-    for (int i = Add(skip, 1); i < caller->instruction->arguments;
-        i = Add(i, 1), offset = Add(offset, 8), wordOffset += 8, ++output)
+    int i = Add(skip, 1);
+    if (i < caller->instruction->arguments)
     {
-        unsigned char *payload = Payload(caller->instruction);
-        char sourceType = payload[offset];
-        int result;
-        if (sourceType == 'f' || sourceType == 'g')
+        unsigned int *output = reinterpret_cast<unsigned int *>(self->stack.data + destination);
+        // Tags are byte-addressed, but value cells use the advancing word index.
+        unsigned int wordOffset = static_cast<unsigned int>(Add(offset, 4));
+        // VC9 i386 uses the native hardware-masked shift count for the reference bit.
+        do
         {
-            float value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].real;
-            float resolved = ((static_cast<unsigned int>(caller->instruction->references) >> i) & 1u) ? ReadSecondaryFloatReference(caller, value) : value;
-            if (Payload(caller->instruction)[offset + 1] == 'f')
+            SecondaryInstruction *instruction = caller->instruction;
+            unsigned char *payload = Payload(instruction);
+            char sourceType = payload[offset];
+            int result;
+            if (sourceType == 'f' || sourceType == 'g')
             {
-                *reinterpret_cast<float *>(output) = resolved;
-                continue;
+                float value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].real;
+                float resolved = ((static_cast<unsigned int>(instruction->references) >> i) & 1u) ? ReadSecondaryFloatReference(caller, value) : value;
+                if (Payload(caller->instruction)[offset + 1] == 'f')
+                {
+                    *reinterpret_cast<float *>(output) = resolved;
+                    goto NextArgument;
+                }
+                result = static_cast<int>(resolved);
             }
-            result = static_cast<int>(resolved);
-        }
-        else
-        {
-            int value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].integer;
-            int resolved = ((static_cast<unsigned int>(caller->instruction->references) >> i) & 1u) ? ReadSecondaryIntReference(caller, value) : value;
-            if (Payload(caller->instruction)[offset + 1] == 'f')
+            else
             {
-                *reinterpret_cast<float *>(output) = static_cast<float>(resolved);
-                continue;
+                int value = reinterpret_cast<SecondaryValue *>(payload)[wordOffset >> 2].integer;
+                int resolved = ((static_cast<unsigned int>(instruction->references) >> i) & 1u) ? ReadSecondaryIntReference(caller, value) : value;
+                if (Payload(caller->instruction)[offset + 1] == 'f')
+                {
+                    *reinterpret_cast<float *>(output) = static_cast<float>(resolved);
+                    goto NextArgument;
+                }
+                result = resolved;
             }
-            result = resolved;
-        }
-        // Both integer destinations join the same raw-word publication.
-        *output = static_cast<unsigned int>(result);
+            // Both integer destinations join the same raw-word publication.
+            *output = static_cast<unsigned int>(result);
+        NextArgument:
+            i = Add(i, 1);
+            offset = Add(offset, 8);
+            wordOffset += 8;
+            ++output;
+        } while (i < caller->instruction->arguments);
     }
     int previousTop = self->stack.top;
     if (savedTop)
@@ -89,25 +100,25 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
     else
         self->stack.top = 4;
     PushRaw(&self->stack, static_cast<unsigned int>(previousTop));
-    // Capture the live return word and slot only after the final capacity check.
-    // Both fresh and existing frames publish the last metadata word here.
+    // Keep the checked stack index until the common last-word store.
+    // The caller's instruction is sampled only if that word fits.
     SecondaryInstruction *word;
-    unsigned char *slot;
+    int slotIndex;
     if (savedTop)
     {
         PushRawWord(&self->stack, &caller->time);
-        if (Add(self->stack.top, 4) >= 4096) goto Lookup;
+        slotIndex = self->stack.top;
+        if (Add(slotIndex, 4) >= 4096) goto Lookup;
         word = caller->instruction;
-        slot = self->stack.data + self->stack.top;
     }
     else
     {
         PushRaw(&self->stack, 0);
-        if (Add(self->stack.top, 4) >= 4096) goto Lookup;
+        slotIndex = self->stack.top;
+        if (Add(slotIndex, 4) >= 4096) goto Lookup;
         word = 0;
-        slot = self->stack.data + self->stack.top;
     }
-    memcpy(slot, &word, sizeof(word));
+    memcpy(self->stack.data + slotIndex, &word, sizeof(word));
     self->stack.top = Add(self->stack.top, 4);
 Lookup:
     SecondaryManager *owner = caller->owner;
