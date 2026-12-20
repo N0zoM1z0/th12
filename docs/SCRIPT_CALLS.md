@@ -317,6 +317,14 @@ deviation improves from 47 to 41; same-offset differing bytes rise from
 comparison still rejects the owner. The large interpreter's extent, frame
 and field roster do not change.
 
+A retained-object relink using one typed cell for the raw and resolved
+argument puts the first call one byte after native +169, but yields a
+623-byte entry and shifts the two metadata fields that already agree.
+An explicit left-shifted reference mask expands the entry to 652 bytes.
+Forcing a separate instruction reload immediately after the initial bound
+test moves the previously aligned fields by three bytes. None of these
+controls replaces the selected source.
+
 The real VC9 CRT call fixture passes four empty-transfer cases (fresh or
 existing frame with skip zero or one), comparing all stack bytes and the
 lookup result. Two replacement cases verify that a reference callback can
