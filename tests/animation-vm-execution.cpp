@@ -286,6 +286,53 @@ void ArithmeticAndReferences()
     assert(vm.positionTween.target.x == -16777216.0f && vm.positionTween.target.y == 16777216.0f &&
            vm.positionTween.target.z == -16777216.0f);
 }
+void IntegerRandomRanges()
+{
+    const RandomStateView savedPrimary = g_PrimaryRandomState;
+    const RandomStateView savedText = g_TextRandomState;
+    const RandomStateView primarySeed = {0x1234, 0x55aa, 7};
+    const RandomStateView textSeed = {0x5678, 0xaa55, 13};
+    const int ranges[] = {0, 1, 37, -1};
+    for (unsigned int r = 0; r < sizeof(ranges) / sizeof(ranges[0]); ++r)
+    {
+        for (int primary = 0; primary < 2; ++primary)
+        {
+            for (int mask = 0; mask < 4; ++mask)
+            {
+                Program program;
+                Command &op = program.Add(40, 0, static_cast<unsigned short>(mask));
+                op.args[0].integer = mask & 1 ? 10001 : 73;
+                op.args[1].integer = mask & 2 ? 10000 : ranges[r];
+                program.Add(2);
+                Vm vm; Start(vm, program);
+                vm.flags2 = static_cast<unsigned int>(primary);
+                vm.integers[0] = ranges[r];
+                vm.integers[1] = 73;
+                g_PrimaryRandomState = primarySeed;
+                g_TextRandomState = textSeed;
+                RandomStateView expectedPrimary = primarySeed;
+                RandomStateView expectedText = textSeed;
+                unsigned int expected = 0;
+                if (ranges[r])
+                    expected = RandomNext32(primary ? &expectedPrimary : &expectedText) %
+                        static_cast<unsigned int>(ranges[r]);
+                assert(Execute(vm) == 1 && !vm.instruction);
+                assert(vm.integers[0] == ranges[r]);
+                assert(op.args[1].integer == (mask & 2 ? 10000 : ranges[r]));
+                if (mask & 1)
+                    assert(static_cast<unsigned int>(vm.integers[1]) == expected &&
+                        op.args[0].integer == 10001);
+                else
+                    assert(static_cast<unsigned int>(op.args[0].integer) == expected &&
+                        vm.integers[1] == 73);
+                assert(!memcmp(&g_PrimaryRandomState, &expectedPrimary, sizeof(expectedPrimary)));
+                assert(!memcmp(&g_TextRandomState, &expectedText, sizeof(expectedText)));
+            }
+        }
+    }
+    g_PrimaryRandomState = savedPrimary;
+    g_TextRandomState = savedText;
+}
 void ExplicitIntegerArithmetic()
 {
     const int opcodes[] = {18, 20, 22, 24, 26};
@@ -627,6 +674,37 @@ void EventActiveBitWrite()
             assert(Execute(vm) == 1 && !vm.instruction);
             assert(vm.flags == (preserved | (operands[i] & 1u)));
         }
+}
+void PrimaryFlagLaneWrites()
+{
+    const int opcodes[] = {66, 74};
+    const unsigned int shifts[] = {5, 14};
+    const unsigned int lanes[] = {7, 1};
+    const unsigned int operands[] = {0, 1, 2, 7, 8, 10001, 0xfffffffeu, 0xffffffffu};
+    const unsigned int baseline = 0xb35babf2u;
+    for (unsigned int lane = 0; lane < sizeof(lanes) / sizeof(lanes[0]); ++lane)
+    {
+        for (unsigned int refs = 0; refs < 2; ++refs)
+        {
+            Program program;
+            Command &write = program.Add(opcodes[lane], 0, static_cast<unsigned short>(refs));
+            program.Add(2);
+            const unsigned int mask = lanes[lane] << shifts[lane];
+            const unsigned int preserved = baseline & ~mask;
+            for (unsigned int old = 0; old <= lanes[lane]; ++old)
+            {
+                for (unsigned int i = 0; i < sizeof(operands) / sizeof(operands[0]); ++i)
+                {
+                    Vm vm; Start(vm, program);
+                    vm.flags = preserved | (old << shifts[lane]);
+                    vm.integers[1] = 0;
+                    write.args[0].bits = operands[i];
+                    assert(Execute(vm) == 1 && !vm.instruction);
+                    assert(vm.flags == (preserved | ((operands[i] & lanes[lane]) << shifts[lane])));
+                }
+            }
+        }
+    }
 }
 void OffsetSnapshotAndSecondaryFlagWrites()
 {
@@ -2295,8 +2373,11 @@ int main()
     assert(pair.control1[0] == 7.0f && pair.control1[1] == 8.0f);
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
-    EntryAndClock(); FrameMotionPrecision(); FrameUvWrapBoundaries(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
-    ScalarResultTails(); EventWaitAndRestore(); EventActiveBitWrite(); OffsetSnapshotAndSecondaryFlagWrites();
+    EntryAndClock(); FrameMotionPrecision(); FrameUvWrapBoundaries(); ArithmeticAndReferences();
+    IntegerRandomRanges(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic();
+    CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
+    ScalarResultTails(); EventWaitAndRestore(); EventActiveBitWrite(); PrimaryFlagLaneWrites();
+    OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); RoundedChildOffsets(); DefaultTweenControlCopies();
     ColorTweenOperandCaptures(); RotationTweenTargetCapture(); ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); RibbonParentAndCursorCaptures(); GeometryAndTweenPhase();

@@ -55,7 +55,10 @@ operand updates the physical word before the mode-10 test reloads it;
 only mode 10 calls the generated creator. Cold 13,092/12,992 retains all
 435 roles, but the private call registers and CCh/D4h frame still differ.
 The position-rounding control attains D4h at worse full-owner layout and is
-not selected.
+not selected. [Blend and additive-offset writes](ANIMATION_VM_EXECUTION.md#update-blend-and-additive-offset-bits-in-place)
+likewise use the modes' physical lanes with raw operands. They restore the
+memory XOR in both arms without changing other dispatch intervals. Whole
+extent or frame agreement alone can hide lost resolver or RNG call sites.
 
 ## Scene VM publication
 

@@ -998,4 +998,36 @@ left the overall extent and interval deviation unchanged. Applying a
 bitfield to opcode 89 alongside 72 folds its continuation and raises
 interval deviation to 492 despite the further size reduction. Qualifying
 both packed stores in opcode 65 widened the frame and increased extent.
-Only the independent opcode-72 projection is selected.
+Only the independent opcode-72 projection was selected at that checkpoint.
+
+### Update blend and additive-offset bits in place
+
+Opcodes 66 and 74 take their respective lanes directly from the raw
+operand, even with a reference mask: the blend selector in bits 5–7 and
+the additive-offset flag at bit 14. Store each through its projected field.
+This restores the native load/shift/masked XOR followed by a memory XOR.
+The prior generic mask helper kept two data registers and ended with a
+full-word store.
+
+The cold primary reproduces the retained-object result: **13,032/12,992**,
+all 435 roles and 112 switch entries. Strict extent comparison still rejects. Each affected interval moves from 45 to **41/40**; no
+other interval changes. The remaining one byte per arm is register
+encoding. The full interval deviation falls from 424 to 416, and the
+frame remains CCh/D4h. One field alone did not reduce the whole-owner
+extent; using volatile whole-word updates widened the frame. All 14
+retained-current affected exact graphs pass their complete warm checks.
+
+The VC9/CRT interpreter fixture tests 160 incoming-lane/operand/mask
+combinations and preservation of the other flags. It also checks all 32
+opcode-40 combinations of RNG owner, reference mask and range: zero must
+not tick either RNG, while a nonzero range uses unsigned remainder and
+updates only the selected RNG and destination. The shared-zero control
+merged the two native RNG call sites, so the existing opcode-40 source
+is retained.
+
+Other controls kept separate: the generated-width join also folds a
+float reader; using a rounded remainder reader restores the D4h frame
+but increases interval deviation to 448. Whole-color capture can
+produce the native total extent while worsening frame and interval
+layout, and the typed quad selector still stacks the VM in this graph.
+None of these controls improves the complete match.

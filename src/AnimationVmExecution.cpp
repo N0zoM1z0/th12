@@ -473,7 +473,7 @@ Dispatch:
         break;
     }
     case 66:
-        SetBits(vm->flags, 0xe0, instruction->Operands()[0].bits << 5);
+        vm->primaryFlags.blendMode = instruction->Operands()[0].bits;
         break;
     case 48:
     {
@@ -518,7 +518,7 @@ Dispatch:
         SetBits(vm->flags, 0x1000, instruction->Operands()[0].bits << 12);
         break;
     case 74:
-        SetBits(vm->flags, 0x4000, instruction->Operands()[0].bits << 14);
+        vm->primaryFlags.additiveOffset = instruction->Operands()[0].bits;
         break;
     case 89:
         SetBits(vm->flags2, 2, instruction->Operands()[0].bits << 1);
