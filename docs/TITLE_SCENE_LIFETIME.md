@@ -1353,3 +1353,29 @@ provider recipe change is selected by this control.
 
 The real VC9/CRT fixture now checks missing, stale and live vertical IDs
 against the two registry heads, with a distinct horizontal root each time.
+
+## Join the inlined main-menu registry walks at the found node
+
+Reject ID zero before walking either list. Keep the matching node from the
+first list, try the second only on a miss, and obtain the VM through the
+common result. This replaces two early returns from the inlined walk; the
+call sites that use the separate registry lookup owner are unchanged.
+
+The cold actual creation graph is **5,016/5,092** (was 5,204), with all 156
+roles. The opening interval moved from 2,397 to **2,282/2,289** bytes. The
+sum of external field offset deviations, paired by role and occurrence,
+fell from 10,378 to 4,094. The role-bound byte diagnostic has 4,788 differing
+positions. None of these measurements substitutes for the strict comparator,
+which still rejects the extent. The two creation calls still do not share
+one result home, and the nested interactive dispatch layout remains open.
+
+Walking to a node with the same loop but keeping the positive outer ID test
+undershot at 4,984 bytes and made the opening interval 2,249. Separate
+found-VM exits compiled to the original extent. Using different spellings of
+the same walk for different occurrences was not selected.
+
+The real VC9/CRT fixture drives the late opening update after moving the
+horizontal root behind an unrelated entry in the second list. It verifies
+the first-list miss, the eventual root notification and both related row
+updates. The page setter, selection push/pop and four publishers all
+cold-replay with zero differences.

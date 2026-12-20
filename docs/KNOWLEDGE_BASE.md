@@ -90,7 +90,10 @@ selection, then writes the captured value again after selection. The
 now retains every native field role at 5,204/5,092 bytes; matching roles do
 not establish matching offsets or bytes. [Opening creation](TITLE_SCENE_LIFETIME.md#read-the-two-opening-ids-from-their-result-objects)
 loads both results from their stack homes; the second home and private ABI
-are still open in the maintained graph.
+are still open in the maintained graph. [Joining the inlined registry walks at
+the node](TITLE_SCENE_LIFETIME.md#join-the-inlined-main-menu-registry-walks-at-the-found-node)
+brings the opening interval within seven bytes and the full owner to
+5,016/5,092, retaining all linked roles.
 
 ## Primary animation alpha setup
 

@@ -214,6 +214,28 @@ int main()
         assert(registry->first->vm == root && registry->second->vm == vertical);
     }
 
+    // The late opening rows inline the registry walk. Move the horizontal
+    // root behind an unrelated second-list entry, with a first-list miss.
+    Reset();
+    menu->state = 1;
+    scene->selection.position.current = 2;
+    scene->time.current = 180;
+    Step();
+    SceneAnimationVmView *movedRoot = Find(Slot(0));
+    assert(movedRoot);
+    registry->first = 0;
+    Publish(MakeVm(50), false);
+    Publish(movedRoot, true);
+    Publish(MakeVm(51), true);
+    ClearEvents();
+    scene->time.current = 191;
+    Step();
+    assert(menu->state == 2 && Find(Slot(0)) == movedRoot && movedRoot->event == 19);
+    assert(executeCount == 15);
+    VerifyPair(0, 30);
+    VerifyPair(1, 29);
+    VerifyPair(3, 31);
+
     Reset(); Open();
     assert(scene->selection.excludedCount == 1 && scene->selection.excluded[0] == 1);
     // Moving up across locked Extra skips it and leaves native event 7.

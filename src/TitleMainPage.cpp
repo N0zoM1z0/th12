@@ -44,15 +44,16 @@ __forceinline unsigned int &Slot(TitleSceneView *scene, int index)
 // inlines the two registry-list searches and the related-script traversal.
 __forceinline SceneAnimationVmView *LookupMenuVm(unsigned int id)
 {
-    if (id)
+    if (!id) return 0;
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    SceneVmNodeView *node = registry->first;
+    while (node && node->vm->id != id) node = node->next;
+    if (!node)
     {
-        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
-        for (SceneVmNodeView *node = registry->first; node; node = node->next)
-            if (node->vm->id == id) return node->vm;
-        for (SceneVmNodeView *node = registry->second; node; node = node->next)
-            if (node->vm->id == id) return node->vm;
+        node = registry->second;
+        while (node && node->vm->id != id) node = node->next;
     }
-    return 0;
+    return node ? node->vm : 0;
 }
 __forceinline SceneAnimationVmView *LookupRelated(SceneAnimationVmView *root, int script)
 {
