@@ -189,7 +189,18 @@ linking the actual release alone keeps all three release merges. Separating
 queue mismatch arms with named IDs recovers one or two calls depending on
 which ID uses change, but worsens the whole layout. Separate live falling
 height reads and homing speed reloads also increase extent or disturb
-constant and reference bindings. None replaces the selected source.
+constant and reference bindings. None replaces the selected source. The
+worker fixture also checks 36 invalid-pair cases across all six value item
+types. Even an empty old ID is passed to release; the effect is cleared,
+no new effect is created, and the item continues to tick.
+
+Linking the actual timer-offset owner alone recovers the EDI item cursor
+but grows the worker to 5,092 bytes. Linking the setter, advance, offset
+and easing providers retains EDI at 5,116 bytes. In that retained-object
+graph the complete 59-byte setter and 96-byte offset bodies compare
+with zero differences, while the 83-byte advance retains twelve differing
+bytes in its fast path. These timer graphs do not replace the selected
+worker recipe.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool

@@ -51,7 +51,7 @@ RenderBatchView *effectLookupRenderer;
 unsigned int effectCallbackId;
 int trace[32], used;
 int popupValue;
-unsigned int popupColor;
+unsigned int popupColor, releasedEffectId;
 
 void Record(int value)
 {
@@ -77,6 +77,7 @@ void Reset()
     g_RenderBatch = effectLookupRenderer = 0;
     effectCallbackItem = 0;
     effectCallbackId = 0;
+    releasedEffectId = ~0u;
     used = 0;
 }
 SecondaryItemView &Item(int index, int state, int type, float x, float y)
@@ -283,6 +284,33 @@ void ComplementaryValueQueueEffects()
         }
 }
 
+void MismatchedValueQueueEffects()
+{
+    for (int type = 10; type <= 15; ++type)
+    {
+        const int value = (type - 10) % 3 + 1;
+        const int other = value % 3 + 1;
+        const int mismatches[][2] = {{value, other}, {other, value}, {0, other}};
+        for (unsigned int p = 0; p < sizeof(mismatches) / sizeof(mismatches[0]); ++p)
+            for (int live = 0; live < 2; ++live)
+            {
+                Reset();
+                SecondaryItemView &item = Item(9, 6, type, 100, 100);
+                const unsigned int id = live ? 72u : 0u;
+                item.animationId = id;
+                SessionValueQueueView &queue = *reinterpret_cast<SessionValueQueueView *>(ItemUpdateSettings + 3);
+                queue.values[0] = mismatches[p][0];
+                queue.values[1] = mismatches[p][1];
+                queue.count = 2;
+                UpdateSecondaryItemPool(pool);
+                assert(releasedEffectId == id && !item.animationId);
+                assert(item.state == 6 && item.type == type && item.firstTime.current == 1);
+                const int released[] = {66};
+                Expect(released, 1);
+            }
+    }
+}
+
 void Collection()
 {
     Reset();
@@ -343,7 +371,8 @@ AnimationVmId SceneAnimationFileView::CreateVmId(int script, const CameraVector 
 { assert(this == &file && script == 211 && layer == 23 && !position && !flags); Record(64); return 72; }
 void __stdcall SignalSecondaryAnimationEvent(AnimationVmId id, short event)
 { assert(id.value == 72); Record(100 + event); }
-void __stdcall ReleaseSecondaryAnimation(AnimationVmId id) { Record(66); assert(id.value <= 72); }
+void __stdcall ReleaseSecondaryAnimation(AnimationVmId id)
+{ Record(66); assert(id.value <= 72); releasedEffectId = id.value; }
 void __stdcall NotifyAnimationVmOffsetEvent(AnimationEventVmView *, int selector) { assert(selector == 0); Record(63); }
 void __stdcall NotifyAnimationVmEvent2(AnimationEventVmView *) { Record(65); }
 void __stdcall NotifyAnimationVmEvent3(AnimationEventVmView *) { Record(75); }
@@ -383,6 +412,7 @@ int main()
     ValueEffectsAndExpiry();
     EqualValueQueueEffects();
     ComplementaryValueQueueEffects();
+    MismatchedValueQueueEffects();
     Collection();
     // The real callback uses the same worker when the dialogue gate is open.
     assert(SessionRetainedPoolUpdateCallback(pool) == 1);
