@@ -46,6 +46,9 @@ SecondaryEndingControllerView ending;
 SessionReferenceConfigurationValues config;
 SceneAnimationVmView *effect;
 SceneAnimationFileView file;
+SecondaryItemView *effectCallbackItem;
+RenderBatchView *effectLookupRenderer;
+unsigned int effectCallbackId;
 int trace[32], used;
 int popupValue;
 unsigned int popupColor;
@@ -71,6 +74,9 @@ void Reset()
     reference->data = &config;
     config.value08 = 9.0f;
     g_AnimationTimeScale = 1.0f;
+    g_RenderBatch = effectLookupRenderer = 0;
+    effectCallbackItem = 0;
+    effectCallbackId = 0;
     used = 0;
 }
 SecondaryItemView &Item(int index, int state, int type, float x, float y)
@@ -113,6 +119,35 @@ void WalkAndDelay()
     assert(delay.primaryVm.scriptId == 174 && delay.primaryVm.file == &file);
     const int rebound[] = {60, 61, 61, 62};
     Expect(rebound, 4);
+}
+
+void EffectLookupAfterEmbeddedUpdates()
+{
+    // The second embedded VM may change both the effect ID and renderer.
+    // The lookup stub only observes these opaque pointers; it cannot dereference them.
+    static int originalRendererToken, replacementRendererToken;
+    for (int replace = 0; replace < 2; ++replace)
+    {
+        Reset();
+        SecondaryItemView &item = Item(0, 1, 1, -5.0f, 21.0f);
+        item.primaryVm.flags.value = item.secondaryVm.flags.value = 1;
+        item.animationId = replace ? 0 : 72;
+        effectCallbackItem = &item;
+        effectCallbackId = replace ? 72 : 0;
+        g_RenderBatch = reinterpret_cast<RenderBatchView *>(&originalRendererToken);
+        effectLookupRenderer = reinterpret_cast<RenderBatchView *>(&replacementRendererToken);
+        effect->offset.x = effect->offset.y = effect->offset.z = -1.0f;
+
+        assert(UpdateSecondaryItemPool(pool) == 1);
+        assert(item.animationId == effectCallbackId && g_RenderBatch == effectLookupRenderer);
+        const int events[] = {61, 61, 62};
+        Expect(events, replace ? 3 : 2);
+        assert(effect->offset.x == (replace ? 219.0f : -1.0f));
+        assert(effect->offset.y == (replace ? 37.0f : -1.0f));
+        assert(effect->offset.z == (replace ? 0.0f : -1.0f));
+        assert(pool->unknown666fd4 == 1 && item.firstTime.current == 1);
+    }
+    Reset();
 }
 
 void ReferenceTransitions()
@@ -288,9 +323,22 @@ void Collection()
 void SceneAnimationVmView::Reset() {}
 void SceneAnimationFileView::BindScript(SceneAnimationVmView *vm, int script)
 { assert(this == &file); vm->file = this; vm->scriptId = script; Record(60); }
-int __stdcall ExecuteAnimationVm(AnimationVmView *) { Record(61); return 0; }
-AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *, AnimationVmId id)
-{ assert(id.value == 72); Record(62); return reinterpret_cast<AnimationVmView *>(effect); }
+int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
+{
+    Record(61);
+    if (effectCallbackItem && vm == reinterpret_cast<AnimationVmView *>(&effectCallbackItem->secondaryVm))
+    {
+        effectCallbackItem->animationId = effectCallbackId;
+        g_RenderBatch = effectLookupRenderer;
+    }
+    return 0;
+}
+AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *renderer, AnimationVmId id)
+{
+    assert(renderer == effectLookupRenderer && id.value == 72);
+    Record(62);
+    return reinterpret_cast<AnimationVmView *>(effect);
+}
 AnimationVmId SceneAnimationFileView::CreateVmId(int script, const CameraVector *position, int layer, unsigned int flags)
 { assert(this == &file && script == 211 && layer == 23 && !position && !flags); Record(64); return 72; }
 void __stdcall SignalSecondaryAnimationEvent(AnimationVmId id, short event)
@@ -329,6 +377,7 @@ int main()
     g_SecondaryActorFiles->file = reinterpret_cast<AnimationFileView *>(&file);
     g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(reference);
     WalkAndDelay();
+    EffectLookupAfterEmbeddedUpdates();
     ReferenceTransitions();
     ReferenceHomingMotion();
     ValueEffectsAndExpiry();

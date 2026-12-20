@@ -163,6 +163,34 @@ ending-provider graph replaces the selected recipe. Splitting state 3's
 speed check to mirror the native shared tail also leaves the worker's
 layout unchanged.
 
+### Capture the effect ID after both embedded VMs
+
+At `00426EEF`, the worker samples the live ID after both embedded VM
+calls. Only a nonzero ID reads the renderer and invokes the lookup. Keep
+the tested ID as a typed value through that call. With the earlier implicit
+conversion at the call, LTCG specialized away the renderer parameter and
+moved its read into the lookup body. The selected source restores the
+caller's renderer field, EDX renderer and stacked ID, with no added
+caller or recipe change.
+
+The cold worker reproduces **5,064/5,072**, with 84/87 call roles and
+**160/162** absolute fields. Complete provider replay in this PE/MAP/PDB
+confirms the **79/79** lookup, **106/106** reference angle and **30/30**
+velocity setter with zero differences. The lookup was formerly 86 bytes
+in this graph. This does not
+make the worker exact: its full role-bound diagnostic is 4,645 differences
+(previously 4,628); the shifted tail, ESI cursor and three merged releases
+remain. The VC9/CRT fixture checks that the second VM can publish or clear
+an ID and replace the renderer before lookup; the cleared path leaves the
+effect untouched and still advances the item timer.
+
+An added dynamic lookup caller also restores the field, at 5,068 bytes;
+linking the actual release alone keeps all three release merges. Separating
+queue mismatch arms with named IDs recovers one or two calls depending on
+which ID uses change, but worsens the whole layout. Separate live falling
+height reads and homing speed reloads also increase extent or disturb
+constant and reference bindings. None replaces the selected source.
+
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool
 scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-item-pool

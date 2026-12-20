@@ -485,10 +485,12 @@ addScore:
             ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&item->primaryVm));
         if (item->secondaryVm.flags.value & 1)
             ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&item->secondaryVm));
-        if (item->animationId)
+        const AnimationVmId id(item->animationId);
+        if (id.value)
         {
+            RenderBatchView *renderer = g_RenderBatch;
             SceneAnimationVmView *effect = reinterpret_cast<SceneAnimationVmView *>(
-                FindAnimationVmById(g_RenderBatch, item->animationId));
+                FindAnimationVmById(renderer, id));
             if (effect)
             {
                 effect->offset.x = static_cast<float>(item->position.x + 32.0 + 192.0);

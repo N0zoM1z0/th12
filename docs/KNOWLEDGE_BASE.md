@@ -5080,9 +5080,12 @@ tables for pickup type, value-effect type and ending bonus mode. State 5
 rebinds and skips the live tick. State 6 uses separate motion and effect timers;
 reference mode 2 bypasses pickup rectangles but still advances enabled VMs and
 item time. Preserve distinct release and creation sites in the value-effect
-paths: a diagnostic shared event-10 tail folded two native creation sites as
-well. Bounded VC9/CRT examples exercise the complete worker with observed
-external effects, but its whole-owner comparison is still nonexact.
+paths: an early shared event-10 control folded two native creation sites,
+while the selected worker retains all six. [Capturing the typed ID after the
+embedded VM runs](SECONDARY_ITEM_UPDATE.md#capture-the-effect-id-after-both-embedded-vms)
+restores the live renderer read and the exact 79-byte lookup in the actual
+worker graph. Bounded VC9/CRT examples exercise the worker, but its complete
+comparison is still nonexact.
 
 ## Drop distribution closes its source gate and reveals the ending callback cycle
 
