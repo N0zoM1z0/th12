@@ -11,7 +11,7 @@ interior entry. No candidate boundary or inventory denominator is changed.
 | 00412610 | SetSecondaryReferenceRefreshFlags | 54 | Exact |
 | 00412660 | TrackSecondaryActor | 21 | Exact |
 | 00412690 | SecondaryActorReferenceStatus | 32 | Exact |
-| 00413700 | UpdateSecondaryActorPosition | 306 | 306-byte frontier, 25 byte differences |
+| 00413700 | UpdateSecondaryActorPosition | 306 | Exact |
 
 ## World composition and bounds
 
@@ -37,18 +37,32 @@ recomposition.
 A shared world-position reference restores the native base for both vector
 subtractions and the rounded delta stores. Selecting the flag byte through
 ordinary integer narrowing restores the native test at +16BA without a new
-flag representation. The selected cold body is 306/306 with both linked
-fields and a matching native frame and ESI input. Strict replay still reports
-25 differing bytes: Y/Z additions select the opposite x87 operand load
-order and the final local X store precedes the Z subtraction rather than
-following it. Volatile diagnostic variants moved one discrepancy into
-another axis; none is retained. No exact credit. Affected retained-object
-relinks leave the state updater at 4,769/4,773, the standalone creator at
-582/582 and the dispatcher at 17,628/17,740 with 143 ordered classes.
-The affected `update-script-viewer-with-factory` cold replay reconfirms
-all 1,228 bytes and 78 fields with zero differences. The first attempt
-had timed out between link attempts; the longer bounded retry produced
-and verified a new receipt.
+flag representation.
+
+### Match the complete world-position owner
+
+Give the final local subtraction a shared reference to the offset position,
+and spell the Y and Z sums with the local operand first. Together these
+changes recover the native first loads of offset Y/Z and the final x87
+Z subtraction before publication of local X and Y. Reordering the sums
+alone, replacing the final aggregate assignment with `memcpy`, and writing
+the aggregate component by component all leave the former 25 differences.
+The scalar-store variant instead gives a 298-byte body and moves the frame.
+
+With the actual composer, the selected cold primary is **306/306 exact**.
+Both linked fields (composer at +100 and double half at +125) and all
+bytes agree, including the ESI actor input and the bound path's store order.
+The focused VC9/CRT position fixture passes. Boundary review still covers
+the same complete extent; original TU and origin remain indeterminate.
+Exactness of this primary graph does not transfer its private register
+allocation to the dispatcher or the actor-state updater. Retained-object
+relinks preserve the complete **17,624/17,740** dispatcher and
+**4,654/4,773** state update, including their decoded field positions and
+local destinations. Their position provider remains 306 bytes with both
+native field positions; the role-bound byte differences fall from 57 to 38.
+Both graphs still use EDI for the actor rather than the native ESI.
+The affected `update-script-viewer-with-factory` cold replay retains all
+1,228 bytes and 78 bound fields with zero differences.
 
 ## Reference position and refresh cells
 

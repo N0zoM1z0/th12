@@ -5,8 +5,8 @@ void __stdcall UpdateSecondaryActorPosition(SecondaryActorConstructionState *sel
 {
     CameraVector position = {
         self->offset.position.x + self->local.position.x,
-        self->offset.position.y + self->local.position.y,
-        self->offset.position.z + self->local.position.z
+        self->local.position.y + self->offset.position.y,
+        self->local.position.z + self->offset.position.z
     };
     CameraVector &world = self->world.position;
     CameraVector velocity = {
@@ -28,10 +28,11 @@ void __stdcall UpdateSecondaryActorPosition(SecondaryActorConstructionState *sel
             self->world.position.y = static_cast<float>(self->boundY - halfHeight);
         else if (self->world.position.y > self->boundY + halfHeight)
             self->world.position.y = static_cast<float>(self->boundY + halfHeight);
+        const CameraVector &offset = self->offset.position;
         CameraVector local = {
-            world.x - self->offset.position.x,
-            world.y - self->offset.position.y,
-            world.z - self->offset.position.z
+            world.x - offset.x,
+            world.y - offset.y,
+            world.z - offset.z
         };
         self->local.position = local;
     }

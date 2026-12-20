@@ -2476,3 +2476,12 @@ the actual general factory, either directly or through its adapter, leaves
 the 272 factory's stacked layer and **358-byte** provider unchanged. A
 second direct release guard still folds a front publisher; the resulting
 485-call owner is not selected.
+
+The dispatcher also retains the [matched world-position source](ACTOR_POSITION.md#match-the-complete-world-position-owner)
+without changing any non-link byte, field position or local destination in
+its own 17,624-byte body. The two-field provider improves in this graph,
+but still takes the actor in EDI instead of ESI. Retained links with the
+actual motion math TU increase the dispatcher to 17,664 bytes at the same
+frame, 486 calls and deviation 198; including the motion-angle TU alone
+leaves the complete owner at 17,624 bytes and deviation 192. These provider
+graphs do not resolve the motion ABI and do not replace the selected recipe.

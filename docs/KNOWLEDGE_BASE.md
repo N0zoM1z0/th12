@@ -7304,6 +7304,12 @@ its nonpositive-duration exit clears speed before radius. The second
 reset still precedes both motion recomposition and world-position update.
 The corrected arm retains its previous extent; equal length alone would
 not have detected the reversed destinations of the two reset calls.
+The shared [world-position provider](ACTOR_POSITION.md#match-the-complete-world-position-owner)
+now matches all 306 bytes in its cold primary graph. The final local
+subtraction shares an offset-vector reference; paired with the reordered
+Y/Z additions, this restores x87 load and store scheduling without
+changing bounds or quantization. Other callers can still choose a
+different private register assignment for the same source.
 
 For the [actor creator](ACTOR_CONSTRUCTION.md), the flag25 update's native
 load/XOR is separated from its mask/final XOR by the independent +234h
