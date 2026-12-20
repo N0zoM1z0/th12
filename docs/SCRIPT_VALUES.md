@@ -198,4 +198,6 @@ exercise the empty seed word, conversion of an integer not representable
 in binary32, negative-zero transfer, and preservation of the lower stack
 word. The independent integer and float reference readers and float
 destination still compare with zero differences in the refreshed cold
-value graph.
+value graph. The actual actor float-argument forwarding wrapper, thread
+start, polar pair and actor scheduler also pass their scoped complete
+cold replays.

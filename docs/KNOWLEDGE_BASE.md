@@ -2759,7 +2759,9 @@ without an intermediate float spill. See [the alias cases](SCRIPT_INTERPRETER.md
 Empty-pop fallback differs by owner: standalone readers retain the incoming -1,
 integer argument reads retain the index, and float argument reads retain the
 float interpretation of the index's bits. Keep these seeds rather than adding
-zero initialization. A declaration-only interface suffices to model reviewed
+zero initialization. Limiting the float seed to the pop branch restores the
+first two linked field positions without changing the interpreter's emitted
+body. A declaration-only interface suffices to model reviewed
 thiscall dispatch; do not import returning-zero virtual bodies from a wider
 borrowed interpreter. The natural stack address member and direct parameter-cell
 access recover native lifetimes. See [SCRIPT_VALUES.md](SCRIPT_VALUES.md) for
