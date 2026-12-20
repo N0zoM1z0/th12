@@ -387,8 +387,12 @@ factor and adds a temporary vector copy (884 bytes). Splitting motion and
 contact scratch storage retains the size but moves the motion homes and
 worsens the byte comparison. These observations constrain the remaining
 work to preserving the live scale and the current result homes while
-recovering the memory multiply. The vector multiplication operator from the
-related laser controls, tested with a direct scratch initializer, reproduces
+recovering the memory multiply. Capturing the factor before the optional
+follow changes the prefix without fixing the multiply; copying the velocity
+into a local grows the body to 876 bytes. The `/fp:except` and `/fp:strict`
+controls grow the body to 856 and 924 bytes; the latter spills the factor.
+The vector multiplication operator from the related laser controls, tested
+with a direct scratch initializer, reproduces
 the 856-byte duplicate/multiply-pop shape with a float factor and the
 852-byte seven-byte frontier with a double factor. A primary-only `/fp:fast`
 control shrinks unrelated code as well (816 bytes), not a local solution.

@@ -323,6 +323,15 @@ passes all eight reference masks for both destinations, including literal
 negative zero, narrowing of referenced large integers and preservation of
 the entire other vector.
 
+A retained-object control stages the cubic tween's opcode-100 target in
+the same way, after its independent control-vector writes and initial
+position selection. That yields **13,040/12,992**, with 100 at **463/460**
+and all 435 linked roles. The existing VC9/CRT fixture passes using that
+variant object. Applying the same rewrite to 56 makes its interval too
+short (306/327 versus the selected 322/327), so the smaller combined
+extent does not make it a better candidate. The opcode-100 variant is
+not yet the selected cold source.
+
 Re-linking through actual host registration and its retained interpreter
 keeps the 13,336-byte ANM extent, `0xE4` frame and 270 call roles. The native
 event path marks flag bit 0 before publishing the next instruction; a control
