@@ -16,7 +16,7 @@ flags, reset policy or factory signature was copied as a TH12 contract.
 | 004621C0 | AllocateSceneAnimationVm | 200 | 200 | exact |
 | 00454D10 | BindSceneAnimationScript | 223 | 223 | exact, actual surface-capture graph |
 | 00454DF0 | BindSceneAnimationScriptAtPosition | 228 | 228 | exact, same graph |
-| 004615A0 | SceneAnimationFileView::CreateVmId | 369 | 363 | frontier, cold title caller context |
+| 004615A0 | SceneAnimationFileView::CreateVmId | 369 | 369 | frontier, actual surface-capture graph |
 
 Each complete contiguous body was decoded and independently traversed: all
 instructions are reachable, every branch stays in its owner, and there are no
@@ -150,6 +150,22 @@ including all five linked fields in each. The focused factory/record-cleanup
 CRT suite passes the regular and positioned binding, clear paths and
 renderer replacement cases. These matches do not make the callers or
 interpreter exact.
+
+### Recover the factory bind order and the unseeded result
+
+In the general creator, test the positioned flag and fall through to the
+ordinary binder when it is clear. The selected capture graph then places
+the ordinary and positioned call fields at native +215 and +233. The
+return object is assigned by one of all four publishers before release;
+do not initialize the caller's result to zero first. The empty ID
+constructor is private to this factory staging path.
+
+The cold primary member is **369/369** with all 18 roles and 94 differing
+positions after role binding. Strict replay still rejects the linked
+field layout: the publisher fields and the release fields are shifted.
+The same-size body gains no exact credit. The factory CRT fixture covers
+all sixteen flag combinations, binding failure, returned IDs and live
+lock-flag reload.
 
 Earlier menu/sound owners were cold replayed after the shared factory declaration
 was introduced; state 82, pop 48 and sprite binding 392 remain separately accepted.

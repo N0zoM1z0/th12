@@ -27,9 +27,9 @@ AnimationVmId SceneAnimationFileView::CreateVmId(int script,
         vm->offset.z = position->z;
     }
     else vm->offset = *position;
-    if (flags & 8) file->BindScriptAtPosition(vm, script, position);
-    else file->BindScript(vm, script);
-    AnimationVmId id(0);
+    if (!(flags & 8)) file->BindScript(vm, script);
+    else file->BindScriptAtPosition(vm, script, position);
+    AnimationVmId id;
     if (flags & 4)
         id = (flags & 2) ? PublishSceneVmSecondaryFront(vm) : PublishSceneVmSecondaryBack(vm);
     else
