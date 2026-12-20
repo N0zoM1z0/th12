@@ -19594,7 +19594,7 @@ linkages = [
   { offset = 2849, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20, addend = 0 },
   { offset = 2867, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20, addend = 0 },
   { offset = 2881, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC, addend = 0 },
-  { offset = 2899, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 2899, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 2914, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20, addend = 0 },
   { offset = 2932, type = "REL32", symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z", target = 0x00468E20, addend = 0 },
   { offset = 2938, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004B43DC, addend = 0 },

@@ -2402,10 +2402,15 @@ all 143 ordered classes and 486 call roles. Interval deviation falls from
 joining; the same three native absolute operands are missing and one
 extra flag read remains. Strict extent still rejects.
 
-Routing the absolute 272 create through the same file-member signature
-that gives the title slot helper its native ABI changes its stack order
-but still stacks the layer here. It does not restore the dispatcher ABI
-or the second unlock. Mirroring the column ladder in 522 still clones
+The selected absolute 272 create now calls the file member directly,
+and the native `00416022` call binds to that implementation rather than
+its free-function adapter. The cold graph retains 17,624/17,740 bytes,
+all 486 call roles, deviation 196 and the same release-role difference.
+This call still stacks the layer and places the position in EAX, unlike
+the native EAX layer and ECX position. The title slot match thus does
+not transfer its private register convention here.
+
+Mirroring the column ladder in 522 still clones
 the row reader even when the record address is recalculated. Qualifying both narrowed
 count locals keeps all calls and comes within two bytes for 522, but adds
 stack stores and reloads not present in the native arm. That control is

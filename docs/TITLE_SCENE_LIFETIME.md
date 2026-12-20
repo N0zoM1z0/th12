@@ -1429,6 +1429,8 @@ graph. The focused main-page VC9/CRT fixture passes with the typed entry,
 including returned ID publication and missing, stale and live secondary
 roots. The cold main-page owner remains 5,016/5,092 with all 156 roles;
 both opening `REL32` roles now name the member. Its strict extent check
-still rejects. The general factory is also a separate frontier, and
-legacy recipes that still call the adapter have not recovered that
-private register linkage.
+still rejects. The general factory's independent cold title context
+reproduces 363/369 with all 18 roles; legacy recipes that still call the
+adapter have not recovered that private linkage. The seven affected title
+fixtures and the scoped cold replay of nine accepted caller/provider
+units passed after the member migration.

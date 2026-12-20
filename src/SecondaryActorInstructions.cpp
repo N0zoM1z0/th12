@@ -611,7 +611,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         {
             int script = ReadSecondaryIntArgument(owner->current, 1);
             int file = ReadSecondaryIntArgument(owner->current, 0);
-            CreateSceneAnimationVmId(ActorFile(file), script, 9, &world.position, 0);
+            ActorFile(file)->CreateVmId(script, &world.position, 9, 0);
         }
         break;
     }
