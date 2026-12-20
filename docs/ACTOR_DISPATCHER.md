@@ -2410,6 +2410,23 @@ This call still stacks the layer and places the position in EAX, unlike
 the native EAX layer and ECX position. The title slot match thus does
 not transfer its private register convention here.
 
+### Recheck the release continuations with the current providers
+
+With the current binder and general factory objects, a retained-object
+relink keeps the dispatcher at **17,624/17,740** with 143 ordered classes,
+486 calls and interval deviation 192. The 272 interval is 304/296 bytes;
+its member call still stacks the layer. The two release paths still have
+the same missing and extra roles.
+
+Moving the shared release after the switch, including an early return from
+the relative-front arm, leaves the roster and both intervals unchanged.
+Using a direct memory test at the shared release folds a front publisher
+and removes the second release test. Capturing the current VM once for the
+first operand in each mode also leaves the branch code unchanged when the
+mode uses a word mask. A boolean capture instead emits a shift and byte
+test; and sampling acquisition before resolving the file loses two calls
+elsewhere in the owner. None of these controls replaces the selected source.
+
 Mirroring the column ladder in 522 still clones
 the row reader even when the record address is recalculated. Qualifying both narrowed
 count locals keeps all calls and comes within two bytes for 522, but adds

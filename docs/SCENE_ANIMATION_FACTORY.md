@@ -165,7 +165,9 @@ positions after role binding. Strict replay still rejects the linked
 field layout: the publisher fields and the release fields are shifted.
 The same-size body gains no exact credit. The factory CRT fixture covers
 all sixteen flag combinations, binding failure, returned IDs and live
-lock-flag reload.
+lock-flag reload. Eight affected units cold-replay exact: the two binders,
+the title slot helper, the four publishers and the inherited creator.
+This replay does not qualify any other caller of the factory.
 
 Earlier menu/sound owners were cold replayed after the shared factory declaration
 was introduced; state 82, pop 48 and sprite binding 392 remain separately accepted.
