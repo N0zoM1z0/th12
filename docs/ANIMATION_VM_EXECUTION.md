@@ -303,6 +303,23 @@ with referenced values at the float rounding boundary.
 The reported 75 interval includes the native wait continuation and X-motion
 prefix; its 102-byte deviation is not missing opcode-75 logic.
 
+### Fill the opcode-48 vector in operand-read order
+
+Assign the resolved Z, Y and X directly into the local vector, then copy
+that vector to the destination selected before the reads. This removes a
+second round of x87 spills to build the aggregate from three separate
+scalars, without writing to the VM during resolution. Both destination
+paths and all six reference-reader sites remain separate. The two local
+vectors have disjoint code paths; forcing one shared source variable makes
+case 48 too short and increases the opcode-100 interval.
+
+The cold primary build reproduces the retained-object relink with the
+current script binder: **13,056/12,992**, all 435 linked roles, and 112
+switch entries. Opcode 48 moves from **352 to 320/317** and interval deviation
+from 472 to 440. The frame remains CCh against native D4h. The native
+operand loads, register assignments and destination order still differ;
+no exact credit follows from the shorter interval.
+
 Re-linking through actual host registration and its retained interpreter
 keeps the 13,336-byte ANM extent, `0xE4` frame and 270 call roles. The native
 event path marks flag bit 0 before publishing the next instruction; a control

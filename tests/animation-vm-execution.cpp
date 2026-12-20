@@ -417,25 +417,40 @@ void GeneratedWidthAndCount()
 }
 void DirectPositionLanes()
 {
-    Program program;
-    Command &position = program.Add(48, 0, 7);
-    position.args[0].real = 10000.0f;
-    position.args[1].real = 10001.0f;
-    position.args[2].real = 10002.0f;
-    program.Add(2);
-    for (int extra = 0; extra <= 1; ++extra)
+    float literal[] = {7.25f, 0.0f, 1.5f};
+    const unsigned int negativeZero = 0x80000000u;
+    memcpy(&literal[1], &negativeZero, sizeof(negativeZero));
+    const float resolved[] = {16777216.0f, -16777216.0f, 31.0f};
+    const CameraVector originalPosition = {120.0f, 4.0f, -1.0f};
+    const CameraVector originalOffset = {121.0f, 5.0f, -2.0f};
+    for (unsigned short mask = 0; mask < 8; ++mask)
     {
-        Vm vm; Start(vm, program);
-        vm.integers[0] = 16777217;
-        vm.integers[1] = -16777217;
-        vm.integers[2] = 31;
-        vm.position.x = 120.0f;
-        vm.extraOffset.x = 121.0f;
-        if (extra) vm.flags |= 0x200;
-        assert(Execute(vm) == 1);
-        const CameraVector &selected = extra ? vm.extraOffset : vm.position;
-        assert(selected.x == 16777216.0f && selected.y == -16777216.0f && selected.z == 31.0f);
-        assert(extra ? vm.position.x == 120.0f : vm.extraOffset.x == 121.0f);
+        Program program;
+        Command &position = program.Add(48, 0, mask);
+        float expected[3];
+        for (int lane = 0; lane < 3; ++lane)
+        {
+            bool reference = (mask & (1 << lane)) != 0;
+            position.args[lane].real = reference ? 10000.0f + lane : literal[lane];
+            expected[lane] = reference ? resolved[lane] : literal[lane];
+        }
+        program.Add(2);
+        for (int extra = 0; extra <= 1; ++extra)
+        {
+            Vm vm; Start(vm, program);
+            vm.integers[0] = 16777217;
+            vm.integers[1] = -16777217;
+            vm.integers[2] = 31;
+            vm.position = originalPosition;
+            vm.extraOffset = originalOffset;
+            if (extra) vm.flags |= 0x200;
+            assert(Execute(vm) == 1);
+            const CameraVector &selected = extra ? vm.extraOffset : vm.position;
+            const CameraVector &untouched = extra ? vm.position : vm.extraOffset;
+            const CameraVector &original = extra ? originalPosition : originalOffset;
+            assert(memcmp(&selected, expected, sizeof(expected)) == 0);
+            assert(memcmp(&untouched, &original, sizeof(untouched)) == 0);
+        }
     }
 }
 void ScalarResultTails()

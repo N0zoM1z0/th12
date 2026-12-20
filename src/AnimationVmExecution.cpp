@@ -477,20 +477,21 @@ Dispatch:
         break;
     case 48:
     {
+        // Resolve and narrow Z, Y, X into the local vector before publishing it.
         if (vm->flags & 0x200)
         {
-            float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
-            float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-            float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
-            CameraVector position = {x, y, z};
+            CameraVector position;
+            position.z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
+            position.y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+            position.x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
             vm->extraOffset = position;
         }
         else
         {
-            float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
-            float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-            float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
-            CameraVector position = {x, y, z};
+            CameraVector position;
+            position.z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 2));
+            position.y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
+            position.x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
             vm->position = position;
         }
         break;
