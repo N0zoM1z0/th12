@@ -553,10 +553,10 @@ Dispatch:
         vm->positionTween.control2 = controls[1];
         vm->positionTween.mode = 8;
         vm->positionTween.initial = (vm->flags & 0x200) ? vm->extraOffset : vm->position;
-        float z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 6));
-        float y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 5));
-        float x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 4));
-        CameraVector target = {x, y, z};
+        CameraVector target;
+        target.z = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 6));
+        target.y = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 5));
+        target.x = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 4));
         vm->positionTween.target = target;
         ResetVector(vm->positionTween);
         break;

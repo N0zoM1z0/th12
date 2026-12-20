@@ -291,14 +291,16 @@ adapter. Keep the validated slot address across the factory call, load the
 returned ID from its local result, and publish it before positioning the
 VM. The cold build reproduces the retained-object result: **4,654/4,773**
 bytes, **139/141** roles and 4,483 differing positions after role binding
-(previously 4,497 with the current providers). The factory still receives layer on the stack
-in this graph, rather than native EAX. A dynamic factory-root control does
+(previously 4,497 with the current providers). The factory still receives
+layer on the stack in this graph, rather than native EAX. A dynamic factory-root control does
 not restore the native layer/position registers and is not selected.
 
 The CRT state fixture covers creation, reuse of an existing ID and
 retirement just outside the active frame window. The creation stub changes
 the world position, and the following positioning stub observes the new
-position and the published ID through the validated slot address.
+position and the published ID through the validated slot address. The
+three directly affected exact units cold-replay unchanged: the actor
+scheduler, ending update callback and script viewer.
 
 In an independent mesh control, forcing the squared radius into an
 explicitly aligned volatile double restores the two missing distortion
