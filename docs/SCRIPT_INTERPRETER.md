@@ -649,3 +649,11 @@ the call inputs separately in 89 retains the calls but adds outgoing stack
 copies that native does not have. No tested interpreter edit is selected.
 Recover the physical lifetimes and independent stores, not only the owner
 size.
+
+The native angle results reuse the word at ESP+10h, which is also the
+push-result home in opcode 59. Sharing that source cell across the angle
+cases folds a destination call in VC9. Sharing it only with the angle
+subtraction can reach 7,194 bytes and retain the 120h frame, but clones the
+integer push in opcode 61. Splitting the angle cells or naming the equality
+and inequality push continuation does not recover the native roster.
+These controls are not exact and do not replace the selected interpreter.

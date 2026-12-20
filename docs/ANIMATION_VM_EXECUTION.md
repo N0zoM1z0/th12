@@ -953,7 +953,8 @@ The cold owner is **13,088/12,992** bytes, retains all 435 linked roles and
 CCh/D4h frames are still different and the strict extent rejects. The real
 VC9/CRT fixture covers both incoming bit values, raw operands with high bits,
 and reference-marked words that must not be resolved. The two actual event
-providers still cold-compare exact at 102 and 129 bytes.
+providers still cold-compare exact at 102 and 129 bytes. The full scoped
+cold replay of 14 accepted graphs using the interpreter body passed.
 
 Bitfield controls for opcode 65's two packed values and opcode 66's mode
 left the overall extent and interval deviation unchanged. Applying a
