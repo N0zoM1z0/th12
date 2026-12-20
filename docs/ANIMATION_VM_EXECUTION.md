@@ -1015,7 +1015,9 @@ other interval changes. The remaining one byte per arm is register
 encoding. The full interval deviation falls from 424 to 416, and the
 frame remains CCh/D4h. One field alone did not reduce the whole-owner
 extent; using volatile whole-word updates widened the frame. All 14
-retained-current affected exact graphs pass their complete warm checks.
+retained-current affected exact units pass their complete warm checks.
+The other three affected units, the two event paths and inherited creator,
+passed cold replay with zero differences.
 
 The VC9/CRT interpreter fixture tests 160 incoming-lane/operand/mask
 combinations and preservation of the other flags. It also checks all 32
@@ -1031,3 +1033,11 @@ but increases interval deviation to 448. Whole-color capture can
 produce the native total extent while worsening frame and interval
 layout, and the typed quad selector still stacks the VM in this graph.
 None of these controls improves the complete match.
+
+Follow-up retained-object controls on this cold graph: opcode 73's field
+alone takes the VM to **13,028/12,992** and deviation 414. Pairing it
+with opcode 89's point-filter field restores 89's **37-byte** interval
+instead of 41, but moves four bytes into the final interval and leaves
+whole-owner deviation unchanged from the 73-only control. Converting 89
+alone folds its advance, and converting the three high flags moves 18
+bytes into opcode 99. These are not selected source or exact credit.
