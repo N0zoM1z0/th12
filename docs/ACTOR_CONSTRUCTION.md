@@ -314,4 +314,5 @@ The actual dispatcher provider returns from **522/582** to **582/582**,
 with all 14 field positions, fixed table destinations, and only the 14
 previously isolated ESI/EDI constant-register differences. The complete
 dispatcher body and field roles are unchanged by this provider change.
-These retained links do not earn exact credit.
+These retained links do not earn exact credit. The affected script-viewer
+update cold replay still matches its full 1,228-byte owner and all 78 fields.

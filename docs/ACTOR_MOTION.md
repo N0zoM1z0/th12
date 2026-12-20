@@ -74,7 +74,22 @@ polar modes, positive and negative center Z, and both signed zeros. They
 check that only position changes, including when the center retains negative
 zero and the published Z is positive zero. This verifies the primary graph;
 the dispatcher and other callers can still choose different private registers.
-The scoped cold polar-primitive and world-position replays also pass.
+The scoped cold polar-primitive, world-position and script-viewer update
+replays also pass. Retained relinks leave the complete dispatcher and
+actor-state callers unchanged. Their recomposition providers still differ
+from the native primary, at 199 and 196 bytes respectively.
+
+### Keep the composer's circular X continuation distinct
+
+The 236-byte composition provider still folds the circular X addition
+into the elliptical continuation. Native computes it immediately after
+circular `SetPolar` and branches to the shared rounded store. Sharing a
+center reference alone leaves the folded continuation, and splitting a
+named float result produces two extra round/reload instructions at the
+join (244 bytes). The double-result and shared-position controls still
+fold the addition. Distinct branch-local offset and position objects
+instead expand the body to 286 bytes and clone the positive-zero field.
+None replaces the selected composition source.
 
 ## Math boundaries
 
