@@ -7,6 +7,7 @@
 #include "SecondaryMotion.hpp"
 #include "SecondaryScriptCalls.hpp"
 #include "SecondaryReferenceState.hpp"
+#include "SecondaryProgramExtension.hpp"
 #include "SecondaryContact.hpp"
 #include "SecondaryContactClassification.hpp"
 #include "SecondaryDamage.hpp"
@@ -49,7 +50,10 @@ Gate before, after;
 SecondaryContactOwnerView *contact, *replacement;
 SessionVmOwner43c4View *selection, *selectionReplacement;
 SceneAnimationVmView *primary;
+SceneAnimationFileView distortionFile;
 SecondaryActorConstructionView *actor;
+int slotCreates, slotPositions, slotRetires;
+bool checkDistortionSlot;
 int schedulerCalls, resetCalls, damageCalls, referenceCalls, subtractCalls, soundCalls, tweenCalls;
 int damageValue, sound, appliedDamage;
 bool replaceOwners, moveAtMeshReset, restartScript, stepTweens;
@@ -76,6 +80,8 @@ void Reset()
     g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(contact);
     schedulerCalls = resetCalls = damageCalls = referenceCalls = subtractCalls = soundCalls = tweenCalls = 0;
     damageValue = sound = appliedDamage = 0;
+    slotCreates = slotPositions = slotRetires = 0;
+    checkDistortionSlot = false;
     replaceOwners = moveAtMeshReset = restartScript = stepTweens = false;
     actor->state.owner = actor;
     actor->state.flags = 0x2000000;
@@ -111,6 +117,27 @@ void FlashThresholds()
         assert(actor->state.flashFrames == 4 && primary->alternateColor == 0xff0000ffu);
         assert(schedulerCalls == 1 && (actor->state.flags & 0x20000));
         assert(Update() == 0 && schedulerCalls == 1 && soundCalls == 1);
+    }
+}
+
+void DistortionSlotLifetime()
+{
+    for (int sample = 0; sample < 3; ++sample)
+    {
+        Reset();
+        checkDistortionSlot = true;
+        actor->state.flags |= 0x400000;
+        actor->state.world.position.x = 5.0f;
+        selection->selectionGate = 1;
+        before.frame = sample == 2 ? 113 : 103;
+        before.flags = 1;
+        actor->state.animationIds[15] = sample ? 73 : 0;
+        assert(Update() == 0);
+        assert(slotCreates == (sample == 0) && slotPositions == (sample != 2));
+        assert(slotRetires == (sample == 2));
+        assert(actor->state.animationIds[15] == (sample == 2 ? 0u : 73u));
+        const float extent = sample == 2 ? 48.0f : 192.0f;
+        assert(actor->state.extentX == extent && actor->state.extentY == extent);
     }
 }
 
@@ -263,13 +290,34 @@ int __stdcall ClassifySecondaryContact(const CameraVector *, float) { Unexpected
 void __stdcall RegisterSecondaryGraze(const CameraVector *) { Unexpected(); }
 AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *, AnimationVmId id)
 { return id.value == 23 ? reinterpret_cast<AnimationVmView *>(primary) : 0; }
-int __stdcall ValidateSecondaryAnimationId(unsigned int *id) { assert(*id == 0); return 0; }
+int __stdcall ValidateSecondaryAnimationId(unsigned int *id)
+{
+    if (!checkDistortionSlot) { assert(*id == 0); return 0; }
+    assert(id == &actor->state.animationIds[15] && (*id == 0 || *id == 73));
+    return *id != 0;
+}
 AnimationVmView *__stdcall ClearMissingAnimationId(unsigned int *) { Unexpected(); return 0; }
 void __stdcall ReleaseSecondaryAnimation(AnimationVmId) { Unexpected(); }
 void __stdcall RebindSecondaryAnimation(const unsigned int *, int) { Unexpected(); }
-void __stdcall PositionSecondaryAnimationById(const unsigned int *, const CameraVector *) { Unexpected(); }
-void __stdcall SignalSecondaryAnimationEvent(AnimationVmId, short) { Unexpected(); }
-AnimationVmId __stdcall CreateSceneAnimationVmId(void *, int, int, const CameraVector *, unsigned int) { Unexpected(); return 0; }
+void __stdcall PositionSecondaryAnimationById(const unsigned int *id, const CameraVector *position)
+{
+    assert(checkDistortionSlot && id == &actor->state.animationIds[15] && *id == 73);
+    assert(position == &actor->state.world.position && position->x == (slotCreates ? 8.0f : 5.0f));
+    ++slotPositions;
+}
+void __stdcall SignalSecondaryAnimationEvent(AnimationVmId id, short event)
+{
+    assert(checkDistortionSlot && id.value == 73 && event == 1);
+    ++slotRetires;
+}
+AnimationVmId SceneAnimationFileView::CreateVmId(int script, const CameraVector *position, int layer, unsigned int flags)
+{
+    assert(checkDistortionSlot && this == &distortionFile && script == 50 && layer == 10 && !position && !flags);
+    assert(actor->state.animationIds[15] == 0 && !slotPositions);
+    ++slotCreates;
+    actor->state.world.position.x = 8.0f;
+    return 73;
+}
 AnimationVmId __stdcall PublishSceneVmPrimaryBack(SceneAnimationVmView *) { Unexpected(); return 0; }
 SceneAnimationVmView *AllocateSceneAnimationVm() { Unexpected(); return 0; }
 void SceneAnimationFileView::BindScriptAtPosition(SceneAnimationVmView *, int, const CameraVector *) { Unexpected(); }
@@ -298,10 +346,15 @@ int main()
     selection = Storage<SessionVmOwner43c4View>();
     selectionReplacement = Storage<SessionVmOwner43c4View>();
     g_SessionOwner43e4 = Storage<SessionHostStorageView>();
+    g_SecondaryMaster = Storage<SecondaryMasterView>();
+    SceneAnimationFileView *file = &distortionFile;
+    memcpy(g_SecondaryMaster->unknown048, &file, sizeof(file));
     FlashThresholds();
+    DistortionSlotLifetime();
     MeshRetainsAmplitudeButResamplesFrame();
     TweenReadsLiveMotionCoordinates();
     DamageSamplesAndThresholdRestart();
+    free(g_SecondaryMaster);
     free(g_SessionOwner43e4);
     free(selectionReplacement);
     free(selection);

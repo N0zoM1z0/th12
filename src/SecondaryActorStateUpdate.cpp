@@ -182,10 +182,14 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
         if((Distortion()->flags&1) && Distortion()->frame>=103 && Distortion()->frame<=112 &&
             Selection()->selectionGate && !(Contact()->flags&4))
         {
-            if(!ValidateSecondaryAnimationId(&self->animationIds[15]))
-                self->animationIds[15]=CreateSceneAnimationVmId(
-                    reinterpret_cast<StateMasterAnimationView *>(g_SecondaryMaster)->file,50,10,NULL,0).value;
-            PositionSecondaryAnimationById(&self->animationIds[15],&worldMotion.position);
+            unsigned int *animation = &self->animationIds[15];
+            if(!ValidateSecondaryAnimationId(animation))
+            {
+                SceneAnimationFileView *file = reinterpret_cast<StateMasterAnimationView *>(g_SecondaryMaster)->file;
+                const AnimationVmId id = file->CreateVmId(50, NULL, 10, 0);
+                *animation = id.value;
+            }
+            PositionSecondaryAnimationById(animation,&worldMotion.position);
             self->extentX=self->extentY=192.0f;
         }
         else if(ValidateSecondaryAnimationId(&self->animationIds[15]))

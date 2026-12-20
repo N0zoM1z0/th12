@@ -283,3 +283,25 @@ with replacement contact, selection and distortion owners, frames
 102–113 around the inclusive 103–112 window, and both selection and
 contact gates. It also distinguishes the earlier active-bit sample from
 the replacement frame read. The fixture does not run the diagnostic PE.
+
+### Publish the distortion slot through the actual file creator
+
+Use the file member for the slot-15 creation call instead of the old free
+adapter. Keep the validated slot address across the factory call, load the
+returned ID from its local result, and publish it before positioning the
+VM. The cold build reproduces the retained-object result: **4,654/4,773**
+bytes, **139/141** roles and 4,483 differing positions after role binding
+(previously 4,497 with the current providers). The factory still receives layer on the stack
+in this graph, rather than native EAX. A dynamic factory-root control does
+not restore the native layer/position registers and is not selected.
+
+The CRT state fixture covers creation, reuse of an existing ID and
+retirement just outside the active frame window. The creation stub changes
+the world position, and the following positioning stub observes the new
+position and the published ID through the validated slot address.
+
+In an independent mesh control, forcing the squared radius into an
+explicitly aligned volatile double restores the two missing distortion
+address roles, but expands the local frame instead of reproducing native
+aligned 5Ch. The complete owner shrinks to 4,528 bytes, or 4,523 with the
+member call. That control is not selected.
