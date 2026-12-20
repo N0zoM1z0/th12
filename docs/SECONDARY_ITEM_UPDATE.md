@@ -70,9 +70,9 @@ The surviving path runs each enabled embedded VM and writes the separate
 effect's offset before advancing time and incrementing the pool count.
 
 The native code has 87 direct calls to 33 targets, including two calls to the
-animation VM and six each to creation and release. In the selected callback
-comparison graph, the complete worker is **5,064/5,072 bytes**, with 160/162
-absolute fields and 87/87 direct calls. The input paths now share the native
+animation VM and six each to creation and release. In the earlier callback
+comparison graph, the complete worker was **5,064/5,072 bytes**, with 160/162
+absolute fields and 87/87 direct calls. The input paths share the native
 state/speed write after each tests its own rectangle: the earlier duplicated
 conversion emitted 5,096 bytes and one extra `3.0` operand. The role audit
 still finds two folded release sites and two extra event calls. Expanding
@@ -120,8 +120,27 @@ The equal-partner paths at `00426617`, `004266EA` and `004267B9` pass
 signed events 7, 8 and 9. Do not reuse event 7 for classes 2 and 3. The
 focused CRT fixture now checks all six item types, retention of an
 existing effect without republishing, and release when the queue fills.
-The corrected cold worker remains 5,064/5,072 with the same full field
-and call layout. The complete extent still fails strict comparison.
+At the event-only checkpoint, the cold worker remained 5,064/5,072 with
+unchanged field and call layout. The complete extent failed strict
+comparison.
+
+### Bind the six effects to the actual creator and event body
+
+The worker now stores the first queue value once per arm and calls the file
+member directly. The selected graph retains the ordinary registered callback,
+the file-member creator with dynamic inputs, and real lookup, publication,
+allocation, binding and event sources. The dynamic factory path in the probe
+keeps script 211 and layer 23 from specializing the shared creator.
+
+All six creation calls survive in the cold worker. They pass layer 23 in
+EAX, null position in ECX, and flags, script, result address and file on the
+stack. Event signaling uses BX and the stacked ID; the three complementary
+paths now share one event-10 continuation. The worker remains
+**5,064/5,072**, with 84/87 call roles and 159/162 decoded absolute fields.
+No extra call role remains, but three releases collapse. The item cursor
+remains ESI rather than EDI. Lookup specialization also drops a renderer
+read; adding another dynamic lookup caller restores the read in controls but
+increases the complete extent. No exact credit is assigned to the worker.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool

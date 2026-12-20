@@ -201,6 +201,25 @@ void EqualValueQueueEffects()
     }
 }
 
+void ComplementaryValueQueueEffects()
+{
+    const int pair[3][2] = {{2, 3}, {1, 3}, {1, 2}};
+    for (int group = 0; group < 3; ++group)
+        for (int reverse = 0; reverse < 2; ++reverse)
+        {
+            Reset();
+            SecondaryItemView &item = Item(9, 6, 10 + group + 3 * reverse, 100, 100);
+            SessionValueQueueView &queue = *reinterpret_cast<SessionValueQueueView *>(ItemUpdateSettings + 3);
+            queue.values[0] = pair[group][reverse];
+            queue.values[1] = pair[group][1 - reverse];
+            queue.count = 2;
+            UpdateSecondaryItemPool(pool);
+            assert(item.animationId == 72);
+            const int begun[] = {64, 110, 62};
+            Expect(begun, 3);
+        }
+}
+
 void Collection()
 {
     Reset();
@@ -244,8 +263,8 @@ void SceneAnimationFileView::BindScript(SceneAnimationVmView *vm, int script)
 int __stdcall ExecuteAnimationVm(AnimationVmView *) { Record(61); return 0; }
 AnimationVmView *__stdcall FindAnimationVmById(RenderBatchView *, AnimationVmId id)
 { assert(id.value == 72); Record(62); return reinterpret_cast<AnimationVmView *>(effect); }
-AnimationVmId __stdcall CreateSceneAnimationVmId(void *owner, int script, int layer, const CameraVector *position, unsigned int flags)
-{ assert(owner == &file && script == 211 && layer == 23 && !position && !flags); Record(64); return 72; }
+AnimationVmId SceneAnimationFileView::CreateVmId(int script, const CameraVector *position, int layer, unsigned int flags)
+{ assert(this == &file && script == 211 && layer == 23 && !position && !flags); Record(64); return 72; }
 void __stdcall SignalSecondaryAnimationEvent(AnimationVmId id, short event)
 { assert(id.value == 72); Record(100 + event); }
 void __stdcall ReleaseSecondaryAnimation(AnimationVmId id) { Record(66); assert(id.value <= 72); }
@@ -286,6 +305,7 @@ int main()
     ReferenceTransitions();
     ValueEffectsAndExpiry();
     EqualValueQueueEffects();
+    ComplementaryValueQueueEffects();
     Collection();
     // The real callback uses the same worker when the dialogue gate is open.
     assert(SessionRetainedPoolUpdateCallback(pool) == 1);

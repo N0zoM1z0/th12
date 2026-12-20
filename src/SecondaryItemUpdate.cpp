@@ -113,7 +113,7 @@ __forceinline void StartItemEffect(SecondaryItemView &item, short event)
 {
     if (!item.animationId)
     {
-        AnimationVmId id = CreateSceneAnimationVmId(ItemFile(), 211, 23, 0, 0);
+        AnimationVmId id = ItemFile()->CreateVmId(211, 0, 23, 0);
         item.animationId = id.value;
         SignalSecondaryAnimationEvent(id, event);
     }
@@ -276,23 +276,32 @@ referenceHoming:
                     switch (item->type)
                     {
                     case 10: case 13:
-                        if (queue.values[0] == 1 && queue.values[1] == 1) StartItemEffect(*item, 7);
-                        else if ((queue.values[0] == 2 && queue.values[1] == 3) ||
-                                 (queue.values[0] == 3 && queue.values[1] == 2)) StartItemEffect(*item, 10);
+                    {
+                        const int first = queue.values[0];
+                        if (first == 1 && queue.values[1] == first) StartItemEffect(*item, 7);
+                        else if ((first == 2 && queue.values[1] == 3) ||
+                                 (first == 3 && queue.values[1] == 2)) StartItemEffect(*item, 10);
                         else ReleaseItemEffect(*item);
                         break;
+                    }
                     case 11: case 14:
-                        if (queue.values[0] == 2 && queue.values[1] == 2) StartItemEffect(*item, 8);
-                        else if ((queue.values[0] == 1 && queue.values[1] == 3) ||
-                                 (queue.values[0] == 3 && queue.values[1] == 1)) StartItemEffect(*item, 10);
+                    {
+                        const int first = queue.values[0];
+                        if (first == 2 && queue.values[1] == first) StartItemEffect(*item, 8);
+                        else if ((first == 1 && queue.values[1] == 3) ||
+                                 (first == 3 && queue.values[1] == 1)) StartItemEffect(*item, 10);
                         else ReleaseItemEffect(*item);
                         break;
+                    }
                     case 12: case 15:
-                        if (queue.values[0] == 3 && queue.values[1] == 3) StartItemEffect(*item, 9);
-                        else if ((queue.values[0] == 1 && queue.values[1] == 2) ||
-                                 (queue.values[0] == 2 && queue.values[1] == 1)) StartItemEffect(*item, 10);
+                    {
+                        const int first = queue.values[0];
+                        if (first == 3 && queue.values[1] == first) StartItemEffect(*item, 9);
+                        else if ((first == 1 && queue.values[1] == 2) ||
+                                 (first == 2 && queue.values[1] == 1)) StartItemEffect(*item, 10);
                         else ReleaseItemEffect(*item);
                         break;
+                    }
                     }
                 }
             }

@@ -33873,10 +33873,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SecondaryItemUpdate.cpp"
 inputs = ["src/SecondaryItemUpdate.hpp", "src/SecondaryItemFactory.hpp", "src/SecondaryEndingController.hpp", "src/SessionReferencesInitialization.hpp"]
-support_sources = ["src/SecondaryItemUpdateCallback.cpp", "probes/secondary-item-update-context.cpp"]
-output_dir = "build/match-linked/SecondaryItemUpdate"
+support_sources = ["src/SecondaryItemUpdateCallback.cpp", "probes/secondary-item-update-context.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "probes/secondary-item-creation-context.cpp"]
+output_dir = "build/match-linked/SecondaryItemUpdateActualFactory"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
-entry = "SecondaryItemUpdateProbe@4"
+entry = "ItemFileCreationProbe@24"
 functions = ["UpdateSecondaryItemPool"]
 symbol = "?UpdateSecondaryItemPool@@YGHPAUSecondaryItemPoolView@@@Z"
 target_address = 0x00425C20
@@ -33972,33 +33972,33 @@ linkages = [
   { offset = 2468, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 12 },
   { offset = 2479, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 2500, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
-  { offset = 2531, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
+  { offset = 2531, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0 },
   { offset = 2552, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
   { offset = 2568, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 2583, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
   { offset = 2609, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 2631, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
-  { offset = 2665, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
+  { offset = 2665, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0 },
   { offset = 2679, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 12 },
   { offset = 2690, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 2711, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
-  { offset = 2742, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
+  { offset = 2742, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0 },
   { offset = 2763, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
   { offset = 2779, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 2794, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
   { offset = 2820, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 2842, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
-  { offset = 2873, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
+  { offset = 2873, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0 },
   { offset = 2887, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 12 },
   { offset = 2898, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 2918, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
-  { offset = 2949, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
+  { offset = 2949, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0 },
   { offset = 2970, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
   { offset = 2986, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 3001, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
   { offset = 3027, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 16 },
   { offset = 3048, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryHostFilesView@@A", target = 0x004B43C8 },
-  { offset = 3082, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0 },
+  { offset = 3082, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0 },
   { offset = 3103, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970 },
   { offset = 3121, type = "DIR32", symbol = "?g_SessionSettings@@3USessionSettingsPrefixView@@A", target = 0x004B0C40, addend = 140 },
   { offset = 3137, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x00461A70 },
