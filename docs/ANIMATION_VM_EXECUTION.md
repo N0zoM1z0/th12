@@ -881,3 +881,24 @@ The selected execute-animation-vm cold build subsequently reproduced the
 The producer receipt verifies, and the complete cold disassembly retains
 the native ordered Y wrap status tests and branch ordering. Strict
 comparison rejects the unequal whole-function size; no exact credit.
+
+
+### Related-child creation caller ABI and retained cold owner
+
+The five related-child opcodes now call the maintained
+`CreateRelatedSceneAnimationVmInternal` body directly. The public
+`CreateRelatedSceneAnimationVmId` is retained as a small wrapper for the
+separate factory/test entry. This is a source-ownership split only: child
+allocation, parent-layer capture, zero offset, script binding, parent link,
+publication flags, draw-node insertion and lock-depth order remain unchanged.
+The parent's layer is read before `flags2` bit 0 is set, matching the native
+load/store order at `0046175C` and `0046176F`.
+
+The cold interpreter owner remains **13,096/12,992** bytes with all 435
+linked field roles, 112 switch entries and interval deviation 476; its
+aligned frame remains `0xCC` against native `0xD4`. In the actual interpreter
+graph, the related helper contributes 280 bytes against the native 282. The
+separate factory context contributes 284/282. Neither helper comparison is
+exact. Native call sites supply file in EDI and flags in EAX, while the
+maintained `__stdcall` source uses the ordinary compiler stack/register ABI.
+The source remains natural C++; no hand-written assembly or padding is used.

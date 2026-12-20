@@ -198,3 +198,28 @@ primary and 363/native369 general-factory support contribution, with
 all fourteen/eighteen external occurrences respectively mapped.
 Neither receives exact credit. Transitive interpreter boundaries
 remain open; this graph is not a runnable original-game replacement.
+
+
+## Interpreter-owned related creation follow-up
+
+The related-child body is now maintained as the named C++ owner
+`CreateRelatedSceneAnimationVmInternal` in `SceneAnimationRelations.cpp`.
+The public `CreateRelatedSceneAnimationVmId` entry remains a thin wrapper
+for the independent factory/test caller; the animation interpreter calls
+the body directly. This keeps the actual five interpreter call sites on the
+real implementation instead of routing them through a compatibility wrapper.
+
+The native instruction order at `00461754`-`00461791` loads the parent's
+layer before setting VM `flags2` bit 0. The source now uses that same order,
+then clears the offset, binds the script, stores the parent, publishes the
+ID and inserts the child draw node. The real-CRT scene lifecycle and animation
+VM execution examples pass after this ownership split.
+
+The helper remains a measured frontier, not exact: its cold standalone
+factory context is 284/native282 bytes, while the actual interpreter graph
+produces a 280-byte helper contribution. The five native call sites at
+`00455BAC`, `00455BE4`, `00455C7B`, `00455CB9` and `00455CF7` pass the file
+through EDI and the flags through EAX, with hidden result/script/parent on
+the stack and `RET 12`. The maintained natural `__stdcall` C++ helper still
+uses a different register/stack assignment. No assembly bridge or padding
+is used; exact ABI recovery remains open.

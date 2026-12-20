@@ -1,7 +1,7 @@
 #include "SceneAnimationRelations.hpp"
 #include "MainRuntime.hpp"
 
-AnimationVmId __stdcall CreateRelatedSceneAnimationVmId(SceneAnimationFileView *file,
+AnimationVmId __stdcall CreateRelatedSceneAnimationVmInternal(SceneAnimationFileView *file,
     int script, SceneAnimationVmView *parent, unsigned int flags)
 {
     if (g_MainRuntime.flags & 0x8000)
@@ -11,8 +11,8 @@ AnimationVmId __stdcall CreateRelatedSceneAnimationVmId(SceneAnimationFileView *
     }
     ++file->unknown130;
     SceneAnimationVmView *vm = AllocateSceneAnimationVm();
-    vm->flags2 |= 1;
     vm->layer = parent->layer;
+    vm->flags2 |= 1;
     CameraVector zero = {0.0f, 0.0f, 0.0f};
     vm->offset = zero;
     file->BindScript(vm, script);
@@ -29,6 +29,12 @@ AnimationVmId __stdcall CreateRelatedSceneAnimationVmId(SceneAnimationFileView *
         --g_MainRuntime.criticalDepth[9];
     }
     return id;
+}
+
+AnimationVmId __stdcall CreateRelatedSceneAnimationVmId(SceneAnimationFileView *file,
+    int script, SceneAnimationVmView *parent, unsigned int flags)
+{
+    return CreateRelatedSceneAnimationVmInternal(file, script, parent, flags);
 }
 
 AnimationVmId __stdcall CreateInheritedSceneAnimationVmId(SceneAnimationFileView *file,

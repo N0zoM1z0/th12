@@ -295,13 +295,13 @@ Dispatch:
     case 88:
     {
         int script = Integer(vm, instruction, 0);
-        CreateRelatedSceneAnimationVmId(vm->file, script, SceneVm(vm), 0);
+        CreateRelatedSceneAnimationVmInternal(vm->file, script, SceneVm(vm), 0);
         break;
     }
     case 96:
     {
         int script = Integer(vm, instruction, 0);
-        AnimationVmId id = CreateRelatedSceneAnimationVmId(vm->file, script, SceneVm(vm), 0);
+        AnimationVmId id = CreateRelatedSceneAnimationVmInternal(vm->file, script, SceneVm(vm), 0);
         Vm *child = reinterpret_cast<Vm *>(ClearMissingAnimationId(&id.value));
         child->extraOffset.x = static_cast<float>(ReadRoundedFloatOperand(vm, instruction, 1));
         child->extraOffset.y = static_cast<float>(ReadRoundedFloatOperand(vm, instruction, 2));
@@ -310,19 +310,19 @@ Dispatch:
     case 91:
     {
         int script = Integer(vm, instruction, 0);
-        CreateRelatedSceneAnimationVmId(vm->file, script, SceneVm(vm), 2);
+        CreateRelatedSceneAnimationVmInternal(vm->file, script, SceneVm(vm), 2);
         break;
     }
     case 90:
     {
         int script = Integer(vm, instruction, 0);
-        CreateRelatedSceneAnimationVmId(vm->file, script, SceneVm(vm), 4);
+        CreateRelatedSceneAnimationVmInternal(vm->file, script, SceneVm(vm), 4);
         break;
     }
     case 92:
     {
         int script = Integer(vm, instruction, 0);
-        CreateRelatedSceneAnimationVmId(vm->file, script, SceneVm(vm), 6);
+        CreateRelatedSceneAnimationVmInternal(vm->file, script, SceneVm(vm), 6);
         break;
     }
     case 97:

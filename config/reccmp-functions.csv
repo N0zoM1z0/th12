@@ -282,7 +282,7 @@ PublishSceneVmSecondaryBack,0x00461350,function
 PublishSceneVmSecondaryFront,0x004613D0,function
 RemoveSceneAnimationVm,0x00461450,function
 CreateSceneAnimationVmId,0x004615A0,function
-CreateRelatedSceneAnimationVmId,0x00461720,function
+CreateRelatedSceneAnimationVmInternal,0x00461720,function
 CreateInheritedSceneAnimationVmId,0x00461840,function
 FindAnimationVmById,0x00461920,function
 SignalSecondaryAnimationEvent,0x00461970,function

@@ -6779,8 +6779,8 @@ support_sources = ["src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", 
 output_dir = "build/match-linked/SceneAnimationRelationsActual"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SceneAnimationFactoryProbe@32"
-functions = ["CreateRelatedSceneAnimationVmId"]
-symbol = "?CreateRelatedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z"
+functions = ["CreateRelatedSceneAnimationVmInternal"]
+symbol = "?CreateRelatedSceneAnimationVmInternal@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z"
 target_address = 0x00461720
 size = 282
 linkages = [
@@ -11752,18 +11752,18 @@ linkages = [
   { offset = 1296, type = "DIR32", target = 4927184, symbol = "?g_AnimationTimeScale@@3MA", addend = 0 },
   { offset = 1326, type = "REL32", target = 4543472, symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z", addend = 0 },
   { offset = 1382, type = "REL32", target = 4543472, symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z", addend = 0 },
-  { offset = 1405, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
+  { offset = 1405, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmInternal@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
   { offset = 1441, type = "REL32", target = 4543472, symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z", addend = 0 },
-  { offset = 1461, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
+  { offset = 1461, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmInternal@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
   { offset = 1470, type = "REL32", target = 4594768, symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", addend = 0 },
   { offset = 1497, type = "REL32", target = 4542896, symbol = "?ReadAnimationFloatArgument@@YGNPAUAnimationVmArgumentView@@M@Z", addend = 0 },
   { offset = 1532, type = "REL32", target = 4542896, symbol = "?ReadAnimationFloatArgument@@YGNPAUAnimationVmArgumentView@@M@Z", addend = 0 },
   { offset = 1586, type = "REL32", target = 4543472, symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z", addend = 0 },
-  { offset = 1612, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
+  { offset = 1612, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmInternal@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
   { offset = 1648, type = "REL32", target = 4543472, symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z", addend = 0 },
-  { offset = 1674, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
+  { offset = 1674, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmInternal@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
   { offset = 1710, type = "REL32", target = 4543472, symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z", addend = 0 },
-  { offset = 1736, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
+  { offset = 1736, type = "REL32", target = 4593440, symbol = "?CreateRelatedSceneAnimationVmInternal@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPAUSceneAnimationVmView@@I@Z", addend = 0 },
   { offset = 1772, type = "REL32", target = 4543472, symbol = "?ReadAnimationIntArgument@@YGHPAUAnimationVmArgumentView@@H@Z", addend = 0 },
   { offset = 1792, type = "REL32", target = 4593728, symbol = "?CreateInheritedSceneAnimationVmId@@YG?AUAnimationVmId@@PAUSceneAnimationFileView@@HPBUSceneAnimationVmView@@@Z", addend = 0 },
   { offset = 1801, type = "REL32", target = 4594768, symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", addend = 0 },
