@@ -436,30 +436,40 @@ void GeneratedWidthAndCount()
 {
     for (int opcode = 104; opcode <= 105; ++opcode)
     {
-        Program program;
-        Command &setup = program.Add(opcode, 0, 3);
-        setup.args[0].real = 10000.0f;
-        setup.args[1].integer = 10001;
-        program.Add(2);
-        Vm vm; Start(vm, program);
-        vm.flags = 0x2f800041;
-        vm.integers[0] = 16777217;
-        vm.integers[1] = 9;
-        assert(Execute(vm) == 1 && !vm.instruction);
-        unsigned int mode = opcode == 104 ? 15 : 16;
-        assert(vm.flags == (0x20000041u | (mode << 23)));
-        assert(vm.width == 16777216.0f && vm.integers[0] == 9);
-
-        Program literal;
-        Command &literalSetup = literal.Add(opcode);
-        literalSetup.args[0].integer = static_cast<int>(0x80000000u);
-        literalSetup.args[1].integer = 11;
-        literal.Add(2);
-        Start(vm, literal);
-        assert(Execute(vm) == 1 && vm.integers[0] == 11);
-        unsigned int widthBits;
-        memcpy(&widthBits, &vm.width, sizeof(widthBits));
-        assert(widthBits == 0x80000000u);
+        for (unsigned short mask = 0; mask < 4; ++mask)
+        {
+            Program program;
+            Command &setup = program.Add(opcode, 0, mask);
+            if (mask & 1) setup.args[0].real = 10000.0f;
+            else setup.args[0].bits = 0x80000000u;
+            setup.args[1].integer = (mask & 2) ? 10001 : 11;
+            program.Add(2);
+            Vm vm; Start(vm, program);
+            vm.flags = 0x2f800041;
+            vm.integers[0] = 16777217;
+            vm.integers[1] = 9;
+            assert(Execute(vm) == 1 && !vm.instruction);
+            const unsigned int mode = opcode == 104 ? 15 : 16;
+            assert(vm.flags == (0x20000041u | (mode << 23)));
+            assert(vm.integers[0] == ((mask & 2) ? 9 : 11) && vm.integers[1] == 9);
+            if (mask & 1) assert(vm.width == 16777216.0f);
+            else
+            {
+                unsigned int widthBits;
+                memcpy(&widthBits, &vm.width, sizeof(widthBits));
+                assert(widthBits == 0x80000000u);
+            }
+        }
+        Program sequence;
+        Command &first = sequence.Add(opcode);
+        first.args[0].real = 8.5f;
+        first.args[1].integer = -69;
+        Command &second = sequence.Add(opcode == 104 ? 105 : 104, 0, 1);
+        second.args[0].real = 10000.0f;
+        second.args[1].integer = 17;
+        sequence.Add(2);
+        Vm vm; Start(vm, sequence);
+        assert(Execute(vm) == 1 && vm.width == -69.0f && vm.integers[0] == 17);
     }
 }
 void DirectPositionLanes()
@@ -654,6 +664,30 @@ void EventWaitAndRestore()
     assert(Execute(vm) == 0 && !vm.event && vm.time.current == 0 && vm.uvOffset.x == 1.25f);
     assert(!(vm.flags & 0x2001) && vm.savedTime.current == 29);
     assert(vm.savedInstruction == &fallback.commands[1].header);
+
+    // A marker whose low word matches must not stand in for a signed event.
+    const short events[] = {-32768, -1, 32767};
+    for (unsigned int i = 0; i < sizeof(events) / sizeof(events[0]); ++i)
+    {
+        Program extremes;
+        extremes.Add(69);
+        Command &wrong = extremes.Add(64);
+        wrong.args[0].integer = static_cast<int>(events[i]) + 65536;
+        Command &wrongValue = extremes.Add(6, 0, 1);
+        wrongValue.args[0].integer = 10000; wrongValue.args[1].integer = 13;
+        extremes.Add(2);
+        Command &exact = extremes.Add(64);
+        exact.args[0].integer = events[i];
+        Command &exactValue = extremes.Add(6, 0, 1);
+        exactValue.args[0].integer = 10000; exactValue.args[1].integer = 27;
+        extremes.Add(2);
+        extremes.Add(-1);
+        Start(vm, extremes);
+        vm.flags = 0x2000;
+        vm.event = events[i];
+        assert(Execute(vm) == 1 && vm.integers[0] == 27 && !vm.event);
+        assert((vm.flags & 0x2001) == 1 && vm.savedInstruction == &extremes.commands[0].header);
+    }
 }
 void EventActiveBitWrite()
 {

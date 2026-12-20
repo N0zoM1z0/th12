@@ -33,9 +33,11 @@ exact. See [the host and its retained interpreter](SESSION_HOST_UPDATE.md).
 
 ## Animation VM width capture and curve controls
 
-Preserve the independent 104/105 generated-width reads and share only the
-count write. A narrow float payload copy in 104 avoids both a folded reader
-and a volatile-local expansion of the interpreter frame. Paired controls in
+The earlier count-only continuation preserved the independent 104/105
+readers with a narrow payload copy. The [selected VM](ANIMATION_VM_EXECUTION.md#rejoin-the-width-store-without-merging-its-two-readers)
+now also shares the width store: widening the raw capture in 104 and
+selecting the captured float lane in 105 keeps both readers. Using the same
+capture in both arms can fold one. Paired controls in
 100 and captured position lanes in 48 retain the aggregate writes. The
 56/59 raw default-vector copies recover six independent absolute reads, and
 the captured comparison lanes keep the native narrow results. This

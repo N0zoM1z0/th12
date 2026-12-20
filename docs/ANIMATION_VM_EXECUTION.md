@@ -1041,3 +1041,36 @@ instead of 41, but moves four bytes into the final interval and leaves
 whole-owner deviation unchanged from the 73-only control. Converting 89
 alone folds its advance, and converting the three high flags moves 18
 bytes into opcode 99. These are not selected source or exact credit.
+
+### Rejoin the width store without merging its two readers
+
+Opcodes 104 and 105 now enter one width store before resolving and writing
+the count. The first path widens the raw literal before selection; the
+second selects from the captured float lane and narrows at the shared
+store. This retains both native float-resolver sites. Using the same
+capture in both paths, or reversing the two captures, can merge one site.
+An extra volatile capture in 104 widens the frame instead.
+
+The selected cold interpreter reproduces the retained **13,040/12,992**
+extent, all 435 roles and 112 switch entries. Opcode 104 shrinks from 63 to
+the native **52** bytes; 105 grows from 94 to 99, and the final interval
+absorbs five bytes. Complete interval deviation falls from 416 to 406
+and field-bound unequal positions from 11,955 to 11,811, despite the
+larger extent. The CCh frame is unchanged; strict extent still rejects.
+
+The same source keeps one explicit rewind continuation for a waiting VM
+and a failed event lookup, without setting the wait bit on the failed
+lookup. In the successful event path, calculate the continuation, set the
+active bit, then publish the cursor, as in the native order. Capturing a
+widened event ID or collapsing the marker tests did not improve the full
+layout. Adding the separate opcode-73 bitfield to this combined source
+raises the deviation to 408 and is not selected.
+
+The VC9/CRT fixture passes all width/count mask combinations for both
+opcodes, including negative-zero literals and narrowing a referenced
+`16777217` to binary32. Consecutive 104/105 and 105/104 scripts verify
+that the later width lookup sees the count published by the earlier
+instruction. Three event cases distinguish signed IDs from other
+markers with the same low word. All 17 affected exact owners pass complete
+retained-object replays; the two real event paths and the inherited creator
+also pass scoped cold replays with zero differences.

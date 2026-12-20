@@ -163,8 +163,7 @@ Dispatch:
         event = vm->event;
         if (event) goto HandleEvent;
         vm->flags |= 0x2000;
-        AddStageTimerOffset(&vm->time, -1.0f);
-        goto FrameUpdate;
+        goto RewindAfterEvent;
     case 81:
         vm->time = vm->savedTime;
         vm->instruction = vm->savedInstruction;
@@ -732,16 +731,14 @@ Dispatch:
     case 104:
     {
         SetGeneratedMode(vm, 15);
-        const float narrowed = static_cast<float>(Real(vm, instruction, 0));
-        // Keep this width capture separate before joining the count read.
-        memcpy(&vm->width, &narrowed, sizeof(narrowed));
-        goto SetCount;
+        width = static_cast<float>(Real(vm, instruction, 0));
+        goto StoreWidth;
     }
     case 105:
         SetGeneratedMode(vm, 16);
-        width = static_cast<float>(Real(vm, instruction, 0));
+        width = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
+    StoreWidth:
         vm->width = width;
-    SetCount:
         vm->integers[0] = Integer(vm, instruction, 1);
         break;
     // Arithmetic and value services.
@@ -1106,8 +1103,9 @@ HandleEvent:
         vm->savedTime = vm->time;
         vm->savedInstruction = vm->instruction;
         SetStageTimer(&vm->time, marker->time);
-        vm->instruction = marker->Next();
+        Instruction *continuation = marker->Next();
         vm->flags |= 1;
+        vm->instruction = continuation;
         goto Dispatch;
     }
 RewindAfterEvent:
