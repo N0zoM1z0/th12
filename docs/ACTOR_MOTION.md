@@ -9,19 +9,16 @@ their names do not establish an original nominal class or translation unit.
 | --- | --- | ---: | --- |
 | 00464D50 | AdvanceSecondaryMotion | 84 | Exact |
 | 00464DB0 | ComposeSecondaryMotion | 243 | 236-byte frontier |
-| 00464EB0 | RecomposeSecondaryMotion | 202 | 202-byte frontier |
+| 00464EB0 | RecomposeSecondaryMotion | 202 | Exact |
 | 00465320 | QuantizeSecondaryMotionPosition | 99 | 88-byte frontier |
 | 00464780 | RotateSecondaryMotionPair | 86 | 90-byte frontier |
 | 00465280 | SecondaryMotionAngleDifference | 101 | Exact |
 | 00465390 | SecondaryMotionPair::SetPolar | 30 | Exact (inline-asm FSINCOS) |
 
-The two exact owners pass complete cold comparison, including all three callee
-fields for advance and all three constant fields for angle difference. The
-equal-size recomposition candidate moves the positive-zero constant field from
-native +AB to candidate +AE because component-copy scheduling differs. Its
-strict exhaustive-field check rejects it before byte comparison. No size-only
-or partial-body result receives credit. Other frontiers fail complete-size
-guards; no Oracle behavior changed.
+Advance and angle difference pass complete cold comparison, including all
+three callee fields for advance and all three constant fields for angle
+difference. Recomposition now passes with all eight linked fields. Other
+frontiers fail complete-size guards; no Oracle behavior changed.
 
 ## Physical record and actual callers
 
@@ -60,6 +57,24 @@ enabled and always quantizes XY, but does not add Cartesian velocity.
 The caller's saved radius is an argument for the later polar call. The angle
 difference helper actually consumes two floats and returns RET8; no unused
 third parameter is introduced from the caller's temporary outgoing stack area.
+
+### Match recomposition through a shared polar center
+
+After constructing the circular or elliptical offset, use one reference to
+`velocity` for all three polar-center reads. VC9 now stages the rounded X
+and Y components before publishing them and keeps the double positive-zero
+operand at native `+ABh` instead of `+AEh`. Taking the center by value grows
+the candidate to 226 bytes; changing the final aggregate assignment to
+`memcpy` preserves the former schedule and 26 role-bound differences.
+
+The selected cold primary is **202/202 exact**, including the native EBX
+receiver, all seven callee fields and the positive-zero operand. Advance's
+84-byte owner stays exact in the same image. Eight VC9/CRT cases cover both
+polar modes, positive and negative center Z, and both signed zeros. They
+check that only position changes, including when the center retains negative
+zero and the published Z is positive zero. This verifies the primary graph;
+the dispatcher and other callers can still choose different private registers.
+The scoped cold polar-primitive and world-position replays also pass.
 
 ## Math boundaries
 

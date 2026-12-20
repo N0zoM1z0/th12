@@ -104,6 +104,32 @@ int main()
     RecomposeSecondaryMotion(&motion);
     assert(motion.position.x == -2.93f && motion.position.y == -0.28f);
 
+    // Both polar modes publish a new position without touching the center.
+    // In particular, the center's negative zero survives even when the new Z is +0.
+    const unsigned int centerZ[] = {0x80000000, 0, 0x3fc00000, 0xc0000000};
+    for (unsigned int mode = 1; mode <= 3; mode += 2)
+    {
+        for (unsigned int i = 0; i < sizeof(centerZ) / sizeof(centerZ[0]); ++i)
+        {
+            SecondaryMotionView sample = {0};
+            sample.flags = 0x80 | mode;
+            sample.radius = 3.0f;
+            sample.ellipseRatio = 2.0f;
+            sample.position.x = -9.0f;
+            sample.position.y = -8.0f;
+            sample.position.z = -7.0f;
+            sample.velocity.x = 1.0f;
+            sample.velocity.y = 2.0f;
+            sample.velocity.z = FromBits(centerZ[i]);
+            SecondaryMotionView expected = sample;
+            expected.position.x = mode == 1 ? 4.0f : 7.0f;
+            expected.position.y = 2.0f;
+            expected.position.z = FromBits(centerZ[i] == 0x80000000 ? 0 : centerZ[i]);
+            RecomposeSecondaryMotion(&sample);
+            assert(!memcmp(&sample, &expected, sizeof(sample)));
+        }
+    }
+
     SecondaryMotionPair input = { 2.0f, 3.0f }, output;
     RotateSecondaryMotionPair(&output, &input, 0.0f);
     assert(output.x == 2.0f && output.y == 3.0f);

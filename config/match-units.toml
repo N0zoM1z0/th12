@@ -5200,7 +5200,6 @@ functions = ["RecomposeSecondaryMotion"]
 symbol = "?RecomposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z"
 target_address = 0x00464EB0
 size = 202
-frontier = true
 linkages = [
   { offset = 41, type = "REL32", symbol = "?SetPolar@SecondaryMotionPair@@QAEXMM@Z", target = 0x00465390 },
   { offset = 68, type = "REL32", symbol = "?SecondaryMotionAngleDifference@@YGMMM@Z", target = 0x00465280 },

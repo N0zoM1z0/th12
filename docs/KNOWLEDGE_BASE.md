@@ -7308,8 +7308,11 @@ The shared [world-position provider](ACTOR_POSITION.md#match-the-complete-world-
 now matches all 306 bytes in its cold primary graph. The final local
 subtraction shares an offset-vector reference; paired with the reordered
 Y/Z additions, this restores x87 load and store scheduling without
-changing bounds or quantization. Other callers can still choose a
-different private register assignment for the same source.
+changing bounds or quantization. The [polar recomposition provider](ACTOR_MOTION.md#match-recomposition-through-a-shared-polar-center)
+uses the analogous shared center reference and matches its whole 202-byte
+primary contribution. Its Z calculation still adds double positive zero;
+signed zero in the source center survives. Other callers can still choose
+a different private register assignment for the same source.
 
 For the [actor creator](ACTOR_CONSTRUCTION.md), the flag25 update's native
 load/XOR is separated from its mask/final XOR by the independent +234h

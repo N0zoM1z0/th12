@@ -56,8 +56,9 @@ void __stdcall RecomposeSecondaryMotion(SecondaryMotionView *self)
             local.x = self->ellipseRatio * local.x;
             RotateSecondaryMotionPair(&offset, &local, self->tilt);
         }
-        CameraVector position = { self->velocity.x + offset.x,
-            self->velocity.y + offset.y, static_cast<float>(self->velocity.z + 0.0) };
+        const CameraVector &center = self->velocity;
+        CameraVector position = { center.x + offset.x,
+            center.y + offset.y, static_cast<float>(center.z + 0.0) };
         self->position = position;
     }
     QuantizeSecondaryMotionPosition(self);
