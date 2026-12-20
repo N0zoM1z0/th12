@@ -4956,6 +4956,13 @@ credit. The leaf dependency gate passes; complete actor execution remains open.
 Actual state calls consume the returned name through auxiliary release/main
 reset, actual lookup and scheduling, independently supporting the pointer type.
 
+In the [actor state update's damage window](ACTOR_STATE_UPDATE.md#preserve-the-normal-coff-reference-accessor-call-boundary),
+the earlier distortion-active bit is retained across the reference-status
+call, but contact, selection and the later distortion frame are reread.
+The actual normal-COFF accessors retain their two exact bodies while making
+those live reads visible in the caller. The different late distortion-load
+layout and the unaligned caller frame still prevent exact closure.
+
 ## Actor pair tween is a distinct physical copy of the existing ANM pair owner
 
 Full target-to-target comparison of actor 0041C020/673 and animation 00458E40/673

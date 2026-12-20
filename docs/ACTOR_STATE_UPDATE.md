@@ -235,8 +235,8 @@ before calling the stepper and read its live coordinates afterwards. The
 fixture uses distinct stepper writes and changes the scheduler scale between
 calls to distinguish both orders.
 
-The selected primary updater still cold-builds at **4,783/4,773** with 137
-fields and rejects on size. In the receipt-checked dispatcher graph with
+At that checkpoint the primary updater cold-built at **4,783/4,773** with
+137 fields and rejected on size. In the receipt-checked dispatcher graph with
 the actual scheduler, state shrinks from **4,833 to 4,817**: the two scheduler
 prefixes recover eight native bytes each, while the tweens recover 32 bytes
 of aggregate offset/address scheduling. The scheduler's complete 142-byte
@@ -250,3 +250,36 @@ state graph, even after removing the direct tween probes, leaves state at
 4,783 bytes, the vector step at 906/883 and the pair step at 688/673. Its
 scheduler uses a different 140-byte contribution, not the accepted actor
 caller graph's 142-byte owner.
+
+### Preserve the normal-COFF reference-accessor call boundary
+
+The latest baseline cold replay before the profile change was
+**4,639/4,773** with 137/141 decoded and bound roles. Both timer reset calls
+were already present; repeating the earlier `/Ob0` control on the timer
+provider did not change this baseline. The remaining gap was four owner
+loads in the damage phase, including the live reads after
+`SecondaryActorReferenceStatus`.
+
+The selected state-update recipe links the existing
+`SecondaryReferenceAccessors.cpp` as normal COFF, keeping its two
+already-exact accessors visible as actual separately compiled calls. The
+real status call remains; VC9 no longer reuses the earlier contact,
+selection and distortion owners across this call and its joined path.
+This also changes caching later in the body: two flash/mesh-phase address
+loads of the distortion gate are still missing. The resulting complete
+owner is **4,654/4,773**, with **139/141** roles, no extra or unbound fields,
+and a 60h unaligned frame (native aligned 5Ch). The same-offset bound
+byte difference count is 4,513 (before: 4,493). Both PDB contributions
+have the native extents (21 and 32 bytes). The actual support object's
+complete function bytes and relocations agree with the two independently
+cold-replayed exact COFF units. Strict complete-size comparison rejects
+state update; this is a selected graph correction, not an exact match or
+proof of the original translation-unit partition.
+
+Targeted volatile-owner controls can retain all 141 roles but introduce
+an unaligned 78h frame and larger same-offset differences. They are not
+selected. The real-CRT source fixture passes 16 post-callback combinations
+with replacement contact, selection and distortion owners, frames
+102–113 around the inclusive 103–112 window, and both selection and
+contact gates. It also distinguishes the earlier active-bit sample from
+the replacement frame read. The fixture does not run the diagnostic PE.

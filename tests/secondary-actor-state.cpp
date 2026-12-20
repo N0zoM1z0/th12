@@ -47,7 +47,7 @@ template<class T> T *Storage()
 
 Gate before, after;
 SecondaryContactOwnerView *contact, *replacement;
-SessionVmOwner43c4View *selection;
+SessionVmOwner43c4View *selection, *selectionReplacement;
 SceneAnimationVmView *primary;
 SecondaryActorConstructionView *actor;
 int schedulerCalls, resetCalls, damageCalls, referenceCalls, subtractCalls, soundCalls, tweenCalls;
@@ -68,6 +68,8 @@ void Reset()
     memset(contact, 0, sizeof(*contact));
     memset(replacement, 0, sizeof(*replacement));
     memset(selection, 0, sizeof(*selection));
+    memset(selectionReplacement, 0, sizeof(*selectionReplacement));
+    g_SessionOwner43c4 = selection;
     memset(&before, 0, sizeof(before));
     memset(&after, 0, sizeof(after));
     PublishGate(&before);
@@ -150,18 +152,31 @@ void TweenReadsLiveMotionCoordinates()
 
 void DamageSamplesAndThresholdRestart()
 {
-    for (int blocked=0; blocked<2; ++blocked)
+    const int frames[] = {102, 103, 112, 113};
+    for (unsigned int i = 0; i < sizeof(frames) / sizeof(frames[0]); ++i)
     {
-        Reset();
-        actor->state.flags |= 0x400000;
-        before.frame = 93; before.flags = 1;
-        after.frame = 105; after.flags = 1;
-        replacement->flags = blocked ? 4 : 0;
-        replaceOwners = true;
-        damageValue = 150;
-        assert(Update() == 0);
-        assert(referenceCalls == 1 && damageCalls == 1);
-        assert(subtractCalls == blocked && appliedDamage == (blocked ? 30 : 0));
+        for (int selected = 0; selected < 2; ++selected)
+        {
+            for (int blocked = 0; blocked < 2; ++blocked)
+            {
+                Reset();
+                actor->state.flags |= 0x400000;
+                before.frame = 93; before.flags = 1;
+                // The second window uses the new frame, but the active bit
+                // already captured before the reference-status callback.
+                after.frame = frames[i]; after.flags = 0;
+                selectionReplacement->selectionGate = selected;
+                replacement->flags = blocked ? 4 : 0;
+                replaceOwners = true;
+                damageValue = 150;
+                assert(Update() == 0);
+                assert(referenceCalls == 1 && damageCalls == 1);
+                assert(g_SessionOwner43c4 == selectionReplacement && !selection->selectionGate);
+                const bool suppressed = !blocked && selected && frames[i] >= 103 && frames[i] <= 112;
+                assert(subtractCalls == (suppressed ? 0 : 1));
+                assert(appliedDamage == (suppressed ? 0 : (blocked ? 30 : 6)));
+            }
+        }
     }
 
     Reset();
@@ -237,7 +252,7 @@ int __stdcall SecondaryActorReferenceStatus()
     ++referenceCalls;
     assert(replaceOwners);
     PublishGate(&after);
-    selection->selectionGate = 1;
+    g_SessionOwner43c4 = selectionReplacement;
     g_SecondaryActorReferences = reinterpret_cast<SecondaryActorReferencesView *>(replacement);
     return 1;
 }
@@ -281,13 +296,14 @@ int main()
     contact = Storage<SecondaryContactOwnerView>();
     replacement = Storage<SecondaryContactOwnerView>();
     selection = Storage<SessionVmOwner43c4View>();
-    g_SessionOwner43c4 = selection;
+    selectionReplacement = Storage<SessionVmOwner43c4View>();
     g_SessionOwner43e4 = Storage<SessionHostStorageView>();
     FlashThresholds();
     MeshRetainsAmplitudeButResamplesFrame();
     TweenReadsLiveMotionCoordinates();
     DamageSamplesAndThresholdRestart();
     free(g_SessionOwner43e4);
+    free(selectionReplacement);
     free(selection);
     free(replacement);
     free(contact);
