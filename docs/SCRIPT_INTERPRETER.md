@@ -675,3 +675,34 @@ whole-owner deviation. An explicit time guard after the timed jump grows
 opcode 12 to 59 bytes and moves part of the common loop tail. None is
 selected. The scoped [float argument provider](SCRIPT_VALUES.md#limit-the-float-arguments-index-seed-to-the-typed-pop-path)
 recovers two native field offsets without changing the interpreter body.
+
+### Snapshot the dispatch cursor at each time check
+
+At each iteration capture the active instruction, check its signed time,
+then use the same snapshot for the difficulty mask and opcode selection.
+Keep the live reread for the ordinary advance: a host callback can replace
+the current instruction before returning. The negated ordered comparison
+also preserves the native no-dispatch path when the VM time is NaN.
+
+A scoped cold build reproduces the complete retained link, including
+opcode 12's native **21/21** instruction sequence (was 16/21). The timed
+arm publishes the pointer itself and jumps to the timed recheck, without
+sharing the normal size-based advance. Both conditional jumps still use
+the same timed arm. The complete **7,182/7,194** owner retains the 120h
+frame, all 198 roles, 64 local fields and all 90 selector bytes. Full
+role-bound unequal positions fall from 6,687 to 6,470. Interval deviation
+moves from 41 to 42: 12 now agrees, but the cursor change moves code in
+16, 30 and the stop epilogue. Strict extent still rejects the owner.
+
+The VC9/CRT fixture passes five new cases: unordered VM time does not
+execute a hook, normal advance follows the replacement cursor installed by
+a host callback, and each timed jump runs a target whose time equals the
+new script time without visiting the fall-through stop. Scoped cold replays
+of thread start, the polar pair and the actor-context scheduler remain exact.
+
+Keeping a cursor local live through the bottom of the loop adds a stack
+flag write to the timed arm. Using the captured instruction's indexed
+word for opcode 16 restores its `SHR` but, combined with the top-of-loop
+capture, folds the timed pointer publication again. Reusing the angle
+operand slots or a shared frame-transfer cell likewise does not close the
+complete owners. These controls are not selected.

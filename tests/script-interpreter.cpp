@@ -43,6 +43,17 @@ struct Manager : SecondaryManager
     virtual float ReadGlobalFloat(int reference) { assert(reference == -2); return globalReal; }
     virtual float *GlobalFloatPointer(int reference) { assert(reference == -2); return &globalReal; }
 };
+struct RedirectingExecutionManager : Manager
+{
+    SecondaryInstruction *replacement;
+    explicit RedirectingExecutionManager(SecondaryInstruction *target) : replacement(target) {}
+    virtual int ExecuteInstruction()
+    {
+        ++hooks;
+        main.instruction = replacement;
+        return 0;
+    }
+};
 struct AliasedDestinationManager : Manager
 {
     virtual int *GlobalIntPointer(int reference)
@@ -443,6 +454,41 @@ void AliasedAssignments()
 }
 void Control()
 {
+    {
+        Manager m; Stream s;
+        SecondaryInstruction *hook = s.Add(999);
+        m.main.instruction = hook;
+        m.main.time = Bits(0x7fc01234u);
+        assert(RunSecondaryScript(&m.main, 0.5f) == 0);
+        assert(m.main.instruction == hook && m.hooks == 0 && m.main.time != m.main.time);
+    }
+    {
+        Stream s;
+        SecondaryInstruction *hook = s.Add(999);
+        s.Add(1); // The pre-callback cursor must not determine the advance.
+        SecondaryInstruction *replacement = s.Add(1);
+        SecondaryInstruction *future = s.Add(0, 0, 0, 100);
+        RedirectingExecutionManager m(replacement);
+        m.main.instruction = hook;
+        assert(RunSecondaryScript(&m.main, 0.5f) == 0);
+        assert(m.main.instruction == future && m.hooks == 1 && m.main.time == 0.5f);
+    }
+    for (int opcode=12; opcode<=14; ++opcode)
+    {
+        Manager m; Stream s;
+        SecondaryInstruction *jump = s.Add(opcode, 2);
+        s.Add(1); // A taken jump bypasses the ordinary advance.
+        SecondaryInstruction *target = s.Add(999, 0, 0, 3);
+        SecondaryInstruction *future = s.Add(0, 0, 0, 100);
+        Args(jump)[0].integer = reinterpret_cast<unsigned char *>(target) -
+            reinterpret_cast<unsigned char *>(jump);
+        Args(jump)[1].integer = 3;
+        m.main.instruction = jump;
+        if (opcode != 12) PushFloat(m, opcode == 14 ? 1.75f : 0.75f);
+        assert(RunSecondaryScript(&m.main, 0.5f) == 0);
+        assert(m.main.instruction == future && m.hooks == 1 && m.main.time == 3.5f);
+        assert(m.main.stack.top == 0);
+    }
     for (int opcode=12;opcode<=14;++opcode)
     {
         Manager m; Stream s; SecondaryInstruction *jump=s.Add(opcode,2);

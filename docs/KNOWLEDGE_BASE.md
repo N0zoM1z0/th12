@@ -7461,11 +7461,13 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   the interval owner has no runtime flags gate. See
   [REPLAY_INDEPENDENT_PRESENTATION.md](REPLAY_INDEPENDENT_PRESENTATION.md).
 
-- Script interpreter 00467170: the timed jump payload is a signed
-  relative displacement and signed script time. Nine backward-target CRT
-  examples pass; complete retained-provider diagnostic preserves all
-  198 roles, 90 selector bytes, 120h frame and interval deviation 41.
-  See [SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md).
+- Script interpreter 00467170: the timed jump payload contains a signed
+  relative displacement and signed script time. Snapshot the instruction
+  for the time gate and dispatch, but use the live cursor to advance after
+  a host callback. This recovers opcode 12's direct pointer store and jump
+  to the time check. Cold comparison retains all 198 roles, the 90 selector
+  bytes and the 120h frame; the whole owner still fails exact comparison.
+  See [SCRIPT_INTERPRETER.md](SCRIPT_INTERPRETER.md#snapshot-the-dispatch-cursor-at-each-time-check).
 
 - Independent replay lifetime 0043AE50/0043B6D0: actual inline constructor
   emitted as a 45-byte primary owner under /Ob0; deleting entry retains

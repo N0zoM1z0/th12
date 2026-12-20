@@ -206,9 +206,10 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
     // Reuse the float operand home for arithmetic and coordinate capture.
     float arithmeticRight;
     if (!self->instruction) return -1;
-    while (static_cast<double>(self->instruction->time) <= self->time)
+    for (;;)
     {
         SecondaryInstruction *instruction = self->instruction;
+        if (!(static_cast<double>(instruction->time) <= self->time)) break;
         int opcode = instruction->opcode;
         bool advance = true;
         if (self->difficulty & instruction->difficulty)
