@@ -47,6 +47,9 @@ All three native call sites require BindScript's real file/VM/script protocol.
 Keep this natural source declaration; the five actual callers above provide
 meaningful future private-ABI context. No fake register convention, unused
 argument, forced save, manufactured return or comparator exception is added.
+The [ordinary binder](SCENE_ANIMATION_FACTORY.md#match-both-binders-through-the-actual-capture-caller)
+now compares exact through the real normal-COFF surface-capture caller.
+That callee match does not establish exactness for this capture owner.
 
 ## Actual source integration
 

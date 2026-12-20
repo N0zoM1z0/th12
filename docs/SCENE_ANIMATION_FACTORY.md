@@ -14,16 +14,16 @@ flags, reset policy or factory signature was copied as a TH12 contract.
 | 00461350 | PublishSceneVmSecondaryBack | 123 | 123 | exact, title caller graph |
 | 004613D0 | PublishSceneVmSecondaryFront | 118 | 118 | exact, title caller graph |
 | 004621C0 | AllocateSceneAnimationVm | 200 | 200 | exact |
-| 00454D10 | BindSceneAnimationScript | 223 | 200 | frontier |
-| 00454DF0 | BindSceneAnimationScriptAtPosition | 228 | 228 | exact |
-| 004615A0 | CreateSceneAnimationVmId | 369 | 373 | frontier, general caller context |
+| 00454D10 | BindSceneAnimationScript | 223 | 223 | exact, actual surface-capture graph |
+| 00454DF0 | BindSceneAnimationScriptAtPosition | 228 | 228 | exact, same graph |
+| 004615A0 | SceneAnimationFileView::CreateVmId | 369 | 363 | frontier, cold title caller context |
 
 Each complete contiguous body was decoded and independently traversed: all
 instructions are reachable, every branch stays in its owner, and there are no
 external interior entries or inline tables. Following CC padding is excluded.
 Original authorship, names, nominal class definitions and production TU layout
-remain unknown. The declaration-only interpreter at 00455630 is outside this
-batch; its initial 12544-byte inventory extent remains provisional.
+remain unknown. The current graph links the [interpreter source](ANIMATION_VM_EXECUTION.md)
+at 00455630; its own full comparison remains nonexact.
 
 ## TH12 physical storage and ordering
 
@@ -104,16 +104,18 @@ by Stage's actual 8+3 member-array constructor callbacks; see
 [SCENE_ANIMATION_LIFECYCLE.md](SCENE_ANIMATION_LIFECYCLE.md). No artificial callback
 or callee-ABI waiver was added. The standalone normal-COFF constructor and the
 linked callback producer both retain the required ECX constructor entry.
-The ordinary binder remains nonexact. The early menu
-builds were 116/123 for back publication, 93/118 for front publication,
-and 200/223 for the binder. All four native
+The early menu builds were 116/123 for back publication, 93/118 for front
+publication, and 200/223 for the ordinary binder, before the actual title
+and capture graphs were retained. All four native
 publishers take the VM in EBX and the hidden ID output in EAX and return
 without stack cleanup. The front variants retain the successor-repair branch
 of `InsertAfter` even though the new node was cleared just before it. The
 native clear writes owner, next, then previous. The initial 193/369
 factory result specialized the layer, null position and zero flags to the
-menu caller. The current position-binder graph has a general 373/369 factory
-with all publication routes still present. It is not an exact factory.
+menu caller. The earlier position-binder graph had a 373/369 factory
+with all publication routes still present. The selected title graph now
+binds the actual member rather than the free-function adapter; that
+factory body is still nonexact.
 
 The positioned binder captures the script pointer once after `Reset` and
 writes both instruction fields from it. The second table load previously
@@ -127,6 +129,27 @@ range has no encoded absolute or interior references. The real interpreter
 CRT fixture verifies independent XYZ, reset-before-copy on an aliased
 position, script execution and missing/busy clears. This does not prove the
 full state update or game runtime.
+
+### Match both binders through the actual capture caller
+
+The regular binder also reads the script pointer just once **after** reset,
+then publishes the same value to VM+3ECh and +3F0h. Do not reuse the
+pre-reset existence check or load the table again between the two stores.
+In the retained graph, the second load made the ordinary binder 232 bytes;
+a single live capture recovers 223/223 and every native field offset. A
+normal-COFF binder control keeps the file ABI but does not recover the
+native aligned entry and private Reset input. Keep the actual caller as
+normal COFF, not the binder.
+
+The selected cold producer retains the normal-COFF `CaptureRuntimeSurfaces`
+caller, the real typed general creator and the interpreter. The ordinary
+entry has ECX file, stacked VM and script, eight-byte stack alignment and
+`RET 8` without forced alignment or dummy storage. The two primary
+contributions replay **223/223 and 228/228** with zero differences,
+including all five linked fields in each. The focused factory/record-cleanup
+CRT suite passes the regular and positioned binding, clear paths and
+renderer replacement cases. These matches do not make the callers or
+interpreter exact.
 
 Earlier menu/sound owners were cold replayed after the shared factory declaration
 was introduced; state 82, pop 48 and sprite binding 392 remain separately accepted.

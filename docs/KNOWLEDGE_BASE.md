@@ -2872,6 +2872,12 @@ An inline header definition allows the actual factory TU to emit the native
 
 ## Animation binding lookup and position propagation
 
+The ordinary and positioned script binders both capture the script once
+**after reset**, then publish it to the two VM cursors. The real normal-COFF
+surface-capture caller and typed factory keep the two private calling
+conventions separate. [Both complete binder owners](SCENE_ANIMATION_FACTORY.md#match-both-binders-through-the-actual-capture-caller)
+are exact in the shared graph; the caller and factory owner are not.
+
 The 79-byte lookup at 00461920 rejects zero ID before renderer access, then
 searches lists +8856B8/+8856C0 in order with first-match precedence. Clear and
 validate wrappers erase missing IDs; they do not allocate replacements.
