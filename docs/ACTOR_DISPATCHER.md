@@ -2433,3 +2433,11 @@ the row reader even when the record address is recalculated. Qualifying both nar
 count locals keeps all calls and comes within two bytes for 522, but adds
 stack stores and reloads not present in the native arm. That control is
 not selected.
+
+With the staged distortion-slot provider, the retained dispatcher again
+has **17,624/17,740** bytes, all 486 call roles and interval deviation
+192. A nested row switch adds three reader sites, while an inline
+selector reused by both counts adds two. Copying 523's polar pair as raw
+words shortens the interval to 120/117 but replaces the native x87
+component copies with integer stores. Neither the selector controls nor
+the raw copy replaces the maintained source.

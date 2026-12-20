@@ -61,21 +61,14 @@ int __stdcall ComputeSecondaryDamage(const CameraVector *position,const CameraVe
         if(hit && hit(references,shot,position)) continue;
         descriptor=shot->descriptor;
         shot->hit=1;
-        unsigned char type=descriptor->type;
-        if(type==2)
+        const unsigned char type = descriptor->type;
+        if (type == 2 && !shot->signaled)
         {
-            if(!shot->signaled)
-            {
-                SignalSecondaryAnimationEvent(AnimationVmId(shot->animationId),2);
-                shot->signaled=1;
-            }
-            if(shot->time.IsNewMultiple(4)) damage=AddDamage(damage,shot->damage);
+            SignalSecondaryAnimationEvent(AnimationVmId(shot->animationId), 2);
+            shot->signaled = 1;
         }
-        else if(type==4)
-        {
-            if(shot->time.IsNewMultiple(4)) damage=AddDamage(damage,shot->damage);
-        }
-        else damage=AddDamage(damage,shot->damage);
+        if ((type != 2 && type != 4) || shot->time.IsNewMultiple(4))
+            damage = AddDamage(damage, shot->damage);
         descriptor=shot->descriptor;
         if(descriptor->type==2 || descriptor->type==4) continue;
 

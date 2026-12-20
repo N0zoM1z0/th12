@@ -254,3 +254,29 @@ Using an integer clock cursor changes the area loop to 1,381/1,438, but
 selects EBP for the clock and ESI for the flags instead of native EDI clock
 and EBX record. A second explicit cursor coalesces back to the maintained
 1,375-byte body. The address forms are not retained.
+
+## Share the sustained-shot timer predicate
+
+Native `0043A0A5` is the common timing path for type 2 and type 4.
+Signal the beam first if needed, then test the captured type and invoke
+`IsNewMultiple(4)` from one call site. Other types add damage without a
+period check. The record's descriptor is still reloaded before deciding
+whether to replace the animation.
+
+With the current providers, the former source emits two timer calls in
+both the standalone and actual actor-state graphs. The selected cold
+primary is **1,349/1,438**, with all 23 native roles instead of 24; the
+standalone former-source relink was 1,378 bytes. The actual state graph
+relink reduces the damage provider from 1,371 to 1,356 bytes and removes
+its extra timer call without changing the state owner's 4,654 bytes or
+139 roles. These changes restore a native continuation, not the native
+extent, embedded stack layout or private callee registers. The existing
+real-CRT damage/contact fixture passes in both lock modes, including the
+beam's once-only event, type 4 without signaling, and equal-frame and
+period-multiple behavior.
+
+The typed factory control keeps all three replacement calls and advances
+standalone field positions, but still passes position in EDI rather than
+ECX. In the actual state graph it worsens the damage provider's role-bound
+byte comparison and is not selected. Reversing the second bottom operand
+order also creates an unbound constant and is not selected.
