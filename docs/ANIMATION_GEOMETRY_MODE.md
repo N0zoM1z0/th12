@@ -121,8 +121,15 @@ arguments, and the complete rounded/unrounded bodies grow from 1,116/1,029
 to 1,158/1,069 (native 1,141/1,041). The VM retains its full field roles:
 interval deviation falls from 406 to 404, but field-bound differences rise
 by 64. Sharing two rounded sum vectors, including alternating their roles
-across corner writes, does not resolve that tradeoff. No selector or
-geometry source change is selected.
+across corner writes, does not resolve that tradeoff.
+
+Combining the live parent captures with the rotated builder's actual
+paired x87 reduction reaches **108/108** and all eight selector roles in
+the retained VM graph. This still leaves 61 role-bound differing positions.
+In particular, the rounded and rotated calls each push one more corner
+than native, and the unrounded call stacks the first corner instead of the
+VM. Equal selector size does not close the builder ABIs or make the VM
+more exact. No selector or geometry source change is selected.
 
 Canonical acceptance remains separate from boundary/source review. It requires
 a current cold receipt, full primary-source public PDB contribution, PE/MAP/PDB
