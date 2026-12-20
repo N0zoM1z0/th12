@@ -121,8 +121,6 @@ int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, int index)
 
 float __stdcall ReadSecondaryFloatArgument(SecondaryVm *self, int index)
 {
-    SecondaryValue result;
-    result.integer = index;
     if (self->instruction->references & ReferenceMask(index))
     {
         SecondaryValue *argument = Argument(self, index);
@@ -131,6 +129,9 @@ float __stdcall ReadSecondaryFloatArgument(SecondaryVm *self, int index)
                 self->stack.data + (self->stack.frame + static_cast<int>(argument->real)));
         if (argument->real == -1.0f)
         {
+            // An empty pop leaves the incoming index bits in the result cell.
+            SecondaryValue result;
+            result.integer = index;
             PopFloat(&self->stack, &result.real);
             return result.real;
         }

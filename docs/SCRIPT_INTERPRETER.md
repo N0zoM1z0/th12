@@ -666,3 +666,12 @@ subtraction can reach 7,194 bytes and retain the 120h frame, but clones the
 integer push in opcode 61. Splitting the angle cells or naming the equality
 and inequality push continuation does not recover the native roster.
 These controls are not exact and do not replace the selected interpreter.
+
+With the current providers, grouping the two comparison operands into a
+struct moves several previously matching cases and raises interval
+deviation from 41 to 91 at the same extent. Sharing angle result homes
+with post-decrement, time adjustment or float push also increases
+whole-owner deviation. An explicit time guard after the timed jump grows
+opcode 12 to 59 bytes and moves part of the common loop tail. None is
+selected. The scoped [float argument provider](SCRIPT_VALUES.md#limit-the-float-arguments-index-seed-to-the-typed-pop-path)
+recovers two native field offsets without changing the interpreter body.

@@ -22,7 +22,7 @@ struct GlobalFixture : SecondaryGlobalInterface
 struct InstructionFixture
 {
     SecondaryInstruction header;
-    SecondaryValue values[4];
+    SecondaryValue values[16];
 };
 
 static void PushInteger(SecondaryVm *vm, int integer)
@@ -96,6 +96,26 @@ int main()
     assert(result.bits == 2);
     PushInteger(&vm, 33);
     assert(ReadSecondaryFloatArgument(&vm, 2) == 33.0f);
+
+    // Empty typed pops return the raw argument index, not its numeric float.
+    // Successful pops use the same result word and leave lower entries intact.
+    const int indices[] = {0, 2, 7, 15};
+    for (unsigned int i = 0; i < sizeof(indices) / sizeof(indices[0]); ++i)
+    {
+        const int index = indices[i];
+        instruction.values[index].real = -1.0f;
+        instruction.header.references = static_cast<unsigned short>(1u << index);
+        result.real = ReadSecondaryFloatArgument(&vm, index);
+        assert(result.bits == static_cast<unsigned int>(index) && vm.stack.top == 0);
+        PushInteger(&vm, 123);
+        PushInteger(&vm, 16777217);
+        assert(ReadSecondaryFloatArgument(&vm, index) == 16777216.0f && vm.stack.top == 8);
+        PushFloat(&vm, -0.0f);
+        result.real = ReadSecondaryFloatArgument(&vm, index);
+        assert(result.bits == 0x80000000u && vm.stack.top == 8);
+        assert(ReadSecondaryIntReference(&vm, -1) == 123 && vm.stack.top == 0);
+    }
+    instruction.header.references = 1u << 2;
     instruction.values[2].integer = -4;
     assert(ReadSecondaryIntArgument(&vm, 2) == 91);
     assert(globals.slot == 1 && globals.lastReference == -4);

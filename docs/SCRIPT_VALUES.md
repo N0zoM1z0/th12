@@ -163,3 +163,39 @@ edges into the shared script value owners are native; a path from the
 canonical scheduler or dispatcher to these wrappers has not been found.
 Do not invent a runtime edge to force their calling convention into a
 selected graph.
+
+### Limit the float argument's index seed to the typed-pop path
+
+Literal, stack-offset and global-reference reads do not use an index seed.
+Create the `SecondaryValue` only in the `-1.0f` arm, where a failed typed
+pop returns the argument index as a raw float word. The real interpreter
+caller then emits the first conversion and the minus-one field at
+native offsets **45/65** (previously 49/69). The third field remains at
+155 instead of 151: the 179-byte body still materializes the index in
+its result home later in the pop arm, instead of using the index already
+saved on the native stack. In the retained caller graph the complete
+role-bound diagnostic goes from 151 to 89 differing positions. Cold
+primary replay reproduces **179/175**, all three fields and 89 differing
+positions; strict comparison rejects the extent.
+
+The retained `RunSecondaryScript` body is unchanged at 7,174 bytes:
+all non-link bytes and the complete field identities, positions and
+local destinations agree across the two provider re-links. The actual actor
+dispatcher relink also retains its 17,624-byte extent, 486 calls and
+interval deviation 192. Binding the index as the pop output directly
+instead pushes it on the stack in the
+private ABI, and the byte-copy variant also introduces a copy-back.
+The 185-byte failure-only seed variant grows a separate epilogue; the
+size-preference control outlines the pop. None is selected.
+
+The interpreter's integer argument provider retains the native extent and
+conversion position. Signed, word-sized and byte-cursor controls either
+leave the two differing bytes alone or change other operand encodings.
+Using the already shared pop did not reproduce the native `add -4`.
+
+The VC9/CRT value and interpreter fixtures pass. Four argument indices
+exercise the empty seed word, conversion of an integer not representable
+in binary32, negative-zero transfer, and preservation of the lower stack
+word. The independent integer and float reference readers and float
+destination still compare with zero differences in the refreshed cold
+value graph.
