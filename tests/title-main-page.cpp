@@ -191,6 +191,29 @@ int main()
     g_RenderBatch = reinterpret_cast<RenderBatchView *>(registry);
     g_ReplayRecordingWorkspace = reinterpret_cast<ReplayRecordingWorkspacePrefixView *>(stored);
 
+    // A missing or stale vertical ID is replaced; a live second-registry
+    // root is kept. In all cases the new horizontal root gets its own ID.
+    for (int verticalState = 0; verticalState < 3; ++verticalState)
+    {
+        Reset();
+        menu->state = 1;
+        scene->time.current = 180;
+        if (verticalState == 1) AtId(0x720) = 0x12345678u;
+        if (verticalState == 2)
+            AtId(0x720) = CreateSceneAnimationVmId(stored, 0, 23, 0, 0).value;
+        const unsigned int previousVertical = AtId(0x720);
+        const int priorPublished = published;
+        Step();
+        assert(published == priorPublished + (verticalState == 2 ? 1 : 2));
+        assert((AtId(0x720) == previousVertical) == (verticalState == 2));
+        assert(Slot(0) != AtId(0x720));
+        SceneAnimationVmView *root = Find(Slot(0));
+        SceneAnimationVmView *vertical = Find(AtId(0x720));
+        assert(root && root->scriptId == 0 && root->drawNode.next);
+        assert(vertical && vertical->scriptId == 0 && !vertical->drawNode.next);
+        assert(registry->first->vm == root && registry->second->vm == vertical);
+    }
+
     Reset(); Open();
     assert(scene->selection.excludedCount == 1 && scene->selection.excluded[0] == 1);
     // Moving up across locked Extra skips it and leaves native event 7.

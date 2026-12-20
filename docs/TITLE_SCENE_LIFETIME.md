@@ -1329,3 +1329,27 @@ selection returns improve that interval from 97/126 to 110/126 but leave
 one native return folded, increase the whole body to 5,216, and do not
 change the opening or interactive sizes. Qualifying the empty-count store
 gives the same result. Neither control is selected.
+
+## Read the two opening IDs from their result objects
+
+Name the horizontal and vertical `AnimationVmId` results before publishing
+them. Both stores now use the stack results rather than dereferencing the
+creator's returned pointer. In the cold actual creation graph the owner
+remains 5,204/5,092 bytes with all 156 decoded roles. The role-bound diagnostic
+goes from 4,879 to 4,876 differing positions; the strict comparator still
+rejects the contribution extent. The horizontal result reuses the incoming
+argument home, but the vertical result still uses the extra local slot.
+Reusing one named variable caused VC9 to dereference the second call's return
+pointer again; qualifying that variable also added a copy and grew the owner.
+
+At `004615A0` the native creator takes layer in EAX, position in ECX, and
+file/result/script/flags on the stack, and returns with `RET 10h`. The
+selected free-function graph has EAX and ECX reversed and swaps the file and
+result slots. A diagnostic file-member creation body with position before
+layer recovered both registers and the four stack argument roles in the
+actual title graph. The creator remained 363/369 bytes and the caller still
+used separate result homes and measured 5,204/5,092. No signature or shared
+provider recipe change is selected by this control.
+
+The real VC9/CRT fixture now checks missing, stale and live vertical IDs
+against the two registry heads, with a distinct horizontal root each time.

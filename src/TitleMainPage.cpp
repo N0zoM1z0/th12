@@ -154,11 +154,13 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
     case 1:
         if (scene->time.current == 180)
         {
-            Slot(scene, 0) = CreateSceneAnimationVmId(fields->file, 0, 23, 0, 0).value;
+            AnimationVmId rootId = CreateSceneAnimationVmId(fields->file, 0, 23, 0, 0);
+            Slot(scene, 0) = rootId.value;
             if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(fields->verticalVmId)))
             {
                 fields->verticalVmId = 0;
-                fields->verticalVmId = CreateSceneAnimationVmId(fields->verticalFile, 0, 23, 0, 0).value;
+                AnimationVmId verticalId = CreateSceneAnimationVmId(fields->verticalFile, 0, 23, 0, 0);
+                fields->verticalVmId = verticalId.value;
             }
             int item = 0;
             for (; item < scene->selection.position.current; ++item)

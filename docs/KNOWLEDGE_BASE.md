@@ -88,7 +88,9 @@ Normal/practice difficulty clamping writes the actor difficulty before
 selection, then writes the captured value again after selection. The
 [actual title creation graph](TITLE_SCENE_LIFETIME.md#main-menu-repeat-reads-and-difficulty-publication)
 now retains every native field role at 5,204/5,092 bytes; matching roles do
-not establish matching offsets or bytes.
+not establish matching offsets or bytes. [Opening creation](TITLE_SCENE_LIFETIME.md#read-the-two-opening-ids-from-their-result-objects)
+loads both results from their stack homes; the second home and private ABI
+are still open in the maintained graph.
 
 ## Primary animation alpha setup
 
