@@ -7298,6 +7298,12 @@ separates the relative-front flag reload from the release shared by absolute
 front and relative back. VC9 still merges the branch suffix and introduces
 an extra test in 272. Call-role multiplicity agrees across the whole owner;
 release fields, register contracts and fixed destinations do not yet agree.
+The [309/311 pair setup](ACTOR_DISPATCHER.md#reset-the-speed-tween-before-the-radius-tween-in-309311)
+initializes and resets the speed tween before the radius tween, just as
+its nonpositive-duration exit clears speed before radius. The second
+reset still precedes both motion recomposition and world-position update.
+The corrected arm retains its previous extent; equal length alone would
+not have detected the reversed destinations of the two reset calls.
 
 For the [actor creator](ACTOR_CONSTRUCTION.md), the flag25 update's native
 load/XOR is separated from its mask/final XOR by the independent +234h

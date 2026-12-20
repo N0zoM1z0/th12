@@ -955,8 +955,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         else
         {
-            PairTween(radiusTween, duration, mode, radiusInitial, radiusTarget);
             PairTween(speedTween, duration, mode, speedInitial, speedTarget);
+            PairTween(radiusTween, duration, mode, radiusInitial, radiusTarget);
             motion->flags |= 1;
             RecomposeSecondaryMotion(Motion(motion)); UpdateSecondaryActorPosition(this);
         }

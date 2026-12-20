@@ -2449,3 +2449,30 @@ recomputing it per rank band. Explicit high- and low-band joins preserve
 all 486 call roles but increase interval deviation from 192 to 230 and
 288 respectively; doing both gives 356. The low join also moves part of
 506's shared continuation. None is selected.
+
+### Reset the speed tween before the radius tween in 309/311
+
+For a positive duration, the native arm writes and resets the speed tween
+at `+324h`/`+360h` first, then the radius tween at `+39Ch`/`+3D8h`.
+The dispatcher had those two initializations reversed. The nonpositive
+path already clears both durations in native order. The selected change
+leaves both integer reads and all three float reads in place, and keeps
+motion recomposition and world-position update after both time resets.
+
+The scoped cold owner reproduces the retained link at **17,624/17,740**,
+with 143 ordered classes, 486 calls, 348/350 absolute fields and interval
+deviation 192. Changes to non-link bytes and bound field positions are confined
+to the **523/528**-byte 309/311 interval. The two calls now use the native
+tween order. The actual reset provider's 52 bytes and one field agree in the
+dispatcher graph, and its separate scoped cold exact replay passes. Strict
+comparison still rejects the dispatcher's extent.
+An alternate positive-first conditional reaches 528 bytes but does not
+reduce the complete interval deviation. Explicit pointer-selection splits
+and cached-opcode controls can change the interval by several bytes; they
+leave its duration and mode homes nonnative and can move neighboring code.
+
+The same retained graph confirms that an independent dynamic call through
+the actual general factory, either directly or through its adapter, leaves
+the 272 factory's stacked layer and **358-byte** provider unchanged. A
+second direct release guard still folds a front publisher; the resulting
+485-call owner is not selected.
