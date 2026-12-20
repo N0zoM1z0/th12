@@ -593,6 +593,26 @@ void EventWaitAndRestore()
     assert(!(vm.flags & 0x2001) && vm.savedTime.current == 29);
     assert(vm.savedInstruction == &fallback.commands[1].header);
 }
+void EventActiveBitWrite()
+{
+    Program program;
+    Command &write = program.Add(72, 0, 1);
+    program.Add(2);
+    // Opcode 72 takes the raw low operand bit even with a reference mask.
+    const unsigned int operands[] = {0, 1, 10000, 10001, 0xfffffffeu, 0xffffffffu};
+    const unsigned int preserved = 0xb35babf2u;
+    for (int initial = 0; initial < 2; ++initial)
+        for (unsigned int i = 0; i < sizeof(operands) / sizeof(operands[0]); ++i)
+        {
+            Vm vm; Start(vm, program);
+            vm.flags = preserved | initial;
+            vm.integers[0] = 1;
+            vm.integers[1] = 0;
+            write.args[0].bits = operands[i];
+            assert(Execute(vm) == 1 && !vm.instruction);
+            assert(vm.flags == (preserved | (operands[i] & 1u)));
+        }
+}
 void OffsetSnapshotAndSecondaryFlagWrites()
 {
     Program program;
@@ -2261,7 +2281,7 @@ int main()
     assert(pair.control2[0] == 7.0f && pair.control2[1] == 8.0f);
     assert(g_AnimationExternalVector.x == 1.0f && g_AnimationExternalVector.y == 2.0f);
     EntryAndClock(); FrameMotionPrecision(); FrameUvWrapBoundaries(); ArithmeticAndReferences(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic(); CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
-    ScalarResultTails(); EventWaitAndRestore(); OffsetSnapshotAndSecondaryFlagWrites();
+    ScalarResultTails(); EventWaitAndRestore(); EventActiveBitWrite(); OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();
     RelatedFactoryRecursion(); InheritedChildOffsets(); RoundedChildOffsets(); DefaultTweenControlCopies();
     ColorTweenOperandCaptures(); RotationTweenTargetCapture(); ScaleTweenOperandOrder(); UvTweenCapturesAndGeneratedContinuation(); RibbonParentAndCursorCaptures(); GeometryAndTweenPhase();

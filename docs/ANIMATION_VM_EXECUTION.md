@@ -941,3 +941,23 @@ child-offset helper restores D4h but grows the VM to 13,232 bytes and worsens
 interval deviation to 620; a native frame extent is not enough to select it. Selected cold regressions for
 `read-animation-float-argument-vm-context` (568/568) and
 `create-inherited-scene-animation-vm-id` (216/216) both remain exact.
+
+### Publish opcode 72 through the event-active bit
+
+At `004564B7`–`004564D5`, opcode 72 takes bit zero of the raw operand,
+updates VM+47Ch with a memory XOR and advances the instruction. The
+one-bit projection in the existing flags word recovers the eight-instruction
+shape and the 35-byte interval (was 39). Register assignments still differ.
+The cold owner is **13,088/12,992** bytes, retains all 435 linked roles and
+112 switch slots, and lowers interval deviation from 476 to 472. The
+CCh/D4h frames are still different and the strict extent rejects. The real
+VC9/CRT fixture covers both incoming bit values, raw operands with high bits,
+and reference-marked words that must not be resolved. The two actual event
+providers still cold-compare exact at 102 and 129 bytes.
+
+Bitfield controls for opcode 65's two packed values and opcode 66's mode
+left the overall extent and interval deviation unchanged. Applying a
+bitfield to opcode 89 alongside 72 folds its continuation and raises
+interval deviation to 492 despite the further size reduction. Qualifying
+both packed stores in opcode 65 widened the frame and increased extent.
+Only the independent opcode-72 projection is selected.

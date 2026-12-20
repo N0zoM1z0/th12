@@ -499,7 +499,7 @@ Dispatch:
         SubtractStageTimerFrames(&vm->time, Integer(vm, instruction, 0));
         break;
     case 72:
-        SetBits(vm->flags, 1, instruction->Operands()[0].bits);
+        vm->primaryFlags.eventActive = instruction->Operands()[0].bits;
         break;
     case 65:
         SetBits(vm->flags, 0x180000,

@@ -54,7 +54,8 @@ struct AnimationVmExecutionView
         unsigned int flags;
         struct
         {
-            unsigned int lowFlags : 23;
+            unsigned int eventActive : 1;
+            unsigned int otherLowFlags : 22;
             unsigned int generatedMode : 5;
             unsigned int highFlags : 4;
         } primaryFlags;
