@@ -318,7 +318,10 @@ current script binder: **13,056/12,992**, all 435 linked roles, and 112
 switch entries. Opcode 48 moves from **352 to 320/317** and interval deviation
 from 472 to 440. The frame remains CCh against native D4h. The native
 operand loads, register assignments and destination order still differ;
-no exact credit follows from the shorter interval.
+no exact credit follows from the shorter interval. The VC9/CRT fixture
+passes all eight reference masks for both destinations, including literal
+negative zero, narrowing of referenced large integers and preservation of
+the entire other vector.
 
 Re-linking through actual host registration and its retained interpreter
 keeps the 13,336-byte ANM extent, `0xE4` frame and 270 call roles. The native

@@ -641,6 +641,15 @@ unequal positions; the strict extent check rejects, not an exact match.
 | 87 | 120/114 | The result store/reload use 124h instead of 10h. |
 | 89 | 64/58 | The result store/reload use 120h instead of 10h. |
 
+For 59 and 70 the 12-byte gaps come from four stack accesses with
+8-bit displacements where the native left operands use 32-bit
+displacements. Their pop/convert and push sequence already agrees in
+shape. Separating the right and left declarations and giving 59 its own
+typed result cell does not move the left operands. Reusing the arithmetic
+right home in 70 instead shortens the comparison to 159 bytes, shrinks
+the frame to 118h, and increases whole-owner interval deviation to 119.
+These retained-object controls do not replace the selected source.
+
 Raw copying the timed destination or restructuring the recheck loop leaves
 its shared add/store. A volatile cursor store breaks other intervals and
 clones five pushes. Explicit comparison cells did not recover the 59/70
