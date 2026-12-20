@@ -1390,7 +1390,21 @@ creator gives 37/37 bytes and zero role-bound differences in the slot
 helper, including its sole `REL32` at +21 to the actual creator body. The
 large caller stays at 5,016/5,092 with all 156 roles.
 
-This is a retained-provider control, not a cold receipt or accepted slot
-match. Before selecting it, bind the member body as the native owner and
-account for the existing free-function references in the other creator
-recipes. Do not substitute the convenience wrapper for the native callee.
+A second retained-provider control makes the slot helper the primary
+object, using the freshly built publisher graph's remaining providers.
+It passes the comparator's complete owner and field replay after binding
++21 to the member body, not the convenience wrapper. It is still a warm
+control, not a selected cold receipt or an accepted slot match. The member's
+ABI is context-sensitive: the actor dispatcher still stacks the layer in
+its member control, so the title result does not establish a product-wide
+factory ABI.
+
+Splitting the binders in a control (regular as normal COFF, positioned
+as LTCG) recovers the regular binder's ECX file and stacked VM/script
+inputs. Initializing the returned ID only via the publisher choices
+removes the preliminary zero store. Together these give a 367/369-byte
+general creator with all 18 fields; the role-bound diagnostic falls from
+282 to 110 differing positions, and the slot helper still compares with
+zero differences. The positioned binder register and publication/return
+layout still diverge. This control does not select a default ID
+constructor or a binder partition for the maintained graph.
