@@ -273,7 +273,8 @@ its extra timer call without changing the state owner's 4,654 bytes or
 extent, embedded stack layout or private callee registers. The existing
 real-CRT damage/contact fixture passes in both lock modes, including the
 beam's once-only event, type 4 without signaling, and equal-frame and
-period-multiple behavior.
+period-multiple behavior. The affected accepted script viewer with its
+actual factory also passes its complete cold replay.
 
 The typed factory control keeps all three replacement calls and advances
 standalone field positions, but still passes position in EDI rather than

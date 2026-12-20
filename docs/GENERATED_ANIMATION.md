@@ -181,8 +181,10 @@ receiver still uses EDI rather than EBX, and the snapshot has an 8-byte
 stack-home displacement. The complete interpreter and both generated
 callbacks are byte-identical to the previous selected graph in the
 retained-object comparison, and the cold run reproduces all four complete
-contributions. The VC9/CRT generated-animation fixture passes; the
-creator is not exact.
+contributions. The VC9/CRT generated-animation fixture passes. Seven
+selected accepted units also pass cold replay: both polar pairs, the VM
+alpha tween, float reader and billboard draw contexts, the primary stage
+transition and replay session creation. The creator is not exact.
 
 Ordered center stores, a raw-copy control, explicit loop cursors and
 member-call controls do not recover the missing layout. In
