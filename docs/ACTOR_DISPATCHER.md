@@ -2526,3 +2526,28 @@ fallback captures also moves the neighboring pair-tween intervals. The
 522 row-argument stack control keeps all three readers but grows that arm
 from 119 to 151 bytes (native 136) and adds stack stores. These are
 retained-object controls, not alternative selected recipes.
+
+### Refresh the operand cursor for each detached publication read
+
+Opcodes 263 and 272 read script operand 1 first, then load the actor's
+owner and its current VM again for file operand 0. Share this two-read
+sequence across the four branches without moving the relative/absolute
+mode test. A global operand read may change the current VM or the owner;
+use the returned script from the first read and the live file from the
+second. The focused VC9/CRT fixture exercises both redirects via the real
+integer reader's virtual global path. It does not run the complete dispatcher.
+
+The scoped cold owner reproduces the retained **17,640/17,740** layout,
+143 ordered classes, all 486 call roles and the same 348/350 absolute
+fields. The sum of interval deviations falls from 192 to 186, and
+role-bound differing positions from 15,930 to 15,835. The 263 interval
+moves from 472 to **477/493**; 272 moves farther from native, from 304 to
+**309/296**. The other changed extents are 402 (**63/64**, was 59) and
+403 (**64/64**, was 62). Compiler-generated loop alignment makes the latter
+agree across the entire interval by instruction, call and exit-edge roles.
+It remains part of the dispatcher, not an independently exact owner.
+
+The actual integer bridge, generic integer reader, actor creator, ordinary
+binder and both flag-bit providers retain their complete in-graph comparisons.
+The 320h frame and the missing shared release roles are unchanged. The
+strict complete-extent comparison still rejects.

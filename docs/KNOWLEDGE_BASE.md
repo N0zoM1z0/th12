@@ -7309,6 +7309,10 @@ separates the relative-front flag reload from the release shared by absolute
 front and relative back. VC9 still merges the branch suffix and introduces
 an extra test in 272. Call-role multiplicity agrees across the whole owner;
 release fields, register contracts and fixed destinations do not yet agree.
+[Refreshing the operand VM between the script and file reads](ACTOR_DISPATCHER.md#refresh-the-operand-cursor-for-each-detached-publication-read)
+retains the same roles and reduces total interval deviation. A synthetic
+callback exercises replacement of both the current VM and its owner while
+the real integer reader supplies the script. The shared release is still open.
 For [273's separate publication tail](ACTOR_DISPATCHER.md#test-the-live-runtime-lock-directly-in-opcode-273),
 a direct flags test after publication restores the native memory operand
 and lets the ID load sit between `TEST` and the conditional release.

@@ -3,6 +3,7 @@
 #include "SecondaryActorLookup.hpp"
 #include "SecondaryActorAnimation.hpp"
 #include "SecondaryActorPosition.hpp"
+#include "SecondaryActorPublicationOperands.hpp"
 #include "SecondaryActorInstructionSetup.hpp"
 #include "SecondaryInstructionPresentation.hpp"
 #include "SecondaryInstructionHosts.hpp"
@@ -580,8 +581,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 263:
         if (!(flags & 0x2000000))
         {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
+            int script, file;
+            ReadPublicationOperands(this, script, file);
             BindAndPublishActorAnimation(ActorFile(file), script, &world.position, false, true);
             // The relative front path independently resamples the lock after publication.
             if (g_MainRuntime.flags & 0x8000)
@@ -593,8 +594,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         else
         {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
+            int script, file;
+            ReadPublicationOperands(this, script, file);
             BindAndPublishActorAnimation(ActorFile(file), script, &world.position, false, false);
         }
 
@@ -606,15 +607,15 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     {
         if (!(flags & 0x2000000))
         {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
+            int script, file;
+            ReadPublicationOperands(this, script, file);
             BindAndPublishActorAnimation(ActorFile(file), script, &world.position, true, true);
             goto unlockDetachedActorAnimation;
         }
         else
         {
-            int script = ReadSecondaryIntArgument(owner->current, 1);
-            int file = ReadSecondaryIntArgument(owner->current, 0);
+            int script, file;
+            ReadPublicationOperands(this, script, file);
             ActorFile(file)->CreateVmId(script, &world.position, 9, 0);
         }
         break;

@@ -1,4 +1,5 @@
 #include "SecondaryActorConstruction.hpp"
+#include "SecondaryActorPublicationOperands.hpp"
 #include "SecondaryScriptValues.hpp"
 #include <assert.h>
 #include <stdlib.h>
@@ -21,12 +22,68 @@ void PushInt(SecondaryVm *vm,int value)
 { IntCell(vm,0,'i');IntCell(vm,4,value);vm->stack.top=8; }
 void PushFloat(SecondaryVm *vm,float value)
 { IntCell(vm,0,'f');FloatCell(vm,4,value);vm->stack.top=8; }
+
+struct PublicationOperandCallback : SecondaryGlobalInterface
+{
+    SecondaryActorConstructionState *state;
+    SecondaryActorConstructionView *ownerAfterRead;
+    SecondaryVm *vmAfterRead;
+    int reads;
+    virtual void UnknownSlotZero() { assert(false); }
+    virtual int ReadGlobalInt(int reference)
+    {
+        assert(reference == -23);
+        ++reads;
+        state->owner = ownerAfterRead;
+        ownerAfterRead->current = vmAfterRead;
+        return 146;
+    }
+    virtual int *GlobalIntPointer(int) { assert(false); return 0; }
+    virtual float ReadGlobalFloat(int) { assert(false); return 0.0f; }
+    virtual float *GlobalFloatPointer(int) { assert(false); return 0; }
+};
+
+void CheckPublicationOperands(SecondaryActorConstructionView *actor,
+    SecondaryVm *initial, SecondaryVm *replacement)
+{
+    SecondaryActorConstructionView *otherOwner = static_cast<SecondaryActorConstructionView *>(
+        calloc(1, sizeof(SecondaryActorConstructionView)));
+    assert(otherOwner);
+    Arguments before, after;
+    memset(&before, 0, sizeof(before));
+    memset(&after, 0, sizeof(after));
+    before.instruction.references = 2;
+    before.values[1].integer = -23;
+    before.values[0].integer = 7;
+    after.values[0].integer = 13;
+    after.values[1].integer = 19;
+    initial->instruction = &before.instruction;
+    replacement->instruction = &after.instruction;
+    PublicationOperandCallback callback;
+    callback.state = &actor->state;
+    callback.vmAfterRead = replacement;
+    initial->owner = reinterpret_cast<SecondaryManager *>(&callback);
+    for (int replaceOwner = 0; replaceOwner != 2; ++replaceOwner)
+    {
+        actor->state.owner = actor;
+        actor->current = initial;
+        callback.ownerAfterRead = replaceOwner ? otherOwner : actor;
+        callback.reads = 0;
+        int script, file;
+        ReadPublicationOperands(&actor->state, script, file);
+        assert(callback.reads == 1 && script == 146 && file == 13);
+        assert(actor->state.owner == callback.ownerAfterRead);
+        assert(callback.ownerAfterRead->current == replacement);
+    }
+    actor->state.owner = actor;
+    free(otherOwner);
+}
 }
 
 int main()
 {
-    // Prepared real layout only. No virtual method, constructor, substitute
-    // global service or reconstructed instruction dispatcher is invoked.
+    // Prepared layout only. The publication test supplies its own global
+    // callback; no game constructor or full dispatcher is invoked.
     SecondaryActorConstructionView *actor=static_cast<SecondaryActorConstructionView *>(calloc(1,0x27b8));
     SecondaryVm *vm=static_cast<SecondaryVm *>(calloc(1,sizeof(*vm)));
     SecondaryVm *other=static_cast<SecondaryVm *>(calloc(1,sizeof(*other)));
@@ -89,6 +146,7 @@ int main()
     assert(state->ReadIntArgument(3)==214);
     actor->current=vm;input.instruction.references=0;input.values[3].integer=-73;
     assert(state->ReadIntArgument(3)==-73);
+    CheckPublicationOperands(actor, vm, other);
     free(other);free(vm);free(actor);
     return 0;
 }
