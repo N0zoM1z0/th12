@@ -743,4 +743,7 @@ bound count to 1,698, but widens the frame to 128h and the owner to 7,238.
 Capturing only the mask gives deviation 29 with the wider frame and 6,770
 bound differences. Using the same time-gate capture for both the named
 thread and the trace can also reach 7,194, but misses the native reload and
-leaves 6,423 differences. None replaces the selected source.
+leaves 6,423 differences. Sharing one trace cell across both format arms
+keeps the extent but raises deviation to 76 for only four fewer unequal
+positions. Separate integer/float cells widen the frame to 128h and raise
+deviation to 128. None replaces the selected source.
