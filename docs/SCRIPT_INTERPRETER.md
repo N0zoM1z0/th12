@@ -706,3 +706,41 @@ word for opcode 16 restores its `SHR` but, combined with the top-of-loop
 capture, folds the timed pointer publication again. Reusing the angle
 operand slots or a shared frame-transfer cell likewise does not close the
 complete owners. These controls are not selected.
+
+### Separate the time check from the ESI dispatch cursor
+
+The native entry tests time before it reloads the instruction into ESI.
+Use the dispatch capture for difficulty, opcode, the named-thread operand
+and the trace format. Opcode 16 takes the typed payload word at unsigned
+`(length + 4) >> 2`. The trace keeps scanning the captured format even
+when a callback redirects the VM. Each typed argument still samples the
+live instruction, selects its tag by byte offset, and resolves its word
+with the captured reference bits. Ordinary advance still uses the live
+cursor; a taken timed branch still bypasses it.
+
+The primary cold owner is now **7,194/7,194** with the native 120h frame,
+EDI receiver, ESI dispatch cursor, 198 decoded fields (64 local) and all 90
+selector bytes. The first 93 bytes have native instruction boundaries;
+only decoded branch/table fields differ. Opcode 16 agrees over all 45 bytes
+by instruction and call/continuation binding; the 21-byte timed arm retains
+its native instruction sequence. The complete role-bound difference count
+falls from 6,470 to 4,480. This is not exact: interval deviation rises from
+42 to 48, trace grows to **517/506**, 59/70 are still each 12 bytes short,
+and 87/89 each six bytes long. The strict oracle now gets past extent and
+rejects the exhaustive field layout. In the resource context, the same 198
+field records bind, but 111 non-linked bytes differ between the two graphs
+and the full count against native is 4,499. The primary in-graph frame entry
+is unchanged (614/614, 436 differences).
+
+The VC9/CRT fixture adds eight opcode-16 cases: all four length remainders,
+with both literal and referenced IDs. Existing trace callback-replacement,
+NaN time and timed recheck examples pass. Cold thread start, polar pair,
+and actor-context scheduler all stay exact. No exactness ledger changes.
+
+Moving the trace reference capture before the tag with the same typed
+cell can recover the two comparison interval lengths and lower the raw
+bound count to 1,698, but widens the frame to 128h and the owner to 7,238.
+Capturing only the mask gives deviation 29 with the wider frame and 6,770
+bound differences. Using the same time-gate capture for both the named
+thread and the trace can also reach 7,194, but misses the native reload and
+leaves 6,423 differences. None replaces the selected source.

@@ -6,6 +6,16 @@ ledgers, recipes and [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older sections describe that checkpoint, not an active
 assignment. Raw reports and caches may be absent.
 
+## Script dispatch and live trace operands
+
+The generic interpreter loads the instruction for the time check, then
+reloads it for ESI dispatch. The named-thread ID uses an unsigned word
+index, and the format scan keeps the dispatch capture while each trace
+argument selects its type from the live instruction. The paired source
+changes recover the entry instruction layout and opcode 16 without
+recombining the timed jump with ordinary advance. Equal extent is still
+nonexact: see [the complete owner comparison](SCRIPT_INTERPRETER.md#separate-the-time-check-from-the-esi-dispatch-cursor).
+
 ## Session host drawing and display helpers
 
 The priority-59 HUD and 2,191-byte priority-44 overlay are distinct workers.

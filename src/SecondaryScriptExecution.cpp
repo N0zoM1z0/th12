@@ -7,8 +7,6 @@ namespace
 {
 __forceinline unsigned char *Payload(SecondaryInstruction *instruction)
 { return reinterpret_cast<unsigned char *>(instruction) + sizeof(*instruction); }
-__forceinline SecondaryValue *Argument(SecondaryVm *self, int index)
-{ return reinterpret_cast<SecondaryValue *>(Payload(self->instruction)) + index; }
 // Pinned VC9/x86 lowers the variable count to the target hardware-masked CL shift.
 __forceinline unsigned int ReferenceMask(int index) { return 1u << index; }
 __forceinline int Add(int a, int b) { return static_cast<int>(static_cast<unsigned int>(a) + b); }
@@ -141,29 +139,33 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     SecondaryInstruction *instruction = self->instruction;
     int length = *reinterpret_cast<int *>(Payload(instruction));
     int tagIndex = length + typeOffset;
-    // Tags are byte-indexed; value records use the native word index.
-    int wordIndex = length / 4 + valueWord;
+    // Select the stored type at the byte offset before reading the value word.
     char type = reinterpret_cast<char *>(instruction)[tagIndex + sizeof(*instruction) + 4];
+    const unsigned int references = instruction->references;
+    SecondaryValue cell;
     if (type == 'f' || type == 'g')
     {
-        float value = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].real;
-        float resolved = (instruction->references & ReferenceMask(argument)) ?
-            ReadSecondaryFloatReference(self, value) : value;
-        if (RealOutput) TraceSecondaryScript(static_cast<double>(resolved));
-        else TraceSecondaryScript(static_cast<int>(resolved));
+        const int wordIndex = length / 4 + valueWord;
+        cell.real = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].real;
+        if (references & ReferenceMask(argument))
+            cell.real = ReadSecondaryFloatReference(self, cell.real);
+        if (RealOutput) TraceSecondaryScript(static_cast<double>(cell.real));
+        else TraceSecondaryScript(static_cast<int>(cell.real));
     }
     else
     {
-        int value = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].integer;
-        int resolved = (instruction->references & ReferenceMask(argument)) ?
-            ReadSecondaryIntReference(self, value) : value;
-        if (RealOutput) TraceSecondaryScript(static_cast<double>(resolved));
-        else TraceSecondaryScript(resolved);
+        const int wordIndex = length / 4 + valueWord;
+        cell.integer = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].integer;
+        if (references & ReferenceMask(argument))
+            cell.integer = ReadSecondaryIntReference(self, cell.integer);
+        if (RealOutput) TraceSecondaryScript(static_cast<double>(cell.integer));
+        else TraceSecondaryScript(cell.integer);
     }
 }
-__forceinline void TraceInstruction(SecondaryVm *self)
+__forceinline void TraceInstruction(SecondaryVm *self, SecondaryInstruction *instruction)
 {
-    const char *cursor = reinterpret_cast<const char *>(Payload(self->instruction) + 4);
+    // Keep scanning this format even if an argument callback replaces the live cursor.
+    const char *cursor = reinterpret_cast<const char *>(Payload(instruction) + 4);
     char *scratch = static_cast<char *>(malloc(1024));
     scratch[0] = 0;
     TraceSecondaryScript();
@@ -208,8 +210,8 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
     if (!self->instruction) return -1;
     for (;;)
     {
+        if (!(static_cast<double>(self->instruction->time) <= self->time)) break;
         SecondaryInstruction *instruction = self->instruction;
-        if (!(static_cast<double>(instruction->time) <= self->time)) break;
         int opcode = instruction->opcode;
         bool advance = true;
         if (self->difficulty & instruction->difficulty)
@@ -230,9 +232,10 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 21: StopSecondaryThreads(self->owner); break;
             case 16:
             {
-                unsigned int offset = Argument(self, 0)->bits + 4;
-                int id = *reinterpret_cast<int *>(Payload(self->instruction) + (offset & ~3u));
-                if (self->instruction->references & 2) id = ReadSecondaryIntReference(self, id);
+                const SecondaryValue *payload = reinterpret_cast<const SecondaryValue *>(Payload(instruction));
+                const unsigned int index = (payload[0].bits + 4u) >> 2;
+                int id = payload[index].integer;
+                if (instruction->references & 2) id = ReadSecondaryIntReference(self, id);
                 StartSecondaryThread(self->owner, id, 1);
                 break;
             }
@@ -476,7 +479,7 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
                 *SecondaryFloatDestination(self, 0) = result.real;
                 break;
             }
-            case 30: TraceInstruction(self); break;
+            case 30: TraceInstruction(self, instruction); break;
             default:
                 if (self->owner->ExecuteInstruction() == -1) return 0;
                 break;

@@ -626,6 +626,25 @@ void CallsAndThreads()
         assert(m.threads.next->vm->time==0 && m.threads.next->vm->stack.top==16);
         assert(UpdateSecondaryScripts(&m,0.5f)==0 && !m.threads.next && m.current==&m.main);
     }
+    for (int length = 12; length < 16; ++length)
+    {
+        for (int resolve = 0; resolve < 2; ++resolve)
+        {
+            Manager m; m.program = &program; m.globalInteger = 57;
+            Stream parent;
+            SecondaryInstruction *spawn = parent.Add(16, 6, resolve ? 2 : 0);
+            spawn->arguments = 2;
+            SecondaryValue *payload = Args(spawn);
+            payload[0].integer = length;
+            strcpy(reinterpret_cast<char *>(payload + 1), "worker");
+            // The ID stays in word 4 even for a nonaligned length.
+            payload[4].integer = resolve ? -2 : 55;
+            payload[5].integer = 91;
+            FinishOne(m, parent);
+            assert(m.threads.next && m.threads.next->vm->id == (resolve ? 57 : 55));
+            ReleaseSecondaryAuxiliaryThreads(&m);
+        }
+    }
     {
         Manager m; m.program=&program; Stream parent;
         SecondaryInstruction *spawn=parent.Add(16,5); spawn->arguments=2;
