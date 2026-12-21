@@ -329,18 +329,28 @@ referenceHoming:
         else if (state == 7)
         {
 endingHoming:
-            if (!Ending()->unknown02c) goto cancelHoming;
-            item->velocity.Set(SecondaryEndingItemAngle(&item->position), HomingSpeed(*item));
-            Move(*item);
+            const SecondaryEndingControllerView *controller = Ending();
+            if (!controller->unknown02c) goto cancelHoming;
+            CameraVector &position = item->position;
+            item->velocity.Set(SecondaryEndingItemAngle(&position), HomingSpeed(*item));
+            const SecondaryItemVelocity &velocity = item->velocity;
+            const float scale = g_AnimationTimeScale;
+            const CameraVector step = {velocity.x * scale, velocity.y * scale, item->velocityZ * scale};
+            position.x += step.x;
+            position.y += step.y;
+            position.z += step.z;
             if (HomingSpeed(*item) < 6.0f)
             {
                 HomingSpeed(*item) = static_cast<float>(Ending()->time.current / 600.0 *
                     static_cast<double>(0.05f) + static_cast<double>(0.02f) + HomingSpeed(*item));
             }
-            if (SquaredDistance(Ending()->actor->state.world.position, item->position) < 324.0f)
+            // The range test samples the live ending controller separately from acceleration.
+            const SecondaryEndingControllerView *targetController = static_cast<SecondaryEndingControllerView *>(
+                static_cast<void *volatile &>(g_SessionOwner4534));
+            if (SquaredDistance(targetController->actor->state.world.position, position) < 324.0f)
             {
                 item->state = 0;
-                QueuePositionedSound(38, item->position.x);
+                QueuePositionedSound(38, position.x);
                 CollectSecondaryEndingItem(item->type);
                 continue;
             }

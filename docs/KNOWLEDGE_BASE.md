@@ -6,6 +6,15 @@ ledgers, recipes and [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older sections describe that checkpoint, not an active
 assignment. Raw reports and caches may be absent.
 
+## Retained item ending homing
+
+Keep the four native calls to the real item ending transition; the worker
+uses the private EAX input, and the standalone and in-graph transition both
+match. State 7 shares the position address but separately samples the
+controller for acceleration and range. The latter read must not collapse
+into the timer read. See [the retained worker comparison](SECONDARY_ITEM_UPDATE.md#bind-the-four-ending-transitions-and-reload-the-collection-target)
+for remaining field and frame gaps.
+
 ## Script dispatch and live trace operands
 
 The generic interpreter loads the instruction for the time check, then

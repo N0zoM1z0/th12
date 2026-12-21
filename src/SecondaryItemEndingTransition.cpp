@@ -1,7 +1,8 @@
 #include "SecondaryItemEndingTransition.hpp"
 #include "SecondaryEndingController.hpp"
 
-int __stdcall TrySecondaryItemEndingTransition(SecondaryItemView *item)
+// Each eligible movement path in the item worker calls this separate transition.
+__declspec(noinline) int __stdcall TrySecondaryItemEndingTransition(SecondaryItemView *item)
 {
     SecondaryEndingControllerView *controller = static_cast<SecondaryEndingControllerView *>(g_SessionOwner4534);
     if (controller->time.current >= 60)

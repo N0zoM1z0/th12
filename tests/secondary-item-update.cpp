@@ -43,6 +43,8 @@ SecondaryItemPoolView *pool;
 SessionReferencesLifetimePrefixView *reference;
 SessionReferencesInitializationFields *bounds;
 SecondaryEndingControllerView ending;
+SecondaryEndingControllerView *endingAngleReplacement;
+const CameraVector *endingAnglePosition;
 SessionReferenceConfigurationValues config;
 SceneAnimationVmView *effect;
 SceneAnimationFileView file;
@@ -70,6 +72,9 @@ void Reset()
     memset(reference, 0, sizeof(*reference));
     memset(&g_InputState, 0, sizeof(g_InputState));
     memset(&ending, 0, sizeof(ending));
+    g_SessionOwner4534 = &ending;
+    endingAngleReplacement = 0;
+    endingAnglePosition = 0;
     memset(ItemUpdateSettings, 0, sizeof(ItemUpdateSettings));
     reference->state = 2;
     reference->data = &config;
@@ -237,6 +242,52 @@ void ReferenceHomingRoundsVelocity()
             assert(item.firstTime.fraction == 0.75f && pool->unknown666fd4 == 1);
             Expect(NULL, 0);
         }
+}
+
+void EndingHomingUsesLiveController()
+{
+    SecondaryActorConstructionView *actor = static_cast<SecondaryActorConstructionView *>(calloc(1, sizeof(*actor)));
+    assert(actor);
+    for (int sign = -1; sign <= 1; sign += 2)
+    {
+        Reset();
+        ending.unknown02c = 1;
+        ending.time.current = 60;
+        SecondaryEndingControllerView replacement = ending;
+        replacement.time.current = 600;
+        replacement.actor = actor;
+        // The original controller has no actor. Only the replacement selected
+        // by the angle call supplies the range target and acceleration time.
+        actor->state.world.position.x = (sign < 0) ? 100.0f : 0.0f;
+        actor->state.world.position.y = 0.0f;
+        g_AnimationTimeScale = 0.75f;
+        SecondaryItemView &item = Item(0, 7, 1, 4.0f, 3.0f);
+        const float initialSpeed = 1.0f;
+        memcpy(&item.unknown9bc, &initialSpeed, sizeof(initialSpeed));
+        item.velocityZ = sign * 16777218.0f;
+        item.position.z = sign * -12582914.0f;
+        endingAnglePosition = &item.position;
+        endingAngleReplacement = &replacement;
+        assert(UpdateSecondaryItemPool(pool) == 1);
+        assert(!endingAngleReplacement && item.position.z == 0.0f);
+        assert(item.position.x == 4.75f && item.position.y == 3.0f);
+        float speed;
+        memcpy(&speed, &item.unknown9bc, sizeof(speed));
+        assert(speed == static_cast<float>(1.0 + static_cast<double>(0.05f) + static_cast<double>(0.02f)));
+        if (sign < 0)
+        {
+            assert(item.state == 7 && pool->unknown666fd4 == 1);
+            Expect(NULL, 0);
+        }
+        else
+        {
+            assert(item.state == 0 && pool->unknown666fd4 == 0);
+            const int pickedUp[] = {38, 70};
+            Expect(pickedUp, 2);
+        }
+        g_SessionOwner4534 = &ending;
+    }
+    free(actor);
 }
 
 void ValueEffectsAndExpiry()
@@ -416,7 +467,16 @@ void __stdcall PublishActorInstructionPopup(int value, const CameraVector *, uns
 { popupValue = value; popupColor = color; Record(67); }
 void SessionScoreView::AddRawScore(int value) { score += value; Record(68); }
 void SecondaryItemView::ApplyPowerPickup() { Record(69); }
-float __stdcall SecondaryEndingItemAngle(const CameraVector *) { return 0.0f; }
+float __stdcall SecondaryEndingItemAngle(const CameraVector *position)
+{
+    if (endingAngleReplacement)
+    {
+        assert(position == endingAnglePosition && g_SessionOwner4534 == &ending);
+        g_SessionOwner4534 = endingAngleReplacement;
+        endingAngleReplacement = 0;
+    }
+    return 0.0f;
+}
 void __stdcall CollectSecondaryEndingItem(int type) { assert(type == 1); Record(70); }
 int __stdcall GetRoundedSessionGrazeValue(const SecondaryGrazeSettingsView *) { return 1000; }
 int __stdcall ApplySecondaryItemValuePickup(SecondaryItemView *, int) { assert(false); return 0; }
@@ -445,6 +505,7 @@ int main()
     ReferenceTransitions();
     ReferenceHomingMotion();
     ReferenceHomingRoundsVelocity();
+    EndingHomingUsesLiveController();
     ValueEffectsAndExpiry();
     EqualValueQueueEffects();
     ComplementaryValueQueueEffects();

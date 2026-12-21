@@ -245,6 +245,41 @@ scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-i
 scripts/repo-python scripts/test-secondary-item-update.py
 ```
 
+### Bind the four ending transitions and reload the collection target
+
+The worker now links the real `TrySecondaryItemEndingTransition`. The
+non-inline boundary retains all four native calls in states 1, 3, 4 and 6,
+with the item passed in EAX rather than pushed for an anchor. The complete
+104-byte transition and seven fields compare with zero differences both
+in this worker graph and in the accepted standalone cold recipe.
+
+State 7 captures the live position for the angle, rounded velocity step,
+range test and pickup sound. The conditional speed update reads ending time
+from the post-angle controller. The range test rereads the controller
+separately instead of reusing the acceleration read. The VC9/CRT fixture
+replaces the controller during the angle call and verifies the replacement
+clock and both in-range/out-of-range targets, with both signs of the halfway
+Z product. The angle and collection are fixture boundaries in this test.
+
+The selected cold worker is **5,060/5,072**, 85/87 direct calls and **161/162**
+decoded absolute fields. In addition to the EAX transition boundary, it
+restores one ending-owner and one reference-owner read. Whole-owner
+role-bound differences fall from 4,545 to 4,385; among equal-multiplicity
+field groups, total absolute offset deviation falls from 18,163 to 7,861
+(191 and 198 paired fields respectively, so not the same sample). The
+frame remains `84h/8Ch`; two releases and one reference read are still
+missing, and the first height operand remains an unbound double. Strict
+extent rejects. The lookup, reference angle, velocity and positioned binder
+keep their exact in-graph bodies. The ordinary binder and advance timer are
+unchanged and nonexact in this graph.
+
+A retained-object expression control without the named target-controller
+local gave 5,076 bytes and 4,319 differences; do not attribute those numbers
+to the selected cold graph. Linking the ending angle itself recovers its
+native singleton load but duplicates two animation event calls. State 1
+height predicate controls did not restore both float operands. Neither
+control replaces the current recipe. No acceptance ledger changed.
+
 ### Ending angle and collection services
 
 The cold `secondary-ending-item-angle` owner replays all 158 bytes and four
