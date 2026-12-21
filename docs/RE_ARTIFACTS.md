@@ -48,6 +48,14 @@ replays and fixtures finished. It reclaimed about 439 MiB of allocated
 storage. Source checkpoints and ledgers were retained; no Git repack or
 history maintenance was part of this cleanup.
 
+The 2026-12-21 transfer removed `build/`, private `.analysis/` experiment
+families and repository Python bytecode after the item worker cold comparison,
+affected transition replay and CRT fixture. This reclaimed about 626 MiB of
+allocated storage. The private target, runtime game files, analyzer project,
+operational Java state, tool selections, both Wine prefixes and optional
+`.analysis/helpers/` were preserved. No Git repack, history cleanup or push
+was performed.
+
 Do not expire reflogs, prune unreachable history, rewrite refs, or push as part
 of cleanup.
 Never use `git clean -fdx`.

@@ -278,7 +278,7 @@ reviewed. Six argument bridges, six setup leaves and the actor animation factory
 now have complete source with their own exact/frontier states in
 [instruction contracts](ACTOR_INSTRUCTIONS.md). Actor-ID lookups, host/selected
 helpers, presentation/UI, record-area and laser prerequisite sources are now
-supplied with their individual exact/frontier states in the handoff. The
+supplied. See the [topic index](README.md) and the ledgers for individual results. The
 drop/filtered-cleanup package supplies412100/52 and414DC0/369. The subsequent
 session/distortion owners also have source through their real lower services. Score40E730/41
 and End40E5E0/321 now have source; score is exact in its actual End caller context.
@@ -294,11 +294,12 @@ newly inventoried record selector40D430/59 and polar40D640/30 prerequisites are
 now cold complete exact; see [emission contracts](SESSION_ACTOR_EMISSION.md).
 All three recursive owners now have complete source, full2060/2064,3320/2932
 and132/136 comparison frontiers, and actual-provider recursive ANM/source checks.
-The dispatcher cold comparison now retains14,120/native17,740,602 candidate
-fields (597 bound; five anonymous constant fields left raw), and full16,964
-differing/missing positions. It is nonexact and has no actual runtime execution
-claim. Continue its actual table callbacks.4014F0/207 ASCII queue and4015C0/80
-formatter are now cold complete exact, with actual real-CRT source protocols
+The initial dispatcher cold comparison measured 14,120/17,740 with 602
+candidate fields (597 bound). That is a historical baseline, not the
+current frontier; see [the handoff](RE_HANDOFF.md#large-owners-to-resume) and
+[dispatcher notes](ACTOR_DISPATCHER.md). Actual original/reconstructed
+runtime comparison remains open. The 004014F0 ASCII queue (207 bytes) and
+004015C0 formatter (80 bytes) are cold complete exact, with real-CRT source protocols
 passing. The437A80/637 prerequisite now has complete623/native637 source, all seven
 fields and actual-provider geometry/transition examples, with an open codegen
 frontier. All eight actual callbacks41AA70/41ABA0/41B4D0/41B5F0/41B740/
@@ -319,7 +320,7 @@ missing-provider counts. Preserve native
 
 The initial nine missing state services, damage/shot/area graph, item/drop
 services and retained-effect families are now supplied. Their native frontiers
-remain in [the current execution register](ACTOR_EXECUTION.md),
+are described in [the actor execution register](ACTOR_EXECUTION.md),
 [cross-system contracts](ACTOR_CROSS_SYSTEM.md), [damage](SECONDARY_DAMAGE.md)
 and [effects](SECONDARY_EFFECTS.md). Do not repeat completed lower reconstruction.
 The actual cycle 414AF0 ->44A890 ->44AF00 ->412990 ->413840 still requires the full
