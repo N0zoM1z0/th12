@@ -2505,3 +2505,24 @@ Keeping the actual title root alongside the dispatcher also preserves all
 143 classes and all 486 calls at 17,624 bytes, but the publishers still
 stack the VM. Front/back are 126/131 bytes in that graph, not the native
 118/123. The title-only ABI does not transfer.
+
+### Check the detached release and polar scratch controls
+
+Staging the acquire flags as a word before resolving the file leaves the
+complete dispatcher unchanged. A volatile acquire sample enlarges it to
+17,672 bytes with deviation 218 without recovering a release operand.
+A narrowed unsigned release test folds a front publisher. The signed
+low-word test removes the extra load without restoring the second release;
+it grows to 17,656 bytes and deviation 234. An actual normal-COFF
+`CaptureRuntimeSurfaces` caller, with the ordinary binder in LTCG, preserves
+17,624 bytes and deviation 192 but does not recover the release split.
+
+Selecting directly into the 305/307/329/331 target pair restores its
+rounded angle-difference sequence and reduces the dispatcher frame to
+318h. The resulting layout naturally emits the native seven-byte alignment
+in 610, but shrinks the owner to 17,600 bytes and the polar interval to
+580/595. Overall interval deviation rises to 202. Extending the polar
+fallback captures also moves the neighboring pair-tween intervals. The
+522 row-argument stack control keeps all three readers but grows that arm
+from 119 to 151 bytes (native 136) and adds stack stores. These are
+retained-object controls, not alternative selected recipes.
