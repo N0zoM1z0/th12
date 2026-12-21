@@ -1074,3 +1074,21 @@ instruction. Three event cases distinguish signed IDs from other
 markers with the same low word. All 17 affected exact owners pass complete
 retained-object replays; the two real event paths and the inherited creator
 also pass scoped cold replays with zero differences.
+
+### Compare the literal-load and frame scratch controls
+
+Reusing `Real` in both float comparison lanes hoists the literal load ahead
+of the reference branch, as in the native owner. It introduces an extra
+round trip through the stack on the reference path, however, and raises
+size to 13,080 bytes and interval deviation to 446. Forcing the lane stores
+with a volatile right operand widens the frame further. Neither fixes the
+reference-path argument staging.
+
+Keeping separate blue literal and reference paths in opcode 57 reaches its
+native 168-byte interval and the B/G/R initial load order, but moves other
+operands farther from native. Combined bitfield controls for 73/89 reduce
+interval deviation to 390 with that blue branch, but increase the whole
+role-bound difference count to 11,826. A shared corner array for opcode 98
+and the frame UV update widens the local frame to E4h and does not restore
+the private quad selector arguments. These retained links do not replace the
+maintained recipes.
