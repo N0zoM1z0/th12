@@ -601,16 +601,69 @@ void OrderedComparisons()
         program.Add(2);
         Vm vm; Start(vm, program);
         assert(Execute(vm) == 1 && vm.integers[0] == (opcode == 31 ? 2 : 1));
-
-        // The resolver can hold an integer wide until the comparison lane stores it.
-        branch.header.references = 3;
-        branch.args[0].real = 10000.0f; branch.args[1].real = 10001.0f;
+        branch.args[0].real = 1.0f; branch.args[1].real = nan.real;
         Start(vm, program);
-        vm.integers[0] = 16777217;
-        vm.integers[1] = 16777216;
+        assert(Execute(vm) == 1 && vm.integers[0] == (opcode == 31 ? 2 : 1));
+
+        // Either resolver can hold an integer wide until its comparison lane stores it.
         const bool acceptsEqual = opcode == 29 || opcode == 35 || opcode == 39;
-        assert(Execute(vm) == 1 && vm.integers[0] == (acceptsEqual ? 2 : 1));
+        for (unsigned short mask = 1; mask <= 3; ++mask)
+        {
+            branch.header.references = mask;
+            branch.args[0].real = mask & 1 ? 10000.0f : 16777216.0f;
+            branch.args[1].real = mask & 2 ? 10001.0f : 16777216.0f;
+            Start(vm, program);
+            vm.integers[0] = 16777217;
+            vm.integers[1] = mask == 3 ? 16777216 : 16777217;
+            assert(Execute(vm) == 1 && vm.integers[0] == (acceptsEqual ? 2 : 1));
+        }
     }
+}
+void RandomComparisonOperands()
+{
+    const RandomStateView savedPrimary = g_PrimaryRandomState;
+    const RandomStateView savedText = g_TextRandomState;
+    const RandomStateView primarySeed = {0x1234, 0, 7};
+    const RandomStateView textSeed = {0x5678, 0, 13};
+    const bool outcomes[6][3] = {
+        {false, true, false}, {true, false, true},
+        {true, false, false}, {true, true, false},
+        {false, false, true}, {false, true, true}
+    };
+    for (int opcode = 29; opcode <= 39; opcode += 2)
+        for (int primary = 0; primary <= 1; ++primary)
+            for (int mask = 0; mask < 4; ++mask)
+            {
+                Program program;
+                Command &branch = program.Add(opcode, 0, static_cast<unsigned short>(mask));
+                branch.args[0].real = branch.args[1].real = 10022.0f;
+                branch.args[2].integer = program.Offset(3);
+                branch.args[3].integer = 0;
+                Command &fallthrough = program.Add(6, 0, 1);
+                fallthrough.args[0].integer = 10000; fallthrough.args[1].integer = 11;
+                program.Add(2);
+                Command &taken = program.Add(6, 0, 1);
+                taken.args[0].integer = 10000; taken.args[1].integer = 22;
+                program.Add(2);
+                Vm vm; Start(vm, program);
+                vm.flags2 = static_cast<unsigned int>(primary);
+                g_PrimaryRandomState = primarySeed;
+                g_TextRandomState = textSeed;
+                RandomStateView expectedPrimary = primarySeed;
+                RandomStateView expectedText = textSeed;
+                RandomStateView *expected = primary ? &expectedPrimary : &expectedText;
+                // Apply the two requested draws in source-operand order, then round.
+                const volatile float left = mask & 1 ? static_cast<float>(RandomNext32(expected)) : 10022.0f;
+                const volatile float right = mask & 2 ? static_cast<float>(RandomNext32(expected)) : 10022.0f;
+                if (mask == 3) assert(left != right);
+                const int relation = left < right ? 0 : left == right ? 1 : 2;
+                const bool jumps = outcomes[(opcode - 29) / 2][relation];
+                assert(Execute(vm) == 1 && vm.integers[0] == (jumps ? 22 : 11));
+                assert(!memcmp(&g_PrimaryRandomState, &expectedPrimary, sizeof(expectedPrimary)));
+                assert(!memcmp(&g_TextRandomState, &expectedText, sizeof(expectedText)));
+            }
+    g_PrimaryRandomState = savedPrimary;
+    g_TextRandomState = savedText;
 }
 void EventWaitAndRestore()
 {
@@ -2410,6 +2463,7 @@ int main()
     EntryAndClock(); FrameMotionPrecision(); FrameUvWrapBoundaries(); ArithmeticAndReferences();
     IntegerRandomRanges(); ExplicitIntegerArithmetic(); ExplicitIntegerCompoundArithmetic();
     CapturedFloatArithmetic(); GeneratedWidthAndCount(); DirectPositionLanes(); ComparisonContinuations(); OrderedComparisons();
+    RandomComparisonOperands();
     ScalarResultTails(); EventWaitAndRestore(); EventActiveBitWrite(); PrimaryFlagLaneWrites();
     OffsetSnapshotAndSecondaryFlagWrites();
     SpriteBindingAndRandom();

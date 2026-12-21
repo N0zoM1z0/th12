@@ -1092,3 +1092,32 @@ role-bound difference count to 11,826. A shared corner array for opcode 98
 and the frame UV update widens the local frame to E4h and does not restore
 the private quad selector arguments. These retained links do not replace the
 maintained recipes.
+
+### Compare the two rounded lanes without an x87 exchange
+
+Keep the operand reads and binary32 captures left to right, then express
+31/33/35/37/39 as the equivalent predicate on the right lane against the
+left. The ordered predicates still reject unordered operands, and 31
+still treats NaN as unequal. VC9 now stores the second captured result
+and reloads the two rounded values without the extra `FXCH` in those
+five arms. Both real resolver call sites remain in each arm. Opcode 29
+keeps its previous predicate spelling: reversing it as well keeps the
+same total size but raises the role-bound difference count to 11,760.
+Adding the point-filter bitfield control gets closer in size at 13,008
+bytes, but raises interval deviation to 422.
+
+The cold VM reproduces the retained **13,028/12,992**-byte owner with all
+435 roles and 112 switch slots. Each changed float arm shrinks by two
+bytes, but remains ten bytes larger than native. The adjacent 28/29
+intervals redistribute six bytes between them, and total interval
+deviation stays 406. Role-bound differing positions fall from 11,811 to
+11,373. The local frame remains CCh versus D4h, and the strict extent
+check still rejects. The actual 568-byte float reader and 132-byte alpha
+tween setup still agree across their complete contributions.
+
+The VC9/CRT fixture passes NaN in either lane, the three reference masks
+that expose integer-to-binary32 rounding, and 48 RNG comparison cases
+covering all four masks and both streams. Distinct draws in the two-reference
+cases verify that the predicate rewrite did not reverse operand resolution.
+All 17 affected exact owners also pass retained-object comparison, and
+`read-animation-float-argument-vm-context` passes its scoped cold replay.

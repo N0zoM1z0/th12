@@ -199,9 +199,10 @@ Dispatch:
     }
     case 31:
     {
+        // Resolve and round both lanes in source order before testing them.
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (!(left != right)) goto AdvanceInstruction;
+        if (!(right != left)) goto AdvanceInstruction;
         goto ConditionalJump;
     }
     case 32:
@@ -219,7 +220,7 @@ Dispatch:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (!(left < right)) goto AdvanceInstruction;
+        if (!(right > left)) goto AdvanceInstruction;
         goto ConditionalJump;
     }
     case 34:
@@ -237,7 +238,7 @@ Dispatch:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (!(left <= right)) goto AdvanceInstruction;
+        if (!(right >= left)) goto AdvanceInstruction;
         goto ConditionalJump;
     }
     case 36:
@@ -255,7 +256,7 @@ Dispatch:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (!(left > right)) goto AdvanceInstruction;
+        if (!(right < left)) goto AdvanceInstruction;
         goto ConditionalJump;
     }
     case 38:
@@ -273,7 +274,7 @@ Dispatch:
     {
         float left = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 0));
         float right = static_cast<float>(ReadCapturedFloatOperand(vm, instruction, 1));
-        if (!(left >= right)) goto AdvanceInstruction;
+        if (!(right <= left)) goto AdvanceInstruction;
         goto ConditionalJump;
     }
     case -1:

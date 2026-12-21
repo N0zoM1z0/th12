@@ -61,6 +61,11 @@ not selected. [Blend and additive-offset writes](ANIMATION_VM_EXECUTION.md#updat
 likewise use the modes' physical lanes with raw operands. They restore the
 memory XOR in both arms without changing other dispatch intervals. Whole
 extent or frame agreement alone can hide lost resolver or RNG call sites.
+[Five float predicates](ANIMATION_VM_EXECUTION.md#compare-the-two-rounded-lanes-without-an-x87-exchange)
+now compare from the right-hand lane without changing either resolver's
+execution order. This removes five x87 exchanges while keeping the two
+binary32 stores. Mixed reference masks and independent RNG stream fixtures
+check rounding and consumption order.
 
 ## Scene VM publication
 
