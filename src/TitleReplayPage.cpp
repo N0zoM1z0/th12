@@ -76,9 +76,9 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
     {
         int saved = g_TitleSavedReplaySlot;
         scene->selection.position.count = 25;
-        SelectMenuItem(saved % 25, &scene->selection.position);
+        SelectMenuItem(&scene->selection.position,saved % 25);
         scene->selection1d8.position.count = 3;
-        SelectMenuItem(saved / 25, &scene->selection1d8.position);
+        SelectMenuItem(&scene->selection1d8.position,saved / 25);
         scene->selection1d8.wrapEnabled = 1;
         g_TitleSavedReplaySlot = 0;
         if (!scene->exitVmId)

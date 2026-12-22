@@ -189,7 +189,7 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
             else
             {
                 int shot = g_TitleSavedShotIndex;
-                SelectMenuItem(shot, &scene->selection.position);
+                SelectMenuItem(&scene->selection.position,shot);
                 g_SessionHostSecondarySelection = shot;
             }
         }

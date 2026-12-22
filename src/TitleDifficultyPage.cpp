@@ -142,7 +142,7 @@ int __stdcall UpdateTitleState5(TitleSceneView *scene)
             int character = g_TitleSavedCharacterIndex;
             selection.wrapEnabled = 1;
             selection.position.count = 3;
-            SelectMenuItem(character, &selection.position);
+            SelectMenuItem(&selection.position,character);
             g_SessionHostPrimarySelection = character;
         }
         break;

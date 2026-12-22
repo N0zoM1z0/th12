@@ -1,6 +1,6 @@
 #include "MenuPrimary.hpp"
 
-int __fastcall SelectMenuItem(int value, SecondaryDebugSelectionView *selection)
+int __stdcall SelectMenuItem(SecondaryDebugSelectionView *selection, int value)
 {
     const int count = selection->count;
     if (count)

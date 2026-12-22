@@ -188,3 +188,31 @@ actual replay destructor and input-channel lifetime providers.
 Both relocation fields and all bytes match, and the result/replay
 page real-CRT fixture exercises overwrite and final cleanup. Earlier
 pause menu graphs were not cold replayed.
+
+## Source order, selection references and the selection signature
+
+The native jump table for `004329A0` gives the case order 1, 2, 3, 5/7, 9,
+10, 6, 8, 4. Each selection block works on a `MenuSelectionView &`, which
+keeps `previous` and `current` on one object pointer. Name grid columns are
+read into a local before `% 13` and branch to the two moves, and the slot loop
+counts replay numbers from one.
+
+`SelectMenuItem` takes `(selection, value)`. Every native caller loads the
+value into ECX before the selection into EDX, which a `__fastcall(value,
+selection)` declaration does not produce. Its unit is now a `/GL` linked
+owner.
+
+The units also need independent `SetStageTimer` and `SetNextRuntimeMode`
+callers and the input global's address; without them the constants are
+propagated away and the pressed word stays cached in a register.
+
+In modes 12-26 the name confirmation falls through into the choice rebuild,
+and the other two paths jump into that block. The cancel arm tests
+`current >= 0` around the name deletion and ends with the jump, which gives the
+native `jl`. Runtime modes 0 and 1 are separate cases in the last dispatch.
+
+Current candidate/native sizes: modes 1-11 3,428/3,428 with one differing
+byte (the base/index order of the name write-back `strcpy`); modes 12-19
+3,288/3,284; modes 20-26 3,256/3,240. The largest common gap is the stage
+score update, where the native code forms the cell address before loading the
+score.

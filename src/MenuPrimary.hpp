@@ -3,4 +3,4 @@ struct SecondaryDebugSelectionView
 {
     int current, previous, count;
 };
-int __fastcall SelectMenuItem(int value, SecondaryDebugSelectionView *selection);
+int __stdcall SelectMenuItem(SecondaryDebugSelectionView *selection, int value);

@@ -52,6 +52,11 @@ dispatcher 1,176/1,184; character page 1,872/1,892; high score page
 1,476/1,484; replay save page 1,456/1,484; replay list page 1,360/1,408.
 None of these pages has exact credit.
 
+The [pause and replay menu owners](REPLAY_PAUSE_STATES.md#source-order-selection-references-and-the-selection-signature)
+are close: modes 1-11 `004329A0` 3,428/3,428 with one differing byte, modes
+12-19 `00433BB0` 3,288/3,284 and modes 20-26 `00434900` 3,256/3,240. Resume at
+the stage score update in the last two.
+
 Other substantial fronts: [runtime startup](RUNTIME_MAIN_LOOP.md),
 [retained host and child interpreter](SESSION_HOST_UPDATE.md),
 [title options](TITLE_SCENE_LIFETIME.md#join-the-final-visible-tens-lookup), and

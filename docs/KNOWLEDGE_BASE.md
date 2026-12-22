@@ -7724,3 +7724,13 @@ The history and music room pages moved much closer once these were applied:
 - Lists numbered from one are written with the number as the loop counter and
   `number - 1` as the index.
 
+## Argument load order exposes the source parameter order
+
+When an LTCG callee takes its arguments in registers, the callers load them in
+reverse of the source parameter list. `SelectMenuItem` receives the value in
+ECX and the selection in EDX, yet every caller loads ECX first: the source
+order is `(selection, value)` and the registers are a private LTCG assignment,
+not `__fastcall`. Fixing the declaration made the caller sequences and the
+callee body match together. Check this before declaring `__fastcall` from a
+callee body alone.
+

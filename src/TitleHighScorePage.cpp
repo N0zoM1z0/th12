@@ -67,7 +67,7 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
         {
             SetStageTimer(&scene->time, 0);
             scene->selection.wrapEnabled = 1;
-            SelectMenuItem(rank, &scene->selection.position);
+            SelectMenuItem(&scene->selection.position,rank);
             InitializeTitleNameGrid(scene->selection5990);
             fields->cursor = RestoreTitleName(fields, scene->selection5990);
             fields->committed = 0;
@@ -91,7 +91,7 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
                     if (fields->cursor < 8)
                     {
                         fields->name[fields->cursor] = g_TitleNameCharacters[key];
-                        if (++fields->cursor >= 8) SelectMenuItem(90, &scene->selection5990.position);
+                        if (++fields->cursor >= 8) SelectMenuItem(&scene->selection5990.position,90);
                     }
                     else fields->name[fields->cursor - 1] = g_TitleNameCharacters[key];
                 }
@@ -100,7 +100,7 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
                     if (fields->cursor < 8)
                     {
                         fields->name[fields->cursor] = ' ';
-                        if (++fields->cursor >= 8) SelectMenuItem(90, &scene->selection5990.position);
+                        if (++fields->cursor >= 8) SelectMenuItem(&scene->selection5990.position,90);
                     }
                     else fields->name[fields->cursor - 1] = ' ';
                 }
