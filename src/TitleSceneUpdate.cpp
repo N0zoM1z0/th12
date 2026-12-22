@@ -45,6 +45,22 @@ typedef char TitleMusicLayout[(offsetof(TitleMusicFields, delay) ==
     offsetof(TitleSceneView, unknown5c14) &&
     offsetof(TitleMusicFields, flags) == 0x5c18) ? 1 : -1];
 
+__forceinline int ClampRow(int value, int count)
+{
+    if (value >= count) return count - 1;
+    const int nonnegativeMask = value < 0 ? 0 : -1;
+    return value & nonnegativeMask;
+}
+__forceinline void SetRow(MenuSelectionView &selection, int value)
+{
+    const int count = selection.position.count;
+    if (count) selection.position.current = ClampRow(value, count);
+    else selection.position.current = value;
+}
+__forceinline unsigned short HeldButtons()
+{
+    return static_cast<unsigned short>(g_InputState.current);
+}
 __forceinline void SelectTitleEntry(TitleSceneView *scene, int page)
 {
     SetConfigurationMenuPage(reinterpret_cast<MenuJoystickView *>(scene), page);
@@ -53,7 +69,7 @@ __forceinline void SelectTitleEntry(TitleSceneView *scene, int page)
 __forceinline void EnterTitleSubmenu(TitleSceneView *scene, int page, int selection)
 {
     scene->selection.position.count = 10;
-    scene->selection.position.current = selection;
+    SetRow(scene->selection, selection);
     PushMenuSelection(&scene->selection);
     SelectTitleEntry(scene, page);
     g_RuntimeTitleEntrySelection = 1;
@@ -69,16 +85,19 @@ int __stdcall UpdateTitleScene(TitleSceneView *scene)
 
     if (menu->page == 1)
     {
+        const int held = HeldButtons();
         ++g_TitleIdleFrames;
-        if (static_cast<unsigned short>(g_InputState.current) != 0)
+        if (held != 0)
             g_TitleIdleFrames = 0;
         else if (g_TitleIdleFrames >= 1800)
         {
             g_StageResourceFlags = (g_StageResourceFlags & ~0x40u) | 0x20u;
             strcpy(g_ReplaySessionFilename, g_TitleDemoReplayFiles[g_TitleDemoIndex]);
             ReplaySessionView *replay = LoadReplayMenuSlot(g_ReplaySessionFilename);
-            g_TitleDemoIndex = (g_TitleDemoIndex + 1) % 3;
-            unsigned int stage = 0;
+            // Native divides by -3, which gives the same remainders as 3.
+            ++g_TitleDemoIndex;
+            g_TitleDemoIndex %= -3;
+            int stage = 0;
             while (stage < 8)
             {
                 if (reinterpret_cast<ReplayPreparationCursorView *>(&replay->cursors[stage])->stage) break;
@@ -152,10 +171,7 @@ int __stdcall UpdateTitleScene(TitleSceneView *scene)
             if (entry == 1)
             {
                 if (g_SecondaryActorDifficulty == 4)
-                {
-                    int count = scene->selection.position.count;
-                    scene->selection.position.current = count && count < 2 ? count - 1 : 1;
-                }
+                    SetRow(scene->selection, 1);
                 SetConfigurationMenuPage(menu, 1);
             }
             else if (entry == 2)
@@ -172,7 +188,7 @@ int __stdcall UpdateTitleScene(TitleSceneView *scene)
         UpdateTitleState1(scene);
         break;
     case 2:
-        runtime->mode = 2 | ((~g_InputRuntimeFlags >> 13) & 1);
+        runtime->mode = ((~(g_InputRuntimeFlags >> 13)) & 1) | 2;
         // Fall through to the common dummy-music path.
     case 9:
     case 12:
