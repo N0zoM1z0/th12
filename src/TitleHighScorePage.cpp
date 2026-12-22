@@ -17,8 +17,8 @@ namespace
 {
 __forceinline void CreateNameSlot(TitleSceneView *scene, int script)
 {
-    TitleNameSlot(scene, script) = CreateSceneAnimationVmId(scene->menuFile,
-        script, 23, 0, 0).value;
+    const AnimationVmId id = CreateSceneAnimationVmId(scene->menuFile, script, 23, 0, 0);
+    TitleNameSlot(scene, script) = id.value;
 }
 __forceinline StoredCharacterRecordView *CurrentNameRecord()
 {
@@ -31,13 +31,11 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
 {
     MenuJoystickView *menu = reinterpret_cast<MenuJoystickView *>(scene);
     TitleNameEntryFields *fields = reinterpret_cast<TitleNameEntryFields *>(scene);
-    MenuSelectionView &selection = scene->selection;
-    MenuSelectionView &grid = scene->selection5990;
     switch (menu->state)
     {
     case 0:
     {
-        selection.position.count = 30;
+        scene->selection.position.count = 30;
         QueueMusicWaveRequest(0, g_TitleResultMusicFilename);
         PlaySessionMusic(0, 17);
         if (!scene->exitVmId)
@@ -62,17 +60,16 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
         g_NextStageVariant = 0;
         if (rank < 0)
         {
-            int count = selection.position.count;
-            selection.position.current = !count ? -1 : count < 0 ? count - 1 : 0;
+            SelectTitleNameRow(scene->selection, -1);
             fields->committed = 1;
         }
         else
         {
             SetStageTimer(&scene->time, 0);
-            selection.wrapEnabled = 1;
-            SelectMenuItem(rank, &selection.position);
-            InitializeTitleNameGrid(grid);
-            fields->cursor = RestoreTitleName(fields, grid);
+            scene->selection.wrapEnabled = 1;
+            SelectMenuItem(rank, &scene->selection.position);
+            InitializeTitleNameGrid(scene->selection5990);
+            fields->cursor = RestoreTitleName(fields, scene->selection5990);
             fields->committed = 0;
         }
         // Opening delay runs on the setup frame.
@@ -83,18 +80,18 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
         break;
     case 2:
         if (!fields->committed)
-            MoveTitleNameGrid(grid);
+            MoveTitleNameGrid(scene->selection5990);
         if (g_InputState.pressed & 0x80001)
         {
             if (!fields->committed)
             {
-                int key = grid.position.current;
+                int key = scene->selection5990.position.current;
                 if (key < 88)
                 {
                     if (fields->cursor < 8)
                     {
                         fields->name[fields->cursor] = g_TitleNameCharacters[key];
-                        if (++fields->cursor >= 8) SelectMenuItem(90, &grid.position);
+                        if (++fields->cursor >= 8) SelectMenuItem(90, &scene->selection5990.position);
                     }
                     else fields->name[fields->cursor - 1] = g_TitleNameCharacters[key];
                 }
@@ -103,7 +100,7 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
                     if (fields->cursor < 8)
                     {
                         fields->name[fields->cursor] = ' ';
-                        if (++fields->cursor >= 8) SelectMenuItem(90, &grid.position);
+                        if (++fields->cursor >= 8) SelectMenuItem(90, &scene->selection5990.position);
                     }
                     else fields->name[fields->cursor - 1] = ' ';
                 }
@@ -115,7 +112,7 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
                 else if (key == 90)
                 {
                     strcpy(CurrentNameRecord()->entries[g_SecondaryActorDifficulty]
-                        [selection.position.current].name, fields->name);
+                        [scene->selection.position.current].name, fields->name);
                     strcpy(LastTitleName(), fields->name);
                     SetConfigurationMenuState(menu, 3);
                 }
