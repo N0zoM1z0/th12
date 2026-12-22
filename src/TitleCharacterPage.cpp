@@ -4,6 +4,7 @@
 #include "MenuJoystick.hpp"
 #include "TitleAnimationSlotControl.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "AnimationVmFlagBit.hpp"
 #include "AnimationVmScriptLookup.hpp"
 #include "ScoreRecordingWorkspace.hpp"
@@ -14,6 +15,11 @@ extern int g_SecondaryActorDifficulty;
 
 namespace
 {
+__forceinline bool MenuInputActive(unsigned int buttons)
+{
+    return (g_InputState.pressed & buttons) || (g_InputState.repeat & buttons);
+}
+
 struct CharacterClearFlags
 {
     unsigned char unknown000[0x1e9d0];
@@ -28,21 +34,32 @@ __forceinline bool CharacterLocked(const CharacterClearFlags *stored, int index)
     return !(stored->flags[index * 2] & 0x10) &&
         !(stored->flags[index * 2 + 1] & 0x10);
 }
-__forceinline void SetRow(MenuSelectionView &selection, int row)
+__forceinline int ClampRow(int value, int count)
 {
-    int count = selection.position.count;
-    if (count && row >= count) row = count - 1;
-    selection.position.current = row;
+    if (value >= count) return count - 1;
+    const int nonnegativeMask = value < 0 ? 0 : -1;
+    return value & nonnegativeMask;
 }
-__forceinline unsigned int RelatedId(RenderBatchView *renderer, unsigned int &id, int script)
+__forceinline void SetRow(MenuSelectionView &selection, int value)
+{
+    const int count = selection.position.count;
+    if (count) selection.position.current = ClampRow(value, count);
+    else selection.position.current = value;
+}
+__forceinline AnimationVmId RelatedId(RenderBatchView *renderer, unsigned int &id, int script)
 {
     SceneAnimationVmView *root = reinterpret_cast<SceneAnimationVmView *>(
         FindAnimationVmById(renderer, AnimationVmId(id)));
     if (!root) id = 0;
     for (SceneVmNodeView *node = &root->drawNode; node; node = node->next)
         if (node->vm->scriptId == script)
-            return node->vm->id;
-    return 0;
+            return reinterpret_cast<const AnimationVmId &>(node->vm->id);
+    return AnimationVmId(0);
+}
+__forceinline void SignalScript(unsigned int &id, int script, short event)
+{
+    const AnimationVmId found = FindSecondaryAnimationByScript(&id, script);
+    SignalSecondaryAnimationEvent(found, event);
 }
 __forceinline void HideIncompleteCharacter(RenderBatchView *renderer,
     unsigned int &root, ScoreRecordingWorkspaceView *workspace, int character)
@@ -51,8 +68,8 @@ __forceinline void HideIncompleteCharacter(RenderBatchView *renderer,
     if (!workspace->records[character * 2].difficultyCounts[rank] ||
         !workspace->records[character * 2 + 1].difficultyCounts[rank])
     {
-        unsigned int id = RelatedId(renderer, root, 136 + character);
-        ClearSecondaryAnimationFlagBit1(&id);
+        AnimationVmId id = RelatedId(renderer, root, 136 + character);
+        ClearSecondaryAnimationFlagBit1(&id.value);
     }
 }
 }
@@ -60,41 +77,52 @@ __forceinline void HideIncompleteCharacter(RenderBatchView *renderer,
 int __stdcall UpdateTitleState6(TitleSceneView *scene)
 {
     MenuJoystickView *menu = reinterpret_cast<MenuJoystickView *>(scene);
-    MenuSelectionView &selection = scene->selection;
     switch (menu->state)
     {
     case 0:
     {
-        selection.position.count = 3;
+        scene->selection.position.count = 3;
         if (g_SecondaryActorDifficulty == 4)
         {
             const CharacterClearFlags *stored =
                 reinterpret_cast<const CharacterClearFlags *>(g_ReplayRecordingWorkspace);
             if (CharacterLocked(stored, 0))
             {
-                if (selection.position.current == 0) SetRow(selection, 1);
-                selection.excluded[selection.excludedCount++] = 0;
+                if (scene->selection.position.current == 0) SetRow(scene->selection, 1);
+                scene->selection.excluded[scene->selection.excludedCount++] = 0;
             }
             if (CharacterLocked(stored, 1))
             {
-                if (selection.position.current == 1)
-                    SetRow(selection, CharacterLocked(stored, 0) ? 2 : 0);
-                selection.excluded[selection.excludedCount++] = 1;
+                if (scene->selection.position.current == 1)
+                {
+                    if (CharacterLocked(stored, 0)) SetRow(scene->selection, 2);
+                    else SetRow(scene->selection, 0);
+                }
+                scene->selection.excluded[scene->selection.excludedCount++] = 1;
             }
             if (CharacterLocked(stored, 2))
             {
-                if (selection.position.current == 2)
-                    SetRow(selection, CharacterLocked(stored, 0) ? 1 : 0);
-                selection.excluded[selection.excludedCount++] = 2;
+                if (scene->selection.position.current == 2)
+                {
+                    if (CharacterLocked(stored, 0)) SetRow(scene->selection, 1);
+                    else SetRow(scene->selection, 0);
+                }
+                scene->selection.excluded[scene->selection.excludedCount++] = 2;
             }
         }
-        Slot(scene, 111) = CreateSceneAnimationVmId(scene->menuFile, 111, 23, 0, 0).value;
+        {
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(111, 0, 23, 0);
+            Slot(scene, 111) = id.value;
+        }
         SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 143)), 1);
         Slot(scene, 143) = 0;
-        Slot(scene, 143) = CreateSceneAnimationVmId(scene->menuFile, 143, 23, 0, 0).value;
+        {
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(143, 0, 23, 0);
+            Slot(scene, 143) = id.value;
+        }
         SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 143)), 3);
         SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 143)),
-            static_cast<short>(selection.position.current + 17));
+            static_cast<short>(scene->selection.position.current + 17));
         SetConfigurationMenuState(menu, 1);
         ScoreRecordingWorkspaceView *workspace =
             static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);
@@ -109,17 +137,17 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
             SetConfigurationMenuState(menu, 2);
         break;
     case 2:
-        selection.position.previous = selection.position.current;
-        if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
-            MoveMenuSelection(&selection, -1);
-        if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
-            MoveMenuSelection(&selection, 1);
-        if (selection.position.previous != selection.position.current)
+        scene->selection.position.previous = scene->selection.position.current;
+        if (MenuInputActive(0x10))
+            MoveMenuSelection(&scene->selection, -1);
+        if (MenuInputActive(0x20))
+            MoveMenuSelection(&scene->selection, 1);
+        if (scene->selection.position.previous != scene->selection.position.current)
         {
             QueueMenuSound(0, 10);
             SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 143)), 3);
             SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 143)),
-                static_cast<short>(selection.position.current + 7));
+                static_cast<short>(scene->selection.position.current + 7));
         }
         if (g_InputState.pressed & 0x102)
         {
@@ -129,19 +157,15 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
         else if (g_InputState.pressed & 0x80001)
         {
             unsigned int &id = Slot(scene, 143);
-            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(
-                &id, 140 + selection.position.current), 6);
-            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(
-                &id, 133 + selection.position.current), 6);
-            SignalSecondaryAnimationEvent(AnimationVmId(RelatedId(g_RenderBatch, id, 95)), 6);
-            SignalSecondaryAnimationEvent(AnimationVmId(RelatedId(g_RenderBatch, id, 96)), 6);
-            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(
-                &id, 133 + (selection.position.current + 1) % 3), 1);
-            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(
-                &id, 133 + (selection.position.current + 2) % 3), 1);
-            SignalSecondaryAnimationEvent(AnimationVmId(RelatedId(g_RenderBatch, id, 136)), 1);
-            SignalSecondaryAnimationEvent(AnimationVmId(RelatedId(g_RenderBatch, id, 137)), 1);
-            SignalSecondaryAnimationEvent(AnimationVmId(RelatedId(g_RenderBatch, id, 138)), 1);
+            SignalScript(id, 140 + scene->selection.position.current, 6);
+            SignalScript(id, 133 + scene->selection.position.current, 6);
+            SignalSecondaryAnimationEvent(RelatedId(g_RenderBatch, id, 95), 6);
+            SignalSecondaryAnimationEvent(RelatedId(g_RenderBatch, id, 96), 6);
+            SignalScript(id, 133 + (scene->selection.position.current + 1) % 3, 1);
+            SignalScript(id, 133 + (scene->selection.position.current + 2) % 3, 1);
+            SignalSecondaryAnimationEvent(RelatedId(g_RenderBatch, id, 136), 1);
+            SignalSecondaryAnimationEvent(RelatedId(g_RenderBatch, id, 137), 1);
+            SignalSecondaryAnimationEvent(RelatedId(g_RenderBatch, id, 138), 1);
             QueueMenuSound(0, 7);
             SetConfigurationMenuState(menu, 3);
         }
@@ -152,21 +176,21 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
             RetireTitleAnimationSlot(scene, 111);
             SetConfigurationMenuPage(menu, 7);
             int old = g_SessionHostPrimarySelection;
-            int character = selection.position.current;
+            int character = scene->selection.position.current;
             g_SessionHostPrimarySelection = character;
             g_TitleSavedCharacterIndex = character;
-            PushMenuSelection(&selection);
-            selection.position.count = 3;
-            if (old == character)
+            PushMenuSelection(&scene->selection);
+            scene->selection.position.count = 3;
+            if (old != character)
             {
-                int shot = g_TitleSavedShotIndex;
-                SelectMenuItem(shot, &selection.position);
-                g_SessionHostSecondarySelection = shot;
+                SetRow(scene->selection, 0);
+                g_TitleSavedShotIndex = 0;
             }
             else
             {
-                SetRow(selection, 0);
-                g_TitleSavedShotIndex = 0;
+                int shot = g_TitleSavedShotIndex;
+                SelectMenuItem(shot, &scene->selection.position);
+                g_SessionHostSecondarySelection = shot;
             }
         }
         break;
@@ -176,8 +200,8 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
             RetireTitleAnimationSlot(scene, 143);
             RetireTitleAnimationSlot(scene, 111);
             SetConfigurationMenuPage(menu, 5);
-            g_SessionHostPrimarySelection = selection.position.current;
-            PopMenuSelection(&selection);
+            g_SessionHostPrimarySelection = scene->selection.position.current;
+            PopMenuSelection(&scene->selection);
             g_TitleSavedCharacterIndex = g_SessionHostPrimarySelection;
         }
         break;
