@@ -31,11 +31,21 @@ __forceinline unsigned int &TitleNameSlot(TitleSceneView *scene, int script)
 {
     return reinterpret_cast<unsigned int *>(scene->unknown2c8)[script];
 }
+__forceinline int ClampTitleNameRow(int value, int count)
+{
+    if (value >= count) return count - 1;
+    const int nonnegativeMask = value < 0 ? 0 : -1;
+    return value & nonnegativeMask;
+}
 __forceinline void SelectTitleNameRow(MenuSelectionView &selection, int value)
 {
-    int count = selection.position.count;
-    if (count && value >= count) value = count - 1;
-    selection.position.current = value;
+    const int count = selection.position.count;
+    if (count) selection.position.current = ClampTitleNameRow(value, count);
+    else selection.position.current = value;
+}
+__forceinline bool TitleNameInput(unsigned int buttons)
+{
+    return (g_InputState.pressed & buttons) || (g_InputState.repeat & buttons);
 }
 __forceinline void InitializeTitleNameGrid(MenuSelectionView &grid)
 {
@@ -55,14 +65,22 @@ __forceinline int RestoreTitleName(TitleNameEntryFields *fields, MenuSelectionVi
 __forceinline void MoveTitleNameGrid(MenuSelectionView &grid)
 {
     grid.position.previous = grid.position.current;
-    if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
+    if (TitleNameInput(0x10))
         MoveMenuSelection(&grid, -13);
-    if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
+    if (TitleNameInput(0x20))
         MoveMenuSelection(&grid, 13);
-    if ((g_InputState.pressed & 0x40) || (g_InputState.repeat & 0x40))
-        MoveMenuSelection(&grid, grid.position.current % 13 == 0 ? 12 : -1);
-    if ((g_InputState.pressed & 0x80) || (g_InputState.repeat & 0x80))
-        MoveMenuSelection(&grid, grid.position.current % 13 == 12 ? -12 : 1);
+    if (TitleNameInput(0x40))
+    {
+        const int current = grid.position.current;
+        if (current % 13 != 0) MoveMenuSelection(&grid, -1);
+        else MoveMenuSelection(&grid, 12);
+    }
+    if (TitleNameInput(0x80))
+    {
+        const int current = grid.position.current;
+        if (current % 13 != 12) MoveMenuSelection(&grid, 1);
+        else MoveMenuSelection(&grid, -12);
+    }
     if (grid.position.current != grid.position.previous)
         QueueMenuSound(0, 10);
 }

@@ -1,6 +1,7 @@
 #include "TitleNameEntryFields.hpp"
 #include "TitleAnimationSlotControl.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "ReplayMenuSlotSave.hpp"
 #include "MusicWaveRequest.hpp"
 #include "RuntimeSessionLifetime.hpp"
@@ -17,29 +18,31 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
 {
     MenuJoystickView *menu = reinterpret_cast<MenuJoystickView *>(scene);
     TitleNameEntryFields *fields = reinterpret_cast<TitleNameEntryFields *>(scene);
-    MenuSelectionView &selection = scene->selection;
-    MenuSelectionView &grid = scene->selection5990;
     char filename[64];
     switch (menu->state)
     {
     case 0:
-        selection.position.count = 25;
-        selection.wrapEnabled = 1;
-        SelectTitleNameRow(selection, 0);
+        scene->selection.position.count = 25;
+        scene->selection.wrapEnabled = 1;
+        SelectTitleNameRow(scene->selection, 0);
         g_SessionHostAssetTable = g_SessionHostAssetTables[8];
         g_StageVariant = 8;
         g_NextStageVariant = 8;
-        for (int slot = 0; slot < 25; ++slot)
+        for (int number = 1; number <= 25; ++number)
         {
-            sprintf(filename, g_ReplayMenuSlotFilename, slot + 1);
-            scene->replays[slot] = LoadReplayMenuSlot(filename);
+            sprintf(filename, g_ReplayMenuSlotFilename, number);
+            scene->replays[number - 1] = LoadReplayMenuSlot(filename);
         }
         if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(TitleNameSlot(scene, 99))))
         {
-            TitleNameSlot(scene, 99) = CreateSceneAnimationVmId(scene->menuFile, 99, 23, 0, 0).value;
+            const AnimationVmId id = CreateSceneAnimationVmId(scene->menuFile, 99, 23, 0, 0);
+            TitleNameSlot(scene, 99) = id.value;
             SignalAndExecuteAnimationEvent(AnimationVmId(TitleNameSlot(scene, 99)), 3);
         }
-        TitleNameSlot(scene, 117) = CreateSceneAnimationVmId(scene->menuFile, 117, 23, 0, 0).value;
+        {
+            const AnimationVmId id = CreateSceneAnimationVmId(scene->menuFile, 117, 23, 0, 0);
+            TitleNameSlot(scene, 117) = id.value;
+        }
         SetConfigurationMenuState(menu, 1);
         // Opening delay also runs on the setup frame.
     case 1:
@@ -47,12 +50,12 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
             SetConfigurationMenuState(menu, 2);
         break;
     case 2:
-        selection.position.previous = selection.position.current;
-        if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
-            MoveMenuSelection(&selection, -1);
-        if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
-            MoveMenuSelection(&selection, 1);
-        if (selection.position.previous != selection.position.current)
+        scene->selection.position.previous = scene->selection.position.current;
+        if (TitleNameInput(0x10))
+            MoveMenuSelection(&scene->selection, -1);
+        if (TitleNameInput(0x20))
+            MoveMenuSelection(&scene->selection, 1);
+        if (scene->selection.position.previous != scene->selection.position.current)
             QueueMenuSound(0, 10);
         if (g_InputState.pressed & 0x102)
         {
@@ -61,28 +64,28 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
         }
         else if (g_InputState.pressed & 0x80001)
         {
-            fields->selectedReplay = selection.position.current;
-            InitializeTitleNameGrid(grid);
+            fields->selectedReplay = scene->selection.position.current;
+            InitializeTitleNameGrid(scene->selection5990);
             ReplaySessionView *replay = g_ReplaySession;
             _time64(&static_cast<ReplaySavePayloadHeaderView *>(replay->payload)->timestamp);
             static_cast<ReplaySavePayloadHeaderView *>(replay->payload)->variant = 8;
             fields->cursor = 0;
-            fields->cursor = RestoreTitleName(fields, grid);
+            fields->cursor = RestoreTitleName(fields, scene->selection5990);
             QueueMenuSound(0, 7);
             SetConfigurationMenuState(menu, 3);
         }
         break;
     case 3:
-        MoveTitleNameGrid(grid);
+        MoveTitleNameGrid(scene->selection5990);
         if (g_InputState.pressed & 0x80001)
         {
-            int key = grid.position.current;
+            int key = scene->selection5990.position.current;
             if (key < 88)
             {
                 if (fields->cursor < 8)
                 {
                     fields->name[fields->cursor] = g_TitleNameCharacters[key];
-                    if (++fields->cursor >= 8) SelectMenuItem(90, &grid.position);
+                    if (++fields->cursor >= 8) SelectMenuItem(90, &scene->selection5990.position);
                 }
                 else fields->name[fields->cursor - 1] = g_TitleNameCharacters[key];
             }
@@ -91,7 +94,7 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
                 if (fields->cursor < 8)
                 {
                     fields->name[fields->cursor] = ' ';
-                    if (++fields->cursor >= 8) SelectMenuItem(90, &grid.position);
+                    if (++fields->cursor >= 8) SelectMenuItem(90, &scene->selection5990.position);
                 }
                 else fields->name[fields->cursor - 1] = ' ';
             }
@@ -103,10 +106,10 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
             else if (key == 90)
             {
                 QueueMenuSound(0, 18);
-                sprintf(filename, g_ReplayMenuSlotFilename, selection.position.current + 1);
-                DeleteReplayMenuSlot(scene->replays[selection.position.current]);
+                sprintf(filename, g_ReplayMenuSlotFilename, scene->selection.position.current + 1);
+                DeleteReplayMenuSlot(scene->replays[scene->selection.position.current]);
                 SaveReplayMenuSlot(filename, fields->name, 0);
-                int slot = selection.position.current;
+                int slot = scene->selection.position.current;
                 scene->replays[slot] = LoadReplayMenuSlot(filename);
                 strcpy(LastTitleName(), fields->name);
                 SetConfigurationMenuState(menu, 2);
@@ -130,7 +133,7 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
             SignalSecondaryAnimationEvent(AnimationVmId(scene->exitVmId), 1);
             scene->exitVmId = 0;
             SetConfigurationMenuPage(menu, 1);
-            PopMenuSelection(&selection);
+            PopMenuSelection(&scene->selection);
             ReplaySessionView *active = g_ReplaySession;
             if (active)
             {
