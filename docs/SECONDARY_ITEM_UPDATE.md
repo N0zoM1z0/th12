@@ -280,6 +280,34 @@ native singleton load but duplicates two animation event calls. State 1
 height predicate controls did not restore both float operands. Neither
 control replaces the current recipe. No acceptance ledger changed.
 
+### Restore the vector step, float predicates and box locals
+
+The stack frame is now the native `8Ch`, with the same group of vector and
+scalar homes. Source changes, each confirmed against the native listing:
+
+- Vertical speed uses `>= 0.0f` in states 1 and 2. The native parity tests
+  (`test ah,41h`) include equality; the earlier source used `>`.
+- One three-component step (`operator*` returning a temporary, then `+=`)
+  serves every moving state, including states 3, 4 and 7. It reproduces the
+  native `fld scale; fld st0` multiply shape and the three stack temporaries.
+- The height predicates load a single-precision `128.0f` and compare against
+  memory. VC9 emits that only in its fast model, so the file selects
+  `#pragma float_control(precise, off)` and keeps the vector step precise.
+  This is a codegen reconstruction, not proof of the original switch.
+- The collection box is two `CameraVector` values, not four scalars.
+- The score popup has no colour local: each path passes its own literal.
+- The second bonus formula keeps its scaled term in a named value.
+- Effect release passes the stored word as an ID without a temporary.
+
+The cold worker is **4,976/5,072** bytes, so strict extent comparison still
+rejects it and no ledger entry changes. A diagnostic instruction alignment
+matches 938 of 1,268 native instructions, up from 802. Linking the reference
+angle helper with LTCG gives the native `sub esp,8` argument reservation but
+moves its pointer argument from `ECX` to `EAX`, so the helper stays a normal
+support object. Still open: the shared cancel tail lands after state 7
+instead of state 4, native keeps zero in `EBX`, and several commutative adds
+load their operands in the other order.
+
 ### Ending angle and collection services
 
 The cold `secondary-ending-item-angle` owner replays all 158 bytes and four

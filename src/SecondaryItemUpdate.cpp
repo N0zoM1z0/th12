@@ -25,6 +25,10 @@
 #include "StageSceneDrawing.hpp"
 #include "StageTween.hpp"
 
+// Native predicates load single-precision literals, which VC9 emits only in its
+// fast model; the vector step below keeps the precise model and its temporaries.
+#pragma float_control(precise, off)
+
 void GrantSessionLife(SessionSettingsPrefixView *settings);
 void AddSessionLifeFragments(SessionSettingsPrefixView *settings, int amount);
 void GrantSessionBomb(SessionSettingsPrefixView *settings);
@@ -78,24 +82,22 @@ __forceinline AnimationEventVmView *EventVm(SecondaryItemView &item)
     return reinterpret_cast<AnimationEventVmView *>(&item.primaryVm);
 }
 
+// Every moving state shares one three-component step whose temporaries survive in
+// native code. The planar velocity and its z component are adjacent.
+#pragma float_control(precise, on, push)
+struct ItemVector3
+{
+    float x, y, z;
+    __forceinline ItemVector3 operator*(float scale) const { ItemVector3 r = {x * scale, y * scale, z * scale}; return r; }
+    __forceinline ItemVector3 &operator+=(const ItemVector3 &o) { x = x + o.x; y = o.y + y; z = o.z + z; return *this; }
+};
+
 __forceinline void Move(SecondaryItemView &item)
 {
-    float scale = g_AnimationTimeScale;
-    CameraVector step = {item.velocity.x * scale, item.velocity.y * scale, item.velocityZ * scale};
-    item.position.x += step.x;
-    item.position.y += step.y;
-    item.position.z += step.z;
+    reinterpret_cast<ItemVector3 &>(item.position) +=
+        reinterpret_cast<const ItemVector3 &>(item.velocity) * g_AnimationTimeScale;
 }
-
-__forceinline void MoveReferenceHoming(SecondaryItemView &item, CameraVector &position)
-{
-    const SecondaryItemVelocity &velocity = item.velocity;
-    const float scale = g_AnimationTimeScale;
-    const CameraVector step = {velocity.x * scale, velocity.y * scale, item.velocityZ * scale};
-    position.x = step.x + position.x;
-    position.y = position.y + step.y;
-    position.z = step.z + position.z;
-}
+#pragma float_control(pop)
 
 __forceinline float SquaredDistance(const CameraVector &a, const CameraVector &b)
 {
@@ -115,14 +117,13 @@ __forceinline void ChangeAdjustment(int amount)
 
 __forceinline void ReleaseItemEffect(SecondaryItemView &item)
 {
-    ReleaseSecondaryAnimation(item.animationId);
+    ReleaseSecondaryAnimation(reinterpret_cast<const AnimationVmId &>(item.animationId));
     item.animationId = 0;
 }
 
 __forceinline void ReleaseRejectedItemEffect(SecondaryItemView &item)
 {
-    const AnimationVmId id(item.animationId);
-    ReleaseSecondaryAnimation(id);
+    ReleaseSecondaryAnimation(reinterpret_cast<const AnimationVmId &>(item.animationId));
     // Rejection clears the slot even if the release callback repopulates it.
     static_cast<volatile unsigned int &>(item.animationId) = 0;
 }
@@ -160,8 +161,7 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
                 item->state = 2;
                 SceneAnimationFileView *file = ItemFile();
                 item->primaryVm.Reset();
-                item->primaryVm.unknown498[5] = 0x10;
-                item->primaryVm.unknown498[4] = 0x10;
+                item->primaryVm.unknown498[4] = item->primaryVm.unknown498[5] = 0x10;
                 file->BindScript(&item->primaryVm, script);
             }
             continue;
@@ -172,7 +172,7 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
             if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
             const SessionReferencesLifetimePrefixView *reference = References();
             if ((reference->state != 2 && reference->state != 4 &&
-                 (item->firstTime.current >= 40 || !(128.0f <= reference->position.y)) &&
+                 (item->firstTime.current >= 40 || reference->position.y < 128.0f) &&
                  reference->position.y < 128.0f) || HostValueAnimationsActive())
             {
                 HomingSpeed(*item) = ReferenceSpeed(reference);
@@ -181,7 +181,7 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
             }
             Move(*item);
             item->velocity.y = static_cast<float>(item->velocity.y + g_AnimationTimeScale * static_cast<double>(0.03f));
-            if (item->velocity.y > 0.0f) item->velocity.x = 0.0f;
+            if (item->velocity.y >= 0.0f) item->velocity.x = 0.0f;
             if (item->velocity.y > 2.0f) item->velocity.y = 2.0f;
             if (item->position.y > 472.0)
             {
@@ -193,7 +193,7 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
         {
             Move(*item);
             item->velocity.y = static_cast<float>(item->velocity.y + g_AnimationTimeScale * static_cast<double>(0.03f));
-            if (item->velocity.y > 0.0f)
+            if (item->velocity.y >= 0.0f)
             {
                 HomingSpeed(*item) = ReferenceSpeed(References());
                 item->state = 3;
@@ -212,7 +212,7 @@ referenceHoming:
             if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
             CameraVector &position = item->position;
             item->velocity.Set(SecondaryActorReferenceAngle(&position), HomingSpeed(*item));
-            MoveReferenceHoming(*item, position);
+            Move(*item);
             if (HomingSpeed(*item) < 12.0f)
                 HomingSpeed(*item) = static_cast<float>(HomingSpeed(*item) + static_cast<double>(0.2f));
             if (References()->state == 4) goto cancelHoming;
@@ -222,7 +222,7 @@ referenceHoming:
             if (Ending()->unknown02c && TrySecondaryItemEndingTransition(item)) goto endingHoming;
             CameraVector &position = item->position;
             item->velocity.Set(SecondaryActorReferenceAngle(&position), HomingSpeed(*item));
-            MoveReferenceHoming(*item, position);
+            Move(*item);
             if (HomingSpeed(*item) < 12.0f)
                 HomingSpeed(*item) = static_cast<float>(HomingSpeed(*item) + static_cast<double>(0.2f));
             if (References()->state == 4) goto cancelHoming;
@@ -333,12 +333,7 @@ endingHoming:
             if (!controller->unknown02c) goto cancelHoming;
             CameraVector &position = item->position;
             item->velocity.Set(SecondaryEndingItemAngle(&position), HomingSpeed(*item));
-            const SecondaryItemVelocity &velocity = item->velocity;
-            const float scale = g_AnimationTimeScale;
-            const CameraVector step = {velocity.x * scale, velocity.y * scale, item->velocityZ * scale};
-            position.x += step.x;
-            position.y += step.y;
-            position.z += step.z;
+            Move(*item);
             if (HomingSpeed(*item) < 6.0f)
             {
                 HomingSpeed(*item) = static_cast<float>(Ending()->time.current / 600.0 *
@@ -366,22 +361,23 @@ collectOrTick:
         {
             const SessionReferencesInitializationFields &bounds =
                 reinterpret_cast<const SessionReferencesInitializationFields &>(*reference);
-            float left = static_cast<float>(item->position.x - 0.0);
-            float top = static_cast<float>(item->position.y - 0.0);
-            float right = static_cast<float>(item->position.x + 0.0);
-            float bottom = static_cast<float>(item->position.y + 0.0);
-            if (right < bounds.lower1.x || bottom < bounds.lower1.y ||
-                left > bounds.upper1.x || top > bounds.upper1.y)
+            CameraVector lower, upper;
+            lower.x = static_cast<float>(item->position.x - 0.0);
+            lower.y = static_cast<float>(item->position.y - 0.0);
+            upper.x = static_cast<float>(item->position.x + 0.0);
+            upper.y = static_cast<float>(item->position.y + 0.0);
+            if (upper.x < bounds.lower1.x || upper.y < bounds.lower1.y ||
+                lower.x > bounds.upper1.x || lower.y > bounds.upper1.y)
             {
                 if (item->state != 4 && item->state != 3 && item->state != 6 &&
                     item->state != 7 && item->state != 8)
                 {
                     const bool focused = (reinterpret_cast<ReplayInputRepeatView &>(g_InputState).current & 8) != 0;
                     if (focused
-                        ? right >= bounds.lower2.x && bottom >= bounds.lower2.y &&
-                          left <= bounds.upper2.x && top <= bounds.upper2.y
-                        : right >= bounds.retainedLower2.x && bottom >= bounds.retainedLower2.y &&
-                          left <= bounds.retainedUpper2.x && top <= bounds.retainedUpper2.y)
+                        ? upper.x >= bounds.lower2.x && upper.y >= bounds.lower2.y &&
+                          lower.x <= bounds.upper2.x && lower.y <= bounds.upper2.y
+                        : upper.x >= bounds.retainedLower2.x && upper.y >= bounds.retainedLower2.y &&
+                          lower.x <= bounds.retainedUpper2.x && lower.y <= bounds.retainedUpper2.y)
                     {
                         item->state = 4;
                         HomingSpeed(*item) = static_cast<float>(ReferenceSpeed(reference) / 3.0);
@@ -391,7 +387,6 @@ collectOrTick:
             else
             {
                 int score;
-                unsigned int color = 0xffffff00u;
                 switch (item->type)
                 {
                 case 8:
@@ -436,8 +431,8 @@ collectOrTick:
                         score -= ((static_cast<int>(y) - 128) * score) / 450;
                         score = score / 10 * 10;
                         if (score < 1) score = 10;
-                        color = 0xffffffffu;
-                        goto showScore;
+                        PublishActorInstructionPopup(score, &item->position, 0xffffffffu);
+                        goto addScore;
                     }
                     score = RoundedScore();
                     goto roundScore;
@@ -484,8 +479,9 @@ collectOrTick:
                     case 1:
                     {
                         for (int i = 0; i < bonus.firstCount; ++i) item->ApplyPowerPickup();
-                        int base = RoundedScore();
-                        score = static_cast<int>(static_cast<double>(base * bonus.firstCount) * bonus.factor) + base * bonus.secondCount;
+                        const int base = RoundedScore();
+                        const int scaled = static_cast<int>(static_cast<double>(base * bonus.firstCount) * bonus.factor);
+                        score = scaled + base * bonus.secondCount;
                         goto minimumScore;
                     }
                     case 2: case 3:
@@ -499,8 +495,7 @@ roundScore:
                     score = score / 10 * 10;
 minimumScore:
                     if (score < 1) score = 10;
-showScore:
-                    PublishActorInstructionPopup(score, &item->position, color);
+                    PublishActorInstructionPopup(score, &item->position, 0xffffff00u);
 addScore:
                     Settings<SessionScoreView>().AddRawScore(score);
                 }
