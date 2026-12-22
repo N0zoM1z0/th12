@@ -33014,7 +33014,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleHistoryPage.cpp"
 inputs = ["src/TitleHistoryPage.hpp", "src/TitleCardPage.hpp", "src/TitleSceneLifetime.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SessionDistortion.hpp", "src/MenuKeyboardSnapshot.hpp", "src/SceneAnimationFactory.hpp", "src/TitleHistoryData.hpp"]
-support_sources = ["src/TitleCardPage.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/StoredCardCategoryCount.cpp", "src/ReplayStoredFlagInitialization.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SceneAnimationVmHintText.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-history-page-context.cpp", "src/TitleHistoryData.cpp"]
+support_sources = ["src/TitleCardPage.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/StoredCardCategoryCount.cpp", "src/ReplayStoredFlagInitialization.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SceneAnimationVmHintText.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationRelations.cpp", "probes/title-history-page-context.cpp", "src/TitleHistoryData.cpp"]
 output_dir = "build/match-linked/TitleHistoryPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleHistoryPageProbe@40"
@@ -33052,7 +33052,7 @@ linkages = [
   { offset = 924, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
   { offset = 943, type = "REL32", symbol = "?RetireTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFD0, addend = 0 },
   { offset = 960, type = "REL32", symbol = "?CreateTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFA0, addend = 0 },
-  { offset = 1024, type = "REL32", symbol = "?RefreshTitleCardPage@@YIXPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
+  { offset = 1024, type = "REL32", symbol = "?RefreshTitleCardPage@@YIHPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
   { offset = 1035, type = "REL32", symbol = "?CountStoredCardCategory@@YGHH@Z", target = 0x0040D840, addend = 0 },
   { offset = 1075, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
   { offset = 1084, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
@@ -33067,13 +33067,13 @@ linkages = [
   { offset = 1241, type = "REL32", symbol = "?CreateTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFA0, addend = 0 },
   { offset = 1270, type = "REL32", symbol = "?RetireTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFD0, addend = 0 },
   { offset = 1297, type = "REL32", symbol = "?CreateTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFA0, addend = 0 },
-  { offset = 1312, type = "REL32", symbol = "?RefreshTitleCardPage@@YIXPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
+  { offset = 1312, type = "REL32", symbol = "?RefreshTitleCardPage@@YIHPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
   { offset = 1318, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
   { offset = 1350, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
   { offset = 1373, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
   { offset = 1403, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
   { offset = 1433, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
-  { offset = 1451, type = "REL32", symbol = "?RefreshTitleCardPage@@YIXPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
+  { offset = 1451, type = "REL32", symbol = "?RefreshTitleCardPage@@YIHPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
   { offset = 1461, type = "REL32", symbol = "?QueueMenuSound@@YIXHH@Z", target = 0x00453D90, addend = 0 },
   { offset = 1490, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
   { offset = 1502, type = "DIR32", symbol = "?g_TitleHistoryUnlockProgress@@3IA", target = 0x004D4EA0, addend = 0 },
@@ -33200,7 +33200,7 @@ output_dir = "build/match-linked/TitleCardPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleHistoryPageProbe@40"
 functions = ["RefreshTitleCardPage"]
-symbol = "?RefreshTitleCardPage@@YIXPAUTitleSceneView@@@Z"
+symbol = "?RefreshTitleCardPage@@YIHPAUTitleSceneView@@@Z"
 target_address = 0x00447B20
 size = 750
 linkages = [

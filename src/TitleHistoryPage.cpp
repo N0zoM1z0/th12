@@ -8,6 +8,7 @@
 #include "TitleAnimationSlotCreation.hpp"
 #include "TitleAnimationSlotControl.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "MainRuntime.hpp"
 #include "SoundEffectEnqueue.hpp"
@@ -34,11 +35,17 @@ __forceinline unsigned int &Slot(TitleSceneView *scene, int slot)
 {
     return reinterpret_cast<unsigned int *>(scene->unknown2c8)[slot];
 }
+__forceinline int ClampRow(int value, int count)
+{
+    if (value >= count) return count - 1;
+    const int nonnegativeMask = value < 0 ? 0 : -1;
+    return value & nonnegativeMask;
+}
 __forceinline void SetRow(MenuSelectionView &selection, int value)
 {
-    int count = selection.position.count;
-    if (count && value >= count) value = count - 1;
-    selection.position.current = value;
+    const int count = selection.position.count;
+    if (count) selection.position.current = ClampRow(value, count);
+    else selection.position.current = value;
 }
 __forceinline int CardPages(int category)
 {
@@ -46,18 +53,20 @@ __forceinline int CardPages(int category)
 }
 __forceinline void CreateSlot(TitleSceneView *scene, int script)
 {
-    Slot(scene, script) = CreateSceneAnimationVmId(scene->menuFile, script, 23, 0, 0).value;
+    const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)
+        ->CreateVmId(script, 0, 23, 0);
+    Slot(scene, script) = id.value;
 }
 __forceinline void RetireSlot(TitleSceneView *scene, int script)
 {
-    SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, script)), 1);
+    SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, script)), 1);
     Slot(scene, script) = 0;
 }
 __forceinline void RetireRows(TitleSceneView *scene)
 {
     unsigned int *ids = reinterpret_cast<HistoryRows *>(scene)->ids;
     for (int row = 0; row < 10; ++row)
-        SignalSecondaryAnimationEvent(AnimationVmId(ids[row]), 1);
+        SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(ids[row]), 1);
 }
 
 __forceinline void CheckHistoryUnlock()
@@ -138,27 +147,28 @@ __forceinline void CheckHistoryUnlock()
 int __stdcall UpdateTitleState10(TitleSceneView *scene)
 {
     MenuJoystickView *menu = reinterpret_cast<MenuJoystickView *>(scene);
-    MenuSelectionView &shot = scene->selection;
-    MenuSelectionView &category = scene->selection100;
-    MenuSelectionView &page = scene->selection1d8;
     switch (menu->state)
     {
     case 0:
-        shot.position.count = 6;
-        SetRow(shot, 0);
-        category.position.count = 5;
-        SetRow(category, 1);
-        category.wrapEnabled = 1;
-        page.position.count = CardPages(category.position.current);
-        SetRow(page, 0);
-        page.wrapEnabled = 1;
+        scene->selection.position.count = 6;
+        SetRow(scene->selection, 0);
+        scene->selection100.position.count = 5;
+        SetRow(scene->selection100, 1);
+        scene->selection100.wrapEnabled = 1;
+        scene->selection1d8.position.count = CardPages(scene->selection100.position.current);
+        SetRow(scene->selection1d8, 0);
+        scene->selection1d8.wrapEnabled = 1;
         if (!scene->exitVmId)
-            scene->exitVmId = CreateSceneAnimationVmId(g_AsciiScene->transitionFile, 20, 23, 0, 0).value;
+        {
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(
+                g_AsciiScene->transitionFile)->CreateVmId(20, 0, 23, 0);
+            scene->exitVmId = id.value;
+        }
         CreateSlot(scene, 114);
         SetConfigurationMenuState(menu, 1);
-        CreateSlot(scene, 193 + shot.position.current / 2);
-        CreateSlot(scene, 196 + shot.position.current % 2);
-        CreateSlot(scene, 198 + category.position.current);
+        CreateSlot(scene, 193 + scene->selection.position.current / 2);
+        CreateSlot(scene, 196 + scene->selection.position.current % 2);
+        CreateSlot(scene, 198 + scene->selection100.position.current);
         CreateSlot(scene, 206);
         CreateSlot(scene, 207);
         CreateSlot(scene, 208);
@@ -173,78 +183,81 @@ int __stdcall UpdateTitleState10(TitleSceneView *scene)
             SetConfigurationMenuState(menu, 2);
         break;
     case 2:
-        shot.position.previous = shot.position.current;
-        category.position.previous = category.position.current;
-        page.position.previous = page.position.current;
+        scene->selection.position.previous = scene->selection.position.current;
+        scene->selection100.position.previous = scene->selection100.position.current;
+        scene->selection1d8.position.previous = scene->selection1d8.position.current;
         if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
         {
-            MoveMenuSelection(&category, -1);
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 208)), 2);
+            MoveMenuSelection(&scene->selection100, -1);
+            SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 208)), 2);
         }
         if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
         {
-            MoveMenuSelection(&category, 1);
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 209)), 2);
+            MoveMenuSelection(&scene->selection100, 1);
+            SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 209)), 2);
         }
-        if (category.position.previous != category.position.current)
+        if (scene->selection100.position.previous != scene->selection100.position.current)
         {
             QueueMenuSound(0, 10);
-            RetireTitleAnimationSlot(scene, 198 + category.position.previous);
-            CreateTitleAnimationSlot(scene, 198 + category.position.current);
-            if (page.position.current > 0)
+            RetireTitleAnimationSlot(scene, 198 + scene->selection100.position.previous);
+            CreateTitleAnimationSlot(scene, 198 + scene->selection100.position.current);
+            if (scene->selection1d8.position.current > 0)
             {
-                SetRow(page, 1);
+                SetRow(scene->selection1d8, 1);
                 RefreshTitleCardPage(scene);
             }
-            page.position.count = CardPages(category.position.current);
+            scene->selection1d8.position.count = CardPages(scene->selection100.position.current);
         }
         if ((g_InputState.pressed & 0x40) || (g_InputState.repeat & 0x40))
         {
-            MoveMenuSelection(&shot, -1);
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 206)), 2);
+            MoveMenuSelection(&scene->selection, -1);
+            SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 206)), 2);
         }
         if ((g_InputState.pressed & 0x80) || (g_InputState.repeat & 0x80))
         {
-            MoveMenuSelection(&shot, 1);
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 207)), 2);
+            MoveMenuSelection(&scene->selection, 1);
+            SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 207)), 2);
         }
-        if (shot.position.previous != shot.position.current)
+        if (scene->selection.position.previous != scene->selection.position.current)
         {
             QueueMenuSound(0, 10);
-            if (shot.position.previous / 2 != shot.position.current / 2)
+            if (scene->selection.position.previous / 2 != scene->selection.position.current / 2)
             {
-                RetireTitleAnimationSlot(scene, 193 + shot.position.previous / 2);
-                CreateTitleAnimationSlot(scene, 193 + shot.position.current / 2);
+                RetireTitleAnimationSlot(scene, 193 + scene->selection.position.previous / 2);
+                CreateTitleAnimationSlot(scene, 193 + scene->selection.position.current / 2);
             }
-            RetireTitleAnimationSlot(scene, 196 + shot.position.previous % 2);
-            CreateTitleAnimationSlot(scene, 196 + shot.position.current % 2);
-            if (page.position.current > 0)
+            RetireTitleAnimationSlot(scene, 196 + scene->selection.position.previous % 2);
+            CreateTitleAnimationSlot(scene, 196 + scene->selection.position.current % 2);
+            if (scene->selection1d8.position.current > 0)
                 RefreshTitleCardPage(scene);
         }
         if (g_InputState.pressed & 0x80001)
         {
-            if (page.position.current == 0)
+            if (scene->selection1d8.position.current == 0)
             {
                 unsigned int *ids = reinterpret_cast<HistoryRows *>(scene)->ids;
-                for (int row = 0; row < 10; ++row)
-                    ids[row] = CreateSceneAnimationVmId(
-                        reinterpret_cast<HistoryRuntime *>(&g_MainRuntime)->textFile,
-                        25 + row, 23, 0, 0).value;
+                for (int row = 0; row < 10; ++row, ++ids)
+                {
+                    const AnimationVmId id = static_cast<SceneAnimationFileView *>(
+                        reinterpret_cast<HistoryRuntime *>(&g_MainRuntime)->textFile)
+                        ->CreateVmId(25 + row, 0, 23, 0);
+                    *ids = id.value;
+                }
             }
-            MoveMenuSelection(&page, 1);
-            if (page.position.current == 0) RetireRows(scene);
+            MoveMenuSelection(&scene->selection1d8, 1);
+            if (scene->selection1d8.position.current == 0) RetireRows(scene);
             else RefreshTitleCardPage(scene);
             QueueMenuSound(0, 7);
         }
-        if (category.position.current == 4 && shot.position.current == 2)
+        if (scene->selection100.position.current == 4 && scene->selection.position.current == 2)
             CheckHistoryUnlock();
         if (g_InputState.pressed & 0x102)
         {
             SetConfigurationMenuState(menu, 3);
             QueueMenuSound(0, 9);
-            RetireSlot(scene, 198 + category.position.current);
-            RetireSlot(scene, 196 + shot.position.current % 2);
-            RetireSlot(scene, 193 + shot.position.current / 2);
+            RetireSlot(scene, 198 + scene->selection100.position.current);
+            RetireSlot(scene, 196 + scene->selection.position.current % 2);
+            RetireSlot(scene, 193 + scene->selection.position.current / 2);
             RetireSlot(scene, 206);
             RetireSlot(scene, 207);
             RetireSlot(scene, 208);
@@ -260,10 +273,10 @@ int __stdcall UpdateTitleState10(TitleSceneView *scene)
         if (scene->time.current >= 6)
         {
             RetireTitleAnimationSlot(scene, 114);
-            SignalSecondaryAnimationEvent(AnimationVmId(scene->exitVmId), 1);
+            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(scene->exitVmId), 1);
             scene->exitVmId = 0;
             SetConfigurationMenuPage(menu, 1);
-            PopMenuSelection(&shot);
+            PopMenuSelection(&scene->selection);
         }
         break;
     }

@@ -1,3 +1,3 @@
 #pragma once
 struct TitleSceneView;
-void __fastcall RefreshTitleCardPage(TitleSceneView *scene);
+int __fastcall RefreshTitleCardPage(TitleSceneView *scene);

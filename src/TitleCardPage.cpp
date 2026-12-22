@@ -32,19 +32,17 @@ __forceinline StoredCardRecordFields *Records()
 __forceinline SceneAnimationVmView *LookupInline(unsigned int &id)
 {
     SceneVmRegistryView *renderer = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
-    if (id)
-    {
-        for (SceneVmNodeView *node = renderer->first; node; node = node->next)
-            if (node->vm->id == id) return node->vm;
-        for (SceneVmNodeView *node = renderer->second; node; node = node->next)
-            if (node->vm->id == id) return node->vm;
-    }
+    if (!id) return 0;
+    for (SceneVmNodeView *node = renderer->first; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    for (SceneVmNodeView *node = renderer->second; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
     id = 0;
     return 0;
 }
 }
 
-void __fastcall RefreshTitleCardPage(TitleSceneView *scene)
+int __fastcall RefreshTitleCardPage(TitleSceneView *scene)
 {
     int index = 0;
     int skipped = 0;
@@ -99,4 +97,5 @@ void __fastcall RefreshTitleCardPage(TitleSceneView *scene)
         SceneAnimationVmView *vm = LookupInline(ids[row]);
         vm->FormatCenteredText(0xffffffff, 0, 0, 0, " ");
     }
+    return 0;
 }
