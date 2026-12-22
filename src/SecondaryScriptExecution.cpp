@@ -138,28 +138,25 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     // Each argument samples the live instruction before any reference callback.
     SecondaryInstruction *instruction = self->instruction;
     int length = *reinterpret_cast<int *>(Payload(instruction));
-    int tagIndex = length + typeOffset;
     // Select the stored type at the byte offset before reading the value word.
-    char type = reinterpret_cast<char *>(instruction)[tagIndex + sizeof(*instruction) + 4];
-    const unsigned int references = instruction->references;
-    SecondaryValue cell;
+    char type = reinterpret_cast<char *>(Payload(instruction))[typeOffset + length + 4];
     if (type == 'f' || type == 'g')
     {
         const int wordIndex = length / 4 + valueWord;
-        cell.real = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].real;
-        if (references & ReferenceMask(argument))
-            cell.real = ReadSecondaryFloatReference(self, cell.real);
-        if (RealOutput) TraceSecondaryScript(static_cast<double>(cell.real));
-        else TraceSecondaryScript(static_cast<int>(cell.real));
+        float real = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].real;
+        if (instruction->references & ReferenceMask(argument))
+            real = ReadSecondaryFloatReference(self, real);
+        if (RealOutput) TraceSecondaryScript(static_cast<double>(real));
+        else TraceSecondaryScript(static_cast<int>(real));
     }
     else
     {
         const int wordIndex = length / 4 + valueWord;
-        cell.integer = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].integer;
-        if (references & ReferenceMask(argument))
-            cell.integer = ReadSecondaryIntReference(self, cell.integer);
-        if (RealOutput) TraceSecondaryScript(static_cast<double>(cell.integer));
-        else TraceSecondaryScript(cell.integer);
+        int integer = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].integer;
+        if (instruction->references & ReferenceMask(argument))
+            integer = ReadSecondaryIntReference(self, integer);
+        if (RealOutput) TraceSecondaryScript(static_cast<double>(integer));
+        else TraceSecondaryScript(integer);
     }
 }
 __forceinline void TraceInstruction(SecondaryVm *self, SecondaryInstruction *instruction)
@@ -205,8 +202,6 @@ __forceinline void TraceInstruction(SecondaryVm *self, SecondaryInstruction *ins
 
 int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
 {
-    // Reuse the float operand home for arithmetic and coordinate capture.
-    float arithmeticRight;
     if (!self->instruction) return -1;
     for (;;)
     {
@@ -299,12 +294,8 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
                 break;
             }
             case 83:
-            {
-                double previous = self->time;
-                int amount = ReadSecondaryIntArgument(self, 0);
-                self->time = static_cast<float>(previous - amount);
+                self->time -= ReadSecondaryIntArgument(self, 0);
                 break;
-            }
             case 40: BeginSecondaryStackFrame(&self->stack, ReadSecondaryIntArgument(self, 0)); break;
             case 41: EndSecondaryStackFrame(&self->stack); break;
             case 42: PushInt(&self->stack, ReadSecondaryIntArgument(self, 0)); break;
@@ -326,24 +317,40 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 54: IntegerOperation<54>(&self->stack); break;
             case 56: IntegerOperation<56>(&self->stack); break;
             case 58: IntegerOperation<58>(&self->stack); break;
-            case 51: FloatOperation<51>(&self->stack); break;
-            case 53:
+            case 51:
             {
-                float arithmeticLeft;
-                PopFloat(&self->stack, &arithmeticRight);
-                PopFloat(&self->stack, &arithmeticLeft);
-                arithmeticLeft -= arithmeticRight;
-                PushSecondaryValue(&self->stack, 'f', &arithmeticLeft);
+                float right, left;
+                PopFloat(&self->stack, &right);
+                PopFloat(&self->stack, &left);
+                left += right;
+                PushSecondaryValue(&self->stack, 'f', &left);
                 break;
             }
-            case 55: FloatOperation<55>(&self->stack); break;
+            case 53:
+            {
+                float right, left;
+                PopFloat(&self->stack, &right);
+                PopFloat(&self->stack, &left);
+                left -= right;
+                PushSecondaryValue(&self->stack, 'f', &left);
+                break;
+            }
+            case 55:
+            {
+                float right, left;
+                PopFloat(&self->stack, &right);
+                PopFloat(&self->stack, &left);
+                left *= right;
+                PushSecondaryValue(&self->stack, 'f', &left);
+                break;
+            }
             case 57:
             {
-                float arithmeticLeft;
-                PopFloat(&self->stack, &arithmeticRight);
-                PopFloat(&self->stack, &arithmeticLeft);
-                arithmeticLeft /= arithmeticRight;
-                PushSecondaryValue(&self->stack, 'f', &arithmeticLeft);
+                float right, left;
+                PopFloat(&self->stack, &right);
+                PopFloat(&self->stack, &left);
+                left /= right;
+                PushSecondaryValue(&self->stack, 'f', &left);
                 break;
             }
             case 59: IntegerOperation<59>(&self->stack); break;
@@ -446,8 +453,8 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             {
                 const float argumentX = ReadSecondaryFloatArgument(self, 1);
                 // Capture each argument as a float before widening either coordinate.
-                arithmeticRight = ReadSecondaryFloatArgument(self, 2);
-                const double y = arithmeticRight;
+                const float argumentY = ReadSecondaryFloatArgument(self, 2);
+                const double y = argumentY;
                 const double x = argumentX;
                 float *destination = SecondaryFloatDestination(self, 0);
                 *destination = static_cast<float>(x * x + y * y);
@@ -463,20 +470,18 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             {
                 double endX = ReadSecondaryFloatArgument(self, 3);
                 double endY = ReadSecondaryFloatArgument(self, 4);
-                SecondaryValue result;
-                result.real = SecondaryScriptAtan2(
+                const float result = SecondaryScriptAtan2(
                     static_cast<float>(endY - ReadSecondaryFloatArgument(self, 2)),
                     static_cast<float>(endX - ReadSecondaryFloatArgument(self, 1)));
-                *SecondaryFloatDestination(self, 0) = result.real;
+                *SecondaryFloatDestination(self, 0) = result;
                 break;
             }
             case 89:
             {
                 // The pinned compiler reads current (1) before target (2).
-                SecondaryValue result;
-                result.real = SecondaryScriptAngleDifference(
+                const float result = SecondaryScriptAngleDifference(
                     ReadSecondaryFloatArgument(self, 2), ReadSecondaryFloatArgument(self, 1));
-                *SecondaryFloatDestination(self, 0) = result.real;
+                *SecondaryFloatDestination(self, 0) = result;
                 break;
             }
             case 30: TraceInstruction(self, instruction); break;
