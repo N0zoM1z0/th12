@@ -1520,11 +1520,32 @@ one helper form, repeated at every inlined lookup:
 - The non-inline lookup receives the stored root ID by reference cast, which
   keeps the native `ECX` load.
 
-The general rule is recorded in the knowledge base. The options apply owner
-shares this file and is still open.
+The general rule is recorded in the knowledge base.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit highlight-title-options
 scripts/repo-python scripts/compare-linked-function.py --unit highlight-title-options
 scripts/repo-python scripts/test-title-options-page.py
 ```
+
+## The options apply owner is exact
+
+`ApplyTitleOptions` (`004426B0`) now replays all **3,836** bytes with zero
+differences. The source changes each follow a native listing shape:
+
+- The effect-volume branch computes the gain first; mute is the `else`.
+- The volume display resolves a related script's **ID** directly from the
+  related-node walk. Returning a pointer and then testing it added one null
+  check per digit and per visibility call.
+- Visibility and the final flag store go through `unsigned int &` of the
+  flags word, which gives the native `add eax,47Ch` form and keeps the mask
+  constants as immediates.
+- The sprite binder takes its register arguments only when the animation
+  interpreter support object is compiled with LTCG like its callers. The unit
+  therefore has its own output directory.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit apply-title-options
+scripts/repo-python scripts/compare-linked-function.py --unit apply-title-options
+```
+

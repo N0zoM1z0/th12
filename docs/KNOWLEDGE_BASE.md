@@ -7676,3 +7676,11 @@ repeats one badly shaped inline helper. Native `jne; xor eax,eax; jmp` before a
 list walk means `if (!id) return 0;`. Writing `if (id) { walks } return 0;`
 produces `je` and duplicated found-node exits at every call site. Apply the same
 check to other registry and relation walks before tuning callers.
+
+Two related shapes: when a related-node walk is used only for one field, the
+native helper returns that field (no second null test after the found exit);
+and a flags update through a reference (`unsigned int &f = vm->flags.value`)
+emits `add reg,off; or [reg],imm` and keeps the constant out of a register.
+Also check whether a normal (non-LTCG) support object references a callee: it
+pins that callee to the standard convention in the whole graph.
+

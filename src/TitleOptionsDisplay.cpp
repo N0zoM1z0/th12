@@ -80,14 +80,32 @@ __forceinline void HighlightByLookup(TitleSceneView *scene, int script, short ev
     ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(vm));
 }
 
+__forceinline unsigned int FindRelatedId(SceneAnimationVmView *root, int script)
+{
+    for (SceneVmNodeView *node = &root->drawNode; node; node = node->next)
+        if (node->vm->scriptId == script || (script == -1 && node->vm != root))
+            return node->vm->id;
+    return 0;
+}
+
+// The volume display resolves a related script's ID from the refreshed root.
+__forceinline unsigned int ChildIdByLookup(TitleSceneView *scene,
+    RenderBatchView *renderer, int script)
+{
+    unsigned int &id = RootId(scene);
+    SceneAnimationVmView *root = reinterpret_cast<SceneAnimationVmView *>(
+        FindAnimationVmById(renderer, reinterpret_cast<const AnimationVmId &>(id)));
+    if (!root) id = 0;
+    return FindRelatedId(root, script);
+}
+
 // The native volume-display owner first obtains a related script's ID,
 // then resolves that ID through the same captured renderer.
 __forceinline SceneAnimationVmView *VolumeChild(TitleSceneView *scene,
     RenderBatchView *renderer, int script)
 {
-    SceneAnimationVmView *child = ChildByLookup(scene, renderer, script);
-    return reinterpret_cast<SceneAnimationVmView *>(
-        FindAnimationVmById(renderer, AnimationVmId(child ? child->id : 0)));
+    return reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(renderer,
+        AnimationVmId(ChildIdByLookup(scene, renderer, script))));
 }
 
 __forceinline void Digit(TitleSceneView *scene, RenderBatchView *renderer,
@@ -104,9 +122,9 @@ __forceinline void Digit(TitleSceneView *scene, RenderBatchView *renderer,
 __forceinline void Visible(TitleSceneView *scene, RenderBatchView *renderer,
     int script, bool visible)
 {
-    SceneAnimationVmView *vm = VolumeChild(scene, renderer, script);
-    if (visible) vm->flags.value |= 2;
-    else vm->flags.value &= ~2u;
+    unsigned int &flags = VolumeChild(scene, renderer, script)->flags.value;
+    if (visible) flags |= 2;
+    else flags &= ~2u;
 }
 
 __forceinline void LeadingDigits(TitleSceneView *scene, RenderBatchView *renderer,
@@ -121,27 +139,26 @@ __forceinline void LeadingDigits(TitleSceneView *scene, RenderBatchView *rendere
         return;
     }
 
-    SceneAnimationVmView *lastChild;
+    AnimationVmId lastId(0);
     if (volume < 100)
     {
         Visible(scene, renderer, first, false);
         Visible(scene, renderer, first + 1, true);
         Visible(scene, renderer, second, false);
-        lastChild = ChildByLookup(scene, renderer, second + 1);
+        lastId.value = ChildIdByLookup(scene, renderer, second + 1);
     }
     else
     {
         Visible(scene, renderer, first, true);
         Visible(scene, renderer, first + 1, true);
         Visible(scene, renderer, second, true);
-        lastChild = ChildByLookup(scene, renderer, second + 1);
+        lastId.value = ChildIdByLookup(scene, renderer, second + 1);
     }
     // Share the final ID lookup and visibility store, not the related-script walks.
-    AnimationVmId lastId(0);
-    if (lastChild) lastId.value = lastChild->id;
     SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(
         FindAnimationVmById(renderer, lastId));
-    vm->flags.value |= 2;
+    unsigned int &lastFlags = vm->flags.value;
+    lastFlags |= 2;
 }
 }
 
@@ -202,9 +219,7 @@ void __stdcall ApplyTitleOptions(TitleSceneView *scene)
     g_SoundEffectVolume = settings.effects;
     TitleSoundOutputView &output =
         *reinterpret_cast<TitleSoundOutputView *>(&g_SoundManagerQueue);
-    if (!g_SoundEffectVolume)
-        output.attenuation = -10000;
-    else
+    if (g_SoundEffectVolume)
     {
         // Native gain uses the published music volume, not the second byte.
         float gain = static_cast<float>(g_MusicVolume / 100.0);
@@ -214,6 +229,8 @@ void __stdcall ApplyTitleOptions(TitleSceneView *scene)
         gain = 1.0f - gain;
         output.attenuation = -5000 - static_cast<int>(gain * -5000.0);
     }
+    else
+        output.attenuation = -10000;
 
     RenderBatchView *renderer = g_RenderBatch;
     Digit(scene, renderer, 0x1d, settings.music, 100, 0x2c);

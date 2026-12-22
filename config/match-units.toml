@@ -32488,13 +32488,11 @@ linkages = [
 ]
 
 [units.apply-title-options]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleOptionsDisplay.cpp"
 inputs = ["src/TitleOptionsPage.hpp", "src/TitleSceneLifetime.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmEvents.hpp", "src/AnimationSpriteBinding.hpp", "src/MainRuntime.hpp", "src/SoundQueue.hpp"]
 support_sources = ["src/TitleOptionsPage.cpp", "src/AnimationVmLookup.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmExecution.cpp", "src/SoundQueue.cpp", "probes/title-options-display-context.cpp"]
-normal_support_sources = ["src/AnimationVmExecution.cpp"]
-output_dir = "build/match-linked/TitleOptionsDisplay"
+output_dir = "build/match-linked/TitleOptionsApply"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleOptionsDisplayProbe@44"
 functions = ["ApplyTitleOptions"]
