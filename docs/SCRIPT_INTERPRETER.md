@@ -747,3 +747,30 @@ leaves 6,423 differences. Sharing one trace cell across both format arms
 keeps the extent but raises deviation to 76 for only four fewer unequal
 positions. Separate integer/float cells widen the frame to 128h and raise
 deviation to 128. None replaces the selected source.
+
+### Restore the LTCG trace sink and the four-reference operand slots
+
+`TraceSecondaryScript` at `00466EA0` is a `ret`-only variadic function and the
+native trace arm keeps `percent` in EAX across the call. Building
+`src/SecondaryScriptTrace.cpp` with `/GL` in the unit gives LTCG that register
+knowledge (variadic functions are never inlined). With per-arm `float`/`int`
+trace cells, per-case operand locals for 51/53/55/57, a plain `float`
+`argumentY` in 86 and plain `float` results in 87/89, the candidate has the
+native 1,941 instructions, 7,138/7,194 bytes, a `118h/120h` frame, and all 50
+four-reference operand slots in native order.
+
+The slot order follows a compiler rule checked on isolated samples: locals in
+first-reference order are stably sorted by size, then by references per byte,
+and passed through a middle-pivot quicksort on references per byte.
+Declaration order and names have no effect. Native first-reference order is
+the existing case order.
+
+Remaining frame gap: native uses three 8-byte slots (`10h`, `18h`, `20h`) and
+`20h` holds the trace cell, the opcode 83 double, opcode 86 `argumentX` and
+opcode 87 `endY`. The candidate puts both doubles in `18h`, leaving `20h` as
+two 4-byte slots and moving the opcode 84 value out of the heavy group.
+Native also stores opcode 86 `argumentY` as `float` before widening it, which
+the plain local does not. `SecondaryValue` or polar-pair homes for these
+arguments restore the `120h` size but not the slot membership. Candidate
+`[eax+esi]` against native `[esi+eax]` addressing in the inlined pops is the
+other widespread difference. The unit stays frontier.

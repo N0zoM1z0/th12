@@ -6,6 +6,19 @@ ledgers, recipes and [generated progress](PROGRESS.md) are authoritative.
 "Next" and "current" in older sections describe that checkpoint, not an active
 assignment. Raw reports and caches may be absent.
 
+## Stack-slot order and LTCG-visible callees
+
+VC9 RTM orders a function's frame slots independently of declaration order or
+names: locals in first-reference order are stably sorted by size, then by
+references per byte, and run through a middle-pivot quicksort on references
+per byte, giving ascending stack offsets. Equal-weight groups larger than 32
+therefore look shuffled. When only offsets differ, compare the set of locals,
+their reference counts and sizes, not declarations.
+
+A callee compiled without `/GL` hides its register use from LTCG and changes
+spills and slot reuse in the caller. The empty trace sink at `00466EA0`
+demonstrates this; see [the interpreter result](SCRIPT_INTERPRETER.md#restore-the-ltcg-trace-sink-and-the-four-reference-operand-slots).
+
 ## Retained item ending homing
 
 Keep the four native calls to the real item ending transition; the worker
