@@ -7654,3 +7654,17 @@ its copy/cursor increment. Its resumed diagnostic owner is 1856/1856,
   all 5/11 fields. Non-LTCG clock recipe restores native unaligned
   frame; eleven real CRT cases with explicit API observers pass.
   See [FRAME_CLOCK_INDEPENDENT.md](FRAME_CLOCK_INDEPENDENT.md).
+
+## Link-graph shape and the x87 fast model
+
+Two effects dominate large frontier owners and are cheap to test before
+rewriting source:
+
+- A native `fld dword` of a float literal followed by `fcom/fcomp` against
+  memory means the function was compiled with the fast model. The precise model
+  loads a `qword` literal after the operand. `#pragma float_control` selects the
+  model per region, so vector temporaries can stay precise in the same file.
+- A function that is the only caller of a real callee in the reduced graph gets
+  that callee's arguments folded away. Link the callee owner and, where the
+  shipping program passes varying values, call it from the unit's context probe
+  with values loaded from memory.

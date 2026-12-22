@@ -321,6 +321,16 @@ program. Without them LTCG treats this worker as the only caller and folds the
 arguments into the callees. The cold worker becomes **5,012/5,072** with 1,261
 of 1,268 instructions present and 152 differing hunks, down from 161.
 
+Further source forms confirmed against the native listing: state 2 sets the
+state before reading the reference speed, the life-fragment amount is a local
+assigned by a branch, the small score bonus calls the score service directly,
+and both retention boxes are negated exclusion tests on an integer focus flag
+(`(focused && !outside) || (!focused && !outside)`). The cold worker is
+**5,044/5,072**, 1,267 of 1,268 instructions, 1,020 aligned. What remains is
+mostly register assignment (zero in `EBX`, position pointer caching, the
+argument reservation around the angle call), release tail merging, and the
+position of the shared cancel block.
+
 ### Ending angle and collection services
 
 The cold `secondary-ending-item-angle` owner replays all 158 bytes and four
