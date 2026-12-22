@@ -331,6 +331,12 @@ mostly register assignment (zero in `EBX`, position pointer caching, the
 argument reservation around the angle call), release tail merging, and the
 position of the shared cancel block.
 
+Writing the state before the reference speed on the state-2 drop path keeps
+the worker at 5,044 bytes; the reverse order merges one tail too many and
+drops it to 5,012. Building the popup owner as `/GL` now that it has a
+variable-argument caller gives the native amount-in-`EAX` convention, with
+1,264 of 1,268 instructions present.
+
 ### Ending angle and collection services
 
 The cold `secondary-ending-item-angle` owner replays all 158 bytes and four
