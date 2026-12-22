@@ -45,6 +45,13 @@ controls, and check complete affected contributions before selecting a change.
 | [Title main page `0043FDE0`](TITLE_SCENE_LIFETIME.md#restore-the-cancel-row-branch-and-the-selection-call-boundary) — `update-title-main-page` | **5,044/5,092**, opening **2,290/2,289**, 156 fields. The normal-COFF selector restores EDI at the difficulty call. Opening result homes and Extra exits remain open. [General file creator](SCENE_ANIMATION_FACTORY.md#recover-the-factory-bind-order-and-the-unseeded-result) is 369/369 with 18 roles but still fails strict layout. |
 | [Actor state `00413840`](ACTOR_STATE_UPDATE.md#publish-the-distortion-slot-through-the-actual-file-creator) — `update-secondary-actor-state` | **4,654/4,773**, 139/141 roles. Preserve slot publication before positioning. Two late distortion reads and the `60h/5Ch` frame are the next gaps. Check [damage](SECONDARY_DAMAGE.md#share-the-sustained-shot-timer-predicate), position and motion providers in the actual state graph, not only standalone. |
 
+The smaller title pages share source forms (member selection access, the
+inline row clamp, one input predicate and local factory results; see the
+knowledge base). Current candidate/native sizes: options owner exact; scene
+dispatcher 1,176/1,184; character page 1,872/1,892; high score page
+1,476/1,484; replay save page 1,456/1,484; replay list page 1,360/1,408.
+None of these pages has exact credit.
+
 Other substantial fronts: [runtime startup](RUNTIME_MAIN_LOOP.md),
 [retained host and child interpreter](SESSION_HOST_UPDATE.md),
 [title options](TITLE_SCENE_LIFETIME.md#join-the-final-visible-tens-lookup), and

@@ -7703,3 +7703,24 @@ The history and music room pages moved much closer once these were applied:
 - An `and esp,-8` prologue with a larger frame pointed to a `double` local
   holding the list row origin.
 
+## Title pages: input predicates, globals, remainders and factory results
+
+- A menu test written as `pressed & m || repeat & m` inside a small inline
+  predicate emits `mov al,m; test byte ptr [pressed],al`. Writing the two
+  tests at the call site emits the immediate form.
+- The full program takes the address of runtime globals, so it reloads them
+  after calls through pointers. A probe case that returns such an address
+  restores that. It can also move the page argument into a custom register, so
+  check the prologue after adding one.
+- `x % c` read straight through a pointer or member divides with `idiv`. A
+  value copied into a local first uses the magic multiply, and so does a
+  compound `g %= c`.
+- An inline helper that returns a lookup result by value, then passes that
+  local on, shares the return temporary with the outgoing argument slot and
+  removes the extra frame slot.
+- A file factory's register convention needs its own callees linked
+  (allocation, script binding and publication) together with one caller that
+  passes independent arguments.
+- Lists numbered from one are written with the number as the loop counter and
+  `number - 1` as the index.
+
