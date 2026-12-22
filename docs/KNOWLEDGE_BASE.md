@@ -7683,3 +7683,23 @@ and a flags update through a reference (`unsigned int &f = vm->flags.value`)
 emits `add reg,off; or [reg],imm` and keeps the constant out of a register.
 Also check whether a normal (non-LTCG) support object references a callee: it
 pins that callee to the standard convention in the whole graph.
+
+## Title pages: member access, row clamp and real callees
+
+The history and music room pages moved much closer once these were applied:
+
+- Read selection members through the scene. A local `MenuSelectionView &`
+  turns into a kept pointer; without it the native code stores a constant
+  count and reloads it for the clamp.
+- Selecting a row is an inline clamp: with a nonzero count, a value at or
+  past the count becomes `count - 1`, otherwise it passes the nonnegative
+  mask of `SelectMenuItem`; a zero count stores the value unchanged.
+- `const AnimationVmId id = file->CreateVmId(...)` followed by `id.value`
+  reads the result from the stack temporary, as the native owners do.
+- Link every callee that has a source owner. A link-anchor stub lets LTCG
+  fold or drop arguments (`position`, event numbers, `font`) that the real
+  program keeps variable. The linker map lists these symbols under
+  `link-anchors.obj`.
+- An `and esp,-8` prologue with a larger frame pointed to a `double` local
+  holding the list row origin.
+
