@@ -308,6 +308,13 @@ support object. Still open: the shared cancel tail lands after state 7
 instead of state 4, native keeps zero in `EBX`, and several commutative adds
 load their operands in the other order.
 
+The worker graph now also links the real score popup, sound enqueue, score,
+graze, setting, stock, power-pickup, value-pickup, stage-timer and animation
+event owners. LTCG then assigns most native register arguments: the aligned
+count rises from 938 to **1,003** of 1,268 and the size to **4,996/5,072**.
+The popup owner stays a normal object, and the reference-emitter refresh stays
+external; linking either with LTCG propagates its single argument away.
+
 ### Ending angle and collection services
 
 The cold `secondary-ending-item-angle` owner replays all 158 bytes and four
