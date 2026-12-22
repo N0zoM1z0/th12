@@ -131,6 +131,27 @@ template<int Op> __forceinline void FloatOperation(SecondaryStack *stack)
     else if (Op == 68) PushInt(stack, left > right);
     else PushInt(stack, left >= right);
 }
+__forceinline int TraceIntegerValue(SecondaryVm *self,
+    SecondaryInstruction *instruction, int argument, int literal)
+{
+    if (instruction->references & ReferenceMask(argument))
+        return ReadSecondaryIntReference(self, literal);
+    return literal;
+}
+__forceinline float TraceRealValue(SecondaryVm *self,
+    SecondaryInstruction *instruction, int argument, float literal)
+{
+    if (instruction->references & ReferenceMask(argument))
+        return ReadSecondaryFloatReference(self, literal);
+    return literal;
+}
+// Each coordinate is received as a float and widened before squaring.
+__forceinline float SquaredLength(float x, float y)
+{
+    const double wideY = y;
+    const double wideX = x;
+    return static_cast<float>(wideX * wideX + wideY * wideY);
+}
 // The native trace arm first separates the output format, then the stored value type.
 template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     int argument, int typeOffset, int valueWord)
@@ -143,18 +164,16 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     if (type == 'f' || type == 'g')
     {
         const int wordIndex = length / 4 + valueWord;
-        float real = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].real;
-        if (instruction->references & ReferenceMask(argument))
-            real = ReadSecondaryFloatReference(self, real);
+        const float real = TraceRealValue(self, instruction, argument,
+            reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].real);
         if (RealOutput) TraceSecondaryScript(static_cast<double>(real));
         else TraceSecondaryScript(static_cast<int>(real));
     }
     else
     {
         const int wordIndex = length / 4 + valueWord;
-        int integer = reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].integer;
-        if (instruction->references & ReferenceMask(argument))
-            integer = ReadSecondaryIntReference(self, integer);
+        const int integer = TraceIntegerValue(self, instruction, argument,
+            reinterpret_cast<SecondaryValue *>(instruction)[wordIndex].integer);
         if (RealOutput) TraceSecondaryScript(static_cast<double>(integer));
         else TraceSecondaryScript(integer);
     }
@@ -452,12 +471,9 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 86:
             {
                 const float argumentX = ReadSecondaryFloatArgument(self, 1);
-                // Capture each argument as a float before widening either coordinate.
                 const float argumentY = ReadSecondaryFloatArgument(self, 2);
-                const double y = argumentY;
-                const double x = argumentX;
                 float *destination = SecondaryFloatDestination(self, 0);
-                *destination = static_cast<float>(x * x + y * y);
+                *destination = SquaredLength(argumentX, argumentY);
                 break;
             }
             case 82:

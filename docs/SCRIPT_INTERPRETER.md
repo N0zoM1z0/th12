@@ -774,3 +774,22 @@ the plain local does not. `SecondaryValue` or polar-pair homes for these
 arguments restore the `120h` size but not the slot membership. Candidate
 `[eax+esi]` against native `[esi+eax]` addressing in the inlined pops is the
 other widespread difference. The unit stays frontier.
+
+### Restore the three 8-byte slot memberships
+
+Two inline value forms close the frame gap. The trace arm reads each literal
+through an inline function that returns either the literal or the referenced
+value. The value then stays in EAX or ST0 up to the join, and the candidate no
+longer stores the integer cell before the reference test. Opcode 86 passes its
+two floats to an inline squared-length function; the float parameter home gives
+the native store and reload of the second argument before widening.
+
+The candidate now has the native `120h` frame, the same users in the `10h`,
+`14h`, `18h`, `20h` and `24h` slots, and the native opcode 86 and trace value
+sequences. It measures 7,166/7,194 bytes with 1,935/1,941 instructions.
+
+Open items: the order of the first twelve 4-byte slots (`28h` to `54h`), which
+did not respond to swapping cases 84 and 85 or to respelling the case 84
+negation; and cross-jumping of the opcode 87 and 89 store tails into opcode 82,
+which the native code keeps separate. Assigning the result directly to the
+destination is wrong: it evaluates the destination first.
