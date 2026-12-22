@@ -315,6 +315,12 @@ count rises from 938 to **1,003** of 1,268 and the size to **4,996/5,072**.
 The popup owner stays a normal object, and the reference-emitter refresh stays
 external; linking either with LTCG propagates its single argument away.
 
+The link context now also calls the stage-timer offset, score popup and
+emitter refresh with variable arguments, as other owners do in the shipping
+program. Without them LTCG treats this worker as the only caller and folds the
+arguments into the callees. The cold worker becomes **5,012/5,072** with 1,261
+of 1,268 instructions present and 152 differing hunks, down from 161.
+
 ### Ending angle and collection services
 
 The cold `secondary-ending-item-angle` owner replays all 158 bytes and four
