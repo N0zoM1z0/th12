@@ -32411,7 +32411,6 @@ linkages = [
 ]
 
 [units.highlight-title-options]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleOptionsDisplay.cpp"
 inputs = ["src/TitleOptionsPage.hpp", "src/TitleSceneLifetime.hpp", "src/AnimationVmBindings.hpp", "src/AnimationVmEvents.hpp", "src/AnimationSpriteBinding.hpp", "src/MainRuntime.hpp", "src/SoundQueue.hpp"]

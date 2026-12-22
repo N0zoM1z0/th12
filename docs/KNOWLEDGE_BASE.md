@@ -7668,3 +7668,11 @@ rewriting source:
   that callee's arguments folded away. Link the callee owner and, where the
   shipping program passes varying values, call it from the unit's context probe
   with values loaded from memory.
+
+## Inlined lookup helpers: check the early return first
+
+A candidate with the native instruction count but a much larger size usually
+repeats one badly shaped inline helper. Native `jne; xor eax,eax; jmp` before a
+list walk means `if (!id) return 0;`. Writing `if (id) { walks } return 0;`
+produces `je` and duplicated found-node exits at every call site. Apply the same
+check to other registry and relation walks before tuning callers.

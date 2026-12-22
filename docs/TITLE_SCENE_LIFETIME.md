@@ -1505,3 +1505,26 @@ locals in both inlined registry walks moved the opening farther from native.
 Restricting that control to the late cancel rows leaves the opening unchanged
 but worsens the field offsets. Splitting the related-script predicate also
 worsens the opening. No registry or practice-path change is selected.
+
+## The options highlight is exact
+
+`HighlightTitleOptions` (`00441530`) now replays all **4,476** bytes and 61
+linked fields with zero differences. The earlier 4,883-byte result came from
+one helper form, repeated at every inlined lookup:
+
+- The ID lookup returns early (`if (!id) return 0;`) instead of wrapping both
+  list walks in `if (id)`. The wrapped form duplicated every found-node exit
+  and grew each of the lookups.
+- The hidden-row branch is `current < 1`; native reuses the flags of the
+  preceding `current > 1` compare.
+- The non-inline lookup receives the stored root ID by reference cast, which
+  keeps the native `ECX` load.
+
+The general rule is recorded in the knowledge base. The options apply owner
+shares this file and is still open.
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit highlight-title-options
+scripts/repo-python scripts/compare-linked-function.py --unit highlight-title-options
+scripts/repo-python scripts/test-title-options-page.py
+```

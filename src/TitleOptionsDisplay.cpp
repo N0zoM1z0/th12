@@ -39,14 +39,12 @@ __forceinline SceneAnimationVmView *FindRelated(SceneAnimationVmView *root, int 
 
 __forceinline SceneAnimationVmView *LookupInline(unsigned int id)
 {
-    if (id)
-    {
-        SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
-        for (SceneVmNodeView *node = registry->first; node; node = node->next)
-            if (node->vm->id == id) return node->vm;
-        for (SceneVmNodeView *node = registry->second; node; node = node->next)
-            if (node->vm->id == id) return node->vm;
-    }
+    if (!id) return 0;
+    SceneVmRegistryView *registry = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
+    for (SceneVmNodeView *node = registry->first; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    for (SceneVmNodeView *node = registry->second; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
     return 0;
 }
 
@@ -63,7 +61,7 @@ __forceinline SceneAnimationVmView *ChildByLookup(TitleSceneView *scene,
 {
     unsigned int &id = RootId(scene);
     SceneAnimationVmView *root = reinterpret_cast<SceneAnimationVmView *>(
-        FindAnimationVmById(renderer, AnimationVmId(id)));
+        FindAnimationVmById(renderer, reinterpret_cast<const AnimationVmId &>(id)));
     if (!root) id = 0;
     return FindRelated(root, script);
 }
@@ -182,7 +180,7 @@ void __stdcall HighlightTitleOptions(TitleSceneView *scene)
         Highlight(scene, 0x2b, 30);
         Highlight(scene, 0x2c, 30);
     }
-    else if (scene->selection.position.current <= 0)
+    else if (scene->selection.position.current < 1)
     {
         Highlight(scene, 0x25, 31);
         Highlight(scene, 0x26, 31);
