@@ -360,9 +360,6 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     int selectedCount;
     int selectedIndex;
     int selectedRank;
-    // The relative-creation name starts after the first payload word.
-    const char *creationName = reinterpret_cast<const char *>(instruction) +
-        sizeof(SecondaryInstruction) + sizeof(int);
     switch (opcode)
     {
     case 265:
@@ -402,7 +399,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         parameters.primaryDrop = ResolveIntArgument(5, At<int>(instruction, word * 4 + 32));
         memcpy(parameters.values, unknown23c, sizeof(parameters.values));
 
-        CreateSecondaryActor(creationName, &parameters);
+        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
         break;
     }
     case 266:
@@ -467,7 +464,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         memcpy(parameters.values, unknown23c, sizeof(parameters.values));
         parameters.flag18 = 1;
 
-        CreateSecondaryActor(creationName, &parameters);
+        CreateSecondaryActor(reinterpret_cast<const char *>(instruction) + 20, &parameters);
         break;
     }
     case 268:
@@ -999,12 +996,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 321: case 323:
     {
-        register SecondaryConstructionMotion *motion = opcode == 321 ? &local : &offset;
-        SecondaryConstructionPairTween * volatile speedTween =
+        SecondaryConstructionMotion *motion = opcode == 321 ? &local : &offset;
+        SecondaryConstructionPairTween *speedTween =
             opcode == 321 ? &pairTweens[0] : &pairTweens[1];
-        SecondaryConstructionPairTween * volatile radiusTween =
+        SecondaryConstructionPairTween *radiusTween =
             opcode == 321 ? &pairTweens[2] : &pairTweens[3];
-        SecondaryConstructionPairTween * volatile tiltTween =
+        SecondaryConstructionPairTween *tiltTween =
             opcode == 321 ? &pairTweens[4] : &pairTweens[5];
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
@@ -1016,8 +1013,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SecondaryMotionPair speedInitial = {0.0f, motion->speed};
         float targetRadial = radial > -999999.0 ? radial : motion->radialVelocity;
         float targetRadius = radius > -999999.0 ? radius : motion->radius;
-        SecondaryMotionPair &radiusTarget = *new (&vectorScratch.radiusTarget) SecondaryMotionPair;
-        radiusTarget.x = targetRadius; radiusTarget.y = targetRadial;
+        SecondaryMotionPair radiusTarget = {targetRadius, targetRadial};
         SecondaryMotionPair radiusInitial = {motion->radius, motion->radialVelocity};
         float targetRatio = ratio > -999999.0 ? ratio : motion->ellipseRatio;
         float targetTilt = tilt > -999999.0 ? tilt : motion->tilt;

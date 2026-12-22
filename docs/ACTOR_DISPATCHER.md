@@ -2551,3 +2551,20 @@ The actual integer bridge, generic integer reader, actor creator, ordinary
 binder and both flag-bit providers retain their complete in-graph comparisons.
 The 320h frame and the missing shared release roles are unchanged. The
 strict complete-extent comparison still rejects.
+
+## Natural pair-tween locals and the relative creation name
+
+The relative creation name was a function-wide local, computed and spilled
+before the dispatch; native forms it at the two creation calls. In cases
+321/323 the `register` and `volatile` qualifiers and the placement-new radius
+target kept the pair snapshots out of the dead float argument slots. With
+ordinary locals the candidate reuses those slots as native does.
+
+The dispatcher is 17,600/17,740 bytes (4,631/4,630 instructions) with a
+`2F8h/308h` frame, previously `320h`. Equal aligned instructions rose from
+2,939 to 3,003 and difference hunks fell from 692 to 664. Routing the radius
+target back through the vector scratch lowers the frame further and is worse.
+
+The four 321/323 selections are still one merged branch. Separate `if`
+statements, a ternary per pointer and `volatile` pointers with `if`/`else` do
+not restore the native separate comparisons in this function.
