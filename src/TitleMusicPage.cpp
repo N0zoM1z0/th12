@@ -1,3 +1,5 @@
+// The owner compares and converts under the fast x87 model (fiadd operands).
+#pragma float_control(precise, off)
 #include "TitleMusicPage.hpp"
 #include "TitleMusicData.hpp"
 #include "TitleSceneLifetime.hpp"
@@ -7,6 +9,7 @@
 #include "TitleMusicCommentLines.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "AnimationVmDirectEvent.hpp"
 #include "AnimationVmPositionTweenSetup.hpp"
 #include "ResourceFile.hpp"
@@ -58,15 +61,22 @@ __forceinline unsigned char *HeardTracks()
 {
     return reinterpret_cast<MusicRoomStoredFields *>(g_ReplayRecordingWorkspace)->heard;
 }
+__forceinline int ClampRow(int value, int count)
+{
+    if (value >= count) return count - 1;
+    const int nonnegativeMask = value < 0 ? 0 : -1;
+    return value & nonnegativeMask;
+}
 __forceinline void ResetSelection(MenuSelectionView &selection)
 {
-    int count = selection.position.count;
-    selection.position.current = count && count < 1 ? count - 1 : 0;
+    const int count = selection.position.count;
+    if (count) selection.position.current = ClampRow(0, count);
+    else selection.position.current = 0;
 }
 __forceinline SceneAnimationVmView *TrackVm(unsigned int &id)
 {
     SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(
-        FindAnimationVmById(g_RenderBatch, AnimationVmId(id)));
+        FindAnimationVmById(g_RenderBatch, reinterpret_cast<const AnimationVmId &>(id)));
     if (!vm) id = 0;
     return vm;
 }
@@ -113,11 +123,14 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
     case 0:
         if (scene->time.current == 1)
         {
-            selection.position.count = 6;
+            scene->selection.position.count = 6;
             ResetSelection(selection);
             if (!scene->exitVmId)
-                scene->exitVmId = CreateSceneAnimationVmId(g_AsciiScene->transitionFile,
-                    20, 23, 0, 0).value;
+            {
+                const AnimationVmId id = static_cast<SceneAnimationFileView *>(
+                    g_AsciiScene->transitionFile)->CreateVmId(20, 0, 23, 0);
+                scene->exitVmId = id.value;
+            }
             CreateTitleAnimationSlot(scene, 115);
             unsigned int size;
             char *cursor = reinterpret_cast<char *>(LoadResourceFile(
@@ -139,26 +152,32 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
                 else
                     cursor = SkipTitleMusicCommentLine(cursor, &remaining);
             }
-            selection.position.count = tracks;
+            scene->selection.position.count = tracks;
             ResetSelection(selection);
             room->firstVisible = 0;
             room->trackCount = tracks;
             for (int line = 0; line < 8; ++line)
-                room->commentIds[line] = CreateSceneAnimationVmId(
-                    reinterpret_cast<MusicRoomRuntimeFields *>(&g_MainRuntime)->textFile,
-                    41 + line, 23, 0, 0).value;
+            {
+                const AnimationVmId id = static_cast<SceneAnimationFileView *>(
+                    reinterpret_cast<MusicRoomRuntimeFields *>(&g_MainRuntime)->textFile)
+                    ->CreateVmId(41 + line, 0, 23, 0);
+                room->commentIds[line] = id.value;
+            }
             room->commentLine = 0;
             room->commentTrack = 0;
             room->lockedPreview = 0;
         }
         if (scene->time.current < 10)
         {
+            const double top = 96.0 - room->firstVisible * 20.0;
             CameraVector position = {64.0f,
-                static_cast<float>(96.0 - room->firstVisible * 20.0 + (scene->time.current * 40 - 40)), 0.0f};
+                static_cast<float>(top + (scene->time.current * 40 - 40)), 0.0f};
             for (int track = scene->time.current * 2 - 2; track < scene->time.current * 2; ++track)
             {
                 if (track >= room->trackCount) break;
-                room->trackIds[track] = CreateSceneAnimationVmId(scene->menuFile, 211 + track, 23, 0, 0).value;
+                const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)
+                    ->CreateVmId(211 + track, 0, 23, 0);
+                room->trackIds[track] = id.value;
                 SceneAnimationVmView *vm = TrackVm(room->trackIds[track]);
                 if (HeardTracks()[track])
                     vm->FormatPositionedText(0, 0xffffff, 0, 0, 0, room->titles[track]);
@@ -188,9 +207,9 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
         StepComment(scene, room);
         selection.position.previous = selection.position.current;
         if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
-            MoveMenuSelection(&selection, -1);
+            MoveMenuSelection(&scene->selection, -1);
         if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
-            MoveMenuSelection(&selection, 1);
+            MoveMenuSelection(&scene->selection, 1);
         if (selection.position.previous != selection.position.current)
         {
             QueueMenuSound(0, 10);
@@ -220,7 +239,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
         if (g_InputState.pressed & 0x80001)
         {
             for (int line = 0; line < 8; ++line)
-                SignalSecondaryAnimationEvent(AnimationVmId(room->commentIds[line]), 3);
+                SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(room->commentIds[line]), 3);
             room->commentTrack = selection.position.current;
             room->commentLine = 0;
             scene->time.SetFrame(-1);
@@ -253,9 +272,9 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
             scene->pendingStorage = 0;
             PopMenuSelection(&selection);
             for (int track = 0; track < room->trackCount; ++track)
-                SignalSecondaryAnimationEvent(AnimationVmId(room->trackIds[track]), 1);
+                SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(room->trackIds[track]), 1);
             for (int line = 0; line < 8; ++line)
-                SignalSecondaryAnimationEvent(AnimationVmId(room->commentIds[line]), 1);
+                SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(room->commentIds[line]), 1);
             QueueMenuSound(0, 9);
             menu->state = 3;
             scene->time.SetFrame(-1);
@@ -266,7 +285,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
         if (scene->time.current >= 10)
         {
             RetireTitleAnimationSlot(scene, 115);
-            SignalSecondaryAnimationEvent(AnimationVmId(scene->exitVmId), 1);
+            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(scene->exitVmId), 1);
             scene->exitVmId = 0;
             SetConfigurationMenuPage(menu, 1);
             QueueMusicWaveRequest(0, g_TitleMusicWaveFilename);
