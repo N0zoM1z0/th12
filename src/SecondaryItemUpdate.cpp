@@ -195,8 +195,8 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
             item->velocity.y = static_cast<float>(item->velocity.y + g_AnimationTimeScale * static_cast<double>(0.03f));
             if (item->velocity.y >= 0.0f)
             {
-                item->state = 3;
                 HomingSpeed(*item) = ReferenceSpeed(References());
+                item->state = 3;
                 goto referenceHoming;
             }
             if (item->position.y > 472.0)
