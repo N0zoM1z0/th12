@@ -195,8 +195,8 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
             item->velocity.y = static_cast<float>(item->velocity.y + g_AnimationTimeScale * static_cast<double>(0.03f));
             if (item->velocity.y >= 0.0f)
             {
-                HomingSpeed(*item) = ReferenceSpeed(References());
                 item->state = 3;
+                HomingSpeed(*item) = ReferenceSpeed(References());
                 goto referenceHoming;
             }
             if (item->position.y > 472.0)
@@ -438,7 +438,11 @@ collectOrTick:
                     goto roundScore;
                 }
                 case 4:
-                    AddSessionLifeFragments(&g_SessionSettings, Settings<ItemStockView>().lifeFragments ? 1 : 2);
+                {
+                    int amount = 2;
+                    if (Settings<ItemStockView>().lifeFragments) amount = 1;
+                    AddSessionLifeFragments(&g_SessionSettings, amount);
+                }
                     ChangeAdjustment(256);
                     break;
                 case 6:
@@ -455,8 +459,8 @@ collectOrTick:
                     break;
                 case 9:
                     AddSecondaryGrazeValue(&Settings<SecondaryGrazeSettingsView>(), 0.1f);
-                    score = 10;
-                    goto addScore;
+                    Settings<SessionScoreView>().AddRawScore(10);
+                    break;
                 case 10: case 13:
                     ApplySecondaryItemValuePickup(item, 0);
                     break;
