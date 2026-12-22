@@ -7683,4 +7683,3 @@ and a flags update through a reference (`unsigned int &f = vm->flags.value`)
 emits `add reg,off; or [reg],imm` and keeps the constant out of a register.
 Also check whether a normal (non-LTCG) support object references a callee: it
 pins that callee to the standard convention in the whole graph.
-
