@@ -29,16 +29,21 @@ __forceinline StoredCardRecordFields *Records()
     return reinterpret_cast<StoredCardRecordFields *>(
         static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->records);
 }
-__forceinline SceneAnimationVmView *LookupInline(unsigned int &id)
+__forceinline SceneAnimationVmView *FindInline(unsigned int id)
 {
-    SceneVmRegistryView *renderer = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
     if (!id) return 0;
+    SceneVmRegistryView *renderer = reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch);
     for (SceneVmNodeView *node = renderer->first; node; node = node->next)
         if (node->vm->id == id) return node->vm;
     for (SceneVmNodeView *node = renderer->second; node; node = node->next)
         if (node->vm->id == id) return node->vm;
-    id = 0;
     return 0;
+}
+__forceinline SceneAnimationVmView *LookupInline(unsigned int &id)
+{
+    SceneAnimationVmView *vm = FindInline(id);
+    if (!vm) id = 0;
+    return vm;
 }
 }
 
@@ -55,7 +60,6 @@ int __fastcall RefreshTitleCardPage(TitleSceneView *scene)
             ++index;
         } while (skipped < scene->selection1d8.position.current * 10 - 10);
     }
-    unsigned int *ids = reinterpret_cast<TitleCardRows *>(scene)->ids;
     scene->unknown2b0 = 0;
     int row = 0;
     for (; row < 10; ++row)
@@ -71,30 +75,34 @@ int __fastcall RefreshTitleCardPage(TitleSceneView *scene)
             int length = static_cast<int>(strlen(name));
             if (length < 42)
             {
-                memset(name + length, ' ', 42 - length);
-                length = 42;
+                const int padding = 42 - length;
+                memset(name + length, ' ', padding);
+                length += padding;
             }
-            SessionDistortionRecord *card = &Records()[scene->selection.position.current].cards[index];
+            StoredCardRecordFields &record = Records()[scene->selection.position.current];
             name[length] = 0;
-            SceneAnimationVmView *vm = LookupInline(ids[row]);
-            vm->FormatCenteredText(card->clears ? 0xffff80 : 0xefefef, 0, 0, 0,
-                g_TitleCardKnownFormat, index + 1, name, card->clears, card->attempts);
+            SceneAnimationVmView *vm = LookupInline(reinterpret_cast<TitleCardRows *>(scene)->ids[row]);
+            vm->FormatCenteredText(record.cards[index].clears ? 0xffff80 : 0xefefef, 0, 0, 0,
+                g_TitleCardKnownFormat, index + 1, name, record.cards[index].clears,
+                record.cards[index].attempts);
         }
         else
         {
-            SessionDistortionRecord *card = &Records()[scene->selection.position.current].cards[index];
+            StoredCardRecordFields &record = Records()[scene->selection.position.current];
             SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(
-                FindAnimationVmById(g_RenderBatch, AnimationVmId(ids[row])));
-            if (!vm) ids[row] = 0;
+                FindAnimationVmById(g_RenderBatch,
+                    reinterpret_cast<const AnimationVmId &>(reinterpret_cast<TitleCardRows *>(scene)->ids[row])));
+            if (!vm) reinterpret_cast<TitleCardRows *>(scene)->ids[row] = 0;
             vm->FormatCenteredText(0x808080, 0, 0, 0,
-                g_TitleCardUnknownFormat, index + 1, card->clears, card->attempts);
+                g_TitleCardUnknownFormat, index + 1, record.cards[index].clears,
+                record.cards[index].attempts);
         }
         ++index;
         ++scene->unknown2b0;
     }
     for (; row < 10; ++row)
     {
-        SceneAnimationVmView *vm = LookupInline(ids[row]);
+        SceneAnimationVmView *vm = LookupInline(reinterpret_cast<TitleCardRows *>(scene)->ids[row]);
         vm->FormatCenteredText(0xffffffff, 0, 0, 0, " ");
     }
     return 0;
