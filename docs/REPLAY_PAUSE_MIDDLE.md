@@ -135,3 +135,24 @@ Missing historical build caches are intentional; replay only selected affected
 units. The [final band434900/3240](REPLAY_PAUSE_FINAL.md) now has complete source
 and its own nonexact comparison. The [canonical dispatcher now binds all three
 actual bands](REPLAY_MENU_ALL_BANDS.md) while preserving their independent evidence.
+
+## Exact match: switch-wide register state (2026-12-23)
+
+`00433BB0` is complete cold exact at 3,284 bytes. The last gap was the stage
+best-score update in mode 13, where the native code loads all three indices,
+forms the cell address with `lea` and only then loads the score and compares
+`[eax]`. Four ordinary source forms were needed:
+
+- Mode 12 passes `fields.menuId` straight to
+  `SignalSecondaryAnimationEvent`. The former local `AnimationVmId id` emitted
+  the same instructions in mode 12 but left the allocator one temporary
+  behind for every later block, so mode 13 started in EAX instead of EDX.
+- The record index is `secondary + primary * 2`. Operand order here chooses
+  which selection is loaded first.
+- Mode 14 keeps the current selection in a `choice` local before adding the
+  script base, which gives `mov eax,[...]; lea edi,[eax+6Bh]`.
+- Mode 18 does not cache the workspace pointer. Caching it loaded the pointer
+  before the index arithmetic and added a byte-loop register shuffle.
+
+The dependent exact owners `update-replay-menu` and
+`session-replay-owner-update-callback` share this source.

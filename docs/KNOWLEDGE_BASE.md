@@ -7766,3 +7766,20 @@ Observed while working on the state updater `00413840` and the session host
 - VC9 chose the operand order of a commutative x87 addition independently of
   the source order in several variants; swapping which object is the first
   inline argument changed only one component.
+
+## Register allocation carries across switch cases, 2026-12-23
+
+VC9 c2 picks scratch registers for a block according to how many temporaries
+were allocated earlier in the same function. An earlier switch case can emit
+exactly the native bytes and still shift every later register choice, because
+its IL used one temporary more or fewer. In the replay menu handler a by-value
+struct local (`AnimationVmId id = fields.menuId;` then passing `id`) did that;
+passing the member directly matched.
+
+The visible symptom was far away: `cmp mem, ecx; lea eax, mem` instead of the
+native `lea eax, mem; mov ecx, score; cmp ecx, [eax]`. The address is folded
+back into the compare only when its components survive the score load, which
+depends on the registers they were given. When a late block differs only in
+register rotation or in this kind of folding, perturb an *earlier* case first.
+A quick probe is any real extra assignment there; if the late block moves, the
+original differs in temporary count somewhere above it.

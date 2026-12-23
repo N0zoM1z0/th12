@@ -62,8 +62,7 @@ void __stdcall UpdateReplayMenuModes12To19(SessionReplayOwnerView *self)
         if(g_InputState.pressed&0x80001u)
         {
             QueueMenuSound(7);
-            AnimationVmId id=fields.menuId;
-            fields.mode=13;SignalSecondaryAnimationEvent(id,2);
+            fields.mode=13;SignalSecondaryAnimationEvent(fields.menuId,2);
             SetStageTimer(&fields.firstTime,0);
         }
         break;
@@ -73,7 +72,7 @@ void __stdcall UpdateReplayMenuModes12To19(SessionReplayOwnerView *self)
         if(g_StageResourceFlags&0x10u)
         {
             KeepBestScore(static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-                records[g_SessionHostPrimarySelection*2+g_SessionHostSecondarySelection].
+                records[g_SessionHostSecondarySelection+g_SessionHostPrimarySelection*2].
                 stages[g_SecondaryActorDifficulty][g_StageVariant-1].value,g_SecondaryActorScore);
             fields.menuId=CreateReplayMenuAnimation(fields.animationFile,0x6f);
             fields.mode=14;fields.first.position.count=4;fields.first.wrapEnabled=1;Select(fields.first,0);
@@ -106,7 +105,8 @@ void __stdcall UpdateReplayMenuModes12To19(SessionReplayOwnerView *self)
         }
         if(g_InputState.pressed&0x80001u)
         {
-            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,fields.first.position.current+0x6b),6);
+            int choice=fields.first.position.current;
+            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,choice+0x6b),6);
             QueueMenuSound(7);
             fields.mode=19;SetStageTimer(&fields.firstTime,0);PublishSessionScore();
             switch(fields.first.position.current)
@@ -300,13 +300,10 @@ void __stdcall UpdateReplayMenuModes12To19(SessionReplayOwnerView *self)
             }
             else if(character==90)
             {
-                {
-                    ScoreRecordingWorkspaceView *workspace=
-                        static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);
-                    strcpy(workspace->records[g_SessionHostPrimarySelection*2+g_SessionHostSecondarySelection].
-                        entries[g_SecondaryActorDifficulty][fields.first.position.current].name,fields.name);
-                    strcpy(workspace->metadata.name,fields.name);
-                }
+                strcpy(static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
+                    records[g_SessionHostPrimarySelection*2+g_SessionHostSecondarySelection].
+                    entries[g_SecondaryActorDifficulty][fields.first.position.current].name,fields.name);
+                strcpy(static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->metadata.name,fields.name);
             RebuildChoices:
                 fields.menuId=CreateReplayMenuAnimation(fields.animationFile,0x6f);
                 SetSecondaryAnimationFlagBit1(&fields.menuId.value);
