@@ -253,7 +253,7 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
                 if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=g_ReplayMenuCharacters[character];++fields.nameLength;
-                    if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
+                    if(fields.nameLength>=8)fields.second.position.SelectMenuItem(90);
                 }
                 else fields.name[fields.nameLength-1]=g_ReplayMenuCharacters[character];
             }
@@ -262,7 +262,7 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
                 if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=' ';++fields.nameLength;
-                    if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
+                    if(fields.nameLength>=8)fields.second.position.SelectMenuItem(90);
                 }
                 else fields.name[fields.nameLength-1]=' ';
             }
@@ -310,7 +310,7 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
                 if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=g_ReplayMenuCharacters[character];++fields.nameLength;
-                    if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
+                    if(fields.nameLength>=8)fields.second.position.SelectMenuItem(90);
                 }
                 else fields.name[fields.nameLength-1]=g_ReplayMenuCharacters[character];
             }
@@ -319,7 +319,7 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
                 if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=' ';++fields.nameLength;
-                    if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
+                    if(fields.nameLength>=8)fields.second.position.SelectMenuItem(90);
                 }
                 else fields.name[fields.nameLength-1]=' ';
             }

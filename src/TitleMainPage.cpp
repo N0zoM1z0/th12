@@ -53,6 +53,12 @@ __forceinline unsigned int &Slot(TitleSceneView *scene, int index)
     return reinterpret_cast<unsigned int *>(scene->unknown2c8)[index];
 }
 
+// The animation services take the stored word by reference as an id.
+__forceinline const AnimationVmId &VmId(const unsigned int &value)
+{
+    return reinterpret_cast<const AnimationVmId &>(value);
+}
+
 // Native main menu sometimes calls the general VM services and sometimes
 // inlines the two registry-list searches and the related-script traversal.
 __forceinline SceneAnimationVmView *LookupMenuVm(unsigned int id)
@@ -110,11 +116,29 @@ __forceinline bool ExtraLocked()
 }
 __forceinline void RetireMainSideAnimations(TitleSceneView *scene, MainMenuFields *fields)
 {
-    SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 106)), 1);
+    SignalSecondaryAnimationEvent(VmId(Slot(scene, 106)), 1);
     Slot(scene, 106) = 0;
-    SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 107)), 1);
+    SignalSecondaryAnimationEvent(VmId(Slot(scene, 107)), 1);
     Slot(scene, 107) = 0;
-    SignalSecondaryAnimationEvent(AnimationVmId(fields->verticalVmId), 1);
+    SignalSecondaryAnimationEvent(VmId(fields->verticalVmId), 1);
+}
+// Up and down move the cursor; returns whether the row changed.
+__forceinline bool NavigateMainList(MenuSelectionView &selection)
+{
+    selection.position.previous = selection.position.current;
+    if ((g_InputState.pressed & 0x10) ||
+        (g_InputState.repeat & 0x10))
+        MoveMenuSelection(&selection, -1);
+    if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
+        MoveMenuSelection(&selection, 1);
+    return selection.position.previous != selection.position.current;
+}
+// A lookup also forgets an id whose animation no longer exists.
+__forceinline void *ValidateVm(unsigned int &id)
+{
+    void *vm = FindAnimationVmById(g_RenderBatch, reinterpret_cast<const AnimationVmId &>(id));
+    if (!vm) id = 0;
+    return vm;
 }
 }
 
@@ -142,16 +166,16 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
         }
         else
         {
-            if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(Slot(scene, 99))))
+            if (!FindAnimationVmById(g_RenderBatch, VmId(Slot(scene, 99))))
             {
                 CreateTitleAnimationSlot(scene, 99);
-                SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 2);
+                SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 2);
             }
             if (fields->previousPage != 3)
-                SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 2);
+                SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 2);
             RenderBatchView *renderer = g_RenderBatch;
-            if (!FindAnimationVmById(renderer, AnimationVmId(Slot(scene, 106))) &&
-                !FindAnimationVmById(renderer, AnimationVmId(Slot(scene, 107))))
+            if (!FindAnimationVmById(renderer, VmId(Slot(scene, 106))) &&
+                !FindAnimationVmById(renderer, VmId(Slot(scene, 107))))
                 CreateTitleAnimationSlot(scene, 107);
             SetStageTimer(&scene->time, 180);
         }
@@ -164,9 +188,8 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                     ->CreateVmId(0, 0, 23, 0);
                 Slot(scene, 0) = rootId.value;
             }
-            if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(fields->verticalVmId)))
+            if (!ValidateVm(fields->verticalVmId))
             {
-                fields->verticalVmId = 0;
                 AnimationVmId verticalId = static_cast<SceneAnimationFileView *>(fields->verticalFile)->CreateVmId(0, 0, 23, 0);
                 fields->verticalVmId = verticalId.value;
             }
@@ -176,15 +199,10 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 NotifyAndRun(FindMainRelated(scene, item + 3), 30);
                 NotifyAndRun(FindMainRelated(scene, item + 11), 30);
             }
-            if (++item < 8)
+            for (++item; item < 8; ++item)
             {
-                int script = item + 11;
-                do
-                {
-                    NotifyAndRun(FindMainRelatedInline(scene, script - 8), 31);
-                    NotifyAndRun(FindMainRelatedInline(scene, script), 31);
-                    ++script;
-                } while (script < 19);
+                NotifyAndRun(FindMainRelatedInline(scene, item + 3), 31);
+                NotifyAndRun(FindMainRelatedInline(scene, item + 11), 31);
             }
             if (ExtraLocked())
             {
@@ -196,8 +214,8 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
         {
             fields->state = 2;
             scene->time.SetFrame(-1);
-            SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 0)), 3);
-            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 0)),
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 0)), 3);
+            SignalSecondaryAnimationEvent(VmId(Slot(scene, 0)),
                 static_cast<short>(scene->selection.position.current + 17));
             int item = 0;
             for (; item < scene->selection.position.current; ++item)
@@ -205,15 +223,10 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 NotifyAndRun(FindMainRelatedInline(scene, item + 3), 30);
                 NotifyAndRun(FindMainRelatedInline(scene, item + 11), 30);
             }
-            if (++item < 8)
+            for (++item; item < 8; ++item)
             {
-                int script = item + 11;
-                do
-                {
-                    NotifyAndRun(FindMainRelatedInline(scene, script - 8), 31);
-                    NotifyAndRun(FindMainRelatedInline(scene, script), 31);
-                    ++script;
-                } while (script < 19);
+                NotifyAndRun(FindMainRelatedInline(scene, item + 3), 31);
+                NotifyAndRun(FindMainRelatedInline(scene, item + 11), 31);
             }
             if (ExtraLocked())
             {
@@ -224,18 +237,11 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
         break;
     case 2:
     {
-        int sound;
-        scene->selection.position.previous = scene->selection.position.current;
-        if ((g_InputState.pressed & 0x10) ||
-            (g_InputState.repeat & 0x10))
-            MoveMenuSelection(&scene->selection, -1);
-        if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
-            MoveMenuSelection(&scene->selection, 1);
-        if (scene->selection.position.previous != scene->selection.position.current)
+        if (NavigateMainList(scene->selection))
         {
             QueueMenuSound(0, 10);
-            SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 0)), 3);
-            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 0)),
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 0)), 3);
+            SignalSecondaryAnimationEvent(VmId(Slot(scene, 0)),
                 static_cast<short>(scene->selection.position.current + 7));
             int item = 0;
             for (; item < scene->selection.position.current; ++item)
@@ -243,15 +249,10 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 SignalAndExecuteTitleSlotRelatedAnimation(scene, 0, item + 3, 30);
                 SignalAndExecuteTitleSlotRelatedAnimation(scene, 0, item + 11, 30);
             }
-            if (++item < 8)
+            for (++item; item < 8; ++item)
             {
-                int script = item + 11;
-                do
-                {
-                    NotifyAndRun(FindMainRelatedWithLookup(scene, script - 8), 31);
-                    NotifyAndRun(FindMainRelatedWithLookup(scene, script), 31);
-                    ++script;
-                } while (script < 19);
+                NotifyAndRun(FindMainRelatedWithLookup(scene, item + 3), 31);
+                NotifyAndRun(FindMainRelatedWithLookup(scene, item + 11), 31);
             }
             if (ExtraLocked())
             {
@@ -267,8 +268,8 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
             }
             QueueMenuSound(0, 9);
             SetRow(scene->selection, 7);
-            SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 0)), 3);
-            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 0)),
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 0)), 3);
+            SignalSecondaryAnimationEvent(VmId(Slot(scene, 0)),
                 static_cast<short>(scene->selection.position.current + 7));
             int item = 0;
             for (; item < scene->selection.position.current; ++item)
@@ -276,15 +277,10 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 NotifyAndRun(FindMainRelatedWithLookup(scene, item + 3), 30);
                 NotifyAndRun(FindMainRelatedWithLookup(scene, item + 11), 30);
             }
-            if (++item < 8)
+            for (++item; item < 8; ++item)
             {
-                int script = item + 11;
-                do
-                {
-                    NotifyAndRun(FindMainRelatedInline(scene, script - 8), 31);
-                    NotifyAndRun(FindMainRelatedInline(scene, script), 31);
-                    ++script;
-                } while (script < 19);
+                NotifyAndRun(FindMainRelatedInline(scene, item + 3), 31);
+                NotifyAndRun(FindMainRelatedInline(scene, item + 11), 31);
             }
             if (ExtraLocked())
             {
@@ -294,33 +290,54 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
         }
         if (g_InputState.pressed & 0x80001)
         {
-            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 0)), 6);
+            SignalSecondaryAnimationEvent(VmId(Slot(scene, 0)), 6);
+            // Every row leaves through its own arm; the compiler merges the
+            // shared tails.
             switch (scene->selection.position.current)
             {
-            case 0: case 1: case 2: case 3: case 4:
+            case 0:
                 QueueMenuSound(0, 7);
                 RetireMainSideAnimations(scene, fields);
                 SetConfigurationMenuState(menu, 4);
-                return 1;
+                break;
+            case 1:
+                QueueMenuSound(0, 7);
+                RetireMainSideAnimations(scene, fields);
+                SetConfigurationMenuState(menu, 4);
+                break;
+            case 2:
+                QueueMenuSound(0, 7);
+                RetireMainSideAnimations(scene, fields);
+                SetConfigurationMenuState(menu, 4);
+                break;
+            case 3:
+                QueueMenuSound(0, 7);
+                RetireMainSideAnimations(scene, fields);
+                SetConfigurationMenuState(menu, 4);
+                break;
+            case 4:
+                QueueMenuSound(0, 7);
+                RetireMainSideAnimations(scene, fields);
+                SetConfigurationMenuState(menu, 4);
+                break;
             case 5:
                 QueueMenuSound(0, 7);
                 RetireMainSideAnimations(scene, fields);
                 SetConfigurationMenuState(menu, 4);
                 QueueMenuSound(0, 7);
-                return 1;
+                break;
             case 6:
-                sound = 7;
+                QueueMenuSound(0, 7);
+                SetConfigurationMenuState(menu, 4);
                 break;
             case 7:
             ExitMain:
-                sound = 9;
+                QueueMenuSound(0, 9);
+                SetConfigurationMenuState(menu, 4);
                 break;
             default:
-                return 1;
+                break;
             }
-            QueueMenuSound(0, sound);
-            SetConfigurationMenuState(menu, 4);
-            return 1;
         }
         break;
     }
@@ -332,24 +349,7 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
         {
         case 0:
             g_StageResourceFlags &= ~0x10u;
-            goto StartNormal;
-        case 1:
-        {
-            g_StageResourceFlags &= ~0x10u;
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 3);
-            SetConfigurationMenuPage(menu, 5);
-            PushMenuSelection(&scene->selection);
-            // Save the actor difficulty before publishing the Extra settings.
-            fields->savedDifficulty = g_SecondaryActorDifficulty;
-            g_TitleMainDifficulty = 4;
-            g_SecondaryActorDifficulty = 4;
-            SetRow(scene->selection, 0);
-            return 1;
-        }
-        case 2:
-            g_StageResourceFlags |= 0x10;
-        StartNormal:
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 3);
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 3);
             SetConfigurationMenuPage(menu, 5);
             PushMenuSelection(&scene->selection);
             {
@@ -360,22 +360,52 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                     g_TitleMainDifficulty = difficulty;
                     g_SecondaryActorDifficulty = difficulty;
                 }
-                SelectMenuItem(&scene->selection.position,difficulty);
+                scene->selection.position.SelectMenuItem(difficulty);
+                g_SecondaryActorDifficulty = difficulty;
+            }
+            break;
+        case 1:
+        {
+            g_StageResourceFlags &= ~0x10u;
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 3);
+            SetConfigurationMenuPage(menu, 5);
+            PushMenuSelection(&scene->selection);
+            // Save the actor difficulty before publishing the Extra settings.
+            fields->savedDifficulty = g_SecondaryActorDifficulty;
+            g_TitleMainDifficulty = 4;
+            g_SecondaryActorDifficulty = 4;
+            SetRow(scene->selection, 0);
+            break;
+        }
+        case 2:
+            g_StageResourceFlags |= 0x10;
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 3);
+            SetConfigurationMenuPage(menu, 5);
+            PushMenuSelection(&scene->selection);
+            {
+                int difficulty = g_TitleMainDifficulty;
+                if (difficulty >= 4)
+                {
+                    difficulty = 1;
+                    g_TitleMainDifficulty = difficulty;
+                    g_SecondaryActorDifficulty = difficulty;
+                }
+                scene->selection.position.SelectMenuItem(difficulty);
                 g_SecondaryActorDifficulty = difficulty;
             }
             break;
         case 3:
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 3);
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 3);
             SetConfigurationMenuPage(menu, 11);
             PushMenuSelection(&scene->selection);
             break;
         case 4:
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 3);
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 3);
             SetConfigurationMenuPage(menu, 10);
             PushMenuSelection(&scene->selection);
             break;
         case 5:
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 99)), 3);
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 99)), 3);
             SetConfigurationMenuPage(menu, 13);
             PushMenuSelection(&scene->selection);
             break;

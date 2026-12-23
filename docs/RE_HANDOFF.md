@@ -47,9 +47,13 @@ credit. None of these owners is exact.
 | [Animation VM `00455630`](ANIMATION_VM_EXECUTION.md#compare-the-two-rounded-lanes-without-an-x87-exchange) — `execute-animation-vm` | **13,028/12,992**, `CCh/D4h` frame. Preserve both rounded resolver reads and their order. The shared rewind and private quad ABI remain open. |
 | [Script interpreter `00467170`](SCRIPT_INTERPRETER.md#restore-the-three-8-byte-slot-memberships) — `run-secondary-script` | **7,166/7,194**, 1,935/1,941 instructions, native `120h` frame. Open: order of the first twelve 4-byte slots, merged opcode 87/89 store tails, inlined-pop base/index order. |
 | [Retained item worker `00425C20`](SECONDARY_ITEM_UPDATE.md#restore-the-vector-step-float-predicates-and-box-locals) — `update-secondary-item-pool` | **5,044/5,072**, native `8Ch` frame, 1,019/1,268 aligned. Open: register assignment, release tail merging, cancel-block placement. |
-| [Title main page `0043FDE0`](TITLE_SCENE_LIFETIME.md#alias-visible-globals-and-the-shared-factory-temporary) — `update-title-main-page` | **5,076/5,092**, 1,527/1,535 instructions, 1,384 aligned. Open: callee-saved pushes before the state switch, the delayed difficulty register, block layout. |
 | [Actor state `00413840`](ACTOR_STATE_UPDATE.md#alignment-tween-output-register-and-branch-layout-2026-12-23) — `update-secondary-actor-state` | **4,828/4,773**, 1,267/1,261 instructions, 889 aligned, `64h/5Ch` frame. Start with the [non-POD tween return](STAGE_TWEENS.md#the-return-type-read-in-place-by-native-callers): it gave 4,780 bytes, the native frame and 927 aligned, but breaks an exact stepper. |
 | [Session host update `0041E020`](SESSION_HOST_UPDATE.md) — `update-session-host` | **3,992/3,976**, 901 aligned. Open: `10h/8h` frame (first factory result slot), digit-display and master-pointer registers. |
+
+The main title page `0043FDE0` is now exact. Apply its findings first to the other
+title pages ([notes](TITLE_SCENE_LIFETIME.md#exact-main-title-page-2026-12-23)): no
+return inside a case, every switch arm written out, lookups that clear a stale id.
+The counts below predate the `SelectMenuItem` member change; re-measure them.
 
 Title pages still open, candidate/native: character 1,872/1,892; difficulty
 1,592/1,604; high score 1,476/1,484; replay save 1,456/1,484; replay list

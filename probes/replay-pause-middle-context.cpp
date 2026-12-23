@@ -15,8 +15,8 @@ extern "C" unsigned int __stdcall ReplayPauseMiddleProbe(SessionReplayOwnerView 
     // input global's address.
     else if(operation==3)SetStageTimer(timer,frame);
     else if(operation==4)return reinterpret_cast<unsigned int>(&g_InputState);
-    else if(operation==5)return SelectMenuItem(
-        reinterpret_cast<SecondaryDebugSelectionView *>(timer),frame);
+    else if(operation==5)return reinterpret_cast<SecondaryDebugSelectionView *>(timer)
+        ->SelectMenuItem(frame);
     else if(operation==6)SetNextRuntimeMode(reinterpret_cast<MainRuntimeView *>(timer),frame);
     else UpdateReplayMenuModes12To19(self);
     return 0;

@@ -85,7 +85,7 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
                 if (fields->cursor < 8)
                 {
                     fields->name[fields->cursor] = g_TitleNameCharacters[key];
-                    if (++fields->cursor >= 8) SelectMenuItem(&scene->selection5990.position,90);
+                    if (++fields->cursor >= 8) scene->selection5990.position.SelectMenuItem(90);
                 }
                 else fields->name[fields->cursor - 1] = g_TitleNameCharacters[key];
             }
@@ -94,7 +94,7 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
                 if (fields->cursor < 8)
                 {
                     fields->name[fields->cursor] = ' ';
-                    if (++fields->cursor >= 8) SelectMenuItem(&scene->selection5990.position,90);
+                    if (++fields->cursor >= 8) scene->selection5990.position.SelectMenuItem(90);
                 }
                 else fields->name[fields->cursor - 1] = ' ';
             }

@@ -696,6 +696,31 @@ test-only observation boundaries, not original-game runtime validation.
 No diagnostic anchor executable is run.
 
 
+### Exact main title page, 2026-12-23
+
+`UpdateTitleState1` now replays with zero differences: 5,092 bytes, every
+linked field and the three switch tables. The changes are source structure, not
+new behaviour.
+
+- No case returns early. `break` to the single trailing return lets VC9 move the
+  `EBX`/`ESI`/`EDI` saves past the state range check.
+- `SelectMenuItem` is an in-class, out-of-line member. Callers then treat ECX as
+  clobbered and hold the Extra difficulty in EDI.
+- The vertical menu lookup also clears its stored id when the animation is gone,
+  like the related-script lookups. That is the native `cmp eax,edi` and the zero
+  store ahead of the factory call.
+- Every confirmation row has its own exit, and the two start rows each repeat
+  the start sequence. The compiler merges the shared tails into the native
+  layout. The earlier hand-merged `goto` and `sound` variable left too few
+  `scene` references: c2 then kept the constant `10h` in BL across the highlight
+  loops and spilled `scene`, which grew the function by 140 bytes.
+- The second highlight loop is a plain `for`; VC9 strength-reduces it to the
+  native two-induction form.
+- The animation services take the stored word as `const AnimationVmId &`.
+  Constructing a temporary changes the argument register rotation.
+
+`ExitMain` keeps one `goto`, from the cancel key into the Quit row.
+
 ## Title options page (4411D0)
 
 The complete 860-byte five-state owner now has natural C++ source in

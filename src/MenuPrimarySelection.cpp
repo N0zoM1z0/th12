@@ -1,14 +1,5 @@
 #include "MenuPrimary.hpp"
 
-int __stdcall SelectMenuItem(SecondaryDebugSelectionView *selection, int value)
-{
-    const int count = selection->count;
-    if (count)
-    {
-        if (value >= count)
-            return selection->current = count - 1;
-        const int nonnegativeMask = value < 0 ? 0 : -1;
-        return selection->current = value & nonnegativeMask;
-    }
-    return selection->current = value;
-}
+// SecondaryDebugSelectionView::SelectMenuItem (0040F790) is defined in the
+// header so that its callers treat it as an inline function. This unit's probe
+// emits the out-of-line copy.

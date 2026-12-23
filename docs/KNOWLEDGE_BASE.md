@@ -7791,3 +7791,26 @@ inline forms and watch the threshold fall. Calls that return a value or bind an
 argument count; a helper nested inside another inline may add nothing. Keep only
 forms that leave every other byte alone, and never keep the dead statements.
 Helpers that change bytes are wrong forms, not progress.
+
+## Inline callees and early returns, 2026-12-23
+
+An out-of-line `inline`, in-class or template function is a COMDAT, and VC9
+callers do not rely on which registers it preserves. `SelectMenuItem` at
+`0040F790` never writes ECX, yet native callers hold a live value in EDI or
+ESI and copy it into ECX for the call. A plain function in any translation
+unit makes the candidate keep the value in ECX instead. Defining the same body
+as a member in the header, with `__declspec(noinline)` where the compiler would
+otherwise expand it, leaves the 33 callee bytes unchanged and gives the native
+caller allocation. Expect the same for other small shared helpers.
+
+A switch arm containing `return` (even `return 1` like the common exit) keeps
+VC9 from moving the `EBX`/`ESI`/`EDI` pushes past the range check. Replace such
+returns with `break` or a jump to the single trailing return.
+
+Hand-merged tails change allocation too. A `goto` or a shared selector variable
+that replaces repeated switch arms removes references before register
+assignment. On the title main page that let c2 keep a byte constant in BL and
+spill the object pointer. Write each arm out and let the compiler merge the
+tails; identical final size is the sign that it did. Dead statements used as a
+ruler must be checked in the disassembly: assignments to a global whose address
+is taken are emitted, and an unused local has no effect at all.
