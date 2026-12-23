@@ -8,6 +8,7 @@
 #include "SecondaryActorEnding.hpp"
 #include "SoundEffectEnqueue.hpp"
 #include "AnimationVmBindings.hpp"
+#include "SecondaryRibbonEffect.hpp"
 
 // Independent real inputs keep the owner and lower contracts visible. This
 // diagnostic address-anchor image is not a runtime fixture or a game.
@@ -22,6 +23,7 @@ extern "C" int __stdcall SecondaryActorStateProbe(int operation,
     {
     case 0: return UpdateSecondaryActorState(state);
     case 1: AdvanceSecondaryMotion(motion);return 0;
+    case 12: return UpdateSecondaryRibbonEffect(reinterpret_cast<SceneAnimationVmView *>(output));
     case 2: ComposeSecondaryMotion(motion);return 0;
     case 3: *output=StepStageVectorTween(vectorTween);return 0;
     case 4:

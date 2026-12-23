@@ -1389,7 +1389,7 @@ output_dir = "build/match-linked/StageTweenNatural"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "StageTweenProbe@16"
 functions = ["StepStageVectorTween"]
-symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z"
+symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z"
 target_address = 0x00405900
 size = 883
 support_profiles = {}
@@ -7482,10 +7482,10 @@ linkages = [
   { offset = 2098, type = "REL32", target = 0x0046C9EA, symbol = "??2@YAPAXI@Z", addend = 0 },
   { offset = 2134, type = "REL32", target = 0x0040FF10, symbol = "??0StageScriptMesh@@QAE@HH@Z", addend = 0 },
   { offset = 2193, type = "REL32", target = 0x00464A80, symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", addend = 0 },
-  { offset = 2218, type = "REL32", target = 0x00405900, symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", addend = 0 },
-  { offset = 2273, type = "REL32", target = 0x00405900, symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", addend = 0 },
+  { offset = 2218, type = "REL32", target = 0x00405900, symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", addend = 0 },
+  { offset = 2273, type = "REL32", target = 0x00405900, symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", addend = 0 },
   { offset = 2332, type = "REL32", target = 0x00405C90, symbol = "?StepStageFogTween@@YG?AUStageFogView@@PAUStageFogTween@@@Z", addend = 0 },
-  { offset = 2377, type = "REL32", target = 0x00405900, symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", addend = 0 },
+  { offset = 2377, type = "REL32", target = 0x00405900, symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", addend = 0 },
   { offset = 2439, type = "DIR32", target = 0x004055B4, local = true },
   { offset = 2449, type = "DIR32", target = 0x004A3CD8, symbol = "__real@400921fb60000000" },
   { offset = 2457, type = "DIR32", target = 0x004A4318, symbol = "__real@3f60000000000000" },
@@ -11986,13 +11986,13 @@ linkages = [
   { offset = 10250, type = "REL32", target = 4574704, symbol = "?BuildAnimationQuadForMode@@YGXPAUAnimationVmView@@PAUCameraVector@@@Z", addend = 0 },
   { offset = 10263, type = "DIR32", target = 4865304, symbol = "__real@4084000000000000", addend = 0 },
   { offset = 10291, type = "DIR32", target = 4865296, symbol = "__real@407e000000000000", addend = 0 },
-  { offset = 10644, type = "REL32", target = 4217088, symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", addend = 0 },
-  { offset = 10686, type = "REL32", target = 4217088, symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", addend = 0 },
+  { offset = 10644, type = "REL32", target = 4217088, symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", addend = 0 },
+  { offset = 10686, type = "REL32", target = 4217088, symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", addend = 0 },
   { offset = 10741, type = "REL32", target = 4557280, symbol = "?StepAnimationIntVectorTween@@YG?AUAnimationIntVector@@PAUAnimationIntVectorTween@@@Z", addend = 0 },
   { offset = 10791, type = "REL32", target = 4558064, symbol = "?StepAnimationIntScalarTween@@YGHPAUAnimationIntScalarTween@@@Z", addend = 0 },
   { offset = 10826, type = "REL32", target = 4558400, symbol = "?StepAnimationFloatPairTween@@YG?AUAnimationFloatPair@@PAUAnimationFloatPairTween@@@Z", addend = 0 },
   { offset = 10873, type = "REL32", target = 4558400, symbol = "?StepAnimationFloatPairTween@@YG?AUAnimationFloatPair@@PAUAnimationFloatPairTween@@@Z", addend = 0 },
-  { offset = 10920, type = "REL32", target = 4217088, symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", addend = 0 },
+  { offset = 10920, type = "REL32", target = 4217088, symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", addend = 0 },
   { offset = 10973, type = "REL32", target = 4557280, symbol = "?StepAnimationIntVectorTween@@YG?AUAnimationIntVector@@PAUAnimationIntVectorTween@@@Z", addend = 0 },
   { offset = 11023, type = "REL32", target = 4558064, symbol = "?StepAnimationIntScalarTween@@YGHPAUAnimationIntScalarTween@@@Z", addend = 0 },
   { offset = 11054, type = "REL32", target = 4559104, symbol = "?StepAnimationFloatScalarTween@@YGMPAUAnimationFloatScalarTween@@@Z", addend = 0 },
@@ -16060,7 +16060,7 @@ relocations = [
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorStateUpdate.cpp"
 inputs = ["src/SecondaryActorStateUpdate.hpp"]
-support_sources = ["src/StageTween.cpp", "src/StageSceneMesh.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryCounter.cpp", "src/SecondaryReferenceAccessors.cpp", "src/SecondaryActorDistortionStatus.cpp", "src/SecondaryActorPosition.cpp", "src/SecondaryActorEnding.cpp", "src/SecondaryActorThresholds.cpp", "src/SecondaryActorTween.cpp", "src/AnimationVmBindingOps.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryGraze.cpp", "src/SecondaryDamage.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SceneAnimationPool.cpp", "src/AngleMath.cpp", "src/SecondaryMotion.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryAnimationPosition.cpp", "src/SecondaryAnimationScript.cpp", "src/StageTimerOffset.cpp", "probes/secondary-actor-state-context.cpp", "src/SecondaryActorInstructionHooks.cpp", "src/SecondaryActorHookTables.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SecondaryActorInstructionSetup.cpp", "src/SessionScore.cpp", "src/AsciiTextQueue.cpp", "src/SecondaryDamageHelpers.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondaryRotatedContact.cpp", "src/SecondaryContact.cpp", "src/Random.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserLineConstruction.cpp", "src/SecondaryActorContactHooks.cpp", "src/SecondaryActorLaserHooks.cpp", "src/AnimationVmPosition.cpp"]
+support_sources = ["src/SecondaryRibbonUpdate.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionAngle.cpp", "src/SecondaryMotionPolar.cpp", "src/SecondaryRibbonSegmentAngle.cpp", "src/SecondaryRibbonReflectionAngle.cpp", "src/SecondaryRibbonPolar.cpp", "src/StageTween.cpp", "src/StageSceneMesh.cpp", "src/SecondaryThreadLifetime.cpp", "src/SecondaryCounter.cpp", "src/SecondaryReferenceAccessors.cpp", "src/SecondaryActorDistortionStatus.cpp", "src/SecondaryActorPosition.cpp", "src/SecondaryActorEnding.cpp", "src/SecondaryActorThresholds.cpp", "src/SecondaryActorTween.cpp", "src/AnimationVmBindingOps.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryGraze.cpp", "src/SecondaryDamage.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SceneAnimationPool.cpp", "src/AngleMath.cpp", "src/SecondaryMotion.cpp", "src/SecondaryScriptScheduling.cpp", "src/SecondaryScriptSupport.cpp", "src/SecondaryAnimationPosition.cpp", "src/SecondaryAnimationScript.cpp", "src/StageTimerOffset.cpp", "probes/secondary-actor-state-context.cpp", "src/SecondaryActorInstructionHooks.cpp", "src/SecondaryActorHookTables.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SecondaryActorInstructionSetup.cpp", "src/SessionScore.cpp", "src/AsciiTextQueue.cpp", "src/SecondaryDamageHelpers.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondaryRotatedContact.cpp", "src/SecondaryContact.cpp", "src/Random.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/LaserDataConstruction.cpp", "src/LaserDataDefaults.cpp", "src/LaserLineConstruction.cpp", "src/SecondaryActorContactHooks.cpp", "src/SecondaryActorLaserHooks.cpp", "src/AnimationVmPosition.cpp"]
 normal_support_sources = ["src/AngleMath.cpp", "src/SecondaryReferenceAccessors.cpp"]
 output_dir = "build/match-linked/SecondaryActorStateUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
@@ -16079,9 +16079,9 @@ linkages = [
   { offset = 284, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
   { offset = 293, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x004646E0 },
   { offset = 333, type = "REL32", symbol = "?StepSecondaryActorPairTween@@YG?AUAnimationFloatPair@@PAUAnimationFloatPairTween@@@Z", target = 0x0041C020 },
-  { offset = 384, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", target = 0x00405900 },
+  { offset = 384, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", target = 0x00405900 },
   { offset = 451, type = "REL32", symbol = "?AdvanceSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00464D50 },
-  { offset = 488, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", target = 0x00405900 },
+  { offset = 488, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", target = 0x00405900 },
   { offset = 567, type = "REL32", symbol = "?AdvanceSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00464D50 },
   { offset = 583, type = "REL32", symbol = "?ComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00464DB0 },
   { offset = 603, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 756 },
@@ -19359,7 +19359,7 @@ target_address = 0x0040C230
 size = 369
 linkages = [
   { offset = 117, type = "REL32", symbol = "?SetPolar@SessionActorRecordPolarPair@@QAEXMM@Z", target = 0x0040D640 },
-  { offset = 182, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", target = 0x00405900 },
+  { offset = 182, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUStageVector3@@PAUStageVectorTween@@@Z", target = 0x00405900 },
   { offset = 266, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A3FF0 },
   { offset = 323, type = "REL32", symbol = "__CIatan2", target = 0x004937AA },
   { offset = 356, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00464A80 },

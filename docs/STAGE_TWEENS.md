@@ -122,22 +122,20 @@ maintained shared timer source and canonical recipe are unchanged.
 
 The callers at `0040C2E5`, `004139BF` and `00413A27` subtract from the returned
 components directly through EAX. VC9 first copies a POD `CameraVector` return
-to another temporary. A type with a user-declared constructor, copy assignment
-or destructor is read in place, so the target's type is probably not a POD.
-The tried form was:
+to another temporary; a type with user-declared constructors is read in place.
+The stepper therefore returns `StageVector3`, a `CameraVector` with a default,
+a component and a `CameraVector` constructor (the `D3DXVECTOR3` construction
+shape).
 
-```cpp
-struct StageTweenVector : CameraVector
-{
-    StageTweenVector() {}
-    StageTweenVector(const CameraVector &other) : CameraVector(other) {}
-};
-```
+The accepted 883-byte stepper stays exact when its body keeps building
+`CameraVector` values and each `return` converts with
+`static_cast<const StageVector3 &>(value)`, which copies the aggregate instead of
+running the component constructor. A body rewritten around `D3DXVECTOR3`-style
+operators was also measured: with inline `+`, `-`, `*` and `+=`, a `previous`
+copy and named results it reached 887 bytes with seven differing hunks. Those
+forms are not retained.
 
-It is not retained. With it `StepStageVectorTween` keeps 883 bytes but reverses
-the Y and Z operand order of the mode 17 `control2 + target` addition (four
-differing bytes). Operand order in the source, helper parameter order and other
-constructor forms did not change that. Without the `volatile` references,
-`previous = initial; result = control2 + previous` with this type also gives 883
-bytes and eight differing bytes; this is the better place to resume. Solving
-the mode 17 source form would help every caller of the stepper.
+At the two vector-tween call sites in the actor state updater the subtraction is
+an inline function of the returned temporary and the position which returns
+`StageVector3` through its component constructor. That gives the native
+instruction sequence through the velocity store.

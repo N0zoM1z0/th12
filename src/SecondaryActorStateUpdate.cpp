@@ -90,6 +90,11 @@ __forceinline bool BelowWarningLife(const SecondaryActorConstructionState *self,
          (!DistortionActive() && self->owner->state.counter.unknown008<normal));
 }
 
+static __forceinline StageVector3 SubtractStateVector(const CameraVector &a, const CameraVector &b)
+{
+    return StageVector3(a.x-b.x,a.y-b.y,a.z-b.z);
+}
+
 int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
 {
     SecondaryActorConstructionState *self=reinterpret_cast<SecondaryActorConstructionState *>(state);
@@ -108,50 +113,47 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
 
     if(self->pairTweens[0].duration)
     {
-        AnimationFloatPair value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[0]));
+        const AnimationFloatPair &value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[0]));
         if(!(self->local.flags&3)) self->local.angle=NormalizeAngle(NormalizeAngle(value.x));
         self->local.speed=value.y;
     }
     if(self->pairTweens[2].duration)
     {
-        AnimationFloatPair value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[2]));
+        const AnimationFloatPair &value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[2]));
         self->local.radius=value.x; self->local.radialVelocity=value.y;
     }
     if(self->pairTweens[1].duration)
     {
-        AnimationFloatPair value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[1]));
+        const AnimationFloatPair &value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[1]));
         if(!(self->offset.flags&1)) self->offset.angle=NormalizeAngle(NormalizeAngle(value.x));
         self->offset.speed=value.y;
     }
     if(self->pairTweens[3].duration)
     {
-        AnimationFloatPair value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[3]));
+        const AnimationFloatPair &value=StepSecondaryActorPairTween(reinterpret_cast<AnimationFloatPairTween *>(&self->pairTweens[3]));
         self->offset.radius=value.x; self->offset.radialVelocity=value.y;
     }
     // Capture the motion position address before stepping, not its coordinates.
     if(self->localTween.duration)
     {
         const CameraVector &position=self->local.position;
-        CameraVector value=StepStageVectorTween(reinterpret_cast<StageVectorTween *>(&self->localTween));
-        CameraVector velocity={value.x-position.x,value.y-position.y,value.z-position.z};
-        self->local.velocity=velocity;
+        self->local.velocity=SubtractStateVector(StepStageVectorTween(reinterpret_cast<StageVectorTween *>(&self->localTween)),position);
     }
     else AdvanceSecondaryMotion(reinterpret_cast<SecondaryMotionView *>(&self->local));
     if(self->offsetTween.duration)
     {
         const CameraVector &position=self->offset.position;
-        CameraVector value=StepStageVectorTween(reinterpret_cast<StageVectorTween *>(&self->offsetTween));
-        CameraVector velocity={value.x-position.x,value.y-position.y,value.z-position.z};
-        self->offset.velocity=velocity;
+        self->offset.velocity=SubtractStateVector(StepStageVectorTween(reinterpret_cast<StageVectorTween *>(&self->offsetTween)),position);
     }
     else AdvanceSecondaryMotion(reinterpret_cast<SecondaryMotionView *>(&self->offset));
     ComposeSecondaryMotion(reinterpret_cast<SecondaryMotionView *>(&self->local));
     if(self->flags&0x2000000)
     {
         CameraVector &offset=reinterpret_cast<StateRuntimeOffsetView *>(&g_MainRuntime)->offset;
-        self->offset.position.x+=offset.x;
-        self->offset.position.y+=offset.y;
-        self->offset.position.z+=offset.z;
+        CameraVector &position=self->offset.position;
+        position.x+=offset.x;
+        position.y+=offset.y;
+        position.z+=offset.z;
     }
     ComposeSecondaryMotion(reinterpret_cast<SecondaryMotionView *>(&self->offset));
     UpdateSecondaryActorPosition(self);
@@ -172,7 +174,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     else
     {
         double halfHeight=self->hitHeight*0.5;
-        if(worldMotion.position.y+halfHeight < 0.0 || worldMotion.position.y-halfHeight > 448.0)
+        if(self->world.position.y+halfHeight < 0.0 || self->world.position.y-halfHeight > 448.0)
         {
             if((self->flags&0x8000) && !(self->flags&8)) return -1;
         }
@@ -180,16 +182,13 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     }
     if(self->flags&0x8000000)
     {
-        if(Selection()->selectionGate)
+        if(Selection()->selectionGate && !(self->flags&0x10000000))
         {
-            if(!(self->flags&0x10000000))
-            {
-                self->scriptBase=self->script16bc;
-                RebindSecondaryAnimation(&self->animationIds[0],self->script16bc);
-                self->flags|=0x10000001;
-            }
+            self->scriptBase=self->script16bc;
+            RebindSecondaryAnimation(&self->animationIds[0],self->script16bc);
+            self->flags|=0x10000001;
         }
-        else if(self->flags&0x10000000)
+        else if(!Selection()->selectionGate && (self->flags&0x10000000))
         {
             self->scriptBase=self->script16c0;
             RebindSecondaryAnimation(&self->animationIds[0],self->script16c0);
@@ -211,12 +210,12 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
                 *animation = id.value;
             }
             PositionSecondaryAnimationById(animation,&worldMotion.position);
-            self->extentX=self->extentY=192.0f;
+            self->extentY=self->extentX=192.0f;
         }
         else if(ValidateSecondaryAnimationId(&self->animationIds[15]))
         {
             SignalSecondaryAnimationEvent(AnimationVmId(self->animationIds[15]),1);
-            self->extentX=self->extentY=48.0f;
+            self->extentY=self->extentX=48.0f;
             self->animationIds[15]=0;
         }
     }
@@ -262,10 +261,10 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     }
     if(self->flags&0x80000)
     {
+        int scriptOffset=0;
         int direction=HorizontalDirection(self->world.velocity);
         if(self->direction!=direction)
         {
-            int scriptOffset=0;
             switch(self->direction)
             {
             case -1: scriptOffset=direction ? 2 : 3; break;

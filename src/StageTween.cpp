@@ -118,7 +118,7 @@ static __forceinline void HermiteCoefficients(float progress, float &a, float &b
     d = static_cast<float>((progress - 1.0) * progress * progress);
 }
 
-CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
+StageVector3 __stdcall StepStageVectorTween(StageVectorTween *self)
 {
     if (self->duration > 0)
     {
@@ -128,8 +128,8 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
             AssignStageTimerFrame(&self->time, self->duration);
             self->duration = 0;
             if (self->mode != 7)
-                return self->target;
-            return self->initial;
+                return static_cast<const StageVector3 &>(self->target);
+            return static_cast<const StageVector3 &>(self->initial);
         }
     }
     if (self->mode == 7)
@@ -137,7 +137,7 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
         CameraVector previous = self->initial;
         CameraVector result = AddTweenVector(self->target, previous);
         self->initial = result;
-        return result;
+        return static_cast<const StageVector3 &>(result);
     }
     if (self->mode == 17)
     {
@@ -148,7 +148,7 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
             previousY + control.y, control.z + previous.z};
         self->initial = result;
         self->control2 = AddTweenVector(self->control2, self->target);
-        return result;
+        return static_cast<const StageVector3 &>(result);
     }
     if (self->mode == 8)
     {
@@ -157,9 +157,9 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
         float b = static_cast<float>((3.0 - 2.0 * progress) * (progress * progress));
         float c = static_cast<float>((1.0 - progress) * (1.0 - progress) * progress);
         float d = static_cast<float>((progress - 1.0) * progress * progress);
-        return AddTweenVector(AddTweenVector(AddTweenVector(
+        return static_cast<const StageVector3 &>(AddTweenVector(AddTweenVector(AddTweenVector(
             ScaleTweenVector(self->initial, a), ScaleTweenVectorScalarFirst(b, self->target)),
-            ScaleTweenVectorScalarFirst(c, self->control1)), ScaleTweenVectorScalarFirst(d, self->control2));
+            ScaleTweenVectorScalarFirst(c, self->control1)), ScaleTweenVectorScalarFirst(d, self->control2)));
     }
     float factor = StageVectorTweenFactor(self);
     CameraVector difference = SubtractTweenVector(self->target, self->initial);
@@ -172,7 +172,7 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
     // Preserve the native x87 operand order; VC9 otherwise commutes this add.
     const volatile float &initialZ = self->initial.z;
     result.z = initialZ + scaled.z;
-    return result;
+    return static_cast<const StageVector3 &>(result);
 }
 
 StageFogView __stdcall StepStageFogTween(StageFogTween *self)

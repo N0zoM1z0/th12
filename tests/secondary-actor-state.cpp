@@ -227,7 +227,7 @@ void __stdcall UpdateSecondaryActorPosition(SecondaryActorConstructionState *) {
 void __stdcall AdvanceSecondaryMotion(SecondaryMotionView *) {}
 void __stdcall ComposeSecondaryMotion(SecondaryMotionView *) {}
 AnimationFloatPair __stdcall StepSecondaryActorPairTween(AnimationFloatPairTween *) { Unexpected(); return AnimationFloatPair(0, 0); }
-CameraVector __stdcall StepStageVectorTween(StageVectorTween *tween)
+StageVector3 __stdcall StepStageVectorTween(StageVectorTween *tween)
 {
     assert(stepTweens);
     if (++tweenCalls == 1)
@@ -242,7 +242,7 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *tween)
         CameraVector position = {6.0f, -5.0f, 2.0f};
         actor->state.offset.position = position;
     }
-    CameraVector result = {10.0f, 5.0f, 7.0f};
+    StageVector3 result(10.0f, 5.0f, 7.0f);
     return result;
 }
 int __stdcall UpdateSecondaryScripts(SecondaryManager *owner, float delta)

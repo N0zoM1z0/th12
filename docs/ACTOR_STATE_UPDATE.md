@@ -337,3 +337,29 @@ callers read the returned components in place and gives **4,780/4,773**, the
 native `5Ch` frame and 927 aligned instructions. It changes commutative operand
 order in `StepStageVectorTween` mode 17, which is an accepted exact owner. See
 [the stage tween record](STAGE_TWEENS.md#the-return-type-read-in-place-by-native-callers).
+
+## Tween result type and private motion convention, 2026-12-23
+
+The updater is at **4,764/4,773** bytes, 1,259/1,261 instructions and the native
+`5Ch` frame; 1,082 instructions align once stack displacements are ignored.
+Findings behind this step:
+
+- `StepStageVectorTween` returns a non-POD type, see
+  [stage tweens](STAGE_TWEENS.md#the-return-type-read-in-place-by-native-callers).
+  The pair tween results bind to `const AnimationFloatPair &`.
+- `ComposeSecondaryMotion` receives its motion in EBX. With only the position
+  updater and the probe as other callers, VC9 picks ESI. Linking the real ribbon
+  update caller restores EBX, so the unit now carries those support sources.
+- The host offset is added through a reference to `offset.position`.
+- The horizontal bound uses the world motion reference while the vertical bound
+  reads `self->world` directly.
+- The two selection-gate arms are separate conditions
+  (`gate && !bit`, `else if !gate && bit`).
+- The extents are chain-assigned `extentY = extentX = value`.
+- The script offset is initialized before the facing direction is computed.
+
+Open: stack slot order, several register rotations between `name`, `actor`,
+distortion status and the script-selection code, the `this` load order of the
+`CreateVmId` call, the afterimage position copy, and the second distortion
+condition, where the target tests the status register again but VC9 threads the
+jump in every form tried.
