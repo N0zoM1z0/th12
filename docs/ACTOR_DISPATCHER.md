@@ -2582,3 +2582,16 @@ instructions rose from 3,003 to 3,079 and hunks fell from 664 to 636, at
 17,592/17,740 bytes. The remaining frame difference is the order of the slots
 between 0x10 and 0x68. Use `.analysis/helpers/sp.py`, which normalizes esp
 displacements along the control flow, for that comparison.
+
+## Separate selections and the camera context, 2026-12-23
+
+- The arms that pick the local or offset owner compare `instruction->opcode`.
+  Reading it there instead of the dispatch local restores the four separate
+  comparisons in 321/323 and shortens 309. This corrects the earlier note that
+  no source form restored them.
+- `SelectActorInstructionCamera` takes its index in EBX in the original. It
+  only does so here when a second caller passes a variable index, so the unit
+  now links the existing presentation context probe.
+
+The candidate is 17,628/17,740 bytes with the exact 0x308 frame, 4,650/4,630
+instructions.

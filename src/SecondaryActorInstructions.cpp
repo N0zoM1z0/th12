@@ -749,7 +749,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 300: case 302:
     {
         SecondaryConstructionMotion *motion = &local;
-        if (opcode != 300)
+        if (instruction->opcode != 300)
             motion = &offset;
         float x = ReadSecondaryFloatArgument(owner->current, 0);
         float y = ReadSecondaryFloatArgument(owner->current, 1);
@@ -767,7 +767,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 316: case 317:
     {
-        SecondaryConstructionMotion &motion = opcode == 316 ? local : offset;
+        SecondaryConstructionMotion &motion = instruction->opcode == 316 ? local : offset;
         float x = ReadSecondaryFloatArgument(owner->current, 0);
         float y = ReadSecondaryFloatArgument(owner->current, 1);
         float z = ReadSecondaryFloatArgument(owner->current, 2);
@@ -779,12 +779,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 301: case 303:
     {
         SecondaryConstructionMotion *motion;
-        if (opcode == 301)
+        if (instruction->opcode == 301)
             motion = &local;
         else
             motion = &offset;
         SecondaryConstructionVectorTween *tween = &localTween;
-        if (opcode != 301)
+        if (instruction->opcode != 301)
             tween = &offsetTween;
         float x = ReadSecondaryFloatArgument(owner->current, 2);
         float y = ReadSecondaryFloatArgument(owner->current, 3);
@@ -810,12 +810,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 325: case 326:
     {
         SecondaryConstructionMotion *motion;
-        if (opcode == 325)
+        if (instruction->opcode == 325)
             motion = &local;
         else
             motion = &offset;
         SecondaryConstructionVectorTween *tween = &localTween;
-        if (opcode != 325)
+        if (instruction->opcode != 325)
             tween = &offsetTween;
         float x = ReadSecondaryFloatArgument(owner->current, 3);
         float y = ReadSecondaryFloatArgument(owner->current, 4);
@@ -841,7 +841,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 304: case 306: case 328: case 330:
     {
-        SecondaryConstructionMotion &motion = opcode == 304 || opcode == 328 ? local : offset;
+        SecondaryConstructionMotion &motion = instruction->opcode == 304 || instruction->opcode == 328 ? local : offset;
         float angle = ReadSecondaryFloatArgument(owner->current, 0);
         float speed = ReadSecondaryFloatArgument(owner->current, 1);
         if (angle > -999999.0)
@@ -856,8 +856,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 305: case 307: case 329: case 331:
     {
-        SecondaryConstructionMotion &motion = opcode == 305 || opcode == 329 ? local : offset;
-        SecondaryConstructionPairTween &tween = opcode == 305 || opcode == 329 ? pairTweens[0] : pairTweens[1];
+        SecondaryConstructionMotion &motion = instruction->opcode == 305 || instruction->opcode == 329 ? local : offset;
+        SecondaryConstructionPairTween &tween = instruction->opcode == 305 || instruction->opcode == 329 ? pairTweens[0] : pairTweens[1];
         float angle = ReadSecondaryFloatArgument(owner->current, 2);
         float speed = ReadSecondaryFloatArgument(owner->current, 3);
         int duration = ReadSecondaryIntArgument(owner->current, 0);
@@ -902,7 +902,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 308: case 310:
     {
-        SecondaryConstructionMotion &motion = opcode == 308 ? local : offset;
+        SecondaryConstructionMotion &motion = instruction->opcode == 308 ? local : offset;
         float angle = ReadSecondaryFloatArgument(owner->current, 0);
         float speed = ReadSecondaryFloatArgument(owner->current, 1);
         float radius = ReadSecondaryFloatArgument(owner->current, 2);
@@ -919,12 +919,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 309: case 311:
     {
         SecondaryConstructionMotion *motion;
-        if (opcode == 309)
+        if (instruction->opcode == 309)
             motion = &local;
         else
             motion = &offset;
         SecondaryConstructionPairTween *speedTween = &pairTweens[0];
-        if (opcode != 309)
+        if (instruction->opcode != 309)
             speedTween = &pairTweens[1];
         SecondaryConstructionPairTween *radiusTween = &pairTweens[2];
         if (instruction->opcode != 309)
@@ -957,7 +957,7 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 318: case 319:
     {
-        SecondaryConstructionMotion &motion = opcode == 318 ? local : offset;
+        SecondaryConstructionMotion &motion = instruction->opcode == 318 ? local : offset;
         float x = ReadSecondaryFloatArgument(owner->current, 0);
         float y = ReadSecondaryFloatArgument(owner->current, 1);
         if (x > -999999.0) motion.velocity.x = x;
@@ -987,13 +987,17 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     }
     case 321: case 323:
     {
-        SecondaryConstructionMotion *motion = opcode == 321 ? &local : &offset;
-        SecondaryConstructionPairTween *speedTween =
-            opcode == 321 ? &pairTweens[0] : &pairTweens[1];
-        SecondaryConstructionPairTween *radiusTween =
-            opcode == 321 ? &pairTweens[2] : &pairTweens[3];
-        SecondaryConstructionPairTween *tiltTween =
-            opcode == 321 ? &pairTweens[4] : &pairTweens[5];
+        SecondaryConstructionMotion *motion = &local;
+        if (!(instruction->opcode == 321)) motion = &offset;
+        SecondaryConstructionPairTween *speedTween;
+        if (instruction->opcode == 321) speedTween = &pairTweens[0];
+        else speedTween = &pairTweens[1];
+        SecondaryConstructionPairTween *radiusTween;
+        if (instruction->opcode == 321) radiusTween = &pairTweens[2];
+        else radiusTween = &pairTweens[3];
+        SecondaryConstructionPairTween *tiltTween;
+        if (instruction->opcode == 321) tiltTween = &pairTweens[4];
+        else tiltTween = &pairTweens[5];
         float speed = ReadSecondaryFloatArgument(owner->current, 2);
         float radius = ReadSecondaryFloatArgument(owner->current, 3);
         float radial = ReadSecondaryFloatArgument(owner->current, 4);
@@ -1045,12 +1049,12 @@ int SecondaryActorConstructionState::ExecuteInstruction()
     case 312: case 313:
     {
         SecondaryConstructionMotion *motion;
-        if (opcode == 312)
+        if (instruction->opcode == 312)
             motion = &local;
         else
             motion = &offset;
         SecondaryConstructionPairTween *tween = &pairTweens[0];
-        if (opcode != 312)
+        if (instruction->opcode != 312)
             tween = &pairTweens[1];
         float angle;
         double half = boundWidth * 0.25;
