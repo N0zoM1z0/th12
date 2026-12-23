@@ -1548,3 +1548,18 @@ differences. The source changes each follow a native listing shape:
 scripts/repo-python scripts/build-match-unit.py --unit apply-title-options
 scripts/repo-python scripts/compare-linked-function.py --unit apply-title-options
 ```
+
+### Alias-visible globals and the shared factory temporary
+
+The main page stores the clamped Extra difficulty with ordinary assignments.
+The earlier `volatile` cast added a second stack home for the two animation
+factory results; without it both share the incoming argument slot, as native
+does. The link context takes the addresses of the input state, resource flags
+and both difficulty globals, as other owners do in the shipping program.
+That keeps their loads ordered against scene-relative accesses and removes
+the cached input repeat byte. The candidate is 5,076/5,092 bytes with 1,384
+aligned instructions. Open: the `EBX`/`ESI`/`EDI` saves stay ahead of the
+state switch instead of after the range check, and the delayed difficulty
+value stays in `ECX` across the selection call where native uses `EDI`. The
+earlier normal-COFF selector no longer applies with the confirmed
+`__stdcall` selection signature.

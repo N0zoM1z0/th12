@@ -358,8 +358,7 @@ int __stdcall UpdateTitleState1(TitleSceneView *scene)
                 {
                     difficulty = 1;
                     g_TitleMainDifficulty = difficulty;
-                    // Publish the clamp before updating the selection.
-                    static_cast<volatile int &>(g_SecondaryActorDifficulty) = difficulty;
+                    g_SecondaryActorDifficulty = difficulty;
                 }
                 SelectMenuItem(&scene->selection.position,difficulty);
                 g_SecondaryActorDifficulty = difficulty;

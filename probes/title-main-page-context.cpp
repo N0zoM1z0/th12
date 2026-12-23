@@ -6,6 +6,10 @@
 #include "AnimationVmRelatedScript.hpp"
 #include "StageTween.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "InputBackend.hpp"
+
+extern unsigned int g_StageResourceFlags;
+extern int g_TitleMainDifficulty, g_SecondaryActorDifficulty;
 
 extern "C" int __stdcall TitleMainPageProbe(int operation, TitleSceneView *scene,
     int slot, int script, short event, RenderBatchView *renderer,
@@ -24,6 +28,11 @@ extern "C" int __stdcall TitleMainPageProbe(int operation, TitleSceneView *scene
     case 7: SetStageTimer(&scene->time, slot); break;
     case 8: SignalSecondaryAnimationEvent(AnimationVmId(id), event); break;
     case 9: SignalAndExecuteAnimationEvent(AnimationVmId(id), event); break;
+    // The full program takes the input global's address elsewhere.
+    case 10: return reinterpret_cast<int>(&g_InputState);
+    case 11: return reinterpret_cast<int>(&g_StageResourceFlags);
+    case 12: return reinterpret_cast<int>(&g_TitleMainDifficulty);
+    case 13: return reinterpret_cast<int>(&g_SecondaryActorDifficulty);
     default: SetConfigurationMenuState(reinterpret_cast<MenuJoystickView *>(scene), slot); break;
     }
     return 0;
