@@ -86,18 +86,16 @@ template<int Op> __forceinline void IntegerOperation(SecondaryStack *stack)
 {
     int right, left;
     PopInt(stack, &right);
-    int operand;
-    if (Op == 54 || Op == 56 || Op == 58) operand = PopIntOperand(stack, left);
-    else { PopInt(stack, &left); operand = left; }
+    if (Op != 54 && Op != 56 && Op != 58) PopInt(stack, &left);
     // Native arithmetic pushes the updated left operand; predicates/bitwise
     // operations publish a distinct result object.
     if (Op <= 58)
     {
-        if (Op == 50) left = Add(operand, right);
-        else if (Op == 52) left = static_cast<int>(static_cast<unsigned int>(operand) - right);
-        else if (Op == 54) left = static_cast<int>(static_cast<unsigned int>(operand) * right);
-        else if (Op == 56) left = operand / right;
-        else if (Op == 58) left = operand % right;
+        if (Op == 50) left = Add(left, right);
+        else if (Op == 52) left = static_cast<int>(static_cast<unsigned int>(left) - right);
+        else if (Op == 54) left = static_cast<int>(static_cast<unsigned int>(PopIntOperand(stack, left)) * right);
+        else if (Op == 56) left = PopIntOperand(stack, left) / right;
+        else if (Op == 58) left = PopIntOperand(stack, left) % right;
         PushSecondaryValue(stack, 'i', &left);
     }
     else

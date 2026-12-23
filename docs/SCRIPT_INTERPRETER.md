@@ -804,6 +804,10 @@ seven stack accesses as native. The `jne` into the integer path, both pushes
 and opcode 85 at the front of the group now follow the native order; the fast
 graph goes from 791 to 922 aligned instructions at 7,166/7,194 bytes.
 
+Dropping the integer template's intermediate `operand` (each arm now writes
+`left` directly, popping the converted word only for multiply, divide and
+remainder) raises the aligned count from 922 to 1,441.
+
 Still open:
 
 - The candidate keeps an unreferenced 4-byte slot at `28h`, so every later
