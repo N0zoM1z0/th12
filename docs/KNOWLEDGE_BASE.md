@@ -50,11 +50,10 @@ nonexact. See [host drawing](SESSION_HOST_DRAWING.md) for their contexts.
 
 ## Session host update and retained child
 
-The complete priority-25 update is now sourced at `0041E020`. Preserve the
-live renderer read for each of the two lists at each retired child slot, and
-the settings read within the selected stage case. The registered candidate
-recovers all 93 native field roles in 3,780/3,976 bytes. `0041F8D0` is the
-reviewed 10-byte exact adapter, not an extension of the preceding draw owner.
+The complete priority-25 update at `0041E020` is exact (3,976 bytes), as is the
+10-byte adapter `0041F8D0`. Each retired child slot loads the renderer for the
+first list and again for the second; the settings are read within the selected
+stage case.
 The retained child executes its own `+18h` clock and the host advances the
 separate `+4` clock on success. The child interpreter is now sourced across
 all 28 cases in native order, including independent text overlay and plain
@@ -7814,3 +7813,19 @@ spill the object pointer. Write each arm out and let the compiler merge the
 tails; identical final size is the sign that it did. Dead statements used as a
 ruler must be checked in the disassembly: assignments to a global whose address
 is taken are emitted, and an unused local has no effect at all.
+
+## Volatile slots, ID views and clock copies, 2026-12-24
+
+Measured while closing the session host update `0041E020`.
+
+- A `volatile` access added to force a reload can also cost a stack slot: the
+  frame grew from 8 to 16 bytes. A target reload is often explained by a helper
+  which receives the loaded pointer while another value occupies the register.
+- Constructing a one-word ID class as a by-value argument and passing a
+  `const Id &` view of the stored word number temporaries differently; this
+  moved registers far away from the construction.
+- `previous = current; int value = previous;` and
+  `int value = current; previous = value;` emit the same integer code but can
+  flip the operand order of a later `*scale + fraction` through a register base.
+- Which of two loads follows a null test can show that a local was declared
+  inside the guarded block rather than before the condition.

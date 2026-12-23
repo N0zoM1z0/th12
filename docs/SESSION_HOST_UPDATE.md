@@ -66,10 +66,26 @@ Source forms that close most of the earlier 312-byte gap:
 - The distance alpha is stored to the VM colour byte in each branch.
 - The marker slot loop has an unsigned bound.
 
-The selected cold worker is 3,992/3,976 bytes. Open: the frame is `10h`
-instead of `8h` because the first factory result does not share the loop
-counter's slot, plus a few register assignments around the digit display and
-the master pointer.
+The worker is exact at 3,976 bytes since 2026-12-24. The forms that closed
+the last differences:
+
+- No `volatile` anywhere. A `volatile` renderer or setting access keeps the
+  first factory result out of the loop counter's stack slot (`10h` frame).
+- The retirement lookup is an inline function receiving the registry pointer
+  loaded at that slot. The shared `0x10000000` constant then takes `EDX` and the
+  second list is reached through a fresh global load, as in the target.
+- Stored IDs are passed as `const AnimationVmId &` views of the word, not
+  through a constructed temporary.
+- A stale effect is cleared by an inline lookup which zeroes the ID and returns
+  the VM; the caller then clears the active word (`cmp eax,esi`).
+- The digit sprite is bound by an inline helper taking the VM and the digit.
+- The displayed seconds are read after the master pointer test, inside the
+  block. The master is reloaded after that block, on both paths.
+- Stage 1 is `if (style >= 24) break; goto update;` and stage 7 is
+  `style < 24 ? 119 : 124`; the ratio clamp compares `displayed > target`.
+- Both local clocks store `previous = current` first and then copy
+  `previous`. With the value captured before the store, the register-based
+  instance adds `*scale` and the fraction in the opposite order.
 
 The separate VC9/i386 real-CRT fixture verifies finish/transition timing,
 the order of all 22 bank VM ticks, notification and digit changes, marker creation and

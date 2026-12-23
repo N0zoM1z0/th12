@@ -48,7 +48,6 @@ credit. None of these owners is exact.
 | [Script interpreter `00467170`](SCRIPT_INTERPRETER.md#restore-the-three-8-byte-slot-memberships) — `run-secondary-script` | **7,166/7,194**, 1,935/1,941 instructions, native `120h` frame. Open: order of the first twelve 4-byte slots, merged opcode 87/89 store tails, inlined-pop base/index order. |
 | [Retained item worker `00425C20`](SECONDARY_ITEM_UPDATE.md#restore-the-vector-step-float-predicates-and-box-locals) — `update-secondary-item-pool` | **5,044/5,072**, native `8Ch` frame, 1,019/1,268 aligned. Open: register assignment, release tail merging, cancel-block placement. |
 | [Actor state `00413840`](ACTOR_STATE_UPDATE.md#tween-result-type-and-private-motion-convention-2026-12-23) — `update-secondary-actor-state` | **4,764/4,773**, 1,259/1,261 instructions, native `5Ch` frame, 1,082 aligned ignoring stack slots. Open: slot order, register rotation around the inlined script selection, and the unthreaded second distortion test. |
-| [Session host update `0041E020`](SESSION_HOST_UPDATE.md) — `update-session-host` | **3,992/3,976**, 901 aligned. Open: `10h/8h` frame (first factory result slot), digit-display and master-pointer registers. |
 
 The main title page `0043FDE0` is now exact. Apply its findings first to the other
 title pages ([notes](TITLE_SCENE_LIFETIME.md#exact-main-title-page-2026-12-23)): no

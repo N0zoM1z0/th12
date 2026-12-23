@@ -43,8 +43,8 @@ typedef char HostUpdateLayout[(
 
 __forceinline void AdvanceDisplayedTime(StageTimerView &time)
 {
-    const int current = time.current;
-    time.previous = current;
+    time.previous = time.current;
+    const int current = time.previous;
     if (*time.scale > static_cast<double>(0.99f) && *time.scale < 1.01f)
     {
         time.current = static_cast<int>(static_cast<unsigned int>(current) + 1);
@@ -65,9 +65,33 @@ __forceinline void CreateHostVm(SessionHostStorageView *host, int script, unsign
     destination = createdId.value;
 }
 
+__forceinline void SetHostDigit(SceneAnimationVmView &vm, int digit)
+{
+    if (vm.file)
+        BindAnimationSprite(vm.file, digit + 0xf3, reinterpret_cast<AnimationVmView *>(&vm));
+}
+
+__forceinline AnimationVmView *ClearStaleHostEffect(unsigned int &id)
+{
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, reinterpret_cast<const AnimationVmId &>(id));
+    if (!vm) id = 0;
+    return vm;
+}
+
 __forceinline void TickVm(SceneAnimationVmView *vm)
 {
     ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(vm));
+}
+
+// The lookup takes the registry loaded at this slot and is shared by all of
+// the retirement expansions.
+__forceinline SceneAnimationVmView *FindRetiringVm(SceneVmRegistryView *registry, unsigned int id)
+{
+    for (SceneVmNodeView *node = registry->first; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    for (SceneVmNodeView *node = registry->second; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    return 0;
 }
 
 __forceinline void RetireVmSlot(unsigned int &slot)
@@ -77,15 +101,7 @@ __forceinline void RetireVmSlot(unsigned int &slot)
     const unsigned int id = slot;
     if (id)
     {
-        RenderBatchView *const volatile &renderer = g_RenderBatch;
-        SceneAnimationVmView *vm = 0;
-        for (SceneVmNodeView *node = reinterpret_cast<SceneVmRegistryView *>(renderer)->first;
-             node; node = node->next)
-            if (node->vm->id == id) { vm = node->vm; break; }
-        if (!vm)
-            for (SceneVmNodeView *node = reinterpret_cast<SceneVmRegistryView *>(renderer)->second;
-                 node; node = node->next)
-                if (node->vm->id == id) { vm = node->vm; break; }
+        SceneAnimationVmView *vm = FindRetiringVm(reinterpret_cast<SceneVmRegistryView *>(g_RenderBatch), id);
         if (vm)
         {
             AnimationBindingVmView *bound = reinterpret_cast<AnimationBindingVmView *>(vm);
@@ -150,11 +166,8 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
                     g_MainRuntime.flags & 0x2000 ? 2 : 15;
         }
     }
-    if (effect.effectActive && !FindAnimationVmById(g_RenderBatch, AnimationVmId(effect.effectId)))
-    {
-        effect.effectId = 0;
+    if (effect.effectActive && !ClearStaleHostEffect(effect.effectId))
         effect.effectActive = 0;
-    }
 
     for (int i = 0; i < 8; ++i) TickVm(&host->primaryVms[i]);
     for (int i = 0; i < 8; ++i) TickVm(&host->secondaryVms[i]);
@@ -181,9 +194,9 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
     }
 
     SecondaryMasterView *master = g_SecondaryMaster;
-    const int seconds = digits.stateIndex0;
-    if (master && seconds >= 0 && master->slot01c && !(master->flags & 1) && !host->animations)
+    if (master && digits.stateIndex0 >= 0 && master->slot01c && !(master->flags & 1) && !host->animations)
     {
+        const int seconds = digits.stateIndex0;
         if (seconds < digits.stateIndex1)
         {
             if (seconds < 5)
@@ -206,19 +219,13 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
         }
         if (digits.stateIndex0 != digits.stateIndex1)
         {
-            SceneAnimationVmView &tens = host->pairedVms[0];
-            SceneAnimationVmView &ones = host->pairedVms[1];
-            if (tens.file)
-                BindAnimationSprite(tens.file, digits.stateIndex0 / 10 + 0xf3,
-                    reinterpret_cast<AnimationVmView *>(&tens));
-            if (ones.file)
-                BindAnimationSprite(ones.file, digits.stateIndex0 % 10 + 0xf3,
-                    reinterpret_cast<AnimationVmView *>(&ones));
+            SetHostDigit(host->pairedVms[0], digits.stateIndex0 / 10);
+            SetHostDigit(host->pairedVms[1], digits.stateIndex0 % 10);
         }
         digits.stateIndex1 = digits.stateIndex0;
-        master = g_SecondaryMaster;
         reference = reinterpret_cast<const SecondaryReferenceStateView *>(g_SecondaryActorReferences);
     }
+    master = g_SecondaryMaster;
 
     if (master && master->slot01c && !(master->flags & 1) && !host->animations)
     {
@@ -230,7 +237,7 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
         }
         if (fields.displayedRatio < fields.targetRatio)
             fields.displayedRatio = static_cast<float>(fields.displayedRatio + static_cast<double>(0.025f));
-        if (fields.targetRatio < fields.displayedRatio)
+        if (fields.displayedRatio > fields.targetRatio)
             fields.displayedRatio = fields.targetRatio;
 
         if (host->flags & 8)
@@ -238,32 +245,32 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
             if (reference->position.y >= 80.0f || reference->position.x > 0.0f)
             {
                 for (int i = 0; i < fields.markers; ++i)
-                    SignalSecondaryAnimationEvent(AnimationVmId(host->resetWords[i]), 2);
-                SignalSecondaryAnimationEvent(AnimationVmId(host->transitionId), 2);
+                    SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(host->resetWords[i]), 2);
+                SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(host->transitionId), 2);
                 host->flags &= ~8u;
             }
         }
         else if (reference->position.y <= 64.0f && reference->position.x < -64.0f)
         {
             for (int i = 0; i < fields.markers; ++i)
-                SignalSecondaryAnimationEvent(AnimationVmId(host->resetWords[i]), 3);
-            SignalSecondaryAnimationEvent(AnimationVmId(host->transitionId), 3);
+                SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(host->resetWords[i]), 3);
+            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(host->transitionId), 3);
             host->flags |= 8u;
         }
 
         if (!host->transitionId)
         {
-            const volatile int &style = reinterpret_cast<const HostUpdateSettings *>(&g_SessionSettings)->markerStyle;
+            const int &style = reinterpret_cast<const HostUpdateSettings *>(&g_SessionSettings)->markerStyle;
             int script = 118;
             switch (g_StageVariant)
             {
-            case 1: if (style < 24) goto updateMarkerSlots; break;
+            case 1: if (style >= 24) break; goto updateMarkerSlots;
             case 2: if (style < 24) goto updateMarkerSlots; script = 119; break;
             case 3: if (style < 24) goto updateMarkerSlots; script = 120; break;
             case 4: if (style < 24) goto updateMarkerSlots; script = 121; break;
             case 5: if (style >= 24) script = 122; break;
             case 6: if (style < 24) goto updateMarkerSlots; script = 123; break;
-            case 7: script = style >= 24 ? 124 : 119; break;
+            case 7: script = style < 24 ? 119 : 124; break;
             }
             CreateHostVm(host, script, host->transitionId);
         }
