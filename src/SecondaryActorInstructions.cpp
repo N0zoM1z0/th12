@@ -1388,10 +1388,16 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SecondaryActorInstructionEmissionBaseView &record = StateRelativeRecord(this, index);
         record.columns = static_cast<short>(columns);
         // The row selector reads the live difficulty after writing columns.
-        int rowIndex = Settings().difficulty;
-        if (rowIndex != 0 && rowIndex != 1 && rowIndex != 2)
-            rowIndex = 3;
-        argument = rowIndex + 5;
+        difficulty = Settings().difficulty;
+        if (difficulty == 0)
+            argument = difficulty + 5;
+        else if (difficulty == 1)
+            argument = difficulty + 5;
+        else
+        {
+            argument = 7;
+            if (difficulty != 2) argument = 8;
+        }
         unsigned short rows = static_cast<unsigned short>(ReadIntArgument(argument));
         record.rows = static_cast<short>(rows);
         break;
