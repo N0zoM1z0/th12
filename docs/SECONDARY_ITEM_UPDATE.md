@@ -376,3 +376,23 @@ scripts/repo-python scripts/compare-linked-function.py --unit secondary-ending-i
 scripts/repo-python scripts/compare-linked-function.py --unit collect-secondary-ending-item
 scripts/repo-python scripts/test-secondary-ending-controller-math.py
 ```
+
+### Angle call convention and source forms, 2026-12-23
+
+Three changes keep behavior and move the fast graph to 5,028/5,072 bytes with
+1,262 of 1,268 instructions, 1,063 aligned: the reference speed is read
+straight from the configuration record (the value-returning inline helper
+forced an extra x87 spill and reload), the adjustment sum is signed (native
+`sub eax,4`), and the minimum score test is `score <= 0` (native
+`test/jg`). Writing each state's cancel tail out in the arm, or each score
+tail, moves the merged pickup block and is worse.
+
+The `sub esp,8` before `SecondaryActorReferenceAngle` is unresolved. A small
+LTCG program reproduces both halves separately but never together: a `/GL`
+callee with no unaligned caller gives callers the native reservation and drops
+its own `and esp,-8`; any unaligned caller (virtual, address taken or a
+normal object) restores the native prologue and `ECX` argument, and the
+reservation disappears. Native has both, and its four angle functions keep
+the prologue even where the only caller is aligned. No compiler or linker
+switch tried, inline or COMDAT form, double local in the outer callee or in
+the caller changes this.

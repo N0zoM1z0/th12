@@ -109,7 +109,7 @@ __forceinline float SquaredDistance(const CameraVector &a, const CameraVector &b
 __forceinline void ChangeAdjustment(int amount)
 {
     int &adjustment = Settings<SecondaryItemPowerSettingsView>().adjustment;
-    int value = static_cast<int>(static_cast<unsigned int>(adjustment) + amount);
+    int value = adjustment + amount;
     adjustment = value;
     if (value > 1024) adjustment = 1024;
     else if (value < -1024) adjustment = -1024;
@@ -175,7 +175,7 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
                  (item->firstTime.current >= 40 || reference->position.y < 128.0f) &&
                  reference->position.y < 128.0f) || HostValueAnimationsActive())
             {
-                HomingSpeed(*item) = ReferenceSpeed(reference);
+                HomingSpeed(*item) = static_cast<const SessionReferenceConfigurationValues *>(reference->data)->value08;
                 item->state = 3;
                 goto referenceHoming;
             }
@@ -196,7 +196,7 @@ int __stdcall UpdateSecondaryItemPool(SecondaryItemPoolView *pool)
             if (item->velocity.y >= 0.0f)
             {
                 item->state = 3;
-                HomingSpeed(*item) = ReferenceSpeed(References());
+                HomingSpeed(*item) = static_cast<const SessionReferenceConfigurationValues *>(References()->data)->value08;
                 goto referenceHoming;
             }
             if (item->position.y > 472.0)
@@ -429,7 +429,7 @@ collectOrTick:
                         score = RoundedScore() * 3 / 4;
                         score -= ((static_cast<int>(y) - 128) * score) / 450;
                         score = score / 10 * 10;
-                        if (score < 1) score = 10;
+                        if (score <= 0) score = 10;
                         PublishActorInstructionPopup(score, &item->position, 0xffffffffu);
                         goto addScore;
                     }
@@ -497,7 +497,7 @@ collectOrTick:
 roundScore:
                     score = score / 10 * 10;
 minimumScore:
-                    if (score < 1) score = 10;
+                    if (score <= 0) score = 10;
                     PublishActorInstructionPopup(score, &item->position, 0xffffff00u);
 addScore:
                     Settings<SessionScoreView>().AddRawScore(score);
