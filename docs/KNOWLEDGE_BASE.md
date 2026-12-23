@@ -7741,3 +7741,28 @@ produces. Three sites (`004466FA` and `00448293` among them) also load `EDX`
 first. A controlled swap to that form changes the affected caller sizes by at
 most four bytes, gains the `EDI` home and loses the load order at other sites,
 so the `__stdcall` declaration is kept.
+
+## Link-graph composition, alignment and accessor shapes, 2026-12-23
+
+Observed while working on the state updater `00413840` and the session host
+`0041E020`. Check these before rewriting a large owner.
+
+- An unrelated support source can change a callee's private convention. When a
+  caller's argument registers disagree with the target, bisect the support list
+  instead of editing the source. See
+  [the state updater](ACTOR_STATE_UPDATE.md#alignment-tween-output-register-and-branch-layout-2026-12-23).
+- A native `and esp,-8` that the candidate lacks can come from LTCG lifting the
+  alignment into a sole probe caller. A probe case that returns the owner
+  address makes it align itself. A `double` that stays only on the x87 stack
+  across branches also produces the aligned frame.
+- A native test that repeats a flag test on a register without jump threading
+  can come from an inline accessor returning the flag. A local holding the
+  same expression is threaded.
+- A held `unsigned char *` to vertex color made strength reduction walk the
+  channels. An inline accessor kept the vertex pointer and recovered eight
+  frame bytes.
+- A return type with a user-declared special member is read in place; a POD
+  return is copied to a second temporary first.
+- VC9 chose the operand order of a commutative x87 addition independently of
+  the source order in several variants; swapping which object is the first
+  inline argument changed only one component.

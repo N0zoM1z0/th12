@@ -36,6 +36,8 @@ extern "C" int __stdcall SecondaryActorStateProbe(int operation,
     case 9: UpdateSecondaryActorPosition(&actor->state);return 0;
     // The real offset accessor can receive an explicit renderer. Keep that
     // caller visible so LTCG does not specialize lookup to g_RenderBatch.
+    // The owner is reached from several unaligned contexts in the full program.
+    case 11: return reinterpret_cast<int>(&UpdateSecondaryActorState);
     case 10: return GetAnimationVmOffset(renderer,AnimationVmId(static_cast<unsigned int>(sound)))!=0;
     }
     QueuePositionedSound(sound,delta);return 0;

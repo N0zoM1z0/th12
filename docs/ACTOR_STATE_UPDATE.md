@@ -307,3 +307,33 @@ explicitly aligned volatile double restores the two missing distortion
 address roles, but expands the local frame instead of reproducing native
 aligned 5Ch. The complete owner shrinks to 4,528 bytes, or 4,523 with the
 member call. That control is not selected.
+
+## Alignment, tween output register and branch layout, 2026-12-23
+
+The selected updater is **4,828/4,773** with a `64h` frame against native
+`5Ch`. This supersedes the earlier 4,654-byte result and its statement that
+the frame is unaligned. Strict extent still rejects the owner.
+
+Two link-graph corrections matter more than any source edit:
+
+- The context probe now returns the updater address in one case. Without it
+  LTCG lifted the stack alignment into the only caller. The native
+  `and esp,0FFFFFFF8h` prologue is restored.
+- `SecondaryScriptMath.cpp` and `LaserLineInitialization.cpp` were removed
+  from the support list. With either one linked, the vector and pair tween
+  results are passed on the stack and the state pointer lives in EBX. Without
+  them the output is EBX and the state pointer ESI, as in the target.
+
+Retained source forms, each checked against the native block: the horizontal
+direction classifier; `direction ? 2 : 3`; the warning-life predicate built on
+an inline distortion accessor; the damage gate capture before the reference
+status callback; the bitwise `counter <= 0` and flag 80h test; the X parent
+addition order; the flash and sound branch order; the visible-vertex branch
+first; a vertex color accessor instead of a held channel pointer; and the
+position, column, vertex increment order. The CRT state fixture passes.
+
+Rejected: a tween return type with a user-declared constructor makes both
+callers read the returned components in place and gives **4,780/4,773**, the
+native `5Ch` frame and 927 aligned instructions. It changes commutative operand
+order in `StepStageVectorTween` mode 17, which is an accepted exact owner. See
+[the stage tween record](STAGE_TWEENS.md#the-return-type-read-in-place-by-native-callers).

@@ -69,6 +69,27 @@ __forceinline void SelectScript(SecondaryActorConstructionState *self,const char
 }
 }
 
+__forceinline int HorizontalDirection(const CameraVector &velocity)
+{
+    if(velocity.x<static_cast<double>(-0.03f)) return -1;
+    if(velocity.x>static_cast<double>(0.03f)) return 1;
+    return 0;
+}
+
+__forceinline unsigned char *Channels(RenderVertex *vertex)
+{ return reinterpret_cast<unsigned char *>(&vertex->color); }
+
+// Call sites test this accessor repeatedly instead of threading one local.
+__forceinline int DistortionActive() { return Distortion()->flags&1; }
+
+// The warning thresholds depend on the distortion state.
+__forceinline bool BelowWarningLife(const SecondaryActorConstructionState *self,int distorted,int normal)
+{
+    return !(DistortionActive() && (Distortion()->flags&8)) &&
+        ((DistortionActive() && self->owner->state.counter.unknown008<distorted) ||
+         (!DistortionActive() && self->owner->state.counter.unknown008<normal));
+}
+
 int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
 {
     SecondaryActorConstructionState *self=reinterpret_cast<SecondaryActorConstructionState *>(state);
@@ -206,7 +227,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
             ComputeSecondaryDamage(&worldMotion.position,reinterpret_cast<CameraVector *>(&self->extentX));
         if(Contact()->state==2 || Contact()->state==0) damage/=5;
         if(static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->animations) damage=0;
-        unsigned int distortionActive=Distortion()->flags&1;
+        const int distortionActive=DistortionActive();
         if(distortionActive && Distortion()->frame>=93 && Distortion()->frame<=99 &&
             (Selection()->selectionGate || SecondaryActorReferenceStatus()) && !(Contact()->flags&4)) damage/=5;
         if(!(distortionActive && Distortion()->frame>=103 && Distortion()->frame<=112 &&
@@ -220,7 +241,8 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
                 SelectScript(self,name);
                 if(UpdateActorScripts(self)) return -1;
             }
-            if(self->counter.value<=0 && !(self->flags&0x80) && EndSecondaryActor(self->owner)) return 1;
+            if(((self->counter.value<=0) & (~(self->flags>>7)&1)) &&
+                EndSecondaryActor(self->owner)) return 1;
             self->flags|=0x100000;
         }
     }
@@ -240,14 +262,13 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     }
     if(self->flags&0x80000)
     {
-        int direction=worldMotion.velocity.x < static_cast<double>(-0.03f) ? -1 :
-            (worldMotion.velocity.x > static_cast<double>(0.03f) ? 1 : 0);
+        int direction=HorizontalDirection(self->world.velocity);
         if(self->direction!=direction)
         {
             int scriptOffset=0;
             switch(self->direction)
             {
-            case -1: scriptOffset=3-(direction!=0); break;
+            case -1: scriptOffset=direction ? 2 : 3; break;
             case 0: scriptOffset=(direction!=-1)+1; break;
             case 1: scriptOffset=direction ? 1 : 4; break;
             }
@@ -294,7 +315,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
                 {
                     SceneAnimationVmView *parentVm=Find(self->animationIds[parent]);
                     if(!parentVm) self->animationIds[parent]=0;
-                    position.x+=parentVm->position.x;
+                    position.x=position.x+parentVm->position.x;
                     position.y=parentVm->position.y+position.y;
                     position.z=parentVm->position.z+position.z;
                 }
@@ -323,14 +344,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
     }
     vm=Find(self->animationIds[0]);
     if(!vm) self->animationIds[0]=0;
-    else if(self->flashFrames)
-    {
-        vm->flags.value&=~0x10000u;
-        if(self->flags&0x400000)
-            static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->finalVm.flags.value&=~0x10000u;
-        --self->flashFrames;
-    }
-    else
+    else if(!self->flashFrames)
     {
         if(self->flags&0x40000000)
         {
@@ -343,18 +357,25 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
             vm->flags.value|=0x10000;
             vm->alternateColor=0xff0000ff;
             self->flashFrames=4;
-            if(self->unknown168c>=0) QueuePositionedSound(self->unknown168c,worldMotion.position.x);
-            else if((self->flags&0x20400000) &&
-                (!(Distortion()->flags&1) || !(Distortion()->flags&8)) &&
-                self->owner->state.counter.unknown008 < ((Distortion()->flags&1) ? 200 : 900))
-                QueuePositionedSound(36,worldMotion.position.x);
-            else QueuePositionedSound(35,worldMotion.position.x);
+            if(self->unknown168c<0)
+            {
+                if((self->flags&0x20400000) && BelowWarningLife(self,200,900))
+                    QueuePositionedSound(36,worldMotion.position.x);
+                else QueuePositionedSound(35,worldMotion.position.x);
+            }
+            else QueuePositionedSound(self->unknown168c,worldMotion.position.x);
         }
         else if(self->frame.current%4) vm->flags.value&=~0x10000u;
         else if((self->flags&0x20400000) &&
-            (!(Distortion()->flags&1) || !(Distortion()->flags&8)) &&
-            self->owner->state.counter.unknown008 < ((Distortion()->flags&1) ? 100 : 500))
+            BelowWarningLife(self,100,500))
         { vm->flags.value|=0x10000; vm->alternateColor=0xff0000ff; }
+    }
+    else
+    {
+        vm->flags.value&=~0x10000u;
+        if(self->flags&0x400000)
+            static_cast<SessionHostStorageView *>(g_SessionOwner43e4)->finalVm.flags.value&=~0x10000u;
+        --self->flashFrames;
     }
     if(self->mesh)
     {
@@ -390,20 +411,18 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
                 CameraVector displacement=delta;
                 float distanceSquared=delta.x*delta.x+delta.y*delta.y;
                 float remaining=static_cast<float>(radiusSquared-distanceSquared);
-                unsigned char *color=reinterpret_cast<unsigned char *>(&vertex->color);
-                // Native JB also takes unordered here.
-                if(!(remaining>=0.0f)) color[3]=0;
-                else
+                // Unordered values also take the transparent branch.
+                if(remaining>=0.0f)
                 {
                     float factor=static_cast<float>(remaining/radiusSquared);
                     vertex->color=self->meshColor;
-                    color[2]=static_cast<unsigned char>(255.0-factor*(255-color[2]));
-                    color[1]=static_cast<unsigned char>(255.0-(255-color[1])*factor);
-                    color[0]=static_cast<unsigned char>(255.0-(255-color[0])*factor);
+                    Channels(vertex)[2]=static_cast<unsigned char>(255.0-factor*(255-Channels(vertex)[2]));
+                    Channels(vertex)[1]=static_cast<unsigned char>(255.0-(255-Channels(vertex)[1])*factor);
+                    Channels(vertex)[0]=static_cast<unsigned char>(255.0-(255-Channels(vertex)[0])*factor);
                     float amount;
                     if(Distortion()->frame==111)
-                    { color[3]=static_cast<unsigned char>(alpha*factor); amount=static_cast<float>(factor*4.0); }
-                    else { color[3]=255; amount=static_cast<float>(factor*32.0); }
+                    { Channels(vertex)[3]=static_cast<unsigned char>(alpha*factor); amount=static_cast<float>(factor*4.0); }
+                    else { Channels(vertex)[3]=255; amount=static_cast<float>(factor*32.0); }
                     D3DXVec3Normalize(&displacement,&displacement);
                     displacement.x=amount*displacement.x;
                     displacement.y=displacement.y*amount;
@@ -416,9 +435,10 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *state)
                     vertex->y=vertex->y+displacement.y;
                     vertex->z=0.0f; position->z=0.0f;
                 }
+                else Channels(vertex)[3]=0;
                 phaseX=NormalizeAngle(static_cast<float>(phaseX+0.09817477315664291));
                 phaseY=NormalizeAngle(static_cast<float>(phaseY-0.04908738657832146));
-                ++vertex; ++position; ++column;
+                ++position; ++column; ++vertex;
             } while(column<reinterpret_cast<StageMeshView *>(self->mesh)->columns);
         }
         self->meshPhaseX=NormalizeAngle(static_cast<float>(self->meshPhaseX+0.19634954631328583));

@@ -117,3 +117,27 @@ scale pointer and EDX prior-frame registers, producing ten or
 thirteen differences; direct field increment also regresses to ten.
 All rejected source variants remain private diagnostics; the
 maintained shared timer source and canonical recipe are unchanged.
+
+## The return type read in place by native callers
+
+The callers at `0040C2E5`, `004139BF` and `00413A27` subtract from the returned
+components directly through EAX. VC9 first copies a POD `CameraVector` return
+to another temporary. A type with a user-declared constructor, copy assignment
+or destructor is read in place, so the target's type is probably not a POD.
+The tried form was:
+
+```cpp
+struct StageTweenVector : CameraVector
+{
+    StageTweenVector() {}
+    StageTweenVector(const CameraVector &other) : CameraVector(other) {}
+};
+```
+
+It is not retained. With it `StepStageVectorTween` keeps 883 bytes but reverses
+the Y and Z operand order of the mode 17 `control2 + target` addition (four
+differing bytes). Operand order in the source, helper parameter order and other
+constructor forms did not change that. Without the `volatile` references,
+`previous = initial; result = control2 + previous` with this type also gives 883
+bytes and eight differing bytes; this is the better place to resume. Solving
+the mode 17 source form would help every caller of the stepper.
