@@ -817,3 +817,14 @@ Still open:
 - Opcodes 87 and 89 still jump into opcode 82's destination write. Distinct
   result cell types (`SecondaryValue`) keep them apart but place the cells
   high in the frame.
+
+## Open findings after the integer template change, 2026-12-23
+
+- Call targets agree with the original everywhere except one: opcodes 87 and 89
+  cross-jump into opcode 82's destination store (5 calls to 0x4690B0, native 7).
+  Every scalar spelling of the three results merges. A one-member struct result
+  in 87 and 89 keeps all 7 calls but moves both cells to the aggregate slots
+  (0x128/0x12C), while the original uses the shared temporary slot 0x10.
+- The candidate has one unreferenced 4-byte slot at 0x28, and the original has
+  none. It exists only while the `%f` trace instantiation is present. Forms
+  that remove it also change how the low slots are shared, so none was kept.
