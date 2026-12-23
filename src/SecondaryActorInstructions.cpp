@@ -889,8 +889,8 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         SecondaryMotionPair target = {targetAngle, targetSpeed};
         if (fabs(static_cast<float>(initial.x - target.x)) >= 3.1415927410125732)
         {
-            if (target.x > initial.x) initial.x = static_cast<float>(initial.x + 6.2831854820251465);
-            else target.x = static_cast<float>(target.x + 6.2831854820251465);
+            if (initial.x > target.x) target.x = static_cast<float>(target.x + 6.2831854820251465);
+            else initial.x = static_cast<float>(initial.x + 6.2831854820251465);
         }
         tween.duration = ReadSecondaryIntArgument(owner->current, 0);
         memcpy(tween.control1, &g_ActorInstructionExternalPair, sizeof(tween.control1));
@@ -923,8 +923,10 @@ int SecondaryActorConstructionState::ExecuteInstruction()
             motion = &local;
         else
             motion = &offset;
-        SecondaryConstructionPairTween *speedTween = &pairTweens[0];
-        if (instruction->opcode != 309)
+        SecondaryConstructionPairTween *speedTween;
+        if (instruction->opcode == 309)
+            speedTween = &pairTweens[0];
+        else
             speedTween = &pairTweens[1];
         SecondaryConstructionPairTween *radiusTween = &pairTweens[2];
         if (instruction->opcode != 309)
