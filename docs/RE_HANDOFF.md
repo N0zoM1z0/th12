@@ -58,10 +58,10 @@ selection 1,028/1,016; scene dispatcher 1,176/1,184; replay selection drawing
 1,215/1,180. The options owners are exact. Their shared source forms are in the
 knowledge base.
 
-The [pause and replay menu owners](REPLAY_PAUSE_STATES.md#source-order-selection-references-and-the-selection-signature)
-are close: modes 1-11 `004329A0` 3,428/3,428 with one differing byte, modes
-12-19 `00433BB0` 3,288/3,284 and modes 20-26 `00434900` 3,256/3,240. Resume at
-the stage score update in the last two.
+The three [pause and replay menu owners](REPLAY_PAUSE_STATES.md#source-order-selection-references-and-the-selection-signature)
+are exact. Their method applies to the other owners: register rotation and
+`[base+index]` order late in a function depend on the
+[temporaries created earlier](KNOWLEDGE_BASE.md#register-allocation-carries-across-switch-cases-2026-12-23).
 
 Other substantial fronts: [runtime startup](RUNTIME_MAIN_LOOP.md),
 [retained host and child interpreter](SESSION_HOST_UPDATE.md) and

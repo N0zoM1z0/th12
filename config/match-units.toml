@@ -25663,7 +25663,6 @@ linkages = [
 ]
 
 [units.update-replay-menu-modes1-to11]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ReplayPauseStates.cpp"
 inputs = ["src/ReplayPauseStates.hpp"]

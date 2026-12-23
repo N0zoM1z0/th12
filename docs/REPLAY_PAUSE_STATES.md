@@ -211,8 +211,10 @@ and the other two paths jump into that block. The cancel arm tests
 `current >= 0` around the name deletion and ends with the jump, which gives the
 native `jl`. Runtime modes 0 and 1 are separate cases in the last dispatch.
 
-Current candidate/native sizes: modes 1-11 3,428/3,428 with one differing
-byte (the base/index order of the name write-back `strcpy`); modes 12-19
-3,288/3,284; modes 20-26 3,256/3,240. The largest common gap is the stage
-score update, where the native code forms the cell address before loading the
-score.
+All three bands are complete cold exact (2026-12-23): modes 1-11 3,428
+bytes, [modes 12-19](REPLAY_PAUSE_MIDDLE.md#exact-match-switch-wide-register-state-2026-12-23)
+3,284 and [modes 20-26](REPLAY_PAUSE_FINAL.md#exact-match-temporary-count-and-loop-address-order-2026-12-23)
+3,240. This band needed the same small inline menu, timer, input and name
+accessors as the last one to order its name write-back loop. The selected-row
+accessor `Current`, which the last band uses, changes bytes here and is not
+used.
