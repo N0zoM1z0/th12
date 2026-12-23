@@ -7734,3 +7734,10 @@ not `__fastcall`. Fixing the declaration made the caller sequences and the
 callee body match together. Check this before declaring `__fastcall` from a
 callee body alone.
 
+The rule is not settled for this callee. None of its 13 native call sites
+reads `ECX` or `EDX` after the call, and the delayed difficulty path keeps its
+value in `EDI` across it, which is what a normal-COFF `__fastcall` provider
+produces. Three sites (`004466FA` and `00448293` among them) also load `EDX`
+first. A controlled swap to that form changes the affected caller sizes by at
+most four bytes, gains the `EDI` home and loses the load order at other sites,
+so the `__stdcall` declaration is kept.
