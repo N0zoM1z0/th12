@@ -793,3 +793,23 @@ did not respond to swapping cases 84 and 85 or to respelling the case 84
 negation; and cross-jumping of the opcode 87 and 89 store tails into opcode 82,
 which the native code keeps separate. Assigning the result directly to the
 destination is wrong: it evaluates the destination first.
+
+### Opcode 84 as one store, 2026-12-23
+
+Native keeps the popped word of opcode 84 in the last slot of the heavy
+4-byte group (`54h`), while the candidate sorted it first. Writing the arm as
+one conditional store followed by one push leaves VC9 to duplicate the push
+tail, which gives the local one reference fewer in the ordering and the same
+seven stack accesses as native. The `jne` into the integer path, both pushes
+and opcode 85 at the front of the group now follow the native order; the fast
+graph goes from 791 to 922 aligned instructions at 7,166/7,194 bytes.
+
+Still open:
+
+- The candidate keeps an unreferenced 4-byte slot at `28h`, so every later
+  4-byte slot is four bytes high. It disappears when the trace loop derives
+  `typeOffset` from the argument counter, but that loses the native `2Ch`
+  counter. Argument-passing and declaration-order forms do not affect it.
+- Opcodes 87 and 89 still jump into opcode 82's destination write. Distinct
+  result cell types (`SecondaryValue`) keep them apart but place the cells
+  high in the frame.

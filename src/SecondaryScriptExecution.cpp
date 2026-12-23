@@ -403,19 +403,11 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             {
                 SecondaryValue value;
                 SecondaryStack *stack = &self->stack;
-                if (PopRaw(stack, &value))
-                {
-                    stack->top -= 4;
-                    if (stack->data[stack->top] == 'f')
-                    {
-                        // Truncate before negating; the resulting stack cell is one word.
-                        const int integer = static_cast<int>(value.real);
-                        value.integer = static_cast<int>(-static_cast<__int64>(integer));
-                        PushSecondaryValue(stack, 'i', &value);
-                        break;
-                    }
-                }
-                value.bits = 0u - value.bits;
+                // A failed pop skips the tag test and negates the preserved word.
+                // Truncate before negating; the resulting stack cell is one word.
+                value.integer = static_cast<int>(-static_cast<__int64>(
+                    PopRaw(stack, &value) && (stack->top -= 4, stack->data[stack->top] == 'f')
+                        ? static_cast<int>(value.real) : value.integer));
                 PushSecondaryValue(stack, 'i', &value);
                 break;
             }
