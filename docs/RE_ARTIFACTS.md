@@ -56,6 +56,12 @@ operational Java state, tool selections, both Wine prefixes and optional
 `.analysis/helpers/` were preserved. No Git repack, history cleanup or push
 was performed.
 
+The 2026-12-23 transfer removed `build/`, the private `.analysis/` experiment
+files, a copied experiment Wine prefix under `.analysis/nativecrt/` and
+repository Python bytecode, about 1.6 GiB in total. The preserved set is the
+same as above; `.analysis/helpers/README.md` describes the retained helpers.
+No Git repack or history maintenance was performed.
+
 Do not expire reflogs, prune unreachable history, rewrite refs, or push as part
 of cleanup.
 Never use `git clean -fdx`.

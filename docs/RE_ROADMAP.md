@@ -252,157 +252,25 @@ commands before beginning R11 portability work.
 
 ## Open execution queue
 
-The roadmap package **R04 C** remains open: actor construction, state/motion/
-position and lifetime with genuine incoming contexts. Read [the handoff](RE_HANDOFF.md)
-for the latest verified checkpoint and next selected source owner; this backlog
-is not a separately active reconstruction goal. Reuse [installed SCPT execution](SCRIPT_EXECUTION.md),
-[construction](ACTOR_CONSTRUCTION.md), [motion](ACTOR_MOTION.md),
-[position](ACTOR_POSITION.md), [lifetime](ACTOR_LIFETIME.md) and the
-[actor execution entry register](ACTOR_EXECUTION.md).
-R04 B passes its bounded dependency gate through 35 actual providers, installed
-instruction/frame/thread/scheduler execution in both lock modes and four complete
-selected cold native contexts. Interpreter 7202/7194, frame 588/614, thread start
-144/147 and scheduler 158/142 retain strict complete-size rejection. The corrected
-interpreter manifest includes all 198 native fields; no new exact row follows.
+Current owners, sizes and next comparisons are listed only in
+[the handoff](RE_HANDOFF.md#large-owners-to-resume). Accepted states come from
+the ledgers. The longer queue that used to live here recorded the R00 to R04
+dependency gates with sizes that are now stale; read it in Git history
+(`git log -p -- docs/RE_ROADMAP.md`) if a gate's provider list is needed. The
+[retained checkpoints](RE_CHECKPOINTS.md) and topic documents keep the findings.
 
-The complete [state updater](ACTOR_STATE_UPDATE.md),
-[creator](ACTOR_CONSTRUCTION.md), [all four global overrides and adapter](ACTOR_GLOBALS.md)
-and [ending controller/effect prerequisites](SECONDARY_EFFECTS.md) are supplied.
-State4727/native4773, creator 610/native 582 and controller 1752/native 1700 remain
-complete native frontiers. The actual creator calls state before master-list
-publication; no test shortcut or null hook closes the recursive cycle.
+Standing constraints for the actor group:
 
-The full4154D0/17740 body now has a first maintained source candidate. Its full CFG, bounded opcode/difficulty
-maps and [74-target direct-service register](ACTOR_INSTRUCTION_CALLEES.md) are
-reviewed. Six argument bridges, six setup leaves and the actor animation factory
-now have complete source with their own exact/frontier states in
-[instruction contracts](ACTOR_INSTRUCTIONS.md). Actor-ID lookups, host/selected
-helpers, presentation/UI, record-area and laser prerequisite sources are now
-supplied. See the [topic index](README.md) and the ledgers for individual results. The
-drop/filtered-cleanup package supplies412100/52 and414DC0/369. The subsequent
-session/distortion owners also have source through their real lower services. Score40E730/41
-and End40E5E0/321 now have source; score is exact in its actual End caller context.
-The text pixel helpers44DC20/44D8B0 and GDI44E660/44E8E0 now have source, with
-full native frontiers and actual GDI/D3D source execution. Sprite adapter4606B0 also has complete source with its own frame/register
-frontier and real-provider examples. Right-aligned formatter460800 also has
-complete source and actual-vararg/GDI/D3D checks, retaining a227/native225
-frontier. Start40E060 now also has complete source through that chain, full
-1264/native1400 comparison including all owned table bytes, and actual-provider
-ANM/GDI/D3D checks. The reference-angle package is the actual record-emission
-cycle40A250/2064 ->40AA60/2932 ->40B5E0/136 ->40A250. Its request409400/33,
-newly inventoried record selector40D430/59 and polar40D640/30 prerequisites are
-now cold complete exact; see [emission contracts](SESSION_ACTOR_EMISSION.md).
-All three recursive owners now have complete source, full2060/2064,3320/2932
-and132/136 comparison frontiers, and actual-provider recursive ANM/source checks.
-The initial dispatcher cold comparison measured 14,120/17,740 with 602
-candidate fields (597 bound). That is a historical baseline, not the
-current frontier; see [the handoff](RE_HANDOFF.md#large-owners-to-resume) and
-[dispatcher notes](ACTOR_DISPATCHER.md). Actual original/reconstructed
-runtime comparison remains open. The 004014F0 ASCII queue (207 bytes) and
-004015C0 formatter (80 bytes) are cold complete exact, with real-CRT source protocols
-passing. The437A80/637 prerequisite now has complete623/native637 source, all seven
-fields and actual-provider geometry/transition examples, with an open codegen
-frontier. All eight actual callbacks41AA70/41ABA0/41B4D0/41B5F0/41B740/
-41BB40/41BD20/41BF50 now have complete first source and full native comparisons;
-Track41BF50/193 is now cold complete exact; the other seven remain frontiers.
-Thin state-member pointers recover the native ECX receiver and
-observed table payload. Query/score and combined contact/damage/graze examples
-pass real providers; the latter cover both locks. Independent real lookup
-inputs and a natural first-match early return now close Track193, with a
-same-context complete exact79 lookup. Next refine remaining callback vector/
-local lifetime and caller contexts, close concrete laser virtual/data
-dependencies, then execute the actual actor constructor/script/controller cycle. See
-[callback contracts](ACTOR_INSTRUCTION_HOOKS.md) and [the dispatcher](ACTOR_DISPATCHER.md).
-Exact codegen, native pool initialization and original/reconstructed runtime
-remain separate. Use current ledger source mappings rather than historical
-missing-provider counts. Preserve native
-17,740-byte ownership; 16758 reachable code bytes are not a contiguous prefix.
+- `004154D0` is one native 17,740-byte owner. Its 16,758 reachable code bytes
+  are not a contiguous prefix.
+- The cycle `414AF0 -> 44A890 -> 44AF00 -> 412990 -> 413840` needs the concrete
+  instruction dispatcher before any runtime execution.
+- Keep original input lifetime, actual virtual services and the VM `+E0` and
+  sentinel `+1E0` cells distinct.
 
-The initial nine missing state services, damage/shot/area graph, item/drop
-services and retained-effect families are now supplied. Their native frontiers
-are described in [the actor execution register](ACTOR_EXECUTION.md),
-[cross-system contracts](ACTOR_CROSS_SYSTEM.md), [damage](SECONDARY_DAMAGE.md)
-and [effects](SECONDARY_EFFECTS.md). Do not repeat completed lower reconstruction.
-The actual cycle 414AF0 ->44A890 ->44AF00 ->412990 ->413840 still requires the full
-concrete instruction dispatcher before runtime execution. Keep original input
-lifetime, actual virtual services and VM+E0 versus sentinel+1E0 cells distinct.
-
-The following paragraphs retain completed prerequisite gates and named producer
-findings. Their older next-context observations are historical evidence; current
-package selection comes from the queue above and [the handoff](RE_HANDOFF.md).
-
-R04 A passes its bounded dependency gate through 27 actual providers, recursive archive/ANM/
-SCPT acquisition, installed-data reference/stack examples and eight complete
-selected cold contexts. Context initialization/selection/file-load preserve their
-independent canonical exacts; installer/extension and lower acquisition retain
-explicit native frontiers. Independent renderer input restores BeginLoad's real
-receiver contract but does not close those mismatches. Warm construction/value-
-init/loop/signed-size diagnostics also stay nonexact; do not repeat input/syntax
-variants without new caller/TU evidence.
-
-Reuse those maintained owners and the existing full generic interpreter.
-Preserve call-frame metadata, argument evaluation effects and thread publication/
-scheduling order while adding actor consumers.
-
-[R03 C2](STAGE_EXECUTION.md) now passes its bounded dependency gate through a
-96-provider real-CRT graph in both lock modes: actual archive/Pbg I/O, cipher/
-decompression, ANM acquisition/decode/slots, Stage copy/cache/fixups/init,
-activation/update/billboard drawing and teardown, together with the earlier
-actual mesh/transition/draw paths. Complete selected resource comparisons retain
-an exact 159-byte creator and explicit initializer/loader/destructor frontiers.
-Independent registration input and a return-consuming warm diagnostic do not
-close the priority/save differences. Actual ECL extension is the next useful
-acquisition caller context; preserve historical accepted producers.
-
-The sixteen-owner transition graph and both Stage countdown controls have
-maintained source and real-CRT protocols; their remaining native frontiers stay
-in [transitions](SCENE_TRANSITIONS.md) and [controls](STAGE_CONTROL.md).
-[C1 surface capture](RUNTIME_SURFACE_CAPTURE.md) passes its actual resource/
-pipeline/capture/release source gate; baseline state and both render-target
-lifetime owners are cold exact. Full presentation/recovery still depends on
-R05/R07 timing/record contracts before R08 orchestration. Source gates do not
-close original TU/global data, native exact, product or runtime requirements.
-
-[R03 B2](DRAWING_EXECUTION.md) passes all dispatcher-family, direct polyline and
-world-buffer source examples, with one additional exact billboard wrapper.
-[R03 B1](DRAWING_EXECUTION.md) closes strip exact codegen and integrates actual
-strip/fan plus six dispatcher primitive modes. [R03 A2](RENDERER_EXECUTION.md) passes actual
-renderer lifecycle/buffer, two-update/28-draw chain and R02 execution examples.
-Its full constructor/destructor contexts remain nonexact and preserve the
-independent accepted producers. [R03 A1](CHAIN_EXECUTION.md) passes its
-source gate with both maintained chain executors, one complete exact draw owner
-and passing real-CRT protocols. [R02 C](ANIMATION_CONSUMERS.md) passes actual execution
-behind events, update/removal, factories/binding and host/settings notifications.
-[R02 B](ANIMATION_VM_EXECUTION.md) supplies the complete interpreter and passes
-its source gate with real-CRT examples and seven actual helper-context replays.
-Its full 13,744/12,992-byte codegen frontier remains open.
-[R02 A](ANIMATION_VM_ARGUMENTS.md) supplies all four argument/destination
-helpers with three exact owners and one retained float-reader frontier.
-[R01 C](GENERATED_ANIMATION.md) supplies the polar/generated-storage/callback
-group with two exact polar owners and three retained frontiers.
-[R01 A](ANIMATION_VM_TIMERS.md) closed both timer helpers with exact comparisons;
-[R01 B](ANIMATION_VM_TWEEN_SETUP.md) supplies all six initializers with three
-exact owners and three retained frontiers. The actual VM producer in R02 B
-supplied the retained caller-context findings. Keep the remaining helper
-frontiers for R09 TU/type convergence, with R03 rendering callers also informing
-R01 C creation/update/draw. These packages supply the prerequisites for R03.
-No broad archive/input/device rewrite is scheduled ahead of lower rendering.
-
-The scoped register contains the concrete target lists, native ABIs, existing
-providers, recursive binding edges, untracked caller/callback leads and assigned
-later ownership obligations. R00 completion is an analysis result. R01 A/B/C and R02 A/B/C source gates pass;
-R01 B/C and R02 A/B/C exact frontiers remain
-explicit later convergence work.
-The older host-event-first priority remains superseded; its leads are in R05.
-
-For each active package, the handoff must name the batch/package, selected target
-owners, required providers, dependency-gate result, exact/frontier results, and
-one next package. An unresolved prerequisite gets its own explicit work item.
-Record a failed hypothesis and the next useful experiment before leaving a
-frontier. Do not resume whichever isolated function happens to look easiest.
-
-Use the existing [working loop](RE_WORKFLOW.md) and explicit `--unit` selectors.
-Native source changes require affected complete comparisons; a roadmap-only
-change requires document/diff review and lightweight checkout checks. Compiler
-and Ghidra execution remain serialized. Publication follows the current operator
+For each selected package, the handoff names the target owners, required
+providers, exact or frontier results and one next step. Record a failed
+hypothesis and the next useful experiment before leaving a frontier. Use the
+[working loop](RE_WORKFLOW.md) and explicit `--unit` selectors. Compiler and
+Ghidra execution remain serialized. Publication follows the current operator
 instructions; local commits alone never authorize a push.

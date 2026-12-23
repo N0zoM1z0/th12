@@ -1,11 +1,16 @@
 # TH12 reconstruction handoff
 
-Transfer checkpoint: 2026-12-21. This is a technical handoff, not an active
+Transfer checkpoint: 2026-12-23. This is a technical handoff, not an active
 task, commit-prefix assignment, or authorization to publish. Start with
 [AGENTS.md](../AGENTS.md) and the live Git status. Historical details live in
 [the topic index](README.md), [the knowledge base](KNOWLEDGE_BASE.md), and
 [checkpoint history](RE_CHECKPOINTS.md). The previous long handoff is also
 available in Git at `f053772:docs/RE_HANDOFF.md`.
+
+The last assignment asked for the largest and hardest owners first, small
+related ones only as needed, frequent commits with plain messages (no agent
+prefix or trailer), replay of affected units only, and modest CPU and memory
+use. Follow the next operator's instructions where they differ.
 
 ## Status and authority
 
@@ -32,26 +37,26 @@ producer graphs even when one provider body is already accepted elsewhere.
 
 ## Large owners to resume
 
-These are selected observations, not promises of on-disk outputs. Sizes are
-candidate/native. Pick one owner and a concrete mismatch, read its rejected
-controls, and check complete affected contributions before selecting a change.
+Sizes are candidate/native, measured on 2026-12-23 at the transfer. "Aligned"
+is the instruction count matched by the private diff helper and grants no
+credit. None of these owners is exact.
 
 | Owner and selected unit | Current result and next comparison |
 | --- | --- |
-| [Actor dispatcher `004154D0`](ACTOR_DISPATCHER.md#natural-pair-tween-locals-and-the-relative-creation-name) — `execute-secondary-actor-instruction` | **17,600/17,740**, 4,631/4,630 instructions, `2F8h/308h` frame. Preserve 263/272's live owner/VM operand refresh. Open: the 16-byte frame difference, merged 321/323 selections, the 272 shared release and 522/518 arm gaps; the [real actor creator](ACTOR_CONSTRUCTION.md#restore-the-creators-in-body-timer-assignment) has 14 register differences in this graph. |
-| [Animation VM `00455630`](ANIMATION_VM_EXECUTION.md#compare-the-two-rounded-lanes-without-an-x87-exchange) — `execute-animation-vm` | **13,028/12,992**, 435 fields, 112 entries. Preserve both rounded resolver reads and their order. CCh/D4h frame, shared rewind and private quad ABI remain open. [Generated creator](GENERATED_ANIMATION.md#retain-one-position-snapshot-across-generated-creation) is 803/805 in this graph. |
-| [Script interpreter `00467170`](SCRIPT_INTERPRETER.md#restore-the-three-8-byte-slot-memberships) — `run-secondary-script` | **7,166/7,194**, 1,935/1,941 instructions, native `120h` frame and 8-byte slot membership. Open: order of the first twelve 4-byte slots, the merged opcode 87/89 store tails and inlined-pop base/index order. |
-| [Retained item worker `00425C20`](SECONDARY_ITEM_UPDATE.md#restore-the-vector-step-float-predicates-and-box-locals) — `update-secondary-item-pool` | **5,044/5,072**, native `8Ch` frame, 1,020/1,268 instructions aligned with the real callee owners and variable-argument callers linked. Vector step, float height predicates, box vectors and the `>= 0` speed tests are restored. Remaining: register assignment, release tail merging and cancel-block placement. |
-| [Title main page `0043FDE0`](TITLE_SCENE_LIFETIME.md#alias-visible-globals-and-the-shared-factory-temporary) — `update-title-main-page` | **5,076/5,092**, 1,527 of 1,535 instructions, 1,384 aligned. The factory temporaries now share the native slot. Open: callee-saved pushes before the state switch, the delayed difficulty register and block layout. [General file creator](SCENE_ANIMATION_FACTORY.md#recover-the-factory-bind-order-and-the-unseeded-result) is 369/369 with 18 roles but still fails strict layout. |
-| [Session host update `0041E020`](SESSION_HOST_UPDATE.md) — `update-session-host` | **3,992/3,976**, 901 aligned instructions. Native aligned frame and `EDI` receiver. Open: frame `10h` against `8h` (first factory result slot), digit-display and master-pointer registers. |
-| [Actor state `00413840`](ACTOR_STATE_UPDATE.md#publish-the-distortion-slot-through-the-actual-file-creator) — `update-secondary-actor-state` | **4,654/4,773**, 139/141 roles. Preserve slot publication before positioning. Two late distortion reads and the `60h/5Ch` frame are the next gaps. Check [damage](SECONDARY_DAMAGE.md#share-the-sustained-shot-timer-predicate), position and motion providers in the actual state graph, not only standalone. |
+| [Actor dispatcher `004154D0`](ACTOR_DISPATCHER.md#natural-pair-tween-locals-and-the-relative-creation-name) — `execute-secondary-actor-instruction` | **17,600/17,740**, 4,631/4,630 instructions, `2F8h/308h` frame. Preserve 263/272's live owner/VM operand refresh. Open: the 16-byte frame difference, merged 321/323 selections, the 272 shared release and 522/518 arm gaps. |
+| [Animation VM `00455630`](ANIMATION_VM_EXECUTION.md#compare-the-two-rounded-lanes-without-an-x87-exchange) — `execute-animation-vm` | **13,028/12,992**, `CCh/D4h` frame. Preserve both rounded resolver reads and their order. The shared rewind and private quad ABI remain open. |
+| [Script interpreter `00467170`](SCRIPT_INTERPRETER.md#restore-the-three-8-byte-slot-memberships) — `run-secondary-script` | **7,166/7,194**, 1,935/1,941 instructions, native `120h` frame. Open: order of the first twelve 4-byte slots, merged opcode 87/89 store tails, inlined-pop base/index order. |
+| [Retained item worker `00425C20`](SECONDARY_ITEM_UPDATE.md#restore-the-vector-step-float-predicates-and-box-locals) — `update-secondary-item-pool` | **5,044/5,072**, native `8Ch` frame, 1,019/1,268 aligned. Open: register assignment, release tail merging, cancel-block placement. |
+| [Title main page `0043FDE0`](TITLE_SCENE_LIFETIME.md#alias-visible-globals-and-the-shared-factory-temporary) — `update-title-main-page` | **5,076/5,092**, 1,527/1,535 instructions, 1,384 aligned. Open: callee-saved pushes before the state switch, the delayed difficulty register, block layout. |
+| [Actor state `00413840`](ACTOR_STATE_UPDATE.md#alignment-tween-output-register-and-branch-layout-2026-12-23) — `update-secondary-actor-state` | **4,828/4,773**, 1,267/1,261 instructions, 889 aligned, `64h/5Ch` frame. Start with the [non-POD tween return](STAGE_TWEENS.md#the-return-type-read-in-place-by-native-callers): it gave 4,780 bytes, the native frame and 927 aligned, but breaks an exact stepper. |
+| [Session host update `0041E020`](SESSION_HOST_UPDATE.md) — `update-session-host` | **3,992/3,976**, 901 aligned. Open: `10h/8h` frame (first factory result slot), digit-display and master-pointer registers. |
 
-The smaller title pages share source forms (member selection access, the
-inline row clamp, one input predicate and local factory results; see the
-knowledge base). Current candidate/native sizes: options owner exact; scene
-dispatcher 1,176/1,184; character page 1,872/1,892; high score page
-1,476/1,484; replay save page 1,456/1,484; replay list page 1,360/1,408.
-None of these pages has exact credit.
+Title pages still open, candidate/native: character 1,872/1,892; difficulty
+1,592/1,604; high score 1,476/1,484; replay save 1,456/1,484; replay list
+1,360/1,408; history 2,672/2,656; music 2,456/2,588; shot 1,280/1,396; stage
+selection 1,028/1,016; scene dispatcher 1,176/1,184; replay selection drawing
+1,215/1,180. The options owners are exact. Their shared source forms are in the
+knowledge base.
 
 The [pause and replay menu owners](REPLAY_PAUSE_STATES.md#source-order-selection-references-and-the-selection-signature)
 are close: modes 1-11 `004329A0` 3,428/3,428 with one differing byte, modes
@@ -59,10 +64,15 @@ are close: modes 1-11 `004329A0` 3,428/3,428 with one differing byte, modes
 the stage score update in the last two.
 
 Other substantial fronts: [runtime startup](RUNTIME_MAIN_LOOP.md),
-[retained host and child interpreter](SESSION_HOST_UPDATE.md),
-[title options](TITLE_SCENE_LIFETIME.md#join-the-final-visible-tens-lookup), and
+[retained host and child interpreter](SESSION_HOST_UPDATE.md) and
 [laser updates](LASER_FAMILY_INITIALIZATION.md). The [roadmap](RE_ROADMAP.md)
 is useful for dependency order, not proof that any phase is complete.
+
+Before rewriting a large owner, check the
+[link-graph effects](KNOWLEDGE_BASE.md#link-graph-composition-alignment-and-accessor-shapes-2026-12-23):
+anchored callees, unrelated support sources and probe callers all change
+private conventions. Ignored local helpers for this are described in
+`.analysis/helpers/README.md` when that directory is present.
 
 ## Resume and replay only affected owners
 
@@ -74,15 +84,15 @@ scripts/repo-python scripts/progress.py --check
 scripts/repo-python scripts/ci.py
 ```
 
-Example scoped comparison for the current item worker and its directly
-changed, accepted transition. The worker's strict comparison is expected to
-reject its extent; the transition's independent cold replay must pass.
+Example scoped comparison for the actor state updater. Its strict comparison
+is expected to reject the extent; the CRT fixture and the accepted callback
+that shares its context probe must pass.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit update-secondary-item-pool
-scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-item-pool
-scripts/repo-python scripts/test-secondary-item-update.py
-scripts/repo-python scripts/replay-exact-units.py --unit try-secondary-item-ending-transition
+scripts/repo-python scripts/build-match-unit.py --unit update-secondary-actor-state
+scripts/repo-python scripts/compare-linked-function.py --unit update-secondary-actor-state
+scripts/repo-python scripts/test-secondary-actor-state.py
+scripts/repo-python scripts/replay-exact-units.py --unit session-owner-4534-update-callback
 ```
 
 Use the manifest to select affected callers; a shared header alone is not a
@@ -99,6 +109,7 @@ outputs and Python bytecode under the [artifact policy](RE_ARTIFACTS.md).
 Missing receipts are intentional; cold-build only the next selected unit.
 Topic notes may cite historical paths that no longer exist. Preserve the
 private target and game installation, analyzer project, both TH12 Wine
-prefixes, operational Java state and tool selections. Do not repack, prune,
-rewrite, or push as part of transfer. If the operator has not assigned the
-incoming agent a commit prefix, ask; do not inherit the outgoing prefix.
+prefixes, operational Java state, tool selections and `.analysis/helpers/`.
+Do not repack, prune, rewrite, or push as part of transfer. If the operator has
+not assigned the incoming agent a commit convention, ask; do not inherit the
+outgoing one.
