@@ -129,3 +129,18 @@ The [canonical dispatcher integration](REPLAY_MENU_ALL_BANDS.md) now binds all
 three actual bands and preserves dispatcher171/callback10 complete cold exact.
 This final handler's independent3192/native3240/full2900 result is unchanged;
 its support contribution in another image grants no exact credit.
+
+## Exact match: temporary count and loop address order (2026-12-23)
+
+`00434900` is complete cold exact at 3,240 bytes. The last two bytes were the
+base/index order in the name write-back loops: native `mov [eax+edx], cl`,
+candidate `[edx+eax]`. The order flips with the number of temporaries VC9 has
+created earlier in the function, so no rewrite of the copy itself changed it.
+
+Dead assignments in an early case were used as a temporary ruler (they are not
+in the source): the flip needed 36 of them with hand-expanded code. Small inline
+accessors, which emit no code of their own, supply the missing temporaries:
+list and name-grid navigation, the selected-row and timer predicates, menu
+show/hide and signal helpers, the two workspace views and `NameHasRoom`. The
+specific helper names and grouping are a reconstruction; the bytes only fix
+roughly how many temporaries the original had before those loops.

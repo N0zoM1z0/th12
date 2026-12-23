@@ -26271,7 +26271,6 @@ linkages = [
 ]
 
 [units.update-replay-menu-modes20-to26]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ReplayPauseFinal.cpp"
 inputs = ["src/ReplayPauseStates.hpp", "src/ReplayMenuScore.hpp", "src/ReplayMenuExit.hpp"]

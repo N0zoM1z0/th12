@@ -7783,3 +7783,11 @@ depends on the registers they were given. When a late block differs only in
 register rotation or in this kind of folding, perturb an *earlier* case first.
 A quick probe is any real extra assignment there; if the late block moves, the
 original differs in temporary count somewhere above it.
+
+The same counter orders `[base+index]` in inline `strcpy` loops. To measure the
+gap, insert `k` dead assignments in an early case and binary-search the `k` that
+flips the late block (the replay menu modes 20-26 needed 36). Then add natural
+inline forms and watch the threshold fall. Calls that return a value or bind an
+argument count; a helper nested inside another inline may add nothing. Keep only
+forms that leave every other byte alone, and never keep the dead statements.
+Helpers that change bytes are wrong forms, not progress.

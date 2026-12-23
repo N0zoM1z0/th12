@@ -43,14 +43,76 @@ __forceinline void KeepBestScore(unsigned int &best,int score)
 {
     if(score>static_cast<int>(best))best=score;
 }
+// The menu handlers read and write their owner through small inline helpers.
+__forceinline unsigned int PressedBits(unsigned int bit)
+{return g_InputState.pressed&bit;}
+__forceinline unsigned int RepeatedBits(unsigned int bit)
+{return g_InputState.repeat&bit;}
 __forceinline bool Input(unsigned int bit)
-{return (g_InputState.pressed&bit) || (g_InputState.repeat&bit);}
+{return PressedBits(bit) || RepeatedBits(bit);}
 __forceinline void Select(MenuSelectionView &selection,int value)
 {
     if(selection.position.count)
         selection.position.current=value>=selection.position.count?selection.position.count-1:value<0?0:value;
     else selection.position.current=value;
 }
+__forceinline void NavigateNameGrid(MenuSelectionView &menu)
+{
+    menu.position.previous=menu.position.current;
+    if(Input(0x10))MoveMenuSelection(&menu,-13);
+    if(Input(0x20))MoveMenuSelection(&menu,13);
+    if(Input(0x40))
+    {
+        const int current=menu.position.current;
+        if(current%13!=0)MoveMenuSelection(&menu,-1);
+        else MoveMenuSelection(&menu,12);
+    }
+    if(Input(0x80))
+    {
+        const int current=menu.position.current;
+        if(current%13!=12)MoveMenuSelection(&menu,1);
+        else MoveMenuSelection(&menu,-12);
+    }
+    if(menu.position.previous!=menu.position.current)QueueMenuSound(10);
+}
+__forceinline void NavigateList(MenuSelectionView &menu)
+{
+    menu.position.previous=menu.position.current;
+    if(Input(0x10))MoveMenuSelection(&menu,-1);
+    if(Input(0x20))MoveMenuSelection(&menu,1);
+}
+__forceinline void SignalSelected(const AnimationVmId &id,const MenuSelectionView &menu)
+{
+    SignalSecondaryAnimationEvent(id,static_cast<short>(menu.position.current+7));
+}
+__forceinline void BackspaceName(ReplayPauseStateFieldsView &fields)
+{
+    --fields.nameLength;fields.name[fields.nameLength]=' ';
+}
+__forceinline bool Pressed(unsigned int bit)
+{return (g_InputState.pressed&bit)!=0;}
+__forceinline void SetMode(ReplayPauseStateFieldsView &fields,unsigned int mode)
+{
+    fields.mode=mode;SetStageTimer(&fields.firstTime,0);
+}
+__forceinline ScoreRecordingWorkspaceView *ScoreWorkspace()
+{return static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);}
+__forceinline ReplayFinalWorkspaceFields *NameWorkspace()
+{return reinterpret_cast<ReplayFinalWorkspaceFields *>(g_ReplayRecordingWorkspace);}
+__forceinline bool Waiting(const StageTimerView &timer,int frames)
+{return timer.current<frames;}
+__forceinline int Current(const MenuSelectionView &menu)
+{return menu.position.current;}
+__forceinline void HideMenu(AnimationVmId &id)
+{ClearSecondaryAnimationFlagBit1(&id.value);}
+__forceinline void ShowMenu(AnimationVmId &id)
+{SetSecondaryAnimationFlagBit1(&id.value);}
+__forceinline void ResetTimer(StageTimerView &timer)
+{SetStageTimer(&timer,0);}
+__forceinline void Move(MenuSelectionView &menu,int delta)
+{MoveMenuSelection(&menu,delta);}
+__forceinline bool NameHasRoom(const ReplayPauseStateFieldsView &fields)
+{return fields.nameLength<8;}
 }
 
 void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
@@ -60,65 +122,63 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
     switch(fields.mode)
     {
     case 20:
-        if(fields.firstTime.current<10)break;
-        if(g_InputState.pressed&0x80001u)
+        if(Waiting(fields.firstTime,10))break;
+        if(Pressed(0x80001u))
         {
             QueueMenuSound(7);
-            AnimationVmId id=fields.menuId;
-            fields.mode=21;SignalSecondaryAnimationEvent(id,2);
-            SetStageTimer(&fields.firstTime,0);
+            fields.mode=21;SignalSecondaryAnimationEvent(fields.menuId,2);
+            ResetTimer(fields.firstTime);
         }
         break;
     case 21:
-        if(fields.firstTime.current<10)break;
+        if(Waiting(fields.firstTime,10))break;
         PublishSessionScore();
         if(g_StageResourceFlags&0x10u)
         {
-            KeepBestScore(static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->
-                records[g_SessionHostPrimarySelection*2+g_SessionHostSecondarySelection].
+            KeepBestScore(ScoreWorkspace()->
+                records[g_SessionHostSecondarySelection+g_SessionHostPrimarySelection*2].
                 stages[g_SecondaryActorDifficulty][g_StageVariant-1].value,g_SecondaryActorScore);
             fields.menuId=CreateReplayMenuAnimation(fields.animationFile,fields.recordingCompleted?0x74:0x75);
             fields.mode=22;fields.first.position.count=3;fields.first.wrapEnabled=1;Select(fields.first,0);
             SignalSecondaryAnimationEvent(fields.menuId,3);
-            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+            SignalSelected(fields.menuId,fields.first);
             return;
         }
-        InitializeReplayMenuScore(self);SetStageTimer(&fields.firstTime,0);
+        InitializeReplayMenuScore(self);ResetTimer(fields.firstTime);
         if(!fields.unknown1f8)
         {
-            fields.mode=25;ClearSecondaryAnimationFlagBit1(&fields.menuId.value);
+            fields.mode=25;HideMenu(fields.menuId);
             return;
         }
         fields.menuId=CreateReplayMenuAnimation(fields.animationFile,0x6f);
         fields.mode=14;fields.first.position.count=3;fields.first.wrapEnabled=1;Select(fields.first,0);
         SignalSecondaryAnimationEvent(fields.menuId,3);
-        SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+        SignalSelected(fields.menuId,fields.first);
         return;
     case 22:
         {
         MenuSelectionView &menu=fields.first;
-        menu.position.previous=menu.position.current;
-        if(Input(0x10))MoveMenuSelection(&menu,-1);
-        if(Input(0x20))MoveMenuSelection(&menu,1);
-        if(menu.position.previous!=menu.position.current)
+        NavigateList(menu);
+        if(menu.position.previous!=Current(menu))
         {
-            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(menu.position.current+7));
+            SignalSelected(fields.menuId,menu);
             QueueMenuSound(10);
         }
         }
-        if(g_InputState.pressed&0x80001u)
+        if(Pressed(0x80001u))
         {
-            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,fields.first.position.current+0x6b),6);
+            int choice=Current(fields.first);
+            SignalSecondaryAnimationEvent(FindSecondaryAnimationByScript(&fields.menuId.value,choice+0x6b),6);
             QueueMenuSound(7);
-            fields.mode=26;SetStageTimer(&fields.firstTime,0);PublishSessionScore();
-            switch(fields.first.position.current)
+            SetMode(fields,26);PublishSessionScore();
+            switch(Current(fields.first))
             {
             case 0:case 2:
-                fields.mode=26;SetStageTimer(&fields.firstTime,0);QueueMenuSound(7);
+                SetMode(fields,26);QueueMenuSound(7);
                 break;
             case 1:
-                fields.mode=23;SetStageTimer(&fields.firstTime,0);
-                ClearSecondaryAnimationFlagBit1(&fields.menuId.value);
+                SetMode(fields,23);
+                HideMenu(fields.menuId);
                 PushMenuSelection(&fields.first);
                 fields.first.position.count=25;fields.first.wrapEnabled=1;Select(fields.first,0);
                 for(int number=1;number<=25;++number)
@@ -129,26 +189,24 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
                 break;
             }
         }
-        if(g_InputState.pressed&0x102u)
+        if(Pressed(0x102u))
         {
             QueueMenuSound(9);
-            if(fields.first.position.current==0)return;
+            if(Current(fields.first)==0)return;
             Select(fields.first,0);
-            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+            SignalSelected(fields.menuId,fields.first);
         }
         break;
     case 23:
-        if(fields.firstTime.current<10)break;
+        if(Waiting(fields.firstTime,10))break;
         {
         MenuSelectionView &menu=fields.first;
-        menu.position.previous=menu.position.current;
-        if(Input(0x10))MoveMenuSelection(&menu,-1);
-        if(Input(0x20))MoveMenuSelection(&menu,1);
-        if(menu.position.previous!=menu.position.current)QueueMenuSound(10);
+        NavigateList(menu);
+        if(menu.position.previous!=Current(menu))QueueMenuSound(10);
         }
-        if(g_InputState.pressed&0x80001u)
+        if(Pressed(0x80001u))
         {
-            fields.mode=24;SetStageTimer(&fields.firstTime,0);
+            SetMode(fields,24);
             Select(fields.second,0);fields.second.position.count=91;fields.second.wrapEnabled=1;
             if(fields.recordingCompleted && !(g_StageResourceFlags&0x10u))
             {
@@ -162,52 +220,37 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
                 _time64(&reinterpret_cast<ReplayFinalHeaderFields *>(header)->timestamp);
                 reinterpret_cast<ReplayFinalHeaderFields *>(header)->variant=g_StageVariant;
             }
-            strcpy(fields.name,reinterpret_cast<ReplayFinalWorkspaceFields *>(g_ReplayRecordingWorkspace)->lastName);
+            strcpy(fields.name,NameWorkspace()->lastName);
             fields.nameLength=0;
-            if(strcmp(fields.name,g_ReplayMenuDefaultName))MoveMenuSelection(&fields.second,-1);
+            if(strcmp(fields.name,g_ReplayMenuDefaultName))Move(fields.second,-1);
             int length=8;
             for(;length>0;--length)if(fields.name[length-1]!=' ')break;
             fields.nameLength=length;QueueMenuSound(7);
             return;
         }
-        if(g_InputState.pressed&0x102u)
+        if(Pressed(0x102u))
         {
-            fields.mode=22;SetStageTimer(&fields.firstTime,0);
-            SetSecondaryAnimationFlagBit1(&fields.menuId.value);
+            SetMode(fields,22);
+            ShowMenu(fields.menuId);
             PopMenuSelection(&fields.first);fields.first.position.count=3;fields.first.wrapEnabled=1;
-            SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+            SignalSelected(fields.menuId,fields.first);
             for(int i=0;i<25;++i){delete fields.replays[i];fields.replays[i]=0;}
-            fields.mode=22;SetStageTimer(&fields.firstTime,0);QueueMenuSound(9);
+            SetMode(fields,22);QueueMenuSound(9);
             return;
         }
         break;
     case 24:
-        if(fields.firstTime.current<10)break;
+        if(Waiting(fields.firstTime,10))break;
         {
         MenuSelectionView &menu=fields.second;
-        menu.position.previous=menu.position.current;
-        if(Input(0x10))MoveMenuSelection(&menu,-13);
-        if(Input(0x20))MoveMenuSelection(&menu,13);
-        if(Input(0x40))
-        {
-            const int current=menu.position.current;
-            if(current%13!=0)MoveMenuSelection(&menu,-1);
-            else MoveMenuSelection(&menu,12);
+        NavigateNameGrid(menu);
         }
-        if(Input(0x80))
+        if(Pressed(0x80001u))
         {
-            const int current=menu.position.current;
-            if(current%13!=12)MoveMenuSelection(&menu,1);
-            else MoveMenuSelection(&menu,-12);
-        }
-        if(menu.position.previous!=menu.position.current)QueueMenuSound(10);
-        }
-        if(g_InputState.pressed&0x80001u)
-        {
-            int character=fields.second.position.current;
+            int character=Current(fields.second);
             if(character<88)
             {
-                if(fields.nameLength<8)
+                if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=g_ReplayMenuCharacters[character];++fields.nameLength;
                     if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
@@ -216,7 +259,7 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
             }
             else if(character==88)
             {
-                if(fields.nameLength<8)
+                if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=' ';++fields.nameLength;
                     if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
@@ -225,61 +268,46 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
             }
             else if(character==89)
             {
-                if(fields.nameLength){--fields.nameLength;fields.name[fields.nameLength]=' ';QueueMenuSound(9);}
+                if(fields.nameLength){BackspaceName(fields);QueueMenuSound(9);}
                 return;
             }
             else if(character==90)
             {
                 QueueMenuSound(18);
-                sprintf(filename,g_ReplayMenuSlotFilename,fields.first.position.current+1);
-                DeleteReplayMenuSlot(fields.replays[fields.first.position.current]);
+                sprintf(filename,g_ReplayMenuSlotFilename,Current(fields.first)+1);
+                DeleteReplayMenuSlot(fields.replays[Current(fields.first)]);
                 SaveReplayMenuSlot(filename,fields.name,0);
-                int slot=fields.first.position.current;
+                int slot=Current(fields.first);
                 fields.replays[slot]=LoadReplayMenuSlot(filename);
-                fields.mode=23;SetStageTimer(&fields.firstTime,0);
-                strcpy(reinterpret_cast<ReplayFinalWorkspaceFields *>(g_ReplayRecordingWorkspace)->lastName,fields.name);
+                SetMode(fields,23);
+                strcpy(NameWorkspace()->lastName,fields.name);
                 return;
             }
             QueueMenuSound(7);
         }
-        if(g_InputState.pressed&0x102u)
+        if(Pressed(0x102u))
         {
             QueueMenuSound(9);
-            if(!fields.nameLength){fields.mode=23;SetStageTimer(&fields.firstTime,0);return;}
-            --fields.nameLength;fields.name[fields.nameLength]=' ';
+            if(!fields.nameLength){SetMode(fields,23);return;}
+            BackspaceName(fields);
         }
         break;
     case 25:
-        if(fields.firstTime.current<10)break;
+        if(Waiting(fields.firstTime,10))break;
         if(!fields.unknown1f8)
         {
             {
             MenuSelectionView &menu=fields.second;
-            menu.position.previous=menu.position.current;
-            if(Input(0x10))MoveMenuSelection(&menu,-13);
-            if(Input(0x20))MoveMenuSelection(&menu,13);
-            if(Input(0x40))
-            {
-                const int current=menu.position.current;
-                if(current%13!=0)MoveMenuSelection(&menu,-1);
-                else MoveMenuSelection(&menu,12);
-            }
-            if(Input(0x80))
-            {
-                const int current=menu.position.current;
-                if(current%13!=12)MoveMenuSelection(&menu,1);
-                else MoveMenuSelection(&menu,-12);
-            }
-            if(menu.position.previous!=menu.position.current)QueueMenuSound(10);
+            NavigateNameGrid(menu);
             }
         }
-        if(g_InputState.pressed&0x80001u)
+        if(Pressed(0x80001u))
         {
             if(fields.unknown1f8)goto RebuildChoices;
-            int character;character=fields.second.position.current;
+            int character;character=Current(fields.second);
             if(character<88)
             {
-                if(fields.nameLength<8)
+                if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=g_ReplayMenuCharacters[character];++fields.nameLength;
                     if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
@@ -288,7 +316,7 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
             }
             else if(character==88)
             {
-                if(fields.nameLength<8)
+                if(NameHasRoom(fields))
                 {
                     fields.name[fields.nameLength]=' ';++fields.nameLength;
                     if(fields.nameLength>=8)SelectMenuItem(&fields.second.position,90);
@@ -298,43 +326,40 @@ void __stdcall UpdateReplayMenuModes20To26(SessionReplayOwnerView *self)
             else if(character==89)
             {
                 if(!fields.nameLength)return;
-                --fields.nameLength;fields.name[fields.nameLength]=' ';
+                BackspaceName(fields);
             }
             else if(character==90)
             {
-                {
-                    ScoreRecordingWorkspaceView *workspace=
-                        static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);
-                    strcpy(workspace->records[g_SessionHostPrimarySelection*2+g_SessionHostSecondarySelection].
-                        entries[g_SecondaryActorDifficulty][fields.first.position.current].name,fields.name);
-                    strcpy(workspace->metadata.name,fields.name);
-                }
+                strcpy(ScoreWorkspace()->
+                    records[g_SessionHostPrimarySelection*2+g_SessionHostSecondarySelection].
+                    entries[g_SecondaryActorDifficulty][Current(fields.first)].name,fields.name);
+                strcpy(ScoreWorkspace()->metadata.name,fields.name);
             RebuildChoices:
                 fields.menuId=CreateReplayMenuAnimation(fields.animationFile,0x74);
-                SetSecondaryAnimationFlagBit1(&fields.menuId.value);
+                ShowMenu(fields.menuId);
                 fields.mode=22;fields.first.position.count=3;fields.first.wrapEnabled=1;Select(fields.first,0);
                 SignalSecondaryAnimationEvent(fields.menuId,3);
-                SignalSecondaryAnimationEvent(fields.menuId,static_cast<short>(fields.first.position.current+7));
+                SignalSelected(fields.menuId,fields.first);
                 return;
             }
             QueueMenuSound(7);
             return;
         }
-        if(g_InputState.pressed&0x102u)
+        if(Pressed(0x102u))
         {
-            if(fields.first.position.current>=0)
+            if(Current(fields.first)>=0)
             {
                 if(!fields.nameLength)return;
-                QueueMenuSound(9);--fields.nameLength;fields.name[fields.nameLength]=' ';
+                QueueMenuSound(9);BackspaceName(fields);
                 break;
             }
             goto RebuildChoices;
         }
         break;
     case 26:
-        if(fields.firstTime.current<12)break;
+        if(Waiting(fields.firstTime,12))break;
         CloseReplayMenuAnimations(self);fields.mode=27;
-        switch(fields.first.position.current)
+        switch(Current(fields.first))
         {
         case 0:SetNextRuntimeMode(&g_MainRuntime,4);break;
         case 1:SetNextRuntimeMode(&g_MainRuntime,4);break;
