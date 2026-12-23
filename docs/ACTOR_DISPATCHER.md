@@ -2568,3 +2568,17 @@ target back through the vector scratch lowers the frame further and is worse.
 The four 321/323 selections are still one merged branch. Separate `if`
 statements, a ternary per pointer and `volatile` pointers with `if`/`else` do
 not restore the native separate comparisons in this function.
+
+## Frame size recovered, 2026-12-23
+
+Two source forms accounted for the whole frame difference. The distortion name
+buffer is 128 bytes: the original keeps 0x84 bytes between the creation
+parameters and the cookie, which a 100-byte buffer cannot fill. The artificial
+`vectorScratch` union and its placement-new calls are gone; opcode 256 and 523
+declare ordinary vector locals, which the original shares with other arms.
+
+The frame is now 0x308 as in the original (was 0x2F8). Equal aligned
+instructions rose from 3,003 to 3,079 and hunks fell from 664 to 636, at
+17,592/17,740 bytes. The remaining frame difference is the order of the slots
+between 0x10 and 0x68. Use `.analysis/helpers/sp.py`, which normalizes esp
+displacements along the control flow, for that comparison.
