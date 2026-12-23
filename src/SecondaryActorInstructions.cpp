@@ -1220,24 +1220,35 @@ int SecondaryActorConstructionState::ExecuteInstruction()
         }
         break;
     case 436:
-    {
-        int argument = -1;
         switch (Settings().difficulty)
         {
-        case 0: argument = 1; break;
-        case 1: argument = 2; break;
-        case 2: argument = 3; break;
-        case 3:
-        case 4: argument = 4; break;
-        default: break;
-        }
-        if (argument >= 0)
+        case 0:
         {
-            float value = ReadSecondaryFloatArgument(owner->current, argument);
+            float value = ReadSecondaryFloatArgument(owner->current, 1);
             *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
+        case 1:
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, 2);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
+        case 2:
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, 3);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
+        case 3:
+        case 4:
+        {
+            float value = ReadSecondaryFloatArgument(owner->current, 4);
+            *SecondaryFloatDestination(owner->current, 0) = value;
+            break;
+        }
         }
         break;
-    }
     case 500:
     {
         int index = ReadIntArgument(0);
