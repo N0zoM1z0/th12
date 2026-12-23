@@ -2,6 +2,7 @@
 #include "ReplayEndMenu.hpp"
 #include "RuntimeSessionLifetime.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "SceneTransitionCreation.hpp"
 #include "SecondaryActorConstruction.hpp"
 #include "SecondaryReferenceState.hpp"
@@ -104,6 +105,11 @@ AnimationVmId __stdcall CreateSceneAnimationVmId(void *file, int script, int lay
     assert(file == host.attachedFile && layer == 23 && !offset && !flags);
     createdScripts[creations++] = script;
     return AnimationVmId(1000 + script);
+}
+AnimationVmId SceneAnimationFileView::CreateVmId(int script, const CameraVector *position,
+    int layer, unsigned int flags)
+{
+    return CreateSceneAnimationVmId(this, script, layer, position, flags);
 }
 int AnimationDocumentView::BindSprite(AnimationVmView *vm, int sprite)
 {

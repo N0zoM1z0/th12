@@ -58,6 +58,13 @@ __forceinline void AdvanceDisplayedTime(StageTimerView &time)
     }
 }
 
+__forceinline void CreateHostVm(SessionHostStorageView *host, int script, unsigned int &destination)
+{
+    const AnimationVmId createdId = static_cast<SceneAnimationFileView *>(host->attachedFile)
+        ->CreateVmId(script, 0, 23, 0);
+    destination = createdId.value;
+}
+
 __forceinline void TickVm(SceneAnimationVmView *vm)
 {
     ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(vm));
@@ -91,25 +98,25 @@ __forceinline void RetireVmSlot(unsigned int &slot)
     slot = 0;
 }
 
-__forceinline void AdjustLifeDisplay(SceneAnimationVmView &vm, unsigned int &flags,
-    int scaledLife, int high, int middle, int low)
+__forceinline void AdjustLifeDisplay(SessionHostStorageView *host,
+    const int &scaledLife, int high, int middle, int low)
 {
-    const unsigned int phase = (flags >> 1) & 3;
+    const unsigned int phase = (host->flags >> 1) & 3;
     if (phase == 0)
     {
-        if (scaledLife < high) { vm.Notify(7); flags = (flags & ~4u) | 2; }
+        if (scaledLife < high) { host->finalVm.Notify(7); host->flags = (host->flags & ~4u) | 2; }
     }
     else if (phase == 1)
     {
-        if (scaledLife < middle) { vm.Notify(8); flags = (flags & ~2u) | 4; }
+        if (scaledLife < middle) { host->finalVm.Notify(8); host->flags = (host->flags & ~2u) | 4; }
     }
     else if (phase == 2)
     {
-        if (scaledLife < low) { vm.Notify(9); flags |= 6; }
+        if (scaledLife < low) { host->finalVm.Notify(9); host->flags |= 6; }
     }
-    else if (scaledLife > low)
+    else if (phase == 3 && scaledLife > low)
     {
-        vm.Notify(10); flags &= ~6u;
+        host->finalVm.Notify(10); host->flags &= ~6u;
     }
 }
 }
@@ -156,16 +163,17 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
 
     const SecondaryReferenceStateView *reference =
         reinterpret_cast<const SecondaryReferenceStateView *>(g_SecondaryActorReferences);
+    const double auxiliaryLeft = -64.0;
     if (!(host->flags & 1))
     {
-        if (reference && reference->position.y > 416.0 && reference->position.x < -64.0f)
+        if (reference && reference->position.y > 416.0 && reference->position.x < auxiliaryLeft)
         {
             for (int i = 0; i < 4; ++i) host->auxiliaryVms[i].Notify(3);
             host->flags |= 1;
             reference = reinterpret_cast<const SecondaryReferenceStateView *>(g_SecondaryActorReferences);
         }
     }
-    else if (reference && (reference->position.y < 400.0 || reference->position.x > -64.0f))
+    else if (reference && (reference->position.y < 400.0 || reference->position.x > auxiliaryLeft))
     {
         for (int i = 0; i < 4; ++i) host->auxiliaryVms[i].Notify(2);
         host->flags &= ~1u;
@@ -215,9 +223,11 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
     if (master && master->slot01c && !(master->flags & 1) && !host->animations)
     {
         SecondaryActorConstructionView *actor = reinterpret_cast<SecondaryActorConstructionView *>(master->slot01c);
-        const int remaining = actor->state.counter.value;
-        fields.lifeRemaining = remaining;
-        fields.targetRatio = static_cast<float>(static_cast<double>(remaining) / actor->state.counter.unknown004);
+        {
+            const int remaining = actor->state.counter.value;
+            fields.lifeRemaining = remaining;
+            fields.targetRatio = static_cast<float>(static_cast<double>(remaining) / actor->state.counter.unknown004);
+        }
         if (fields.displayedRatio < fields.targetRatio)
             fields.displayedRatio = static_cast<float>(fields.displayedRatio + static_cast<double>(0.025f));
         if (fields.targetRatio < fields.displayedRatio)
@@ -255,19 +265,19 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
             case 6: if (style < 24) goto updateMarkerSlots; script = 123; break;
             case 7: script = style >= 24 ? 124 : 119; break;
             }
-            host->transitionId = CreateSceneAnimationVmId(host->attachedFile, script, 23, 0, 0).value;
+            CreateHostVm(host, script, host->transitionId);
         }
     updateMarkerSlots:
-        for (int i = 0; i < 10; ++i)
+        for (int i = 0; i < sizeof(host->resetWords) / sizeof(host->resetWords[0]); ++i)
         {
             unsigned int &id = host->resetWords[i];
             if (i < fields.markers)
             {
-                if (!id) id = CreateSceneAnimationVmId(host->attachedFile, i + 53, 23, 0, 0).value;
+                if (!id) CreateHostVm(host, i + 53, id);
             }
             else if (id)
             {
-                SignalSecondaryAnimationEvent(AnimationVmId(id), 1);
+                SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(id), 1);
                 id = 0;
             }
         }
@@ -276,7 +286,7 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
     {
         if (host->transitionId)
         {
-            SignalSecondaryAnimationEvent(AnimationVmId(host->transitionId), 1);
+            SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(host->transitionId), 1);
             host->transitionId = 0;
         }
         fields.displayedRatio = 0.0f;
@@ -317,25 +327,26 @@ __declspec(noinline) int __stdcall UpdateSessionHost(SessionHostStorageView *hos
     if (master && master->slot01c)
     {
         SecondaryActorConstructionView *actor = reinterpret_cast<SecondaryActorConstructionView *>(master->slot01c);
-        if (!(actor->state.flags & 0x21))
+        // Two separate inverted bit tests, not one combined mask.
+        if ((~(actor->state.flags >> 5) & 1) && (~actor->state.flags & 1))
         {
-            SceneAnimationVmView &vm = host->finalVm;
             if (g_StageDistortionGate->flags & 1)
-                AdjustLifeDisplay(vm, host->flags, actor->state.counter.unknown008, 2000, 1000, 400);
+                AdjustLifeDisplay(host, actor->state.counter.unknown008, 2000, 1000, 400);
             else
-                AdjustLifeDisplay(vm, host->flags, actor->state.counter.unknown008, 700, 400, 200);
-            TickVm(&vm);
-            vm.offset.x = static_cast<float>(actor->state.world.position.x + 32.0 + 192.0);
-            vm.offset.y = 480.0f;
+                AdjustLifeDisplay(host, actor->state.counter.unknown008, 700, 400, 200);
+            TickVm(&host->finalVm);
+            host->finalVm.offset.x = static_cast<float>(actor->state.world.position.x + 32.0 + 192.0);
+            host->finalVm.offset.y = 480.0f;
             reference = reinterpret_cast<const SecondaryReferenceStateView *>(g_SecondaryActorReferences);
             const float delta = actor->state.world.position.x - reference->position.x;
             const float distance = fabsf(delta);
-            unsigned char alpha = 255;
-            if (!(distance >= 64.0f))
+            unsigned char &alpha = reinterpret_cast<unsigned char *>(&host->finalVm.color)[3];
+            if (distance >= 64.0f)
+                alpha = 255;
+            else
                 alpha = static_cast<unsigned char>(64u - static_cast<int>(distance * -191.0 * 0.015625));
             if (actor->state.world.position.x < -192.0f || actor->state.world.position.x > 192.0f)
                 alpha = 0;
-            reinterpret_cast<unsigned char *>(&vm.color)[3] = alpha;
         }
     }
     AdvanceDisplayedTime(fields.elapsed);

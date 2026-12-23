@@ -45,18 +45,31 @@ references to either extent. Original type names and authorship remain unknown.
   the rounded float before converting it to an integer on the slow path.
 
 The source is in `src/SessionHostUpdate.cpp`. The two recipes retain actual
-callback registration through `InitializeSessionHost` and the actual sound
-queue. The worker has 3,976 native bytes, 66 absolute and 27 direct-call fields,
-including the seven local table destinations. The first registered candidate
-had 3,664 bytes and 55 absolute fields: 15 renderer and six settings loads
-folded, and the life bands gained two extra dispatch tables. Keep the two
-live renderer loads per retired slot and the setting read inside each selected
-stage. Express the life bands as ordered comparisons. The selected cold worker
-now emits 3,780 bytes with all 93 native field roles; strict extent comparison
-still rejects it. The aligned frame, timer receiver, and local layout remain
-open. In that same graph, the wrapper gains the native EDI receiver instead of
-a stack argument. Its full 10-byte contribution and sole call field replay
-with zero differences. This exact result does not accept the linked worker.
+callback registration through `InitializeSessionHost` and share one link
+graph. The worker has 3,976 native bytes, 66 absolute and 27 direct-call
+fields, including the seven local table destinations.
+
+Source forms that close most of the earlier 312-byte gap:
+
+- `const double auxiliaryLeft = -64.0;` holds the horizontal bound of the
+  auxiliary-entry test. It stays on the x87 stack across both arms, matching
+  the hoisted `fld`, and gives the worker native's eight-byte aligned frame.
+  With `EBP` as frame pointer the host receiver lands in `EDI` and the
+  register pressure matches the native recomputation of VM addresses.
+- The scene factory is the typed `SceneAnimationFileView::CreateVmId` member,
+  with an independent variable-argument caller in the link probe. This gives
+  the native layer-in-`EAX`, position-in-`ECX` convention.
+- The life bands read the live counter by reference and address the final VM
+  through the host; the fourth band tests `phase == 3` explicitly.
+- The actor visibility test is two inverted bit tests,
+  `(~(flags >> 5) & 1) && (~flags & 1)`, not one combined mask.
+- The distance alpha is stored to the VM colour byte in each branch.
+- The marker slot loop has an unsigned bound.
+
+The selected cold worker is 3,992/3,976 bytes. Open: the frame is `10h`
+instead of `8h` because the first factory result does not share the loop
+counter's slot, plus a few register assignments around the digit display and
+the master pointer.
 
 The separate VC9/i386 real-CRT fixture verifies finish/transition timing,
 the order of all 22 bank VM ticks, notification and digit changes, marker creation and
