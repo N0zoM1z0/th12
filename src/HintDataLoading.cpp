@@ -8,18 +8,15 @@ namespace
 {
 // The outer reader performs this split twice; the inner record loop calls
 // the separate maintained SplitHintLine owner instead.
-__forceinline void SplitOuterHintLine(const char *line, char *key, char *value)
+__forceinline char *SplitOuterHintLine(const char *line, char *key, char *value)
 {
     strcpy(key, line);
     char *colon = strchr(key, ':');
-    if (colon)
-    {
-        strcpy(value, colon + 1);
-        *colon = '\0';
-        TrimHintText(key);
-        TrimHintText(value);
-    }
-    else TrimHintText(key);
+    if (!colon) return TrimHintText(key);
+    strcpy(value, colon + 1);
+    *colon = '\0';
+    TrimHintText(key);
+    return TrimHintText(value);
 }
 __forceinline void AppendHint(HintListLink *head, HintListLink *link)
 {
@@ -44,17 +41,7 @@ int __stdcall LoadHintText(HintOwnerView *owner, const char *filename, int prima
     {
         cursor = ReadHintLine(cursor, &remaining, line);
         SplitOuterHintLine(line, key, value);
-        strcpy(key, line);
-        char *trimmed = key;
-        char *colon = strchr(key, ':');
-        if (colon)
-        {
-            strcpy(value, colon + 1);
-            *colon = '\0';
-            TrimHintText(key);
-            trimmed = value;
-        }
-        TrimHintText(trimmed);
+        SplitOuterHintLine(line, key, value);
         if (strcmp(key, "Version") == 0)
         {
             if (strcmp(value, "0.0") != 0)
@@ -67,7 +54,7 @@ int __stdcall LoadHintText(HintOwnerView *owner, const char *filename, int prima
         {
             stage = atoi(value);
             count = 0;
-            if (stage < 1 || stage > 7) stage = -1;
+            if (stage <= 0 || stage >= 8) stage = -1;
         }
         else if (strcmp(key, "StageEnd") == 0)
             stage = -1;
@@ -90,11 +77,11 @@ int __stdcall LoadHintText(HintOwnerView *owner, const char *filename, int prima
                     char *comma = strchr(value, ',');
                     if (comma)
                     {
-                        *comma = '\0';
+                        *comma++ = '\0';
                         TrimHintText(value);
-                        TrimHintText(comma + 1);
+                        TrimHintText(comma);
                         hint->x = static_cast<float>(atoi(value));
-                        hint->y = static_cast<float>(atoi(comma + 1));
+                        hint->y = static_cast<float>(atoi(comma));
                     }
                 }
                 else if (strcmp(key, "Text") == 0)
@@ -102,10 +89,11 @@ int __stdcall LoadHintText(HintOwnerView *owner, const char *filename, int prima
                     char *first = strchr(value, '"');
                     if (first)
                     {
-                        char *last = strrchr(first + 1, '"');
+                        ++first;
+                        char *last = strrchr(first, '"');
                         if (!last) break;
                         *last = '\0';
-                        strncpy(hint->text, first + 1, sizeof(hint->text));
+                        strncpy(hint->text, first, sizeof(hint->text));
                     }
                 }
                 else if (strcmp(key, "Count") == 0)
@@ -130,14 +118,14 @@ int __stdcall LoadHintText(HintOwnerView *owner, const char *filename, int prima
                     char *comma = strchr(value, ',');
                     if (comma)
                     {
-                        *comma = '\0';
+                        *comma++ = '\0';
                         hint->channels.red = static_cast<unsigned char>(atoi(TrimHintText(value)));
-                        char *second = strchr(comma + 1, ',');
+                        char *second = strchr(comma, ',');
                         if (second)
                         {
                             *second = '\0';
-                            TrimHintText(comma + 1);
-                            hint->channels.green = static_cast<unsigned char>(atoi(comma + 1));
+                            TrimHintText(comma);
+                            hint->channels.green = static_cast<unsigned char>(atoi(comma));
                             hint->channels.blue = static_cast<unsigned char>(atoi(TrimHintText(second + 1)));
                         }
                     }

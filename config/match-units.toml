@@ -28258,8 +28258,9 @@ functions = ["TrimHintText"]
 symbol = "?TrimHintText@@YGPADPAD@Z"
 target_address = 0x00424B50
 size = 116
-frontier = true
-linkages = []
+linkages = [
+
+]
 
 [units.split-hint-line]
 artifact_kind = "linked-pe"
@@ -28273,12 +28274,11 @@ functions = ["SplitHintLine"]
 symbol = "?SplitHintLine@@YGPADPBDPAD1@Z"
 target_address = 0x00424B00
 size = 75
-frontier = true
 linkages = [
-  { offset = 18, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
-  { offset = 32, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
-  { offset = 63, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
-  { offset = 71, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
+  { offset = 18, type = "REL32", symbol = "_strchr", target = 0x0046D1A0, addend = 0 },
+  { offset = 32, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50, addend = 0 },
+  { offset = 63, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50, addend = 0 },
+  { offset = 71, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50, addend = 0 },
 ]
 
 [units.read-hint-line]
@@ -28293,16 +28293,15 @@ functions = ["ReadHintLine"]
 symbol = "?ReadHintLine@@YGPADPADPAI0@Z"
 target_address = 0x00424A20
 size = 210
-frontier = true
 linkages = [
-  { offset = 17, type = "REL32", symbol = "_memset", target = 0x00477420 },
-  { offset = 39, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
-  { offset = 56, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
-  { offset = 89, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
-  { offset = 121, type = "REL32", symbol = "_strchr", target = 0x0046D1A0 },
-  { offset = 148, type = "REL32", symbol = "_memset", target = 0x00477420 },
-  { offset = 161, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50 },
-  { offset = 189, type = "REL32", symbol = "_memcpy", target = 0x0047A330 },
+  { offset = 17, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 39, type = "REL32", symbol = "_strchr", target = 0x0046D1A0, addend = 0 },
+  { offset = 56, type = "REL32", symbol = "_strchr", target = 0x0046D1A0, addend = 0 },
+  { offset = 89, type = "REL32", symbol = "_memcpy", target = 0x0047A330, addend = 0 },
+  { offset = 121, type = "REL32", symbol = "_strchr", target = 0x0046D1A0, addend = 0 },
+  { offset = 148, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
+  { offset = 161, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x00424B50, addend = 0 },
+  { offset = 189, type = "REL32", symbol = "_memcpy", target = 0x0047A330, addend = 0 },
 ]
 
 [units.load-hint-text]

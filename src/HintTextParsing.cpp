@@ -21,9 +21,9 @@ char *__stdcall TrimHintText(char *text)
 {
     while (IsHintWhitespace(*text))
     {
-        size_t length = strlen(text);
-        if (length > 0)
-            memmove(text, text + 1, length);
+        // VC9 turns this forward shift into REP MOVSB.
+        const int length = static_cast<int>(strlen(text));
+        for (int i = 0; i < length; ++i) text[i] = text[i + 1];
     }
     for (int index = static_cast<int>(strlen(text)) - 1; index >= 0; --index)
     {
