@@ -31915,11 +31915,10 @@ linkages = [
 ]
 
 [units.update-title-replay-page]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleReplayPage.cpp"
 inputs = ["src/TitleReplayPage.hpp", "src/TitleSceneLifetime.hpp", "src/TitleReplaySlotScan.hpp", "src/TitleAnimationSlotCreation.hpp", "src/MenuJoystick.hpp", "src/RuntimeWorkerStart.hpp", "src/SceneAnimationFactory.hpp", "src/SceneTransitionCreation.hpp", "src/AsciiSceneLifetime.hpp", "src/AnimationVmEvents.hpp", "src/InputBackend.hpp", "src/ReplayStartup.hpp", "src/ReplayMenuSlotRead.hpp", "src/MainRuntime.hpp", "src/SessionHostState.hpp", "src/SessionMusicFade.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/TitleReplaySlotScan.cpp", "src/TitleAnimationSlotCreation.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/RuntimeWorkerStart.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SceneTransitionCreation.cpp", "src/RuntimeSessionHelpers.cpp", "src/SessionMusicFade.cpp", "src/ReplaySessionLifetime.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-replay-page-context.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "probes/title-program-context.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/TitleReplaySlotScan.cpp", "src/TitleAnimationSlotCreation.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/RuntimeWorkerStart.cpp", "src/RuntimeWorker.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SceneTransitionCreation.cpp", "src/RuntimeSessionHelpers.cpp", "src/SessionMusicFade.cpp", "src/ReplaySessionLifetime.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-replay-page-context.cpp"]
 output_dir = "build/match-linked/TitleReplayPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleReplayPageProbe@48"
@@ -31934,7 +31933,7 @@ linkages = [
   { offset = 91, type = "REL32", symbol = "?SelectMenuItem@SecondaryDebugSelectionView@@QAEHH@Z", target = 0x0040F790, addend = 0 },
   { offset = 109, type = "DIR32", symbol = "?g_TitleSavedReplaySlot@@3HA", target = 0x004CE8B4, addend = 0 },
   { offset = 123, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
-  { offset = 148, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 148, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 170, type = "REL32", symbol = "?CreateTitleAnimationSlot@@YGXPAUTitleSceneView@@H@Z", target = 0x0043EFA0, addend = 0 },
   { offset = 180, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
   { offset = 198, type = "REL32", symbol = "_memset", target = 0x00477420, addend = 0 },
@@ -32032,7 +32031,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleStageSelection.cpp"
 inputs = ["src/TitleStageSelection.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/MenuKeyboardSnapshot.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SceneAnimationFactory.hpp", "src/TitleAnimationSlotControl.hpp", "src/SceneTransitionCreation.hpp", "src/RuntimeSessionLifetime.hpp", "src/SessionHostState.hpp", "src/SessionMusicFade.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotControl.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneTransitionCreation.cpp", "src/RuntimeSessionHelpers.cpp", "src/SessionMusicFade.cpp", "probes/title-stage-selection-context.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmLookup.cpp", "probes/title-program-context.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotControl.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneTransitionCreation.cpp", "src/RuntimeSessionHelpers.cpp", "src/SessionMusicFade.cpp", "probes/title-stage-selection-context.cpp"]
 output_dir = "build/match-linked/TitleStageSelection"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleStageSelectionProbe@36"
@@ -32296,7 +32295,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleOptionsPage.cpp"
 inputs = ["src/TitleOptionsPage.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmEvents.hpp", "src/SecondaryDamageHelpers.hpp", "src/SoundEffectEnqueue.hpp", "src/MainRuntime.hpp"]
-support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmEvents.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryDamageHelpers.cpp", "probes/title-options-page-context.cpp", "src/TitleOptionsDisplay.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/AnimationVmLookup.cpp", "probes/title-program-context.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmEvents.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryDamageHelpers.cpp", "probes/title-options-page-context.cpp", "src/TitleOptionsDisplay.cpp"]
 output_dir = "build/match-linked/TitleOptionsPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleOptionsPageProbe@40"
@@ -32574,7 +32573,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleDifficultyPage.cpp"
 inputs = ["src/TitleDifficultyPage.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmFlagBit.hpp", "src/AnimationVmScriptLookup.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SessionHostState.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmFlagBit.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-difficulty-page-context.cpp"]
+support_sources = ["probes/title-program-context.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmFlagBit.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-difficulty-page-context.cpp"]
 output_dir = "build/match-linked/TitleDifficultyPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleDifficultyPageProbe@44"
@@ -32759,7 +32758,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleShotPage.cpp"
 inputs = ["src/TitleShotPage.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmFlagBit.hpp", "src/AnimationVmScriptLookup.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SessionHostState.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmFlagBit.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneTransitionCreation.cpp", "src/RuntimeSessionHelpers.cpp", "src/SessionMusicFade.cpp", "probes/title-shot-page-context.cpp"]
+support_sources = ["probes/title-program-context.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmFlagBit.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneTransitionCreation.cpp", "src/RuntimeSessionHelpers.cpp", "src/SessionMusicFade.cpp", "probes/title-shot-page-context.cpp"]
 output_dir = "build/match-linked/TitleShotPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleShotPageProbe@36"
@@ -33183,7 +33182,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleHighScorePage.cpp"
 inputs = ["src/TitleNameEntry.hpp", "src/TitleNameEntryFields.hpp", "src/TitleSceneLifetime.hpp", "src/ScoreRecordingWorkspace.hpp", "src/ReplayMenuSlotSave.hpp", "src/ReplayPauseStates.hpp", "src/StageTween.hpp"]
-support_sources = ["src/TitleReplaySavePage.cpp", "src/TitleNameEntryData.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/MusicWaveRequest.cpp", "src/SessionSoundCommands.cpp", "src/SoundQueue.cpp", "src/SoundEffectEnqueue.cpp", "src/PauseRecordInsertion.cpp", "src/StageTween.cpp", "src/ReplayMenuSlotLoad.cpp", "src/ReplayMenuSlots.cpp", "src/ReplayMenuSlotSave.cpp", "src/ReplaySessionLifetime.cpp", "probes/title-name-entry-context.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "probes/title-program-context.cpp", "src/TitleReplaySavePage.cpp", "src/TitleNameEntryData.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/MusicWaveRequest.cpp", "src/SessionSoundCommands.cpp", "src/SoundQueue.cpp", "src/SoundEffectEnqueue.cpp", "src/PauseRecordInsertion.cpp", "src/StageTween.cpp", "src/ReplayMenuSlotLoad.cpp", "src/ReplayMenuSlots.cpp", "src/ReplayMenuSlotSave.cpp", "src/ReplaySessionLifetime.cpp", "probes/title-name-entry-context.cpp"]
 output_dir = "build/match-linked/TitleHighScorePage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleNameEntryProbe@48"
@@ -33274,7 +33273,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleReplaySavePage.cpp"
 inputs = ["src/TitleNameEntry.hpp", "src/TitleNameEntryFields.hpp", "src/TitleSceneLifetime.hpp", "src/ScoreRecordingWorkspace.hpp", "src/ReplayMenuSlotSave.hpp", "src/ReplayPauseStates.hpp", "src/StageTween.hpp"]
-support_sources = ["src/TitleHighScorePage.cpp", "src/TitleNameEntryData.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/MusicWaveRequest.cpp", "src/SessionSoundCommands.cpp", "src/SoundQueue.cpp", "src/SoundEffectEnqueue.cpp", "src/PauseRecordInsertion.cpp", "src/StageTween.cpp", "src/ReplayMenuSlotLoad.cpp", "src/ReplayMenuSlots.cpp", "src/ReplayMenuSlotSave.cpp", "src/ReplaySessionLifetime.cpp", "probes/title-name-entry-context.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "probes/title-program-context.cpp", "src/TitleHighScorePage.cpp", "src/TitleNameEntryData.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/MusicWaveRequest.cpp", "src/SessionSoundCommands.cpp", "src/SoundQueue.cpp", "src/SoundEffectEnqueue.cpp", "src/PauseRecordInsertion.cpp", "src/StageTween.cpp", "src/ReplayMenuSlotLoad.cpp", "src/ReplayMenuSlots.cpp", "src/ReplayMenuSlotSave.cpp", "src/ReplaySessionLifetime.cpp", "probes/title-name-entry-context.cpp"]
 output_dir = "build/match-linked/TitleReplaySavePage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleNameEntryProbe@48"
@@ -33370,7 +33369,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleOpeningPage.cpp"
 inputs = ["src/TitleOpeningPage.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/SceneAnimationFactory.hpp"]
-support_sources = ["src/ConfigurationMenuState.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-opening-page-context.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "probes/title-program-context.cpp", "src/ConfigurationMenuState.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-opening-page-context.cpp"]
 output_dir = "build/match-linked/TitleOpeningPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleOpeningPageProbe@40"

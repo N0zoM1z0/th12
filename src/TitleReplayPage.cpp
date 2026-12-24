@@ -34,6 +34,11 @@ struct TitleReplayPageFields
 typedef char TitleReplayPageLayout[(offsetof(TitleReplayPageFields,replays)==offsetof(TitleSceneView,replays) &&
     offsetof(TitleReplayPageFields,flags)==0x5c18)?1:-1];
 
+// The animation services take the stored word by reference as an id.
+__forceinline const AnimationVmId &VmId(const unsigned int &value)
+{
+    return reinterpret_cast<const AnimationVmId &>(value);
+}
 __forceinline int ClampReplayRow(int value, int count)
 {
     if (value >= count) return count - 1;
@@ -93,10 +98,10 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
         page->flags &= ~12u;
         page->scanProgress = 0;
         StartRuntimeWorker(&scene->worker, reinterpret_cast<RuntimeWorkerRoutine>(TitleReplayScanWorker), scene);
-        if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(ids[99])))
+        if (!FindAnimationVmById(g_RenderBatch, VmId(ids[99])))
         {
             CreateTitleAnimationSlot(scene, 99);
-            SignalAndExecuteAnimationEvent(AnimationVmId(ids[99]), 3);
+            SignalAndExecuteAnimationEvent(VmId(ids[99]), 3);
         }
         // The opening delay also runs on the setup frame.
     }
@@ -107,8 +112,8 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
     case 2:
     {
         MenuSelectionView &row = scene->selection;
-        MenuSelectionView &group = scene->selection1d8;
         row.position.previous = row.position.current;
+        MenuSelectionView &group = scene->selection1d8;
         group.position.previous = group.position.current;
         MoveReplaySelection(&row, 0x10, 0x20);
         MoveReplaySelection(&group, 0x40, 0x80);
@@ -133,7 +138,7 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
                 SetReplayRow(scene->selection, 0);
                 for (int stage = 0; stage < 7; ++stage)
                     if (!reinterpret_cast<ReplayPreparationCursorView *>(&scene->replays[page->selectedReplay]->cursors[stage+1])->stage)
-                        scene->selection.excluded[scene->selection.excludedCount++] = stage;
+                        row.excluded[row.excludedCount++] = stage;
                 MoveMenuSelection(&scene->selection, -1);
                 MoveMenuSelection(&scene->selection, 1);
             }
@@ -143,9 +148,10 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
     case 4:
         if (scene->time.current >= 15)
         {
-            scene->selection.position.previous = scene->selection.position.current;
-            MoveReplaySelection(&scene->selection, 0x10, 0x20);
-            if (scene->selection.position.current != scene->selection.position.previous) QueueMenuSound(0, 10);
+            MenuSelectionView &stages = scene->selection;
+            stages.position.previous = stages.position.current;
+            MoveReplaySelection(&stages, 0x10, 0x20);
+            if (stages.position.previous != stages.position.current) QueueMenuSound(0, 10);
             if (g_InputState.pressed & 0x102)
             {
                 PopMenuSelection(&scene->selection);
@@ -194,9 +200,9 @@ int __stdcall UpdateTitleState11(TitleSceneView *scene)
             for (int i = 0; i < 100; ++i)
                 delete scene->replays[i];
             memset(scene->replays, 0, sizeof(scene->replays));
-            SignalSecondaryAnimationEvent(AnimationVmId(ids[113]), 1);
+            SignalSecondaryAnimationEvent(VmId(ids[113]), 1);
             ids[113] = 0;
-            SignalSecondaryAnimationEvent(AnimationVmId(scene->exitVmId), 1);
+            SignalSecondaryAnimationEvent(VmId(scene->exitVmId), 1);
             scene->exitVmId = 0;
             SetConfigurationMenuPage(menu, 1);
             PopMenuSelection(&scene->selection);

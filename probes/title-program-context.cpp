@@ -9,6 +9,7 @@
 #include "SessionHostState.hpp"
 #include "StageSceneLifecycle.hpp"
 #include "MenuJoystick.hpp"
+#include "RuntimeWorkerStart.hpp"
 
 extern int g_SecondaryActorDifficulty, g_TitleMainDifficulty;
 
@@ -29,6 +30,9 @@ extern "C" __declspec(dllexport) int __stdcall TitleProgramContext(int operation
     case 7: return reinterpret_cast<int>(&g_SessionHostPrimarySelection);
     case 8: SetConfigurationMenuPage(reinterpret_cast<MenuJoystickView *>(id), value); break;
     case 9: SetConfigurationMenuState(reinterpret_cast<MenuJoystickView *>(id), value); break;
+    case 10: StartRuntimeWorker(reinterpret_cast<RuntimeWorkerView *>(id),
+        reinterpret_cast<RuntimeWorkerRoutine>(value), reinterpret_cast<void *>(operation)); break;
+    case 11: return reinterpret_cast<int>(&g_SessionHostSecondarySelection);
     default: return reinterpret_cast<int>(&g_StageResourceFlags);
     }
     return 0;
