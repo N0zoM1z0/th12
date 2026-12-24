@@ -32291,11 +32291,10 @@ linkages = [
 ]
 
 [units.update-title-options-page]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleOptionsPage.cpp"
 inputs = ["src/TitleOptionsPage.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmEvents.hpp", "src/SecondaryDamageHelpers.hpp", "src/SoundEffectEnqueue.hpp", "src/MainRuntime.hpp"]
-support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/AnimationVmLookup.cpp", "probes/title-program-context.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmEvents.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryDamageHelpers.cpp", "probes/title-options-page-context.cpp", "src/TitleOptionsDisplay.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "src/AnimationVmLookup.cpp", "probes/title-program-context.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/AnimationVmEvents.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryDamageHelpers.cpp", "probes/title-options-page-context.cpp", "src/TitleOptionsDisplay.cpp", "src/TitleSceneUpdate.cpp", "src/TitleAnimationSlotControl.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotEvents.cpp", "src/TitleMusicCommentLines.cpp", "src/TitleReplaySlotScan.cpp", "src/TitleReplayPage.cpp", "src/TitleStageSelection.cpp", "src/TitleMainPage.cpp", "src/TitleDifficultyPage.cpp", "src/TitleCharacterPage.cpp", "src/TitleShotPage.cpp", "src/TitleMusicPage.cpp", "src/TitleHistoryPage.cpp", "src/TitleCardPage.cpp", "src/TitleHistoryData.cpp", "src/TitleHighScorePage.cpp", "src/TitleReplaySavePage.cpp", "src/TitleNameEntryData.cpp", "src/TitleMenuState.cpp", "src/TitleMusicData.cpp", "src/MenuJoystick.cpp", "src/ReplaySessionLifetime.cpp", "src/MusicWaveRequest.cpp", "src/SoundQueue.cpp", "src/AnimationDocumentMark.cpp", "src/AsciiTransitionRelease.cpp", "src/SessionSoundCommands.cpp", "probes/title-scene-update-context.cpp"]
 output_dir = "build/match-linked/TitleOptionsPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleOptionsPageProbe@40"
@@ -32305,7 +32304,7 @@ target_address = 0x004411D0
 size = 860
 linkages = [
   { offset = 18, type = "DIR32", local = true, target = 0x00441518 },
-  { offset = 79, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 79, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 96, type = "REL32", symbol = "?ApplyTitleOptions@@YGXPAUTitleSceneView@@@Z", target = 0x004426B0, addend = 0 },
   { offset = 108, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
   { offset = 133, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },

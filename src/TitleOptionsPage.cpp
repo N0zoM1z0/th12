@@ -21,16 +21,41 @@ __forceinline unsigned int &OptionsId(TitleSceneView *scene)
 {
     return reinterpret_cast<unsigned int *>(scene->unknown2c8)[1];
 }
-__forceinline void SetRow(MenuSelectionView &selection, int row)
+// The animation services take the stored word by reference as an id.
+__forceinline const AnimationVmId &VmId(const unsigned int &value)
 {
-    int count = selection.position.count;
-    if (count && row >= count) row = count - 1;
-    selection.position.current = row;
+    return reinterpret_cast<const AnimationVmId &>(value);
+}
+__forceinline int ClampRow(int value, int count)
+{
+    if (value >= count) return count - 1;
+    const int nonnegativeMask = value < 0 ? 0 : -1;
+    return value & nonnegativeMask;
+}
+__forceinline void SetRow(MenuSelectionView &selection, int value)
+{
+    const int count = selection.position.count;
+    if (count) selection.position.current = ClampRow(value, count);
+    else selection.position.current = value;
+}
+__forceinline bool MenuInputActive(unsigned int buttons)
+{
+    return (g_InputState.pressed & buttons) || (g_InputState.repeat & buttons);
+}
+// Up and down move the cursor; returns whether the row changed.
+__forceinline bool NavigateList(MenuSelectionView &selection)
+{
+    selection.position.previous = selection.position.current;
+    if (MenuInputActive(0x10))
+        MoveMenuSelection(&selection, -1);
+    if (MenuInputActive(0x20))
+        MoveMenuSelection(&selection, 1);
+    return selection.position.previous != selection.position.current;
 }
 __forceinline void RefreshSelection(TitleSceneView *scene, short baseEvent)
 {
-    SignalAndExecuteAnimationEvent(AnimationVmId(OptionsId(scene)), 3);
-    SignalSecondaryAnimationEvent(AnimationVmId(OptionsId(scene)),
+    SignalAndExecuteAnimationEvent(VmId(OptionsId(scene)), 3);
+    SignalSecondaryAnimationEvent(VmId(OptionsId(scene)),
         static_cast<short>(scene->selection.position.current + baseEvent));
     HighlightTitleOptions(scene);
 }
@@ -39,15 +64,18 @@ __forceinline void RefreshSelection(TitleSceneView *scene, short baseEvent)
 int __stdcall UpdateTitleState3(TitleSceneView *scene)
 {
     MenuJoystickView *menu = reinterpret_cast<MenuJoystickView *>(scene);
-    MenuSelectionView &selection = scene->selection;
     TitleOptionsSettingsView &settings =
         *reinterpret_cast<TitleOptionsSettingsView *>(&g_MainRuntime);
     switch (menu->state)
     {
     case 0:
-        selection.position.count = 5;
-        SetRow(selection, 0);
-        OptionsId(scene) = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(1, 0, 23, 0).value;
+        scene->selection.position.count = 5;
+        SetRow(scene->selection, 0);
+        {
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(
+                scene->menuFile)->CreateVmId(1, 0, 23, 0);
+            OptionsId(scene) = id.value;
+        }
         ApplyTitleOptions(scene);
         SetConfigurationMenuState(menu, 1);
         // Opening delay also runs on the initialization frame.
@@ -59,37 +87,29 @@ int __stdcall UpdateTitleState3(TitleSceneView *scene)
         }
         break;
     case 2:
-        selection.position.previous = selection.position.current;
-        if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
-            MoveMenuSelection(&selection, -1);
-        if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
-            MoveMenuSelection(&selection, 1);
-        if (selection.position.previous != selection.position.current)
+        if (NavigateList(scene->selection))
         {
             QueueMenuSound(0, 10);
             RefreshSelection(scene, 7);
         }
         if (g_InputState.pressed & 0x102)
         {
-            if (selection.position.current != 4)
+            if (scene->selection.position.current != 4)
             {
                 QueueMenuSound(0, 9);
-                SetRow(selection, 4);
+                SetRow(scene->selection, 4);
                 RefreshSelection(scene, 7);
-                return 1;
+                break;
             }
-            SignalSecondaryAnimationEvent(AnimationVmId(OptionsId(scene)), 6);
-            QueueMenuSound(0, 9);
-            SetConfigurationMenuState(menu, 4);
-            return 1;
+            goto LeaveOptions;
         }
-        if (selection.position.current == 1 &&
+        if (scene->selection.position.current == 1 &&
             reinterpret_cast<SecondaryDamageTimerView *>(&scene->time)->IsNewMultiple(60))
             QueueMenuSound(0, 2);
 
-        if ((g_InputState.pressed & 0x40) || (g_InputState.repeat & 0x40))
+        if (MenuInputActive(0x40))
         {
-            switch (selection.position.current)
+            switch (scene->selection.position.current)
             {
             case 0:
                 if (settings.musicVolume < 5) settings.musicVolume = 0;
@@ -103,9 +123,9 @@ int __stdcall UpdateTitleState3(TitleSceneView *scene)
                 break;
             }
         }
-        if ((g_InputState.pressed & 0x80) || (g_InputState.repeat & 0x80))
+        if (MenuInputActive(0x80))
         {
-            switch (selection.position.current)
+            switch (scene->selection.position.current)
             {
             case 0:
                 settings.musicVolume += 5;
@@ -121,10 +141,10 @@ int __stdcall UpdateTitleState3(TitleSceneView *scene)
         }
         if (g_InputState.pressed & 0x80001)
         {
-            switch (selection.position.current)
+            switch (scene->selection.position.current)
             {
             case 2:
-                SignalSecondaryAnimationEvent(AnimationVmId(OptionsId(scene)), 6);
+                SignalSecondaryAnimationEvent(VmId(OptionsId(scene)), 6);
                 QueueMenuSound(0, 7);
                 SetConfigurationMenuState(menu, 4);
                 break;
@@ -136,7 +156,8 @@ int __stdcall UpdateTitleState3(TitleSceneView *scene)
                 QueueMenuSound(0, 7);
                 break;
             case 4:
-                SignalSecondaryAnimationEvent(AnimationVmId(OptionsId(scene)), 6);
+            LeaveOptions:
+                SignalSecondaryAnimationEvent(VmId(OptionsId(scene)), 6);
                 QueueMenuSound(0, 9);
                 SetConfigurationMenuState(menu, 4);
                 break;
@@ -148,15 +169,16 @@ int __stdcall UpdateTitleState3(TitleSceneView *scene)
     case 4:
         if (scene->time.current >= 10)
         {
-            if (selection.position.current == 2)
+            switch (scene->selection.position.current)
             {
+            case 2:
                 SetConfigurationMenuPage(menu, 4);
-                PushMenuSelection(&selection);
-            }
-            else if (selection.position.current == 4)
-            {
+                PushMenuSelection(&scene->selection);
+                break;
+            case 4:
                 SetConfigurationMenuPage(menu, 1);
-                PopMenuSelection(&selection);
+                PopMenuSelection(&scene->selection);
+                break;
             }
         }
         break;
