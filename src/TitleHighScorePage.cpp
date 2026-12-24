@@ -17,7 +17,7 @@ namespace
 {
 __forceinline void CreateNameSlot(TitleSceneView *scene, int script)
 {
-    const AnimationVmId id = CreateSceneAnimationVmId(scene->menuFile, script, 23, 0, 0);
+    const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(script, 0, 23, 0);
     TitleNameSlot(scene, script) = id.value;
 }
 __forceinline StoredCharacterRecordView *CurrentNameRecord()
@@ -39,8 +39,7 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
         QueueMusicWaveRequest(0, g_TitleResultMusicFilename);
         PlaySessionMusic(0, 17);
         if (!scene->exitVmId)
-            scene->exitVmId = CreateSceneAnimationVmId(g_AsciiScene->transitionFile,
-                20, 23, 0, 0).value;
+            scene->exitVmId = static_cast<SceneAnimationFileView *>(g_AsciiScene->transitionFile)->CreateVmId(20, 0, 23, 0).value;
         CreateNameSlot(scene, 116);
         SetConfigurationMenuState(menu, 1);
         CreateNameSlot(scene, 193 + g_SessionHostPrimarySelection);

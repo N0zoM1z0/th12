@@ -34,7 +34,7 @@ int __stdcall UpdateTitleOpeningPage(TitleSceneView *scene)
         {
             CreateTitleAnimationSlot(scene, 99);
             CreateTitleAnimationSlot(scene, 106);
-            fields->verticalVmId = CreateSceneAnimationVmId(fields->verticalFile, 0, 23, 0, 0).value;
+            fields->verticalVmId = static_cast<SceneAnimationFileView *>(fields->verticalFile)->CreateVmId(0, 0, 23, 0).value;
         }
         SetConfigurationMenuState(menu, 1);
         {

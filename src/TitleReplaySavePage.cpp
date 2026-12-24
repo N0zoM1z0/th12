@@ -35,12 +35,12 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
         }
         if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(TitleNameSlot(scene, 99))))
         {
-            const AnimationVmId id = CreateSceneAnimationVmId(scene->menuFile, 99, 23, 0, 0);
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(99, 0, 23, 0);
             TitleNameSlot(scene, 99) = id.value;
             SignalAndExecuteAnimationEvent(AnimationVmId(TitleNameSlot(scene, 99)), 3);
         }
         {
-            const AnimationVmId id = CreateSceneAnimationVmId(scene->menuFile, 117, 23, 0, 0);
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(117, 0, 23, 0);
             TitleNameSlot(scene, 117) = id.value;
         }
         SetConfigurationMenuState(menu, 1);

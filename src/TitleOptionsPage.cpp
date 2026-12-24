@@ -47,7 +47,7 @@ int __stdcall UpdateTitleState3(TitleSceneView *scene)
     case 0:
         selection.position.count = 5;
         SetRow(selection, 0);
-        OptionsId(scene) = CreateSceneAnimationVmId(scene->menuFile, 1, 23, 0, 0).value;
+        OptionsId(scene) = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(1, 0, 23, 0).value;
         ApplyTitleOptions(scene);
         SetConfigurationMenuState(menu, 1);
         // Opening delay also runs on the initialization frame.

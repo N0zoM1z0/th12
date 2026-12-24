@@ -84,8 +84,8 @@ int __stdcall UpdateTitleState8(TitleSceneView *scene)
     case 0:
         selection.position.count = 6;
         RestoreStageSelection(selection, g_TitlePracticeStageIndex);
-        ids[118] = CreateSceneAnimationVmId(scene->menuFile, 118, 23, 0, 0).value;
-        ids[120] = CreateSceneAnimationVmId(scene->menuFile, 120, 23, 0, 0).value;
+        ids[118] = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(118, 0, 23, 0).value;
+        ids[120] = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(120, 0, 23, 0).value;
         SetConfigurationMenuState(menu, 1);
         // The opening delay is checked on the setup frame as well.
     case 1:
