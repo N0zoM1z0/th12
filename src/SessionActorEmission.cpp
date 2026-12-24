@@ -119,9 +119,8 @@ int __stdcall CreateSessionActorRecord(SessionActorFilesStorageView *owner,
     self.value540 = 0;
     self.flags = (self.flags & ~0xcu) | 2;
     self.vm.Reset();
-    AnimationVmExecutionView &execution = *reinterpret_cast<AnimationVmExecutionView *>(&self.vm);
-    execution.spriteSelector = SelectSessionActorRecordSprite;
-    execution.unknown4b0 = reinterpret_cast<unsigned int>(record);
+    reinterpret_cast<AnimationVmExecutionView *>(&self.vm)->spriteSelector = SelectSessionActorRecordSprite;
+    reinterpret_cast<AnimationVmExecutionView *>(&self.vm)->unknown4b0 = reinterpret_cast<unsigned int>(record);
     BindSceneAnimationScriptPreservingVm(reinterpret_cast<SceneAnimationFileView *>(owner->file),
         &self.vm, EmissionDescriptor(request->descriptor).script);
     self.flags &= ~0x10u;
@@ -194,9 +193,8 @@ __forceinline void RebindRecordSprite(SessionActorFileRecordView *record,
     self.variant = static_cast<short>(command.values[3].integer);
     self.width = self.height = EmissionDescriptor(command.values[2].integer).extent;
     self.vm.Reset();
-    AnimationVmExecutionView &execution = *reinterpret_cast<AnimationVmExecutionView *>(&self.vm);
-    execution.spriteSelector = SelectSessionActorRecordSprite;
-    execution.unknown4b0 = reinterpret_cast<unsigned int>(record);
+    reinterpret_cast<AnimationVmExecutionView *>(&self.vm)->spriteSelector = SelectSessionActorRecordSprite;
+    reinterpret_cast<AnimationVmExecutionView *>(&self.vm)->unknown4b0 = reinterpret_cast<unsigned int>(record);
     BindSceneAnimationScriptPreservingVm(reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file),
         &self.vm, EmissionDescriptor(command.values[2].integer).script);
     self.flags &= ~0x10u;
@@ -218,7 +216,8 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
     while (self.controlIndex < 18)
     {
         int index = self.controlIndex;
-        const SessionActorEmissionControl &command = self.controls[index];
+        const SessionActorEmissionControl *current = &self.controls[index];
+        const SessionActorEmissionControl &command = *current;
         unsigned int type = command.type;
         if (!type || (!command.concurrent && self.controlFlags) || (type & self.controlFlags)) return;
         if (type == 0x80000000u)
@@ -226,7 +225,7 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             self.controlIndex = index + 1;
             continue;
         }
-        switch (type)
+        switch (command.type)
         {
         case 1:
             self.controlFlags |= 1;
@@ -266,7 +265,7 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             self.timed[3].count = 0;
             break;
         case 0x100:
-            self.controlFlags |= 0x100;
+            self.controlFlags |= type;
             self.timed[4].magnitude = command.values[0].real;
             // This slot uses duration as the elapsed bounce count and count as the wall mask.
             self.timed[4].limit = command.values[2].integer;
@@ -277,7 +276,7 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             self.filter = command.values[2].integer;
             break;
         case 0x400:
-            self.controlFlags |= 0x400;
+            self.controlFlags |= type;
             SetStageTimer(&self.timed[12].time, command.values[2].integer);
             self.timed[12].duration = command.values[3].integer;
             break;
@@ -288,18 +287,18 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             BeginSessionActorRecordCleanup(record);
             break;
         case 0x1000:
-            self.controlFlags |= 0x1000;
+            self.controlFlags |= type;
             SetStageTimer(&self.timed[5].time, command.values[2].integer);
             break;
         case 0x4000:
             QueuePositionedSound(command.values[2].integer, self.position.x);
             break;
         case 0x20000:
-            self.controlFlags |= 0x20000;
+            self.controlFlags |= type;
             SetStageTimer(&self.timed[6].time, command.values[2].integer);
             break;
         case 0x40000:
-            self.controlFlags |= 0x40000;
+            self.controlFlags |= type;
             SetStageTimer(&self.timed[7].time, command.values[2].integer);
             break;
         case 0x80000:
@@ -311,19 +310,20 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             unsigned int packed = command.values[2].bits;
             request.pattern = static_cast<unsigned short>((packed >> 24) & 0x7f);
             request.firstControl = packed & 0xff;
-            request.variant = static_cast<signed char>(command.values[2].bytes[1]);
+            const unsigned int keep = packed & 0x80000000u;
             request.descriptor = command.values[2].bytes[2];
+            request.variant = static_cast<signed char>(command.values[2].bytes[1]);
             request.columns = static_cast<short>(command.values[3].integer);
             self.controlIndex = index + 1;
-            const SessionActorEmissionControl &next = *(&command + 1);
-            request.rows = static_cast<short>(next.values[2].integer);
-            request.angle = next.values[0].real;
-            request.spread = next.values[1].real;
-            request.flags = next.values[3].bits;
+            ++current;
+            request.rows = static_cast<short>(current->values[2].integer);
+            request.angle = current->values[0].real;
+            request.spread = current->values[1].real;
+            request.flags = current->values[3].bits;
             memcpy(request.controls, self.controls, sizeof(request.controls));
             EmitSessionActorRecords(&request);
             ++self.controlIndex;
-            if (!(packed & 0x80000000)) continue;
+            if (!keep) continue;
             BeginSessionActorRecordCleanup(record);
             break;
         }
@@ -344,18 +344,21 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
         case 0x1000000:
         {
             RebindRecordSprite(record, command);
-            AnimationVmEventCallback callback = self.vm.callback;
-            if (callback) callback(reinterpret_cast<AnimationEventVmView *>(&self.vm), 2);
-            self.vm.event = 2;
+            SceneAnimationVmView &vm = self.vm;
+            AnimationVmEventCallback callback = vm.callback;
+            if (callback) callback(reinterpret_cast<AnimationEventVmView *>(&vm), 2);
+            vm.event = 2;
             break;
         }
         case 0x4000000:
         {
-            float angle = command.values[0].real;
-            if (angle >= 990.0)
-                self.angle = AddAngles(SecondaryActorReferenceAngle(&self.position), static_cast<float>(angle - 999.0));
-            else if (angle >= -990.0)
-                self.angle = angle;
+            if (command.values[0].real >= 990.0)
+            {
+                float offset = static_cast<float>(command.values[0].real - 999.0);
+                self.angle = AddAngles(SecondaryActorReferenceAngle(&self.position), offset);
+            }
+            else if (command.values[0].real >= -990.0)
+                self.angle = command.values[0].real;
             if (command.values[1].real >= -990.0) self.speed = command.values[1].real;
             reinterpret_cast<SessionActorRecordPolarPair *>(&self.velocity)->SetPolar(self.angle, self.speed);
             break;
@@ -367,7 +370,7 @@ void __fastcall UpdateSessionActorRecordControls(SessionActorFileRecordView *rec
             self.timed[9].vector.y = command.values[1].real;
             if (command.values[3].bits & 0x100)
             {
-                self.timed[9].vector.x += self.position.x;
+                self.timed[9].vector.x = self.timed[9].vector.x + self.position.x;
                 self.timed[9].vector.y = self.position.y + self.timed[9].vector.y;
                 self.timed[9].vector.z = self.position.z + self.timed[9].vector.z;
             }
