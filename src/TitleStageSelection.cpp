@@ -27,15 +27,31 @@ struct TitlePracticeSettingsView
 typedef char TitlePracticeSettingsLayout[
     offsetof(TitlePracticeSettingsView, numberKeySelection) == 0xac ? 1 : -1];
 
-__forceinline void RestoreStageSelection(MenuSelectionView &selection, int saved)
+__forceinline int ClampRow(int value, int count)
 {
-    int count = selection.position.count;
-    if (count)
-    {
-        if (saved >= count) saved = count - 1;
-        else if (saved < 0) saved = 0;
-    }
-    selection.position.current = saved;
+    if (value >= count) return count - 1;
+    const int nonnegativeMask = value < 0 ? 0 : -1;
+    return value & nonnegativeMask;
+}
+__forceinline void SetRow(MenuSelectionView &selection, int value)
+{
+    const int count = selection.position.count;
+    if (count) selection.position.current = ClampRow(value, count);
+    else selection.position.current = value;
+}
+__forceinline bool MenuInputActive(unsigned int buttons)
+{
+    return (g_InputState.pressed & buttons) || (g_InputState.repeat & buttons);
+}
+// Up and down move the cursor; returns whether the row changed.
+__forceinline bool NavigateList(MenuSelectionView &selection)
+{
+    selection.position.previous = selection.position.current;
+    if (MenuInputActive(0x10))
+        MoveMenuSelection(&selection, -1);
+    if (MenuInputActive(0x20))
+        MoveMenuSelection(&selection, 1);
+    return selection.position.previous != selection.position.current;
 }
 
 __forceinline void SelectPracticeNumber()
@@ -77,15 +93,20 @@ __forceinline void SelectPracticeNumber()
 int __stdcall UpdateTitleState8(TitleSceneView *scene)
 {
     MenuJoystickView *menu = reinterpret_cast<MenuJoystickView *>(scene);
-    MenuSelectionView &selection = scene->selection;
     unsigned int *ids = reinterpret_cast<unsigned int *>(scene->unknown2c8);
     switch (menu->state)
     {
     case 0:
-        selection.position.count = 6;
-        RestoreStageSelection(selection, g_TitlePracticeStageIndex);
-        ids[118] = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(118, 0, 23, 0).value;
-        ids[120] = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(120, 0, 23, 0).value;
+        scene->selection.position.count = 6;
+        SetRow(scene->selection, g_TitlePracticeStageIndex);
+        {
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(118, 0, 23, 0);
+            ids[118] = id.value;
+        }
+        {
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(120, 0, 23, 0);
+            ids[120] = id.value;
+        }
         SetConfigurationMenuState(menu, 1);
         // The opening delay is checked on the setup frame as well.
     case 1:
@@ -93,27 +114,21 @@ int __stdcall UpdateTitleState8(TitleSceneView *scene)
             SetConfigurationMenuState(menu, 2);
         break;
     case 2:
-        selection.position.previous = selection.position.current;
-        if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
-            MoveMenuSelection(&selection, -1);
-        if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
-            MoveMenuSelection(&selection, 1);
-        if (selection.position.previous != selection.position.current)
+        if (NavigateList(scene->selection))
             QueueMenuSound(0, 10);
         if (g_InputState.pressed & 0x102)
         {
             SetConfigurationMenuState(menu, 4);
             QueueMenuSound(0, 9);
-            g_TitlePracticeStageIndex = selection.position.current;
+            g_TitlePracticeStageIndex = scene->selection.position.current;
         }
         else if (g_InputState.pressed & 0x80001)
         {
             ScoreRecordingWorkspaceView *workspace =
                 static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);
-            StoredCharacterRecordView &record = workspace->records[
-                g_SessionHostSecondarySelection + 2 * g_SessionHostPrimarySelection];
             int sound;
-            if (!record.stages[g_SecondaryActorDifficulty][selection.position.current].available)
+            if (!workspace->records[g_SessionHostPrimarySelection * 2 + g_SessionHostSecondarySelection]
+                    .stages[g_SecondaryActorDifficulty][scene->selection.position.current].available)
                 sound = 17;
             else
             {
@@ -121,7 +136,7 @@ int __stdcall UpdateTitleState8(TitleSceneView *scene)
                 sound = 7;
             }
             QueueMenuSound(0, sound);
-            g_TitlePracticeStageIndex = selection.position.current;
+            g_TitlePracticeStageIndex = scene->selection.position.current;
             SelectPracticeNumber();
         }
         break;
@@ -133,9 +148,9 @@ int __stdcall UpdateTitleState8(TitleSceneView *scene)
         }
         if (scene->time.current >= 40)
         {
-            PushMenuSelection(&selection);
+            PushMenuSelection(&scene->selection);
             SetConfigurationMenuPage(menu, 2);
-            unsigned int stage = selection.position.current + 1;
+            unsigned int stage = scene->selection.position.current + 1;
             g_SessionHostAssetTable = g_SessionHostAssetTables[stage];
             g_StageVariant = stage;
             g_NextStageVariant = stage;
@@ -149,7 +164,7 @@ int __stdcall UpdateTitleState8(TitleSceneView *scene)
             RetireTitleAnimationSlot(scene, 118);
             RetireTitleAnimationSlot(scene, 120);
             SetConfigurationMenuPage(menu, 7);
-            PopMenuSelection(&selection);
+            PopMenuSelection(&scene->selection);
         }
         break;
     }
