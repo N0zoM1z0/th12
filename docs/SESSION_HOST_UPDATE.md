@@ -126,11 +126,37 @@ stage/clear-record reads changes the selected cold build to **4,336 bytes,
 132 direct calls and all 152 absolute field roles**. All 28 body destinations
 are now ordered as in the target, and both nested tables are present. Opcode 7
 still folds one lookup, 11 merges two reset continuations, and 17 shares one
-formatter and event call. The stack argument and `0x48` local frame remain
-open: the registered candidate receives the child in ESI with a `0x50` frame.
-The strict extent gate still rejects it. The host callback and message decoder
-also compare with zero differences in the integrated graph. Their independent
-exact units are unchanged.
+formatter and event call. The host callback and message decoder also compare
+with zero differences in that graph. These are historical figures, as are the
+graph experiments further down; the status below is the current one.
+
+### Status and leads, 2026-12-24
+
+The official build of `execute-session-retained-animation` is rejected on
+size: **4,304/4,468 bytes**, 1,217/1,264 instructions, frame `50h` against
+`48h`. In the same link the sprite text adapter, both renderers and the event
+signal `00461970` are now exact, so these callee conventions match the
+target. That needed the real workspace creator, font resources and formatters
+in the link, plus `CameraMath.cpp`, `SecondaryScriptMath.cpp` and
+`TextSurfacePixels.cpp` as plain COFF
+([why](KNOWLEDGE_BASE.md#aligned-math-wrappers-compiled-with-gl-change-conventions-2026-12-24)).
+
+Open, in the order to try them:
+
+1. The frame is 8 bytes too large. `460760` in this link also has a frame 8
+   bytes larger than native (`90h`/`88h`, 10 differing bytes) although it is
+   exact in its own link, so a support source still perturbs the graph.
+   `.analysis/helpers/bisect_unit.py format-positioned-sprite-text --find
+   execute-session-retained-animation` was stopped after one step: the first
+   half of the pool (67 sources beginning with `Camera.cpp`) holds a trigger.
+   Removing `SessionHostDrawing.cpp` alone did not help.
+2. The two `|x,spacing,text` overlays (slots 5 and 6) are tail-merged; the
+   target keeps both, with different register assignments.
+3. Register and load order around the text-lane calls.
+
+Writing `DrawText` as one chained expression, without the `color` and `vm`
+locals, gave fewer diff hunks (157 against 177) but a shorter body (4,176
+bytes). It was not applied.
 
 The sprite-selection tables are typed external native data boundaries, not
 asset dumps. Opcode 13 indexes separate character child-script and sprite-base

@@ -62,6 +62,12 @@ repository Python bytecode, about 1.6 GiB in total. The preserved set is the
 same as above; `.analysis/helpers/README.md` describes the retained helpers.
 No Git repack or history maintenance was performed.
 
+The 2026-12-24 transfer removed `build/` (including the fast-iteration object
+cache), the private `.analysis/lab/` experiments and repository Python
+bytecode, about 2.4 GiB. Two generally useful lab scripts moved to
+`.analysis/helpers/` first. The preserved set is the same as above; no Git
+repack or history maintenance was performed.
+
 Do not expire reflogs, prune unreachable history, rewrite refs, or push as part
 of cleanup.
 Never use `git clean -fdx`.

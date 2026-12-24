@@ -18,6 +18,13 @@ extern "C" int __stdcall RetainedExecutionProbe(int operation, SessionHostStorag
     case 0: return TickStandaloneRetainedAnimation(child);
     case 1: return InitializeSessionHost(host);
     case 2: return CreateSceneAnimationVmId(file, script, layer, position, flags).value;
+    // The formatters also serve the ending, hint, music-room and HUD callers.
+    case 3: static_cast<SceneAnimationVmView *>(file)->FormatPositionedText(0, 0xffffff,
+        0, 0, 0, " "); break;
+    case 6: static_cast<SceneAnimationVmView *>(file)->FormatRightAlignedText(flags, 0,
+        layer, id, "%d", script); break;
+    case 7: static_cast<SceneAnimationVmView *>(file)->FormatCenteredText(flags, 0,
+        layer, id, "%d", script); break;
     case 4: SignalSecondaryAnimationEvent(AnimationVmId(id), static_cast<short>(script)); break;
     case 5: SignalAndExecuteAnimationEvent(AnimationVmId(id), static_cast<short>(script)); break;
     default: return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));

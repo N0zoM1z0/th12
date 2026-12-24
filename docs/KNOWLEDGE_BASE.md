@@ -7845,3 +7845,31 @@ Two related observations from the same owners:
   initialised `RECT`, without changing the instructions.
 - Giving a structure a destructor turns every by-value copy of it, including
   test snapshots, into an owner of its resources.
+
+## Aligned math wrappers compiled with /GL change conventions, 2026-12-24
+
+A translation unit holding a `__declspec(align(8))` local which is compiled
+with `/GL` changes private register conventions in unrelated functions of the
+same link. `CameraMath.cpp` or `SecondaryScriptMath.cpp` alone is enough: the
+event signal `00461970` then takes its event on the stack (`RET 8`) instead of
+BX, the sprite text adapter and the outlined renderer also change, and every
+caller drifts. Listing those two files in the unit's `normal_support_sources`
+(plain COFF, as the script math units are already built) restores the native
+conventions. The target wrappers keep their `and esp,-8` frames either way.
+
+Check this first for any large owner whose link includes these files. On
+2026-12-24 `execute-secondary-actor-instruction` compiled
+`SecondaryScriptMath.cpp` and `LaserLineInitialization.cpp` with `/GL`, and
+`execute-animation-vm` compiled `SecondaryScriptMath.cpp` and
+`CameraMath.cpp` with `/GL`; neither had been re-measured with the change.
+
+## Parameter declaration order chooses LTCG registers, 2026-12-24
+
+For a private convention VC9 does not simply take the first parameters as
+register parameters. Moving `text` and `font` to the end of
+`RenderSpriteText`, and ordering the outlined renderer `(x, text, font, ...)`,
+moved them into the native registers without changing any body. When a callee
+takes the right values in the wrong registers, try the declaration order before
+changing the body.
+
+Formatter buffers of 132 bytes (not 128) explain the `460760`/`460800` frames.

@@ -70,9 +70,10 @@ with 19 fields. Four source and link facts closed them.
   callers pass.
 - **The upload rectangle has a constructor** (a `RECT` subclass). A brace
   initialiser loses two unused stack slots which both native frames reserve.
-- **The outlined parameter order is `(font, x, text, ...)`** so that text
-  lands in ECX and x in EDX. Positions are written as `x * 2 +- 2` with
-  `x += spacing`; VC9 derives the preheader values itself.
+- **The outlined parameter order is `(x, text, font, ...)`.** The target passes
+  font in EAX, text in ECX and x in EDX; the declaration order decides that
+  assignment (see [the adapter](SPRITE_TEXT.md)). Positions are written as
+  `x * 2 +- 2` with `x += spacing`; VC9 derives the preheader values itself.
 
 The solid colour is built in three steps into an `int` and narrowed at each
 store (`offset += 2, ++pixels`).
