@@ -64,9 +64,9 @@ __forceinline void RetireSlot(TitleSceneView *scene, int script)
 }
 __forceinline void RetireRows(TitleSceneView *scene)
 {
-    unsigned int *ids = reinterpret_cast<HistoryRows *>(scene)->ids;
     for (int row = 0; row < 10; ++row)
-        SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(ids[row]), 1);
+        SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(
+            reinterpret_cast<HistoryRows *>(scene)->ids[row]), 1);
 }
 
 __forceinline void CheckHistoryUnlock()
@@ -87,26 +87,26 @@ __forceinline void CheckHistoryUnlock()
         g_TitleHistoryPressedKeys[0x2e] = g_TitleHistoryKeys['C'];
         g_TitleHistoryPressedKeys[0x20] = g_TitleHistoryKeys['D'];
         g_TitleHistoryPressedKeys[0x12] = g_TitleHistoryKeys['E'];
-        g_TitleHistoryPressedKeys[0x22] = g_TitleHistoryKeys['G'];
         g_TitleHistoryPressedKeys[0x21] = g_TitleHistoryKeys['F'];
+        g_TitleHistoryPressedKeys[0x22] = g_TitleHistoryKeys['G'];
         g_TitleHistoryPressedKeys[0x23] = g_TitleHistoryKeys['H'];
-        g_TitleHistoryPressedKeys[0x24] = g_TitleHistoryKeys['J'];
         g_TitleHistoryPressedKeys[0x17] = g_TitleHistoryKeys['I'];
+        g_TitleHistoryPressedKeys[0x24] = g_TitleHistoryKeys['J'];
         g_TitleHistoryPressedKeys[0x25] = g_TitleHistoryKeys['K'];
-        g_TitleHistoryPressedKeys[0x32] = g_TitleHistoryKeys['M'];
         g_TitleHistoryPressedKeys[0x26] = g_TitleHistoryKeys['L'];
+        g_TitleHistoryPressedKeys[0x32] = g_TitleHistoryKeys['M'];
         g_TitleHistoryPressedKeys[0x31] = g_TitleHistoryKeys['N'];
-        g_TitleHistoryPressedKeys[0x19] = g_TitleHistoryKeys['P'];
         g_TitleHistoryPressedKeys[0x18] = g_TitleHistoryKeys['O'];
+        g_TitleHistoryPressedKeys[0x19] = g_TitleHistoryKeys['P'];
         g_TitleHistoryPressedKeys[0x10] = g_TitleHistoryKeys['Q'];
-        g_TitleHistoryPressedKeys[0x1f] = g_TitleHistoryKeys['S'];
         g_TitleHistoryPressedKeys[0x13] = g_TitleHistoryKeys['R'];
+        g_TitleHistoryPressedKeys[0x1f] = g_TitleHistoryKeys['S'];
         g_TitleHistoryPressedKeys[0x14] = g_TitleHistoryKeys['T'];
-        g_TitleHistoryPressedKeys[0x2f] = g_TitleHistoryKeys['V'];
         g_TitleHistoryPressedKeys[0x16] = g_TitleHistoryKeys['U'];
+        g_TitleHistoryPressedKeys[0x2f] = g_TitleHistoryKeys['V'];
         g_TitleHistoryPressedKeys[0x11] = g_TitleHistoryKeys['W'];
-        g_TitleHistoryPressedKeys[0x15] = g_TitleHistoryKeys['Y'];
         g_TitleHistoryPressedKeys[0x2d] = g_TitleHistoryKeys['X'];
+        g_TitleHistoryPressedKeys[0x15] = g_TitleHistoryKeys['Y'];
         g_TitleHistoryPressedKeys[0x2c] = g_TitleHistoryKeys['Z'];
         memcpy(g_TitleHistoryKeys, g_TitleHistoryPressedKeys, 256);
     }
@@ -183,8 +183,10 @@ int __stdcall UpdateTitleState10(TitleSceneView *scene)
             SetConfigurationMenuState(menu, 2);
         break;
     case 2:
+    {
+        MenuSelectionView &categories = scene->selection100;
         scene->selection.position.previous = scene->selection.position.current;
-        scene->selection100.position.previous = scene->selection100.position.current;
+        categories.position.previous = categories.position.current;
         scene->selection1d8.position.previous = scene->selection1d8.position.current;
         if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
         {
@@ -196,7 +198,7 @@ int __stdcall UpdateTitleState10(TitleSceneView *scene)
             MoveMenuSelection(&scene->selection100, 1);
             SignalAndExecuteAnimationEvent(reinterpret_cast<const AnimationVmId &>(Slot(scene, 209)), 2);
         }
-        if (scene->selection100.position.previous != scene->selection100.position.current)
+        if (categories.position.previous != categories.position.current)
         {
             QueueMenuSound(0, 10);
             RetireTitleAnimationSlot(scene, 198 + scene->selection100.position.previous);
@@ -221,7 +223,7 @@ int __stdcall UpdateTitleState10(TitleSceneView *scene)
         if (scene->selection.position.previous != scene->selection.position.current)
         {
             QueueMenuSound(0, 10);
-            if (scene->selection.position.previous / 2 != scene->selection.position.current / 2)
+            if (scene->selection.position.current / 2 != scene->selection.position.previous / 2)
             {
                 RetireTitleAnimationSlot(scene, 193 + scene->selection.position.previous / 2);
                 CreateTitleAnimationSlot(scene, 193 + scene->selection.position.current / 2);
@@ -235,13 +237,12 @@ int __stdcall UpdateTitleState10(TitleSceneView *scene)
         {
             if (scene->selection1d8.position.current == 0)
             {
-                unsigned int *ids = reinterpret_cast<HistoryRows *>(scene)->ids;
-                for (int row = 0; row < 10; ++row, ++ids)
+                for (int row = 0; row < 10; ++row)
                 {
                     const AnimationVmId id = static_cast<SceneAnimationFileView *>(
                         reinterpret_cast<HistoryRuntime *>(&g_MainRuntime)->textFile)
                         ->CreateVmId(25 + row, 0, 23, 0);
-                    *ids = id.value;
+                    reinterpret_cast<HistoryRows *>(scene)->ids[row] = id.value;
                 }
             }
             MoveMenuSelection(&scene->selection1d8, 1);
@@ -269,6 +270,7 @@ int __stdcall UpdateTitleState10(TitleSceneView *scene)
             RetireRows(scene);
         }
         break;
+    }
     case 3:
         if (scene->time.current >= 6)
         {

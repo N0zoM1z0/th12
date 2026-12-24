@@ -32864,7 +32864,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleMusicPage.cpp"
 inputs = ["src/TitleMusicPage.hpp", "src/TitleSceneLifetime.hpp", "src/TitleMusicCommentLines.hpp", "src/AnimationVmPositionTweenSetup.hpp", "src/SceneAnimationFactory.hpp", "src/ResourceFile.hpp", "src/MusicWaveRequest.hpp", "src/SoundQueue.hpp", "src/TitleMusicData.hpp"]
-support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/TitleMusicCommentLines.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmDirectEvent.cpp", "src/AnimationVmPositionTweenSetup.cpp", "src/ResourceFile.cpp", "src/SceneAnimationVmHintText.cpp", "src/MusicWaveRequest.cpp", "src/SoundQueue.cpp", "src/SessionSoundCommands.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationRelations.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "probes/title-music-page-context.cpp", "src/TitleMusicData.cpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "probes/title-program-context.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/TitleMusicCommentLines.cpp", "src/AnimationVmBindingOps.cpp", "src/AnimationVmDirectEvent.cpp", "src/AnimationVmPositionTweenSetup.cpp", "src/ResourceFile.cpp", "src/SceneAnimationVmHintText.cpp", "src/MusicWaveRequest.cpp", "src/SoundQueue.cpp", "src/SessionSoundCommands.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationRelations.cpp", "src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "probes/title-music-page-context.cpp", "src/TitleMusicData.cpp"]
 output_dir = "build/match-linked/TitleMusicPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleMusicPageProbe@48"
@@ -32966,11 +32966,10 @@ linkages = [
 ]
 
 [units.update-title-history-page]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleHistoryPage.cpp"
 inputs = ["src/TitleHistoryPage.hpp", "src/TitleCardPage.hpp", "src/TitleSceneLifetime.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SessionDistortion.hpp", "src/MenuKeyboardSnapshot.hpp", "src/SceneAnimationFactory.hpp", "src/TitleHistoryData.hpp"]
-support_sources = ["src/TitleCardPage.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/StoredCardCategoryCount.cpp", "src/ReplayStoredFlagInitialization.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SceneAnimationVmHintText.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationRelations.cpp", "probes/title-history-page-context.cpp", "src/TitleHistoryData.cpp"]
+support_sources = ["src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "probes/title-program-context.cpp", "src/TitleCardPage.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/StoredCardCategoryCount.cpp", "src/ReplayStoredFlagInitialization.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SceneAnimationVmHintText.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationRelations.cpp", "probes/title-history-page-context.cpp", "src/TitleHistoryData.cpp"]
 output_dir = "build/match-linked/TitleHistoryPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleHistoryPageProbe@40"
@@ -32982,20 +32981,20 @@ linkages = [
   { offset = 28, type = "DIR32", local = true, target = 0x00447B10 },
   { offset = 136, type = "REL32", symbol = "?CountStoredCardCategory@@YGHH@Z", target = 0x0040D840, addend = 0 },
   { offset = 218, type = "DIR32", symbol = "?g_AsciiScene@@3PAUAsciiSceneView@@A", target = 0x004B43B8, addend = 0 },
-  { offset = 245, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 279, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 245, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 279, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 298, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
-  { offset = 337, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 393, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 439, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 477, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 514, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 551, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 588, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 625, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 662, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 699, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
-  { offset = 736, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 337, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 393, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 439, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 477, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 514, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 551, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 588, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 625, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 662, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 699, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
+  { offset = 736, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 770, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },
   { offset = 823, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
   { offset = 831, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 8 },
@@ -33026,7 +33025,7 @@ linkages = [
   { offset = 1312, type = "REL32", symbol = "?RefreshTitleCardPage@@YIHPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
   { offset = 1318, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004D48B8, addend = 12 },
   { offset = 1350, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004CE8E8, addend = 1416 },
-  { offset = 1373, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 1373, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 1403, type = "REL32", symbol = "?MoveMenuSelection@@YGHPAUMenuSelectionView@@H@Z", target = 0x00464970, addend = 0 },
   { offset = 1433, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
   { offset = 1451, type = "REL32", symbol = "?RefreshTitleCardPage@@YIHPAUTitleSceneView@@@Z", target = 0x00447B20, addend = 0 },
@@ -33151,7 +33150,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleCardPage.cpp"
 inputs = ["src/TitleHistoryPage.hpp", "src/TitleCardPage.hpp", "src/TitleSceneLifetime.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SessionDistortion.hpp", "src/MenuKeyboardSnapshot.hpp", "src/SceneAnimationFactory.hpp", "src/TitleHistoryData.hpp"]
-support_sources = ["src/TitleHistoryPage.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/StoredCardCategoryCount.cpp", "src/ReplayStoredFlagInitialization.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SceneAnimationVmHintText.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-history-page-context.cpp", "src/TitleHistoryData.cpp"]
+support_sources = ["src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "probes/title-program-context.cpp", "src/TitleHistoryPage.cpp", "src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/StoredCardCategoryCount.cpp", "src/ReplayStoredFlagInitialization.cpp", "src/MenuKeyboardSnapshot.cpp", "src/SceneAnimationVmHintText.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-history-page-context.cpp", "src/TitleHistoryData.cpp"]
 output_dir = "build/match-linked/TitleCardPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleHistoryPageProbe@40"

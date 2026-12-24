@@ -1604,3 +1604,19 @@ earlier normal-COFF selector no longer applies with the confirmed
 - Up and down navigation is one `bool` helper, and the confirm case rereads the
   selection and then copies the global: `g_TitleSavedCharacterIndex =
   g_SessionHostPrimarySelection`.
+
+## Exact history page, 2026-12-24
+
+`UpdateTitleState10` (4470C0, 2,656 bytes) replays with zero differences.
+
+- It links the animation object graph plus `probes/title-program-context.cpp`,
+  which stands for the other users of the shared services and globals. Without
+  them `SetConfigurationMenuPage(menu, 1)` had its constant folded into the
+  callee and the input state was cached across calls.
+- `RefreshTitleCardPage` keeps its declared `__fastcall` register only when its
+  address is taken in the history probe.
+- The keyboard mapping in the unlock check is written in letter order. The
+  target's swapped G/F, J/I, M/L... stores are the scheduler's doing; source
+  written in the target's store order is swapped back into letter order.
+- The confirm loop indexes `ids[row]`; a second induction pointer in the source
+  changes the order of the two initializations.

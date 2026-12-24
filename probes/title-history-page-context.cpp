@@ -21,6 +21,8 @@ extern "C" int __stdcall TitleHistoryPageProbe(int operation, TitleSceneView *sc
     case 6: SignalSecondaryAnimationEvent(AnimationVmId(id), script); break;
     case 5: return static_cast<SceneAnimationFileView *>(file)
         ->CreateVmId(script, position, layer, flags).value;
+    // Keeps the declared register convention of the card refresh.
+    case 7: return reinterpret_cast<int>(&RefreshTitleCardPage);
     default: return CountStoredCardCategory(script);
     }
     return 0;
