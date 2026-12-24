@@ -18,7 +18,6 @@
 #include <string.h>
 
 MainRuntimeView g_MainRuntime = {0};
-TextSurfaceView g_TextSurface = {0};
 RenderBatchView *g_RenderBatch;
 AsciiSceneView *g_AsciiScene;
 SecondaryMasterView *g_SecondaryMaster;

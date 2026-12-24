@@ -18564,17 +18564,16 @@ relocations = [
 ]
 
 [units.render-outlined-text-surface]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TextSurfaceRendering.cpp"
 inputs = ["src/TextSurfaceRendering.hpp", "src/TextSurfacePixels.hpp", "src/AnimationTexture.hpp"]
-support_sources = ["src/TextSurfacePixels.cpp", "probes/text-surface-rendering-context.cpp"]
+support_sources = ["src/TextSurfacePixels.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "src/SpriteText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SceneAnimationVmText.cpp", "probes/text-surface-rendering-context.cpp"]
 normal_support_sources = ["src/TextSurfacePixels.cpp"]
 output_dir = "build/match-linked/TextSurfaceRendering"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TextSurfaceRenderingProbe@40"
 functions = ["RenderOutlinedTextSurface"]
-symbol = "?RenderOutlinedTextSurface@@YGXHPBDHPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z"
+symbol = "?RenderOutlinedTextSurface@@YGXHHPBDPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z"
 target_address = 0x0044E660
 size = 631
 linkages = [
@@ -18606,11 +18605,10 @@ linkages = [
 ]
 
 [units.render-solid-text-surface]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TextSurfaceRendering.cpp"
 inputs = ["src/TextSurfaceRendering.hpp", "src/TextSurfacePixels.hpp", "src/AnimationTexture.hpp"]
-support_sources = ["src/TextSurfacePixels.cpp", "probes/text-surface-rendering-context.cpp"]
+support_sources = ["src/TextSurfacePixels.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "src/SpriteText.cpp", "src/SceneAnimationVmHintText.cpp", "src/SceneAnimationVmText.cpp", "probes/text-surface-rendering-context.cpp"]
 normal_support_sources = ["src/TextSurfacePixels.cpp"]
 output_dir = "build/match-linked/TextSurfaceRendering"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
@@ -18660,7 +18658,7 @@ linkages = [
   { offset = 54, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
   { offset = 69, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
   { offset = 84, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
-  { offset = 128, type = "REL32", symbol = "?RenderOutlinedTextSurface@@YGXHPBDHPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z", target = 0x0044E660 },
+  { offset = 128, type = "REL32", symbol = "?RenderOutlinedTextSurface@@YGXHHPBDPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z", target = 0x0044E660 },
   { offset = 161, type = "REL32", symbol = "?RenderSolidTextSurface@@YGXHPBUtagRECT@@HHKPBDPAUIDirect3DTexture9@@@Z", target = 0x0044E8E0 },
 ]
 

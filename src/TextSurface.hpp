@@ -23,6 +23,8 @@ struct TextSurfaceView
     HGDIOBJ previousBitmap;
     HBITMAP bitmap;
     void *pixels;
+    TextSurfaceView();
+    ~TextSurfaceView();
 };
 
 typedef char TextFormatStride[(sizeof(TextPixelFormat) == 24) ? 1 : -1];

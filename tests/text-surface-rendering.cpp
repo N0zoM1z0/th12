@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <string.h>
 
-TextSurfaceView g_TextSurface = {0};
 MainRuntimeView g_MainRuntime = {0};
 RandomStateView g_TextRandomState = {0x5678, 0, 0};
 // Synthetic resource inputs; these do not define canonical font/table data.
@@ -175,7 +174,9 @@ int main()
         }
         assert(SUCCEEDED(texture->UnlockRect(0)));
         HGDIOBJ previous = GetCurrentObject(g_TextSurface.dc, OBJ_FONT);
-        TextSurfaceView snapshot = g_TextSurface;
+        // A byte snapshot: the workspace type releases its handles on destruction.
+        unsigned char snapshot[sizeof(TextSurfaceView)];
+        memcpy(snapshot, &g_TextSurface, sizeof(snapshot));
         RECT destination = {10, 5, 106, 25};
         if (scenario == 6) { destination.left = destination.top = 0; destination.right = 600; destination.bottom = 18; }
         int height = scenario == 0 ? 12 : scenario == 6 ? 20 : 17;
@@ -196,13 +197,13 @@ int main()
             RenderSolidTextSurface(scenario == 4 ? 0 : 3, &destination, 2, height,
                 scenario == 4 ? RGB(255, 255, 255) : RGB(210, 40, 100), "TH12", texture);
         else
-            RenderOutlinedTextSurface(scenario == 3 ? -1 : scenario % 3, scenario == 3 ? "" : "ABCD",
-                4, &destination, height, RGB(255, 255, 255), RGB(32, 32, 32), texture,
+            RenderOutlinedTextSurface(scenario == 3 ? -1 : scenario % 3, 4,
+                scenario == 3 ? "" : "ABCD", &destination, height, RGB(255, 255, 255), RGB(32, 32, 32), texture,
                 scenario == 1 || scenario == 2 || scenario == 3 ? 10 : 0);
         printf("scenario %d upload %08lx format %d\n", scenario, uploadResult, g_TextSurface.format);
         fflush(stdout);
         assert(uploads == scenario + 1 && SUCCEEDED(uploadResult));
-        assert(!memcmp(&snapshot, &g_TextSurface, sizeof(snapshot)) && GetCurrentObject(g_TextSurface.dc, OBJ_FONT) == previous);
+        assert(!memcmp(snapshot, &g_TextSurface, sizeof(snapshot)) && GetCurrentObject(g_TextSurface.dc, OBJ_FONT) == previous);
         assert(GetBkMode(g_TextSurface.dc) == TRANSPARENT);
         assert(!memcmp(&uploadedDestination, &destination, sizeof(destination)));
         assert(uploadedSource.left == 0 && uploadedSource.top == 0 &&

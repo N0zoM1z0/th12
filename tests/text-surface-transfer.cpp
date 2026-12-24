@@ -2,6 +2,10 @@
 #include <assert.h>
 #include <string.h>
 
+// These helpers take an explicit workspace without the creator unit.
+TextSurfaceView::TextSurfaceView() {}
+TextSurfaceView::~TextSurfaceView() {}
+
 namespace
 {
 TextSurfaceView workspace;

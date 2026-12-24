@@ -12,9 +12,9 @@ void __stdcall RenderSpriteText(int height, const char *text, int font,
     destination.top = static_cast<LONG>(sprite->top);
     destination.right = static_cast<LONG>(sprite->right);
     destination.bottom = static_cast<LONG>(sprite->bottom);
-    if (solid)
-        RenderSolidTextSurface(font, &destination, x, height, foreground, text, texture);
-    else
-        RenderOutlinedTextSurface(font, text, x, &destination, height,
+    if (!solid)
+        RenderOutlinedTextSurface(font, x, text, &destination, height,
             foreground, shadow, texture, spacing);
+    else
+        RenderSolidTextSurface(font, &destination, x, height, foreground, text, texture);
 }

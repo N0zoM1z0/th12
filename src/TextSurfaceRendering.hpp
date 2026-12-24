@@ -4,7 +4,7 @@
 // Logical source inputs. The native outlined owner uses EAX font, ECX text,
 // EDX x and six stack inputs; the solid owner uses EAX font plus six stack inputs.
 // Actual callers determine those private assignments without a fabricated ABI.
-void __stdcall RenderOutlinedTextSurface(int font, const char *text, int x,
+void __stdcall RenderOutlinedTextSurface(int font, int x, const char *text,
     const RECT *destination, int height, COLORREF foreground, COLORREF shadow,
     IDirect3DTexture9 *texture, unsigned int spacing);
 void __stdcall RenderSolidTextSurface(int font, const RECT *destination,

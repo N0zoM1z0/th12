@@ -1,6 +1,26 @@
 #include "TextSurface.hpp"
 #include <string.h>
 
+// The workspace is a static object: 0044D570 is its constructor, 0044D5A0 and
+// the exit stub 00497A60 forward to the release below.
+TextSurfaceView g_TextSurface;
+
+TextSurfaceView::TextSurfaceView()
+{
+    width = 0;
+    height = 0;
+    dc = 0;
+    bitmap = 0;
+    previousBitmap = 0;
+    pixels = 0;
+    format = static_cast<D3DFORMAT>(-1);
+}
+
+TextSurfaceView::~TextSurfaceView()
+{
+    ReleaseTextSurface();
+}
+
 bool __cdecl ReleaseTextSurface()
 {
     if (g_TextSurface.dc)

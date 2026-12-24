@@ -2,7 +2,11 @@
 #include <assert.h>
 #include <string.h>
 
-TextSurfaceView g_TextSurface = {0};
+
+// The pixel helpers use a zeroed workspace without the creator unit.
+TextSurfaceView::TextSurfaceView() {}
+TextSurfaceView::~TextSurfaceView() {}
+TextSurfaceView g_TextSurface;
 
 namespace
 {

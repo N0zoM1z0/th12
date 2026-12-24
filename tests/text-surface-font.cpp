@@ -2,6 +2,10 @@
 #include <assert.h>
 #include <string.h>
 
+// These helpers take an explicit workspace without the creator unit.
+TextSurfaceView::TextSurfaceView() {}
+TextSurfaceView::~TextSurfaceView() {}
+
 // Synthetic face data for the real CRT/GDI fixture, not canonical data.
 const char g_FontFaceGothic[] = "Times New Rom";
 namespace

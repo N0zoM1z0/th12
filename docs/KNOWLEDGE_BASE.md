@@ -7829,3 +7829,19 @@ Measured while closing the session host update `0041E020`.
   flip the operand order of a later `*scale + fraction` through a register base.
 - Which of two loads follows a null test can show that a local was declared
   inside the guarded block rather than before the condition.
+
+## Static objects make globals aliasable, 2026-12-24
+
+A native loop which re-reads a global field after every pointer store means the
+global's address escapes somewhere in the program. For the text workspace it is
+the constructor of the static object (`0044D570`, which returns `this`). A
+candidate link graph without that constructor hoists the field and may replace
+the loop with `rep stos`. Look for a tiny unreferenced function which stores
+the initial fields and returns the object's address.
+
+Two related observations from the same owners:
+
+- A constructed `RECT` subclass reserves two more stack slots than a brace
+  initialised `RECT`, without changing the instructions.
+- Giving a structure a destructor turns every by-value copy of it, including
+  test snapshots, into an owner of its resources.

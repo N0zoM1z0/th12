@@ -7,7 +7,7 @@ start40E060/1400 follow it. No fabricated text service closes those consumers.
 
 | Native owner | Logical source | Private native inputs |
 | --- | --- | --- |
-| 44E660/631 | RenderOutlinedTextSurface | EAX font, ECX text, EDX x; destination/height/foreground/shadow/texture/spacing stack; RET24, void |
+| 44E660/631 | RenderOutlinedTextSurface | EAX font, ECX text, EDX x (source order font, x, text); destination/height/foreground/shadow/texture/spacing stack; RET24, void |
 | 44E8E0/392 | RenderSolidTextSurface | EAX font; destination/x/height/color/text/texture stack; RET24, void |
 
 The API declarations express the real logical values and let genuine callers
@@ -52,27 +52,30 @@ Native HRESULTs are ignored. The dead height argument slot becomes the surface
 output; source uses a genuine local output without manufacturing a fallback
 pointer. Exact stack-slot reuse remains a codegen obligation.
 
-## Complete comparison and boundary review
+## Exact comparison, 2026-12-24
 
-| Owner | Cold primary PE/MAP/PDB candidate/native | All candidate/native fields | Full differing positions |
-| --- | --- | --- | --- |
-| Outlined | 637/631 | 24/25 | 611, including6 extra |
-| Solid | 403/392 | 18/19 | 388, including11 extra |
+Both renderers are exact: outlined 631 bytes with 25 fields, solid 392 bytes
+with 19 fields. Four source and link facts closed them.
 
-Every decoded candidate external field is uniquely bound to its canonical
-font/surface/import/pixel/CRT/D3DX destination. Complete maximum extents, extra
-bytes and unchanged fixed local destinations are compared. Neither owner is
-exact; strict comparison rejects both full sizes. Outlined keeps text/x on the
-stack and RET32 versus native ECX/EDX and RET24. Solid retains EAX font/RET24,
-but frames, output-slot reuse, global field caching and loop/save scheduling
-remain different. Pixel support is actual normal COFF to retain stack rows/RET4;
-its149/165 and863/872 frontiers are independently retained.
+- **The workspace is a static object.** `0044D570` is its constructor (clears
+  the handle fields, sets the format to -1 and returns the object), `0044D5A0`
+  and the exit stub `00497A60` forward to the release. Because the object's
+  address escapes, pixel writes may alias its fields: the solid prefill
+  re-reads `imageBytes` each iteration. Without the constructor in the link
+  graph VC9 turns that loop into `rep stos`. `0044D570` is not yet in the
+  function inventory.
+- **The link graph holds the real consumers.** Each renderer unit links the
+  creator, the font resources, the sprite adapter and the formatters, with a
+  probe whose formatter calls pass the constant font and colours that real
+  callers pass.
+- **The upload rectangle has a constructor** (a `RECT` subclass). A brace
+  initialiser loses two unused stack slots which both native frames reserve.
+- **The outlined parameter order is `(font, x, text, ...)`** so that text
+  lands in ECX and x in EDX. Positions are written as `x * 2 +- 2` with
+  `x += spacing`; VC9 derives the preheader values itself.
 
-A first switch-based font selector gave637/631 (617 differences) and404/392
-(381 differences). Natural ordered font tests reproduce the native TEST/CMP
-control form and yield the retained results above. Smaller size is not acceptance;
-the solid full differing-position count increases. Revisit genuine4606B0/460800
-callers rather than forcing registers or padding to fix these owners.
+The solid colour is built in three steps into an `int` and narrowed at each
+store (`offset += 2, ++pixels`).
 
 Full entries/returns, adjacent extents, sole actual adapter call sites46072F/
 460750 and existing boundary/origin classifications were reviewed. No raw
@@ -113,7 +116,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit render-solid-text-
 scripts/repo-python scripts/test-text-surface-rendering.py
 ```
 
-Both strict comparisons intentionally fail. Completed comparison/test/normal
+Completed comparison/test/normal
 compile/review families, XDG caches and receipts are removed after recording
 these findings. Adapter/formatter/start hypotheses are now disposable. The actual [adapter/formatter](SPRITE_TEXT.md) now have complete source with
 independent native frontiers and real-provider examples. The complete
