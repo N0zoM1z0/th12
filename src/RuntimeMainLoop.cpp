@@ -90,20 +90,20 @@ __forceinline RuntimeLoopTiming &LoopTiming()
 { return *reinterpret_cast<RuntimeLoopTiming *>(&g_InputWindow); }
 __forceinline WindowRuntimeView &LoopWindow()
 { return *reinterpret_cast<WindowRuntimeView *>(&g_MainRuntime); }
+__forceinline void InitializeChainHead(ChainElement &head)
+{
+    head.callback = head.unknown0c = head.auxiliaryCallback = 0;
+    head.priority = 0;
+    head.flags &= ~1u;
+    head.link.element = &head;
+    head.link.next = head.link.previous = 0;
+}
 struct RuntimeChainManagerStorage : ChainManagerView
 {
     RuntimeChainManagerStorage()
     {
-        updateHead.callback = updateHead.unknown0c = updateHead.auxiliaryCallback = 0;
-        updateHead.priority = 0;
-        updateHead.flags &= ~1u;
-        updateHead.link.element = &updateHead;
-        updateHead.link.next = updateHead.link.previous = 0;
-        drawHead.flags &= ~1u;
-        drawHead.callback = drawHead.unknown0c = drawHead.auxiliaryCallback = 0;
-        drawHead.priority = 0;
-        drawHead.link.element = &drawHead;
-        drawHead.link.next = drawHead.link.previous = 0;
+        InitializeChainHead(updateHead);
+        InitializeChainHead(drawHead);
         updatesPaused = 0;
     }
 };
@@ -128,13 +128,11 @@ int WINAPI RunMainRuntime(HINSTANCE instance, HINSTANCE, LPSTR, int)
     BYTE keys[256];
     g_InputInstance = instance;
     timeBeginPeriod(1);
-    int *startupCell = static_cast<int *>(operator new(sizeof(int)));
-    if (startupCell) *startupCell = 0;
-    g_RuntimeStartupCell = startupCell;
+    g_RuntimeStartupCell = new int(0);
     g_MainRuntime.flags |= 0x8000;
     {
         CRITICAL_SECTION *section = g_MainRuntime.criticalSections;
-        for (int remaining = 12; remaining; --remaining, ++section) InitializeCriticalSection(section);
+        for (int i = 0; i < 12; ++i, ++section) InitializeCriticalSection(section);
     }
     AppendLog(&g_RuntimeLog.buffer, "\223\214\225\373\223\256\215\354\213L\230^ --------------------------------------------- \r\n");
     g_RuntimeInstanceMutex = CreateMutexA(0, TRUE, "Touhou 12 App");
@@ -357,7 +355,7 @@ releaseDevices:
     g_MainRuntime.flags &= ~0x8000u;
     {
         CRITICAL_SECTION *section = g_MainRuntime.criticalSections;
-        for (int remaining = 12; remaining; --remaining, ++section) DeleteCriticalSection(section);
+        for (int i = 0; i < 12; ++i, ++section) DeleteCriticalSection(section);
     }
     SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, g_SavedScreenSaverActive, 0, SPIF_SENDCHANGE);
     SystemParametersInfoA(SPI_SETLOWPOWERACTIVE, g_SavedLowPowerActive, 0, SPIF_SENDCHANGE);
