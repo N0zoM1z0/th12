@@ -39,16 +39,20 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
         QueueMusicWaveRequest(0, g_TitleResultMusicFilename);
         PlaySessionMusic(0, 17);
         if (!scene->exitVmId)
-            scene->exitVmId = static_cast<SceneAnimationFileView *>(g_AsciiScene->transitionFile)->CreateVmId(20, 0, 23, 0).value;
+        {
+            const AnimationVmId id = static_cast<SceneAnimationFileView *>(
+                g_AsciiScene->transitionFile)->CreateVmId(20, 0, 23, 0);
+            scene->exitVmId = id.value;
+        }
         CreateNameSlot(scene, 116);
         SetConfigurationMenuState(menu, 1);
         CreateNameSlot(scene, 193 + g_SessionHostPrimarySelection);
         CreateNameSlot(scene, 196 + g_SessionHostSecondarySelection);
         CreateNameSlot(scene, 198 + g_SecondaryActorDifficulty);
-        if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(TitleNameSlot(scene, 99))))
+        if (!FindAnimationVmById(g_RenderBatch, VmId(TitleNameSlot(scene, 99))))
         {
             CreateTitleAnimationSlot(scene, 99);
-            SignalAndExecuteAnimationEvent(AnimationVmId(TitleNameSlot(scene, 99)), 3);
+            SignalAndExecuteAnimationEvent(VmId(TitleNameSlot(scene, 99)), 3);
         }
         g_StageVariant = 8;
         g_NextStageVariant = 8;
@@ -57,19 +61,19 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
         g_SessionHostAssetTable = g_SessionHostAssetTables[0];
         g_StageVariant = 0;
         g_NextStageVariant = 0;
-        if (rank < 0)
-        {
-            SelectTitleNameRow(scene->selection, -1);
-            fields->committed = 1;
-        }
-        else
+        if (rank >= 0)
         {
             SetStageTimer(&scene->time, 0);
             scene->selection.wrapEnabled = 1;
             scene->selection.position.SelectMenuItem(rank);
-            InitializeTitleNameGrid(scene->selection5990);
-            fields->cursor = RestoreTitleName(fields, scene->selection5990);
+            InitializeTitleNameGrid(scene);
+            RestoreTitleName(fields, scene->selection5990);
             fields->committed = 0;
+        }
+        else
+        {
+            SelectTitleNameRow(scene->selection, -1);
+            fields->committed = 1;
         }
         // Opening delay runs on the setup frame.
     }

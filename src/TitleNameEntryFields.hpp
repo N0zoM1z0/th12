@@ -27,6 +27,11 @@ __forceinline char *LastTitleName()
 {
     return static_cast<ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace)->metadata.name;
 }
+// The animation services take the stored word by reference as an id.
+__forceinline const AnimationVmId &VmId(const unsigned int &value)
+{
+    return reinterpret_cast<const AnimationVmId &>(value);
+}
 __forceinline unsigned int &TitleNameSlot(TitleSceneView *scene, int script)
 {
     return reinterpret_cast<unsigned int *>(scene->unknown2c8)[script];
@@ -47,20 +52,23 @@ __forceinline bool TitleNameInput(unsigned int buttons)
 {
     return (g_InputState.pressed & buttons) || (g_InputState.repeat & buttons);
 }
-__forceinline void InitializeTitleNameGrid(MenuSelectionView &grid)
+__forceinline void InitializeTitleNameGrid(TitleSceneView *scene)
 {
-    SelectTitleNameRow(grid, 0);
-    grid.position.count = 91;
-    grid.wrapEnabled = 1;
+    SelectTitleNameRow(scene->selection5990, 0);
+    scene->selection5990.position.count = 91;
+    scene->selection5990.wrapEnabled = 1;
 }
-__forceinline int RestoreTitleName(TitleNameEntryFields *fields, MenuSelectionView &grid)
+// Restores the last entered name and leaves the cursor after its last
+// non-space character.
+__forceinline void RestoreTitleName(TitleNameEntryFields *fields, MenuSelectionView &grid)
 {
     strcpy(fields->name, LastTitleName());
+    fields->cursor = 0;
     if (strcmp(fields->name, g_TitleReplayPendingName))
         MoveMenuSelection(&grid, -1);
     int length = 8;
     while (length > 0 && fields->name[length - 1] == ' ') --length;
-    return length;
+    fields->cursor = length;
 }
 __forceinline void MoveTitleNameGrid(MenuSelectionView &grid)
 {
@@ -81,7 +89,7 @@ __forceinline void MoveTitleNameGrid(MenuSelectionView &grid)
         if (current % 13 != 12) MoveMenuSelection(&grid, 1);
         else MoveMenuSelection(&grid, -12);
     }
-    if (grid.position.current != grid.position.previous)
+    if (grid.position.previous != grid.position.current)
         QueueMenuSound(0, 10);
 }
 }

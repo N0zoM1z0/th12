@@ -12,7 +12,14 @@
 
 extern const char *g_SessionHostAssetTables[][16];
 extern const char g_TitleMusicWaveFilename[];
+
+__forceinline void StampReplayHeader(ReplaySavePayloadHeaderView *&payload)
+{
+    _time64(&payload->timestamp);
+    payload->variant = 8;
+}
 int __stdcall PlaySessionMusic(int track, int index);
+
 
 int __fastcall UpdateTitleState15(TitleSceneView *scene)
 {
@@ -33,11 +40,11 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
             sprintf(filename, g_ReplayMenuSlotFilename, number);
             scene->replays[number - 1] = LoadReplayMenuSlot(filename);
         }
-        if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(TitleNameSlot(scene, 99))))
+        if (!FindAnimationVmById(g_RenderBatch, VmId(TitleNameSlot(scene, 99))))
         {
             const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(99, 0, 23, 0);
             TitleNameSlot(scene, 99) = id.value;
-            SignalAndExecuteAnimationEvent(AnimationVmId(TitleNameSlot(scene, 99)), 3);
+            SignalAndExecuteAnimationEvent(VmId(TitleNameSlot(scene, 99)), 3);
         }
         {
             const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(117, 0, 23, 0);
@@ -50,12 +57,14 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
             SetConfigurationMenuState(menu, 2);
         break;
     case 2:
-        scene->selection.position.previous = scene->selection.position.current;
+    {
+        MenuSelectionView &rows = scene->selection;
+        rows.position.previous = rows.position.current;
         if (TitleNameInput(0x10))
-            MoveMenuSelection(&scene->selection, -1);
+            MoveMenuSelection(&rows, -1);
         if (TitleNameInput(0x20))
-            MoveMenuSelection(&scene->selection, 1);
-        if (scene->selection.position.previous != scene->selection.position.current)
+            MoveMenuSelection(&rows, 1);
+        if (rows.position.previous != rows.position.current)
             QueueMenuSound(0, 10);
         if (g_InputState.pressed & 0x102)
         {
@@ -64,17 +73,16 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
         }
         else if (g_InputState.pressed & 0x80001)
         {
-            fields->selectedReplay = scene->selection.position.current;
-            InitializeTitleNameGrid(scene->selection5990);
+            fields->selectedReplay = rows.position.current;
+            InitializeTitleNameGrid(scene);
             ReplaySessionView *replay = g_ReplaySession;
-            _time64(&static_cast<ReplaySavePayloadHeaderView *>(replay->payload)->timestamp);
-            static_cast<ReplaySavePayloadHeaderView *>(replay->payload)->variant = 8;
-            fields->cursor = 0;
-            fields->cursor = RestoreTitleName(fields, scene->selection5990);
+            StampReplayHeader(reinterpret_cast<ReplaySavePayloadHeaderView *&>(replay->payload));
+            RestoreTitleName(fields, scene->selection5990);
             QueueMenuSound(0, 7);
             SetConfigurationMenuState(menu, 3);
         }
         break;
+    }
     case 3:
         MoveTitleNameGrid(scene->selection5990);
         if (g_InputState.pressed & 0x80001)
@@ -130,7 +138,7 @@ int __fastcall UpdateTitleState15(TitleSceneView *scene)
         if (scene->time.current >= 6)
         {
             RetireTitleAnimationSlot(scene, 117);
-            SignalSecondaryAnimationEvent(AnimationVmId(scene->exitVmId), 1);
+            SignalSecondaryAnimationEvent(VmId(scene->exitVmId), 1);
             scene->exitVmId = 0;
             SetConfigurationMenuPage(menu, 1);
             PopMenuSelection(&scene->selection);
