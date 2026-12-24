@@ -828,3 +828,26 @@ Still open:
 - The candidate has one unreferenced 4-byte slot at 0x28, and the original has
   none. It exists only while the `%f` trace instantiation is present. Forms
   that remove it also change how the low slots are shared, so none was kept.
+
+## LTCG math, direct stores and the three-float vector, 2026-12-24
+
+- The math module is link-time generated in this unit, as in the original.
+  With it, opcodes 82, 87 and 89 assign straight to
+  `*SecondaryFloatDestination(self, 0)`, keep three separate store tails and
+  match the original arms. As a normal object, c2 evaluates the destination
+  first.
+- The opcode 81 vector has three components. A two-float local is aligned to
+  eight bytes and leaves a padding slot at `28h`; the original places the
+  vector at `124h` with four unused bytes after it.
+- With both changes the candidate is 7,198/7,194 bytes, frame `120h`, and 60 of
+  71 stack-slot pairs agree. The 4-reference operand group matches exactly.
+- The remaining slot difference is one reference count. A simulation of the c2
+  ordering (stable sort by size and density, then the middle-pivot quicksort)
+  reproduces the original order when the opcode 85 value has one more
+  reference than the current source gives it, and only then. Duplicating the
+  negation in two branches confirms the order but not the code, so no form is
+  kept yet.
+- `update-secondary-scripts` already failed to replay before this change: its
+  rebuilt owner is 158/142 bytes with an added stack realignment. Its sibling
+  `update-secondary-scripts-actor-context` still replays.
+

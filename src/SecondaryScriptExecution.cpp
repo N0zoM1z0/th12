@@ -468,26 +468,24 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             }
             case 82:
             {
-                float result = NormalizeAngle(ReadSecondaryFloatArgument(self, 0));
-                *SecondaryFloatDestination(self, 0) = result;
+                *SecondaryFloatDestination(self, 0) =
+                    NormalizeAngle(ReadSecondaryFloatArgument(self, 0));
                 break;
             }
             case 87:
             {
                 double endX = ReadSecondaryFloatArgument(self, 3);
                 double endY = ReadSecondaryFloatArgument(self, 4);
-                const float result = SecondaryScriptAtan2(
+                *SecondaryFloatDestination(self, 0) = SecondaryScriptAtan2(
                     static_cast<float>(endY - ReadSecondaryFloatArgument(self, 2)),
                     static_cast<float>(endX - ReadSecondaryFloatArgument(self, 1)));
-                *SecondaryFloatDestination(self, 0) = result;
                 break;
             }
             case 89:
             {
                 // The pinned compiler reads current (1) before target (2).
-                const float result = SecondaryScriptAngleDifference(
+                *SecondaryFloatDestination(self, 0) = SecondaryScriptAngleDifference(
                     ReadSecondaryFloatArgument(self, 2), ReadSecondaryFloatArgument(self, 1));
-                *SecondaryFloatDestination(self, 0) = result;
                 break;
             }
             case 30: TraceInstruction(self, instruction); break;
