@@ -9,15 +9,15 @@ void __cdecl SceneAnimationVmView::FormatPositionedText(int font,
     const char *format, ...)
 {
     unsigned int height = unknown498[4];
-    char buffer[128];
+    char buffer[132];
     va_list arguments;
     va_start(arguments, format);
     vsprintf(buffer, format, arguments);
     va_end(arguments);
     AnimationSpriteView *selected = sprite;
     int solid = (flags2 >> 3) & 1;
-    RenderSpriteText(height, buffer, font, selected->texture->texture, selected,
-        x, foreground, shadow, solid, spacing);
+    RenderSpriteText(height, selected->texture->texture, selected, x, foreground,
+        shadow, solid, spacing, buffer, font);
     flags.value |= 1;
 }
 
@@ -26,7 +26,7 @@ void __cdecl SceneAnimationVmView::FormatCenteredText(COLORREF foreground,
 {
     unsigned int height = 17;
     if (unknown498[4] > 0) height = unknown498[4];
-    char buffer[128];
+    char buffer[132];
     va_list arguments;
     va_start(arguments, format);
     vsprintf(buffer, format, arguments);
@@ -36,7 +36,7 @@ void __cdecl SceneAnimationVmView::FormatCenteredText(COLORREF foreground,
     int solid = (flags2 >> 3) & 1;
     unsigned int quarterAdvance = ((height - 1) * length) >> 2;
     int x = static_cast<int>(static_cast<unsigned int>(static_cast<int>(selected->width) / 2) - quarterAdvance);
-    RenderSpriteText(height, buffer, font, selected->texture->texture, selected,
-        x, foreground, shadow, solid, spacing);
+    RenderSpriteText(height, selected->texture->texture, selected, x, foreground,
+        shadow, solid, spacing, buffer, font);
     flags.value |= 1;
 }

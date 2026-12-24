@@ -15,7 +15,7 @@ void __cdecl SceneAnimationVmView::FormatRightAlignedText(COLORREF foreground,
 {
     unsigned int height = 17;
     if (unknown498[4] > 0) height = unknown498[4];
-    char buffer[128];
+    char buffer[132];
     va_list arguments;
     va_start(arguments, format);
     vsprintf(buffer, format, arguments);
@@ -25,7 +25,7 @@ void __cdecl SceneAnimationVmView::FormatRightAlignedText(COLORREF foreground,
     int solid = (flags2 >> 3) & 1;
     unsigned int halfAdvance = ((height - 1) * length) >> 1;
     int x = static_cast<int>(selected->width - halfAdvance);
-    RenderSpriteText(height, buffer, font, selected->texture->texture, selected,
-        x, foreground, shadow, solid, spacing);
+    RenderSpriteText(height, selected->texture->texture, selected, x, foreground,
+        shadow, solid, spacing, buffer, font);
     flags.value |= 1;
 }

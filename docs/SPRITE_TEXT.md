@@ -5,6 +5,25 @@ The actual start dependency path is4606B0/172, then460800/225. Reuse the
 Both have complete source with separate native frontiers. Start40E060 is now
 also supplied with its own complete native frontier.
 
+## Exact comparison, 2026-12-24
+
+The adapter `4606B0` (172 bytes) and the formatters `460760` (157) and `460800`
+(225) are exact, as are both renderers below them. What closed the chain:
+
+- **Parameter order.** `RenderSpriteText` is `(height, texture, sprite, x,
+  foreground, shadow, solid, spacing, text, font)`: `text` and `font` are
+  declared last, so LTCG puts them in EBX and EDI and leaves the seven stack
+  values in native order. The outlined renderer is `(x, text, font, ...)`.
+- The adapter tests `!solid` first.
+- The formatter buffer is 132 bytes, not 128.
+- All these units share one link graph with the real workspace creator, font
+  resources, adapter and formatters.
+
+The centered formatter `4608F0` is 213/213 bytes with 13 differing stack
+offsets: the target keeps one more unused 4-byte slot below the buffer.
+
+The older candidate measurements in the sections below are superseded.
+
 ## Adapter4606B0/172
 
 [RenderSpriteText](../src/SpriteText.cpp) has ten real logical inputs. Native

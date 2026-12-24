@@ -110,9 +110,9 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *raw)
     ++executions;
     return 0;
 }
-void __stdcall RenderSpriteText(int height, const char *text, int font,
-    IDirect3DTexture9 *actualTexture, const AnimationSpriteView *actualSprite,
-    int x, COLORREF foreground, COLORREF shadow, int solid, unsigned int spacing)
+void __stdcall RenderSpriteText(int height, IDirect3DTexture9 *actualTexture,
+    const AnimationSpriteView *actualSprite, int x, COLORREF foreground, COLORREF shadow,
+    int solid, unsigned int spacing, const char *text, int font)
 {
     assert(renders < 16 && actualSprite == &sprite && actualTexture == texture.texture);
     assert(font == 0 && foreground == 0xffffff && !shadow && !solid && !spacing);

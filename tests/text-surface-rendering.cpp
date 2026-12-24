@@ -123,8 +123,8 @@ void RightAlignedFormatter(IDirect3DTexture9 *texture)
         memcpy(workspace, g_TextSurface.pixels, g_TextSurface.imageBytes);
         CopyTextureOutput(texture, image);
         FillTextureInput(texture);
-        RenderSpriteText(size ? size : 17, text, font, texture, &sprite, expectedX,
-            RGB(255,255,255), 0, scenario == 2 ? 1 : 0, spacing);
+        RenderSpriteText(size ? size : 17, texture, &sprite, expectedX,
+            RGB(255,255,255), 0, scenario == 2 ? 1 : 0, spacing, text, font);
         assert(!memcmp(workspace, g_TextSurface.pixels, g_TextSurface.imageBytes));
         if (scenario != 3) assert(SUCCEEDED(uploadResult));
         CopyTextureOutput(texture, reference);
@@ -139,8 +139,8 @@ void RightAlignedFormatter(IDirect3DTexture9 *texture)
 int main()
 {
     // Native heights1..8 return before touching sprite/texture/text inputs.
-    RenderSpriteText(1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0);
-    RenderSpriteText(8, NULL, 0, NULL, NULL, 0, 0, 0, 1, 0);
+    RenderSpriteText(1, NULL, NULL, 0, 0, 0, 0, 0, NULL, 0);
+    RenderSpriteText(8, NULL, NULL, 0, 0, 0, 1, 0, NULL, 0);
     assert(!uploads);
     HMODULE module = LoadLibraryA("d3d9.dll"); assert(module);
     typedef IDirect3D9 *(WINAPI *CreateD3D)(UINT);
@@ -189,16 +189,16 @@ int main()
             sprite.top = scenario == 8 ? -0.25f : destination.top + 0.25f;
             sprite.right = destination.right + 0.125f; sprite.bottom = destination.bottom + 0.75f;
             int requestedHeight = scenario == 7 ? 0 : scenario == 8 ? -9 : 9;
-            RenderSpriteText(requestedHeight, "ABCD", scenario == 8 ? 1 : 2,
-                texture, &sprite, 4, RGB(255, 255, 255), RGB(32, 32, 32),
-                scenario == 8 ? -7 : 0, scenario == 7 ? 10 : 0);
+            RenderSpriteText(requestedHeight, texture, &sprite, 4, RGB(255, 255, 255),
+                RGB(32, 32, 32), scenario == 8 ? -7 : 0, scenario == 7 ? 10 : 0, "ABCD",
+                scenario == 8 ? 1 : 2);
         }
         else if (scenario == 4 || scenario == 5)
             RenderSolidTextSurface(scenario == 4 ? 0 : 3, &destination, 2, height,
                 scenario == 4 ? RGB(255, 255, 255) : RGB(210, 40, 100), "TH12", texture);
         else
-            RenderOutlinedTextSurface(scenario == 3 ? -1 : scenario % 3, 4,
-                scenario == 3 ? "" : "ABCD", &destination, height, RGB(255, 255, 255), RGB(32, 32, 32), texture,
+            RenderOutlinedTextSurface(4,
+                scenario == 3 ? "" : "ABCD", scenario == 3 ? -1 : scenario % 3, &destination, height, RGB(255, 255, 255), RGB(32, 32, 32), texture,
                 scenario == 1 || scenario == 2 || scenario == 3 ? 10 : 0);
         printf("scenario %d upload %08lx format %d\n", scenario, uploadResult, g_TextSurface.format);
         fflush(stdout);

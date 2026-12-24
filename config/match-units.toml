@@ -18573,7 +18573,7 @@ output_dir = "build/match-linked/TextSurfaceRendering"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TextSurfaceRenderingProbe@40"
 functions = ["RenderOutlinedTextSurface"]
-symbol = "?RenderOutlinedTextSurface@@YGXHHPBDPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z"
+symbol = "?RenderOutlinedTextSurface@@YGXHPBDHPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z"
 target_address = 0x0044E660
 size = 631
 linkages = [
@@ -18640,38 +18640,36 @@ linkages = [
 ]
 
 [units.render-sprite-text]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SpriteText.cpp"
 inputs = ["src/SpriteText.hpp", "src/TextSurfaceRendering.hpp"]
-support_sources = ["src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/sprite-text-context.cpp"]
+support_sources = ["src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "src/SceneAnimationVmHintText.cpp", "src/SceneAnimationVmText.cpp", "probes/text-surface-rendering-context.cpp"]
 normal_support_sources = ["src/TextSurfacePixels.cpp"]
 output_dir = "build/match-linked/SpriteText"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
-entry = "SpriteTextProbe@40"
+entry = "TextSurfaceRenderingProbe@40"
 functions = ["RenderSpriteText"]
-symbol = "?RenderSpriteText@@YGXHPBDHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHI@Z"
+symbol = "?RenderSpriteText@@YGXHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHIPBDH@Z"
 target_address = 0x004606B0
 size = 172
 linkages = [
-  { offset = 39, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
-  { offset = 54, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
-  { offset = 69, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
-  { offset = 84, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0 },
-  { offset = 128, type = "REL32", symbol = "?RenderOutlinedTextSurface@@YGXHHPBDPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z", target = 0x0044E660 },
-  { offset = 161, type = "REL32", symbol = "?RenderSolidTextSurface@@YGXHPBUtagRECT@@HHKPBDPAUIDirect3DTexture9@@@Z", target = 0x0044E8E0 },
+  { offset = 39, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 54, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 69, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 84, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
+  { offset = 128, type = "REL32", symbol = "?RenderOutlinedTextSurface@@YGXHPBDHPBUtagRECT@@HKKPAUIDirect3DTexture9@@I@Z", target = 0x0044E660, addend = 0 },
+  { offset = 161, type = "REL32", symbol = "?RenderSolidTextSurface@@YGXHPBUtagRECT@@HHKPBDPAUIDirect3DTexture9@@@Z", target = 0x0044E8E0, addend = 0 },
 ]
 
 [units.format-right-aligned-sprite-text]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmText.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SpriteText.hpp"]
-support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/scene-vm-text-context.cpp"]
+support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "src/SceneAnimationVmHintText.cpp", "probes/text-surface-rendering-context.cpp"]
 normal_support_sources = ["src/TextSurfacePixels.cpp"]
 output_dir = "build/match-linked/SceneAnimationVmText"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
-entry = "SceneVmTextProbe@32"
+entry = "TextSurfaceRenderingProbe@40"
 functions = ["FormatRightAlignedSpriteText"]
 symbol = "?FormatRightAlignedText@SceneAnimationVmView@@QAAXKKHIPBDZZ"
 target_address = 0x00460800
@@ -18681,7 +18679,7 @@ linkages = [
   { offset = 63, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8, addend = 0 },
   { offset = 157, type = "DIR32", symbol = "__real@4f800000", target = 0x004A3E10, addend = 0 },
   { offset = 164, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
-  { offset = 190, type = "REL32", symbol = "?RenderSpriteText@@YGXHPBDHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHI@Z", target = 0x004606B0, addend = 0 },
+  { offset = 190, type = "REL32", symbol = "?RenderSpriteText@@YGXHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHIPBDH@Z", target = 0x004606B0, addend = 0 },
   { offset = 214, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
 ]
 
@@ -28431,15 +28429,14 @@ linkages = [
 ]
 
 [units.format-positioned-sprite-text]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmHintText.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SpriteText.hpp"]
-support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/scene-vm-hint-text-context.cpp"]
+support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "src/SceneAnimationVmText.cpp", "probes/text-surface-rendering-context.cpp"]
 normal_support_sources = ["src/TextSurfacePixels.cpp"]
 output_dir = "build/match-linked/SceneAnimationVmHintText"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
-entry = "SceneVmHintTextProbe@40"
+entry = "TextSurfaceRenderingProbe@40"
 functions = ["FormatPositionedSpriteText"]
 symbol = "?FormatPositionedText@SceneAnimationVmView@@QAAXHKKHIPBDZZ"
 target_address = 0x00460760
@@ -28447,7 +28444,7 @@ size = 157
 linkages = [
   { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
   { offset = 51, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8, addend = 0 },
-  { offset = 123, type = "REL32", symbol = "?RenderSpriteText@@YGXHPBDHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHI@Z", target = 0x004606B0, addend = 0 },
+  { offset = 123, type = "REL32", symbol = "?RenderSpriteText@@YGXHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHIPBDH@Z", target = 0x004606B0, addend = 0 },
   { offset = 146, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
 ]
 
@@ -28456,11 +28453,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneAnimationVmHintText.cpp"
 inputs = ["src/SceneAnimationVm.hpp", "src/SpriteText.hpp"]
-support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "probes/scene-vm-hint-text-context.cpp"]
+support_sources = ["src/SpriteText.cpp", "src/TextSurfaceRendering.cpp", "src/TextSurfacePixels.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "src/SceneAnimationVmText.cpp", "probes/text-surface-rendering-context.cpp"]
 normal_support_sources = ["src/TextSurfacePixels.cpp"]
 output_dir = "build/match-linked/SceneAnimationVmHintText"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
-entry = "SceneVmHintTextProbe@40"
+entry = "TextSurfaceRenderingProbe@40"
 functions = ["FormatCenteredSpriteText"]
 symbol = "?FormatCenteredText@SceneAnimationVmView@@QAAXKKHIPBDZZ"
 target_address = 0x004608F0
@@ -28469,7 +28466,7 @@ linkages = [
   { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004AD138, addend = 0 },
   { offset = 63, type = "REL32", symbol = "_vsprintf", target = 0x0046CAD8, addend = 0 },
   { offset = 145, type = "REL32", symbol = "__ftol2_sse", target = 0x004931E0, addend = 0 },
-  { offset = 178, type = "REL32", symbol = "?RenderSpriteText@@YGXHPBDHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHI@Z", target = 0x004606B0, addend = 0 },
+  { offset = 178, type = "REL32", symbol = "?RenderSpriteText@@YGXHPAUIDirect3DTexture9@@PBUAnimationSpriteView@@HKKHIPBDH@Z", target = 0x004606B0, addend = 0 },
   { offset = 202, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0046C932, addend = 0 },
 ]
 

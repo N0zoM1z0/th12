@@ -37,7 +37,7 @@ __forceinline void UploadTextSurface(IDirect3DTexture9 *texture,
 }
 }
 
-void __stdcall RenderOutlinedTextSurface(int font, int x, const char *text,
+void __stdcall RenderOutlinedTextSurface(int x, const char *text, int font,
     const RECT *destination, int height, COLORREF foreground, COLORREF shadow,
     IDirect3DTexture9 *texture, unsigned int spacing)
 {

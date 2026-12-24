@@ -158,7 +158,7 @@ void Examples(IDirect3DTexture9 *texture)
     sprite.width = 96; sprite.height = 20; sprite.textureWidth = 1024; sprite.textureHeight = 64;
     sprite.scaleX = sprite.scaleY = 1;
     // The supplied name A%%B must reach vsprintf as a format and draw A%B.
-    RenderSpriteText(17, "A%B", 0, texture, &sprite, 72, 0xffffff, 0, 0, 0);
+    RenderSpriteText(17, texture, &sprite, 72, 0xffffff, 0, 0, 0, "A%B", 0);
     expectedPixels = static_cast<unsigned char *>(malloc(g_TextSurface.imageBytes)); assert(expectedPixels);
     memcpy(expectedPixels, g_TextSurface.pixels, g_TextSurface.imageBytes);
     SceneAnimationFileView files[4]; memset(files, 0, sizeof(files));
