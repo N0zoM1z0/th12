@@ -3,6 +3,15 @@
 #include "ErrorLog.hpp"
 #include <string.h>
 
+namespace
+{
+__forceinline void SetSessionHostFilename(const char *name)
+{
+    g_SecondaryProgramFilename[0] = 0;
+    strcat(g_SecondaryProgramFilename, name);
+}
+}
+
 int __stdcall LoadSessionHostState(SessionHostStorageView *self)
 {
     self->retainedFile = reinterpret_cast<AnimationFileView *>(
@@ -16,14 +25,12 @@ int __stdcall LoadSessionHostState(SessionHostStorageView *self)
     {
         self->data = g_SessionRetainedHostData;
         TraceSessionHostState(g_SessionHostCachedStateTrace,
-            g_SessionHostAssetTable[6 + 2*g_SessionHostPrimarySelection + g_SessionHostSecondarySelection]);
+            g_SessionHostAssetTable[g_SessionHostSecondarySelection + 2*g_SessionHostPrimarySelection + 6]);
         g_SessionRetainedHostData = 0;
     }
     else
     {
-        g_SecondaryProgramFilename[0] = 0;
-        strcat(g_SecondaryProgramFilename,
-            g_SessionHostAssetTable[6 + 2*g_SessionHostPrimarySelection + g_SessionHostSecondarySelection]);
+        SetSessionHostFilename(g_SessionHostAssetTable[g_SessionHostSecondarySelection + 2*g_SessionHostPrimarySelection + 6]);
         self->data = LoadResourceFile(g_SecondaryProgramFilename, 0, 0);
         if (!self->data)
         {
