@@ -29,6 +29,11 @@ __forceinline unsigned int &Slot(TitleSceneView *scene, int slot)
 {
     return reinterpret_cast<unsigned int *>(scene->unknown2c8)[slot];
 }
+// The animation services take the stored word by reference as an id.
+__forceinline const AnimationVmId &VmId(const unsigned int &value)
+{
+    return reinterpret_cast<const AnimationVmId &>(value);
+}
 __forceinline bool CharacterLocked(const CharacterClearFlags *stored, int index)
 {
     return !(stored->flags[index * 2] & 0x10) &&
@@ -46,10 +51,20 @@ __forceinline void SetRow(MenuSelectionView &selection, int value)
     if (count) selection.position.current = ClampRow(value, count);
     else selection.position.current = value;
 }
+// Up and down move the cursor; returns whether the row changed.
+__forceinline bool NavigateList(MenuSelectionView &selection)
+{
+    selection.position.previous = selection.position.current;
+    if (MenuInputActive(0x10))
+        MoveMenuSelection(&selection, -1);
+    if (MenuInputActive(0x20))
+        MoveMenuSelection(&selection, 1);
+    return selection.position.previous != selection.position.current;
+}
 __forceinline AnimationVmId RelatedId(RenderBatchView *renderer, unsigned int &id, int script)
 {
     SceneAnimationVmView *root = reinterpret_cast<SceneAnimationVmView *>(
-        FindAnimationVmById(renderer, AnimationVmId(id)));
+        FindAnimationVmById(renderer, VmId(id)));
     if (!root) id = 0;
     for (SceneVmNodeView *node = &root->drawNode; node; node = node->next)
         if (node->vm->scriptId == script)
@@ -114,14 +129,14 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
             const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(111, 0, 23, 0);
             Slot(scene, 111) = id.value;
         }
-        SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 143)), 1);
+        SignalSecondaryAnimationEvent(VmId(Slot(scene, 143)), 1);
         Slot(scene, 143) = 0;
         {
             const AnimationVmId id = static_cast<SceneAnimationFileView *>(scene->menuFile)->CreateVmId(143, 0, 23, 0);
             Slot(scene, 143) = id.value;
         }
-        SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 143)), 3);
-        SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 143)),
+        SignalAndExecuteAnimationEvent(VmId(Slot(scene, 143)), 3);
+        SignalSecondaryAnimationEvent(VmId(Slot(scene, 143)),
             static_cast<short>(scene->selection.position.current + 17));
         SetConfigurationMenuState(menu, 1);
         ScoreRecordingWorkspaceView *workspace =
@@ -137,16 +152,11 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
             SetConfigurationMenuState(menu, 2);
         break;
     case 2:
-        scene->selection.position.previous = scene->selection.position.current;
-        if (MenuInputActive(0x10))
-            MoveMenuSelection(&scene->selection, -1);
-        if (MenuInputActive(0x20))
-            MoveMenuSelection(&scene->selection, 1);
-        if (scene->selection.position.previous != scene->selection.position.current)
+        if (NavigateList(scene->selection))
         {
             QueueMenuSound(0, 10);
-            SignalAndExecuteAnimationEvent(AnimationVmId(Slot(scene, 143)), 3);
-            SignalSecondaryAnimationEvent(AnimationVmId(Slot(scene, 143)),
+            SignalAndExecuteAnimationEvent(VmId(Slot(scene, 143)), 3);
+            SignalSecondaryAnimationEvent(VmId(Slot(scene, 143)),
                 static_cast<short>(scene->selection.position.current + 7));
         }
         if (g_InputState.pressed & 0x102)
@@ -177,8 +187,8 @@ int __stdcall UpdateTitleState6(TitleSceneView *scene)
             SetConfigurationMenuPage(menu, 7);
             int old = g_SessionHostPrimarySelection;
             int character = scene->selection.position.current;
-            g_SessionHostPrimarySelection = character;
-            g_TitleSavedCharacterIndex = character;
+            g_SessionHostPrimarySelection = scene->selection.position.current;
+            g_TitleSavedCharacterIndex = g_SessionHostPrimarySelection;
             PushMenuSelection(&scene->selection);
             scene->selection.position.count = 3;
             if (old != character)

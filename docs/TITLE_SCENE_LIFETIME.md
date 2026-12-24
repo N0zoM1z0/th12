@@ -1588,3 +1588,19 @@ state switch instead of after the range check, and the delayed difficulty
 value stays in `ECX` across the selection call where native uses `EDI`. The
 earlier normal-COFF selector no longer applies with the confirmed
 `__stdcall` selection signature.
+
+## Exact character page and the factory convention, 2026-12-24
+
+`UpdateTitleState6` (4452D0, 1,892 bytes) replays with zero differences.
+
+- The unit must link the whole animation object graph (relations, VM, pool,
+  publishing, script binding, execution). With only the factory linked, LTCG
+  passed the factory position in EDI; the target passes it in ECX. The caller
+  then swaps the registers that hold the constants 0 and 1. Other title pages
+  that link only `SceneAnimationFactory.cpp` are likely to have the same defect.
+- The factory wrapper is inlined, so the linked field names `CreateVmId`.
+- `SignalAndExecuteAnimationEvent` needs a caller with a varying event, or the
+  constant 3 is propagated into it and the callers stop loading EBX.
+- Up and down navigation is one `bool` helper, and the confirm case rereads the
+  selection and then copies the global: `g_TitleSavedCharacterIndex =
+  g_SessionHostPrimarySelection`.

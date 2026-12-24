@@ -32658,11 +32658,10 @@ linkages = [
 ]
 
 [units.update-title-character-page]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleCharacterPage.cpp"
 inputs = ["src/TitleCharacterPage.hpp", "src/TitleSceneLifetime.hpp", "src/MenuJoystick.hpp", "src/SceneAnimationFactory.hpp", "src/AnimationVmFlagBit.hpp", "src/AnimationVmScriptLookup.hpp", "src/ScoreRecordingWorkspace.hpp", "src/SessionHostState.hpp", "src/SoundEffectEnqueue.hpp"]
-support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmFlagBit.cpp", "src/SoundEffectEnqueue.cpp", "probes/title-character-page-context.cpp"]
+support_sources = ["src/ConfigurationMenuState.cpp", "src/MenuSelection.cpp", "src/MenuPrimarySelection.cpp", "src/SceneAnimationFactory.cpp", "src/TitleAnimationSlotCreation.cpp", "src/TitleAnimationSlotControl.cpp", "src/AnimationVmLookup.cpp", "src/AnimationVmEvents.cpp", "src/AnimationVmScriptLookup.cpp", "src/AnimationVmFlagBit.cpp", "src/SoundEffectEnqueue.cpp", "src/SceneAnimationRelations.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/AnimationVmExecution.cpp", "src/AnimationVmRelatedScript.cpp", "src/StageTween.cpp", "probes/title-character-page-context.cpp"]
 output_dir = "build/match-linked/TitleCharacterPage"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "TitleCharacterPageProbe@36"
@@ -32674,9 +32673,9 @@ linkages = [
   { offset = 23, type = "DIR32", local = true, target = 0x00445A20 },
   { offset = 38, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004B0CA8, addend = 0 },
   { offset = 51, type = "DIR32", symbol = "?g_ReplayRecordingWorkspace@@3PAUReplayRecordingWorkspacePrefixView@@A", target = 0x004B451C, addend = 0 },
-  { offset = 387, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 387, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 414, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
-  { offset = 445, type = "REL32", symbol = "?CreateSceneAnimationVmId@@YG?AUAnimationVmId@@PAXHHPBUCameraVector@@I@Z", target = 0x004615A0, addend = 0 },
+  { offset = 445, type = "REL32", symbol = "?CreateVmId@SceneAnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@HI@Z", target = 0x004615A0, addend = 0 },
   { offset = 466, type = "REL32", symbol = "?SignalAndExecuteAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x004619E0, addend = 0 },
   { offset = 486, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00461970, addend = 0 },
   { offset = 498, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUMenuJoystickView@@H@Z", target = 0x0043EF40, addend = 0 },

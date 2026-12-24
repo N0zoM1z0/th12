@@ -3,6 +3,7 @@
 #include "AnimationVmScriptLookup.hpp"
 #include "AnimationVmFlagBit.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "AnimationVmEvents.hpp"
 #include "InputBackend.hpp"
 #include "SessionHostState.hpp"
 #include "RuntimeSessionStart.hpp"
@@ -26,6 +27,8 @@ extern "C" int __stdcall TitleCharacterPageProbe(int operation, TitleSceneView *
     case 6: return reinterpret_cast<int>(&g_SecondaryActorDifficulty);
     case 7: return reinterpret_cast<int>(&g_ReplayRecordingWorkspace);
     case 8: return reinterpret_cast<int>(&g_RenderBatch);
+    // Other pages pass other events to the same event service.
+    case 9: SignalAndExecuteAnimationEvent(AnimationVmId(*id), static_cast<short>(script)); return 0;
     default: return CreateSceneAnimationVmId(file, script, layer, position, flags).value;
     }
 }
