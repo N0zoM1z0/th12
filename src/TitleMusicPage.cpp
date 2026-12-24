@@ -1,5 +1,3 @@
-// The owner compares and converts under the fast x87 model (fiadd operands).
-#pragma float_control(precise, off)
 #include "TitleMusicPage.hpp"
 #include "TitleMusicData.hpp"
 #include "TitleSceneLifetime.hpp"
@@ -114,7 +112,6 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
 {
     MenuJoystickView *menu = reinterpret_cast<MenuJoystickView *>(scene);
     MusicRoomFields *room = reinterpret_cast<MusicRoomFields *>(scene);
-    MenuSelectionView &selection = scene->selection;
     SessionMainRuntimePrefixView *runtime =
         reinterpret_cast<SessionMainRuntimePrefixView *>(&g_MainRuntime);
 
@@ -124,7 +121,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
         if (scene->time.current == 1)
         {
             scene->selection.position.count = 6;
-            ResetSelection(selection);
+            ResetSelection(scene->selection);
             if (!scene->exitVmId)
             {
                 const AnimationVmId id = static_cast<SceneAnimationFileView *>(
@@ -132,16 +129,15 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
                 scene->exitVmId = id.value;
             }
             CreateTitleAnimationSlot(scene, 115);
-            unsigned int size;
-            char *cursor = reinterpret_cast<char *>(LoadResourceFile(
-                g_TitleMusicCommentFilename, &size, 0));
-            scene->pendingStorage = cursor;
             int tracks = 0;
+            int remaining;
+            char *cursor = reinterpret_cast<char *>(LoadResourceFile(
+                g_TitleMusicCommentFilename, reinterpret_cast<unsigned int *>(&remaining), 0));
+            scene->pendingStorage = cursor;
             if (!cursor) goto CloseMusicRoom;
-            int remaining = static_cast<int>(size);
             while (remaining > 0)
             {
-                if (*cursor == '@')
+                if (*cursor != '#' && *cursor == '@')
                 {
                     cursor = ReadTitleMusicCommentLine(cursor + 1, &remaining, room->filenames[tracks]);
                     cursor = ReadTitleMusicCommentLine(cursor, &remaining, room->titles[tracks]);
@@ -153,7 +149,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
                     cursor = SkipTitleMusicCommentLine(cursor, &remaining);
             }
             scene->selection.position.count = tracks;
-            ResetSelection(selection);
+            ResetSelection(scene->selection);
             room->firstVisible = 0;
             room->trackCount = tracks;
             for (int line = 0; line < 8; ++line)
@@ -184,11 +180,11 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
                 else
                     vm->FormatPositionedText(0, 0xffffff, 0, 0, 0, g_TitleMusicLockedTrackFormat, track + 1);
                 SetTrackVisible(vm, track, room->firstVisible);
-                if (track == selection.position.current) position.x -= 4.0;
+                if (track == scene->selection.position.current) position.x -= 4.0;
                 TweenTrack(vm, position);
-                if (track == selection.position.current) position.x += 4.0;
+                if (track == scene->selection.position.current) position.x += 4.0;
                 position.y += 20.0;
-                vm->Notify(static_cast<short>(track == selection.position.current ? 2 : 3));
+                vm->Notify(static_cast<short>(track == scene->selection.position.current ? 2 : 3));
             }
         }
         if (scene->time.current >= 10)
@@ -205,33 +201,33 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
         break;
     case 2:
         StepComment(scene, room);
-        selection.position.previous = selection.position.current;
+        scene->selection.position.previous = scene->selection.position.current;
         if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
             MoveMenuSelection(&scene->selection, -1);
         if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
             MoveMenuSelection(&scene->selection, 1);
-        if (selection.position.previous != selection.position.current)
+        if (scene->selection.position.previous != scene->selection.position.current)
         {
             QueueMenuSound(0, 10);
-            if (selection.position.current < room->firstVisible)
-                room->firstVisible = selection.position.current;
-            else if (selection.position.current >= room->firstVisible + 10)
-                room->firstVisible = selection.position.current - 9;
+            if (scene->selection.position.current < room->firstVisible)
+                room->firstVisible = scene->selection.position.current;
+            else if (scene->selection.position.current >= room->firstVisible + 10)
+                room->firstVisible = scene->selection.position.current - 9;
             CameraVector position = {64.0f,
                 static_cast<float>(96.0 - room->firstVisible * 20.0), 0.0f};
             for (int track = 0; track < room->trackCount; ++track)
             {
                 SceneAnimationVmView *vm = TrackVm(room->trackIds[track]);
                 SetTrackVisible(vm, track, room->firstVisible);
-                if (track == selection.position.current) position.x -= 4.0;
+                if (track == scene->selection.position.current) position.x -= 4.0;
                 float distance = static_cast<float>(fabs(vm->position.y - position.y));
                 if (!(distance < 40.0f))
                     vm->position = position;
                 else
                     TweenTrack(vm, position);
-                if (track == selection.position.current) position.x += 4.0;
+                if (track == scene->selection.position.current) position.x += 4.0;
                 position.y += 20.0;
-                vm->Notify(static_cast<short>(track == selection.position.current ? 2 : 3));
+                vm->Notify(static_cast<short>(track == scene->selection.position.current ? 2 : 3));
             }
             if (room->commentLine >= 8)
                 room->lockedPreview = 0;
@@ -240,7 +236,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
         {
             for (int line = 0; line < 8; ++line)
                 SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(room->commentIds[line]), 3);
-            room->commentTrack = selection.position.current;
+            room->commentTrack = scene->selection.position.current;
             room->commentLine = 0;
             scene->time.SetFrame(-1);
             if (!HeardTracks()[room->commentTrack] && !room->lockedPreview)
@@ -255,7 +251,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
                 room->lockedPreview = 1;
                 return 0;
             }
-            QueueMusicWaveRequest(0, room->filenames[selection.position.current]);
+            QueueMusicWaveRequest(0, room->filenames[scene->selection.position.current]);
             if (runtime->settings & 0x10)
                 EnqueueSoundCommand(&g_SoundManagerQueue, 4, 0, "dummy");
             EnqueueSoundCommand(&g_SoundManagerQueue, 2, 0, "dummy");
@@ -270,7 +266,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
             if (scene->pendingStorage)
                 free(scene->pendingStorage);
             scene->pendingStorage = 0;
-            PopMenuSelection(&selection);
+            PopMenuSelection(&scene->selection);
             for (int track = 0; track < room->trackCount; ++track)
                 SignalSecondaryAnimationEvent(reinterpret_cast<const AnimationVmId &>(room->trackIds[track]), 1);
             for (int line = 0; line < 8; ++line)
@@ -290,7 +286,7 @@ int __stdcall UpdateTitleState13(TitleSceneView *scene)
             SetConfigurationMenuPage(menu, 1);
             QueueMusicWaveRequest(0, g_TitleMusicWaveFilename);
             PlaySessionMusic(0, 0);
-            PopMenuSelection(&selection);
+            PopMenuSelection(&scene->selection);
         }
         break;
     }

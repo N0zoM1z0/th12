@@ -7,6 +7,7 @@
 #include "AnimationVmBindings.hpp"
 #include "ResourceFile.hpp"
 #include "SoundQueue.hpp"
+#include "AnimationVmDirectEvent.hpp"
 
 extern "C" int __stdcall TitleMusicPageProbe(int operation, TitleSceneView *scene,
     char *cursor, int *remaining, char *destination, RenderBatchView *renderer,
@@ -24,6 +25,9 @@ extern "C" int __stdcall TitleMusicPageProbe(int operation, TitleSceneView *scen
     case 7: SignalSecondaryAnimationEvent(AnimationVmId(id), script); return 0;
     case 8: reinterpret_cast<SceneAnimationVmView *>(position ? 0 : file)->FormatPositionedText(script, flags, id, layer, static_cast<unsigned int>(operation), cursor); return 0;
     case 5: EnqueueSoundCommand(reinterpret_cast<SoundManagerQueueView *>(file), script, layer, cursor); return 0;
+    // Other scenes raise other events on their animations.
+    case 9: NotifyAnimationVmDirectEvent(reinterpret_cast<AnimationEventVmView *>(file),
+        static_cast<short>(script)); return 0;
     default: return CreateSceneAnimationVmId(file, script, layer, position, flags).value;
     }
 }
