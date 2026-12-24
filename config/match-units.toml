@@ -28652,7 +28652,6 @@ linkages = [
 ]
 
 [units.save-hint-text]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/HintDataSaving.cpp"
 inputs = ["src/HintDataSaving.hpp", "src/HintData.hpp", "src/SharedFile.hpp"]

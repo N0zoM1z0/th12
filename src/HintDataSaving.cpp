@@ -17,7 +17,7 @@ __forceinline void WriteHintRecordLine(const char *line)
     {
         DWORD written;
         WriteFile(g_SharedFile, line, length, &written, 0);
-        if (written != length)
+        if (length != written)
         {
             CloseHandle(g_SharedFile);
             UnlockSharedFile();
@@ -50,13 +50,15 @@ int __stdcall SaveHintText(HintOwnerView *owner)
         WriteSharedFile(line, static_cast<unsigned int>(strlen(line)));
         sprintf(line, "#\r\n");
         WriteSharedFile(line, static_cast<unsigned int>(strlen(line)));
-        __time64_t now;
-        _time64(&now);
-        tm *local = _localtime64(&now);
-        sprintf(line, "#                                Time-stamp: <%.4d/%.2d/%.2d %.2d:%.2d>\r\n",
-            local->tm_year + 1900, local->tm_mon + 1, local->tm_mday,
-            local->tm_hour, local->tm_min);
-        WriteSharedFile(line, static_cast<unsigned int>(strlen(line)));
+        {
+            __time64_t now;
+            _time64(&now);
+            tm *local = _localtime64(&now);
+            sprintf(line, "#                                Time-stamp: <%.4d/%.2d/%.2d %.2d:%.2d>\r\n",
+                local->tm_year + 1900, local->tm_mon + 1, local->tm_mday,
+                local->tm_hour, local->tm_min);
+            WriteSharedFile(line, static_cast<unsigned int>(strlen(line)));
+        }
         sprintf(line, "\r\n\r\n");
         WriteSharedFile(line, static_cast<unsigned int>(strlen(line)));
         sprintf(line, "Version = %s\r\n\r\n", "0.0");
@@ -69,7 +71,11 @@ int __stdcall SaveHintText(HintOwnerView *owner)
             {
                 HintDataView *hint = node->data;
                 HintListLink *next = node->next;
-                if (hint->remain != 0)
+                if (hint->remain == 0)
+                {
+                    node = next;
+                    continue;
+                }
                 {
                     if (count == 0)
                     {
@@ -78,7 +84,8 @@ int __stdcall SaveHintText(HintOwnerView *owner)
                         sprintf(line, "Stage : %d\r\n\r\n", stage);
                         WriteHintRecordLine(line);
                     }
-                    sprintf(line, "Tips\r\n");
+                    // The native call passes the stage, which the format ignores.
+                    sprintf(line, "Tips\r\n", stage);
                     WriteHintRecordLine(line);
                     // For negative remain the native owner writes the unchanged
                     // previous Tips line a second time; retain that behavior.
@@ -106,7 +113,7 @@ int __stdcall SaveHintText(HintOwnerView *owner)
                     WriteHintRecordLine(line);
                     sprintf(line, "\tScale\t: %.1f\r\n", static_cast<double>(hint->scale));
                     WriteHintRecordLine(line);
-                    sprintf(line, "End\r\n\r\n");
+                    sprintf(line, "End\r\n\r\n", stage);
                     WriteHintRecordLine(line);
                     if (++count >= 255) break;
                 }
