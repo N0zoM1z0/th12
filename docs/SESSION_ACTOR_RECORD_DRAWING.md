@@ -55,13 +55,14 @@ maintained 0040A020 pool update and returns that result. The pool's
 different bit 1/bit 10 conjunction is an inner tick-suppression
 condition, not the registered callback's gate.
 
-The selected cold graph contains both actual pool and record tick
-owners and the registered callback pointer. Its complete 40-byte
-primary owner binds both native fields at their exact offsets, with
-three differing bytes (30, 32, 38): the private pool input is EDI
-instead of ESI. The pool contribution is 256/265 with all six external
-roles. No exact credit. The real-CRT callback fixture links the actual
-pool update, observes the tick boundary, checks both outer gate bits,
-the inner pause combination, the 2000-slot sentinel, list order, live
-count, and timer advancement. All examples pass. It is not a claim of
-original-game runtime equivalence.
+The selected cold graph links the registered callback pointer with the
+complete record-tick context. The 40-byte callback is exact. An earlier graph
+with only the pool and tick owners made LTCG pass the pool's owner in EDI, which
+differed from the target's ESI in three bytes. The pool pass itself
+(`update-session-actor-record-pool`) is now 265/265 bytes with 83 of 86
+instructions aligned: the remaining difference is where the two pushes and the
+record pointer load are scheduled between the list clears. The real-CRT callback
+fixture links the actual pool update, observes the tick boundary, checks both
+outer gate bits, the inner pause combination, the 2000-slot sentinel, list
+order, live count, and timer advancement. All examples pass. It is not a claim
+of original-game runtime equivalence.

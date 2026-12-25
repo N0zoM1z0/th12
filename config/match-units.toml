@@ -37430,11 +37430,10 @@ linkages = [
 ]
 
 [units.session-actor-files-update-callback]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SessionActorRecordUpdateCallback.cpp"
 inputs = ["src/SessionActorRecordUpdateCallback.hpp", "src/RuntimeSessionLifetime.hpp"]
-support_sources = ["src/SessionActorRecordPoolUpdate.cpp", "src/SessionActorRecordTick.cpp", "probes/session-actor-record-update-callback-context.cpp"]
+support_sources = ["src/SessionActorRecordRecycle.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryContactRectangle.cpp", "src/SecondaryGraze.cpp", "src/AnimationVmDirectEvent.cpp", "src/StageTimerOffset.cpp", "src/SessionActorRecordBounce.cpp", "src/SessionActorRecordBounds.cpp", "src/AnimationVmExecution.cpp", "probes/session-actor-record-tick-context.cpp", "src/SessionActorRecordTravelControl.cpp", "src/RecordPolarPairs.cpp", "src/SessionActorRecordPositionControl.cpp", "src/SessionActorRecordRetargetControl.cpp", "src/SecondaryContact.cpp", "src/SessionActorRecordVelocityControl.cpp", "src/SessionActorRecordAccelerationControl.cpp", "src/SessionActorRecordHomingControl.cpp", "src/AngleDifferenceCopies.cpp", "src/SessionActorRecordWrapControl.cpp", "src/TitleMusicPage.cpp", "src/TitleMusicData.cpp", "src/SessionActorRecordTick.cpp", "probes/session-actor-record-update-callback-context.cpp", "src/SessionActorRecordPoolUpdate.cpp"]
 output_dir = "build/match-linked/SessionActorRecordUpdateCallback"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
 entry = "SessionActorRecordUpdateCallbackProbe@8"
@@ -40509,3 +40508,18 @@ relocations = [
     { offset = 95, type = "DIR32", symbol = "?g_FrameClockOrigin@@3NA", target = 0x004CF448, addend = 0 },
     { offset = 114, type = "DIR32", symbol = "?g_FrameClockOrigin@@3NA", target = 0x004CF448, addend = 0 },
 ]
+
+[units.update-session-actor-record-pool]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SessionActorRecordPoolUpdate.cpp"
+inputs = ["src/SessionActorFilesLifetime.hpp", "src/SessionActorEmissionFields.hpp", "src/SessionActorRecordTick.hpp", "src/RuntimeSessionLifetime.hpp"]
+support_sources = ["src/SessionActorRecordRecycle.cpp", "src/SessionActorEmission.cpp", "src/SessionActorEmissionRequest.cpp", "src/SessionActorRecordPolar.cpp", "src/SessionActorRecordSprite.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationPreservingBinding.cpp", "src/AnimationVmTimers.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryActorGeometry.cpp", "src/SessionActorRecordTransition.cpp", "src/SessionActorRecordCleanup.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationPool.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SoundEffectEnqueue.cpp", "src/SecondaryContactClassification.cpp", "src/SecondaryContactRectangle.cpp", "src/SecondaryGraze.cpp", "src/AnimationVmDirectEvent.cpp", "src/StageTimerOffset.cpp", "src/SessionActorRecordBounce.cpp", "src/SessionActorRecordBounds.cpp", "src/AnimationVmExecution.cpp", "probes/session-actor-record-tick-context.cpp", "src/SessionActorRecordTravelControl.cpp", "src/RecordPolarPairs.cpp", "src/SessionActorRecordPositionControl.cpp", "src/SessionActorRecordRetargetControl.cpp", "src/SecondaryContact.cpp", "src/SessionActorRecordVelocityControl.cpp", "src/SessionActorRecordAccelerationControl.cpp", "src/SessionActorRecordHomingControl.cpp", "src/AngleDifferenceCopies.cpp", "src/SessionActorRecordWrapControl.cpp", "src/TitleMusicPage.cpp", "src/TitleMusicData.cpp", "src/SessionActorRecordTick.cpp", "src/SessionActorRecordUpdateCallback.cpp", "probes/session-actor-record-update-callback-context.cpp"]
+output_dir = "build/match-linked/SessionActorRecordPoolUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/Oi", "/GL"]
+entry = "SessionActorRecordUpdateCallbackProbe@8"
+functions = ["UpdateSessionActorRecordPool"]
+symbol = "?UpdateSessionActorRecordPool@@YAHPAUSessionActorFilesStorageView@@@Z"
+target_address = 0x0040A020
+size = 265
+linkages = []

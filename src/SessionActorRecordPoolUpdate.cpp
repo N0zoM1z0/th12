@@ -65,15 +65,14 @@ int UpdateSessionActorRecordPool(SessionActorFilesStorageView *owner)
         int current = timer.current;
         timer.previous = current;
         const float *scale = timer.scale;
-        if (*scale > 0.9900000095367432 && 1.0099999904632568f > *scale)
+        if (*scale > static_cast<double>(0.99f) && *scale < 1.01f)
         {
             timer.current = static_cast<int>(static_cast<unsigned int>(current) + 1u);
             timer.fraction = static_cast<float>(timer.fraction + 1.0);
         }
         else
         {
-            float fraction = timer.fraction + *scale;
-            timer.fraction = fraction;
+            float fraction = timer.fraction += *scale;
             timer.current = static_cast<int>(fraction);
         }
     }

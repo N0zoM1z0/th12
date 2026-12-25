@@ -7916,3 +7916,12 @@ changes). The same arms also showed that the target reloads `g_RenderBatch` for
 each lookup rather than caching it in the layout helper. When a candidate is
 much smaller, compare per-case sizes and look for a `jmp` into a sibling arm
 before looking for missing source.
+
+## A wrong private register usually means a small link graph, 2026-12-25
+
+The actor record update callback differed in three bytes because LTCG passed
+the pool owner in EDI. The target uses ESI. No source change was needed:
+linking the unit with the support list of the largest related unit
+(`tick-session-actor-record`) made it exact, and took the pool pass from
+256/265 to 265/265 bytes. Before editing the source of a small inexact owner,
+relink it with the biggest recipe that shares its callees.
