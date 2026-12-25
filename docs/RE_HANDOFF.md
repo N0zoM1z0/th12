@@ -58,6 +58,27 @@ re-measure before relying on them.
 | [Retained item worker `00425C20`](SECONDARY_ITEM_UPDATE.md#restore-the-vector-step-float-predicates-and-box-locals) — `update-secondary-item-pool` | **5,044/5,072**, native `8Ch` frame, 1,019/1,268 aligned. Open: register assignment, release tail merging, cancel-block placement. |
 | [Actor state `00413840`](ACTOR_STATE_UPDATE.md#tween-result-type-and-private-motion-convention-2026-12-23) — `update-secondary-actor-state` | **4,764/4,773**, 1,259/1,261 instructions, native `5Ch` frame, 1,082 aligned ignoring stack slots. Open: slot order, register rotation around the inlined script selection, and the unthreaded second distortion test. |
 
+## Fast measurements, 2026-12-25
+
+Candidate/native sizes from the private fast builder. None is exact.
+
+| Unit | Size | Note |
+| --- | --- | --- |
+| `execute-session-retained-animation` | 4,196/4,468 | Frame `50h`/`48h` |
+| `create-secondary-item` | 1,799/1,798 | Position still arrives in EAX; other link contexts swap EBX/EBP |
+| `initialize-secondary-ribbon-effect` | 1,511/1,511 | 437/437 instructions; one `LEA EDI` sits one instruction early in the history copy |
+| `run-secondary-ending-controller` | 1,704/1,700 | Frame `70h` as native; register order remains |
+| `update-ending-script` | 1,600/1,664 | Effect-replacement cases still shorter |
+| `update-title-stage-selection` | 1,016/1,016 | Six hunks, index evaluation order |
+| `area-laser-infinite` | 1,613/1,594 | 453/453 instructions; native copies operator temporaries through integer registers |
+| `area-laser-line`, `area-laser-line-rectangle` | 1,593/1,537, 1,541/1,583 | |
+| `tick-session-actor-record` | 1,630/1,586 | |
+| `initialize-session-references` | 1,568/1,557 | |
+| `update-reference-active-state` | 1,631/1,606 | |
+| `laser-line-packed-commands`, `laser-curve-packed-commands` | 1,596/1,604, 1,684/1,712 | |
+| `update-stage-scene-storage` | 1,789/1,742 | |
+| `start-replay-session` | 1,438/1,487 | |
+
 Untried and cheap: the dispatcher and animation VM links compile
 `align(8)` math sources with `/GL`, which was found to
 [change conventions elsewhere](KNOWLEDGE_BASE.md#aligned-math-wrappers-compiled-with-gl-change-conventions-2026-12-24).
