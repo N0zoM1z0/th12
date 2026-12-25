@@ -7,6 +7,8 @@
 #include "SessionGrazeValue.hpp"
 #include "SessionScore.hpp"
 
+int __stdcall PlaySessionMusic(int track, int index);
+
 // The registered host graph and the alternate tick caller, plus independent
 // callers of the shared VM services so their arguments stay variable as in
 // the full program. This non-runnable graph exists only for comparison.
@@ -31,6 +33,8 @@ extern "C" int __stdcall RetainedExecutionProbe(int operation, SessionHostStorag
     case 8: return GetRoundedSessionGrazeValue(
         reinterpret_cast<const SecondaryGrazeSettingsView *>(host));
     case 9: reinterpret_cast<SessionScoreView *>(host)->AddRawScore(script); break;
+    // The title and ending callers request the other music track.
+    case 10: return PlaySessionMusic(script, layer);
     case 4: SignalSecondaryAnimationEvent(AnimationVmId(id), static_cast<short>(script)); break;
     case 5: SignalAndExecuteAnimationEvent(AnimationVmId(id), static_cast<short>(script)); break;
     default: return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));
