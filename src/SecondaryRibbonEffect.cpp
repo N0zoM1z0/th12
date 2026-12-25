@@ -2,6 +2,7 @@
 #include "AnimationDrawingViews.hpp"
 #include "AngleMath.hpp"
 #include "StageTween.hpp"
+#include "StageTimerFrame.hpp"
 #include <stdlib.h>
 #include <string.h>
 
@@ -21,10 +22,11 @@ int __fastcall InitializeSecondaryRibbonEffect(SceneAnimationVmView *vm,
     effect->motion.position = head;
     effect->motion.angle = NormalizeAngle(NormalizeAngle(input->angle));
     effect->motion.speed = 32.0f;
-    effect->history[0] = head;
+    CameraVector *history = effect->history;
+    history[0] = head;
     // Native forward-overlapping MOVSD propagates the first point to the tail.
     for (int index = 1; index < 12; ++index)
-        effect->history[index] = effect->history[index - 1];
+        history[index] = history[index - 1];
     if (g_SecondaryActorReferences)
     {
         effect->area = CreateSecondaryCircularDamage(g_SecondaryActorReferences,
@@ -33,29 +35,31 @@ int __fastcall InitializeSecondaryRibbonEffect(SceneAnimationVmView *vm,
         effect->area->width = 128.0f;
         effect->area->height = 24.0f;
     }
+    AnimationDrawVmView *drawing = reinterpret_cast<AnimationDrawVmView *>(vm);
+    const AnimationQuadUv *corners = drawing->corners;
+    SecondaryRibbonVertex *vertex = effect->vertices;
     float phase = 0.0f;
     *reinterpret_cast<int *>(vm->unknown3fc) = 12;
-    AnimationDrawVmView *drawing = reinterpret_cast<AnimationDrawVmView *>(vm);
     for (int index = 0; index < 12; ++index)
     {
-        SecondaryRibbonVertex &left = effect->vertices[index * 2];
-        left.color = 0xffffffff;
-        left.rhw = 1.0f;
-        reinterpret_cast<unsigned char *>(&left.color)[3] =
+        vertex->rhw = 1.0f;
+        vertex->color = 0xffffffff;
+        reinterpret_cast<unsigned char *>(&vertex->color)[3] =
             static_cast<unsigned char>(255 - index * 255 / 12);
-        left.u = drawing->offsetU + drawing->corners[0].u;
-        left.v = phase;
-        left.position = effect->history[index];
-        SecondaryRibbonVertex &right = effect->vertices[index * 2 + 1];
-        right.rhw = 1.0f;
-        right.color = 0xffffffff;
-        reinterpret_cast<unsigned char *>(&right.color)[3] =
+        vertex->u = drawing->offsetU + corners[0].u;
+        vertex->v = phase;
+        vertex->position = effect->history[index];
+        ++vertex;
+        vertex->rhw = 1.0f;
+        vertex->color = 0xffffffff;
+        reinterpret_cast<unsigned char *>(&vertex->color)[3] =
             static_cast<unsigned char>(192 - index * 192 / 12);
-        right.u = drawing->offsetV + drawing->corners[1].u;
-        right.v = phase;
-        right.position = effect->history[index];
+        vertex->u = drawing->offsetV + corners[1].u;
+        vertex->v = phase;
+        vertex->position = effect->history[index];
+        ++vertex;
         phase = static_cast<float>(128.0 / effect->motion.speed + phase);
     }
-    SetStageTimer(&effect->time, 0);
+    AssignStageTimerFrame(&effect->time, 0);
     return 0;
 }
