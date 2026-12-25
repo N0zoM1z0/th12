@@ -109,7 +109,7 @@ int __stdcall UpdateTitleState14(TitleSceneView *scene)
                 }
                 else if (key == 89)
                 {
-                    if (!fields->cursor) return 1;
+                    if (!fields->cursor) break;
                     fields->name[--fields->cursor] = ' ';
                 }
                 else if (key == 90)

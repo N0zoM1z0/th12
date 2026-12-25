@@ -101,14 +101,23 @@ Small open items next to the text chain:
 The main title page `0043FDE0` is exact. Apply its findings first to the other
 title pages ([notes](TITLE_SCENE_LIFETIME.md#exact-main-title-page-2026-12-23)): no
 return inside a case, every switch arm written out, lookups that clear a stale id.
-The counts below predate the `SelectMenuItem` member change; re-measure them.
+Title pages still open, candidate/native, measured 2026-12-25: difficulty
+1,588/1,604; high score 1,468/1,484; replay save 1,480/1,484; shot
+1,372/1,396; music 2,568/2,588; stage selection 1,016/1,016. Character 1,872/1,892,
+history 2,672/2,656, replay list 1,360/1,408, scene dispatcher 1,176/1,184 and
+replay selection drawing 1,215/1,180 are older figures. The options owners are
+exact. Their shared source forms are in the knowledge base.
 
-Title pages still open, candidate/native: character 1,872/1,892; difficulty
-1,592/1,604; high score 1,476/1,484; replay save 1,456/1,484; replay list
-1,360/1,408; history 2,672/2,656; music 2,456/2,588; shot 1,280/1,396; stage
-selection 1,028/1,016; scene dispatcher 1,176/1,184; replay selection drawing
-1,215/1,180. The options owners are exact. Their shared source forms are in the
-knowledge base.
+- Replay save: nine hunks. The target copies both names with a pointer
+  difference (`[eax+edx]`), the candidate with two pointers. Local pointers,
+  reference forms, `#pragma intrinsic` and extra temporaries earlier in the
+  function do not change it.
+- Difficulty: the target keeps zero in EDI in the Extra branch and reloads
+  EBX before the fourth rank check. Workspace and clear-check helper shapes do
+  not produce either.
+- High score: the cursor-zero `return 1` is a `break`, which gives the native
+  late `EBX`/`ESI` saves. The candidate still keeps 0 and 1 in EBX/EBP where the
+  target pushes immediates and never saves EBP.
 
 The three [pause and replay menu owners](REPLAY_PAUSE_STATES.md#source-order-selection-references-and-the-selection-signature)
 are exact. Their method applies to the other owners: register rotation and
