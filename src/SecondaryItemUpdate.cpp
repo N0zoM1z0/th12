@@ -69,7 +69,7 @@ __forceinline SceneAnimationFileView *ItemFile()
 
 __forceinline float &HomingSpeed(SecondaryItemView &item)
 {
-    return reinterpret_cast<float &>(item.unknown9bc);
+    return item.unknown9bc;
 }
 
 __forceinline float ReferenceSpeed(const SessionReferencesLifetimePrefixView *reference)

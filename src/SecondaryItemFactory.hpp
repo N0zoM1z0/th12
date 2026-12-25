@@ -12,7 +12,9 @@ struct SecondaryItemView
     SecondaryItemVelocity velocity;
     float velocityZ, unknown984;
     SceneVmTimer firstTime, secondTime;
-    int state, type, unknown9b8, unknown9bc, variant, unknown9c4;
+    int state, type, unknown9b8;
+    float unknown9bc;
+    int variant, unknown9c4;
     unsigned char unknown9c8[0x10];
     void ApplyPowerPickup();
 };

@@ -19,6 +19,37 @@ inline void BindItemVm(SceneAnimationVmView &vm,SceneAnimationFileView *file,int
     vm.unknown498[4]=0x10;
     file->BindScript(&vm,script);
 }
+__forceinline AnimationVmId SpawnItemMarker(SceneAnimationFileView *file,const CameraVector *position)
+{
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
+        ++g_MainRuntime.criticalDepth[9];
+    }
+    ++file->unknown130;
+    SceneAnimationVmView *vm = AllocateSceneAnimationVm();
+    vm->flags2 |= 1;
+    vm->layer = 23;
+    if (!position)
+    {
+        CameraVector zero = {0.0f, 0.0f, 0.0f};
+        vm->offset = zero;
+    }
+    else
+    {
+        vm->offset.x = static_cast<float>(position->x + 32.0 + 192.0);
+        vm->offset.y = static_cast<float>(position->y + 16.0);
+        vm->offset.z = position->z;
+    }
+    file->BindScript(vm, 100);
+    AnimationVmId id = PublishSceneVmPrimaryBack(vm);
+    if (g_MainRuntime.flags & 0x8000)
+    {
+        LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
+        --g_MainRuntime.criticalDepth[9];
+    }
+    return id;
+}
 }
 
 SecondaryItemView *__stdcall CreateSecondaryItem(int type,
@@ -75,7 +106,8 @@ SecondaryItemView *__stdcall CreateSecondaryItem(int type,
             item->unknown984=0;
             item->type=type;
             item->unknown9b8=0;
-            item->animationId=CreateSceneAnimationVmId(g_SecondaryActorFiles->file,type+0xa5,23,NULL,0).value;
+            const AnimationVmId id=reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file)->CreateVmId(type+0xa5,NULL,23,0);
+            item->animationId=id.value;
             item->primaryVm.color=0xffffffffu;
             return item;
         }
@@ -121,31 +153,8 @@ SecondaryItemView *__stdcall CreateSecondaryItem(int type,
         if(type==4 || type==5 || type==6 || type==7)
         {
             SceneAnimationFileView *file=reinterpret_cast<SceneAnimationFileView *>(g_SecondaryActorFiles->file);
-            if(g_MainRuntime.flags&0x8000)
-            {
-                EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
-                ++g_MainRuntime.criticalDepth[9];
-            }
-            ++file->unknown130;
-            SceneAnimationVmView *vm=AllocateSceneAnimationVm();
-            vm->flags2|=1;
-            vm->layer=23;
-            const CameraVector *at=&item->position;
-            if(!at) vm->offset.x=vm->offset.y=vm->offset.z=0;
-            else
-            {
-                vm->offset.x=static_cast<float>(at->x+32.0+192.0);
-                vm->offset.y=static_cast<float>(at->y+16.0);
-                vm->offset.z=at->z;
-            }
-            file->BindScript(vm,100);
-            PublishSceneVmPrimaryBack(vm);
-            if(g_MainRuntime.flags&0x8000)
-            {
-                LeaveCriticalSection(&g_MainRuntime.criticalSections[9]);
-                --g_MainRuntime.criticalDepth[9];
-            }
-            QueueMenuSound(50);
+            SpawnItemMarker(file,&item->position);
+            QueueMenuSound(0,50);
         }
         item->unknown9b8=0;
         item->type=type;

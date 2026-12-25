@@ -17,7 +17,7 @@ __declspec(noinline) int __stdcall TrySecondaryItemEndingTransition(SecondaryIte
                 item->velocity.x = 0.0f;
                 item->velocity.y = 0.0f;
                 // The 9BCh field is a float in the movement paths of 00425C20.
-                *reinterpret_cast<float *>(&item->unknown9bc) = 0.0f;
+                item->unknown9bc = 0.0f;
                 return 1;
             }
             break;

@@ -123,7 +123,12 @@ int __stdcall UpdateSessionReferences(SessionReferencesLifetimePrefixView *self)
         SetSecondaryReferenceRefreshFlags(reinterpret_cast<SecondaryReferenceStateView *>(self));
         fields.actionDelay = 0;
         fields.actionValue = 0;
-        if (self->contactTime.current < 30)
+        if (self->contactTime.current >= 30)
+        {
+            SweepSessionActorRecords(1);
+            TransitionSessionObjects(0, 1);
+        }
+        else
         {
             float radius = static_cast<float>(self->contactTime.current * 512.0 / 30.0 + 64.0);
             CleanupSessionActorRecordsInCircle(&fields.savedPosition, radius, 0, 1);
@@ -131,11 +136,6 @@ int __stdcall UpdateSessionReferences(SessionReferencesLifetimePrefixView *self)
             CleanupSessionActorRecordsInCircle(&fields.savedPosition, innerRadius, 0, 0);
             ApplyAreaToSessionObjects(&fields.savedPosition, radius, 0, 1);
             ApplyAreaToSessionObjects(&fields.savedPosition, innerRadius, 0, 0);
-        }
-        else
-        {
-            SweepSessionActorRecords(1);
-            TransitionSessionObjects(0, 1);
         }
         if (self->contactTime.current < 60) break;
         self->state = 1;

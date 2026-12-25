@@ -14597,7 +14597,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryItemFactory.cpp"
 inputs = ["src/SecondaryItemFactory.hpp"]
-support_sources = ["src/SecondaryDropMath.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-item-factory-context.cpp"]
+support_sources = ["src/SecondaryDropMath.cpp", "src/SceneAnimationFactory.cpp", "src/SceneAnimationVm.cpp", "src/SceneAnimationScriptBinding.cpp", "src/SceneAnimationPublishing.cpp", "src/SceneAnimationPool.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/SoundEffectEnqueue.cpp", "probes/secondary-item-factory-context.cpp", "src/SecondaryDropDistribution.cpp", "src/SecondaryDropEmission.cpp", "src/Random.cpp", "src/AngleMath.cpp", "probes/secondary-drop-emission-context.cpp"]
 support_profiles = { "src/SecondaryDropMath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/fp:fast"] }
 output_dir = "build/match-linked/SecondaryItemFactory"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
