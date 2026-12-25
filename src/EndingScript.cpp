@@ -41,7 +41,7 @@ __forceinline void ReplaceEffect(EndingSceneAnimationsView *self)
     ReleaseSecondaryAnimation(AnimationVmId(*id));
     *id = 0;
     EndingInstruction *instruction = Instruction(self);
-    AnimationVmId created = CreateSceneAnimationVmId(self->files[instruction->arguments[1]], instruction->arguments[2], 23, 0, 0);
+    const AnimationVmId created = reinterpret_cast<SceneAnimationFileView *>(self->files[instruction->arguments[1]])->CreateVmId(instruction->arguments[2], 0, 23, 0);
     self->effectIds[Instruction(self)->arguments[0]] = created.value;
 }
 __forceinline void AdvanceInstruction(EndingSceneAnimationsView *self)
