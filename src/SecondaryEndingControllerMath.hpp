@@ -12,7 +12,7 @@ inline int Product(int first, int second)
 {
     return static_cast<int>(static_cast<unsigned int>(first) * static_cast<unsigned int>(second));
 }
-__forceinline float Factor(int mode, float value)
+__forceinline float Factor(int mode, const float &value)
 {
     if (mode == 2)
         return static_cast<float>(value >= 1.0f ? 8.0 : value >= 0.5f ? 6.0 : 2.0 + value * 4.0 * 2.0);
@@ -29,7 +29,8 @@ __forceinline void Notify(SecondaryEndingControllerView *self, SecondaryItemView
     SecondaryEndingControllerSettings *settings =
         reinterpret_cast<SecondaryEndingControllerSettings *>(&g_SessionSettings);
     int quotient = settings->score / 100;
-    int base = quotient - quotient % 10;
+    int unit = 10;
+    int base = quotient - quotient % unit;
     if (includeFirst)
     {
         int first = Product(self->firstCount, base);

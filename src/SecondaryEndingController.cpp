@@ -53,22 +53,20 @@ void __cdecl RunSecondaryEndingController()
         --g_MainRuntime.criticalDepth[9];
     }
     CameraVector effectPosition;
-    effectPosition.x = static_cast<float>(self->actor->state.world.position.x + 32.0 + 192.0);
-    effectPosition.y = static_cast<float>(self->actor->state.world.position.y + 16.0);
-    effectPosition.z = self->actor->state.world.position.z;
+    const CameraVector &source = self->actor->state.world.position;
+    effectPosition.x = static_cast<float>(source.x + 32.0 + 192.0);
+    effectPosition.y = static_cast<float>(source.y + 16.0);
+    effectPosition.z = source.z;
     for (int count = 0; count < 10; ++count)
         CreateSecondaryRetainedEffect(1, &effectPosition);
 
     SecondaryItemView *item = NULL;
-    if (self->secondCount)
-    {
-        if (self->firstCount)
-            item = CreateSecondaryItem(18, &self->actor->state.world.position, -1.57079637f, 0.0f);
-        else
-            item = CreateSecondaryItem(17, &self->actor->state.world.position, -1.57079637f, 0.0f);
-    }
+    if (self->secondCount && self->firstCount)
+        item = CreateSecondaryItem(18, &self->actor->state.world.position, -1.57079637f, 0.0f);
     else if (self->firstCount)
         item = CreateSecondaryItem(16, &self->actor->state.world.position, -1.57079637f, 0.0f);
+    else if (self->secondCount)
+        item = CreateSecondaryItem(17, &self->actor->state.world.position, -1.57079637f, 0.0f);
     if (item)
     {
         EndingMath::Item(item).firstCount = self->firstCount;
@@ -82,7 +80,7 @@ void __cdecl RunSecondaryEndingController()
     case 1:
         if (item)
         {
-            EndingMath::Item(item).factor = settings->current < settings->limit ? 1.0f : 2.0f;
+            EndingMath::Item(item).factor = settings->current >= settings->limit ? 2.0f : 1.0f;
             EndingMath::Notify(self, item, true);
         }
         CreateSecondaryItem(4, &self->actor->state.world.position, -1.57079637f, 2.2f);
