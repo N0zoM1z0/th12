@@ -7423,6 +7423,7 @@ artifact_kind = "linked-pe"
 source = "src/StageSceneCulling.cpp"
 inputs = ["src/StageSceneObjects.hpp"]
 support_sources = ["src/StageSceneLayer.cpp", "src/StagePerspectiveCamera.cpp", "src/Camera.cpp", "src/CameraMath.cpp", "src/RenderBatch.cpp", "probes/stage-scene-culling-context.cpp"]
+normal_support_sources = ["src/CameraMath.cpp"]
 output_dir = "build/match-linked/StageSceneCulling"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "StageSceneCullingProbe@28"

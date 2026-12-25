@@ -5,6 +5,14 @@ extern "C" CameraVector *WINAPI D3DXVec3ProjectArray(CameraVector *,unsigned int
     const CameraVector *,unsigned int,const D3DVIEWPORT9 *,const D3DMATRIX *,
     const D3DMATRIX *,const D3DMATRIX *,unsigned int);
 
+static __forceinline float UpperBound(float extent,float center)
+{
+    return static_cast<float>(extent+center);
+}
+static __forceinline float LowerBound(float center,float extent)
+{
+    return static_cast<float>(center-extent);
+}
 static __forceinline void ExtendStageBounds(const CameraVector &point,
     float &smallestX,float &largestX,float &smallestY,float &largestY)
 {
@@ -31,20 +39,23 @@ int __stdcall CullStageSceneObject(const StageSceneObjectView *object,
     const double half=0.5;
     CameraVector halfExtents={static_cast<float>(object->extents.x*half),
         static_cast<float>(object->extents.y*half),static_cast<float>(object->extents.z*half)};
-    float maxX=static_cast<float>(halfExtents.x+object->position.x);
-    float maxY=static_cast<float>(halfExtents.y+object->position.y);
-    float maxZ=static_cast<float>(halfExtents.z+object->position.z);
-    float minX=static_cast<float>(object->position.x-halfExtents.x);
-    float minY=static_cast<float>(object->position.y-halfExtents.y);
-    float minZ=static_cast<float>(object->position.z-halfExtents.z);
     CameraVector corners[16]={
-        {maxX,maxY,maxZ},{maxX,maxY,minZ},{maxX,minY,maxZ},{maxX,minY,minZ},
-        {minX,maxY,maxZ},{minX,maxY,minZ},{minX,minY,maxZ},{minX,minY,minZ},
-        {object->position.x,minY,minZ},{object->position.x,maxY,minZ},
-        {object->position.x,minY,maxZ},{object->position.x,maxY,maxZ},
-        {object->position.x,minY,object->position.z},{object->position.x,maxY,object->position.z},
-        {object->position.x,minY,static_cast<float>(object->position.z-halfExtents.z*half)},
-        {object->position.x,maxY,static_cast<float>(object->position.z+halfExtents.z*half)}
+        {UpperBound(halfExtents.x,object->position.x),UpperBound(halfExtents.y,object->position.y),UpperBound(halfExtents.z,object->position.z)},
+        {UpperBound(halfExtents.x,object->position.x),UpperBound(halfExtents.y,object->position.y),LowerBound(object->position.z,halfExtents.z)},
+        {UpperBound(halfExtents.x,object->position.x),LowerBound(object->position.y,halfExtents.y),UpperBound(halfExtents.z,object->position.z)},
+        {UpperBound(halfExtents.x,object->position.x),LowerBound(object->position.y,halfExtents.y),LowerBound(object->position.z,halfExtents.z)},
+        {LowerBound(object->position.x,halfExtents.x),UpperBound(halfExtents.y,object->position.y),UpperBound(halfExtents.z,object->position.z)},
+        {LowerBound(object->position.x,halfExtents.x),UpperBound(halfExtents.y,object->position.y),LowerBound(object->position.z,halfExtents.z)},
+        {LowerBound(object->position.x,halfExtents.x),LowerBound(object->position.y,halfExtents.y),UpperBound(halfExtents.z,object->position.z)},
+        {LowerBound(object->position.x,halfExtents.x),LowerBound(object->position.y,halfExtents.y),LowerBound(object->position.z,halfExtents.z)},
+        {object->position.x,LowerBound(object->position.y,halfExtents.y),LowerBound(object->position.z,halfExtents.z)},
+        {object->position.x,UpperBound(halfExtents.y,object->position.y),LowerBound(object->position.z,halfExtents.z)},
+        {object->position.x,LowerBound(object->position.y,halfExtents.y),UpperBound(halfExtents.z,object->position.z)},
+        {object->position.x,UpperBound(halfExtents.y,object->position.y),UpperBound(halfExtents.z,object->position.z)},
+        {object->position.x,LowerBound(object->position.y,halfExtents.y),object->position.z},
+        {object->position.x,UpperBound(halfExtents.y,object->position.y),object->position.z},
+        {object->position.x,LowerBound(object->position.y,halfExtents.y),static_cast<float>(object->position.z-halfExtents.z*half)},
+        {object->position.x,UpperBound(halfExtents.y,object->position.y),static_cast<float>(object->position.z+halfExtents.z*half)}
     };
     D3DMATRIX translation;
     translation._12=translation._13=translation._14=translation._21=

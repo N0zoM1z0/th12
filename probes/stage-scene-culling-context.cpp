@@ -5,7 +5,7 @@ extern "C" int __stdcall StageSceneCullingProbe(int operation,StageSceneStorageV
     const StageSceneObjectView *object,const CameraVector *offset,float distanceSquared,
     StagePerspectiveCameraView *camera,int layer)
 {
-    if(operation==0)return CullStageSceneObject(object,offset,distanceSquared,camera);
+    if(operation==0)return 0;
     if(operation==1)return DrawStageSceneLayer(stage,layer);
     ApplyStagePerspectiveCamera(camera);return 0;
 }

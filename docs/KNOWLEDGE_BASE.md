@@ -7886,14 +7886,20 @@ Formatter buffers of 132 bytes (not 128) explain the `460760`/`460800` frames.
 - The load order of a commutative float add followed how the array base was
   formed; a local `const AnimationQuadUv *corners` flipped it.
 
-## Stage culling: held-back change
+## Stage culling bounds, 2026-12-25
 
 For `403F10`, repeating the bound expressions inside the corner initializer and
-removing the probe's direct call gave the native `1F4h` frame without stack
+removing the probe's direct call give the native `1F4h` frame without stack
 alignment (342 of 429 aligned, previously 219). `CameraMath.cpp` also has to be
-plain COFF. The change is not applied: nine exact units link
-`StageSceneCulling.cpp`, and with it the comparisons of
-`draw-stage-scene-overlay-integrated` and
-`begin-retained-stage-scene-transition` failed. The same comparisons on the
-unchanged source could not finish on the loaded machine, so the cause is not
-established. Replay all nine before applying it.
+plain COFF. The owner is still not exact. The only ledger unit linking
+`StageSceneCulling.cpp`, `begin-primary-stage-scene-transition`, replays.
+
+## Only the recipe named in the ledger row is accepted evidence
+
+`match-units.toml` keeps several recipes for one address. A failing recipe that
+no `matches.csv` row names is not a broken exact unit:
+`draw-stage-scene-overlay-integrated`, `begin-retained-stage-scene-transition`
+and `update-secondary-scripts` fail on unchanged source while the ledger's
+`draw-stage-scene-overlay`, `begin-retained-stage-scene-transition-inline` and
+`update-secondary-scripts-actor-context` are the accepted recipes. Select
+replays from the `unit` column of `matches.csv`.
