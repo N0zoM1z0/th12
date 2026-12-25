@@ -80,10 +80,16 @@ Candidate/native sizes from the private fast builder. None is exact.
 | `update-stage-scene-storage` | 1,789/1,742 | |
 | `start-replay-session` | 1,438/1,487 | |
 
-Untried and cheap: the dispatcher and animation VM links compile
-`align(8)` math sources with `/GL`, which was found to
-[change conventions elsewhere](KNOWLEDGE_BASE.md#aligned-math-wrappers-compiled-with-gl-change-conventions-2026-12-24).
-Move those sources to `normal_support_sources` and re-measure first.
+Tried on 2026-12-25 without gain, so do not repeat them:
+
+- Plain COFF for the remaining math, laser initialization or script-binding
+  sources in the actor dispatcher, animation VM, item worker, actor state and
+  retained interpreter links. No size or alignment improvement worth keeping;
+  the laser packed-command links did gain slightly from it.
+- Animation VM float operand helpers. The native VM keeps the instruction in
+  ESI and the candidate in EDI; per-case edits did not change that assignment.
+- Stage selection: local pointer, reference and two-dimensional record forms
+  all produce the same code.
 
 Small open items next to the text chain:
 
