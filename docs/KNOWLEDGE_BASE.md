@@ -7873,3 +7873,27 @@ takes the right values in the wrong registers, try the declaration order before
 changing the body.
 
 Formatter buffers of 132 bytes (not 128) explain the `460760`/`460800` frames.
+
+## Source forms from 2026-12-25
+
+- Write consecutive array elements through a running pointer (`p->x = ...; ++p;`)
+  when the original advances one register between them. `T &left = a[i * 2]`
+  references fold into one base with fixed offsets (ribbon effect `469530`).
+- A by-value float parameter is copied to a temporary; `const float &` restores
+  a direct memory compare (ending controller factor).
+- `idiv` by a register holding a constant means the divisor was a non-const
+  local, for example `int unit = 10;`.
+- The load order of a commutative float add followed how the array base was
+  formed; a local `const AnimationQuadUv *corners` flipped it.
+
+## Stage culling: held-back change
+
+For `403F10`, repeating the bound expressions inside the corner initializer and
+removing the probe's direct call gave the native `1F4h` frame without stack
+alignment (342 of 429 aligned, previously 219). `CameraMath.cpp` also has to be
+plain COFF. The change is not applied: nine exact units link
+`StageSceneCulling.cpp`, and with it the comparisons of
+`draw-stage-scene-overlay-integrated` and
+`begin-retained-stage-scene-transition` failed. The same comparisons on the
+unchanged source could not finish on the loaded machine, so the cause is not
+established. Replay all nine before applying it.
