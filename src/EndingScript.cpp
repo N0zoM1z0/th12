@@ -53,7 +53,7 @@ __forceinline void AdvanceInstruction(EndingSceneAnimationsView *self)
 int __stdcall UpdateEndingScript(EndingSceneAnimationsView *self)
 {
     if (self->stateFlags & 4) return 0;
-    while (static_cast<int>(Instruction(self)->frame) <= self->scriptTime.current)
+    while (self->scriptTime.current >= static_cast<int>(Instruction(self)->frame))
     {
         EndingInstruction *instruction = Instruction(self);
         switch (instruction->opcode)
