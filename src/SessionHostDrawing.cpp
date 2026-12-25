@@ -69,6 +69,11 @@ __forceinline SceneAnimationVmView *FindOverlayVm(RenderBatchView *renderer, uns
     if (!vm) id = 0;
     return vm;
 }
+__forceinline CameraVector OverlayPoint(float x, float y)
+{
+    CameraVector point = {x, y, 0.0f};
+    return point;
+}
 __forceinline int ArchivedStageScore()
 {
     const ScoreRecordingWorkspaceView *workspace = static_cast<const ScoreRecordingWorkspaceView *>(g_ReplayRecordingWorkspace);
@@ -106,14 +111,18 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
     RenderBatchView *const volatile &liveRenderer = g_RenderBatch;
     RenderBatchView *renderer = liveRenderer;
     AsciiSceneView *ascii;
-    if (FindOverlayVm(renderer, overlay.bonusId))
+    CameraVector pos;
+    if (!FindOverlayVm(renderer, overlay.bonusId))
+        ascii = g_AsciiScene;
+    else
     {
         CameraVector pos = {224.0f, 200.0f, 0.0f};
         SceneAnimationVmView *vm = FindOverlayVm(renderer, overlay.bonusId);
+        const unsigned char alpha = VmAlpha(vm);
         ascii = g_AsciiScene;
         ascii->mode = 0;
         ascii->alignment = 0;
-        Alpha(ascii) = VmAlpha(vm);
+        Alpha(ascii) = alpha;
         TextVariant(ascii) = 1;
         Font(ascii) = 3;
         QueueAsciiGroupedNumber(&pos, overlay.bonus);
@@ -124,12 +133,12 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
         ascii->mode = 1;
         ascii->alignment = 1;
     }
-    else
-        ascii = g_AsciiScene;
 
     if (effect.effectActive)
     {
-        CameraVector pos = {222.0f, 192.0f, 0.0f};
+        pos.x = 222.0f;
+        pos.y = 192.0f;
+        pos.z = 0.0f;
         SceneAnimationVmView *vm = FindOverlayVm(liveRenderer, effect.effectId);
         const OverlayDistortionTime *distortion = reinterpret_cast<const OverlayDistortionTime *>(g_StageDistortionGate);
         if (!distortion)
@@ -154,7 +163,7 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
             const OverlayDistortionTime *current = reinterpret_cast<const OverlayDistortionTime *>(g_StageDistortionGate);
             pos.x = 266.0f;
             pos.y = 198.0f;
-            ascii->QueueTextFormat(&pos, "%.2ds", (current->frames % 60) * 100 / 60);
+            ascii->QueueTextFormat(&pos, "%.2ds", (current->frames - current->frames / 60 * 60) * 100 / 60);
 
             ascii = g_AsciiScene;
             pos.x = 222.0f;
@@ -194,7 +203,7 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
             const OverlayHostFields::LifeMarker &marker = overlay.markers[i];
             if (marker.position != 0.0f)
             {
-                const float ratio = overlay.displayedRatio > marker.position ? marker.position : overlay.displayedRatio;
+                const float ratio = marker.position < overlay.displayedRatio ? marker.position : overlay.displayedRatio;
                 rectangle.left = 40.0f;
                 rectangle.right = static_cast<float>(ratio * 330.0 + 40.0);
                 rectangle.top = 22.0f;
@@ -208,7 +217,9 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
 
     ascii = g_AsciiScene;
     Font(ascii) = 3;
-    CameraVector pos = {620.0f, 48.0f, 0.0f};
+    pos.x = 620.0f;
+    pos.y = 48.0f;
+    pos.z = 0.0f;
     Alpha(ascii) = VmAlpha(&host->primaryVms[0]);
     int highScore, highSuffix;
     if (g_StageResourceFlags & 0x10)
@@ -225,44 +236,39 @@ __declspec(noinline) int __stdcall DrawSessionHostOverlay(SessionHostStorageView
     ascii->mode = 2;
     ascii->alignment = 1;
     QueueAsciiGroupedNumber(&pos, DisplayedScore(highScore, highSuffix));
+    pos = OverlayPoint(500.0f, 72.0f);
     pos.x = 620.0f;
-    pos.y = 72.0f;
     QueueAsciiGroupedNumber(&pos, DisplayedScore(loaded.score, Settings().continueCount));
 
     ascii = g_AsciiScene;
     ascii->mode = 1;
     ascii->alignment = 1;
-    pos.x = 540.0f;
-    pos.y = 152.0f;
+    pos = OverlayPoint(540.0f, 152.0f);
     ascii->QueueTextFormat(&pos, "%d.", Settings().power / Settings().step);
     ascii = g_AsciiScene;
     Scale(ascii, 0.6f);
     pos.x = 560.0f;
-    // The native overlay reloads the working row before each offset.
-    pos.y = static_cast<float>(static_cast<const volatile float &>(pos.y) + 7.0);
+    pos.y = static_cast<float>(pos.y + 7.0);
     int step = Settings().step;
     ascii->QueueTextFormat(&pos, "%.2d", (Settings().power % step) * 100 / step);
     ascii = g_AsciiScene;
     Scale(ascii, 1.0f);
-    pos.y = static_cast<float>(static_cast<const volatile float &>(pos.y) - 7.0);
+    pos.y = static_cast<float>(pos.y - 7.0);
     pos.x = 574.0f;
     ascii->QueueTextFormat(&pos, "/%d.", Settings().powerLimit / Settings().step);
     ascii = g_AsciiScene;
     pos.x = 606.0f;
-    pos.y = static_cast<float>(static_cast<const volatile float &>(pos.y) + 7.0);
+    pos.y = static_cast<float>(pos.y + 7.0);
     Scale(ascii, 0.6f);
     ascii->QueueTextFormat(&pos, "00");
     ascii = g_AsciiScene;
     Scale(ascii, 1.0f);
     ascii->mode = 2;
     ascii->alignment = 1;
-    pos.x = 620.0f;
-    pos.y = 176.0f;
+    pos = OverlayPoint(620.0f, 176.0f);
     const int graze = Settings().value38 / 100;
     QueueAsciiGroupedNumber(&pos, graze - graze % 10);
-    pos.x = 620.0f;
-    pos.y = 200.0f;
-    pos.z = 0.0f;
+    pos = OverlayPoint(620.0f, 200.0f);
     QueueAsciiGroupedNumber(&pos, Settings().value9c);
     ascii = g_AsciiScene;
     ascii->selectedIndex = -1;
