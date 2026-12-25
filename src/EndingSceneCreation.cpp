@@ -2,6 +2,7 @@
 #include "ChainRegistration.hpp"
 #include "AsciiSceneLifetime.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "GameplaySceneLifetime.hpp"
 #include "RuntimeSessionLifetime.hpp"
 #include "SessionHostState.hpp"
@@ -37,6 +38,33 @@ struct EndingRecordFields
 };
 }
 
+namespace
+{
+__forceinline void SpawnEndingTransition(AsciiSceneView *ascii, float x, float y)
+{
+    CameraVector position = {x, y, 0.0f};
+    unsigned int &transition = ascii->transitionVmId;
+    if (!transition)
+    {
+        SceneAnimationFileView *file = static_cast<SceneAnimationFileView *>(ascii->transitionFile);
+        const AnimationVmId id = file->CreateVmId(18, &position, 23, 0);
+        transition = id.value;
+    }
+}
+}
+
+namespace
+{
+__forceinline ChainElement *NewEndingChain(ChainCallback callback, EndingSceneView *self)
+{
+    ChainElement *element = new EndingChainElement;
+    element->flags |= 3;
+    element->SetCallback(callback);
+    element->context = self;
+    return element;
+}
+}
+
 inline EndingSceneView::EndingSceneView()
 {
     memset(this, 0, sizeof(*this));
@@ -61,26 +89,18 @@ EndingSceneView *__cdecl CreateEndingScene()
 
 int __stdcall InitializeEndingScene(EndingSceneView *self)
 {
-    ChainElement *element = new EndingChainElement;
-    element->flags |= 3;
-    element->SetCallback(EndingSceneUpdateCallback);
-    element->context = self;
+    ChainElement *element = NewEndingChain(EndingSceneUpdateCallback, self);
     AddToUpdateChain(element, 29);
     self->updateChain = element;
-    element = new EndingChainElement;
-    element->flags |= 3;
-    element->SetCallback(EndingSceneDrawCallback);
-    element->context = self;
+    element = NewEndingChain(EndingSceneDrawCallback, self);
     AddToDrawChain(element, 54);
-    AsciiSceneView *ascii = g_AsciiScene;
-    CameraVector position = {480.0f, 392.0f, 0.0f};
     self->drawChain = element;
-    if (!ascii->transitionVmId)
-        ascii->transitionVmId = CreateSceneAnimationVmId(ascii->transitionFile, 18, 23, &position, 0).value;
+    SpawnEndingTransition(g_AsciiScene, 480.0f, 392.0f);
     self->scriptIndex = g_SessionHostSecondarySelection + 2 * g_SessionHostPrimarySelection;
     if (!g_SessionSettings.continueCount) self->scriptIndex += 6;
+    const unsigned int index = self->scriptIndex;
     EndingRecordFields &record = *reinterpret_cast<EndingRecordFields *>(g_ReplayRecordingWorkspace);
-    if (!record.seen[self->scriptIndex]) self->endingFlags |= 1;
+    if (!record.seen[index]) self->endingFlags |= 1;
     if (!record.alternateSeen) self->endingFlags |= 2;
     record.seen[self->scriptIndex] |= 1;
     if (g_SecondaryActorDifficulty >= 1) record.seen[self->scriptIndex] |= 0x10;
@@ -94,7 +114,7 @@ int __stdcall InitializeEndingScene(EndingSceneView *self)
         AppendLog(&g_RuntimeLog.buffer, g_SecondaryAnimationLoadError);
         return -1;
     }
-    unsigned char *data = static_cast<unsigned char *>(self->scriptData);
-    self->animations = new EndingSceneAnimationsView(data + *reinterpret_cast<int *>(data + 4));
+    self->animations = new EndingSceneAnimationsView(static_cast<unsigned char *>(self->scriptData) +
+        *reinterpret_cast<int *>(static_cast<unsigned char *>(self->scriptData) + 4));
     return 0;
 }
