@@ -457,7 +457,10 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             }
             ReplaySessionView *replay = g_ReplaySession;
             if (session->mode && (static_cast<const ReplayStartupPayloadView *>(replay->payload)->flags & 1))
-                goto openReplayEndMenu;
+            {
+                ShowReplayEndMenu();
+                break;
+            }
             if (g_StageVariant == 6)
             {
                 Host()->flags |= 0x20;
@@ -476,7 +479,10 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
                 SessionHostStorageView *host = Host();
                 Completion(host).rawBonus += bonus;
                 if (reinterpret_cast<const RetainedReplayMode *>(replay)->mode == 1)
-                    goto openReplayEndMenu;
+                {
+                    ShowReplayEndMenu();
+                    break;
+                }
                 host->flags |= 0x10;
                 Completion(host).finishFrames = 0;
                 CountClear(workspace);
@@ -492,7 +498,10 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
                 reinterpret_cast<SessionScoreView *>(&g_SessionSettings)->AddRawScore(static_cast<int>(bonus));
                 Completion(host).rawBonus += bonus;
                 if (reinterpret_cast<const RetainedReplayMode *>(replay)->mode == 1)
-                    goto openReplayEndMenu;
+                {
+                    ShowReplayEndMenu();
+                    break;
+                }
                 OpenCompletedReplayResultMenu();
                 CountClear(g_ReplayRecordingWorkspace);
             }
@@ -501,9 +510,6 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
                 SetNextRuntimeMode(&g_MainRuntime, 12);
                 AdvanceSessionStageVariant();
             }
-            break;
-        openReplayEndMenu:
-            ShowReplayEndMenu();
             break;
         }
         case 22:
