@@ -4,6 +4,8 @@
 #include "SceneAnimationFactory.hpp"
 #include "SceneAnimationVm.hpp"
 #include "AnimationVmBindings.hpp"
+#include "SessionGrazeValue.hpp"
+#include "SessionScore.hpp"
 
 // The registered host graph and the alternate tick caller, plus independent
 // callers of the shared VM services so their arguments stay variable as in
@@ -25,6 +27,10 @@ extern "C" int __stdcall RetainedExecutionProbe(int operation, SessionHostStorag
         layer, id, "%d", script); break;
     case 7: static_cast<SceneAnimationVmView *>(file)->FormatCenteredText(flags, 0,
         layer, id, "%d", script); break;
+    // Other owners pass their own settings blocks to the score providers.
+    case 8: return GetRoundedSessionGrazeValue(
+        reinterpret_cast<const SecondaryGrazeSettingsView *>(host));
+    case 9: reinterpret_cast<SessionScoreView *>(host)->AddRawScore(script); break;
     case 4: SignalSecondaryAnimationEvent(AnimationVmId(id), static_cast<short>(script)); break;
     case 5: SignalAndExecuteAnimationEvent(AnimationVmId(id), static_cast<short>(script)); break;
     default: return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(id)));

@@ -11,6 +11,6 @@ extern "C" int __stdcall AnimationVmSpriteByIdProbe(int kind,
         return reinterpret_cast<int>(FindAnimationVmById(renderer, AnimationVmId(*id)));
     if (kind == 1)
         return file->BindSprite(vm, sprite);
-    BindAnimationVmSpriteFromId(id, sprite);
+    BindAnimationVmSpriteFromId(*reinterpret_cast<const AnimationVmId *>(id), sprite);
     return 0;
 }

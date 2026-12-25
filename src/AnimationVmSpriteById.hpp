@@ -1,3 +1,4 @@
 #pragma once
+#include "AnimationVmId.hpp"
 
-void __stdcall BindAnimationVmSpriteFromId(const unsigned int *id, int sprite);
+void __stdcall BindAnimationVmSpriteFromId(const AnimationVmId &id, int sprite);

@@ -14,6 +14,7 @@
 #include "ReplayStartup.hpp"
 #include "RuntimeSessionStart.hpp"
 #include "SceneAnimationFactory.hpp"
+#include "SceneAnimationVm.hpp"
 #include "ScoreRecordingWorkspace.hpp"
 #include "SecondaryActorInstructionSetup.hpp"
 #include "SessionGrazeValue.hpp"
@@ -84,9 +85,7 @@ __forceinline const RetainedInstruction &Instruction(const SessionRetainedAnimat
 }
 __forceinline int IntOperand(const SessionRetainedAnimationStorageView *self)
 {
-    int operand;
-    memcpy(&operand, self->entry + sizeof(RetainedInstruction), sizeof(operand));
-    return operand;
+    return reinterpret_cast<const RetainedIntegerInstruction *>(self->entry)->operand;
 }
 __forceinline float HeightOperand(const SessionRetainedAnimationStorageView *self)
 {
@@ -117,6 +116,11 @@ __forceinline SceneAnimationVmView *FindTextVm(RenderBatchView *renderer, unsign
     SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(renderer, AnimationVmId(id)));
     if (!vm) id = 0;
     return vm;
+}
+__forceinline AnimationVmId SpawnRetainedVm(void *file, int script)
+{
+    const AnimationVmId id = static_cast<SceneAnimationFileView *>(file)->CreateVmId(script, 0, 23, 0);
+    return id;
 }
 __forceinline void Notify(const SessionRetainedAnimationStorageView *self, int slot, short event)
 {
@@ -153,9 +157,8 @@ __forceinline void CopyTextLayout(SessionRetainedAnimationStorageView *self, int
 __forceinline void DrawText(SessionRetainedAnimationStorageView *self, int slot, const char *text,
     int font, int x, unsigned int spacing)
 {
-    const unsigned int color = Color(self);
-    SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(ClearMissingAnimationId(&self->animationIds[slot]));
-    vm->FormatPositionedText(font, color, 0, x, spacing, text);
+    reinterpret_cast<SceneAnimationVmView *>(ClearMissingAnimationId(&self->animationIds[slot]))->
+        FormatPositionedText(font, Color(self), 0, x, spacing, text);
 }
 __forceinline void DrawStyledText(SessionRetainedAnimationStorageView *self, int slot, const char *text)
 {
@@ -176,18 +179,6 @@ __forceinline StoredCharacterRecordView &Record(ReplayRecordingWorkspacePrefixVi
 {
     return static_cast<ScoreRecordingWorkspaceView *>(workspace)->records[
         g_SessionHostSecondarySelection + g_SessionHostPrimarySelection * 2];
-}
-__forceinline StoredStageCellView &ClearCell(ReplayRecordingWorkspacePrefixView *workspace, int difficulty)
-{
-    // These are one-based stage numbers within each group of six cells.
-    const volatile int &primary = g_SessionHostPrimarySelection;
-    const volatile int &shot = g_SessionHostSecondarySelection;
-    const volatile unsigned int &stage = g_StageVariant;
-    const int bank = shot + primary * 2;
-    const unsigned int cell = difficulty * 6 + stage - 1;
-    StoredCharacterRecordView &record = static_cast<ScoreRecordingWorkspaceView *>(workspace)->records[bank];
-    return *reinterpret_cast<StoredStageCellView *>(reinterpret_cast<unsigned char *>(&record) +
-        offsetof(StoredCharacterRecordView, stages) + cell * sizeof(StoredStageCellView));
 }
 __forceinline void CountClear(ReplayRecordingWorkspacePrefixView *workspace)
 {
@@ -288,23 +279,22 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             Notify(self, 6, 3);
             break;
         case 3:
-            self->animationIds[2] = CreateSceneAnimationVmId(Host()->attachedFile, 52, 23, 0, 0).value;
+            self->animationIds[2] = SpawnRetainedVm(Host()->attachedFile, 52).value;
             break;
         case 1:
         {
             const int script = g_RetainedCharacterScripts[g_SessionHostPrimarySelection];
             AnimationFileView *file = reinterpret_cast<SessionReferencesLifetimePrefixView *>(g_SecondaryActorReferences)->file;
-            self->animationIds[0] = CreateSceneAnimationVmId(file, script, 23, 0, 0).value;
+            self->animationIds[0] = SpawnRetainedVm(file, script).value;
             break;
         }
         case 2:
             if (g_StageVariant == 5 && self->index >= 2)
-                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().alternate, 10, 23, 0, 0).value;
+                self->animationIds[1] = SpawnRetainedVm(MasterFiles().alternate, 10).value;
             else if (g_StageVariant == 7 && self->index >= 2)
-                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().alternate, 13, 23, 0, 0).value;
+                self->animationIds[1] = SpawnRetainedVm(MasterFiles().alternate, 13).value;
             else
-                self->animationIds[1] = CreateSceneAnimationVmId(MasterFiles().stage,
-                    g_RetainedStageScripts[g_StageVariant], 23, 0, 0).value;
+                self->animationIds[1] = SpawnRetainedVm(MasterFiles().stage, g_RetainedStageScripts[g_StageVariant]).value;
             break;
         case 25:
         {
@@ -385,9 +375,8 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
                     const int base = g_RetainedStage5SpriteBases[i];
                     if (base >= 0)
                     {
-                        const int sprite = IntOperand(self) + base;
-                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage5ChildScripts[i]);
-                        BindAnimationVmSpriteFromId(&id.value, sprite);
+                        BindAnimationVmSpriteFromId(FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage5ChildScripts[i]),
+                            IntOperand(self) + base);
                     }
                 }
             }
@@ -398,9 +387,8 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
                     const int base = g_RetainedStage7SpriteBases[i];
                     if (base >= 0)
                     {
-                        const int sprite = IntOperand(self) + base;
-                        const AnimationVmId id = FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage7ChildScripts[i]);
-                        BindAnimationVmSpriteFromId(&id.value, sprite);
+                        BindAnimationVmSpriteFromId(FindSecondaryAnimationByScript(&self->animationIds[1], g_RetainedStage7ChildScripts[i]),
+                            IntOperand(self) + base);
                     }
                 }
             }
@@ -444,18 +432,18 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             break;
         case 19:
             PlaySessionMusic(1, reinterpret_cast<int>(g_SessionHostAssetTable[14]));
-            CreateSceneAnimationVmId(Host()->retainedFile, 2, 23, 0, 0);
+            SpawnRetainedVm(Host()->retainedFile, 2);
             break;
         case 20:
             switch (g_StageVariant)
             {
-            case 1: self->animationIds[7] = CreateSceneAnimationVmId(MasterFiles().stage, 17, 23, 0, 0).value; break;
-            case 2: self->animationIds[7] = CreateSceneAnimationVmId(MasterFiles().stage, 21, 23, 0, 0).value; break;
-            case 3: self->animationIds[7] = CreateSceneAnimationVmId(MasterFiles().stage, 14, 23, 0, 0).value; break;
-            case 4: self->animationIds[7] = CreateSceneAnimationVmId(MasterFiles().stage, 23, 23, 0, 0).value; break;
-            case 5: self->animationIds[7] = CreateSceneAnimationVmId(MasterFiles().stage, 14, 23, 0, 0).value; break;
-            case 6: self->animationIds[7] = CreateSceneAnimationVmId(MasterFiles().stage, 16, 23, 0, 0).value; break;
-            case 7: self->animationIds[7] = CreateSceneAnimationVmId(MasterFiles().stage, 16, 23, 0, 0).value; break;
+            case 1: self->animationIds[7] = SpawnRetainedVm(MasterFiles().stage, 17).value; break;
+            case 2: self->animationIds[7] = SpawnRetainedVm(MasterFiles().stage, 21).value; break;
+            case 3: self->animationIds[7] = SpawnRetainedVm(MasterFiles().stage, 14).value; break;
+            case 4: self->animationIds[7] = SpawnRetainedVm(MasterFiles().stage, 23).value; break;
+            case 5: self->animationIds[7] = SpawnRetainedVm(MasterFiles().stage, 14).value; break;
+            case 6: self->animationIds[7] = SpawnRetainedVm(MasterFiles().stage, 16).value; break;
+            case 7: self->animationIds[7] = SpawnRetainedVm(MasterFiles().stage, 16).value; break;
             }
             break;
         case 21:
@@ -465,12 +453,10 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             UpdateSessionOwner43c4Selection();
             const RuntimeSessionStartView *session = reinterpret_cast<const RuntimeSessionStartView *>(g_SecondaryDialogueSession);
             ReplayRecordingWorkspacePrefixView *workspace = g_ReplayRecordingWorkspace;
-            const int difficulty = g_SecondaryActorDifficulty;
-            if (!session->mode && difficulty != 4)
+            if (!session->mode && g_SecondaryActorDifficulty != 4)
             {
-                ClearCell(workspace, difficulty).available = 1;
-                const volatile int &liveDifficulty = g_SecondaryActorDifficulty;
-                ClearCell(workspace, liveDifficulty).unknown004 = 1;
+                Record(workspace).stages[g_SecondaryActorDifficulty][g_StageVariant - 1].available = 1;
+                Record(workspace).stages[g_SecondaryActorDifficulty][g_StageVariant - 1].unknown004 = 1;
             }
             if (g_StageResourceFlags & 0x10)
             {
@@ -529,13 +515,14 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             break;
         }
         case 22:
-            QueueSessionMusicFade(g_StageVariant == 6 ? 8.0f : 2.0f);
+            if (g_StageVariant == 6)
+                QueueSessionMusicFade(8.0f);
+            else
+                QueueSessionMusicFade(2.0f);
             break;
         case 27:
         {
-            float seconds;
-            memcpy(&seconds, self->entry + sizeof(RetainedInstruction), sizeof(seconds));
-            QueueSessionMusicFade(seconds);
+            QueueSessionMusicFade(*reinterpret_cast<const float *>(self->entry + sizeof(RetainedInstruction)));
             break;
         }
         case 0:
