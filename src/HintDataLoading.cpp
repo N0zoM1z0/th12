@@ -140,11 +140,12 @@ int __stdcall LoadHintText(HintOwnerView *owner, const char *filename, int prima
             if (!primaryOnly)
             {
                 HintDataView *copy = new HintDataView;
+                HintListLink &link = copy->link;
                 *copy = *hint;
-                copy->link.data = copy;
-                copy->link.next = 0;
-                copy->link.previous = 0;
-                AppendHint(&owner->secondary[stage], &copy->link);
+                link.data = copy;
+                link.next = 0;
+                link.previous = 0;
+                AppendHint(&owner->secondary[stage], &link);
             }
         }
     }
