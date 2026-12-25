@@ -64,7 +64,7 @@ Candidate/native sizes from the private fast builder. None is exact.
 
 | Unit | Size | Note |
 | --- | --- | --- |
-| `execute-session-retained-animation` | 4,196/4,468 | Frame `50h`/`48h` |
+| `execute-session-retained-animation` | 4,372/4,468 | Frame `50h`/`48h`; styled-text tails still merge; completion case 12 bytes short |
 | `create-secondary-item` | 1,799/1,798 | Position still arrives in EAX; other link contexts swap EBX/EBP |
 | `initialize-secondary-ribbon-effect` | 1,511/1,511 | 437/437 instructions; one `LEA EDI` sits one instruction early in the history copy |
 | `run-secondary-ending-controller` | 1,704/1,700 | Frame `70h` as native; register order remains |

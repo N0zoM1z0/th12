@@ -107,13 +107,18 @@ __forceinline int Font(const SessionRetainedAnimationStorageView *self)
 {
     return (self->unknown090 >> 1) & 1;
 }
-__forceinline unsigned int Color(const SessionRetainedAnimationStorageView *self)
+__forceinline const unsigned int &Color(const SessionRetainedAnimationStorageView *self)
 {
-    return self->colors[self->unknown09c];
+    const int layout = self->unknown09c;
+    return self->colors[layout];
+}
+__forceinline const AnimationVmId &VmId(const unsigned int &value)
+{
+    return reinterpret_cast<const AnimationVmId &>(value);
 }
 __forceinline SceneAnimationVmView *FindTextVm(RenderBatchView *renderer, unsigned int &id)
 {
-    SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(renderer, AnimationVmId(id)));
+    SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(renderer, VmId(id)));
     if (!vm) id = 0;
     return vm;
 }
@@ -124,31 +129,19 @@ __forceinline AnimationVmId SpawnRetainedVm(void *file, int script)
 }
 __forceinline void Notify(const SessionRetainedAnimationStorageView *self, int slot, short event)
 {
-    SignalSecondaryAnimationEvent(AnimationVmId(self->animationIds[slot]), event);
+    SignalSecondaryAnimationEvent(VmId(self->animationIds[slot]), event);
 }
-__forceinline void CopyTextLayout(SessionRetainedAnimationStorageView *self, int layout, bool shareRenderer)
+__forceinline void CopyTextLayout(SessionRetainedAnimationStorageView *self, int layout)
 {
     self->unknown09c = layout;
     CopyAnimationVmOffsetFromId(&self->animationIds[3], &self->vectors[layout]);
     CopyAnimationVmOffsetFromId(&self->animationIds[4], &self->vectors[self->unknown09c]);
-    RenderBatchView *renderer = g_RenderBatch;
-    FindTextVm(renderer, self->animationIds[3])->extraOffset.y = 0.0f;
-    FindTextVm(shareRenderer ? renderer : g_RenderBatch, self->animationIds[4])->extraOffset.y = 0.0f;
+    FindTextVm(g_RenderBatch, self->animationIds[3])->extraOffset.y = 0.0f;
+    FindTextVm(g_RenderBatch, self->animationIds[4])->extraOffset.y = 0.0f;
     CopyAnimationVmOffsetFromId(&self->animationIds[5], &self->vectors[self->unknown09c]);
     CopyAnimationVmOffsetFromId(&self->animationIds[6], &self->vectors[self->unknown09c]);
-    SceneAnimationVmView *third = FindTextVm(g_RenderBatch, self->animationIds[5]);
-    RenderBatchView *lastRenderer;
-    if (layout == 2)
-    {
-        third->extraOffset.y = 0.0f;
-        lastRenderer = g_RenderBatch;
-    }
-    else
-    {
-        lastRenderer = g_RenderBatch;
-        third->extraOffset.y = 0.0f;
-    }
-    FindTextVm(lastRenderer, self->animationIds[6])->extraOffset.y = 0.0f;
+    FindTextVm(g_RenderBatch, self->animationIds[5])->extraOffset.y = 0.0f;
+    FindTextVm(g_RenderBatch, self->animationIds[6])->extraOffset.y = 0.0f;
     if (layout == 2) self->unknown090 |= 2;
     else self->unknown090 &= ~2u;
     self->unknown094 = 0;
@@ -322,9 +315,8 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
         case 5:
         {
             Notify(self, 1, 1);
-            const AnimationVmId extra(self->animationIds[7]);
             self->animationIds[1] = 0;
-            SignalSecondaryAnimationEvent(extra, 1);
+            SignalSecondaryAnimationEvent(VmId(self->animationIds[7]), 1);
             break;
         }
         case 6:
@@ -338,19 +330,19 @@ int __stdcall ExecuteSessionRetainedAnimation(SessionRetainedAnimationStorageVie
             Notify(self, 1, 3);
             Notify(self, 0, 2);
             Notify(self, 2, 2);
-            CopyTextLayout(self, 0, true);
+            CopyTextLayout(self, 0);
             break;
         case 8:
             Notify(self, 0, 3);
             Notify(self, 1, 2);
             Notify(self, 2, 3);
-            CopyTextLayout(self, 1, false);
+            CopyTextLayout(self, 1);
             break;
         case 9:
             Notify(self, 1, 8);
             Notify(self, 0, 8);
             Notify(self, 2, 8);
-            CopyTextLayout(self, 2, true);
+            CopyTextLayout(self, 2);
             break;
         case 10:
             self->unknown090 = (self->unknown090 & ~1u) | (self->entry[4] & 1);

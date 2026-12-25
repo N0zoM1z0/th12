@@ -7903,3 +7903,16 @@ and `update-secondary-scripts` fail on unchanged source while the ledger's
 `draw-stage-scene-overlay`, `begin-retained-stage-scene-transition-inline` and
 `update-secondary-scripts-actor-context` are the accepted recipes. Select
 replays from the `unit` column of `matches.csv`.
+
+## Missing tail copies can be a register-rotation problem, 2026-12-25
+
+The retained animation interpreter was 272 bytes short although no statement
+was missing: cross-jumping merged switch arms that the target keeps apart. The
+candidate loaded every argument into EAX, so the arms were byte-identical; the
+target rotates ECX/EDX/EAX. Passing the stored word to the animation services
+through a `const AnimationVmId &` view, not as a constructed temporary, restored
+the rotation and most of the separate arms (4,196 to 4,436 bytes before other
+changes). The same arms also showed that the target reloads `g_RenderBatch` for
+each lookup rather than caching it in the layout helper. When a candidate is
+much smaller, compare per-case sizes and look for a `jmp` into a sibling arm
+before looking for missing source.
