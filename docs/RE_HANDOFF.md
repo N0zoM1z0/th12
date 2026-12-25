@@ -68,7 +68,7 @@ Candidate/native sizes from the private fast builder. None is exact.
 | `create-secondary-item` | 1,799/1,798 | Position still arrives in EAX; other link contexts swap EBX/EBP |
 | `initialize-secondary-ribbon-effect` | 1,511/1,511 | 437/437 instructions; one `LEA EDI` sits one instruction early in the history copy |
 | `run-secondary-ending-controller` | 1,704/1,700 | Frame `70h` as native; register order remains |
-| `update-ending-script` | 1,600/1,664 | Effect-replacement cases still shorter |
+| `update-ending-script` | 1,604/1,664 | Effect replacement: the target indexes `effectIds` before reading the returned ID, keeping the four copies apart; the candidate reads first and merges the tails |
 | `cull-stage-scene-object` | 1,484/1,503 | Native `1F4h` frame; delta copy and register order remain |
 | `update-title-stage-selection` | 1,016/1,016 | Six hunks, index evaluation order |
 | `area-laser-infinite` | 1,613/1,594 | 453/453 instructions; native copies operator temporaries through integer registers |

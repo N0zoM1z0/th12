@@ -29,16 +29,20 @@ __forceinline EndingInstruction *Instruction(EndingSceneAnimationsView *self)
 {
     return reinterpret_cast<EndingInstruction *>(self->instruction);
 }
+__forceinline const AnimationVmId &VmId(const unsigned int &value)
+{
+    return reinterpret_cast<const AnimationVmId &>(value);
+}
 __forceinline SceneAnimationVmView *FindTextVm(unsigned int &id)
 {
-    SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch, AnimationVmId(id)));
+    SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(FindAnimationVmById(g_RenderBatch, VmId(id)));
     if (!vm) id = 0;
     return vm;
 }
 __forceinline void ReplaceEffect(EndingSceneAnimationsView *self)
 {
     unsigned int *id = &self->effectIds[Instruction(self)->arguments[0]];
-    ReleaseSecondaryAnimation(AnimationVmId(*id));
+    ReleaseSecondaryAnimation(VmId(*id));
     *id = 0;
     EndingInstruction *instruction = Instruction(self);
     const AnimationVmId created = reinterpret_cast<SceneAnimationFileView *>(self->files[instruction->arguments[1]])->CreateVmId(instruction->arguments[2], 0, 23, 0);
@@ -67,12 +71,12 @@ int __stdcall UpdateEndingScript(EndingSceneAnimationsView *self)
                 {
                     SceneAnimationVmView *vm = FindTextVm(self->ids[i]);
                     vm->FormatPositionedText(0, 0xffffff, 0, 0, 0, " ");
-                    SignalSecondaryAnimationEvent(AnimationVmId(self->ids[i]), 3);
+                    SignalSecondaryAnimationEvent(VmId(self->ids[i]), 3);
                 }
                 SceneAnimationVmView *vm = FindTextVm(self->ids[0]);
                 const char *text = DecodeEndingMessage(self->instruction + 4);
                 vm->FormatPositionedText(0, self->textColor, 0, 0, 0, text);
-                SignalSecondaryAnimationEvent(AnimationVmId(self->ids[0]), 2);
+                SignalSecondaryAnimationEvent(VmId(self->ids[0]), 2);
                 ++self->textLine;
             }
             else
@@ -81,12 +85,12 @@ int __stdcall UpdateEndingScript(EndingSceneAnimationsView *self)
                 unsigned int color = self->textColor;
                 SceneAnimationVmView *vm = reinterpret_cast<SceneAnimationVmView *>(ClearMissingAnimationId(&self->ids[self->textLine]));
                 vm->FormatPositionedText(0, color, 0, 0, 0, text);
-                SignalSecondaryAnimationEvent(AnimationVmId(self->ids[self->textLine]), 2);
+                SignalSecondaryAnimationEvent(VmId(self->ids[self->textLine]), 2);
                 if (++self->textLine >= 5) self->textLine = 0;
             }
             break;
         case 4:
-            for (int i = 0; i < 5; ++i) SignalSecondaryAnimationEvent(AnimationVmId(self->ids[i]), 3);
+            for (int i = 0; i < 5; ++i) SignalSecondaryAnimationEvent(VmId(self->ids[i]), 3);
             break;
         case 5:
             if (self->waitTime.current <= 0) SetStageTimer(&self->waitTime, instruction->arguments[0]);
@@ -151,7 +155,7 @@ int __stdcall UpdateEndingScript(EndingSceneAnimationsView *self)
             {
                 for (int i = 0; i < 5; ++i)
                 {
-                    ReleaseSecondaryAnimation(AnimationVmId(self->ids[i]));
+                    ReleaseSecondaryAnimation(VmId(self->ids[i]));
                     self->ids[i] = 0;
                 }
                 unsigned char *data = ReloadEndingScript(reinterpret_cast<const char *>(self->instruction + 4));
